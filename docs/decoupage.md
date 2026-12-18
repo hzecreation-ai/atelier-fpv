@@ -1,0 +1,186 @@
+# Découpage du MVP en tickets — Atelier FPV
+
+État : **proposition de l'architecte (2026-12-18)**. L'ordre est à confirmer par le product-owner, puis à présenter au porteur.
+Base : `docs/besoins.md` (validé le 2026-12-18), `docs/architecture.md`.
+
+---
+
+## Ce que tu pourras faire après chaque étape
+
+| Étape | Après cette étape, tu pourras… | Écran visible ? |
+|---|---|---|
+| 1 | Ouvrir sur ton téléphone (avec l'appli Expo Go) une première page « Atelier FPV ». | Oui (page provisoire) |
+| 2 | **Choisir l'identité visuelle** (couleurs, style des boutons, logo provisoire) et relire la liste des pièces du catalogue avec leurs sources. Pendant ce temps, l'équipe construit les calculs et le rangement des données. | Planches de design |
+| 3 | Parcourir le catalogue, chercher une pièce par son nom, ajouter tes propres pièces et corriger un poids ou un prix. | Oui |
+| 4 | Composer un build et voir tout de suite poids, prix, poussée/poids, temps de vol estimé et alertes de compatibilité ; comparer deux builds. | Oui |
+| 5 | Transformer un build en fiche quad, voir tes quads, noter le poids pesé, ajouter une photo, remplacer une pièce. | Oui |
+| 6 | Enregistrer tes batteries (une ou une série) et imprimer la planche A4 de QR codes à coller dessus. | Oui |
+| 7 | Au terrain : scanner une batterie et noter « +1 cycle » en quelques secondes. | Oui |
+| 8 | Recevoir le rappel « batteries chargées depuis 2 jours », noter la résistance interne, voir quelles batteries vont avec quel quad. | Oui |
+| 9 | Sauvegarder toutes tes données dans un fichier et les récupérer sur un autre téléphone. | Oui |
+| 10 | Utiliser l'appli complète du MVP, relue et essayée de bout en bout sur ton téléphone. | Oui |
+
+Rappel de méthode : **identité visuelle validée avant le premier écran codé** (ticket 012), puis **une maquette par écran** validée avant son ticket. Les tickets marqués « Écran : oui » en ont besoin.
+
+---
+
+## Fiches parents (fonctions découpées)
+
+| Parent | Sous-tickets | Dernier sous-ticket |
+|---|---|---|
+| P1 — Calculateur de build | 015, 016, 017, 018 | 019 « rendre visible le calculateur » |
+| P2 — Atelier (fiches quad) | 020, 021, 022 | 023 « rendre visible l'atelier » |
+| P3 — Batteries | 024, 025, 026, 027, 028, 029 | 030 « rendre visible les batteries » |
+
+Une fonction en cours est **visible dans Expo Go** (pour tes essais) mais **cachée dans une version diffusée** jusqu'à son ticket « rendre visible » (ADR 0010).
+
+---
+
+## Tickets
+
+Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
+
+### Étape 1 — Fondations
+
+**001 — Squelette du projet + CI** (M) — Écran : oui (page provisoire, sans design)
+- But : projet Expo SDK 58 / TypeScript strict, structure des dossiers de l'architecture, lint (dont la règle « `src/domaine` sans React Native »), Jest + un test exemple, `npm run verifier`, fichier de workflow GitHub Actions prêt (non poussé), `src/fonctions.ts`, i18n initialisé avec `fr.json`, page « Atelier FPV ». Vérifier la disponibilité d'Expo Go SDK 58 (sinon SDK 57).
+- US : aucune (socle). Dépend de : rien.
+
+### Étape 2 — En coulisse (sans écran) + identité visuelle
+
+**D1 — Identité visuelle** (design, validation porteur) — Dépend de : rien. En parallèle de tout.
+
+**002 — Moteur : poids, prix, poussée, rapport poussée/poids** (M) — Écran : non
+- But : types du domaine, `parametres.ts`, fonctions `poidsTotal`, `prixTotal`, `pousseeMax` (exacte/approchée/saisie), `rapportPousseePoids` + étiquette ; tests en tableaux.
+- US : CAL-2, CAL-3. Dépend de : 001.
+
+**003 — Moteur : temps de vol** (M) — Écran : non
+- But : `courantStationnaire` (interpolation), `tempsVol` en fourchette, 3 styles, repli « très approximatif », `facteurCorrection`.
+- US : CAL-4. Dépend de : 002.
+
+**004 — Moteur : les 8 contrôles de compatibilité** (M) — Écran : non
+- But : `controlerCompatibilite`, statuts ok / alerte rouge-orange / non vérifié, clés de message.
+- US : CAL-5. Dépend de : 002. **Parallèle avec 003.**
+
+**005 — Format du catalogue + validation + 10 pièces d'exemple** (S) — Écran : non
+- But : schéma zod par catégorie, chargeur, index de recherche (sans accents), test de validation du catalogue entier.
+- US : CAT-1 (partie données). Dépend de : 001. **Parallèle avec 002.**
+
+**006 — Données catalogue : 5 pouces freestyle** (M) — **007 — 3,5 pouces** (M) — **008 — Whoops 65/75 mm** (M) — Écran : non
+- But : 15 à 25 pièces par catégorie et par classe, source fabricant et date pour chacune ; relecture par le porteur (étape 2).
+- US : CAT-1, D10, D16. Dépendent de : 005. **Parallèles entre eux et avec 002–004.**
+
+**009 — Base de données locale** (M) — Écran : non
+- But : migration 001 avec **toutes** les tables du MVP, interface `BaseSql`, adaptateurs expo-sqlite et sql.js, dépôts, tests.
+- US : socle de CAT-2, CAL-1, QUAD-*, BAT-*. Dépend de : 001. **Parallèle avec 002–008.**
+
+**010 — Règles batteries (pures)** (S) — Écran : non
+- But : contenu QR (`AFPV:B:<code>`), génération du code court, comptage des cycles (avec annulation), états, échéances de rappel groupées par jour.
+- US : BAT-2, BAT-3, BAT-4, BAT-5 (partie logique). Dépend de : 001. **Parallèle avec 002–009.**
+
+**011 — Format de sauvegarde (pur)** (M) — Écran : non
+- But : construction du fichier, validation complète, migration de format, tests aller-retour avec sql.js.
+- US : SAV-1, SAV-2 (partie logique). Dépend de : 009.
+
+### Étape 3 — Catalogue
+
+**012 — Coquille de l'appli** (M) — Écran : **oui (premier écran avec design)**
+- But : thème issu de l'identité visuelle, 4 onglets, composants de base (gros boutons, champ numérique, badge d'alerte, carte « estimation »), page « Plus » vide.
+- US : socle. Dépend de : 001, **D1 validée**.
+
+**013 — Catalogue : liste, recherche, fiche pièce** (M) — Écran : oui
+- US : CAT-1. Dépend de : 012, 005, 009.
+
+**014 — Mes pièces : ajouter et corriger** (M) — Écran : oui
+- US : CAT-2, CAT-3. Dépend de : 013.
+
+### Étape 4 — Calculateur (parent P1)
+
+**015 — Composer un build** (M) — Écran : oui
+- But : liste des builds, création, choix des pièces par rôle, divers, enregistrement immédiat (build incomplet possible).
+- US : CAL-1. Dépend de : 013, 009.
+
+**016 — Résultats du build** (M) — Écran : oui
+- But : poids, prix, poussée/poids, temps de vol en fourchette, style de vol, « d'où vient ce chiffre ? », saisie d'une poussée si absente.
+- US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 002, 003.
+
+**017 — Alertes de compatibilité dans le build** (M) — Écran : oui
+- US : CAL-5. Dépend de : 015, 004. **Parallèle avec 016.**
+
+**018 — Comparer deux builds** (S) — Écran : oui
+- US : CAL-6. Dépend de : 016.
+
+**019 — Rendre visible le calculateur** (S) — Écran : oui
+- But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018.
+
+### Étape 5 — Atelier (parent P2)
+
+**020 — Valider un build en quad ; liste et fiche quad** (M) — Écran : oui
+- But : copie avec instantanés des pièces, liste, fiche (pièces, poids, prix, date, notes).
+- US : CAL-7, QUAD-1. Dépend de : 015. **Parallèle avec 016–018.**
+
+**021 — Poids pesé et photo du quad** (S) — Écran : oui
+- US : QUAD-2, QUAD-1 (photo). Dépend de : 020.
+
+**022 — Remplacer une pièce + historique** (M) — Écran : oui
+- US : QUAD-3. Dépend de : 020. **Parallèle avec 021.**
+
+**023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
+
+### Étapes 6 à 8 — Batteries (parent P3)
+
+**024 — Mes batteries : enregistrer, série, états, tri** (M) — Écran : oui
+- US : BAT-1, BAT-4, BAT-7. Dépend de : 012, 009, 010. **Parallèle avec toute l'étape 4 et 5.**
+
+**025 — Planche A4 de QR codes (PDF)** (M) — Écran : oui (écran + mise en page du PDF)
+- But : choix des batteries, planche 15 mm avec numéros, partage/impression ; essai d'impression réel par le porteur.
+- US : BAT-2. Dépend de : 024.
+
+**026 — Scanner et « +1 cycle »** (M) — Écran : oui
+- But : bouton Scanner dans l'onglet Batteries, caméra, fiche ouverte, +1 / -1, saisie facultative (quad, durée, tension) ; objectif < 5 s.
+- US : BAT-3. Dépend de : 024. **Parallèle avec 025.**
+
+**027 — Chargée / stockage et rappel de stockage** (M) — Écran : oui
+- But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (2 par défaut).
+- US : BAT-5. Dépend de : 024, 010. **Parallèle avec 025, 026.**
+
+**028 — Résistance interne** (S) — Écran : oui
+- US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.**
+
+**029 — Batteries d'un quad** (S) — Écran : oui
+- US : QUAD-4. Dépend de : 024, 020.
+
+**030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
+
+### Étape 9 — Sauvegarde
+
+**031 — Exporter et importer mes données** (M) — Écran : oui
+- But : écran Sauvegarde (onglet Plus), partage du fichier, choix du fichier, confirmation, messages d'erreur clairs.
+- US : SAV-1, SAV-2. Dépend de : 011, 012. **Parallèle avec les étapes 4 à 8.**
+
+**032 — Rappel de sauvegarde mensuel** (S) — Écran : oui (réglage)
+- US : SAV-3. Dépend de : 031, 027.
+
+### Étape 10 — Finitions
+
+**033 — Finitions du MVP** (M) — Écran : oui
+- But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
+- Dépend de : 019, 023, 030, 031, 032.
+
+Hors MVP mais à prévoir : **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
+
+---
+
+## Ce qui peut avancer en parallèle
+
+| Vague | Tickets lançables ensemble | Condition |
+|---|---|---|
+| A | D1 (design), 001 | dès la validation de l'architecture |
+| B | 002, 005, 009, 010 | 001 fusionné |
+| C | 003, 004, 006, 007, 008, 011 | 002 (pour 003, 004), 005 (pour 006–008), 009 (pour 011) |
+| D | 012 | D1 validée |
+| E | 013, 024, 031 | 012 + leurs dépendances |
+| F | 014, 015, 025, 026, 027, 028 | 013 (pour 014, 015), 024 (pour 025–028) |
+| G | 016, 017, 020 | 015 |
+| H | 018, 021, 022, 029, 032 | selon dépendances |
+| I | 019, 023, 030 puis 033 | fin de chaque parent |

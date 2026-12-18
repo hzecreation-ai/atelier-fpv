@@ -1,0 +1,356 @@
+# Fiche des besoins — appli « calculateur de build + carnet d'atelier » pour quads FPV
+
+État : **validée par le porteur le 2026-12-18**, avec toutes les propositions de la section 13 (voir D7 à D16).
+Nom de l'appli : « Atelier FPV » (nom de travail).
+
+---
+
+## 1. Objectif
+
+Aider un pilote qui construit ses quads FPV à :
+1. **savoir avant d'acheter** si son assemblage de pièces tient la route (poids, puissance, temps de vol, pièces qui ne vont pas ensemble) ;
+2. **garder la trace** de ses quads et de ses batteries une fois construits (pièces, prix, poids, usure des batteries).
+
+En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; une fois construit, elle devient le carnet de ce quad et de ses batteries. »*
+
+## 2. Décisions du porteur (2026-12-18)
+
+| # | Décision | Date |
+|---|----------|------|
+| D1 | L'idée retenue combine un **calculateur de build** (avant de construire) et un **carnet d'atelier** (après). | 2026-12-18 |
+| D2 | Support : **appli téléphone**. | 2026-12-18 |
+| D3 | Pièces : un **petit catalogue de pièces courantes** fourni au départ ; le pilote peut **ajouter les siennes**. | 2026-12-18 |
+| D4 | Données : **tout reste sur le téléphone, sans compte**, avec une **sauvegarde possible (export / import)**. | 2026-12-18 |
+| D5 | Modèle économique : **gratuit** pour la première version. | 2026-12-18 |
+| D6 | Première version (MVP) : **calculateur, fiches quad, suivi des batteries**. Heures de vol et crashs : **version suivante**. | 2026-12-18 |
+| D7 | Nom de travail : **« Atelier FPV »**, modifiable plus tard. | 2026-12-18 |
+| D8 | Téléphones : **Android et iPhone** ; appareil de test : **Samsung Galaxy S25 Ultra (Android)**. | 2026-12-18 |
+| D8 bis | Le porteur a déjà un **compte développeur Google Play** (une appli en test interne). Diffusion de test possible par Google Play ; compte Apple : pas pour l'instant. | 2026-12-18 |
+| D9 | Langue : **français d'abord**, conçu pour ajouter l'anglais en V2. | 2026-12-18 |
+| D10 | Catalogue de départ : **5 pouces freestyle, 3,5 pouces, whoops 65/75 mm**, environ 15 à 25 pièces par catégorie. | 2026-12-18 |
+| D11 | Seuils et facteurs du calcul : **valeurs de la section 7 au départ**, ajustées ensuite avec les quads du porteur. | 2026-12-18 |
+| D12 | Rappel de stockage : **2 jours par défaut, réglable**. | 2026-12-18 |
+| D13 | Cycle : **compté au scan au retour du vol** (« +1 cycle »). | 2026-12-18 |
+| D14 | QR codes : **planche A4** (codes d'environ 15 mm, numéro lisible) ; étiquettes plus tard. | 2026-12-18 |
+| D15 | Prix : **en euros, saisis par le pilote**. | 2026-12-18 |
+| D16 | Poussée : **fiches des fabricants**, plus les sources du porteur s'il en donne. | 2026-12-18 |
+
+## 3. Principes produit
+
+1. **Utile à l'établi comme au terrain** : ça marche sans réseau, en quelques gestes, avec des gros boutons.
+2. **Honnête sur les chiffres** : tout calcul est présenté comme une **estimation**, avec sa marge d'erreur, et on montre d'où vient le chiffre.
+3. **Le pilote reste maître** : il peut corriger n'importe quelle valeur (poids réel pesé, prix payé, poussée mesurée). Sa valeur passe avant celle du catalogue.
+4. **Un avertissement n'est pas une interdiction** : l'appli signale une incompatibilité, elle n'empêche jamais d'enregistrer un build.
+5. **Ses données lui appartiennent** : rien ne part du téléphone sans action volontaire (export).
+6. **Simple d'abord** : un débutant doit pouvoir faire un premier build sans connaître tous les termes ; les champs avancés sont facultatifs.
+
+### Ce que le produit ne fait pas (MVP)
+- Pas de compte, pas de serveur, pas de synchronisation automatique entre téléphones.
+- Pas de réseau social, pas de partage public de builds (peut-être plus tard).
+- Pas de vente, pas de liens d'achat ni de publicité dans la première version.
+- Pas de réglage du contrôleur de vol (pas de remplacement de Betaflight ou équivalent), pas de lecture des journaux de vol (« blackbox »).
+- Pas de simulation physique fine (pas de soufflerie virtuelle) : des estimations simples et expliquées.
+- Pas de conseil réglementaire (règles de vol, enregistrement des drones) : au mieux un lien vers la source officielle, plus tard.
+- Pas de pilotage de chargeur ni de lecture automatique des batteries (tout est saisi ou scanné par le pilote).
+
+## 4. Utilisateurs types et conditions d'usage réelles
+
+**P1 — Le constructeur confirmé (persona principal, profil du porteur)**
+Construit et répare ses quads (5 pouces freestyle, parfois petits « whoops » ou « cinewhoops »), possède 3 à 10 quads et 10 à 40 batteries.
+- *À l'établi* : à la maison, le soir, téléphone posé à côté du fer à souder, mains parfois sales ou occupées ; il compare des pièces avant de commander.
+- *Au terrain* : dehors, plein soleil ou froid, parfois gants, casque-lunettes sur le front, souvent **sans réseau** ; il enchaîne les batteries et veut noter une batterie en **moins de 5 secondes** (scanner le QR code et valider).
+
+**P2 — Le débutant qui prépare son premier build**
+Connaît mal les règles de compatibilité, a peur d'acheter des pièces qui ne vont pas ensemble. Utilise surtout le calculateur, chez lui, sur son téléphone, en lisant des guides en parallèle.
+
+## 5. Glossaire (pour tout le monde)
+
+- **Build** : un assemblage de pièces formant un quad (prévu ou réel).
+- **Châssis (frame)** : la structure ; elle fixe la taille maximale des hélices et les entraxes de fixation.
+- **KV** : vitesse du moteur par volt (un moteur 1900 KV sous 25 V tourne à environ 47 500 tours/minute à vide).
+- **Lipo / S / mAh / C** : la batterie ; « S » = nombre d'éléments (6S ≈ 22,2 V), « mAh » = capacité, « C » = courant maximal annoncé.
+- **ESC** : le variateur qui alimente les moteurs ; il a un courant maximal et une plage de tensions acceptées.
+- **FC** : contrôleur de vol (le « cerveau »).
+- **VTX** : émetteur vidéo.
+- **Entraxe de fixation** : écartement des trous (ex. 30,5 × 30,5 mm pour la pile FC/ESC, 16 × 16 mm pour un moteur).
+- **Poids total (AUW)** : poids en vol, batterie comprise.
+- **Rapport poussée/poids** : poussée maximale totale divisée par le poids total (ex. 8:1 = très nerveux).
+- **Cycle** : une utilisation complète d'une batterie (vol puis recharge).
+- **Tension de stockage** : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (mode « stockage » des chargeurs) ; pour LiHV et Li-ion, suivre la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler.
+- **Batterie gonflée** : enveloppe gonflée, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec.
+
+## 6. User stories du MVP
+
+Priorités : **M** = indispensable, **S** = souhaitable, **C** = si le temps le permet.
+
+### 6.1 Catalogue de pièces (CAT)
+
+**CAT-1 (M)** — En tant que pilote, je veux choisir mes pièces dans un catalogue de pièces courantes, afin de ne pas tout saisir moi-même.
+- Le catalogue contient au moins les catégories : châssis, moteurs, hélices, ESC (ou pile FC+ESC), FC, batteries, caméras, VTX, récepteurs.
+- Chaque pièce affiche nom, marque, poids, et ses caractéristiques utiles au calcul (voir section 7).
+- Une recherche par texte retrouve une pièce en tapant une partie de son nom.
+- Le catalogue fonctionne sans réseau.
+
+**CAT-2 (M)** — En tant que pilote, je veux ajouter ma propre pièce, afin d'utiliser une pièce absente du catalogue.
+- Seuls le nom, la catégorie et le poids sont obligatoires ; les autres champs sont facultatifs.
+- Une pièce ajoutée est réutilisable dans tous les builds et marquée « ma pièce ».
+- Si un champ nécessaire à un calcul manque, le calcul indique clairement « donnée manquante : … » au lieu d'un chiffre faux.
+
+**CAT-3 (S)** — En tant que pilote, je veux corriger une pièce du catalogue (poids pesé, prix payé), afin que mes calculs reflètent mon matériel.
+- La correction ne modifie que ma copie ; la valeur d'origine reste visible.
+
+### 6.2 Calculateur de build (CAL)
+
+**CAL-1 (M)** — En tant que pilote, je veux composer un build pièce par pièce, afin de voir ses caractéristiques avant de l'acheter.
+- Un build comprend : 1 châssis, 4 moteurs (une référence), hélices, ESC, FC, batterie, caméra, VTX, récepteur, plus des « divers » (vis, sangle, antenne, GoPro…) avec un poids libre.
+- Un build peut être enregistré incomplet et repris plus tard.
+
+**CAL-2 (M)** — Je veux voir le **poids total** et le **prix total**.
+- Poids total = somme des poids des pièces (moteurs × 4, hélices × 4) + divers, avec et sans batterie.
+- Prix total = somme des prix connus ; si un prix manque, c'est signalé (« prix incomplet »).
+
+**CAL-3 (M)** — Je veux voir la **poussée maximale** et le **rapport poussée/poids**, afin de savoir si le quad sera mou ou nerveux.
+- Affichage avec une étiquette lisible : moins de 2:1 « insuffisant » (orange), 2 à 3:1 « juste », 3 à 5:1 « tranquille / cinéma », 5 à 8:1 « freestyle », plus de 8:1 « très nerveux (freestyle musclé / course) » (décision du porteur du 2026-12-18, architecture A5).
+- Si la poussée moteur+hélice+tension n'est pas connue, l'appli le dit et propose de saisir une valeur (ex. lue sur la fiche du fabricant).
+
+**CAL-4 (M)** — Je veux un **temps de vol estimé**, afin de choisir ma batterie.
+- Affiché en fourchette (ex. « 3 min 30 à 5 min ») avec la mention « estimation ».
+- Trois styles de vol au choix : vol calme / freestyle / course (le temps baisse de l'un à l'autre).
+- Changer la batterie met à jour poids, rapport poussée/poids et temps de vol immédiatement.
+
+**CAL-5 (M)** — Je veux être **averti des incompatibilités**, afin d'éviter d'acheter des pièces qui ne vont pas ensemble.
+Contrôles minimum (chacun avec un message en français simple et la raison) :
+1. Hélices plus grandes que ce que le châssis accepte.
+2. Entraxe des trous moteur différent de celui des bras du châssis.
+3. Entraxe de la pile FC/ESC différent de celui du châssis.
+4. Courant maximal de l'ESC inférieur au courant maximal du moteur + 20 % de marge.
+5. Nombre d'éléments de la batterie (S) hors de la plage acceptée par l'ESC, le FC, le VTX ou le moteur.
+6. KV trop élevé pour la tension et la taille d'hélice (risque de surchauffe), selon le tableau de repères de la section « 7 bis. Repères KV » (ex. 5 pouces : environ 1700–2100 KV en 6S, 2300–2700 KV en 4S). Sans repère pour la combinaison : « non vérifié ».
+7. Taille de caméra (nano / micro / standard) non prévue par le châssis.
+8. Décharge maximale de la batterie (capacité × C) inférieure au courant maximal total estimé.
+- Chaque alerte a un niveau : « bloquant probable » (rouge) ou « à vérifier » (orange). Aucune n'empêche d'enregistrer (principe 4).
+- Si une donnée manque pour un contrôle, le contrôle est marqué « non vérifié » (et pas « OK »).
+
+**CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
+
+**CAL-7 (M)** — Je veux **valider un build** pour qu'il devienne une fiche quad dans mon atelier.
+- Le build validé est copié en fiche quad ; le build d'origine reste disponible pour d'autres essais.
+
+### 6.3 Fiches quad / atelier (QUAD)
+
+**QUAD-1 (M)** — En tant que pilote, je veux voir la liste de mes quads, afin de retrouver un quad et ses pièces.
+- Chaque fiche montre : nom, photo (facultative), liste des pièces, poids total, prix total, date de construction, notes libres.
+
+**QUAD-2 (M)** — Je veux saisir le **poids réel pesé**, afin de comparer avec le poids calculé.
+- Les deux valeurs sont affichées ; l'écart est indiqué en grammes.
+
+**QUAD-3 (S)** — Je veux remplacer une pièce sur une fiche, afin que la fiche reste vraie.
+- Le poids et le prix se recalculent ; l'ancienne pièce apparaît dans un historique simple (date, pièce retirée, pièce posée).
+
+**QUAD-4 (S)** — Je veux associer des batteries à un quad, afin de savoir lesquelles lui vont.
+
+### 6.4 Batteries (BAT)
+
+**BAT-1 (M)** — En tant que pilote, je veux enregistrer mes batteries, afin de suivre leur usure.
+- Champs : nom ou numéro, nombre d'éléments (S), capacité (mAh), C, marque, date d'achat, prix (facultatif), poids.
+- Ajout en série : créer N batteries identiques en une fois (ex. « 6 × 6S 1100 mAh »), numérotées automatiquement.
+
+**BAT-2 (M)** — Je veux un **QR code par batterie** à coller dessus, afin de la retrouver en un scan.
+- L'appli produit une planche de QR codes imprimable (ou une image à partager) ; chaque code porte le numéro de la batterie, lisible aussi à l'œil.
+- Le QR code ne contient qu'un identifiant : il fonctionne sans réseau.
+
+**BAT-3 (M)** — Au terrain, je veux **scanner une batterie et noter un cycle** en un geste, afin de compter ses utilisations sans effort.
+- Scan → la fiche s'ouvre → un gros bouton « +1 cycle » ; le tout en moins de 5 secondes.
+- Saisie facultative au même endroit : quad utilisé, durée du vol, tension au repos après le vol.
+- Une erreur peut être annulée (« -1 »).
+
+**BAT-4 (M)** — Je veux noter l'**état** d'une batterie (« bonne », « gonflée », « à surveiller », « retirée »), afin de ne plus voler avec une batterie dangereuse.
+- Une batterie « gonflée » ou « retirée » est mise en évidence (couleur et mention) et n'apparaît plus dans les choix par défaut.
+
+**BAT-5 (M)** — Je veux un **rappel de mise en stockage**, afin de ne pas laisser une batterie chargée trop longtemps.
+- Je peux marquer une batterie « chargée » (au scan ou à la main).
+- Si elle reste « chargée » plus de X jours (X réglable, 2 par défaut — hypothèse, Q6), l'appli envoie une notification sur le téléphone : « 4 batteries chargées depuis 3 jours : pense à les mettre en stockage (≈ 3,8 V par élément) ».
+- La notification marche sans réseau.
+
+**BAT-6 (S)** — Je veux noter la **résistance interne** lue sur mon chargeur, afin de voir l'usure progresser.
+- Un petit historique (date, valeur) par batterie.
+
+**BAT-7 (S)** — Je veux voir la liste de mes batteries triée par cycles, état ou date, afin de repérer les plus usées.
+
+### 6.5 Sauvegarde (SAV)
+
+**SAV-1 (M)** — En tant que pilote, je veux **exporter toutes mes données dans un fichier**, afin de ne rien perdre si je change de téléphone.
+- Un seul fichier contient pièces ajoutées, builds, quads, batteries et historiques.
+- Je choisis où l'envoyer (fichiers du téléphone, mail à moi-même, cloud personnel) via le partage du téléphone.
+
+**SAV-2 (M)** — Je veux **importer** ce fichier, afin de retrouver mes données.
+- Avant d'écraser des données existantes, l'appli demande confirmation.
+- Un fichier abîmé ou d'une autre appli est refusé avec un message clair, sans rien effacer.
+
+**SAV-3 (S)** — Je veux un rappel de sauvegarde (ex. tous les mois), afin de ne pas oublier.
+
+### 6.6 Textes des messages de sécurité batterie
+
+Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre des règles métier »). Règles de rédaction : tutoiement, phrases courtes, **pas de promesse** (« sans risque », « sûr », « garanti » sont interdits), toujours renvoyer aux consignes du fabricant. Ces textes restent à relire par un pilote expérimenté avant la publication publique (risque « Sécurité batteries », section 11).
+
+| Clé | Où | Texte exact |
+|---|---|---|
+| `bat.etat.bonne` | libellé d'état | Bonne |
+| `bat.etat.a_surveiller` | libellé d'état | À surveiller |
+| `bat.etat.gonflee` | libellé d'état | Gonflée |
+| `bat.etat.retiree` | libellé d'état | Retirée |
+| `bat.etat.a_surveiller.aide` | aide sous le choix « À surveiller » | Par exemple : léger gonflement, chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. |
+| `bat.etat.gonflee.badge` | badge sur la fiche et dans la liste | Gonflée : ne plus utiliser |
+| `bat.etat.gonflee.alerte` | message affiché quand on choisit « Gonflée » | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
+| `bat.etat.retiree.badge` | badge sur la fiche et dans la liste | Retirée |
+| `bat.liste.masquees.info` | note sous la liste de choix d'une batterie | Les batteries gonflées ou retirées ne sont plus proposées. |
+| `bat.stockage.notif.titre` | titre de la notification | Batteries à mettre en stockage |
+| `bat.stockage.notif.une` | corps, 1 batterie | 1 batterie chargée depuis {jours} jours : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.notif.plusieurs` | corps, plusieurs batteries | {n} batteries chargées depuis {jours} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.reglage.aide` | aide du réglage du délai | Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai. |
+| `bat.stockage.marquer` | bouton | Marquer chargée |
+| `bat.stockage.marquee_stockage` | bouton | Mise en stockage |
+| `bat.avertissement.general` | bas de l'écran Batteries | Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur. |
+| `glossaire.tension_stockage` | glossaire dans l'appli | Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler. |
+| `glossaire.batterie_gonflee` | glossaire dans l'appli | Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec. |
+
+Proposition à valider par le porteur (hors critères actuels de BAT-3, donc **non obligatoire au MVP**) : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». »
+
+## 7. Le calcul : données nécessaires, formules et limites
+
+Tous les résultats sont des **estimations**. Les outils de référence annoncent eux-mêmes environ ±15 % (eCalc) et jusqu'à 50 % d'écart en vol agressif.
+
+**Données par pièce**
+- Toutes : poids (g), prix (facultatif).
+- Châssis : taille d'hélice maximale (pouces), entraxe moteur, entraxe pile FC/ESC, taille de caméra acceptée.
+- Moteur : taille (ex. 2207), KV, entraxe de fixation, courant maximal, plage de S, **tableau de poussée** (poussée et courant selon hélice et tension, tiré des fiches des fabricants).
+- Hélice : diamètre, pas, nombre de pales.
+- ESC : courant continu maximal, plage de S, entraxe.
+- Batterie : S, capacité (mAh), C, poids.
+- FC, VTX, caméra : plage de tension, entraxe ou format.
+
+**Formules (version simple, expliquée dans l'appli)**
+1. *Poids total* = somme des poids (+ divers).
+2. *Poussée maximale* = 4 × poussée d'un moteur avec cette hélice et cette tension (lue dans le tableau de poussée ; si la combinaison exacte manque, valeur la plus proche signalée comme « approchée »).
+3. *Rapport poussée/poids* = poussée maximale ÷ poids total.
+4. *Temps de vol* (minutes) = capacité utilisable (Ah) ÷ courant moyen (A) × 60, avec :
+   - capacité utilisable ≈ 80 % de la capacité (on ne vide pas une lipo) ;
+   - courant moyen = courant en vol stationnaire (lu dans le tableau de poussée au point « poids total ÷ 4 » par moteur) × un facteur de style de vol (calme ≈ 1,2 ; freestyle ≈ 2 ; course ≈ 3 — **hypothèses à caler**, Q5).
+   - Si aucun tableau de poussée n'est connu : repli grossier par puissance moyenne par kilo (ex. 170 W/kg pour du vol calme), affiché comme « très approximatif ».
+5. *Vitesse moteur à vide* ≈ KV × tension (sert au contrôle « KV trop élevé »).
+6. *Courant maximal total* ≈ 4 × courant maximal moteur (sert aux contrôles ESC et batterie).
+
+**Limites à afficher** : vent, température, âge de la batterie, style de pilotage et poids réel changent beaucoup le résultat. Le temps de vol réel (version suivante, VOL-3) servira à recaler l'estimation pour chaque quad.
+
+## 7 bis. Repères KV (contrôle 6 de CAL-5)
+
+Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas des règles : beaucoup de builds sortent de ces plages et volent très bien. Ils servent seulement à signaler un risque de surchauffe du moteur ou de l'ESC.
+
+**Source des plages** [F] : tableau hélice / moteur / KV / S d'Oscar Liang (voir `docs/sources.md`), hélices tripales sauf mention. Les **seuils d'alerte** sont des choix du projet [P].
+
+| Taille d'hélice (catégorie) | S | Plage courante (KV) | Orange « à vérifier » au-dessus de | Rouge « bloquant probable » au-dessus de |
+|---|---|---|---|---|
+| 31 mm (whoop 65 mm) | 1S | 23 000 – 30 000 (bipales : souvent plus de 30 000) | 30 000 | 37 500 |
+| 40 mm (whoop 75 mm) | 1S | 20 000 – 25 000 | 25 000 | 31 300 |
+| 40 mm (whoop 75 mm) | 2S | 12 000 – 14 000 (bipales : souvent un peu plus) | 14 000 | 17 500 |
+| 40 mm (whoop 75 mm) | 3S | 8 000 – 11 000 | 11 000 | 13 800 |
+| 3 pouces | 4S | 3 000 – 4 200 | 4 200 | 5 300 |
+| 3 pouces | 6S | 2 500 – 3 000 | 3 000 | 3 800 |
+| 3,5 pouces (freestyle et cinewhoop) | 4S | 2 500 – 4 000 | 4 000 | 5 000 |
+| 3,5 pouces (freestyle et cinewhoop) | 6S | 1 800 – 3 000 | 3 000 | 3 800 |
+| 5 pouces freestyle | 4S | 2 300 – 2 700 (course légère : jusqu'à 3 000) | 2 700 | 3 400 |
+| 5 pouces freestyle | 6S | 1 700 – 2 100 (course légère : jusqu'à 2 300) | 2 100 | 2 600 |
+| Toute autre combinaison (ex. 5 pouces en 3S ou 5S, whoop 65 mm en 2S, 4 pouces, 6 pouces et plus) | – | pas de repère | – | – (contrôle « non vérifié ») |
+
+**Règles d'application** [P]
+- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
+- **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
+- KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
+- La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).
+
+**Textes exacts**
+| Clé | Texte |
+|---|---|
+| `cal.kv.orange` | KV élevé pour des hélices de {taille} en {s}S : le repère courant est {min}–{max} KV. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension. |
+| `cal.kv.rouge` | KV très élevé pour des hélices de {taille} en {s}S (repère courant : {min}–{max} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche. |
+| `cal.kv.non_verifie` | Pas de repère KV pour des hélices de {taille} en {s}S : contrôle non vérifié. |
+
+## 8. Exigences non fonctionnelles
+
+- **Hors ligne complet** : toutes les fonctions du MVP marchent sans réseau.
+- **Rapidité** : ouverture de l'appli + scan d'une batterie en moins de 5 secondes au total ; calculs mis à jour instantanément.
+- **Lisibilité dehors** : textes et boutons lisibles en plein soleil, gros boutons utilisables avec des gants fins.
+- **Langue** : français pour la première version (anglais : Q3).
+- **Unités** : grammes, millimètres, pouces pour les hélices (usage du milieu), volts, ampères, mAh.
+- **Données** : stockées uniquement sur le téléphone ; aucune collecte, aucun traceur publicitaire.
+- **Fiabilité** : aucune perte de données si l'appli est fermée brutalement en pleine saisie.
+- **Téléphones** : à préciser (Q2).
+
+## 9. Périmètre (MoSCoW)
+
+| Priorité | Contenu |
+|---|---|
+| **Must (MVP)** | CAT-1, CAT-2, CAL-1 à CAL-5, CAL-7, QUAD-1, QUAD-2, BAT-1 à BAT-5, SAV-1, SAV-2 |
+| **Should (MVP si possible)** | CAT-3, CAL-6, QUAD-3, QUAD-4, BAT-6, BAT-7, SAV-3 |
+| **Version suivante (V2)** | VOL-1 heures de vol par quad ; VOL-2 journal des crashs (date, pièces cassées, coût) ; VOL-3 temps de vol réel vs estimé, recalage de l'estimation ; QUAD-5 réglages notés par quad (versions, profils, notes) ; liste de pièces de rechange en stock |
+| **Plus tard (à étudier)** | Partage de builds entre pilotes ; liens vers les boutiques (piste de rentabilité) ; anglais ; mise à jour du catalogue en ligne |
+| **Won't (hors périmètre)** | Voir « Ce que le produit ne fait pas » |
+
+## 10. Étude rapide de l'existant (décembre 2026)
+
+| Outil | Ce qu'il fait | Prix | Ce qui manque |
+|---|---|---|---|
+| **eCalc xcopterCalc** | Calculateur de référence : poids, poussée, temps de vol, courants, à partir d'une grosse base moteurs/hélices. Précision annoncée ±15 %. | Démo gratuite limitée ; version complète payante (abonnement de quelques euros, à vérifier). | Site web pensé pour l'ordinateur, interface technique ; aucun suivi après construction ; pas de contrôle de compatibilité mécanique (entraxes, taille caméra). |
+| **RotorBuilds** | Site communautaire : listes de pièces de builds publiés, avec poids et photos. | Gratuit. | Pas de calcul de performance, pas de contrôle de compatibilité, pas de suivi batteries ; site web, pas d'appli hors ligne. |
+| **Calculateurs simples** (Omni Calculator, drone-parts.pages.dev, « Drone Flight Time » iOS) | Rapport poussée/poids et temps de vol à partir de quelques chiffres saisis. | Gratuits ou ≈ 1 €. | Aucune base de pièces, pas de compatibilité, estimation très grossière. |
+| **Mostly Charged** (iOS) | Suivi de batteries pour pilotes FPV : QR codes imprimables, cycles, âge, résistance interne, gonflement. | ≈ 4 € | iPhone seulement ; ne connaît pas les quads ni les builds. |
+| **RC Flight and Battery Log**, **RC Hangar**, **RCLogbook** (iOS) | Carnets de vol et de batteries pour l'aéromodélisme, QR codes, réparations, stock. | ≈ 5 € (RC Flight and Battery Log) | Généralistes (avions, voitures…) ; pas de calculateur ni de compatibilité FPV. |
+| **quadfixr** (iOS) | Carnet d'entretien FPV : pièces par quad, crashs, remplacements, coûts. | Gratuit + achats intégrés. | Pas de calculateur avant construction ; suivi batteries non mis en avant ; iPhone seulement. |
+| **Guides de compatibilité** (Oscar Liang, boutiques) | Tableaux de repères taille d'hélice / moteur / KV / S. | Gratuit. | Texte à lire, pas d'outil qui vérifie *mon* build. |
+
+**Ce qui nous démarque**
+1. **Un seul outil du début à la fin** : le build calculé devient la fiche du quad, puis le carnet de ses batteries. Aujourd'hui il faut au moins trois outils (eCalc, RotorBuilds, une appli batteries).
+2. **Contrôle de compatibilité clair, en français** (taille d'hélice, entraxes, ESC, tension, caméra), que les calculateurs existants ne font pas ou peu.
+3. **Pensé pour le téléphone et le terrain** : hors ligne, scan QR en un geste, rappel de stockage.
+4. **Gratuit, sans compte**, données sur le téléphone.
+5. (V2) **Estimation qui apprend** : comparaison temps estimé / temps réel par quad.
+
+## 11. Risques
+
+- **Qualité du catalogue** : les tableaux de poussée sont difficiles à réunir et varient selon les sources ; un chiffre faux décrédibilise l'appli. → Catalogue petit mais vérifié, source notée pour chaque pièce, saisie manuelle toujours possible.
+- **Droits sur les données** : recopier la base d'un concurrent (eCalc) est interdit. → Ne reprendre que des données publiées par les fabricants.
+- **Estimations jugées fausses** : → fourchettes, mention « estimation », explication de la formule, recalage V2.
+- **Sécurité batteries** : un rappel manqué ou un mauvais conseil peut mener à une batterie abîmée. → Messages prudents, pas de promesse ; renvoyer aux consignes du fabricant ; relecture par un pilote expérimenté.
+- **Perte de données** (pas de compte) : → export simple + rappel de sauvegarde.
+- **Concurrence iPhone déjà présente** (Mostly Charged, quadfixr) : → miser sur la combinaison calculateur + atelier.
+
+## 12. Hypothèses (non décidées par le porteur)
+
+- H1 : une batterie reste « chargée » 2 jours avant rappel (Q6).
+- H2 : seuils d'étiquettes poussée/poids et facteurs de style de vol (Q5).
+- H3 : marge ESC de 20 % au-dessus du courant maximal moteur — **vérifiée par le PO le 2026-12-18, valeur retenue : 20 %** [P], avec ces précisions :
+  - côté ESC, on compare toujours le **courant continu** (jamais le courant de pointe « burst », tenu seulement quelques secondes) [F] ;
+  - côté moteur, « courant maximal » = courant à plein gaz lu dans le tableau de poussée du fabricant **avec l'hélice et la tension du build** ; à défaut, le courant maximal (ou de pointe) annoncé sur la fiche du moteur, et le message le précise ;
+  - niveaux : courant continu ESC **inférieur** au courant maximal moteur → rouge « bloquant probable » ; entre 100 % et 120 % du courant maximal moteur → orange « à vérifier » (le plein gaz ne dure que quelques secondes en vol, beaucoup de builds volent ainsi) ; 120 % ou plus → OK ;
+  - textes exacts : `cal.esc.rouge` « Le courant continu de l'ESC ({esc} A) est inférieur au courant maximal du moteur ({moteur} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants. » ; `cal.esc.orange` « Le courant continu de l'ESC ({esc} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({moteur} A). Ça peut passer, mais l'ESC risque de chauffer en vol très agressif. » ; `cal.esc.source_fiche` « Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché. ».
+- H4 : capacité utilisable de 80 % — **vérifiée par le PO le 2026-12-18, valeur retenue : 80 %** [P] pour lipo et LiHV, y compris whoops 1S ; cohérente avec l'usage d'atterrir vers 3,5 V par élément en charge, 3,7 V au repos [F]. Li-ion (long range, hors catalogue de départ) : 80 % conservé par prudence, car leur capacité annoncée baisse sous fort courant même si on les décharge plus bas (vers 3,0 – 2,8 V par élément) [F] ; à revoir en V2 avec les temps de vol réels (VOL-3).
+- H5 : contenu du catalogue de départ centré sur le 5 pouces freestyle (Q4).
+
+## 13. Questions ouvertes pour le porteur
+
+Tu peux **toutes les accepter d'un coup** en répondant « ok pour les propositions ».
+
+1. **Nom de l'appli** ? *Proposition : nom de travail « Atelier FPV », à changer plus tard.*
+2. **Téléphones** : Android, iPhone ou les deux ? *Proposition : les deux, en commençant les essais sur ton téléphone (lequel as-tu ?).*
+3. **Langue** : français seulement au départ ? *Proposition : français d'abord, prévu pour ajouter l'anglais en V2 (le public FPV est très international).*
+4. **Catalogue de départ** : quelles tailles de quad ? *Proposition : 5 pouces freestyle + 3,5 pouces + whoops 65/75 mm, environ 15 à 25 pièces par catégorie, les plus vendues.*
+5. **Seuils et facteurs du calcul** (étiquettes poussée/poids, facteurs calme / freestyle / course) : tu valides les valeurs de la section 7, ou tu nous donnes les tiennes ? *Proposition : on part de ces valeurs, et tu les ajustes avec tes propres quads (temps de vol réels).*
+6. **Rappel de stockage** : après combien de jours une batterie chargée doit-elle déclencher un rappel ? *Proposition : 2 jours, réglable.*
+7. **Comptage des cycles** : un cycle = un scan après le vol, ou un scan à la recharge ? *Proposition : au retour du vol (« +1 cycle »), c'est le moment où le téléphone est en main.*
+8. **Impression des QR codes** : planche A4 à imprimer, ou étiquettes pour petite imprimante d'étiquettes ? *Proposition : planche A4 (petits codes de 15 mm, numéro lisible) ; étiquettes plus tard.*
+9. **Prix des pièces** : en euros seulement ? *Proposition : euros, saisis par le pilote (pas de prix automatiques).*
+10. **Données de poussée** : tu as des sources que tu utilises déjà (fiches fabricants, tests de bancs de poussée) ? *Proposition : on s'appuie sur les fiches des fabricants ; tu nous indiques tes sources préférées si tu en as.*
+
+## 14. Sources
+
+Voir `docs/sources.md`.

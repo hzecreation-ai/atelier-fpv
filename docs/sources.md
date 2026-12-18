@@ -1,0 +1,66 @@
+# Sources consultées (2026-12-18)
+
+Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; ils peuvent avoir changé.
+
+## Calculateurs de build
+- eCalc xcopterCalc : https://ecalc.ch/xcoptercalc.php (version française : https://www.ecalc.ch/xcoptercalc.php?lang=fr)
+- eCalc, notes de version (précision, portée) : https://ecalc.ch/release.htm
+- eCalc, tutoriel : https://ecalc.ch/calcinclude/help/xcoptercalctutorial.htm
+- Discussion sur le prix d'eCalc (forum, non daté) : https://intofpv.com/archive/index.php/thread-27441.html
+- Omni Calculator, temps de vol (repère 170 W/kg) : https://www.omnicalculator.com/other/drone-flight-time
+- Omni Calculator, moteur de drone : https://omnicalculator.com/other/drone-motor
+- Drone Flight Calculations : https://drone-parts.pages.dev/calculations
+- Drone Flight Time (iOS) : https://apps.apple.com/lb/app/drone-flight-time/id6743951069
+- Flyingtech, limites des calculateurs de temps de vol : https://www.flyingtech.co.uk/blog/drone-flight-time-calculator
+- Tyto Robotics, hypothèses de calcul : https://www.tytorobotics.com/blogs/articles/the-drone-design-loop-for-brushless-motors-and-propellers
+- Calctool, rapports poussée/poids par usage : https://www.calctool.org/machines-and-mechanisms/drone-motor
+
+## Partage de builds
+- RotorBuilds (exemple de build avec détail des poids) : https://rotorbuilds.com/build/20370
+- Forum IntoFPV, poids des composants : https://intofpv.com/archive/index.php/thread-13221.html
+
+## Batteries
+- Mostly Charged (iOS) : https://iphoneaddict.fr/apps/utilitaires/mostly-charged-97.html
+- LipoBuddy (iOS) : https://apps.apple.com/us/app/-/id1419088071
+- RC Flight and Battery Log (iOS) : https://apps.apple.com/us/app/-/id1175533974
+- RCLogbook (iOS) : https://apps.apple.com/us/app/rclogbook/id293154340
+- DBinfo (iOS) : https://apps.apple.com/fr/app/dbinfo/id1603089061
+- RC Battery Watcher (Android, ancien) : https://rc-battery-watcher.fileplanet.com/apk
+
+## Carnets de quad / entretien
+- quadfixr (iOS) : https://apps.apple.com/app/id6760706704
+- FlyNat (open source, plus maintenu) : https://github.com/FlyNat/FlyNat
+- DroneLog : https://apps.apple.com/us/app/id6755651484
+
+## Règles de compatibilité
+- Oscar Liang, tableau hélice / moteur / KV / S / poids : https://oscarliang.com/table-prop-motor-lipo-weight
+- Guide de compatibilité des composants FPV : https://thedroneflight.com/blogs/news/fpv-drone-component-compatibility-guide-motors-escs-flight-controllers-more
+- Unmanned Tech, associer moteurs, ESC et hélices (marge ESC) : https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-match-motors-to-escs-and-props
+- Unmanned Tech, choix du moteur selon la taille : https://www.unmannedtechshop.co.uk/blogs/knowledge-base/motor-selection-guide-fpv-drones-by-class-frame-size
+- Planification de build (moteur / hélice / batterie) : https://blog.uavmodel.com/fpv-drone-build-planning-motor-prop-battery-matching-for-freestyle-racing-and-long-range/
+- Oscar Liang, choisir un ESC (courant continu / pointe moins de 10 s ; l'ESC doit tenir le courant moteur+hélice à plein gaz ; pas de marge chiffrée) : https://oscarliang.com/choose-esc-racing-drones/
+- Unmanned Tech, rapport poussée/poids (poids en vol batterie comprise ; poussée de banc souvent optimiste ; 2:1 = minimum de conception ; pas de seuil universel par usage) : https://www.unmannedtechshop.co.uk/fr/blogs/knowledge-base/fpv-drone-thrust-to-weight-ratio-how-to-calculate-twr
+
+## Sécurité des batteries
+- iFlight, guide charge / stockage / sécurité des lipo (stockage ≈ 3,7–3,85 V par élément ; ne pas descendre sous ≈ 3,5 V en charge, ≈ 3,7 V au repos ; batterie gonflée : ne plus l'utiliser, ne pas percer ni écraser, pas à la poubelle) : https://help.iflight-rc.eu/fpv-lipo-battery-charging-storage-and-safety-guide-790766
+- Grepow, stockage des lipo (≈ 3,8–3,85 V par élément sauf indication du fabricant) : https://www.grepow.com/blog/everything-about-storing-your-lithium-polymer-lipo-batteries-battery-monday.htmlamp
+- HobbyKing, lipo gonflée : quand la retirer : https://hobbyking.com/jp_jp/blog/swollen-puffy-lipo-when-to-retire
+- HobbyKing, consignes de sécurité batteries (LiHV, LiFePO4 : tension de stockage du fabricant) : https://hobbyking.com/battery-safety-guidelines
+- Oscar Liang, Li-ion en long range (décharge jusqu'à ≈ 3,0–2,8 V par élément ; stockage ≈ 3,8 V ; C bien plus faible que les lipo) : https://oscarliang.com/li-ion-battery-long-range/
+
+## Registre des règles métier
+
+[F] = fondé sur une source publiée ; [P] = choix du projet. Les valeurs [P] doivent être relues par un pilote expérimenté avant la publication publique.
+
+| Règle | Valeur retenue | [F]/[P] | Source | Ticket | Relu par un pro (date) |
+|---|---|---|---|---|---|
+| Contrôle ESC (CAL-5 n° 4, H3) : grandeur comparée côté ESC | courant **continu** (pas le burst) | [F] | Oscar Liang, choisir un ESC | à créer (CAL-5) | non |
+| Contrôle ESC : marge | rouge sous 100 % du courant max moteur, orange de 100 à 120 %, OK à 120 % et plus | [P] | usage courant ; aucune source ne chiffre la marge | à créer (CAL-5) | non |
+| Capacité utilisable (section 7, H4) | 80 % (lipo, LiHV, Li-ion) | [P] | cohérent avec iFlight (atterrir ≈ 3,5 V en charge / 3,7 V au repos) ; Li-ion : Oscar Liang | à créer (CAL-4) | non |
+| Plages KV par taille d'hélice et S (section 7 bis) | voir tableau 7 bis | [F] | Oscar Liang, tableau hélice / moteur / KV / S | à créer (CAL-5) | non |
+| Seuils d'alerte KV | orange au-dessus du haut de la plage ; rouge au-dessus de + 25 % | [P] | choix du projet | à créer (CAL-5) | non |
+| Tension de stockage affichée | ≈ 3,8 V par élément (lipo), sinon valeur du fabricant | [F] | iFlight, Grepow, HobbyKing | à créer (BAT-5) | non |
+| Délai du rappel de stockage | 2 jours, réglable (D12) | [P] | décision du porteur | à créer (BAT-5) | non |
+| Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | à créer (BAT-4) | non |
+| Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | à créer (CAL-4) | non |
+| Étiquettes poussée/poids (CAL-3) | < 3 juste ; 3–5 tranquille ; 5–8 freestyle ; > 8 course (D11, conservés) | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | à créer (CAL-3) | non |

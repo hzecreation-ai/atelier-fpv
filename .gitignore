@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+dist-verif/
+web-build/
+coverage/
+*.log
+.env
+.env.*
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+.claude/settings.local.json

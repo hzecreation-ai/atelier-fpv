@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -v)",
+      "Bash(npm -v)",
+      "Bash(npm ci)",
+      "Bash(npm ci *)",
+      "Bash(npm install)",
+      "Bash(npm test)",
+      "Bash(npm test *)",
+      "Bash(npm run *)",
+      "Bash(npm ls *)",
+      "Bash(npx create-expo-app *)",
+      "Bash(npx expo install *)",
+      "Bash(npx expo lint *)",
+      "Bash(npx expo export *)",
+      "Bash(npx expo-doctor)",
+      "Bash(npx expo-doctor *)",
+      "Bash(npx jest *)",
+      "Bash(npx tsc *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git branch *)",
+      "Bash(git switch *)",
+      "Bash(git checkout *)",
+      "Bash(git merge *)",
+      "Bash(git worktree *)",
+      "Bash(git fetch *)",
+      "Bash(git pull --ff-only *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr list *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git stash *)",
+      "Bash(git rebase *)",
+      "Bash(git reset --hard *)",
+      "Bash(npm publish *)",
+      "Bash(eas submit *)",
+      "Bash(npx eas-cli submit *)",
+      "Bash(gradle --stop *)"
+    ]
+  }
+}
