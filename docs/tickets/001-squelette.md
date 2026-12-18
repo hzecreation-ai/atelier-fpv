@@ -3,7 +3,7 @@
 - Taille : M — Écran : oui (page provisoire, **sans design**)
 - US : aucune (socle). Dépend de : rien.
 - Branche : `feature/001-squelette`
-- Statut : **en revue**
+- Statut : **revue + QA verte** (essai sur appareil à faire)
 
 ## But
 
@@ -79,3 +79,48 @@ Poser le socle technique d'Atelier FPV : projet Expo / TypeScript strict, struct
 - TypeScript 6 n'inclut plus automatiquement les types globaux : `"types": ["jest"]` ajouté dans `tsconfig.json`. Un futur besoin de types globaux (ex. `node`) devra être ajouté à cette liste.
 - `npm install` signale 3 vulnérabilités « modérées » dans les outils (dépendances d'Expo) ; non corrigées (`npm audit fix --force` casserait les versions du SDK).
 - Avertissement npm sur le script d'installation de `@parcel/watcher` (outil de développement d'Expo) non exécuté : sans effet constaté (export et tests OK).
+
+## Revue + QA (2026-12-18)
+
+**Verdict : vert.** Aucun point bloquant. Branche relue : `feature/001-squelette` (commit 0269143), passe faite sur `qa/001-squelette`.
+
+### Commandes rejouées (Windows, Node 24.24.0, npm 11.21.3)
+- `npm ci` : OK (1 319 paquets).
+- `npm run verifier` : types 0 erreur, lint 0 erreur 0 avertissement, **5 suites / 30 tests verts** (20 du développeur + 10 ajoutés en QA), expo-doctor **20/20**.
+- `npm run test:couverture` : lignes 100 % (`src/domaine` 100 %, seuil 95 % actif).
+- `npx expo install --check` : « Dependencies are up to date » (versions conformes au SDK 58).
+- `npx expo export --platform android --platform ios --output-dir dist-verif` : OK, paquets Android et iOS de 2,6 Mo chacun ; `dist-verif` supprimé, `git status` propre.
+- Aucun test instable constaté (suite rejouée 3 fois).
+
+### Critères d'acceptation
+1. [x] Expo SDK 58 (expo 58.1.4), `strict: true`, npm (`package-lock.json`), expo-router (`main: expo-router/entry`, `app/`).
+2. [x] Modules d'Expo Go ou 100 % JavaScript ; versions validées par `expo install --check`. `react-dom` 19.3.0 : dépendance requise par expo-router et ses composants web (radix), pur JavaScript, même version que React, sans module natif → justifié et sans risque pour Expo Go.
+3. [x] Structure §2 présente ; `src/domaine` ne contient que `parametres.ts` et son test (sous-dossiers vides gardés par `.gitkeep`).
+4. [x] Règle `no-restricted-imports` sur `src/domaine/**`. Contre-épreuve : fichier d'essai avec 10 imports → `react`, `react/jsx-runtime`, `react-native` (y compris `import type`), `expo`, `expo-localization`, `expo-constants`, `expo-sqlite/kv-store`, `@expo/vector-icons` refusés ; le même fichier dans `src/ui` passe. **Ajout QA** : `tests/outillage/regle-domaine-pur.test.ts` (10 cas) vérifie la règle avec la vraie configuration ; contre-épreuve : règle déplacée hors de `src/domaine` → 8 échecs ; motif Expo réduit à `expo` → 3 échecs ; configuration restaurée, `git diff` vide.
+5. [x] `jest-expo`, scripts `test`, `test:couverture`, `typecheck`, `lint`, `verifier` (= typecheck + lint + test + doctor).
+6. [x] i18next + react-i18next, langue par `expo-localization`, repli `fr`, `src/i18n/fr.json`. Contre-épreuve : `t('accueil.inconnue')` → `tsc` refuse (clés typées). Liste des langues modifiée → tests `langue` en échec.
+7. [x] `src/fonctions.ts` : visible si `__DEV__`, sinon interrupteur à `false`. Contre-épreuves : un interrupteur à `true` → 1 échec ; `||` remplacé par `&&` → 3 échecs.
+8. [x] Page `app/index.tsx` : deux textes tirés de `fr.json`, sans style. Contre-épreuve : titre remplacé par un texte en dur → test d'écran en échec. Aucun texte en dur trouvé dans le diff.
+9. [x] `ci.yml` conforme à §15 (ubuntu-latest, Node 24, `npm ci`, typecheck, lint, `npm test -- --coverage`, expo-doctor, export Android + iOS), droits en lecture seule, non poussé. **Non exécuté** (pas de dépôt distant).
+10. [x] Les deux commandes réussissent (voir ci-dessus).
+
+Revue diverse : aucun secret, aucune mention d'IA dans les fichiers ni le message de commit ; `.gitignore` correct (`node_modules`, `.expo`, `dist-verif`, `coverage`, `.env*`, keystores, `/android`, `/ios`, `.claude/settings.local.json`).
+
+### Remarques
+**Bloquant** : aucune.
+
+**Important** : aucune.
+
+**Mineur** (à traiter plus tard, pas dans ce ticket) :
+- Vulnérabilités : `npm audit` en compte aujourd'hui **22 modérées** (et non 3) : toutes viennent de `glob` / `minimatch` dans les outils (Jest, CLI Expo), rien dans le paquet de l'appli. Non bloquant ; à revoir à la montée de SDK. Ne pas lancer `npm audit fix --force`.
+- `npm run doctor` télécharge la dernière version d'`expo-doctor` à chaque fois (`npx --yes`) : demande le réseau et peut changer de comportement d'un jour à l'autre. Acceptable (recommandation Expo) ; si cela gêne, l'ajouter en dépendance de développement à version fixée. La CI appelle `npx expo-doctor` directement : préférer `npm run doctor` pour avoir une seule définition.
+- `"types": ["jest"]` dans `tsconfig.json` : correct pour TypeScript 6 ; à compléter si un autre type global est nécessaire. Non bloquant.
+- Couleurs du gabarit dans `app.json` (`#E6F4FE`, écran de démarrage bleu `#208AEF`) et icônes Expo : le porteur verra un écran de démarrage bleu Expo au lancement. Non bloquant ; à remplacer avec l'identité visuelle (D1).
+- CI : `actions/checkout@v4` et `actions/setup-node@v4` tournent sur un ancien Node interne que GitHub retire progressivement ; passer aux versions majeures récentes lors de la création du dépôt distant (non vérifiable sans dépôt).
+- Règle du domaine : `react-i18next` n'est pas interdit dans `src/domaine` (le moteur doit rendre des clés, pas appeler `t`), et `require('react-native')` n'y donne qu'un avertissement. À ajouter à la règle avec le ticket 002 si souhaité.
+- Thème sombre : `userInterfaceStyle: "automatic"` + `StatusBar style="auto"` sur une page sans thème (fond clair de la navigation) peut donner des icônes de barre d'état blanches sur fond blanc, ou un texte peu lisible, quand le téléphone est en mode sombre. À regarder pendant l'essai sur le S25 ; sinon réglé avec l'identité visuelle.
+
+### Non vérifié
+- **Non vérifié sur appareil** (Expo Go sur le Samsung S25 Ultra : chargement du projet SDK 58, thème clair/sombre, police agrandie) : à faire par le chef de projet et le porteur.
+- CI GitHub non exécutée (pas de dépôt distant).
+- Version iOS : seulement construite par `expo export`, pas lancée.
