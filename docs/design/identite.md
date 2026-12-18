@@ -318,7 +318,7 @@ Questions pour le PO (métier) :
 
 | # | Sujet | Proposition par défaut | Décision | Date |
 |---|---|---|---|---|
-| DV1 | Direction visuelle | B « Plein terrain » | en attente | — |
+| DV1 | Direction visuelle | B « Plein terrain » | **A « Nuit d'atelier »** (choix du porteur, contre la recommandation B). À faire : décliner les jetons de la direction A (et une variante claire lisible au soleil pour le terrain) ; DV2 à DV6 à reproposer pour A. | 2026-12-18 |
 | DV2 | Thème au démarrage | Comme le téléphone, + choix Clair / Sombre dans « Plus » | en attente | — |
 | DV3 | Couleur d'accent | Bleu encre `#1F3BB8` (sombre : `#9DB0FF`) | en attente | — |
 | DV4 | Police | Atkinson Hyperlegible Next + Mono | en attente | — |
