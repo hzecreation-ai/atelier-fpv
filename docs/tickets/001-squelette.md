@@ -3,7 +3,7 @@
 - Taille : M — Écran : oui (page provisoire, **sans design**)
 - US : aucune (socle). Dépend de : rien.
 - Branche : `feature/001-squelette`
-- Statut : **revue + QA verte** (essai sur appareil à faire)
+- Statut : **terminé** (revue + QA verte, essai sur appareil validé par le porteur le 2026-12-18), fusionné dans `develop`
 
 ## But
 
@@ -124,3 +124,12 @@ Revue diverse : aucun secret, aucune mention d'IA dans les fichiers ni le messag
 - **Non vérifié sur appareil** (Expo Go sur le Samsung S25 Ultra : chargement du projet SDK 58, thème clair/sombre, police agrandie) : à faire par le chef de projet et le porteur.
 - CI GitHub non exécutée (pas de dépôt distant).
 - Version iOS : seulement construite par `expo export`, pas lancée.
+
+## Essai sur appareil (2026-12-18)
+- Samsung Galaxy S25 Ultra, Expo Go : le projet SDK 58 se charge et la page « Atelier FPV » s'affiche. Validé par le porteur.
+- Non vérifié précisément : rendu en thème sombre (barre d'état) et police agrandie ; à regarder au ticket 012 (identité visuelle en code).
+
+## Suites notées pour d'autres tickets
+- 002 : resserrer la règle de lint de `src/domaine` (interdire aussi `react-i18next`, `require('react-native')` en erreur).
+- Création du dépôt distant : CI sur `npm run doctor`, actions `checkout` / `setup-node` à jour.
+- 012 : remplacer les couleurs du gabarit dans `app.json` (écran de démarrage).
