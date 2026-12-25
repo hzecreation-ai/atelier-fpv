@@ -105,6 +105,32 @@ describe('canal Android', () => {
     expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('rappel-batterie:x');
   });
 
+  it('coupé seul puis rétabli : les sept rappels reviennent, les autres notifications restent (QA)', async () => {
+    const enAttente = new Set(['rappel-sauvegarde:x']);
+    jest
+      .mocked(Notifications.getAllScheduledNotificationsAsync)
+      .mockImplementation(async () => [...enAttente].map((identifier) => ({ identifier }) as Notifications.NotificationRequest));
+    jest.mocked(Notifications.cancelScheduledNotificationAsync).mockImplementation(async (id) => void enAttente.delete(id));
+    jest.mocked(Notifications.scheduleNotificationAsync).mockImplementation(async ({ identifier }) => {
+      enAttente.add(identifier!);
+      return identifier!;
+    });
+    const { depots } = await creerDepotsDeTest();
+    const { id } = await depots.batteries.creer({ code: 'ABCDEFGH', numero: 'B-001', s: 6, capacite_mah: 1300 });
+    await depots.batteries.marquerChargee(id);
+    jest.mocked(ouvrirDonnees).mockResolvedValue(depots);
+    permission({ granted: true });
+
+    const tailles: number[] = [];
+    for (const importance of [6, 2, 4]) {
+      canal(importance);
+      await replanifierRappels();
+      tailles.push(enAttente.size);
+    }
+    expect(tailles).toEqual([8, 1, 8]);
+    expect(enAttente.has('rappel-sauvegarde:x')).toBe(true);
+  });
+
   it('iPhone : aucun canal', async () => {
     jest.replaceProperty(Platform, 'OS', 'ios');
     permission({ granted: true });
