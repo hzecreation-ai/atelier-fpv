@@ -60,4 +60,26 @@ describe('textes des batteries (besoins §6.6)', () => {
       /^4 batteries chargées depuis 3 jours : pense à les mettre en stockage/,
     );
   });
+
+  // Sécurité (revue + QA) : toutes les compositions d'un parc de 3 batteries chargées.
+  it('n’invite jamais à remettre en charge ou en stockage une batterie gonflée ou retirée', () => {
+    const utc = { versLocal: (ms: number) => ({ jour: Math.floor(ms / 864e5), heure_ms: ms % 864e5 }), versInstant: (l: { jour: number; heure_ms: number }) => l.jour * 864e5 + l.heure_ms };
+    for (const e1 of ETATS_BATTERIE) for (const e2 of ETATS_BATTERIE) for (const e3 of ETATS_BATTERIE) {
+      const batteries = [e1, e2, e3].map((etat, i) => ({ id: `${i}`, etat, chargee_depuis: `2026-12-2${i}T12:00:00Z` }));
+      const etats = new Map(batteries.map((b) => [b.id, b.etat]));
+      const rappels = planifierRappels({ batteries, maintenant: new Date('2026-12-23T12:00:00Z'), joursAvantRappel: 1, fuseau: utc });
+      expect(rappels.length > 0).toBe(batteries.some((b) => b.etat !== 'retiree'));
+      for (const rappel of rappels) {
+        const texte = `${i18n.t(rappel.cleTitre)} ${i18n.t(rappel.cleCorps, rappel.valeurs)}`;
+        const etatsCites = rappel.batterieIds.map((id) => etats.get(id));
+        expect(etatsCites).not.toContain('retiree');
+        if (/stockage/i.test(texte)) expect(etatsCites).not.toContain('gonflee');
+        else {
+          expect(new Set(etatsCites)).toEqual(new Set(['gonflee']));
+          expect(texte).toMatch(/pas sur le chargeur et ne vole plus avec/);
+        }
+        expect(texte).not.toMatch(/\{\{|\b1 jours|\b1 batteries|\b[2-9] batterie\b/);
+      }
+    }
+  });
 });

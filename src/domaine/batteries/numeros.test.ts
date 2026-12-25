@@ -12,6 +12,9 @@ describe('numeroterSerie', () => {
     ['préfixe finissant par un chiffre', '6S', 1, ['6S01', '6S02'], ['6S03']],
     ['sans préfixe', '', 2, ['7'], ['8', '9']],
     ['numéro de série très long ignoré', 'B-', 1, ['B-12345678901234567890'], ['B-01']],
+    ['99 puis 100, trois chiffres ensuite', 'B-', 2, ['B-99', 'B-100'], ['B-101', 'B-102']],
+    ['zéros en tête mélangés', 'B-', 1, ['B-1', 'B-007'], ['B-008']],
+    ['numéro zéro', 'B-', 1, ['B-00'], ['B-01']],
     ['série vide', 'B-', 0, ['B-01'], []],
   ])('%s', (_cas, prefixe, nombre, existants, attendu) => {
     expect(numeroterSerie(prefixe, nombre, existants)).toEqual(attendu);
@@ -48,5 +51,14 @@ describe('verifierNumero', () => {
       numero: 'B-03',
       libre: 'B-02',
     });
+  });
+
+  it.each([
+    ['de 99 à 100', 'B-99', Array.from({ length: 99 }, (_, i) => `B-${String(i + 1).padStart(2, '0')}`), 'B-100'],
+    ['garde les zéros en tête', 'B-001', ['B-001', 'B-002'], 'B-003'],
+    ['« Bleue 2 » déjà prise', 'Bleue', ['Bleue', 'Bleue 2'], 'Bleue 3'],
+  ])('numéro libre : %s', (_cas, saisie, numeros, libre) => {
+    const alerte = verifierNumero(saisie, numeros.map((numero, i) => b(`${i}`, numero)));
+    expect(alerte?.valeurs).toMatchObject({ libre });
   });
 });

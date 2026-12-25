@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : BAT-2, BAT-3, BAT-4, BAT-5 (partie logique). Dépend de : 001. Parallèle avec 002 à 009.
 - Branche : `feature/010-regles-batteries`
-- Statut : **en revue**
+- Statut : **revue + QA verte (2026-12-25)**
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -112,3 +112,66 @@ Pour les autres tickets :
 - 024 : pour un ajout en série, ajouter chaque code tiré à `codesExistants` avant le suivant.
 - 024 à 028 : placer les nouveaux textes sans réécrire les sous-clés à plat de `bat.etat`.
 - 026 : dans `bat.fiche.cycle_note_plus_chargee`, `{n}` est le nombre de cycles après le « +1 » (`compterCycles`).
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun point bloquant, aucune correction exigée avant la fusion. Relu : `feature/010-regles-batteries` (d76d456), passe faite sur `qa/010-regles-batteries`. Code de production non modifié.
+
+### Commandes (Windows)
+- Types : 0 erreur. Lint : 0 erreur, 0 avertissement.
+- Tests : **14 suites, 219 tests verts** (179 du développeur, 40 ajoutés en QA).
+- Couverture `src/domaine` et `src/qr` : 100 % (lignes et branches).
+- Tests des batteries, du QR et des textes rejoués avec la machine sur UTC, Paris, Los Angeles, Auckland et Lord Howe : verts, décalage horaire contrôlé dans Jest.
+- `expo-doctor` : 19/20, seule cause : les 5 versions correctives d'Expo déjà connues (`package.json` et `package-lock.json` identiques à `develop`).
+
+### Critères d'acceptation
+1. [x] Types : champs de `batterie`, `cycle` et `evenement_batterie` comparés un à un à l'architecture §4.
+2. [x] QR : 19 contenus refusés sans exception (tronqués, préfixe doublé, pleine chasse, émojis, caractère invisible, octet nul, 100 000 caractères). Alphabet de 32 caractères sans 0/O ni 1/I ; chaque caractère sort 8 fois sur les 256 octets, donc sans biais. Collisions : nouveau tirage, erreur au bout de 100.
+3. [x] Cycles : « -1 » annule sans effacer, ne fait rien à zéro. `chargeeDepuis` comparée à un simple compteur sur les 16 384 suites possibles de 7 actions : aucun écart. Dates égales testées.
+4. [x] États : gonflée et retirée non proposées, badge pour chacune. L'affichage est au ticket 024.
+5. [x] Rappels : délais de 1 et 7 jours, 21 h pile et juste après (y compris les veilles de changement d'heure de mars et d'octobre), minuit, échéance passée, durées différentes, 7 rappels au plus par type. Règles revérifiées sur 1 050 parcs tirés au hasard dans 7 fuseaux (de UTC-11 à UTC+14).
+6. [x] Textes : 24 clés identiques mot pour mot à §6.6, vérifié désormais par un test permanent. Singulier et pluriel corrects ; avec 0 batterie, aucun rappel.
+7. [x] Tests en tableaux, couverture au-dessus de 95 %.
+8. [x] Aucun import React ou Expo dans `src/domaine` (lint), aucune dépendance ajoutée.
+9. [x] Réponses du PO appliquées, cas cités présents dans les tests.
+
+Sécurité : sur les 64 compositions d'un parc de 3 batteries chargées, aucun texte de stockage ne vise une gonflée, et une retirée n'apparaît dans aucun rappel.
+
+### Contre-épreuves
+14 modifications du code ou des textes, une par une : chacune fait échouer au moins un test, puis est annulée (`git diff` vide).
+
+| Modification | Tests en échec |
+|---|---|
+| 21 h pile exclue | 5 |
+| gonflée comptée dans le stockage | 13 |
+| retirée comptée dans le stockage | 10 |
+| rappels passés gardés | 9 |
+| durée la plus longue affichée | 8 |
+| 24 h au lieu de jours locaux | 4 |
+| 8 jours planifiés | 32 |
+| cycle annulé compté | 6 |
+| cycle à la date de la charge retire la marque | 1 |
+| égalité de dates entre cycles inversée | 1 |
+| tirage biaisé (modulo 31) | 2 |
+| zéros en tête perdus | 3 |
+| code du QR non contrôlé | 12 |
+| texte de sécurité modifié | 1 |
+
+### Remarques
+**Bloquant** : aucune.
+
+**Important, non bloquant** :
+- `planifierRappels` classe un état **inconnu** dans le rappel de **stockage** (essayé avec « Gonflée » au lieu de `gonflee`), alors que `estProposable` l'écarte. Le typage l'empêche dans l'appli, mais pas une donnée importée ou une base abîmée. Correction proposée : filtrer avec `estProposable(etat)`, plus un test ; à défaut, refuser tout état inconnu à la lecture (011 et 035).
+
+**Mineur** :
+- Numéros de plus de 9 chiffres ignorés : avec `B-999999999` et `B-1000000000`, la série propose `B-1000000000`, déjà pris ; même effet possible sur le numéro libre. Cas très improbable, le code du QR reste unique.
+- ADR 0008 et architecture §9 disent « au plus 7 jours d'avance » ; le code planifie 7 jours à partir du premier rappel, donc jusqu'à environ deux semaines d'avance avec un délai de 7 jours. Choix justifié plus haut, à confirmer par l'architecte et à écrire dans l'ADR.
+- `B-1` et `B-01` ne sont pas signalés comme doublons : conforme à la réponse 6 du PO, à savoir pour 024.
+- Sous Git Bash, `TZ=... npx jest` est **sans effet** sur ce poste : fixer `TZ` depuis Node (voir `docs/tests.md`).
+
+Aucun secret ni mention d'IA dans le diff et les messages de commit.
+
+### Non vérifié
+- **Non vérifié sur appareil** : fuseau du téléphone, envoi réel des notifications (027), scan (026).
+- `expo export` non lancé (aucun écran n'utilise encore ce code) ; `expo-doctor` non rejoué sur `develop` ; CI non exécutée (pas de dépôt distant).
+- Hors périmètre : raccord avec les dépôts du 009 (035), texte « À surveiller » (en attente du porteur).

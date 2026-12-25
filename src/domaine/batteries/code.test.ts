@@ -63,3 +63,14 @@ describe('genererCode', () => {
     expect(() => genererCode(() => new Uint8Array(7), new Set())).toThrow('7 octets');
   });
 });
+
+describe('genererCode : répartition (revue + QA)', () => {
+  it('chaque caractère sort exactement 8 fois sur les 256 octets possibles', () => {
+    const comptes = new Map<string, number>();
+    for (let octet = 0; octet < 256; octet += 1) {
+      const c = genererCode(() => new Uint8Array(8).fill(octet), new Set()).charAt(0);
+      comptes.set(c, (comptes.get(c) ?? 0) + 1);
+    }
+    expect([...comptes.values()]).toEqual(Array(32).fill(8));
+  });
+});

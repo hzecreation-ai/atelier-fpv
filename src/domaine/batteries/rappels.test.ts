@@ -292,3 +292,89 @@ describe('fuseauDuTelephone', () => {
     }
   });
 });
+
+describe('planifierRappels : limites de date et de fuseau (revue + QA)', () => {
+  it.each([
+    [1, '2026-12-21T20:00:00Z', '2026-12-22T20:00:00.000Z', 1],
+    [1, '2026-12-21T20:00:01Z', '2026-12-23T17:00:00.000Z', 2],
+    [7, '2026-12-21T20:00:00Z', '2026-12-28T20:00:00.000Z', 7],
+    [7, '2026-12-21T20:00:01Z', '2026-12-29T17:00:00.000Z', 8],
+    // Minuit pile et la seconde d'avant : deux jours différents.
+    [2, '2026-12-21T22:59:59Z', '2026-12-24T17:00:00.000Z', 3],
+    [2, '2026-12-21T23:00:00Z', '2026-12-24T17:00:00.000Z', 2],
+    // 21 h locale la veille du changement d'heure, puis juste après.
+    [1, '2027-03-27T20:00:00Z', '2027-03-28T19:00:00.000Z', 1],
+    [1, '2027-03-27T20:00:01Z', '2027-03-29T16:00:00.000Z', 2],
+    [1, '2027-10-30T19:00:00Z', '2027-10-31T20:00:00.000Z', 1],
+    [1, '2027-10-30T19:00:01Z', '2027-11-01T17:00:00.000Z', 2],
+  ])('délai %s j, chargée à %s → %s, « %s jour(s) »', (delai, chargee, moment, jours) => {
+    expect(planifier([batterie('a', chargee)], chargee, delai)[0]).toMatchObject({
+      moment,
+      valeurs: { jours },
+    });
+  });
+
+  it.each([
+    'Europe/Paris',
+    'America/Los_Angeles',
+    'Asia/Kathmandu',
+    'Pacific/Kiritimati',
+    'Pacific/Pago_Pago',
+    'Pacific/Chatham',
+    'Australia/Lord_Howe',
+  ])('règles respectées pour des parcs tirés au hasard : %s', (zone) => {
+    const fuseau = fuseauNomme(zone);
+    const ETATS: EtatBatterie[] = ['bonne', 'a_surveiller', 'gonflee', 'retiree'];
+    let graine = 12345;
+    const hasard = (max: number) => {
+      graine = (graine * 48271) % 2147483647;
+      return graine % max;
+    };
+
+    for (let essai = 0; essai < 150; essai += 1) {
+      const maintenant = Date.UTC(2027, hasard(12), 1 + hasard(28), hasard(24), hasard(60));
+      const delai = 1 + hasard(7);
+      const parc = Array.from({ length: 1 + hasard(5) }, (_, i) =>
+        batterie(
+          `${i}`,
+          hasard(4) === 0 ? null : new Date(maintenant - hasard(12 * 24 * 60) * 60_000).toISOString(),
+          ETATS[hasard(4)],
+        ),
+      );
+      const rappels = planifier(parc, new Date(maintenant).toISOString(), delai, fuseau);
+
+      for (const type of ['stockage', 'gonflee'] as const) {
+        const concernees = parc.filter(
+          (b) =>
+            b.chargee_depuis !== null &&
+            (type === 'gonflee' ? b.etat === 'gonflee' : ['bonne', 'a_surveiller'].includes(b.etat)),
+        );
+        const duType = rappels.filter((r) => r.type === type);
+        expect(duType).toHaveLength(concernees.length === 0 ? 0 : 7);
+
+        const jours = duType.map((r) => fuseau.versLocal(Date.parse(r.moment)).jour);
+        jours.forEach((jour, i) => expect(jour).toBe((jours[0] ?? 0) + i));
+
+        for (const rappel of duType) {
+          const local = fuseau.versLocal(Date.parse(rappel.moment));
+          expect(Date.parse(rappel.moment)).toBeGreaterThan(maintenant);
+          expect(local.heure_ms).toBeGreaterThanOrEqual(18 * 3_600_000);
+          expect(local.heure_ms).toBeLessThanOrEqual(21 * 3_600_000);
+
+          // Échue = au moins `delai` jours du calendrier, un de plus si chargée après 21 h.
+          const durees = concernees.flatMap((b) => {
+            const charge = fuseau.versLocal(Date.parse(b.chargee_depuis ?? ''));
+            const duree = local.jour - charge.jour;
+            const attendue = delai + (charge.heure_ms > 21 * 3_600_000 ? 1 : 0);
+            return duree >= attendue ? [{ id: b.id, duree }] : [];
+          });
+          expect(rappel.batterieIds).toEqual(durees.map((d) => d.id));
+          expect(rappel.valeurs).toEqual({
+            n: durees.length,
+            jours: Math.min(...durees.map((d) => d.duree)),
+          });
+        }
+      }
+    }
+  });
+});
