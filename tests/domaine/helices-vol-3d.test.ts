@@ -133,6 +133,34 @@ describe('contrôles 4 et 8', () => {
   });
 });
 
+/** Deux profils échangés donnent le même calcul : rien ne dépend du profil, seulement de l'égalité des deux. */
+it('200 moteurs tirés au hasard : sans essai 3D, ni poussée ni « ok » ; avec les mêmes essais en 3D, le résultat classique', () => {
+  let graine = 49; // impaire : le tirage ne s'éteint pas
+  const tirer = <T,>(valeurs: readonly T[]): T => valeurs[((graine = Math.imul(graine, 48271) >>> 0) >>> 8) % valeurs.length]!;
+  let ok = 0;
+  for (let i = 0; i < 200; i++) {
+    const essais = Array.from({ length: tirer([0, 1, 2, 3]) }, () =>
+      tableau(tirer([4.9, 5, 5.1]), tirer([3.2, 3.6, 4.5]), tirer([2, 3, 4]), tirer([4, 6, 8]), tirer([900, 1650])),
+    );
+    const en3d = essais.map((e) => ({ ...e, helice: { ...e.helice, ...VOL_3D } }));
+    const helice = { diametre_po: tirer([5, 5.1, undefined]), pas_po: tirer([3.6, 4.5, undefined]), pales: tirer([2, 3, undefined]) };
+    const moteur = { courant_max_a: tirer([20, 45, undefined]), s_max: tirer([6, 8, undefined]) };
+    const build = (profil: object, poussee: object[]) => buildCompatible({ helice: { ...helice, ...profil }, moteur: { ...moteur, poussee }, ...LARGES });
+    const sansEssai = build(VOL_3D, essais);
+    expect(pousseeMaxDuBuild(sansEssai).valeur).toBeUndefined();
+    expect(avis(sansEssai).map(([niveau]) => niveau)).not.toContain('ok');
+    if (essais.length === 0) continue;
+    const [avec3d, classique] = [build(VOL_3D, en3d), build({}, essais)];
+    expect(pousseeMaxDuBuild(avec3d).valeur).toBe(pousseeMaxDuBuild(classique).valeur);
+    expect(courantMaxMoteur(avec3d)).toEqual(courantMaxMoteur(classique));
+    const [a, b] = [avis(avec3d), avis(classique)].map((l) => l.filter(([niveau]) => niveau === 'ok').length);
+    // Aucun essai 3D au S du build : la fiche seule suffit à une hélice classique, jamais à une hélice 3D.
+    expect(a).toBeLessThanOrEqual(b!);
+    ok += a!;
+  }
+  expect(ok).toBeGreaterThan(20); // le tirage passe bien par des « ok » permis
+});
+
 it('châssis, KV et tensions : rien ne change', () => {
   const autres = (helice: object) =>
     controlerCompatibilite(buildCompatible({ helice })).filter(({ controle }) => controle !== 'esc' && controle !== 'decharge');
