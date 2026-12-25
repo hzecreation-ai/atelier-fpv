@@ -3,7 +3,7 @@
 - Taille : S — Écran : une liste existante — US : CAT-1, CAL-4, CAL-5 (D21)
 - Dépend de : 013, 040. **À passer avant 041-12 et 041-13.**
 - Branche : `feature/041-11-regles-2-3-pouces`
-- Statut : **revue + QA verte** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## But
 Préparer le moteur, le schéma et le filtre avant d'ajouter des pièces de 2, 2,5 et 3 pouces. Sans cela, l'appli proposerait des pièces qu'elle calcule mal. **Aucune pièce ajoutée ici.**
