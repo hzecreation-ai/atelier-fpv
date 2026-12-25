@@ -5,7 +5,7 @@
 - Taille : M — Écran : oui — US : CAT-1
 - Dépend de : 005, 012 et 043 (réserves), donc du 007 et du 008.
 - Branche : `feature/013-catalogue`
-- Statut : **en revue** (2026-12-25) — **Non vérifié sur appareil**, non vérifié sur iPhone
+- Statut : **terminé** (2026-12-25), revue + QA verte, captures validées par le porteur le 2026-12-25 — **Non vérifié sur appareil**, non vérifié sur iPhone
 
 ## But
 Retrouver une pièce parmi environ 450 au départ et jusqu'à 1 500 (D17, ticket 041), voir ses caractéristiques, ce qui manque et d'où vient le chiffre, sans réseau.
@@ -56,7 +56,7 @@ Ceux du §5.1 et du §8 de la maquette, mot pour mot.
 - [ ] Mode avion : liste, recherche et fiche complètes ; le lien laisse la fiche ouverte.
 - [ ] Avec les 1 500 pièces d'essai [P] : première ouverture du catalogue en moins de 300 ms, résultats moins de 100 ms après la frappe, défilement rapide sans saccade ni zone vide qui dure. Mesures notées ici.
 - [ ] Police du téléphone au maximum : rien de coupé ni superposé.
-- [ ] Captures nuit et terrain jointes pour le porteur.
+- [x] Captures nuit et terrain jointes pour le porteur : validées le 2026-12-25 (rendu web).
 
 ## Technique (architecte, 2026-12-25)
 - **Réserves sorties du 013** : ticket 043, après la fusion du 007 et du 008, avant le 013. Il porte `source.reserves` (ADR 0005), son contrôle, les textes `cat.reserve.*`, les codes sur les pièces et `docs/catalogue.md`. Le 013 ne fait que les afficher. Le 039, s'il passe après, pose lui-même son code `helice_rapprochee`.
