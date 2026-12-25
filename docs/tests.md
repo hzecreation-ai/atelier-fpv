@@ -221,7 +221,7 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `src/catalogue/schema.test.ts` | codes connus acceptés ; liste vide, doublon et code inconnu refusés |
-| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 15 batteries Tattu à ± 20 g, et aucune autre |
+| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 32 batteries Tattu à ± 20 g, et aucune autre |
 | `src/catalogue/verification.test.ts` (041-2) | aucun nom en double dans une catégorie, à la casse et à la ponctuation près ; récepteurs et caméras : une remarque sur l'antenne, le câble ou le récepteur seul a son code |
 | `src/catalogue/chargeur.test.ts` | la TAKER F405 20A sort au filtre 75 mm, pas au filtre 3,5 pouces |
 | `tests/i18n/textes-reserves.test.ts` | textes identiques, mot pour mot, au §8 de `docs/design/maquettes-013-015.md` |
@@ -247,6 +247,11 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-vtx.test.ts` | chaque VTX du catalogue dans un build 6S : alerte, « non vérifié » ou ok comparés à une règle réécrite à part ; unité avec caméra sans format publié : jamais « ok » ; caméra et VTX comptés une seule fois ; O4 Wide Pro ok en 2S et 3S seulement. Ne dépend pas du nombre de pièces |
+
+### Batteries 4S et 6S (ticket 041-7)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

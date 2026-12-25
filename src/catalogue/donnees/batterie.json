@@ -1248,6 +1248,2177 @@
         "remarque": "Poids annoncé à ± 1 g.",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-6s-1200-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 6S 1200 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 197,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1200,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-6s-1480-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 6S 1480 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 237,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1480,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1480mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-6s-1550-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 6S 1550 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 254,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1550mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-6s-850-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 6S 850 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 145,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 850,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-850mah-6s-22-2v-150c-lipo-battery-pack-with-xt30u-f-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-4s-850-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 4S 850 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 100,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-850mah-4s-150c-14-8v-lipo-battery-pack-with-xt30u-f-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-4s-1550-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 4S 1550 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 174,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1550mah-4s-150c-14-8v-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g. La fiche cite une prise d’équilibrage 6S ; titre et tension (14,8 V) confirment 4S.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v4-6s-1050-130c",
+      "categorie": "batterie",
+      "nom": "R-Line V4 6S 1050 mAh 130C",
+      "marque": "Tattu",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 180,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/TA-RL4-130C-1050-6S1P",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v4-6s-1400-130c",
+      "categorie": "batterie",
+      "nom": "R-Line V4 6S 1400 mAh 130C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 222,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1400,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/TA-RL4-130C-1400-6S1P",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v3-6s-1050-120c",
+      "categorie": "batterie",
+      "nom": "R-Line V3 6S 1050 mAh 120C",
+      "marque": "Tattu",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 200,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/ta-rl3-120c-1050-6s1p.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v3-6s-1300-120c",
+      "categorie": "batterie",
+      "nom": "R-Line V3 6S 1300 mAh 120C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 208,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/ta-rl3-120c-1300-6s1p.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v3-6s-1400-120c",
+      "categorie": "batterie",
+      "nom": "R-Line V3 6S 1400 mAh 120C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 233,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1400,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/ta-rl3-120c-1400-6s1p.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-le-6s-1300-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 LE 6S 1300 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 203,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-le-r-line-6-0-1300-6s-160c-lipo-xt60/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-le-6s-1480-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 LE 6S 1480 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 220,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1480,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-le-r-line-6-0-1480mah-6s-160c-lipo-xt60/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-funfly-4s-1300-100c",
+      "categorie": "batterie",
+      "nom": "FunFly 4S 1300 mAh 100C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 149.5,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/ta-ff-100c-1300-4s1p.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-funfly-4s-1550-100c",
+      "categorie": "batterie",
+      "nom": "FunFly 4S 1550 mAh 100C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 178,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1550,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/ta-ff-100c-1550-4s1p.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-4s-850-45c-xt30",
+      "categorie": "batterie",
+      "nom": "4S 850 mAh 45C XT30",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 99,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 45
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-850mah-14-8v-45c-4s1p-lipo-battery-pack-with-xt30-plug.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-4s-850-75c-xt60",
+      "categorie": "batterie",
+      "nom": "4S 850 mAh 75C XT60",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 107,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 75
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-850mah-14-8v-75c-4s1p-lipo-battery-pack-with-xt60-plug.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-6s-lihv-1550-60c",
+      "categorie": "batterie",
+      "nom": "6S LiHV 1550 mAh 60C",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 193,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550,
+        "c": 60
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-6s-1550mah-60c-battery/",
+        "remarque": "Prise écrite « X60 » sur la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-4s-1050",
+      "categorie": "batterie",
+      "nom": "Storm 4S 1050 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 137,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1050
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-4s-1050mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-4s-1300",
+      "categorie": "batterie",
+      "nom": "Storm 4S 1300 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 148,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-4s-1300mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-4s-1400",
+      "categorie": "batterie",
+      "nom": "Storm 4S 1400 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 156,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1400
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-4s-1400mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-4s-1550",
+      "categorie": "batterie",
+      "nom": "Storm 4S 1550 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 178,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1550
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-4s-1550mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-4s-1800",
+      "categorie": "batterie",
+      "nom": "Storm 4S 1800 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 197,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1800
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-4s-1800mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-4s-2000",
+      "categorie": "batterie",
+      "nom": "Storm 4S 2000 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 213,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 2000
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-4s-2000mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-6s-1050",
+      "categorie": "batterie",
+      "nom": "Storm 6S 1050 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 196,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-6s-1050mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-6s-1300",
+      "categorie": "batterie",
+      "nom": "Storm 6S 1300 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 207,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-6s-1300mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-6s-1400",
+      "categorie": "batterie",
+      "nom": "Storm 6S 1400 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 226,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1400
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-6s-1400mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-6s-1550",
+      "categorie": "batterie",
+      "nom": "Storm 6S 1550 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 254,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-6s-1550mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-6s-1800",
+      "categorie": "batterie",
+      "nom": "Storm 6S 1800 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 284,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1800
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-6s-1800mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm-6s-2000",
+      "categorie": "batterie",
+      "nom": "Storm 6S 2000 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 310,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 2000
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm-6s-2000mah-120c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 120C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-4s-1300",
+      "categorie": "batterie",
+      "nom": "Storm2.0 4S 1300 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 156,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-4s-850-2000mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-4s-2000",
+      "categorie": "batterie",
+      "nom": "Storm2.0 4S 2000 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 216,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 2000
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-4s-850-2000mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-6s-1050",
+      "categorie": "batterie",
+      "nom": "Storm2.0 6S 1050 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 186,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-6s-1200",
+      "categorie": "batterie",
+      "nom": "Storm2.0 6S 1200 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 205,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1200
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-6s-1400",
+      "categorie": "batterie",
+      "nom": "Storm2.0 6S 1400 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 224,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1400
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-6s-1550",
+      "categorie": "batterie",
+      "nom": "Storm2.0 6S 1550 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 252,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-6s-1800",
+      "categorie": "batterie",
+      "nom": "Storm2.0 6S 1800 mAh",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 281,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1800
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tbs-graphene-6s-500-90c",
+      "categorie": "batterie",
+      "nom": "Graphene 6S 500 mAh 90C",
+      "marque": "TBS",
+      "classes": ["3.5po"],
+      "poids_g": 74,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 500,
+        "c": 90
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-500-6s",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tbs-graphene-4s-1500-75c",
+      "categorie": "batterie",
+      "nom": "Graphene 4S 1500 mAh 75C",
+      "marque": "TBS",
+      "classes": ["5po"],
+      "poids_g": 188,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1500,
+        "c": 75
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-graphene-4s1500",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tbs-graphene-6s-1300-75c",
+      "categorie": "batterie",
+      "nom": "Graphene 6S 1300 mAh 75C",
+      "marque": "TBS",
+      "classes": ["5po"],
+      "poids_g": 243,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 75
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-graphene-6s1300",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-4s-1100-100c",
+      "categorie": "batterie",
+      "nom": "Black 4S 1100 mAh 100C",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 146,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1100,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-black-series-1100mah-14-8v-4s-100c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-4s-1300-100c",
+      "categorie": "batterie",
+      "nom": "Black 4S 1300 mAh 100C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 163,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-black-series-1300mah-14-8v-4s-100c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-4s-2000-100c",
+      "categorie": "batterie",
+      "nom": "Black 4S 2000 mAh 100C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 234,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 2000,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-black-series-2000mah-14-8v-4s-100c-lipo-battery-with-tx60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-v2-4s-1100-130c",
+      "categorie": "batterie",
+      "nom": "Black V2 4S 1100 mAh 130C",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 140,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1100,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-black-series-v-2-0-1100mah-14-8v-4s-130c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-v2-4s-1500-130c",
+      "categorie": "batterie",
+      "nom": "Black V2 4S 1500 mAh 130C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 164,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1500,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-black-series-v2-0-1500mah-14-8v-4s-130c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ultra-black-4s-1550-150c",
+      "categorie": "batterie",
+      "nom": "Ultra Black 4S 1550 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 171,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1550mah-14-8v-4s-150c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-1000-100c-prise-t-dean",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 1000 mAh 100C (prise T/Dean)",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 125,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1000,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1000mah-14-8v-4s-100c-lipo-battery-with-t-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant. Prise T/Dean, pas XT60 ni XT30.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-1300-120c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 1300 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 152,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1300mah-14-8v-4s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-1800-120c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 1800 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 209,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1800,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1800mah-14-8v-4s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-650-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 650 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 87,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-650mah-14-8v-4s-70c-lipo-battery-with-xt30-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-850-70c-xt30",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 850 mAh 70C XT30",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 110,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-850mah-14-8v-4s-70c-lipo-battery-with-xt30-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-850-70c-xt60",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 850 mAh 70C XT60",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 110,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-850mah-14-8v-4s-70c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-850-150c-xt30",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 850 mAh 150C XT30",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 96,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-ministar-850mah-4s-150c-lipo-xt30",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-850-150c-xt60",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 850 mAh 150C XT60",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 98,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-ministar-850mah-4s-150c-lipo-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-lightning-4s-lihv-750-120c",
+      "categorie": "batterie",
+      "nom": "Lightning 4S LiHV 750 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 79,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 750,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-lightning-lihv-750mah-15-2v-4s-120c-hv-lipo-battery-with-xt30-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-4s-600-120c",
+      "categorie": "batterie",
+      "nom": "Pizza 4S 600 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 75,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 600,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-pizza-series-600mah-14-8v-4s-120c-lipo-battery-with-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant. L’adresse dit XT60, la fiche XT30.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-v2-4s-1200-120c",
+      "categorie": "batterie",
+      "nom": "Pizza V2 4S 1200 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 152,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1200,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-speedy-pizza-v2-0-1200mah-14-8-v-4s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-4s-2200-120c",
+      "categorie": "batterie",
+      "nom": "Pizza 4S 2200 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 221,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 2200,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-4s-120c-lipo-battery",
+        "remarque": "Poids approximatif annoncé par le fabricant. Taux de 120C annoncé sans préciser « continu ».",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-6s-1250-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 6S 1250 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 209,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1250,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1250mah-22-2v-6s-70c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-6s-1800-120c",
+      "categorie": "batterie",
+      "nom": "MiniStar 6S 1800 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 302,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1800,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1800mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-6s-650-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 6S 650 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 125,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 650,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-650mah-22-2v-6s-70c-lipo-battery-with-xt30-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-6s-850-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 6S 850 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["3.5po"],
+      "poids_g": 153,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 850,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-850mah-22-2v-6s-70c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-pro-6s-1500-150c",
+      "categorie": "batterie",
+      "nom": "Pizza Pro 6S 1500 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 247,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1500,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-pizza-series-pro-1500mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-4s-650-100c",
+      "categorie": "batterie",
+      "nom": "4S 650 mAh 100C",
+      "marque": "Zeee",
+      "classes": ["3.5po"],
+      "poids_g": 70,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-4s-lipo-battery-650mah-14-8v-100c-xt30",
+        "remarque": "Poids approximatif annoncé par le fabricant, à ± 15 g.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-4s-850-100c",
+      "categorie": "batterie",
+      "nom": "4S 850 mAh 100C",
+      "marque": "Zeee",
+      "classes": ["3.5po"],
+      "poids_g": 104,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-4s-lipo-battery-850mah-14-8v-100c-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant, à ± 15 g.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-4s-1300-120c",
+      "categorie": "batterie",
+      "nom": "4S 1300 mAh 120C",
+      "marque": "Zeee",
+      "classes": ["5po"],
+      "poids_g": 157,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-4s-lipo-battery-1300mah-14-8v-120c-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-4s-1500-120c",
+      "categorie": "batterie",
+      "nom": "4S 1500 mAh 120C",
+      "marque": "Zeee",
+      "classes": ["5po"],
+      "poids_g": 176.7,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1500,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-4s-lipo-battery-1500mah-14-8v-120c-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-4s-2200-120c",
+      "categorie": "batterie",
+      "nom": "4S 2200 mAh 120C",
+      "marque": "Zeee",
+      "classes": ["5po"],
+      "poids_g": 244,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 2200,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-4s-lipo-battery-2200mah-14-8v-120c-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-6s-650-100c",
+      "categorie": "batterie",
+      "nom": "6S 650 mAh 100C",
+      "marque": "Zeee",
+      "classes": ["3.5po"],
+      "poids_g": 104,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 650,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-premium-series-6s-lipo-battery-650mah-22-2v-100c-xt30-drone-helicopter",
+        "remarque": "Poids approximatif annoncé par le fabricant, à ± 15 g.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-6s-1300-120c",
+      "categorie": "batterie",
+      "nom": "6S 1300 mAh 120C",
+      "marque": "Zeee",
+      "classes": ["5po"],
+      "poids_g": 228,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-6s-lipo-battery-22-2v-120c-1300mah-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-zeee-6s-1500-120c",
+      "categorie": "batterie",
+      "nom": "6S 1500 mAh 120C",
+      "marque": "Zeee",
+      "classes": ["5po"],
+      "poids_g": 240,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1500,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://zeeebattery.com/products/zeee-6s-1500mah-lipo-battery-22-2v-120c-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-4s-650-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 4S 650 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["3.5po"],
+      "poids_g": 88,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-650mah-150c-4s-14-8v-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-4s-850-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 4S 850 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["3.5po"],
+      "poids_g": 108,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-850mah-150c-4s-14-8v-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-4s-1550-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 4S 1550 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po"],
+      "poids_g": 181,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1550mah-150c-4s-14-8v-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-6s-650-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 6S 650 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["3.5po"],
+      "poids_g": 122,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 650,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-650mah-150c-6s-22-2v-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-6s-850-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 6S 850 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["3.5po"],
+      "poids_g": 152,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 850,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-850mah-150c-22-2v-6s-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-6s-1050-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 6S 1050 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 187,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1050mah-150c-6s-22-2v-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-6s-1300-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 6S 1300 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po"],
+      "poids_g": 208,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1300mah-150c-6s-22-2v-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique. La page écrit « Charge Plug: SY60 » ; prise de puissance non nommée ailleurs.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-6s-1350-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 6S 1350 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po"],
+      "poids_g": 232,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1350,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1350mah-150c-6s-22-2v-ucell-series",
+        "urls_complementaires": ["https://www.fpv24.com/de/dogcom/dogcom-batterie-1350mah-222v-6s-150c-ucell-lipo-akku-xt60"],
+        "remarque": "Poids approximatif annoncé par la boutique. Prise SY60 ici, XT60 chez fpv24.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-ucell-6s-1550-150c",
+      "categorie": "batterie",
+      "nom": "UCELL 6S 1550 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po"],
+      "poids_g": 259,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1550mah-150c-6s-22-2v-ucell-series",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-6s-1050-160c",
+      "categorie": "batterie",
+      "nom": "6S 1050 mAh 160C",
+      "marque": "Dogcom",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 176,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 160
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1050mah-160c-6s-22-2v-fpv-lipo-battery",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-6s-1150-150c",
+      "categorie": "batterie",
+      "nom": "6S 1150 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 176,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1150,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1150mah-22-2v-150c-6s1p-lipo-battery-pack-xt60",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-6s-1260-150c",
+      "categorie": "batterie",
+      "nom": "6S 1260 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po"],
+      "poids_g": 193,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1260,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1260mah-22-2v-150c-6s1p-lipo-battery-pack-xt60",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-6s-1350-150c",
+      "categorie": "batterie",
+      "nom": "6S 1350 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["5po"],
+      "poids_g": 218,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1350,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1350mah-22-2v-150c-6s1p-lipo-battery-pack-xt60",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-mck-v2-6s-1380-160c",
+      "categorie": "batterie",
+      "nom": "MCK V2 6S 1380 mAh 160C",
+      "marque": "Dogcom",
+      "classes": ["5po"],
+      "poids_g": 221,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1380,
+        "c": 160
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-mck-v2-1380mah-22-2v-160c-6s1p-lipo-battery-pack-xt60",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-auline-6s-1050-120c",
+      "categorie": "batterie",
+      "nom": "6S 1050 mAh 120C",
+      "marque": "Auline",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 198.9,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/auline-1050mah-6s-22-2v-120c-xt60-lipo-battery",
+        "remarque": "Taux de 120C lu dans le titre, sans précision.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-auline-6s-1350-120c",
+      "categorie": "batterie",
+      "nom": "6S 1350 mAh 120C",
+      "marque": "Auline",
+      "classes": ["5po"],
+      "poids_g": 225,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1350,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/auline-1350mah-6s-22-2v-120c-xt60-lipo-battery",
+        "remarque": "Taux de 120C lu dans le titre, sans précision.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-smc-hcl-rs-6s-1400",
+      "categorie": "batterie",
+      "nom": "HCL RS 6S 1400 mAh",
+      "marque": "SMC",
+      "classes": ["5po"],
+      "poids_g": 208,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1400
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/smc-hcl-rs-22-2v-6s-1400mah-fpv-racing-lipo-battery-pack-xt60",
+        "remarque": "Poids annoncé à ± 5 g. Taux de décharge non publié sur la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-4s-650-80c",
+      "categorie": "batterie",
+      "nom": "4S 650 mAh 80C",
+      "marque": "TheFPV",
+      "classes": ["3.5po"],
+      "poids_g": 80,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-650mah-4s-80c-battery-xt30",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-the-battery-v3-4s-1500",
+      "categorie": "batterie",
+      "nom": "The Battery V3 4S 1500 mAh",
+      "marque": "TheFPV",
+      "classes": ["5po"],
+      "poids_g": 182,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1500
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-4s-1500mah-120c",
+        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-the-battery-v3-6s-850",
+      "categorie": "batterie",
+      "nom": "The Battery V3 6S 850 mAh",
+      "marque": "TheFPV",
+      "classes": ["3.5po"],
+      "poids_g": 150,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 850
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-850mah-120c-xt30",
+        "remarque": "Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-the-battery-v3-6s-1100",
+      "categorie": "batterie",
+      "nom": "The Battery V3 6S 1100 mAh",
+      "marque": "TheFPV",
+      "classes": ["5po"],
+      "poids_g": 202,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1100
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-1100mah-120c",
+        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-the-battery-v3-6s-2000",
+      "categorie": "batterie",
+      "nom": "The Battery V3 6S 2000 mAh",
+      "marque": "TheFPV",
+      "classes": ["5po"],
+      "poids_g": 325,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 2000
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-2000mah-100c-xt60",
+        "remarque": "Taux de décharge non saisi : 100C dans le titre, 120C dans la référence.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-4s-850-75c",
+      "categorie": "batterie",
+      "nom": "4S 850 mAh 75C",
+      "marque": "BETAFPV",
+      "classes": ["3.5po"],
+      "poids_g": 101.94,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/betafpv-850mah-4s-75c-lipo-battery-2pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-flywoo-explorer-4s-hv-900-80c",
+      "categorie": "batterie",
+      "nom": "Explorer 4S HV 900 mAh 80C",
+      "marque": "Flywoo",
+      "classes": ["3.5po"],
+      "poids_g": 90.7,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 900,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/explorer-900mah-hv-15-2v-80c-4s1p-lipo-battery-pack-xt30",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-4s-930-120c",
+      "categorie": "batterie",
+      "nom": "4S 930 mAh 120C",
+      "marque": "GNB",
+      "classes": ["3.5po"],
+      "poids_g": 100,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 930,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://phaserfpv.com.au/products/gnb-4s-148v-930mah-120c-xt30-lipo-battery",
+        "remarque": "Poids net annoncé à ± 3 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-4s-lihv-850-120c",
+      "categorie": "batterie",
+      "nom": "4S LiHV 850 mAh 120C",
+      "marque": "GNB",
+      "classes": ["3.5po"],
+      "poids_g": 88,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://phaserfpv.com.au/products/gnb-lihv-4s-152v-850mah-120c-xt30-lipo-battery",
+        "urls_complementaires": ["https://www.fpv24.com/de/gaoneng/gaoneng-lipo-akku-4s-850mah-152v-120c-xt30"],
+        "remarque": "Poids net annoncé à ± 3 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-6s-lihv-1300-120c",
+      "categorie": "batterie",
+      "nom": "6S LiHV 1300 mAh 120C",
+      "marque": "GNB",
+      "classes": ["5po"],
+      "poids_g": 189,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://phaserfpv.com.au/products/gaoneng-gnb-lihv-6s-228v-1300mah-120c-xt60-lipo-battery",
+        "remarque": "Poids net annoncé à ± 6 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-6s-lihv-1500-120c",
+      "categorie": "batterie",
+      "nom": "6S LiHV 1500 mAh 120C",
+      "marque": "GNB",
+      "classes": ["5po"],
+      "poids_g": 218,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1500,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://phaserfpv.com.au/products/gnb-lihv-6s-228v-1500mah-120c-xt60-lipo-battery",
+        "remarque": "Poids net annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-4s-lihv-650-120c",
+      "categorie": "batterie",
+      "nom": "4S LiHV 650 mAh 120C",
+      "marque": "GNB",
+      "classes": ["3.5po"],
+      "poids_g": 70,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/gaoneng/gaoneng-lipo-akku-4s-650mah-152v-120c-xt30",
+        "remarque": "Poids annoncé à ± 3 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-4s-2200-120c",
+      "categorie": "batterie",
+      "nom": "4S 2200 mAh 120C",
+      "marque": "GNB",
+      "classes": ["5po"],
+      "poids_g": 242,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 2200,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/gaoneng/gaoneng-lipo-akku-battery-gnb-4s-148v-2200mah-120c-xt60",
+        "remarque": "Poids annoncé à ± 6 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-4s-650-95c",
+      "categorie": "batterie",
+      "nom": "P7 4S 650 mAh 95C",
+      "marque": "BosLipo",
+      "classes": ["3.5po"],
+      "poids_g": 71,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-650mah-148v-4s-95c-lipo-akku-xt30-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-4s-850-95c",
+      "categorie": "batterie",
+      "nom": "P7 4S 850 mAh 95C",
+      "marque": "BosLipo",
+      "classes": ["3.5po"],
+      "poids_g": 91,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-850mah-148v-4s-95c-lipo-akku-xt30-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-4s-1300-150c",
+      "categorie": "batterie",
+      "nom": "P7 4S 1300 mAh 150C",
+      "marque": "BosLipo",
+      "classes": ["5po"],
+      "poids_g": 140,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-148v-4s-150c-lipo-akku-xt60-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-4s-1550-150c",
+      "categorie": "batterie",
+      "nom": "P7 4S 1550 mAh 150C",
+      "marque": "BosLipo",
+      "classes": ["5po"],
+      "poids_g": 171,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-148v-4s-150c-lipo-akku-xt60-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-6s-650-95c",
+      "categorie": "batterie",
+      "nom": "P7 6S 650 mAh 95C",
+      "marque": "BosLipo",
+      "classes": ["3.5po"],
+      "poids_g": 106,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 650,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-650mah-222v-6s-95c-lipo-akku-xt30-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-6s-1050-150c",
+      "categorie": "batterie",
+      "nom": "P7 6S 1050 mAh 150C",
+      "marque": "BosLipo",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 182,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1050mah-222v-6s-150c-lipo-akku-xt60-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-6s-1300-150c",
+      "categorie": "batterie",
+      "nom": "P7 6S 1300 mAh 150C",
+      "marque": "BosLipo",
+      "classes": ["5po"],
+      "poids_g": 210,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-222v-6s-150c-lipo-akku-xt60-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-p7-6s-1550-150c",
+      "categorie": "batterie",
+      "nom": "P7 6S 1550 mAh 150C",
+      "marque": "BosLipo",
+      "classes": ["5po"],
+      "poids_g": 256,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-222v-6s-150c-lipo-akku-xt60-plug",
+        "remarque": "Poids approximatif annoncé par la boutique.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-boslipo-s8-6s-1490-160c",
+      "categorie": "batterie",
+      "nom": "S8 6S 1490 mAh 160C",
+      "marque": "BosLipo",
+      "classes": ["5po"],
+      "poids_g": 230,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1490,
+        "c": 160
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/boslipo/boslipo-s8-batterie-1490mah-222v-6s-160c-lipo-akku-xt60-plug",
+        "remarque": "Poids annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-sls-xtron-4s-1550-40c",
+      "categorie": "batterie",
+      "nom": "XTRON 4S 1550 mAh 40C",
+      "marque": "SLS",
+      "classes": ["5po"],
+      "poids_g": 176,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1550,
+        "c": 40
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/sls-lipo-akku/sls-lipo-akku-xtron-1550mah-4s1p-148v-40c80c",
+        "remarque": "Poids approximatif annoncé par la boutique, câbles et prise compris.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
