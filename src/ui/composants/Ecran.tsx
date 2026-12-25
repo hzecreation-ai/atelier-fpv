@@ -14,13 +14,15 @@ interface Props {
   action?: ReactNode;
   /** Écran plein, sans la barre d'onglets : il garde lui-même la place de la zone système du bas. */
   sansOnglets?: boolean;
+  /** Le contenu est une liste qui défile elle-même (`CONTENU_ECRAN` donne ses marges). */
+  liste?: boolean;
   children: ReactNode;
 }
 
 const BORDS: Edge[] = ['top', 'left', 'right'];
 
 /** Cadre de tous les écrans : barre du haut fixe, contenu qui défile. */
-export function Ecran({ titre, retour, action, sansOnglets = false, children }: Props) {
+export function Ecran({ titre, retour, action, sansOnglets = false, liste = false, children }: Props) {
   const styles = useStyles(STYLES);
   return (
     <SafeAreaView edges={sansOnglets ? [...BORDS, 'bottom'] : BORDS} style={styles.ecran}>
@@ -34,14 +36,26 @@ export function Ecran({ titre, retour, action, sansOnglets = false, children }: 
         {action}
       </View>
       <KeyboardAvoidingView behavior="padding" style={styles.defilement}>
-        {/* Un bouton répond au premier appui même quand le clavier est ouvert. */}
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.contenu}>
-          {children}
-        </ScrollView>
+        {liste ? (
+          children
+        ) : (
+          // Un bouton répond au premier appui même quand le clavier est ouvert.
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[CONTENU_ECRAN, styles.contenu]}>
+            {children}
+          </ScrollView>
+        )}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
+
+/** Marges du contenu, communes aux écrans et à leurs listes. */
+export const CONTENU_ECRAN = {
+  flexGrow: 1,
+  paddingTop: ESPACES.esp2,
+  paddingBottom: ESPACES.esp6,
+  paddingHorizontal: MARGE_ECRAN,
+} as const;
 
 const STYLES = stylesParApparence(({ couleurs }) =>
   StyleSheet.create({
@@ -61,12 +75,6 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     },
     titre: { flexShrink: 1 },
     defilement: { flex: 1 },
-    contenu: {
-      flexGrow: 1,
-      gap: ECART_SECTIONS,
-      paddingTop: ESPACES.esp2,
-      paddingBottom: ESPACES.esp6,
-      paddingHorizontal: MARGE_ECRAN,
-    },
+    contenu: { gap: ECART_SECTIONS },
   }),
 );

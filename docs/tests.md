@@ -36,7 +36,7 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/ui/appli.test.tsx` | onglets et leur ordre, onglets cachés d'une version diffusée, états vides ; choix du thème (défaut, valeur inconnue, stockage en panne, relance sans l'autre thème) ; démonstration : 41 à 42, saisie gardée, absente d'une version diffusée |
+| `tests/ui/appli.test.tsx` | onglets et leur ordre, onglets cachés d'une version diffusée, états vides ; choix du thème (défaut, valeur inconnue, stockage en panne, relance sans l'autre thème) ; démonstration : 41 à 42, saisie gardée, absente d'une version diffusée, même par un lien direct |
 | `tests/ui/composants.test.tsx` | hauteurs minimales, bouton désactivé et sa raison, coche, segments, champ numérique, icône **et** mot de chaque état, police agrandie, petit écran |
 | `tests/ui/contrastes.test.ts` | contrastes WCAG calculés d'après les jetons, seuils du ticket, tableau §3.2 de `identite.md` |
 | `tests/ui/apparence-sauvegarde.test.ts` | choix du thème absent de la sauvegarde, inchangé par un import |
@@ -50,7 +50,19 @@ Panne pendant un rendu : la simuler à **chaque** appel (`mockImplementation`), 
 
 Voir le rendu sans téléphone : dans une copie jetable hors du dépôt, ajouter `react-native-web` et `@expo/metro-runtime`, mettre `asyncRoutes: false`, remplacer `expo-sqlite/kv-store`, puis `npx expo export --platform web --dev`. Sans `--dev`, on voit la version diffusée ; garder `asyncRoutes: false`, sinon une adresse cachée se comporte autrement que sur le téléphone. La taille de police du téléphone et la réduction du mot des onglets n'y existent pas. Prendre un profil Edge neuf à chaque lancement, sinon les couleurs peuvent être assombries.
 
-Verdict de la revue et de la contre-vérification du 2026-12-25 : **vert**, non vérifié sur appareil (fiche 012). `it.failing` dans `appli.test.tsx` = remarque 6 de la revue.
+Verdict de la revue et de la contre-vérification du 2026-12-25 : **vert**, non vérifié sur appareil (fiche 012). La remarque 6 de la revue est corrigée au 013, son test est normal.
+
+Un fichier qui lance l'appli appelle `prechargerAppli()` : le premier lancement charge tous les modules et a son propre délai (30 s). Chaque test garde 5 s.
+
+### Catalogue, écrans (ticket 013)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/catalogue.test.tsx` | accueil, catégorie et fiche dans la vraie appli : comptes, recherche, filtre gardé, tri, aucun résultat, erreur et « Réessayer », lien de la source, pièce retirée, retours, 1 500 pièces d'essai ; version diffusée : entrée cachée, liens directs ramenés à « Plus » |
+| `tests/ui/fiches-catalogue.test.tsx` | fiche de **chaque** pièce livrée : ni 0, ni vide, ni « OK », ni nom de champ, ni `source.remarque` ; données absentes et valeurs de chaque catégorie |
+| `tests/i18n/textes-catalogue.test.ts` | textes mot pour mot ceux du §5.1 de la maquette ; liste fermée de ceux qui arrivent au 014 et au 015 |
+| `tests/ui/apparence-sauvegarde.test.ts` | complété : filtre de taille absent de la sauvegarde, inchangé par un import |
+
+`tests/jeux/catalogue.ts` fabrique les 1 500 pièces d'essai. Aucun de ces tests ne dépend du nombre de pièces livrées.
 
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).

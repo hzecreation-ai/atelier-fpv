@@ -11,6 +11,18 @@ export async function lancerAppli() {
   return rendu;
 }
 
+/**
+ * À appeler en tête d'un fichier qui lance l'appli. Le premier lancement charge tous ses modules
+ * (1,5 s sur un poste libre, contre 0,1 s ensuite) et pouvait dépasser les 5 s d'un test sur un poste
+ * chargé. Il est fait ici, avec son propre délai : chaque test garde celui de 5 s.
+ */
+export function prechargerAppli() {
+  beforeAll(async () => {
+    const rendu = await lancerAppli();
+    await rendu.unmount();
+  }, 30_000);
+}
+
 /** Version diffusée simulée, avec seulement ces fonctions rendues visibles. */
 export function simulerVersionDiffusee(...visibles: Fonction[]) {
   jest

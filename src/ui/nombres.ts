@@ -2,12 +2,18 @@
 import { i18n } from '@/i18n';
 
 /** Espace insécable : l'unité ne passe jamais seule à la ligne. */
-const INSECABLE = '\u00A0';
+export const INSECABLE = '\u00A0';
 
 const formater = (valeur: number, options?: Intl.NumberFormatOptions) =>
   new Intl.NumberFormat(i18n.language, options).format(valeur);
 
-/** « 1 250 g » */
+/** Valeur d'une fiche, telle que publiée : « 1 755 », « 0,16 ». Jamais arrondie à 0 ni au dixième. */
+export const formaterNombre = (valeur: number) => formater(valeur);
+
+/** « 36,21 A », « 1 300 mAh », « 0,16 g » : valeur d'une fiche avec son unité. */
+export const formaterUnite = (valeur: number, unite: 'g' | 'A' | 'mAh') => `${formater(valeur)}${INSECABLE}${unite}`;
+
+/** « 1 250 g » : résultat d'un calcul, arrondi au dixième. */
 export const formaterGrammes = (grammes: number) => `${formater(grammes, { maximumFractionDigits: 1 })}${INSECABLE}g`;
 
 /** « 7,4:1 » */
@@ -22,3 +28,7 @@ export function lireNombre(saisie: string): number | null {
   const texte = saisie.replace(/\s/g, '').replace(',', '.');
   return /^(\d+\.?\d*|\.\d+)$/.test(texte) ? Number(texte) : null;
 }
+
+/** « 25 décembre 2026 », d'après une date AAAA-MM-JJ : le jour écrit, quel que soit le fuseau. */
+export const formaterDate = (jour: string) =>
+  new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour));
