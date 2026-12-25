@@ -63,6 +63,74 @@ Fourchettes : ± 15 % avec tableau (5 pouces freestyle : 5,3 à 7,1 min), ± 50 
 3. Confirmer les valeurs [P] : ± 15 %, ± 50 %, 170 W/kg, 3,7 V par élément. Les deux marges et les 3,7 V ne sont pas dans `docs/besoins.md` §7, à compléter.
 4. Relire les textes listés plus haut.
 
+### Réponses du PO (2026-12-25)
+
+Règles dans `docs/besoins.md` §7, « Règles du temps de vol » ; liens et registre dans `docs/sources.md`. Les sections « Règles retenues », « Résultats sur trois quads » et « Repli » ci-dessus décrivent l'état d'avant ces réponses.
+
+**1. Sous la première mesure : la droite est gardée**, avec une fourchette asymétrique **− 25 % / + 30 %** [P]. Vérification sur des tableaux T-Motor qui descendent à 20-30 % de gaz : on cache les petites mesures et on compare.
+
+| Moteur et hélice | Première mesure gardée | Point cherché | Courant mesuré | Droite | Puissance 1,5 |
+|---|---|---|---|---|---|
+| P2207 KV1750, T5143S-3, 6S | 849,7 g / 14,4 A | 223,8 g | 2,4 A | 3,79 A (+ 58 %) | 1,95 A (− 19 %) |
+| P2207 KV1750, P49436-3, 6S | 853,4 g / 14,0 A | 229,5 g | 2,3 A | 3,76 A (+ 64 %) | 1,95 A (− 15 %) |
+| P2207 KV1750, P49436-3, 6S | 571,4 g / 7,6 A | 229,5 g | 2,3 A | 3,05 A (+ 33 %) | 1,93 A (− 16 %) |
+| M1002 KV19000, GF1611-3, 1S | 14,8 g / 2,5 A | 7,7 g | 1,2 A | 1,30 A (+ 8 %) | 0,94 A (− 22 %) |
+| M1002 KV22000, GF1611-3, 1S | 12,4 g / 2,8 A | 6,1 g | 1,4 A | 1,38 A (− 2 %) | 0,97 A (− 31 %) |
+| M1002 KV22000, GF1614-3, 1S | 11,8 g / 2,7 A | 3,1 g | 0,8 A | 0,71 A (− 11 %) | 0,36 A (− 55 %) |
+
+La puissance 1,5 annonce toujours un vol trop long : écartée, y compris pour le haut de la fourchette. La droite est prudente en 5 pouces et presque juste sur un whoop, où son léger optimisme reste dans les − 25 %. En 5 pouces, le vrai vol peut dépasser le haut de la fourchette : assumé, c'est le côté sans danger pour la batterie.
+
+À noter : sur le XING2 du catalogue, les mesures à 50 et 60 % de gaz sont bien plus favorables que celles du P2207 à poussée voisine (864 g pour 8,23 A, contre 853 g pour 14,0 A). La donnée vient du fabricant, on la garde ; relecture à faire au ticket 006.
+
+**2. Repli : deux valeurs de puissance en vol stationnaire** [P], choisies d'après le diamètre de l'hélice du build :
+- **≥ 4,0 pouces : 250 W/kg.** P2207 à 20 % de gaz : 250 à 267 W/kg ; F1404 en 4 pouces, 50 % de gaz : 239 à 253 W/kg.
+- **< 4,0 pouces, ou diamètre inconnu : 300 W/kg.** F1404 en 3 et 3,5 pouces, 50 % de gaz : 240 à 521 W/kg, mais à une poussée nettement plus forte que le besoin (101 à 207 g par moteur, contre 58 g pour un quad de 233 g), donc avec un moins bon rendement. Whoops : les deux pages T-Motor se contredisent (environ 180 à 870 W/kg vers 8 g) et l'étude universitaire consultée n'a pas pu mesurer ces hélices. Pas de valeur propre aux whoops faute de source fiable ; à recaler avec le ticket 008 et des vols réels.
+
+Les 170 W/kg d'Omni Calculator décrivent surtout un vol stationnaire, pas un vol calme : ils ne « comprennent » pas le facteur 1,2. Formule : puissance = valeur × facteur de style × poids, sans division par 1,2.
+
+Contrôle avec des vols publiés (Oscar Liang), repli en freestyle :
+- Vapor D5, 698 g, 6S 1100 mAh : 3,4 min (1,7 à 5,0) ; mesuré 3 à 4 min.
+- CineFlow 5, 685 g, 6S 1100 mAh : 3,4 min (1,7 à 5,1) ; mesuré environ 5 min.
+- Air75, 33,5 g, 1S 450 mAh : 4,0 min (2,0 à 6,0) ; mesuré 5 min 30 à 6 min, en descendant à 3,0-3,1 V, plus bas que notre règle des 80 %.
+
+**3. Valeurs [P]**
+- ± 15 % avec un tableau : corrigé en **− 25 % / + 15 %**. Le tableau ne compte pas la vidéo ni le FC, et le banc est souvent optimiste.
+- ± 50 % pour le repli : confirmé.
+- 3,7 V par élément : confirmé, aussi pour les LiHV (prudent).
+- 170 W/kg : abandonné, voir 2.
+
+**4. Textes exacts.** Les textes non cités sont acceptés tels quels.
+
+| Clé | Texte exact |
+|---|---|
+| `cal.courant.interpole` | {{courant_a, number(maximumFractionDigits: 2)}} A par moteur en vol stationnaire : courant lu dans le tableau du moteur pour {{poussee_g, number(maximumFractionDigits: 1)}} g de poussée (poids total ÷ {{nombre}}), d'après les mesures les plus proches. |
+| `cal.courant.sous_tableau` | {{courant_a, number(maximumFractionDigits: 2)}} A par moteur en vol stationnaire : valeur approchée. Il faut {{poussee_g, number(maximumFractionDigits: 1)}} g de poussée par moteur (poids total ÷ {{nombre}}), mais le tableau du moteur commence à {{premier_g, number(maximumFractionDigits: 1)}} g. L'appli réduit donc le courant dans la même proportion que la poussée : un calcul simple, plutôt prudent. |
+| `cal.temps_vol.tableau` | Estimation : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). La consommation de la vidéo et du FC n'est pas comptée. Le vent, la température, l'âge de la batterie et ton pilotage changent beaucoup le résultat. |
+| `cal.temps_vol.repli` | Estimation très approximative : le tableau de poussée du moteur manque ou n'est pas utilisable. L'appli compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon la taille d'hélice et le style de vol. Le vrai temps de vol peut être très différent. |
+| `cal.temps_vol.plusieurs_batteries` (nouveau) | Temps de vol non calculé : l'appli ne sait le faire qu'avec une seule batterie dans le build. |
+| `cal.temps_vol.securite` (nouveau) | Ne te fie pas à ce temps pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant. |
+
+- `cal.temps_vol.securite` est affiché en permanence sous le temps de vol (écran 016), pas seulement dans « D'où viennent ces chiffres ? ».
+- `cal.manquant.quantite` (« quantité ») reste pour une quantité illisible. Pour un nombre entier supérieur à 1, « Il manque : quantité » serait faux : utiliser `cal.temps_vol.plusieurs_batteries`, avec `manquants` vide. Si une autre donnée manque aussi, `cal.temps_vol.manquant` passe d'abord et ne cite que cette donnée.
+- `cal.style_vol.*` remplace `cal.style.*` de `docs/design/identite.md` §8 : une seule série de clés.
+
+**5. Exemples pour les tests** (minutes ; valeur centrale, puis bas et haut)
+
+| Build | Style | Valeur | Bas | Haut |
+|---|---|---|---|---|
+| 5 pouces du catalogue, 527,2 g, 6S 1300 mAh, sous le tableau (1,255456 A par moteur) | calme | 10,3548 | 7,7661 | 13,4612 |
+| | freestyle | 6,2129 | 4,6597 | 8,0767 |
+| | course | 4,1419 | 3,1064 | 5,3845 |
+| Build d'exemple, 530,5 g, 1300 mAh, entre deux mesures (2,97875 A par moteur) | freestyle | 2,6185 | 1,9639 | 3,0113 |
+| Build d'exemple sans tableau, 530,5 g, 6S 1300 mAh, hélice 5,1 pouces (repli à 250) | calme | 8,7042 | 4,3521 | 13,0564 |
+| | freestyle | 5,2225 | 2,6113 | 7,8338 |
+| 3,5 pouces sans tableau, 233 g, 4S 850 mAh (repli à 300) | freestyle | 4,3193 | 2,1597 | 6,4790 |
+| Whoop sans tableau, 24,44 g, 1S 300 mAh, hélice 31 mm (repli à 300) | freestyle | 3,6334 | 1,8167 | 5,4501 |
+
+Limite de classe à tester : hélice de 4,0 pouces → 250 ; 3,9 pouces → 300 ; diamètre inconnu → 300.
+
+**À changer par le développeur** : `MARGE_TEMPS_VOL` en trois cas, avec un bas et un haut distincts ; choisir la marge « sous la première mesure » d'après le cas de calcul, pas d'après la qualité « approchée », qui couvre aussi d'autres cas ; `PUISSANCE_VOL_CALME_W_PAR_KG` remplacée par deux puissances en vol stationnaire et la limite de 4,0 pouces ; retirer la division par le facteur « calme » ; cas de plusieurs batteries ; textes ci-dessus ; tests ; commentaires de `courant.ts` et `parametres.ts` (la droite ne surestime pas toujours le courant). Les facteurs 1,2 / 2 / 3 ne changent pas.
+
 ### Comment tester
 `npx jest src/domaine/calcul tests/domaine tests/i18n`
 
