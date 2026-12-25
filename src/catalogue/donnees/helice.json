@@ -475,6 +475,322 @@
         "url": "https://shop.iflight.com/nazgul-5140-tri-blades-cw-ccw-propellers-3sets-6-pairs-pro964",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "helice-hqprop-durable-t3-6x3x3",
+      "categorie": "helice",
+      "nom": "Durable T3.6x3x3",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 2.4,
+      "caracteristiques": {
+        "diametre_po": 3.6,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-t36x3x3-grey-2cw2ccw-poly-carbonate-15mm-p0567.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t3-5x3-5x3",
+      "categorie": "helice",
+      "nom": "Durable T3.5x3.5x3",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 2.12,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-t35x35x3-grey-2cw2ccw-poly-carbonate-15mm-p0450.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-3-5x2-2x3",
+      "categorie": "helice",
+      "nom": "Durable 3.5x2.2x3",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 1.6,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2.2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-35x22x3grey-2cw2ccw-poly-carbonate-p0395.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-3-5x2-8x3",
+      "categorie": "helice",
+      "nom": "Durable 3.5x2.8x3",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-35x28x3grey-2cw2ccw-poly-carbonate-p0391.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t3-5x2-5x3",
+      "categorie": "helice",
+      "nom": "Durable T3.5x2.5x3",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 1.55,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-t35x25x3-2cw2ccw-poly-carbonate-p0354.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t3-5x2x3",
+      "categorie": "helice",
+      "nom": "Durable T3.5x2x3",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 1.5,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t3-5x2-2",
+      "categorie": "helice",
+      "nom": "Durable T3.5x2.2 bipale",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 1.1,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2.2,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-t35x22grey-2cw2ccw-poly-carbonate-p0359.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt90mmx3",
+      "categorie": "helice",
+      "nom": "Duct-T90MMX3 cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 2.35,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-duct-t90mmx3-for-cinewhoop-grey-2cw2ccw-poly-carbonate-p0351.html",
+        "remarque": "Diamètre publié en millimètres (90 mm), converti en 3,5 pouces.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-d90mmx3",
+      "categorie": "helice",
+      "nom": "D90MMX3 cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 2.4,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-d90mmx3-for-cinewhoop-grey-2cw2ccw-poly-carbonate-p0364.html",
+        "remarque": "Diamètre publié en millimètres (90 mm), converti en 3,5 pouces.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt90mmx4",
+      "categorie": "helice",
+      "nom": "DT90MMX4 cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 2.9,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-dt90mmx4-for-cinewhoop-2cw2ccw-poly-carbonate-p0366.html",
+        "remarque": "Diamètre publié en millimètres (90 mm), converti en 3,5 pouces.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt90mmx5",
+      "categorie": "helice",
+      "nom": "DT90MMX5 cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 3.2,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-dt90mmx5-for-cinewhoop-2cw2ccw-poly-carbonate-p0380.html",
+        "remarque": "Diamètre publié en millimètres (90 mm), converti en 3,5 pouces.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-d90mmx5",
+      "categorie": "helice",
+      "nom": "D90MMX5 cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-d90mmx5-for-cinewhoop-2cw2ccw-poly-carbonate-p0377.html",
+        "remarque": "Diamètre publié en millimètres (90 mm), converti en 3,5 pouces.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-duct-89mmx8",
+      "categorie": "helice",
+      "nom": "Duct-89MMX8 cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3.5po"],
+      "poids_g": 3.9,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 8
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-duct-89mmx8-for-cinewhoop-grey-2cw2ccw-poly-carbonate-p0293.html",
+        "remarque": "Diamètre publié en millimètres (89 mm), converti en 3,5 pouces.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-d90-3",
+      "categorie": "helice",
+      "nom": "D90-3 cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 2.3,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/d90.html",
+        "remarque": "Trois pales d’après le nom du modèle.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-3520-3",
+      "categorie": "helice",
+      "nom": "Hurricane 3520-3",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 1.8,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfanhurricane3520-3.html",
+        "remarque": "Diamètre publié en millimètres (89,5 mm), converti en 3,5 pouces.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-3525-3",
+      "categorie": "helice",
+      "nom": "Hurricane 3525-3",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 1.75,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/gf-hurricane-3525-3-pc-durable-1-5mm-and-m5-adapter-clear-gray",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-3630-3",
+      "categorie": "helice",
+      "nom": "Hurricane 3630-3",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 2.3,
+      "caracteristiques": {
+        "diametre_po": 3.6,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/hurricane3630-3.html",
+        "urls_complementaires": ["https://www.axisflying.com/products/gemfan-3630-3-propeller"],
+        "remarque": "Poids : la page de Gemfan écrit « Weight 1.75 g » et « Takeoff weight 2.3g » ; la page d’Axisflying donne 2,3 g, valeur retenue. Diamètre publié en millimètres (91,44 mm), converti en 3,6 pouces.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
