@@ -251,7 +251,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée ou contradictoire : jamais « ok » |
+| `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

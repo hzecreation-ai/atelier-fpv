@@ -10,16 +10,16 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 
 ## Réalisation (2026-12-25)
 
-**60 pièces ajoutées, 128 au total** (68 avant). `versionCatalogue` inchangé. Aucune pièce existante modifiée, aucune bibliothèque ajoutée.
+**62 pièces ajoutées, 130 au total** (68 avant) : 60 d'abord, puis deux après la réponse du PO. `versionCatalogue` inchangé. Aucune pièce existante modifiée, aucune bibliothèque ajoutée.
 
 | Marque | 5 pouces | 3,5 pouces |
 |---|---|---|
 | HQProp | 29 | – |
-| Gemfan | 25 | 5 |
+| Gemfan | 27 | 5 |
 | iFlight | 1 | – |
 
-- **Sources** : les 60 pièces viennent de la page du fabricant ; aucune boutique.
-- **53 pièces sur 60 sont complètes** (diamètre, pas, pales).
+- **Sources** : les 62 pièces viennent de la page du fabricant ; aucune boutique.
+- **57 pièces sur 62 sont complètes** (diamètre, pas, pales).
 - **HQProp en 3,5 pouces** : toute la page de la catégorie 3,5" était déjà au catalogue.
 - **Contrôle** : valeurs saisies à la main, puis comparées par script au texte des pages. Aucun écart.
 
@@ -78,12 +78,12 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 | [LR 5126](https://www.gfprops.com/products/lr-5126.html) | 5po | 2,6 | 5,1 | 2,6 | 2 | « Weight: 2.6g ; Pitch: 2.6in ; Prop Dia: 129.9mm » |
 | [513D-3](https://www.gfprops.com/products/gemfan-513d3.html) | 5po | 4,4 | 5,1 | 3,5 | 3 | « Weight:4.4g ; Pitch:3.5in ; Props Dia:129mm » |
 | [493D (vol 3D)](https://www.gfprops.com/products/gemfan493dpropellersforsmall-sizeddual-rotorfreestyleracingdrones.html) | 5po | 4,4 | 4,9 | 3,2 | 3 | « Pitch 3.2in ; Prop Diameter 124.46mm ; Weight 4.4g » |
-| [51366 V3](https://www.gfprops.com/products/51366mckrev3.html) | 5po | 4,2 | – | 2,8 | 3 | « Inch: 5in ; Pitch: 2.8in ; Weight: 4.2g ; Prop Disk Diameter: 129.7mm » |
-| [Fury 5128.0](https://www.gfprops.com/products/GemfanFury51280.html) | 5po | 4,3 | – | 2,8 | 3 | « Inch: 5in ; Pitch: 2.8in ; Weight: 4.3g ; Prop Disk Diameter: 129.7mm » |
-| [Fury 5131.0](https://www.gfprops.com/products/GemfanFury51310chicun5cunluoju31inzhongliang42gkongjing5mmyansetouhuioufentouyingguangbaohelyushenputaozituijiandianji23062207jiangpanzhijing129mmzhongxinhoudu67mmzuidajiangyekuandu15mmcaizhiPCtedianFuryxiliexinjingsujiangyepipeigaokvdianjifanyin.html) | 5po | 4,2 | 5 | 3,1 | 3 | « Inch: 5in ; Pitch: 3.1in ; Weight: 4.2g ; Prop Disk Diameter: 129mm » |
+| [51366 V3](https://www.gfprops.com/products/51366mckrev3.html) | 5po | 4,2 | 5,1 | 2,8 | 3 | « Inch: 5in ; Pitch: 2.8in ; Weight: 4.2g ; Prop Disk Diameter: 129.7mm » |
+| [Fury 5128.0](https://www.gfprops.com/products/GemfanFury51280.html) | 5po | 4,3 | 5,1 | 2,8 | 3 | « Inch: 5in ; Pitch: 2.8in ; Weight: 4.3g ; Prop Disk Diameter: 129.7mm » |
+| [Fury 5131.0](https://www.gfprops.com/products/GemfanFury51310chicun5cunluoju31inzhongliang42gkongjing5mmyansetouhuioufentouyingguangbaohelyushenputaozituijiandianji23062207jiangpanzhijing129mmzhongxinhoudu67mmzuidajiangyekuandu15mmcaizhiPCtedianFuryxiliexinjingsujiangyepipeigaokvdianjifanyin.html) | 5po | 4,2 | 5,1 | 3,1 | 3 | « Inch: 5in ; Pitch: 3.1in ; Weight: 4.2g ; Prop Disk Diameter: 129mm » |
 | [5129.0](https://www.gfprops.com/products/gemfan5129.html) | 5po | 4,5 | 5,1 | 2,9 | 3 | « Pitch:2.9in ; Prop Disk Diameter:129.7mm ; Weight:4.5g » |
 | [Proxy 5127.5](https://www.gfprops.com/products/gemfanproxy51275.html) | 5po | 4,2 | 5,1 | 2,75 | 3 | « Pitch 2.75in ; Prop Disk Diameter 129mm ; Weight 4.2g » |
-| [Hurricane Max 51377](https://www.gfprops.com/products/hurricanemax51377.html) | 5po | 4,5 | – | 3 | 3 | « Inch: 5in ; Pitch: 3in ; Weight: 4.5g ; Prop Disk Diameter: 129.7mm » |
+| [Hurricane Max 51377](https://www.gfprops.com/products/hurricanemax51377.html) | 5po | 4,5 | 5,1 | 3 | 3 | « Inch: 5in ; Pitch: 3in ; Weight: 4.5g ; Prop Disk Diameter: 129.7mm » |
 | [Minjae 5129.2](https://www.gfprops.com/products/minjae51292racingprop.html) | 5po | 4,12 | 5,1 | 2,92 | 3 | « Pitch 2.92in ; Prop Diameter 130.3mm ; Weight 4.12g » |
 | [Thomas 5127.9-3](https://www.gfprops.com/products/thomas-51279-3.html) | 5po | 4,4 | 5,1 | 2,79 | 3 | « Pitch 2.79in ; Prop Diameter 129.69mm ; Weight 4.4g » |
 | [DYH 5155 (football de drones)](https://www.gfprops.com/products/dyh5155dronesoccerprop.html) | 5po | 5,41 | 5,1 | 5,5 | 3 | « Pitch 5.5in ; Prop Diameter 129mm ; Weight 5.41g » |
@@ -92,6 +92,8 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 | [353D (vol 3D)](https://www.gfprops.com/products/gemfan353dprops.html) | 3.5po | 2,4 | 3,5 | 2,5 | 3 | « Pitch 2.5in ; Prop Disk Diameter 88.9mm ; Weight 2.4g » |
 | [D90S cinewhoop](https://www.gfprops.com/products/gemfand90s.html) | 3.5po | 2,3 | – | – | 3 | « Weight / g :2.3g » |
 | [D90S-5 cinewhoop](https://www.gfprops.com/products/gemfan-d90s-5-prop.html) | 3.5po | 3,6 | 3,5 | 3,3 | 5 | « Pitch 3.3in ; Prop Diameter 90mm ; Weight 3.6g » |
+| [Freestyle 5226](https://www.gfprops.com/products/gemfan-freestyle-5226.html) | 5po | 4 | 5,3 | 2,6 | 3 | « Weight:4g ; Pitch:2.6in ; Prop Dia:134.2mm » |
+| [Hurricane 5236](https://www.gfprops.com/products/gemfan-hurricane-5236-for-racing.html) | 5po | 3,9 | 5,3 | 3,6 | – | « Weight:3.9g ; Pitch:3.6in ; Prop Dia:134.1mm » |
 
 #### iFlight
 | Pièce | Classe | g | Ø | Pas | Pales | Texte de la page |
@@ -101,16 +103,17 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 ### Données absentes
 | Donnée | Pièces | Raison |
 |---|---|---|
-| Diamètre | 51366 V3, Fury 5128.0, Hurricane Max 51377 | « Inch: 5in » et 129,7 mm, soit 5,11 pouces : écart de plus de 0,1 pouce, donc contradictoire selon `docs/catalogue.md` |
-| | Sbang 4934-3 | non publié ; le nom ne suffit pas |
+| Diamètre | Sbang 4934-3 | non publié ; le nom ne suffit pas |
 | Diamètre et pas | D90S | non publiés ; la page dit seulement « 3.5 inch cinewhoop quad » |
 | Pas | HQProp MCK | « Pitch : MCK » |
 | | Nazgul R5 V2 | « Pitch: 3.8mm », unité impossible |
+| Pales | Hurricane 5236 | non publié ; sur sa page, les photos dont la gravure se lit montrent « 5226R » |
 
 ### Points d'attention pour la revue
 - **Poids d'une hélice** : aucune page n'écrit « par hélice ». Les sachets contiennent deux paires, et les poids (2,3 à 5,4 g, 9,45 g pour la six pales) sont ceux d'une seule hélice, du même ordre que les pièces déjà au catalogue.
-- **Nombre de pales** : publié en texte par HQProp, iFlight, et par Gemfan pour la Fury 5128.0 et la 51377. Ailleurs chez Gemfan, il vient du nom (« -3 ») ou de la photo du produit ; la remarque de la pièce le dit, sauf pour la D3.5-3, dont le titre annonce « 3 Blade ». Douze pièces reposent sur une photo.
-- **Fury 5131.0** : « 5in » et 129 mm (5,08) : écart admis, 5 saisi, comme le veut la règle.
+- **Nombre de pales** : publié en texte par HQProp, iFlight, et par Gemfan pour la Fury 5128.0 et la 51377. Ailleurs chez Gemfan, il vient du nom (« -3 ») ou de la photo du produit ; la remarque de la pièce le dit, sauf pour la D3.5-3, dont le titre annonce « 3 Blade ». Treize pièces reposent sur une photo. La gravure du modèle n'a été relue que pour la 5226 et la 5236.
+- **« 5in » et 129 ou 129,7 mm** (51366 V3, Fury 5128.0 et 5131.0, Hurricane Max 51377) : 5,1 saisi, règle du PO.
+- **5226 et 5236** (5,3 pouces) : alerte rouge sur la plupart des châssis 5 pouces, voulue par le PO.
 - **Poids surprenants, recopiés tels quels** : la 5x4x3 V1S (4,74 g, trois pales) est annoncée plus lourde que la 5x4x4 V1S (4,42 g, quatre pales), et porte les mêmes chiffres de poids et de moyeu que la 5x4.5x3 V3. Copie possible chez le fabricant.
 - **HQProp 5.2x2.9x3** : classée en 5 pouces, car HQProp la range dans sa catégorie 5.1". Sur un châssis de 5,1 pouces au plus, le contrôle affiche bien une alerte orange.
 - **HQProp 4.8** (deux pièces) : rangées par HQProp dans sa catégorie 5".
@@ -123,7 +126,6 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 |---|---|
 | Gemfan [Floppy Proppy 5135-2](https://www.gfprops.com/products/gemfan-floppy-proppy-5135-2.html) | bipale au même poids (4,7 g), pas et diamètre que la 5135-3 à trois pales : fiche sans doute recopiée |
 | Gemfan [SL 5130](https://www.gfprops.com/products/gemfan-sl-5130.html), [SL5125-3](https://www.gfprops.com/products/gemfan-sl5125-3.html) | « Weight:3.1 » et « Weight: 2.8 », sans unité |
-| Gemfan [Freestyle 5226](https://www.gfprops.com/products/gemfan-freestyle-5226.html), [Hurricane 5236](https://www.gfprops.com/products/gemfan-hurricane-5236-for-racing.html) | 134,2 et 134,1 mm, soit 5,3 pouces ; la seconde se dit plus grande que « normal 5/5.1 inch ». Classe à trancher par le PO |
 | Gemfan [Starlight 51433-3](https://www.gfprops.com/products/starlight-led-props-51433-3.html), [D90-5](https://www.gfprops.com/products/gemfan-d90-5-3-5-cinewhoop-props.html) | poids non publié |
 | iFlight [Nazgul Cine 3535](https://shop.iflight.com/nazgul-3535-cine-tri-blade-propeller-3sets-6pairs-pro1402) | poids non publié |
 | iFlight [GEMFAN 5.1X3.6X3](https://shop.iflight.com/GEMFAN-5.1-3.6-3-Tri-blade-Prop-Pro2153) | modèle non nommé : 4,3 g et pas de 3,6, comme la Vannystyle 5136-3 saisie ; doublon probable |
@@ -133,18 +135,21 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 | HQProp Thin Electric 5x5 à 5x12, Gemfan 5.1X5X3 et Vortex | hélices d'avion, vues dans les listes seulement |
 | Couleurs d'un même modèle | une seule pièce par modèle |
 
-### À voir par le PO
-1. **« 5in » et 129,7 mm** (trois pièces) : le « 5in » de Gemfan ressemble à une taille commerciale, le millimètre à une mesure. Proposition : saisir le diamètre mesuré, 5,1. En attendant, champ absent, donc « non vérifié » et pas de poussée.
-2. **5226 et 5236** (5,3 pouces) : les classer en 5 pouces ? L'alerte du châssis jouerait. En attendant, écartées.
+### Réponses du PO (2026-12-25)
+1. **« 5in » est une taille, les mm une mesure** : règle réécrite dans `docs/catalogue.md`, quatre diamètres passés à 5,1. La Fury 5131.0 n'affiche plus « ok » sur un châssis de 5 pouces au plus.
+2. **5226 et 5236** : ajoutées en classe 5 pouces. Repère KV « non vérifié », plage non élargie.
+3. **Poids sans « par hélice »** : accepté sans réserve, avec des ordres de grandeur par taille dans `docs/catalogue.md`.
 
-### À lire par le porteur (15 pièces)
+Trois lignes [P] ajoutées au registre de `docs/sources.md`.
+
+**Pièces existantes revérifiées sur leur page** : Hurricane 51433-3 (« Prop Dia:129.7mm », 5,1) et D90-3 (« Props Dia: 90mm/3.5'' », 3,5). Rien à changer.
+
+### À lire par le porteur (13 pièces)
 Dans un navigateur, photos et emballage compris.
 
 | Pièce | À relever |
 |---|---|
-| [Gemfan 51366 V3](https://www.gfprops.com/products/51366mckrev3.html) (au catalogue) | diamètre |
-| [Gemfan Fury 5128.0](https://www.gfprops.com/products/GemfanFury51280.html) (au catalogue) | diamètre |
-| [Gemfan Hurricane Max 51377](https://www.gfprops.com/products/hurricanemax51377.html) (au catalogue) | diamètre |
+| [Gemfan Hurricane 5236](https://www.gfprops.com/products/gemfan-hurricane-5236-for-racing.html) (au catalogue) | nombre de pales |
 | [Gemfan Sbang 4934-3](https://www.gfprops.com/products/gemfansbang4934-3.html) (au catalogue) | diamètre |
 | [Gemfan D90S](https://www.gfprops.com/products/gemfand90s.html) (au catalogue) | diamètre, pas |
 | [iFlight Nazgul R5 V2](https://shop.iflight.com/Nazgul-R5-V2-Tri-blades-CW-CCW-Propellers-3sets-6pairs-Pro1798) (au catalogue) | pas |
@@ -169,12 +174,12 @@ Dans un navigateur, photos et emballage compris.
 - `helice-gemfan-floppy-proppy-5135-3` : 4,7 g, le même poids que la bipale 5135-2 ; l'une des deux fiches est sans doute fausse.
 
 ### Fichiers
-`src/catalogue/donnees/helice.json`, `tests/domaine/catalogue-helices-041-6.test.ts`, `docs/tests.md`, cette fiche.
+`src/catalogue/donnees/helice.json`, `docs/catalogue.md`, `docs/sources.md`, `tests/domaine/catalogue-helices-041-6.test.ts`, `docs/tests.md`, cette fiche.
 
 ### Comment tester
 `npm ci`, `npx jest tests/domaine/catalogue-helices-041-6 src/catalogue`, puis `npm run verifier`.
 
 ### Résultats
-Types et lint sans erreur, export Android et iOS réussi, dossier supprimé. Suite complète : **83 suites, 3 943 tests verts**. `expo-doctor` 20/20 au second passage ; le premier a échoué sur une coupure réseau.
+@@R@@
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.

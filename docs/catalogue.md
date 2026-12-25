@@ -45,7 +45,14 @@ Pas de prix : il est saisi par le pilote (D15).
   - `helice_max_po` : la fiche annonce un maximum (« max 5.1" », « up to 5.1" ») ou une plage (« 5-5.1" », prendre la borne haute).
   - `helice_conseillee_po` : une seule taille sans le mot maximum (« 5" », « suitable propeller size: 5" »).
   - Ne jamais transformer soi-même 5 en 5,1.
-- **Diamètre d'hélice** : si la fiche le donne en mm, diviser par 25,4 et arrondir au dixième de pouce (au centième sous 3 pouces). Ex. : 129,7 mm → 5,1 ; 31 mm → 1,22. Si la fiche donne les deux, prendre les **pouces publiés** tels quels ; un écart d'arrondi est normal. Écart de plus de 0,1 pouce : donnée contradictoire, ne pas remplir et le noter.
+- **Diamètre d'hélice** : si la fiche le donne en mm, diviser par 25,4 et arrondir au dixième de pouce (au centième sous 3 pouces). Ex. : 129,7 mm → 5,1 ; 31 mm → 1,22. Si la fiche donne les deux (PO, 2026-12-25, 041-6) [P] :
+  - **Pouces avec une décimale autre que ,0 ou ,5** (« 4.9in », « 5.15in ») : c'est une mesure. Prendre les pouces publiés ; écart de plus de 0,1 pouce avec les mm : contradictoire, ne pas remplir et le noter.
+  - **Taille ronde, à partir de 3 pouces** (« 3in », « 3.5in », « 5in ») : c'est une classe. Prendre les **mm convertis au dixième**, si le résultat arrondi est à 0,1 pouce au plus de la taille ronde. Pour « 5in » : de 4,9 à 5,1, soit environ 123,2 à 130,8 mm. Au-delà : contradictoire, ne pas remplir et le noter.
+  - **Taille ronde sans mm** : garder la taille publiée.
+  - Les mm doivent être le diamètre total de l'hélice (« Prop Diameter », « Prop Disk Diameter »), pas celui du moyeu ou du trou.
+  - Le rayon de la boutique (« 5'' », « 5.2'' ») n'est jamais une mesure.
+  - Sous 3 pouces : pouces publiés, limite de 0,1 pouce, quelle que soit leur écriture.
+- **Poids d'une hélice** : « Weight » sans précision est lu comme le poids d'une hélice s'il est dans l'ordre de grandeur de sa taille : 0,1 à 0,7 g pour un whoop de 31 à 45 mm, 1 à 4 g en 3,5 pouces, 2 à 6 g en 5 pouces (jusqu'à 10 g avec six pales) [P]. Hors de ces plages, ou si la page parle du sachet, de la paire ou du lot : chercher une seconde source qui donne le poids d'une hélice. Sans elle, la pièce n'entre pas. « Takeoff weight » et « Quad weight » ne sont jamais le poids de l'hélice.
 - **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
 - **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket, avec le code `s_max_deduit`.

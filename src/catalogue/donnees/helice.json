@@ -2093,13 +2093,14 @@
       "classes": ["5po"],
       "poids_g": 4.2,
       "caracteristiques": {
+        "diametre_po": 5.1,
         "pas_po": 2.8,
         "pales": 3
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/51366mckrev3.html",
-        "remarque": "Nombre de pales d'après la photo. Diamètre non saisi : la page écrit « 5in » et 129,7 mm (5,11 pouces).",
+        "remarque": "Nombre de pales d'après la photo. La page écrit « 5in » (taille) et 129,7 mm : 5,1 pouces retenus.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2111,6 +2112,7 @@
       "classes": ["5po"],
       "poids_g": 4.3,
       "caracteristiques": {
+        "diametre_po": 5.1,
         "pas_po": 2.8,
         "pales": 3
       },
@@ -2118,7 +2120,7 @@
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/GemfanFury51280.html",
         "urls_complementaires": ["https://www.gfprops.com/products/pmpc5128-0.html"],
-        "remarque": "Trois pales : seconde page. Diamètre non saisi : la page écrit « 5in » et 129,7 mm (5,11 pouces).",
+        "remarque": "Trois pales : seconde page. La page écrit « 5in » (taille) et 129,7 mm : 5,1 pouces retenus.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2130,14 +2132,14 @@
       "classes": ["5po"],
       "poids_g": 4.2,
       "caracteristiques": {
-        "diametre_po": 5,
+        "diametre_po": 5.1,
         "pas_po": 3.1,
         "pales": 3
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/GemfanFury51310chicun5cunluoju31inzhongliang42gkongjing5mmyansetouhuioufentouyingguangbaohelyushenputaozituijiandianji23062207jiangpanzhijing129mmzhongxinhoudu67mmzuidajiangyekuandu15mmcaizhiPCtedianFuryxiliexinjingsujiangyepipeigaokvdianjifanyin.html",
-        "remarque": "Nombre de pales d'après la photo. La page écrit « 5in » et 129 mm.",
+        "remarque": "Nombre de pales d'après la photo. La page écrit « 5in » (taille) et 129 mm : 5,1 pouces retenus.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2187,13 +2189,14 @@
       "classes": ["5po"],
       "poids_g": 4.5,
       "caracteristiques": {
+        "diametre_po": 5.1,
         "pas_po": 3,
         "pales": 3
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/hurricanemax51377.html",
-        "remarque": "Diamètre non saisi : la page écrit « 5in » et 129,7 mm (5,11 pouces).",
+        "remarque": "La page écrit « 5in » (taille) et 129,7 mm : 5,1 pouces retenus.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2362,6 +2365,43 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/Nazgul-R5-V2-Tri-blades-CW-CCW-Propellers-3sets-6pairs-Pro1798",
         "remarque": "Pas non saisi : la page écrit « 3.8mm », unité impossible.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-freestyle-5226",
+      "categorie": "helice",
+      "nom": "Freestyle 5226",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4,
+      "caracteristiques": {
+        "diametre_po": 5.3,
+        "pas_po": 2.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-freestyle-5226.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 134,2 mm. Rangée par Gemfan en 5.2''.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-5236",
+      "categorie": "helice",
+      "nom": "Hurricane 5236",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.9,
+      "caracteristiques": {
+        "diametre_po": 5.3,
+        "pas_po": 3.6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-hurricane-5236-for-racing.html",
+        "remarque": "Nombre de pales non saisi : les photos de la page montrent la 5226. Diamètre publié : 134,1 mm. Rangée par Gemfan en 5.2''.",
         "verifie_le": "2026-12-25"
       }
     }
