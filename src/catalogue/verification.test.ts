@@ -3,7 +3,7 @@ import fr from '@/i18n/fr.json';
 import { FICHIERS_CATALOGUE } from './chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale, tableauFictif } from './pieces-de-test';
 import { CODES_RESERVE, schemaFichierCatalogue } from './schema';
-import { avertissementsCatalogue, verifierCatalogue } from './verification';
+import { avertissementsCatalogue, estPeuPlausible, verifierCatalogue } from './verification';
 
 const AUJOURDHUI = '2026-12-25';
 const VIDE = Object.fromEntries(
@@ -380,5 +380,21 @@ describe('avertissementsCatalogue', () => {
     expect(avertissementsCatalogue(fichiers)).toHaveLength(nombre);
     // Jamais bloquant.
     expect(verifierCatalogue(fichiers, AUJOURDHUI)).toEqual([]);
+  });
+});
+
+describe('estPeuPlausible', () => {
+  it.each<[...Parameters<typeof estPeuPlausible>, boolean]>([
+    ['moteur', 'poids_g', 325, undefined, true],
+    ['moteur', 'poids_g', 32.5, undefined, false],
+    ['fc', 'poids_g', 60, undefined, true],
+    ['fc', 'poids_g', 60, ['esc'], false],
+    ['moteur', 'kv', 1_000_000, undefined, true],
+    ['chassis', 'entraxes_pile_mm', [[20, 20], [205, 20]], undefined, true],
+    ['chassis', 'entraxes_pile_mm', [[20, 20]], undefined, false],
+    ['camera', 'format', 'micro', undefined, false], // texte : pas de borne
+    ['moteur', 'inconnu', 1e9, undefined, false],
+  ])('%s, %s = %j, rôles %j : %p', (categorie, champ, valeur, roles, attendu) => {
+    expect(estPeuPlausible(categorie, champ, valeur, roles)).toBe(attendu);
   });
 });

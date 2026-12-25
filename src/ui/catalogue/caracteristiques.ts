@@ -1,10 +1,11 @@
 /**
  * Description des caractéristiques d'une pièce, par catégorie (docs/catalogue.md) : champ, libellé,
- * nature de la valeur, exceptions. La fiche s'en sert pour afficher ; l'ajout et la correction
- * (ticket 014) réutilisent la même description.
+ * nature de la valeur, exceptions. La fiche s'en sert pour afficher, le formulaire d'ajout et de
+ * correction (ticket 014) pour saisir.
  */
 import type { ParseKeys, TFunction } from 'i18next';
 
+import { formatCamera } from '@/catalogue/schema';
 import type {
   CaracteristiquesBatterie,
   CaracteristiquesCamera,
@@ -35,9 +36,27 @@ type Champs = Partial<
 /** Rend le texte d'une valeur, ou `undefined` si la donnée manque. */
 type Lecture = (c: Champs, t: TFunction) => string | undefined;
 
+type Champ = keyof Champs & string;
+
+/** Comment une ligne se saisit, et dans quels champs elle s'enregistre. */
+export type ModeSaisie =
+  | { type: 'nombre'; champ: Champ; unite?: Unite; entier?: true }
+  | { type: 'texte'; champ: Champ }
+  | { type: 'plage'; min: Champ; max: Champ; unite: Unite; entier?: true }
+  /** Premier entraxe dans `premier`, les suivants dans `liste` ; sans `liste`, un seul entraxe se saisit. */
+  | { type: 'entraxes'; premier?: Champ; liste?: Champ }
+  | { type: 'choix'; champ: Champ; plusieurs?: true; options: readonly { valeur: string; libelle: ParseKeys }[] };
+
+export type Unite = 'g' | '€' | 'A' | 'V' | 'S' | 'mAh' | 'C' | 'mm' | 'po';
+
 export interface Caracteristique {
   libelle: `cat.champ.${string}` & ParseKeys;
   lire: Lecture;
+  saisie: ModeSaisie;
+  /** La ligne n'existe que si la carte intègre ce rôle : elle parle de lui. */
+  siIntegre?: RoleIntegrableFc | RoleIntegrableVtx;
+  /** Affichée sous le champ de saisie. */
+  aide?: ParseKeys;
   /** Vrai : la ligne n'a pas lieu d'être quand la donnée manque. */
   omiseSiAbsente?: (c: Champs) => boolean;
 }
@@ -66,7 +85,23 @@ function plage(t: TFunction, unite: 's' | 'v', min?: number, max?: number): stri
 
 const lirePlageS: Lecture = (c, t) => plage(t, 's', c.s_min, c.s_max);
 const lireTension: Lecture = (c, t) => siConnu(plage(t, 'v', c.tension_min_v, c.tension_max_v), insecable);
-const lireEntraxe: Lecture = (c, t) => entraxes(t, c.entraxe_mm ? [c.entraxe_mm] : []);
+/** Ligne d'entraxes : la fiche lit les champs que le formulaire remplit. */
+function ligneEntraxes(libelle: Caracteristique['libelle'], premier?: Champ, liste?: Champ): Caracteristique {
+  const lire: Lecture = (c, t) => {
+    const valeurs = c as Readonly<Record<string, unknown>>;
+    return entraxes(t, [
+      ...(premier && valeurs[premier] ? [valeurs[premier] as Entraxe_mm] : []),
+      ...((liste && (valeurs[liste] as Entraxe_mm[] | undefined)) || []),
+    ]);
+  };
+  return { libelle, lire, saisie: { type: 'entraxes', premier, liste } };
+}
+
+/** Moteur, ESC, FC et VTX. Le ticket 045 y ajoute sa liste : `['entraxe_mm', 'autres_entraxes_mm']`. */
+const CHAMPS_ENTRAXE: [premier: Champ, liste?: Champ] = ['entraxe_mm'];
+
+const FORMATS = formatCamera.options.map((valeur) => ({ valeur, libelle: `cal.format_camera.${valeur}` as const }));
+
 const lireFormat: Lecture = (c, t) => formats(t, c.format ? [c.format] : []);
 const lireCourantContinu: Lecture = (c) => siConnu(c.courant_continu_a, (a) => formaterUnite(a, 'A'));
 
@@ -74,83 +109,150 @@ const absent = (...champs: (keyof Champs)[]) => (c: Champs) => champs.every((cha
 const present = (...champs: (keyof Champs)[]) => (c: Champs) => !absent(...champs)(c);
 const toujours = () => true;
 
-const PLAGE_S: Caracteristique = { libelle: 'cat.champ.plage_s', lire: lirePlageS };
-const ENTRAXE: Caracteristique = { libelle: 'cat.champ.entraxe_mm', lire: lireEntraxe };
+const PLAGE_S: Caracteristique = {
+  libelle: 'cat.champ.plage_s',
+  lire: lirePlageS,
+  saisie: { type: 'plage', min: 's_min', max: 's_max', unite: 'S', entier: true },
+};
+const TENSION: Caracteristique = {
+  libelle: 'cat.champ.tension',
+  lire: lireTension,
+  saisie: { type: 'plage', min: 'tension_min_v', max: 'tension_max_v', unite: 'V' },
+};
+const ENTRAXE = ligneEntraxes('cat.champ.entraxe_mm', ...CHAMPS_ENTRAXE);
+const COURANT_CONTINU: Caracteristique = {
+  libelle: 'cat.champ.courant_continu_a',
+  lire: lireCourantContinu,
+  saisie: { type: 'nombre', champ: 'courant_continu_a', unite: 'A' },
+  aide: 'perso.champ.continu.aide',
+};
+const FORMAT: Caracteristique = {
+  libelle: 'cat.champ.format',
+  lire: lireFormat,
+  saisie: { type: 'choix', champ: 'format', options: FORMATS },
+};
 
 export const CARACTERISTIQUES: Readonly<Record<CategoriePiece, readonly Caracteristique[]>> = {
   chassis: [
     // Une seule des deux tailles suffit ; si les deux manquent, une seule ligne le dit.
-    { libelle: 'cat.champ.helice_max_po', lire: (c, t) => pouces(t, c.helice_max_po), omiseSiAbsente: toujours },
+    {
+      libelle: 'cat.champ.helice_max_po',
+      lire: (c, t) => pouces(t, c.helice_max_po),
+      omiseSiAbsente: toujours,
+      saisie: { type: 'nombre', champ: 'helice_max_po', unite: 'po' },
+    },
     {
       libelle: 'cat.champ.helice_conseillee_po',
       lire: (c, t) => pouces(t, c.helice_conseillee_po),
       omiseSiAbsente: present('helice_max_po'),
+      saisie: { type: 'nombre', champ: 'helice_conseillee_po', unite: 'po' },
     },
+    ligneEntraxes('cat.champ.entraxe_moteur_mm', 'entraxe_moteur_mm', 'autres_entraxes_moteur_mm'),
+    ligneEntraxes('cat.champ.entraxes_pile_mm', undefined, 'entraxes_pile_mm'),
     {
-      libelle: 'cat.champ.entraxe_moteur_mm',
-      lire: (c, t) =>
-        entraxes(t, [...(c.entraxe_moteur_mm ? [c.entraxe_moteur_mm] : []), ...(c.autres_entraxes_moteur_mm ?? [])]),
+      libelle: 'cat.champ.formats_camera',
+      lire: (c, t) => formats(t, c.formats_camera ?? []),
+      saisie: { type: 'choix', champ: 'formats_camera', plusieurs: true, options: FORMATS },
     },
-    { libelle: 'cat.champ.entraxes_pile_mm', lire: (c, t) => entraxes(t, c.entraxes_pile_mm ?? []) },
-    { libelle: 'cat.champ.formats_camera', lire: (c, t) => formats(t, c.formats_camera ?? []) },
   ],
   moteur: [
-    { libelle: 'cat.champ.taille', lire: (c) => c.taille },
-    { libelle: 'cat.champ.kv', lire: (c) => siConnu(c.kv, formaterNombre) },
-    { libelle: 'cat.champ.entraxe_moteur_mm', lire: lireEntraxe },
-    { libelle: 'cat.champ.courant_max_a', lire: (c) => siConnu(c.courant_max_a, (a) => formaterUnite(a, 'A')) },
+    { libelle: 'cat.champ.taille', lire: (c) => c.taille, saisie: { type: 'texte', champ: 'taille' } },
+    { libelle: 'cat.champ.kv', lire: (c) => siConnu(c.kv, formaterNombre), saisie: { type: 'nombre', champ: 'kv' } },
+    ligneEntraxes('cat.champ.entraxe_moteur_mm', ...CHAMPS_ENTRAXE),
+    {
+      libelle: 'cat.champ.courant_max_a',
+      lire: (c) => siConnu(c.courant_max_a, (a) => formaterUnite(a, 'A')),
+      saisie: { type: 'nombre', champ: 'courant_max_a', unite: 'A' },
+    },
     PLAGE_S,
   ],
   helice: [
-    { libelle: 'cat.champ.diametre_po', lire: (c, t) => pouces(t, c.diametre_po) },
-    { libelle: 'cat.champ.pas_po', lire: (c, t) => pouces(t, c.pas_po) },
-    { libelle: 'cat.champ.pales', lire: (c) => siConnu(c.pales, formaterNombre) },
+    {
+      libelle: 'cat.champ.diametre_po',
+      lire: (c, t) => pouces(t, c.diametre_po),
+      saisie: { type: 'nombre', champ: 'diametre_po', unite: 'po' },
+    },
+    {
+      libelle: 'cat.champ.pas_po',
+      lire: (c, t) => pouces(t, c.pas_po),
+      saisie: { type: 'nombre', champ: 'pas_po', unite: 'po' },
+    },
+    {
+      libelle: 'cat.champ.pales',
+      lire: (c) => siConnu(c.pales, formaterNombre),
+      saisie: { type: 'nombre', champ: 'pales', entier: true },
+    },
   ],
-  esc: [{ libelle: 'cat.champ.courant_continu_a', lire: lireCourantContinu }, PLAGE_S, ENTRAXE],
+  esc: [COURANT_CONTINU, PLAGE_S, ENTRAXE],
   fc: [
     PLAGE_S,
     ENTRAXE,
-    {
-      libelle: 'cat.champ.courant_continu_a',
-      lire: lireCourantContinu,
-      omiseSiAbsente: (c) => !c.roles_integres?.includes('esc'),
-    },
+    { ...COURANT_CONTINU, siIntegre: 'esc', omiseSiAbsente: (c) => !c.roles_integres?.includes('esc') },
   ],
   batterie: [
-    { libelle: 'cat.champ.s', lire: (c) => siConnu(c.s, (s) => `${s}S`) },
-    { libelle: 'cat.champ.capacite_mah', lire: (c) => siConnu(c.capacite_mah, (mah) => formaterUnite(mah, 'mAh')) },
-    { libelle: 'cat.champ.c', lire: (c) => siConnu(c.c, (taux) => `${formaterNombre(taux)}C`) },
+    {
+      libelle: 'cat.champ.s',
+      lire: (c) => siConnu(c.s, (s) => `${s}S`),
+      saisie: { type: 'nombre', champ: 's', unite: 'S', entier: true },
+    },
+    {
+      libelle: 'cat.champ.capacite_mah',
+      lire: (c) => siConnu(c.capacite_mah, (mah) => formaterUnite(mah, 'mAh')),
+      saisie: { type: 'nombre', champ: 'capacite_mah', unite: 'mAh' },
+    },
+    {
+      libelle: 'cat.champ.c',
+      lire: (c) => siConnu(c.c, (taux) => `${formaterNombre(taux)}C`),
+      saisie: { type: 'nombre', champ: 'c', unite: 'C' },
+      aide: 'perso.champ.continu.aide',
+    },
   ],
   camera: [
-    { libelle: 'cat.champ.format', lire: lireFormat },
+    FORMAT,
     // Aucun contrôle ne se sert de l'alimentation d'une caméra : son absence n'est pas un manque.
     { ...PLAGE_S, omiseSiAbsente: toujours },
-    { libelle: 'cat.champ.tension', lire: lireTension, omiseSiAbsente: toujours },
+    { ...TENSION, omiseSiAbsente: toujours },
   ],
   vtx: [
     // Une seule des deux plages suffit ; si les deux manquent, une seule ligne le dit.
     { ...PLAGE_S, omiseSiAbsente: toujours },
-    { libelle: 'cat.champ.tension', lire: lireTension, omiseSiAbsente: present('s_min', 's_max') },
+    { ...TENSION, omiseSiAbsente: present('s_min', 's_max') },
     ENTRAXE,
-    { libelle: 'cat.champ.format', lire: lireFormat, omiseSiAbsente: absent('roles_integres') },
+    { ...FORMAT, siIntegre: 'camera', omiseSiAbsente: absent('roles_integres') },
   ],
   recepteur: [],
 };
 
+/** Champs enregistrés par une ligne. */
+export function champsDeSaisie(saisie: ModeSaisie): string[] {
+  switch (saisie.type) {
+    case 'plage':
+      return [saisie.min, saisie.max];
+    case 'entraxes':
+      return [saisie.premier, saisie.liste].filter((champ) => champ !== undefined);
+    default:
+      return [saisie.champ];
+  }
+}
+
 export interface LigneFiche {
   libelle: string;
+  champs: readonly string[];
   /** Absente : la fiche dit « Donnée manquante ». */
   valeur?: string;
 }
 
 const champsDe = (piece: Piece): Champs => piece.caracteristiques;
 
+/** Valeur d'une ligne, telle que la fiche l'écrit ; `undefined` si elle manque. */
+export const lireValeur = ({ lire }: Caracteristique, caracteristiques: object, t: TFunction) => lire(caracteristiques as Champs, t);
+
 /** Lignes de la fiche d'une pièce, dans l'ordre d'affichage. */
 export function lignesFiche(piece: Piece, t: TFunction): LigneFiche[] {
   const c = champsDe(piece);
-  return CARACTERISTIQUES[piece.categorie].flatMap(({ libelle, lire, omiseSiAbsente }) => {
+  return CARACTERISTIQUES[piece.categorie].flatMap(({ libelle, lire, omiseSiAbsente, saisie }) => {
     const valeur = lire(c, t);
-    return valeur === undefined && omiseSiAbsente?.(c) ? [] : [{ libelle: t(libelle), valeur }];
+    return valeur === undefined && omiseSiAbsente?.(c) ? [] : [{ libelle: t(libelle), champs: champsDeSaisie(saisie), valeur }];
   });
 }
 

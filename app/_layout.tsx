@@ -9,6 +9,8 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { estVisible } from '@/fonctions';
+import { FournisseurConfirmation } from '@/ui/Confirmation';
+import { FournisseurPieces } from '@/ui/pieces/usePieces';
 import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
 import { POLICES } from '@/ui/theme/polices';
 
@@ -24,7 +26,11 @@ export default function RootLayout() {
   if (!policesChargees && !erreurPolices) return null;
   return (
     <ThemeAtelier>
-      <Navigation />
+      <FournisseurPieces>
+        <FournisseurConfirmation>
+          <Navigation />
+        </FournisseurConfirmation>
+      </FournisseurPieces>
     </ThemeAtelier>
   );
 }
@@ -54,6 +60,10 @@ function Navigation() {
         <Stack.Protected guard={estVisible('calculateur')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="catalogue/[categorie]" />
           <Stack.Screen name="catalogue/piece/[id]" />
+          <Stack.Screen name="catalogue/mes-pieces" />
+          {/* Le glissement de retour de l'iPhone fermerait le formulaire sans demander. */}
+          <Stack.Screen name="catalogue/ajouter" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="catalogue/modifier/[id]" options={{ gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={__DEV__} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="demonstration" />

@@ -9,6 +9,7 @@ import { fichierFictif, pieceMinimale } from '@/catalogue/pieces-de-test';
 import { CATEGORIES, schemasCaracteristiques, type PieceCatalogue } from '@/catalogue/schema';
 import { i18n } from '@/i18n';
 import fr from '@/i18n/fr.json';
+import type { PiecePrete } from '@/pieces';
 import { lignesFiche } from '@/ui/catalogue/caracteristiques';
 import { FichePiece } from '@/ui/catalogue/FichePiece';
 import { insecable } from '@/ui/nombres';
@@ -25,6 +26,16 @@ const lignes = (categorie: string, caracteristiques: object = {}) => {
   return lignesFiche(catalogue.pieces[0], i18n.t).map(({ libelle, valeur }) => [libelle, valeur ?? MANQUE]);
 };
 
+/** Sans correction. */
+const telleQuelle = (piece: PieceCatalogue): PiecePrete => ({
+  piece,
+  origine: 'catalogue',
+  reference: { ref_type: 'catalogue', ref_id: piece.id },
+  catalogue: piece,
+  champsCorriges: [],
+  caracteristiquesRefusees: false,
+});
+
 /** Tous les textes affichés. */
 function textes(noeud: unknown): string[] {
   if (typeof noeud === 'string') return [noeud];
@@ -36,7 +47,7 @@ const champs = Object.values(schemasCaracteristiques).flatMap((schema) => Object
 const NOM_DE_CHAMP = new RegExp(`(?:${[...champs, 'tension_v', 'gaz_pct'].filter((nom) => nom.includes('_')).join('|')})`);
 
 async function verifier(piece: PieceCatalogue) {
-  const rendu = await render(<FichePiece piece={piece} />, { wrapper: ThemeAtelier });
+  const rendu = await render(<FichePiece prete={telleQuelle(piece)} />, { wrapper: ThemeAtelier });
   const lus = textes(screen.toJSON()).map((texte) => texte.replace(/\u00A0/g, ' '));
   const tout = lus.join('\n');
   expect(lus.filter((texte) => texte.trim() === '' || /^(0|ok|-)$/i.test(texte.trim()))).toEqual([]);
@@ -131,7 +142,7 @@ describe('valeurs', () => {
 
   it('poids sous le gramme : jamais arrondi', async () => {
     const [piece] = creerCatalogue([fichierFictif([pieceMinimale('helice', { poids_g: 0.16 })])]).pieces;
-    await render(<FichePiece piece={piece} />, { wrapper: ThemeAtelier });
+    await render(<FichePiece prete={telleQuelle(piece)} />, { wrapper: ThemeAtelier });
     expect(screen.getByText('0,16\u00A0g')).toBeTruthy();
     expect(screen.getByLabelText("Poids d'une seule hélice, 0,16 gramme")).toBeTruthy();
   });

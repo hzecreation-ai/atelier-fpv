@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
@@ -16,13 +16,17 @@ interface Props {
   sansOnglets?: boolean;
   /** Le contenu est une liste qui défile elle-même (`CONTENU_ECRAN` donne ses marges). */
   liste?: boolean;
+  /** Fixe en bas, sous le contenu qui défile. */
+  pied?: ReactNode;
+  /** Pour faire défiler l'écran jusqu'à un champ. */
+  refDefilement?: Ref<ComponentRef<typeof ScrollView>>;
   children: ReactNode;
 }
 
 const BORDS: Edge[] = ['top', 'left', 'right'];
 
 /** Cadre de tous les écrans : barre du haut fixe, contenu qui défile. */
-export function Ecran({ titre, retour, action, sansOnglets = false, liste = false, children }: Props) {
+export function Ecran({ titre, retour, action, sansOnglets = false, liste = false, pied, refDefilement, children }: Props) {
   const styles = useStyles(STYLES);
   return (
     <SafeAreaView edges={sansOnglets ? [...BORDS, 'bottom'] : BORDS} style={styles.ecran}>
@@ -40,10 +44,15 @@ export function Ecran({ titre, retour, action, sansOnglets = false, liste = fals
           children
         ) : (
           // Un bouton répond au premier appui même quand le clavier est ouvert.
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[CONTENU_ECRAN, styles.contenu]}>
+          <ScrollView
+            ref={refDefilement}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[CONTENU_ECRAN, styles.contenu]}
+          >
             {children}
           </ScrollView>
         )}
+        {pied !== undefined && <View style={styles.pied}>{pied}</View>}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -76,5 +85,6 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     titre: { flexShrink: 1 },
     defilement: { flex: 1 },
     contenu: { gap: ECART_SECTIONS },
+    pied: { paddingTop: ESPACES.esp3, paddingBottom: ESPACES.esp4, paddingHorizontal: MARGE_ECRAN },
   }),
 );
