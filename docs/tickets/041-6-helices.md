@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 006, 008 et 043, fusionnés.
 - Branche : `feature/041-6-helices`
-- Statut : **revue + QA verte** (2026-12-25), changements contrôlés
+- Statut : **terminé** (2026-12-25), revue + QA verte ; quatre hélices de vol 3D en attente du 048
 
 ## But
 Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombre de pales quand ils sont publiés. Règles et critères : fiche 041.
