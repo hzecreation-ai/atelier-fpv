@@ -31,3 +31,15 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `tests/ecrans/accueil.test.tsx` | page provisoire : titre et mention tirés de `fr.json` |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
+
+### Moteur : poids, prix, poussée, rapport (ticket 002)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/calcul/poids.test.ts` | poids avec et sans batterie, 4 moteurs et 4 hélices, poids ou pièce manquants |
+| `src/domaine/calcul/prix.test.ts` | somme en centimes, prix incomplet, aucun prix connu |
+| `src/domaine/calcul/poussee.test.ts` | exacte, approchée (17 exemples du PO), saisie, manquante |
+| `src/domaine/calcul/rapport.test.ts` | rapport, étiquettes et bornes 2, 3, 5, 8 |
+| `src/domaine/parametres.test.ts` | seuils poussée/poids et écarts d'hélice |
+| `tests/domaine/moteur-builds.test.ts` | builds 3,5 pouces et whoop calculés à la main, limites de 4 % et 15 % des deux côtés, données absurdes (`it.failing` jusqu'à la correction de R1 et R2) |
+| `tests/i18n/textes-calcul.test.ts` | chaque clé rendue par le moteur existe et s'affiche sans trou |
+| `tests/outillage/regle-domaine-pur.test.ts` | complété : `react-i18next`, `require()` et `import()` refusés dans `src/domaine` |

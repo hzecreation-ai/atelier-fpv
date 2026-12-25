@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-2, CAL-3 (partie calcul). Dépend de : 001.
 - Branche : `feature/002-moteur-poids-poussee`
-- Statut : **en revue**
+- Statut : **à corriger** (revue du 2026-12-25 : R1 et R2)
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -135,3 +135,61 @@ Conséquences sur les tests actuels : dans « combinaison absente », les tablea
 ### Points d'attention pour la revue
 - Les champs de `caracteristiques` de l'architecture ne sont donnés que pour le moteur et l'hélice. Ceux du châssis, de l'ESC, du FC, de la batterie, de la caméra et du VTX sont nommés ici : à aligner avec le schéma du ticket 005, écrit en parallèle.
 - `docs/architecture.md` §5 décrit encore l'ancienne règle de « la plus proche » (sans limites, pales en dernier critère) : à mettre à jour par l'architecte.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Deux corrections courtes à faire (R1 et R2) : avec une donnée absurde, le moteur rend un chiffre faux au lieu de « manquante ». Tout le reste est bon. Branche relue : `feature/002-moteur-poids-poussee` (commit b2f64b3), passe faite sur `qa/002-moteur-poids-poussee`.
+
+### Corrections demandées
+**Important**
+- **R1, quantité non contrôlée** (`poids.ts`, `nombreUnites`, utilisée aussi par `prix.ts`). Sur le build d'exemple (530,5 g), avec la quantité du VTX et des divers modifiée :
+  - absente ou `NaN` : poids, prix et rapport valent `NaN`, qualité « exacte », étiquette « Très nerveux » ;
+  - −1 : 497,3 g, « exacte », donc un chiffre faux et crédible ;
+  - 0 : 510,9 g, « exacte », la pièce disparaît sans être signalée.
+  - Attendu : une quantité non positive ou illisible rend le poids « manquante » (pièce nommée) et le prix de cette ligne inconnu. Il faut sans doute une valeur `quantite` dans `DonneeManquante` et son texte `cal.manquant.quantite` (à donner par le PO).
+- **R2, dimensions d'hélice du tableau non contrôlées** (`poussee.ts`, `candidats`). Diamètre ou pas absent ou `NaN` dans un tableau : l'écart vaut `NaN`, la comparaison avec la limite est fausse, et le tableau est accepté (6 600 g, « approchée », limites de 4 % et 15 % contournées). Attendu : tableau ignoré si son diamètre, son pas ou ses pales ne sont pas positifs.
+- Portée : les types et le schéma du catalogue (005) excluent ces valeurs ; le risque vient des données du pilote (base, import). Le moteur se protège déjà de la même façon pour les poids, les prix et les poussées.
+- Tests reproducteurs prêts dans `tests/domaine/moteur-builds.test.ts` (`it.failing`, 5 cas R1 et 3 cas R2) : après correction, ils deviennent rouges ; remplacer `it.failing` par `it`.
+
+**Mineur** (non bloquant)
+- Un tableau sans `points` lève une exception (`tableau.points.find`) ; à traiter avec R2 si c'est simple.
+- `i18next` seul, `zod` ou un import de `src/ui` ne sont pas refusés dans `src/domaine` ; hors du critère 8, aucun cas dans le code.
+- « Une seule ligne par rôle » n'est qu'un commentaire : deux lignes `moteur` compteraient 8 moteurs. À garantir par le ticket qui enregistre les builds.
+- Le catalogue (005) a des champs que `Piece` ne connaît pas : `autres_entraxes_moteur_mm`, `tension_min_v`, `tension_max_v`, `entraxe_mm` du VTX, `urls_complementaires`, `retiree`. Sans effet ici ; à ajouter aux types au ticket 004.
+
+### Commandes rejouées (Windows)
+- Types : 0 erreur. Lint : 0 erreur. Tests du développeur : 10 suites, 133 tests verts. Avec les tests de revue : **11 suites, 145 tests verts**, dont 8 `it.failing` (R1, R2).
+- Couverture de `src/domaine` : 100 % des lignes et des branches.
+- `expo export` Android + iOS sur la version finale : OK, `dist-verif` supprimé.
+- `expo-doctor` : 19/20, seule cause : 5 versions correctives (expo, expo-linking, expo-router, expo-splash-screen, jest-expo). Connu, hors ticket.
+
+### Critères d'acceptation
+1. [x] Types conformes à l'architecture §4 à §6. Catalogue 005 (commit 36675f3) copié temporairement : `PieceCatalogue` est assignable à `Piece`, et `tsc` ne signale rien d'autre que l'erreur volontaire du contrôle. Copie supprimée.
+2. [ ] Poids : justes sur les builds recalculés, poids manquant sans chiffre et pièce nommée ; **R1** à corriger.
+3. [ ] Prix : justes, `incomplet` correct ; **R1** à corriger.
+4. [ ] Poussée : exacte, approchée, saisie prioritaire et manquante conformes ; **R2** à corriger.
+5. [x] Étiquettes : 15 084 cas autour de 2, 3, 5 et 8 (± 0,1 g de poussée), comparés à un calcul en entiers : 0 écart.
+6. [x] Seuils dans `parametres.ts` avec leur origine ; aucun en dur dans `calcul/`.
+7. [x] Tests en tableaux, couverture au-dessus de 95 %.
+8. [x] Règle de lint renforcée, en erreur ; `src/domaine` n'importe que des fichiers du domaine (hors tests).
+9. [x] Bloc `cal` seul ajouté. Les 18 corrections et les 4 textes de saisie comparés par script à la fiche : 22 sur 22 identiques.
+
+### Recalculs indépendants
+| Build | Sans / avec batterie | Prix | Poussée | Rapport |
+|---|---|---|---|---|
+| 5 pouces 6S (pièces du catalogue 005) | 324,2 / 527,2 g | aucun prix connu | 4 × 1 436 = 5 744 g, exacte | 10,895, très nerveux |
+| 3,5 pouces 4S (inventé) | 154,5 / 233 g | 282,00 € | 4 × 462 = 1 848 g, exacte | 7,931, freestyle |
+| Whoop 65 mm 1S (inventé) | 16,24 / 24,44 g | 81,00 €, incomplet | 4 × 18,5 = 74 g, approchée | 3,028, tranquille |
+
+- Limites de 4 % et 15 % : 252 861 couples d'hélices au centième de pouce, comparés à un calcul en entiers : 0 écart. Les 17 exemples du PO sont tous dans les tests, avec le bon résultat.
+- Données absurdes bien traitées : poids, prix, poussée ou saisie nuls, négatifs, `NaN` ou infinis ; S invalide ; tableau vide ou sans mesure à 100 % ; deux tableaux identiques (la poussée la plus faible est retenue).
+
+### Contre-épreuves
+17 modifications du code, une par une : **17 fois la suite devient rouge**. Bornes 2 et 8, poids sans batterie, limite d'écart exclue, `sansBruit` retiré, pales ignorées, S ignoré, dernier point pris pour 100 %, égalité inversée, moteurs × quantité, poids 0 accepté, prix jamais incomplet, diamètre à 5 %, lint en avertissement, lint sans `require`, lint sans `react-i18next`, clé de texte supprimée. Code restauré, `git diff` vide.
+
+### Divers
+Aucun secret ni mention d'IA dans le diff et les commits.
+
+### Non vérifié
+- CI non exécutée (pas de dépôt distant).
+- Non vérifié sur appareil : aucun écran dans ce ticket.
