@@ -62,7 +62,7 @@ Aucun texte à ajouter dans ce ticket. Ceux de l'écran sont dans la fiche 011, 
 - `src/sauvegarde/format.ts` : `__proto__` refusé dans tous les identifiants et renvois ; `null` dans le manque.
 - `fr.json` non modifié, comme demandé dans « Textes ».
 - Tests : `tests/sauvegarde/doublons-batteries.test.ts` (28 tests), tous les cas du tableau. Les conflits sont essayés dans tous les ordres, jusqu'à quatre lignes, plus une chaîne de 3 000 lignes. À chaque essai de batterie en double : lignes perdues toutes comptées, aucun lien orphelin, autre batterie intacte, `derniere_sauvegarde` effacée.
-- `revue-robustesse.test.ts` : 3 `it.failing` devenus `it`. Durée : environ 34 s → 15 s. Aucun cas retiré : chaque fichier abîmé est toujours analysé et contrôlé. Seule l'écriture en base est sautée quand les données à écrire sont exactement celles déjà importées dans le même test. Les comparaisons égales passent par un raccourci.
+- `revue-robustesse.test.ts` : 3 `it.failing` devenus `it`. Durée : 34 s avant, 16 à 23 s après selon la charge du PC. Aucun cas retiré : chaque fichier abîmé est toujours analysé et contrôlé. Seule l'écriture en base est sautée quand les données à écrire sont exactement celles déjà importées dans le même test. Les comparaisons égales passent par un raccourci.
 
 ### Résultats (Windows)
 - `npm run verifier` : passe, `expo-doctor` 20/20. 55 suites, 1 926 tests verts, 6 sautés (aucun dans `tests/sauvegarde`). 100 % des lignes de `src/sauvegarde`.
