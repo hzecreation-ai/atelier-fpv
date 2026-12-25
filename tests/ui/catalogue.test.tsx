@@ -1,5 +1,5 @@
 /** Écrans du catalogue (ticket 013) : accueil, catégorie, fiche. */
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent, screen } from 'expo-router/testing-library';
 import Storage from 'expo-sqlite/kv-store';
 import { Dimensions, Linking } from 'react-native';
 
@@ -9,14 +9,17 @@ import fr from '@/i18n/fr.json';
 import { CLE_TAILLE } from '@/ui/catalogue/taille';
 
 import { fichiersDe1500Pieces } from '../jeux/catalogue';
-import { lancerAppli, onglets, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
+import './donnees-appli'; // dès le départ : il ajoute un `beforeAll`
+import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
+jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 jest.mock('expo-sqlite/kv-store', () => ({
   __esModule: true,
   default: {
     getItemSync: jest.fn((cle: string) => mockStockage.get(cle) ?? null),
     setItemSync: jest.fn((cle: string, valeur: string) => void mockStockage.set(cle, valeur)),
+    removeItemSync: jest.fn((cle: string) => mockStockage.delete(cle)),
   },
 }));
 
@@ -25,11 +28,6 @@ const XING = 'moteur-iflight-xing2-2306-1755kv';
 
 const utiliser = (...fichiers: object[]) =>
   jest.spyOn(chargeur, 'chargerCatalogue').mockReturnValue(chargeur.creerCatalogue(fichiers));
-const ouvrir = async (adresse: string) => {
-  const rendu = await renderRouter('./app', { initialUrl: adresse });
-  await act(async () => {});
-  return rendu;
-};
 const appuyer = async (nom: string | RegExp) => fireEvent.press(await screen.findByRole('button', { name: nom }));
 const chercher = async (texte: string) => fireEvent.changeText(screen.getByLabelText(fr.cat.recherche), texte);
 /** Noms lus des rangs affichés qui ouvrent une fiche ou une catégorie. */
@@ -56,18 +54,19 @@ describe('accueil', () => {
     expect(onglets()).toHaveLength(4);
     const nombre = (categorie: string) =>
       reel.pieces.filter((piece) => piece.categorie === categorie && !piece.retiree).length;
-    expect(rangs()).toEqual(
-      ['chassis', 'moteur', 'helice', 'esc', 'fc', 'batterie', 'camera', 'vtx', 'recepteur'].map(
+    expect(rangs()).toEqual([
+      'Mes pièces, 0 pièce',
+      ...['chassis', 'moteur', 'helice', 'esc', 'fc', 'batterie', 'camera', 'vtx', 'recepteur'].map(
         (categorie) =>
           `${fr.cat.categorie[categorie as keyof typeof fr.cat.categorie]}, ${nombre(categorie)} pièces`,
       ),
-    );
+    ]);
     await appuyer(fr.plus.titre);
     expect(await screen.findByRole('header', { name: fr.reglages.titre })).toBeTruthy();
   });
 
   it('« xing 2306 » : les moteurs iFlight 2306, sous « Moteurs » ; effacer ramène les catégories', async () => {
-    await ouvrir('/plus/catalogue');
+    await ouvrirEcran('/plus/catalogue');
     await chercher('xing 2306');
     expect(screen.getAllByRole('header').map((titre) => titre.props.children)).toEqual([
       fr.cat.titre,
@@ -79,13 +78,13 @@ describe('accueil', () => {
     expect(rangs().every((nom) => /^XING.*2306.*, iFlight, /.test(nom))).toBe(true);
 
     await appuyer(fr.cat['recherche.effacer.a11y']);
-    expect(rangs()).toHaveLength(9);
+    expect(rangs()).toHaveLength(10); // « Mes pièces » et les 9 catégories
     expect(screen.queryByText('XING2 2306 1755KV')).toBeNull();
   });
 
   it('ignore le filtre de taille gardé ; sans résultat, aucune action', async () => {
     mockStockage.set(CLE_TAILLE, '65mm');
-    await ouvrir('/plus/catalogue');
+    await ouvrirEcran('/plus/catalogue');
     await chercher('xing2 2306 1755');
     expect(screen.getByText('XING2 2306 1755KV')).toBeTruthy();
     await chercher('zzzz');
@@ -94,7 +93,7 @@ describe('accueil', () => {
   });
 
   it('une fiche ouverte depuis la recherche y ramène, texte gardé', async () => {
-    await ouvrir('/plus/catalogue');
+    await ouvrirEcran('/plus/catalogue');
     await chercher('xing2 2306 1755');
     await appuyer(/^XING2 2306 1755KV/);
     expect(await screen.findByText(fr.cat.poids.moteur)).toBeTruthy();
@@ -113,7 +112,7 @@ describe('catégorie', () => {
 
   it('triée par nom, nombres compris ; compte juste ; pièce retirée absente', async () => {
     utiliser(FICHIER);
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     expect(rangs()).toEqual([
       'Ambre 1103, Martinet, 1S seulement, 30 grammes',
       'Hélios 2207 900KV, Écureuil, 4S à 6S, 30 grammes',
@@ -129,7 +128,7 @@ describe('catégorie', () => {
     ['martinet', 1],
   ])('recherche « %s », sans accents ni casse, nom et marque', async (texte, nombre) => {
     utiliser(FICHIER);
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await chercher(texte);
     expect(rangs()).toHaveLength(nombre);
     expect(screen.getByText(nombre === 1 ? '1 pièce' : `${nombre} pièces`)).toBeTruthy();
@@ -137,7 +136,7 @@ describe('catégorie', () => {
 
   it('filtre : une pièce à deux classes est dans les deux ; choix repris après relance', async () => {
     utiliser(FICHIER);
-    const premiere = await ouvrir('/catalogue/moteur');
+    const premiere = await ouvrirEcran('/catalogue/moteur');
     await appuyer('Quad : toutes tailles');
     expect(screen.getAllByRole('radio').map((choix) => choix.props.accessibilityLabel.replace(/\u00A0/g, ' '))).toEqual([
       'Toutes tailles', // majuscule dans la liste ouverte seulement
@@ -156,14 +155,14 @@ describe('catégorie', () => {
     expect(rangs()).toEqual([expect.stringContaining('1900KV')]);
     await premiere.unmount();
 
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     expect(screen.getByRole('button', { name: 'Quad : 3,5 pouces' })).toBeTruthy();
     expect(rangs()).toHaveLength(1);
   });
 
   it.each(['12po', ''])('taille enregistrée inconnue (« %s ») : toutes tailles', async (valeur) => {
     mockStockage.set(CLE_TAILLE, valeur);
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     expect(screen.getByRole('button', { name: 'Quad : toutes tailles' })).toBeTruthy();
   });
 
@@ -172,7 +171,7 @@ describe('catégorie', () => {
     jest.mocked(Storage.setItemSync).mockImplementationOnce(() => {
       throw new Error('plus de place');
     });
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await appuyer('Quad : toutes tailles');
     await fireEvent.press(screen.getByRole('radio', { name: 'Whoop 75 mm' }));
     expect(rangs()).toHaveLength(1);
@@ -181,7 +180,7 @@ describe('catégorie', () => {
   it('aucun résultat : « toutes les tailles » seulement avec un filtre, et garde le texte cherché', async () => {
     mockStockage.set(CLE_TAILLE, '5po');
     utiliser(FICHIER);
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await chercher('ambre');
     expect(screen.getByText(fr.cat.vide.titre)).toBeTruthy();
     expect(screen.queryByText(/^0 pièce/)).toBeNull();
@@ -198,13 +197,13 @@ describe('catégorie', () => {
 
   it('une carte tout-en-un le dit dans la liste', async () => {
     utiliser(fichierFictif([pieceMinimale('fc', { caracteristiques: { roles_integres: ['esc', 'vtx', 'recepteur'] } })]));
-    await ouvrir('/catalogue/fc');
+    await ouvrirEcran('/catalogue/fc');
     expect(screen.getByText('Intègre aussi : ESC, VTX, récepteur')).toBeTruthy();
   });
 
   it('zones tactiles d’au moins 48, rangs d’au moins 56', async () => {
     utiliser(FICHIER);
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await chercher('helios');
     await appuyer('Quad : toutes tailles');
     for (const zone of [...screen.getAllByRole('button'), ...screen.getAllByRole('radio')]) {
@@ -217,7 +216,7 @@ describe('catégorie', () => {
   it('police agrandie : le poids passe sous le nom', async () => {
     utiliser(FICHIER);
     Dimensions.set({ window: { width: 320, height: 700, scale: 2, fontScale: 2 } });
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     expect(styleDe(screen.getByRole('button', { name: /^Ambre/ })).flexDirection).toBe('column');
   });
 });
@@ -226,7 +225,7 @@ describe('fiche', () => {
   it('XING2 2306 1755KV : valeurs, poussée manquante expliquée, réserve, source ; retour à « Moteurs »', async () => {
     const piece = reel.pieceParId(XING);
     if (!piece) throw new Error('pièce absente');
-    await ouvrir(`/catalogue/piece/${XING}`);
+    await ouvrirEcran(`/catalogue/piece/${XING}`);
     expect(screen.getByRole('header', { name: 'XING2 2306 1755KV' })).toBeTruthy();
     expect(screen.getByText('iFlight · Moteur · 5 pouces')).toBeTruthy();
     expect(screen.getByLabelText("Poids d'un seul moteur, 32,5 grammes")).toBeTruthy();
@@ -247,7 +246,7 @@ describe('fiche', () => {
 
   it('le lien ouvre l’adresse de la source telle quelle', async () => {
     const ouverture = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('aucun navigateur'));
-    await ouvrir(`/catalogue/piece/${XING}`);
+    await ouvrirEcran(`/catalogue/piece/${XING}`);
     await fireEvent.press(screen.getByRole('link', { name: 'Voir la source (shop.iflight.com)' }));
     expect(ouverture.mock.calls).toEqual([[reel.pieceParId(XING)?.source.url]]);
     expect(screen.getByRole('header', { name: 'XING2 2306 1755KV' })).toBeTruthy();
@@ -269,7 +268,7 @@ describe('fiche', () => {
         }),
       ]),
     );
-    await ouvrir('/catalogue/piece/fc-minimal');
+    await ouvrirEcran('/catalogue/piece/fc-minimal');
     expect(screen.getByText('Intègre aussi : ESC, VTX')).toBeTruthy();
     expect(screen.getByText(fr.cat.fiche.retiree)).toBeTruthy();
     expect(screen.getByText(fr.cat.reserve.courant_esc_ambigu)).toBeTruthy();
@@ -283,14 +282,14 @@ describe('fiche', () => {
     utiliser(
       fichierFictif([pieceMinimale('recepteur', { source: { type: 'mesure_porteur', verifie_le: '2026-12-25' } })]),
     );
-    await ouvrir('/catalogue/piece/recepteur-minimal');
+    await ouvrirEcran('/catalogue/piece/recepteur-minimal');
     expect(screen.getByText("Mesurée par l'équipe d'Atelier FPV le 25 décembre 2026.")).toBeTruthy();
     expect(screen.queryByRole('link')).toBeNull();
     expect(screen.queryByText(fr.commun.donnee_manquante)).toBeNull(); // poids et source seulement
   });
 
   it.each(['/catalogue/piece/inconnue', '/catalogue/inconnue'])('%s : ramène au catalogue', async (adresse) => {
-    await ouvrir(adresse);
+    await ouvrirEcran(adresse);
     expect(await screen.findByRole('header', { name: fr.cat.titre })).toBeTruthy();
   });
 });
@@ -298,9 +297,9 @@ describe('fiche', () => {
 describe('1 500 pièces d’essai', () => {
   it('comptes, tri, filtre et recherche justes ; seules les lignes proches de l’écran sont dessinées', async () => {
     utiliser(...fichiersDe1500Pieces());
-    await ouvrir('/plus/catalogue');
+    await ouvrirEcran('/plus/catalogue');
     expect(rangs().map((nom) => nom.split(', ')[1])).toEqual(
-      [150, 300, 150, 150, 150, 150, 150, 150, 150].map((nombre) => `${nombre} pièces`),
+      ['0 pièce', ...[150, 300, 150, 150, 150, 150, 150, 150, 150].map((nombre) => `${nombre} pièces`)],
     );
     await appuyer('Moteurs, 300 pièces');
     expect(await screen.findByText('300 pièces')).toBeTruthy();
@@ -323,7 +322,7 @@ describe('erreur de lecture', () => {
       const lecture = jest.spyOn(chargeur, 'chargerCatalogue').mockImplementation(() => {
         throw new Error('illisible');
       });
-      await ouvrir(adresse);
+      await ouvrirEcran(adresse);
       expect(screen.getByText(fr.cat.erreur)).toBeTruthy();
       await appuyer(fr.commun.reessayer);
       expect(screen.getByText(fr.cat.erreur)).toBeTruthy();
@@ -337,11 +336,11 @@ describe('erreur de lecture', () => {
 describe('version diffusée', () => {
   it('« Plus » ne montre pas le catalogue, ou le montre avec le calculateur', async () => {
     simulerVersionDiffusee();
-    const cachee = await ouvrir('/plus');
+    const cachee = await ouvrirEcran('/plus');
     expect(screen.queryByRole('button', { name: fr.cat.titre })).toBeNull();
     await cachee.unmount();
     simulerVersionDiffusee('calculateur');
-    await ouvrir('/plus');
+    await ouvrirEcran('/plus');
     expect(screen.getByRole('button', { name: fr.cat.titre })).toBeTruthy();
   });
 
@@ -349,7 +348,7 @@ describe('version diffusée', () => {
     'lien direct vers %s : « Plus », avec ses onglets',
     async (adresse) => {
       simulerVersionDiffusee('batteries');
-      await ouvrir(adresse);
+      await ouvrirEcran(adresse);
       expect(onglets()).toEqual(['Batteries', 'Plus']);
       expect(screen.getByRole('tab', { selected: true }).props.accessibilityLabel).toBe('Plus');
       expect(screen.getByRole('header', { name: fr.plus.titre })).toBeTruthy();
