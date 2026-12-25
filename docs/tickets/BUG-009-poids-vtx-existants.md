@@ -17,7 +17,7 @@
 
 Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 
-**Manta 5** (PO) : TBS annonce aussi 133 g, peut-être sans TPU. Vérifier d'abord que les deux chiffres décrivent la même version. Si oui et que rien ne tranche, la pièce passe en `retiree` ; elle n'est pas corrigée au hasard.
+**Manta 5** (PO, remplacé le 2026-12-25 par la réponse en fin de fiche) : la pièce reste, à 175 g. La première règle la passait en `retiree` si rien ne tranchait.
 
 ## Attendu
 - [x] Chaque valeur est relue sur la page du fabricant avant d'être changée ; la source devient celle du fabricant. Exception : Master 5 V2, page du fabricant introuvable.
@@ -30,8 +30,8 @@ Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 |---|---|---|
 | `vtx-rush-tank-solo-1-6w` | 11,4 → **12 g**, source Rush, réserve `poids_sans_cable` | « Weight: 12g (without cable) » |
 | `vtx-hdzero-whoop-lite` | 4,5 → **4,9 g** avec câbles, comme le Whoop V2 ; source HDZero ; entraxe 25,5 mm et 3-12,6 V ajoutés | « 4.9 g (4.6 g w/o wires) », colonne « Whoop Lite » |
-| `chassis-axisflying-manta-5` | **`retiree`**, valeurs inchangées | voir ci-dessous |
-| `chassis-speedybee-master-5-v2` | **`retiree`** ; réserve `poids_sans_tpu` enlevée, entraxe moteur 16 mm ajouté | voir ci-dessous |
+| `chassis-axisflying-manta-5` | 133 → **175 g**, réserves `poids_avec_tpu` et `poids_approche` (PO) | voir ci-dessous |
+| `chassis-speedybee-master-5-v2` | **140 g** gardés ; réserve `poids_sans_tpu` enlevée, `poids_approche` seule ; entraxe moteur 16 mm ajouté (PO) | voir ci-dessous |
 | `recepteur-happymodel-es900-dual-rx` | marque « Happymodel » | – |
 | Argus Eco 60A | **non traité ici** : `esc.json` est au [BUG-011](BUG-011-courant-esc-existants.md). Contradiction 15,7 / 13,5 g à noter dans sa remarque | – |
 
@@ -42,15 +42,17 @@ Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 ### Points d'attention pour la revue
 - **Whoop Lite** : dans le tableau de HDZero, l'entraxe et la tension ne sont écrits que pour le V2, la case du Lite est vide. Lu comme « identique » : c'est notre déduction, appuyée par la boutique (1-3S, « 25.5x25.2 »).
 - **Tank Solo** : Rush ne parle pas en S ; 2-8S reste celui de Pyrodrone, page non rouverte.
-- **Au choix du PO** : remettre plus tard la Manta 5 à 175 g avec `poids_avec_tpu`, d'après la balance, et le Master 5 V2 à 140 g sans rien dire du TPU. Un retrait s'annule en enlevant `retiree`.
-- Pièces retirées : absentes de la recherche ; un build existant les garde, avec leur ancien poids et la mention « Retirée ».
+- **Manta 5 et Master 5 V2** : retirés dans un premier commit, remis ensuite sur décision du PO. Un build existant avec la Manta 5 gagne 42 g : son temps de vol baisse (quad BlackBird V4 des tests : 6,1 → 5,7 min).
+- **À faire peser** par le pilote expérimenté, s'il les a : les deux châssis, avec et sans leurs pièces imprimées.
+- Règle « deux poids pour la même version » ajoutée à `docs/catalogue.md` et au registre de `docs/sources.md`, en [P].
 
 ### Lecture des pages
 `curl`, User-Agent `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu avant chaque site ; aucun refus. L'hébergeur des images d'Axisflying n'a pas de `robots.txt` (404). flywoo.net : aucune demande.
 
 ### Tests
-- `tests/domaine/catalogue-bug-009.test.ts`, 6 tests, rouges avant la correction : valeurs, retraits, écriture des marques dans tout le catalogue.
-- Types et lint sans erreur, **82 suites, 3 853 tests verts** (suite lancée seule, aucun dépassement de 5 s), `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+- `tests/domaine/catalogue-bug-009.test.ts`, 5 tests ; première version rouge avant la correction : valeurs, réserves des deux châssis, écriture des marques dans tout le catalogue.
+- `tests/domaine/catalogue-builds.test.ts` : poids, courant et temps du quad BlackBird V4 recalculés à la main avec 175 g.
+- Après la décision du PO : types et lint sans erreur, **82 suites, 3 852 tests verts** (suite lancée seule, aucun dépassement de 5 s). `expo-doctor` 20/20 et export Android et iOS réussis avant cette décision, non relancés depuis.
 - `versionCatalogue` non changé : à faire à la fusion.
 
 Non vérifié sur appareil. CI non exécutée.
@@ -75,3 +77,25 @@ Non vérifié sur appareil. CI non exécutée.
 - Types et lint sans erreur, 82 suites, 3 853 tests verts en même temps que l'export, `expo-doctor` 20/20, export réussi.
 - Contre-épreuve : ancien poids du Tank Solo et ancienne marque remis dans les données, les tests concernés échouent ; annulée.
 - Pages : rushfpv.net et hd-zero.com, `robots.txt` lu d'abord, client `catalogue-reader/1.0 (automated AI assistant)`, aucun refus. Aucune demande à flywoo.net.
+
+## Manta 5 et Master 5 V2 : réponse du PO (2026-12-25) [P]
+Les deux châssis restent au catalogue.
+
+| Pièce | Poids | Réserves | `retiree` |
+|---|---|---|---|
+| `chassis-axisflying-manta-5` | **175 g** | `poids_avec_tpu`, `poids_approche` | à enlever |
+| `chassis-speedybee-master-5-v2` | **140 g** | `poids_approche` seule | à enlever |
+
+- **Manta 5** : l'image True X de la page source dit 175 ± 5 g. La Squashed X annonce le même poids et pèse 173,5 g sur la balance. Les 133 g ne sont confirmés par aucune pesée. Retirer la pièce laisserait 133 g dans les builds existants, donc un temps de vol trop optimiste ; se tromper de 42 g en trop est du côté prudent. `poids_avec_tpu` est déduit de la Squashed X.
+- **Master 5 V2** : trois boutiques d'accord sur environ 140 g, en désaccord seulement sur ce que le poids compte. Ni « avec » ni « sans » TPU n'est prouvé. Risque restant accepté : quad un peu sous-estimé si le TPU n'est pas compté. Pas de `piece_arretee`.
+
+Remarque exacte, Manta 5 :
+> Poids contradictoire sur la page : 133 g dans le texte, 175 ± 5 g sur l'image de la même version (True X). 175 g retenu : même poids annoncé pour la Squashed X, pesée 173,5 g avec ses pièces imprimées. Pièces imprimées comprises : déduit de la Squashed X.
+
+Remarque exacte, Master 5 V2 :
+> Environ 140 g dans trois boutiques, page du fabricant introuvable. Contenu contradictoire : « including non-3D printed parts » chez Lumenier, « including hardware & TPU » chez MyFPVStore, sans précision chez HobbyRC. Entraxe moteur d'après MyFPVStore.
+
+Règle à ajouter à `docs/catalogue.md` :
+> **Deux poids pour la même version** : retenir celui qu'une pesée du fabricant confirme, même sur une version sœur annoncée au même poids, avec `poids_approche`. Si rien ne tranche, `retiree`. Si seul le contenu du poids est contradictoire (TPU, visserie), garder le poids avec `poids_approche`, sans code sur le contenu.
+
+À faire : `chassis.json` (adresse de l'image True X dans les sources complémentaires de la Manta 5) ; tests (175 g, 140 g, réserves exactes, pas de `retiree`) ; fiche (tableau, règle « Manta 5 (PO) », points d'attention) ; `docs/sources.md`, règle en [P], « relu par un pro : non » ; faire peser les deux châssis par le pilote expérimenté s'il les a.
