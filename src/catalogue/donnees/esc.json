@@ -924,6 +924,7 @@
         "type": "fabricant",
         "url": "https://www.team-blacksheep.com/product/lucid-4in1",
         "remarque": "Fixation 39,5 x 16 mm sur la carte ; 30,5 et 20 mm avec les supports fournis. La page ne dit pas si le poids compte ces supports.",
+        "reserves": ["entraxe_avec_support"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -945,6 +946,7 @@
         "type": "fabricant",
         "url": "https://www.team-blacksheep.com/product/lucid-8s4in1",
         "remarque": "Fixation 39,5 x 16 mm sur la carte ; 30,5 et 20 mm avec les supports fournis. La page ne dit pas si le poids compte ces supports.",
+        "reserves": ["entraxe_avec_support"],
         "verifie_le": "2026-12-25"
       }
     },

@@ -41,7 +41,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `recepteur` | aucun | – |
 
 ## Pièges
-- **Plusieurs entraxes** pour un moteur, un ESC, une FC ou un VTX : le premier annoncé dans `entraxe_mm`, les suivants dans `autres_entraxes_mm`, avec les supports fournis s'il en faut. Seulement des valeurs publiées. Autre fixation sans valeur publiée, ou qui ne se décrit pas par un entraxe (« 2 trous M2 à 9 mm ») : code `autre_entraxe`, jamais avec le champ.
+- **Plusieurs entraxes** pour un moteur, un ESC, une FC ou un VTX : le premier annoncé dans `entraxe_mm`, les suivants dans `autres_entraxes_mm`, avec les supports fournis s'il en faut. Seulement des valeurs publiées. Autre fixation sans valeur publiée, ou qui ne se décrit pas par un entraxe (« 2 trous M2 à 9 mm ») : code `autre_entraxe`, jamais avec le champ. Un des entraxes demande un support ou une plaque d'après la source : code `entraxe_avec_support`, avec le champ.
 - **Hélice du châssis** : deux champs différents, à remplir tous les deux si les deux sont publiés.
   - `helice_max_po` : la fiche annonce un maximum (« max 5.1" », « up to 5.1" ») ou une plage (« 5-5.1" », prendre la borne haute).
   - `helice_conseillee_po` : une seule taille sans le mot maximum (« 5" », « suitable propeller size: 5" »).
@@ -104,6 +104,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `support_19` | caméra | – |
 | `alimentation` | caméra, VTX | – |
 | `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent, `autres_entraxes_mm` absent |
+| `entraxe_avec_support` | ESC, FC, VTX | `autres_entraxes_mm` présent |
 | `courant_esc_ambigu` | ESC, FC avec `esc` intégré | `courant_continu_a` absent |
 | `decharge_max` | batterie | `c` absent |
 | `vtx_walksnail` | caméra | – |

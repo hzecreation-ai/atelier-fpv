@@ -121,6 +121,7 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
       (c) => c.entraxe_mm !== undefined && c.autres_entraxes_mm === undefined,
     ],
   },
+  entraxe_avec_support: { categories: ['esc', 'fc', 'vtx'], condition: avec('autres_entraxes_mm') },
   courant_esc_ambigu: {
     categories: ['esc', 'fc'],
     condition: [

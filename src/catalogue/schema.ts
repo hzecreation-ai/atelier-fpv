@@ -191,6 +191,7 @@ export const CODES_RESERVE = [
   'support_19',
   'alimentation',
   'autre_entraxe',
+  'entraxe_avec_support',
   'courant_esc_ambigu',
   'decharge_max',
   'vtx_walksnail',

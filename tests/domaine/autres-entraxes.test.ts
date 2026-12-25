@@ -136,3 +136,13 @@ describe('contrôle 2 : moteur', () => {
     }
   });
 });
+
+it('catalogue : quatre pièces, et elles seules, préviennent qu’un entraxe demande un support', () => {
+  const pieces = chargerCatalogue().pieces.filter((p) => p.source.reserves?.includes('entraxe_avec_support'));
+  expect(pieces.map((p) => p.id).sort()).toEqual([
+    'esc-tbs-lucid-6s-60a-4-en-1',
+    'esc-tbs-lucid-8s-60a-4-en-1',
+    'vtx-hglrc-zeus-nano-350mw',
+    'vtx-matek-vtx-mini',
+  ]);
+});

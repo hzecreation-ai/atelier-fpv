@@ -1318,6 +1318,7 @@
         "type": "boutique",
         "url": "https://www.rotorama.com/product/hglrc-zeus-nano-vtx-25-350mw",
         "remarque": "Accepte aussi 16 x 16 et 20 x 20 mm, avec sa plaque sécable.",
+        "reserves": ["entraxe_avec_support"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1607,7 +1608,7 @@
         "type": "fabricant",
         "url": "https://www.mateksys.com/?portfolio=vtx-mini",
         "remarque": "Poids « VTX-mini only », sans antenne ni plaque. Accepte aussi 30,5 x 30,5 mm avec sa plaque. Page marquée « (EOL) ».",
-        "reserves": ["piece_arretee", "poids_sans_antenne"],
+        "reserves": ["piece_arretee", "poids_sans_antenne", "entraxe_avec_support"],
         "verifie_le": "2026-12-25"
       }
     },
