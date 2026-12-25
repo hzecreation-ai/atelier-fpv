@@ -58,6 +58,7 @@ Un fichier qui lance l'appli appelle `prechargerAppli()` : le premier lancement 
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/catalogue.test.tsx` | accueil, catégorie et fiche dans la vraie appli : comptes, recherche, filtre gardé, tri, aucun résultat, erreur et « Réessayer », lien de la source, pièce retirée, retours, 1 500 pièces d'essai ; version diffusée : entrée cachée, liens directs ramenés à « Plus » |
+| `tests/ui/catalogue-limites.test.tsx` | caractères spéciaux, espaces, texte de 5 000 lettres ; stockage en panne à chaque appel ; retours sans rien derrière ; version diffusée sans aucune fonction ; adresses de source avec paramètres, aucune requête de l'appli |
 | `tests/ui/fiches-catalogue.test.tsx` | fiche de **chaque** pièce livrée : ni 0, ni vide, ni « OK », ni nom de champ, ni `source.remarque` ; données absentes et valeurs de chaque catégorie |
 | `tests/i18n/textes-catalogue.test.ts` | textes mot pour mot ceux du §5.1 de la maquette ; liste fermée de ceux qui arrivent au 014 et au 015 |
 | `tests/ui/apparence-sauvegarde.test.ts` | complété : filtre de taille absent de la sauvegarde, inchangé par un import |

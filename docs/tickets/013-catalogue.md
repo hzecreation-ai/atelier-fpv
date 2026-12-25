@@ -110,3 +110,45 @@ Ajout et correction (014), choix pour un build (015), saisie d'une poussée (016
 - Dans le navigateur, le texte du champ de recherche ne suit pas la police agrandie simulée : à regarder sur le téléphone.
 - Date du 1er du mois : « 1 janvier 2027 », sans « 1er » (format du système).
 - Une adresse inconnue de l'appli ouvre toujours la page d'erreur du routeur, en anglais (déjà noté au 012).
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun bloquant, aucun important. **Non vérifié sur appareil**, non vérifié sur iPhone : les quatre points du S25 et la validation des captures par le porteur restent à faire avant la PR.
+
+### Résultats
+- Types, lint, expo-doctor (20/20), export Android + iOS : verts. Tests : 74 suites et 3 378 réussis avant ajout ; 75 suites et 3 396 réussis après, suite complète rejouée 3 fois pendant que types et lint tournaient.
+- 18 tests ajoutés : `tests/ui/catalogue-limites.test.tsx`. Aucun code de production modifié.
+- Les 14 critères « vérifiés par des tests » sont remplis.
+
+### Points contrôlés
+- **Textes** : ceux du §5.1 comparés mot pour mot par un test ; ceux du 014 et du 015 dans une liste fermée. `cat.poids.a11y` reste à valider par le PO.
+- **Données absentes, noms de champ, `source.remarque`** : contrôlés sur la fiche de chaque pièce livrée.
+- **Liens directs, version diffusée** : catalogue, catégorie (même inconnue), fiche et démonstration mènent à « Plus », utilisable. Constaté par les tests et dans l'export web diffusé.
+- **Navigation du 012** : ses tests passent. Fiche → catégorie → catalogue → « Plus » marche aussi quand l'appli est ouverte par un lien.
+- **Source** : adresse exacte, paramètres compris ; aucune requête de l'appli ; ni « acheter », ni prix, ni ajout à l'adresse.
+- **Filtre et recherche** : relance, valeur inconnue, panne de lecture et d'écriture, accents composés, caractères spéciaux, espaces, texte de 5 000 lettres. « Réessayer » relit vraiment.
+- **Accessibilité** : zones ≥ 48 mesurées dans le navigateur à 320 et 412 ; rangs lus d'un bloc ; couleurs prises dans les paires déjà contrôlées au 012.
+- **Captures** : les 44 regardées, plus des essais en terrain à 320 (police × 1,3 et × 2) et 412 (× 2). Rien de coupé ni superposé sur les écrans du catalogue.
+- **`prechargerAppli()`** : ne masque rien. Sans lui, les mêmes tests passent ; un lancement cassé fait échouer 67 tests.
+
+### Mineur (non bloquant)
+1. **Virgule décimale dans la recherche** : « 2306,5 » ne trouve rien, « 2306.5 » trouve les moteurs. 69 noms du catalogue ont un point décimal, alors que l'appli affiche partout la virgule. Même chose pour `5”` (guillemet courbe, que le clavier iPhone peut mettre) au lieu de `5"`. Vient de `rechercher` (005), hors critères : au PO de décider.
+2. **Écart titre-champ** dans une catégorie : 12, contre 16 sur la planche et à l'accueil. Le champ bouge de 4 d'un écran à l'autre (`entete` de `[categorie].tsx`).
+3. Rangs à deux lignes un peu plus hauts que la planche (marge de 12 au lieu de 10).
+4. À 320 et police × 2, « Voir la source (webleedfpv.com) » dépasse de 3 dans la marge de droite, sans être coupé.
+5. En police agrandie, « 5 / pouces » ou « 25 / décembre » peuvent se couper entre le nombre et le mot.
+
+### Choix non dessinés, à montrer au porteur
+- **Liste des tailles** : elle s'ouvre sous le bouton et pousse la liste vers le bas. Lisible et sobre ; ses lignes commencent par une minuscule (« toutes tailles »), car le texte fixé sert aussi dans « Quad : … ».
+- Les autres choix du tableau « Choix faits » sont cohérents avec la maquette. Absents comme prévu jusqu'au 014 : « Mes pièces », « Ajouter cette pièce », le texte d'aide sans résultat, « Corriger cette pièce ».
+
+### Contre-épreuves
+Douze modifications, toutes annulées. Dix cassaient le code et sont détectées : redirection du catalogue, adresse modifiée, remarque affichée, manque affiché 0, filtre non gardé, lecture non protégée, « Réessayer » sans effet, zone trop petite, tri absent, lancement cassé. Les deux autres ne font rien échouer :
+- retrait de `prechargerAppli()`, résultat attendu ;
+- retrait de `redirectTo="index"` dans `plus/_layout.tsx` : le routeur revient déjà à « Plus » sans lui.
+
+**À surveiller** : pendant la contre-épreuve du tri, le test « « Plus » → « Catalogue » » a aussi échoué une fois, sans lien visible avec le tri. Non reproduit (seul avec la même modification, 3 fois sur le code normal, 3 suites complètes). Cause non établie ; poste chargé à ce moment-là.
+
+### Non vérifié
+- Tout le S25 : mode avion, durées avec 1 500 pièces, fluidité, police au maximum (le texte du champ de recherche ne suit pas la police simulée dans le navigateur), clavier, TalkBack, ouverture réelle du navigateur.
+- iPhone.
