@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.6",
+  "versionCatalogue": "2026.12.7",
   "pieces": [
     {
       "id": "recepteur-geprc-elrs-nano",
@@ -383,6 +383,615 @@
         "url": "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/",
         "remarque": "Poids sans antenne.",
         "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-rp1-v2",
+      "categorie": "recepteur",
+      "nom": "RP1 V2",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 2.2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/rp1-expresslrs-2-4ghz-nano-receiver",
+        "remarque": "Poids avec antenne.",
+        "reserves": ["poids_avec_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-rp3-v2",
+      "categorie": "recepteur",
+      "nom": "RP3 V2",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 4.6,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/rp3-expresslrs-2-4ghz-nano-receiver",
+        "remarque": "Poids avec les deux antennes.",
+        "reserves": ["poids_avec_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-rp3-h",
+      "categorie": "recepteur",
+      "nom": "RP3-H",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5.1,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/rp3-h-expresslrs-2-4ghz-nano-receiver",
+        "remarque": "Poids avec les deux antennes.",
+        "reserves": ["poids_avec_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-rp4td-m",
+      "categorie": "recepteur",
+      "nom": "RP4TD-M",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/rp4td-m-expresslrs-2-4ghz-mini-true-diversity-receiver",
+        "remarque": "Poids sans antenne (3,3 g avec les deux).",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-xr4",
+      "categorie": "recepteur",
+      "nom": "XR4",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/xr4-gemini-xrossband-dual-band-expresslrs-receiver",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-dbr4",
+      "categorie": "recepteur",
+      "nom": "DBR4",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 2.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/dbr4-dual-band-xross-gemini-expresslrs-receiver",
+        "remarque": "Poids sans antenne (5,3 g avec).",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-bandit-br1",
+      "categorie": "recepteur",
+      "nom": "Bandit BR1 915MHz",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 2.9,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/bandit-br1-expresslrs-receiver",
+        "remarque": "Poids avec antenne.",
+        "reserves": ["poids_avec_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-bandit-br3",
+      "categorie": "recepteur",
+      "nom": "Bandit BR3 915MHz",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/bandit-br3-expresslrs-receiver",
+        "remarque": "Poids avec les antennes.",
+        "reserves": ["poids_avec_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-r81-v2",
+      "categorie": "recepteur",
+      "nom": "R81 V2",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://radiomasterrc.com/products/r81-receiver",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-betafpv-elrs-lite-2-4g-antenne-plate-v1-2",
+      "categorie": "recepteur",
+      "nom": "ELRS Lite 2.4G V1.2 (antenne plate)",
+      "marque": "BETAFPV",
+      "classes": ["5po", "3.5po", "65mm", "75mm"],
+      "poids_g": 0.46,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://betafpv.com/products/elrs-lite-receiver",
+        "remarque": "Antenne intégrée à la carte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-betafpv-elrs-lite-2-4g-antenne-tour",
+      "categorie": "recepteur",
+      "nom": "ELRS Lite 2.4G (antenne tour)",
+      "marque": "BETAFPV",
+      "classes": ["5po", "3.5po", "65mm", "75mm"],
+      "poids_g": 0.47,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://betafpv.com/products/elrs-lite-receiver",
+        "remarque": "Antenne intégrée à la carte. Version « discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-betafpv-superd-elrs-2-4g",
+      "categorie": "recepteur",
+      "nom": "SuperD ELRS 2.4G",
+      "marque": "BETAFPV",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.1,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://betafpv.com/products/superd-elrs-2-4g-diversity-receiver",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-betafpv-superd-elrs-900m",
+      "categorie": "recepteur",
+      "nom": "SuperD ELRS 868/915MHz",
+      "marque": "BETAFPV",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://betafpv.com/products/superd-elrs-2-4g-diversity-receiver",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-betafpv-superx-mono",
+      "categorie": "recepteur",
+      "nom": "SuperX Mono ELRS",
+      "marque": "BETAFPV",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.82,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://betafpv.com/products/superx-elrs-gemini-xross-receiver",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-betafpv-superx-nano",
+      "categorie": "recepteur",
+      "nom": "SuperX Nano ELRS",
+      "marque": "BETAFPV",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.45,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://betafpv.com/products/superx-elrs-gemini-xross-receiver",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-frsky-xm-plus-sbus",
+      "categorie": "recepteur",
+      "nom": "XM+ SBUS",
+      "marque": "FrSky",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.6,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://betafpv.com/products/frsky-xm-sbus-mini-receiver",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids. Page de BETAFPV, qui le vend.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-crossfire-micro-rx-v2",
+      "categorie": "recepteur",
+      "nom": "Crossfire Micro RX V2",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 3.2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/crossfire-mrx",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-crossfire-nano-rx-pro",
+      "categorie": "recepteur",
+      "nom": "Crossfire Nano RX Pro",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/crossfire-nano-pro",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-crossfire-nano-rx-se",
+      "categorie": "recepteur",
+      "nom": "Crossfire Nano RX SE",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/crossfire-nano-se",
+        "remarque": "Semble être le Crossfire Nano RX, vendu avec l'antenne Immortal-T V2 ; même poids. La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-crossfire-diversity-nano-rx",
+      "categorie": "recepteur",
+      "nom": "Crossfire Diversity Nano RX",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.8,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/xf-nano-div-rx",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-tracer-nano-rx",
+      "categorie": "recepteur",
+      "nom": "Tracer Nano RX",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tracer-nanorx",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-elrs-ed12",
+      "categorie": "recepteur",
+      "nom": "ELRS ED12",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.38,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/elrs-ed12-receiver",
+        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-915m-2-4g-gemini-xrossband",
+      "categorie": "recepteur",
+      "nom": "ELRS 915M/2.4G Gemini Xrossband",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-915m-2-4g-gemini-xrossband-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-dual-915m-pa500-diversity",
+      "categorie": "recepteur",
+      "nom": "ELRS DUAL 915M PA500 Diversity",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 3.2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-dual-915m-pa500-diversity-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-nano-915m-v2",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano 915M V2",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-nano-915m-v2-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-linkflow-lr20-dual-band",
+      "categorie": "recepteur",
+      "nom": "LINKFLOW LR20 915M/2.4G Dual-Band",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-linkflow-lr20-915m-2-4g-dual-band-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-linkflow-lr20-gemini-xrossband",
+      "categorie": "recepteur",
+      "nom": "LINKFLOW LR20 915M/2.4G Gemini Xrossband",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 2.2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-linkflow-lr20-915m-2-4g-gemini-xrossband-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-iflight-elrs-500mw-dualband",
+      "categorie": "recepteur",
+      "nom": "ELRS 500mW Dualband",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.9,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/ExpressLRS-ELRS-Dualband-Diversity-Receiver-Pro2300",
+        "remarque": "Poids annoncé à ± 0,5 g. La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-iflight-elrs-100mw-dualband-diversity",
+      "categorie": "recepteur",
+      "nom": "ELRS 100mW Dualband Diversity",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 4.9,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/ExpressLRS-ELRS-Dualband-Diversity-Receiver-Pro2300",
+        "remarque": "Appelé « GemX » dans le tableau de la page. Poids annoncé à ± 0,5 g. La page ne dit pas si l'antenne est comprise dans le poids.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-foxeer-elrs-900m-2-4g-gemini",
+      "categorie": "recepteur",
+      "nom": "ELRS 900M/2.4G Dual Band Gemini",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 10.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-elrs-900m-2-4g-dual-band-gemini-rx-g-623",
+        "remarque": "Poids avec antenne.",
+        "reserves": ["poids_avec_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-foxeer-elrs-915-868mhz-diversity",
+      "categorie": "recepteur",
+      "nom": "ELRS 915/868MHz Diversity",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 7.2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-elrs-915-868mhz-diversity-receiver-g-568",
+        "remarque": "Poids avec antenne.",
+        "reserves": ["poids_avec_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-foxeer-elrs-915-868mhz",
+      "categorie": "recepteur",
+      "nom": "ELRS 915/868MHz",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-elrs-915-868mhz-receiver-g-496",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-jhemcu-elrs-rx24t-2-4g",
+      "categorie": "recepteur",
+      "nom": "ELRS RX24T 2.4G",
+      "marque": "JHEMCU",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.6,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.jhemcu.com/e_productshow/?64-JHEMCU-ELRS-RX24T24G-receiver-ExpressLRS-open-source-ELRS-high-Refresh-rate-ultra-small-distance-64.html",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-jhemcu-elrs-900rx",
+      "categorie": "recepteur",
+      "nom": "ELRS 900RX",
+      "marque": "JHEMCU",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.6,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.jhemcu.com/e_productshow/?68-ExpressLRS-900RX-open-source-ELRS-high-Refresh-rate-ultra-small-distance-receiver-915M-868M-68.html",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-happymodel-es900rx",
+      "categorie": "recepteur",
+      "nom": "ES900RX",
+      "marque": "Happymodel",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.6,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2021/02/19/expresslrs-module-es915tx-long-range-915mhz-transmitter-and-es915rx-receiver/",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-happymodel-pp-rx",
+      "categorie": "recepteur",
+      "nom": "PP RX",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.47,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2021/04/10/happymodel-2-4g-expresslrs-elrs-nano-series-receiver-module-pp-rx-ep1-rx-ep2-rx/",
+        "remarque": "Antenne intégrée à la carte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-happymodel-ep1-rx",
+      "categorie": "recepteur",
+      "nom": "EP1 RX",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.42,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2021/04/10/happymodel-2-4g-expresslrs-elrs-nano-series-receiver-module-pp-rx-ep1-rx-ep2-rx/",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-happymodel-ep2-rx",
+      "categorie": "recepteur",
+      "nom": "EP2 RX",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.44,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2021/04/10/happymodel-2-4g-expresslrs-elrs-nano-series-receiver-module-pp-rx-ep1-rx-ep2-rx/",
+        "remarque": "Antenne intégrée à la carte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-matek-elrs-r24-d",
+      "categorie": "recepteur",
+      "nom": "ELRS R24-D",
+      "marque": "Matek",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 3,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.mateksys.com/?portfolio=elrs-r24",
+        "remarque": "Poids avec les deux antennes.",
+        "reserves": ["poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
     }
