@@ -168,7 +168,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **031 — Exporter et importer mes données** (M) — Écran : oui
 - But : écran Sauvegarde (onglet Plus), partage du fichier, choix du fichier, confirmation, messages d'erreur clairs.
-- US : SAV-1, SAV-2. Dépend de : 011, 012. **Parallèle avec les étapes 4 à 8.**
+- Consignes et textes exacts : fiche 011, section « Pour le ticket 031 ».
+- US : SAV-1, SAV-2. Dépend de : 011, 012, BUG-004. **Parallèle avec les étapes 4 à 8.**
 
 **032 — Rappel de sauvegarde mensuel** (S) — Écran : oui (réglage)
 - US : SAV-3. Dépend de : 031, 027.
