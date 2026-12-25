@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : SAV-1, SAV-2 (accès aux fichiers). Dépend de : 011, BUG-004. Suite : 031 (écran).
 - Branche : `feature/031a-fichiers-sauvegarde`
-- Statut : **en revue** (2026-12-25) — **Non vérifié sur appareil**
+- Statut : **à corriger** (revue + QA rouge le 2026-12-25, I1 et I2) — **Non vérifié sur appareil**
 
 ## But
 Écrire la sauvegarde dans un fichier et ouvrir le partage du téléphone ; faire choisir un fichier et le lire. Partie du 031 qui n'attend pas la maquette (cadrage de l'architecte du 2026-12-25).
@@ -85,3 +85,32 @@ Ajoutées par `npx expo install`, déjà prévues par l'ADR 0002. La documentati
 - 12 contre-épreuves sur `fichiers.ts` (échéances, abandon, taille, double appui…), toutes détectées ; code restauré.
 - La construction ne contient pas encore `fichiersExpo.ts`, qu'aucun écran n'appelle : à refaire avec le 031.
 - **Non vérifié sur appareil** : partage, choix de fichier et effacement réels. CI non exécutée. Thème, police, petit écran : sans objet.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge**, pour deux défauts courts à corriger. Le reste est solide : aucun succès annoncé à tort dans les autres cas, aucun autre fichier touché.
+
+### Important
+- **I1, un fichier tronqué peut être annoncé « prêt ».** `ecrire` compare la taille en **octets** au nombre de **caractères**. Chaque accent ajoute un octet : avec assez d'accents, un fichier auquel il manque la fin passe le contrôle. Reproduit (500 « é », 100 caractères perdus). Risque réel faible, car l'écriture native lève une erreur si le disque est plein (code Android et iOS lu), mais c'est le seul filet, et la fiche dit « un fichier écrit en partie n'est pas partagé ». À faire : comparer à la taille exacte en octets.
+- **I2, l'heure recalée coupe un partage.** Si l'horloge du téléphone recule, même d'une seconde, juste après un partage, `traiterEcheance` trouve un reste supérieur à une heure et efface le fichier à l'opération suivante, pendant que Drive ou Gmail le lit peut-être. Reproduit. Même effet au redémarrage de l'appli. À faire : tolérer un petit recul, et ne pas effacer pour cette raison un export suivi dans la session.
+
+### Mineur
+- **M1, écran quitté pendant la préparation** : l'écran n'a pas encore de préparation à abandonner, et le fichier resterait jusqu'à l'export suivant ou la fermeture de l'appli. À ajouter aux consignes du 031 : appeler `abandonner` quand `preparer` se termine après le départ.
+- **M2, Android** : si le système détruit l'écran de l'appli pendant le partage ou le choix, la réponse pourrait ne jamais arriver, et tout rendrait `deja_en_cours` jusqu'au redémarrage. Déduit du code natif, non reproduit. À ajouter à l'essai 6, et prévoir un texte pour `deja_en_cours` au 031.
+
+### Vérifié
+- **Fichier du pilote jamais effacé** : iPhone, le sélecteur est ouvert avec `asCopy: true` ; Android, copie dans le cache. Seule la copie est effacée.
+- **Effacements** : cache voisin, dossier au nom proche et base de données intacts ; abandonner un export laisse celui qui est partagé.
+- **Données temporaires** : effacées à une heure pile avec de vrais minuteurs, après un arrêt brutal, un abandon ou une panne. Limites écrites dans la fiche : délai compté depuis la préparation après un redémarrage, et `nettoyer()` à brancher au démarrage.
+- **Limite de 50 millions** : comptée en octets, à l'octet près. Photos retirées notées dans les manques avant le partage ; sans photo, « trop gros ».
+- **Aller-retour complet**, logique et adaptateur ensemble : toutes les tables et la photo, accents et émojis compris.
+- **Disque plein, double appui, annulation** : résultats conformes.
+
+### Tests
+- Ajouté : `tests/sauvegarde/fichiers-revue.test.ts`, 11 tests. I1 et I2 y sont en `it.failing` : après correction ils deviennent rouges, les remettre en `it`.
+- **Contre-épreuve** : 13 modifications du code, 13 détectées ; code restauré. Les tests d'origine en laissaient passer deux, couvertes maintenant : copie de l'iPhone jamais effacée, et tous les exports effacés au lieu d'un seul.
+- Types et lint : 0 erreur. **94 suites, 4 378 tests verts** (`--maxWorkers=4`), aucun délai dépassé. `expo-doctor` : 20/20. Construction Android et iOS réussie.
+- **`fichiersExpo.ts` se construit** pour Android et iOS : seconde construction avec un écran jetable qui l'importe, module retrouvé dans les deux paquets (absent de la construction normale). Écran supprimé.
+
+### Non vérifié
+- Sur appareil : partage, choix de fichier et effacement réels, durée et mémoire près de 50 Mo, accents relus sur iPhone. CI non exécutée.
