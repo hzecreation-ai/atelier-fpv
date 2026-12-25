@@ -76,6 +76,7 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/donnees/charge.test.ts` | cas du PO en base (sql.js), toutes les suites de 4 actions, dates égales ou passées, échec au milieu sans trace, état inconnu écarté et signalé |
+| `tests/donnees/charge-robustesse.test.ts` | 300 suites d'actions au hasard (graine fixe) comparées à un modèle à part, panne à chaque étape, aucune opération sur la base globale, 200 parcs de la base au rappel de stockage ; 4 cas désactivés pour `BUG-002` (date dans le futur) |
 | `src/domaine/batteries/rappels.test.ts` | complété : aucun rappel pour un état inconnu |
 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
