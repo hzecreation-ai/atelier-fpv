@@ -9,6 +9,7 @@ import { Icone } from '../composants/Icone';
 import { LigneChoix } from '../composants/Ligne';
 import { Texte } from '../composants/Texte';
 import { insecable } from '../nombres';
+import { enDebutDeLigne } from '../textes';
 import { LIBELLE_TAILLE, TAILLES, type TailleQuad } from './taille';
 
 interface Props {
@@ -17,9 +18,6 @@ interface Props {
   /** À droite du bouton : nombre de pièces. */
   children?: ReactNode;
 }
-
-/** Majuscule à l'affichage : le même texte s'écrit en minuscules dans « Quad : toutes tailles ». */
-const enDebutDeLigne = (texte: string) => texte.charAt(0).toLocaleUpperCase() + texte.slice(1);
 
 /** « Quad : 5 pouces » : un appui montre les tailles, un second choisit et referme. */
 export function FiltreTaille({ taille, onChangeTaille, children }: Props) {
