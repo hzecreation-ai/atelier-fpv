@@ -2204,26 +2204,6 @@
       }
     },
     {
-      "id": "batterie-cnhl-ministar-4s-650-70c",
-      "categorie": "batterie",
-      "nom": "MiniStar 4S 650 mAh 70C",
-      "marque": "CNHL",
-      "classes": ["3.5po"],
-      "poids_g": 87,
-      "caracteristiques": {
-        "s": 4,
-        "capacite_mah": 650,
-        "c": 70
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-650mah-14-8v-4s-70c-lipo-battery-with-xt30-plug",
-        "remarque": "Poids approximatif annoncé par le fabricant.",
-        "reserves": ["poids_approche"],
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
       "id": "batterie-cnhl-ministar-4s-850-70c-xt30",
       "categorie": "batterie",
       "nom": "MiniStar 4S 850 mAh 70C XT30",
@@ -2319,26 +2299,6 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-lightning-lihv-750mah-15-2v-4s-120c-hv-lipo-battery-with-xt30-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
-        "reserves": ["poids_approche"],
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
-      "id": "batterie-cnhl-pizza-4s-600-120c",
-      "categorie": "batterie",
-      "nom": "Pizza 4S 600 mAh 120C",
-      "marque": "CNHL",
-      "classes": ["3.5po"],
-      "poids_g": 75,
-      "caracteristiques": {
-        "s": 4,
-        "capacite_mah": 600,
-        "c": 120
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://chinahobbyline.com/products/cnhl-pizza-series-600mah-14-8v-4s-120c-lipo-battery-with-xt60",
-        "remarque": "Poids approximatif annoncé par le fabricant. L’adresse dit XT60, la fiche XT30.",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -3040,7 +3000,7 @@
       "categorie": "batterie",
       "nom": "The Battery V3 6S 850 mAh",
       "marque": "TheFPV",
-      "classes": ["3.5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 150,
       "caracteristiques": {
         "s": 6,
@@ -3095,7 +3055,7 @@
       "categorie": "batterie",
       "nom": "4S 850 mAh 75C",
       "marque": "BETAFPV",
-      "classes": ["3.5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 101.94,
       "caracteristiques": {
         "s": 4,
@@ -3326,7 +3286,7 @@
       "categorie": "batterie",
       "nom": "P7 6S 650 mAh 95C",
       "marque": "BosLipo",
-      "classes": ["3.5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 106,
       "caracteristiques": {
         "s": 6,
