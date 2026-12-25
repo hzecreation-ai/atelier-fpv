@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-5 (partie calcul). Dépend de : 002, 034. Débloque : 017.
 - Branche : `feature/004-controles-compatibilite`
-- Statut : **en revue** (corrections B1 et I1 faites, à contre-vérifier)
+- Statut : **revue + QA verte** (2026-12-25), deux questions au PO (P1 et P2, dernière section)
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -201,7 +201,7 @@ Pour le 017, titres qui manquent au design D1 §8 : `cal.sujet.helice` « Taille
 
 ## Revue + QA (2026-12-25)
 
-**Verdict : rouge.** Un faux « ok » reproduit (B1). Le reste est conforme. Passe faite sur `qa/004-controles-compatibilite`, commit relu : e0432b1. Code de production non modifié.
+**Verdict : rouge**, remplacé par le vert de la contre-vérification, en fin de fiche. Un faux « ok » reproduit (B1). Le reste est conforme. Passe faite sur `qa/004-controles-compatibilite`, commit relu : e0432b1. Code de production non modifié.
 
 ### Bloquant
 - **B1 : plusieurs batteries, faux « ok »** (`electrique.ts`). La quantité de la ligne batterie n'est pas lue. Avec 2 batteries 6S, les 8 contrôles sont « ok » ; branchées en série, elles font 12S sur un ESC 6S. La base accepte une quantité supérieure à 1, et le PO a déjà tranché au 003 : « série ou parallèle, le modèle ne le dit pas ».
@@ -416,3 +416,33 @@ Même hélice que le build et contrôle 4, sauf mention.
 - Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,63 % des branches.
 - Contre-épreuves : 15 modifications du code, 15 détectées. Code restauré.
 - **Non vérifié sur appareil** (aucun écran) ; CI non exécutée ; `expo export` non relancé.
+
+## Contre-vérification (2026-12-25)
+
+**Verdict : vert.** B1 et I1 sont corrigés, la règle générale du courant moteur est appliquée telle que le PO l'a écrite. Commit relu : f592c25. Limité à ce qui a changé depuis le verdict rouge ; code de production non modifié. Deux faux « ok » restent possibles là où la règle ne dit rien (P1 et P2) : à trancher par le PO **avant l'écran 017**.
+
+### Questions au PO (important, non bloquant)
+- **P1, lecture n° 4 : S de la batterie inconnu.** Moteur « max 4S », fiche 40 A, ESC 60 A : non vérifié avec une 6S, mais **ok** dès que le S est effacé. Pour une batterie choisie sans S (champ facultatif, CAT-2), le contrôle **8** est ok aussi, pas seulement le 4. Sans aucune batterie : contrôle 4 ok, contrôle 8 non vérifié. Atténué par les contrôles 5 et 6, non vérifiés, qui citent la batterie. Proposition : S inconnu = la fiche n'est qu'un minimum, avec ou sans batterie ; une ligne à changer (`ficheCouvre` rend faux). Conséquence : sans batterie, le contrôle 4 donne une alerte ou « non vérifié », jamais ok.
+- **P2, lecture n° 3 : hélice incomplète.** 45 A mesurés à 90 % en 6S, fiche 30 A, ESC 60 A : non vérifié avec l'hélice complète, mais **ok** si son pas est effacé, car l'essai compte alors comme une autre hélice et relève la fiche à 45 A. Rare : il faut une fiche dépassée par un essai partiel. Proposition : si l'hélice ne peut pas être comparée, l'essai relève la fiche mais empêche un ok s'il l'atteint, comme au point 5.
+
+### Lectures à confirmer
+| Lecture | Faux « ok » possible ? |
+|---|---|
+| 1. Deux valeurs à 100 %, dont une illisible | non : la fiche reprend la main, et une mesure qui l'atteint interdit l'ok |
+| 2. `s_max` inconnu, essais au S illisible laissés de côté | pas plus qu'avec une fiche seule ; le contrôle 5 est alors non vérifié |
+| 3. Hélice incomplète | oui, rare : P2 |
+| 4. S de batterie illisible | oui : P1 |
+
+### Vérifié
+- **B1** : quantité 2, 0, 1,5, `NaN` ou `null`, et deux lignes de batterie. Contrôles 4, 5 et 6 : seules les alertes vraies en série comme en parallèle restent, avec `cal.batteries.alerte` ; contrôle 8 toujours non vérifié ; 1, 2, 3 et 7 inchangés.
+- **Règle du courant** : comparaison avec des règles réécrites à part sur 40 000 builds (graine fixe, environ 3 s), aucun écart de niveau, de source ni de rappel. Gardée : `tests/domaine/compatibilite-regles.test.ts`. Elle suit les lectures du développeur pour P1 et P2, à adapter si le PO change la règle.
+- **Test « build volontairement mauvais »** : modification justifiée. Moteur 4S monté en 6S, donc sa fiche est un minimum (point 2). Niveaux inchangés, seul le complément change.
+- **Contre-épreuves** : 19 modifications des nouvelles règles, 19 détectées, chacune aussi par le nouveau test seul. Code restauré.
+- Types et lint : 0 erreur. **49 suites, 1526 tests verts, 6 désactivés** (BUG-003). Couverture de `src/domaine` : 100 % des lignes. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+
+### Lisibilité
+`courant-max.ts` reste lisible : essais relus d'abord, puis une règle par étape, avec les points du PO en commentaire. Simplification possible, non bloquante : sortir le choix de la valeur de départ (points 1 à 3) dans une fonction, pour que `courantMaxMoteur` ne garde que la lecture et le point 5.
+
+### Non vérifié
+- CI (pas de dépôt distant). Non vérifié sur appareil : aucun écran.
+- Les 5 moteurs de la branche 006 cités par le PO : non rejoués ici.
