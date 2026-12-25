@@ -104,14 +104,41 @@ describe('marque « chargée » : cas du PO (réponse 4 du ticket 010)', () => {
 describe('dates égales ou écrites autrement', () => {
   it.each<[Action[], string | null]>([
     [['chargee', 'stockage'], null],
-    [['stockage', 'chargee'], heure(8)],
-    [['chargee', '+1'], heure(8)], // règle du domaine : un cycle à la même date ne retire pas la marque
+    [['stockage', 'chargee'], '2026-12-21T08:00:00.001Z'], // 1 ms après le stockage (ticket 037)
+    [['chargee', '+1'], null], // « +1 » est daté 1 ms après la charge (ticket 037)
+    [['chargee', '+1', '-1'], heure(8)],
   ])('%j à la même date → %s', async (actions, attendu) => {
     horloge = heure(8);
     for (const action of actions) await agir(action);
     expect(await marque()).toBe(attendu);
     await verifierAccord();
   });
+
+  it.each([
+    ['figée (même milliseconde)', 0],
+    ['qui recule', -1],
+  ])('horloge %s : la dernière action l’emporte sur toutes les suites de 5 actions', async (_nom, pas) => {
+    const ACTIONS: Action[] = ['chargee', 'stockage', '+1', '-1'];
+    for (let n = 0; n < 4 ** 5; n += 1) {
+      const actions = Array.from({ length: 5 }, (_, i) => ACTIONS[Math.floor(n / 4 ** i) % 4]!);
+      const code = `T${String(n).padStart(7, '0')}`;
+      const { id: b } = await depots.batteries.creer({ code, numero: code, s: 6, capacite_mah: 1100 });
+      let charge: string | null = null;
+      let cyclesDepuis = 0;
+      for (const [i, action] of actions.entries()) {
+        horloge = heure(20 + i * pas);
+        await agir(action, b);
+        if (action === '+1') cyclesDepuis += 1;
+        else if (action === '-1') cyclesDepuis = Math.max(0, cyclesDepuis - 1);
+        else {
+          charge = action === 'chargee' ? await marque(b) : null;
+          cyclesDepuis = 0;
+          expect([actions, i, charge !== null]).toEqual([actions, i, action === 'chargee']);
+        }
+        expect([actions, i, await marque(b)]).toEqual([actions, i, cyclesDepuis === 0 ? charge : null]);
+      }
+    }
+  }, 60_000);
 
   it('« -1 » annule le dernier cycle enregistré, celui que désigne le domaine', async () => {
     await depots.cycles.ajouter(id);
