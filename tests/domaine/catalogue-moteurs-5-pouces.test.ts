@@ -89,6 +89,7 @@ it.each([
   'emax-eco-ii-2306-1900kv',
   'emax-eco-ii-2306-2400kv',
   'iflight-r5-2207-2050kv',
+  'iflight-xing2-2207-black-2050kv', // tableaux identiques à ceux du R5, retirés
   'geprc-speedx2-2207-1960kv',
   'geprc-speedx2-2407e-1750kv',
 ])('%s, sans tableau utilisable : poussée manquante, temps de vol par le repli', (nom) => {

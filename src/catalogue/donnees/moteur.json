@@ -139,43 +139,14 @@
         "taille": "2207",
         "kv": 2050,
         "entraxe_mm": [16, 16],
-        "courant_max_a": 49.53,
-        "s_max": 6,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 5.1, "pas_po": 3.7, "pales": 3 },
-            "s": 6,
-            "tension_v": 23.58,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 895, "courant_a": 9.78 },
-              { "gaz_pct": 60, "poussee_g": 1129, "courant_a": 15.32 },
-              { "gaz_pct": 70, "poussee_g": 1343, "courant_a": 23.59 },
-              { "gaz_pct": 80, "poussee_g": 1664, "courant_a": 35.86 },
-              { "gaz_pct": 90, "poussee_g": 1870, "courant_a": 43.85 },
-              { "gaz_pct": 100, "poussee_g": 1923, "courant_a": 47.82 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
-            "s": 6,
-            "tension_v": 23.51,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 977, "courant_a": 9.96 },
-              { "gaz_pct": 60, "poussee_g": 1338, "courant_a": 17.02 },
-              { "gaz_pct": 70, "poussee_g": 1481, "courant_a": 24.86 },
-              { "gaz_pct": 80, "poussee_g": 1783, "courant_a": 34.58 },
-              { "gaz_pct": 90, "poussee_g": 1928, "courant_a": 41.28 },
-              { "gaz_pct": 100, "poussee_g": 2108, "courant_a": 49.48 }
-            ]
-          }
-        ]
+        "s_max": 6
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/XING2-2207-4S-6S-FPV-Motor-Unibell-Black-for-Nazgul-Evoque-F5-pro1610",
-        "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-2050KV.png", "https://hqprop.com/hq-racing-prop-r37-2cw2ccw-poly-carbonate-p0379.html", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "« HQ R37 » : HQProp Racing R37 5.1x3.7x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
-        "reserves": ["s_max_deduit", "helice_rapprochee"],
+        "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-2050KV.png"],
+        "remarque": "s_max 6 déduit de « Input Volts 25.2V ». Tableaux et courant maximal retirés : identiques à ceux du R5 2207 2050KV, dont le poids est différent. Origine à vérifier.",
+        "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1383,13 +1354,15 @@
       "caracteristiques": {
         "taille": "2207",
         "kv": 1750,
+        "entraxe_mm": [16, 16],
         "courant_max_a": 34.6,
         "s_max": 6
       },
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/t-motor-velox-v3-2207-1750kv-motor",
-        "remarque": "Courant maximal annoncé pour 60 s.",
+        "urls_complementaires": ["https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html", "https://www.ligpower.com/images/202408/121723456442868934.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page du fabricant.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -4728,7 +4701,7 @@
         "type": "boutique",
         "url": "https://www.rotorama.com/product/iflight-r5-2207-race-2050kv",
         "urls_complementaires": ["https://www.rotorama.com/cms/assets/docs/60696aedc2fb70473c18d49596a2ee3b/41903-0/iflight-r5-2207-2050kv-vykres-1.jpg"],
-        "remarque": "Essais et courant maximal (49,53 A) non saisis : identiques, chiffre pour chiffre, à ceux du XING2 2207 Black 2050KV.",
+        "remarque": "Essais et courant maximal (49,53 A) non saisis : identiques, chiffre pour chiffre, à ceux publiés pour le XING2 2207 Black 2050KV, dont le poids est différent. Origine à vérifier.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -4937,8 +4910,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-speedx2-2407e-motor/",
-        "urls_complementaires": ["https://geprc.com/wp-content/uploads/2024/09/2-13.jpg"],
-        "remarque": "Courant maximal non saisi : 49 A dans le texte, 40,88 A sur l'image de la même page.",
+        "remarque": "Courant maximal non saisi : 49 A dans le texte de la page, valeur à confirmer.",
         "verifie_le": "2026-12-25"
       }
     }

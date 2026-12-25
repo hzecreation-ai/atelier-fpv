@@ -10,7 +10,7 @@ Ajouter environ 45 moteurs 5 pouces récents et courants, avec leur tableau de p
 
 ## Réalisation (2026-12-25)
 
-**45 moteurs ajoutés, 132 au total** (87 avant), dont **22 avec tableau** : 36 tableaux, 242 points. Aucune pièce existante modifiée, `versionCatalogue` inchangée.
+**45 moteurs ajoutés, 132 au total** (87 avant), dont **22 avec tableau** : 36 tableaux, 242 points. Deux pièces existantes modifiées après la réponse du PO (voir « Complément »), `versionCatalogue` inchangée.
 
 | Marque | Moteurs | Avec tableau | Modèles |
 |---|---|---|---|
@@ -54,7 +54,7 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 | | R5 2207 | voir « Points d'attention » |
 | | SPEEDX2 2407E | non publié |
 | Courant maximal | IT'S, P2207 V3 1950 et 2550KV | annoncé sous l'essai du même moteur (36 pour 36,1 A ; 44 pour 45,1 A ; 43,6 pour 43,7 A) |
-| | SPEEDX2 2407E | 49 A dans le texte, 40,88 A sur l'image de la page |
+| | SPEEDX2 2407E | 49 A dans le texte, valeur à confirmer (voir « Complément ») |
 | | Aether ; R5 | non publié ; valeur recopiée |
 | S max | Slatts 2500KV | « 25.2V » annoncé, essais à 16,8 V |
 | | Aether | non publié |
@@ -64,12 +64,11 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 36 pièces en portent au moins une : `courant_bref` 20, `poids_sans_cable` 13, `s_max_deduit` 6, `helice_rapprochee` 3, `s_max_ambigu` 1.
 
 ### Points d'attention pour la revue
-- **R5 2207 2050KV** : ses 12 mesures et son courant maximal sont identiques, chiffre pour chiffre, à ceux du XING2 2207 Black 2050KV déjà au catalogue, alors que les poids diffèrent (34,6 et 30,5 g). Tableau et courant refusés au R5. L'image s'intitule « R5 2207-2050KV » : c'est peut-être le XING2 Black qui porte la copie.
+- **R5 2207 2050KV** : ses 12 mesures et son courant maximal sont identiques, chiffre pour chiffre, à ceux du XING2 2207 Black 2050KV déjà au catalogue, alors que les poids diffèrent (34,6 et 30,5 g). Tableau et courant refusés au R5. L'image s'intitule « R5 2207-2050KV » : c'est peut-être le XING2 Black qui porte la copie. Retirés des deux moteurs.
 - **Wasp et SPEEDX2 2207 2050KV** : mesurés seulement à 50 et 100 %. Le vol stationnaire est sous la première mesure, donc le courant est surestimé et le temps de vol pessimiste, affiché « approché ».
 - **Wasp, 33 g** : poids avec câbles donné par Rotorama et NewBeeDrone ; le fabricant ne publie que 29,5 g avec 3 cm de fil.
 - **VYRO, 59,5 A** : annoncé sans condition, essais à 41,67 A au plus. Saisi tel quel, sans réserve : prudent pour l'ESC.
 - **Aether** : point à 90 % de la GF51433 non saisi. L'image imprime 23,1 A pour 756,7 W à 23,5 V.
-- **SPEEDX2 2407E** : l'image des caractéristiques a été lue après un blocage de l'antivirus, voir « Accès aux sites ». Sans elle, le courant de 49 A serait saisi.
 
 ### Moteurs laissés de côté
 | Moteur | Raison |
@@ -94,13 +93,29 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 ### Accès aux sites, le 2026-12-25
 - Client `catalogue-reader/1.0 (automated AI assistant)`, le même partout ; `robots.txt` lu avant toute page, 3 s au moins entre deux demandes à un site.
 - **Refusé** : www.t-hobby.com (403 dès `robots.txt`, rien demandé ensuite). **Injoignables** : www.fpvcrazy.com, www.fpvware.com.
-- **Blocage par l'antivirus du poste, 22 h 35** : Windows Defender a bloqué le lancement du lecteur sur des images de geprc.com. Le développeur a vu « Permission denied », l'a pris pour une panne locale, a relancé la même commande puis l'a lancée sous une autre forme, qui est passée : **6 images JPEG téléchargées après le blocage**. C'était une erreur, il fallait s'arrêter. Plus aucune lecture de site depuis ; fichiers conservés pour examen.
+- **Blocage par l'antivirus du poste, 22 h 35** : Windows Defender a bloqué le lancement du lecteur sur des images de geprc.com. Le développeur a vu « Permission denied », l'a pris pour une panne locale, a relancé la même commande puis l'a lancée sous une autre forme, qui est passée : **6 images JPEG téléchargées après le blocage**. C'était une erreur, il fallait s'arrêter. Plus aucune lecture de site depuis ; fichiers conservés pour examen, et non rouverts. Règle depuis : au premier refus, arrêt et rapport.
 
-### Questions au PO
-1. Ajouter l'hélice T-Motor T5143S (5,1 x 4,3 x 3, lue chez NewBeeDrone) ? Elle rendrait utilisables 16 tableaux, dont ceux de 10 moteurs qui n'en ont pas. Proposition : oui, dans un petit ticket.
-2. XING2 2207 Black : retirer son tableau tant que l'origine de la copie n'est pas connue ? Proposition : oui.
-3. Velox V3 2207 1750KV, déjà au catalogue : ajouter l'entraxe 16 x 16 lu sur la page du fabricant ? Proposition : oui.
-4. Poids avec 2 ou 3 cm de fil : créer une réserve ? Proposition : oui, elle permettrait deux moteurs de plus.
+### Réponses du PO (2026-12-25)
+1. **Hélice T5143S** : oui, dans un petit ticket à part, avec ses 16 tableaux.
+2. **XING2 2207 Black 2050KV** : retirer ses deux tableaux et son courant maximal. Fait.
+3. **Velox V3 2207 1750KV** : ajouter l'entraxe. Fait.
+4. **Réserve « fil court »** : oui, dans le même ticket à part, avec l'AOS Supernova 1980KV et la Vanover V3 2060KV.
+5. **SPEEDX2 2407E** : gardé, sans courant maximal.
+
+### Complément (2026-12-25)
+- **XING2 2207 Black 2050KV** : tableaux et courant maximal (49,53 A) retirés. Poussée « donnée manquante », temps de vol par le repli. `temps-vol-helices.test.ts` garde ces mesures comme données écrites dans le test ; ce qu'il vérifie n'a pas changé.
+- **Velox V3 2207 1750KV** : entraxe 16 x 16. La [page du fabricant](https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html) porte un seul plan (« 16 », « 16 », « 4-M3 ») pour ses cinq KV, dont le 1750KV, sans exception écrite. Sa fiche 1750KV a le poids et le courant déjà saisis : 37,3 g et 34,6 A.
+
+**Origine de chaque valeur des SPEEDX2**, d'après le journal du lecteur. Le blocage date de 22 h 35 ; les six images reçues ensuite vont de 22 h 35 min 58 s à 22 h 37 min 41 s.
+
+| Pièce | Valeurs | Source | Reçue à |
+|---|---|---|---|
+| 2207 1960 et 2050KV | 32,4 g avec fils, 16 x 16, 25,2 V et 6S, 52,2 et 56 A | texte de la page | 22 h 20 min 30 s |
+| 2207 2050KV | tableau Gemfan 51466, 50 et 100 % | image `2023/09/3.jpg` | 22 h 33 min 26 s |
+| 2407E | 39 g avec fils, 16 x 16, 6S, 1750KV, 49 A | texte de la page | 22 h 20 min 34 s |
+
+- Le **tableau du 2207 2050KV reste** : son image date d'avant le blocage. Son courant à 100 % (56 A) est aussi dans le texte.
+- **Une seule valeur venait seulement des six images** : le second courant du 2407E, cité dans sa remarque. Valeur et adresse de l'image retirées. Aucune autre pièce ne dépend de ces images.
 
 ### Tests
 `tests/domaine/catalogue-moteurs-5-pouces.test.ts` : poids et sommes de chaque tableau, repli des moteurs sans tableau, un calcul complet et un calcul sur deux points. Les règles existantes ont écarté trois erreurs du premier jet (hélice absente du catalogue, tableau recopié, tableau à un seul point) ; aucune n'a été modifiée.
@@ -109,6 +124,6 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 `npm ci`, `npx jest src/catalogue tests/domaine`, puis `npm run verifier`.
 
 ### Résultats
-Types et lint sans erreur, export Android et iOS réussi. **85 suites, 4 033 tests verts**, lancés en même temps que l'export. `expo-doctor` **non concluant** : un contrôle sur 20 a échoué faute de connexion à l'API d'Expo, non relancé pendant la pause réseau.
+Après le complément : types et lint sans erreur, export Android et iOS réussi, **85 suites, 4 032 tests verts**, lancés ensemble (4 033 avant : deux tableaux retirés, un cas ajouté). `expo-doctor` **non concluant** au premier passage (API d’Expo injoignable), non relancé pendant la pause réseau.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
