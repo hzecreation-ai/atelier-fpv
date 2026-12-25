@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 037, reproduit en test, non essayé sur appareil.
 - Gravité : mineure (le rappel part bien, seul le nombre de jours est faux), rare. Existait avant le 037.
-- Statut : **corrigé, revue + QA verte** (2026-12-25), à fusionner, branche `feature/bug-005-duree-fausse`.
+- Statut : **corrigé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 
 ## Constat
 Batterie neuve marquée « chargée » avec un téléphone réglé en 2020, puis heure corrigée au 21/12/2026. Rappel le jour même à 18 h : « 1 batterie chargée depuis **2546 jours** ». Contraire à la règle « jamais un chiffre faux ».
