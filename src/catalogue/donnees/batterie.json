@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.3",
+  "versionCatalogue": "2026.12.4",
   "pieces": [
     {
       "id": "batterie-tattu-r-line-v6-6s-1300-160c-st",
@@ -271,7 +271,7 @@
       "categorie": "batterie",
       "nom": "Ultra Black 6S 1050 mAh 150C",
       "marque": "CNHL",
-      "classes": ["5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 180,
       "caracteristiques": {
         "s": 6,
@@ -328,7 +328,7 @@
       "categorie": "batterie",
       "nom": "Black 6S 1100 mAh 130C",
       "marque": "CNHL",
-      "classes": ["5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 197.5,
       "caracteristiques": {
         "s": 6,
@@ -423,7 +423,7 @@
       "categorie": "batterie",
       "nom": "Fullsend 6S 1050 mAh 150C",
       "marque": "iFlight",
-      "classes": ["5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 187,
       "caracteristiques": {
         "s": 6,
@@ -453,6 +453,396 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/iFlight-Fullsend-6S-1550mAh-150C-Battery-Pro2411",
         "remarque": "Poids annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-4s-650-95c",
+      "categorie": "batterie",
+      "nom": "R-Line 4S 650 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 82,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-95c-650mah-4s1p-xt30-plug-lipo-battery.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-4s-650-95c-hv-long",
+      "categorie": "batterie",
+      "nom": "4S HV 650 mAh 95C long",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 60,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-650mah-4s-15-2v-95c-lipo-battery-long-pack-with-xt30-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-4s-750-95c",
+      "categorie": "batterie",
+      "nom": "R-Line 4S 750 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 84,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 750,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-750mah-4s-95c-14-8v-r-line-g-tech-lipo-battery-pack-with-xt30-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-4s-750-95c-hv",
+      "categorie": "batterie",
+      "nom": "R-Line HV 4S 750 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 69,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 750,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-750mah-4s-95c-15-2v-r-line-hv-lipo-battery-pack-with-xt30-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-4s-850-95c-xt30",
+      "categorie": "batterie",
+      "nom": "R-Line 4S 850 mAh 95C XT30",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 104,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-850mah-14-8v-95c-4s1p-lipo-battery-pack-with-xt30-plug.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-4s-850-95c-hv-long",
+      "categorie": "batterie",
+      "nom": "4S HV 850 mAh 95C long",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 74,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-850mah-4s-95c-15-2v-hv-lipo-battery-long-pack-with-xt30-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-4s-1000-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 4S 1000 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 98,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1000,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-1000mah-4s-160c-14-8v-lipo-battery-xt30-plug-r-line-6-0/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-6s-550-95c",
+      "categorie": "batterie",
+      "nom": "R-Line 6S 550 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 86,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 550,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-550mah-22-2v-95c-6s-1p-lipo-battery-pack-with-xt30-plug/",
+        "remarque": "Poids net annoncé à ± 20 g. Le tableau imprime 11,1 V ; le titre (22,2 V) et la configuration confirment 6S.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-6s-650-95c",
+      "categorie": "batterie",
+      "nom": "R-Line 6S 650 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 115,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 650,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-rl-95c-650-6s1p-xt30.html",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-6s-850-95c-hv-long",
+      "categorie": "batterie",
+      "nom": "6S HV 850 mAh 95C long",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 112,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 850,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-850mah-6s-95c22-8v-hv-lipo-battery-long-pack-with-xt30-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-6s-1050-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 6S 1050 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["3.5po"],
+      "poids_g": 186,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1050mah-6s-22-2v-150c-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-iflight-fullsend-4s-850-95c",
+      "categorie": "batterie",
+      "nom": "Fullsend 4S 850 mAh 95C",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 97.5,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/fullsend-4s-850mah-95c-lipo-battery-xt30-pro806",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-iflight-fullsend-4s-870-150c",
+      "categorie": "batterie",
+      "nom": "Fullsend 4S 870 mAh 150C",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 88,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 870,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Fullsend-4S-870mAh-150C-Battery-Pro3793",
+        "remarque": "Poids annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-4s-720-100c-lihv",
+      "categorie": "batterie",
+      "nom": "4S LiHV 720 mAh 100C",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 72,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 720,
+        "c": 100
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-lihv-4s-720mah-100c-battery/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-4s-850",
+      "categorie": "batterie",
+      "nom": "Storm2.0 4S 850 mAh",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 99,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-4s-850-2000mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-storm2-0-6s-850",
+      "categorie": "batterie",
+      "nom": "Storm2.0 6S 850 mAh",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 144,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 850
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
+        "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-4s-1100-110c-lihv",
+      "categorie": "batterie",
+      "nom": "4S LiHV 1100 mAh 110C",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 120,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1100,
+        "c": 110
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-1100mah-60c-100c-4-35v-lihv-battery-4s-6s/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-6s-1100-60c-lihv",
+      "categorie": "batterie",
+      "nom": "6S LiHV 1100 mAh 60C",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 136.6,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1100,
+        "c": 60
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-1100mah-60c-100c-4-35v-lihv-battery-4s-6s/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tbs-graphene-4s-650-80c",
+      "categorie": "batterie",
+      "nom": "Graphene 4S 650 mAh 80C",
+      "marque": "TBS",
+      "classes": ["3.5po"],
+      "poids_g": 76,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 80
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-650-4s",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tbs-graphene-6s-660-90c",
+      "categorie": "batterie",
+      "nom": "Graphene 6S 660 mAh 90C",
+      "marque": "TBS",
+      "classes": ["3.5po"],
+      "poids_g": 98,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 660,
+        "c": 90
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-660-6s",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tbs-graphene-6s-850-80c",
+      "categorie": "batterie",
+      "nom": "Graphene 6S 850 mAh 80C",
+      "marque": "TBS",
+      "classes": ["3.5po"],
+      "poids_g": 147,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 850,
+        "c": 80
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-850-6s",
         "verifie_le": "2026-12-25"
       }
     },

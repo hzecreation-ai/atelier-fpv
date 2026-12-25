@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.3",
+  "versionCatalogue": "2026.12.4",
   "pieces": [
     {
       "id": "fc-speedybee-f405-v4-30x30",
@@ -388,6 +388,388 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/eco-fc-f722-4-8s",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f405-aio-40a",
+      "categorie": "fc",
+      "nom": "F405 AIO 40A",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 13.6,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 40
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f405-aio-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
+        "remarque": "Poids annoncé avec le dissipateur. Annoncée « Discontinued » sur la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f405-aio-v2-35a",
+      "categorie": "fc",
+      "nom": "F405 AIO V2 35A (standard)",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 8.9,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 35
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
+        "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f405-aio-v2-40a",
+      "categorie": "fc",
+      "nom": "F405 AIO V2 40A (dissipateur CNC)",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 12.8,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 40
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
+        "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f745-aio-35a",
+      "categorie": "fc",
+      "nom": "F745 AIO 35A BLS",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 10.1,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 35
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f745-35a-bls-25-5x25-5-aio-flight-controller/",
+        "remarque": "Annoncée « Discontinued » sur la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-f722-aio-35a-32bit",
+      "categorie": "fc",
+      "nom": "TAKER F722 AIO 35A 32Bit",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 9.3,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 35
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-f722-35a-32bit-aio/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-f722-aio-45a-32bit",
+      "categorie": "fc",
+      "nom": "TAKER F722 AIO 45A 32Bit",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 9.2,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 45
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-f722-45a-32bit-aio/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-gep-f722-aio-45a-v2",
+      "categorie": "fc",
+      "nom": "GEP-F722-45A AIO V2",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 8.8,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 45
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-gep-f722-45a-aio/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-g4-aio-45a-8bit",
+      "categorie": "fc",
+      "nom": "TAKER G4 AIO 45A 8Bit",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 9,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 45
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-taker-g4-45a-aio/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-f405-aio-20a-elrs",
+      "categorie": "fc",
+      "nom": "TAKER F405 AIO 20A ELRS 2.4G",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 4,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "recepteur"],
+        "courant_continu_a": 20
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-blitz-whoop-f7-aio-55a",
+      "categorie": "fc",
+      "nom": "BLITZ Whoop F7 AIO 55A",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 10.5,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 55
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-Whoop-F7-AIO-Pro1927",
+        "remarque": "Courant annoncé « 55A, peak value 65A (10 seconds) ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-foxeer-reaper-aio-v4-f745-35a",
+      "categorie": "fc",
+      "nom": "Reaper AIO V4 F745 35A",
+      "marque": "Foxeer",
+      "classes": ["3.5po"],
+      "poids_g": 8.6,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 4,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 35
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-reaper-aio-v4-f745-mpu6000-35a-bluejay-bls-2-4s-g-542",
+        "remarque": "Plage S de la carte de vol et du titre (2-4S) ; la partie ESC est annoncée en 2-6S.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-foxeer-reaper-aio-v3-f745-45a",
+      "categorie": "fc",
+      "nom": "Reaper AIO V3 F745 45A",
+      "marque": "Foxeer",
+      "classes": ["3.5po"],
+      "poids_g": 8.9,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 45
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-reaper-aio-v3-f745-45a-bls-bluejay-2-6s-g-454",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-axisflying-argus-aio-f745-40a",
+      "categorie": "fc",
+      "nom": "Argus AIO F745 40A",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 14.4,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 6,
+        "entraxe_mm": [20, 20],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 40
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/argus-40a-f745-aio-stack-4-6s",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-flycolor-raptor-aio-f7-45a-hd",
+      "categorie": "fc",
+      "nom": "Raptor AIO F7 45A HD",
+      "marque": "Flycolor",
+      "classes": ["3.5po"],
+      "poids_g": 9.6,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 45
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/flycolor-raptor-aio-45a-f7-hd",
+        "remarque": "Second entraxe annoncé : 26,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-flycolor-raptor-mini-stack-f7-60a",
+      "categorie": "fc",
+      "nom": "Raptor Mini Stack F7 60A",
+      "marque": "Flycolor",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 23,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [20, 20],
+        "roles_integres": ["esc"],
+        "courant_continu_a": 60
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/flycolor-raptor-mini-stack-60a-f7-tr20",
+        "remarque": "Carte de vol et ESC vendus ensemble avec un seul poids publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-axisflying-argus-mini-f7",
+      "categorie": "fc",
+      "nom": "Argus Mini F7",
+      "marque": "Axisflying",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/argus-pro-mini-f7-4-6s",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-blitz-mini-f745",
+      "categorie": "fc",
+      "nom": "BLITZ Mini F745",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 4.8,
+      "caracteristiques": {
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-Mini-F745-Flight-Controller-Pro2142",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-borg-mini-f7-rx",
+      "categorie": "fc",
+      "nom": "Borg Mini F7 RX",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 6.8,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [20, 20],
+        "roles_integres": ["recepteur"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Borg-Mini-F7-Flight-Controller-Rx-Pro3829",
+        "remarque": "Récepteur ELRS 2,4 GHz soudé sur la carte. Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-borg-mini-h7-rx",
+      "categorie": "fc",
+      "nom": "Borg Mini H7 RX",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7.7,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [20, 20],
+        "roles_integres": ["recepteur"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Borg-Mini-H7-Flight-Controller-Pro3826",
+        "remarque": "Récepteur ELRS 2,4 GHz soudé sur la carte. Poids annoncé à ± 1 g.",
         "verifie_le": "2026-12-25"
       }
     },
