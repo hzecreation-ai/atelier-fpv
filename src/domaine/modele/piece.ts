@@ -79,8 +79,18 @@ export interface CaracteristiquesEsc extends PlageS {
   entraxe_mm?: Entraxe_mm;
 }
 
+/** Rôles qu'une carte contenant un FC peut assurer en plus du sien (carte tout-en-un, ADR 0011). */
+export type RoleIntegrableFc = 'esc' | 'vtx' | 'recepteur';
+
+/** Rôles qu'un VTX peut assurer en plus du sien (unité vidéo vendue avec sa caméra, ADR 0011). */
+export type RoleIntegrableVtx = 'camera';
+
+/** La plage de S et l'entraxe valent pour toute la carte, rôles intégrés compris. */
 export interface CaracteristiquesFc extends PlageS {
   entraxe_mm?: Entraxe_mm;
+  roles_integres?: readonly RoleIntegrableFc[];
+  /** Courant continu par moteur de l'ESC intégré ; seulement si `roles_integres` contient `esc`. */
+  courant_continu_a?: number;
 }
 
 export interface CaracteristiquesBatterie {
@@ -95,6 +105,9 @@ export interface CaracteristiquesCamera extends PlageS, PlageTension {
 
 export interface CaracteristiquesVtx extends PlageS, PlageTension {
   entraxe_mm?: Entraxe_mm;
+  roles_integres?: readonly RoleIntegrableVtx[];
+  /** Format de la caméra intégrée ; seulement si `roles_integres` contient `camera`. */
+  format?: FormatCamera;
 }
 
 export type CaracteristiquesRecepteur = Record<string, never>;

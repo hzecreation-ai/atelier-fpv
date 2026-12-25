@@ -1,4 +1,4 @@
-import { buildAvecPiece, buildComplet, buildSans } from '../../../tests/jeux/builds';
+import { buildAio, buildAvecPiece, buildComplet, buildSans } from '../../../tests/jeux/builds';
 
 import type { RoleBuild } from '../modele/build';
 
@@ -74,6 +74,42 @@ describe('poidsTotal', () => {
     const poids = poidsTotal(buildSans('esc', 'fc'));
     expect(poids.sansBatterie.manquants).toEqual([{ role: 'esc', donnee: 'piece' }]);
     expect(poids.rolesNonComptes).toEqual(['fc']);
+  });
+
+  it('carte tout-en-un : son poids compte une fois, et aucun rôle intégré n’est signalé', () => {
+    const poids = poidsTotal(buildAio());
+    expect(poids.sansBatterie).toMatchObject({ valeur: 302.4, qualite: 'exacte', manquants: [] });
+    expect(poids.avecBatterie).toMatchObject({ valeur: 512.4, qualite: 'exacte', manquants: [] });
+    expect(poids.rolesNonComptes).toEqual([]);
+  });
+
+  it('unité caméra + VTX : la caméra n’est pas signalée', () => {
+    const build = buildAvecPiece('vtx', { caracteristiques: { roles_integres: ['camera'] } });
+    const poids = poidsTotal({ ...build, lignes: build.lignes.filter((l) => l.role !== 'camera') });
+    expect(poids.sansBatterie.valeur).toBe(311.5); // 320,5 − 9
+    expect(poids.rolesNonComptes).toEqual([]);
+  });
+
+  it('rôle intégré et aussi posé à part : les deux poids comptent', () => {
+    const build = buildAio();
+    const recepteur = buildComplet().lignes.filter((l) => l.role === 'recepteur');
+    const poids = poidsTotal({ ...build, lignes: [...build.lignes, ...recepteur] });
+    expect(poids.sansBatterie.valeur).toBe(303.9); // 302,4 + 1,5
+    expect(poids.rolesNonComptes).toEqual([]);
+  });
+
+  it.each([[[]], [['aimant']], [null]])('rôles intégrés %j : poids juste, rôles signalés non comptés', (roles_integres) => {
+    const poids = poidsTotal(buildAio({ roles_integres }));
+    expect(poids.sansBatterie.valeur).toBe(302.4);
+    expect(poids.rolesNonComptes).toEqual(['esc', 'vtx', 'recepteur']);
+  });
+
+  it('carte tout-en-un sans poids : aucun chiffre, et la carte est nommée une seule fois', () => {
+    const build = buildAio();
+    const lignes = build.lignes.map((l) => (l.role === 'fc' ? { ...l, piece: { ...l.piece, poids_g: undefined } } : l));
+    const { sansBatterie } = poidsTotal({ ...build, lignes });
+    expect(sansBatterie.valeur).toBeUndefined();
+    expect(sansBatterie.manquants).toEqual([{ role: 'fc', donnee: 'poids_g', nom: 'AIO' }]);
   });
 
   it('build vide : tout est manquant', () => {

@@ -1,6 +1,6 @@
 # ADR 0011 — Cartes tout-en-un : une seule pièce qui déclare les rôles qu'elle intègre
 
-Date : 2026-12-25 — État : proposé
+Date : 2026-12-25 — État : accepté
 
 ## Contexte
 Le modèle prévoit une pièce par rôle. Une carte tout-en-un (AIO : FC + ESC, parfois + récepteur et VTX), courante en whoop, n'a qu'un poids et qu'un prix. La saisir en plusieurs pièces fausse les totaux ; la saisir en FC simple fait signaler l'ESC comme absent et empêche le contrôle 4. Même problème pour une unité vidéo vendue caméra + VTX, et pour une pile FC + ESC vendue en lot.

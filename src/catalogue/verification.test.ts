@@ -63,6 +63,20 @@ describe('verifierCatalogue', () => {
     expect(verifierCatalogue({ ...VIDE, chassis }, AUJOURDHUI)).toEqual([expect.stringContaining(attendu)]);
   });
 
+  it.each([
+    [100, 0],
+    [100.1, 1],
+  ])('poids d’une carte FC de %s g (tout-en-un, pile à poids unique) : %i problème', (poids_g, nombre) => {
+    const fc = fichierFictif([pieceMinimale('fc', { poids_g, caracteristiques: { roles_integres: ['esc'] } })]);
+    expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toHaveLength(nombre);
+  });
+
+  it('signale une faute d’unité sur le courant d’un ESC intégré', () => {
+    const caracteristiques = { roles_integres: ['esc'], courant_continu_a: 12000 };
+    const fc = fichierFictif([pieceMinimale('fc', { caracteristiques })]);
+    expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toEqual([expect.stringContaining('courant_continu_a = 12000')]);
+  });
+
   // Chaque champ numérique du schéma doit avoir sa borne : sans elle, une faute d'unité passerait.
   it.each([
     ['chassis', 'helice_max_po', 127],
