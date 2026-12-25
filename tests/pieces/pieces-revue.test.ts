@@ -60,8 +60,8 @@ describe('corrections abîmées sur les pièces réelles', () => {
     expect(piece).toEqual(carte);
     expect(Object.getPrototypeOf(piece.caracteristiques)).toBe(Object.prototype);
   });
-  // Défaut m1 de la revue : à passer en `it.each` une fois corrigé. Le second cas donne un ESC à une carte qui n'en a pas.
-  it.failing.each(['{"__proto__":5}', '{"__proto__":{"roles_integres":["esc"],"courant_continu_a":60}}'])('clé piégée %s : refusée', (json) => {
+  // Remarque m1 de la revue, corrigée : le second cas donnerait un ESC à une carte qui n'en a pas.
+  it.each(['{"__proto__":5}', '{"__proto__":{"roles_integres":["esc"],"courant_continu_a":60}}'])('clé piégée %s : refusée', (json) => {
     const { carte, piece, caracteristiquesRefusees } = avecClePiegee(json);
     expect(caracteristiquesRefusees).toBe(true);
     expect(piece).toBe(carte);
@@ -278,7 +278,7 @@ describe('dates égales', () => {
     expect((await exporterSauvegarde(autres, options)).contenu.replace(/,?\{"cle":"derniere_sauvegarde"[^}]*\}/, '')).toBe(contenu);
 
     await corrigerPiece(autres, ID, { prix_centimes: 100 }, catalogue);
-    const { lignes: restantes } = await autres.piecesPerso.listerCorrections(ID);
+    const restantes = await autres.piecesPerso.lireToutes();
     expect(restantes).toMatchObject([{ id: 'id-7', poids_g: null, prix_centimes: 100 }]);
   });
 });

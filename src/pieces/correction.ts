@@ -40,8 +40,12 @@ const NON_CORRIGEABLES: readonly string[] = ['roles_integres', 'poussee'];
 
 const groupeDe = (champ: string) => CHAMPS_LIES.find((groupe) => groupe.includes(champ)) ?? [champ];
 
-const estObjet = (valeur: unknown): valeur is Record<string, unknown> =>
-  typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
+/**
+ * Objet simple. Une clé `__proto__` le fait refuser : selon le compilateur, `{ ...valeur }` la copie ou
+ * change le prototype, et le schéma ne la verrait plus.
+ */
+export const estObjetSimple = (valeur: unknown): valeur is Record<string, unknown> =>
+  Object.prototype.toString.call(valeur) === '[object Object]' && !Object.hasOwn(valeur as object, '__proto__');
 
 /** Nombres, textes et listes de nombres ou de textes : leur écriture JSON suffit à les comparer. */
 const egales = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -76,7 +80,7 @@ export function extraireCorrection(origine: PieceCatalogue, saisie: ValeursPilot
   return {
     poids_g: poids_g === origine.poids_g ? null : poids_g,
     prix_centimes,
-    caracteristiques: caracteristiquesChangees(origine, estObjet(caracteristiques) ? caracteristiques : {}).valeurs,
+    caracteristiques: caracteristiquesChangees(origine, estObjetSimple(caracteristiques) ? caracteristiques : {}).valeurs,
   };
 }
 
@@ -96,7 +100,7 @@ export function appliquerCorrection(origine: PieceCatalogue, correction: Valeurs
   }
 
   const { caracteristiques } = correction;
-  if (!estObjet(caracteristiques)) {
+  if (!estObjetSimple(caracteristiques)) {
     return { piece, champsCorriges, caracteristiquesRefusees: caracteristiques !== undefined };
   }
   const { champs, valeurs } = caracteristiquesChangees(origine, caracteristiques);

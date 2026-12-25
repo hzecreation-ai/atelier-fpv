@@ -134,3 +134,10 @@ L'interface suffit. À savoir :
 
 ### Non vérifié
 - Appareil : aucun écran, et temps mesurés sur PC seulement. CI non exécutée.
+
+## Corrections après la revue (2026-12-25)
+- **m1** : une correction qui a la clé `__proto__` est refusée avant toute copie, donc quel que soit le compilateur. Les deux `it.failing` sont des tests normaux.
+- **m2** : `corrigerPiece` lève `ErreurCorrectionInvalide` si `caracteristiques` n'est pas un objet simple (liste, texte, `null`, date), et la correction précédente reste. Absent, il veut toujours dire « rien de corrigé ».
+- **m4** : `listerCorrections` retirée ; ni l'export ni l'import ne s'en servaient. Ses tests passent par `lireToutes` et `effacerCorrection`.
+- **m3** et le texte de `caracteristiquesRefusees` : chez le PO, rien de changé.
+- `develop` (avec le 039) réuni à la branche. Types et lint 0 erreur, **74 suites, 3 418 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé ; tout lancé en parallèle, sans dépassement de délai. Non vérifié sur appareil, CI non exécutée.

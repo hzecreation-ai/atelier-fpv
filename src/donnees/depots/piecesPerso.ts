@@ -105,14 +105,6 @@ export function depotPiecesPerso({ base, nouvelId, maintenant }: Contexte) {
         : lireAvecIllisibles(base, TABLE, 'WHERE archive = 0 AND categorie = ? ORDER BY nom COLLATE NOCASE, id', [
             categorie,
           ]),
-    /** Copies corrigées d'une pièce du catalogue (CAT-3), la plus récente d'abord. */
-    listerCorrections: (idCatalogue: string) =>
-      lireAvecIllisibles(
-        base,
-        TABLE,
-        'WHERE archive = 0 AND id_catalogue_origine = ? ORDER BY modifie_le DESC, rowid DESC',
-        [idCatalogue],
-      ),
     modifier: (id: string, changements: ChangementsPiecePerso) =>
       modifierLigne(base, TABLE, id, { ...changements, modifie_le: maintenant() }),
     archiver: (id: string) => changerArchive(id, 1),

@@ -17,6 +17,7 @@ import type { LigneBuild, LigneBuildPiece, RefType, Role } from '@/donnees/types
 import {
   appliquerCorrection,
   caracteristiquesValables,
+  estObjetSimple,
   estPoidsValable,
   estPrixValable,
   extraireCorrection,
@@ -232,7 +233,7 @@ export class ErreurCorrectionInvalide extends Error {
 /**
  * Enregistre toutes les valeurs voulues par le pilote pour une pièce du catalogue ; elles remplacent
  * sa correction précédente. Une valeur absente, `null` ou égale à celle du catalogue n'est pas corrigée.
- * S'il ne reste rien, la correction est effacée.
+ * S'il ne reste rien, la correction est effacée. `caracteristiques` : un objet, ou rien.
  */
 export async function corrigerPiece(
   depots: Pick<Depots, 'piecesPerso'>,
@@ -242,6 +243,10 @@ export async function corrigerPiece(
 ): Promise<void> {
   const origine = catalogue.pieceParId(idCatalogue);
   if (!origine) throw new Error(`Pièce du catalogue introuvable : ${idCatalogue}`);
+  // Avant l'extraction, qui lirait « rien » et effacerait la correction précédente.
+  if (saisie.caracteristiques !== undefined && !estObjetSimple(saisie.caracteristiques)) {
+    throw new ErreurCorrectionInvalide('caracteristiques');
+  }
   const correction = extraireCorrection(origine, saisie);
   if (correction.poids_g !== null && !estPoidsValable(correction.poids_g)) throw new ErreurCorrectionInvalide('poids_g');
   if (correction.prix_centimes !== null && !estPrixValable(correction.prix_centimes)) {

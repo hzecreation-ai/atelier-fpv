@@ -117,6 +117,11 @@ describe('enregistrer une correction', () => {
     ['prix_centimes', { prix_centimes: 1.5 }],
     ['caracteristiques', { caracteristiques: { s_min: 6, s_max: 4 } }],
     ['caracteristiques', { caracteristiques: { inconnu: 1 } }],
+    ['caracteristiques', { caracteristiques: [1] }],
+    ['caracteristiques', { caracteristiques: 'kv' }],
+    ['caracteristiques', { caracteristiques: null }],
+    ['caracteristiques', { caracteristiques: new Date(0) }],
+    ['caracteristiques', { caracteristiques: JSON.parse('{"__proto__":{"kv":1}}') }],
   ])('saisie refusée (%s) : erreur, et la correction d’avant reste', async (champ, saisie) => {
     await corriger({ poids_g: 33.1 });
     const avant = await lignesPerso();
