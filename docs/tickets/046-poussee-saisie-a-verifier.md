@@ -92,3 +92,25 @@ Contre-épreuves : 13 modifications du code, 12 détectées. La treizième (reti
 ### Pour le 016
 - Affichage, textes et boutons « À vérifier », « La garder », « La changer », « Retirer ma valeur » : lire `etat.pret.pousseeAVerifier`, puis appeler les trois fonctions et `relire()`.
 - Un build neuf sans pièce ni nom changé est effacé quand on le quitte (015), même si une poussée y a été saisie. À décider si le 016 permet de la saisir dans un build vide.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert**, pour 7a9c55e (046, QA du 015, 047 et develop). Aucun défaut. Rien à voir à l'écran ; **non vérifié sur appareil.**
+
+Types, lint, expo-doctor (20/20) et export Android + iOS verts. Suite complète en trois parts : 108 suites, 4 754 tests, un seul échec, par dépassement de délai : `tests/ui/catalogue-limites.test.tsx`, « chaque adresse de source ». Rejoué seul trois fois : vert. Même famille que le BUG-010, sans rapport avec ce ticket. 14 tests ajoutés (`tests/pieces/poussee-revue.test.ts`), dont le contrôle de TypeScript : aucun test ne prouvait que `builds.modifier` refuse une poussée seule.
+
+**Vérifié**
+- Moteur, hélice ou S changé, empreinte absente ou illisible, sauvegarde v1 importée : toujours l'avis. Chaque moteur, hélice et batterie livrés est reconnu juste après la saisie, sans confusion entre deux moteurs ou deux hélices.
+- Appels simultanés (saisir, garder, retirer, pose d'une pièce, S corrigé) : le résultat suit l'ordre des gestes. « Garder » après « Retirer » ne fait rien revenir.
+- Pièces illisibles ou écriture refusée : rien n'est écrit, l'ancienne valeur garde ses pièces.
+- Moteur retiré du choix par le catalogue, ou pièce du pilote retirée : toujours reconnu, pas d'avis. Disparu du catalogue : signalé introuvable, sans avis. S changé par une mise à jour du catalogue : avis.
+- « Annuler » et « Dupliquer » : conformes à la fiche.
+- Aucun fichier de calcul modifié ; `reference-v1.json` intact.
+
+**Question au PO, avant le 016** (la fiche est respectée, ce n'est pas un défaut) : corriger le **KV** d'un moteur, ou le **diamètre** et le **pas** d'une hélice, ne donne pas d'avis, car seule la référence de la pièce est comparée. De même en modifiant une pièce ajoutée. Seul le S corrigé en donne un. Proposition : garder ainsi, une correction répare en général une fiche fausse et la pièce réelle n'a pas changé.
+
+**Contre-épreuves** (11, code restauré) : 9 détectées. Les deux autres ne rendent jamais une poussée sûre à tort :
+- pièces lues dans une transaction à part, juste avant l'écriture : le changement glissé entre les deux donne quand même l'avis ;
+- colonne non ajoutée à la conversion d'un fichier v1 : elle est lue comme absente, donc avis. Les tests du 047 couvrent la conversion elle-même.
+
+Le cas « hélice retirée et moteur changé », en cours de confirmation par le PO, n'a pas été jugé.
