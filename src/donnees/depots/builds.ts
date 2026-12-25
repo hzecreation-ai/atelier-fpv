@@ -1,6 +1,6 @@
 import type { BaseSql } from '../base';
 import { exigerParId, inserer, lireLignes, lireParId, modifierLigne, TABLES } from '../tables';
-import type { LigneBuild, LigneBuildPiece, Saisie } from '../types';
+import type { LigneBuild, LigneBuildPiece, RefType, Saisie } from '../types';
 import { verifierReference, type Contexte } from './contexte';
 
 type Gere = 'id' | 'cree_le' | 'modifie_le';
@@ -27,6 +27,16 @@ export function depotBuilds({ base, nouvelId, maintenant }: Contexte) {
     /** Supprime le build et ses pièces ; un quad qui en vient garde ses instantanés. */
     async supprimer(id: string): Promise<void> {
       await base.executer('DELETE FROM build WHERE id = ?', [id]);
+    },
+
+    /** Nombre de builds qui utilisent une pièce ; un renvoi vers sa correction (fichier modifié à la main) compte aussi. */
+    async compterAvecPiece(refType: RefType, refId: string): Promise<number> {
+      const [{ n }] = await base.lire<{ n: number }>(
+        `SELECT COUNT(DISTINCT build_id) AS n FROM build_piece WHERE (ref_type = ? AND ref_id = ?)
+         OR (? = 'catalogue' AND ref_type = 'perso' AND ref_id IN (SELECT id FROM piece_perso WHERE id_catalogue_origine = ?))`,
+        [refType, refId, refType, refId],
+      );
+      return n;
     },
 
     listerPieces: (buildId: string) =>

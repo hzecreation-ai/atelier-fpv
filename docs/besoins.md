@@ -375,6 +375,7 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 
 - **Hélice de moins de 2 pouces (whoops)** : repli toujours, même avec un tableau, `cal.temps_vol.petite_helice` [P] (ticket 040). Le banc donne parfois un temps bien plus court que les vols publiés, parfois plus long. Preuves minces : quatre vols, moteurs proches mais non identiques. Exemple : 25,0 g, 1S 300 mAh, freestyle : 3,55 min (1,78 à 5,33).
 - **Hélice de 2 pouces ou plus, tableau et repli éloignés** : valeur centrale et bas du tableau gardés. Si la valeur centrale du repli dépasse le haut du tableau, elle devient le haut, l'estimation passe en « très approximative », `cal.temps_vol.tableau_incertain` [P] (ticket 040). Exemple : AF2207.5 1960KV, J40, 718 g, 6S 1600 mAh, freestyle : 2,2 min (1,6 à 4,7). Le repli ne remplace jamais un tableau lisible à partir de 2 pouces : un temps trop long pousserait à vider la batterie.
+- **Hélice de 2 à 3 pouces (de 2 compris à 3,3 exclu)** [P] (ticket 041-11) : aucun vol publié ne vérifie nos calculs, et l'appli ne sait pas si l'hélice est sous conduit. Valeur centrale et haut inchangés ; le bas descend à − 50 % avec un tableau, à − 60 % au repli. Toujours « très approximative », avec la note `cal.temps_vol.note_2_3_pouces` après le texte, sauf si aucun temps n'est calculé : « L'appli n'a pu comparer ce calcul à aucun vol réel avec des hélices de 2 à 3 pouces. La fourchette est donc volontairement large vers le bas. »
 - **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads. Pour les whoops, les 300 W/kg encadrent quatre vols publiés, à relire par une personne (`docs/sources.md`), contre des mesures de banc souvent plus défavorables (tickets 038 et 040).
 - **Quad plus lourd que la plus forte mesure du tableau** (poids ÷ 4), alors qu'une poussée saisie suffirait : temps de vol non calculé, `cal.temps_vol.au_dela_tableau`, jamais de repli [P] (ticket 038).
 - **Courant inconnu dans le haut du tableau** : dès que le tableau a deux mesures complètes (poussée et courant) et cohérentes, le repli ne sert plus. Si poids ÷ 4 dépasse la plus forte mesure complète sans dépasser la plus forte poussée lisible : temps de vol non calculé, `cal.temps_vol.courant_inconnu` [P] (ticket 038, règle 6).
@@ -398,16 +399,18 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | 40 mm (whoop 75 mm) | 1S | 20 000 – 25 000 | 25 000 | 31 300 |
 | 40 mm (whoop 75 mm) | 2S | 12 000 – 14 000 (bipales : souvent un peu plus) | 14 000 | 17 500 |
 | 40 mm (whoop 75 mm) | 3S | 8 000 – 11 000 | 11 000 | 13 800 |
+| 2 pouces | 4S | 5 000 – 6 000 | 6 000 | 7 500 |
+| 2,5 pouces (plage publiée pour un cinewhoop) | 4S | 4 500 – 5 000 | 5 000 | 6 300 |
 | 3 pouces | 4S | 3 000 – 4 200 | 4 200 | 5 300 |
 | 3 pouces | 6S | 2 500 – 3 000 | 3 000 | 3 800 |
 | 3,5 pouces (freestyle et cinewhoop) | 4S | 2 500 – 4 000 | 4 000 | 5 000 |
 | 3,5 pouces (freestyle et cinewhoop) | 6S | 1 800 – 3 000 | 3 000 | 3 800 |
 | 5 pouces freestyle | 4S | 2 300 – 2 700 (course légère : jusqu'à 3 000) | 2 700 | 3 400 |
 | 5 pouces freestyle | 6S | 1 700 – 2 100 (course légère : jusqu'à 2 300) | 2 100 | 2 600 |
-| Toute autre combinaison (ex. 5 pouces en 3S ou 5S, whoop 65 mm en 2S, 4 pouces, 6 pouces et plus) | – | pas de repère | – | – (contrôle « non vérifié ») |
+| Toute autre combinaison (ex. 2 ou 2,5 pouces hors 4S, 5 pouces en 3S ou 5S, whoop 65 mm en 2S, 4 pouces, 6 pouces et plus) | – | pas de repère | – | – (contrôle « non vérifié ») |
 
 **Règles d'application** [P]
-- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
+- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 1,9 à 2,2 pouces → 2 pouces (1,8 pouce est une hélice de whoop) ; 2,3 à 2,7 pouces → 2,5 pouces ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
 - **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
 - KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
 - La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).
