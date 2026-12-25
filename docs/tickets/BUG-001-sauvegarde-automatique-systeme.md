@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 009, par lecture de la configuration (non reproduit sur appareil).
 - Gravité : importante, à régler **avant la première version installable**. Sans effet dans Expo Go.
-- Statut : **en revue pour Android** ; **ouvert pour l'iPhone** (option à choisir, voir plus bas).
+- Statut : **revue + QA verte pour Android**, à contrôler sur le premier build ; **ouvert pour l'iPhone** (option à choisir, voir plus bas).
 - Branche : `fix/BUG-001-sauvegarde-systeme`
 
 ## Constat
@@ -63,3 +63,33 @@ Recommandation : piste 1, conforme aux besoins validés.
 
 ### Vérifications (2026-12-25)
 Types et lint sans erreur, 85 suites et 3 907 tests verts, `expo-doctor` 20/20, export Android et iOS réussi. `expo-doctor` a échoué plusieurs fois faute de connexion à l'API d'Expo, puis est passé sans modification.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert pour la partie Android.** Le bug reste ouvert pour l'iPhone. Rien de bloquant ni d'important.
+
+### Ce qui est prouvé
+- **Le réglage agit** : manifeste calculé à `"false"`. Contre-épreuve : réglage retiré, puis mis à `true`, les 2 tests échouent chaque fois ; `app.json` restauré.
+- **Sans réseau** : connexions sortantes bloquées, les 2 tests passent.
+- **Aucun fichier laissé** : contenu du dossier comparé avant et après, fichiers ignorés compris.
+- **Rapide** : environ 1 s pour la commande, 4 s avec huit lancées ensemble, pour un délai de 50 s. Vert aussi dans la suite complète, en parallèle de la construction (128 s en tout).
+- **CI prévue** : essayé en local avec Node 24, `CI=1`, couverture et couleurs forcées, et avec un fichier `.env` présent. Commande sans élément propre à Windows.
+- **Bibliothèques** : aucune ne fixe `allowBackup` dans son propre manifeste.
+
+### Corrigé dans la passe (commit séparé, test seulement)
+- **M1** : la commande d'Expo envoyait des statistiques d'usage à `cdp.expo.dev` à chaque passage, par un processus détaché. `EXPO_NO_TELEMETRY` ajouté : plus aucune connexion.
+- **M2** : le délai de 60 s de Jest ne peut pas interrompre un appel synchrone ; une commande bloquée aurait tenu la CI jusqu'à sa limite de 15 min. Délai de 50 s donné à la commande, vérifié en l'abaissant.
+
+### La fiche ne promet pas trop
+- **Google Drive et transfert direct** : conforme à la documentation d'Android, relue. Le transfert direct reste possible chez certains fabricants, et la fiche le dit.
+- **iPhone** : annoncé non corrigé. Dossier `Documents/SQLite` confirmé dans le code d'expo-sqlite ; ni lui ni expo-file-system ne posent la marque d'exclusion. La page d'Apple n'a pas été relue.
+
+### Commandes
+Types et lint : 0 erreur. **85 suites, 3 907 tests verts** (`--maxWorkers=4`), aucun délai dépassé. `expo-doctor` : 20/20. Construction Android et iOS réussie.
+
+### Non vérifié
+- Manifeste final d'un vrai build, et effet réel sur un téléphone (Google Drive, Smart Switch) : à faire au premier build.
+- CI sur Ubuntu : non exécutée, pas de dépôt distant.
+
+### Au porteur
+Confirmer que le transfert direct vers son propre téléphone est acceptable (principe 5), et choisir l'option pour l'iPhone avant toute diffusion sur iPhone.
