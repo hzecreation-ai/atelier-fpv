@@ -129,6 +129,14 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `src/catalogue/schema.test.ts` | pièce minimale acceptée dans les neuf catégories ; pièces mal formées refusées |
 | `src/catalogue/chargeur.test.ts` | recherche sans accents ni casse, filtres, pièces retirées, présence de chaque catégorie |
 
+### Données 5 pouces (ticket 006)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | complété : chaque tableau de poussée a une hélice de mêmes dimensions ; rendement de chaque mesure entre 1 et 6 g/W |
+| `tests/domaine/catalogue-builds.test.ts` | trois quads du catalogue livré (6S, 6S lourd, 4S) : poids, rapport, courant et temps de vol calculés à la main |
+
+Aucun test ne remplace la relecture à la source : une valeur plausible mais fausse passe.
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|

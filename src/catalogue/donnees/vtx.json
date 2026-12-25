@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.1",
+  "versionCatalogue": "2026.12.2",
   "pieces": [
     {
       "id": "vtx-speedybee-tx-ultra",
@@ -17,6 +17,351 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-tx-ultra/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-geprc-maten-5-8g-1-6w",
+      "categorie": "vtx",
+      "nom": "MATEN 5.8G 1.6W",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 17.5,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "tension_min_v": 7,
+        "tension_max_v": 36,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-maten-5-8g-1-6w-vtx/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-geprc-maten-5-8g-2-5w",
+      "categorie": "vtx",
+      "nom": "MATEN 5.8G 2.5W",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 18,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "tension_min_v": 7,
+        "tension_max_v": 36,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-maten-5-8g-2-5w-vtx/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-geprc-maten-5-8g-3w-pro-v2",
+      "categorie": "vtx",
+      "nom": "MATEN 5.8G 3W PRO V2",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 35.6,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "tension_min_v": 7,
+        "tension_max_v": 36,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-maten-5-8g-3w-vtx-pro-v2/",
+        "remarque": "Accepte aussi 25,5 x 25,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-geprc-maten-5-8g-5w-pro",
+      "categorie": "vtx",
+      "nom": "MATEN 5.8G 5W PRO",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 49.5,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "tension_min_v": 7,
+        "tension_max_v": 36,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-maten-5-8g-5w-vtx-pro/",
+        "remarque": "Accepte aussi 25,5 x 25,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-blitz-1-6w",
+      "categorie": "vtx",
+      "nom": "BLITZ 1.6W",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 18.9,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 34,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-1.6W-VTX-Adjustable-Pro1703",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-blitz-whoop-1-6w",
+      "categorie": "vtx",
+      "nom": "BLITZ Whoop 1.6W",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 16.5,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 34,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-Whoop-1.6W-VTX-Adjustable-Pro1982",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-blitz-whoop-2-5w",
+      "categorie": "vtx",
+      "nom": "BLITZ Whoop 2.5W",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 32,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "tension_min_v": 7,
+        "tension_max_v": 34,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-Whoop-5.8G-2.5W-VTX-Pro2060",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-succex-mini-force-600mw",
+      "categorie": "vtx",
+      "nom": "SucceX Mini Force 600mW",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 4,
+      "caracteristiques": {
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/succex-mini-force-5-8ghz-600mw-vtx-adjustable-pro1529",
+        "remarque": "Accepte aussi 25 x 25 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-borg-race-200mw",
+      "categorie": "vtx",
+      "nom": "Borg Race 200mW",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "tension_min_v": 4.5,
+        "tension_max_v": 28,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Borg-Race-5.8G-200mW-VTX-Pro2394",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-foxeer-reaper-infinity-v2-5w",
+      "categorie": "vtx",
+      "nom": "Reaper Infinity V2 5W",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 48,
+      "caracteristiques": {
+        "tension_min_v": 9,
+        "tension_max_v": 36,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-4-9g-6g-reaper-infinity-v2-5w-80ch-vtx-g-588",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-foxeer-reaper-extreme-v3-2-5w",
+      "categorie": "vtx",
+      "nom": "Reaper Extreme V3 2.5W",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 13,
+      "caracteristiques": {
+        "tension_min_v": 9,
+        "tension_max_v": 36,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-4-9g-6g-reaper-extreme-v3-2-5w-80ch-vtx-g-591",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-foxeer-reaper-extreme-3w",
+      "categorie": "vtx",
+      "nom": "Reaper Extreme 3W",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 15.2,
+      "caracteristiques": {
+        "tension_min_v": 9,
+        "tension_max_v": 36
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-4-9-6g-reaper-extreme-3w-80ch-vtx-g-576",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-hdzero-freestyle-v2",
+      "categorie": "vtx",
+      "nom": "Freestyle V2",
+      "marque": "HDZero",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 22.3,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 25,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hd-zero.com/product-page/freestyle-v2-vtx",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-hdzero-race-v3",
+      "categorie": "vtx",
+      "nom": "Race V3",
+      "marque": "HDZero",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5.5,
+      "caracteristiques": {
+        "tension_min_v": 4,
+        "tension_max_v": 12,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hd-zero.com/product-page/hdzero-race-v3-vtx",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-tbs-unify-pro-5g8-hv-sma",
+      "categorie": "vtx",
+      "nom": "Unify Pro 5G8 HV SMA",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "tension_min_v": 6,
+        "tension_max_v": 26
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-unify-pro-5g8-hv-sma",
+        "remarque": "Poids avec connecteur SMA, sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-tbs-unify-pro32-hv-mmcx",
+      "categorie": "vtx",
+      "nom": "Unify Pro32 HV MMCX",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 8.7,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "tension_min_v": 6,
+        "tension_max_v": 25
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/tbs-unify-pro32-hv-mmcx",
+        "urls_complementaires": ["https://www.team-blacksheep.com/product/unifypro32-hv"],
+        "remarque": "Poids et tension confirmés par TBS ; plage en S lue en boutique.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-rush-tank-solo-1-6w",
+      "categorie": "vtx",
+      "nom": "Tank Solo 1.6W",
+      "marque": "Rush",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 11.4,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "tension_min_v": 7,
+        "tension_max_v": 36
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/rushfpv-rush-tank-solo-5-8ghz-1-6w-37ch-vtx-us-version",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-rush-max-solo-2-5w",
+      "categorie": "vtx",
+      "nom": "Max Solo 2.5W",
+      "marque": "Rush",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 15,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 36
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/rushfpv-rush-max-solo-5-8ghz-2-5w-37ch-vtx-w-smart-audio",
+        "remarque": "Poids sans câble.",
         "verifie_le": "2026-12-25"
       }
     }

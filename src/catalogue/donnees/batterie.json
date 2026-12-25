@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.1",
+  "versionCatalogue": "2026.12.2",
   "pieces": [
     {
       "id": "batterie-tattu-r-line-v6-6s-1300-160c-st",
@@ -16,6 +16,443 @@
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-v6-1300mah-6s-160c-22-2v-st-lipo-battery-with-xt60-plug/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-6s-1480-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 6S 1480 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 212,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1480,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-6-0-1480mah-6s-160c-22-2v-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-sq-6s-1480-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 SQ 6S 1480 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 213,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1480,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-6-0-1480mah-160c-6s-22-2v-sq-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-st-6s-1600-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 ST 6S 1600 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 240,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1600,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-6-0-1600mah-160c-6s-22-2v-st-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-sq-6s-1600-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 SQ 6S 1600 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 240,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1600,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-6-0-1600mah-160c-6s-22-2v-sq-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-st-6s-1700-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 ST 6S 1700 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 246,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1700,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-6-0-1700mah-160c-6s-22-2v-st-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v6-sq-6s-1700-160c",
+      "categorie": "batterie",
+      "nom": "R-Line V6 SQ 6S 1700 mAh 160C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 250,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1700,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-6-0-1700mah-160c-6s-22-2v-sq-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-6s-1400-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 6S 1400 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 222,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1400,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1400mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-6s-1800-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 6S 1800 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 287,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1800,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1800mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-v5-4s-1300-150c",
+      "categorie": "batterie",
+      "nom": "R-Line V5 4S 1300 mAh 150C",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 156,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-version-5-0-1300mah-4s-14-8v-150c-lipo-battery-pack-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-6s-1300-120c",
+      "categorie": "batterie",
+      "nom": "MiniStar 6S 1300 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 214,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1300mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-6s-1500-120c",
+      "categorie": "batterie",
+      "nom": "MiniStar 6S 1500 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 232,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1500,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1500mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-6s-1350-150c",
+      "categorie": "batterie",
+      "nom": "Pizza 6S 1350 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 215,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1350,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-pizza-series-1350mah-22-2v-6s-150c-lipo-battery",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-v2-6s-1200-120c",
+      "categorie": "batterie",
+      "nom": "Pizza V2 6S 1200 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 208,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1200,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-pizza-series-v2-0-1200mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ultra-black-6s-1050-150c",
+      "categorie": "batterie",
+      "nom": "Ultra Black 6S 1050 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 180,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1050mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ultra-black-6s-1400-150c",
+      "categorie": "batterie",
+      "nom": "Ultra Black 6S 1400 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 239,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1400,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1400mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ultra-black-6s-1550-150c",
+      "categorie": "batterie",
+      "nom": "Ultra Black 6S 1550 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 256,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1550mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-6s-1100-130c",
+      "categorie": "batterie",
+      "nom": "Black 6S 1100 mAh 130C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 197.5,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1100,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-black-series-1100mah-22-2v-6s-130c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-v2-6s-1300-130c",
+      "categorie": "batterie",
+      "nom": "Black V2 6S 1300 mAh 130C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 209,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-black-series-v2-0-1300mah-22-2v-6s-130c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-v2-6s-1500-130c",
+      "categorie": "batterie",
+      "nom": "Black V2 6S 1500 mAh 130C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 238,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1500,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-black-series-v2-0-1500mah-22-2v-6s-130c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-black-v2-4s-1300-130c",
+      "categorie": "batterie",
+      "nom": "Black V2 4S 1300 mAh 130C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 148,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1300,
+        "c": 130
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-black-series-v2-0-1300mah-14-8v-4s-130c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-1500-120c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 1500 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["5po"],
+      "poids_g": 162,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 1500,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1500mah-14-8v-4s-120c-lipo-battery-with-xt60-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-iflight-fullsend-6s-1050-150c",
+      "categorie": "batterie",
+      "nom": "Fullsend 6S 1050 mAh 150C",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 187,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1050,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Fullsend-6S-1050mAh-150C-Battery-Pro2138",
+        "remarque": "Poids annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-iflight-fullsend-6s-1550-150c",
+      "categorie": "batterie",
+      "nom": "Fullsend 6S 1550 mAh 150C",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 253,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1550,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/iFlight-Fullsend-6S-1550mAh-150C-Battery-Pro2411",
+        "remarque": "Poids annoncé à ± 5 g.",
         "verifie_le": "2026-12-25"
       }
     }
