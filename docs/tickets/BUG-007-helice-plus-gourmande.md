@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-25 pendant la revue + QA du BUG-008, non essayé sur appareil.
 - Gravité : moyenne. L'écran dit déjà « chiffre approché » (`cal.esc.source_fiche`), mais l'avis rassure à tort.
 - Branche : `fix/BUG-007-helice-plus-gourmande` (contient le BUG-008).
-- Statut : **en revue** (2026-12-25), règle du PO codée, réponses d'avant la QA comprises (dernière section).
+- Statut : **revue + QA verte** (2026-12-25), règle du PO codée, réponses d'avant la QA comprises.
 
 ## Problème
 C224 1900KV en 6S, HQProp DT90MMX4 (4 pales), ESC 20 A → « ok ». La fiche, 16,1 A, est exactement l'essai publié en **3** pales. Avec 4 pales, l'estimation est de 18,5 A, soit 22,2 A avec la marge de 20 %.
@@ -290,3 +290,31 @@ Catalogue (3 174 280 résultats) et 200 000 builds aux données abîmées, avec 
 
 ### Vérifications
 8 contre-épreuves, 8 détectées. Types et lint : 0 erreur. **64 suites, 3071 tests verts**. `expo-doctor` 20/20. `expo export` Android + iOS : OK, dossier supprimé. Non vérifié sur appareil : aucun écran n'affiche ces contrôles.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Commit relu : `cbcbd53`. Code de production non modifié. Aucun bloquant, aucun important.
+
+### Vérifié
+- **Règle** : ancien code, nouveau code et règle réécrite à part d'après cette fiche, comparés sur les 8 contrôles. Scripts non gardés, `compatibilite-regles.test.ts` et `helice-gourmande.test.ts` couvrent la règle.
+  - Catalogue : 30 380 builds (chaque moteur, les hélices de sa taille et sans hélice, chaque S, ESC et batteries placés juste au-dessous et juste au-dessus de la limite). Aucun écart.
+  - Hors catalogue : 60 000 tirages (graine fixe ; essais, S, hélices et listes abîmés, sans hélice, sans batterie, plusieurs batteries, moins de 2 pouces). Aucun écart.
+- **C224 1900KV, 4 pales, 6S, ESC 20 A** : « non vérifié », texte `non_verifie_helice` ; 35 A : ok.
+- **Aucun « non vérifié » devenu « ok »**, aucun rouge ni orange changé, message et compléments compris ; les 6 autres contrôles sont identiques. Les « ok » gardés sont identiques aussi. Entre deux « non vérifié », seules les deux différences annoncées dans la fiche.
+- **« Ok » juste perdu** : aucun manifeste. En 5 et 3,5 pouces, jusqu'à 4 pales, le courant prudent ne dépasse jamais 1,4 fois la fiche. En whoop il monte à 1,9 fois, à cause du diamètre au cube (1,2 → 1,4 pouce) : sévère, mais les essais montrent + 23 % pour 1,57 → 1,77 pouce, où la règle prévoit + 43 %. À revoir avec d'autres essais de whoops, déjà [P].
+- **Tests adaptés** : chacun suit la décision, aucune régression masquée.
+  - `structure-abimee` : seul le « ok » de l'ESC disparaît ; valeur du courant, source, calculs et 7 autres contrôles restent comparés à l'identique.
+  - `robustesse-moteur` : les cas passés à « non vérifié » ont un essai au pas inconnu, qui ne peut pas couvrir l'hélice ; une ligne orange ajoutée garde la preuve que la fiche est relevée ou retenue.
+  - `compatibilite-regles` : règle réécrite sans reprendre le code, chaque nouveau cas atteint au moins 50 fois.
+  - `textes-compatibilite` : seule l'expression exacte « n'est pas sûre » est admise ; « est sûre » échoue toujours (essayé).
+- **Textes** : les 4 sont identiques à la fiche, et vrais là où ils s'affichent (réserves : m1 et m2).
+- **Contre-épreuves** : 12 modifications (couverture par plusieurs essais, plancher de la fiche, égalité, S, limite de 2 pouces, moteur sans essai, essai illisible, ordre des refus, contrôle 8, marge de l'ESC, texte), 12 détectées. Code restauré.
+- Types et lint : 0 erreur. **64 suites, 3071 tests verts**. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+
+### Mineur
+- **m1 : moteur sans aucun essai publié, plus de 3 pales.** Le texte parle de l'hélice « qui a servi à mesurer ton moteur » : elle est supposée (3 pales), pas connue. Il reste utile et prudent. Au PO de voir s'il veut un texte à part.
+- **m2 : hélice choisie, mais pièce illisible ou introuvable.** `cal.helice.a_choisir` dit « choisis d'abord tes hélices », alors qu'elle l'a été. L'action demandée reste la bonne, et `manquants` cite la pièce, comme pour les autres rôles.
+
+### Non vérifié
+- CI (pas de dépôt distant). Non vérifié sur appareil : aucun écran n'affiche ces contrôles.
+- Les coefficients eux-mêmes : aucune source, à relire par le pilote expérimenté. Les 54 paires d'essais et les décomptes de « ok » perdus n'ont pas été recalculés.
