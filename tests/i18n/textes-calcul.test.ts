@@ -70,8 +70,11 @@ describe('textes du calcul', () => {
     expect(texte).toContain('(5 × 4,1 pouces, 3 pales)');
   });
 
+  // Texte de sécurité fixé par le PO (ticket 003, réponse 4) : mot pour mot.
   it('a le rappel de sécurité affiché sous le temps de vol', () => {
-    expect(i18n.t('cal.temps_vol.securite')).toContain('surveille la tension de ta batterie');
+    expect(i18n.t('cal.temps_vol.securite')).toBe(
+      'Ne te fie pas à ce temps pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant.',
+    );
   });
 
   it.each(Object.keys(FACTEURS_STYLE_VOL))('style de vol « %s »', (style) => {
