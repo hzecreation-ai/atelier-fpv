@@ -380,7 +380,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.liste.cycles` | sous le nombre | cycle / cycles |
 | `bat.liste.chargee_aujourdhui` | ligne d'une batterie, 0 jour | Chargée aujourd'hui |
 | `bat.liste.chargee_depuis` | ligne d'une batterie, 1 jour ou plus | Chargée depuis {jours} jour / Chargée depuis {jours} jours |
-| `bat.liste.chargee_sans_date` | ligne d'une batterie, date de charge illisible ou dans le futur | Chargée, date inconnue |
+| `bat.liste.chargee_sans_date` | ligne d'une batterie, date de charge illisible ou dans le futur | Chargée, date à vérifier |
 | `bat.liste.vide` | liste vide | Ajoute ta première batterie pour suivre ses cycles et son état. |
 | `bat.liste.erreur` | erreur de lecture | Impossible d'afficher tes batteries. Réessaie. |
 
