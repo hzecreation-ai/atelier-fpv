@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 043. Branche : `feature/041-7-batteries`
-- Statut : **revue + QA verte** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte ; deux CNHL (MiniStar 4S 850 150C XT30, Lightning 4S LiHV 750) à reclasser au 041-12
 
 ## But
 Ajouter les batteries 4S et 6S courantes pour les quads de 5 et 3,5 pouces, avec poids, capacité et taux de décharge **continu**. Règles et critères : fiche 041.

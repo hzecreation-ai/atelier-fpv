@@ -31,6 +31,7 @@ Références : `docs/design/maquettes-013-015.md` §1, §4 et §5.3 ; planche, p
 - **Choix d'une pièce** : même liste et même filtre que le catalogue. L'appli ne masque pas une pièce peu compatible : les alertes viennent au 017 et n'empêchent rien.
 - **Rôles intégrés** : règles de l'ADR 0011, avec les fonctions du 034. L'appli ne retire jamais une pièce d'elle-même.
 - **Valeurs affichées** : celles du pilote s'il a corrigé la pièce (M2).
+- **Pièces du pilote non lues** (base illisible ; PO, 2026-12-25) : le build n'affiche ni résultat ni « ok » calculé avec les valeurs du catalogue. Il montre l'erreur et « Réessayer ».
 
 ## Textes
 Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste.vide` (012).
@@ -56,6 +57,7 @@ Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste
 - [ ] Dupliquer puis modifier la copie ne change pas l'original. Supprimer un build ne touche ni un quad ni une pièce du pilote.
 - [ ] Pièce introuvable : `build.piece.introuvable` sur sa ligne, le reste intact. De même pour un ESC introuvable quand la carte en intègre un ; si le pilote le retire, la ligne devient « Intégré à… ». Pièce retirée du catalogue : gardée.
 - [ ] Échec d'enregistrement : message, l'ancienne pièce reste affichée.
+- [ ] Pièces du pilote non lues : erreur et « Réessayer », aucun résultat ni « ok ».
 - [ ] Version diffusée simulée : l'onglet Builds reste caché (jusqu'au 019).
 - [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48, dont le « i » et la ligne à côté ; `npm run verifier` et l'export Android + iOS passent.
 
@@ -68,10 +70,15 @@ Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste
 
 ## Technique (architecte, 2026-12-25)
 - **Pièces** : listes, recherche et build résolu viennent de `src/pieces` (ADR 0012). Aucun écran n'applique une correction lui-même.
+- **Garder `Pieces` en mémoire** dès ce ticket, le 016 recalculera à chaque choix :
+  - `chargerPieces` une fois à l'ouverture. Ne pas appeler `lireBuildPret` à chaque choix : il relit les pièces du pilote, puis refait et retrie tout le catalogue.
+  - Après un choix : relire seulement le build et ses lignes, puis `resoudre`.
+  - Recharger les pièces après un ajout, une correction ou un retrait de pièce, et au retour sur l'écran.
+  - Build résolu gardé par `useMemo`, pour que le résumé et les résultats du 016 s'en servent tous les deux. Ni délai, ni résultat enregistré en base. `lireLignes` n'est pas à optimiser (BUG-010).
 - **Référence posée** : identifiant du catalogue pour une pièce du catalogue, corrigée ou non ; `perso` seulement pour une pièce ajoutée.
 - **Pièce introuvable ou illisible** : le build résolu (042) la signale par rôle au lieu d'échouer, et **garde sa ligne** avec une pièce vide. L'écran ne la retire pas et n'affiche pas « Intégré à… » à sa place, même si une carte couvre ce rôle : sinon le faux « ok » B1 du 038 revient.
 - **Liste des builds** : lire les pièces de tous les builds en une requête (méthode à ajouter au dépôt), pas une par build ; « à choisir » utilise `rolesCouverts` du 034.
-- **Dupliquer** : méthode du dépôt, dans une seule transaction.
+- **Dupliquer** : méthode du dépôt, dans une seule transaction. Copier la ligne entière, sauf identifiant, nom et dates : le 046 y ajoute une colonne.
 - **Annuler** : reposer l'ancienne référence, ou les mêmes nom, poids et quantité pour un divers. Pas de suppression différée : chaque geste est déjà écrit.
 - **Build laissé vide** : effacé en quittant l'écran s'il a été créé pendant cette visite, sans pièce ni nom changé. Après un arrêt brutal, la liste efface à son ouverture ceux qui n'ont aucune ligne et dont `modifie_le` égale `cree_le`, donc jamais touchés.
 

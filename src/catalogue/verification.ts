@@ -25,9 +25,8 @@ const POIDS_G: Readonly<Record<CategoriePiece, Bornes>> = {
 /** Cartes tout-en-un et piles FC + ESC à poids unique (ADR 0011) : bien plus lourdes qu'une FC seule. */
 const POIDS_FC_AVEC_ESC_G: Bornes = [1, 100];
 
-function bornesPoids(piece: PieceCatalogue): Bornes {
-  const avecEsc = piece.categorie === 'fc' && piece.caracteristiques.roles_integres?.includes('esc');
-  return avecEsc ? POIDS_FC_AVEC_ESC_G : POIDS_G[piece.categorie];
+function bornesPoids(categorie: CategoriePiece, roles: readonly string[] = []): Bornes {
+  return categorie === 'fc' && roles.includes('esc') ? POIDS_FC_AVEC_ESC_G : POIDS_G[categorie];
 }
 
 /** Bornes par nom de champ : l'unité est dans le nom, donc valable dans toutes les catégories. */
@@ -52,26 +51,47 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   poussee_g: [0.1, 4000],
   courant_a: [0.05, 90],
   entraxe_mm: [5, 40],
+  autres_entraxes_mm: [5, 40],
   entraxe_moteur_mm: [5, 40],
   autres_entraxes_moteur_mm: [5, 40],
   entraxes_pile_mm: [14, 40],
 };
+
+/** Bornes propres à une catégorie, quand elles diffèrent de `CHAMPS` (ex. 12S pour un ESC). */
+const CHAMPS_PAR_CATEGORIE: Readonly<Partial<Record<CategoriePiece, Readonly<Record<string, Bornes>>>>> = {};
+
+const bornesDe = (categorie: CategoriePiece, champ: string): Bornes | undefined =>
+  CHAMPS_PAR_CATEGORIE[categorie]?.[champ] ?? CHAMPS[champ];
 
 function horsBornes(valeur: number, [min, max]: Bornes): boolean {
   return valeur < min || valeur > max;
 }
 
 /** Parcourt les caractéristiques ; un nombre dans un tableau garde le nom du champ qui le contient. */
-function valeursImplausibles(valeur: unknown, champ: string): string[] {
+function valeursImplausibles(categorie: CategoriePiece, valeur: unknown, champ: string): string[] {
   if (typeof valeur === 'number') {
-    const bornes = CHAMPS[champ];
+    const bornes = bornesDe(categorie, champ);
     return bornes && horsBornes(valeur, bornes) ? [`${champ} = ${valeur} hors de [${bornes.join(' ; ')}]`] : [];
   }
-  if (Array.isArray(valeur)) return valeur.flatMap((v) => valeursImplausibles(v, champ));
+  if (Array.isArray(valeur)) return valeur.flatMap((v) => valeursImplausibles(categorie, v, champ));
   if (valeur !== null && typeof valeur === 'object') {
-    return Object.entries(valeur).flatMap(([nom, v]) => valeursImplausibles(v, nom));
+    return Object.entries(valeur).flatMap(([nom, v]) => valeursImplausibles(categorie, v, nom));
   }
   return [];
+}
+
+/**
+ * Valeur du pilote hors des bornes ci-dessus : simple avertissement du formulaire (ticket 014), jamais un refus.
+ * `champ` : `poids_g` ou une caractéristique ; `roles` : rôles intégrés de la carte. Champ sans borne : `false`.
+ */
+export function estPeuPlausible(
+  categorie: CategoriePiece,
+  champ: string,
+  valeur: unknown,
+  roles?: readonly string[],
+): boolean {
+  if (champ === 'poids_g') return typeof valeur === 'number' && horsBornes(valeur, bornesPoids(categorie, roles));
+  return valeursImplausibles(categorie, valeur, champ).length > 0;
 }
 
 type Caracteristiques = Readonly<Record<string, unknown>>;
@@ -114,7 +134,14 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
   format_ambigu: { categories: ['camera', 'vtx'], condition: sans('format') },
   support_19: { categories: ['camera'] },
   alimentation: { categories: ['camera', 'vtx'] },
-  autre_entraxe: { categories: ['moteur', 'esc', 'fc', 'vtx'], condition: avec('entraxe_mm') },
+  autre_entraxe: {
+    categories: ['moteur', 'esc', 'fc', 'vtx'],
+    condition: [
+      'demande entraxe_mm, sans autres_entraxes_mm',
+      (c) => c.entraxe_mm !== undefined && c.autres_entraxes_mm === undefined,
+    ],
+  },
+  entraxe_avec_support: { categories: ['esc', 'fc', 'vtx'], condition: avec('autres_entraxes_mm') },
   courant_esc_ambigu: {
     categories: ['esc', 'fc'],
     condition: [
@@ -159,13 +186,23 @@ function problemesReserves({ categorie, caracteristiques, source: { reserves = [
   return [...problemes, ...contraires.map((paire) => `réserves contraires : ${paire.join(' et ')}`)];
 }
 
+/** Moteurs et cartes : `autres_entraxes_mm` complète `entraxe_mm`, sans le répéter (16 × 19 = 19 × 16). */
+function problemesEntraxes(piece: PieceCatalogue): string[] {
+  if (!('autres_entraxes_mm' in piece.caracteristiques)) return [];
+  const { entraxe_mm, autres_entraxes_mm = [] } = piece.caracteristiques;
+  if (entraxe_mm === undefined) return ['autres_entraxes_mm demande entraxe_mm'];
+  const cles = [entraxe_mm, ...autres_entraxes_mm].map((e) => [...e].sort((a, b) => a - b).join(' x '));
+  return cles.filter((cle, i) => cles.indexOf(cle) < i).map((cle) => `autres_entraxes_mm : ${cle} en double`);
+}
+
 function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
-  const problemes = valeursImplausibles(piece.caracteristiques, '');
-  const poids = bornesPoids(piece);
+  const problemes = valeursImplausibles(piece.categorie, piece.caracteristiques, '');
+  const roles = piece.categorie === 'fc' ? piece.caracteristiques.roles_integres : undefined;
+  const poids = bornesPoids(piece.categorie, roles);
   if (horsBornes(piece.poids_g, poids)) {
     problemes.push(`poids_g = ${piece.poids_g} hors de [${poids.join(' ; ')}]`);
   }
-  problemes.push(...problemesReserves(piece));
+  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece));
   if (piece.source.verifie_le > aujourdhui) {
     problemes.push(`verifie_le = ${piece.source.verifie_le} est dans le futur`);
   }

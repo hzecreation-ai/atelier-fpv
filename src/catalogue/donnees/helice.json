@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.11",
+  "versionCatalogue": "2026.12.14",
   "pieces": [
     {
       "id": "helice-gemfan-hurricane-51433-3",
@@ -762,15 +762,16 @@
       "nom": "Hurricane 3525-3",
       "marque": "Gemfan",
       "classes": ["3.5po"],
-      "poids_g": 1.75,
+      "poids_g": 1.8,
       "caracteristiques": {
         "diametre_po": 3.5,
         "pas_po": 2.5,
         "pales": 3
       },
       "source": {
-        "type": "boutique",
-        "url": "https://www.team-blacksheep.com/product/gf-hurricane-3525-3-pc-durable-1-5mm-and-m5-adapter-clear-gray",
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan3525-3.html",
+        "remarque": "Diamètre publié en millimètres (89,5 mm), converti en 3,5 pouces.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1257,6 +1258,1077 @@
       "source": {
         "type": "fabricant",
         "url": "https://hqprop.com/hq-ultralight-whoop-prop-18x11x345mm-2cw2ccw-poly-carbonate-p0565.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-racing-r28-5-1x2-8x3",
+      "categorie": "helice",
+      "nom": "Racing R28 5.1x2.8x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.3,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-racing-prop-51x28x3r28-2cw2ccw-poly-carbonate-p0573.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-racing-r35-v2-5-1x3-5x3",
+      "categorie": "helice",
+      "nom": "Racing R35 V2 5.1x3.5x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-racing-prop-r35v2-2cw2ccw-poly-carbonate-p0399.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-racing-r36-5-1x3-6x3",
+      "categorie": "helice",
+      "nom": "Racing R36 5.1x3.6x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.1,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-racing-prop-r36-2cw2ccw-poly-carbonate-p0378.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-racing-r42-5-1x4-2x3",
+      "categorie": "helice",
+      "nom": "Racing R42 5.1x4.2x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.9,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 4.2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-racing-prop-r42-2cw2ccw-poly-carbonate-p0216.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-headsup-r38-5-1x3-8x3",
+      "categorie": "helice",
+      "nom": "HeadsUp R38 5.1x3.8x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.4,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/headsup-racing-prop-r38-2cw2ccw-poly-carbonate-p0222.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-headsup-r38c-4-9x4x3",
+      "categorie": "helice",
+      "nom": "HeadsUp R38C 4.9x4x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 4.9,
+        "pas_po": 4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/headsup-racing-prop-r38c-clear-2cw2ccw-poly-carbonate-p0331.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-flowerpig-r29-v3-5-1x2-9x3",
+      "categorie": "helice",
+      "nom": "FlowerPig R29 V3 5.1x2.9x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.4,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/flowerpig-r29v3-2cw2ccw-poly-carbonate-p0429.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-flowerpig-r29-v4-5-1x2-9x3",
+      "categorie": "helice",
+      "nom": "FlowerPig R29 V4 5.1x2.9x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.3,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/flowerpig-r29v4-pink-2cw2ccw-poly-carbonate-p0548.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-flowerpig-r29-5-5-1x2-95x3",
+      "categorie": "helice",
+      "nom": "FlowerPig R29.5 5.1x2.95x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.7,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.95,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/flowerpig-r295-2cw2ccw-poly-carbonate-p0508.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-mck-5-1",
+      "categorie": "helice",
+      "nom": "MCK 5.1 pouces",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/mck-prop-2cw2ccw-poly-carbonate-p0417.html",
+        "remarque": "La page écrit « Pitch : MCK » : pas non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ethix-p3-peanut-butter-jelly-5-1x3x3",
+      "categorie": "helice",
+      "nom": "Ethix P3 Peanut Butter & Jelly 5.1x3x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/ethix-p3-peanut-butter-jelly-prop-2cw2ccw-poly-carbonate-p0276.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ethix-p3-3-mango-lassi-5-1x3-3x3",
+      "categorie": "helice",
+      "nom": "Ethix P3.3 Mango Lassi 5.1x3.3x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/ethix-p33html-p0389.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-juicy-j33-4-9x3-3x3",
+      "categorie": "helice",
+      "nom": "Juicy J33 4.9x3.3x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 3.8,
+      "caracteristiques": {
+        "diametre_po": 4.9,
+        "pas_po": 3.3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-juicy-prop-j33-2cw2ccw-poly-carbonate-p0444.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ummagawd-4play-4-8x3-6x4",
+      "categorie": "helice",
+      "nom": "Ummagawd 4Play 4.8x3.6x4",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.05,
+      "caracteristiques": {
+        "diametre_po": 4.8,
+        "pas_po": 3.6,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/ummagawd-4play-prop-gulf-2cw2ccw-poly-carbonate-p0225.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-4-8x3-4x4",
+      "categorie": "helice",
+      "nom": "Durable 4.8x3.4x4",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.4,
+      "caracteristiques": {
+        "diametre_po": 4.8,
+        "pas_po": 3.4,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-48x34x4-grey-2cw2ccw-poly-carbonate-p0127.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-5x4x3-v1s",
+      "categorie": "helice",
+      "nom": "Durable 5x4x3 V1S",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.74,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-5x4x3v1s-2cw2ccw-poly-carbonate-p0078.html",
+        "remarque": "Poids et moyeu identiques à ceux de la 5x4.5x3 V3 : copie possible chez le fabricant.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-5x4x4-v1s",
+      "categorie": "helice",
+      "nom": "Durable 5x4x4 V1S",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.42,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 4,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-5x4x4v1s-2cw2ccw-poly-carbonate-p0079.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-5x4-5x3-v1s",
+      "categorie": "helice",
+      "nom": "Durable 5x4.5x3 V1S",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.19,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 4.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-5x45x3v1s-2cw2ccw-poly-carbonate-p0052.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-5x4-5x3-v3",
+      "categorie": "helice",
+      "nom": "Durable 5x4.5x3 V3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.74,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 4.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-5x45x3v3-2cw2ccw-poly-carbonate-p0251.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-5x5-v1s",
+      "categorie": "helice",
+      "nom": "Durable 5x5 V1S bipale",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 3.33,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 5,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-5x5v1s-2cw2ccw-poly-carbonate-p0182.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t5x3",
+      "categorie": "helice",
+      "nom": "Durable T5x3 bipale",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 2.35,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 3,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-t5x3-grey-2cw2ccw-poly-carbonate-p0232.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t5x2x3",
+      "categorie": "helice",
+      "nom": "Durable T5x2x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 2.5,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-durable-prop-t5x2x3-2cw2ccw-poly-carbonate-p0250.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-5x4x6",
+      "categorie": "helice",
+      "nom": "5x4x6",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 9.45,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 4,
+        "pales": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/https-hqprop-5x4x6-light-grey-2cw2ccw-poly-carbonate-p0336.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-5-1x2-5x3",
+      "categorie": "helice",
+      "nom": "5.1x2.5x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 3.1,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-51x25x3-grey-2cw2ccw-poly-carbonate-p0285.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-t5-1x2-5x3",
+      "categorie": "helice",
+      "nom": "T5.1x2.5x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 2.97,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-t51x25x3-grey-2cw2ccw-poly-carbonate-p0278.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-5-1x4-5",
+      "categorie": "helice",
+      "nom": "5.1x4.5 bipale",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 3.38,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 4.5,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-51x45-grey-2cw2ccw-poly-carbonate-p0344.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-d5-1x5x3",
+      "categorie": "helice",
+      "nom": "D5.1x5x3 cinequad",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 5,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-d51x5x3-grey-for-cinequads-p0358.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-5-2x2-9x3",
+      "categorie": "helice",
+      "nom": "5.2x2.9x3",
+      "marque": "HQProp",
+      "classes": ["5po"],
+      "poids_g": 4.8,
+      "caracteristiques": {
+        "diametre_po": 5.2,
+        "pas_po": 2.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hqprop-52x29x3-grey-2cw2ccw-poly-carbonate-p0572.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-5144-3",
+      "categorie": "helice",
+      "nom": "Flash 5144-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.68,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-5144-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 129,31 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-5149-3",
+      "categorie": "helice",
+      "nom": "Flash 5149-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.59,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-5149-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 129,65 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-5152-2",
+      "categorie": "helice",
+      "nom": "Flash 5152-2",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.8,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 4.2,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-5152-2.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 129,42 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-5152s-3",
+      "categorie": "helice",
+      "nom": "Flash 5152S-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 5,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 4.2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-5152s-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 129,42 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-windancer-5042-3",
+      "categorie": "helice",
+      "nom": "Windancer 5042-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.1,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 3.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-windancer-5042-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 127,93 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-windancer-5043-3",
+      "categorie": "helice",
+      "nom": "Windancer 5043-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.59,
+      "caracteristiques": {
+        "diametre_po": 5,
+        "pas_po": 3.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-windancer-5043-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 127,93 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hulkie-5055s-3",
+      "categorie": "helice",
+      "nom": "Hulkie 5055S-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 5.19,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-hulkie-5055s-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 128,53 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-4937-3",
+      "categorie": "helice",
+      "nom": "Hurricane 4937-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "diametre_po": 4.9,
+        "pas_po": 3.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfanhurricane4937-3-1.html",
+        "remarque": "Nombre de pales d'après le nom.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-vannystyle-5136-3",
+      "categorie": "helice",
+      "nom": "Vannystyle 5136-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.3,
+      "caracteristiques": {
+        "diametre_po": 5.15,
+        "pas_po": 3.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfanvannystyle5136-3.html",
+        "remarque": "Nombre de pales d'après le nom.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-sbang-4934-3",
+      "categorie": "helice",
+      "nom": "Sbang 4934-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "pas_po": 3.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfansbang4934-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-sbang-4935",
+      "categorie": "helice",
+      "nom": "Sbang 4935",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.45,
+      "caracteristiques": {
+        "diametre_po": 4.9,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/sbang4935newpropfreestyle.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 124,46 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-freestyle-3s",
+      "categorie": "helice",
+      "nom": "Freestyle 3S",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-freestyle-3s.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 129 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-freestyle-4s",
+      "categorie": "helice",
+      "nom": "Freestyle 4S",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.6,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-freestyle-4s.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 129 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-lr-5126",
+      "categorie": "helice",
+      "nom": "LR 5126",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 2.6,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.6,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/lr-5126.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 129,9 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-51366-v3",
+      "categorie": "helice",
+      "nom": "51366 V3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/51366mckrev3.html",
+        "remarque": "Nombre de pales d'après la photo. La page écrit « 5in » (taille) et 129,7 mm : 5,1 pouces retenus.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-fury-5128-0",
+      "categorie": "helice",
+      "nom": "Fury 5128.0",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.3,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/GemfanFury51280.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/pmpc5128-0.html"],
+        "remarque": "Trois pales : seconde page. La page écrit « 5in » (taille) et 129,7 mm : 5,1 pouces retenus.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-fury-5131-0",
+      "categorie": "helice",
+      "nom": "Fury 5131.0",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/GemfanFury51310chicun5cunluoju31inzhongliang42gkongjing5mmyansetouhuioufentouyingguangbaohelyushenputaozituijiandianji23062207jiangpanzhijing129mmzhongxinhoudu67mmzuidajiangyekuandu15mmcaizhiPCtedianFuryxiliexinjingsujiangyepipeigaokvdianjifanyin.html",
+        "remarque": "Nombre de pales d'après la photo. La page écrit « 5in » (taille) et 129 mm : 5,1 pouces retenus.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-5129-0",
+      "categorie": "helice",
+      "nom": "5129.0",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.5,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan5129.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 129,7 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-proxy-5127-5",
+      "categorie": "helice",
+      "nom": "Proxy 5127.5",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.75,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfanproxy51275.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 129 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-max-51377",
+      "categorie": "helice",
+      "nom": "Hurricane Max 51377",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.5,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/hurricanemax51377.html",
+        "remarque": "La page écrit « 5in » (taille) et 129,7 mm : 5,1 pouces retenus.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-minjae-5129-2",
+      "categorie": "helice",
+      "nom": "Minjae 5129.2",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.12,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.92,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/minjae51292racingprop.html",
+        "remarque": "Nombre de pales d'après le nom complet, « 5129.2-3 ». Diamètre publié : 130,3 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-thomas-5127-9-3",
+      "categorie": "helice",
+      "nom": "Thomas 5127.9-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4.4,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 2.79,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/thomas-51279-3.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 129,69 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-dyh-5155",
+      "categorie": "helice",
+      "nom": "DYH 5155 (football de drones)",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 5.41,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pas_po": 5.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/dyh5155dronesoccerprop.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 129 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-bash-3525-3",
+      "categorie": "helice",
+      "nom": "Bash 3.5 3525-3 (trou de 3 mm)",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 1.8,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-35.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 89,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-d3-5-3",
+      "categorie": "helice",
+      "nom": "D3.5-3 cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 2.84,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/d35-ducted-pc-3-blade-15mm-4-pairsbag.html",
+        "remarque": "Diamètre publié : 88,9 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-d90s",
+      "categorie": "helice",
+      "nom": "D90S cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 2.3,
+      "caracteristiques": {
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfand90s.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre et pas non publiés.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-d90s-5",
+      "categorie": "helice",
+      "nom": "D90S-5 cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["3.5po"],
+      "poids_g": 3.6,
+      "caracteristiques": {
+        "diametre_po": 3.5,
+        "pas_po": 3.3,
+        "pales": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-d90s-5-prop.html",
+        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 90 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-iflight-nazgul-r5-v2",
+      "categorie": "helice",
+      "nom": "Nazgul R5 V2",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 5.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Nazgul-R5-V2-Tri-blades-CW-CCW-Propellers-3sets-6pairs-Pro1798",
+        "remarque": "Pas non saisi : la page écrit « 3.8mm », unité impossible.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-freestyle-5226",
+      "categorie": "helice",
+      "nom": "Freestyle 5226",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 4,
+      "caracteristiques": {
+        "diametre_po": 5.3,
+        "pas_po": 2.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-freestyle-5226.html",
+        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 134,2 mm. Rangée par Gemfan en 5.2''.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-5236",
+      "categorie": "helice",
+      "nom": "Hurricane 5236",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.9,
+      "caracteristiques": {
+        "diametre_po": 5.3,
+        "pas_po": 3.6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-hurricane-5236-for-racing.html",
+        "remarque": "Nombre de pales non saisi : les photos de la page montrent la 5226. Diamètre publié : 134,1 mm. Rangée par Gemfan en 5.2''.",
         "verifie_le": "2026-12-25"
       }
     }

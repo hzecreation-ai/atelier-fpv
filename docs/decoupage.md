@@ -28,7 +28,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 
 | Parent | Sous-tickets | Dernier sous-ticket |
 |---|---|---|
-| P1 — Calculateur de build | 015, 016, 017, 018 | 019 « rendre visible le calculateur » |
+| P1 — Calculateur de build | 015, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
 | P2 — Atelier (fiches quad) | 020, 021, 022 | 023 « rendre visible l'atelier » |
 | P3 — Batteries | 024, 025, 026, 027, 028, 029 | 030 « rendre visible les batteries » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
@@ -149,17 +149,21 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : liste des builds, création, choix des pièces par rôle, divers, enregistrement immédiat (build incomplet possible).
 - US : CAL-1. Dépend de : 009, 012, 013, 042 ; de préférence après 014 (« Ajouter ma pièce » pendant le choix). Fiche : `docs/tickets/015-composer-build.md`.
 
+**046 — Poussée saisie : savoir quand elle est à vérifier** (S) — Écran : non
+- But : retenir pour quel moteur, quelle hélice et quel S la poussée a été saisie ; migration 002 et format de sauvegarde v2.
+- US : CAL-3. Dépend de : 015. **À passer avant 016. Parallèle avec 020.** Fiche : `docs/tickets/046-poussee-saisie-a-verifier.md`.
+
 **016 — Résultats du build** (M) — Écran : oui
 - But : poids, prix, poussée/poids, temps de vol en fourchette, style de vol, « d'où vient ce chiffre ? », saisie d'une poussée si absente.
-- US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 002, 003, 038, 040.
+- US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 046, 002, 003, 038, 040. Fiche : `docs/tickets/016-resultats-build.md`.
 - Temps de vol : `cal.temps_vol.securite` affiché **en permanence** sous le résultat. Tester `alerte` avant `qualite`. Quand `manquants` est vide sans valeur (`ne_vole_pas`, `au_dela_tableau`, `non_calculable`, plusieurs batteries, style), afficher le texte seul, sans « donnée manquante » ni « Il manque : ». `courant_inconnu`, lui, cite le courant du moteur.
 
 **017 — Alertes de compatibilité dans le build** (M) — Écran : oui
-- US : CAL-5. Dépend de : 015, 004, 045. **Parallèle avec 016.**
+- US : CAL-5. Dépend de : 016, 004, 045 (les alertes vivent dans l'écran du 016). Fiche : `docs/tickets/017-alertes-build.md`.
 - Une remarque (`complements`) sur un contrôle ok reste visible **sans déplier** la ligne des contrôles OK. Titres `cal.sujet.*` manquants au design : fiche 004, réponses du PO.
 
 **018 — Comparer deux builds** (S) — Écran : oui
-- US : CAL-6. Dépend de : 016.
+- US : CAL-6. Dépend de : 016 ; de préférence après 017 (bande « Compatibilité »). Fiche : `docs/tickets/018-comparer-builds.md`.
 
 **019 — Rendre visible le calculateur** (S) — Écran : oui
 - But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018.
@@ -169,6 +173,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **020 — Valider un build en quad ; liste et fiche quad** (M) — Écran : oui
 - But : copie avec instantanés des pièces, liste, fiche (pièces, poids, prix, date, notes).
 - US : CAL-7, QUAD-1. Dépend de : 015. **Parallèle avec 016–018.**
+- Ni poussée/poids ni temps de vol sur la fiche quad (PO, 2026-12-25) : QUAD-1 ne les demande pas, et ces estimations servent avant de construire. Le build d'origine les garde. À revoir en V2 avec les vols réels (VOL-3).
 
 **021 — Poids pesé et photo du quad** (S) — Écran : oui
 - US : QUAD-2, QUAD-1 (photo). Dépend de : 020.
@@ -240,6 +245,7 @@ Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** 
 | En continu | lots du 041 | 043 ; à côté de toutes les vagues suivantes, sans les bloquer |
 | E | 013, 024, 031 | 012 + leurs dépendances ; 043 (pour 013) |
 | F | 014, 015, 025, 026, 027, 028, 040 | 013 et 042 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |
-| G | 016, 017, 020 | 015 ; 040 (pour 016) |
-| H | 018, 021, 022, 029, 032 | selon dépendances |
+| G | 046, 020 | 015 |
+| G bis | 016 | 046, 040 |
+| H | 017, 018, 021, 022, 029, 032 | selon dépendances ; 016 (pour 017 et 018), 045 (pour 017) ; 018 de préférence après 017 |
 | I | 019, 023, 030 puis 033 | fin de chaque parent |

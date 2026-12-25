@@ -31,21 +31,29 @@ Pas de prix : il est saisi par le pilote (D15).
 | Catégorie | Champs | Contrôles CAL-5 |
 |---|---|---|
 | `chassis` | `helice_max_po`, `helice_conseillee_po`, `entraxe_moteur_mm`, `autres_entraxes_moteur_mm`, `entraxes_pile_mm`, `formats_camera` | 1, 2, 3, 7 |
-| `moteur` | `taille`, `kv`, `entraxe_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
+| `moteur` | `taille`, `kv`, `entraxe_mm`, `autres_entraxes_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
 | `helice` | `diametre_po`, `pas_po`, `pales` | 1, 6 |
-| `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm` | 3, 4, 5 |
-| `fc` | `s_min`, `s_max`, `entraxe_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
+| `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm` | 3, 4, 5 |
+| `fc` | `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
 | `batterie` | `s`, `capacite_mah`, `c` | 5, 6, 8 |
 | `camera` | `format`, `s_min`, `s_max`, `tension_min_v`, `tension_max_v` | 7 |
-| `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm`, `roles_integres`, `format` (seulement avec `camera` intégrée) | 5 ; 7 avec `camera` intégrée |
+| `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `format` (seulement avec `camera` intégrée) | 3 (remarque), 5 ; 7 avec `camera` intégrée |
 | `recepteur` | aucun | – |
 
 ## Pièges
+- **Plusieurs entraxes** pour un moteur, un ESC, une FC ou un VTX : le premier annoncé dans `entraxe_mm`, les suivants dans `autres_entraxes_mm`, avec les supports fournis s'il en faut. Seulement des valeurs publiées. Autre fixation sans valeur publiée, ou qui ne se décrit pas par un entraxe (« 2 trous M2 à 9 mm ») : code `autre_entraxe`, jamais avec le champ. Un des entraxes demande un support ou une plaque d'après la source : code `entraxe_avec_support`, avec le champ.
 - **Hélice du châssis** : deux champs différents, à remplir tous les deux si les deux sont publiés.
   - `helice_max_po` : la fiche annonce un maximum (« max 5.1" », « up to 5.1" ») ou une plage (« 5-5.1" », prendre la borne haute).
   - `helice_conseillee_po` : une seule taille sans le mot maximum (« 5" », « suitable propeller size: 5" »).
   - Ne jamais transformer soi-même 5 en 5,1.
-- **Diamètre d'hélice** : si la fiche le donne en mm, diviser par 25,4 et arrondir au dixième de pouce (au centième sous 3 pouces). Ex. : 129,7 mm → 5,1 ; 31 mm → 1,22. Si la fiche donne les deux, prendre les **pouces publiés** tels quels ; un écart d'arrondi est normal. Écart de plus de 0,1 pouce : donnée contradictoire, ne pas remplir et le noter.
+- **Diamètre d'hélice** : si la fiche le donne en mm, diviser par 25,4 et arrondir au dixième de pouce (au centième sous 3 pouces). Ex. : 129,7 mm → 5,1 ; 31 mm → 1,22. Si la fiche donne les deux (PO, 2026-12-25, 041-6) [P] :
+  - **Pouces avec une décimale autre que ,0 ou ,5** (« 4.9in », « 5.15in ») : c'est une mesure. Prendre les pouces publiés ; écart de plus de 0,1 pouce avec les mm : contradictoire, ne pas remplir et le noter.
+  - **Taille ronde, à partir de 3 pouces** (« 3in », « 3.5in », « 5in ») : c'est une classe. Prendre les **mm convertis au dixième**, si le résultat arrondi est à 0,1 pouce au plus de la taille ronde. Pour « 5in » : de 4,9 à 5,1, soit environ 123,2 à 130,8 mm. Au-delà : contradictoire, ne pas remplir et le noter.
+  - **Taille ronde sans mm** : garder la taille publiée.
+  - Les mm doivent être le diamètre total de l'hélice (« Prop Diameter », « Prop Disk Diameter »), pas celui du moyeu ou du trou.
+  - Le rayon de la boutique (« 5'' », « 5.2'' ») n'est jamais une mesure.
+  - Sous 3 pouces : pouces publiés, limite de 0,1 pouce, quelle que soit leur écriture.
+- **Poids d'une hélice** : « Weight » sans précision est lu comme le poids d'une hélice s'il est dans l'ordre de grandeur de sa taille : 0,1 à 0,7 g pour un whoop de 31 à 45 mm, 1 à 4 g en 3,5 pouces, 2 à 6 g en 5 pouces (jusqu'à 10 g avec six pales) [P]. Hors de ces plages, ou si la page parle du sachet, de la paire ou du lot : chercher une seconde source qui donne le poids d'une hélice. Sans elle, la pièce n'entre pas. « Takeoff weight » et « Quad weight » ne sont jamais le poids de l'hélice.
 - **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
 - **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket, avec le code `s_max_deduit`.
@@ -101,7 +109,8 @@ Pas de prix : il est saisi par le pilote (D15).
 | `format_ambigu` | caméra, VTX | `format` absent |
 | `support_19` | caméra | – |
 | `alimentation` | caméra, VTX | – |
-| `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent |
+| `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent, `autres_entraxes_mm` absent |
+| `entraxe_avec_support` | ESC, FC, VTX | `autres_entraxes_mm` présent |
 | `courant_esc_ambigu` | ESC, FC avec `esc` intégré | `courant_continu_a` absent |
 | `decharge_max` | batterie | `c` absent |
 | `vtx_walksnail` | caméra | – |
@@ -123,6 +132,6 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Moteur ou hélice** (marge × 4 au-dessus du seuil) : demander un texte au PO.
 
 ## Ce que le test refuse
-Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
+Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
 
 Avertissement **non bloquant**, affiché par `npx jest src/catalogue/verification.test.ts` (à lancer seul : selon le terminal, la suite complète masque la sortie des tests réussis) : un essai de poussée dépasse `courant_max_a` de plus de 10 %. Relire la source ; si le fabricant publie bien ces chiffres, les garder.

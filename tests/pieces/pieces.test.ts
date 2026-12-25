@@ -377,6 +377,24 @@ describe('sauvegarde', () => {
     expect((await charger()).lire('catalogue', 'aio')?.piece.caracteristiques).toMatchObject({ courant_continu_a: 55, roles_integres: ['esc'] });
   });
 
+  it('plusieurs entraxes, dans une pièce ajoutée et dans une correction : identiques après export puis import', async () => {
+    const caracteristiques = { entraxe_mm: [30.5, 30.5], autres_entraxes_mm: [[20, 20], [25.5, 25.5]] };
+    for (const categorie of ['moteur', 'esc', 'fc', 'vtx']) {
+      await depots.piecesPerso.creer({ categorie, nom: categorie, poids_g: 9, caracteristiques });
+    }
+    await corriger({ caracteristiques }, 'aio');
+    const avant = await lignesPerso();
+    expect(avant).toHaveLength(5);
+    const { contenu, manques } = await exporter();
+    expect(manques).toEqual([]);
+    const analyse = analyserSauvegarde(contenu);
+    if (!analyse.valide) throw new Error(analyse.refus);
+
+    ({ base, depots } = await creerDepotsDeTest());
+    await importerSauvegarde(depots, analyse, { cheminsPhotos: new Map(), maintenant: '2026-12-26T08:00:00.000Z' });
+    expect(await lignesPerso()).toEqual(avant);
+  });
+
   it('seules les règles entre champs sont levées, et seulement pour une correction', async () => {
     await depots.piecesPerso.creer({ categorie: 'fc', nom: 'Ajoutée', poids_g: 9, caracteristiques: { courant_continu_a: 55 } });
     await ligneCorrection(33, MOTEUR, { kv: 'vite' });

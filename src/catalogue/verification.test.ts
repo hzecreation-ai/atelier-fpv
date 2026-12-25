@@ -3,7 +3,7 @@ import fr from '@/i18n/fr.json';
 import { FICHIERS_CATALOGUE } from './chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale, tableauFictif } from './pieces-de-test';
 import { CODES_RESERVE, schemaFichierCatalogue } from './schema';
-import { avertissementsCatalogue, verifierCatalogue } from './verification';
+import { avertissementsCatalogue, estPeuPlausible, verifierCatalogue } from './verification';
 
 const AUJOURDHUI = '2026-12-25';
 const VIDE = Object.fromEntries(
@@ -248,6 +248,7 @@ describe('verifierCatalogue', () => {
     ['chassis', 'entraxes_pile_mm', [[3.05, 3.05]]],
     ['moteur', 'kv', 1.855],
     ['moteur', 'entraxe_mm', [1.6, 1.6]],
+    ['moteur', 'autres_entraxes_mm', [[1.9, 1.9]]],
     ['moteur', 'courant_max_a', 35080],
     ['moteur', 's_min', 24],
     ['moteur', 's_max', 24],
@@ -306,6 +307,20 @@ describe('verifierCatalogue', () => {
   });
 });
 
+describe('autres entraxes (ticket 045)', () => {
+  const verifier = (categorie: string, caracteristiques: object) =>
+    verifierCatalogue({ ...VIDE, [categorie]: fichierFictif([pieceMinimale(categorie, { caracteristiques })]) }, AUJOURDHUI);
+
+  it.each(['moteur', 'esc', 'fc', 'vtx'])('%s : acceptés, refusés sans le premier ou en double', (categorie) => {
+    const entraxe_mm = [16, 19];
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [[16, 16], [19, 19]] })).toEqual([]);
+    expect(verifier(categorie, { autres_entraxes_mm: [[16, 16]] })).toEqual([expect.stringContaining('demande entraxe_mm')]);
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [[19, 16]] })).toEqual([expect.stringContaining('16 x 19 en double')]);
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [[20, 20], [20, 20]] })).toEqual([expect.stringContaining('en double')]);
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [] })).toHaveLength(1);
+  });
+});
+
 describe('réserves (ADR 0005)', () => {
   const verifier = (categorie: string, reserves: string[], caracteristiques: object = {}) => {
     const source = { type: 'mesure_porteur', verifie_le: '2026-12-01', reserves };
@@ -331,6 +346,9 @@ describe('réserves (ADR 0005)', () => {
     ['helice', ['pas_contradictoire'], { pas_po: 3.6 }],
     ['camera', ['format_ambigu', 'support_19', 'alimentation'], {}],
     ['vtx', ['autre_entraxe', 'poids_sans_antenne', 'poids_sans_cable'], { entraxe_mm: [20, 20] }],
+    ['esc', ['entraxe_avec_support'], { entraxe_mm: [20, 20], autres_entraxes_mm: [[30.5, 30.5]] }],
+    ['fc', ['entraxe_avec_support'], { entraxe_mm: [20, 20], autres_entraxes_mm: [[30.5, 30.5]] }],
+    ['vtx', ['entraxe_avec_support'], { entraxe_mm: [20, 20], autres_entraxes_mm: [[30.5, 30.5]] }],
     ['recepteur', ['poids_recepteur_seul', 'poids_approche'], {}],
     ['esc', ['poids_avec_dissipateur', 'piece_arretee'], {}],
     ['fc', ['courant_esc_ambigu'], { roles_integres: ['esc'] }],
@@ -360,6 +378,11 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['format_ambigu'], { format: 'nano' }, "demande l'absence de format"],
     ['helice', ['pas_contradictoire'], {}, 'demande pas_po'],
     ['vtx', ['autre_entraxe'], {}, 'demande entraxe_mm'],
+    ['vtx', ['autre_entraxe'], { entraxe_mm: [20, 20], autres_entraxes_mm: [[25, 25]] }, 'sans autres_entraxes_mm'],
+    ['esc', ['entraxe_avec_support'], { entraxe_mm: [20, 20] }, 'demande autres_entraxes_mm'],
+    ['fc', ['entraxe_avec_support'], { entraxe_mm: [20, 20] }, 'demande autres_entraxes_mm'],
+    ['vtx', ['entraxe_avec_support'], { entraxe_mm: [20, 20] }, 'demande autres_entraxes_mm'],
+    ['moteur', ['entraxe_avec_support'], { entraxe_mm: [20, 20], autres_entraxes_mm: [[30.5, 30.5]] }, 'impossible pour la catégorie moteur'],
     ['vtx', ['courant_esc_ambigu'], {}, 'impossible pour la catégorie vtx'],
     ['esc', ['courant_esc_ambigu'], { courant_continu_a: 50 }, 'demande un ESC, seul ou intégré, sans courant_continu_a'],
     ['fc', ['courant_esc_ambigu'], { roles_integres: ['vtx'] }, 'demande un ESC, seul ou intégré, sans courant_continu_a'],
@@ -396,5 +419,21 @@ describe('avertissementsCatalogue', () => {
     expect(avertissementsCatalogue(fichiers)).toHaveLength(nombre);
     // Jamais bloquant.
     expect(verifierCatalogue(fichiers, AUJOURDHUI)).toEqual([]);
+  });
+});
+
+describe('estPeuPlausible', () => {
+  it.each<[...Parameters<typeof estPeuPlausible>, boolean]>([
+    ['moteur', 'poids_g', 325, undefined, true],
+    ['moteur', 'poids_g', 32.5, undefined, false],
+    ['fc', 'poids_g', 60, undefined, true],
+    ['fc', 'poids_g', 60, ['esc'], false],
+    ['moteur', 'kv', 1_000_000, undefined, true],
+    ['chassis', 'entraxes_pile_mm', [[20, 20], [205, 20]], undefined, true],
+    ['chassis', 'entraxes_pile_mm', [[20, 20]], undefined, false],
+    ['camera', 'format', 'micro', undefined, false], // texte : pas de borne
+    ['moteur', 'inconnu', 1e9, undefined, false],
+  ])('%s, %s = %j, rôles %j : %p', (categorie, champ, valeur, roles, attendu) => {
+    expect(estPeuPlausible(categorie, champ, valeur, roles)).toBe(attendu);
   });
 });

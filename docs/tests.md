@@ -72,6 +72,18 @@ Tests longs (BUG-010) :
 
 `tests/jeux/catalogue.ts` fabrique les 1 500 pièces d'essai. Aucun de ces tests ne dépend du nombre de pièces livrées.
 
+### « Mes pièces » (ticket 014)
+`tests/ui/donnees-appli.ts` met une vraie base sql.js sous un test d'écran (`nouvelleBase()`), et simule sa panne (`mettreEnPanne()`). `ouvrirEcran(adresse)` attend les données de l'écran.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/mes-pieces.test.tsx` | dans la vraie appli : ajout depuis une recherche, erreurs, carte tout-en-un, double appui, échec d'enregistrement ; liste, pièce abîmée, base illisible ; modifier, retirer, « Annuler » 6 s ; corriger, rétablir, correction à vérifier, builds qui suivent ; abandon et brouillon ; version diffusée |
+| `tests/ui/mes-pieces-limites.test.tsx` | revue : chaque pièce livrée rouverte puis enregistrée sans rien corriger ; bornes, prix seul, borne vidée ; appuis répétés ; pannes ; brouillon repris après une mise à jour du catalogue ; enregistrement lent ou en échec ; entraxes multiples, jusqu’au contrôle de la pile. Le `it.failing` est le défaut 6 de la revue, à passer en `it` une fois corrigé |
+| `src/ui/pieces/saisie.test.ts` | formulaire sans écran : chaque champ de chaque schéma se saisit, messages, bornes, aller-retour d'une pièce, champ vidé d'une correction, tableau de poussée gardé |
+| `tests/pieces/ajout.test.ts` | ajout, modification, retrait, refus sans écriture ; nombre de builds qui utilisent une pièce ; sauvegarde puis restauration |
+| `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
+| `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
@@ -241,7 +253,15 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### ESC et cartes de vol vendues en pile (lot 041-1)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC sans courant prouvé, donc « non vérifié » ; réserves de second entraxe et de coque |
+| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC sans courant prouvé, donc « non vérifié » ; seconds entraxes et réserve de coque |
+
+### Plusieurs entraxes (ticket 045)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/autres-entraxes.test.ts` | exemples du PO avec la pile TBS Lucid ; entraxe commun refusé par le châssis, châssis mal connu, valeur illisible, tolérance, remarque du VTX, moteur dont seul le second entraxe convient, entraxes cités dans les messages |
+| `tests/domaine/autres-entraxes-revue.test.ts` | revue : contrôles 2 et 3 comparés à une règle réécrite à part, 20 000 tirages chacun avec valeurs illisibles ; châssis en partie illisible |
+
+Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauvegarde et de la fiche pièce.
 
 ### VTX et unités vidéo (ticket 041-4)
 | Fichier | Ce qui est vérifié |
@@ -252,6 +272,11 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
+
+### Hélices 5 et 3,5 pouces (ticket 041-6)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO ; ces dernières, sans essai à leurs dimensions : jamais « exacte » |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

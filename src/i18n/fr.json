@@ -7,9 +7,12 @@
   },
   "commun": {
     "fermer": "Fermer",
+    "annuler": "Annuler",
+    "ajouter": "Ajouter",
     "reessayer": "Réessayer",
     "donnee_manquante": "Donnée manquante",
-    "pas_encore_disponible": "Cette partie n'est pas encore disponible."
+    "pas_encore_disponible": "Cette partie n'est pas encore disponible.",
+    "erreur_enregistrement": "Enregistrement impossible. Tes saisies sont toujours là : réessaie."
   },
   "cal": {
     "poids": {
@@ -326,7 +329,14 @@
     "nombre_other": "{{count, number}} pièces",
     "vide": {
       "titre": "Aucune pièce trouvée",
+      "texte": "Vérifie l'orthographe ou ajoute ta propre pièce.",
+      "texte_filtre": "Vérifie l'orthographe, cherche dans toutes les tailles, ou ajoute ta propre pièce.",
+      "texte_taille": "Le catalogue n'a rien ici pour cette taille de quad. Cherche dans toutes les tailles, ou ajoute ta propre pièce.",
+      "ajouter": "Ajouter cette pièce",
       "toutes_tailles": "Chercher dans toutes les tailles"
+    },
+    "liste": {
+      "ajouter": "Ta pièce n'est pas là ? Ajoute-la."
     },
     "erreur": "Impossible d'afficher le catalogue. Réessaie.",
     "poids": {
@@ -366,7 +376,9 @@
       "source_fabricant": "Fiche du fabricant, consultée le {{date}}.",
       "source_boutique": "Page d'une boutique, consultée le {{date}}.",
       "source_mesure": "Mesurée par l'équipe d'Atelier FPV le {{date}}.",
+      "source_perso": "Valeurs entrées par toi.",
       "source_ouvrir": "Voir la source ({{site}})",
+      "corriger": "Corriger cette pièce",
       "retiree": "Cette pièce n'est plus proposée dans le catalogue. Les builds qui l'utilisent la gardent."
     },
     "reserve": {
@@ -388,6 +400,7 @@
       "support_19": "Un support permet de la fixer en 19 mm.",
       "alimentation": "Alimentation particulière : vérifie la tension demandée sur la page source.",
       "autre_entraxe": "Accepte aussi un autre entraxe : vérifie sur la page source.",
+      "entraxe_avec_support": "Au moins un des entraxes demande un support ou une plaque. Vérifie sur la page source lequel, et si la pièce est fournie.",
       "courant_esc_ambigu": "Courant continu de l'ESC non indiqué : la page source n'est pas claire ou se contredit. N'entre une valeur que si elle est donnée comme continue, pour un seul moteur et sans contradiction. Dans le doute, laisse le champ vide.",
       "decharge_max": "Taux de décharge (C) non indiqué : le fabricant ne publie qu'un maximum. Ne l'entre pas comme une valeur continue.",
       "vtx_walksnail": "Caméra numérique à brancher sur un VTX Walksnail Avatar, qui l'alimente.",
@@ -403,6 +416,102 @@
       "poids_sans_tpu": "Poids sans les pièces en TPU ou imprimées.",
       "poids_avec_dissipateur": "Poids avec dissipateur."
     }
+  },
+  "perso": {
+    "titre": "Mes pièces",
+    "vide": {
+      "titre": "Rien ici pour l'instant",
+      "texte": "Ajoute une pièce absente du catalogue. Celles que tu corriges apparaîtront ici aussi."
+    },
+    "erreur": "Impossible d'afficher tes pièces. Réessaie.",
+    "erreur_catalogue": "Impossible de lire tes pièces et tes corrections. Les valeurs affichées sont celles du catalogue. Réessaie.",
+    "illisible_one": "{{count, number}} pièce est abîmée et ne peut pas être affichée.",
+    "illisible_other": "{{count, number}} pièces sont abîmées et ne peuvent pas être affichées.",
+    "ajouter": "Ajouter une pièce",
+    "modifier": "Modifier cette pièce",
+    "mention": {
+      "ajoutee": "Ma pièce",
+      "corrigee": "Corrigée par toi",
+      "a_verifier": "Correction à vérifier"
+    },
+    "champ": {
+      "categorie": "Catégorie",
+      "nom": "Nom",
+      "marque": "Marque",
+      "prix": "Prix payé",
+      "prix_moteur": "Prix payé pour un seul moteur",
+      "prix_helice": "Prix payé pour une seule hélice",
+      "prix.aide_lot": "Achetés par lot ? Divise le prix du lot par le nombre de pièces.",
+      "continu": {
+        "aide": "Prends la valeur continue, pas la pointe (« burst »)."
+      },
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "largeur": "Largeur",
+      "longueur": "Longueur"
+    },
+    "categorie": {
+      "manquante": "Choisis une catégorie.",
+      "bloquee": "Cette pièce est utilisée dans un build : sa catégorie ne peut plus changer. Pour une autre catégorie, ajoute une nouvelle pièce."
+    },
+    "nom": {
+      "manquant": "Donne un nom à cette pièce.",
+      "existe": "Tu as déjà une pièce avec ce nom dans cette catégorie. Tu peux quand même l'enregistrer."
+    },
+    "poids": {
+      "manquant": "Entre le poids : sans lui, l'appli ne peut pas calculer le poids total de tes builds.",
+      "invalide": "Entre un poids en grammes, plus grand que 0."
+    },
+    "prix": {
+      "invalide": "Entre un prix en euros, 0 ou plus."
+    },
+    "valeur": {
+      "invalide": "Entre un nombre plus grand que 0.",
+      "douteuse": "Cette valeur paraît inhabituelle. Vérifie l'unité et la virgule.",
+      "hors_limites": "Cette valeur est trop petite ou trop grande pour être enregistrée. Vérifie l'unité et la virgule."
+    },
+    "taille": {
+      "invalide": "Entre la taille en 4 chiffres, par exemple 2207 ou 2306,5."
+    },
+    "elements": {
+      "invalide": "Entre un nombre entier d'éléments, 1 ou plus."
+    },
+    "pales": {
+      "invalide": "Entre un nombre entier de pales, 2 ou plus."
+    },
+    "entraxe": {
+      "incomplet": "Entre la largeur et la longueur."
+    },
+    "plage": {
+      "inversee": "Le minimum est plus grand que le maximum."
+    },
+    "integre": {
+      "titre": "Cette carte intègre aussi"
+    },
+    "facultatif": {
+      "titre": "Facultatif",
+      "aide": "Utile aux calculs et aux contrôles. Laisse vide si tu ne sais pas."
+    },
+    "enregistrer": "Enregistrer la pièce",
+    "corriger": {
+      "titre": "Corriger",
+      "aide": "Tu corriges ta copie. Le catalogue garde ses valeurs.",
+      "origine": "Catalogue : {{valeur}}",
+      "retablir": "Rétablir",
+      "autres": "Autres valeurs",
+      "enregistrer": "Enregistrer la correction",
+      "effet_one": "Utilisée dans {{count, number}} build : ses calculs suivront. Tes fiches quad ne changent pas.",
+      "effet_other": "Utilisée dans {{count, number}} builds : leurs calculs suivront. Tes fiches quad ne changent pas."
+    },
+    "brouillon": "Ta saisie a été retrouvée. Termine-la ou annule-la.",
+    "abandon": "Abandonner tes saisies ?",
+    "abandon.oui": "Abandonner",
+    "abandon.non": "Continuer la saisie",
+    "retirer": "Retirer de mes pièces",
+    "retirer.aide": "Elle ne sera plus proposée. Les builds et les quads qui l'utilisent la gardent.",
+    "retiree": "Pièce retirée",
+    "correction_ignoree": "Les caractéristiques que tu as corrigées ne peuvent pas être utilisées : l'appli prend celles du catalogue. Ton poids et ton prix, si tu les as changés, sont gardés.",
+    "correction_ignoree.aide": "Les caractéristiques que tu avais corrigées ne peuvent pas être utilisées : celles du catalogue sont affichées. Entre à nouveau tes valeurs si besoin. Enregistrer efface les anciennes."
   },
   "atelier": {
     "liste": {
