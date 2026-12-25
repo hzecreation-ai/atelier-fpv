@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-5
 - Dépend de : 004, 043, 041-1 à 041-4 fusionnés (mêmes fichiers). **À passer avant 017.**
 - Branche : `feature/045-autres-entraxes`
-- Statut : **en revue** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte, captures validées par le porteur le 2026-12-25 — **Non vérifié sur appareil**
 
 ## But
 Une carte qui accepte deux entraxes (30,5 et 20 mm avec ses supports) n'en retient qu'un dans notre modèle. Sur un châssis qui n'a que l'autre, le contrôle dit **rouge** à tort. Trouvé en revue du 041-1 avec la pile TBS Lucid. Aucun faux « ok » : l'erreur reste du côté prudent. En attendant, la fiche affiche la réserve `autre_entraxe`.
