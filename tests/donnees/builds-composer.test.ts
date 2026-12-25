@@ -65,6 +65,14 @@ it('builds jamais touchés : effacés ; renommé, vidé après coup ou avec un d
   expect(await noms()).toEqual(['divers', 'renommé', 'vidé']);
 });
 
+it('un build qui contient une pièce n’est jamais effacé, même si ses deux dates sont égales', async () => {
+  const { id } = await depots.builds.creer({ nom: 'Plein' });
+  await depots.builds.poserPiece(id, { role: 'divers', libelle_divers: 'Sangle', poids_divers_g: 6, quantite: 1 });
+  await base.executer('UPDATE build SET modifie_le = cree_le');
+  await depots.builds.supprimerJamaisTouches();
+  expect(await depots.builds.lister()).toHaveLength(1);
+});
+
 it('supprimer si vide : jamais avec une pièce, ni sous un autre nom', async () => {
   const plein = await depots.builds.creer({ nom: 'N' });
   await depots.builds.poserPiece(plein.id, SANGLE);
