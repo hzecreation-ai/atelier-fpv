@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-1 (parent P1)
 - Dépend de : 009, 012, 013 et 042 (données des corrections). « Ajouter ma pièce » demande le **014** : à passer après lui de préférence ; sinon ce lien n'est pas affiché et arrive avec le 014.
-- Statut : en revue
+- Statut : **terminé** (2026-12-25), écrans validés par le porteur, revue + QA verte — **Non vérifié sur appareil**
 
 ## But
 Composer un quad pièce par pièce, dans n'importe quel ordre, s'arrêter et reprendre sans rien perdre.
