@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-4
 - Dépend de : 003, 038, et **008 fusionné**. **À passer avant 016**, qui affiche ces temps.
-- Statut : **revue + QA verte** (2026-12-25), règle codée selon la décision du PO ; reste ouvert : le critère du tableau de comparaison, qui attend une lecture humaine
+- Statut : **terminé** (2026-12-25), revue + QA verte; reste ouvert : le tableau de comparaison, qui attend la lecture des 6 pages de vols par le porteur (D22)
 
 ## Problème
 Quand un moteur a un tableau de poussée, le temps de vol part de mesures **au banc, hélice sans conduit**. Pour un whoop, le résultat peut être nettement trop court, avec une fourchette étroite (− 25 / + 15 %), donc un chiffre faux qui paraît précis. Le repli sans tableau, lui, encadre les vols publiés (038, règle 5).
