@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-4 (partie calcul). Dépend de : 002. Parallèle avec 034.
 - Branche : `feature/003-moteur-temps-de-vol`
-- Statut : **en revue**
+- Statut : **revue + QA verte** (2026-12-25), à fusionner
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -155,3 +155,58 @@ Résultats, `develop` (009, 034, 036) compris : `npm run verifier` **entièremen
 - Écran 016 : tester `alerte` avant `qualite` ; sinon « donnée manquante » s'affiche alors qu'il ne manque rien.
 - Une valeur positive mais dans la mauvaise unité (capacité « 1,3 » au lieu de 1300) n'est pas détectée ici : à contrôler à la saisie d'une pièce (014).
 - Le poids ne compte pas les rôles vides (`rolesNonComptes`) : le temps de vol est alors un peu trop long, à signaler à l'écran comme pour le poids.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun point bloquant. Travail relu : commit 3371faa, passe faite sur `qa/003-moteur-temps-de-vol`. Code de production non modifié.
+
+### Remarques (non bloquantes)
+- **M1, mineur : résultat final non contrôlé** (`temps-vol.ts`). Une donnée positive mais infime ou démesurée donne 0 ou l'infini, marqué « approchée » : courant de 0,000001 A → infini ; capacité de 0,000001 mAh → 0 min ; capacité de 1e305 → infini. Aucune faute de frappe réaliste n'y mène, d'où « mineur ». Attendu : si la valeur ou une borne n'est pas finie et strictement positive, rendre « manquante » sans chiffre, avec un texte à choisir par le PO. Tests prêts en `it.failing`, à passer en `it` après correction.
+- **M2, important pour 016 : saut au-delà du tableau.** Si la poussée saisie dépasse celle du tableau et que le quad est plus lourd que la poussée du tableau, le repli prend le relais et le temps **augmente** avec le poids. Build d'exemple, saisie de 3 000 g, freestyle : 0,21 min à 6 100 g, puis 0,41 min à 6 700 g. C'est la règle écrite (« point au-delà des mesures lisibles → repli »), et le résultat est annoncé « très approximative ». Cas rare. Question au PO : préférer « manquante » ici ?
+- **M3, mineur : point à 0 % de gaz (0 g, 0 A)** : compté comme mesure abîmée, il fait passer un tableau exact à « approchée ». Prudent, et le schéma du catalogue le refuse ; à savoir pour la saisie d'une pièce (014).
+- **M4, mineur : `docs/decoupage.md`, fiche 016** ne reprend pas les deux consignes d'écran de cette fiche (`cal.temps_vol.securite` affiché en permanence, `alerte` testée avant `qualite`). Elles sont claires ici ; à recopier dans la fiche 016 à sa création.
+- **Hors périmètre** : `BUG-002`, une structure de pièce abîmée lève une exception (déjà vrai au 002).
+
+### Sauts entre cas de calcul
+- Première mesure du tableau : valeur continue, mais le haut de la fourchette passe de + 30 % à + 15 %.
+- 4,0 → 3,9 pouces, par le repli : le temps baisse de 17 %. Voulu par le PO.
+- Tableau → repli : voir M2.
+
+### Critères d'acceptation
+1. [x] Interpolation au point « poids ÷ 4 », dans le tableau retenu pour la poussée.
+2. [x] Formule 4, 80 %, facteurs 1,2 / 2 / 3, `facteurCorrection`, fourchette.
+3. [x] Sous le tableau : « approchée ». Au-delà de la poussée maximale : `ne_vole_pas`, aucun chiffre.
+4. [x] Désordre et doublons sans effet ; tableau approché : « approchée ».
+5. [x] Donnée absurde : « manquante » et citée, ou repli si seul le courant manque (réserve : M1).
+6. [x] Repli « tres_approximative », ± 50 %.
+7. [x] Valeurs dans `parametres.ts`, marquées [P] ; textes sous `cal`.
+8. [x] Tests à la main, build du vrai catalogue, couverture de `src/domaine` 100 %.
+
+Réponses du PO : marges, puissances 250 / 300, limite de 4,0 pouces, plusieurs batteries appliquées. Les 6 textes, dont `cal.temps_vol.securite`, sont identiques à la fiche (comparaison par script). ADR 0004 respecté, rien hors périmètre.
+
+**Exemples du PO : 8 lignes, pas 9.** Aucun cas important ne manque : le repli en « course », absent du tableau, est testé, ainsi que le 3,5 pouces et le whoop avec tableau, le tableau approché et « ne vole pas ».
+
+### Recalculs à la main (minutes : valeur, bas à haut)
+| Build | Calme | Freestyle | Course |
+|---|---|---|---|
+| 5 pouces du catalogue, 527,2 g, sous la première mesure | 10,35 (7,77 à 13,46) | 6,21 (4,66 à 8,08) | 4,14 (3,11 à 5,38) |
+| Le même par le repli | 8,76 (4,38 à 13,14) | 5,26 (2,63 à 7,88) | 3,50 (1,75 à 5,26) |
+| Le même alourdi à 4 000 g, entre deux mesures | 1,14 (0,86 à 1,31) | 0,69 (0,51 à 0,79) | 0,46 (0,34 à 0,53) |
+| Build d'exemple, 530,5 g, entre deux mesures | 4,36 (3,27 à 5,02) | 2,62 (1,96 à 3,01) | 1,75 (1,31 à 2,01) |
+| Build d'exemple, repli, 4,0 pouces | 8,70 (4,35 à 13,06) | 5,22 (2,61 à 7,83) | 3,48 (1,74 à 5,22) |
+| Build d'exemple, repli, 3,9 pouces | 7,25 (3,63 à 10,88) | 4,35 (2,18 à 6,53) | 2,90 (1,45 à 4,35) |
+| Whoop 26,44 g, carte tout-en-un (valeurs inventées) | 4,54 (3,40 à 5,90) | 2,72 (2,04 à 3,54) | 1,82 (1,36 à 2,36) |
+| Le même par le repli | 5,60 (2,80 à 8,40) | 3,36 (1,68 à 5,04) | 2,24 (1,12 à 3,36) |
+
+Le moteur donne les mêmes valeurs à 4 décimales.
+
+### Tests et contre-épreuves
+- Types et lint : 0 erreur. **36 suites, 866 tests verts, 6 désactivés** (BUG-002) ; 41 tests ajoutés, dont 3 `it.failing` (M1). `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+- 5 000 builds tirés au hasard (graine fixe, quelques secondes) : fourchette et styles ordonnés, effet du poids et de la capacité dans le bon sens, sans poussée saisie (voir M2).
+- Changement sur le 002 : ses tests, non modifiés, sont verts ; plein gaz en double, la plus faible poussée dans les deux ordres.
+- **20 modifications, une par une : 19 échecs attendus.** La 20e, un texte de sécurité adouci, passait : le test ne vérifiait qu'un morceau de phrase. Test corrigé (mot pour mot), et la contre-épreuve échoue maintenant. Code restauré, aucune différence dans `src/`.
+
+### Non vérifié
+- CI (pas de dépôt distant).
+- Non vérifié sur appareil : aucun écran dans ce ticket. Texte de sécurité et `alerte` à contrôler à l'écran au 016.
+- Justesse des valeurs [P] : aucun vol réel. Sources web du PO non rouvertes.
