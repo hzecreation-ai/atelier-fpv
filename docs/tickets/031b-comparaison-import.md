@@ -1,0 +1,95 @@
+# 031b — Comparer le téléphone et le fichier, garder l'état le plus prudent
+
+- Taille : S — Écran : non — US : SAV-2 (parent 031)
+- Dépend de : 011, BUG-004. En parallèle de 031a et du 047 : ne pas toucher à `fichiers.ts`, ni au format, ni aux migrations.
+- Branche : `feature/031b-comparaison-import`
+- Statut : **en revue** (2026-12-25)
+
+## But
+Une vieille sauvegarde ne doit pas remettre « Bonne » une batterie notée gonflée depuis, et le pilote doit pouvoir lire ce qu'il va perdre. Ce ticket fait le calcul et l'écriture ; 031d fait l'écran.
+
+Références : fiche 031, « Règles » ; `docs/design/maquettes-031-033.md` §4.3 et §9, réponse 1.
+
+## Dans ce ticket
+1. **Comparaison**, fonction pure : contenu de la base (`lireTout`) et `AnalyseValide` donnent les états de batterie différents et les pertes. Elle rend des données, aucun texte.
+2. **État prudent**, dans la transaction de l'import : relire les états d'ici, remplacer, écrire l'état gardé.
+3. L'import rend ce qui s'est réellement passé, pour le bilan : états gardés, états illisibles, batteries gonflées disparues.
+
+## Règles
+
+### État de batterie [P]
+- **Même batterie** : même identifiant **ou** même code de QR. Le numéro ne compte pas : deux batteries peuvent avoir le même.
+- Le tableau des 16 cas est dans la fiche 031. En bref : l'état d'ici est gardé s'il est plus grave (Bonne, puis À surveiller, puis Gonflée ou Retirée) ; entre Gonflée et Retirée, celui du fichier vaut.
+- Deux batteries d'ici pour une seule du fichier : la plus grave compte. Un état lisible l'emporte sur un état illisible.
+- **État gardé** : `etat` et `modifie_le` changent, et un événement `etat` est ajouté, à la date de l'import. Le reste de la batterie vient du fichier.
+- **État illisible ici**, sans autre batterie correspondante lisible : l'état du fichier est pris et la batterie est signalée.
+- **Gonflée ici, absente du fichier trié** : signalée à part. Elle n'est jamais ajoutée au contenu du fichier.
+- Les états sont relus dans la transaction, jamais repris de la comparaison d'avant.
+
+### Pertes
+- Comparées au fichier **après** son tri.
+- Nommées : batteries, quads (archivés compris), builds, pièces ajoutées ou corrigées non archivées. Une batterie retrouvée par son code n'est pas perdue.
+- Cycles : nombre de cycles **non annulés** d'ici, absents du fichier, sur les batteries gardées. Ceux d'une batterie perdue ne sont pas comptés à part.
+- « Autres changements » (oui ou non) : toute autre donnée d'ici absente ou différente dans le fichier. Ignorer `derniere_sauvegarde`, et la valeur de `photo_chemin` : une photo présente ici et absente du fichier compte.
+- Ce que le fichier a **en plus** n'est pas une perte.
+- Une ligne d'ici abîmée ne fait pas échouer la comparaison. Nom illisible : `null`.
+- Distinguer « téléphone vide », « aucune perte » et « base illisible ».
+- Le brouillon de pièce n'est pas dans la base : 031d s'en charge.
+
+### Base illisible
+Si la lecture des états échoue dans la transaction, l'import échoue et rien n'est remplacé, **sauf** si l'appelant dit explicitement que le pilote a été averti (`sauvegarde.perte.inconnue`). Par défaut : échec.
+
+## Critères d'acceptation, vérifiés par des tests
+- [ ] **Même identifiant** : les 16 cas du tableau.
+- [ ] **Même code de QR**, identifiants différents : les 16 cas aussi, et la batterie n'est pas dans les pertes.
+- [ ] Même numéro seulement : deux batteries différentes, aucun état repris.
+- [ ] Deux batteries d'ici, « À surveiller » par l'identifiant et « Gonflée » par le code, pour une « Bonne » du fichier : « Gonflée ».
+- [ ] **État illisible** ici : état du fichier, batterie signalée, import réussi. Avec une seconde correspondance « Gonflée » : « Gonflée ».
+- [ ] **Gonflée absente du fichier** : signalée par la comparaison et par le résultat de l'import. Même résultat si le tri l'a écartée.
+- [ ] **Historique** : état gardé, un seul événement `etat` en plus, daté de l'import ; cycles, mesures, charge et autres événements identiques au fichier. État du fichier pris : aucun événement ajouté.
+- [ ] Importer deux fois le même fichier : l'état reste gardé.
+- [ ] Batterie passée « Gonflée » entre la comparaison et l'import : elle le reste et figure dans le résultat.
+- [ ] **Tout ou rien** : erreur provoquée pendant l'effacement, l'insertion et l'écriture de l'état gardé ; à chaque fois la base est identique à avant.
+- [ ] Lecture des états impossible : échec par défaut, base inchangée ; import réussi si l'appelant a averti le pilote.
+- [ ] Pertes : une de chaque sorte est nommée ; un cycle annulé n'est pas compté ; un champ modifié donne « autres changements ».
+- [ ] Export puis comparaison immédiate, avec une photo : aucune perte, aucun état différent. Téléphone vide : distingué.
+- [ ] Les tests existants de `tests/sauvegarde` passent sans être assouplis ; `reference-v1.json` inchangé.
+- [ ] `npm run verifier` passe.
+
+## Hors périmètre
+Écran et textes (031d), fichiers et partage (031a), format v2 (047), brouillons, photos sur le téléphone, rappels, fusion de deux sauvegardes.
+
+## Réalisation (2026-12-25)
+
+### Fichiers
+- `src/sauvegarde/etats.ts` : règle de l'état prudent, en fonctions pures.
+- `src/sauvegarde/comparaison.ts` : `comparerSauvegarde(contenu de lireTout, analyse)` rend la situation (`base_illisible`, `telephone_vide`, `aucune_perte`, `pertes`), les états à annoncer et les pertes.
+- `src/sauvegarde/import.ts` : `importerSauvegarde` rend `{ etats }` pour le bilan ; nouvelle option `piloteAvertiBaseIllisible`, `false` par défaut.
+- `src/donnees/depots/sauvegarde.ts` : `remplacerTout` lit les états dans la transaction, avant d'effacer. L'état gardé est inséré directement : la base ne contient jamais l'état du fichier, même un instant.
+- `src/sauvegarde/tri.ts` : `nomPropre` exporté, rien d'autre. `format.ts`, `migrations.ts` et `fichiers.ts` non modifiés.
+- Tests : `etats-prudents.test.ts`, `comparaison.test.ts`, `tests/jeux/sauvegardes.ts`.
+- `revue-robustesse.test.ts`, deux ajustements sans assouplir : une étape de plus (la lecture des états) dans le compte des pannes, et des codes distincts pour le téléphone d'avant, car le tirage donnait parfois le même code à deux batteries. La comparaison reste ligne à ligne.
+
+### Pour 031d
+- Lecture de la base en échec : passer `null` à `comparerSauvegarde`. Ne mettre `piloteAvertiBaseIllisible` à `true` que si `sauvegarde.perte.inconnue` a été affiché.
+- `etats` à `null` dans le résultat de l'import : rien n'a pu être comparé.
+- Chaque état annoncé porte `nom` (numéro du fichier, donc d'après l'import) et `nomIci` (numéro sur ce téléphone). S'ils diffèrent, montrer `nomIci` avant l'import : c'est celui que le pilote connaît.
+- `pertes.batteries` ne contient pas les gonflées : elles sont dans `etats.gonfleesDisparues`.
+- Les listes suivent l'ordre d'enregistrement ; l'écran les trie comme celles de l'appli.
+
+### À confirmer par le PO
+1. Deux batteries d'ici, une « Gonflée » et une « Retirée », pour une « Bonne » du fichier : « Gonflée » est gardée, car elle seule dit de ne pas recharger. La fiche ne tranche pas l'égalité.
+2. État plus grave dans le fichier que ici : il est pris, et compte seulement dans « autres changements ».
+3. Batterie à l'état illisible ici **et** absente du fichier : nommée dans les pertes, sans dire que son état était illisible.
+4. Après un état gardé, `derniere_sauvegarde` vaut toujours la date du fichier, alors que celui-ci ne contient pas cet état. Règle du 011 non changée.
+
+### Comment tester
+`npx jest tests/sauvegarde`
+
+### Résultats (Windows)
+- Types et lint sans erreur, **87 suites, 4 090 tests verts** dont 89 pour ce ticket, `expo-doctor` 20/20, export Android et iOS réussi. `reference-v1.json` inchangé.
+- **24 contre-épreuves sur 24 détectées**, code restauré : règle retirée, chaque lien, gravités, égalité, événement, lecture hors transaction ou après l'effacement, échec par défaut, pertes.
+- **Non vérifié sur appareil** : aucun écran n'appelle encore l'import (031d).
+
+### À la fusion du 047
+Conflits possibles dans `docs/tests.md`, `docs/architecture.md` et `revue-robustesse.test.ts`. La comparaison parcourt les colonnes de la base : celles du 047 seront prises sans changement. Relancer `tests/sauvegarde` après la fusion.
