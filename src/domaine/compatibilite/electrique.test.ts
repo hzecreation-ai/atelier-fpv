@@ -1,0 +1,268 @@
+import { buildCompatible, NOMBRES_ILLISIBLES } from '../../../tests/jeux/compatibilite';
+import { REPERES_KV } from '../parametres';
+
+import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from './electrique';
+
+const SOURCE_FICHE = [{ cle: 'cal.esc.source_fiche', parametres: {} }];
+
+describe('contrôle 4 : courant de l’ESC', () => {
+  // 40 A par moteur à plein gaz : rouge sous 40, ok à partir de 48.
+  it.each([
+    [39.99, 'rouge'],
+    [40, 'orange'],
+    [47.99, 'orange'],
+    [48, 'ok'],
+    [60, 'ok'],
+  ])('ESC %s A pour 40 A : %s', (courant_continu_a, niveau) => {
+    expect(controlerEsc(buildCompatible({ esc: { courant_continu_a } }))).toEqual({
+      niveau, message: { cle: `cal.esc.${niveau}`, parametres: { esc: courant_continu_a, moteur: 40 } }, complements: [],
+    });
+  });
+
+  it('marge exacte malgré le bruit des décimales (35,1 × 1,2 = 42,12)', () => {
+    const moteur = { poussee: undefined, courant_max_a: 35.1 };
+    expect(controlerEsc(buildCompatible({ esc: { courant_continu_a: 42.12 }, moteur })).niveau).toBe('ok');
+    expect(controlerEsc(buildCompatible({ esc: { courant_continu_a: 42.11 }, moteur })).niveau).toBe('orange');
+  });
+
+  it('sans tableau pour cette hélice : courant de la fiche (45 A), et le message le précise', () => {
+    expect(controlerEsc(buildCompatible({ helice: { pas_po: 3.5 }, esc: { courant_continu_a: 50 } }))).toEqual({
+      niveau: 'orange', message: { cle: 'cal.esc.orange', parametres: { esc: 50, moteur: 45 } }, complements: SOURCE_FICHE,
+    });
+  });
+
+  it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié', (_cas, valeur) => {
+    expect(controlerEsc(buildCompatible({ esc: { courant_continu_a: valeur } }))).toMatchObject({
+      niveau: 'non_verifie', message: { cle: 'cal.esc.non_verifie' }, manquants: [{ role: 'esc', donnee: 'courant_continu_a' }],
+    });
+    expect(controlerEsc(buildCompatible({ moteur: { poussee: undefined, courant_max_a: valeur } }))).toMatchObject({
+      niveau: 'non_verifie', manquants: [{ role: 'moteur', donnee: 'courant_max_a' }],
+    });
+  });
+
+  it('ESC intégré au FC : son courant compte ; un ESC posé à part l’emporte, même sans courant connu', () => {
+    const fc = { roles_integres: ['esc'], courant_continu_a: 30 };
+    expect(controlerEsc(buildCompatible({ esc: null, fc })).niveau).toBe('rouge');
+    expect(controlerEsc(buildCompatible({ fc })).niveau).toBe('ok');
+    expect(controlerEsc(buildCompatible({ esc: { courant_continu_a: undefined }, fc })).niveau).toBe('non_verifie');
+  });
+
+  it('pièces absentes : non vérifié', () => {
+    expect(controlerEsc(buildCompatible({ esc: null, moteur: null })).manquants).toEqual([
+      { role: 'esc', donnee: 'piece' }, { role: 'moteur', donnee: 'piece' },
+    ]);
+  });
+});
+
+describe('contrôle 5 : nombre d’éléments', () => {
+  const plageS = (cle: string, parametres: object) => ({ plage: [{ cle: `cal.plage.${cle}`, parametres }] });
+
+  describe.each(['esc', 'fc', 'vtx', 'moteur'] as const)('plage de « %s »', (role) => {
+    it.each([
+      [3, 5, 'rouge', 'trop'],
+      [3, 6, 'ok', 'ok'],
+      [6, 8, 'ok', 'ok'],
+      [7, 8, 'rouge', 'pas_assez'],
+      // Une seule borne publiée : suffit si elle est égale au S de la batterie ou dépassée.
+      [undefined, 6, 'ok', 'ok'],
+      [6, undefined, 'ok', 'ok'],
+      [undefined, 5, 'rouge', 'trop'],
+      [7, undefined, 'rouge', 'pas_assez'],
+      [undefined, 8, 'non_verifie', 'non_verifie'],
+      [3, undefined, 'non_verifie', 'non_verifie'],
+      [undefined, undefined, 'non_verifie', 'non_verifie'],
+      // Bornes qui se contredisent : aucune conclusion.
+      [8, 4, 'non_verifie', 'non_verifie'],
+    ])('S de %s à %s avec 6S : %s', (s_min, s_max, niveau, cle) => {
+      const verdict = controlerElements(buildCompatible({ [role]: { s_min, s_max } }));
+      expect(verdict).toMatchObject({ niveau, message: { cle: `cal.elements.${cle}` } });
+      if (niveau === 'non_verifie') {
+        expect(verdict.manquants).toMatchObject([{ role, donnee: 'plage_s' }]);
+      }
+    });
+
+    it.each(NOMBRES_ILLISIBLES)('borne %s : jamais « ok » ni alerte', (_cas, valeur) => {
+      expect(controlerElements(buildCompatible({ [role]: { s_min: 3, s_max: valeur } })).niveau).toBe('non_verifie');
+      expect(controlerElements(buildCompatible({ [role]: { s_min: valeur, s_max: 8 } })).niveau).toBe('non_verifie');
+    });
+
+    it('pièce absente : non vérifié', () => {
+      expect(controlerElements(buildCompatible({ [role]: null }))).toMatchObject({
+        niveau: 'non_verifie', manquants: [{ role, donnee: 'piece' }],
+      });
+    });
+  });
+
+  // 6S : 21 V en fin de vol, 22,2 V nominal, 25,2 V pleine.
+  it.each([
+    [7, 25.2, 'ok', 'ok'],
+    [7, 25.1, 'orange', 'limite'],
+    [7, 22.2, 'orange', 'limite'],
+    [7, 22.1, 'rouge', 'trop'],
+    [21, 28, 'ok', 'ok'],
+    [21.1, 28, 'orange', 'limite'],
+    [22.2, 28, 'orange', 'limite'],
+    [22.3, 28, 'rouge', 'pas_assez'],
+    [21.1, 25.1, 'orange', 'limite'],
+    [undefined, 28, 'non_verifie', 'non_verifie'],
+    [7, undefined, 'non_verifie', 'non_verifie'],
+    [undefined, 22, 'rouge', 'trop'],
+    [Number.NaN, 28, 'non_verifie', 'non_verifie'],
+    [7, '28', 'non_verifie', 'non_verifie'],
+    [28, 7, 'non_verifie', 'non_verifie'],
+  ])('VTX annoncé de %s à %s V avec 6S : %s', (tension_min_v, tension_max_v, niveau, cle) => {
+    const vtx = { s_min: undefined, s_max: undefined, tension_min_v, tension_max_v };
+    expect(controlerElements(buildCompatible({ vtx }))).toMatchObject({ niveau, message: { cle: `cal.elements.${cle}` } });
+  });
+
+  it('le S annoncé l’emporte sur les volts, borne par borne', () => {
+    // TX Ultra : « 7-28V (6S) », sans minimum en S.
+    const vtx = { s_min: undefined, s_max: 6, tension_min_v: 7, tension_max_v: 25 };
+    expect(controlerElements(buildCompatible({ vtx })).niveau).toBe('ok');
+    const { niveau, message } = controlerElements(
+      buildCompatible({ batterie: { s: 1 }, vtx, esc: { s_min: 1 }, fc: { s_min: 1 }, moteur: { s_min: 1 } }),
+    );
+    expect(niveau).toBe('rouge');
+    expect(message).toEqual({
+      cle: 'cal.elements.pas_assez', parametres: { s: 1, piece: 'VTX' }, textes: plageS('v', { min: 7, max: 25 }),
+    });
+    // S illisible : les volts ne le remplacent pas.
+    expect(controlerElements(buildCompatible({ vtx: { ...vtx, s_max: Number.NaN } })).niveau).toBe('non_verifie');
+  });
+
+  it.each([
+    [{ s_min: 2, s_max: 4 }, plageS('s', { min: 2, max: 4 })],
+    [{ s_min: 4, s_max: 4 }, plageS('s_seule', { valeur: 4 })],
+    [{ s_min: undefined, s_max: 4 }, plageS('s_max', { max: 4 })],
+    [{ s_min: 8, s_max: undefined }, plageS('s_min', { min: 8 })],
+  ])('cite la plage annoncée %j', (esc, textes) => {
+    expect(controlerElements(buildCompatible({ esc })).message.textes).toEqual(textes);
+  });
+
+  it('plusieurs pièces en cause : la plus grave d’abord ; le VTX rappelle la sortie régulée', () => {
+    const verdict = controlerElements(
+      buildCompatible({
+        moteur: { s_max: 4 }, fc: { s_max: undefined }, vtx: { s_min: undefined, s_max: undefined, tension_min_v: 7, tension_max_v: 25 },
+      }),
+    );
+    expect(verdict).toMatchObject({
+      niveau: 'rouge',
+      message: { cle: 'cal.elements.trop', parametres: { s: 6, piece: 'Moteur 2207' } },
+      complements: [{ cle: 'cal.elements.limite', parametres: { piece: 'VTX' } }, { cle: 'cal.elements.vtx_regule' }],
+      manquants: [{ role: 'fc', donnee: 'plage_s' }],
+    });
+  });
+
+  it('carte tout-en-un : contrôlée une fois, rôles intégrés non signalés', () => {
+    const aio = { esc: null, vtx: null };
+    const roles_integres = ['esc', 'vtx'];
+    expect(controlerElements(buildCompatible({ ...aio, fc: { roles_integres } })).niveau).toBe('ok');
+    const { niveau, complements } = controlerElements(buildCompatible({ ...aio, fc: { roles_integres, s_max: 4 } }));
+    expect([niveau, complements]).toEqual(['rouge', []]);
+  });
+
+  it.each([...NOMBRES_ILLISIBLES, ['non entière', 5.5]])('S de batterie %s : non vérifié', (_cas, s) => {
+    expect(controlerElements(buildCompatible({ batterie: { s } }))).toMatchObject({
+      niveau: 'non_verifie', message: { cle: 'cal.elements.non_verifie' }, manquants: [{ role: 'batterie', donnee: 's' }],
+    });
+  });
+});
+
+describe('contrôle 6 : KV', () => {
+  const controler = (diametre_po: unknown, s: unknown, kv: unknown) =>
+    controlerKv(buildCompatible({ helice: { diametre_po }, batterie: { s }, moteur: { kv } }));
+
+  // Tableau des besoins §7 bis, recopié : hélice, S, bas, haut (orange au-dessus), rouge au-dessus.
+  const TABLEAU: [number, number, number, number, number][] = [
+    [1.22, 1, 23000, 30000, 37500],
+    [1.57, 1, 20000, 25000, 31300],
+    [1.57, 2, 12000, 14000, 17500],
+    [1.57, 3, 8000, 11000, 13800],
+    [3, 4, 3000, 4200, 5300],
+    [3, 6, 2500, 3000, 3800],
+    [3.5, 4, 2500, 4000, 5000],
+    [3.5, 6, 1800, 3000, 3800],
+    [5, 4, 2300, 2700, 3400],
+    [5, 6, 1700, 2100, 2600],
+  ];
+
+  it.each(TABLEAU)('hélice %s pouces en %sS : plage %s–%s, rouge au-dessus de %s', (diametre, s, min, max, rouge) => {
+    // KV sous la plage : pas d'alerte.
+    expect([min - 1000, min, max, max + 1, rouge, rouge + 1].map((kv) => controler(diametre, s, kv).niveau)).toEqual([
+      'ok', 'ok', 'ok', 'orange', 'orange', 'rouge',
+    ]);
+    expect(controler(diametre, s, max + 1).message).toMatchObject({ cle: 'cal.kv.orange', parametres: { s, min, max } });
+  });
+
+  it('les paramètres ne contiennent que ce tableau, et le rouge vaut le haut + 25 % à la centaine', () => {
+    const reperes = REPERES_KV.flatMap((categorie) => categorie.reperes);
+    expect(reperes.map((r) => [r.s, r.kv_min, r.kv_max, r.kv_rouge])).toEqual(TABLEAU.map(([, ...reste]) => reste));
+    for (const { kv_max, kv_rouge } of reperes) {
+      expect(kv_rouge).toBe(Math.round((kv_max * 1.25) / 100) * 100);
+    }
+  });
+
+  // Bornes des catégories, des deux côtés. 1,38 pouce = 35 mm ; 1,42 = 36 mm ; 1,77 = 45 mm ; 1,81 = 46 mm.
+  it.each([
+    [1.38, 1, 23000], [1.42, 1, 20000], [1.77, 1, 20000], [1.81, 1, null],
+    [2.79, 4, null], [2.8, 4, 3000], [3.2, 4, 3000], [3.25, 4, null],
+    [3.3, 4, 2500], [3.7, 4, 2500], [3.71, 4, null],
+    [4.79, 6, null], [4.8, 6, 1700], [5.2, 6, 1700], [5.21, 6, null],
+    [5, 3, null], [5, 5, null], [1.22, 2, null], [4, 4, null], [6, 6, null],
+  ])('hélice %s pouces en %sS : bas de plage %s', (diametre, s, min) => {
+    const { niveau, message } = controler(diametre, s, 1000);
+    expect(niveau).toBe(min === null ? 'non_verifie' : 'ok');
+    expect(message.cle).toBe(min === null ? 'cal.kv.non_verifie' : 'cal.kv.ok');
+    expect(message.parametres.min).toBe(min ?? undefined);
+  });
+
+  it('écrit la taille d’un whoop en mm, les autres en pouces', () => {
+    expect(controler(1.22, 2, 20000).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.mm', parametres: { taille: 31 } }] });
+    expect(controler(5.1, 6, 1950).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.po', parametres: { taille: 5.1 } }] });
+  });
+
+  it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {
+    const message = { cle: 'cal.kv.donnee_manquante' };
+    expect(controler(valeur, 6, 9000)).toMatchObject({ niveau: 'non_verifie', message, manquants: [{ role: 'helice', donnee: 'diametre_po' }] });
+    expect(controler(5, valeur, 9000)).toMatchObject({ niveau: 'non_verifie', message, manquants: [{ role: 'batterie', donnee: 's' }] });
+    expect(controler(5, 6, valeur)).toMatchObject({ niveau: 'non_verifie', message, manquants: [{ role: 'moteur', donnee: 'kv' }] });
+  });
+});
+
+describe('contrôle 8 : décharge de la batterie', () => {
+  // 4 × 40 A = 160 A ; 1 600 mAh × 100 C = 160 A.
+  it.each([
+    [1600, 100, 160, 'ok', 'ok'],
+    [1601, 100, 160.1, 'ok', 'ok'],
+    [1599, 100, 159.9, 'orange', 'insuffisante'],
+    [1300, 45, 58.5, 'orange', 'insuffisante'],
+  ])('%s mAh × %s C : %s A, %s', (capacite_mah, c, batterie_a, niveau, cle) => {
+    expect(controlerDecharge(buildCompatible({ batterie: { capacite_mah, c } }))).toEqual({
+      niveau,
+      message: { cle: `cal.decharge.${cle}`, parametres: { batterie_a, moteurs_a: 160, capacite_mah, c, nombre: 4 } },
+      complements: [],
+    });
+  });
+
+  it('courant pris sur la fiche du moteur : 4 × 45 = 180 A, et c’est précisé', () => {
+    const verdict = controlerDecharge(buildCompatible({ moteur: { poussee: undefined } }));
+    expect(verdict).toMatchObject({ niveau: 'orange', message: { parametres: { batterie_a: 169, moteurs_a: 180 } }, complements: SOURCE_FICHE });
+  });
+
+  it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {
+    for (const donnee of ['capacite_mah', 'c']) {
+      expect(controlerDecharge(buildCompatible({ batterie: { [donnee]: valeur } }))).toMatchObject({
+        niveau: 'non_verifie', message: { cle: 'cal.decharge.non_verifie' }, manquants: [{ role: 'batterie', donnee }],
+      });
+    }
+    expect(controlerDecharge(buildCompatible({ moteur: { poussee: undefined, courant_max_a: valeur } }))).toMatchObject({
+      niveau: 'non_verifie', manquants: [{ role: 'moteur', donnee: 'courant_max_a' }],
+    });
+  });
+
+  it('pièces absentes : chacune citée une fois', () => {
+    expect(controlerDecharge(buildCompatible({ batterie: null, moteur: null })).manquants).toEqual([
+      { role: 'batterie', donnee: 'piece' }, { role: 'moteur', donnee: 'piece' },
+    ]);
+  });
+});

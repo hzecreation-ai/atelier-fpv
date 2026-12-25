@@ -1,0 +1,120 @@
+/**
+ * @jest-environment node
+ *
+ * Textes des contrôles de compatibilité : ceux du product-owner sont repris mot pour mot de
+ * `docs/besoins.md`, et chaque message rendu par le moteur s'affiche sans trou.
+ */
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import { i18n } from '@/i18n';
+import fr from '@/i18n/fr.json';
+import { traduireMessage } from '@/i18n/messages';
+
+import { buildComplet } from '../jeux/builds';
+import { buildCompatible } from '../jeux/compatibilite';
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
+
+/** Espaces insécables des nombres ramenées à des espaces simples. */
+const lisible = (texte: string) => texte.replace(/\s/g, ' ');
+
+const BUILDS = {
+  compatible: buildCompatible(),
+  vide: buildComplet({ lignes: [] }),
+  sansCaracteristiques: buildComplet(),
+  rouge: buildCompatible({
+    helice: { diametre_po: 5.5 },
+    moteur: { entraxe_mm: [12, 12], s_max: 4, kv: 3000 },
+    fc: { entraxe_mm: [25.5, 25.5], s_min: 8, s_max: undefined },
+    vtx: { entraxe_mm: [25.5, 26], s_min: 4, s_max: 4 },
+    esc: { courant_continu_a: 30, s_min: undefined, s_max: 4 },
+    camera: { format: 'standard' },
+    batterie: { s: 6, c: 45 },
+  }),
+  orange: buildCompatible({
+    helice: { diametre_po: 5.2 },
+    moteur: { kv: 2200, poussee: undefined },
+    esc: { courant_continu_a: 50 },
+    vtx: { s_min: undefined, s_max: undefined, tension_min_v: 7, tension_max_v: 25 },
+    camera: { format: 'mini' },
+  }),
+  conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
+  conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
+  conseilleeNonVerifiee: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 5 }, batterie: { s: 5 } }),
+  whoop: buildCompatible({
+    helice: { diametre_po: 1.22 },
+    batterie: { s: 1 },
+    vtx: { s_min: undefined, s_max: undefined, tension_min_v: 5, tension_max_v: 5 },
+    esc: { s_min: undefined, s_max: undefined, tension_min_v: 7 },
+    fc: { s_min: undefined, s_max: undefined, tension_max_v: 3 },
+  }),
+};
+
+const resultats = Object.values(BUILDS).flatMap((build) => controlerCompatibilite(build));
+const messages = resultats.flatMap((r) => [r.message, ...r.complements]);
+const textesDe = (nom: keyof typeof BUILDS) =>
+  controlerCompatibilite(BUILDS[nom]).flatMap((r) => [r.message, ...r.complements]).map((m) => lisible(traduireMessage(i18n.t, m)));
+
+/** Blocs de `cal` propres aux contrôles : un par contrôle. */
+const BLOCS = ['helice', 'entraxe_moteur', 'entraxe_pile', 'esc', 'elements', 'kv', 'camera', 'decharge'] as const;
+const clesMessages = BLOCS.flatMap((bloc) => Object.keys(fr.cal[bloc]).map((cle) => `cal.${bloc}.${cle}`));
+
+describe('messages des contrôles', () => {
+  it('les builds d’essai couvrent toutes les clés de message, sans clé inconnue ni inutilisée', () => {
+    expect([...new Set(messages.map((m) => m.cle))].sort()).toEqual([...clesMessages].sort());
+  });
+
+  it('tous les messages s’affichent sans trou', () => {
+    for (const message of messages) {
+      for (const { cle } of [message, ...Object.values(message.textes ?? {}).flat()]) {
+        expect([cle, i18n.exists(cle)]).toEqual([cle, true]);
+      }
+      expect(traduireMessage(i18n.t, message)).not.toMatch(/\{\{|undefined|NaN|\[object|cal\./);
+    }
+  });
+
+  it('chaque donnée manquante a son nom', () => {
+    for (const { role, donnee } of resultats.flatMap((r) => r.manquants)) {
+      expect([role, i18n.exists(`cal.role.${role}`)]).toEqual([role, true]);
+      expect([donnee, i18n.exists(`cal.donnee.${donnee}`)]).toEqual([donnee, true]);
+    }
+  });
+
+  it('écrit les nombres à la française et assemble les listes', () => {
+    expect(textesDe('orange')).toEqual(expect.arrayContaining([
+      'Tes hélices (5,2 pouces) dépassent un peu le maximum annoncé pour ce châssis (5,1 pouces). Vérifie qu\'elles ne touchent ni le châssis ni les autres hélices.',
+      'Caméra mini (21 mm) un peu plus large que ce que prévoit le châssis (micro (19 mm), 20 mm). Elle peut ne pas entrer : vérifie la largeur acceptée sur la fiche du châssis.',
+      'Pleine ou en fin de vol, ta batterie 6S sort un peu de ce que « VTX » accepte (7 à 25 V). Vérifie sur la fiche du fabricant que cette pièce est prévue pour une batterie 6S.',
+    ]));
+    expect(textesDe('orange').find((t) => t.startsWith('KV élevé'))).toContain('hélices de 5,2 pouces en 6S : le repère courant est 1 700–2 100 KV.');
+    expect(textesDe('rouge').find((t) => t.startsWith('Les trous de « FC »'))).toContain('(25,5 × 25,5 mm)');
+  });
+
+  it('aucune promesse ni point d’exclamation dans les textes ajoutés', () => {
+    for (const texte of BLOCS.flatMap((bloc) => Object.values(fr.cal[bloc]))) {
+      expect(texte).not.toMatch(/sans risque|garanti|\bsûre?s?\b|!/i);
+    }
+  });
+});
+
+describe('textes du product-owner (docs/besoins.md)', () => {
+  const besoins = readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8');
+  const tableaux = [...besoins.matchAll(/^\| `(cal\.(?:helice|camera|kv)\.\w+)` \| ([^|]*) \|\r?$/gm)];
+  const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
+  const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
+
+  it('les 16 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(16);
+  });
+
+  it.each(textes)('%s : repris mot pour mot', (cle, texte) => {
+    const [, bloc, nom] = cle.split('.');
+    const affiche = (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom];
+    expect(affiche.replace(/\{\{(\w+)(?:, number)?\}\}/g, '{$1}')).toBe(texte);
+  });
+
+  it('formats de caméra', () => {
+    expect(Object.values(fr.cal.format_camera).join(' / ')).toBe('nano (14 mm) / micro (19 mm) / 20 mm / mini (21 mm) / standard (28 mm)');
+    expect(besoins).toContain(`| ${Object.values(fr.cal.format_camera).join(' / ')} |`);
+  });
+});

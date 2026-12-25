@@ -69,3 +69,102 @@ export const HEURE_LIMITE_RAPPEL_STOCKAGE = 21;
 
 /** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
 export const CHIFFRES_NUMERO_BATTERIE = 2;
+
+// --- Compatibilité (ticket 004, besoins CAL-5) ---
+
+/**
+ * Contrôle 1 : dépassement toléré par l'hélice, en part de la taille du châssis, limites
+ * comprises (PO, 2026-12-25) [P]. Maximum annoncé : orange jusqu'à 3 %, rouge au-delà.
+ * Taille conseillée seulement : non vérifié jusqu'à 3 %, orange jusqu'à 10 %, rouge au-delà.
+ */
+export const ECART_HELICE_CHASSIS = {
+  max_orange_jusqua: 0.03,
+  conseillee_non_verifie_jusqua: 0.03,
+  conseillee_orange_jusqua: 0.1,
+} as const;
+
+/** Contrôles 2 et 3 : écart toléré entre deux entraxes, par côté (CAL-5 : « différent » = alerte) [P]. */
+export const TOLERANCE_ENTRAXE_MM = 0;
+
+/** Contrôle 4 : marge du courant continu de l'ESC au-dessus du courant maximal du moteur (H3) [P]. */
+export const MARGE_ESC = 0.2;
+
+/**
+ * Contrôle 5 : tension d'UN élément lipo, pour comparer S à une plage annoncée en volts.
+ * Nominale : 6S ≈ 22,2 V (besoins §5). Fin de vol : ≈ 3,5 V en charge (H4). Pleine charge :
+ * 4,2 V, valeur usuelle d'une lipo [P], à confirmer par le PO (une LiHV monte plus haut).
+ */
+export const TENSIONS_ELEMENT_LIPO_V = { fin_de_vol: 3.5, nominale: 3.7, pleine: 4.2 } as const;
+
+/** Contrôle 7 : largeur nominale des formats de caméra, entre trous de fixation (besoins CAL-5) [F]. */
+export const LARGEURS_CAMERA_MM = { nano: 14, micro: 19, '20mm': 20, mini: 21, standard: 28 } as const;
+
+/** Contrôle 7 : dépassement encore « à vérifier » pour une caméra trop large, limite comprise [P]. */
+export const DEPASSEMENT_CAMERA_ORANGE_MM = 1;
+
+/** Niveau des alertes dont la gravité ne dépend pas d'un seuil (architecture §5) [P]. */
+export const NIVEAUX_COMPATIBILITE = {
+  entraxe_moteur: 'rouge',
+  entraxe_pile: 'rouge',
+  /** Un VTX peut souvent se fixer ailleurs que sur la pile. */
+  entraxe_vtx: 'orange',
+  elements_hors_plage: 'rouge',
+  /** La tension nominale convient, mais pas la pleine charge ou la fin de vol. */
+  elements_limite: 'orange',
+  decharge: 'orange',
+} as const;
+
+/** Repère KV d'une taille d'hélice et d'un nombre d'éléments ; « au-dessus de » est strict. */
+export interface RepereKv {
+  s: number;
+  kv_min: number;
+  /** Haut de la plage courante : orange au-dessus. */
+  kv_max: number;
+  /** Haut de la plage + 25 %, arrondi à la centaine : rouge au-dessus. */
+  kv_rouge: number;
+}
+
+/**
+ * Contrôle 6 : repères KV (besoins §7 bis ; plages [F], seuils [P]), par catégorie d'hélice,
+ * bornes de diamètre comprises. Les whoops se classent en mm entiers, les autres en pouces.
+ */
+export const REPERES_KV: readonly {
+  unite: 'mm' | 'po';
+  diametre_min: number;
+  diametre_max: number;
+  reperes: readonly RepereKv[];
+}[] = [
+  { unite: 'mm', diametre_min: 0, diametre_max: 35, reperes: [{ s: 1, kv_min: 23000, kv_max: 30000, kv_rouge: 37500 }] },
+  {
+    unite: 'mm', diametre_min: 36, diametre_max: 45,
+    reperes: [
+      { s: 1, kv_min: 20000, kv_max: 25000, kv_rouge: 31300 },
+      { s: 2, kv_min: 12000, kv_max: 14000, kv_rouge: 17500 },
+      { s: 3, kv_min: 8000, kv_max: 11000, kv_rouge: 13800 },
+    ],
+  },
+  {
+    unite: 'po', diametre_min: 2.8, diametre_max: 3.2,
+    reperes: [
+      { s: 4, kv_min: 3000, kv_max: 4200, kv_rouge: 5300 },
+      { s: 6, kv_min: 2500, kv_max: 3000, kv_rouge: 3800 },
+    ],
+  },
+  {
+    unite: 'po', diametre_min: 3.3, diametre_max: 3.7,
+    reperes: [
+      { s: 4, kv_min: 2500, kv_max: 4000, kv_rouge: 5000 },
+      { s: 6, kv_min: 1800, kv_max: 3000, kv_rouge: 3800 },
+    ],
+  },
+  {
+    unite: 'po', diametre_min: 4.8, diametre_max: 5.2,
+    reperes: [
+      { s: 4, kv_min: 2300, kv_max: 2700, kv_rouge: 3400 },
+      { s: 6, kv_min: 1700, kv_max: 2100, kv_rouge: 2600 },
+    ],
+  },
+];
+
+/** Plus grande hélice de whoop, dont la taille se lit en mm (besoins §7 bis). */
+export const DIAMETRE_MAX_WHOOP_MM = 45;

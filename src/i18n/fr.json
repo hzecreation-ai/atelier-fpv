@@ -66,6 +66,100 @@
       "vtx": "VTX",
       "recepteur": "récepteur",
       "divers": "divers"
+    },
+    "helice": {
+      "ok": "Tes hélices ({{helice, number}} pouces) ne dépassent pas la taille annoncée pour ce châssis ({{chassis, number}} pouces).",
+      "orange_max": "Tes hélices ({{helice, number}} pouces) dépassent un peu le maximum annoncé pour ce châssis ({{chassis, number}} pouces). Vérifie qu'elles ne touchent ni le châssis ni les autres hélices.",
+      "rouge_max": "Tes hélices ({{helice, number}} pouces) sont plus grandes que le maximum annoncé pour ce châssis ({{chassis, number}} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis.",
+      "non_verifie_conseillee": "Le fabricant du châssis annonce une taille de {{chassis, number}} pouces, sans maximum précis, et tes hélices mesurent {{helice, number}} pouces. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié.",
+      "orange_conseillee": "Tes hélices ({{helice, number}} pouces) sont plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Vérifie auprès du fabricant qu'elles passent.",
+      "rouge_conseillee": "Tes hélices ({{helice, number}} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis.",
+      "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié."
+    },
+    "entraxe_moteur": {
+      "ok": "Les trous de tes moteurs ({{moteur}}) correspondent à un entraxe annoncé pour les bras de ce châssis.",
+      "different": "Les trous de tes moteurs ({{moteur}}) ne correspondent pas aux bras de ce châssis ({{chassis}}). Tu risques de ne pas pouvoir les visser. Choisis des moteurs ou un châssis avec le même entraxe, ou vérifie les deux fiches.",
+      "non_verifie": "Donnée manquante : entraxe des trous du moteur ou des bras du châssis. Contrôle non vérifié."
+    },
+    "entraxe_pile": {
+      "ok": "Les trous de tes cartes correspondent à un entraxe annoncé pour ce châssis.",
+      "different": "Les trous de « {{piece}} » ({{entraxe}}) ne correspondent pas aux fixations de ce châssis ({{chassis}}). Tu risques de ne pas pouvoir la visser. Choisis une carte ou un châssis avec le même entraxe, ou vérifie s'il existe un adaptateur.",
+      "vtx_different": "Les trous du VTX « {{piece}} » ({{entraxe}}) ne correspondent pas aux fixations de ce châssis ({{chassis}}). Il faudra sans doute le fixer autrement : vérifie qu'il a sa place.",
+      "non_verifie": "Donnée manquante : entraxe des cartes ou des fixations du châssis. Contrôle non vérifié."
+    },
+    "esc": {
+      "ok": "Le courant continu de l'ESC ({{esc, number}} A) laisse au moins 20 % de marge au-dessus du courant maximal du moteur ({{moteur, number}} A).",
+      "orange": "Le courant continu de l'ESC ({{esc, number}} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({{moteur, number}} A). Ça peut passer, mais l'ESC risque de chauffer en vol très agressif.",
+      "rouge": "Le courant continu de l'ESC ({{esc, number}} A) est inférieur au courant maximal du moteur ({{moteur, number}} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants.",
+      "source_fiche": "Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché.",
+      "non_verifie": "Donnée manquante : courant continu de l'ESC ou courant maximal du moteur. Contrôle non vérifié."
+    },
+    "elements": {
+      "ok": "D'après les fiches, l'ESC, le FC, le VTX et les moteurs acceptent une batterie {{s}}S.",
+      "trop": "Ta batterie {{s}}S dépasse ce que « {{piece}} » accepte ({{plage}}). Risque de surchauffe ou de casse. Choisis une batterie avec moins d'éléments ou une autre pièce.",
+      "pas_assez": "Ta batterie {{s}}S est en dessous de ce que « {{piece}} » accepte ({{plage}}). Cette pièce risque de ne pas démarrer ou de mal fonctionner. Choisis une batterie avec plus d'éléments ou une autre pièce.",
+      "limite": "Pleine ou en fin de vol, ta batterie {{s}}S sort un peu de ce que « {{piece}} » accepte ({{plage}}). Vérifie sur la fiche du fabricant que cette pièce est prévue pour une batterie {{s}}S.",
+      "vtx_regule": "Si ton VTX est alimenté par une sortie régulée du FC, et non par la batterie, compare plutôt sa plage à la tension de cette sortie.",
+      "non_verifie": "Donnée manquante : nombre d'éléments de la batterie, ou nombre accepté par l'ESC, le FC, le VTX ou les moteurs. Contrôle non vérifié."
+    },
+    "kv": {
+      "ok": "Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de {{taille}} en {{s}}S ({{min, number}}–{{max, number}} KV).",
+      "orange": "KV élevé pour des hélices de {{taille}} en {{s}}S : le repère courant est {{min, number}}–{{max, number}} KV. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension.",
+      "rouge": "KV très élevé pour des hélices de {{taille}} en {{s}}S (repère courant : {{min, number}}–{{max, number}} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche.",
+      "non_verifie": "Pas de repère KV pour des hélices de {{taille}} en {{s}}S : contrôle non vérifié.",
+      "donnee_manquante": "Donnée manquante : KV du moteur, diamètre de l'hélice ou nombre d'éléments de la batterie. Contrôle non vérifié."
+    },
+    "camera": {
+      "ok": "Le châssis est annoncé pour une caméra {{camera}}.",
+      "adaptateur": "Caméra {{camera}} plus étroite que ce que prévoit le châssis ({{chassis}}). Il faudra sans doute un adaptateur ou des cales : vérifie qu'il en existe pour ce châssis.",
+      "serree": "Caméra {{camera}} un peu plus large que ce que prévoit le châssis ({{chassis}}). Elle peut ne pas entrer : vérifie la largeur acceptée sur la fiche du châssis.",
+      "trop_large": "Caméra {{camera}} trop large pour ce châssis ({{chassis}}). Choisis une caméra plus étroite ou un autre châssis.",
+      "non_verifie": "Donnée manquante : taille de caméra acceptée par le châssis. Contrôle non vérifié.",
+      "non_verifie_camera": "Donnée manquante : taille de la caméra. Contrôle non vérifié."
+    },
+    "decharge": {
+      "ok": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A).",
+      "insuffisante": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de chauffer, de s'user plus vite et de gonfler. Choisis une batterie avec plus de capacité ou un C plus élevé, et suis les consignes du fabricant.",
+      "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié."
+    },
+    "format_camera": {
+      "nano": "nano (14 mm)",
+      "micro": "micro (19 mm)",
+      "20mm": "20 mm",
+      "mini": "mini (21 mm)",
+      "standard": "standard (28 mm)"
+    },
+    "entraxe": "{{largeur_mm, number}} × {{longueur_mm, number}} mm",
+    "taille_helice": {
+      "mm": "{{taille, number}} mm",
+      "po": "{{taille, number}} pouces"
+    },
+    "plage": {
+      "s": "{{min}}S à {{max}}S",
+      "s_seule": "{{valeur}}S seulement",
+      "s_min": "à partir de {{min}}S",
+      "s_max": "jusqu'à {{max}}S",
+      "v": "{{min, number}} à {{max, number}} V",
+      "v_seule": "{{valeur, number}} V seulement",
+      "v_min": "à partir de {{min, number}} V",
+      "v_max": "jusqu'à {{max, number}} V"
+    },
+    "donnee": {
+      "piece": "pièce non choisie",
+      "taille_helice": "taille d'hélice acceptée",
+      "diametre_po": "diamètre de l'hélice",
+      "entraxe_moteur_mm": "entraxe des trous moteur",
+      "entraxes_pile_mm": "entraxe de la pile FC/ESC",
+      "entraxe_mm": "entraxe des trous de fixation",
+      "courant_continu_a": "courant continu de l'ESC",
+      "courant_max_a": "courant maximal du moteur",
+      "s": "nombre d'éléments (S)",
+      "plage_s": "nombre d'éléments accepté (S)",
+      "kv": "KV",
+      "format": "taille de la caméra",
+      "formats_camera": "taille de caméra acceptée",
+      "capacite_mah": "capacité (mAh)",
+      "c": "C"
     }
   },
   "bat": {
