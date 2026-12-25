@@ -65,3 +65,36 @@ describe('chargeeDepuis', () => {
     expect(chargeeDepuis(evenements, cycles, 'b1')).toBe(attendu);
   });
 });
+
+describe('chargeeDepuis : suites longues (revue + QA)', () => {
+  it.each<[Parameters<typeof rejouer>[0], string | null]>([
+    [['chargee', '+1', '-1', '-1', 'stockage'], null],
+    [['+1', '+1', 'chargee', '+1', '-1', '-1', '-1', '-1'], heure(10)],
+    [['chargee', '-1', '+1'], null],
+    [['chargee', 'chargee', '+1', '-1'], heure(9)],
+    [['chargee', '+1', 'chargee', '+1', '-1', '-1'], heure(10)],
+  ])('%j → %s', (actions, attendu) => {
+    expect(rejouer(actions)).toBe(attendu);
+  });
+
+  it('suit un simple compteur « cycles depuis le dernier marquage » sur toutes les suites de 7 actions', () => {
+    const ACTIONS = ['chargee', 'stockage', '+1', '-1'] as const;
+    for (let n = 0; n < 4 ** 7; n += 1) {
+      const actions = Array.from({ length: 7 }, (_, i) => ACTIONS[Math.floor(n / 4 ** i) % 4]!);
+      let marque: string | null = null;
+      let cyclesDepuis = 0;
+      actions.forEach((action, i) => {
+        if (action === '+1') cyclesDepuis += 1;
+        else if (action === '-1') cyclesDepuis = Math.max(0, cyclesDepuis - 1);
+        else {
+          marque = action === 'chargee' ? heure(8 + i) : null;
+          cyclesDepuis = 0;
+        }
+      });
+      const obtenu = rejouer(actions);
+      if (obtenu !== (cyclesDepuis === 0 ? marque : null)) {
+        throw new Error(`${actions.join(' ')} → ${obtenu}`);
+      }
+    }
+  });
+});
