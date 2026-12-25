@@ -213,14 +213,16 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 ### Étape 9 — Sauvegarde
 
-**031 — Exporter et importer mes données** (M) — Écran : oui
-- But : écran Sauvegarde (onglet Plus), partage du fichier, choix du fichier, confirmation, messages d'erreur clairs.
+**031 — Exporter et importer mes données** (L, fiche parent) — Écran : oui
+- But : écran Sauvegarde (onglet Plus), partage du fichier, choix du fichier, confirmation qui nomme ce qui sera perdu, bilan, messages d'erreur clairs.
+- Sous-tickets : **031a** écrire et lire le fichier (S, sans écran) ; **031b** comparer le téléphone et le fichier, garder l'état de batterie le plus prudent (S, sans écran, en parallèle de 031a) ; **031c** écran Sauvegarde et export (S, après 031a) ; **031d** import (M, après 031b et 031c). Le format passe en version 2 avec le 047 : le fusionner avant 031d.
 - Après un import réussi, effacer tous les brouillons de pièce : leurs pièces peuvent ne plus exister. Les préférences du téléphone restent (ADR 0013). À écrire dans la fiche.
 - Pièce d'un build écartée à l'import (PO, 2026-12-25) : le build ne le dira plus ensuite, et ses contrôles peuvent lire l'ESC de la carte. Remplacer `sauvegarde.manque.pieces_build` par « Build {nom} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce. », et montrer la liste des manques **aussi après** l'import.
 - Consignes et textes exacts : fiche 011, section « Pour le ticket 031 ».
 - US : SAV-1, SAV-2. Dépend de : 011, 012, BUG-004. **Parallèle avec les étapes 4 à 8.**
 
 **032 — Rappel de sauvegarde mensuel** (S) — Écran : oui (réglage)
+- But : réglage dans l'écran Sauvegarde, notification locale, repère « À faire » ou « À refaire » dans l'onglet Plus.
 - US : SAV-3. Dépend de : 031, 027.
 
 ### Étape 10 — Finitions
