@@ -64,6 +64,15 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
 | `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
 
+### Pièces du pilote et corrections (ticket 042)
+Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du nombre de pièces livrées.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/pieces/correction.test.ts` | fusion pure : valeurs changées seulement, champs liés, champs non corrigeables, caractéristiques refusées, valeur égale au catalogue, borne vidée |
+| `tests/pieces/pieces.test.ts` | une seule ligne par correction, effacement, doublons, saisie refusée, panne au milieu ; listes, recherche, pièces retirées ou abîmées ; builds qui suivent, instantané figé, renvoi vers une correction, pièce introuvable jamais « ok » ; aller-retour de sauvegarde |
+| `tests/pieces/pieces-revue.test.ts` | revue : valeurs absurdes sur les pièces réelles, pièce introuvable dans chacun des 9 rôles, panne à chaque écriture, dates égales avant et après une sauvegarde |
+
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
 
@@ -193,6 +202,7 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 |---|---|
 | `src/catalogue/schema.test.ts` | codes connus acceptés ; liste vide, doublon et code inconnu refusés |
 | `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 15 batteries Tattu à ± 20 g, et aucune autre |
+| `src/catalogue/verification.test.ts` (041-2) | aucun nom en double dans une catégorie, à la casse et à la ponctuation près ; récepteurs et caméras : une remarque sur l'antenne, le câble ou le récepteur seul a son code |
 | `src/catalogue/chargeur.test.ts` | la TAKER F405 20A sort au filtre 75 mm, pas au filtre 3,5 pouces |
 | `tests/i18n/textes-reserves.test.ts` | textes identiques, mot pour mot, au §8 de `docs/design/maquettes-013-015.md` |
 

@@ -65,7 +65,7 @@ describe('pièces perso', () => {
     await expect(depots.piecesPerso.creer({ ...MOTEUR, poids_g: null })).rejects.toThrow(/CHECK/);
     const copie = await depots.piecesPerso.creer({ ...MOTEUR, poids_g: null, id_catalogue_origine: 'mot-1' });
     expect(copie.poids_g).toBeNull();
-    expect((await depots.piecesPerso.listerCorrections('mot-1')).lignes.map((p) => p.id)).toEqual([copie.id]);
+    expect(await depots.piecesPerso.lireToutes()).toEqual([copie]);
   });
 
   it('supprime une pièce libre, archive une pièce utilisée par un build ou un quad', async () => {
@@ -454,7 +454,8 @@ describe('valeurs hostiles', () => {
     expect(await depots.batteries.trouverParCode(toujoursVrai)).toBeNull();
     expect(await depots.batteries.lire(toujoursVrai)).toBeNull();
     expect((await depots.piecesPerso.lister(toujoursVrai)).lignes).toEqual([]);
-    expect((await depots.piecesPerso.listerCorrections(toujoursVrai)).lignes).toEqual([]);
+    await depots.piecesPerso.effacerCorrection(toujoursVrai);
+    expect(await compterLignes(base, 'piece_perso')).toBe(1);
     await depots.builds.supprimer(toujoursVrai);
     await depots.resistancesInternes.supprimer(toujoursVrai);
     expect(await compterLignes(base, 'batterie')).toBe(1);
@@ -479,7 +480,7 @@ describe('JSON abîmé', () => {
     };
     expect(await depots.piecesPerso.lister()).toEqual(attendu);
     expect(await depots.piecesPerso.lister('moteur')).toEqual(attendu);
-    expect(await depots.piecesPerso.listerCorrections('mot-1')).toEqual(attendu);
+    expect(await depots.piecesPerso.lireToutes()).toEqual([{ ...abimee, caracteristiques: null }, saine]);
   });
 
   it('signale la ligne demandée par une erreur nommée, et permet de la supprimer', async () => {

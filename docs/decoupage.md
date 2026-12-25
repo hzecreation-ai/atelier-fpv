@@ -103,6 +103,10 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : codes et textes fixes pour les chiffres moins sûrs, posés sur les pièces (ADR 0005).
 - US : CAT-1. Dépend de : 005, 007 et 008 fusionnés. **À passer avant 013 et 041.** Fiche : `docs/tickets/043-reserves-catalogue.md`.
 
+**045 — Plusieurs entraxes pour une carte ou un moteur** (S à M) — Écran : non
+- But : plus de rouge à tort pour une carte qui accepte aussi un autre entraxe.
+- US : CAL-5. Dépend de : 004, 043, 041-1 à 041-4 ; avis de l'architecte. **À passer avant 017.** Fiche : `docs/tickets/045-autres-entraxes.md`.
+
 ### En continu — Élargir le catalogue (D17)
 
 **041 — Élargir le catalogue** (parent, lots M au plus) — Écran : non — **ne bloque aucun écran**
@@ -151,7 +155,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - Temps de vol : `cal.temps_vol.securite` affiché **en permanence** sous le résultat. Tester `alerte` avant `qualite`. Quand `manquants` est vide sans valeur (`ne_vole_pas`, `au_dela_tableau`, `non_calculable`, plusieurs batteries, style), afficher le texte seul, sans « donnée manquante » ni « Il manque : ». `courant_inconnu`, lui, cite le courant du moteur.
 
 **017 — Alertes de compatibilité dans le build** (M) — Écran : oui
-- US : CAL-5. Dépend de : 015, 004. **Parallèle avec 016.**
+- US : CAL-5. Dépend de : 015, 004, 045. **Parallèle avec 016.**
 - Une remarque (`complements`) sur un contrôle ok reste visible **sans déplier** la ligne des contrôles OK. Titres `cal.sujet.*` manquants au design : fiche 004, réponses du PO.
 
 **018 — Comparer deux builds** (S) — Écran : oui
@@ -220,7 +224,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
 - Dépend de : 019, 023, 030, 031, 032.
 
-Hors MVP mais à prévoir : **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
+Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** (044) ; **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
 
 ---
 
