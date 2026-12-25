@@ -210,6 +210,11 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 
 Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page source.
 
+### Moteurs essayés avec une « 51466 » sans marque (ticket 039)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-51466.test.ts` | neuf tableaux comparés au relevé de la QA (plein gaz et sommes) ; rapport, courant et temps de vol calculés à la main ; ESC de 50 et 60 A ; moteur laissé sans tableau ; dans tout le catalogue, aucun essai ne répète trois mesures d’un autre moteur |
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|
