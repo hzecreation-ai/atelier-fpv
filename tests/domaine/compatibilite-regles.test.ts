@@ -1,7 +1,7 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
- * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7), et sans
- * reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est en entiers : centièmes
+ * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7)
+ * et du BUG-008, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est en entiers : centièmes
  * d'ampère, de volt et de pouce. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
@@ -116,8 +116,10 @@ function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | '
   const atteinte = Math.max(incomparable, douteuseProche) >= fiche;
   fiche = Math.max(fiche, incomparable);
   const { sMax } = t.plages.moteur;
-  const lisibles = t.essais.flatMap(({ s }) => (s ? [s] : []));
-  const tropDeS = t.s !== undefined && (sMax ? t.s > sMax : lisibles.length > 0 && Math.max(...lisibles) < t.s);
+  // BUG-008 : essais avec cette hélice ou une hélice incomparable, sinon tous ; le plus haut S décide.
+  const sLePlusHaut = (essais: Essai[]) => Math.max(0, ...essais.map((e) => e.s ?? 0));
+  const sEssaye = sLePlusHaut(t.essais.filter((e) => comparer(t, e) !== 'autre')) || sLePlusHaut(t.essais);
+  const tropDeS = t.s !== undefined && ((sMax !== undefined && t.s > sMax) || (sEssaye > 0 && sEssaye < t.s));
   if (mesure >= fiche || tropDeS) {
     return { a: Math.max(mesure, fiche), source: 'partielle', sur: false };
   }
