@@ -300,6 +300,9 @@ Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une
 | `kv_contradictoire` | KV non indiqué : la page donne deux valeurs différentes. |
 | `courant_gamme` | Courant maximal non indiqué : il est publié pour toute la gamme, pas pour ce KV. |
 | `courant_bref` | Courant maximal annoncé pour une durée limitée. |
+| `courant_autre_essai` | Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché. |
+| `pile_30_deconseillee` | Le fabricant déconseille une pile de 30,5 mm sur ce châssis. |
+| `poids_a_20g` (batterie) | Poids annoncé à ± 20 g par le fabricant. Pèse ta batterie si tu peux. |
 | `pas_contradictoire` | Pas de l'hélice : une autre source annonce une valeur différente. |
 | `format_ambigu` | Taille de caméra non indiquée : la largeur publiée n'est pas claire. |
 | `support_19` | Un support permet de la fixer en 19 mm. |

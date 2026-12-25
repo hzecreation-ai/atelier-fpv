@@ -1,6 +1,6 @@
 # Remplir le catalogue
 
-Notice pour les tickets 006 à 008. Format : `src/catalogue/schema.ts` (fait foi). Contrôle : `npx jest src/catalogue`.
+Notice pour les tickets 006 à 008 et les lots du 041. Format : `src/catalogue/schema.ts` (fait foi). Contrôle : `npx jest src/catalogue`.
 
 ## Ajouter une pièce
 1. Ouvrir la page **du fabricant** (à défaut : boutique, `type: "boutique"`). Jamais eCalc ni une base concurrente, jamais un résumé de moteur de recherche.
@@ -10,6 +10,11 @@ Notice pour les tickets 006 à 008. Format : `src/catalogue/schema.ts` (fait foi
 5. Lancer `npx jest src/catalogue`.
 
 À la livraison d'un lot, changer `versionCatalogue` (`année.mois.numéro`) **dans les neuf fichiers**.
+
+## Ce que l'équipe ne lit pas
+Une page **ou une image** dont l'hébergeur interdit la lecture automatique (`robots.txt`), qui la refuse (erreur 403…) ou qui affiche une vérification anti-robot n'est pas lue, et rien n'est contourné. L'image d'une fiche est souvent sur un autre hébergeur que la page : vérifier aussi son `robots.txt`.
+
+Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire dans un navigateur » de la fiche du lot. Marche à suivre : `docs/tickets/041-elargir-catalogue.md`.
 
 ## Champs communs
 | Champ | Règle |

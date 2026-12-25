@@ -87,7 +87,7 @@ Source des plages KV [F] : tableau hélice / moteur / KV d'Oscar Liang (`docs/so
 La Li-ion touche à la **sécurité** : valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication publique.
 
 ## Pages qui refusent la lecture automatique
-Vérification anti-robot, erreur 403 ou `robots.txt` qui l'interdit : **on s'arrête là**. Ni contournement, ni copie en cache, ni résumé de moteur de recherche. Dans l'ordre :
+**L'équipe ne lit pas** une page ou une image dont l'hébergeur interdit la lecture automatique (`robots.txt`), la refuse (erreur 403…) ou affiche une vérification anti-robot. Pour une image, c'est le `robots.txt` de **son** hébergeur qui compte, souvent différent de celui de la page : le vérifier avant de l'ouvrir. Ni contournement, ni copie en cache, ni résumé de moteur de recherche. Dans l'ordre :
 
 1. **Autre source** : page ou notice PDF du fabricant, puis une boutique qui accepte la lecture.
 2. **Liste à lire par le porteur**, dans la fiche du lot : pièce, adresse, données à relever. Il ouvre la page dans son navigateur et donne les valeurs ou une capture ; le développeur saisit. **20 pièces au plus par lot**, les plus courantes.
@@ -95,7 +95,17 @@ Vérification anti-robot, erreur 403 ou `robots.txt` qui l'interdit : **on s'arr
 
 Déjà rencontrés (006 à 008) : Pyrodrone, GetFPV, RaceDayQuads, Rotor Riot, CNHL, BETAFPV, RadioMaster, Rush, HGLRC, Diatone, Lumenier ; Flyfish RC par son `robots.txt`. À revérifier au début de chaque lot : un site peut changer.
 
-**Reste à relire des tickets précédents** : les pièces lues une seule fois (28 au 006, 22 au 007, 57 au 008) et les quatre châssis Flyfish RC du 006, dont le `robots.txt` interdit les robots. À reprendre par l'étape 1 ou 2, en commençant par ces châssis. Ce qui reste non confirmé avant la publication publique est présenté au porteur : garder ou retirer.
+### À relire dans un navigateur, tickets précédents
+| Pièces | Raison |
+|---|---|
+| **SpeedyBee (4)**, du 007 : moteur 1507 3600KV et son tableau, châssis Master3X, AIO F405 V2 35A et 40A | fiches en image, hébergeur interdit par son `robots.txt` |
+| **Flyfish RC (4)**, du 006 : Volador II VX5 O4, Volador II VD5 O4, FIFTY5 O4 Pro, Tony 5 O3 | `robots.txt` du site |
+| 28 pièces du 006 et 57 du 008, listées dans leurs fiches | lues une seule fois |
+
+Les 22 pièces GEPRC du 007 ont été relues sur la page brute : plus rien à faire. Commencer par les huit premières, par une autre source ou par le porteur. Ce qui reste non confirmé avant la publication publique lui est présenté : garder ou retirer.
+
+### Essais GEPRC à saisir, lot 041-9
+SPEEDX2 1804 2450KV, 1804 3450KV et 2105.5 3450KV ont des essais avec « GF D90*3 », hélice du catalogue, publiés **en image**. À relire **en pleine taille**, deux fois, avant toute saisie, si l'hébergeur de l'image l'autorise ; sinon, liste du navigateur. Une ligne illisible n'est pas saisie.
 
 ## Règles communes à tous les lots
 - Notice : `docs/catalogue.md`. Jamais eCalc ni une base concurrente. Une boutique se lit pièce par pièce, sans aspirer son catalogue.
