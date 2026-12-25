@@ -97,3 +97,40 @@ Tout écran, tout texte affiché, correction d'une pièce déjà montée sur un 
 1. **014** : `perso.corriger.effet` demande le nombre de builds qui utilisent la pièce. Aucune méthode du dépôt ne le donne encore ; hors de ce ticket, à ajouter au 014.
 2. **014, PO** : aucun texte ne dit au pilote que `caracteristiquesRefusees` est vrai (correction en partie abîmée). Cas rare : fichier modifié à la main, ou carte dont le catalogue change les rôles intégrés.
 3. Une branche en cours qui recopie `ligne.piece` dans un test peut demander un `!` après fusion, à cause du type de `build.ts`.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Chaque critère est vérifié, aucun faux « ok » atteignable par l'appli ou par un import. Quatre points mineurs. Commit relu : 4cdc0e2, passe faite sur `qa/042-corrections-donnees`. Code de production non modifié.
+
+### Bloquant, important
+Aucun.
+
+### Mineur
+- **m1 : clé `__proto__` dans une correction** (`correction.ts`). `{"__proto__":{"roles_integres":["esc"],"courant_continu_a":60}}` sur une carte sans ESC intégré : non refusée, et le contrôle 4 passe de « non vérifié » à « ok ». Constaté dans les tests seulement : Babel y remplace la copie `{...a, ...b}` par `Object.assign`, qui change le prototype. La transformation pour Android garde la copie native, que le schéma refuse (vérifié sous Node, pas sur Hermes). De plus, l'import refuse tout fichier qui contient cette clé : il faudrait modifier la base elle-même. Correction d'une ligne : refuser une correction qui a cette clé. Deux tests prêts en `it.failing`.
+- **m2 : `corrigerPiece` avec des `caracteristiques` qui ne sont pas un objet** (`[1]`, un texte) : prises pour « rien », donc la correction d'avant est effacée sans erreur. Le type `unknown` ne protège pas l'appelant. Attendu : `ErreurCorrectionInvalide`, ou un type plus strict pour la saisie.
+- **m3 : le catalogue rejoint la valeur du pilote.** Correction à 33 g, catalogue qui passe à 33 g : la pièce redevient « catalogue » et quitte « Mes pièces », mais la ligne reste en base. Si le catalogue passe ensuite à 35 g, la correction à 33 g réapparaît. Conforme à l'ADR (la valeur corrigée reste) ; à confirmer par le PO au 014.
+- **m4 : `listerCorrections` ne sert plus qu'aux tests**, et son commentaire parle encore de « copies corrigées ». À retirer un jour.
+
+### Vérifié
+- **Critères** : relus un par un avec leur test, tous remplis.
+- **Lecture de `piece`** : `pieceLisible` est le seul endroit de `src/domaine` qui lit ce champ ; poids, prix, poussée, temps de vol et contrôles passent par lui.
+- **Pièce introuvable** : 4 formes (inconnue du catalogue, pièce ajoutée absente, autre catégorie, correction d'une pièce inconnue) dans les 9 rôles, avec des cartes qui intègrent les autres rôles. La ligne reste, aucun contrôle qui lit ce rôle n'est « ok », poids et temps de vol sans chiffre, prix incomplet.
+- **Valeurs absurdes** : chaque champ de chaque catégorie, et des champs inconnus, avec 24 valeurs, sur 8 pièces réelles par catégorie. Le résultat passe toujours le schéma ; rôles intégrés et poussée intacts.
+- **Formulaire enregistré sans rien changer** : aucune correction créée, pour toutes les pièces livrées.
+- **Transactions** : panne provoquée à chaque écriture, une par une, pour corriger, vider et rétablir : base identique. Après succès, seule la référence du build et du quad change ; instantané et dates intacts.
+- **Sauvegarde** : trois corrections de même date gardent leur ordre, second export identique. Schéma des corrections : mêmes champs, règles entre champs en moins, donc aucun ancien fichier refusé. `reference-v1.json`, `VERSION_FORMAT` et migrations inchangés.
+- **Performance** (PC, 1 500 pièces, 200 corrections, 100 pièces ajoutées, 100 builds) : `chargerPieces` 7 ms, recherche et `resoudre` des 100 builds 1 ms au plus, liste complète 20 ms avec une requête par build. Rien n'est à optimiser avant l'essai sur appareil.
+- **Contre-épreuves** : 13 modifications du code, 13 détectées. Code restauré.
+
+### Pour le 014 et le 015
+L'interface suffit. À savoir :
+- 014 : préremplir avec `piece` et renvoyer **toutes** les valeurs. Une plage renvoyée avec une seule borne perd l'autre.
+- 014 : si `caracteristiquesRefusees` est vrai, enregistrer efface les valeurs refusées. Le texte pour le dire manque (point ouvert 2).
+- 015 : « Annuler » et « Dupliquer » reposent `prete.reference`, pas la ligne lue : le dépôt refuse un renvoi vers une correction. Pour une pièce introuvable, il n'y a pas de `prete` : garder la référence de la ligne.
+
+### Résultats (Windows)
+- Types et lint : 0 erreur. **73 suites, 3 362 tests verts**, dont 52 ajoutés (`tests/pieces/pieces-revue.test.ts`) et les 2 `it.failing` de m1. `expo-doctor` 20/20. Export Android et iOS réussi, dossier supprimé.
+- Un test d'écran (« affiche les quatre onglets ») a dépassé 5 s pendant l'export, avec la couverture ; suite rejouée seule : tout est vert.
+
+### Non vérifié
+- Appareil : aucun écran, et temps mesurés sur PC seulement. CI non exécutée.
