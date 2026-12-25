@@ -88,3 +88,54 @@ Tant que le 027 n'existe pas, l'appli n'a ni bouton « chargée » ni demande d'
 9. Remettre l'heure automatique et rouvrir l'appli : les rappels suivent la bonne date.
 10. Réglages du téléphone, notifications de l'appli : le canal s'appelle « Rappels batteries ». Le couper seul, revenir dans l'appli : « Rappels coupés » apparaît, aucun rappel n'arrive. Le rouvrir : les rappels reprennent. À essayer sur une version installable si Expo Go ne le permet pas.
 11. Laisser le téléphone en veille une nuit et un jour, économie d'énergie active : le rappel de 18 h arrive.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge, pour un seul point (B1).** Le reste est bon : canal, file d'attente, fuseau, transactions, démarrage. Relu : 9be0d93 et 02541d3, réunis avec `develop` (4e48243) sur `qa/027a-rappels`. Conflit d'imports dans `app/_layout.tsx` : les deux côtés gardés. Code de production non modifié.
+
+### Bloquant
+**B1 — Tout est annulé avant d'être replanifié : un arrêt entre les deux perd des rappels justes.** `replanification.ts` annule tous nos rappels un par un, puis les recrée, à **chaque** ouverture, même si rien n'a changé. Mesuré avec une batterie déjà rappelée 7 fois :
+- appli tuée en plein travail : il reste de 6 à **0** rappel selon l'instant (0 après la 7e annulation) ;
+- téléphone qui refuse les nouvelles planifications : **0** rappel, alors que les anciens étaient justes.
+
+Le pilote qui ouvre l'appli et la ferme aussitôt peut donc perdre tous ses rappels, sans message, jusqu'à la prochaine ouverture. La fenêtre est courte, sa durée réelle n'est pas mesurée.
+
+**Correction proposée** : n'annuler que les rappels dont l'identifiant n'est plus voulu, d'abord, puis planifier les autres par-dessus. Android et iPhone remplacent une notification de même identifiant. Essayée puis retirée : les 16 cas reproducteurs passent. Deux tests existants sont à adapter : le compteur `doublons` (un remplacement n'est pas un doublon) et « une annulation refusée » (plus rien à annuler dans ce cas). ADR 0008 et architecture §9 disent « on annule et on replanifie » : à préciser. Tests désactivés à réactiver : `tests/rappels/robustesse.test.ts`, mention « 027a, B1 ».
+
+### Important, non bloquant
+- **I1 — Une réponse qui ne vient jamais bloque tout.** Si la base ou le téléphone ne répond pas, toutes les replanifications suivantes attendent, jusqu'au redémarrage de l'appli. La bibliothèque a un tel cas sur Android (récepteur introuvable : une ligne de journal, aucune réponse). Prévoir un délai maximal. Dans le 027, aucun bouton ne doit attendre la fin de `replanifierRappels()`.
+- **I2 — Autorisation ou canal rétabli sans rouvrir l'appli** : aucun rappel jusqu'à la prochaine ouverture, car ils ont été annulés. Au retour direct dans l'appli, ils reviennent. C'est la règle 3 appliquée : au PO de dire s'il préfère les laisser planifiés, le téléphone ne les affichant pas tant que c'est coupé.
+
+### Mineur
+- **M1** — Android peut retarder un rappel de quelques minutes. Appli ouverte à 18 h 05 avant qu'il s'affiche : il est annulé et le suivant est le lendemain. Effet faible, l'appli étant alors sous les yeux du pilote.
+- **M2** — Si la création du canal échoue, rien n'est planifié ; les rappels en place restent. Planifier quand même serait plus sûr : la bibliothèque a un canal de secours.
+
+### Points de sécurité vérifiés
+| Point | Résultat |
+|---|---|
+| Appels simultanés | 40 suites au hasard de 12 actions, avec ouvertures croisées et refus : l'état final est toujours exact |
+| Échec au milieu | **B1** |
+| Base illisible | rappels en place gardés |
+| Canal | créé avant toute planification, même sans autorisation ; coupé : `autorise: false` et rappels annulés ; rétabli, même baissé : les 7 reviennent ; iPhone : aucun canal. La bibliothèque relit bien le réglage du pilote après création (code Android lu) |
+| Fuseau, heure d'été | 18 h du nouveau fuseau à l'ouverture suivante, rien de l'ancien |
+| Limite du système | 14 rappels au plus, contre 64 sur iPhone |
+| Autres notifications | jamais annulées |
+| Transaction | lancée pendant une transaction sans être attendue : lit la base après, ne bloque rien. Aucun appel dans une transaction aujourd'hui |
+| Démarrage | l'appli s'affiche avec une base illisible ou muette |
+| Version diffusée | seul l'onglet « Plus » apparaît ; onglets et interrupteurs non touchés par le ticket |
+
+### Expo Go sur Android
+Preuve relue dans le code de la 58.1.12 : à l'import, deux avertissements et aucune erreur ; les fonctions « push » lèvent une erreur, l'appli n'en appelle aucune. Appli ouverte, une notification s'affiche par défaut dans cette version. Le test simule les modules du téléphone : il ne prouve ni l'ouverture réelle ni l'affichage.
+
+**À essayer sur le Galaxy S25** : la liste « Non vérifié sur appareil », essais 1 à 3 dès maintenant, 4 à 11 avec le 027. À ajouter :
+- ouvrir l'appli et la fermer aussitôt, dix fois, puis vérifier que le rappel de 18 h arrive (B1) ;
+- changer de fuseau **appli ouverte en arrière-plan**, puis revenir : le moteur JavaScript peut garder l'ancien fuseau en mémoire ;
+- canal coupé puis rétabli, dans Expo Go puis dans une version installable.
+
+### Tests et contre-épreuves
+- Types et lint : 0 erreur. **96 suites, 4 372 tests verts, 16 désactivés (B1).** `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé. Aucun délai dépassé.
+- Ajoutés : `robustesse.test.ts`, `demarrage.test.tsx`, canal rétabli dans `telephone.test.ts`.
+- **Contre-épreuves : 22 modifications du code, 22 détectées**, code restauré. L'une d'elles, le suivi retiré du démarrage, passait inaperçue avant `demarrage.test.tsx`.
+
+### Non vérifié
+Appareil (Android et iPhone), CI (pas de dépôt distant). Thème, police, petit écran : sans objet.
