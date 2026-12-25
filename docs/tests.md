@@ -155,6 +155,7 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `tests/domaine/regles-2-3-pouces.test.ts` | 270 résultats des autres tailles identiques à ceux d'avant le lot ; fourchette et note de 2 à 3 pouces, et leurs limites ; repères KV en 4S, « non vérifié » ailleurs |
 | `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles |
 | `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
+| `tests/ui/mes-pieces.test.tsx` | complété : une pièce ajoutée, sans taille, reste visible en 2,5 pouces et ne fait proposer aucune taille de plus |
 | `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
 
 ### Robustesse du moteur (ticket 038, BUG-003)
