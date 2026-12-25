@@ -122,7 +122,7 @@ describe('liens directs et retours', () => {
 });
 
 it('chaque adresse de source s’ouvre telle quelle, une seule fois, et sans requête de l’appli', async () => {
-  const ouverture = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  const ouverture = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   const requete = jest.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('réseau interdit'));
   const particulieres = reel.pieces.filter((piece) => /[?#%]/.test(piece.source.url ?? '')).slice(0, 3);
   expect(particulieres.length).toBeGreaterThan(0);
