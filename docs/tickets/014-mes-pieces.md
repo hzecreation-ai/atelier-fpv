@@ -202,3 +202,16 @@ Types, lint, expo-doctor (20/20) et export verts ; 86 suites, 4 040 tests réuss
 
 ### Non vérifié
 Galaxy S25 et iPhone : clavier à virgule, champ visible clavier ouvert, bouton retour réel, appli tuée en pleine saisie, TalkBack et VoiceOver, moins d'une minute pour une carte tout-en-un. Le retour Android et le brouillon sont vérifiés par des tests seulement ; le glissement iPhone est coupé dans le code, non essayé.
+
+## Corrections après la revue (2026-12-25)
+| N° | Correction |
+|---|---|
+| 1 | `enCours` ne repasse à faux qu'après un échec ; « Annuler » est sans effet pendant l'enregistrement |
+| 2 | « Retirer » a la même garde |
+| 3 | Le brouillon garde aussi les valeurs de départ (`depart`). À la reprise, seul ce que le pilote avait changé est gardé (`reprendreSaisie`) ; une plage ou un groupe d'entraxes compte comme une seule valeur |
+| 4 | Catalogue illisible : « Annuler » dans le formulaire d'ajout |
+| 5 | « Annuler » du bandeau garde une marge à droite, même agrandi |
+
+**Format du brouillon** : `depart` s'ajoute, la version reste 1. Un brouillon d'avant se lit toujours, repris tel quel : sans valeurs de départ, le défaut 3 reste possible pour lui.
+
+Les quatre `it.failing` sont devenus des `it`. Réunion avec le 045 : plusieurs entraxes pour moteur, ESC, FC et VTX, groupe toujours transmis en entier ; essayé sur la Lucid 6S livrée.

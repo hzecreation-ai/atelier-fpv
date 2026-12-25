@@ -73,14 +73,18 @@ export function Formulaire(props: Props) {
   const positions = useRef<Record<string, number>>({});
 
   const modifiee = JSON.stringify(saisie) !== JSON.stringify(depart);
-  const effacerBrouillon = useBrouillon(cleBrouillon, modifiee ? saisie : undefined);
+  const effacerBrouillon = useBrouillon(cleBrouillon, modifiee ? saisie : undefined, depart);
 
   const { categorie, roles } = saisie;
   const controle = controler(saisie, corrigee);
   const erreurs = new Map(tentative ? controle.erreurs.map(({ champ, texte }) => [champ, t(texte)]) : []);
   const douteuse = t('perso.valeur.douteuse');
 
-  const annuler = () => (modifiee ? setQuestion(true) : onAbandon());
+  const annuler = () => {
+    if (enCours.current) return; // l'enregistrement va fermer l'écran
+    if (modifiee) setQuestion(true);
+    else onAbandon();
+  };
   useEffect(() => {
     const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
       annuler();
@@ -107,8 +111,9 @@ export function Formulaire(props: Props) {
       suite();
     } catch {
       setEchec(true);
+      // Après une réussite, il reste vrai : l'écran suivant n'est pas encore dessiné.
+      enCours.current = false;
     }
-    enCours.current = false;
   };
 
   const ouvrir = (cle: string) => {

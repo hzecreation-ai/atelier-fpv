@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -58,15 +58,19 @@ function Actions({ prete, recharger, onRetiree }: PropsActions) {
   const router = useRouter();
   const confirmer = useConfirmation();
   const [echec, setEchec] = useState(false);
+  const enCours = useRef(false);
   const { id, retiree } = prete.piece;
   const modifier = () => router.push(lienModifier(id));
 
   const retirer = async () => {
+    if (enCours.current) return; // deux appuis feraient deux retours en arrière
+    enCours.current = true;
     setEchec(false);
     try {
       await retirerPieceAjoutee(await ouvrirDonnees(), id);
     } catch {
       setEchec(true);
+      enCours.current = false;
       return;
     }
     await recharger();

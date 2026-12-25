@@ -190,6 +190,29 @@ export const changerLigne = (saisie: Saisie, cle: string, textes: string[]): Sai
   return { ...saisie, lignes: textes.every(vide) ? autres : { ...autres, [cle]: textes } };
 };
 
+const memes = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * Brouillon repris sur une pièce qui a pu changer depuis (mise à jour du catalogue) : seul ce que le pilote
+ * avait touché est gardé, le reste prend les valeurs d'aujourd'hui. Sans cela, d'anciennes valeurs du catalogue
+ * passeraient pour des corrections. Un brouillon sans valeurs de départ est repris tel quel.
+ */
+export function reprendreSaisie({ saisie, depart }: { saisie: Saisie; depart?: Saisie }, actuelle: Saisie): Saisie {
+  if (!depart) return saisie;
+  const choisir = <V,>(tapee: V, avant: V, maintenant: V) => (memes(tapee, avant) ? maintenant : tapee);
+  const cles = new Set([...Object.keys(saisie.lignes), ...Object.keys(actuelle.lignes)]);
+  const lignes = [...cles].map((cle) => [cle, choisir(saisie.lignes[cle], depart.lignes[cle], actuelle.lignes[cle])] as const);
+  return {
+    categorie: choisir(saisie.categorie, depart.categorie, actuelle.categorie),
+    nom: choisir(saisie.nom, depart.nom, actuelle.nom),
+    marque: choisir(saisie.marque, depart.marque, actuelle.marque),
+    poids: choisir(saisie.poids, depart.poids, actuelle.poids),
+    prix: choisir(saisie.prix, depart.prix, actuelle.prix),
+    roles: choisir(saisie.roles, depart.roles, actuelle.roles),
+    lignes: Object.fromEntries(lignes.filter(([, textes]) => textes !== undefined)),
+  };
+}
+
 /** Une ligne lue : ce qu'elle vaut, ce qui ne va pas, et si elle s'écarte du catalogue. */
 export interface LigneLue {
   /** Absent si la ligne est en erreur. */

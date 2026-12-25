@@ -9,7 +9,7 @@ import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { Formulaire } from '@/ui/pieces/Formulaire';
-import { pieceAjoutee, saisieDe, schemaSaisie, valeursCorrigees } from '@/ui/pieces/saisie';
+import { pieceAjoutee, reprendreSaisie, saisieDe, schemaSaisie, valeursCorrigees } from '@/ui/pieces/saisie';
 import { lienFiche } from '@/ui/pieces/navigation';
 import { usePieces, type PiecesLues } from '@/ui/pieces/usePieces';
 import { useRetour } from '@/ui/useRetour';
@@ -47,7 +47,10 @@ function Contenu({ prete, lues, recharger, retourner }: PropsContenu) {
   const cle = `brouillon.piece.${ref_id}`;
   // Valeurs à l'ouverture : une relecture ne doit pas changer ce que « sans saisie » veut dire.
   const [depart] = useState(() => saisieDe(prete));
-  const [brouillon] = useState(() => lireBrouillon(cle, schemaSaisie));
+  const [brouillon] = useState(() => {
+    const garde = lireBrouillon(cle, schemaSaisie);
+    return garde && reprendreSaisie(garde, depart);
+  });
   const [builds, setBuilds] = useState<number>();
   useEffect(() => {
     let actif = true;

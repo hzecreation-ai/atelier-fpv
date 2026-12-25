@@ -158,6 +158,9 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     texte: { flexShrink: 1 },
     annuler: {
       minWidth: HAUTEURS.zoneTactile * 2,
+      // À droite, même seul sur sa ligne ; le mot agrandi ne touche pas le bord.
+      marginLeft: 'auto',
+      paddingHorizontal: ESPACES.esp3,
       minHeight: HAUTEURS.zoneTactile,
       alignItems: 'center',
       justifyContent: 'center',

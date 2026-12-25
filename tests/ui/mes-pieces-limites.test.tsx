@@ -3,10 +3,10 @@ import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-librar
 import { Dimensions } from 'react-native';
 
 import * as chargeur from '@/catalogue/chargeur';
-import { fichierFictif, moteurFictif } from '@/catalogue/pieces-de-test';
+import { fichierFictif, moteurFictif, pieceMinimale } from '@/catalogue/pieces-de-test';
 import fr from '@/i18n/fr.json';
 import { ajouterPiece, chargerPieces, corrigerPiece } from '@/pieces';
-import { controler, saisieDe, valeursCorrigees } from '@/ui/pieces/saisie';
+import { controler, saisieDe, valeursCorrigees, type Saisie } from '@/ui/pieces/saisie';
 
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { ouvrirEcran, prechargerAppli } from './lancer-appli';
@@ -113,8 +113,7 @@ const marteler = (appui: () => void) =>
     }
   });
 
-// Défaut de la revue du 014, remarque 1 : à passer en `it` une fois corrigé.
-it.failing('appuis répétés sur « Enregistrer la pièce » : une seule pièce', async () => {
+it('appuis répétés sur « Enregistrer la pièce » : une seule pièce', async () => {
   await ouvrirEcran('/catalogue/ajouter?depuis=moteur&nom=M');
   await taper(POIDS_MOTEUR, '31');
   const bouton = await screen.findByRole('button', { name: perso.enregistrer });
@@ -134,8 +133,7 @@ it('appuis répétés sur « Enregistrer la correction » : retour à la fiche, 
   expect(await screen.findByRole('button', { name: cat.fiche.corriger })).toBeTruthy();
 });
 
-// Défaut de la revue du 014, remarque 2 : à passer en `it` une fois corrigé.
-it.failing('double appui sur « Retirer » : un seul retour en arrière', async () => {
+it('double appui sur « Retirer » : un seul retour en arrière', async () => {
   await ajouterMoteur();
   await ouvrirEcran('/plus/catalogue');
   await appuyer(/^Mes pièces/);
@@ -151,8 +149,7 @@ it.failing('double appui sur « Retirer » : un seul retour en arrière', async 
   expect(await screen.findByRole('button', { name: /^Abeille/ })).toBeTruthy();
 });
 
-// Défaut de la revue du 014, remarque 3 : à passer en `it` une fois corrigé.
-it.failing('brouillon d’une correction retrouvé après une mise à jour du catalogue : seule la valeur tapée est corrigée', async () => {
+it('brouillon d’une correction retrouvé après une mise à jour du catalogue : seule la valeur tapée est corrigée', async () => {
   const premiere = await ouvrirEcran('/catalogue/modifier/xing');
   await taper(POIDS_MOTEUR, '33');
   await act(async () => jest.advanceTimersByTime(300));
@@ -167,8 +164,15 @@ it.failing('brouillon d’une correction retrouvé après une mise à jour du ca
   expect((await lignes()).map(({ poids_g, caracteristiques }) => ({ poids_g, caracteristiques }))).toEqual([{ poids_g: 33, caracteristiques: {} }]);
 });
 
-// Défaut de la revue du 014, remarque 4 : à passer en `it` une fois corrigé.
-it.failing('catalogue illisible : le formulaire d’ajout garde un moyen de sortir', async () => {
+it('brouillon d’avant cette correction, sans valeurs de départ : repris tel quel', async () => {
+  const saisie = { ...saisieDe({ piece: catalogue.pieces[0] }), poids: '33' };
+  mockStockage.set('brouillon.piece.xing', JSON.stringify({ version: 1, saisie }));
+  await ouvrirEcran('/catalogue/modifier/xing');
+  expect(screen.getByText(perso.brouillon)).toBeTruthy();
+  expect(screen.getByLabelText(POIDS_MOTEUR).props.value).toBe('33');
+});
+
+it('catalogue illisible : le formulaire d’ajout garde un moyen de sortir', async () => {
   jest.spyOn(chargeur, 'chargerCatalogue').mockImplementation(() => {
     throw new Error('illisible');
   });
@@ -187,4 +191,33 @@ it('« Annuler » un retrait, base en panne : c’est dit, et la pièce n’est 
   expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
   mettreEnPanne(false);
   expect(await lignes()).toMatchObject([{ id, nom: 'Abeille', poids_g: 31, archive: 1 }]);
+});
+
+it.each([
+  ['moteur', [16, 16], [[19, 19]]],
+  ['esc', [30.5, 30.5], [[20, 20]]],
+  ['fc', [30.5, 30.5], [[25.5, 25.5], [20, 20]]],
+  ['vtx', [20, 20], [[25.5, 25.5]]],
+])('%s à plusieurs entraxes (045) : corriger le poids les garde, en corriger un transmet le groupe', async (categorie, entraxe_mm, autres_entraxes_mm) => {
+  const livre = chargeur.creerCatalogue([
+    fichierFictif([pieceMinimale(categorie, { id: 'x', nom: 'X', poids_g: 10, caracteristiques: { entraxe_mm, autres_entraxes_mm } })]),
+  ]);
+  const lire = async () => (await chargerPieces(donnees.depots, livre)).lire('catalogue', 'x')!;
+  const enregistrer = async (changer: (saisie: Saisie) => Saisie) => {
+    const prete = await lire();
+    const controle = controler(changer(saisieDe(prete)), prete.catalogue);
+    expect(controle.erreurs).toEqual([]);
+    await corrigerPiece(donnees.depots, 'x', valeursCorrigees(controle, prete), livre);
+  };
+
+  await enregistrer((saisie) => ({ ...saisie, poids: '11' }));
+  expect((await lignes())[0]).toMatchObject({ poids_g: 11, caracteristiques: {} });
+  expect((await lignes())[0].caracteristiques).toEqual({});
+
+  await enregistrer((saisie) => ({
+    ...saisie,
+    lignes: Object.fromEntries(Object.entries(saisie.lignes).map(([cle, [, , ...suite]]) => [cle, ['17', '17', ...suite]])),
+  }));
+  expect((await lignes())[0].caracteristiques).toEqual({ entraxe_mm: [17, 17], autres_entraxes_mm });
+  expect((await lire()).piece.caracteristiques).toMatchObject({ entraxe_mm: [17, 17], autres_entraxes_mm });
 });

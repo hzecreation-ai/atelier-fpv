@@ -9,6 +9,7 @@ import {
   changerRole,
   controler,
   pieceAjoutee,
+  reprendreSaisie,
   SAISIE_VIDE,
   saisieDe,
   valeursCorrigees,
@@ -191,5 +192,30 @@ describe('correction', () => {
     const { controle, valeurs } = corriger(moteur, { poids: '', ...ligne('plage_s', '4', '') });
     expect(controle.erreurs).toEqual([]);
     expect(valeurs).toEqual({ poids_g: null, prix_centimes: null, caracteristiques: { s_min: 4, kv: 1900 } });
+  });
+});
+
+describe('reprendre un brouillon après une mise à jour du catalogue', () => {
+  const de = (caracteristiques: object) => saisieDe({ piece: duCatalogue('esc', caracteristiques) });
+  const E = { entraxe_mm: [30.5, 30.5], autres_entraxes_mm: [[20, 20]] };
+  const depart = de({ ...E, courant_continu_a: 50, s_min: 3, s_max: 6 });
+  const actuelle = de({ entraxe_mm: [30.5, 30.5], courant_continu_a: 60, s_min: 3, s_max: 8 });
+
+  it('rien de touché : les valeurs d’aujourd’hui', () => {
+    expect(reprendreSaisie({ saisie: depart, depart }, actuelle)).toEqual(actuelle);
+  });
+
+  it('chaque valeur touchée est gardée, même illisible ou vidée ; une plage ou un groupe d’entraxes en entier', () => {
+    const touches = { ...ligne('plage_s', '4', '6').lignes, ...ligne('entraxe_mm', '30,5', '30,5', 'x', '20').lignes };
+    const { 'cat.champ.courant_continu_a': _, ...autres } = depart.lignes;
+    const saisie = { ...depart, poids: '15,', lignes: { ...autres, ...touches } };
+    expect(reprendreSaisie({ saisie, depart }, actuelle)).toEqual({ ...actuelle, poids: '15,', lignes: touches });
+  });
+
+  it('valeur nouvelle au catalogue : reprise ; valeur ajoutée par le pilote : gardée', () => {
+    const vide = de({});
+    const saisie = { ...vide, ...ligne('plage_s', '', '6') };
+    const { lignes } = reprendreSaisie({ saisie, depart: vide }, actuelle);
+    expect(lignes).toEqual({ ...actuelle.lignes, ...ligne('plage_s', '', '6').lignes });
   });
 });
