@@ -246,6 +246,7 @@ export const REPERES_KV: readonly {
       { s: 6, kv_min: 1700, kv_max: 2100, kv_rouge: 2600 },
     ],
   },
+  { unite: 'po', diametre_min: 6.8, diametre_max: 7.2, reperes: [{ s: 6, kv_min: 980, kv_max: 1300, kv_rouge: 1600 }] },
 ];
 
 /** Plus grande hélice de whoop, dont la taille se lit en mm (besoins §7 bis). */

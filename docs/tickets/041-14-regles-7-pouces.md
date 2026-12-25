@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : à faire
+- Statut : a **en revue** ; b et c à faire
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -50,15 +50,24 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 - Taille `7po` du filtre : ajoutée au 041-15, avec les premières pièces.
 
 ### Critères d'acceptation (tests)
-- [ ] ESC et FC : 12S accepté, 13S refusé. Moteur, VTX, caméra et batterie : 8S accepté, 9S refusé.
-- [ ] Chaque nouvelle borne testée des deux côtés : 2 000 / 2 001 g, 16 000 / 16 001 mAh, 1 / 0,9 C, 500 / 499 KV.
-- [ ] Hélice de 7 pouces en 6S : 1 300 KV « ok », 1 301 et 1 600 orange, 1 601 rouge.
-- [ ] Diamètres 6,8 et 7,2 : repère trouvé. 6,7 et 7,3, ou 4S avec 7 pouces : « non vérifié ».
-- [ ] Batterie 6S et ESC 4-12S : contrôle 5 « ok » pour l'ESC.
-- [ ] Autres tailles : mêmes résultats avant et après.
-- [ ] `docs/besoins.md` (7 bis) et `docs/catalogue.md` (bornes) à jour ; `npm run verifier` et l'export Android + iOS passent.
+- [x] ESC et FC : 12S accepté, 13S refusé. Moteur, VTX, caméra et batterie : 8S accepté, 9S refusé.
+- [x] Chaque nouvelle borne testée des deux côtés : 2 000 / 2 001 g, 16 000 / 16 001 mAh, 1 / 0,9 C, 500 / 499 KV.
+- [x] Hélice de 7 pouces en 6S : 1 300 KV « ok », 1 301 et 1 600 orange, 1 601 rouge.
+- [x] Diamètres 6,8 et 7,2 : repère trouvé. 6,7 et 7,3, ou 4S avec 7 pouces : « non vérifié ».
+- [x] Batterie 6S et ESC 4-12S : contrôle 5 « ok » pour l'ESC.
+- [x] Autres tailles : mêmes résultats avant et après.
+- [x] `docs/besoins.md` (7 bis) et `docs/catalogue.md` (bornes) à jour ; `npm run verifier` et l'export Android + iOS passent.
 
 **Fichiers** : `src/catalogue/verification.ts`, `src/domaine/parametres.ts`, tests.
+
+### Réalisation de la partie a (2026-12-25)
+- Branche `feature/041-14a-bornes-kv-7-pouces`. Statut : **en revue**.
+- Bornes : 12S posé dans `CHAMPS_PAR_CATEGORIE` (prévu au 014), pour `esc` et `fc` seulement. Le contrôle du catalogue et l'avertissement du formulaire (`estPeuPlausible`) lisent les mêmes bornes.
+- Repère KV : une ligne dans `REPERES_KV`. Registre : seule la ligne du repère KV est reprise ; celles de la Li-ion et la source Molicel restent pour la partie b.
+- **Preuve avant/après** : chaque moteur × chaque hélice × un choix de batteries, temps de vol et 8 contrôles : 690 606 résultats du catalogue, identiques (script non gardé). Le test figé du 041-11 (270 résultats) passe aussi. Aucune hélice du catalogue ne dépasse 5,3 pouces.
+- **À l'écran** : dans le formulaire d'une pièce, l'avertissement « peu plausible » ne s'affiche plus pour les valeurs désormais admises (ex. ESC 12S, batterie de 8 000 mAh). Rien d'autre. **Non vérifié sur appareil.**
+- Test modifié : le KV essayé sous la plage est la moitié du bas, et non le bas − 1 000, négatif en 7 pouces.
+- Résultats : types, lint, expo-doctor (20/20), export verts ; 94 suites, 4 511 tests réussis. Six contre-épreuves, toutes détectées puis annulées.
 
 ---
 
