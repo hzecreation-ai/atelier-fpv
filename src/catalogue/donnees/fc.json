@@ -1063,6 +1063,286 @@
         "remarque": "Annoncée pour des quads de 1,6 à 2,2 pouces.",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "fc-holybro-kakute-h7-v1-5",
+      "categorie": "fc",
+      "nom": "Kakute H7 V1.5",
+      "marque": "Holybro",
+      "classes": ["5po"],
+      "poids_g": 8,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://holybro.com/products/kakute-h7",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-holybro-kakute-h7-v2",
+      "categorie": "fc",
+      "nom": "Kakute H7 V2",
+      "marque": "Holybro",
+      "classes": ["5po"],
+      "poids_g": 8,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://holybro.com/products/kakute-h7-v2",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-holybro-kakute-h7-mini",
+      "categorie": "fc",
+      "nom": "Kakute H7 Mini",
+      "marque": "Holybro",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5.5,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://holybro.com/products/kakute-h7-mini",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-holybro-kakute-f722",
+      "categorie": "fc",
+      "nom": "Kakute F722",
+      "marque": "Holybro",
+      "classes": ["5po"],
+      "poids_g": 8,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://holybro.com/products/kakute-f722",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-holybro-kakute-f4-v2-4",
+      "categorie": "fc",
+      "nom": "Kakute F4 V2.4",
+      "marque": "Holybro",
+      "classes": ["5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://holybro.com/products/kakute-f4-v2-4",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-hglrc-h743-8s-mini-v1",
+      "categorie": "fc",
+      "nom": "H743 8S Mini V1",
+      "marque": "HGLRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 6.8,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 8,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hglrc.com/products/hglrc-h743-8s-mini-v1-fc",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-rush-blade-f722-v2-analog",
+      "categorie": "fc",
+      "nom": "Blade F722 V2 Analog",
+      "marque": "Rush",
+      "classes": ["5po"],
+      "poids_g": 11,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://rushfpv.net/products/rushfpv-rush-blade-f722-30x30-flight-controller-for-analog-v2-version",
+        "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-sequre-h743-v2",
+      "categorie": "fc",
+      "nom": "H743 V2",
+      "marque": "SEQURE",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7.3,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://sequremall.com/products/sequre-h743-v2-e70-g1-stack-4-8s-fpv",
+        "remarque": "Page de la pile avec l'ESC E70 G1 ; un poids par carte. Deux entraxes : 20 x 20 et 30,5 x 30,5 mm.",
+        "reserves": ["autre_entraxe"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-sequre-h743",
+      "categorie": "fc",
+      "nom": "H743",
+      "marque": "SEQURE",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7.5,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://sequremall.com/products/stack-fc-mpu6000-70a-128k-esc-for-racing-fpv",
+        "remarque": "Page de la pile avec l'ESC E70 G1 ; un poids par carte. Deux entraxes : 20 x 20 et 30,5 x 30,5 mm.",
+        "reserves": ["autre_entraxe"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-axisflying-argus-eco-f405",
+      "categorie": "fc",
+      "nom": "Argus Eco F405",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/argus-eco-60a-55a-f405-stack",
+        "remarque": "Page de la pile avec l'ESC Argus Eco ; un poids par carte. L'ESC se limite à 6S.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-foxeer-f405-v2-plug",
+      "categorie": "fc",
+      "nom": "F405 V2 Plug",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 8.4,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-f405-v2-plug-fc-reaper-55a-esc-8s-stack-video-switcher-servo-borameter-g-578",
+        "remarque": "Page de la pile avec l'ESC Reaper 55A ; un poids par carte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-hakrc-mini-f4-pile-65a",
+      "categorie": "fc",
+      "nom": "Mini F4 (pile 65A)",
+      "marque": "HAKRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 6,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hakrc.com/HAKRC-65A-miniF4-Stack.html",
+        "remarque": "Page de la pile ; un poids par carte. L'ESC de la pile accepte le 8S, pas cette carte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-tbs-lucid-fc-pro",
+      "categorie": "fc",
+      "nom": "Lucid FC Pro",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 4.51,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/lucidfc-pro",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-tbs-lucid-fc-freestyle",
+      "categorie": "fc",
+      "nom": "Lucid FC Freestyle",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 4.51,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/lucidfc-freestyle",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-f745-bt",
+      "categorie": "fc",
+      "nom": "TAKER F745 BT",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 8.4,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-f745-bt-8bit-60a-stack/",
+        "remarque": "Page de la pile avec l'ESC TAKER H60_BLS ; un poids par carte. Le lot vendu depuis février 2026 n'a pas le réglage sans fil.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
