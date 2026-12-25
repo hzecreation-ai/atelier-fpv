@@ -38,11 +38,25 @@ export interface BuildResolu {
   lignes: readonly LigneBuild[];
 }
 
-/** Pièce choisie pour un rôle, ou `undefined` si le pilote n'a encore rien choisi. */
+const estObjet = (valeur: unknown): valeur is object => typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
+
+/**
+ * Pièce d'une ligne, sûre à lire (BUG-003) : la base et l'import ne garantissent pas sa structure.
+ * Pièce illisible : `undefined`, comme si elle n'était pas choisie. Caractéristiques illisibles : vides.
+ */
+export function pieceLisible<L extends LignePiece>(ligne: L): L['piece'] | undefined {
+  const piece: L['piece'] = ligne.piece;
+  if (!estObjet(piece)) {
+    return undefined;
+  }
+  return estObjet(piece.caracteristiques) ? piece : { ...(piece as L['piece']), caracteristiques: {} };
+}
+
+/** Pièce choisie pour un rôle, ou `undefined` si le pilote n'a encore rien choisi ou si elle est illisible. */
 export function pieceDuRole<C extends CategoriePiece>(build: BuildResolu, role: C): PieceDe<C> | undefined {
   const ligne = build.lignes.find((l) => l.role === role);
   // Le type LignePiece garantit que la pièce a la catégorie du rôle ; TypeScript ne le déduit pas ici.
-  return (ligne as { piece: PieceDe<C> } | undefined)?.piece;
+  return ligne && ligne.role !== 'divers' ? (pieceLisible(ligne) as PieceDe<C> | undefined) : undefined;
 }
 
 /** Pièces hôtes et rôles qu'elles peuvent intégrer (ADR 0011) ; aucune autre catégorie n'en intègre. */
@@ -65,14 +79,14 @@ function rolesIntegres(ligne: LigneBuild): readonly CategoriePiece[] {
   if (ligne.role !== 'fc' && ligne.role !== 'vtx') {
     return [];
   }
-  const declares: unknown = ligne.piece.caracteristiques?.roles_integres;
+  const declares: unknown = pieceLisible(ligne)?.caracteristiques.roles_integres;
   const possibles: readonly CategoriePiece[] = ROLES_INTEGRABLES[ligne.role];
   return Array.isArray(declares) ? possibles.filter((role) => declares.includes(role)) : [];
 }
 
-/** Rôles assurés dans le build, par leur propre ligne ou par une pièce qui les intègre. */
+/** Rôles assurés dans le build, par leur propre pièce ou par une pièce qui les intègre ; une pièce illisible n'assure rien. */
 export function rolesCouverts(build: BuildResolu): ReadonlySet<CategoriePiece> {
-  return new Set(build.lignes.flatMap((l) => (l.role === 'divers' ? [] : [l.role, ...rolesIntegres(l)])));
+  return new Set(build.lignes.flatMap((l) => (l.role === 'divers' || !pieceLisible(l) ? [] : [l.role, ...rolesIntegres(l)])));
 }
 
 /**
@@ -82,5 +96,5 @@ export function rolesCouverts(build: BuildResolu): ReadonlySet<CategoriePiece> {
 export function pieceQuiAssure<C extends CategoriePiece>(build: BuildResolu, role: C): PieceAssurant<C> | undefined {
   const hote = build.lignes.find((l) => rolesIntegres(l).includes(role));
   // ROLES_INTEGRABLES garantit que l'hôte est un FC ou un VTX selon le rôle ; TypeScript ne le déduit pas.
-  return pieceDuRole(build, role) ?? (hote as { piece: PieceAssurant<C> } | undefined)?.piece;
+  return pieceDuRole(build, role) ?? (hote && hote.role !== 'divers' ? (pieceLisible(hote) as PieceAssurant<C> | undefined) : undefined);
 }

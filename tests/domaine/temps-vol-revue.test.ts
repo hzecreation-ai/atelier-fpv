@@ -168,19 +168,19 @@ describe('données absurdes : jamais un chiffre faux', () => {
     }
   });
 
-  // Remarque M1 de la revue : à passer en `it` quand le résultat final sera contrôlé.
-  it.failing.each<[string, BuildResolu]>([
+  // Remarque M1 de la revue, corrigée au ticket 038.
+  it.each<[string, BuildResolu]>([
     ['courant infime', avecMesures([[50, 600, 1e-6], [100, 1650, 40]])],
     ['capacité infime', modifier(buildComplet(), 'batterie', {}, { capacite_mah: 1e-6 })],
     ['capacité démesurée', modifier(buildComplet(), 'batterie', {}, { capacite_mah: 1e305 })],
   ])('%s : jamais 0 ni l’infini', (_cas, build) => {
-    const { valeur } = tempsVol(build, 'freestyle');
-    expect(valeur === undefined || (Number.isFinite(valeur) && valeur > 0)).toBe(true);
+    const temps = tempsVol(build, 'freestyle');
+    expect(temps).toEqual({ qualite: 'manquante', manquants: [], explication: { cle: 'cal.temps_vol.non_calculable', parametres: {} } });
   });
 });
 
-// BUG-003 : structure abîmée (et non valeur abîmée) ; déjà vrai pour la poussée du ticket 002.
-it.skip.each<[string, BuildResolu]>([
+// BUG-003, corrigé au ticket 038 : structure abîmée (et non valeur abîmée). Suite : structure-abimee.test.ts.
+it.each<[string, BuildResolu]>([
   ['caracteristiques de la batterie à null', buildAvecPiece('batterie', { caracteristiques: null })],
   ['caracteristiques du moteur à null', buildAvecPiece('moteur', { caracteristiques: null })],
   ['poussee qui n’est pas une liste', modifier(buildComplet(), 'moteur', {}, { poussee: {} })],
@@ -222,7 +222,7 @@ describe('bon sens sur 5 000 builds tirés au hasard (graine fixe)', () => {
   const minutes = (build: BuildResolu, style: StyleVol = 'freestyle') => tempsVol(build, style);
 
   it('fourchette ordonnée, styles ordonnés, effet du poids et de la capacité', () => {
-    const vus = { dans_tableau: 0, sous_tableau: 0, repli: 0, ne_vole_pas: 0 };
+    const vus = { dans_tableau: 0, sous_tableau: 0, repli: 0, ne_vole_pas: 0, au_dela_tableau: 0 };
     for (let i = 0; i < 5000; i++) {
       const avecTableau = tirage() < 0.8;
       const capacite_mah = entre(200, 6000);
@@ -258,7 +258,10 @@ describe('bon sens sur 5 000 builds tirés au hasard (graine fixe)', () => {
       expect(leger.fourchette_min?.haute).toBeGreaterThanOrEqual(temps[1].fourchette_min?.haute ?? NaN);
     }
     // Sans cela, le tirage pourrait ne passer que par un seul cas de calcul.
-    expect(Math.min(...Object.values(vus))).toBeGreaterThan(200);
+    // Sans poussée saisie, le quad ne vole pas : jamais « au-delà du tableau ».
+    const { au_dela_tableau, ...atteints } = vus;
+    expect(au_dela_tableau).toBe(0);
+    expect(Math.min(...Object.values(atteints))).toBeGreaterThan(200);
   });
 
   it('pas de saut de la valeur en passant la première mesure', () => {
@@ -266,10 +269,10 @@ describe('bon sens sur 5 000 builds tirés au hasard (graine fixe)', () => {
     expect(autour[0] / autour[1]).toBeCloseTo(1, 3);
   });
 
-  // Comportement constaté, signalé dans la revue (M2) : au-delà du tableau, le repli prend le relais.
-  it('poussée saisie au-delà du tableau : le repli est annoncé « tres_approximative »', () => {
+  // Remarque M2 de la revue, tranchée par le PO au ticket 038 (règle 1).
+  it('quad au-delà du tableau malgré une poussée saisie : aucun temps, pas de repli', () => {
     const build = { ...modifier(buildComplet(), 'chassis', { poids_g: 6700 - 410 }), poussee_saisie_g: 3000 };
-    expect(tempsVol(build, 'freestyle')).toMatchObject({ qualite: 'tres_approximative', manquants: [{ donnee: 'courant_a' }] });
+    expect(tempsVol(build, 'freestyle')).toMatchObject({ qualite: 'manquante', manquants: [], explication: { cle: 'cal.temps_vol.au_dela_tableau' } });
   });
 });
 

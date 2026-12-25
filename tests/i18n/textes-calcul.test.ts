@@ -22,6 +22,8 @@ const approche = buildAvecPiece('moteur', moteur([tableau(5, 4.1, 3, 6, 1500)]))
 
 const sansTableau = buildAvecPiece('moteur', moteur([]));
 const deuxBatteries = buildComplet({ lignes: buildComplet().lignes.map((l) => (l.role === 'batterie' ? { ...l, quantite: 2 } : l)) });
+/** Poussée saisie de 3 000 g, tableau à 1 650 g ; `poids_g` : poids total voulu (410 g hors châssis). */
+const auDela = (poids_g: number) => ({ ...buildAvecPiece('chassis', { poids_g: poids_g - 410 }), poussee_saisie_g: 3000 });
 const tropLourd = buildComplet({ poussee_saisie_g: 100 });
 const dansLeTableau = buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 10, poussee_g: 100, courant_a: 2 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] }]));
 
@@ -49,6 +51,8 @@ const estimations: [string, Estimation][] = [
   ['temps de vol, trop lourd', tempsVol(tropLourd, 'calme')],
   ['temps de vol, capacité manquante', tempsVol(buildAvecPiece('batterie', { caracteristiques: {} }), 'calme')],
   ['temps de vol, plusieurs batteries', tempsVol(deuxBatteries, 'calme')],
+  ['temps de vol, au-delà du tableau', tempsVol(auDela(6700), 'freestyle')],
+  ['temps de vol, non calculable', tempsVol(buildAvecPiece('batterie', { caracteristiques: { s: 6, capacite_mah: 1e305 } }), 'calme')],
   ['temps de vol, style manquant', tempsVol(buildComplet(), undefined)],
   ['temps de vol, correction invalide', tempsVol(buildComplet(), 'calme', 0)],
 ];
@@ -68,6 +72,12 @@ describe('textes du calcul', () => {
     const texte = traduire(pousseeMaxDuBuild(approche).explication).replace(/\s/g, ' ');
     expect(texte).toContain('4 × 1 500 g');
     expect(texte).toContain('(5 × 4,1 pouces, 3 pales)');
+  });
+
+  it('au-delà du tableau : une décimale seulement si les deux poussées s’affichent pareil', () => {
+    const texte = (poids_g: number) => traduire(tempsVol(auDela(poids_g), 'freestyle').explication).replace(/\s/g, ' ');
+    expect(texte(6700)).toContain('demande 1 675 g de poussée par moteur rien que pour tenir en l\'air, plus que la plus forte mesure du tableau du moteur (1 650 g)');
+    expect(texte(6601)).toContain('demande 1 650,3 g'); // 1 650,25 g
   });
 
   // Texte de sécurité fixé par le PO (ticket 003, réponse 4) : mot pour mot.

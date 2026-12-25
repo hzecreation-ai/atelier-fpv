@@ -34,7 +34,15 @@ describe('courantMaxMoteur', () => {
     ['autre hélice plus forte : fiche relevée', [essai(6, AUTRE, [100, 50])], {}, fiche(50)],
     ['autre hélice plus forte, à moins de S', [essai(4, AUTRE, [90, 50])], {}, fiche(50)],
     ['autre hélice, à plus de S : ne prouve rien', [essai(8, AUTRE, [100, 50])], {}, fiche(45)],
-    ['hélice d’essai inconnue : comptée comme une autre', [essai(6, undefined, [100, 50])], {}, fiche(50)],
+    ['hélice d’essai inconnue, plus forte : fiche relevée, sans « ok »', [essai(6, undefined, [100, 50])], {}, fiche(50, false)],
+    ['hélice d’essai inconnue, égale à la fiche', [essai(6, undefined, [100, 45])], {}, fiche(45, false)],
+    ['hélice d’essai inconnue, sous la fiche', [essai(6, undefined, [100, 44.9])], {}, fiche(45)],
+    ['hélice d’essai inconnue, à plus de S : ne prouve rien', [essai(8, undefined, [100, 50])], {}, fiche(45)],
+    ['hélice d’essai inconnue, sous la fiche relevée par une autre', [essai(6, undefined, [100, 50]), essai(6, AUTRE, [100, 52])], {}, fiche(52)],
+    ['pas inconnu, mais autre diamètre : autre hélice', [essai(6, { diametre_po: 3.5, pales: 3 }, [100, 50])], {}, fiche(50)],
+    ['pas inconnu, plus fort que le tableau exact', [essai(6, HELICE, [100, 48]), essai(6, { diametre_po: 5.1, pales: 3 }, [100, 50])], {}, tableau(48, false)],
+    ['pas inconnu, égal au tableau exact', [essai(6, HELICE, [100, 48]), essai(6, { diametre_po: 5.1, pales: 3 }, [100, 48])], {}, tableau(48)],
+    ['pas inconnu, sans fiche', [essai(6, { diametre_po: 5.1, pales: 3 }, [100, 50])], SANS_FICHE, undefined],
     ['autre hélice seule, sans fiche', [essai(6, AUTRE, [100, 50])], SANS_FICHE, undefined],
     // 2. La fiche ne couvre pas le S du build.
     ['s_max 4', undefined, { s_max: 4 }, minimum(45)],
@@ -69,12 +77,12 @@ describe('courantMaxMoteur', () => {
 
   it('hélice du build incomplète : aucun essai n’est « de la même hélice »', () => {
     expect(courant([essai(6, HELICE, [100, 38])], {}, { helice: { pales: undefined } })).toEqual(fiche(45));
-    expect(courant([essai(6, HELICE, [100, 50])], {}, { helice: { pales: undefined } })).toEqual(fiche(50));
+    expect(courant([essai(6, HELICE, [100, 50])], {}, { helice: { pales: undefined } })).toEqual(fiche(50, false));
   });
 
-  it('S du build absent ou illisible : les mesures ne prouvent rien, mais empêchent un « ok »', () => {
+  it('S du build absent ou illisible : fiche seule, jamais de « ok » (ticket 038)', () => {
     for (const batterie of [null, { s: undefined }, { s: Number.NaN }]) {
-      expect(courant([essai(6, HELICE, [100, 38])], {}, { batterie })).toEqual(fiche(45));
+      expect(courant([essai(6, HELICE, [100, 38])], {}, { batterie })).toEqual(fiche(45, false));
       expect(courant([essai(6, HELICE, [100, 50])], {}, { batterie })).toEqual(fiche(45, false));
     }
   });

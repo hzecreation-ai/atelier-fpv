@@ -1,4 +1,4 @@
-import { type BuildResolu, type LigneBuild, rolesCouverts } from '../modele/build';
+import { type BuildResolu, type LigneBuild, pieceLisible, rolesCouverts } from '../modele/build';
 import type { DonneeManquante, Estimation } from '../modele/estimation';
 import type { CategoriePiece } from '../modele/piece';
 import { NOMBRE_MOTEURS } from '../parametres';
@@ -68,9 +68,14 @@ function additionner(
   const manquants = [...piecesAbsentes];
   let total_g = 0;
   for (const ligne of lignes) {
-    const divers = ligne.role === 'divers';
-    const poids_g = divers ? ligne.poids_divers_g : ligne.piece.poids_g;
-    const nom = divers ? ligne.libelle_divers : ligne.piece.nom;
+    const piece = ligne.role === 'divers' ? { poids_g: ligne.poids_divers_g, nom: ligne.libelle_divers } : pieceLisible(ligne);
+    if (!piece) {
+      if (!manquants.some((m) => m.role === ligne.role && m.donnee === 'piece')) {
+        manquants.push({ role: ligne.role, donnee: 'piece' });
+      }
+      continue;
+    }
+    const { poids_g, nom } = piece;
     const unites = nombreUnites(ligne);
     if (!estPositif(poids_g)) {
       manquants.push({ role: ligne.role, donnee: 'poids_g', nom });

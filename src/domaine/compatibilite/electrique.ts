@@ -64,12 +64,16 @@ export function controlerEsc(build: BuildResolu): Verdict {
   return selonBatteries(build, comparerEsc(build));
 }
 
-/** Le courant n'est qu'un minimum : il ne suffit pas à dire « ok ». */
-const courantInsuffisant = (build: BuildResolu, cle: string): Verdict => ({
-  niveau: 'non_verifie',
-  message: message(cle),
-  manquants: [manquant('moteur', pieceDuRole(build, 'moteur'), 'courant_max_a')],
-});
+/**
+ * Le courant connu ne suffit pas à dire « ok ». Sans le S de la batterie, c'est lui qu'il faut citer :
+ * le courant du moteur est connu, mais rien ne dit qu'il vaut pour ce build (ticket 038, règle 3).
+ */
+function courantInsuffisant(build: BuildResolu, cle: string): Verdict {
+  const batterie = pieceDuRole(build, 'batterie');
+  return estNombreElements(caracteristiquesDe(batterie).s)
+    ? { niveau: 'non_verifie', message: message(cle), manquants: [manquant('moteur', pieceDuRole(build, 'moteur'), 'courant_max_a')] }
+    : { niveau: 'non_verifie', message: message('cal.esc.non_verifie_s'), manquants: [manquant('batterie', batterie, 's')] };
+}
 
 function comparerEsc(build: BuildResolu): Verdict {
   const esc = pieceQuiAssure(build, 'esc');
