@@ -23,7 +23,7 @@ Une pièce dont les données sont abîmées peut être remplacée ou retirée. A
 - `ajouterPiece`, `remplacerPiece` et `retirerPiece` rendent `{ piece, annulation }` ; `piece` vaut `null` pour un retrait.
 - `annulation` garde l'ancienne ligne entière et les identifiants de la nouvelle pièce et de la ligne d'historique. L'écran la garde en mémoire pendant 6 s ; rien de plus en base.
 - `annulerChangement(annulation)`, en une transaction : enlève la nouvelle pièce, remet l'ancienne avec son identifiant et sa place, supprime la ligne d'historique.
-- **Refusé, sans rien modifier**, si un autre changement de pièce a suivi, ou si le quad a été pesé depuis [P] : la pesée vaut pour la nouvelle pièce.
+- **Refusé, sans rien modifier**, si un autre changement de pièce a suivi, ou si le quad a été pesé depuis, sauf quand le changement porte sur la batterie prévue [P]. (Règle corrigée par le PO le 2026-12-25 : le quad se pèse sans sa batterie.)
 - Ancienne pièce illisible : `annulation` vaut `null`, car la base ne peut pas la réécrire.
 
 ### 3. Corriger une pièce montée
@@ -55,6 +55,7 @@ Une pièce dont les données sont abîmées peut être remplacée ou retirée. A
 - [x] Ajouter, remplacer ou retirer, puis annuler : pièces (identifiant, référence, quantité, copie, ordre) et historique identiques à avant.
 - [x] Deux changements, annuler le premier : refus, rien ne change. Annuler deux fois le même : refus au second appel.
 - [x] Remplacer, peser, puis annuler : refus, rien ne change.
+- [x] Peser, changer la batterie, peser à nouveau, annuler : l'ancienne batterie revient, la dernière pesée reste, sans avis « à vérifier ».
 - [x] Échec à chaque écriture d'une annulation : tout reste comme avant.
 - [x] Remplacer une pièce illisible : `annulation` vaut `null`.
 - [x] Corriger le poids, puis le prix : seules ces valeurs changent, aucune ligne d'historique ; builds et autres quads intacts. `null` : valeur vidée.
@@ -100,6 +101,6 @@ La section « Technique » excluait `src/quads`. Ces deux points y touchent, ave
 ### Points d'attention
 - Une copie lisible mais inutilisable (sans nom, ou d'une autre catégorie que son rôle) ne se corrige pas : il faut la remplacer. Ce changement-là peut s'annuler, car la base sait la réécrire.
 - Pièce de « Mes pièces » effacée pour de bon avant « Annuler » : refus, sinon la sauvegarde écarterait sa ligne.
-- Refus d'annuler après une pesée : vaut aussi pour un changement de batterie, comme écrit à la règle 2, même si cette pesée se fait sans elle. Retirer la pesée rend l'annulation possible.
+- Annuler après une pesée : permis pour la batterie, refusé pour le reste. Retirer la pesée rend l'annulation possible.
 - Les dates sont lues en SQL et comparées en TypeScript : une date importée sans millisecondes se comparerait mal comme un texte.
 - Date d'historique illisible : pesée à vérifier, par prudence.

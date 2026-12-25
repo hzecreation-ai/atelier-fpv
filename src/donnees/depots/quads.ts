@@ -228,18 +228,19 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
     /**
      * Défait le dernier changement de pièce du quad : pièces et historique redeviennent ce qu'ils étaient.
      * Lève `ErreurAnnulationRefusee`, sans rien modifier, si un autre changement a suivi, ou si le
-     * quad a été pesé depuis : la pesée vaut pour la nouvelle pièce.
+     * quad a été pesé depuis : la pesée vaut pour la nouvelle pièce, sauf si c'est la batterie.
      */
     annulerChangement: ({ quadId, historiqueId, poseeId, retiree }: AnnulationChangement): Promise<void> =>
       base.transaction(async (tx) => {
         // Par rang et non par date : l'heure du téléphone a pu reculer.
-        const [dernier] = await tx.lire<{ id: string; date: string }>(
-          'SELECT id, date FROM quad_historique WHERE quad_id = ? ORDER BY rowid DESC LIMIT 1',
+        const [dernier] = await tx.lire<{ id: string; date: string; role: Role }>(
+          'SELECT id, date, role FROM quad_historique WHERE quad_id = ? ORDER BY rowid DESC LIMIT 1',
           [quadId],
         );
         if (dernier?.id !== historiqueId) throw new ErreurAnnulationRefusee();
         const pesee = await instantPesee(tx, quadId);
-        if (pesee !== -Infinity && pesee >= instantDe(dernier.date)) throw new ErreurAnnulationRefusee();
+        // Le quad se pèse sans sa batterie : en changer ne touche pas à la pesée.
+        if (dernier.role !== 'batterie' && pesee !== -Infinity && pesee >= instantDe(dernier.date)) throw new ErreurAnnulationRefusee();
         await tx.executer('DELETE FROM quad_historique WHERE id = ?', [historiqueId]);
         if (poseeId !== null) await tx.executer('DELETE FROM quad_piece WHERE id = ?', [poseeId]);
         if (retiree) await remettrePiece(tx, retiree);
