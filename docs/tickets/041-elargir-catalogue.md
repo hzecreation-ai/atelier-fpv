@@ -95,6 +95,8 @@ La Li-ion touche à la **sécurité** : valeurs [P] et textes à faire relire pa
 2. **Liste à lire par le porteur**, dans la fiche du lot : pièce, adresse, données à relever. Il ouvre la page dans son navigateur et donne les valeurs ou une capture ; le développeur saisit. **20 pièces au plus par lot**, les plus courantes.
 3. **Pièce laissée de côté**, notée avec sa raison. Le pilote peut l'ajouter à la main.
 
+**Façon de lire (2026-12-25)** : le client s'annonce comme lecteur automatisé, jamais sous un nom de navigateur, et reste le même pour tout le lot. `robots.txt` lu à part, avant toute page, en appliquant aussi les règles qui visent les assistants automatisés par leur nom. **Un seul refus arrête tout pour ce site** : ni autre client, ni autre adresse, ni nouvel essai dans le lot. Panne du site (5xx) : un seul nouvel essai, avec le même client.
+
 Déjà rencontrés (006 à 008) : Pyrodrone, GetFPV, RaceDayQuads, Rotor Riot, CNHL, BETAFPV, RadioMaster, Rush, HGLRC, Diatone, Lumenier, RunCam, HDZero ; Flyfish RC par son `robots.txt`. À revérifier au début de chaque lot : un site peut changer.
 
 ### À relire dans un navigateur, tickets précédents
@@ -104,6 +106,7 @@ Déjà rencontrés (006 à 008) : Pyrodrone, GetFPV, RaceDayQuads, Rotor Riot, C
 | **Flyfish RC (4)**, du 006 : Volador II VX5 O4, Volador II VD5 O4, FIFTY5 O4 Pro, Tony 5 O3 | `robots.txt` du site |
 | 28 pièces du 006 et 57 du 008, listées dans leurs fiches | lues une seule fois |
 | 29 pièces du 041-2, listées dans sa fiche | lues une seule fois ; quatre sites refusent depuis la lecture |
+| 6 pièces Flywoo du 041-4, listées dans sa fiche | lues une seule fois ; le site refuse depuis la lecture |
 
 Les 22 pièces GEPRC du 007 ont été relues sur la page brute : plus rien à faire. Commencer par les huit premières, par une autre source ou par le porteur. Ce qui reste non confirmé avant la publication publique lui est présenté : garder ou retirer.
 
