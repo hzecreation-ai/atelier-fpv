@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { ECART_SECTIONS, ESPACES, HAUTEURS, MARGE_ECRAN, stylesParApparence, useStyles } from '@/ui/theme';
 
+import { useDeclarerPied } from '../Confirmation';
 import { Texte } from './Texte';
 
 interface Props {
@@ -16,13 +17,17 @@ interface Props {
   sansOnglets?: boolean;
   /** Le contenu est une liste qui défile elle-même (`CONTENU_ECRAN` donne ses marges). */
   liste?: boolean;
+  /** Fixe en bas, sous le contenu qui défile. */
+  pied?: ReactNode;
+  /** Pour faire défiler l'écran jusqu'à un champ. */
+  refDefilement?: Ref<ComponentRef<typeof ScrollView>>;
   children: ReactNode;
 }
 
 const BORDS: Edge[] = ['top', 'left', 'right'];
 
 /** Cadre de tous les écrans : barre du haut fixe, contenu qui défile. */
-export function Ecran({ titre, retour, action, sansOnglets = false, liste = false, children }: Props) {
+export function Ecran({ titre, retour, action, sansOnglets = false, liste = false, pied, refDefilement, children }: Props) {
   const styles = useStyles(STYLES);
   return (
     <SafeAreaView edges={sansOnglets ? [...BORDS, 'bottom'] : BORDS} style={styles.ecran}>
@@ -40,12 +45,28 @@ export function Ecran({ titre, retour, action, sansOnglets = false, liste = fals
           children
         ) : (
           // Un bouton répond au premier appui même quand le clavier est ouvert.
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[CONTENU_ECRAN, styles.contenu]}>
+          <ScrollView
+            ref={refDefilement}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[CONTENU_ECRAN, styles.contenu]}
+          >
             {children}
           </ScrollView>
         )}
+        {pied !== undefined && <Pied>{pied}</Pied>}
       </KeyboardAvoidingView>
     </SafeAreaView>
+  );
+}
+
+function Pied({ children }: { children: ReactNode }) {
+  const styles = useStyles(STYLES);
+  const declarer = useDeclarerPied();
+  useEffect(() => () => declarer(0), [declarer]);
+  return (
+    <View style={styles.pied} onLayout={({ nativeEvent }) => declarer(nativeEvent.layout.height)}>
+      {children}
+    </View>
   );
 }
 
@@ -76,5 +97,6 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     titre: { flexShrink: 1 },
     defilement: { flex: 1 },
     contenu: { gap: ECART_SECTIONS },
+    pied: { paddingTop: ESPACES.esp3, paddingBottom: ESPACES.esp4, paddingHorizontal: MARGE_ECRAN },
   }),
 );
