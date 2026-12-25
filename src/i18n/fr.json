@@ -115,5 +115,15 @@
     "avertissement": {
       "general": "Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
     }
+  },
+  "sauvegarde": {
+    "refus": {
+      "trop_gros": "Ce fichier est trop gros pour être une sauvegarde d'Atelier FPV. Tes données n'ont pas changé.",
+      "illisible": "Ce fichier est abîmé ou incomplet. Tes données n'ont pas changé.",
+      "autre_appli": "Ce fichier n'est pas une sauvegarde d'Atelier FPV. Tes données n'ont pas changé.",
+      "version_recente": "Cette sauvegarde vient d'une version plus récente de l'appli. Mets l'appli à jour, puis réessaie. Tes données n'ont pas changé.",
+      "etat_inconnu": "Sauvegarde refusée : l'état d'une batterie n'est pas reconnu ({{table}}, ligne {{ligne}}). Tes données n'ont pas changé.",
+      "donnee_invalide": "Sauvegarde refusée : une donnée n'est pas valable ({{table}}, ligne {{ligne}}, champ {{champ}}). Tes données n'ont pas changé."
+    }
   }
 }

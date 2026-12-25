@@ -44,6 +44,15 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
 | `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
 
+### Format de sauvegarde (ticket 011)
+Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/sauvegarde/aller-retour.test.ts` | base → fichier → base vide identique, ordre des lignes, marque « chargée » et événements, remplacement complet, erreur au milieu sans effet, base abîmée signalée, toutes les tables et colonnes dans le format |
+| `tests/sauvegarde/fichiers-hostiles.test.ts` | fichiers tronqués, trop gros, étrangers, en double, piégés (`__proto__`, imbrication, chemins), versions, renvois absents, états et codes non valables, texte de chaque refus |
+| `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
+
 ### Moteur : poids, prix, poussée, rapport (ticket 002)
 | Fichier | Ce qui est vérifié |
 |---|---|

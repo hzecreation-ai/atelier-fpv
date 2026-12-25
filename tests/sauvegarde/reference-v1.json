@@ -1,0 +1,380 @@
+{
+  "format": "atelier-fpv-sauvegarde",
+  "versionFormat": 1,
+  "versionAppli": "0.1.0",
+  "versionCatalogue": "2026.12.1",
+  "exporteLe": "2026-12-25T20:15:00.000Z",
+  "donnees": {
+    "piecesPerso": [
+      {
+        "id": "id-1",
+        "categorie": "moteur",
+        "nom": "Moteur « Été » 2207 🚁",
+        "marque": "L'Atelier; DROP TABLE quad",
+        "poids_g": 32.5,
+        "prix_centimes": 1999,
+        "caracteristiques": {
+          "kv": 1950,
+          "entraxe_mm": [
+            16,
+            16
+          ],
+          "poussee": [
+            {
+              "helice": {
+                "diametre_po": 5.1,
+                "pas_po": 3.6,
+                "pales": 3
+              },
+              "s": 6,
+              "points": [
+                {
+                  "gaz_pct": 50,
+                  "poussee_g": 640,
+                  "courant_a": 9.8
+                },
+                {
+                  "gaz_pct": 100,
+                  "poussee_g": 1650,
+                  "courant_a": 41
+                }
+              ]
+            }
+          ]
+        },
+        "source_texte": null,
+        "id_catalogue_origine": null,
+        "cree_le": "2026-01-01T12:00:00.000Z",
+        "modifie_le": "2026-01-01T12:00:00.000Z",
+        "archive": 0
+      },
+      {
+        "id": "id-2",
+        "categorie": "chassis",
+        "nom": "Châssis corrigé",
+        "marque": null,
+        "poids_g": null,
+        "prix_centimes": null,
+        "caracteristiques": {},
+        "source_texte": null,
+        "id_catalogue_origine": "cha-exemple",
+        "cree_le": "2026-01-01T12:00:01.000Z",
+        "modifie_le": "2026-01-01T12:00:02.000Z",
+        "archive": 1
+      }
+    ],
+    "builds": [
+      {
+        "id": "id-3",
+        "nom": "Hibou",
+        "notes": "ligne 1\nligne 2",
+        "style_vol": "freestyle",
+        "poussee_saisie_g": 1500.5,
+        "cree_le": "2026-01-01T12:00:03.000Z",
+        "modifie_le": "2026-01-01T12:00:08.000Z"
+      },
+      {
+        "id": "id-4",
+        "nom": "",
+        "notes": null,
+        "style_vol": null,
+        "poussee_saisie_g": null,
+        "cree_le": "2026-01-01T12:00:04.000Z",
+        "modifie_le": "2026-01-01T12:00:04.000Z"
+      }
+    ],
+    "buildPieces": [
+      {
+        "id": "id-5",
+        "build_id": "id-3",
+        "role": "divers",
+        "ref_type": null,
+        "ref_id": null,
+        "quantite": 2,
+        "libelle_divers": "Sangle",
+        "poids_divers_g": 0.1
+      },
+      {
+        "id": "id-6",
+        "build_id": "id-3",
+        "role": "moteur",
+        "ref_type": "perso",
+        "ref_id": "id-1",
+        "quantite": 4,
+        "libelle_divers": null,
+        "poids_divers_g": null
+      },
+      {
+        "id": "id-7",
+        "build_id": "id-3",
+        "role": "divers",
+        "ref_type": null,
+        "ref_id": null,
+        "quantite": 1,
+        "libelle_divers": "GoPro",
+        "poids_divers_g": null
+      },
+      {
+        "id": "id-8",
+        "build_id": "id-3",
+        "role": "chassis",
+        "ref_type": "catalogue",
+        "ref_id": "cha-exemple",
+        "quantite": 1,
+        "libelle_divers": null,
+        "poids_divers_g": null
+      }
+    ],
+    "quads": [
+      {
+        "id": "id-9",
+        "nom": "Hibou",
+        "photo_chemin": "photos/hibou.jpg",
+        "build_origine_id": "id-3",
+        "date_construction": "2026-12-20",
+        "poids_pese_g": 612.3,
+        "notes": null,
+        "style_vol": null,
+        "cree_le": "2026-01-01T12:00:09.000Z",
+        "modifie_le": "2026-01-01T12:00:10.000Z",
+        "archive": 0
+      },
+      {
+        "id": "id-15",
+        "nom": "Ancien",
+        "photo_chemin": null,
+        "build_origine_id": null,
+        "date_construction": null,
+        "poids_pese_g": null,
+        "notes": null,
+        "style_vol": null,
+        "cree_le": "2026-01-01T12:00:11.000Z",
+        "modifie_le": "2026-01-01T12:00:12.000Z",
+        "archive": 1
+      }
+    ],
+    "quadPieces": [
+      {
+        "id": "id-11",
+        "quad_id": "id-9",
+        "role": "divers",
+        "ref_type": null,
+        "ref_id": null,
+        "quantite": 1,
+        "instantane": {
+          "libelle_divers": "Sangle"
+        }
+      },
+      {
+        "id": "id-12",
+        "quad_id": "id-9",
+        "role": "chassis",
+        "ref_type": "catalogue",
+        "ref_id": "cha-exemple",
+        "quantite": 1,
+        "instantane": {
+          "nom": "Châssis",
+          "poids_g": 120
+        }
+      },
+      {
+        "id": "id-13",
+        "quad_id": "id-9",
+        "role": "moteur",
+        "ref_type": "catalogue",
+        "ref_id": "mot-neuf",
+        "quantite": 4,
+        "instantane": {
+          "nom": "Neuf",
+          "ancien_champ": [
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "quadHistorique": [
+      {
+        "id": "id-14",
+        "quad_id": "id-9",
+        "date": "2026-01-01T12:00:10.000Z",
+        "role": "moteur",
+        "piece_retiree": {
+          "id": "id-1",
+          "categorie": "moteur",
+          "nom": "Moteur « Été » 2207 🚁",
+          "marque": "L'Atelier; DROP TABLE quad",
+          "poids_g": 32.5,
+          "prix_centimes": 1999,
+          "caracteristiques": {
+            "kv": 1950,
+            "entraxe_mm": [
+              16,
+              16
+            ],
+            "poussee": [
+              {
+                "helice": {
+                  "diametre_po": 5.1,
+                  "pas_po": 3.6,
+                  "pales": 3
+                },
+                "s": 6,
+                "points": [
+                  {
+                    "gaz_pct": 50,
+                    "poussee_g": 640,
+                    "courant_a": 9.8
+                  },
+                  {
+                    "gaz_pct": 100,
+                    "poussee_g": 1650,
+                    "courant_a": 41
+                  }
+                ]
+              }
+            ]
+          },
+          "source_texte": null,
+          "id_catalogue_origine": null,
+          "cree_le": "2026-01-01T12:00:00.000Z",
+          "modifie_le": "2026-01-01T12:00:00.000Z",
+          "archive": 0
+        },
+        "piece_posee": {
+          "nom": "Neuf",
+          "ancien_champ": [
+            1,
+            null
+          ]
+        },
+        "note": "Crash"
+      }
+    ],
+    "batteries": [
+      {
+        "id": "id-16",
+        "code": "ABCDEFG2",
+        "numero": "B-001",
+        "nom": "Verte",
+        "s": 6,
+        "capacite_mah": 1100,
+        "c": 120,
+        "marque": "M",
+        "date_achat": "2026-11-02",
+        "prix_centimes": 0,
+        "poids_g": 198.4,
+        "etat": "bonne",
+        "chargee_depuis": "2026-01-01T12:00:17.000Z",
+        "cree_le": "2026-01-01T12:00:13.000Z",
+        "modifie_le": "2026-01-01T12:00:18.000Z"
+      },
+      {
+        "id": "id-17",
+        "code": "ABCDEFG3",
+        "numero": "B-001",
+        "nom": null,
+        "s": 1,
+        "capacite_mah": 300,
+        "c": null,
+        "marque": null,
+        "date_achat": null,
+        "prix_centimes": null,
+        "poids_g": null,
+        "etat": "gonflee",
+        "chargee_depuis": null,
+        "cree_le": "2026-01-01T12:00:14.000Z",
+        "modifie_le": "2026-01-01T12:00:22.000Z"
+      }
+    ],
+    "cycles": [
+      {
+        "id": "id-18",
+        "batterie_id": "id-16",
+        "date": "2026-01-01T12:00:15.000Z",
+        "quad_id": "id-9",
+        "duree_vol_s": 0,
+        "tension_repos_mv_par_element": 3750,
+        "annule": 0
+      },
+      {
+        "id": "id-19",
+        "batterie_id": "id-16",
+        "date": "2026-01-01T12:00:16.000Z",
+        "quad_id": null,
+        "duree_vol_s": null,
+        "tension_repos_mv_par_element": null,
+        "annule": 1
+      }
+    ],
+    "batteriesQuads": [
+      {
+        "batterie_id": "id-17",
+        "quad_id": "id-9"
+      },
+      {
+        "batterie_id": "id-16",
+        "quad_id": "id-9"
+      }
+    ],
+    "resistancesInternes": [
+      {
+        "id": "id-23",
+        "batterie_id": "id-16",
+        "date": "2026-01-01T12:00:23.000Z",
+        "valeur_totale_mohm": 12.6,
+        "valeurs_par_element_mohm": [
+          2.1,
+          2,
+          2.2,
+          2.1,
+          2.1,
+          2.1
+        ]
+      },
+      {
+        "id": "id-24",
+        "batterie_id": "id-16",
+        "date": "2026-01-01T12:00:24.000Z",
+        "valeur_totale_mohm": 13,
+        "valeurs_par_element_mohm": null
+      }
+    ],
+    "evenementsBatteries": [
+      {
+        "id": "id-20",
+        "batterie_id": "id-16",
+        "date": "2026-01-01T12:00:17.000Z",
+        "type": "chargee",
+        "valeur": null
+      },
+      {
+        "id": "id-21",
+        "batterie_id": "id-17",
+        "date": "2026-01-01T12:00:19.000Z",
+        "type": "stockage",
+        "valeur": null
+      },
+      {
+        "id": "id-22",
+        "batterie_id": "id-17",
+        "date": "2026-01-01T12:00:21.000Z",
+        "type": "etat",
+        "valeur": "gonflee"
+      }
+    ],
+    "reglages": [
+      {
+        "cle": "rappel_sauvegarde",
+        "valeur": "mensuel"
+      },
+      {
+        "cle": "jours_rappel_stockage",
+        "valeur": "3"
+      }
+    ]
+  },
+  "photos": {
+    "id-9": "/9j/4AAQSkZJRgABAQAAAQABAAD/"
+  }
+}
