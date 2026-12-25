@@ -1,6 +1,8 @@
 /** Whoops de 65 et 75 mm (041-10) : une seule batterie ou hélice par poids, taux continu, montages publiés. */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { PieceCatalogueDe } from '@/catalogue/schema';
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import type { LigneBuild } from '@/domaine/modele/build';
 
 const WHOOPS = chargerCatalogue().pieces.filter((p) => p.classes.some((c) => c === '65mm' || c === '75mm'));
 
@@ -55,4 +57,21 @@ it.each([
   ['chassis-iflight-alpha-a75', { helice_conseillee_po: 1.6, entraxes_pile_mm: [[25.5, 25.5]], formats_camera: ['nano'] }],
 ])('%s : seulement les montages publiés', (id, caracteristiques) => {
   expect(piece(id).caracteristiques).toEqual(caracteristiques);
+});
+
+function niveauKv(...ids: string[]) {
+  const lignes = ids.map((id) => ({ role: piece(id).categorie, quantite: 1, piece: piece(id) }) as LigneBuild);
+  return controlerCompatibilite({ id: 'whoop', nom: 'whoop', lignes }).find((c) => c.controle === 'kv')?.niveau;
+}
+
+// 35 mm écrit « 1.4 inch » : arrondi à 36 mm, donc jugé comme une 40 mm.
+it.failing.each([
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-ii-30000kv', 'ok'],
+  ['batterie-tattu-2s-hv-300-75c', 'moteur-rcinpower-gts-v3-1002-14000kv', 'non_verifie'],
+])('BUG-016, hélice de 35 mm avec %s et %s : %s', (batterie, moteur, attendu) => {
+  expect(niveauKv(moteur, 'helice-hqprop-ultralight-whoop-1-4x1-1x3', batterie)).toBe(attendu);
+});
+
+it('hélice de 31 mm, moteur de 30000KV en 1S : dans le repère', () => {
+  expect(niveauKv('moteur-betafpv-0702-ii-30000kv', 'helice-hqprop-ultralight-whoop-1-2x1x3', 'batterie-dogcom-1s-300-75c')).toBe('ok');
 });
