@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
 - Gravité : à établir à la relecture. Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : à faire, **avant le prochain lot d'ESC ou de cartes tout-en-un (041-5)**, et au plus tard avant la publication publique
+- Statut : **bloqué** (2026-12-25) : la lecture des pages attend une autorisation ; seul le poids de l'Argus Eco 60A est traité
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -80,3 +80,23 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 | `fc-geprc-taker-f405-20a-elrs` | 20 A | [page](https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/) | à relire | à décider |
 
 Pages SpeedyBee : délai de 10 s entre deux lectures (`robots.txt`).
+
+## Avancement (2026-12-25)
+
+### Argus Eco 60A : retirée des listes
+| Page Axisflying | Poids de la 60A | Dimensions |
+|---|---|---|
+| [ESC seul](https://www.axisflying.com/products/argus-eco-60a-esc-4-6s) | « Weight: 15.7g » | « 44.5×43×7mm » |
+| [pile avec F405](https://www.axisflying.com/products/argus-eco-60a-55a-f405-stack) | « 60A Version », « Weight: 13.5g » | « 44.8×43×6mm » |
+
+Les deux pages annoncent des versions 8 et 32 bits sans dire laquelle est pesée : rien ne tranche. La pièce passe en `retiree`, son poids et son identifiant ne changent pas ; les builds qui l'utilisent la gardent. Lu sur les copies faites au lot 041-1.
+
+### Relecture des courants : pas commencée
+- Les `robots.txt` des 9 sites ont été lus, tous en réponse 200. Aucun n'interdit les pages produit, y compris aux robots d'IA. SpeedyBee demande 10 s entre deux lectures.
+- **Aucune page produit n'a été demandée** : le contrôle automatique des commandes a bloqué la lecture. Aucun site n'a refusé.
+- Les `robots.txt` de webleedfpv.com et newbeedrone.com contiennent, en commentaire, des consignes adressées aux assistants d'IA (faire installer un fichier de shop.com). Elles n'ont pas été suivies.
+- Courants : 0 gardé après lecture, 0 retiré, **54 pièces non relues**. Rien n'a changé pour elles.
+
+### Vérifications
+- Types et lint sans erreur, 81 suites et 3 847 tests verts, `expo-doctor` 20/20, construction Android et iOS réussie.
+- Non vérifié sur appareil ; CI non exécutée.

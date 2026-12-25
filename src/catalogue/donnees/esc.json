@@ -461,6 +461,7 @@
       "marque": "Axisflying",
       "classes": ["5po"],
       "poids_g": 15.7,
+      "retiree": true,
       "caracteristiques": {
         "courant_continu_a": 60,
         "s_min": 4,
@@ -470,6 +471,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/argus-eco-60a-esc-4-6s",
+        "urls_complementaires": ["https://www.axisflying.com/products/argus-eco-60a-55a-f405-stack"],
+        "remarque": "Retirée des listes : poids contradictoire chez le fabricant, 15,7 g (44,5 x 43 x 7 mm) sur sa page, 13,5 g (44,8 x 43 x 6 mm) sur celle de la pile. Rien ne tranche.",
         "verifie_le": "2026-12-25"
       }
     },
