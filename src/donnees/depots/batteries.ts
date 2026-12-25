@@ -13,7 +13,7 @@ import {
   type Lecture,
 } from '../tables';
 import type { Saisie } from '../types';
-import { recalculerCharge } from './charge';
+import { daterAction, recalculerCharge } from './charge';
 import type { Contexte } from './contexte';
 
 const TABLE = TABLES.batterie;
@@ -38,11 +38,19 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
     });
   }
 
-  /** Note un marquage et en déduit `chargee_depuis`, ensemble ou pas du tout. */
-  function marquer(id: string, type: Exclude<EvenementBatterie['type'], 'etat'>, date: string): Promise<void> {
+  /**
+   * Note un marquage et en déduit `chargee_depuis`, ensemble ou pas du tout.
+   * Sans `dateChoisie`, le marquage est fait maintenant : il l'emporte sur toute action passée.
+   */
+  function marquer(
+    id: string,
+    type: Exclude<EvenementBatterie['type'], 'etat'>,
+    dateChoisie?: string,
+  ): Promise<void> {
     return base.transaction(async (tx) => {
       const modifie_le = maintenant();
       await modifierLigne(tx, TABLE, id, { modifie_le });
+      const date = dateChoisie ?? (await daterAction(tx, id, modifie_le));
       await inserer(tx, TABLES.evenementBatterie, { id: nouvelId(), batterie_id: id, type, date });
       await recalculerCharge(tx, id, modifie_le);
     });
@@ -91,12 +99,14 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
         });
       }),
     /**
-     * Le marquage est toujours noté ; si `depuis` précède un cycle ou une mise en stockage,
-     * la batterie reste non chargée. Une date illisible est refusée (`RangeError`).
+     * « Marquer chargée » maintenant : ne pas passer `depuis`, la batterie est alors toujours chargée.
+     * `depuis` sert à une date choisie par le pilote, gardée telle quelle : le marquage est noté, mais
+     * si elle précède un cycle ou une mise en stockage, la batterie reste non chargée.
+     * Une date illisible est refusée (`RangeError`).
      */
-    marquerChargee: async (id: string, depuis: string = maintenant()): Promise<void> =>
-      marquer(id, 'chargee', new Date(depuis).toISOString()),
-    marquerEnStockage: (id: string) => marquer(id, 'stockage', maintenant()),
+    marquerChargee: async (id: string, depuis?: string): Promise<void> =>
+      marquer(id, 'chargee', depuis === undefined ? undefined : new Date(depuis).toISOString()),
+    marquerEnStockage: (id: string) => marquer(id, 'stockage'),
     /** Du plus ancien au plus récent (ordre des fonctions du domaine). */
     listerEvenements: (id: string) =>
       lireLignes(base, TABLES.evenementBatterie, 'WHERE batterie_id = ? ORDER BY date, rowid', [id]),

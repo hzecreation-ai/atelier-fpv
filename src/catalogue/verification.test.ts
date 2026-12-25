@@ -1,5 +1,6 @@
 import { FICHIERS_CATALOGUE } from './chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale, tableauFictif } from './pieces-de-test';
+import { schemaFichierCatalogue } from './schema';
 import { avertissementsCatalogue, verifierCatalogue } from './verification';
 
 const AUJOURDHUI = '2026-12-25';
@@ -15,6 +16,50 @@ describe('catalogue livré avec l’appli', () => {
     // Fuseau en avance sur UTC : on tolère la date du lendemain UTC.
     const demain = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 10);
     expect(verifierCatalogue(FICHIERS_CATALOGUE, demain)).toEqual([]);
+  });
+
+  // Sans hélice correspondante au catalogue, le tableau ne servirait à aucun build.
+  it('a, pour chaque tableau de poussée, une hélice de mêmes dimensions', () => {
+    const cle = (h: { diametre_po?: number; pas_po?: number; pales?: number }) =>
+      [h.diametre_po, h.pas_po, h.pales].join('x');
+    const pieces = [FICHIERS_CATALOGUE.helice, FICHIERS_CATALOGUE.moteur].flatMap(
+      (fichier) => schemaFichierCatalogue.parse(fichier).pieces,
+    );
+    const helices = new Set(pieces.flatMap((p) => (p.categorie === 'helice' ? [cle(p.caracteristiques)] : [])));
+    const orphelins = pieces.flatMap((p) =>
+      p.categorie === 'moteur'
+        ? (p.caracteristiques.poussee ?? [])
+            .filter(({ helice }) => !helices.has(cle(helice)))
+            .map(({ helice }) => `${p.id} : ${cle(helice)}`)
+        : [],
+    );
+    expect(orphelins).toEqual([]);
+  });
+
+  // Attrape une virgule décalée ou deux colonnes inversées ; les essais lus vont de 1,1 à 4,4 g/W.
+  it('a, à chaque mesure de poussée, un rendement plausible (1 à 6 g/W)', () => {
+    const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
+    const mesures = pieces.flatMap((p) =>
+      p.categorie === 'moteur'
+        ? (p.caracteristiques.poussee ?? []).flatMap(({ s, tension_v = 4 * s, points }) =>
+            points.map((m) => ({ id: p.id, gaz_pct: m.gaz_pct, g_par_w: m.poussee_g / (m.courant_a * tension_v) })),
+          )
+        : [],
+    );
+    expect(mesures.length).toBeGreaterThan(0);
+    expect(mesures.filter(({ g_par_w }) => g_par_w < 1 || g_par_w > 6)).toEqual([]);
+  });
+
+  // Un ESC choisi sur ce courant serait jugé suffisant à tort : ne pas saisir le courant de la fiche.
+  it('n’annonce jamais un courant maximal inférieur à l’essai du même moteur', () => {
+    const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
+    const sousEstimes = pieces.flatMap((p) => {
+      if (p.categorie !== 'moteur' || p.caracteristiques.courant_max_a === undefined) return [];
+      const { courant_max_a, poussee = [] } = p.caracteristiques;
+      const essai_a = Math.max(0, ...poussee.flatMap(({ points }) => points.map((m) => m.courant_a)));
+      return essai_a > courant_max_a ? [`${p.id} : essai à ${essai_a} A, annoncé ${courant_max_a} A`] : [];
+    });
+    expect(sousEstimes).toEqual([]);
   });
 
   it('affiche les points à relire, sans échouer', () => {

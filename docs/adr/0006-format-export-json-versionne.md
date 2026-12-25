@@ -6,8 +6,10 @@ Date : 2026-12-18 — État : proposé
 Sans compte (D4), le fichier d'export est la seule protection contre la perte de données (SAV-1, SAV-2). Il doit rester lisible par les versions futures.
 
 ## Décision
-- Un seul fichier JSON `*.atelierfpv.json` avec `format: "atelier-fpv-sauvegarde"`, `versionFormat` (1 au départ), versions de l'appli et du catalogue, date, toutes les tables du pilote, et les photos réduites en base64.
-- Import : validation complète avant écriture, migration des anciennes versions de format par fonctions pures, refus des versions plus récentes, confirmation, remplacement en une seule transaction.
+- Un seul fichier JSON `*.atelierfpv.json` avec `format: "atelier-fpv-sauvegarde"`, `versionFormat` (1 au départ), versions de l'appli et du catalogue, date, toutes les tables du pilote, les photos réduites en base64, et `manques` : la liste de ce qui n'a pas pu y entrer (vide si tout y est).
+- Nom : `atelier-fpv-AAAA-MM-JJ-HHMM.atelierfpv.json`, à l'heure du téléphone.
+- Import : lecture et tri complets avant écriture, migration des anciennes versions de format par fonctions pures, refus des versions plus récentes, confirmation, remplacement en une seule transaction.
+- Import partiel (PO, 2026-12-25) : un fichier illisible dans son ensemble est refusé ; si seules quelques données sont abîmées, le reste est importable. L'appli montre ce qui manquera avant la confirmation et ne devine rien. Une batterie dont l'état est inconnu est écartée.
 - Pas de fusion dans le MVP.
 
 ## Conséquences

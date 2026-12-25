@@ -8,7 +8,7 @@ Appli téléphone (Android et iPhone) pour pilotes de drones FPV qui construisen
 - Découpage en tickets : `docs/decoupage.md` ; fiches de tickets dans `docs/tickets/`.
 - Sources et registre des règles métier : `docs/sources.md`.
 - Git : `docs/git-workflow.md`.
-- Design : `docs/design/` (identité visuelle à valider avant le premier écran codé, puis une maquette par écran).
+- Design : `docs/design/` (identité visuelle validée le 2026-12-25, planche `identite-a-v2.html` ; interface moderne et épurée ; une maquette par écran, à valider avant son ticket).
 
 ## Stack
 Expo (React Native) + TypeScript strict, SQLite local (`expo-sqlite`), Jest (`jest-expo`) + sql.js pour les tests de données, i18next (`fr.json`). Rester compatible **Expo Go** (ADR 0002) : aucune bibliothèque hors Expo Go.

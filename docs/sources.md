@@ -55,6 +55,8 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 - Unmanned Tech, choisir une caméra FPV (mêmes largeurs, standard 26-28 mm ; consulté le 2026-12-25) : https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-choose-the-right-fpv-camera-for-your-build
 - SpeedyBee Mario 5, fiche boutique (châssis « 5 pouces » : hélice de 5,1 pouces au maximum, caméras 19 et 20 mm ; consulté le 2026-12-25) : https://myfpvstore.com/quadcopter-frames/speedybee-mario-5-frame
 - MIT, cours de propulsion, performance des hélices (poussée = coefficient × densité de l'air × vitesse de rotation² × diamètre⁴ ; le coefficient dépend du dessin de l'hélice ; consulté le 2026-12-25) : https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node86.html
+- Oscar Liang, choisir un contrôleur de vol (entraxes 30,5, 25,5 et 20 mm ; sorties régulées 9 V ou 12 V souvent utilisées pour les VTX numériques ; consulté le 2026-12-25) : https://oscarliang.com/flight-controller
+- Oscar Liang, guide des lipo (tension nominale 3,7 V par élément ; LiHV chargée à 4,35 V ; C souvent exagéré par les fabricants ; consulté le 2026-12-25) : https://oscarliang.com/lipo-battery-guide
 
 ## Sécurité des batteries
 - iFlight, guide charge / stockage / sécurité des lipo (stockage ≈ 3,7–3,85 V par élément ; ne pas descendre sous ≈ 3,5 V en charge, ≈ 3,7 V au repos ; batterie gonflée : ne plus l'utiliser, ne pas percer ni écraser, pas à la poubelle) : https://help.iflight-rc.eu/fpv-lipo-battery-charging-storage-and-safety-guide-790766
@@ -77,6 +79,8 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 | Tension de stockage affichée | ≈ 3,8 V par élément (lipo), sinon valeur du fabricant | [F] | iFlight, Grepow, HobbyKing | à créer (BAT-5) | non |
 | Délai du rappel de stockage | 2 jours par défaut (D12), réglable de 1 à 7 jours | [P] | décision du porteur (défaut) ; bornes : choix du projet | 010, 027 (BAT-5) | non |
 | Heure du rappel de stockage | 18 h locale ; heure de l'échéance entre 18 h et 21 h ; après 21 h, lendemain 18 h | [P] | choix du projet | 010, 027 (BAT-5) | non |
+| Date de charge non fiable (horloge déréglée) | illisible ou à plus de 24 h dans le futur : rappel au prochain créneau de 18 h, puis chaque jour | [P] | choix du projet | 037, 027 (BAT-5) | non |
+| Durée de charge la plus longue affichée | 60 jours du calendrier ; dès 61 jours, texte sans durée, rappel inchangé | [P] | choix du projet | BUG-005, 024, 027 (BAT-5) | non |
 | Batterie gonflée encore marquée « chargée » | pas de rappel de stockage ; rappel dédié jusqu'à « Retirée » | [P] | choix du projet, d'après la règle « ne plus recharger » (iFlight, HobbyKing) | 010, 027 (BAT-5) | non |
 | « +1 cycle » et marque « chargée » | « +1 » la retire, « -1 » la remet avec sa date d'origine | [P] | choix du projet (cycle compté au retour du vol, D13) | 010, 026 (BAT-3) | non |
 | Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |
@@ -92,3 +96,11 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 | Contrôle hélice / châssis (CAL-5 n° 1) | maximum annoncé : orange jusqu'à + 3 %, rouge au-delà ; taille conseillée : non vérifié jusqu'à + 3 %, orange jusqu'à + 10 %, rouge au-delà | [P] | choix du projet ; châssis « 5 pouces » acceptant 5,1 : SpeedyBee Mario 5 | 004, 005 (CAL-5) | non |
 | Largeurs de caméra (CAL-5 n° 7) | nano 14, micro 19, « 20 mm », mini 21, standard 28 mm | [F] | Oscar Liang, Unmanned Tech | 004, 005 (CAL-5) | non |
 | Contrôle caméra / châssis | plus étroite : orange (adaptateur) ; plus large de 1 mm au plus : orange ; au-delà : rouge | [P] | choix du projet ; adaptateur : Oscar Liang | 004 (CAL-5) | non |
+| Entraxe FC et ESC (CAL-5 n° 3) | tolérance 0,5 mm par dimension ; au-delà rouge ; FC et ESC différents entre eux : orange ; VTX hors du niveau | [P] | choix du projet ; entraxes courants 30,5 / 25,5 / 20 mm : Oscar Liang, contrôleur de vol [F] | 004 (CAL-5) | non |
+| Entraxe moteur (CAL-5 n° 2) | égalité : ok ; jusqu'à 0,5 mm, ou 16 × 19 sur châssis 16 × 16 et 19 × 19 : orange ; au-delà : rouge | [P] | choix du projet | 004 (CAL-5) | non |
+| S hors plage (CAL-5 n° 5) | ESC et FC : rouge ; moteur : rouge au-dessus, orange en dessous ; VTX séparé : orange | [P] | choix du projet ; sortie régulée pour les VTX numériques : Oscar Liang, contrôleur de vol [F] | 004 (CAL-5) | non |
+| Plage en volts (CAL-5 n° 5) | 3,5 / 3,7 / 4,2 V par élément (fin de vol / nominale / pleine) ; rouge si la nominale sort de la plage, orange si seule la pleine charge ou la fin de vol en sort | [P] | choix du projet ; 3,5 V : iFlight ; 3,7 V : Oscar Liang, guide lipo | 004 (CAL-5) | non |
+| LiHV pleine | 4,35 V par élément ; simple remarque, niveau inchangé | [F] valeur, [P] niveau | Oscar Liang, guide lipo | 004 (CAL-5) | non |
+| Décharge de la batterie (CAL-5 n° 8) | capacité × C sous 4 × courant max moteur : orange, jamais rouge | [P] | choix du projet ; C souvent exagéré : Oscar Liang, guide lipo [F] | 004 (CAL-5) | non |
+| Plusieurs batteries dans le build (CAL-5 n° 4, 5, 6 et 8) | une alerte vraie en série comme en parallèle reste ; sinon non vérifié ; n° 8 toujours non vérifié | [P] | choix du projet ; en série la tension s'additionne, en parallèle la capacité | 004 (CAL-5) | non |
+| Courant moteur connu comme un minimum (CAL-5 n° 4 et 8) | fiche prévue pour moins de S, ou mesure plus forte avec la même hélice et au plus le même S : alerte possible, jamais OK ; une autre hélice relève seulement la fiche | [P] | choix du projet, contrôlé sur les moteurs du catalogue (006) | 004 (CAL-5) | non |

@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.1",
+  "versionCatalogue": "2026.12.2",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -18,6 +18,401 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.team-blacksheep.com/product/tbs-source-one-v6-5inch",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-nazgul-evoque-f5-v3",
+      "categorie": "chassis",
+      "nom": "Nazgul Evoque F5 V3",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 256,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Nazgul-Evoque-F5-V3-Frame-Kit-Pro2407",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-nazgul-evoque-f5-v2-o4",
+      "categorie": "chassis",
+      "nom": "Nazgul Evoque F5 V2 O4",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 249,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Nazgul-Evoque-F5-V2-O4-Frame-Kit-Pro2283",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-nazgul-dc5-o4",
+      "categorie": "chassis",
+      "nom": "Nazgul DC5 O4",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 239,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Nazgul-DC5-O4-Frame-Kit-Pro2287",
+        "remarque": "Pile annoncée « 30 x 30 », saisie 30,5 x 30,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-nazgul-xl5-eco",
+      "categorie": "chassis",
+      "nom": "Nazgul XL5 ECO",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 233,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Nazgul-XL5-ECO-Frame-Kit-Pro2197",
+        "remarque": "Poids sans les pièces en TPU. helice_max_po d'après « 5\" version also fits 5.1\" style propellers ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-sh-cineflow-5-o4",
+      "categorie": "chassis",
+      "nom": "SH CineFlow 5 O4",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 220,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/SH-CineFlow-5-O4-Frame-Kit-Pro2291",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-titan-x5",
+      "categorie": "chassis",
+      "nom": "TITAN X5",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 238,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/TITAN-X5-Frame-Pro4102",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-mk5-o4-pro-dc",
+      "categorie": "chassis",
+      "nom": "MK5 O4 Pro DC",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 197,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-mk5-o4-pro-dc-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-mk5-o4-pro-wide-x",
+      "categorie": "chassis",
+      "nom": "MK5 O4 Pro Wide X",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 165.1,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-mk5-o4-pro-wide-x-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-vapor-d5",
+      "categorie": "chassis",
+      "nom": "Vapor-D5",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 200.8,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-vapor-d5-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-vapor-x5",
+      "categorie": "chassis",
+      "nom": "Vapor-X5",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 185.6,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-vapor-x5-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-vapor-x-o4-pro-5",
+      "categorie": "chassis",
+      "nom": "Vapor-X O4 Pro 5\"",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 206,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-vapor-x-o4-pro-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-vapor-d-o4-pro-5",
+      "categorie": "chassis",
+      "nom": "Vapor-D O4 Pro 5\"",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 221,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-vapor-d-o4-pro-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flyfish-rc-volador-ii-vx5-o4",
+      "categorie": "chassis",
+      "nom": "Volador II VX5 O4",
+      "marque": "FlyFish RC",
+      "classes": ["5po"],
+      "poids_g": 177.4,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.flyfishrc.com/en/product/Volador-II-VX5-O4-FPV-Freestyle-T700-Frame-Kit",
+        "remarque": "Poids avec les pièces en TPU.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flyfish-rc-volador-ii-vd5-o4",
+      "categorie": "chassis",
+      "nom": "Volador II VD5 O4",
+      "marque": "FlyFish RC",
+      "classes": ["5po"],
+      "poids_g": 186.4,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.flyfishrc.com/en/product/Volador-II-VD5-O4-Deadcat-FPV-T700-Frame-Kit",
+        "remarque": "Poids avec les pièces en TPU.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flyfish-rc-fifty5-o4-pro",
+      "categorie": "chassis",
+      "nom": "FIFTY5 O4 Pro",
+      "marque": "FlyFish RC",
+      "classes": ["5po"],
+      "poids_g": 127.7,
+      "caracteristiques": {
+        "helice_max_po": 5.5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.flyfishrc.com/en/product/FIFTY5-O4-Pro-Freestyle-FPV-Frame-Kit",
+        "remarque": "Poids avec les pièces en TPU.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flyfish-rc-tony-5-o3",
+      "categorie": "chassis",
+      "nom": "Tony 5 O3",
+      "marque": "FlyFish RC",
+      "classes": ["5po"],
+      "poids_g": 57,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.flyfishrc.com/en/product/Tony5-Sub250-FPV-Freestyle-Frame",
+        "remarque": "Poids avec les pièces en TPU.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-5",
+      "categorie": "chassis",
+      "nom": "Manta 5",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 133,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/manta5-5inch-fpv-freestyle-1",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-speedybee-master-5-v2",
+      "categorie": "chassis",
+      "nom": "Master 5 V2",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 140,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.lumenier.com/products/speedybee-master-5-v2-frame-kit",
+        "remarque": "Poids annoncé « environ 140 g », hors pièces imprimées en 3D.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-rotor-riot-cl2-5",
+      "categorie": "chassis",
+      "nom": "CL2 5\"",
+      "marque": "Rotor Riot",
+      "classes": ["5po"],
+      "poids_g": 166,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://rotorriot.com/products/cl2-5-frame",
+        "remarque": "Pile annoncée « 30 x 30 », saisie 30,5 x 30,5 mm. Moteur annoncé « Φ16 ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-rotor-riot-skyliner-mk3-5",
+      "categorie": "chassis",
+      "nom": "Skyliner MK3 5\"",
+      "marque": "Rotor Riot",
+      "classes": ["5po"],
+      "poids_g": 144,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://rotorriot.com/products/skyliner-mk3-5-frame",
+        "remarque": "Pile annoncée « 30 x 30 », saisie 30,5 x 30,5 mm. Moteur annoncé « Φ16 ». Caméras annoncées jusqu'à 20 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-diatone-roma-l5",
+      "categorie": "chassis",
+      "nom": "Roma L5",
+      "marque": "Diatone",
+      "classes": ["5po"],
+      "poids_g": 67,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [12, 12],
+        "autres_entraxes_moteur_mm": [[16, 16]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.diatone.us/collections/roma-frame/products/diatone-roma-l5-frame-kit",
         "verifie_le": "2026-12-25"
       }
     }

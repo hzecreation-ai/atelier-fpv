@@ -55,6 +55,10 @@ class Modele {
   /** Cycles comptés, du plus ancien au plus récent ; à date égale, dans l'ordre de saisie. */
   private cycles: number[] = [];
 
+  /** Date d'une action faite maintenant : toujours après la dernière action (ticket 037). */
+  dater(horloge: number) {
+    return Math.max(horloge, this.marquage.a + 1, (this.cycles.at(-1) ?? -Infinity) + 1);
+  }
   marquer(chargee: boolean, a: number) {
     if (a >= this.marquage.a) this.marquage = { chargee, a };
   }
@@ -113,10 +117,10 @@ describe('suites d’actions au hasard, comparées au modèle', () => {
           await expect(echec).rejects.toThrow('suite impossible');
         } else {
           await (mode === 'groupée' ? depots.enTransaction(agir) : agir(depots));
-          if (action === '+1') modele.plusUn(horloge);
+          if (action === '+1') modele.plusUn(modele.dater(horloge));
           else if (action === '-1') modele.moinsUn();
-          else if (action === 'stockage') modele.marquer(false, horloge);
-          else modele.marquer(true, action === 'chargee' ? horloge : depuis);
+          else if (action === 'stockage') modele.marquer(false, modele.dater(horloge));
+          else modele.marquer(true, action === 'chargee' ? modele.dater(horloge) : depuis);
         }
         for (const { id: b, modele: m } of parc) {
           const enBase = { marque: (await depots.batteries.lire(b))!.chargee_depuis, cycles: await depots.cycles.compter(b) };
@@ -171,11 +175,11 @@ describe('panne à chaque étape', () => {
 
   // Étapes attendues : ouverture, lectures et écritures, validation.
   it.each<[string, Operation[], OperationComplete, number]>([
-    ['+1', [charger], plusUn, 6],
+    ['+1', [charger], plusUn, 8],
     ['-1', [charger, plusUn], moinsUn, 7],
-    ['chargée', [stocker], charger, 7],
-    ['stockage', [charger], stocker, 7],
-    ['+1 dans une transaction plus large', [charger], (d, id) => d.enTransaction((tx) => plusUn(tx, id)), 8],
+    ['chargée', [stocker], charger, 9],
+    ['stockage', [charger], stocker, 9],
+    ['+1 dans une transaction plus large', [charger], (d, id) => d.enTransaction((tx) => plusUn(tx, id)), 10],
     [
       'stockage puis +1 puis -1 dans une transaction plus large',
       [charger],
@@ -185,7 +189,7 @@ describe('panne à chaque étape', () => {
           await plusUn(tx, id);
           await moinsUn(tx, id);
         }),
-      22,
+      26,
     ],
   ])('« %s » : rien n’est écrit', async (_nom, avant, operation, etapes) => {
     const { base, depots, preparerPanne } = await creerAvecPanne();
@@ -298,16 +302,17 @@ describe('sécurité : de la base au rappel', () => {
 });
 
 /**
- * BUG-002 : une date enregistrée dans le futur (heure du téléphone avancée, puis corrigée) masque
- * les actions suivantes, et le rappel manque. À activer quand la règle du PO sera appliquée.
+ * BUG-002, corrigé par le ticket 037 : une date enregistrée dans le futur (heure du téléphone avancée,
+ * puis corrigée) ne masque plus les actions suivantes. Règle du PO : la batterie est rappelée au
+ * prochain créneau de 18 h, et non deux jours plus tard comme le supposait la fiche du bug.
  */
-describe.skip('BUG-002 : date enregistrée dans le futur', () => {
+describe('BUG-002 : date enregistrée dans le futur', () => {
   type Action = (d: Depots, id: string) => Promise<unknown>;
   it.each<[string, Action]>([
     ['chargée', (d, id) => d.batteries.marquerChargee(id)],
     ['stockage', (d, id) => d.batteries.marquerEnStockage(id)],
     ['+1', (d, id) => d.cycles.ajouter(id)],
-  ])('« %s » en 2030, heure corrigée, puis « chargée » : rappel dans les jours qui suivent', async (_nom, action) => {
+  ])('« %s » en 2030, heure corrigée, puis « chargée » : rappel le jour même à 18 h', async (_nom, action) => {
     const { contexte } = await creerDepotsDeTest();
     let horloge = Date.UTC(2030, 0, 1);
     const depots = creerDepots({ ...contexte, maintenant: () => iso(horloge) });
@@ -322,7 +327,10 @@ describe.skip('BUG-002 : date enregistrée dans le futur', () => {
       joursAvantRappel: null,
       fuseau: UTC,
     });
-    expect(premier?.moment).toBe('2026-12-23T18:00:00.000Z');
+    expect(premier).toMatchObject({
+      moment: '2026-12-21T18:00:00.000Z',
+      cleCorps: 'bat.stockage.notif.une_sans_date',
+    });
   });
 
   it('« chargée » en 2030, heure corrigée, puis « stockage » : plus chargée', async () => {
@@ -334,5 +342,99 @@ describe.skip('BUG-002 : date enregistrée dans le futur', () => {
     horloge = T0;
     await depots.batteries.marquerEnStockage(id);
     expect((await depots.batteries.lire(id))!.chargee_depuis).toBeNull();
+  });
+});
+
+describe('horloge du téléphone déréglée (ticket 037)', () => {
+  const EN_2027 = Date.UTC(2027, 5, 1, 10);
+
+  async function preparer() {
+    const { base, contexte } = await creerDepotsDeTest();
+    const temps = { horloge: T0 };
+    const depots = creerDepots({ ...contexte, maintenant: () => iso(temps.horloge) });
+    const { id } = await depots.batteries.creer(batterie(1));
+    return {
+      base,
+      depots,
+      id,
+      temps,
+      marque: async () => (await depots.batteries.lire(id))!.chargee_depuis,
+      rappels: async () =>
+        planifierRappels({
+          batteries: (await depots.batteries.lister()).lignes,
+          maintenant: new Date(temps.horloge),
+          joursAvantRappel: null,
+          fuseau: UTC,
+        }),
+    };
+  }
+
+  it('charge en 2027, horloge corrigée : rappel au prochain créneau ; « +1 » vide la marque, « -1 » la remet', async () => {
+    const { depots, id, temps, marque, rappels } = await preparer();
+    temps.horloge = EN_2027;
+    await depots.batteries.marquerChargee(id);
+    temps.horloge = T0;
+    expect((await rappels())[0]?.moment).toBe('2026-12-21T18:00:00.000Z');
+
+    const cycle = await depots.cycles.ajouter(id);
+    expect(cycle.date).toBe(iso(EN_2027 + 1));
+    expect(await marque()).toBeNull();
+    expect(await rappels()).toEqual([]);
+
+    expect((await depots.cycles.annulerDernier(id))?.id).toBe(cycle.id);
+    expect(await marque()).toBe(iso(EN_2027));
+    expect((await rappels())[0]?.moment).toBe('2026-12-21T18:00:00.000Z');
+  });
+
+  it('horloge en retard, puis charge : chargée et rappelée, puis calcul normal une fois l’heure corrigée', async () => {
+    const { depots, id, temps, marque, rappels } = await preparer();
+    await depots.cycles.ajouter(id);
+    temps.horloge = Date.UTC(2020, 0, 1, 8);
+    await depots.batteries.marquerChargee(id);
+    expect(await marque()).toBe(iso(T0 + 1));
+    expect((await rappels())[0]?.moment).toBe('2020-01-01T18:00:00.000Z');
+    temps.horloge = T0 + HEURE_MS;
+    expect((await rappels())[0]).toMatchObject({
+      moment: '2026-12-23T18:00:00.000Z',
+      cleCorps: 'bat.stockage.notif.une',
+    });
+  });
+
+  it('appli ouverte chaque jour : le rappel reste le jour même, et rien n’est réécrit en base', async () => {
+    const { base, depots, id, temps, rappels } = await preparer();
+    temps.horloge = EN_2027;
+    await depots.batteries.marquerChargee(id);
+    const avant = await photo(base);
+    for (let jour = 0; jour < 30; jour += 1) {
+      temps.horloge = T0 + jour * JOUR_MS;
+      const attendus = Array.from({ length: 7 }, (_, i) => iso(T0 + (jour + i) * JOUR_MS + 10 * HEURE_MS));
+      expect((await rappels()).map((r) => r.moment)).toEqual(attendus);
+    }
+    expect(await photo(base)).toEqual(avant);
+  });
+
+  it('aucune date passée n’est réécrite par les actions suivantes, et modifie_le garde l’heure du téléphone', async () => {
+    const { base, depots, id, temps } = await preparer();
+    temps.horloge = EN_2027;
+    await depots.cycles.ajouter(id);
+    await depots.batteries.marquerChargee(id);
+    const [, cycles, evenements] = await photo(base);
+    temps.horloge = T0;
+    await depots.batteries.marquerEnStockage(id);
+    await depots.cycles.ajouter(id);
+    const [, cyclesApres, evenementsApres] = await photo(base);
+    expect(cyclesApres!.slice(0, 1)).toEqual(cycles);
+    expect(evenementsApres!.slice(0, 1)).toEqual(evenements);
+    expect((await depots.batteries.lire(id))!.modifie_le).toBe(iso(T0));
+  });
+
+  it('la date d’une autre batterie n’a pas d’effet', async () => {
+    const { depots, id, temps, marque } = await preparer();
+    const autre = await depots.batteries.creer(batterie(2));
+    temps.horloge = EN_2027;
+    await depots.batteries.marquerChargee(autre.id);
+    temps.horloge = T0;
+    await depots.batteries.marquerChargee(id);
+    expect(await marque()).toBe(iso(T0));
   });
 });
