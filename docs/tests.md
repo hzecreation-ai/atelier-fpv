@@ -300,6 +300,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
 
+### Moteurs 5 pouces (ticket 041-8)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-5-pouces.test.ts` | poids et sommes de chaque tableau de poussée ; moteurs sans tableau : poussée manquante, temps de vol par le repli ; courant maximal refusé (sous l'essai, recopié, à confirmer) : absent, ESC et batterie « non vérifiés » ; un calcul complet et un calcul sur deux points |
+
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
 |---|---|
