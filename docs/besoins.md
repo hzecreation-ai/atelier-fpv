@@ -294,7 +294,9 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
 4. *Temps de vol* (minutes) = capacité utilisable (Ah) ÷ courant moyen (A) × 60, avec :
    - capacité utilisable ≈ 80 % de la capacité (on ne vide pas une lipo) ;
    - courant moyen = courant en vol stationnaire (lu dans le tableau de poussée au point « poids total ÷ 4 » par moteur) × un facteur de style de vol (calme ≈ 1,2 ; freestyle ≈ 2 ; course ≈ 3 — **hypothèses à caler**, Q5).
-   - Si aucun tableau de poussée n'est connu : repli grossier par puissance moyenne par kilo (ex. 170 W/kg pour du vol calme), affiché comme « très approximatif ».
+   - si le vol stationnaire demande moins que la première mesure du tableau : courant réduit dans la même proportion que la poussée ;
+   - Si aucun tableau de poussée n'est connu : repli grossier par puissance moyenne par kilo, selon la taille d'hélice, affiché comme « très approximatif ».
+   - Valeurs et fourchettes : « Règles du temps de vol » ci-dessous.
 5. *Vitesse moteur à vide* ≈ KV × tension (sert au contrôle « KV trop élevé »).
 6. *Courant maximal total* ≈ 4 × courant maximal moteur (sert aux contrôles ESC et batterie).
 
@@ -312,6 +314,20 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 - Écarts en pourcentage, et non en pouces, pour valoir aussi bien sur un whoop que sur un 5 pouces. Diamètres en mm convertis en pouces, arrondis à deux décimales (31 mm = 1,22 ; 40 mm = 1,57).
 - Pourquoi si peu sur le diamètre : à vitesse de rotation égale, la poussée varie comme le diamètre puissance 4, avec un coefficient qui dépend du dessin de l'hélice [F] (cours du MIT, voir `docs/sources.md`). 4 % de diamètre représentent donc déjà environ 17 % de poussée. Les seuils eux-mêmes sont un choix du projet [P].
 - Pas ou nombre de pales inconnu pour l'hélice du build : la condition n'est pas vérifiable, le résultat est « approchée » au mieux et la donnée manquante est citée. Diamètre inconnu : poussée « manquante ».
+
+**Règles du temps de vol** (PO, 2026-12-25)
+
+| Cas | Calcul | Fourchette autour de la valeur centrale [P] |
+|---|---|---|
+| Vol stationnaire dans le tableau de poussée | interpolation entre les deux mesures | − 25 % / + 15 % |
+| Vol stationnaire sous la première mesure | droite entre (0 g, 0 A) et cette mesure [P] | − 25 % / + 30 % |
+| Pas de tableau utilisable (repli) | puissance en vol stationnaire par kilo × facteur de style | − 50 % / + 50 % |
+
+- **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads.
+- **Tension** : 3,7 V par élément (tension nominale d'une lipo). Gardée aussi pour les LiHV, par prudence.
+- **Pourquoi une droite et pas une loi en puissance 1,5** : la théorie (poussée ∝ vitesse², puissance ∝ vitesse³) suppose un rendement constant. Sur les tableaux T-Motor qui descendent à 20 % de gaz [F], la loi en puissance 1,5 donne un courant trop faible de 15 à 55 %, donc un temps trop long. La droite surestime le courant sur un moteur de 5 pouces (+ 33 à + 64 %) et tombe juste à ± 11 % environ sur un moteur de whoop.
+- **Pourquoi un bas de fourchette plus large** : les tableaux ne comptent pas la consommation de la vidéo et du FC, et les mesures de banc sont souvent optimistes. Le bas est volontairement prudent, pour ne pas pousser à trop décharger la batterie.
+- Détail des mesures et exemples chiffrés : `docs/tickets/003-moteur-temps-de-vol.md`.
 
 **Limites à afficher** : vent, température, âge de la batterie, style de pilotage et poids réel changent beaucoup le résultat. Le temps de vol réel (version suivante, VOL-3) servira à recaler l'estimation pour chaque quad.
 

@@ -57,6 +57,15 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/i18n/textes-calcul.test.ts` | chaque clé rendue par le moteur existe et s'affiche sans trou |
 | `tests/outillage/regle-domaine-pur.test.ts` | complété : `react-i18next`, `require()` et `import()` refusés dans `src/domaine` |
 
+### Moteur : temps de vol (ticket 003)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/calcul/courant.test.ts` | interpolation, point sous le tableau, mesures en désordre ou en double, trop lourd pour voler, mesures absurdes |
+| `src/domaine/calcul/temps-vol.test.ts` | trois styles et fourchettes, repli par puissance moyenne, facteur de correction, données manquantes ou absurdes |
+| `tests/domaine/temps-vol-builds.test.ts` | 5 pouces du vrai catalogue, 3,5 pouces et whoop calculés à la main |
+| `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; `it.failing` = remarque M1 de la revue, `it.skip` = BUG-003 |
+| `tests/i18n/textes-calcul.test.ts` | complété : textes du temps de vol, rappel de sécurité mot pour mot |
+
 ### Règles batteries (ticket 010)
 | Fichier | Ce qui est vérifié |
 |---|---|
