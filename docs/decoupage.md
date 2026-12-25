@@ -248,7 +248,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 
 **033 — Finitions du MVP** (M) — Écran : oui
 - But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
-- Dépend de : 019, 023, 030, 031, 032.
+- Dépend de : 019, 023, 030, 031, 032, BUG-001 (contrôle sur le premier build).
 
 Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** (044) ; **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
 
@@ -264,9 +264,9 @@ Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** 
 | C bis | 004, 008 | 034 |
 | D | 012, 042, 043 | D1 validée (pour 012) ; 007 et 008 fusionnés (pour 043) |
 | En continu | lots du 041 | 043 ; à côté de toutes les vagues suivantes, sans les bloquer |
-| E | 013, 024, 031 | 012 + leurs dépendances ; 043 (pour 013) |
-| F | 014, 015, 025, 026, 027, 028, 040 | 013 et 042 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |
-| G | 046, 020 | 015 |
+| E | 013, 024a, 031a, 031b, puis 031c et 031d | 012 + leurs dépendances ; 043 (pour 013) ; 047 (pour 024a) |
+| F | 014, 015, 040, 024b, puis 025, 026, 027b et 028, puis 027c | 013 et 042 (pour 014, 015), 024b (pour 025 à 028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |
+| G | 046, 020 | 015, 047 ; 049 et BUG-013 (pour 020) |
 | G bis | 016 | 046, 040 |
 | H | 017, 018, 021, 022, 029, 032 | selon dépendances ; 016 (pour 017 et 018), 045 (pour 017) ; 018 de préférence après 017 |
 | I | 019, 023, 030 puis 033 | fin de chaque parent |

@@ -286,7 +286,7 @@ Navigation par onglets (expo-router), gros boutons, contraste fort pour le plein
 | **Batteries** (onglet d'ouverture par défaut, gros bouton « Scanner ») | liste (tri cycles/état/date), fiche batterie (+1 / -1 cycle, état, chargée/stockage, résistance interne), ajout simple/en série, planche QR |
 | **Builds** | liste, composition (choix des pièces par rôle), résultats (poids, prix, poussée/poids, temps de vol, alertes, « d'où vient ce chiffre ? »), comparaison, « valider en quad » |
 | **Atelier** | liste des quads, fiche quad (pièces, poids calculé/pesé, photo, notes, historique, batteries associées), remplacer une pièce |
-| **Plus** | catalogue et « mes pièces », sauvegarde (export/import), réglages (jours de rappel, rappel de sauvegarde), à propos (sources du catalogue, mention « estimations ») |
+| **Plus** | catalogue et « mes pièces », sauvegarde (export, import, rappel mensuel), réglages (jours de rappel), à propos (sources du catalogue, mention « estimations ») |
 
 Le scanner est un écran plein, ouvert depuis le bouton de l'onglet Batteries.
 
