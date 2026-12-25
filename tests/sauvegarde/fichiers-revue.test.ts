@@ -197,8 +197,8 @@ it('un partage qui échoue après un partage réussi garde le fichier pour l’a
   expect(exportsPresents()).toHaveLength(1);
 });
 
-// Revue du 031a, I1. Corrigé : remettre `it`.
-it.failing('fichier tronqué avec beaucoup d’accents : jamais « prêt »', async () => {
+// Revue du 031a, I1 : corrigé.
+it('fichier tronqué avec beaucoup d’accents : jamais « prêt »', async () => {
   const depots = await atelier('é'.repeat(500));
   const { fichiers } = demarrer({
     async ecrireExport(dossier, nom, contenu) {
@@ -209,8 +209,8 @@ it.failing('fichier tronqué avec beaucoup d’accents : jamais « prêt »', as
   expect(await fichiers.preparer(depots, SANS_PHOTO)).toMatchObject({ etat: 'echec' });
 });
 
-// Revue du 031a, I2. Corrigé : remettre `it`.
-it.failing('heure du téléphone recalée d’une seconde : le fichier en cours de lecture n’est pas effacé', async () => {
+// Revue du 031a, I2 : corrigé.
+it('heure du téléphone recalée d’une seconde : le fichier en cours de lecture n’est pas effacé', async () => {
   const depots = await atelier();
   const { fichiers, horloge } = demarrer();
   await fichiers.partager(await preparer(fichiers, depots, SANS_PHOTO));

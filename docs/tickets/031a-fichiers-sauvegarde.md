@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : SAV-1, SAV-2 (accès aux fichiers). Dépend de : 011, BUG-004. Suite : 031 (écran).
 - Branche : `feature/031a-fichiers-sauvegarde`
-- Statut : **à corriger** (revue + QA rouge le 2026-12-25, I1 et I2) — **Non vérifié sur appareil**
+- Statut : **en revue** (I1 et I2 de la QA corrigés le 2026-12-25, à repasser) — **Non vérifié sur appareil**
 
 ## But
 Écrire la sauvegarde dans un fichier et ouvrir le partage du téléphone ; faire choisir un fichier et le lire. Partie du 031 qui n'attend pas la maquette (cadrage de l'architecte du 2026-12-25).
@@ -52,21 +52,24 @@ Ajoutées par `npx expo install`, déjà prévues par l'ADR 0002. La documentati
 - **Abandonner après un partage n'efface pas tout de suite** : l'appli choisie lit peut-être encore le fichier. Une nouvelle préparation abandonne celle qui n'a pas été partagée.
 - Un fichier préparé et jamais partagé reste tant que l'appli est ouverte, jusqu'à `abandonner` ou la préparation suivante.
 - **Taille en octets**. Le format limite les caractères ; un accent en prend deux dans le fichier. À la lecture, la même valeur (`TAILLE_MAX`) limite les octets. À l'export, un fichier qui dépasse est refait avec moins de photos, notées dans les manques.
-- La taille du fichier écrit est vérifiée : un fichier écrit en partie n'est pas partagé.
+- La taille du fichier écrit est vérifiée à l'octet près : un fichier écrit en partie n'est pas partagé.
 - `expo-document-picker` plutôt que `File.pickFileAsync` : celui-ci rend « annulé » aussi pour une vraie erreur.
 - **Android** : le fichier choisi est copié dans le cache **avant** le contrôle de taille (sur le disque, pas en mémoire), puis effacé. **iPhone** : la copie temporaire faite par le système est lue directement, puis effacée.
 - Une seule opération à la fois : un double appui rend `deja_en_cours`.
 
 ### Limites
 - Appli tuée puis rouverte : le délai est compté depuis la préparation, pas depuis le dernier partage.
+- Heure du téléphone **reculée** : le délai repart pour un fichier de la session. Après un redémarrage, un recul d'une heure au plus est toléré ; au-delà, le fichier est effacé. Heure **avancée** : le délai finit plus tôt, et un partage pourrait être coupé.
 - iPhone : si l'appli est tuée pendant la lecture, la copie reste dans le dossier temporaire du système, qu'iOS vide lui-même. Non essayé, pas d'appareil.
 - iPhone : la lecture laisse le système deviner l'encodage du texte ; à vérifier avec des accents.
 
 ## Pour le ticket 031
-- Export : `fichiersSauvegarde.preparer(depots, { versionAppli, versionCatalogue, photos })`, manques à l'écran s'il y en a, puis `partager(preparation)`. Appeler `abandonner(preparation)` quand le pilote quitte l'écran. `fichier_absent` : préparer de nouveau. Import : `fichiersSauvegarde.choisir()`. Sans le 021, `photos` est vide : une photo existante sort dans les manques.
+- Export : `fichiersSauvegarde.preparer(depots, { versionAppli, versionCatalogue, photos })`, manques à l'écran s'il y en a, puis `partager(preparation)`. Appeler `abandonner(preparation)` quand le pilote quitte l'écran, **et aussi quand `preparer` se termine après son départ** (M1). `fichier_absent` : préparer de nouveau. Import : `fichiersSauvegarde.choisir()`. Sans le 021, `photos` est vide : une photo existante sort dans les manques.
 - Appeler `fichiersSauvegarde.nettoyer()` **au démarrage de l'appli** : sinon, après un arrêt brutal, le fichier attend le prochain export ou import. Non branché ici : le démarrage est réservé au 027a.
 - `derniere_sauvegarde` n'est pas écrite ici ; `exporteLe` est rendu pour le faire, après « Oui, il est enregistré » (choix S1, à valider par le porteur).
 - Textes : `sauvegarde.export.echec`, `sauvegarde.export.partage_impossible` et `sauvegarde.import.lecture_impossible` (maquettes 031 à 033, §7.3). Ne jamais afficher `erreur` telle quelle.
+
+- **`deja_en_cours` sans fin (M2)** : si Android détruit l'écran de l'appli pendant un partage ou un choix, la réponse pourrait ne jamais arriver. Pas corrigé ici : `expo-sharing` et `expo-document-picker` gardent eux aussi l'appel en attente et refuseraient le suivant (code natif lu). Débloquer notre seul côté n'y changerait rien ; il faut redémarrer l'appli. Prévoir un texte pour `deja_en_cours`.
 
 ## À essayer sur le Galaxy S25 (avec l'écran 031)
 1. Exporter vers « Mes fichiers », Drive et Gmail ; rouvrir chaque fichier et vérifier qu'il est complet.
@@ -74,7 +77,7 @@ Ajoutées par `npx expo install`, déjà prévues par l'ADR 0002. La documentati
 3. Refermer le partage sans rien choisir : pas d'erreur, et « Partager à nouveau » marche.
 4. Importer depuis « Mes fichiers », puis depuis Drive, un fichier avec des accents ; annuler le choix une fois.
 5. Choisir une grosse vidéo : refus « trop gros », sans plantage.
-6. Tuer l'appli pendant le partage, la rouvrir : un nouvel export et un import marchent.
+6. Tuer l'appli pendant le partage, la rouvrir : un nouvel export et un import marchent. Refaire l'essai avec l'option pour développeurs « Ne pas conserver les activités » (M2) : « Partager à nouveau » doit marcher au retour.
 7. Un gros fichier (proche de 50 Mo) : durée et mémoire.
 
 ## Comment tester
@@ -85,6 +88,13 @@ Ajoutées par `npx expo install`, déjà prévues par l'ADR 0002. La documentati
 - 12 contre-épreuves sur `fichiers.ts` (échéances, abandon, taille, double appui…), toutes détectées ; code restauré.
 - La construction ne contient pas encore `fichiersExpo.ts`, qu'aucun écran n'appelle : à refaire avec le 031.
 - **Non vérifié sur appareil** : partage, choix de fichier et effacement réels. CI non exécutée. Thème, police, petit écran : sans objet.
+
+## Corrections après la QA (2026-12-25)
+- **I1** : `ecrire` compare la taille du fichier à la taille exacte du contenu en UTF-8. Tout écart donne `echec`, et le fichier est effacé.
+- **I2** : un recul de l'heure n'efface plus un export de la session, et un petit recul est toléré après un redémarrage.
+- **M1, M2** : notés dans « Pour le ticket 031 ».
+- Les deux `it.failing` sont repassés en `it` ; 4 tests ajoutés dans `fichiers.test.ts`. 8 contre-épreuves, toutes détectées ; code restauré.
+- Types et lint : 0 erreur. **94 suites, 4 382 tests verts** (`--maxWorkers=4`). `expo-doctor` 20/20. Construction Android et iOS réussie.
 
 ## Revue + QA (2026-12-25)
 

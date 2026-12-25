@@ -114,6 +114,32 @@ describe('préparer puis partager', () => {
     expect(await fichiers.partager(preparation)).toEqual({ etat: 'fichier_absent' });
   });
 
+  it('heure reculée d’un jour après un partage : le fichier est gardé un délai entier, pas un jour', async () => {
+    const { telephone, disque } = creerTelephone();
+    const { fichiers, horloge, avancer } = demarrer(telephone);
+    await fichiers.partager(await preparer(fichiers, await atelierRempli(), SANS_PHOTO));
+    horloge.ms -= 24 * DELAI_EFFACEMENT_MS;
+    fichiers.nettoyer();
+    avancer(DELAI_EFFACEMENT_MS - 1);
+    expect(disque.exports.size).toBe(1);
+    avancer(1);
+    expect(disque.exports.size).toBe(0);
+  });
+
+  it.each([-1, 1])('taille écrite fausse de %d octet, avec accents, « € » et émoji : échec', async (ecart) => {
+    const depots = await atelierRempli();
+    await depots.builds.creer({ nom: 'é€\u{1F681}' });
+    const { telephone, disque } = creerTelephone();
+    const { fichiers } = demarrer(telephone);
+    expect((await preparer(fichiers, depots, SANS_PHOTO)).taille).toBeGreaterThan(0);
+    telephone.ecrireExport.mockImplementationOnce(async (dossier, nom, contenu) => {
+      disque.exports.set(dossier, contenu);
+      return { uri: `${dossier}/${nom}`, taille: octets(contenu) + ecart };
+    });
+    expect(await fichiers.preparer(depots, SANS_PHOTO)).toMatchObject({ etat: 'echec' });
+    expect(disque.exports.size).toBe(0);
+  });
+
   it('le délai ne s’écoule pas pendant qu’un partage est ouvert', async () => {
     const { telephone, disque } = creerTelephone();
     const { fichiers, avancer } = demarrer(telephone);
@@ -321,7 +347,7 @@ describe('après un arrêt brutal', () => {
   it.each(operations)('« %s » efface les restes', async (_, operation) => {
     const { telephone, disque } = creerTelephone();
     const ancien = String(DEBUT - DELAI_EFFACEMENT_MS);
-    const futur = String(DEBUT + 1);
+    const futur = String(DEBUT + DELAI_EFFACEMENT_MS + 1);
     for (const dossier of [ancien, futur, 'inconnu']) disque.exports.set(dossier, 'données');
     disque.copies.set('oubliee', 'données');
     await operation(demarrer(telephone).fichiers);
@@ -336,6 +362,17 @@ describe('après un arrêt brutal', () => {
     fichiers.nettoyer();
     expect(disque.exports.size).toBe(1);
     avancer(DELAI_EFFACEMENT_MS - 1001);
+    expect(disque.exports.size).toBe(1);
+    avancer(1);
+    expect(disque.exports.size).toBe(0);
+  });
+
+  it('heure reculée pendant le redémarrage : un partage récent est gardé, puis effacé', async () => {
+    const { telephone, disque } = creerTelephone();
+    disque.exports.set(String(DEBUT + 1000), 'données');
+    const { fichiers, avancer } = demarrer(telephone);
+    fichiers.nettoyer();
+    avancer(DELAI_EFFACEMENT_MS + 999);
     expect(disque.exports.size).toBe(1);
     avancer(1);
     expect(disque.exports.size).toBe(0);

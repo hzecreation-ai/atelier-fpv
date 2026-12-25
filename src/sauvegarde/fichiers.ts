@@ -18,6 +18,16 @@ import { type AnalyseValide, analyserSauvegarde, type Refus } from './import';
  */
 export const DELAI_EFFACEMENT_MS = 60 * 60_000;
 
+/** Taille en UTF-8, sans copier un texte qui peut faire 50 Mo. `JSON.stringify` n'y laisse aucun demi-caractère. */
+function compterOctets(texte: string): number {
+  let total = texte.length;
+  for (const [unite] of texte.matchAll(/[\u0080-\uffff]/g)) {
+    // Un émoji fait deux unités, et quatre octets.
+    total += unite < '\u0800' || (unite >= '\ud800' && unite <= '\udfff') ? 1 : 2;
+  }
+  return total;
+}
+
 /** Accès au téléphone. Toute opération peut lever une erreur. */
 export interface FichiersTelephone {
   partageDisponible(): Promise<boolean>;
@@ -119,11 +129,18 @@ export function creerFichiersSauvegarde(
   /** Efface le dossier si son échéance est passée, sinon y revient à ce moment-là. */
   function traiterEcheance(dossier: string) {
     // Le dossier porte l'heure de l'export : elle sert après un redémarrage.
-    const echeance_ms = suivis.get(dossier)?.echeance_ms ?? Number(dossier) + DELAI_EFFACEMENT_MS;
+    const suivi = suivis.get(dossier);
+    const echeance_ms = suivi?.echeance_ms ?? Number(dossier) + DELAI_EFFACEMENT_MS;
     if (echeance_ms === Infinity) return;
-    const reste_ms = echeance_ms - maintenant();
-    // Nom illisible, ou heure du téléphone reculée depuis : effacé aussitôt plutôt que gardé trop longtemps.
-    if (reste_ms > 0 && reste_ms <= DELAI_EFFACEMENT_MS) planifier(() => traiterEcheance(dossier), reste_ms);
+    let reste_ms = echeance_ms - maintenant();
+    if (suivi && reste_ms > DELAI_EFFACEMENT_MS) {
+      // L'heure du téléphone a reculé : le délai repart, une autre appli lit peut-être encore le fichier.
+      reste_ms = DELAI_EFFACEMENT_MS;
+      suivi.echeance_ms = maintenant() + reste_ms;
+    }
+    // Après un redémarrage, un recul d'une heure au plus est toléré. Au-delà, ou si le nom est illisible,
+    // le dossier est effacé aussitôt plutôt que gardé sans fin.
+    if (reste_ms > 0 && reste_ms <= 2 * DELAI_EFFACEMENT_MS) planifier(() => traiterEcheance(dossier), reste_ms);
     else effacerExport(dossier);
   }
 
@@ -151,7 +168,7 @@ export function creerFichiersSauvegarde(
     for (;;) {
       const { nomFichier, contenu, manques } = await exporterSauvegarde(depots, options, { tailleMax: limite });
       const { uri, taille } = await telephone.ecrireExport(dossier, nomFichier, contenu);
-      if (taille < contenu.length) throw new Error('Fichier de sauvegarde écrit en partie.');
+      if (taille !== compterOctets(contenu)) throw new Error('Fichier de sauvegarde écrit en partie.');
       if (taille <= tailleMax) return { uri, taille, manques };
       limite = contenu.length - (taille - tailleMax);
     }
