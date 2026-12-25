@@ -162,6 +162,16 @@ Passe du 2026-12-25 : **rouge**, deux pièces en double après la réunion avec 
 
 Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces pièces : hélice de chaque tableau, rendement, courant maximal jamais sous l'essai.
 
+### Réserves du catalogue (ticket 043, ADR 0005)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/schema.test.ts` | codes connus acceptés ; liste vide, doublon et code inconnu refusés |
+| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 15 batteries Tattu à ± 20 g, et aucune autre |
+| `src/catalogue/chargeur.test.ts` | la TAKER F405 20A sort au filtre 75 mm, pas au filtre 3,5 pouces |
+| `tests/i18n/textes-reserves.test.ts` | textes identiques, mot pour mot, au §8 de `docs/design/maquettes-013-015.md` |
+
+Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page source.
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|

@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1
 - Dépend de : 005, puis 007 et 008 **fusionnés** (mêmes fichiers). **À passer avant 013 et avant les lots du 041.**
-- Statut : **en revue** (2026-12-25)
+- Statut : **à corriger** (revue + QA rouge, 2026-12-25)
 
 ## But
 Préparer les réserves que la fiche d'une pièce montrera au pilote (013) : un texte court et fixe quand un chiffre est moins sûr, à la place de nos notes d'équipe.
@@ -157,3 +157,52 @@ Même courant, même S, même entraxe, 7,2 et 7 g : seule la pile d'origine les 
 À noter : les cartes de vol F405 Mini et F7 Mini viennent des mêmes pages « Discontinued » que ces deux ESC. Le PO ne les cite pas : elles n'ont pas `piece_arretee`.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Le code, les textes et les valeurs sont bons, et aucune réserve posée n'a été trouvée fausse. Mais il en manque : la pose est partie des remarques, et une pièce sans remarque n'a donc pas été relue. Corrections de données seulement.
+
+### Bloquant
+Aucun.
+
+### Important : réserves oubliées, lues sur la page source
+1. **`piece_arretee`, 9 pièces.** Leur page SpeedyBee affiche « Availability: Discontinued », comme les six déjà marquées. Sans le code, le pilote les croit encore vendues.
+   - ESC : `esc-speedybee-bls-55a-30x30`, `esc-speedybee-bls-60a-30x30-4-en-1`, `esc-speedybee-bls-50a-30x30-4-en-1`, `esc-speedybee-f7-v3-bl32-50a-4-en-1`, `esc-speedybee-ox32-55a-4-en-1`.
+   - Cartes de vol : `fc-speedybee-f405-v3-30x30`, `fc-speedybee-f405-v4-30x30`, `fc-speedybee-f405-v5`, `fc-speedybee-f7-v3`.
+   - F405 Mini et F7 Mini : question déjà posée au PO, non comptées.
+2. **`s_contradictoire` : `moteur-axisflying-c224-3500kv`.** Le texte dit « 3500 KV is for 4S », l'image « 4-6S » pour les 2300 et 3500KV. C'est le cas du 2300KV, qui a le code. Un pilote qui suit l'image monterait du 6S.
+3. **Marge de ± 10 g, 3 châssis** : `chassis-iflight-nazgul-evoque-f5-v3` (256 g), `chassis-geprc-mk5-o4-pro-dc` (197 g), `chassis-geprc-mk5-o4-pro-wide-x` (165,1 g). Le seuil de 10 g est atteint et rien ne le dit, pas même la remarque. Aucun code n'existe : **texte à demander au PO**.
+4. **Conditions du poids, 3 pièces** : `vtx-speedybee-tx-ultra` (« 7g (without antenna) ») → `poids_sans_antenne` ; `camera-foxeer-micro-razer` (« 4.5g(Exclude cable) ») → `poids_sans_cable` ; `recepteur-geprc-elrs-nano` (« 0.6g(receiver only) ») → `poids_recepteur_seul`.
+
+Ajouter aussi la remarque de chaque pièce, et recompter les pièces avec réserve.
+
+### Mineur
+- `poids_approche` : « Approx. » est écrit pour `vtx-dji-o4-air-unit` (8,2 g) et `helice-gemfan-1610-2` (0,241 g).
+- Pour le PO :
+  - GEPRC MATEN 3W Pro V2 et 5W Pro : poids « VTX only ». `poids_sans_antenne` convient-il ?
+  - Gemfan 1811-3 : pas publié 1,8, alors que le nom dit 1,1. `pas_contradictoire` parle d'« une autre source », ce qui n'est pas le cas.
+  - Foxeer Reaper AIO V4 : carte 2-4S, partie ESC 2-6S. 4S est saisi, le choix prudent.
+- `npx jest src/catalogue` ne peut pas voir une réserve oubliée sur une pièce sans remarque. Pour les lots du 041, faire partir la relecture de la page, pas de la remarque, et l'écrire dans `docs/catalogue.md`.
+
+### Vérifié
+| Point | Résultat |
+|---|---|
+| Schéma et contrôles | code inconnu, liste vide, doublon, code qui ne convient pas, codes contraires : refusés, un test chacun |
+| Textes | 29 codes, 29 textes, identiques au §8 par script ; test ajouté |
+| Valeurs | comparées à `develop` par script : seuls changent `remarque`, `reserves`, `versionCatalogue` et les deux noms d'ESC ; ordre conservé |
+| Comptes | 159 pièces, 29 codes utilisés, 15 `poids_a_20g` ; les six derniers codes sur les pièces citées par le PO |
+| Remarques | les 291 pièces avec une remarque ou une réserve relues, dont les cas de jugement `s_contradictoire` et `helice_rapprochee` |
+| Pages sources | 289 pages de fabricants ou de boutiques parcourues par script (marge, poids avec ou sans, arrêt, durée du courant), passages suspects relus |
+| Notes d'équipe | aucun code de `src` ni de `app` ne lit `source.remarque` ; la fiche de la pièce (013) a déjà ce critère |
+
+`helice_rapprochee` : pose cohérente. Les hélices RCinPower « GFxxxxR » l'ont, « 5.1x3.1x3 » et « 5*5 » non, comme le veut le §8.
+
+### Tests
+Types et lint sans erreur, **62 suites, 2 866 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé. Test ajouté : `tests/i18n/textes-reserves.test.ts`.
+
+**Contre-épreuves**, toutes annulées ensuite : contrôle des doublons retiré, liste vide acceptée, codes contraires ignorés, clé de texte renommée, `poids_a_20g` retiré d'une Tattu, code impossible sur un châssis, accent retiré d'un texte. Un test échoue à chaque fois.
+
+### Non vérifié
+- Pages qui refusent la lecture automatique ou dont le `robots.txt` n'est pas lisible (Pyrodrone, weBLEEDfpv, NewBeeDrone, Sub250, HDZero, CNHL, Lumenier, Rotor Riot, Diatone) : des réserves peuvent y manquer aussi. Leurs pièces ne sont jugées que sur la remarque.
+- Texte écrit dans une image : relu seulement pour le C224.
+- Appareil : aucun écran dans ce ticket. CI non exécutée.
