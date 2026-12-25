@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 006, 008 et 043, fusionnés.
 - Branche : `feature/041-6-helices`
-- Statut : **en revue** (2026-12-25)
+- Statut : **revue + QA verte** (2026-12-25), I1 à trancher par le PO
 
 ## But
 Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombre de pales quand ils sont publiés. Règles et critères : fiche 041.
@@ -183,3 +183,42 @@ Dans un navigateur, photos et emballage compris.
 @@R@@
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Les 60 pièces sont conformes à leur page. Un point important pour le PO (I1), qui tient à la règle de calcul et non aux données. Travail relu : commit bf5d418. Ni code ni données modifiés par la QA ; aucun site ouvert, relecture sur les copies de pages du développeur.
+
+### Relecture des données
+- **60 pièces sur 60** comparées à leur page par un script écrit à part : poids, diamètre et pas sans écart. Pales publiées en texte : les 29 HQProp relues, sans écart.
+- **12 comptages sur photo** refaits sur les images d'origine, chacune citée par la page de sa pièce : onze hélices à trois pales, la LR 5126 à deux. Tous exacts.
+- **Poids d'une hélice** : aucune page ne l'écrit. Les ordres de grandeur le confirment, un poids de paire ou de sachet serait deux à huit fois plus élevé.
+- **5x4x3 V1S** : la page dit bien 4,74 g, contre 4,42 g pour la quatre pales. Poids et moyeu (13,2 et 7,2 mm) identiques à ceux de la 5x4.5x3 V3 : copie probable chez le fabricant, non prouvée.
+- **Hurricane 3525-3** (déjà au catalogue) : **1,8 g** est la valeur prouvée, sur la page Gemfan. Rien dans les copies ne prouve 1,75 g, saisi d'après TBS.
+- **Floppy Proppy** : la page de la 5135-2 donne 4,7 g, pas 3,5 et 129,6 mm. Celle de la 5135-3 n'est pas dans les copies : impossible de dire laquelle est fausse. Écarter la 5135-2 est justifié.
+- **Doublons** : aucun certain. La Bash 3.5 a les mêmes chiffres que la Hurricane 3525-3 ; seul le trou central diffère (3 mm contre 1,5 mm).
+- Comptes de la fiche exacts : 29 + 30 + 1, 53 complètes, 15 pièces à lire. Aucune pièce existante modifiée.
+
+### Effet sur les calculs
+Chaque hélice essayée avec les 66 moteurs à tableau de poussée et avec tous les châssis du catalogue ; temps de vol calculé avec 24 moteurs 5 pouces en 6S, dans les trois styles.
+- Diamètre absent : jamais « ok » pour le châssis, jamais de poussée.
+- Châssis « ok » seulement si le diamètre saisi tient dans la taille annoncée.
+- Poussée « exacte » seulement à dimensions identiques à celles d'un essai ; pas absent : « approchée » au mieux.
+- Temps de vol : mêmes plages que les hélices déjà présentes, sauf le repli « très approximatif », un peu plus bas (6,2 min au lieu de 7,3 au minimum, style calme).
+
+### Important
+**I1. Hélices de vol 3D : poussée « exacte » d'après l'essai d'une hélice classique.** La règle ne compare que diamètre, pas et pales. La 353D reçoit ainsi une poussée « exacte » avec 4 moteurs (E3 1404 en trois KV, C155), mesurés avec des HQProp T3.5x2.5x3 ou de mêmes dimensions ; la 513D-3 avec 4 autres (XING2 2207 Black en deux KV, AF2406, AF2207.5), mais seul son nom suggère le vol 3D, sa page n'en dit rien. La HQProp 3D 5x3.5x3 et, selon le moteur, les autres restent « approchées » ou « manquantes ». Une pale de vol 3D, prévue pour pousser dans les deux sens, a en général un autre dessin (connaissance générale, non sourcée ici), et les besoins (§7) disent que la poussée en dépend. Le chiffre n'est pas prouvé faux, mais « exacte » n'est pas prouvé non plus. La limite existait déjà pour tout modèle de mêmes dimensions ; elle est plus gênante ici. **À trancher par le PO** : plafonner à « approchée » pour ces hélices (ticket à part), ou les retirer en attendant. Ne bloque pas le lot.
+
+### Mineur
+- **M1.** La 5x4x3 V1S n'a aucune remarque dans `helice.json` : le doute sur son poids n'est écrit que dans cette fiche.
+- **M2.** Hurricane 3525-3 : passer de 1,75 à 1,8 g, avec la page Gemfan pour source (pièce existante, hors du lot).
+
+### Tests
+- Types, lint, export Android et iOS, `expo-doctor` : réussis. Suite complète : **83 suites, 3 943 tests verts**.
+- **Contre-épreuve** : poids d'un sachet pour la 5x4x6, diamètre 5,1 pour la 51366 V3, trois pales pour la Flash 5152-2, 5,1 pouces pour la 5.2x2.9x3. Quatre tests échouent, un par faute. Annulée, `git diff` vide.
+- Aucun test ajouté : ceux du lot couvrent les cas utiles.
+
+### Non vérifié
+- Les pages en ligne : seules les copies ont été relues.
+- Le poids réel des hélices, dont la 5x4x3 V1S, et la page de la Floppy Proppy 5135-3.
+- Essai sur appareil (aucun écran dans ce ticket) et CI.
+- Laissés au PO, non comptés comme défauts : « 5in » et 129,7 mm, les 5,3 pouces, la mention du poids.
