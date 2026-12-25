@@ -37,6 +37,12 @@ describe('appliquerCorrection', () => {
       { entraxe_moteur_mm: [12, 12] },
       ['entraxe_moteur_mm', 'autres_entraxes_moteur_mm'],
     ],
+    [
+      'entraxes d’une carte',
+      lue(pieceMinimale('esc', { caracteristiques: { entraxe_mm: [30.5, 30.5], autres_entraxes_mm: [[20, 20]] } })),
+      { entraxe_mm: [25.5, 25.5] },
+      ['entraxe_mm', 'autres_entraxes_mm'],
+    ],
   ])('champs liés (%s) : tout le groupe vient de la correction', (_nom, origine, caracteristiques, groupe) => {
     const { piece, champsCorriges, caracteristiquesRefusees } = appliquerCorrection(origine, { caracteristiques });
     const obtenues: Record<string, unknown> = { ...piece.caracteristiques };

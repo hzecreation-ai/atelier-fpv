@@ -17,6 +17,9 @@ const texteNonVide = z.string().trim().min(1);
 /** Écartement des trous de fixation, en mm : [largeur, longueur], ex. [30.5, 30.5]. */
 const entraxe_mm = z.tuple([nombrePositif, nombrePositif]);
 
+/** Trous de fixation d'un moteur ou d'une carte (contrôles 2 et 3) : le premier entraxe annoncé, puis les autres. */
+const fixation = { entraxe_mm: entraxe_mm.optional(), autres_entraxes_mm: z.array(entraxe_mm).min(1).optional() };
+
 /** Nombre d'éléments (S) d'une batterie. */
 const nombreElements = z.number().int().positive();
 
@@ -100,7 +103,7 @@ export const schemasCaracteristiques = {
       /** Taille du stator : diamètre puis hauteur, ex. « 2207 » ou « 1303.5 ». */
       taille: z.string().regex(/^\d{4}(\.\d)?$/).optional(),
       kv: nombrePositif.optional(),
-      entraxe_mm: entraxe_mm.optional(),
+      ...fixation,
       /** Courant maximal annoncé sur la fiche (contrôles 4 et 8). */
       courant_max_a: nombrePositif.optional(),
       ...plageS,
@@ -117,13 +120,13 @@ export const schemasCaracteristiques = {
       /** Courant continu PAR MOTEUR, jamais le courant de pointe (besoins §12, H3). */
       courant_continu_a: nombrePositif.optional(),
       ...plageS,
-      entraxe_mm: entraxe_mm.optional(),
+      ...fixation,
     })
     .refine(plagesOrdonnees, { message: PLAGE_INVERSEE }),
   fc: z
     .strictObject({
       ...plageS,
-      entraxe_mm: entraxe_mm.optional(),
+      ...fixation,
       /** Carte tout-en-un : autres rôles assurés par cette carte. */
       roles_integres: rolesIntegres(['esc', 'vtx', 'recepteur']).optional(),
       /** Courant continu PAR MOTEUR de l'ESC intégré (contrôle 4). */
@@ -147,7 +150,7 @@ export const schemasCaracteristiques = {
     .strictObject({
       ...plageS,
       ...plageTension,
-      entraxe_mm: entraxe_mm.optional(),
+      ...fixation,
       /** Unité vidéo vendue avec sa caméra. */
       roles_integres: rolesIntegres(['camera']).optional(),
       /** Format de la caméra intégrée (contrôle 7). */
@@ -188,6 +191,7 @@ export const CODES_RESERVE = [
   'support_19',
   'alimentation',
   'autre_entraxe',
+  'entraxe_avec_support',
   'courant_esc_ambigu',
   'decharge_max',
   'vtx_walksnail',
