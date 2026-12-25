@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant les lots 041-2 et 041-4, dont les sites de fabricants sont redevenus lisibles.
 - Gravité : faible (moins de 1 g par quad), mais un chiffre faux décrédibilise le catalogue.
-- Statut : **en revue** (2026-12-25)
+- Statut : **à corriger** (2026-12-25), revue + QA rouge (I1 seul)
 - Branche : `fix/BUG-009-poids-existants`
 
 ## Constat
@@ -99,3 +99,33 @@ Règle à ajouter à `docs/catalogue.md` :
 > **Deux poids pour la même version** : retenir celui qu'une pesée du fabricant confirme, même sur une version sœur annoncée au même poids, avec `poids_approche`. Si rien ne tranche, `retiree`. Si seul le contenu du poids est contradictoire (TPU, visserie), garder le poids avec `poids_approche`, sans code sur le contenu.
 
 À faire : `chassis.json` (adresse de l'image True X dans les sources complémentaires de la Manta 5) ; tests (175 g, 140 g, réserves exactes, pas de `retiree`) ; fiche (tableau, règle « Manta 5 (PO) », points d'attention) ; `docs/sources.md`, règle en [P], « relu par un pro : non » ; faire peser les deux châssis par le pilote expérimenté s'il les a.
+
+## Revue + QA : châssis et verdict d'ensemble (2026-12-25)
+
+**Verdict : rouge, pour I1 seulement** (Whoop Lite, première partie ci-dessus) : l'entraxe et la tension sont encore dans les données. Tout le reste est bon. Travail relu : commits 91a097e et 7ddbeeb. Ni code ni données modifiés par la QA.
+
+### Châssis (commit 7ddbeeb)
+| Point | Constat |
+|---|---|
+| Manta 5 | 175 g, `poids_avec_tpu` et `poids_approche`, plus de `retiree`. Relu à la source : « Weight: 133g » dans le texte, « 175±5g » sur l'image True X, dont l'adresse est dans les sources et bien sur la page ; Squashed X à « 175±5g », 173,5 g sur la balance, pièces imprimées montées |
+| Master 5 V2 | 140 g, `poids_approche` seule, plus de `retiree`. Relu : « About 140g (including non-3D printed parts) » chez Lumenier, « (including hardware & TPU) » et 16 x 16 mm chez MyFPVStore, « ~140g » chez HobbyRC |
+| Remarques | Identiques mot pour mot à la réponse du PO, comparées par script |
+| Règle | Identique dans `docs/catalogue.md` ; registre de `docs/sources.md` à jour, en [P], relu par un pro : non |
+
+### Quad BlackBird V4, recalculé par la QA depuis les données
+- Poids : 175 + 138,96 + 16,8 + 14,9 + 8,1 + 212 + 8,5 + 17,5 + 0,7 = **592,46 g**, soit 148,115 g par moteur.
+- Courant : 3,94 x 148,115 / 374,6 = **1,5579 A** par moteur ; c'est notre 1,55785 à l'arrondi près.
+- Temps : 1,48 Ah x 80 % / (1,5579 x 4 x 2) x 60 = **5,70 min** ; haut de la fourchette x 1,3 = **7,41 min**.
+
+### Tests, sur l'ensemble
+- Types et lint sans erreur, **82 suites, 3 852 tests verts** en même temps que l'export, aucun dépassement de 5 s ; `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+- Contre-épreuve : Manta 5 remise à 133 g, 3 tests échouent ; annulée.
+
+### Pour repasser au vert
+Appliquer I1 : trois champs, la remarque et le test du Whoop Lite, puis la ligne du tableau de réalisation et le point d'attention de cette fiche.
+
+### Lecture des pages
+`robots.txt` lu d'abord partout, même client, aucun refus, aucune règle visant les robots d'IA. L'hébergeur des images d'Axisflying n'en a pas (404). Aucune demande à flywoo.net.
+
+### Non vérifié
+Pyrodrone (2-8S du Tank Solo) et WebleedFPV (1-3S du Whoop Lite), non rouvertes. Appareil et CI.
