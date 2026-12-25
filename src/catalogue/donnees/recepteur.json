@@ -322,6 +322,50 @@
         "remarque": "Poids sans antenne.",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "recepteur-happymodel-ep1-tcxo",
+      "categorie": "recepteur",
+      "nom": "EP1 TCXO",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.41,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-happymodel-ep2-tcxo",
+      "categorie": "recepteur",
+      "nom": "EP2 TCXO",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.44,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-happymodel-ep1-dual-tcxo",
+      "categorie": "recepteur",
+      "nom": "EP1 Dual TCXO",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
