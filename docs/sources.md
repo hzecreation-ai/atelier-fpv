@@ -40,6 +40,10 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 - Planification de build (moteur / hélice / batterie) : https://blog.uavmodel.com/fpv-drone-build-planning-motor-prop-battery-matching-for-freestyle-racing-and-long-range/
 - Oscar Liang, choisir un ESC (courant continu / pointe moins de 10 s ; l'ESC doit tenir le courant moteur+hélice à plein gaz ; pas de marge chiffrée) : https://oscarliang.com/choose-esc-racing-drones/
 - Unmanned Tech, rapport poussée/poids (poids en vol batterie comprise ; poussée de banc souvent optimiste ; 2:1 = minimum de conception ; pas de seuil universel par usage) : https://www.unmannedtechshop.co.uk/fr/blogs/knowledge-base/fpv-drone-thrust-to-weight-ratio-how-to-calculate-twr
+- Oscar Liang, choisir une caméra FPV (largeur entre trous de fixation : standard 28 mm, mini 21 mm, DJI O4 Pro 20 mm, micro 19 mm, nano 14 mm ; caméra trop petite : adaptateur imprimé en 3D ; consulté le 2026-12-25) : https://oscarliang.com/fpv-camera
+- Unmanned Tech, choisir une caméra FPV (mêmes largeurs, standard 26-28 mm ; consulté le 2026-12-25) : https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-choose-the-right-fpv-camera-for-your-build
+- SpeedyBee Mario 5, fiche boutique (châssis « 5 pouces » : hélice de 5,1 pouces au maximum, caméras 19 et 20 mm ; consulté le 2026-12-25) : https://myfpvstore.com/quadcopter-frames/speedybee-mario-5-frame
+- MIT, cours de propulsion, performance des hélices (poussée = coefficient × densité de l'air × vitesse de rotation² × diamètre⁴ ; le coefficient dépend du dessin de l'hélice ; consulté le 2026-12-25) : https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node86.html
 
 ## Sécurité des batteries
 - iFlight, guide charge / stockage / sécurité des lipo (stockage ≈ 3,7–3,85 V par élément ; ne pas descendre sous ≈ 3,5 V en charge, ≈ 3,7 V au repos ; batterie gonflée : ne plus l'utiliser, ne pas percer ni écraser, pas à la poubelle) : https://help.iflight-rc.eu/fpv-lipo-battery-charging-storage-and-safety-guide-790766
@@ -67,4 +71,9 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 | Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |
 | Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | 010, 024 (BAT-4) | non |
 | Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | à créer (CAL-4) | non |
-| Étiquettes poussée/poids (CAL-3) | < 3 juste ; 3–5 tranquille ; 5–8 freestyle ; > 8 course (D11, conservés) | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | à créer (CAL-3) | non |
+| Étiquettes poussée/poids (CAL-3) | < 2 insuffisant (orange) ; 2–3 juste ; 3–5 tranquille / cinéma ; 5–8 freestyle ; > 8 très nerveux (A5) ; bornes : 2 → juste, 3 → tranquille, 5 et 8 → freestyle | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | 002 (CAL-3) | non |
+| Poussée approchée : écart maximal d'hélice (section 7) | diamètre 4 %, pas 15 %, même nombre de pales, même S ; au-delà « manquante » | [P] | choix du projet ; forte influence du diamètre (puissance 4) : MIT [F] | 002 (CAL-3) | non |
+| Poussée saisie par le pilote | poussée d'un seul moteur, × 4 par l'appli | [P] | usage des fiches de fabricants | 002 (CAL-3) | non |
+| Contrôle hélice / châssis (CAL-5 n° 1) | maximum annoncé : orange jusqu'à + 3 %, rouge au-delà ; taille conseillée : non vérifié jusqu'à + 3 %, orange jusqu'à + 10 %, rouge au-delà | [P] | choix du projet ; châssis « 5 pouces » acceptant 5,1 : SpeedyBee Mario 5 | 004, 005 (CAL-5) | non |
+| Largeurs de caméra (CAL-5 n° 7) | nano 14, micro 19, « 20 mm », mini 21, standard 28 mm | [F] | Oscar Liang, Unmanned Tech | 004, 005 (CAL-5) | non |
+| Contrôle caméra / châssis | plus étroite : orange (adaptateur) ; plus large de 1 mm au plus : orange ; au-delà : rouge | [P] | choix du projet ; adaptateur : Oscar Liang | 004 (CAL-5) | non |
