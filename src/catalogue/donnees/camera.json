@@ -275,6 +275,271 @@
         "remarque": "Un support la porte à 19 x 19 mm.",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "camera-happymodel-nano5",
+      "categorie": "camera",
+      "nom": "Nano5",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.45,
+      "caracteristiques": {
+        "tension_min_v": 3,
+        "tension_max_v": 5.5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2025/12/11/happymodel-nano5-1200tvl-analog-camera-for-mobula6-2024-0-8mm-1-0mm-option/",
+        "remarque": "Version à prise 0,8 mm (1,57 g en 1,0 mm).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-fxt-fx17-b",
+      "categorie": "camera",
+      "nom": "FX17-B",
+      "marque": "FXT",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.5,
+      "caracteristiques": {
+        "format": "nano"
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.happymodel.cn/index.php/2024/02/24/mobula6-spare-part-camera-fxt-fx17-b-1-3-cmos-800tvl-fpv-camera/",
+        "remarque": "Format d’après la largeur publiée (14 mm). Page de Happymodel, qui la vend en pièce détachée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-runcam-nano7",
+      "categorie": "camera",
+      "nom": "Nano7",
+      "marque": "RunCam",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.8,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 3.3,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.happymodel.cn/index.php/2024/09/14/mobula6-2024-spare-part-camera-nano7-1-3-cmos-800tvl-fpv-camera/",
+        "remarque": "Format d’après la largeur publiée (14 mm). Poids avec câble. Page de Happymodel, qui la vend en pièce détachée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-runcam-nano-2",
+      "categorie": "camera",
+      "nom": "Nano 2",
+      "marque": "RunCam",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 3.2,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 3,
+        "tension_max_v": 5.5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/runcam-nano2",
+        "remarque": "Format d’après la largeur publiée (14 mm).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-runcam-atom-w",
+      "categorie": "camera",
+      "nom": "Atom-W",
+      "marque": "RunCam",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "tension_min_v": 3.3,
+        "tension_max_v": 5.5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/runcam-atom-w-130-800tvl-lightweight-analog-fpv-camera",
+        "remarque": "Poids avec câbles.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-hdzero-eco",
+      "categorie": "camera",
+      "nom": "Eco",
+      "marque": "HDZero",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.8,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 3.3,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/hdzero-eco-camera",
+        "remarque": "Format d’après la largeur publiée (14 mm). Poids avec câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-hdzero-lux",
+      "categorie": "camera",
+      "nom": "Lux",
+      "marque": "HDZero",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2.3,
+      "caracteristiques": {
+        "tension_min_v": 3.3,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/hdzero-lux-camera",
+        "remarque": "Dimensions publiées 14 x 16 x 14 mm : format non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-caddx-ant-lite-fpvcycle",
+      "categorie": "camera",
+      "nom": "Ant Lite FPVCycle",
+      "marque": "Caddx",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 3.7,
+        "tension_max_v": 18
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/caddx-ant-lite-analog-fpv-camera-fpvcycle-edition-4-3-16-9",
+        "remarque": "Format d’après la largeur publiée (14 mm).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-newbeedrone-beeeye",
+      "categorie": "camera",
+      "nom": "BeeEye",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "format": "nano"
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-beeeye-fpv-camera",
+        "remarque": "Format d’après la largeur publiée (14 mm). Poids sans support (2,9 g avec).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-newbeedrone-beeeye-v2",
+      "categorie": "camera",
+      "nom": "BeeEye V2",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "tension_min_v": 4.5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-beeeye-v2-fpv-camera-10x10",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-betafpv-c03",
+      "categorie": "camera",
+      "nom": "C03",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.45,
+      "caracteristiques": {
+        "tension_min_v": 3,
+        "tension_max_v": 5.5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-c03-fpv-micro-camera",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-betafpv-air-camera-4-3",
+      "categorie": "camera",
+      "nom": "Air Camera 4:3",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.48,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 12
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-air-camera-4-3",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-betafpv-air-camera-16-9",
+      "categorie": "camera",
+      "nom": "Air Camera 16:9",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.48,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 12
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-air-camera-16-9-analog-fpv-camera",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-webleedfpv-bleedeye",
+      "categorie": "camera",
+      "nom": "BLEEDeye",
+      "marque": "weBLEEDfpv",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.5,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://webleedfpv.com/products/bleedeye-premium-fpv-camera",
+        "remarque": "Poids avec câbles (1,2 g sans).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-webleedfpv-miniwing",
+      "categorie": "camera",
+      "nom": "MiniWING",
+      "marque": "weBLEEDfpv",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.932,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://webleedfpv.com/products/webleedfpv-miniwing-700tvl-micro-analog-fpv-camera",
+        "remarque": "Poids mesuré avec câble et connecteur.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
