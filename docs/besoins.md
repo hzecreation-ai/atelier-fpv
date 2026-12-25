@@ -42,6 +42,17 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D22 | Pages que l'équipe ne peut pas lire : le porteur les ouvre lui-même, **20 au plus par lot**, en commençant par les 6 pages de temps de vol, **avant la publication publique**. | 2026-12-25 |
 | D23 | Résultats d’un build : **écran à part**, avec un résumé (poussée/poids et poids) sous la liste des pièces, qui suit chaque changement. | 2026-12-25 |
 | D24 | Comparaison de deux builds : **côte à côte, sans désigner de gagnant**, car les fourchettes se recouvrent souvent. | 2026-12-25 |
+| D25 | Valider un build en quad : **un court écran prérempli** avant de créer la fiche. | 2026-12-25 |
+| D26 | Poids pesé d’un quad : **toujours sans batterie**. | 2026-12-25 |
+| D27 | Remplacer une pièce d’un quad : **en un appui**, avec « Annuler » pendant 6 secondes. | 2026-12-25 |
+| D28 | Supprimer un quad : **définitif après confirmation** ; ses batteries et leurs cycles restent. | 2026-12-25 |
+| D29 | Après « +1 cycle » : **rester sur la fiche**, avec « Annuler » et « Scanner la suivante ». | 2026-12-25 |
+| D30 | **Marquer plusieurs batteries d’un coup**, chargées ou en stockage. | 2026-12-25 |
+| D31 | Message « tension au repos basse » : **pas au MVP** ; le type de batterie étant facultatif, son absence pourrait rassurer à tort. | 2026-12-25 |
+| D32 | Après un export : l’appli **demande si le fichier est arrivé** avant de noter la date de sauvegarde. | 2026-12-25 |
+| D33 | Avant un import : **« Sauvegarder d’abord ce téléphone » est le bouton principal**. | 2026-12-25 |
+| D34 | Transfert direct d’un téléphone Android à l’autre : **laissé possible** (BUG-001). | 2026-12-25 |
+| D35 | iPhone : **un petit module local exclut la base de la sauvegarde iCloud**, dans un ticket à part, avant toute diffusion sur iPhone (BUG-001). | 2026-12-25 |
 
 ## 3. Principes produit
 
@@ -239,7 +250,7 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 ### 6.4 Batteries (BAT)
 
 **BAT-1 (M)** — En tant que pilote, je veux enregistrer mes batteries, afin de suivre leur usure.
-- Champs : nom ou numéro, nombre d'éléments (S), capacité (mAh), C, marque, date d'achat, prix (facultatif), poids.
+- Champs : nom ou numéro, nombre d'éléments (S), capacité (mAh), type (lipo, LiHV, Li-ion ; facultatif, jamais deviné : PO, 2026-12-25 [P]), C, marque, date d'achat, prix (facultatif), poids.
 - Ajout en série : créer N batteries identiques en une fois (ex. « 6 × 6S 1100 mAh »), numérotées automatiquement.
 
 **BAT-2 (M)** — Je veux un **QR code par batterie** à coller dessus, afin de la retrouver en un scan.
@@ -254,9 +265,11 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 
 **BAT-4 (M)** — Je veux noter l'**état** d'une batterie (« bonne », « gonflée », « à surveiller », « retirée »), afin de ne plus voler avec une batterie dangereuse.
 - Une batterie « gonflée » ou « retirée » est mise en évidence (couleur et mention) et n'apparaît plus dans les choix par défaut.
+- Une batterie qui a été notée gonflée ne redevient « Bonne » ou « À surveiller » qu'après confirmation (PO, 2026-12-25) [P].
 
 **BAT-5 (M)** — Je veux un **rappel de mise en stockage**, afin de ne pas laisser une batterie chargée trop longtemps.
 - Je peux marquer une batterie « chargée » (au scan ou à la main).
+- (D30) Je peux marquer plusieurs batteries d'un coup, chargées ou en stockage.
 - Si elle reste « chargée » X jours (X réglable, 2 par défaut, D12), l'appli envoie une notification sur le téléphone (textes exacts : §6.6).
 - La notification marche sans réseau.
 - Précisions du PO (2026-12-25) [P] :
@@ -320,7 +333,13 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `glossaire.tension_stockage` | glossaire dans l'appli | Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler. |
 | `glossaire.batterie_gonflee` | glossaire dans l'appli | Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec. |
 
-Proposition à valider par le porteur (hors critères actuels de BAT-3, donc **non obligatoire au MVP**) : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». »
+Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote expérimenté. Textes exacts : `docs/design/maquettes-024-028.md` §8.3. Un test compare le tableau ci-dessus à `fr.json` : **chaque ticket ajoute ses textes aux deux endroits en même temps**, et met à jour le nombre de lignes attendu par `tests/outillage/textes-batteries.test.ts`.
+- 024 : `bat.illisible.texte`, `bat.etat.quitter_gonflee`, `bat.etat.a_ete_gonflee`, `bat.supprimer.question_gonflee`.
+- 025 : `bat.planche.decoupe`.
+- 027 : `bat.fiche.charge_sans_date.aide`.
+- 028 : `bat.ri.aide`, `bat.ri.limite`, `bat.ri.arret_gonflee`.
+
+**Pas au MVP, décidé par le porteur le 2026-12-25 (D31).** Proposition gardée pour plus tard : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». » Recommandation du PO du 2026-12-25 (choix B3), si le porteur accepte : pas au MVP. Le type de batterie est facultatif : le message manquerait souvent, et son absence pourrait rassurer à tort. S'il est fait un jour, seulement pour une batterie notée « Lipo ».
 
 Validé par le porteur le 2026-12-25 (proposition du PO) : `bat.etat.a_surveiller.aide` citait « léger gonflement » et disait d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Nouveau texte, reporté dans le tableau : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». »
 
