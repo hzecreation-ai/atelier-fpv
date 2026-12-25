@@ -98,7 +98,7 @@ Pourquoi pas A : elle retire 31 % des « ok », dont environ 8 sur 10 manifestem
 ## Hélice aux dimensions incomplètes
 - **Catalogue** : 1 hélice, la Gemfan 1609-4 (75 mm, pas inconnu). 14 combinaisons moteur + S sont « ok » sur la fiche, soit 30 builds avec un ESC. Aucune dimension ne manque dans les 91 essais.
 - **Pièces saisies par le pilote** : le cas sera plus fréquent.
-- **Proposition** : une dimension inconnue compte comme « plus grande » et le courant prudent n'est pas calculable → « non vérifié ». Ces 30 builds perdent leur « ok » (déjà comptés dans A et D ; C les juge à + 25 %, et B en retirerait 26 sans tenir compte du pas, au lieu des 30 comptés). Sans aucun essai au S du build ou plus, rien ne change.
+- **Proposition** : une dimension inconnue compte comme « plus grande » et le courant prudent n'est pas calculable → « non vérifié ». Ces 30 builds perdent leur « ok » (déjà comptés dans A et D ; C les juge à + 25 % ; B, qui ignore le pas, en retire 26). Sans aucun essai au S du build ou plus, rien ne change.
 
 ## Essai sans aucune mesure lisible (m1 de la QA)
 Un essai au S du build sans courant lisible valide la fiche. Aucun cas dans le catalogue, impossible pour une pièce perso ; possible par un quad importé.
