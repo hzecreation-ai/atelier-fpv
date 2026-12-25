@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005, 034.
 - Branche : `feature/008-catalogue-whoops` (partie du travail du 006)
-- Statut : **à corriger** (revue + QA rouge, 2026-12-25)
+- Statut : **en revue** (corrigé après la revue + QA rouge du 2026-12-25)
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -23,7 +23,7 @@ Ajouter au catalogue embarqué les pièces courantes des whoops 65 et 75 mm, don
 | Catégorie | Ajoutées | Données absentes |
 |---|---|---|
 | Châssis | 18 (10 en 65 mm, 8 en 75 mm) | entraxe moteur (11), hélice (8), entraxe de pile (3), caméra (17) |
-| Moteurs | 27 | tableau (4 Happymodel), courant maximal (4 Happymodel, BETAFPV 0702 II), entraxe (4 Happymodel, 3 VCI) |
+| Moteurs | 27 | tableau (4 Happymodel), courant maximal (4 Happymodel, BETAFPV 0702 II, T-Motor M0802 V2), entraxe (4 Happymodel) |
 | Hélices | 25 | pas (Gemfan 1609-4) |
 | ESC | 0 | pas d'ESC séparé courant dans ces tailles : il est sur la carte AIO |
 | FC (toutes AIO) | 14 | courant continu (6), entraxe (2) |
@@ -75,16 +75,10 @@ Essais publiés sans les gaz, donc absents du catalogue, mais lisibles en pouss�
 - **007 en parallèle** : il modifiera aussi la fin des neuf fichiers et `versionCatalogue`. Conflit attendu à la fusion : garder les deux ajouts et choisir une version supérieure. Doublons possibles entre les deux tickets : DJI O4, GEPRC TAKER F405 20A.
 
 ### Courants maximaux (règle ajoutée par la revue du 006)
-Les 27 moteurs ont été revérifiés. Les 22 `courant_max_a` restants sont publiés pour ce KV précis et aucun n'est inférieur au plus fort courant de ses essais. Celui du BETAFPV 0702 II, tiré du tableau et non annoncé, est retiré. Le test bloquant du 006 arrivera à la fusion.
+Les 27 moteurs ont été revérifiés. Les 21 `courant_max_a` restants sont publiés pour ce KV précis et aucun n'est inférieur au plus fort courant de ses essais. Celui du BETAFPV 0702 II, tiré du tableau et non annoncé, est retiré. Celui du T-Motor M0802 V2 aussi, après la revue : deux boutiques se contredisent. Le test bloquant du 006 arrivera à la fusion.
 
-### Source lue une seule fois, à relire dans un navigateur (57 pièces)
-Toutes viennent de Pyrodrone, signalée par la revue du 006 pour sa vérification anti-robot. Elle ne s'est pas affichée pendant nos lectures et rien n'a été contourné. Les images des tableaux ont été relues deux fois, mais à partir d'un seul téléchargement.
-- Moteurs (22) : tous les BETAFPV, VCI et RCinPower ; T-Motor M0703 et M0802 V2.
-- Batteries (15) : tous les BETAFPV LAVA et LAVA II ; GNB 1S 300 (60C et 80C), 380, 450, 530 et 550 mAh ; Dogcom 330 mAh.
-- VTX (8) : OVX306, Air VTX, Unify Pro32 Nano, Nano400, Reaper Nano V2, RAD Whoop, Send T400, SucceX Whoop.
-- Caméras (5) : RunCam Nano 2 et Atom-W ; BETAFPV C03, Air Camera 4:3 et 16:9.
-- Châssis (4) : Meteor65 Pro, Meteor75 V2, Meteor75 Pro, Meteor75 Pro II.
-- Hélices (3) : T-Motor M12199 ; HQProp Ultralight 1.2x1.2x2 et 1.6x1.2x2.
+### Pièces à relire dans un navigateur
+Voir la liste de la revue, moteurs exceptés : ils sont tous relus (« Corrections après la revue »).
 
 ### Pièces laissées de côté
 | Pièces | Raison |
@@ -197,3 +191,43 @@ Cette liste remplace celle de la réalisation (57 pièces).
 
 ### Non vérifié
 Les 60 pièces et 20 tableaux ci-dessus ; appareil (aucun écran) ; CI (pas de dépôt distant).
+
+## Corrections après la revue (2026-12-25)
+
+### Les 20 tableaux restants : 20 confirmés, 0 retiré, 0 restant
+Comparés point par point (gaz, courant, poussée, tension, hélice) avec l'image affichée par une autre boutique lisible. Aucun écart. Ces images viennent du fabricant du moteur : c'est une seconde lecture de la même publication, pas un second essai.
+
+| Moteur | Tableaux | Seconde source |
+|---|---|---|
+| VCI 0702 Pro DB 23000KV | 1 | [Rotorama](https://www.rotorama.com/product/vci-0702-pro-db-23000kv-4ks) |
+| VCI 0702 Pro DB 27000KV | 1 | [Rotorama](https://www.rotorama.com/product/vci-0702-pro-db-27000kv-4ks) |
+| VCI 0702 Pro DB 30000KV | 1 | [Rotorama](https://www.rotorama.com/product/vci-0702-pro-db-30000kv-4ks) |
+| RCinPower GTS V3 1003 10000, 18000 et 22000KV | 9 | [RCDrone](https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor) |
+| T-Motor M0703 19000KV | 1 | [Rotorama](https://www.rotorama.com/product/t-motor-m0703-19000kv) |
+| T-Motor M0802 V2 22000KV | 3 | [Rotorama](https://www.rotorama.com/product/t-motor-m0802-ii-22000kv) |
+| T-Motor M1002 18000KV | 3 | [Rotorama](https://www.rotorama.com/product/t-motor-m1002-18000kv) |
+| BETAFPV 0702 II 30000KV | 1 | [1dronas](https://1dronas.lt/en/produktas/betafpv-0702se-ii-brushless-motors-4-vnt/) |
+
+Il ne reste donc aucun tableau à contrôler dans un navigateur.
+
+### Les trois doutes
+- **M0802 V2** : tableaux gardés. L'image porte « 22000KV » sur chaque essai et Rotorama la publie pour le 22000KV, sous le nom M0802II. **`courant_max_a` retiré** : 4,4 A chez Pyrodrone, 5,39 A chez [HobbyRC](https://www.hobbyrc.co.uk/t-motor-m0802ii-22000kv-whoop-motor) pour le M0802II 22000KV. Le site T-Motor refuse la lecture automatique (403).
+- **M1002** : levé. Le tableau de Rotorama est marqué 18000KV et [Kiwiquads](https://www.kiwiquads.co.nz/product/t-motor-m1002-18000kv-brushless-motor-for-75mm-tinywhoop) confirme 5,16 A et 2,4 g pour ce KV. Les autres chiffres concernent les 19000KV et 22000KV (vus dans des extraits de recherche seulement). Remarque corrigée.
+- **VCI 30000KV** : levé. L'image VCI dit 5,9 A et 1,49 g ; 3,8 A et 1,47 g sont ceux de la fiche du 23000KV.
+
+### Autres corrections
+- OVX306 : 1,5 g, source Happymodel.
+- Source passée au fabricant après lecture de chaque page, valeurs identiques : RCinPower 0802 et 1002 (6), OVX300, Mobula7 V4, RAD Whoop, cinq hélices HQProp.
+- Gemfan 1609-4 : bonne adresse.
+- Air65 Champion : 2,08 g gardé (édition weBLEEDfpv) ; les 2,20 g de Rotorvillage sont en remarque, sans pouvoir dire si c'est la même version.
+- VCI : entraxe `[6.6, 6.6]` pour les trois KV, lu sur le dessin de chaque fiche.
+
+### Pour la revue
+- Seules valeurs techniques changées : poids OVX306, entraxe des trois VCI, courant maximal du M0802 V2 (retiré).
+- Aucune page protégée ou interdite par `robots.txt` n'a été contournée.
+- Restent non relues les pièces des autres catégories listées par la revue (châssis, hélices, FC, batteries, caméras, VTX).
+
+### Résultats
+`npx jest src/catalogue` : 149 tests verts. `npm run verifier` : types et lint sans erreur, **54 suites, 2 047 tests verts** (6 ignorés, déjà présents), `expo-doctor` 20/20.
+
+Non vérifié sur appareil : aucun écran dans ce ticket.
