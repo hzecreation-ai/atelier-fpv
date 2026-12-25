@@ -9,7 +9,7 @@ import type { AnalyseValide } from './import';
 
 /** Données de ce téléphone absentes du fichier, ou différentes. Ce que le fichier a en plus n'en est pas une. */
 export interface Pertes {
-  /** Sauf les gonflées, rendues à part dans `etats.gonfleesDisparues`. */
+  /** Sauf les gonflées et les illisibles, rendues à part : `etats.gonfleesDisparues` et `etats.illisiblesDisparues`. */
   batteries: LigneNommee[];
   /** Archivés compris. */
   quads: LigneNommee[];
@@ -65,7 +65,7 @@ export function comparerSauvegarde(
   const etats = comparerEtats(ici.batteries, donnees.batteries);
   const pertes: Pertes = { batteries: [], quads: [], builds: [], pieces: [], cycles: 0, autres: false };
   const batterieGardee = chercherBatteries(donnees.batteries);
-  const gonflees = new Set(etats.gonfleesDisparues.map(({ id }) => id));
+  const aPart = new Set([...etats.gonfleesDisparues, ...etats.illisiblesDisparues].map(({ id }) => id));
   const gardees = new Set(ici.batteries.filter(batterieGardee).map((ligne) => ligne.id));
   /** Lignes d'ici perdues et annoncées par leur nom, sous la forme « table/identifiant ». */
   const nommees = new Set<string>();
@@ -77,7 +77,7 @@ export function comparerSauvegarde(
       case 'batteries': {
         if (batterieGardee(ligne)) return false;
         const batterie = nommer(table, ligne);
-        if (!gonflees.has(batterie.id)) pertes.batteries.push(batterie);
+        if (!aPart.has(batterie.id)) pertes.batteries.push(batterie);
         break;
       }
       case 'quads':
@@ -120,6 +120,6 @@ export function comparerSauvegarde(
     return { situation: 'telephone_vide', etats, pertes };
   }
   const { cycles, autres, ...listes } = pertes;
-  const rien = !autres && cycles === 0 && gonflees.size === 0 && Object.values(listes).every((l) => l.length === 0);
+  const rien = !autres && cycles === 0 && aPart.size === 0 && Object.values(listes).every((l) => l.length === 0);
   return { situation: rien ? 'aucune_perte' : 'pertes', etats, pertes };
 }

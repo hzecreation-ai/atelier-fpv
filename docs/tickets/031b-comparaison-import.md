@@ -74,14 +74,31 @@ Si la lecture des états échoue dans la transaction, l'import échoue et rien n
 - Lecture de la base en échec : passer `null` à `comparerSauvegarde`. Ne mettre `piloteAvertiBaseIllisible` à `true` que si `sauvegarde.perte.inconnue` a été affiché.
 - `etats` à `null` dans le résultat de l'import : rien n'a pu être comparé.
 - Chaque état annoncé porte `nom` (numéro du fichier, donc d'après l'import) et `nomIci` (numéro sur ce téléphone). S'ils diffèrent, montrer `nomIci` avant l'import : c'est celui que le pilote connaît.
-- `pertes.batteries` ne contient pas les gonflées : elles sont dans `etats.gonfleesDisparues`.
+- `pertes.batteries` ne contient ni les gonflées ni les illisibles : elles sont dans `etats.gonfleesDisparues` et `etats.illisiblesDisparues`.
+- `sauvegarde.apres.refaire` : à afficher si `etats.gardes` n'est pas vide.
 - Les listes suivent l'ordre d'enregistrement ; l'écran les trie comme celles de l'appli.
 
-### À confirmer par le PO
-1. Deux batteries d'ici, une « Gonflée » et une « Retirée », pour une « Bonne » du fichier : « Gonflée » est gardée, car elle seule dit de ne pas recharger. La fiche ne tranche pas l'égalité.
-2. État plus grave dans le fichier que ici : il est pris, et compte seulement dans « autres changements ».
-3. Batterie à l'état illisible ici **et** absente du fichier : nommée dans les pertes, sans dire que son état était illisible.
-4. Après un état gardé, `derniere_sauvegarde` vaut toujours la date du fichier, alors que celui-ci ne contient pas cet état. Règle du 011 non changée.
+### Réponses du PO (2026-12-25) [P]
+1. Une « Gonflée » et une « Retirée » ici, « Bonne » dans le fichier : « Gonflée » est gardée. Accepté.
+2. « Gonflée » dans le fichier et pas ici : annoncée avant et après, dans `etats.gonfleesDuFichier`, même si l'état d'ici est illisible. « À surveiller » et « Retirée » restent dans « autres changements ».
+3. État illisible ici et batterie absente du fichier : `etats.illisiblesDisparues`, et plus dans `pertes.batteries`.
+4. Un état gardé : `derniere_sauvegarde` est effacée, dans la transaction, d'après les états réellement gardés.
+
+Critères ajoutés :
+- [ ] « Bonne », « À surveiller », « Retirée » ou illisible ici, « Gonflée » dans le fichier : dans la nouvelle liste, avant et après ; jamais dans `illisibles`. « Gonflée » des deux côtés : absente de la liste.
+- [ ] État illisible ici et batterie absente du fichier : dans sa liste, avant et après, une seule fois, et la situation est `pertes`.
+- [ ] Un état gardé : `derniere_sauvegarde` absente après l'import. Aucun état gardé, fichier complet : date du fichier.
+- [ ] Batterie passée « Gonflée » entre la comparaison et l'import : la date est effacée aussi.
+
+Textes pour 031d, **pas encore dans `fr.json`**. Ces lignes ne sont jamais repliées dans « Tout voir ».
+
+| Clé | Où | Texte exact |
+|---|---|---|
+| `sauvegarde.import.etat_gonflee_fichier` | « État de tes batteries » | Batterie {nom} : gonflée dans le fichier. Elle sera notée « Gonflée » après l'import. Ne la recharge pas. |
+| `sauvegarde.apres.etat_gonflee_fichier` | bilan | Batterie {nom} : notée « Gonflée », comme dans le fichier. Ne la recharge pas. |
+| `sauvegarde.perte.batterie_illisible` | pertes, après les gonflées | Batterie {nom}, avec son historique. L'appli n'arrive pas à lire son état : vérifie-la avant de la recharger. |
+| `sauvegarde.apres.batterie_illisible` | bilan | Batterie {nom} : elle n'est pas dans le fichier, et l'appli n'arrivait pas à lire son état. Vérifie-la avant de la recharger. |
+| `sauvegarde.apres.refaire` | bilan, après les états gardés | Fais une nouvelle sauvegarde : celle que tu viens d'importer ne contient pas les états gardés. |
 
 ### Comment tester
 `npx jest tests/sauvegarde`
@@ -93,3 +110,6 @@ Si la lecture des états échoue dans la transaction, l'import échoue et rien n
 
 ### À la fusion du 047
 Conflits possibles dans `docs/tests.md`, `docs/architecture.md` et `revue-robustesse.test.ts`. La comparaison parcourt les colonnes de la base : celles du 047 seront prises sans changement. Relancer `tests/sauvegarde` après la fusion.
+
+### Complément après les réponses du PO (2026-12-25)
+Branche mise à jour avec `develop`. Types et lint sans erreur, **96 suites, 4 578 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi. 10 contre-épreuves sur 10 détectées sur les trois corrections, code restauré.

@@ -56,7 +56,14 @@ describe.each([
     const { etats, pertes, apres: obtenu } = await comparerPuisImporter(telephone, analyse);
     expect(obtenu.batteries[0].etat).toBe(apres);
     expect(pertes.batteries).toEqual([]);
-    expect([etats.illisibles, etats.gonfleesDisparues]).toEqual([[], []]);
+    expect([etats.illisibles, etats.gonfleesDisparues, etats.illisiblesDisparues]).toEqual([[], [], []]);
+    // Gonflée dans le fichier et pas ici : annoncée.
+    expect(etats.gonfleesDuFichier).toEqual(
+      fichier === 'gonflee' && ici !== 'gonflee' ? [{ id: B.id, nom: B.numero, nomIci: B.numero, ici }] : [],
+    );
+    const dates = (d: Donnees) => d.reglages.filter((r) => r.cle === 'derniere_sauvegarde').map((r) => r.valeur);
+    expect(dates(attendu)).toEqual([reference.exporteLe]);
+    expect(dates(obtenu)).toEqual(apres === fichier ? [reference.exporteLe] : []);
 
     if (apres === fichier) {
       // État du fichier : rien d'ajouté ni de modifié.
@@ -65,13 +72,14 @@ describe.each([
       return;
     }
     expect(etats.gardes).toEqual([{ id: B.id, nom: B.numero, nomIci: B.numero, ici, fichier }]);
-    // Tout vient du fichier, sauf l'état, sa date et un seul événement.
+    // Tout vient du fichier, sauf l'état, sa date, un seul événement, et la date de sauvegarde effacée.
     const [batterie, ...autres] = attendu.batteries;
     const evenement = { id: expect.stringMatching(/^neuf-/), batterie_id: B.id, date: MAINTENANT, type: 'etat', valeur: ici };
     expect(obtenu).toEqual({
       ...attendu,
       batteries: [{ ...batterie, etat: ici, modifie_le: MAINTENANT }, ...autres],
       evenementsBatteries: [...attendu.evenementsBatteries, evenement],
+      reglages: attendu.reglages.filter((r) => r.cle !== 'derniere_sauvegarde'),
     });
   });
 });
@@ -118,6 +126,38 @@ describe('deux batteries d’ici pour une seule du fichier', () => {
       expect(etats).toMatchObject({ gardes: [{ id: B.id, ici: 'gonflee' }], illisibles: [] });
     },
   );
+});
+
+it.each<[string, string, unknown[]]>([
+  ['bonne', 'gonflee', []],
+  ['gonflee', 'bonne', []],
+  ['bonne', 'retiree', [{ id: B.id, nom: B.numero, nomIci: 'B-900', ici: 'retiree' }]],
+])('gonflée dans le fichier, « %s » et « %s » ici : annoncée sauf si l’une l’est déjà', async (parId, parCode, attendu) => {
+  const telephone = await creerTelephone(avecEtat(parId, (d) => {
+    d.batteries.push({ ...d.batteries[0], id: ID_ICI, etat: parCode, numero: 'B-900' });
+    d.batteries[0].code = 'HJKLMNP2';
+  }));
+  const { etats } = await comparerPuisImporter(telephone, avecEtat('gonflee'));
+  expect(etats.gonfleesDuFichier).toEqual(attendu);
+});
+
+it('illisible ici, gonflée dans le fichier : annoncée gonflée, jamais « à vérifier »', async () => {
+  const telephone = await creerTelephone(avecEtat('bonne'));
+  await abimerEtat(telephone, B.id);
+  const { etats, apres } = await comparerPuisImporter(telephone, avecEtat('gonflee'));
+  expect(etats.gonfleesDuFichier).toEqual([{ id: B.id, nom: B.numero, nomIci: B.numero, ici: null }]);
+  expect(etats.illisibles).toEqual([]);
+  expect(apres.batteries[0].etat).toBe('gonflee');
+});
+
+it('illisible ici et absente du fichier : dans sa liste, avant et après, une seule fois', async () => {
+  const telephone = await creerTelephone(avecEtat('bonne'));
+  await abimerEtat(telephone, B.id);
+  const { situation, etats, pertes } = await comparerPuisImporter(telephone, lireFichier((d) => retirerBatterie(d, B.id)));
+  expect(situation).toBe('pertes');
+  expect(etats).toMatchObject({ illisiblesDisparues: [{ id: B.id, nom: B.numero }], illisibles: [], gonfleesDisparues: [] });
+  // Son historique est annoncé avec elle.
+  expect(pertes).toEqual({ batteries: [], quads: [], builds: [], pieces: [], cycles: 0, autres: false });
 });
 
 it('une batterie d’ici pour deux du fichier : les deux gardent son état', async () => {
@@ -171,6 +211,8 @@ it('passée « Gonflée » entre la comparaison et l’import : elle le reste, e
   const [{ etats }] = await Promise.all([importer(telephone, analyse), changement]);
   expect(etats?.gardes).toMatchObject([{ id: B.id, ici: 'gonflee', fichier: 'bonne' }]);
   expect((await telephone.depots.batteries.lire(B.id))?.etat).toBe('gonflee');
+  // Décidé d'après l'état réellement gardé, pas d'après la comparaison.
+  expect(await telephone.depots.reglages.lire('derniere_sauvegarde')).toBeNull();
 });
 
 describe('tout ou rien', () => {
