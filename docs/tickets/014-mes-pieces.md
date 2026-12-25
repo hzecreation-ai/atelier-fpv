@@ -168,6 +168,8 @@ Deuxième passe, après les réponses du PO : textes appliqués, un test par mes
 
 ## Revue + QA (2026-12-25)
 
+**Verdict : vert**, pour 86bce5c et les réponses du PO (7fbd4f2), avant réunion avec le 045. Aucun défaut bloquant. Remarque 3 à corriger avant la première mise à jour diffusée ; les autres sont mineures. **Non vérifié sur appareil.**
+
 ### Première passe, sur 86bce5c
 Types, lint, expo-doctor (20/20) et export Android + iOS verts ; 86 suites, 4 020 tests réussis, dont 13 ajoutés (`tests/ui/mes-pieces-limites.test.tsx`).
 
@@ -188,3 +190,15 @@ Captures regardées : les 28 vues à 360 (nuit et terrain), et en terrain à 320
 **045** : côté écran, c'est bien une ligne (`CHAMPS_ENTRAXE`) et l'exception du test à retirer. Elle ne compile qu'une fois le champ ajouté au schéma, au modèle, aux bornes et à `CHAMPS_LIES`, comme prévu dans sa fiche. Essayé avec ces ajouts, puis annulé : types et 543 tests verts.
 
 Contre-épreuves (13, code restauré) : 12 font échouer un test. Champ vide lu 0, plage inversée, borne qui perd sa place, prix 0 oublié, garde du double appui, échec muet, retour Android, brouillon non effacé, arrière-plan, catégorie déverrouillée, base illisible, « Annuler » sans effet. La 13e, tableau de poussée non transmis à une correction, ne change rien : `correction.ts` ignore déjà ce champ.
+
+### Deuxième passe, réponses du PO (7fbd4f2)
+Types, lint, expo-doctor (20/20) et export verts ; 86 suites, 4 040 tests réussis. Quatre comptent comme réussis parce que leur défaut est toujours là (`it.failing`, remarques 1 à 4).
+
+- Textes conformes mot pour mot aux réponses du PO ; chaque message arrive sur le bon champ. Catégorie bloquée : texte présent dans un build, absent sans build ou si leur nombre est inconnu.
+- Contre-épreuves (4, code restauré), toutes détectées : texte de catégorie absent, texte affiché à tort, ancien texte de base illisible, message des éléments.
+- Captures 01, 25 et 29 à 34 regardées à 360 (nuit et terrain), et en terrain à 320, 412 × 2 et 320 × 2. Conformes. En 412 × 2 terrain, 01, 25 et 34 étaient vides : prises avant la fin du chargement. Refaites, les pages s'affichent en entier, mais avec des couleurs faussées par le navigateur.
+
+**Reste à contre-vérifier** : la réunion avec le 045, conflit dans `src/ui/catalogue/caracteristiques.ts`, résolu par le développeur.
+
+### Non vérifié
+Galaxy S25 et iPhone : clavier à virgule, champ visible clavier ouvert, bouton retour réel, appli tuée en pleine saisie, TalkBack et VoiceOver, moins d'une minute pour une carte tout-en-un. Le retour Android et le brouillon sont vérifiés par des tests seulement ; le glissement iPhone est coupé dans le code, non essayé.
