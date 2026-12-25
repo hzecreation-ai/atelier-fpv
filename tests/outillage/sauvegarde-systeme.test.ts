@@ -25,7 +25,15 @@ beforeAll(() => {
   const sortie = execFileSync(
     process.execPath,
     [`${process.cwd()}/node_modules/expo/bin/cli`, 'config', '--json', '--type', 'introspect'],
-    { cwd: process.cwd(), encoding: 'utf8', maxBuffer: 50_000_000 },
+    {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+      maxBuffer: 50_000_000,
+      // Jest ne peut pas interrompre un appel synchrone : la commande a son propre délai.
+      timeout: 50_000,
+      // Sans cela, la commande envoie des statistiques d'usage à Expo à chaque passage des tests.
+      env: { ...process.env, EXPO_NO_TELEMETRY: '1' },
+    },
   );
   configuration = JSON.parse(sortie);
 }, 60_000);
