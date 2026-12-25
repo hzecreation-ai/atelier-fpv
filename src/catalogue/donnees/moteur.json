@@ -3386,6 +3386,1561 @@
         "remarque": "Essais publiés sans les gaz : tableau non saisi.",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "moteur-t-motor-f60pro-v-2207-5-1750kv",
+      "categorie": "moteur",
+      "nom": "F60PRO V 2207.5 1750KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 34.3,
+      "caracteristiques": {
+        "taille": "2207.5",
+        "kv": 1750,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 40.5,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.8,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 222.9, "courant_a": 2.1 },
+              { "gaz_pct": 40, "poussee_g": 565, "courant_a": 6.8 },
+              { "gaz_pct": 60, "poussee_g": 877.6, "courant_a": 13.2 },
+              { "gaz_pct": 80, "poussee_g": 1340, "courant_a": 22.1 },
+              { "gaz_pct": 100, "poussee_g": 1829.2, "courant_a": 37.7 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f60prov-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723173324612957.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "s_max 6 déduit de « Voltage 25.2V » ; le titre dit « 4-6S » pour la gamme. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5147-3 non saisi : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f60pro-v-2207-5-1950kv",
+      "categorie": "moteur",
+      "nom": "F60PRO V 2207.5 1950KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.9,
+      "caracteristiques": {
+        "taille": "2207.5",
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 49.3,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 254.8, "courant_a": 2.4 },
+              { "gaz_pct": 40, "poussee_g": 639.2, "courant_a": 8.5 },
+              { "gaz_pct": 60, "poussee_g": 981, "courant_a": 16.1 },
+              { "gaz_pct": 80, "poussee_g": 1530.8, "courant_a": 28.2 },
+              { "gaz_pct": 100, "poussee_g": 1958.3, "courant_a": 46.9 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f60prov-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723173324612957.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "s_max 6 déduit de « Voltage 25.2V » ; le titre dit « 4-6S » pour la gamme. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5147-3 non saisi : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f60pro-v-2207-5-2020kv",
+      "categorie": "moteur",
+      "nom": "F60PRO V 2207.5 2020KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.8,
+      "caracteristiques": {
+        "taille": "2207.5",
+        "kv": 2020,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 52.7,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 260.9, "courant_a": 2.6 },
+              { "gaz_pct": 40, "poussee_g": 654.2, "courant_a": 9.3 },
+              { "gaz_pct": 60, "poussee_g": 1014.5, "courant_a": 17.3 },
+              { "gaz_pct": 80, "poussee_g": 1558, "courant_a": 31.1 },
+              { "gaz_pct": 100, "poussee_g": 1973.4, "courant_a": 51.1 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f60prov-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723173324612957.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "s_max 6 déduit de « Voltage 25.2V » ; le titre dit « 4-6S » pour la gamme. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5147-3 non saisi : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f60pro-v-2207-5-2550kv",
+      "categorie": "moteur",
+      "nom": "F60PRO V 2207.5 2550KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.3,
+      "caracteristiques": {
+        "taille": "2207.5",
+        "kv": 2550,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 50.7,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.3,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 192.6, "courant_a": 2.9 },
+              { "gaz_pct": 40, "poussee_g": 496.7, "courant_a": 9.2 },
+              { "gaz_pct": 60, "poussee_g": 779.9, "courant_a": 16.9 },
+              { "gaz_pct": 80, "poussee_g": 1151.2, "courant_a": 29 },
+              { "gaz_pct": 100, "poussee_g": 1610.7, "courant_a": 47.6 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f60prov-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723173324612957.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "s_max 4 déduit de « Voltage 16.8V » ; le titre dit « 4-6S » pour la gamme. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5147-3 non saisi : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f60pro-v-lv-1950kv",
+      "categorie": "moteur",
+      "nom": "F60PRO V-LV 1950KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 32.4,
+      "caracteristiques": {
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 48.3,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 255.1, "courant_a": 2.4 },
+              { "gaz_pct": 40, "poussee_g": 637.9, "courant_a": 8.2 },
+              { "gaz_pct": 60, "poussee_g": 981.1, "courant_a": 16.1 },
+              { "gaz_pct": 80, "poussee_g": 1548.4, "courant_a": 27.8 },
+              { "gaz_pct": 100, "poussee_g": 1995.8, "courant_a": 45.6 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f60prov-lv-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essais T5146-3, T5147-3 et HQ R35-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f60pro-v-lv-2020kv",
+      "categorie": "moteur",
+      "nom": "F60PRO V-LV 2020KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 32.1,
+      "caracteristiques": {
+        "kv": 2020,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 53.1,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 277.9, "courant_a": 2.6 },
+              { "gaz_pct": 40, "poussee_g": 688.5, "courant_a": 9.4 },
+              { "gaz_pct": 60, "poussee_g": 1052.4, "courant_a": 17.7 },
+              { "gaz_pct": 80, "poussee_g": 1618.5, "courant_a": 31.4 },
+              { "gaz_pct": 100, "poussee_g": 2063, "courant_a": 50.9 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f60prov-lv-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essais T5146-3, T5147-3 et HQ R35-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f40pro-v-2306-8-1950kv",
+      "categorie": "moteur",
+      "nom": "F40PRO V 2306.8 1950KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 34.5,
+      "caracteristiques": {
+        "taille": "2306.8",
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 55.5,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.4,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 271.1, "courant_a": 2.8 },
+              { "gaz_pct": 40, "poussee_g": 645.9, "courant_a": 9.1 },
+              { "gaz_pct": 60, "poussee_g": 1004.2, "courant_a": 16.7 },
+              { "gaz_pct": 80, "poussee_g": 1554.9, "courant_a": 31 },
+              { "gaz_pct": 100, "poussee_g": 1924.6, "courant_a": 52.6 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f40pro-5-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/141723604941390731.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f40pro-v-2306-8-2150kv",
+      "categorie": "moteur",
+      "nom": "F40PRO V 2306.8 2150KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.7,
+      "caracteristiques": {
+        "taille": "2306.8",
+        "kv": 2150,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 65.6,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.3,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 311, "courant_a": 3.4 },
+              { "gaz_pct": 40, "poussee_g": 734.1, "courant_a": 11.6 },
+              { "gaz_pct": 60, "poussee_g": 1154, "courant_a": 20.1 },
+              { "gaz_pct": 80, "poussee_g": 1641, "courant_a": 37.7 },
+              { "gaz_pct": 100, "poussee_g": 2026.4, "courant_a": 63 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f40pro-5-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/141723604941390731.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-slatts-2306-3-1700kv",
+      "categorie": "moteur",
+      "nom": "Slatts 2306.3 1700KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 34.1,
+      "caracteristiques": {
+        "taille": "2306.3",
+        "kv": 1700,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 34.7,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 4.9, "pas_po": 3.7, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 160.1, "courant_a": 1.7 },
+              { "gaz_pct": 40, "poussee_g": 471.5, "courant_a": 5.9 },
+              { "gaz_pct": 60, "poussee_g": 783.2, "courant_a": 11.6 },
+              { "gaz_pct": 80, "poussee_g": 1244.4, "courant_a": 23.8 },
+              { "gaz_pct": 100, "poussee_g": 1468.9, "courant_a": 34.6 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/slattfpv-2306_3-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723513502973678.jpg", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html"],
+        "remarque": "s_max déduit de « Voltage 25.2V ». Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Hélice « HQ J37-3 » : HQProp Juicy J37 4.9x3.7x3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-slatts-2306-3-2500kv",
+      "categorie": "moteur",
+      "nom": "Slatts 2306.3 2500KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.8,
+      "caracteristiques": {
+        "taille": "2306.3",
+        "kv": 2500,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 38.7,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 4.9, "pas_po": 3.7, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.3,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 120.9, "courant_a": 2.1 },
+              { "gaz_pct": 40, "poussee_g": 392.9, "courant_a": 7.4 },
+              { "gaz_pct": 60, "poussee_g": 634.9, "courant_a": 13.4 },
+              { "gaz_pct": 80, "poussee_g": 1017.2, "courant_a": 26.1 },
+              { "gaz_pct": 100, "poussee_g": 1280.8, "courant_a": 38.7 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/slattfpv-2306_3-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723513502973678.jpg", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html"],
+        "remarque": "s_max absent : la fiche annonce 25.2V, mais les essais de ce KV sont faits à 16.8V (4S). Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Hélice « HQ J37-3 » : HQProp Juicy J37 4.9x3.7x3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_ambigu", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-its-2306-5-1750kv",
+      "categorie": "moteur",
+      "nom": "IT'S 2306.5 1750KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.4,
+      "caracteristiques": {
+        "taille": "2306.5",
+        "kv": 1750,
+        "entraxe_mm": [16, 16],
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.5,
+            "points": [
+              { "gaz_pct": 10, "poussee_g": 30.3, "courant_a": 0.3 },
+              { "gaz_pct": 20, "poussee_g": 115.7, "courant_a": 1 },
+              { "gaz_pct": 30, "poussee_g": 249.2, "courant_a": 2.3 },
+              { "gaz_pct": 40, "poussee_g": 415.4, "courant_a": 4.4 },
+              { "gaz_pct": 50, "poussee_g": 609.3, "courant_a": 7.3 },
+              { "gaz_pct": 60, "poussee_g": 830.6, "courant_a": 11.3 },
+              { "gaz_pct": 70, "poussee_g": 1075.1, "courant_a": 16.4 },
+              { "gaz_pct": 80, "poussee_g": 1307.5, "courant_a": 22.4 },
+              { "gaz_pct": 90, "poussee_g": 1543.5, "courant_a": 29.1 },
+              { "gaz_pct": 100, "poussee_g": 1678.3, "courant_a": 36.1 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/goods-1352-T-HOBBY+ITS+23065+FPV+Freestyle+Motor+.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723514914987190.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Entraxe lu sur le plan de la page. Courant maximal non saisi : 36 A annoncés, 36,1 A à l'essai. tension_v : tension relevée au point 100 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-p22-6-7-1880kv",
+      "categorie": "moteur",
+      "nom": "P22.6-7 1880KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 36,
+      "caracteristiques": {
+        "kv": 1880,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 39,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 2.9, "pales": 3 },
+            "s": 6,
+            "tension_v": 23,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 92, "courant_a": 0.9 },
+              { "gaz_pct": 30, "poussee_g": 224, "courant_a": 2.3 },
+              { "gaz_pct": 40, "poussee_g": 393, "courant_a": 4.5 },
+              { "gaz_pct": 50, "poussee_g": 575, "courant_a": 7.5 },
+              { "gaz_pct": 60, "poussee_g": 782, "courant_a": 11.6 },
+              { "gaz_pct": 70, "poussee_g": 1011, "courant_a": 16.8 },
+              { "gaz_pct": 80, "poussee_g": 1242, "courant_a": 23.1 },
+              { "gaz_pct": 90, "poussee_g": 1472, "courant_a": 30.7 },
+              { "gaz_pct": 100, "poussee_g": 1629, "courant_a": 37 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 2.7, "pales": 3 },
+            "s": 6,
+            "tension_v": 23,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 106, "courant_a": 1 },
+              { "gaz_pct": 30, "poussee_g": 252, "courant_a": 2.5 },
+              { "gaz_pct": 40, "poussee_g": 426, "courant_a": 4.8 },
+              { "gaz_pct": 50, "poussee_g": 611, "courant_a": 8.1 },
+              { "gaz_pct": 60, "poussee_g": 815, "courant_a": 12.3 },
+              { "gaz_pct": 70, "poussee_g": 1038, "courant_a": 17.7 },
+              { "gaz_pct": 80, "poussee_g": 1263, "courant_a": 24.1 },
+              { "gaz_pct": 90, "poussee_g": 1481, "courant_a": 31.6 },
+              { "gaz_pct": 100, "poussee_g": 1636, "courant_a": 37.9 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p22-6-7-kv1880-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202512/p22.6-7-draw.png.jpg", "https://www.gfprops.com/products/gemfanhurricane5127-3.html"],
+        "remarque": "Stator de 22,6 x 7 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Entraxe lu sur le plan de la page. « HQ 5.1x2.9x3 » : dimensions reprises telles quelles. « GF 5127 » rapprochée de la Gemfan Hurricane 5127-3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-p22-6-7-1980kv",
+      "categorie": "moteur",
+      "nom": "P22.6-7 1980KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 36.5,
+      "caracteristiques": {
+        "kv": 1980,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 43,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 2.9, "pales": 3 },
+            "s": 6,
+            "tension_v": 22.9,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 102, "courant_a": 1.1 },
+              { "gaz_pct": 30, "poussee_g": 244, "courant_a": 2.6 },
+              { "gaz_pct": 40, "poussee_g": 427, "courant_a": 5 },
+              { "gaz_pct": 50, "poussee_g": 616, "courant_a": 8.4 },
+              { "gaz_pct": 60, "poussee_g": 838, "courant_a": 12.8 },
+              { "gaz_pct": 70, "poussee_g": 1081, "courant_a": 18.6 },
+              { "gaz_pct": 80, "poussee_g": 1326, "courant_a": 25.6 },
+              { "gaz_pct": 90, "poussee_g": 1547, "courant_a": 34 },
+              { "gaz_pct": 100, "poussee_g": 1703, "courant_a": 40.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 2.7, "pales": 3 },
+            "s": 6,
+            "tension_v": 22.9,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 115, "courant_a": 1.1 },
+              { "gaz_pct": 30, "poussee_g": 268, "courant_a": 2.8 },
+              { "gaz_pct": 40, "poussee_g": 450, "courant_a": 5.3 },
+              { "gaz_pct": 50, "poussee_g": 654, "courant_a": 9.1 },
+              { "gaz_pct": 60, "poussee_g": 870, "courant_a": 13.8 },
+              { "gaz_pct": 70, "poussee_g": 1098, "courant_a": 19.6 },
+              { "gaz_pct": 80, "poussee_g": 1338, "courant_a": 26.7 },
+              { "gaz_pct": 90, "poussee_g": 1557, "courant_a": 35.3 },
+              { "gaz_pct": 100, "poussee_g": 1727, "courant_a": 42 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p22-6-7-kv1880-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202512/p22.6-7-draw.png.jpg", "https://www.gfprops.com/products/gemfanhurricane5127-3.html"],
+        "remarque": "Stator de 22,6 x 7 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Entraxe lu sur le plan de la page. « HQ 5.1x2.9x3 » : dimensions reprises telles quelles. « GF 5127 » rapprochée de la Gemfan Hurricane 5127-3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-p2207-v3-1750kv",
+      "categorie": "moteur",
+      "nom": "P2207 V3 1750KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 34.2,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1750,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 38.4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-p2207-v3-1950kv",
+      "categorie": "moteur",
+      "nom": "P2207 V3 1950KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 34.3,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
+        "remarque": "Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé. Courant maximal non saisi : 44 A annoncés, 45,1 A à l'essai.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-p2207-v3-2080kv",
+      "categorie": "moteur",
+      "nom": "P2207 V3 2080KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 34.1,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2080,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 44,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-p2207-v3-2550kv",
+      "categorie": "moteur",
+      "nom": "P2207 V3 2550KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 34.2,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2550,
+        "entraxe_mm": [16, 16],
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
+        "remarque": "Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé. Courant maximal non saisi : 43,6 A annoncés, 43,7 A à l'essai.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v3-2207-1950kv",
+      "categorie": "moteur",
+      "nom": "Velox V3 2207 1950KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 37.1,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 45,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v3-2207-2050kv",
+      "categorie": "moteur",
+      "nom": "Velox V3 2207 2050KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 36.8,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2050,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 49.5,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v3-2207-2550kv",
+      "categorie": "moteur",
+      "nom": "Velox V3 2207 2550KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 36.5,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2550,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 41.8,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v3-2306-1750kv",
+      "categorie": "moteur",
+      "nom": "Velox V3 2306 1750KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.8,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 1750,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 34.9,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2306-v3-kv1750-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v3-2306-1950kv",
+      "categorie": "moteur",
+      "nom": "Velox V3 2306 1950KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 33.7,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 41.7,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2306-v3-kv1750-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v3-2306-2550kv",
+      "categorie": "moteur",
+      "nom": "Velox V3 2306 2550KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 32.6,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 2550,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 34.5,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2306-v3-kv1750-fpv-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-pacer-p2406-v4-juicy-2060kv",
+      "categorie": "moteur",
+      "nom": "Pacer P2406 V4 Juicy 2060KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 36,
+      "caracteristiques": {
+        "taille": "2406",
+        "kv": 2060,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 48,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 4.9, "pas_po": 3.7, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.32,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 129, "courant_a": 1.39 },
+              { "gaz_pct": 30, "poussee_g": 283, "courant_a": 3.24 },
+              { "gaz_pct": 40, "poussee_g": 476, "courant_a": 6.05 },
+              { "gaz_pct": 50, "poussee_g": 686, "courant_a": 9.82 },
+              { "gaz_pct": 60, "poussee_g": 938, "courant_a": 15.21 },
+              { "gaz_pct": 70, "poussee_g": 1175, "courant_a": 21.88 },
+              { "gaz_pct": 80, "poussee_g": 1374, "courant_a": 29.18 },
+              { "gaz_pct": 90, "poussee_g": 1578, "courant_a": 37.76 },
+              { "gaz_pct": 100, "poussee_g": 1784, "courant_a": 47.87 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p2406-fpv-freestyle-motor.html",
+        "urls_complementaires": ["https://www.ligpower.com/images/202508/Pacer-V4-Juicy-draw.png", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html"],
+        "remarque": "s_max déduit de « Rated Voltage (Lipo) 24V ». Courant maximal annoncé pour 1 s. Entraxe : « φ16-M3-4 ». « HQ J37 » : HQProp Juicy J37 4.9x3.7x3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2207-1700kv",
+      "categorie": "moteur",
+      "nom": "E3 2207 1700KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 31.9,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1700,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 42,
+        "s_min": 3,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 220, "courant_a": 1.87 },
+              { "gaz_pct": 40, "poussee_g": 370, "courant_a": 3.62 },
+              { "gaz_pct": 50, "poussee_g": 550, "courant_a": 6.07 },
+              { "gaz_pct": 60, "poussee_g": 760, "courant_a": 9.32 },
+              { "gaz_pct": 70, "poussee_g": 980, "courant_a": 13.6 },
+              { "gaz_pct": 80, "poussee_g": 1230, "courant_a": 18.8 },
+              { "gaz_pct": 90, "poussee_g": 1450, "courant_a": 24.2 },
+              { "gaz_pct": 100, "poussee_g": 1760, "courant_a": 30.8 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.2, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 260, "courant_a": 2.23 },
+              { "gaz_pct": 40, "poussee_g": 430, "courant_a": 4.3 },
+              { "gaz_pct": 50, "poussee_g": 620, "courant_a": 7.18 },
+              { "gaz_pct": 60, "poussee_g": 850, "courant_a": 10.7 },
+              { "gaz_pct": 70, "poussee_g": 1100, "courant_a": 15.8 },
+              { "gaz_pct": 80, "poussee_g": 1340, "courant_a": 21.5 },
+              { "gaz_pct": 90, "poussee_g": 1580, "courant_a": 27.8 },
+              { "gaz_pct": 100, "poussee_g": 1900, "courant_a": 35.2 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5, "pas_po": 4, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 240, "courant_a": 2.1 },
+              { "gaz_pct": 40, "poussee_g": 410, "courant_a": 4.21 },
+              { "gaz_pct": 50, "poussee_g": 600, "courant_a": 6.98 },
+              { "gaz_pct": 60, "poussee_g": 820, "courant_a": 10.5 },
+              { "gaz_pct": 70, "poussee_g": 1050, "courant_a": 15.4 },
+              { "gaz_pct": 80, "poussee_g": 1280, "courant_a": 21.2 },
+              { "gaz_pct": 90, "poussee_g": 1490, "courant_a": 27.1 },
+              { "gaz_pct": 100, "poussee_g": 1800, "courant_a": 34.5 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.7, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 230, "courant_a": 1.92 },
+              { "gaz_pct": 40, "poussee_g": 390, "courant_a": 3.71 },
+              { "gaz_pct": 50, "poussee_g": 580, "courant_a": 6.23 },
+              { "gaz_pct": 60, "poussee_g": 790, "courant_a": 9.5 },
+              { "gaz_pct": 70, "poussee_g": 1050, "courant_a": 13.8 },
+              { "gaz_pct": 80, "poussee_g": 1240, "courant_a": 19.4 },
+              { "gaz_pct": 90, "poussee_g": 1460, "courant_a": 25.1 },
+              { "gaz_pct": 100, "poussee_g": 1770, "courant_a": 32.7 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/e3-series-2207-brushless-motor-choose-kv",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-hurricane-51433-3-for-freestyle.html", "https://www.gfprops.com/products/gemfan-hurricane-51499-3.html", "https://hqprop.com/ethix-s5-light-grey-2cw2ccw-poly-carbonate-p0206.html", "https://hqprop.com/hq-racing-prop-r37-2cw2ccw-poly-carbonate-p0379.html"],
+        "remarque": "Poids sans câble. « GF51433 » et « GF51499 » : Gemfan ; « HQEthix S5 » et « HQ R37 » : HQProp ; 3 pales écrites sur la page. tension_v : tension relevée au point 100 %.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2207-1900kv",
+      "categorie": "moteur",
+      "nom": "E3 2207 1900KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 31.6,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1900,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 50,
+        "s_min": 3,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 260, "courant_a": 2.5 },
+              { "gaz_pct": 40, "poussee_g": 450, "courant_a": 4.82 },
+              { "gaz_pct": 50, "poussee_g": 660, "courant_a": 8.15 },
+              { "gaz_pct": 60, "poussee_g": 900, "courant_a": 12.1 },
+              { "gaz_pct": 70, "poussee_g": 1170, "courant_a": 17.9 },
+              { "gaz_pct": 80, "poussee_g": 1410, "courant_a": 24.1 },
+              { "gaz_pct": 90, "poussee_g": 1640, "courant_a": 30.8 },
+              { "gaz_pct": 100, "poussee_g": 1950, "courant_a": 39.3 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.2, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 310, "courant_a": 2.95 },
+              { "gaz_pct": 40, "poussee_g": 500, "courant_a": 5.63 },
+              { "gaz_pct": 50, "poussee_g": 720, "courant_a": 9.5 },
+              { "gaz_pct": 60, "poussee_g": 980, "courant_a": 13.9 },
+              { "gaz_pct": 70, "poussee_g": 1260, "courant_a": 20.3 },
+              { "gaz_pct": 80, "poussee_g": 1500, "courant_a": 27.2 },
+              { "gaz_pct": 90, "poussee_g": 1720, "courant_a": 34.5 },
+              { "gaz_pct": 100, "poussee_g": 1990, "courant_a": 45.6 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5, "pas_po": 4, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 300, "courant_a": 2.87 },
+              { "gaz_pct": 40, "poussee_g": 480, "courant_a": 5.5 },
+              { "gaz_pct": 50, "poussee_g": 710, "courant_a": 9.28 },
+              { "gaz_pct": 60, "poussee_g": 950, "courant_a": 13.7 },
+              { "gaz_pct": 70, "poussee_g": 1210, "courant_a": 20.1 },
+              { "gaz_pct": 80, "poussee_g": 1450, "courant_a": 27.2 },
+              { "gaz_pct": 90, "poussee_g": 1660, "courant_a": 34.5 },
+              { "gaz_pct": 100, "poussee_g": 2050, "courant_a": 44.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.7, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 280, "courant_a": 2.59 },
+              { "gaz_pct": 40, "poussee_g": 470, "courant_a": 4.96 },
+              { "gaz_pct": 50, "poussee_g": 680, "courant_a": 8.4 },
+              { "gaz_pct": 60, "poussee_g": 920, "courant_a": 12.5 },
+              { "gaz_pct": 70, "poussee_g": 1200, "courant_a": 18.3 },
+              { "gaz_pct": 80, "poussee_g": 1410, "courant_a": 24.8 },
+              { "gaz_pct": 90, "poussee_g": 1630, "courant_a": 31.9 },
+              { "gaz_pct": 100, "poussee_g": 1860, "courant_a": 42.5 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/e3-series-2207-brushless-motor-choose-kv",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-hurricane-51433-3-for-freestyle.html", "https://www.gfprops.com/products/gemfan-hurricane-51499-3.html", "https://hqprop.com/ethix-s5-light-grey-2cw2ccw-poly-carbonate-p0206.html", "https://hqprop.com/hq-racing-prop-r37-2cw2ccw-poly-carbonate-p0379.html"],
+        "remarque": "Poids sans câble. « GF51433 » et « GF51499 » : Gemfan ; « HQEthix S5 » et « HQ R37 » : HQProp ; 3 pales écrites sur la page. tension_v : tension relevée au point 100 %.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2207-2100kv",
+      "categorie": "moteur",
+      "nom": "E3 2207 2100KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 31.7,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2100,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 52,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/e3-series-2207-brushless-motor-choose-kv",
+        "remarque": "Poids sans câble. Essais AVAN5026, GF F3S, GF F4S, HQ MCK, HQ R36 et T5143 non saisis : hélices sans dimensions publiées.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2207-2400kv",
+      "categorie": "moteur",
+      "nom": "E3 2207 2400KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 31.5,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2400,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 45,
+        "s_min": 3,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.8,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 180, "courant_a": 2.32 },
+              { "gaz_pct": 40, "poussee_g": 310, "courant_a": 4.51 },
+              { "gaz_pct": 50, "poussee_g": 450, "courant_a": 7.32 },
+              { "gaz_pct": 60, "poussee_g": 620, "courant_a": 11.2 },
+              { "gaz_pct": 70, "poussee_g": 800, "courant_a": 15.7 },
+              { "gaz_pct": 80, "poussee_g": 1000, "courant_a": 21.4 },
+              { "gaz_pct": 90, "poussee_g": 1180, "courant_a": 28 },
+              { "gaz_pct": 100, "poussee_g": 1410, "courant_a": 35.9 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.2, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.8,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 210, "courant_a": 2.74 },
+              { "gaz_pct": 40, "poussee_g": 350, "courant_a": 5.25 },
+              { "gaz_pct": 50, "poussee_g": 500, "courant_a": 8.42 },
+              { "gaz_pct": 60, "poussee_g": 680, "courant_a": 12.9 },
+              { "gaz_pct": 70, "poussee_g": 870, "courant_a": 18.2 },
+              { "gaz_pct": 80, "poussee_g": 1060, "courant_a": 24.3 },
+              { "gaz_pct": 90, "poussee_g": 1260, "courant_a": 31.6 },
+              { "gaz_pct": 100, "poussee_g": 1510, "courant_a": 40.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5, "pas_po": 4, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.8,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 200, "courant_a": 2.64 },
+              { "gaz_pct": 40, "poussee_g": 340, "courant_a": 5.13 },
+              { "gaz_pct": 50, "poussee_g": 480, "courant_a": 8.24 },
+              { "gaz_pct": 60, "poussee_g": 660, "courant_a": 12.6 },
+              { "gaz_pct": 70, "poussee_g": 840, "courant_a": 17.8 },
+              { "gaz_pct": 80, "poussee_g": 1020, "courant_a": 23.7 },
+              { "gaz_pct": 90, "poussee_g": 1240, "courant_a": 31.2 },
+              { "gaz_pct": 100, "poussee_g": 1450, "courant_a": 40.3 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.7, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.8,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 190, "courant_a": 2.38 },
+              { "gaz_pct": 40, "poussee_g": 320, "courant_a": 4.62 },
+              { "gaz_pct": 50, "poussee_g": 470, "courant_a": 7.46 },
+              { "gaz_pct": 60, "poussee_g": 640, "courant_a": 11.3 },
+              { "gaz_pct": 70, "poussee_g": 820, "courant_a": 16.1 },
+              { "gaz_pct": 80, "poussee_g": 1000, "courant_a": 21.8 },
+              { "gaz_pct": 90, "poussee_g": 1190, "courant_a": 28.9 },
+              { "gaz_pct": 100, "poussee_g": 1420, "courant_a": 37.4 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/e3-series-2207-brushless-motor-choose-kv",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-hurricane-51433-3-for-freestyle.html", "https://www.gfprops.com/products/gemfan-hurricane-51499-3.html", "https://hqprop.com/ethix-s5-light-grey-2cw2ccw-poly-carbonate-p0206.html", "https://hqprop.com/hq-racing-prop-r37-2cw2ccw-poly-carbonate-p0379.html"],
+        "remarque": "Poids sans câble. « GF51433 » et « GF51499 » : Gemfan ; « HQEthix S5 » et « HQ R37 » : HQProp ; 3 pales écrites sur la page. tension_v : tension relevée au point 100 %.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2306-1700kv",
+      "categorie": "moteur",
+      "nom": "E3 2306 1700KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 29.4,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 1700,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 36,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/e3-series-2306-brushless-motor-choose-kv",
+        "remarque": "Poids sans câble. Essai Gemfan 51499 non saisi : un seul point publié, à plein gaz.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2306-1900kv",
+      "categorie": "moteur",
+      "nom": "E3 2306 1900KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 29.4,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 1900,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 46,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/e3-series-2306-brushless-motor-choose-kv",
+        "remarque": "Poids sans câble. Seul essai publié avec la T5150, sans dimensions : non saisi.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2306-2400kv",
+      "categorie": "moteur",
+      "nom": "E3 2306 2400KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 29.5,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 2400,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 43,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/e3-series-2306-brushless-motor-choose-kv",
+        "remarque": "Poids sans câble. Essai Gemfan 51499 non saisi : un seul point publié, à plein gaz.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2207-1700kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2207 1700KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 33.4,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1700,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 38,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/eco-ii-2207-brushless-motor-1700kv-1900kv-2400kv",
+        "remarque": "Poids sans câble. Essais publiés seulement à plein gaz, avec des hélices hors catalogue ou sans dimensions : non saisis.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2207-1900kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2207 1900KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 33.6,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1900,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 45,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/eco-ii-2207-brushless-motor-1700kv-1900kv-2400kv",
+        "remarque": "Poids sans câble. Essais publiés seulement à plein gaz, avec des hélices hors catalogue ou sans dimensions : non saisis.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2207-2400kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2207 2400KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 33.5,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2400,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 43,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/eco-ii-2207-brushless-motor-1700kv-1900kv-2400kv",
+        "remarque": "Poids sans câble. Essais publiés seulement à plein gaz, avec des hélices hors catalogue ou sans dimensions : non saisis.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2306-1700kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2306 1700KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 30.4,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 1700,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 36,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/eco-ii-2306-brushless-motor-1700kv-1900kv-2400kv",
+        "remarque": "Poids sans câble. Essais publiés seulement à plein gaz, avec des hélices hors catalogue ou sans dimensions : non saisis.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2306-1900kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2306 1900KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 30.2,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 1900,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 46,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/eco-ii-2306-brushless-motor-1700kv-1900kv-2400kv",
+        "remarque": "Poids sans câble. Essais publiés seulement à plein gaz, avec des hélices hors catalogue ou sans dimensions : non saisis.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2306-2400kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2306 2400KV",
+      "marque": "Emax",
+      "classes": ["5po"],
+      "poids_g": 30.2,
+      "caracteristiques": {
+        "taille": "2306",
+        "kv": 2400,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 44,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/eco-ii-2306-brushless-motor-1700kv-1900kv-2400kv",
+        "remarque": "Poids sans câble. Essais publiés seulement à plein gaz, avec des hélices hors catalogue ou sans dimensions : non saisis.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-vyro-2208-1950kv",
+      "categorie": "moteur",
+      "nom": "VYRO 2208 1950KV",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 39,
+      "caracteristiques": {
+        "taille": "2208",
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 59.5,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 4.9, "pas_po": 3.7, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.41,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 478, "courant_a": 7.3 },
+              { "gaz_pct": 60, "poussee_g": 682, "courant_a": 11.95 },
+              { "gaz_pct": 70, "poussee_g": 894, "courant_a": 18.65 },
+              { "gaz_pct": 80, "poussee_g": 1106, "courant_a": 25.95 },
+              { "gaz_pct": 90, "poussee_g": 1236, "courant_a": 33.37 },
+              { "gaz_pct": 100, "poussee_g": 1337, "courant_a": 41.67 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 4.9, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.37,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 432, "courant_a": 6.95 },
+              { "gaz_pct": 60, "poussee_g": 612, "courant_a": 11.07 },
+              { "gaz_pct": 70, "poussee_g": 785, "courant_a": 17.36 },
+              { "gaz_pct": 80, "poussee_g": 968, "courant_a": 24.68 },
+              { "gaz_pct": 90, "poussee_g": 1133, "courant_a": 32.39 },
+              { "gaz_pct": 100, "poussee_g": 1235, "courant_a": 39.71 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/VYRO-2208-1950KV-Pro4088",
+        "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/VYRO-2208-1950KV-Data.png", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html", "https://hqprop.com/hq-juicy-prop-j35-49x35x3-2cw2ccw-poly-carbonate-p0547.html"],
+        "remarque": "Courant maximal de 59,5 A annoncé sans hélice ni durée, alors que les essais ne dépassent pas 41,67 A. Entraxe : « φ16/4-M3mm ». « HQJ37 » et « HQJ35 » : HQProp Juicy J37 et J35. tension_v : tension relevée au point 100 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-r5-2207-2050kv",
+      "categorie": "moteur",
+      "nom": "R5 2207 2050KV",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 34.6,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2050,
+        "entraxe_mm": [16, 16],
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/iflight-r5-2207-race-2050kv",
+        "urls_complementaires": ["https://www.rotorama.com/cms/assets/docs/60696aedc2fb70473c18d49596a2ee3b/41903-0/iflight-r5-2207-2050kv-vykres-1.jpg"],
+        "remarque": "Essais et courant maximal (49,53 A) non saisis : identiques, chiffre pour chiffre, à ceux du XING2 2207 Black 2050KV.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-deepspace-aether-2207-3-1960kv",
+      "categorie": "moteur",
+      "nom": "Aether 2207.3 1960KV",
+      "marque": "DeepSpace",
+      "classes": ["5po"],
+      "poids_g": 35.6,
+      "caracteristiques": {
+        "taille": "2207.3",
+        "kv": 1960,
+        "entraxe_mm": [16, 16],
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.4,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 426.5, "courant_a": 4.8 },
+              { "gaz_pct": 40, "poussee_g": 588.2, "courant_a": 7.3 },
+              { "gaz_pct": 50, "poussee_g": 739.5, "courant_a": 10.2 },
+              { "gaz_pct": 60, "poussee_g": 907.9, "courant_a": 13.7 },
+              { "gaz_pct": 70, "poussee_g": 1116.8, "courant_a": 19 },
+              { "gaz_pct": 80, "poussee_g": 1405.7, "courant_a": 25.3 },
+              { "gaz_pct": 100, "poussee_g": 1857.7, "courant_a": 40.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.4,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 442.1, "courant_a": 4.7 },
+              { "gaz_pct": 40, "poussee_g": 606.4, "courant_a": 7.5 },
+              { "gaz_pct": 50, "poussee_g": 756.7, "courant_a": 10.5 },
+              { "gaz_pct": 60, "poussee_g": 940.8, "courant_a": 14.3 },
+              { "gaz_pct": 70, "poussee_g": 1155, "courant_a": 19.8 },
+              { "gaz_pct": 80, "poussee_g": 1403.9, "courant_a": 26.7 },
+              { "gaz_pct": 90, "poussee_g": 1645.6, "courant_a": 33.9 },
+              { "gaz_pct": 100, "poussee_g": 1806.3, "courant_a": 42.4 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/deepspace-aether-2207-3-1960kv",
+        "urls_complementaires": ["https://www.rotorama.cz/cms/assets/docs/007b4550abc9aa2a3c0dc57915111f21/28751-0/1729912080411-0.jpg", "https://www.gfprops.com/products/gemfan-hurricane-51433-3-for-freestyle.html", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw"],
+        "remarque": "Essais lus sur l'image de la fiche en boutique. Plage S non publiée : essais faits à 24 V (6S). GF51433 à 90 % non saisi : 23,1 A imprimés, contraires à la puissance de la même ligne (756,7 W). Courant maximal non publié. tension_v : tension relevée au point 100 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-2306-5-1950kv",
+      "categorie": "moteur",
+      "nom": "Spark 2306.5 1950KV",
+      "marque": "VCI",
+      "classes": ["5po"],
+      "poids_g": 32.2,
+      "caracteristiques": {
+        "taille": "2306.5",
+        "kv": 1950,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 41.24,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 264, "courant_a": 2.53 },
+              { "gaz_pct": 40, "poussee_g": 434, "courant_a": 4.9 },
+              { "gaz_pct": 50, "poussee_g": 575, "courant_a": 7.85 },
+              { "gaz_pct": 60, "poussee_g": 719, "courant_a": 11.76 },
+              { "gaz_pct": 70, "poussee_g": 951, "courant_a": 17 },
+              { "gaz_pct": 80, "poussee_g": 1318, "courant_a": 24.01 },
+              { "gaz_pct": 90, "poussee_g": 1437, "courant_a": 32.1 },
+              { "gaz_pct": 100, "poussee_g": 1574, "courant_a": 41.24 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-2306-5-1950kv",
+        "urls_complementaires": ["https://www.rotorama.com/assets/images/f2b870a33e62611f2466ecb3eca34b1d/47336-800_1791.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Essais lus sur l'image de la fiche en boutique. Essais GF F3-3 et GF F4-3 non saisis : hélices absentes du catalogue. tension_v : tension relevée au point 100 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-wasp-major-v2-22-6-6-6-1980kv",
+      "categorie": "moteur",
+      "nom": "Wasp Major V2 22.6-6.6 1980KV",
+      "marque": "RCinPower",
+      "classes": ["5po"],
+      "poids_g": 33,
+      "caracteristiques": {
+        "kv": 1980,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 55.7,
+        "s_min": 5,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 5,
+            "tension_v": 21,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 667, "courant_a": 9.7 },
+              { "gaz_pct": 100, "poussee_g": 1645, "courant_a": 47.5 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 760, "courant_a": 11.1 },
+              { "gaz_pct": 100, "poussee_g": 1879, "courant_a": 54.3 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/rcinpower-wasp-major-v2-22-6-6-6-1980kv",
+        "urls_complementaires": ["https://www.rotorama.cz/cms/assets/docs/cd2d38578fdc02d4ac281af6c99ad5ab/23814-0/wasp-major-v2-22.6-6.6-1980.jpg", "https://www.rcinpower.com/G-SERIES/67.html", "https://newbeedrone.com/products/rcinpower-wasp-major-v2-22-6-6-6-1980kv-gold-gun-metal", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw"],
+        "remarque": "Poids avec câbles complets, publié par deux boutiques ; le fabricant donne 29,5 g avec 3 cm de fil. Stator de 22,6 x 6,6 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Courant maximal annoncé pour 5 s (« Max Current(5S) », essai de 5 s à plein gaz). tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2207-1960kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2207 1960KV",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 32.4,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1960,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 52.2,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2207-1960kv-2050kv-motor/",
+        "urls_complementaires": ["https://geprc.com/wp-content/uploads/2023/09/3.jpg"],
+        "remarque": "Essai Gemfan 51466 non saisi : le point à 50 % porte 92 g, faute d'impression, et il ne reste que le plein gaz.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2207-2050kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2207 2050KV",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 32.4,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2050,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 56,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 969, "courant_a": 11.3 },
+              { "gaz_pct": 100, "poussee_g": 2383, "courant_a": 56 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2207-1960kv-2050kv-motor/",
+        "urls_complementaires": ["https://geprc.com/wp-content/uploads/2023/09/3.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "« Gemfan 51466 » rapprochée de la 51466-3, version non précisée. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2407e-1750kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2407E 1750KV",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 39,
+      "caracteristiques": {
+        "taille": "2407",
+        "kv": 1750,
+        "entraxe_mm": [16, 16],
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2407e-motor/",
+        "urls_complementaires": ["https://geprc.com/wp-content/uploads/2024/09/2-13.jpg"],
+        "remarque": "Courant maximal non saisi : 49 A dans le texte, 40,88 A sur l'image de la même page.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
