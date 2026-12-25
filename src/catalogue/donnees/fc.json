@@ -18,6 +18,378 @@
         "url": "https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "fc-speedybee-f405-v3-30x30",
+      "categorie": "fc",
+      "nom": "F405 V3 30x30",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 9.6,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f405-v3-30x30-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f7-v3",
+      "categorie": "fc",
+      "nom": "F7 V3",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 10.7,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f7-v3-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f405-v5",
+      "categorie": "fc",
+      "nom": "F405 V5",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 8.1,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f405-v5-55a-stack/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f405-mini",
+      "categorie": "fc",
+      "nom": "F405 Mini",
+      "marque": "SpeedyBee",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 9.6,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-speedybee-f7-mini",
+      "categorie": "fc",
+      "nom": "F7 Mini",
+      "marque": "SpeedyBee",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5.7,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-gep-f405-hd-v3",
+      "categorie": "fc",
+      "nom": "GEP-F405-HD V3",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 7.3,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-f405-hd-v3-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-gep-f722-bt-hd-v3",
+      "categorie": "fc",
+      "nom": "GEP-F722-BT-HD V3",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 8.2,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-f722-bt-hd-v3-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-gep-f722-hd-v2",
+      "categorie": "fc",
+      "nom": "GEP-F722-HD V2",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 8.1,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-f722-hd-v2-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-gep-f405-8s",
+      "categorie": "fc",
+      "nom": "GEP-F405-8S",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 8.3,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-f405-8s-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-f722-se",
+      "categorie": "fc",
+      "nom": "TAKER F722 SE",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 6,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-f722-se-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-f722-8s",
+      "categorie": "fc",
+      "nom": "TAKER F722 8S",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 8.3,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-f722-8s-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-h743-bt",
+      "categorie": "fc",
+      "nom": "TAKER H743 BT",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 8.4,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/taker-h743-bt-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-h743-mini",
+      "categorie": "fc",
+      "nom": "TAKER H743 MINI",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 6.1,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 8,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-h743-mini-flight-controller/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-blitz-f7",
+      "categorie": "fc",
+      "nom": "BLITZ F7",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 7.8,
+      "caracteristiques": {
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-F7-Flight-Controller-Pro1692",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-blitz-f745",
+      "categorie": "fc",
+      "nom": "BLITZ F745",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 7.8,
+      "caracteristiques": {
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-F745-Flight-Controller-Pro2141",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-blitz-atf435",
+      "categorie": "fc",
+      "nom": "BLITZ ATF435",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 7.8,
+      "caracteristiques": {
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-ATF435-Flight-Controller-Pro2053",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-blitz-mini-f7",
+      "categorie": "fc",
+      "nom": "BLITZ Mini F7",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5,
+      "caracteristiques": {
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-Mini-F7-Flight-Controller-Pro1670",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-borg-f7",
+      "categorie": "fc",
+      "nom": "Borg F7",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 14,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Borg-F7-Flight-Controller-Pro3802",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-borg-f7-mini",
+      "categorie": "fc",
+      "nom": "Borg F7 Mini",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 6.9,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Borg-F7-Mini-Flight-Controller-Pro2321",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-axisflying-h743-pro",
+      "categorie": "fc",
+      "nom": "H743 Pro",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 9,
+      "caracteristiques": {
+        "s_min": 4,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/h743-pro",
+        "remarque": "s_max non saisi : la fiche écrit « 4-8S LiPo /12S ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-axisflying-eco-f722",
+      "categorie": "fc",
+      "nom": "Eco F722",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 4,
+        "s_max": 8,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/eco-fc-f722-4-8s",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
