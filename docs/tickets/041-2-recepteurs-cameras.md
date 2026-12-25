@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (D17). Fiche parent : 041. Dépend de : 043.
 - Branche : `feature/041-2-recepteurs-cameras`
-- Statut : **en revue** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte ; 29 pièces lues une seule fois, à relire avant la publication publique
 - Réalisé en local, sans dépôt distant ; CI non exécutée.
 
 ## But
