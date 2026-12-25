@@ -251,6 +251,68 @@ Le moteur donne les mêmes niveaux. Affichage : au plus 3 décimales, aucun pour
 - Règles réécrites à part, en nombres entiers, puis comparées sur **60 000 builds différents** tirés au hasard (graine fixe, 10 s) : aucun écart de niveau ni de tri. Script non gardé. Il ne tire ni quantité, ni tableau sans plein gaz (B1 et I1 trouvés à la relecture).
 - **29 modifications du code, une par une : 28 détectées.** La 29e, tolérance portée à 0,505 mm, passait ; test ajouté (0,501 mm refusé), détectée depuis. Code restauré, aucune différence dans `src/`.
 
+### Réponses du PO à la revue (2026-12-25)
+
+Choix du projet [P], repris dans `docs/besoins.md` (CAL-5 et H3).
+
+**B1. Quantité de batteries différente de 1, ou illisible.** Principe : une alerte vraie en série **comme** en parallèle reste ; tout le reste devient « non vérifié ». En série la tension monte, en parallèle c'est la capacité ; l'appli ne sait pas lequel, ni si ce sont des batteries de rechange.
+
+| Contrôle | Reste en alerte, même niveau | Devient non vérifié |
+|---|---|---|
+| 4, ESC | rouge et orange : en série, le courant ne peut que monter | ok |
+| 5, nombre d'éléments | batterie trop haute à elle seule : `trop`, `vtx_trop`, et `limite` par la pleine charge | ok ; tout ce qui est trop bas : `pas_assez`, `vtx_pas_assez`, `moteur_pas_assez`, et `limite` par la fin de vol |
+| 6, KV | rouge et orange | ok |
+| 8, décharge | rien | toujours : faux possible dans les deux sens |
+
+- Écart avec la proposition de la QA : le contrôle 4 **continue de lire** le tableau au S d'une seule batterie. Il prouve une alerte, jamais un ok.
+- Contrôles 1, 2, 3 et 7 : inchangés.
+- Contrôle non vérifié : le message est `cal.batteries.non_verifie`, même si une donnée manque aussi ; elle reste dans `manquants`.
+- Alerte gardée : ajouter `cal.batteries.alerte` en complément, une fois par contrôle.
+- Aucune batterie choisie : inchangé, pièce manquante.
+
+**I1. Tableau de la même hélice et du même S, sans plein gaz lisible : d'accord, avec une limite.**
+- Plein gaz (100 %) lisible : inchangé, le tableau l'emporte sur la fiche.
+- Sinon, courant = le plus élevé entre la fiche et les mesures lisibles de ce tableau.
+- **Si une mesure dépasse la fiche, ou si la fiche ne dit rien**, cette mesure n'est qu'un minimum : le vrai plein gaz est plus haut. Elle peut donner une alerte, **jamais un ok** ; à la place d'un ok : « non vérifié », texte habituel du contrôle, `courant_max_a` dans `manquants`.
+- Si la fiche est au moins égale aux mesures : la fiche compte, ok possible, avec `cal.esc.source_fiche`.
+- **Contrôle 8 : même règle.** `insuffisante` possible avec un courant minimum, ok non.
+- Alerte tirée d'une mesure partielle : complément `cal.esc.source_partielle` au lieu de `cal.esc.source_fiche`.
+
+| Clé, nouvelle | Texte exact |
+|---|---|
+| `cal.batteries.non_verifie` | Contrôle non vérifié : l'appli ne sait le faire qu'avec une seule batterie dans le build, car un branchement en série ou en parallèle change le résultat. N'y compte pas tes batteries de rechange. |
+| `cal.batteries.alerte` | Contrôle fait avec une seule de tes batteries. Si tu en branches plusieurs en série, la tension monte et le risque aussi. |
+| `cal.esc.source_partielle` | Courant moteur pris sur la plus forte mesure lisible du tableau de poussée avec ton hélice. Il manque la mesure à plein gaz : le vrai maximum est sans doute plus élevé. |
+
+#### Exemples à reprendre en tests
+Build du catalogue (5 pouces, moteur 35,08 A à plein gaz, 1 855 KV), sauf mention.
+
+| # | Cas | Attendu |
+|---|---|---|
+| 4, 5, 6, 8 | 2 batteries 6S 1300 mAh | non vérifié, `cal.batteries.non_verifie` ; les 4 autres contrôles ok |
+| 4, 5, 6, 8 | quantité 0, 1,5 ou `NaN` | comme 2 batteries |
+| 4, 5, 6, 8 | quantité 1 | inchangé, ok |
+| 4 | 2 × 6S, ESC 30 A | rouge, complément `cal.batteries.alerte` |
+| 4 | 2 × 6S, ESC 40 A (moins de 42,1 A) | orange, même complément |
+| 5 | 2 × 6S, ESC 3S à 4S | rouge `trop` |
+| 5 | 2 × 6S, ESC 6 à 24 V | orange `limite` (25,2 V pour une seule) |
+| 5 | 2 × 6S, VTX 7 à 13 V | orange `vtx_trop` |
+| 5 | 2 × 3S, ESC 4S à 6S | non vérifié, pas de `pas_assez` |
+| 5 | 2 × 4S, moteur 6S seulement, autres pièces 3S à 6S | non vérifié |
+| 6 | 2 × 6S, 2 500 KV | orange |
+| 6 | 2 × 6S, 2 700 KV | rouge |
+| 8 | 2 × 6S 1300 mAh 20C (26 A chacune) | non vérifié, pas de `insuffisante` |
+| 4 | 50 A à 90 %, fiche 30 A, ESC 45 A | rouge, complément `cal.esc.source_partielle` |
+| 4 | même moteur, ESC 55 A | orange (moins de 60 A) |
+| 4 | même moteur, ESC 65 A | non vérifié |
+| 4 | 50 A à 90 %, fiche 60 A, ESC 75 A | ok (72 A), `cal.esc.source_fiche` |
+| 4 | 50 A à 90 %, sans fiche, ESC 45 A / 65 A | rouge / non vérifié |
+| 4 | 50 A à 90 %, 100 % illisible, fiche 30 A, ESC 45 A | rouge |
+| 4 | 50 A à 100 %, fiche 60 A, ESC 60 A | ok, tableau (60 A demandés) |
+| 8 | 50 A à 90 %, fiche 30 A, batterie 150 A / 250 A | orange (200 A) / non vérifié |
+
+Lectures du développeur et remarques M1 et M2 : acceptées telles quelles. M2 est à traiter à la saisie (014).
+
 ### Non vérifié
 - CI (pas de dépôt distant).
 - Non vérifié sur appareil : aucun écran dans ce ticket.

@@ -101,3 +101,5 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 | Plage en volts (CAL-5 n° 5) | 3,5 / 3,7 / 4,2 V par élément (fin de vol / nominale / pleine) ; rouge si la nominale sort de la plage, orange si seule la pleine charge ou la fin de vol en sort | [P] | choix du projet ; 3,5 V : iFlight ; 3,7 V : Oscar Liang, guide lipo | 004 (CAL-5) | non |
 | LiHV pleine | 4,35 V par élément ; simple remarque, niveau inchangé | [F] valeur, [P] niveau | Oscar Liang, guide lipo | 004 (CAL-5) | non |
 | Décharge de la batterie (CAL-5 n° 8) | capacité × C sous 4 × courant max moteur : orange, jamais rouge | [P] | choix du projet ; C souvent exagéré : Oscar Liang, guide lipo [F] | 004 (CAL-5) | non |
+| Plusieurs batteries dans le build (CAL-5 n° 4, 5, 6 et 8) | une alerte vraie en série comme en parallèle reste ; sinon non vérifié ; n° 8 toujours non vérifié | [P] | choix du projet ; en série la tension s'additionne, en parallèle la capacité | 004 (CAL-5) | non |
+| Tableau de poussée sans plein gaz (CAL-5 n° 4 et 8) | une mesure au-dessus de la fiche, ou sans fiche, est un minimum : alerte possible, jamais OK | [P] | choix du projet | 004 (CAL-5) | non |
