@@ -95,7 +95,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : comparer le calcul par le tableau à des vols publiés (whoops, puis 5 pouces, dont certains moteurs Axisflying) ; garder, élargir la fourchette ou passer au repli.
 - US : CAL-4. Dépend de : 003, 038, 008 fusionné. **À passer avant 016.** Fiche : `docs/tickets/040-temps-vol-whoops.md`.
 
-**042 — Corrections et pièces du pilote, côté données** (S) — Écran : non — **attend le choix M2 du porteur**
+**042 — Corrections et pièces du pilote, côté données** (S) — Écran : non
 - But : réunir catalogue, pièces ajoutées et corrections dans `src/pieces` (ADR 0012).
 - US : CAT-2, CAT-3. Dépend de : 005, 009, 011. **À passer avant 014 et 015.** Fiche : `docs/tickets/042-corrections-donnees.md`.
 
@@ -231,7 +231,7 @@ Hors MVP mais à prévoir : **montée de version du SDK Expo** à chaque nouvell
 | B | 002, 005, 009, 010 | 001 fusionné |
 | C | 003, 006, 007, 011, 034, 035 | 002 (pour 003, 034), 005 (pour 006, 007, 034), 009 (pour 011, 035), 010 (pour 035) |
 | C bis | 004, 008 | 034 |
-| D | 012, 042, 043 | D1 validée (pour 012) ; choix M2 (pour 042) ; 007 et 008 fusionnés (pour 043) |
+| D | 012, 042, 043 | D1 validée (pour 012) ; 007 et 008 fusionnés (pour 043) |
 | En continu | lots du 041 | 043 ; à côté de toutes les vagues suivantes, sans les bloquer |
 | E | 013, 024, 031 | 012 + leurs dépendances ; 043 (pour 013) |
 | F | 014, 015, 025, 026, 027, 028, 040 | 013 et 042 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |

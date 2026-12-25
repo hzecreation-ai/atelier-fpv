@@ -1,9 +1,9 @@
 # ADR 0012 — Corrections du pilote : seules les valeurs changées, appliquées à la lecture
 
-Date : 2026-12-25 — État : proposé ; la portée (choix M2 du porteur) est à confirmer
+Date : 2026-12-25 — État : accepté ; portée validée par le porteur le 2026-12-25 (M2, D18)
 
 ## Contexte
-CAT-3 : le pilote corrige une pièce du catalogue, la valeur d'origine reste visible. Règles du PO : une seule correction par pièce, seules les valeurs changées l'emportent, jamais d'effet sur une fiche quad. Par défaut (M2), la correction vaut pour tous les builds. `piece_perso` était prévue pour une copie complète.
+CAT-3 : le pilote corrige une pièce du catalogue, la valeur d'origine reste visible. Règles du PO : une seule correction par pièce, seules les valeurs changées l'emportent, jamais d'effet sur une fiche quad. La correction vaut pour tous les builds. `piece_perso` était prévue pour une copie complète.
 
 ## Décision
 
@@ -34,7 +34,7 @@ Une ligne de `piece_perso` avec `id_catalogue_origine`, où **une donnée absent
 - **Pas de nouvelle version de format.** Un seul assouplissement dans `format.ts` : pour une correction, `caracteristiques` est contrôlé sans les règles entre champs. Sans cela, corriger le seul courant d'une AIO (`courant_continu_a` sans `roles_integres`) serait vu comme une donnée abîmée et vidé à l'export. Aucun ancien fichier n'est refusé et `reference-v1.json` reste tel quel.
 - **Pas d'index unique** sur `id_catalogue_origine` : un doublon ferait échouer tout l'import, pour un cas que la lecture règle déjà.
 
-## Si le porteur choisit « seulement les prochains builds »
+## Portée écartée : « seulement les prochains builds »
 Possible aussi sans migration ni nouvelle version de format, mais plus coûteux :
 - chaque correction devient une version figée, et les nouveaux builds renvoient à cette version (`ref_type` « perso ») ;
 - « une seule correction par pièce » n'est plus vrai : il faut garder les versions encore utilisées et ne proposer que la dernière ;

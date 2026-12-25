@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1
 - Dépend de : 005, puis 007 et 008 **fusionnés** (mêmes fichiers). **À passer avant 013 et avant les lots du 041.**
-- Statut : **revue + QA verte** (contre-vérification, 2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## But
 Préparer les réserves que la fiche d'une pièce montrera au pilote (013) : un texte court et fixe quand un chiffre est moins sûr, à la place de nos notes d'équipe.
