@@ -13,7 +13,7 @@ const { donnees: D } = reference;
 const B = D.batteries.find((b) => D.cycles.some((c) => c.batterie_id === b.id && c.annule === 0))!;
 const CYCLE = D.cycles.find((c) => c.batterie_id === B.id && c.annule === 0)!;
 const AUCUNE = { batteries: [], quads: [], builds: [], pieces: [], cycles: 0, autres: false };
-const SANS_ETAT = { gardes: [], illisibles: [], gonfleesDisparues: [] };
+const SANS_ETAT = { gardes: [], gonfleesDuFichier: [], illisibles: [], gonfleesDisparues: [], illisiblesDisparues: [] };
 
 /** Téléphone rempli avec le fichier de référence, modifié en SQL, puis comparé à un fichier. */
 async function comparer(
@@ -187,6 +187,6 @@ it('ligne d’ici abîmée : la comparaison aboutit, un nom illisible vaut `null
       UPDATE cycle SET batterie_id = 'orpheline'; UPDATE batterie SET numero = ' ', etat = 'x', code = 'abc', id = 'x' WHERE id = '${B.id}'`,
   });
   expect(situation).toBe('pertes');
-  expect(pertes).toMatchObject({ batteries: [{ id: 'x', nom: null }], autres: true, cycles: 0 });
-  expect(etats.gonfleesDisparues).toEqual([]);
+  expect(pertes).toMatchObject({ batteries: [], autres: true, cycles: 0 });
+  expect(etats).toMatchObject({ gonfleesDisparues: [], illisiblesDisparues: [{ id: 'x', nom: null }] });
 });

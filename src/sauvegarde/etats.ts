@@ -27,12 +27,22 @@ export interface EtatGarde extends EtatIllisible {
   ici: EtatBatterie;
 }
 
+/** Gonflée dans le fichier et pas ici : elle le sera après l'import, le pilote doit le savoir. */
+export interface EtatGonfleFichier extends LigneNommee {
+  nomIci: string | null;
+  /** `null` : état illisible ici. */
+  ici: Exclude<EtatBatterie, 'gonflee'> | null;
+}
+
 export interface EtatsCompares {
   gardes: EtatGarde[];
-  /** État illisible ici : celui du fichier est pris, la batterie est à vérifier. */
+  gonfleesDuFichier: EtatGonfleFichier[];
+  /** État illisible ici : celui du fichier, autre que « Gonflée », est pris, la batterie est à vérifier. */
   illisibles: EtatIllisible[];
   /** Gonflées ici et absentes du fichier trié : l'appli ne les connaîtra plus. */
   gonfleesDisparues: LigneNommee[];
+  /** État illisible ici et absentes du fichier trié : peut-être gonflées, et l'appli ne les connaîtra plus. */
+  illisiblesDisparues: LigneNommee[];
 }
 
 const lireEtat = (ligne: LigneBrute) => ETATS_BATTERIE.find((etat) => etat === ligne.etat);
@@ -58,12 +68,15 @@ export function comparerEtats(ici: readonly LigneBrute[], fichier: readonly Batt
   const parId = new Map(ici.map((ligne) => [ligne.id, ligne]));
   const parCode = new Map(ici.map((ligne) => [ligne.code, ligne]));
   const dansLeFichier = chercherBatteries(fichier);
+  const disparues = ici.filter((ligne) => !dansLeFichier(ligne));
+  const nommerDisparues = (etat: EtatBatterie | undefined) =>
+    disparues.filter((ligne) => lireEtat(ligne) === etat).map((ligne) => nommer('batteries', ligne));
   const resultat: EtatsCompares = {
     gardes: [],
+    gonfleesDuFichier: [],
     illisibles: [],
-    gonfleesDisparues: ici
-      .filter((ligne) => lireEtat(ligne) === 'gonflee' && !dansLeFichier(ligne))
-      .map((ligne) => nommer('batteries', ligne)),
+    gonfleesDisparues: nommerDisparues('gonflee'),
+    illisiblesDisparues: nommerDisparues(undefined),
   };
 
   for (const batterie of fichier) {
@@ -74,13 +87,13 @@ export function comparerEtats(ici: readonly LigneBrute[], fichier: readonly Batt
       const etat = lireEtat(ligne);
       if (etat !== undefined && (pire === undefined || plusGrave(etat, pire.etat))) pire = { etat, ligne };
     }
-    const annonce = {
-      ...nommer('batteries', { ...batterie }),
-      nomIci: nomPropre('batteries', pire?.ligne ?? memes[0]),
-      fichier: batterie.etat,
-    };
-    if (pire === undefined) resultat.illisibles.push(annonce);
-    else if (GRAVITE[pire.etat] > GRAVITE[batterie.etat]) resultat.gardes.push({ ...annonce, ici: pire.etat });
+    const noms = { ...nommer('batteries', { ...batterie }), nomIci: nomPropre('batteries', pire?.ligne ?? memes[0]) };
+    const fichier = batterie.etat;
+    if (fichier === 'gonflee') {
+      // Avant le cas illisible : « vérifie-la avant de la recharger » serait un mauvais conseil.
+      if (pire?.etat !== 'gonflee') resultat.gonfleesDuFichier.push({ ...noms, ici: pire?.etat ?? null });
+    } else if (pire === undefined) resultat.illisibles.push({ ...noms, fichier });
+    else if (GRAVITE[pire.etat] > GRAVITE[fichier]) resultat.gardes.push({ ...noms, ici: pire.etat, fichier });
   }
   return resultat;
 }
