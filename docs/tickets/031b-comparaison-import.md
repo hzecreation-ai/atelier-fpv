@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : SAV-2 (parent 031)
 - Dépend de : 011, BUG-004. En parallèle de 031a et du 047 : ne pas toucher à `fichiers.ts`, ni au format, ni aux migrations.
 - Branche : `feature/031b-comparaison-import`
-- Statut : **en revue** (2026-12-25)
+- Statut : **revue + QA verte** (2026-12-25), non vérifié sur appareil
 
 ## But
 Une vieille sauvegarde ne doit pas remettre « Bonne » une batterie notée gonflée depuis, et le pilote doit pouvoir lire ce qu'il va perdre. Ce ticket fait le calcul et l'écriture ; 031d fait l'écran.
@@ -40,21 +40,21 @@ Références : fiche 031, « Règles » ; `docs/design/maquettes-031-033.md` §4
 Si la lecture des états échoue dans la transaction, l'import échoue et rien n'est remplacé, **sauf** si l'appelant dit explicitement que le pilote a été averti (`sauvegarde.perte.inconnue`). Par défaut : échec.
 
 ## Critères d'acceptation, vérifiés par des tests
-- [ ] **Même identifiant** : les 16 cas du tableau.
-- [ ] **Même code de QR**, identifiants différents : les 16 cas aussi, et la batterie n'est pas dans les pertes.
-- [ ] Même numéro seulement : deux batteries différentes, aucun état repris.
-- [ ] Deux batteries d'ici, « À surveiller » par l'identifiant et « Gonflée » par le code, pour une « Bonne » du fichier : « Gonflée ».
-- [ ] **État illisible** ici : état du fichier, batterie signalée, import réussi. Avec une seconde correspondance « Gonflée » : « Gonflée ».
-- [ ] **Gonflée absente du fichier** : signalée par la comparaison et par le résultat de l'import. Même résultat si le tri l'a écartée.
-- [ ] **Historique** : état gardé, un seul événement `etat` en plus, daté de l'import ; cycles, mesures, charge et autres événements identiques au fichier. État du fichier pris : aucun événement ajouté.
-- [ ] Importer deux fois le même fichier : l'état reste gardé.
-- [ ] Batterie passée « Gonflée » entre la comparaison et l'import : elle le reste et figure dans le résultat.
-- [ ] **Tout ou rien** : erreur provoquée pendant l'effacement, l'insertion et l'écriture de l'état gardé ; à chaque fois la base est identique à avant.
-- [ ] Lecture des états impossible : échec par défaut, base inchangée ; import réussi si l'appelant a averti le pilote.
-- [ ] Pertes : une de chaque sorte est nommée ; un cycle annulé n'est pas compté ; un champ modifié donne « autres changements ».
-- [ ] Export puis comparaison immédiate, avec une photo : aucune perte, aucun état différent. Téléphone vide : distingué.
-- [ ] Les tests existants de `tests/sauvegarde` passent sans être assouplis ; `reference-v1.json` inchangé.
-- [ ] `npm run verifier` passe.
+- [x] **Même identifiant** : les 16 cas du tableau.
+- [x] **Même code de QR**, identifiants différents : les 16 cas aussi, et la batterie n'est pas dans les pertes.
+- [x] Même numéro seulement : deux batteries différentes, aucun état repris.
+- [x] Deux batteries d'ici, « À surveiller » par l'identifiant et « Gonflée » par le code, pour une « Bonne » du fichier : « Gonflée ».
+- [x] **État illisible** ici : état du fichier, batterie signalée, import réussi. Avec une seconde correspondance « Gonflée » : « Gonflée ».
+- [x] **Gonflée absente du fichier** : signalée par la comparaison et par le résultat de l'import. Même résultat si le tri l'a écartée.
+- [x] **Historique** : état gardé, un seul événement `etat` en plus, daté de l'import ; cycles, mesures, charge et autres événements identiques au fichier. État du fichier pris : aucun événement ajouté.
+- [x] Importer deux fois le même fichier : l'état reste gardé.
+- [x] Batterie passée « Gonflée » entre la comparaison et l'import : elle le reste et figure dans le résultat.
+- [x] **Tout ou rien** : erreur provoquée pendant l'effacement, l'insertion et l'écriture de l'état gardé ; à chaque fois la base est identique à avant.
+- [x] Lecture des états impossible : échec par défaut, base inchangée ; import réussi si l'appelant a averti le pilote.
+- [x] Pertes : une de chaque sorte est nommée ; un cycle annulé n'est pas compté ; un champ modifié donne « autres changements ».
+- [x] Export puis comparaison immédiate, avec une photo : aucune perte, aucun état différent. Téléphone vide : distingué.
+- [x] Les tests existants de `tests/sauvegarde` passent sans être assouplis ; `reference-v1.json` inchangé.
+- [x] `npm run verifier` passe.
 
 ## Hors périmètre
 Écran et textes (031d), fichiers et partage (031a), format v2 (047), brouillons, photos sur le téléphone, rappels, fusion de deux sauvegardes.
@@ -85,10 +85,10 @@ Si la lecture des états échoue dans la transaction, l'import échoue et rien n
 4. Un état gardé : `derniere_sauvegarde` est effacée, dans la transaction, d'après les états réellement gardés.
 
 Critères ajoutés :
-- [ ] « Bonne », « À surveiller », « Retirée » ou illisible ici, « Gonflée » dans le fichier : dans la nouvelle liste, avant et après ; jamais dans `illisibles`. « Gonflée » des deux côtés : absente de la liste.
-- [ ] État illisible ici et batterie absente du fichier : dans sa liste, avant et après, une seule fois, et la situation est `pertes`.
-- [ ] Un état gardé : `derniere_sauvegarde` absente après l'import. Aucun état gardé, fichier complet : date du fichier.
-- [ ] Batterie passée « Gonflée » entre la comparaison et l'import : la date est effacée aussi.
+- [x] « Bonne », « À surveiller », « Retirée » ou illisible ici, « Gonflée » dans le fichier : dans la nouvelle liste, avant et après ; jamais dans `illisibles`. « Gonflée » des deux côtés : absente de la liste.
+- [x] État illisible ici et batterie absente du fichier : dans sa liste, avant et après, une seule fois, et la situation est `pertes`.
+- [x] Un état gardé : `derniere_sauvegarde` absente après l'import. Aucun état gardé, fichier complet : date du fichier.
+- [x] Batterie passée « Gonflée » entre la comparaison et l'import : la date est effacée aussi.
 
 Textes pour 031d, **pas encore dans `fr.json`**. Ces lignes ne sont jamais repliées dans « Tout voir ».
 
@@ -113,3 +113,29 @@ Conflits possibles dans `docs/tests.md`, `docs/architecture.md` et `revue-robust
 
 ### Complément après les réponses du PO (2026-12-25)
 Branche mise à jour avec `develop`. Types et lint sans erreur, **96 suites, 4 578 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi. 10 contre-épreuves sur 10 détectées sur les trois corrections, code restauré.
+
+## Revue + QA (2026-12-25)
+**Verdict : vert.** Aucun point bloquant ni important. Portée : `183fef1`, puis les corrections du PO (`9f5b958`), avec `develop` à `f89ef1e`.
+
+### Vérifié
+- Tous les critères, un par un, critères ajoutés compris.
+- **Tirage au hasard** : 400 téléphones, trois imports de suite chacun, avec états, codes et identifiants changés, doublons, fichiers abîmés et états illisibles sur le téléphone. Les attentes sont recalculées d'après la base avant et après, sans le code testé. Aucune gonflée ne redevient « Bonne » ; celles qui disparaissent sont toutes signalées ; pertes annoncées = pertes réelles ; la date n'est notée que pour un fichier complet et sans état gardé.
+- **Tout ou rien** : panne à chaque étape d'un import qui garde un état, base identique à chaque fois.
+- **Base illisible** : échec par défaut, base inchangée.
+- Deux ajustements de `revue-robustesse.test.ts` : **pas un assouplissement**. Le premier ne change que les codes du téléphone d'avant, qui est entièrement remplacé ; le second ajoute une étape de panne.
+- `npm run typecheck` et lint sans erreur, **97 suites, 4 583 tests verts**, export Android et iOS réussi, `expo-doctor` 20/20.
+- **14 contre-épreuves sur 14** détectées par les seuls tests de la revue, code restauré.
+
+### Base illisible et pilote averti : la date du fichier est notée
+Correct, aucun contre-exemple trouvé : le téléphone contient alors exactement le fichier. S'il est incomplet, la date est effacée comme ailleurs.
+
+### Remarque mineure
+- **M1, limite de la règle, pas un défaut du code** : une gonflée absente d'un premier fichier est signalée puis oubliée. Un second fichier plus ancien, qui la contient « Bonne », la remettra « Bonne » sans rien dire : le téléphone ne la connaît plus. L'avertissement du premier import est la seule protection. Au PO de dire si cela suffit.
+
+### Réunion avec le 047 (`e70c788`), essayée sur une branche jetable
+- Deux conflits : `docs/decoupage.md` (garder les deux listes : 047 dans P1, 020a dans P2) et `revue-robustesse.test.ts` (nombre d'étapes : `1 + 1 + 12 + lignes + 1`, avec la ligne `expect` du 047).
+- Conflits réglés : types sans erreur, `tests/sauvegarde` et `tests/donnees` verts (18 suites, 572 tests). La suite complète n'a pas été lancée sur cette réunion.
+
+### Non vérifié
+- Sur appareil : aucun écran n'appelle encore l'import (031d).
+- Les cinq textes du PO ne sont pas dans `fr.json` : à contrôler au 031d.
