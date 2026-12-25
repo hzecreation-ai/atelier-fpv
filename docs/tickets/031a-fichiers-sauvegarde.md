@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : SAV-1, SAV-2 (accès aux fichiers). Dépend de : 011, BUG-004. Suite : 031 (écran).
 - Branche : `feature/031a-fichiers-sauvegarde`
-- Statut : **en revue** (I1 et I2 de la QA corrigés le 2026-12-25, à repasser) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-25, contrôle des corrections) — **Non vérifié sur appareil**
 
 ## But
 Écrire la sauvegarde dans un fichier et ouvrir le partage du téléphone ; faire choisir un fichier et le lire. Partie du 031 qui n'attend pas la maquette (cadrage de l'architecte du 2026-12-25).
@@ -124,3 +124,14 @@ Ajoutées par `npx expo install`, déjà prévues par l'ADR 0002. La documentati
 
 ### Non vérifié
 - Sur appareil : partage, choix de fichier et effacement réels, durée et mémoire près de 50 Mo, accents relus sur iPhone. CI non exécutée.
+
+## Contrôle des corrections (2026-12-25)
+**Verdict : vert.** Seul `da07332..753fc95` a été relu, sur `develop` à `1c93b71`.
+
+- **I1 corrigé** : la taille est comparée à l'octet près. Le compte a été confronté à l'encodeur UTF-8 de Node sur 100 000 textes au hasard (accents, « € », émojis, demi-caractères) : aucun écart.
+- **I2 corrigé** : un recul de l'heure n'efface plus un export de la session, le délai repart. Après un redémarrage, un recul d'une heure au plus est toléré.
+- **Heure avancée : limite acceptable.** Il faut une avance de près d'une heure ou plus, dans l'heure qui suit un partage ; un changement de fuseau n'y fait rien, et rien n'est effacé tant que le partage est ouvert. Les données du téléphone ne sont pas touchées : il suffit de refaire l'export. Garder le fichier plus longtemps laisserait une copie des données dans le cache.
+- **M1 et M2** : bien notés pour le 031.
+- 3 contre-épreuves sur 3 détectées (taille approchée, recul pendant la session, tolérance après redémarrage), code restauré.
+- Types et lint sans erreur, **102 suites, 4 600 tests verts**. Le lint a d'abord signalé `expo-notifications` introuvable : cache d'ESLint d'avant `npm ci`, disparu avec `npx expo lint --no-cache`.
+- **Non refait** : export et `expo-doctor`. **Non vérifié sur appareil** : liste « À essayer sur le Galaxy S25 ».
