@@ -180,9 +180,11 @@ it('6 000 builds au hasard : rendre une pièce illisible ne donne jamais un « o
         }
       }
     }
-    const [avant, apres] = [TOUT(build), TOUT(sansPiece)];
-    expect([apres.poids.avecBatterie.valeur, apres.rapport.valeur, apres.temps.valeur, apres.prix.incomplet]).toEqual([undefined, undefined, undefined, true]);
-    expect([undefined, avant.poussee.valeur]).toContain(apres.poussee.valeur);
+    // Seulement les calculs comparés : les contrôles viennent d'être faits (BUG-010).
+    const chiffres = [poidsTotal(sansPiece).avecBatterie.valeur, rapportPousseePoids(sansPiece).valeur, tempsVol(sansPiece, 'freestyle').valeur];
+    if (chiffres.some((c) => c !== undefined) || !prixTotal(sansPiece).incomplet) expect([...chiffres, prixTotal(sansPiece).incomplet]).toEqual([undefined, undefined, undefined, true]);
+    const poussee = pousseeMaxDuBuild(sansPiece).valeur;
+    if (poussee !== undefined) expect(poussee).toBe(pousseeMaxDuBuild(build).valeur);
   }
   // Le tirage doit atteindre tous les niveaux, sinon il ne prouve rien.
   expect(Math.min(...Object.values(vus), okApres)).toBeGreaterThan(1000);

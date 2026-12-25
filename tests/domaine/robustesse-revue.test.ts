@@ -10,6 +10,7 @@ import { prixTotal } from '@/domaine/calcul/prix';
 import { rapportPousseePoids } from '@/domaine/calcul/rapport';
 import { tempsVol } from '@/domaine/calcul/temps-vol';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import { controlerEsc } from '@/domaine/compatibilite/electrique';
 import type { BuildResolu } from '@/domaine/modele/build';
 import { i18n } from '@/i18n';
 import { traduireMessage } from '@/i18n/messages';
@@ -80,19 +81,20 @@ it('contrôle 4 : un « ok » a le S de la batterie, et 20 % de marge sur tout e
     const [s, voulue] = [un(undefined, 4, 6, 6), un(helice(), helice(), null)];
     const essais = Array.from({ length: un(0, 1, 2, 3) }, () => ({ s: un(undefined, 4, 6, 6, 8), helice: helice(), points: [{ gaz_pct: un(90, 100), poussee_g: 900, courant_a: un(20, 30, 45, 70) }] }));
     const esc_a = un(30, 45, 60, 90);
-    const resultat = controlerCompatibilite(buildCompatible({
+    // Contrôle 4 seul, sans les 7 autres dont le résultat était jeté (BUG-010).
+    const resultat = controlerEsc(buildCompatible({
       helice: voulue, batterie: un(true, true, true, false) || s !== undefined ? { s } : null, esc: { courant_continu_a: esc_a },
       moteur: { s_max: un(undefined, 4, 6, 8), courant_max_a: un(undefined, 25, 45, 60), poussee: essais },
-    })).find((r) => r.controle === 'esc');
+    }));
     // Peut contredire : au plus le S du build ou S inconnu, et aucune dimension connue des deux côtés ne diffère.
     const genants = essais.filter((e) => (e.s ?? 0) <= (s ?? 0) && DIMENSIONS.every((d) => !voulue?.[d] || !e.helice[d] || voulue[d] === e.helice[d]));
-    if (resultat?.niveau === 'ok') {
+    if (resultat.niveau === 'ok') {
       ok++;
-      expect(s).toBeDefined();
+      if (s === undefined) expect(s).toBeDefined();
       for (const { points } of genants) {
-        expect(points[0].courant_a * 1.2).toBeLessThanOrEqual(esc_a + 1e-9);
+        if (points[0].courant_a * 1.2 > esc_a + 1e-9) expect(points[0].courant_a * 1.2).toBeLessThanOrEqual(esc_a);
       }
-    } else if (resultat?.niveau === 'non_verifie') {
+    } else if (resultat.niveau === 'non_verifie') {
       incertains++;
     }
   }

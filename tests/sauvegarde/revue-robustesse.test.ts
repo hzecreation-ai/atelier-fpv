@@ -134,13 +134,16 @@ async function remplirAuHasard(base: BaseSql, h: Hasard) {
 
 const TABLES_SQL = NOMS_TABLES.map((nom) => TABLES_PILOTE[nom].nom);
 /** Lignes brutes de chaque table, dans l'ordre d'enregistrement, sans la date de dernière sauvegarde. */
-async function vider(base: BaseSql) {
+async function vider(base: BaseSql, tables = TABLES_SQL) {
   const contenu: Record<string, unknown[]> = {};
-  for (const table of TABLES_SQL) {
+  for (const table of tables) {
     contenu[table] = await base.lire(`SELECT * FROM ${table} ${table === 'reglage' ? "WHERE cle <> 'derniere_sauvegarde'" : ''} ORDER BY rowid`);
   }
   return contenu;
 }
+
+/** Tables qu'écrivent « +1 », « -1 », « chargée » et « stockage ». */
+const TABLES_ACTIONS = ['batterie', 'cycle', 'evenement_batterie'];
 
 /** Comme `toEqual`, en bien plus rapide quand tout est égal : la comparaison détaillée ne sert qu'à montrer un écart. */
 function verifierEgal(obtenu: unknown, attendu: unknown) {
@@ -216,13 +219,16 @@ describe('aller-retour de bases au hasard', () => {
         ]);
         await agir(a);
         await agir(b);
-        verifierEgal(await vider(cible.base), await vider(source.base));
+        verifierEgal(await vider(cible.base, TABLES_ACTIONS), await vider(source.base, TABLES_ACTIONS));
         await comparerRappels();
       }
+      // Les 12 tables une seule fois, à la fin : une écriture ailleurs y resterait visible (BUG-010).
+      verifierEgal(await vider(cible.base), await vider(source.base));
       vues.photos += photos.size;
 
     }
     for (const total of Object.values(vues)) expect(total).toBeGreaterThan(50);
+    // Délai long : tirage au hasard, 300 bases remplies ; environ 6 s seul, plus du double sur un poste chargé.
   }, 60_000);
 });
 
@@ -234,6 +240,8 @@ const VALEURS: unknown[] = [
   ABSENT, null, '', 'absent', 'x\u0000y', 'Gonflée', 'gonflee ', 'BONNE', '2026-13-45T00:00:00Z', '2026-12-25T10:00:00+02:00',
   "x'; DROP TABLE batterie; --", -1, 0, 1.5, 7, 1e300, true, [], ['bonne'], {}, { toString: 1 }, 'perso', 'catalogue', 'divers',
 ];
+
+const COLONNES_TRIEES = Object.fromEntries(NOMS_TABLES.map((table) => [table, Object.keys(TABLES_PILOTE[table].colonnes).sort().join()]));
 
 /**
  * Compare le fichier abîmé à ce qui est gardé, sans rien reprendre du tri : toute différence doit
@@ -254,33 +262,35 @@ function controlerPertes(fichier: FichierBrut) {
       while (cle(fichier.donnees[table][i]!) !== cle(gardee)) i += 1;
       const brute = fichier.donnees[table][i]!;
       i += 1;
-      verifierEgal(Object.keys(gardee).sort(), Object.keys(TABLES_PILOTE[table].colonnes).sort());
+      const colonnes = Object.keys(gardee).sort().join();
+      if (colonnes !== COLONNES_TRIEES[table]) expect(colonnes).toBe(COLONNES_TRIEES[table]);
       for (const [champ, valeur] of Object.entries(gardee)) {
         if (JSON.stringify(valeur) === JSON.stringify(brute[champ])) continue;
         // Vidé, jamais remplacé par une autre valeur.
         verifierEgal([champ, valeur], [champ, champ === 'caracteristiques' ? {} : null]);
         attendus.push(`${table} ${cle(gardee)} ${champ === 'photo_chemin' && typeof brute[champ] === 'string' ? 'photo' : champ}`);
       }
-      if (table === 'batteries') expect(gardee.etat).toBe(brute.etat);
+      if (table === 'batteries' && gardee.etat !== brute.etat) expect(gardee.etat).toBe(brute.etat);
     }
   }
   const vides = trouves.filter((m) => m.effet === 'champ_vide').map((m) => `${m.table} ${JSON.stringify(m.id)} ${m.champ}`);
   // Un chemin de photo vidé peut être noté comme champ, comme photo, ou les deux.
   const sansPhoto = (l: string[]) => l.filter((x) => !/ photo(_chemin)?$/.test(x)).sort();
-  expect(sansPhoto(vides)).toEqual(sansPhoto(attendus));
+  verifierEgal(sansPhoto(vides), sansPhoto(attendus));
   if (attendus.some((x) => / photo(_chemin)?$/.test(x))) expect(vides.some((x) => / photo(_chemin)?$/.test(x))).toBe(true);
 
   const ids = (table: NomTable) => new Set(gardees[table].map((l) => l.id));
   const lien = (table: NomTable, champ: string, cible: NomTable) => {
     const cibles = ids(cible);
-    expect(gardees[table].filter((l) => l[champ] !== null && !cibles.has(l[champ]))).toEqual([]);
+    verifierEgal(gardees[table].filter((l) => l[champ] !== null && !cibles.has(l[champ])), []);
   };
   lien('buildPieces', 'build_id', 'builds');
   lien('quads', 'build_origine_id', 'builds');
   for (const t of ['quadPieces', 'quadHistorique', 'cycles', 'batteriesQuads'] as const) lien(t, 'quad_id', 'quads');
   for (const t of ['cycles', 'batteriesQuads', 'resistancesInternes', 'evenementsBatteries'] as const) lien(t, 'batterie_id', 'batteries');
+  const perso = ids('piecesPerso');
   for (const t of ['buildPieces', 'quadPieces'] as const) {
-    for (const l of gardees[t]) if (l.ref_type === 'perso') expect(ids('piecesPerso').has(l.ref_id)).toBe(true);
+    verifierEgal(gardees[t].filter((l) => l.ref_type === 'perso' && !perso.has(l.ref_id)), []);
   }
   return analyse;
 }
@@ -349,6 +359,7 @@ describe('fichier abîmé : rien de perdu sans être noté, et la base accepte t
       await importer(cible, analyse);
     }
     expect(pertes).toBeGreaterThan(1000);
+    // Délai long : tirage au hasard.
   }, 60_000);
 
   it('l’analyse ne modifie rien et rend deux fois le même résultat', () => {

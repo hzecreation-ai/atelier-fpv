@@ -59,7 +59,8 @@ describe('I1 : le temps de vol ne remonte jamais quand le poids augmente', () =>
   /** Compte les lectures obtenues ; échoue à la première remontée, même après un trou sans valeur. */
   function parcourir(temps: ReturnType<typeof build>, poids: readonly number[], vus: Record<string, number>, contexte: () => string) {
     let precedent = Number.POSITIVE_INFINITY;
-    for (const poids_g of [...poids].sort((a, b) => a - b)) {
+    // Chaque poids une seule fois : deux mesures égales donnaient deux fois le même calcul (BUG-010).
+    for (const poids_g of [...new Set(poids)].sort((a, b) => a - b)) {
       const { valeur, explication } = temps(poids_g);
       vus[explication.cle] = (vus[explication.cle] ?? 0) + 1;
       if (valeur === undefined) continue;
