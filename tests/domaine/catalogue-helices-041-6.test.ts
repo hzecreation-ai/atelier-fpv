@@ -125,7 +125,7 @@ describe('Gemfan de 5,3 pouces', () => {
 });
 
 // Hélices sans essai à leurs dimensions : jamais « exacte », quel que soit le moteur du catalogue.
-it.each(['helice-gemfan-freestyle-5226', 'helice-gemfan-hurricane-5236', 'helice-gemfan-493d', 'helice-hqprop-3d-5x3-5x3'])(
+it.each(['helice-gemfan-freestyle-5226', 'helice-gemfan-hurricane-5236'])(
   '%s : poussée jamais exacte',
   (id) => {
     const helice = pieceDuCatalogue(id) as PieceDe<'helice'>;

@@ -1677,24 +1677,6 @@
       }
     },
     {
-      "id": "helice-hqprop-3d-5x3-5x3",
-      "categorie": "helice",
-      "nom": "3D 5x3.5x3",
-      "marque": "HQProp",
-      "classes": ["5po"],
-      "poids_g": 4.77,
-      "caracteristiques": {
-        "diametre_po": 5,
-        "pas_po": 3.5,
-        "pales": 3
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://hqprop.com/hqprop-3d-5x35x3-grey-2cw2ccw-poly-carbonate-p0282.html",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
       "id": "helice-hqprop-5-1x2-5x3",
       "categorie": "helice",
       "nom": "5.1x2.5x3",
@@ -2046,25 +2028,6 @@
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/lr-5126.html",
         "remarque": "Nombre de pales d'après la photo. Diamètre publié : 129,9 mm.",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
-      "id": "helice-gemfan-493d",
-      "categorie": "helice",
-      "nom": "493D (vol 3D)",
-      "marque": "Gemfan",
-      "classes": ["5po"],
-      "poids_g": 4.4,
-      "caracteristiques": {
-        "diametre_po": 4.9,
-        "pas_po": 3.2,
-        "pales": 3
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://www.gfprops.com/products/gemfan493dpropellersforsmall-sizeddual-rotorfreestyleracingdrones.html",
-        "remarque": "Nombre de pales d'après la photo.",
         "verifie_le": "2026-12-25"
       }
     },

@@ -10,16 +10,16 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 
 ## Réalisation (2026-12-25)
 
-**60 pièces ajoutées, 128 au total** (68 avant) : 60 d'abord, puis deux ajoutées après la réponse du PO et deux retirées après la revue. `versionCatalogue` inchangé. Une pièce existante corrigée après la revue (Hurricane 3525-3), aucune bibliothèque ajoutée.
+**58 pièces ajoutées, 126 au total** (68 avant) : 60 d'abord, puis deux ajoutées après la réponse du PO et quatre de vol 3D retirées après la revue. `versionCatalogue` inchangé. Une pièce existante corrigée après la revue (Hurricane 3525-3), aucune bibliothèque ajoutée.
 
 | Marque | 5 pouces | 3,5 pouces |
 |---|---|---|
-| HQProp | 29 | – |
-| Gemfan | 26 | 4 |
+| HQProp | 28 | – |
+| Gemfan | 25 | 4 |
 | iFlight | 1 | – |
 
-- **Sources** : les 60 pièces viennent de la page du fabricant ; aucune boutique.
-- **55 pièces sur 60 sont complètes** (diamètre, pas, pales).
+- **Sources** : les 58 pièces viennent de la page du fabricant ; aucune boutique.
+- **53 pièces sur 58 sont complètes** (diamètre, pas, pales).
 - **HQProp en 3,5 pouces** : toute la page de la catégorie 3,5" était déjà au catalogue.
 - **Contrôle** : valeurs saisies à la main, puis comparées par script au texte des pages. Aucun écart.
 
@@ -52,7 +52,6 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 | [Durable T5x3 bipale](https://hqprop.com/hq-durable-prop-t5x3-grey-2cw2ccw-poly-carbonate-p0232.html) | 5po | 2,35 | 5 | 3 | 2 | « Propeller Diameter: 5 inch Pitch : 3 Blades : 2 […] Weight :2.35g » |
 | [Durable T5x2x3](https://hqprop.com/hq-durable-prop-t5x2x3-2cw2ccw-poly-carbonate-p0250.html) | 5po | 2,5 | 5 | 2 | 3 | « Propeller Diameter: 5 inch Pitch : 2 Blades : 3 […] Weight :2.5g » |
 | [5x4x6](https://hqprop.com/https-hqprop-5x4x6-light-grey-2cw2ccw-poly-carbonate-p0336.html) | 5po | 9,45 | 5 | 4 | 6 | « Propeller Diameter: 5 inch Pitch : 4 Blades : 6 […] Weight :9.45g » |
-| [3D 5x3.5x3](https://hqprop.com/hqprop-3d-5x35x3-grey-2cw2ccw-poly-carbonate-p0282.html) | 5po | 4,77 | 5 | 3,5 | 3 | « Propeller Diameter: 5 inch Pitch : 3.5 Blades : 3 […] Weight :4.77g » |
 | [5.1x2.5x3](https://hqprop.com/hqprop-51x25x3-grey-2cw2ccw-poly-carbonate-p0285.html) | 5po | 3,1 | 5,1 | 2,5 | 3 | « Propeller Diameter: 5.1 inch Pitch : 2.5 Blades : 3 […] Weight :3.1g » |
 | [T5.1x2.5x3](https://hqprop.com/hqprop-t51x25x3-grey-2cw2ccw-poly-carbonate-p0278.html) | 5po | 2,97 | 5,1 | 2,5 | 3 | « Propeller Diameter: 5.1 inch Pitch : 2.5 Blades : 3 […] Weight :2.97g » |
 | [5.1x4.5 bipale](https://hqprop.com/hqprop-51x45-grey-2cw2ccw-poly-carbonate-p0344.html) | 5po | 3,38 | 5,1 | 4,5 | 2 | « Propeller Diameter: 5.1 inch Pitch : 4.5 Blades : 2 […] Weight :3.38g » |
@@ -76,7 +75,6 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 | [Freestyle 3S](https://www.gfprops.com/products/gemfan-freestyle-3s.html) | 5po | 3,5 | 5,1 | 3 | 3 | « Weight:3.5g ; Pitch:3in ; Prop Dia:129mm » |
 | [Freestyle 4S](https://www.gfprops.com/products/gemfan-freestyle-4s.html) | 5po | 3,6 | 5,1 | 3,6 | 3 | « Weight:3.6g ; Pitch:3.6in ; Prop Dia:129mm » |
 | [LR 5126](https://www.gfprops.com/products/lr-5126.html) | 5po | 2,6 | 5,1 | 2,6 | 2 | « Weight: 2.6g ; Pitch: 2.6in ; Prop Dia: 129.9mm » |
-| [493D (vol 3D)](https://www.gfprops.com/products/gemfan493dpropellersforsmall-sizeddual-rotorfreestyleracingdrones.html) | 5po | 4,4 | 4,9 | 3,2 | 3 | « Pitch 3.2in ; Prop Diameter 124.46mm ; Weight 4.4g » |
 | [51366 V3](https://www.gfprops.com/products/51366mckrev3.html) | 5po | 4,2 | 5,1 | 2,8 | 3 | « Inch: 5in ; Pitch: 2.8in ; Weight: 4.2g ; Prop Disk Diameter: 129.7mm » |
 | [Fury 5128.0](https://www.gfprops.com/products/GemfanFury51280.html) | 5po | 4,3 | 5,1 | 2,8 | 3 | « Inch: 5in ; Pitch: 2.8in ; Weight: 4.3g ; Prop Disk Diameter: 129.7mm » |
 | [Fury 5131.0](https://www.gfprops.com/products/GemfanFury51310chicun5cunluoju31inzhongliang42gkongjing5mmyansetouhuioufentouyingguangbaohelyushenputaozituijiandianji23062207jiangpanzhijing129mmzhongxinhoudu67mmzuidajiangyekuandu15mmcaizhiPCtedianFuryxiliexinjingsujiangyepipeigaokvdianjifanyin.html) | 5po | 4,2 | 5,1 | 3,1 | 3 | « Inch: 5in ; Pitch: 3.1in ; Weight: 4.2g ; Prop Disk Diameter: 129mm » |
@@ -109,7 +107,7 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 
 ### Points d'attention pour la revue
 - **Poids d'une hélice** : aucune page n'écrit « par hélice ». Les sachets contiennent deux paires, et les poids (2,3 à 5,4 g, 9,45 g pour la six pales) sont ceux d'une seule hélice, du même ordre que les pièces déjà au catalogue.
-- **Nombre de pales** : publié en texte par HQProp, iFlight, et par Gemfan pour la Fury 5128.0 et la 51377. Ailleurs chez Gemfan, il vient du nom (« -3 ») ou de la photo du produit ; la remarque de la pièce le dit, sauf pour la D3.5-3, dont le titre annonce « 3 Blade ». Douze pièces reposent sur une photo. La gravure du modèle n'a été relue que pour la 5226 et la 5236.
+- **Nombre de pales** : publié en texte par HQProp, iFlight, et par Gemfan pour la Fury 5128.0 et la 51377. Ailleurs chez Gemfan, il vient du nom (« -3 ») ou de la photo du produit ; la remarque de la pièce le dit, sauf pour la D3.5-3, dont le titre annonce « 3 Blade ». Onze pièces reposent sur une photo. La gravure du modèle n'a été relue que pour la 5226 et la 5236.
 - **« 5in » et 129 ou 129,7 mm** (51366 V3, Fury 5128.0 et 5131.0, Hurricane Max 51377) : 5,1 saisi, règle du PO.
 - **5226 et 5236** (5,3 pouces) : alerte rouge sur la plupart des châssis 5 pouces, voulue par le PO.
 - **Poids surprenants, recopiés tels quels** : la 5x4x3 V1S (4,74 g, trois pales) est annoncée plus lourde que la 5x4x4 V1S (4,42 g, quatre pales), et porte les mêmes chiffres de poids et de moyeu que la 5x4.5x3 V3. Copie possible chez le fabricant, écrit en remarque de la pièce.
@@ -122,7 +120,6 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 ### Pièces laissées de côté
 | Pièces | Raison |
 |---|---|
-| Gemfan [353D](https://www.gfprops.com/products/gemfan353dprops.html) (3,5 pouces, 2,4 g), [513D-3](https://www.gfprops.com/products/gemfan-513d3.html) (5,1 x 3,5, 4,4 g) | **en attente du ticket 048** : hélices de vol 3D (dit par la page pour la première, d'après le nom pour la seconde) ; elles recevraient une poussée « exacte » venue d'essais avec des hélices classiques |
 | Gemfan [Floppy Proppy 5135-2](https://www.gfprops.com/products/gemfan-floppy-proppy-5135-2.html) | bipale au même poids (4,7 g), pas et diamètre que la 5135-3 à trois pales : fiche sans doute recopiée |
 | Gemfan [SL 5130](https://www.gfprops.com/products/gemfan-sl-5130.html), [SL5125-3](https://www.gfprops.com/products/gemfan-sl5125-3.html) | « Weight:3.1 » et « Weight: 2.8 », sans unité |
 | Gemfan [Starlight 51433-3](https://www.gfprops.com/products/starlight-led-props-51433-3.html), [D90-5](https://www.gfprops.com/products/gemfan-d90-5-3-5-cinewhoop-props.html) | poids non publié |
@@ -133,6 +130,16 @@ Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombr
 | Gemfan 5524, 5536-3, 5552-3, D51 | vues dans les listes seulement, pages non lues : 5,5 pouces sans classe, ou 51 mm |
 | HQProp Thin Electric 5x5 à 5x12, Gemfan 5.1X5X3 et Vortex | hélices d'avion, vues dans les listes seulement |
 | Couleurs d'un même modèle | une seule pièce par modèle |
+
+### Hélices de vol 3D, en attente du ticket 048 (4 pièces)
+Lues et contrôlées, mais absentes de `helice.json` (PO, 2026-12-25) : la poussée d'une hélice classique ne vaut pas pour elles. Pales : texte pour HQProp, photo pour les 353D et 493D, nom pour la 513D-3.
+
+| Pièce | Classe | g | Ø | Pas | Pales | Vol 3D | Texte de la page |
+|---|---|---|---|---|---|---|---|
+| [Gemfan 353D](https://www.gfprops.com/products/gemfan353dprops.html) | 3.5po | 2,4 | 3,5 | 2,5 | 3 | écrit sur la page | « Pitch 2.5in ; Prop Disk Diameter 88.9mm ; Weight 2.4g » |
+| [Gemfan 493D](https://www.gfprops.com/products/gemfan493dpropellersforsmall-sizeddual-rotorfreestyleracingdrones.html) | 5po | 4,4 | 4,9 | 3,2 | 3 | écrit sur la page | « Pitch 3.2in ; Prop Diameter 124.46mm ; Weight 4.4g » |
+| [Gemfan 513D-3](https://www.gfprops.com/products/gemfan-513d3.html) | 5po | 4,4 | 5,1 | 3,5 | 3 | d'après le nom, non écrit sur la page | « Weight:4.4g ; Pitch:3.5in ; Props Dia:129mm » |
+| [HQProp 3D 5x3.5x3](https://hqprop.com/hqprop-3d-5x35x3-grey-2cw2ccw-poly-carbonate-p0282.html) | 5po | 4,77 | 5 | 3,5 | 3 | écrit sur la page | « Propeller Diameter: 5 inch Pitch : 3.5 Blades : 3 […] Weight :4.77g » |
 
 ### Réponses du PO (2026-12-25)
 1. **« 5in » est une taille, les mm une mesure** : règle réécrite dans `docs/catalogue.md`, quatre diamètres passés à 5,1. La Fury 5131.0 n'affiche plus « ok » sur un châssis de 5 pouces au plus.
@@ -174,12 +181,10 @@ Dans un navigateur, photos et emballage compris.
 ### Corrections après la revue (2026-12-25)
 | Point | Fait |
 |---|---|
-| I1 | 353D et 513D-3 retirées, en attente du ticket 048 |
+| I1 | 353D, 493D, 513D-3 et HQProp 3D 5x3.5x3 retirées, en attente du ticket 048 |
 | M1 | remarque ajoutée à la 5x4x3 V1S |
 | M2 | `helice-gemfan-hurricane-3525-3` : 1,8 g au lieu de 1,75 g, avec la [page Gemfan](https://www.gfprops.com/products/gemfan3525-3.html) pour source |
 | 5226 et 5236 | jamais de poussée « exacte » : aucun essai du catalogue en 5,3 pouces. 5226 « manquante » partout, 5236 « approchée » au mieux |
-
-**Restent au catalogue, à revoir au 048** : Gemfan 493D et HQProp 3D 5x3.5x3, aussi pour le vol 3D. Aucun essai n'a leurs dimensions : jamais « exacte », mais « approchée » possible.
 
 ### Fichiers
 `src/catalogue/donnees/helice.json`, `docs/catalogue.md`, `docs/sources.md`, `tests/domaine/catalogue-helices-041-6.test.ts`, `docs/tests.md`, cette fiche.
@@ -188,7 +193,7 @@ Dans un navigateur, photos et emballage compris.
 `npm ci`, `npx jest tests/domaine/catalogue-helices-041-6 src/catalogue`, puis `npm run verifier`.
 
 ### Résultats
-Après les réponses du PO et la revue : types et lint sans erreur, export Android et iOS réussi, dossier supprimé, `expo-doctor` 20/20. Suite complète : **83 suites, 3 959 tests verts**.
+Après les réponses du PO et la revue : types et lint sans erreur, export Android et iOS réussi, dossier supprimé, `expo-doctor` 20/20. Suite complète : **83 suites, 3 955 tests verts**.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
 
