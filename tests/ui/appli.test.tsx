@@ -168,6 +168,14 @@ describe('écran de démonstration', () => {
     expect(screen.queryByRole('button', { name: fr.bat.fiche.bouton_cycle })).toBeNull();
   });
 
+  // Remarque 6 de la revue du ticket 012 : écran vide, sans onglet, au lieu de « Plus ».
+  it.failing('version diffusée : l’adresse de la démonstration mène à « Plus »', async () => {
+    jest.replaceProperty(globalThis as unknown as { __DEV__: boolean }, '__DEV__', false);
+    await renderRouter('./app', { initialUrl: '/demonstration' });
+    await act(async () => {});
+    expect(screen.queryAllByRole('tab')).toHaveLength(1);
+  });
+
   async function ouvrir() {
     await lancerAppli();
     await appuyer('tab', 'Plus');
