@@ -9,6 +9,7 @@ import type { BuildPret, PiecePrete, Pieces } from '@/pieces';
 
 import { useConfirmation } from '../Confirmation';
 import { usePieces } from '../pieces/usePieces';
+import { remettreLigne } from './liste';
 import { quantiteDe } from './roles';
 
 interface Lu {
@@ -111,7 +112,7 @@ export function useEcriture() {
     if (ensuite) ensuite();
     else enCours.current = false;
   }, []);
-  return { echec, ecrire };
+  return { echec, ecrire, enCours: useCallback(() => enCours.current, []) };
 }
 
 /** Pose et retrait d'une pièce, avec « Annuler » (D19 : chaque geste est écrit aussitôt). */
@@ -121,7 +122,7 @@ export function useGestesBuild() {
   const confirmer = useConfirmation();
 
   const remettre = (ligne: LigneBuildPiece) => async () => {
-    await (await ouvrirDonnees()).builds.remettrePiece(ligne);
+    await remettreLigne(ligne);
     await relire();
   };
   return {

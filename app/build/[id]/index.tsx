@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { MenuBuild } from '@/ui/builds/MenuBuild';
+import { effacerSiVide } from '@/ui/builds/liste';
 import { lienBuild, lienChoisir, lienDivers, LISTE_BUILDS } from '@/ui/builds/navigation';
 import { NomBuild } from '@/ui/builds/NomBuild';
 import { NoteDoublon } from '@/ui/builds/NoteDoublon';
@@ -158,12 +159,8 @@ interface Depart {
 async function quitter({ id, nom, saisieNom, nomSiNouveau }: Depart) {
   const choisi = saisieNom?.trim();
   const renomme = choisi && nom !== undefined && choisi !== nom ? choisi : undefined;
-  if (renomme === undefined && nomSiNouveau === undefined) return;
-  const depots = await ouvrirDonnees();
-  await depots.enTransaction(async ({ builds }) => {
-    if (renomme !== undefined) await builds.modifier(id, { nom: renomme });
-    else if (nomSiNouveau !== undefined) await builds.supprimerSiVide(id, nomSiNouveau);
-  });
+  if (renomme !== undefined) await (await ouvrirDonnees()).builds.modifier(id, { nom: renomme });
+  else if (nomSiNouveau !== undefined) await effacerSiVide(id, nomSiNouveau);
 }
 
 /**
