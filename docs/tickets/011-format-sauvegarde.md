@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : SAV-1, SAV-2 (partie logique). Dépend de : 009.
 - Branche : `feature/011-format-sauvegarde`
-- Statut : **revue + QA verte** (2026-12-25), à fusionner ; I1 à régler avant 031
+- Statut : **terminé** (2026-12-25), revue + QA verte ; I1 et M1 à régler avant le 031 (BUG-004)
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
