@@ -5,8 +5,10 @@ import type { ReactElement } from 'react';
 import { Dimensions } from 'react-native';
 
 import { Bouton } from '@/ui/composants/Bouton';
+import { BoutonFermer } from '@/ui/composants/BoutonFermer';
 import { ChampNumerique } from '@/ui/composants/ChampNumerique';
 import { ControleSegmente } from '@/ui/composants/ControleSegmente';
+import { Ecran } from '@/ui/composants/Ecran';
 import { Groupe } from '@/ui/composants/Groupe';
 import { Lien } from '@/ui/composants/Lien';
 import { Ligne, LigneChoix } from '@/ui/composants/Ligne';
@@ -25,8 +27,7 @@ const rien = () => {};
 const { couleurs } = JETONS.nuit;
 
 /** Icônes présentes, y compris celles que le lecteur d'écran ignore. */
-const icones = () =>
-  screen.getAllByText(/^[\u{F0000}-\u{FFFFD}]$/u, { includeHiddenElements: true });
+const icones = () => screen.getAllByTestId('icone', { includeHiddenElements: true });
 
 const MOTS: Record<Etat, string> = {
   controle_rouge: 'Bloquant probable',
@@ -45,7 +46,7 @@ describe('mention d’état', () => {
     expect(screen.getByText(MOTS[etat])).toBeTruthy();
     expect(icones()).toHaveLength(1);
     expect(icones()[0]).not.toBeVisible();
-    expect(screen.queryByText(/^[\u{F0000}-\u{FFFFD}]$/u)).toBeNull();
+    expect(screen.queryByTestId('icone')).toBeNull();
   });
 
   it('chaque état a sa propre icône', () => {
@@ -127,6 +128,27 @@ describe('lignes et contrôle segmenté', () => {
   });
 });
 
+describe('barre du haut', () => {
+  it('titre centré dans la hauteur minimale, avec ou sans bouton : il ne saute pas d’un onglet à l’autre', async () => {
+    await afficher(<Ecran titre="Builds">{null}</Ecran>);
+    const barre = styleDe(screen.getByRole('header', { name: 'Builds' }).parent!);
+    // `alignItems` seul ne suffit pas : `flexWrap` le limite à la hauteur de la ligne.
+    expect(barre).toMatchObject({ flexWrap: 'wrap', alignItems: 'center', alignContent: 'center' });
+    expect(barre.minHeight).toBe(64);
+  });
+
+  it('« Fermer » : croix et mot en couleur de texte, 48 au moins', async () => {
+    const onPress = jest.fn();
+    await afficher(<BoutonFermer onPress={onPress} />);
+    const bouton = screen.getByRole('button', { name: 'Fermer' });
+    expect(styleDe(bouton).minHeight).toBeGreaterThanOrEqual(48);
+    expect(styleDe(screen.getByText('Fermer')).color).toBe(couleurs.texte);
+    expect(icones()).toHaveLength(1);
+    await fireEvent.press(bouton);
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('police agrandie et petit écran', () => {
   const origine = { window: Dimensions.get('window'), screen: Dimensions.get('screen') };
   const ecran = (width: number, fontScale: number) =>
@@ -150,6 +172,18 @@ describe('police agrandie et petit écran', () => {
     );
     expect(styleDe(screen.getByRole('radio', { name: 'Calme' }).parent!).flexDirection).toBe(sens);
     expect(styleDe(screen.getByText('Poids').parent!).flexDirection).toBe(sens);
+  });
+
+  it.each([
+    [1, true],
+    [1.3, false],
+    [2, false],
+  ])('champ numérique, police × %d : unité dans la boîte = %s', async (fontScale, dedans) => {
+    ecran(320, fontScale);
+    await afficher(<ChampNumerique libelle="Tension" unite="V par élément" valeur="3,75" onChangeValeur={rien} />);
+    const boite = screen.getByLabelText('Tension, V par élément').parent!;
+    const unite = screen.getByText('V par élément', { includeHiddenElements: true });
+    expect(unite.parent === boite).toBe(dedans);
   });
 
   it.each([

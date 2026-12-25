@@ -204,9 +204,9 @@ Icônes : `@expo/vector-icons`, jeu **MaterialCommunityIcons**. Noms confirmés 
 | Batterie bonne | vert, sans fond | batterie avec coche | `battery-check` | `bat.etat.bonne` |
 | Batterie à surveiller | orange, sans fond | œil | `eye-outline` | `bat.etat.a_surveiller` |
 | Batterie chargée | `texte`, sans fond | éclair | `lightning-bolt` | `bat.liste.chargee_depuis` |
-| Batterie gonflée | **rouge plein** | batterie déformée avec « ! » | `battery-alert-variant` | `bat.etat.gonflee.badge` |
+| Batterie gonflée | **rouge plein** | batterie déformée avec « ! » | dessin de la planche (`src/ui/composants/dessins.tsx`) | `bat.etat.gonflee.badge` |
 | Batterie retirée | **gris plein** | cercle barré | `cancel` | `bat.etat.retiree.badge` |
-| Mode terrain / nuit | `texte` | soleil / lune | `white-balance-sunny` / `weather-night` | `apparence.terrain` / `apparence.nuit` |
+| Mode terrain / nuit | `texte` | soleil / lune | `white-balance-sunny` / `moon-waning-crescent` | `apparence.terrain` / `apparence.nuit` |
 
 - Gonflée et retirée ont un **fond plein** (badge dans la liste, bloc en tête de fiche), les autres états n'ont pas de fond : on les distingue aussi en noir et blanc.
 - Une donnée manquante n'est jamais verte ni « OK ».

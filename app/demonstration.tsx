@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Bouton } from '@/ui/composants/Bouton';
+import { BoutonFermer } from '@/ui/composants/BoutonFermer';
 import { BoutonMode } from '@/ui/composants/BoutonMode';
 import { ChampNumerique } from '@/ui/composants/ChampNumerique';
 import { ControleSegmente } from '@/ui/composants/ControleSegmente';
@@ -38,7 +39,7 @@ export default function Demonstration() {
   return (
     <Ecran
       sansOnglets
-      retour={<Lien texte={t('commun.fermer')} onPress={() => router.back()} />}
+      retour={<BoutonFermer onPress={() => router.back()} />}
       action={<BoutonMode />}
     >
       <View style={styles.section}>
@@ -53,6 +54,7 @@ export default function Demonstration() {
         <Ligne filet libelle={t('cal.qualite.exacte')} valeur={formaterRapport(EXEMPLE.rapport)} />
         <Ligne filet libelle={t('cal.manquant.prix_centimes')} valeur={t('cal.qualite.manquante')} onPress={sansEffet} />
       </Groupe>
+      <Lien texte={t('cal.lien.origine')} onPress={sansEffet} />
 
       <View style={styles.section}>
         {(Object.keys(ETATS) as Etat[]).map((etat) => (

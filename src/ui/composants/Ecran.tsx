@@ -50,6 +50,8 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
+      // Avec `flexWrap`, `alignItems` ne centre pas dans la hauteur minimale : le titre sauterait d'un onglet à l'autre.
+      alignContent: 'center',
       justifyContent: 'space-between',
       gap: ESPACES.esp2,
       minHeight: HAUTEURS.zoneTactile + ESPACES.esp3 + ESPACES.esp1,

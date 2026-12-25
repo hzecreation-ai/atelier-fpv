@@ -204,6 +204,9 @@
       "titre": "Builds",
       "vide": "Compose ton premier build pour estimer son poids, son rapport poussée/poids et son temps de vol."
     },
+    "lien": {
+      "origine": "D'où viennent ces chiffres ?"
+    },
     "niveau": {
       "rouge": "Bloquant probable",
       "orange": "À vérifier",

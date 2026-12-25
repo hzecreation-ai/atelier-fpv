@@ -19,7 +19,7 @@ export function BoutonMode() {
       onPress={() => changerApparence(cible)}
       style={({ pressed }) => [styles.bouton, pressed && styles.appui]}
     >
-      <Icone nom={cible === 'terrain' ? 'white-balance-sunny' : 'weather-night'} />
+      <Icone nom={cible === 'terrain' ? 'white-balance-sunny' : 'moon-waning-crescent'} />
       <Texte variante="petit" fort>
         {t(`apparence.${cible}`)}
       </Texte>

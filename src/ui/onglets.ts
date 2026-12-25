@@ -16,7 +16,7 @@ interface Onglet {
 export const ONGLETS: readonly Onglet[] = [
   { nom: 'batteries', icone: 'battery-outline', fonction: 'batteries' },
   { nom: 'builds', icone: 'tune-variant', fonction: 'calculateur' },
-  { nom: 'atelier', icone: 'quadcopter', fonction: 'atelier' },
+  { nom: 'atelier', icone: 'atelier', fonction: 'atelier' },
   { nom: 'plus', icone: 'dots-horizontal' },
 ];
 

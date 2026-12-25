@@ -23,7 +23,7 @@ export const ETATS = {
   controle_ok: { icone: 'check-circle-outline', couleur: 'vert', cle: 'cal.niveau.ok' },
   batterie_bonne: { icone: 'battery-check', couleur: 'vert', cle: 'bat.etat.bonne' },
   batterie_a_surveiller: { icone: 'eye-outline', couleur: 'orange', cle: 'bat.etat.a_surveiller' },
-  batterie_gonflee: { icone: 'battery-alert-variant', couleur: 'rouge', cle: 'bat.etat.gonflee.badge', plein: true },
+  batterie_gonflee: { icone: 'batterie_gonflee', couleur: 'rouge', cle: 'bat.etat.gonflee.badge', plein: true },
   batterie_retiree: { icone: 'cancel', couleur: 'gris', cle: 'bat.etat.retiree.badge', plein: true },
 } as const satisfies Record<string, Presentation>;
 export type Etat = keyof typeof ETATS;

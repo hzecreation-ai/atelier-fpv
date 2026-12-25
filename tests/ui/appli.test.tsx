@@ -20,7 +20,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
 jest.mock('expo-system-ui', () => ({ setBackgroundColorAsync: jest.fn(async () => {}) }));
 
 const fondBarre = () => styleDe(screen.getAllByRole('tab')[0].parent!).backgroundColor;
-const appuyer = async (role: 'button' | 'tab' | 'radio' | 'link', name: string) =>
+const appuyer = async (role: 'button' | 'tab' | 'radio', name: string) =>
   fireEvent.press(await screen.findByRole(role, { name }));
 /** Fonds de fenêtre demandés depuis le lancement : trace de chaque thème réellement appliqué. */
 const fondsAppliques = () => jest.mocked(SystemUI.setBackgroundColorAsync).mock.calls.map(([couleur]) => couleur);
@@ -195,7 +195,7 @@ describe('écran de démonstration', () => {
 
   it('« Fermer » ramène à « Plus »', async () => {
     await ouvrir();
-    await appuyer('link', fr.commun.fermer);
+    await appuyer('button', fr.commun.fermer);
     expect(await screen.findByRole('header', { name: 'Plus' })).toBeTruthy();
   });
 });

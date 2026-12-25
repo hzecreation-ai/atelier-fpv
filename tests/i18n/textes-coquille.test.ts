@@ -25,6 +25,7 @@ it.each(TICKET.map(([, cle, attendu]) => [cle, attendu]))('%s', (cle, attendu) =
 
 it.each([
   'commun.fermer',
+  'cal.lien.origine',
   'cal.niveau.rouge',
   'cal.niveau.orange',
   'cal.niveau.non_verifie',

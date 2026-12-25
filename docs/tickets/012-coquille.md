@@ -3,7 +3,7 @@
 - Taille : M — Écran : **oui, premier écran avec design**
 - US : aucune (socle). Dépend de : 001, D1 (validée par le porteur le 2026-12-25).
 - Branche : `feature/012-coquille`
-- Statut : **revue + QA verte** (2026-12-25) — **Non vérifié sur appareil**, non vérifié sur iPhone
+- Statut : **revue + QA verte** (2026-12-25), corrections de la revue faites, à valider par le porteur — **Non vérifié sur appareil**, non vérifié sur iPhone
 
 ## But
 Ouvrir l'appli sur ses quatre onglets, avec l'identité visuelle validée et le choix nuit / terrain, pour que les écrans suivants n'aient plus qu'à poser leur contenu.
@@ -185,7 +185,7 @@ Repris mot pour mot de `identite.md` §8, car la démonstration en a besoin : `c
 
 ### Points d'attention pour la revue
 - `expo-navigation-bar` : dans Expo Go, le voile que le système pose derrière les trois boutons ne se règle pas ; `app.json` le retire pour la version installable, à voir à ce moment-là.
-- Icônes d'onglets Builds (`tune-variant`), Atelier (`quadcopter`) et Plus (`dots-horizontal`) choisies d'après les dessins de la planche.
+- Icônes d'onglets Builds (`tune-variant`), Atelier (dessin de la planche) et Plus (`dots-horizontal`) choisies d'après les dessins de la planche.
 - La démonstration a son bouton de mode, pour l'essai au soleil, et trois boutons forts : elle montre les composants et ne suit pas la règle « un seul bouton principal ».
 - Une adresse inconnue ouvre la page d'erreur du routeur, en anglais. Aucun lien de l'appli n'y mène ; à traiter avec les liens externes, s'il y en a un jour.
 
@@ -226,3 +226,12 @@ Treize défauts introduits puis annulés : démonstration ouverte, terrain par d
 ### Non vérifié
 - Toute la liste « À regarder sur le S25 » : barres du téléphone, éclair au démarrage, police au maximum (réduction du mot des onglets, absente du navigateur), clavier, TalkBack, mode avion, niveaux de gris, soleil et gants.
 - Icône et écran de lancement sur une version installée ; iPhone.
+
+## Corrections après la revue (2026-12-25)
+- **Mineur 1** : titre à la même hauteur sur les quatre onglets (`alignContent: 'center'`), avec un test du style ; la position elle-même n'est pas mesurable sous Jest.
+- **Mineur 2** : à partir d'une police × 1,3, l'unité passe sous le champ, qui garde toute la largeur. Testé à 320 de large, × 1, × 1,3 et × 2.
+- **Mineur 3** : « Fermer » a sa croix et son mot en `texte` (`BoutonFermer`). Le composant lien reste montré dans la démonstration, avec `cal.lien.origine` (texte de `identite.md` §8).
+- **Mineur 4** : lune sans étoiles (`moon-waning-crescent`, déjà dans le jeu installé). Atelier et batterie gonflée reprennent les tracés de la planche (`src/ui/composants/dessins.tsx`) : aucun équivalent dans le jeu.
+- Bibliothèque ajoutée par `npx expo install` : `react-native-svg`, incluse dans Expo Go, pour ces deux dessins.
+- Mineur 5 laissé tel quel : ligne de développement seulement.
+- Types, lint, expo-doctor (20/20), export Android + iOS verts ; tests : 63 suites, 2 259 réussis, 6 sautés, aucun échec. **Rendu des corrections non vu**, ni dans un navigateur ni sur téléphone.
