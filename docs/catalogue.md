@@ -67,6 +67,7 @@ Pas de prix : il est saisi par le pilote (D15).
 "reserves": ["poids_a_20g"],
 ```
 
+- **Où chercher** : **sur la page source de chaque pièce, même quand elle n'a pas de remarque**. Relire les seules remarques en fait oublier, et aucun test ne le voit. Chercher : marge du poids (« ± »), « approx. », « without antenna », « exclude cable », « receiver only », durée du courant, plusieurs nombres de S, « Discontinued » dans la fiche du produit lui-même.
 - **Quand** : la réserve change la confiance dans un chiffre, le poids à prévoir ou le montage. Pas de code pour le travail de saisie (lecture sur une image, conversion en pouces, « 30 x 30 » saisi 30,5).
 - **Comment** : écrire d'abord la remarque, puis choisir le code dont le texte est **vrai pour cette pièce**. Textes : `cat.reserve.*` dans `fr.json` ; règle du PO : `docs/design/maquettes-013-015.md` §8.
 - Aucune réserve : ne pas mettre le champ.
@@ -83,6 +84,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `courant_bref`, `courant_autre_essai` | moteur | `courant_max_a` présent |
 | `pile_30_deconseillee` | châssis | 30,5 mm dans `entraxes_pile_mm` |
 | `poids_a_20g` | batterie | – |
+| `poids_a_10g` | châssis | – |
 | `pas_contradictoire` | hélice | `pas_po` présent |
 | `format_ambigu` | caméra, VTX | `format` absent |
 | `support_19` | caméra | – |
@@ -101,7 +103,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `poids_avec_tpu` ou `poids_sans_tpu` | châssis | jamais les deux |
 | `poids_avec_dissipateur` | ESC, FC, VTX | – |
 
-**Marge de poids** : montrée à partir de 10 g pour le quad entier (× 4 pour un moteur ou une hélice). En dessous, elle reste dans la remarque. Une marge au-dessus du seuil, autre que ± 20 g sur une batterie : demander un texte au PO.
+**Marge de poids** : montrée à partir de 10 g pour le quad entier (× 4 pour un moteur ou une hélice). En dessous, elle reste dans la remarque. Codes existants : `poids_a_20g` pour une batterie à ± 20 g, `poids_a_10g` pour un châssis à ± 10 g. Autre marge au-dessus du seuil : demander un texte au PO.
 
 ## Ce que le test refuse
 Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.

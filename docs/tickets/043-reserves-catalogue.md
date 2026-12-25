@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1
 - Dépend de : 005, puis 007 et 008 **fusionnés** (mêmes fichiers). **À passer avant 013 et avant les lots du 041.**
-- Statut : **à corriger** (revue + QA rouge, 2026-12-25)
+- Statut : **en revue** (troisième passe après la QA rouge, 2026-12-25)
 
 ## But
 Préparer les réserves que la fiche d'une pièce montrera au pilote (013) : un texte court et fixe quand un chiffre est moins sûr, à la place de nos notes d'équipe.
@@ -251,8 +251,25 @@ Chaque pièce reçoit aussi sa remarque.
 Les autres codes ne bougent pas. Par fichier : moteur 47, batterie 30, vtx 21, fc 20, camera 19, recepteur 17, chassis 12, esc 8, helice 3.
 
 ### 5. À vérifier avant de repasser en QA
-- [ ] Poses, remarques et totaux ci-dessus.
-- [ ] `poids_a_10g` refusé hors châssis, avec son test ; ajouté à `docs/catalogue.md`, ainsi qu'au paragraphe « Marge de poids ».
-- [ ] `docs/catalogue.md` dit de chercher les réserves **sur la page source**, même sans remarque.
+- [x] Poses, remarques et totaux ci-dessus.
+- [x] `poids_a_10g` refusé hors châssis, avec son test ; ajouté à `docs/catalogue.md`, ainsi qu'au paragraphe « Marge de poids ».
+- [x] `docs/catalogue.md` dit de chercher les réserves **sur la page source**, même sans remarque.
 
 Remplaçantes des pièces SpeedyBee arrêtées : ajoutées au 041 (lots 041-1 et 041-5).
+
+## Troisième passe, après la QA (2026-12-25)
+
+### « Discontinued » vise bien le produit
+`robots.txt` de SpeedyBee relu : fiches autorisées, délai de 10 s respecté, aucune page refusée.
+- Les 12 pages des 17 pièces portent le mot **une seule fois**, dans la fiche du produit, sous sa référence : « Availability: Discontinued ». Rien dans le menu, le pied de page ni les produits liés.
+- Cinq autres produits SpeedyBee (châssis Bee35 et Master3X, TX Ultra, moteurs 1507 et 2006) n'ont pas cette ligne. L'accueil et les listes de cartes, de piles et d'ESC n'ont pas le mot non plus.
+- **À savoir** : les 15 pages de cartes de vol, d'ESC et de piles ouvertes l'ont toutes, même la récente F405 V5. Aucune carte SpeedyBee sans ce mot n'a donc servi de comparaison, et la page ne dit pas pourquoi. Le texte affiché reste exact : « Annoncée comme arrêtée par le fabricant ».
+
+### Fait
+- 23 poses et leurs remarques, d'après le tableau du PO (la 1811-3 avait déjà la sienne). **177 pièces, 30 codes** ; totaux par code et par fichier identiques à ceux attendus.
+- `poids_a_10g` : texte, contrôle (châssis seulement) et test de refus. Nouveau texte de `pas_contradictoire`.
+- `docs/catalogue.md` : chercher les réserves sur la page source, même sans remarque ; paragraphe « Marge de poids » complété.
+- Comparé à `develop` par script : seuls changent remarques, réserves, `versionCatalogue` et les deux noms d'ESC.
+- Types et lint sans erreur, **62 suites, 2 867 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+
+Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
