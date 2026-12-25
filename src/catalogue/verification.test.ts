@@ -90,6 +90,17 @@ describe('verifierCatalogue', () => {
     expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toHaveLength(nombre);
   });
 
+  it.each<[number, string[] | undefined, number]>([
+    [40, undefined, 0],
+    [40.1, undefined, 1],
+    [40.1, ['vtx', 'recepteur'], 1],
+    [40.1, ['recepteur', 'esc'], 0],
+  ])('poids d’une carte FC de %s g avec les rôles intégrés %j : %i problème', (poids_g, roles_integres, nombre) => {
+    const caracteristiques = roles_integres ? { roles_integres } : {};
+    const fc = fichierFictif([pieceMinimale('fc', { poids_g, caracteristiques })]);
+    expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toHaveLength(nombre);
+  });
+
   it('signale une faute d’unité sur le courant d’un ESC intégré', () => {
     const caracteristiques = { roles_integres: ['esc'], courant_continu_a: 12000 };
     const fc = fichierFictif([pieceMinimale('fc', { caracteristiques })]);
