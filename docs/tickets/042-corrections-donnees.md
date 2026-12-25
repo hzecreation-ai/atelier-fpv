@@ -1,8 +1,8 @@
 # 042 — Corrections et pièces du pilote, côté données
 
-> **Attend le porteur** : choix M2, portée d'une correction. Fiche écrite sur la proposition par défaut (tous les builds). Ne pas commencer avant sa réponse.
+> **Validé par le porteur le 2026-12-25** : une correction vaut pour tous les builds, jamais pour les fiches quad (M2, D18).
 
-- Taille : S (M si M2 change) — Écran : non — US : CAT-2, CAT-3
+- Taille : S — Écran : non — US : CAT-2, CAT-3
 - Dépend de : 005, 009, 011. **À passer avant 014 et 015.**
 - Statut : à faire
 
@@ -51,9 +51,6 @@ Restent au 014 : écrans, formulaire, brouillon (ADR 0013), bornes de plausibili
 - [ ] Aucune migration, aucune nouvelle version de format, `reference-v1.json` inchangé.
 - [ ] Corriger le seul courant d'une AIO : la correction est identique après export puis import.
 - [ ] `npm run verifier` passe.
-
-## Si le porteur choisit « seulement les prochains builds »
-Voir l'ADR 0012 : chaque correction devient une version figée. Le ticket passe en M ; critères « Enregistrement » et « Builds » à réécrire, ajouts dans 014, 015 et 018, maquette à compléter.
 
 ## Hors périmètre
 Tout écran, tout texte affiché, correction d'une pièce déjà montée sur un quad (022).

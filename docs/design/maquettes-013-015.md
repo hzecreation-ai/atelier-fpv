@@ -1,6 +1,6 @@
 # Maquettes 013 à 015 : catalogue, mes pièces, builds
 
-État : **à valider par le porteur** (§6), sauf M1, confirmé le 2026-12-25. Textes relus et corrigés par le `product-owner` le 2026-12-25 (§5).
+État : **validées par le porteur le 2026-12-25** (« Ok pour tous »), avec les choix du §6. Textes relus et corrigés par le `product-owner` le 2026-12-25 (§5).
 Planche : `docs/design/maquettes-013-015.html`. Style et composants : `docs/design/identite.md`. Fiches : `docs/tickets/013-catalogue.md`, `014-mes-pieces.md`, `015-composer-build.md`.
 
 Les poids, noms et comptes de la planche viennent de `src/catalogue/donnees` (version 2026.12.2). Sont inventés : « AIO whoop 5A », « Châssis imprimé 3,5 pouces », les divers, les valeurs corrigées et les noms de builds.
@@ -264,9 +264,11 @@ Les clés en `.*` ont une entrée par rôle, pour que les articles et les accord
 
 ---
 
-## 6. À trancher par le porteur
+## 6. Tranché par le porteur le 2026-12-25
 
-| # | Sujet | Proposition par défaut | Autre option |
+La proposition par défaut est retenue partout (M1 : D17 ; M2 : D18 ; M3 : D19 ; M4 : D20).
+
+| # | Sujet | Retenu | Écarté |
 |---|---|---|---|
 | M1 | Entrée du catalogue (**confirmé**, D17) | **Recherche et liste des catégories** : lisible, rien à faire défiler de côté | Toutes les pièces d'emblée, avec une rangée de filtres |
 | M2 | Portée d'une correction | **Tous les builds qui utilisent la pièce**, jamais les fiches quad (« sa valeur passe avant celle du catalogue », besoins §3) | Seulement les prochains builds |
@@ -275,7 +277,7 @@ Les clés en `.*` ont une entrée par rôle, pour que les articles et les accord
 
 ## 7. Pour l'équipe
 
-- **Corrections** (ADR 0012, ticket 042) : seules les valeurs changées sont enregistrées, et appliquées à la lecture. Une mise à jour du catalogue atteint donc les autres valeurs [P]. La portée, M2, **attend le porteur**.
+- **Corrections** (ADR 0012, ticket 042) : seules les valeurs changées sont enregistrées, et appliquées à la lecture. Une mise à jour du catalogue atteint donc les autres valeurs [P]. La portée, M2, est validée.
 - **Saisie en cours retrouvée après fermeture** (§3) : brouillon dans le stockage clé-valeur (ADR 0013), fait dans le 014.
 - **Listes et recherche** avec les pièces du pilote : module `src/pieces`, ticket 042.
 - **Non vérifié** : rendu de la planche à 320, 360 et 412 px, essai sur appareil, police agrandie.
