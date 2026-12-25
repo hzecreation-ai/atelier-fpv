@@ -56,8 +56,8 @@ describe('temps de vol de quads réalistes', () => {
     ['5 pouces 6S 1300 mAh', CINQ_POUCES, 527.2, 1.255456, { calme: 10.3548, freestyle: 6.2129, course: 4.1419 }],
     // 58,25 g ; 3 × 58,25 ÷ 150 ; 0,68 Ah
     ['3,5 pouces 4S 850 mAh', TROIS_POUCES_ET_DEMI, 233, 1.165, { calme: 7.2961, freestyle: 4.3777, course: 2.9185 }],
-    // 6,11 g ; 0,8 × 6,11 ÷ 8 ; 0,24 Ah
-    ['whoop 65 mm 1S 300 mAh', WHOOP, 24.44, 0.611, { calme: 4.91, freestyle: 2.946, course: 1.964 }],
+    // 6,11 g ; 0,8 × 6,11 ÷ 8. Temps par le repli (ticket 040) : 0,888 Wh ÷ (300 × style × 0,02444 kg) × 60
+    ['whoop 65 mm 1S 300 mAh', WHOOP, 24.44, 0.611, { calme: 6.0556, freestyle: 3.6334, course: 2.4223 }],
   ])('%s', (_nom, build, poids_g, courant_a, minutes) => {
     expect(poidsTotal(build).avecBatterie.valeur).toBeCloseTo(poids_g, 6);
     const courant = courantStationnaire(build);
@@ -65,7 +65,7 @@ describe('temps de vol de quads réalistes', () => {
     expect(courant.valeur).toBeCloseTo(courant_a, 5);
     for (const style of ['calme', 'freestyle', 'course'] as const) {
       const temps = tempsVol(build, style);
-      expect(temps.qualite).toBe('approchee');
+      expect(temps.qualite).toBe(build === WHOOP ? 'tres_approximative' : 'approchee');
       expect(temps.valeur).toBeCloseTo(minutes[style], 3);
     }
   });
@@ -100,14 +100,14 @@ describe('exemples du PO (ticket 003, réponse 5)', () => {
 });
 
 describe('carte tout-en-un (ADR 0011)', () => {
-  // 512,4 g ÷ 4 = 128,1 g ; 9 A × 128,1 ÷ 600 = 1,9215 A ; 1,04 ÷ (1,9215 × 8) × 60 ; − 25 % / + 30 %
+  // 512,4 g ÷ 4 = 128,1 g ; 9 A × 128,1 ÷ 600 = 1,9215 A ; 1,04 ÷ (1,9215 × 8) × 60 ; − 25 % ; haut : repli (ticket 040)
   it.each<[string, object | undefined]>([
     ['rôles intégrés déclarés', undefined],
     ['rôles intégrés non déclarés', {}],
   ])('%s : poids compté une fois, temps de vol calculé', (_cas, caracteristiques) => {
     const build = buildAio(caracteristiques);
     expect(tempsVol(build, 'freestyle').manquants).toEqual([]);
-    verifier(build, 'freestyle', 4.05933, 3.0445, 5.27713);
+    verifier(build, 'freestyle', 4.05933, 3.0445, 5.40703);
     // Repli : 23,088 Wh ÷ (500 W/kg × 0,5124 kg) × 60 ; ± 50 %
     verifier(sansTableau(build), 'freestyle', 5.40703, 2.70351, 8.11054);
   });

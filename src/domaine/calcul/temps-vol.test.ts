@@ -7,6 +7,8 @@ import { tempsVol } from './temps-vol';
 /** 530,5 g et 1300 mAh ; 132,625 g par moteur, soit 3 A (moitié de 6 A pour 265,25 g). */
 const points = [{ gaz_pct: 30, poussee_g: 265.25, courant_a: 6 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }];
 const TROIS_AMPERES = buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points }]));
+/** Mêmes mesures, courants deux fois plus faibles : le haut du tableau dépasse le repli. */
+const UN_AMPERE_ET_DEMI = buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: points.map((p) => ({ ...p, courant_a: p.courant_a / 2 })) }]));
 const SANS_TABLEAU = buildAvecPiece('moteur', moteur());
 
 function avecBatterie(caracteristiques: object, quantite: unknown): BuildResolu {
@@ -21,30 +23,43 @@ function verifier(temps: ReturnType<typeof tempsVol>, valeur: number, basse: num
 }
 
 describe('tempsVol avec un tableau de poussée', () => {
-  // 1,3 × 0,8 = 1,04 Ah ; 3 A × 4 = 12 A en vol stationnaire ; sous le tableau : − 25 % / + 30 %.
+  // 1,3 × 0,8 = 1,04 Ah ; 1,5 A × 4 = 6 A en vol stationnaire ; sous le tableau : − 25 % / + 30 %.
   it.each<[StyleVol, number, number, number]>([
-    ['calme', 4.33333, 3.25, 5.63333], // 1,04 ÷ 14,4 × 60
-    ['freestyle', 2.6, 1.95, 3.38], // 1,04 ÷ 24 × 60
-    ['course', 1.73333, 1.3, 2.25333], // 1,04 ÷ 36 × 60
+    ['calme', 8.66667, 6.5, 11.26667], // 1,04 ÷ 7,2 × 60
+    ['freestyle', 5.2, 3.9, 6.76], // 1,04 ÷ 12 × 60
+    ['course', 3.46667, 2.6, 4.50667], // 1,04 ÷ 18 × 60
   ])('%s', (style, valeur, basse, haute) => {
-    const temps = tempsVol(TROIS_AMPERES, style);
+    const temps = tempsVol(UN_AMPERE_ET_DEMI, style);
     expect(temps).toMatchObject({ qualite: 'approchee', manquants: [], explication: { cle: 'cal.temps_vol.tableau' } });
     verifier(temps, valeur, basse, haute);
   });
 
-  // 2 + 32,625 ÷ 100 × (5 − 2) = 2,97875 A ; 1,04 ÷ (2,97875 × 8) × 60 ; − 25 % / + 15 %.
+  // Ticket 040 : à 3 A, le haut du tableau (+ 30 %) est sous la valeur centrale du repli, qui le remplace.
+  it.each<[StyleVol, number, number, number]>([
+    ['calme', 4.33333, 3.25, 8.7042],
+    ['freestyle', 2.6, 1.95, 5.2225],
+    ['course', 1.73333, 1.3, 3.4817],
+  ])('%s, tableau défavorable : seul le haut change', (style, valeur, basse, haute) => {
+    const temps = tempsVol(TROIS_AMPERES, style);
+    expect(temps).toMatchObject({ qualite: 'tres_approximative', manquants: [], explication: { cle: 'cal.temps_vol.tableau_incertain' } });
+    expect(temps.explication.parametres.repli_min).toBe(temps.fourchette_min?.haute);
+    verifier(temps, valeur, basse, haute);
+  });
+
+  // 1 + 32,625 ÷ 100 × (2,5 − 1) = 1,489375 A ; 1,04 ÷ (1,489375 × 8) × 60 ; − 25 % / + 15 %.
   it.each([
     ['tableau exact', 3.6, 'exacte'],
     ['tableau approché : la marge suit la lecture, pas la qualité', 4, 'approchee'],
   ] as const)('entre deux mesures, %s', (_cas, pas_po, qualite) => {
-    const mesures = [[10, 100, 2], [20, 200, 5], [100, 1650, 40]].map(([gaz_pct, poussee_g, courant_a]) => ({ gaz_pct, poussee_g, courant_a }));
+    const mesures = [[10, 100, 1], [20, 200, 2.5], [100, 1650, 40]].map(([gaz_pct, poussee_g, courant_a]) => ({ gaz_pct, poussee_g, courant_a }));
     const temps = tempsVol(buildAvecPiece('moteur', moteur([{ ...tableau(5.1, pas_po, 3, 6, 1650), points: mesures }])), 'freestyle');
     expect(temps.qualite).toBe(qualite);
-    verifier(temps, 2.6185, 1.9639, 3.0113);
+    verifier(temps, 5.23710, 3.92782, 6.02266);
   });
 
   it('applique le facteur de correction (VOL-3)', () => {
-    verifier(tempsVol(TROIS_AMPERES, 'freestyle', 1.5), 3.9, 2.925, 5.07);
+    verifier(tempsVol(TROIS_AMPERES, 'freestyle', 1.5), 3.9, 2.925, 7.83382); // haut : repli × 1,5
+    verifier(tempsVol(UN_AMPERE_ET_DEMI, 'freestyle', 1.5), 7.8, 5.85, 10.14);
     verifier(tempsVol(SANS_TABLEAU, 'calme', 0.5), 4.3521, 2.17605, 6.52815);
   });
 });

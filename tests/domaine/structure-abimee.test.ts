@@ -53,7 +53,8 @@ describe.each(ROLES)('pièce « %s »', (role) => {
 
 describe('tableaux de poussée', () => {
   const avecPoussee = (poussee: unknown) => buildCompatible({ moteur: { poussee } });
-  const bon = tableau(5.1, 3.6, 3, 6, 1650);
+  // 8 A à 600 g : assez favorable pour que le haut du tableau reste au-dessus du repli (ticket 040).
+  const bon = { ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 50, poussee_g: 600, courant_a: 8 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] };
   const LISTES = [...ABIMES, {}].filter((v) => !Array.isArray(v));
 
   it.each(LISTES.map((v) => [montrer(v), v]))('poussee, tableau ou points = %s : comme sans tableau', (_nom, v) => {

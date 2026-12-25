@@ -336,7 +336,7 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
    - capacité utilisable ≈ 80 % de la capacité (on ne vide pas une lipo) ;
    - courant moyen = courant en vol stationnaire (lu dans le tableau de poussée au point « poids total ÷ 4 » par moteur) × un facteur de style de vol (calme ≈ 1,2 ; freestyle ≈ 2 ; course ≈ 3 — **hypothèses à caler**, Q5).
    - si le vol stationnaire demande moins que la première mesure du tableau : courant réduit dans la même proportion que la poussée ;
-   - Si aucun tableau de poussée n'est connu : repli grossier par puissance moyenne par kilo, selon la taille d'hélice, affiché comme « très approximatif ».
+   - Si aucun tableau de poussée n'est connu, ou si l'hélice fait moins de 2 pouces : repli grossier par puissance moyenne par kilo, selon la taille d'hélice, affiché comme « très approximatif ».
    - Valeurs et fourchettes : « Règles du temps de vol » ci-dessous.
 5. *Vitesse moteur à vide* ≈ KV × tension (sert au contrôle « KV trop élevé »).
 6. *Courant maximal total* ≈ 4 × courant maximal moteur (sert aux contrôles ESC et batterie).
@@ -362,9 +362,11 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 |---|---|---|
 | Vol stationnaire dans le tableau de poussée | interpolation entre les deux mesures | − 25 % / + 15 % |
 | Vol stationnaire sous la première mesure | droite entre (0 g, 0 A) et cette mesure [P] | − 25 % / + 30 % |
-| Pas de tableau utilisable (repli) | puissance en vol stationnaire par kilo × facteur de style | − 50 % / + 50 % |
+| Pas de tableau utilisable, ou hélice de moins de 2 pouces (repli) | puissance en vol stationnaire par kilo × facteur de style | − 50 % / + 50 % |
 
-- **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads. Les 300 W/kg sont confirmés pour les whoops par quatre vols publiés, contre des mesures de banc plus défavorables (ticket 038).
+- **Hélice de moins de 2 pouces (whoops)** : repli toujours, même avec un tableau, `cal.temps_vol.petite_helice` [P] (ticket 040). Le banc donne parfois un temps bien plus court que les vols publiés, parfois plus long. Preuves minces : quatre vols, moteurs proches mais non identiques. Exemple : 25,0 g, 1S 300 mAh, freestyle : 3,55 min (1,78 à 5,33).
+- **Hélice de 2 pouces ou plus, tableau et repli éloignés** : valeur centrale et bas du tableau gardés. Si la valeur centrale du repli dépasse le haut du tableau, elle devient le haut, l'estimation passe en « très approximative », `cal.temps_vol.tableau_incertain` [P] (ticket 040). Exemple : AF2207.5 1960KV, J40, 718 g, 6S 1600 mAh, freestyle : 2,2 min (1,6 à 4,7). Le repli ne remplace jamais un tableau lisible à partir de 2 pouces : un temps trop long pousserait à vider la batterie.
+- **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads. Pour les whoops, les 300 W/kg encadrent quatre vols publiés, à relire par une personne (`docs/sources.md`), contre des mesures de banc souvent plus défavorables (tickets 038 et 040).
 - **Quad plus lourd que la plus forte mesure du tableau** (poids ÷ 4), alors qu'une poussée saisie suffirait : temps de vol non calculé, `cal.temps_vol.au_dela_tableau`, jamais de repli [P] (ticket 038).
 - **Courant inconnu dans le haut du tableau** : dès que le tableau a deux mesures complètes (poussée et courant) et cohérentes, le repli ne sert plus. Si poids ÷ 4 dépasse la plus forte mesure complète sans dépasser la plus forte poussée lisible : temps de vol non calculé, `cal.temps_vol.courant_inconnu` [P] (ticket 038, règle 6).
 - **Résultat nul, infini ou absurde** malgré des données lisibles : non calculé, `cal.temps_vol.non_calculable` [P] (ticket 038).
