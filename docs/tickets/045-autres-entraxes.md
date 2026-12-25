@@ -143,3 +143,19 @@ Types et lint 0 erreur, **83 suites, 3 885 tests verts** dont 3 ajoutés, aucun 
 
 ### Non vérifié
 Appareil (**non vérifié sur appareil**), iPhone, CI.
+
+## Entraxe avec support : réponse du PO (2026-12-25) [P]
+Le contrôle dit « ok » sur un entraxe qui demande une pièce en plus : le pilote doit être prévenu.
+- Code `entraxe_avec_support`, clé `cat.reserve.entraxe_avec_support` : « Au moins un des entraxes demande un support ou une plaque. Vérifie sur la page source lequel, et si la pièce est fournie. »
+- **Condition** : ESC, FC ou VTX, avec `autres_entraxes_mm` présent.
+- **Posé sur 4 pièces** : TBS Lucid 6S et 8S (supports), Matek VTX-mini (plaque), HGLRC Zeus Nano (plaque sécable). Pas sur les autres : leurs sources donnent un second entraxe sans parler de support.
+- L'avis « ok » du contrôle 3 ne change pas : la réserve suffit, dans la fiche de la pièce.
+- Trous 39,5 x 16 mm des Lucid : non saisis.
+
+### Fait (2026-12-25)
+- Code, règle, texte, tableaux du §8 des maquettes et de `docs/catalogue.md`, réserve sur les 4 pièces. `versionCatalogue` inchangé (2026.12.12).
+- **Remarques des 22 pièces relues** : aucune autre ne parle d'un support ou d'une plaque pour un entraxe. Le Flywoo O4 Wide Pro cite des « coques de 18 et 20 mm », mais pour la largeur de la caméra.
+- Tests : code accepté sur ESC, FC et VTX avec le champ, refusé sans, refusé sur un moteur ; les 4 pièces, et elles seules, le portent.
+- `develop` fusionné (BUG-010), puis suite complète sous Windows : types et lint 0 erreur, **84 suites, 3 905 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi.
+- Captures de la fiche Lucid 6S refaites dans un navigateur, nuit et terrain, à 412 et 320 : réserve entière sous la source, sur trois lignes, aucun débordement. Police × 2 non refaite avec la réserve.
+- **Non vérifié sur appareil**, ni sur iPhone.
