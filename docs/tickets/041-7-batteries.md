@@ -8,11 +8,11 @@
 Ajouter les batteries 4S et 6S courantes pour les quads de 5 et 3,5 pouces, avec poids, capacité et taux de décharge **continu**. Règles et critères : fiche 041.
 
 ## Réalisation (2026-12-25)
-**110 batteries ajoutées, 175 au total** (65 avant). La fiche 041 en prévoyait environ 60 ; les pages lues en donnaient davantage, et le porteur veut le catalogue le plus complet possible (D17). Aucune pièce existante modifiée, `versionCatalogue` inchangé.
+**109 batteries ajoutées, 174 au total** (65 avant). La fiche 041 en prévoyait environ 60 ; les pages lues en donnaient davantage, et le porteur veut le catalogue le plus complet possible (D17). Aucune pièce existante modifiée, `versionCatalogue` inchangé.
 
-- **Éléments** : 53 en 4S, 57 en 6S. **Tailles** : 82 en 5 pouces, 44 en 3,5 pouces, dont 16 dans les deux.
-- **Sources** : 69 pages de fabricant, 41 de boutique.
-- **Réserves** : `poids_approche` 50, `poids_a_20g` 17, `poids_a_15g` 3, `poids_a_10g` 1, `decharge_max` 19.
+- **Éléments** : 52 en 4S, 57 en 6S. **Tailles** : 82 en 5 pouces, 43 en 3,5 pouces, dont 16 dans les deux.
+- **Sources** : 69 pages de fabricant, 40 de boutique.
+- **Réserves** : `poids_approche` 50, `poids_a_20g` 17, `poids_a_15g` 3, `decharge_max` 19.
 - **Sans taux de décharge** : 24, soit 19 GEPRC (maximum seulement), 1 SMC et 4 TheFPV V3.
 
 ### Choix de saisie
@@ -147,7 +147,6 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | Batterie | Poids | C | Prise | Texte de la page |
 |---|---|---|---|---|
 | [4S 650 mAh 80C](https://www.unmannedtechshop.co.uk/products/thefpv-650mah-4s-80c-battery-xt30) | 80 g | 80 | XT30 | « Weight: 80g » ; « Discharge Rate: 80C » ; « Connector: XT30 » |
-| [4S 850 mAh 120C](https://www.unmannedtechshop.co.uk/products/thefpv-battery-850mah-4s-14-8v-120c) | 110 g | 120 | XT30 | « Weight: 110g ±10g » ; « Discharge Rate: 120C with bursts to 240C » ; « Connector: XT30 » ; « 3-inch quads » |
 | [The Battery V3 4S 1500 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-4s-1500mah-120c) | 182 g | absent | non écrite | « 182g average. » ; « if they weren't labelled as 120C » |
 | [The Battery V3 6S 850 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-850mah-120c-xt30) | 150 g | absent | XT30 | « At 150g » ; « most C ratings are as believable as » ; « 5-inch-freestyle-quad » ; « Connector: XT30 » |
 | [The Battery V3 6S 1100 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-1100mah-120c) | 202 g | absent | non écrite | « 202g average. » ; « if they weren't labelled as 100C » |
@@ -192,7 +191,6 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | [XTRON 4S 1550 mAh 40C](https://www.fpv24.com/de/sls-lipo-akku/sls-lipo-akku-xtron-1550mah-4s1p-148v-40c80c) | 176 g | 40 | XT60 | « Gewicht: ca. 176 g (inklusive Kabel und Stecker) » ; « Dauerentladestrom: max. 40C / 62 A » ; « XT60 » |
 
 ### Points d'attention pour la revue
-- **TheFPV 4S 850** : ajoutée sur la réponse du PO à propos de sa marge. Mais la page ne parle que de quads de **3 pouces** (« perfectly tailored for your 3-inch quads »), une taille sans classe : d'après la règle du PO au 041-4, elle devrait attendre le 041-12. Classée en 3,5 pouces en attendant. **À trancher par le PO.**
 - **CNHL MiniStar 4S 850 150C XT30 et Lightning 4S LiHV 750** : la page cite 2,5 et 3 pouces, mais aussi des quads freestyle compacts sans taille. Gardées en 3,5 pouces.
 - **GEPRC 6S LiHV 1550, 193 g** : légère pour sa capacité, mais dans le même rapport que la 6S LiHV 1100 60C déjà présente. La page écrit « 60C » continu et « X60 » pour la prise.
 - **TheFPV V3** : la page plaisante sur les taux affichés (« if they weren't labelled as 120C, half of you wouldn't be reading this »). Taux laissé absent. La 2000 mAh se contredit : 100C dans le titre, 120C dans la référence.
@@ -214,8 +212,17 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | Sunpadow S-ERC 4S et 6S, 1100 à 1500 mAh (six) | ni poids ni fiche en texte |
 | CNHL Black 6S 2000 | annoncée pour 7 pouces : lot longue distance |
 | 6S 2200 mAh : Tattu V5 (346 g), GEPRC Storm2.0 (350 g), Zeee (356 g), GNB (357 g ± 10 g) | aucune taille annoncée, lourdes pour un 5 pouces : lot longue distance |
-| GEPRC 4S 530, 4S 660 et 6S 380 LiHV ; GNB 4S LiHV 720 ; CNHL 4S 550 LiHV 70C, 4S 600 Pizza, 4S 650 70C et 150C | annoncées pour 1,6 à 3 pouces : 041-12 |
+| GEPRC 4S 530, 4S 660 et 6S 380 LiHV ; GNB 4S LiHV 720 ; CNHL 4S 550 LiHV 70C, 4S 650 150C | annoncées pour 1,6 à 3 pouces : 041-12 |
 | CNHL 4S 450 (trois), 4S 550 LiHV 150C, 6S 450 ; Tattu 4S 450 (trois) ; TBS 4S 380 ; TheFPV 6S 550 ; Lava 4S 550 ; BETAFPV 4S 750 | trop petites pour nos tailles ou annoncées pour whoops et 3 pouces : 041-12 |
+
+#### Relevé prêt pour le 041-12
+Trois batteries d'abord saisies dans ce lot, puis retirées pour leur taille annoncée.
+
+| Batterie | Valeurs | Texte de la page |
+|---|---|---|
+| [TheFPV 4S 850 mAh 120C](https://www.unmannedtechshop.co.uk/products/thefpv-battery-850mah-4s-14-8v-120c) | 110 g, 120C, XT30, `poids_a_10g` | « perfectly tailored for your 3-inch quads » ; « Weight: 110g ±10g » ; « Discharge Rate: 120C with bursts to 240C » ; « Connector: XT30 » |
+| [CNHL MiniStar 4S 650 mAh 70C](https://chinahobbyline.com/products/cnhl-ministar-series-650mah-14-8v-4s-70c-lipo-battery-with-xt30-plug) | 87 g, 70C, XT30U, `poids_approche` | « go-to choice for 2–2.5-inch 4S FPV quads » ; « Approx Weight(±5g) : 87g » ; « Discharge Rate: 70C Continual » ; « Output Connector: XT30U » |
+| [CNHL Pizza 4S 600 mAh 120C](https://chinahobbyline.com/products/cnhl-pizza-series-600mah-14-8v-4s-120c-lipo-battery-with-xt60) | 75 g, 120C, XT30 (l'adresse dit XT60), `poids_approche` | « Keeps your 2–2.5” build agile » ; « Approx Weight(±5g) : 75g » ; « Discharge Rate: 120C Continual » ; « Output Connector: XT30 » |
 
 ### À lire par le porteur (13 pièces)
 Dans un navigateur : le poids en grammes, et s'il comprend câbles et prise.
@@ -254,13 +261,15 @@ Dans un navigateur : le poids en grammes, et s'il comprend câbles et prise.
 ### Corrections après le premier rendu (2026-12-25)
 Le premier rendu (e701109) comptait 111 batteries.
 
-- **Marge de poids**, réponse du PO ci-dessous : code `poids_a_15g`, trois textes, trois Zeee, TheFPV 4S 850 ajoutée.
+- **Marge de poids**, réponse du PO ci-dessous : code `poids_a_15g`, trois textes, trois Zeee. La TheFPV 4S 850, ajoutée puis retirée : sa page ne vise que les 3 pouces, et la règle du PO au 041-4 s'applique. `poids_a_10g` reste utilisé par trois châssis GEPRC.
 - **Tailles, erreurs du premier rendu** : le tri des tailles annoncées avait été coupé par les menus des boutiques. Refait sur toutes les pages du lot :
   - retirées, annoncées pour 2 à 2,5 pouces : CNHL MiniStar 4S 650 70C (« go-to choice for 2–2.5-inch 4S FPV quads ») et Pizza 4S 600 (« Keeps your 2–2.5” build agile ») ;
   - 5 pouces ajouté au 3,5 : BETAFPV 4S 850, BosLipo P7 6S 650 et TheFPV V3 6S 850, d'après leurs pages.
 
 ### Résultats
 Après les corrections, vérifications lancées en parallèle : types et lint sans erreur, export Android et iOS réussi, dossier supprimé. `npm test -- --maxWorkers=4` : **83 suites, 3 983 tests verts**, aucun dépassement de délai. `expo-doctor` : 19/20 au premier passage (API Expo injoignable), 20/20 relancé seul.
+
+Après le retrait de la TheFPV 4S 850 : types et lint sans erreur, **83 suites, 3 982 tests verts** ; export et `expo-doctor` non relancés (données et fiche seules).
 
 Contre-épreuves, annulées ensuite : `poids_a_10g` permis sur un ESC, deux marges permises ensemble, code retiré d'une Zeee. Un test échoue à chaque fois.
 
