@@ -1,14 +1,15 @@
 /** Adaptateur expo-notifications et suivi des ouvertures : seuls les modules natifs sont remplacés. */
 import * as Notifications from 'expo-notifications';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AppState, Platform, type AppStateStatus } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
-import { suivreOuvertures } from '@/rappels';
-import { planificateurExpo } from '@/rappels/planificateurExpo';
+import { replanifierRappels, suivreOuvertures } from '@/rappels';
+import { CANAL_RAPPELS, planificateurExpo } from '@/rappels/planificateurExpo';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
 
 jest.mock('expo-notifications', () => ({
+  AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
   SchedulableTriggerInputTypes: { DATE: 'date' },
   getPermissionsAsync: jest.fn(),
@@ -16,6 +17,7 @@ jest.mock('expo-notifications', () => ({
   getAllScheduledNotificationsAsync: jest.fn(async () => []),
   cancelScheduledNotificationAsync: jest.fn(async () => {}),
   scheduleNotificationAsync: jest.fn(async () => 'id'),
+  setNotificationChannelAsync: jest.fn(),
 }));
 jest.mock('@/donnees/ouverture', () => ({ ouvrirDonnees: jest.fn() }));
 
@@ -43,7 +45,7 @@ describe('planificateurExpo', () => {
     expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
       identifier: 'a',
       content: { title: 'T', body: 'C' },
-      trigger: { type: 'date', date: moment },
+      trigger: { type: 'date', date: moment, channelId: CANAL_RAPPELS },
     });
     jest
       .mocked(Notifications.getAllScheduledNotificationsAsync)
@@ -51,6 +53,63 @@ describe('planificateurExpo', () => {
     expect(await planificateurExpo.lister()).toEqual(['a']);
     await planificateurExpo.annuler('a');
     expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('a');
+  });
+});
+
+describe('canal Android', () => {
+  const canal = (importance: number | null) =>
+    jest
+      .mocked(Notifications.setNotificationChannelAsync)
+      .mockResolvedValue(importance === null ? null : ({ importance } as Notifications.NotificationChannel));
+  beforeEach(() => void jest.replaceProperty(Platform, 'OS', 'android'));
+
+  it.each([
+    ['ouvert', 6, true, true],
+    ['baissé par le pilote', 4, true, true],
+    ['coupé seul', 2, true, false],
+    ['ouvert, appli non autorisée', 6, false, false],
+    ['absent (Android 7)', null, true, true],
+  ])('canal %s', async (_, importance, granted, attendu) => {
+    canal(importance);
+    permission({ granted });
+    expect(await planificateurExpo.estAutorise()).toBe(attendu);
+  });
+
+  it('porte le nom fixé par le PO et existe avant toute planification, même sans autorisation', async () => {
+    const { depots } = await creerDepotsDeTest();
+    const { id } = await depots.batteries.creer({ code: 'ABCDEFGH', numero: 'B-001', s: 6, capacite_mah: 1300 });
+    await depots.batteries.marquerChargee(id);
+    jest.mocked(ouvrirDonnees).mockResolvedValue(depots);
+    canal(6);
+    permission({ granted: false });
+    await replanifierRappels();
+    const creer = jest.mocked(Notifications.setNotificationChannelAsync);
+    expect(creer.mock.calls).toEqual([[CANAL_RAPPELS, { name: 'Rappels batteries', importance: 6 }]]);
+
+    permission({ granted: true });
+    await replanifierRappels();
+    const planifier = jest.mocked(Notifications.scheduleNotificationAsync);
+    expect(planifier).toHaveBeenCalledTimes(7);
+    expect(creer.mock.invocationCallOrder[1]).toBeLessThan(planifier.mock.invocationCallOrder[0]);
+  });
+
+  it('coupé après coup : les rappels en place sont annulés et l’appelant le sait', async () => {
+    const { depots } = await creerDepotsDeTest();
+    jest.mocked(ouvrirDonnees).mockResolvedValue(depots);
+    canal(2);
+    permission({ granted: true });
+    jest
+      .mocked(Notifications.getAllScheduledNotificationsAsync)
+      .mockResolvedValueOnce([{ identifier: 'rappel-batterie:x' }] as Notifications.NotificationRequest[]);
+    expect(await replanifierRappels()).toEqual({ autorise: false, planifies: 0, illisibles: [] });
+    expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('rappel-batterie:x');
+  });
+
+  it('iPhone : aucun canal', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    permission({ granted: true });
+    expect(await planificateurExpo.estAutorise()).toBe(true);
+    expect(Notifications.setNotificationChannelAsync).not.toHaveBeenCalled();
   });
 });
 

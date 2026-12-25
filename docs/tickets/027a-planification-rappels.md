@@ -15,7 +15,8 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 4. Deux replanifications en même temps ne doublent ni ne perdent aucun rappel.
 5. Une batterie à l'état illisible n'a pas de rappel : elle est rendue à l'appelant.
 6. Au démarrage, rien n'est affiché, même en cas d'échec.
-7. Notifications locales seulement, compatibles Expo Go (ADR 0002 et 0008).
+7. Canal Android « Rappels batteries » (`bat.rappel.canal`, PO, 2026-12-25), un seul pour le stockage et les gonflées, créé avant toute planification. Coupé seul par le pilote, il compte comme « non autorisé » (règle du 027).
+8. Notifications locales seulement, compatibles Expo Go (ADR 0002 et 0008).
 
 ## Critères d'acceptation
 - [x] Batterie chargée : 7 rappels à partir de l'échéance, textes de `fr.json` ; gonflée à part.
@@ -24,6 +25,7 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 - [x] Ouvertures répétées : ni doublon, ni rappel repoussé.
 - [x] Heure du téléphone corrigée : rappels redatés à l'ouverture suivante.
 - [x] Sans autorisation : rien de planifié, pas d'erreur, `autorise: false`.
+- [x] Canal nommé par le PO, créé même sans autorisation ; coupé seul : `autorise: false`, rappels annulés.
 - [x] Appels simultanés, et changement pendant une replanification : état final juste.
 - [x] État illisible rendu dans `illisibles`.
 - [x] Base illisible : les rappels en place sont gardés.
@@ -51,6 +53,7 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 - **Appels simultanés** : une replanification à la fois. Un appel fait pendant qu'une autre tourne en attend une nouvelle, qui relit la base ; les suivants la partagent.
 - **Échec d'une opération** : les autres continuent, puis la première erreur est rendue à l'appelant.
 - **Sans autorisation**, les rappels déjà en place sont annulés : ils pourraient être périmés le jour où elle est rendue.
+- **Importance du canal : haute**, celle du canal de secours utilisé jusque-là (bandeau et son). Une fois le canal créé, seul le pilote peut la changer.
 - `app.json` inchangé : le module de configuration ne sert qu'à un build hors Expo Go.
 
 ### Comment tester
@@ -59,7 +62,8 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 ### Pour le 027 et les autres écrans
 - Appeler `replanifierRappels()` après « chargée », « stockage », « +1 », « -1 », changement d'état, suppression, réglage, import, et juste après l'autorisation accordée. **Après** `enTransaction`, jamais dedans.
 - Afficher `illisibles`, et prévenir le pilote si `autorise` vaut `false`.
-- **Canal Android** : sans canal à nous, Android range les rappels dans un canal de secours au nom fourni par la bibliothèque. Le nom est visible dans les réglages du téléphone : texte à fixer par le PO. Sur Android 13 et plus, un canal doit exister **avant** la demande d'autorisation, sinon elle ne s'affiche pas.
+- **Demande d'autorisation (Android 13 et plus)** : elle ne s'affiche que si un canal existe. Il est créé dès l'ouverture de l'appli ; appeler quand même `replanifierRappels()` avant de la demander, au cas où l'ouverture aurait échoué.
+- `autorise: false` ne dit pas si c'est l'appli ou le canal qui est coupé : dans le second cas, redemander l'autorisation ne sert à rien, il faut « Ouvrir les réglages ».
 
 ### Limite connue (037)
 Heure du téléphone corrigée sans rouvrir l'appli : les rappels gardent leur mauvaise date jusqu'à la prochaine ouverture.
@@ -82,4 +86,5 @@ Tant que le 027 n'existe pas, l'appli n'a ni bouton « chargée » ni demande d'
 7. Mettre la batterie en stockage : plus aucun rappel le lendemain.
 8. Refuser les notifications dans Android : pas d'erreur. Les autoriser et revenir dans l'appli : les rappels reprennent.
 9. Remettre l'heure automatique et rouvrir l'appli : les rappels suivent la bonne date.
-10. Laisser le téléphone en veille une nuit et un jour, économie d'énergie active : le rappel de 18 h arrive.
+10. Réglages du téléphone, notifications de l'appli : le canal s'appelle « Rappels batteries ». Le couper seul, revenir dans l'appli : « Rappels coupés » apparaît, aucun rappel n'arrive. Le rouvrir : les rappels reprennent. À essayer sur une version installable si Expo Go ne le permet pas.
+11. Laisser le téléphone en veille une nuit et un jour, économie d'énergie active : le rappel de 18 h arrive.

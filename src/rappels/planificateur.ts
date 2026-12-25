@@ -8,7 +8,10 @@ export interface NotificationAPlanifier {
 
 /** Ce que les rappels demandent au téléphone ; `planificateurExpo` dans l'appli, un faux dans les tests. */
 export interface Planificateur {
-  /** Lit l'autorisation, sans jamais la demander au pilote. */
+  /**
+   * Dit si un rappel peut s'afficher, sans jamais demander l'autorisation au pilote. « Non » aussi
+   * s'il a coupé les seuls rappels de batteries dans les réglages du téléphone.
+   */
   estAutorise(): Promise<boolean>;
   /** Identifiants de toutes les notifications en attente de l'appli. */
   lister(): Promise<string[]>;
