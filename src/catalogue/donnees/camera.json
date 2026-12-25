@@ -18,6 +18,263 @@
         "url": "https://www.foxeer.com/1200tvl-foxeer-micro-razer-fpv-camera-pal-ntsc-switchable-1-8mm-lens-4ms-latency-g-265",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "camera-foxeer-micro-toothless-3",
+      "categorie": "camera",
+      "nom": "Micro Toothless 3",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 8.5,
+      "caracteristiques": {
+        "format": "micro",
+        "tension_min_v": 5,
+        "tension_max_v": 16
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-micro-toothless-3-starlight-fpv-night-camera-g-625",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-mini-toothless-3",
+      "categorie": "camera",
+      "nom": "Mini Toothless 3",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 9.7,
+      "caracteristiques": {
+        "format": "mini",
+        "tension_min_v": 5,
+        "tension_max_v": 16
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-mini-toothless-3-starlight-fpv-night-camera-g-624",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-micro-cat-4",
+      "categorie": "camera",
+      "nom": "Micro Cat 4",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 11.8,
+      "caracteristiques": {
+        "format": "micro",
+        "tension_min_v": 5,
+        "tension_max_v": 20
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-micro-cat-4-1200tvl-starlight-fpv-camera-g-613",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-mini-cat-4",
+      "categorie": "camera",
+      "nom": "Mini Cat 4",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 11.8,
+      "caracteristiques": {
+        "format": "mini",
+        "tension_min_v": 5,
+        "tension_max_v": 20
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-mini-cat-4-1200tvl-starlight-fpv-camera-g-614",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-razer-mini-v3",
+      "categorie": "camera",
+      "nom": "Razer Mini V3",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 12,
+      "caracteristiques": {
+        "format": "mini",
+        "tension_min_v": 5,
+        "tension_max_v": 25
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-razer-mini-v3-fpv-camera-g-593",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-razer-mini-v2",
+      "categorie": "camera",
+      "nom": "Razer Mini V2",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 12,
+      "caracteristiques": {
+        "format": "mini",
+        "tension_min_v": 5,
+        "tension_max_v": 25
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-razer-mini-v2-fpv-camera-g-569",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-t-rex-mini",
+      "categorie": "camera",
+      "nom": "T-Rex Mini",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 10.2,
+      "caracteristiques": {
+        "format": "mini",
+        "tension_min_v": 5,
+        "tension_max_v": 16
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-t-rex-mini-1500tvl-6ms-low-latency-super-wdr-fpv-camera-g-314",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-t-rex-micro",
+      "categorie": "camera",
+      "nom": "T-Rex Micro",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 8.6,
+      "caracteristiques": {
+        "format": "micro",
+        "tension_min_v": 5,
+        "tension_max_v": 16
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-t-rex-micro-1500tvl-low-latency-super-wdr-fpv-camera-g-308",
+        "remarque": "Poids sans câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-predator-5-nano-five33",
+      "categorie": "camera",
+      "nom": "Predator 5 Nano Five33",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 4.8,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 4.5,
+        "tension_max_v": 20
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-predator-5-nano-five33-edition-hv-flip-ntsc-g-405",
+        "remarque": "Poids sans câble. Un support la porte à 19 x 19 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-hdzero-micro-v3",
+      "categorie": "camera",
+      "nom": "Micro V3",
+      "marque": "HDZero",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7.5,
+      "caracteristiques": {
+        "format": "micro"
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hd-zero.com/product-page/hdzero-micro-v3-camera",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-hdzero-nano-v3",
+      "categorie": "camera",
+      "nom": "Nano V3",
+      "marque": "HDZero",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 2.2,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hd-zero.com/product-page/hdzero-nano-v3-camera",
+        "remarque": "Format non saisi : la fiche annonce « L14mm*W16mm*H14mm », largeur de fixation ambiguë. Alimentation annoncée : 3,3 V.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-runcam-racer-3",
+      "categorie": "camera",
+      "nom": "Racer 3",
+      "marque": "RunCam",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5.5,
+      "caracteristiques": {
+        "format": "micro",
+        "tension_min_v": 5,
+        "tension_max_v": 36
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/runcam-racer-3-1000tvl-4-3-ntsc-pal-cmos-micro-fpv-camera",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-caddx-ratel-pro",
+      "categorie": "camera",
+      "nom": "Ratel Pro",
+      "marque": "Caddx",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 9.5,
+      "caracteristiques": {
+        "format": "micro",
+        "tension_min_v": 4.5,
+        "tension_max_v": 27
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/caddx-ratel-pro-1500tvl-bsi-sensor-pal-ntsc-2-8mm-fpv-camera-black",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-caddx-ant-4-3",
+      "categorie": "camera",
+      "nom": "Ant 4:3",
+      "marque": "Caddx",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 3.7,
+        "tension_max_v": 18
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/caddx-ant-4-3-black-nano-fpv-camera",
+        "remarque": "Un support la porte à 19 x 19 mm.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
