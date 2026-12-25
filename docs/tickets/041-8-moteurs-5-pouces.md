@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 043 et 039, fusionnés.
 - Branche : `feature/041-8-moteurs-5`
-- Statut : **en revue** (2026-12-25)
+- Statut : **revue + QA verte** (2026-12-25)
 
 ## But
 Ajouter environ 45 moteurs 5 pouces récents et courants, avec leur tableau de poussée quand il porte sur une hélice du catalogue. Règles et critères : fiche 041.
@@ -127,3 +127,42 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 Après le complément : types et lint sans erreur, export Android et iOS réussi, **85 suites, 4 032 tests verts**, lancés ensemble (4 033 avant : deux tableaux retirés, un cas ajouté). `expo-doctor` **non concluant** au premier passage (API d’Expo injoignable), non relancé pendant la pause réseau.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Les tableaux, poids et courants des 45 moteurs sont conformes aux pages et images enregistrées. Aucun faux « ok ». Quatre remarques mineures. Travail relu : commits 36fe04c et c362cfc, réunis avec `develop`. Ni code ni données modifiés par la QA ; aucun site ouvert.
+
+### Relecture des données
+- **Tableaux** : 36 tableaux, 242 points. Ceux de T-Motor et d'Emax comparés à leur page par un script écrit à part, les 41 points de VYRO, Aether, Spark, Wasp et SPEEDX2 relus sur l'image : gaz, poussée, courant par moteur, tension, S et hélice sans écart. Le point de l'Aether à 90 % est bien incohérent sur l'image (23,1 A pour 756,7 W).
+- **Courant maximal** : jamais sous le plus fort essai publié pour le même KV, toutes hélices comprises. Les absences de l'IT'S et des P2207 V3 1950 et 2550KV sont justifiées. Wasp : « 5S » veut bien dire 5 secondes, car 55,7 A est l'essai à 24 V avec la GF 6032.
+- **Poids** : avec câbles, sauf les 13 Emax, qui portent tous la réserve.
+- **Entraxe** : 16 x 16 sur les plans lisibles de T-Motor et sur celui du Velox V3 2207 1750KV.
+- **R5 et XING2 Black 2050KV** : les 12 mesures communes et les 49,53 A sont identiques. Retrait justifié des deux côtés.
+- **Doublons** : aucun, ni par nom ni par mesures. Comptes de la fiche exacts ; seules les deux pièces annoncées ont changé.
+
+### Images de geprc.com
+- L'image du tableau SPEEDX2 2207 2050KV (`2023/09/3.jpg`) a été reçue à 22 h 33 min 26 s, **avant** le blocage de 22 h 35. Journal et date du fichier concordent.
+- Les six images `2024/09` vont de 22 h 35 min 58 s à 22 h 37 min 41 s. Elles n'ont pas été ouvertes. Aucune valeur ni adresse du catalogue n'en vient plus. Poids, entraxe, S et KV du 2407E sont dans le texte de la page.
+- Le doute sur les 49 A du 2407E est né d'une de ces images. Laisser le courant absent reste le choix prudent, validé par le PO.
+
+### Faux « ok »
+166 850 croisements (47 moteurs, dimensions d'hélices 5 pouces, courants d'ESC et batteries 4S et 6S différents) comparés à une règle réécrite à part : 46 153 « ok », **aucun faux**.
+
+### Accès aux sites
+258 demandes comparées aux `robots.txt` : aucune adresse interdite. Le journal date les réponses, pas les demandes : 18 écarts sous 3 s, le plus court de 0,5 s, ne permettent ni de confirmer ni d'infirmer le délai annoncé.
+
+### Mineur
+- **M1.** Remarque inexacte du E3 2207 2100KV : « hélices sans dimensions publiées ». Depuis 041-6, le catalogue a la HQ R36 (5,1 x 3,6 x 3) et les Gemfan Freestyle 3S (5,1 x 3 x 3) et 4S (5,1 x 3,6 x 3), qui semblent être les « GF F3S » et « GF F4S » de la page. Jusqu'à trois tableaux de 8 points sont donc utilisables. Rien de faux à l'écran, seulement une poussée manquante. À joindre au ticket de la T5143S.
+- **M2.** Même vérification pour « GF F3-3 » et « GF F4-3 » du Spark (« hélices absentes du catalogue ») et pour « HQ R35-3 » des F60PRO V-LV. Le nom ne suffit pas à trancher.
+- **M3.** VYRO : 59,5 A annoncés pour 41,67 A mesurés. Prudent, mais peut donner une alerte d'ESC de trop avec une hélice non essayée. Écrit dans la remarque.
+- **M4.** Aucun test ne protégeait les courants volontairement absents ni l'entraxe ajouté. Tests ajoutés par la QA.
+
+### Tests
+- Types et lint sans erreur ; **95 suites, 4 618 tests verts** ; export Android et iOS réussi ; `expo-doctor` 20 sur 20 (premier passage sans connexion à l'API d'Expo, relancé seul).
+- Contre-épreuves, annulées ensuite : poussée changée de 10 g, courant baissé de 5 A, poids changé, tableau recopié sur le R5, courant du Wasp sous ses essais, 44 A au P2207 V3 1950KV, 36 A à l'IT'S, 49,53 A au XING2, entraxe du Velox à 19 mm. Toutes font échouer un test.
+- `docs/tests.md` complété.
+
+### Non vérifié
+- Plan du Pacer P2406, à fond transparent, illisible sur la planche : entraxe repris du texte (« φ16-M3-4 »).
+- Exactitude des chiffres des fabricants, au-delà de leur cohérence.
+- Essai sur appareil (aucun écran dans ce ticket) et CI.
