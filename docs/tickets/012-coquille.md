@@ -3,7 +3,7 @@
 - Taille : M — Écran : **oui, premier écran avec design**
 - US : aucune (socle). Dépend de : 001, D1 (validée par le porteur le 2026-12-25).
 - Branche : `feature/012-coquille`
-- Statut : **revue + QA verte** (2026-12-25), corrections contre-vérifiées, à valider par le porteur — **Non vérifié sur appareil**, non vérifié sur iPhone
+- Statut : **terminé** (2026-12-25), revue + QA verte, captures validées par le porteur le 2026-12-25 — **Non vérifié sur appareil**, non vérifié sur iPhone
 
 ## But
 Ouvrir l'appli sur ses quatre onglets, avec l'identité visuelle validée et le choix nuit / terrain, pour que les écrans suivants n'aient plus qu'à poser leur contenu.

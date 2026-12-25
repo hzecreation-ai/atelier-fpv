@@ -1,6 +1,6 @@
 # Remplir le catalogue
 
-Notice pour les tickets 006 à 008. Format : `src/catalogue/schema.ts` (fait foi). Contrôle : `npx jest src/catalogue`.
+Notice pour les tickets 006 à 008 et les lots du 041. Format : `src/catalogue/schema.ts` (fait foi). Contrôle : `npx jest src/catalogue`.
 
 ## Ajouter une pièce
 1. Ouvrir la page **du fabricant** (à défaut : boutique, `type: "boutique"`). Jamais eCalc ni une base concurrente, jamais un résumé de moteur de recherche.
@@ -10,6 +10,11 @@ Notice pour les tickets 006 à 008. Format : `src/catalogue/schema.ts` (fait foi
 5. Lancer `npx jest src/catalogue`.
 
 À la livraison d'un lot, changer `versionCatalogue` (`année.mois.numéro`) **dans les neuf fichiers**.
+
+## Ce que l'équipe ne lit pas
+Une page **ou une image** dont l'hébergeur interdit la lecture automatique (`robots.txt`), qui la refuse (erreur 403…) ou qui affiche une vérification anti-robot n'est pas lue, et rien n'est contourné. L'image d'une fiche est souvent sur un autre hébergeur que la page : vérifier aussi son `robots.txt`.
+
+Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire dans un navigateur » de la fiche du lot. Marche à suivre : `docs/tickets/041-elargir-catalogue.md`.
 
 ## Champs communs
 | Champ | Règle |
@@ -43,8 +48,8 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Diamètre d'hélice** : si la fiche le donne en mm, diviser par 25,4 et arrondir au dixième de pouce (au centième sous 3 pouces). Ex. : 129,7 mm → 5,1 ; 31 mm → 1,22. Si la fiche donne les deux, prendre les **pouces publiés** tels quels ; un écart d'arrondi est normal. Écart de plus de 0,1 pouce : donnée contradictoire, ne pas remplir et le noter.
 - **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
-- **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket.
-- **Tableau de poussée** : valeurs pour **un** moteur, points rangés par gaz croissants, avec le point à 100 % s'il est publié. Diamètre, pas et pales de l'hélice d'essai sont obligatoires : si l'un d'eux n'est publié nulle part, ne pas saisir le tableau. Un nom d'hélice sans marque (« 5140 ») ne prouve rien. Rapprochement avec une réserve (version, variante) : la noter dans `source.remarque`.
+- **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket, avec le code `s_max_deduit`.
+- **Tableau de poussée** : valeurs pour **un** moteur, points rangés par gaz croissants, avec le point à 100 % s'il est publié. Diamètre, pas et pales de l'hélice d'essai sont obligatoires : si l'un d'eux n'est publié nulle part, ne pas saisir le tableau. Un nom d'hélice sans marque (« 5140 ») ne prouve rien. Rapprochement avec une réserve (version, variante) : la noter dans `source.remarque`, avec le code `helice_rapprochee`.
 - **ESC** : courant **continu par moteur**, jamais la pointe (« burst »).
 - **Carte tout-en-un (AIO)** : une seule pièce, dans `fc.json`, avec `roles_integres` : `esc`, `vtx`, `recepteur`, seulement ceux que la carte contient vraiment (ADR 0011). `courant_continu_a` est le courant continu **par moteur** de l'ESC intégré. Ne jamais créer en plus une pièce `esc`, `vtx` ou `recepteur` pour la même carte.
 - **Caméra + VTX vendus ensemble** avec un seul poids : une seule pièce, dans `vtx.json`, avec `roles_integres: ["camera"]` et le `format` de la caméra s'il est publié.
@@ -54,7 +59,53 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Alimentation en volts** : la recopier dans `tension_min_v` / `tension_max_v`. Ne remplir `s_min` / `s_max` que si la fiche parle en S.
 - Pages en français ou en anglais : la virgule décimale devient un point en JSON.
 
+## Réserves montrées au pilote
+`source.remarque` est une note d'équipe, **jamais affichée**. Ce que le pilote doit savoir passe par un code dans `source.reserves` (ADR 0005), placé après la remarque :
+
+```json
+"remarque": "Poids net annoncé à ± 20 g.",
+"reserves": ["poids_a_20g"],
+```
+
+- **Où chercher** : **sur la page source de chaque pièce, même quand elle n'a pas de remarque**. Relire les seules remarques en fait oublier, et aucun test ne le voit. Chercher : marge du poids (« ± »), « approx. », « without antenna », « exclude cable », « receiver only », durée du courant, plusieurs nombres de S, « Discontinued » dans la fiche du produit lui-même.
+- **Quand** : la réserve change la confiance dans un chiffre, le poids à prévoir ou le montage. Pas de code pour le travail de saisie (lecture sur une image, conversion en pouces, « 30 x 30 » saisi 30,5).
+- **Comment** : écrire d'abord la remarque, puis choisir le code dont le texte est **vrai pour cette pièce**. Textes : `cat.reserve.*` dans `fr.json` ; règle du PO : `docs/design/maquettes-013-015.md` §8.
+- Aucune réserve : ne pas mettre le champ.
+- **Aucun code ne convient** : ne rien inventer, inscrire la remarque dans la fiche du lot pour le PO. Un nouveau code demande son texte (PO), puis `schema.ts`, `verification.ts` et `fr.json`.
+
+| Code | Pièces | Valeur demandée |
+|---|---|---|
+| `s_max_deduit` | moteur, ESC, FC, caméra, VTX | `s_max` présent |
+| `s_max_ambigu` | les mêmes | `s_max` absent |
+| `s_contradictoire` | les mêmes | – |
+| `helice_rapprochee` | moteur | `poussee` présent |
+| `kv_contradictoire` | moteur | `kv` absent |
+| `courant_gamme` | moteur | `courant_max_a` absent |
+| `courant_bref`, `courant_autre_essai` | moteur | `courant_max_a` présent |
+| `pile_30_deconseillee` | châssis | 30,5 mm dans `entraxes_pile_mm` |
+| `poids_a_20g` | batterie | – |
+| `poids_a_10g` | châssis | – |
+| `pas_contradictoire` | hélice | `pas_po` présent |
+| `format_ambigu` | caméra, VTX | `format` absent |
+| `support_19` | caméra | – |
+| `alimentation` | caméra, VTX | – |
+| `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent |
+| `courant_esc_ambigu` | FC avec `esc` intégré | `courant_continu_a` absent |
+| `decharge_max` | batterie | `c` absent |
+| `vtx_walksnail` | caméra | – |
+| `montage_croix` | châssis | – |
+| `piece_arretee` | toutes | – |
+| `poids_sans_nacelle` | châssis | – |
+| `poids_approche` | toutes | – |
+| `poids_sans_antenne` ou `poids_avec_antenne` | FC, VTX, récepteur | jamais les deux |
+| `poids_sans_cable` | moteur, ESC, FC, caméra, VTX, récepteur | – |
+| `poids_recepteur_seul` | récepteur | – |
+| `poids_avec_tpu` ou `poids_sans_tpu` | châssis | jamais les deux |
+| `poids_avec_dissipateur` | ESC, FC, VTX | – |
+
+**Marge de poids** : montrée à partir de 10 g pour le quad entier (× 4 pour un moteur ou une hélice). En dessous, elle reste dans la remarque. Codes existants : `poids_a_20g` pour une batterie à ± 20 g, `poids_a_10g` pour un châssis à ± 10 g. Autre marge au-dessus du seuil : demander un texte au PO.
+
 ## Ce que le test refuse
-Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
+Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
 
 Avertissement **non bloquant**, affiché par `npx jest src/catalogue/verification.test.ts` (à lancer seul : selon le terminal, la suite complète masque la sortie des tests réussis) : un essai de poussée dépasse `courant_max_a` de plus de 10 %. Relire la source ; si le fabricant publie bien ces chiffres, les garder.

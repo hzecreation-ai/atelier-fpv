@@ -11,7 +11,7 @@
 - A6 : facteurs de style de vol **inchangés** (1,2 / 2 / 3), à ajuster avec les temps de vol réels du porteur.
 - A7 : ordre du découpage accepté (calculateur, atelier, batteries ; batteries en parallèle dès la coquille).
 Base : `docs/besoins.md`, validé le 2026-12-18 (D1 à D16).
-Décisions détaillées : `docs/adr/0001` à `docs/adr/0011`. Découpage : `docs/decoupage.md`.
+Décisions détaillées : `docs/adr/0001` à `docs/adr/0013`. Découpage : `docs/decoupage.md`.
 
 ---
 
@@ -85,6 +85,7 @@ src/
     sql/                  migrations numérotées 001.ts, 002.ts… (SQL dans une chaîne TypeScript : Metro et Jest le chargent sans configuration)
     base.ts               interface minimale « BaseSql » + adaptateur expo-sqlite
     depots/               lecture/écriture par entité (pieces, builds, quads, batteries…)
+  pieces/                 catalogue + pièces du pilote + corrections : listes, recherche, build résolu (ADR 0012)
   sauvegarde/             export / import : format, validation, migrations de format (pur)
   qr/                     contenu du code, génération SVG, page HTML A4 (pur) + impression
   rappels/                planification des notifications locales
@@ -106,6 +107,7 @@ Règles :
 - **SQLite** via `expo-sqlite` (inclus dans Expo Go), mode WAL.
 - **Migrations** : fichiers SQL numérotés, appliqués au démarrage ; la version courante est dans `PRAGMA user_version`. On ne modifie jamais une migration déjà livrée.
 - **Fiabilité** (« aucune perte si l'appli est fermée brutalement ») : chaque modification de champ est enregistrée immédiatement (léger délai de 300 ms au plus), les opérations sur plusieurs lignes (valider un build, ajout en série, import) sont dans une **transaction**.
+- **Préférences du téléphone et brouillons** (ADR 0013) : apparence, filtre du catalogue et saisie en cours d'une pièce sont dans `expo-sqlite/kv-store`, un fichier à part, hors sauvegarde. Un formulaire à bouton « Enregistrer » garde ainsi sa saisie si l'appli est fermée.
 - **Identifiants** : UUID (`expo-crypto`), stables à vie, conservés à l'export/import.
 - **Dates** : texte ISO 8601 en UTC. **Prix** : entiers en centimes d'euro. **Poids** : grammes (décimal, 0,1 g pour les whoops).
 - **Photos** de quad : copiées dans le dossier privé de l'appli, réduites (~1 200 px, JPEG) via `expo-image-manipulator`.
@@ -119,7 +121,7 @@ Le **catalogue embarqué** n'est pas dans la base : il est lu depuis les fichier
 
 | Table | Champs principaux | Couvre |
 |---|---|---|
-| `piece_perso` | id, categorie, nom, marque, poids_g, prix_centimes, caracteristiques (JSON validé par catégorie), source_texte, **id_catalogue_origine** (si c'est une copie corrigée), cree_le, modifie_le, archive | CAT-2, CAT-3 |
+| `piece_perso` | id, categorie, nom, marque, poids_g, prix_centimes, caracteristiques (JSON validé par catégorie), source_texte, **id_catalogue_origine** (si c'est une correction : seules les valeurs changées sont remplies), cree_le, modifie_le, archive | CAT-2, CAT-3 |
 | `build` | id, nom, notes, style_vol (calme/freestyle/course), poussee_saisie_g (valeur saisie par le pilote si le tableau manque), cree_le, modifie_le | CAL-1, CAL-3 |
 | `build_piece` | id, build_id, role (chassis, moteur, helice, esc, fc, batterie, camera, vtx, recepteur, divers), ref_type (catalogue/perso), ref_id, quantite, libelle_divers, poids_divers_g | CAL-1 |
 | `quad` | id, nom, photo_chemin, build_origine_id, date_construction, poids_pese_g, notes, style_vol, cree_le, modifie_le, archive | QUAD-1, QUAD-2 |
@@ -133,8 +135,8 @@ Le **catalogue embarqué** n'est pas dans la base : il est lu depuis les fichier
 | `reglage` | cle, valeur | jours de rappel (2 par défaut), dernière sauvegarde, rappel de sauvegarde |
 
 Points de conception :
-- **« Ma valeur passe avant celle du catalogue »** (principe 3) : corriger une pièce du catalogue crée une `piece_perso` avec `id_catalogue_origine` ; l'écran montre la valeur d'origine lue dans le catalogue.
-- **Instantanés dans les quads** : une fiche quad garde la copie exacte des pièces posées ; une future mise à jour du catalogue ne modifie jamais un quad déjà construit.
+- **« Ma valeur passe avant celle du catalogue »** (principe 3) : corriger une pièce du catalogue crée une `piece_perso` avec `id_catalogue_origine`, une seule par pièce, qui ne contient **que les valeurs changées**. Elle est appliquée **à la lecture**, donc à tous les builds (portée M2, à confirmer par le porteur) ; un build renvoie toujours à l'identifiant du catalogue. L'écran montre la valeur d'origine lue dans le catalogue (ADR 0012).
+- **Instantanés dans les quads** : une fiche quad garde la copie exacte des pièces posées, corrections comprises ; ni une mise à jour du catalogue ni une correction ne modifie un quad déjà construit.
 - **Cycles** : comptés par `COUNT` des cycles non annulés ; « -1 » marque le dernier cycle comme annulé (rien n'est effacé).
 - **Cartes tout-en-un** (ADR 0011) : une pièce physique = une seule ligne, dans son rôle hôte (`fc` ou `vtx`). Les autres rôles assurés sont dans `roles_integres`, dans le JSON `caracteristiques` (et donc dans `instantane`) : aucune table ni migration en plus.
 - Suppression : les quads et pièces perso sont **archivés** (pas effacés) quand d'autres données y renvoient.
@@ -205,6 +207,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 
 - **Carte tout-en-un** (ADR 0011) : une pièce `fc` avec `roles_integres` (`esc`, `vtx`, `recepteur`) et, si `esc` est intégré, `courant_continu_a` par moteur ; caméra + VTX : une pièce `vtx` avec `roles_integres: ["camera"]` et `format`. Règles de saisie : `docs/catalogue.md`.
 - **Source obligatoire pour chaque pièce** (`fabricant`, `mesure_porteur` ou `boutique`), avec date de vérification. Jamais de données reprises d'eCalc ou d'une base concurrente.
+- **Réserves** : `source.reserves`, liste facultative de codes fermés, affichés avec le texte `cat.reserve.<code>` ; `source.remarque` n'est jamais affichée (ADR 0005).
 - Un test automatique valide tout le catalogue (schéma, identifiants uniques, source présente, unités plausibles) : une pièce mal saisie fait échouer la CI.
 - Recherche : index en mémoire (≈ 500 pièces), texte normalisé sans accents ni majuscules, recherche par morceau de nom ou de marque.
 - Les identifiants du catalogue ne changent jamais (les builds y renvoient) ; une pièce retirée reste dans le fichier, marquée `retiree: true`.
@@ -232,6 +235,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 ```
 
 - `manques` (obligatoire, vide si tout y est) : ce qui n'a pas pu entrer dans la sauvegarde. `effet` : `champ_vide` ou `ligne_ecartee`.
+- Pas d'empreinte du contenu : raisons et condition de réexamen dans l'ADR 0006.
 - Taille : 50 millions de caractères au plus. Les données passent d'abord, puis les photos tant qu'elles tiennent ; les autres sont dans `manques`.
 
 - Photos incluses en version réduite (≈ 800 px, ≈ 100 Ko chacune) pour que **le fichier soit vraiment complet** (question au porteur, section 13).
@@ -260,8 +264,11 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 ## 9. Notifications locales (rappel de stockage) — ADR 0008
 
 - Module `expo-notifications`, **notifications locales uniquement** (pas de push, pas de serveur ; inclus dans Expo Go — vérifié le 2026-12-18).
-- Règle pure (`src/domaine/batteries`) : échéance = `chargee_depuis` + X jours (X = réglage, 2 par défaut).
-- À chaque changement (batterie marquée chargée / en stockage, réglage modifié, import, ouverture de l'appli) : on **annule nos rappels et on les replanifie** : une notification par échéance groupée par jour (« 4 batteries chargées depuis 2 jours : pense à les mettre en stockage (≈ 3,8 V par élément) »), puis une relance quotidienne tant qu'elles restent chargées (au plus 7 jours planifiés d'avance ; iPhone limite à 64 notifications en attente).
+- Règle pure (`src/domaine/batteries`) : échéance = `chargee_depuis` + X jours (X = réglage de 1 à 7, 2 par défaut), à la même heure locale. Rappel à 18 h, ou à l'heure de l'échéance si elle tombe entre 18 h et 21 h ; après 21 h, le lendemain à 18 h.
+- À chaque changement (batterie marquée chargée / en stockage, réglage modifié, import) et à **chaque ouverture de l'appli** : on **annule nos rappels et on les replanifie**. Une notification par jour, qui regroupe les batteries échues (une autre, à part, pour les batteries gonflées), puis une relance quotidienne tant qu'elles restent chargées. Textes exacts : besoins §6.6.
+- Au plus **7 jours de rappels, comptés à partir du premier rappel** et non d'aujourd'hui : avec un délai de 7 jours, le dernier peut tomber environ deux semaines après la charge. On reste loin de la limite de l'iPhone (64 notifications en attente).
+- **Horloge déréglée** : une date de charge illisible ou à plus de 24 h dans le futur n'est pas fiable. La batterie est traitée comme échue : rappel au prochain créneau de 18 h, puis chaque jour, avec un texte sans durée. La date n'est jamais ramenée à « maintenant » et aucune date passée n'est réécrite ; une action faite maintenant est datée au moins 1 ms après la dernière action de la batterie.
+- Limite : si l'heure du téléphone est corrigée sans rouvrir l'appli, les rappels déjà planifiés gardent leur mauvaise date jusqu'à la prochaine ouverture.
 - Permission demandée **au premier marquage « chargée »**, pas au lancement. Android 13+ : permission notifications ; pas besoin d'alarme exacte (un retard de quelques minutes est acceptable).
 - Même mécanisme pour le rappel de sauvegarde mensuel (SAV-3).
 - Texte prudent, sans promesse (risque sécurité batteries de la fiche).

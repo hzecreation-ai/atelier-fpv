@@ -45,6 +45,8 @@
     "temps_vol": {
       "tableau": "Estimation : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). La consommation de la vidéo et du FC n'est pas comptée. Le vent, la température, l'âge de la batterie et ton pilotage changent beaucoup le résultat.",
       "repli": "Estimation très approximative : le tableau de poussée du moteur manque ou n'est pas utilisable. L'appli compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon la taille d'hélice et le style de vol. Le vrai temps de vol peut être très différent.",
+      "petite_helice": "Estimation très approximative : avec une hélice de moins de {{diametre_po, number}} pouces, l'appli n'utilise pas le tableau de poussée du moteur, car il peut donner un temps très éloigné des vols réels. Elle compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon le style de vol. À poids et batterie égaux, changer de moteur ne change donc pas ce temps. Le vrai temps de vol peut être très différent.",
+      "tableau_incertain": "Estimation très approximative : deux calculs donnent des temps éloignés. Le premier part du tableau de poussée du moteur : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). Le second part du poids du quad et donne {{repli_min, number(maximumFractionDigits: 1)}} min : c'est le haut de la fourchette. Rien ne dit lequel est le plus juste : prévois plutôt le bas. Le vent, la température, l'âge de la batterie, la vidéo et ton pilotage changent aussi le résultat.",
       "manquant": "Temps de vol non calculé. Il manque :",
       "style_manquant": "Choisis un style de vol pour estimer le temps de vol.",
       "correction_invalide": "Temps de vol non calculé : la correction enregistrée pour ce quad n'est pas valable.",
@@ -105,7 +107,9 @@
       "non_verifie_conseillee": "Le fabricant du châssis annonce une taille de {{chassis, number}} pouces, sans maximum précis, et tes hélices mesurent {{helice, number}} pouces. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié.",
       "orange_conseillee": "Tes hélices ({{helice, number}} pouces) sont plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Vérifie auprès du fabricant qu'elles passent.",
       "rouge_conseillee": "Tes hélices ({{helice, number}} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis.",
-      "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié."
+      "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié.",
+      "a_choisir": "Contrôle non vérifié : choisis d'abord tes hélices. Le courant que demandent tes moteurs dépend de leur taille.",
+      "non_comparable": "Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice."
     },
     "entraxe_moteur": {
       "ok": "Les trous de tes moteurs ({{moteur}}) correspondent à un entraxe annoncé pour les bras de ce châssis.",
@@ -127,7 +131,8 @@
       "source_fiche": "Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché.",
       "non_verifie": "Donnée manquante : courant continu de l'ESC ou courant maximal du moteur. Contrôle non vérifié.",
       "source_partielle": "Ce courant moteur est un minimum : les chiffres publiés sont mesurés avec moins de gaz ou moins d'éléments que ton build, ou se contredisent. Le vrai maximum est sans doute plus élevé.",
-      "non_verifie_s": "Nombre d'éléments (S) de la batterie inconnu : l'appli ne peut pas dire si le courant annoncé pour ton moteur vaut pour ton build. Contrôle non vérifié."
+      "non_verifie_s": "Nombre d'éléments (S) de la batterie inconnu : l'appli ne peut pas dire si le courant annoncé pour ton moteur vaut pour ton build. Contrôle non vérifié.",
+      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. L'ESC ({{esc, number}} A) convient au courant annoncé ({{moteur, number}} A), mais sa marge n'est pas sûre avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois un ESC avec plus de marge."
     },
     "batteries": {
       "non_verifie": "Contrôle non vérifié : l'appli ne sait le faire qu'avec une seule batterie dans le build, car un branchement en série ou en parallèle change le résultat. N'y compte pas tes batteries de rechange.",
@@ -163,7 +168,8 @@
     "decharge": {
       "ok": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). Le C annoncé est souvent optimiste : garde de la marge.",
       "insuffisante": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de chauffer, de s'user plus vite et de gonfler. Choisis une batterie avec plus de capacité ou un C plus élevé, et suis les consignes du fabricant.",
-      "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié."
+      "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié.",
+      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. Ta batterie annonce environ {{batterie_a, number}} A, assez pour le courant annoncé des {{nombre}} moteurs ({{moteurs_a, number}} A), mais peut-être pas avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois une batterie avec plus de capacité ou un C plus élevé."
     },
     "format_camera": {
       "nano": "nano (14 mm)",
@@ -191,6 +197,8 @@
       "piece": "pièce non choisie",
       "taille_helice": "taille d'hélice acceptée",
       "diametre_po": "diamètre de l'hélice",
+      "pas_po": "pas de l'hélice",
+      "pales": "nombre de pales",
       "entraxe_moteur_mm": "entraxe des trous moteur",
       "entraxes_pile_mm": "entraxe de la pile FC/ESC",
       "entraxe_mm": "entraxe des trous de fixation",
@@ -274,6 +282,40 @@
     },
     "avertissement": {
       "general": "Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
+    }
+  },
+  "cat": {
+    "reserve": {
+      "s_max_deduit": "Nombre d'éléments maximal déduit de l'essai ou de la batterie cités par le fabricant.",
+      "s_contradictoire": "Le fabricant annonce plusieurs nombres d'éléments pour cette pièce. Vérifie sur sa page avant de choisir ta batterie.",
+      "s_max_ambigu": "Nombre d'éléments maximal non indiqué : la fiche n'est pas claire.",
+      "helice_rapprochee": "Poussée : l'hélice d'essai n'est pas nommée en entier. L'appli la rapproche d'un modèle connu.",
+      "kv_contradictoire": "KV non indiqué : la page donne deux valeurs différentes.",
+      "courant_gamme": "Courant maximal non indiqué : il est publié pour toute la gamme, pas pour ce KV.",
+      "courant_bref": "Courant maximal annoncé pour une durée limitée.",
+      "courant_autre_essai": "Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché.",
+      "pile_30_deconseillee": "Le fabricant déconseille une pile de 30,5 mm sur ce châssis.",
+      "poids_a_20g": "Poids annoncé à ± 20 g par le fabricant. Pèse ta batterie si tu peux.",
+      "poids_a_10g": "Poids annoncé à ± 10 g par le fabricant. Pèse ton châssis si tu peux.",
+      "pas_contradictoire": "Pas de l'hélice à vérifier : une autre valeur est aussi annoncée.",
+      "format_ambigu": "Taille de caméra non indiquée : la largeur publiée n'est pas claire.",
+      "support_19": "Un support permet de la fixer en 19 mm.",
+      "alimentation": "Alimentation particulière : vérifie la tension demandée sur la page source.",
+      "autre_entraxe": "Accepte aussi un autre entraxe : vérifie sur la page source.",
+      "courant_esc_ambigu": "Courant continu de l'ESC intégré non indiqué : la page source n'est pas claire. N'entre une valeur que si elle est donnée comme continue.",
+      "decharge_max": "Taux de décharge (C) non indiqué : le fabricant ne publie qu'un maximum. Ne l'entre pas comme une valeur continue.",
+      "vtx_walksnail": "Caméra numérique à brancher sur un VTX Walksnail Avatar, qui l'alimente.",
+      "montage_croix": "Ce châssis ne prend que les cartes à fixation en croix. Les hélices HQProp de 35 mm ne passent pas.",
+      "piece_arretee": "Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu dois l'acheter, vérifie d'abord qu'elle se trouve encore.",
+      "poids_sans_nacelle": "Poids sans la nacelle de caméra ni le dissipateur. Si tu les montes, ajoute leur poids dans « Divers » : il est sur la page source.",
+      "poids_approche": "Poids approximatif, d'après la page source.",
+      "poids_sans_antenne": "Poids sans antenne.",
+      "poids_avec_antenne": "Poids avec antenne.",
+      "poids_sans_cable": "Poids sans câble.",
+      "poids_recepteur_seul": "Poids du récepteur seul.",
+      "poids_avec_tpu": "Poids avec les pièces en TPU.",
+      "poids_sans_tpu": "Poids sans les pièces en TPU ou imprimées.",
+      "poids_avec_dissipateur": "Poids avec dissipateur."
     }
   },
   "atelier": {

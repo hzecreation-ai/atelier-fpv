@@ -3,7 +3,7 @@
 Appli téléphone (Android et iPhone) pour pilotes de drones FPV qui construisent leurs quads : **calculateur de build** (poids, poussée/poids, temps de vol, compatibilité des pièces), puis **carnet d'atelier** (fiches quad, batteries avec QR codes, rappel de stockage). Hors ligne, sans compte, gratuit.
 
 ## Documents de référence
-- Besoins (validés le 2026-12-18) : `docs/besoins.md`. Décisions du porteur D1 à D16.
+- Besoins (validés le 2026-12-18) : `docs/besoins.md`. Décisions du porteur D1 à D22.
 - Architecture (validée le 2026-12-18) : `docs/architecture.md`, décisions A1 à A7 ; ADR dans `docs/adr/`.
 - Découpage en tickets : `docs/decoupage.md` ; fiches de tickets dans `docs/tickets/`.
 - Sources et registre des règles métier : `docs/sources.md`.

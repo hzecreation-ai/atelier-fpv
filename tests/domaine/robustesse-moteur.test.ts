@@ -25,8 +25,10 @@ describe('règle 1 : quad plus lourd que la poussée du tableau', () => {
   it('6 100 g, saisie 3 000 g : par le tableau', () => {
     // 1 525 g ; 9 + 925 ÷ 1 050 × 31 = 36,30952 A ; 1,04 ÷ (× 8) × 60
     const temps = tempsVol(pesant(6100, 3000), 'freestyle');
-    expect(temps).toMatchObject({ qualite: 'exacte', explication: { cle: 'cal.temps_vol.tableau' } });
     expect(temps.valeur).toBeCloseTo(0.21482, 4);
+    // Haut : repli, 23,088 Wh ÷ (500 W/kg × 6,1 kg) × 60 (ticket 040)
+    expect(temps).toMatchObject({ qualite: 'tres_approximative', explication: { cle: 'cal.temps_vol.tableau_incertain' } });
+    expect(temps.fourchette_min?.haute).toBeCloseTo(0.45419, 4);
   });
 
   it('poids ÷ 4 égal à la dernière mesure : par le tableau ; juste au-dessus : aucun chiffre', () => {
@@ -177,17 +179,23 @@ describe('règle 4 : hélice incomplète, build 6S', () => {
   it.each<Cas>([
     ['fiche 30 A, 45 A sans pas', [essai(6, SANS_PAS, 90, 45)], 30, {}, [[40, 'rouge', true], [50, 'orange', true], [60, 'non_verifie']]],
     ['le même essai en 4S', [essai(4, SANS_PAS, 90, 45)], 30, {}, [[60, 'non_verifie']]],
-    ['3,5 pouces sans pas : autre hélice', [essai(6, { diametre_po: 3.5, pales: 3 }, 90, 45)], 30, {}, [[60, 'ok', true]]],
+    ['3,5 pouces sans pas : autre hélice', [essai(6, { diametre_po: 3.5, pales: 3 }, 90, 45)], 30, {}, [[50, 'orange', true], [60, 'non_verifie_helice']]],
     ['fiche 45 A atteinte', [essai(6, SANS_PAS, 90, 45)], 45, {}, [[60, 'non_verifie']]],
-    ['fiche 60 A non atteinte', [essai(6, SANS_PAS, 90, 45)], 60, {}, [[75, 'ok', true]]],
+    ['fiche 60 A non atteinte', [essai(6, SANS_PAS, 90, 45)], 60, {}, [[65, 'orange', true], [75, 'non_verifie_helice']]],
     ['tableau exact 50 A, second essai 70 A sans pas', [essai(6, COMPLETE, 100, 50), essai(6, SANS_PAS, 100, 70)], undefined, {}, [[60, 'non_verifie']]],
-    ['aucune hélice choisie, essai complet 46,57 A', [essai(6, COMPLETE, 100, 46.57)], 45, null, [[50, 'orange', true], [60, 'non_verifie']]],
+    ['aucune hélice choisie, essai complet 46,57 A', [essai(6, COMPLETE, 100, 46.57)], 45, null, [[50, 'orange', true], [60, 'a_choisir']]],
   ])('contrôle 4, %s', (_cas, poussee, courant_max_a, hel, attendus) => {
-    for (const [esc_a, niveau, source] of attendus) {
+    for (const [esc_a, attendu, source] of attendus) {
       const obtenu = controler('esc', { moteur: { poussee, courant_max_a }, helice: hel, esc: { courant_continu_a: esc_a } });
+      // « ok » jusqu'au BUG-007 : un essai au pas inconnu ne peut pas couvrir l'hélice du build.
+      const niveau = ['non_verifie_helice', 'a_choisir'].includes(attendu) ? 'non_verifie' : attendu;
       expect([esc_a, obtenu.niveau]).toEqual([esc_a, niveau]);
       expect(obtenu.complements.map((c) => c.cle)).toEqual(source ? ['cal.esc.source_fiche'] : []);
-      if (niveau === 'non_verifie') {
+      if (attendu === 'non_verifie_helice') {
+        expect(obtenu).toMatchObject({ message: { cle: 'cal.esc.non_verifie_helice' }, manquants: [] });
+      } else if (attendu === 'a_choisir') {
+        expect(obtenu).toMatchObject({ message: { cle: 'cal.helice.a_choisir' }, manquants: [{ role: 'helice', donnee: 'piece' }] });
+      } else if (niveau === 'non_verifie') {
         expect(obtenu).toMatchObject({ message: { cle: 'cal.esc.non_verifie' }, manquants: [{ role: 'moteur', donnee: 'courant_max_a' }] });
       }
     }

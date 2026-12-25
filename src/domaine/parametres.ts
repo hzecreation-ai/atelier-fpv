@@ -29,7 +29,8 @@ export const FACTEURS_STYLE_VOL: Readonly<Record<StyleVol, number>> = {
  * PO 2026-12-25) [P]. Choisie d'après la façon dont le courant est obtenu, pas d'après la qualité :
  * - `dans_tableau` : entre deux mesures du tableau de poussée ;
  * - `sous_tableau` : sous la première mesure, où le calcul est le plus souvent prudent ;
- * - `repli` : aucun tableau utilisable.
+ * - `repli` : aucun tableau utilisable, ou hélice de whoop.
+ * Le haut du tableau monte jusqu'à la valeur centrale du repli si elle le dépasse (ticket 040).
  * Le bas est large : la vidéo et le FC ne sont pas comptés, et le banc est souvent optimiste.
  */
 export const MARGE_TEMPS_VOL = {
@@ -45,6 +46,12 @@ export const MARGE_TEMPS_VOL = {
  */
 export const PUISSANCE_STATIONNAIRE_W_PAR_KG = { grande_helice: 250, petite_helice: 300 } as const;
 export const GRANDE_HELICE_DES_PO = 4;
+
+/**
+ * Sous ce diamètre (limite exclue), le temps de vol vient toujours du repli, même avec un tableau : le
+ * banc y donne parfois des temps très éloignés des vols publiés (besoins §7, ticket 040, PO 2026-12-25) [P].
+ */
+export const HELICE_WHOOP_SOUS_PO = 2;
 
 /** Tension nominale d'un élément, pour le repli (besoins §7) [P] ; gardée aussi pour les LiHV, par prudence. */
 export const TENSION_NOMINALE_ELEMENT_V = 3.7;
@@ -126,6 +133,22 @@ export const TOLERANCE_ENTRAXE_MM = 0.5;
 
 /** Contrôle 4 : marge du courant continu de l'ESC au-dessus du courant maximal du moteur (H3) [P]. */
 export const MARGE_ESC = 0.2;
+
+/**
+ * Contrôles 4 et 8 : courant prudent d'une hélice peut-être plus gourmande que celles des essais (PO,
+ * 2026-12-25, BUG-007) [P]. Il sert seulement à refuser un « ok ». Comparé aux essais du catalogue ;
+ * aucune source ne publie ces coefficients.
+ */
+export const COURANT_PRUDENT = {
+  /** Par pale de plus que l'essai. */
+  facteur_par_pale: 1.2,
+  exposant_diametre: 3,
+  /** Sous ce diamètre, le pas publié compte peu : son effet est plafonné. */
+  petite_helice_sous_po: 2,
+  facteur_pas_max_petite_helice: 1.25,
+  /** Moteur sans aucun essai : sa fiche est supposée valoir jusqu'à ce nombre de pales. */
+  pales_sans_essai: 3,
+} as const;
 
 /**
  * Contrôle 5 : tension d'UN élément, pour comparer S à une plage annoncée en volts, avec

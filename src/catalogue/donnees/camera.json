@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "camera-foxeer-micro-razer",
@@ -16,6 +16,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.foxeer.com/1200tvl-foxeer-micro-razer-fpv-camera-pal-ntsc-switchable-1-8mm-lens-4ms-latency-g-265",
+        "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -35,6 +37,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-micro-toothless-3-starlight-fpv-night-camera-g-625",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -54,6 +57,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-mini-toothless-3-starlight-fpv-night-camera-g-624",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -73,6 +77,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-micro-cat-4-1200tvl-starlight-fpv-camera-g-613",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -92,6 +97,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-mini-cat-4-1200tvl-starlight-fpv-camera-g-614",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -111,6 +117,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-razer-mini-v3-fpv-camera-g-593",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -130,6 +137,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-razer-mini-v2-fpv-camera-g-569",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -149,6 +157,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-t-rex-mini-1500tvl-6ms-low-latency-super-wdr-fpv-camera-g-314",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -168,6 +177,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-t-rex-micro-1500tvl-low-latency-super-wdr-fpv-camera-g-308",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -187,6 +197,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-predator-5-nano-five33-edition-hv-flip-ntsc-g-405",
         "remarque": "Poids sans câble. Un support la porte à 19 x 19 mm.",
+        "reserves": ["support_19", "poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -218,6 +229,7 @@
         "type": "fabricant",
         "url": "https://www.hd-zero.com/product-page/hdzero-nano-v3-camera",
         "remarque": "Format non saisi : la fiche annonce « L14mm*W16mm*H14mm », largeur de fixation ambiguë. Alimentation annoncée : 3,3 V.",
+        "reserves": ["format_ambigu", "alimentation"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -273,6 +285,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/caddx-ant-4-3-black-nano-fpv-camera",
         "remarque": "Un support la porte à 19 x 19 mm.",
+        "reserves": ["support_19"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -292,6 +305,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-razer-nano-low-latency-fpv-camera-g-273",
         "remarque": "Poids annoncé sans le câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -311,6 +325,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-nano-toothless-2-starlight-fpv-camera-0-0001lux-hdr-1-2-sensor-g-284",
         "remarque": "Poids annoncé sans le câble. Passe en 19 mm avec un support.",
+        "reserves": ["support_19", "poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -330,6 +345,7 @@
         "type": "fabricant",
         "url": "https://www.foxeer.com/foxeer-micro-toothless-2-angle-switchable-fpv-starlight-camera-1-2-sensor-super-hdr-g-281",
         "remarque": "Poids annoncé sans le câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -383,6 +399,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-camera-v2",
         "remarque": "Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
+        "reserves": ["vtx_walksnail"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -400,6 +417,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-pro-camera",
         "remarque": "Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
+        "reserves": ["vtx_walksnail"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -417,6 +435,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-nano-camera-v3",
         "remarque": "Poids annoncé sans le câble. Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
+        "reserves": ["vtx_walksnail", "poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -545,6 +564,7 @@
         "type": "boutique",
         "url": "https://newbeedrone.com/products/hdzero-lux-camera",
         "remarque": "Dimensions publiées 14 x 16 x 14 mm : format non rempli.",
+        "reserves": ["format_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },

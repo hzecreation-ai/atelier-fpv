@@ -101,11 +101,17 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; remarques M1 et M2 et BUG-003, corrigés au 038 |
 | `tests/i18n/textes-calcul.test.ts` | complété : textes du temps de vol, rappel de sécurité mot pour mot |
 
+### Temps de vol selon la taille d'hélice (ticket 040)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/temps-vol-helices.test.ts` | exemples du PO, vols publiés dans la fourchette, limite de 2 pouces, repli égal au haut du tableau, diamètre illisible, donnée manquante gardée quand le haut est élargi, blocages des whoops, textes mot pour mot ; sur chaque tableau du catalogue et dans les trois styles, minutes jamais croissantes avec le poids et sans saut là où le repli prend le dessus |
+| `tests/domaine/catalogue-builds.test.ts` | fourchette des témoins 5 pouces : BlackBird V4 et XING-E Pro inchangés, haut de l'AF2207.5 élargi |
+
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/robustesse-moteur.test.ts` | exemples du PO : quad au-delà du tableau, résultat non calculable, contrôles 4 et 8 sans le S de la batterie ou avec une hélice incomplète, courant inconnu dans le haut du tableau, essai au S illisible, repli sur quatre vols de whoops |
-| `tests/domaine/structure-abimee.test.ts` | pièce, `caracteristiques`, tableaux et mesures remplacés par 10 formes de JSON abîmé, pour chaque rôle : aucune exception, même résultat que si la donnée était absente ; lignes illisibles, nom de pièce illisible ; 6 000 builds au hasard (graine fixe, quelques secondes) : une pièce illisible ne donne jamais un « ok » ni un chiffre de plus |
+| `tests/domaine/structure-abimee.test.ts` | pièce, `caracteristiques`, tableaux et mesures remplacés par 10 formes de JSON abîmé, pour chaque rôle : aucune exception, même résultat que si la donnée était absente (sauf un essai du moteur illisible, qui retire le « ok » de l'ESC, BUG-007) ; lignes illisibles, nom de pièce illisible ; 6 000 builds au hasard (graine fixe, quelques secondes) : une pièce illisible ne donne jamais un « ok » ni un chiffre de plus |
 | `tests/domaine/robustesse-revue.test.ts` | revue : chaque champ de deux builds remplacé par 13 valeurs abîmées (ni exception, ni chiffre infini, ni trou dans un texte) ; 20 000 tirages (graine fixe) : un « ok » du contrôle 4 a toujours le S de la batterie et 20 % de marge sur tout essai qui pourrait le contredire ; 4 textes du PO mot pour mot ; défauts B1, I1 et I2, corrigés |
 | `tests/domaine/robustesse-contre-verification.test.ts` | contre-vérification : pièce posée à part illisible ou introuvable, pour chaque rôle intégrable ; le temps de vol ne remonte jamais avec le poids, sur 4 000 tableaux abîmés (graine fixe, quelques secondes) et tous les moteurs du catalogue ; ni l'import ni la base ne rendent une ligne sans rôle |
 
@@ -178,9 +184,19 @@ Passe du 2026-12-25 : **rouge**, deux pièces en double après la réunion avec 
 ### Données 3,5 pouces (ticket 007)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-builds-3-5-pouces.test.ts` | trois quads du catalogue livré (4S, 6S, 6S avec AIO) : poids, rapport, courant et temps de vol calculés à la main, niveaux des 8 contrôles ; `it.failing` = BUG-008 |
+| `tests/domaine/catalogue-builds-3-5-pouces.test.ts` | trois quads du catalogue livré (4S, 6S, 6S avec AIO) : poids, rapport, courant et temps de vol calculés à la main, niveaux des 8 contrôles ; exemples du PO du BUG-008 (moteur essayé seulement à moins de S : jamais « ok ») |
 
 Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces pièces : hélice de chaque tableau, rendement, courant maximal jamais sous l'essai.
+
+### Réserves du catalogue (ticket 043, ADR 0005)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/schema.test.ts` | codes connus acceptés ; liste vide, doublon et code inconnu refusés |
+| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 15 batteries Tattu à ± 20 g, et aucune autre |
+| `src/catalogue/chargeur.test.ts` | la TAKER F405 20A sort au filtre 75 mm, pas au filtre 3,5 pouces |
+| `tests/i18n/textes-reserves.test.ts` | textes identiques, mot pour mot, au §8 de `docs/design/maquettes-013-015.md` |
+
+Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page source.
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
@@ -197,11 +213,12 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 | `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles |
 | `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre |
 | `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
-| `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée ou prévue pour moins de S), minimum, S illisible ; tableaux abîmés |
-| `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |
+| `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée, prévue pour moins de S ou essayée seulement à moins de S, BUG-008), minimum, S illisible ; tableaux abîmés |
+| `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle, et le cas hors catalogue du BUG-008 ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |
+| `tests/domaine/helice-gourmande.test.ts` | hélice peut-être plus gourmande que celles des essais (BUG-007) : exemples du PO aux contrôles 4 et 8, hélice couverte ou non, courant prudent, plafond du pas, dimensions inconnues, moteur sans essai, aucune hélice choisie et ordre des refus, essai sans courant lisible, ESC et batterie juste à la limite |
 | `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
-| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés) ; chaque message et chaque donnée manquante s'affiche sans trou |
+| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés), et à celle du BUG-007 ; chaque message et chaque donnée manquante s'affiche sans trou |
 | `tests/domaine/compatibilite-revue.test.ts` | revue : 3,5 pouces, whoop tout-en-un (et ses variantes) et build volontairement mauvais, calculés à la main ; chaque champ abîmé un par un (jamais « ok », jamais d'alerte inventée ni masquée) ; 0,501 mm refusé ; B1 et I1 corrigés, leurs tests réactivés |
-| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038) ; échoue si un cas prévu n'est pas atteint |
+| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038), essais seulement à moins de S (BUG-008), hélice plus gourmande (BUG-007) ; échoue si un cas prévu n'est pas atteint |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.

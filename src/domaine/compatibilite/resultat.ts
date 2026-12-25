@@ -38,7 +38,7 @@ export interface MessageControle extends Explication {
 export interface DonneeControle {
   role: CategoriePiece;
   donnee:
-    | 'piece' | 'taille_helice' | 'diametre_po' | 'entraxe_moteur_mm' | 'entraxes_pile_mm' | 'entraxe_mm'
+    | 'piece' | 'taille_helice' | 'diametre_po' | 'pas_po' | 'pales' | 'entraxe_moteur_mm' | 'entraxes_pile_mm' | 'entraxe_mm'
     | 'courant_continu_a' | 'courant_max_a' | 's' | 'plage_s' | 'kv' | 'format' | 'formats_camera'
     | 'capacite_mah' | 'c';
   nom?: string;
