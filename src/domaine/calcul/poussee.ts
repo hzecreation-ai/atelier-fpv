@@ -1,6 +1,6 @@
 import { pieceDuRole, type BuildResolu } from '../modele/build';
 import type { DonneeManquante, Estimation } from '../modele/estimation';
-import type { CaracteristiquesHelice, DimensionsHelice, PieceHelice, PieceMoteur } from '../modele/piece';
+import type { CaracteristiquesHelice, DimensionsHelice, PieceHelice, PieceMoteur, PointPoussee } from '../modele/piece';
 import { ECART_MAX_HELICE, NOMBRE_MOTEURS } from '../parametres';
 
 import { estPositif, sansBruit } from './nombres';
@@ -12,9 +12,11 @@ const DIMENSIONS_HELICE = ['diametre_po', 'pas_po', 'pales'] as const satisfies 
 const CRITERES_PROXIMITE = ['diametre_po', 'pas_po'] as const;
 
 /** Combinaison utilisable d'un tableau de poussée : poussée d'UN moteur à plein gaz. */
-interface Candidat {
+export interface Candidat {
   helice: DimensionsHelice;
   poussee_g: number;
+  /** Toutes les mesures du tableau, telles quelles : ni triées, ni contrôlées. */
+  points: readonly PointPoussee[];
   /** Écart relatif avec l'hélice du build, dans l'ordre de `CRITERES_PROXIMITE`. */
   ecarts: readonly number[];
 }
@@ -64,7 +66,7 @@ export function pousseeMax(
   }
 
   const voulue = helice.caracteristiques;
-  const [choisi] = candidats(moteur, voulue, s).sort(comparer);
+  const choisi = tableauRetenu(moteur, helice, s);
   if (!choisi) {
     return pousseeManquante([{ role: 'moteur', donnee: 'poussee', nom: moteur.nom }]);
   }
@@ -81,6 +83,14 @@ export function pousseeMax(
       parametres: { nombre: NOMBRE_MOTEURS, poussee_g: choisi.poussee_g, s, ...choisi.helice },
     },
   };
+}
+
+/**
+ * Tableau de poussée retenu pour cette hélice et ce nombre d'éléments, ou `undefined`.
+ * Sert aussi au courant en vol stationnaire : poussée et courant viennent ainsi du même tableau.
+ */
+export function tableauRetenu(moteur: PieceMoteur, helice: PieceHelice, s: number): Candidat | undefined {
+  return candidats(moteur, helice.caracteristiques, s).sort(comparer)[0];
 }
 
 /** Poussée maximale d'un build : applique `pousseeMax` à ses pièces et à la valeur saisie. */
@@ -101,10 +111,12 @@ export function pousseeMaxDuBuild(build: BuildResolu): Estimation {
 function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: number): Candidat[] {
   return (moteur.caracteristiques.poussee ?? []).flatMap((tableau) => {
     // Les types excluent un tableau abîmé, pas les données du pilote (base, import).
-    const poussee_g = tableau.points?.find((p) => p.gaz_pct === 100)?.poussee_g;
-    if (tableau.s !== s || !estPositif(poussee_g)) {
+    const pleinGaz = tableau.points?.filter((p) => p.gaz_pct === 100).map((p) => p.poussee_g) ?? [];
+    if (tableau.s !== s || pleinGaz.length === 0 || !pleinGaz.every(estPositif)) {
       return [];
     }
+    // Plein gaz mesuré deux fois : la poussée la plus faible, quel que soit l'ordre des points.
+    const poussee_g = Math.min(...pleinGaz);
     if (DIMENSIONS_HELICE.some((dimension) => !estPositif(tableau.helice?.[dimension]))) {
       return [];
     }
@@ -118,7 +130,7 @@ function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: numbe
     if (CRITERES_PROXIMITE.some((critere, i) => ecarts[i] > ECART_MAX_HELICE[critere])) {
       return [];
     }
-    return [{ helice: tableau.helice, poussee_g, ecarts }];
+    return [{ helice: tableau.helice, poussee_g, points: tableau.points, ecarts }];
   });
 }
 

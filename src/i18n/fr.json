@@ -30,6 +30,26 @@
       "explication": "Poussée maximale estimée ({{poussee_g, number}} g) ÷ poids total avec batterie ({{poids_g, number}} g).",
       "manquant": "Rapport poussée/poids non calculé. Il manque :"
     },
+    "courant": {
+      "interpole": "{{courant_a, number(maximumFractionDigits: 2)}} A par moteur en vol stationnaire : courant lu dans le tableau du moteur pour {{poussee_g, number(maximumFractionDigits: 1)}} g de poussée (poids total ÷ {{nombre}}), d'après les mesures les plus proches.",
+      "sous_tableau": "{{courant_a, number(maximumFractionDigits: 2)}} A par moteur en vol stationnaire : valeur approchée. Il faut {{poussee_g, number(maximumFractionDigits: 1)}} g de poussée par moteur (poids total ÷ {{nombre}}), mais le tableau du moteur commence à {{premier_g, number(maximumFractionDigits: 1)}} g. L'appli réduit donc le courant dans la même proportion que la poussée : un calcul simple, plutôt prudent.",
+      "ne_vole_pas": "La poussée maximale estimée ({{poussee_g, number(maximumFractionDigits: 0)}} g) est inférieure au poids total avec batterie ({{poids_g, number(maximumFractionDigits: 0)}} g) : avec ces pièces, ton quad ne pourrait pas décoller.",
+      "manquant": "Courant en vol stationnaire non calculé. Il manque :"
+    },
+    "temps_vol": {
+      "tableau": "Estimation : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). La consommation de la vidéo et du FC n'est pas comptée. Le vent, la température, l'âge de la batterie et ton pilotage changent beaucoup le résultat.",
+      "repli": "Estimation très approximative : le tableau de poussée du moteur manque ou n'est pas utilisable. L'appli compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon la taille d'hélice et le style de vol. Le vrai temps de vol peut être très différent.",
+      "manquant": "Temps de vol non calculé. Il manque :",
+      "style_manquant": "Choisis un style de vol pour estimer le temps de vol.",
+      "correction_invalide": "Temps de vol non calculé : la correction enregistrée pour ce quad n'est pas valable.",
+      "plusieurs_batteries": "Temps de vol non calculé : l'appli ne sait le faire qu'avec une seule batterie dans le build.",
+      "securite": "Ne te fie pas à ce temps pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant."
+    },
+    "style_vol": {
+      "calme": "Vol calme",
+      "freestyle": "Freestyle",
+      "course": "Course"
+    },
     "etiquette": {
       "insuffisant": "Insuffisant",
       "juste": "Juste",
@@ -53,7 +73,9 @@
       "diametre_po": "diamètre de l'hélice",
       "pas_po": "pas de l'hélice",
       "pales": "nombre de pales",
-      "s": "nombre d'éléments (S)"
+      "s": "nombre d'éléments (S)",
+      "capacite_mah": "capacité (mAh)",
+      "courant_a": "courant utilisable dans le tableau de poussée"
     },
     "role": {
       "chassis": "châssis",
