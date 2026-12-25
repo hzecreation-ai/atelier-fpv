@@ -221,6 +221,11 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 
 Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page source.
 
+### Châssis 5 et 3,5 pouces (ticket 041-3)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/chassis-041-3.test.ts` | vrais châssis du lot dans les contrôles hélice, entraxe moteur, pile et caméra ; niveaux attendus tirés des pages sources ; donnée non publiée ou contradictoire : « non vérifié » |
+
 ### Moteurs essayés avec une « 51466 » sans marque (ticket 039)
 | Fichier | Ce qui est vérifié |
 |---|---|
