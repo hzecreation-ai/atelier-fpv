@@ -362,6 +362,137 @@
         "remarque": "Poids sans câble.",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "vtx-dji-o4-air-unit-pro",
+      "categorie": "vtx",
+      "nom": "O4 Air Unit Pro (avec caméra)",
+      "marque": "DJI",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 32,
+      "caracteristiques": {
+        "tension_min_v": 7.4,
+        "tension_max_v": 26.4,
+        "entraxe_mm": [20, 20],
+        "roles_integres": ["camera"],
+        "format": "20mm"
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
+        "urls_complementaires": ["https://www.axisflying.com/products/dji-o4-air-unit-pro"],
+        "remarque": "Poids avec la caméra, antennes non comprises (2,1 g pièce). Format d’après la largeur publiée du module caméra (20 mm). Second entraxe annoncé : 25,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-dji-o4-air-unit",
+      "categorie": "vtx",
+      "nom": "O4 Air Unit (avec caméra)",
+      "marque": "DJI",
+      "classes": ["3.5po"],
+      "poids_g": 8.2,
+      "caracteristiques": {
+        "tension_min_v": 3.7,
+        "tension_max_v": 13.2,
+        "roles_integres": ["camera"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
+        "remarque": "Poids avec la caméra, sans support d’objectif ni antenne (0,75 g). Format non saisi : largeur entre les trous de fixation non publiée. Entraxe non saisi : publié seulement par une autre boutique (20 mm), pour un module de 30 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-walksnail-avatar-hd-mini-v3",
+      "categorie": "vtx",
+      "nom": "Avatar HD Mini VTX V3",
+      "marque": "Walksnail",
+      "classes": ["3.5po"],
+      "poids_g": 13.4,
+      "caracteristiques": {
+        "tension_min_v": 3.1,
+        "tension_max_v": 13,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-mini-vtx-v3",
+        "remarque": "Second entraxe annoncé : 20 mm (M3).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-walksnail-avatar-gt-2w",
+      "categorie": "vtx",
+      "nom": "Avatar GT 2W",
+      "marque": "Walksnail",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 41.6,
+      "caracteristiques": {
+        "tension_min_v": 11.1,
+        "tension_max_v": 25.2,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-gt-kit-2w",
+        "remarque": "Module seul, antennes comprises ; la caméra HD Pro du lot (9,5 g) est une pièce à part. Second entraxe annoncé : 20 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-tbs-unify-pro32-nano-5g8-v1-1",
+      "categorie": "vtx",
+      "nom": "Unify Pro32 Nano 5G8 V1.1",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 13
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/unifypro32-nano",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-geprc-rad-tiny-5-8g-400mw",
+      "categorie": "vtx",
+      "nom": "RAD Tiny 5.8G 400mW",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 1.1,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-rad-tiny-5-8g-400mw-vtx/",
+        "remarque": "Alimentation annoncée « DC 5V ». Poids sans l’antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-borg-5-8g-micro",
+      "categorie": "vtx",
+      "nom": "Borg 5.8G Micro VTX (avec caméra)",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 3.8,
+      "caracteristiques": {
+        "roles_integres": ["camera"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Borg-5.8G-Micro-VTX-Pro2298",
+        "remarque": "Un seul poids pour l’ensemble. Tension admise non publiée ; puissances relevées à 5 V. Largeur de fixation de la caméra non publiée.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
