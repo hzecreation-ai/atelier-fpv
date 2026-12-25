@@ -24,6 +24,7 @@ const POIDS_G: Readonly<Record<CategoriePiece, Bornes>> = {
 /** Bornes par nom de champ : l'unité est dans le nom, donc valable dans toutes les catégories. */
 const CHAMPS: Readonly<Record<string, Bornes>> = {
   helice_max_po: [1, 8],
+  helice_conseillee_po: [1, 8],
   diametre_po: [1, 8],
   pas_po: [0.3, 8],
   pales: [2, 8],
@@ -71,6 +72,12 @@ function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   }
   if (piece.source.verifie_le > aujourdhui) {
     problemes.push(`verifie_le = ${piece.source.verifie_le} est dans le futur`);
+  }
+  if (piece.categorie === 'chassis') {
+    const { helice_max_po, helice_conseillee_po } = piece.caracteristiques;
+    if (helice_max_po !== undefined && helice_conseillee_po !== undefined && helice_conseillee_po > helice_max_po) {
+      problemes.push(`helice_conseillee_po = ${helice_conseillee_po} dépasse helice_max_po = ${helice_max_po}`);
+    }
   }
   if (piece.categorie === 'moteur') {
     for (const { helice, s, tension_v, points } of piece.caracteristiques.poussee ?? []) {

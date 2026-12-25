@@ -50,6 +50,14 @@ describe('verifierCatalogue', () => {
     ]);
   });
 
+  it.each([
+    ['taille conseillée au-dessus du maximum', { helice_max_po: 5.1, helice_conseillee_po: 6 }, 'dépasse helice_max_po'],
+    ['taille conseillée en mm', { helice_conseillee_po: 127 }, 'helice_conseillee_po'],
+  ])('signale sur un châssis : %s', (_cas, caracteristiques, attendu) => {
+    const chassis = fichierFictif([pieceMinimale('chassis', { caracteristiques })]);
+    expect(verifierCatalogue({ ...VIDE, chassis }, AUJOURDHUI)).toEqual([expect.stringContaining(attendu)]);
+  });
+
   const poussee = (changements: object) => moteurFictif({}, { poussee: [tableauFictif(changements)] });
 
   it.each([

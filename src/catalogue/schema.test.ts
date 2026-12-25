@@ -26,6 +26,18 @@ describe('pièce acceptée', () => {
     expect(champsRefuses(pieceMinimale(categorie))).toEqual([]);
   });
 
+  it.each([{ helice_max_po: 5.1 }, { helice_conseillee_po: 5 }, { helice_max_po: 5.1, helice_conseillee_po: 5 }])(
+    'accepte un châssis avec %j',
+    (caracteristiques) => {
+      expect(champsRefuses(pieceMinimale('chassis', { caracteristiques }))).toEqual([]);
+    },
+  );
+
+  it.each(['nano', 'micro', '20mm', 'mini', 'standard'])('accepte le format de caméra « %s »', (format) => {
+    expect(champsRefuses(pieceMinimale('camera', { caracteristiques: { format } }))).toEqual([]);
+    expect(champsRefuses(pieceMinimale('chassis', { caracteristiques: { formats_camera: [format] } }))).toEqual([]);
+  });
+
   it('accepte une mesure du porteur sans url', () => {
     expect(accepte(moteurFictif({ source: { type: 'mesure_porteur', verifie_le: '2026-12-01' } }))).toBe(true);
   });
@@ -72,6 +84,8 @@ describe('pièce refusée', () => {
 
   it.each([
     ['chassis', { formats_camera: ['geante'] }],
+    ['chassis', { helice_conseillee_po: '5' }],
+    ['camera', { format: '20 mm' }],
     ['chassis', { entraxes_pile_mm: [30.5, 30.5] }],
     ['chassis', { entraxe_moteur_mm: [[16, 16]] }],
     ['esc', { s_min: 6, s_max: 3 }],

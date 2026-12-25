@@ -25,7 +25,7 @@ Pas de prix : il est saisi par le pilote (D15).
 ## Caractéristiques (toutes facultatives)
 | Catégorie | Champs | Contrôles CAL-5 |
 |---|---|---|
-| `chassis` | `helice_max_po`, `entraxe_moteur_mm`, `autres_entraxes_moteur_mm`, `entraxes_pile_mm`, `formats_camera` | 1, 2, 3, 7 |
+| `chassis` | `helice_max_po`, `helice_conseillee_po`, `entraxe_moteur_mm`, `autres_entraxes_moteur_mm`, `entraxes_pile_mm`, `formats_camera` | 1, 2, 3, 7 |
 | `moteur` | `taille`, `kv`, `entraxe_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
 | `helice` | `diametre_po`, `pas_po`, `pales` | 1, 6 |
 | `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm` | 3, 4, 5 |
@@ -36,7 +36,10 @@ Pas de prix : il est saisi par le pilote (D15).
 | `recepteur` | aucun | – |
 
 ## Pièges
-- **Hélice maximale** : `helice_max_po` seulement si la fiche annonce un **maximum**. « Suitable propeller size: 5" » est une taille conseillée : beaucoup d'hélices « 5 pouces » font 5,1 pouces, écrire 5 créerait une fausse alerte rouge.
+- **Hélice du châssis** : deux champs différents, à remplir tous les deux si les deux sont publiés.
+  - `helice_max_po` : la fiche annonce un maximum (« max 5.1" », « up to 5.1" ») ou une plage (« 5-5.1" », prendre la borne haute).
+  - `helice_conseillee_po` : une seule taille sans le mot maximum (« 5" », « suitable propeller size: 5" »).
+  - Ne jamais transformer soi-même 5 en 5,1.
 - **Diamètre d'hélice** : si la fiche le donne en mm, diviser par 25,4 et arrondir au dixième de pouce (au centième sous 3 pouces). Ex. : 129,7 mm → 5,1 ; 31 mm → 1,22.
 - **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
@@ -44,7 +47,7 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Tableau de poussée** : valeurs pour **un** moteur, points rangés par gaz croissants, avec le point à 100 % s'il est publié. Diamètre, pas et pales de l'hélice d'essai sont obligatoires : si l'un d'eux n'est publié nulle part, ne pas saisir le tableau.
 - **ESC** : courant **continu par moteur**, jamais la pointe (« burst »).
 - **Pile FC + ESC** : deux pièces (`fc` et `esc`), chacune avec son poids.
-- **Format de caméra** : nano ≈ 14 mm, micro ≈ 19 mm, standard ≈ 28 mm de large. Un châssis « 19-20 mm » accepte `micro`.
+- **Format de caméra**, d'après la largeur publiée entre les trous de fixation : `nano` 13 à 15 mm, `micro` 19 mm, `20mm` 20 mm, `mini` 21 et 22 mm, `standard` 26 à 28 mm. Autre largeur : ne pas remplir. Un châssis « 19-20 mm » donne `["micro", "20mm"]` ; n'inscrire que les formats annoncés par le fabricant.
 - **Alimentation en volts** : la recopier dans `tension_min_v` / `tension_max_v`. Ne remplir `s_min` / `s_max` que si la fiche parle en S.
 - Pages en français ou en anglais : la virgule décimale devient un point en JSON.
 

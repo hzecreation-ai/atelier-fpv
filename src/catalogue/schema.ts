@@ -38,8 +38,11 @@ function plagesOrdonnees(c: Plages): boolean {
 
 const PLAGE_INVERSEE = 'plage inversée : le minimum dépasse le maximum';
 
-/** Formats de caméra (contrôle 7) : nano ≈ 14 mm, micro ≈ 19 mm, standard ≈ 28 mm de large. */
-export const formatCamera = z.enum(['nano', 'micro', 'standard']);
+/**
+ * Formats de caméra (contrôle 7), du plus étroit au plus large ; largeur nominale entre les trous
+ * de fixation : 14, 19, 20, 21 et 28 mm (besoins, CAL-5).
+ */
+export const formatCamera = z.enum(['nano', 'micro', '20mm', 'mini', 'standard']);
 
 /** Classes de quads du catalogue de départ (décision D10). */
 export const classeQuad = z.enum(['5po', '3.5po', '65mm', '75mm']);
@@ -71,8 +74,10 @@ const tableauPoussee = z.strictObject({
 /** Caractéristiques par catégorie ; réutilisables pour les pièces ajoutées par le pilote (CAT-2). */
 export const schemasCaracteristiques = {
   chassis: z.strictObject({
-    /** Diamètre maximal annoncé, pas une simple taille « conseillée » (contrôle 1). */
+    /** Diamètre MAXIMAL annoncé ; prioritaire sur la taille conseillée (contrôle 1). */
     helice_max_po: nombrePositif.optional(),
+    /** Taille annoncée sans le mot maximum, ex. « propeller size: 5" » (contrôle 1). */
+    helice_conseillee_po: nombrePositif.optional(),
     /** Entraxe de moteur percé dans les bras ; le premier annoncé s'il y en a plusieurs (contrôle 2). */
     entraxe_moteur_mm: entraxe_mm.optional(),
     /** Autres entraxes de moteur aussi acceptés, ex. 19 × 19 en plus de 16 × 16 (contrôle 2). */

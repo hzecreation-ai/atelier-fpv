@@ -120,9 +120,17 @@ Une micro dans un châssis mini : oui, en général avec un adaptateur ou des ca
 
 **À appliquer par le développeur** : schéma et tests ; `docs/catalogue.md` (tableau des champs, pièges « Hélice maximale » et « Format de caméra », dont la phrase « Un châssis 19-20 mm accepte `micro` ») ; relire la fiche de la Source One V6 pour ajouter `20mm` si le fabricant l'annonce. Le type `FormatCamera` et le châssis de `src/domaine/modele/piece.ts` (ticket 002) sont à aligner.
 
+### Application des réponses du PO (2026-12-25)
+- Schéma : `helice_conseillee_po` ajouté au châssis ; formats de caméra `nano`, `micro`, `20mm`, `mini`, `standard`.
+- Vérification : bornes de plausibilité du nouveau champ, et taille conseillée jamais au-dessus du maximum.
+- Source One V6 : la fiche annonce « Max Prop Size 5.1 in », donc `helice_max_po` reste et le nouveau champ est absent ; « Camera Mounting 19, 20 mm » → `["micro", "20mm"]`.
+- `docs/catalogue.md` mis à jour. Les tableaux d'exemples du PO sont à reprendre par le ticket 004 (contrôles 1 et 7).
+- **À aligner côté 002** : `FormatCamera` (sans `20mm` ni `mini`, il refuse désormais le type du catalogue) et `helice_conseillee_po` dans `CaracteristiquesChassis`.
+- `npm run verifier` : types et lint sans erreur, **8 suites, 124 tests verts** (94 pour le catalogue) ; expo-doctor 19/20 (écart connu).
+
 ### Points d'attention
 1. **Ticket 004, contrôle 2** : lire aussi `autres_entraxes_moteur_mm`, sinon fausse alerte rouge avec un moteur 19 × 19 sur ce châssis.
-2. **Ticket 004, contrôle 1** : beaucoup de châssis n'annoncent qu'une taille conseillée (« 5" »), pas un maximum ; le contrôle sera donc souvent « non vérifié ». Règle à décider (PO).
+2. **Ticket 004, contrôle 1** : beaucoup de châssis n'annoncent qu'une taille conseillée (« 5" »), pas un maximum ; le contrôle sera donc souvent « non vérifié ». **Réglé** : réponse 1 du PO.
 3. **Cartes AIO** (FC + ESC sur une carte, courantes en whoop) : pas représentables avec un seul poids sans fausser le total. À trancher avant le ticket 008 (architecte).
-4. **Caméras « mini »** (≈ 21-22 mm) : absentes des trois formats de CAL-5 (PO).
+4. **Caméras « mini »** (≈ 21-22 mm) : absentes des trois formats de CAL-5. **Réglé** : réponse 2 du PO.
 5. Sites BETAFPV, RadioMaster, Caddx, RunCam et Rush : ils ont refusé la lecture automatique (page de vérification anti-robot, non contournée). À lire à la main pour 006 à 008, surtout les whoops.
