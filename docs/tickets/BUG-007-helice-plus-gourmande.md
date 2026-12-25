@@ -1,0 +1,115 @@
+# BUG-007 — ESC jugé « ok » alors que l'hélice du build tire plus que celle de l'essai
+
+- Trouvé le 2026-12-25 pendant la revue + QA du BUG-008, non essayé sur appareil.
+- Gravité : moyenne. L'écran dit déjà « chiffre approché » (`cal.esc.source_fiche`), mais l'avis rassure à tort.
+- Branche : `fix/BUG-007-helice-plus-gourmande` (contient le BUG-008).
+- Statut : **ouvert, le PO doit trancher la règle**. Étape 1 faite (mesures), aucun code de production modifié.
+
+## Problème
+C224 1900KV en 6S, HQProp DT90MMX4 (4 pales), ESC 20 A → « ok ». La fiche, 16,1 A, est exactement l'essai publié en **3** pales. Avec 4 pales, l'estimation est de 18,5 A, soit 22,2 A avec la marge de 20 %.
+
+**Règle actuelle** (004 et BUG-008) : sans tableau exact, la fiche suffit à dire « ok » dès qu'un essai existe au S du build ou plus, même avec une autre hélice. Rien ne compare la taille des deux hélices. La décharge de la batterie (contrôle 8) lit le même courant.
+
+## Mesures
+Chaque moteur du catalogue avec les hélices de sa classe, chaque S jusqu'à `s_max`, et chaque ESC ou carte tout-en-un de même classe et de S compatible. Sans `s_min` publié : à partir de 4S en 5 pouces, 2S en 3,5 pouces, 1S en whoop. Un « build » = moteur + hélice + S + ESC. Aujourd'hui, **49 722 builds sont « ok » sur la fiche** au contrôle 4.
+
+### Écarts réels entre hélices (91 essais publiés, même moteur, même S)
+| Ce qui augmente | Courant en plus |
+|---|---|
+| 3 → 4 pales, même diamètre et même pas | + 4 à + 15,5 % |
+| Pas de 2 → 2,5 pouces (+ 25 %) | + 7 à + 12 % |
+| Pas de 3,5 → 3,6 pouces | + 0,2 à + 5 % |
+| Pas de 3,6 → 4 pouces, AF2207.5 1960KV | **− 10 %** |
+| Pas de 0,8 → 3,5 pouces, whoop | 0 % |
+| Diamètre de 1,57 → 1,77 pouce | + 23 à + 24 %, même quand le pas diminue (3 paires sur 6) |
+
+Les pales et le diamètre comptent nettement. Le pas compte peu et de façon irrégulière, surtout en whoop. Aucun essai publié au-delà de 4 pales.
+
+### Règles comparées
+« Plus grande » : l'hélice du build dépasse le maximum essayé au S du build ou plus, sur au moins une dimension. La même hélice essayée à plus de S n'est jamais « plus grande ».
+
+- **A (QA)** : hélice plus grande en pales, diamètre ou pas → jamais « ok » sur la fiche.
+- **B** : comme A, sans regarder le pas.
+- **C** : hélice plus grande → « ok » seulement si l'ESC convient aussi à l'essai le plus fort + 25 %.
+- **D** : hélice plus grande → « ok » seulement si l'ESC convient aussi à un **courant prudent**, calculé selon ce qui augmente (détail plus bas).
+
+Builds qui perdent leur « ok » au contrôle 4 :
+
+| Classe | « ok » sur la fiche | A | B | C | D |
+|---|---|---|---|---|---|
+| 5 pouces | 29 822 | 11 458 | 1 858 | 5 573 | 1 296 |
+| 3,5 pouces | 18 890 | 3 438 | 2 674 | 601 | 508 |
+| 65 mm | 615 | 415 | 295 | 69 | 145 |
+| 75 mm | 395 | 242 | 222 | 80 | 102 |
+| **Total** | **49 722** | **15 553 (31 %)** | **5 049 (10 %)** | **6 323 (13 %)** | **2 051 (4 %)** |
+| dont « ok » manifestement juste | | 13 144 | 3 774 | 4 671 | 0 |
+| Moteurs touchés | | 46 | 46 | 27 | 43 |
+| Moteur + hélice + S sans plus aucun ESC « ok » | | 933 | 371 | 20 | 69 |
+| Contrôle 8 : couples avec une batterie qui perdent leur « ok » | | 4 800 | 1 804 | 1 673 | 1 163 |
+
+« Manifestement juste » : l'ESC garde 20 % de marge même avec une estimation pessimiste (+ 25 % par pale, diamètre à la puissance 4, courant proportionnel au pas et au S). C'est un calcul, pas une mesure. Le 0 de D est attendu : son courant prudent suit la même forme, en un peu moins sévère.
+
+Moteurs touchés, par classe (5 pouces / 3,5 pouces / 65 mm / 75 mm) :
+- A et B : 18 / 11 / 7 / 10. Ce sont tous les moteurs qui ont une fiche, un essai et un ESC « ok » au catalogue.
+- C : 16 / 6 / 2 / 3.
+- D : 18 / 11 / 5 / 9, soit :
+  - 5 pouces : XING2 2207 (1855, 2755), XING2 2207 Black (1750, 2050, 2750), XING-E Pro 2306 (1700, 2450) et 2207 (1800, 2450, 2750), XING2 2506 1850, Blackbird V4 (1960, 2060), AF2406 2080, AF2207.5 (1860, 1960), AE2207 V2 2050, C227 1960 ;
+  - 3,5 pouces : E3 1404 (3700, 4800, 6000), C206 V1 (1960, 2100, 2500), C206 2750, C224 (1900, 2750), SpeedyBee 1507 3600, XING2 2205 3200 ;
+  - 65 mm : BetaFPV 0702 (Champion, Racing, Freestyle), VCI 0702 Pro DB (23000, 30000) ;
+  - 75 mm : BetaFPV 0802 (Champion, Racing, Freestyle) et 1102 Freestyle, RCinPower 0802 (22000, 27000), 1002 14000 et 1003 10000, T-Motor M1002 18000.
+
+### Fiabilité, sur les essais réels
+54 paires d'essais (même moteur, même S) où une hélice dépasse l'autre : la règle partie du petit essai laisse-t-elle passer un courant plus fort que prévu ?
+
+| Règle | Courants sous-estimés | Pire écart |
+|---|---|---|
+| A | 0 | – |
+| B | 7 | 12 % |
+| C | 1 | 13,5 % |
+| D | 1 | 2 % |
+
+Ces écarts restent sous les 20 % de marge de l'ESC. Le contrôle 8 n'a pas cette marge. C n'est pas crédible au-delà de 4 pales : elle garde + 25 % même pour l'hélice à 8 pales.
+**Limite commune** : le pas plus grand n'est pas toujours le plus gourmand. L'AF2207.5 1960KV tire 11 % de plus en 5,1x3,6 qu'en 5,1x4. Aucune de ces règles ne le voit.
+
+## Recommandation : règle D
+Si l'hélice du build est plus grande que toutes celles essayées au S du build ou plus :
+
+**courant prudent = essai le plus fort, ramené au S du build** (× S du build ÷ S de l'essai), puis
+- × 1,2 par pale de plus ;
+- × (diamètre ÷ plus grand diamètre essayé)³, s'il est plus grand ;
+- × (pas ÷ plus grand pas essayé), s'il est plus grand.
+
+« Ok » seulement si l'ESC (avec ses 20 %) ou la batterie convient **à la fiche et au courant prudent**. Sinon « non vérifié », avec le texte actuel. Le courant prudent ne s'affiche pas et ne crée jamais d'alerte rouge ou orange : c'est une estimation, pas une mesure. Valeurs [P], à mettre dans `parametres.ts`.
+
+Pourquoi pas A : elle retire 31 % des « ok », dont environ 8 sur 10 manifestement justes. Exemple : C224 1900KV, 4 pales, ESC 55 A → « non vérifié », pour un moteur qui tire environ 18,5 A.
+
+| Moteur, build | Fiche | Courant prudent | « ok » à partir de |
+|---|---|---|---|
+| C224 1900KV, 6S, DT90MMX4 (4 pales) | 16,1 A | 19,32 A | 23,2 A (20 A → **non vérifié**, 35 A → ok) |
+| Le même, DT90MMX5 (5 pales) | 16,1 A | 23,18 A | 27,8 A |
+| Le même, 8 pales | 16,1 A | 40,06 A | 48,1 A |
+| Le même, 3 pales, 3,5x2,5 (plus petite) | 16,1 A | – | 19,3 A, inchangé |
+| XING2 2207 1855KV, 6S, 5,1x3,7x3 | 35,08 A | 36,05 A | 43,3 A |
+| Le même, Hurricane 51455-4 (4 pales) | 35,08 A | 45,14 A | 54,2 A |
+| C224 2750KV, 5S, DT90MMX4 (essai en 6S) | 34 A | 34 A | 40,8 A, inchangé |
+
+**Point faible** : en whoop, le pas publié est peu fiable et D peut être trop sévère. BetaFPV 0702 Champion, essayé en pas de 0,7, avec une hélice de pas 2 : 20,5 A prudents pour 7,17 A de fiche. Option : plafonner l'effet du pas à + 25 %, le plus grand écart de pas essayé avec un effet net. Total : 1 806 builds au lieu de 2 051, même fiabilité sur les 54 paires. Je ne la retiens pas par défaut, faute d'essai au-delà en 5 et 3,5 pouces.
+
+## Hélice aux dimensions incomplètes
+- **Catalogue** : 1 hélice, la Gemfan 1609-4 (75 mm, pas inconnu). 14 combinaisons moteur + S sont « ok » sur la fiche, soit 30 builds avec un ESC. Aucune dimension ne manque dans les 91 essais.
+- **Pièces saisies par le pilote** : le cas sera plus fréquent.
+- **Proposition** : une dimension inconnue compte comme « plus grande » et le courant prudent n'est pas calculable → « non vérifié ». Ces 30 builds perdent leur « ok » (déjà comptés dans A et D ; C les juge à + 25 %, et B en retirerait 26 sans tenir compte du pas, au lieu des 30 comptés). Sans aucun essai au S du build ou plus, rien ne change.
+
+## Essai sans aucune mesure lisible (m1 de la QA)
+Un essai au S du build sans courant lisible valide la fiche. Aucun cas dans le catalogue, impossible pour une pièce perso ; possible par un quad importé.
+**Proposition** : le laisser de côté, comme un essai au S illisible (BUG-008). S'il ne reste aucun essai, la fiche vaut comme avant.
+
+## Reste ouvert dans tous les cas
+16 moteurs (5 en 5 pouces, 11 en 3,5 pouces) ont une fiche mais aucun essai. Rien ne permet de comparer leur hélice : ils gardent leur « ok » avec toutes les hélices, soit 1 038 combinaisons moteur + hélice + S.
+
+## Questions au PO
+1. Règle D ? (recommandé : oui)
+2. Plafonner l'effet du pas à + 25 % ? (recommandé : non)
+3. Dimension d'hélice inconnue → « non vérifié » ? (recommandé : oui)
+4. Essai sans mesure lisible laissé de côté ? (recommandé : oui)
+5. Moteurs sans aucun essai : « ok » gardé sur la fiche ? (recommandé : oui, comme au BUG-008)
