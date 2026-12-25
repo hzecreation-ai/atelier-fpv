@@ -3,7 +3,7 @@ import fr from '@/i18n/fr.json';
 import { FICHIERS_CATALOGUE } from './chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale, tableauFictif } from './pieces-de-test';
 import { CODES_RESERVE, schemaFichierCatalogue } from './schema';
-import { avertissementsCatalogue, verifierCatalogue } from './verification';
+import { avertissementsCatalogue, estPeuPlausible, verifierCatalogue } from './verification';
 
 const AUJOURDHUI = '2026-12-25';
 const VIDE = Object.fromEntries(
@@ -160,13 +160,21 @@ describe('catalogue livré avec l’appli', () => {
     expect(sousEstimes).toEqual([]);
   });
 
-  it('pose « poids_a_20g » sur les 15 batteries Tattu annoncées à ± 20 g, et sur aucune autre pièce', () => {
+  it('pose « poids_a_20g » sur les 32 batteries Tattu annoncées à ± 20 g, et sur aucune autre pièce', () => {
     const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
     const reservees = pieces.filter((p) => p.source.reserves?.includes('poids_a_20g'));
-    expect(reservees).toHaveLength(15);
+    expect(reservees).toHaveLength(32);
     expect(reservees.every((p) => p.categorie === 'batterie' && p.marque === 'Tattu')).toBe(true);
     // Une remarque « ± 20 g » ajoutée plus tard sans son code doit être vue.
     expect(pieces.filter((p) => p.source.remarque?.includes('± 20 g'))).toEqual(reservees);
+  });
+
+  it.each([10, 15])('pose « poids_a_%ig » sur les pièces dont la remarque dit cette marge, et sur aucune autre', (marge) => {
+    const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
+    const annoncees = pieces.filter((p) => p.source.remarque?.includes(`à ± ${marge} g`)).map((p) => p.id);
+    expect(annoncees.length).toBeGreaterThan(0);
+    const reservees = pieces.filter((p) => p.source.reserves?.some((code) => code === `poids_a_${marge}g`)).map((p) => p.id);
+    expect(reservees).toEqual(annoncees);
   });
 
   it('pose « socle_a_verifier » sur les deux AF2406-X, et sur aucune autre pièce', () => {
@@ -348,6 +356,10 @@ describe('réserves (ADR 0005)', () => {
     ['moteur', ['socle_a_verifier'], {}],
     ['chassis', ['pile_30_deconseillee', 'poids_avec_tpu'], { entraxes_pile_mm: [[20, 20], [30.5, 30.5]] }],
     ['batterie', ['poids_a_20g'], {}],
+    ['batterie', ['poids_a_15g'], {}],
+    ['batterie', ['poids_a_10g', 'poids_approche'], {}],
+    ['chassis', ['poids_a_20g'], {}],
+    ['chassis', ['poids_a_15g'], {}],
     ['helice', ['pas_contradictoire'], { pas_po: 3.6 }],
     ['camera', ['format_ambigu', 'support_19', 'alimentation'], {}],
     ['vtx', ['autre_entraxe', 'poids_sans_antenne', 'poids_sans_cable'], { entraxe_mm: [20, 20] }],
@@ -366,8 +378,9 @@ describe('réserves (ADR 0005)', () => {
   });
 
   it.each<[string, string[], object, string]>([
-    ['chassis', ['poids_a_20g'], {}, 'impossible pour la catégorie chassis'],
-    ['batterie', ['poids_a_10g'], {}, 'impossible pour la catégorie batterie'],
+    ['esc', ['poids_a_10g'], {}, 'impossible pour la catégorie esc'],
+    ['moteur', ['poids_a_15g'], {}, 'impossible pour la catégorie moteur'],
+    ['helice', ['poids_a_20g'], {}, 'impossible pour la catégorie helice'],
     ['esc', ['courant_autre_essai'], {}, 'impossible pour la catégorie esc'],
     ['chassis', ['socle_a_verifier'], {}, 'impossible pour la catégorie chassis'],
     ['fc', ['pile_30_deconseillee'], {}, 'impossible pour la catégorie fc'],
@@ -403,6 +416,9 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['poids_sans_nacelle'], {}, 'impossible pour la catégorie camera'],
     ['vtx', ['poids_avec_antenne', 'poids_sans_antenne'], {}, 'réserves contraires'],
     ['chassis', ['poids_avec_tpu', 'poids_sans_tpu'], {}, 'réserves contraires'],
+    ['batterie', ['poids_a_10g', 'poids_a_15g'], {}, 'réserves contraires'],
+    ['batterie', ['poids_a_10g', 'poids_a_20g'], {}, 'réserves contraires'],
+    ['chassis', ['poids_a_15g', 'poids_a_20g'], {}, 'réserves contraires'],
   ])('refuse sur « %s » : %j avec %j', (categorie, reserves, caracteristiques, attendu) => {
     expect(verifier(categorie, reserves, caracteristiques)).toEqual([expect.stringContaining(attendu)]);
   });
@@ -420,5 +436,21 @@ describe('avertissementsCatalogue', () => {
     expect(avertissementsCatalogue(fichiers)).toHaveLength(nombre);
     // Jamais bloquant.
     expect(verifierCatalogue(fichiers, AUJOURDHUI)).toEqual([]);
+  });
+});
+
+describe('estPeuPlausible', () => {
+  it.each<[...Parameters<typeof estPeuPlausible>, boolean]>([
+    ['moteur', 'poids_g', 325, undefined, true],
+    ['moteur', 'poids_g', 32.5, undefined, false],
+    ['fc', 'poids_g', 60, undefined, true],
+    ['fc', 'poids_g', 60, ['esc'], false],
+    ['moteur', 'kv', 1_000_000, undefined, true],
+    ['chassis', 'entraxes_pile_mm', [[20, 20], [205, 20]], undefined, true],
+    ['chassis', 'entraxes_pile_mm', [[20, 20]], undefined, false],
+    ['camera', 'format', 'micro', undefined, false], // texte : pas de borne
+    ['moteur', 'inconnu', 1e9, undefined, false],
+  ])('%s, %s = %j, rôles %j : %p', (categorie, champ, valeur, roles, attendu) => {
+    expect(estPeuPlausible(categorie, champ, valeur, roles)).toBe(attendu);
   });
 });

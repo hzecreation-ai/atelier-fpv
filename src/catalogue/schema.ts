@@ -185,6 +185,7 @@ export const CODES_RESERVE = [
   'socle_a_verifier',
   'pile_30_deconseillee',
   'poids_a_20g',
+  'poids_a_15g',
   'poids_a_10g',
   'pas_contradictoire',
   'format_ambigu',
