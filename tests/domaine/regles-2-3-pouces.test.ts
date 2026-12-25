@@ -7,6 +7,8 @@ import { tempsVol } from '@/domaine/calcul/temps-vol';
 import { controlerKv } from '@/domaine/compatibilite/electrique';
 import { HELICE_SANS_VOL_PUBLIE_PO, MARGE_BASSE_SANS_VOL_PUBLIE, MARGE_TEMPS_VOL } from '@/domaine/parametres';
 
+import { i18n } from '@/i18n';
+
 import { quadTaille, resultatsTaillesActuelles } from '../jeux/tailles-actuelles';
 import avant from './reference-avant-041-11.json';
 
@@ -55,10 +57,33 @@ describe('temps de vol de 2 à 3 pouces : aucun vol publié', () => {
     expect(parts(tempsVol(quadTaille(3.3, 4, 6), 'freestyle'))).toEqual([0.75, 1.15]);
   });
 
-  it('quad trop lourd pour son tableau : toujours bloqué', () => {
+  const NOTES = [{ cle: 'cal.temps_vol.note_2_3_pouces', parametres: {} }];
+
+  // Sans tableau, tableau optimiste (« tableau »), tableau défavorable (« tableau_incertain »).
+  it.each([undefined, 6, 1.5])('note aux bords de la plage, tableau à %s g/W', (g_par_w) => {
+    const notes = (diametre?: number) => tempsVol(quadTaille(diametre, 4, g_par_w), 'freestyle').notes;
+    expect([2, 2.5, 3, 3.29].map(notes)).toEqual([NOTES, NOTES, NOTES, NOTES]);
+    expect([1.99, 3.3, 3.5, 5.1, undefined].map(notes)).toEqual([undefined, undefined, undefined, undefined, undefined]);
+  });
+
+  it('aucun temps calculé : pas de note', () => {
+    const sansStyle = tempsVol(quadTaille(2.5, 4), undefined);
+    const absurde = tempsVol(quadTaille(2.5, 4), 'freestyle', 1e308);
+    expect([sansStyle, absurde].map(({ valeur, notes }) => [valeur, notes])).toEqual([[undefined, undefined], [undefined, undefined]]);
+    expect(absurde.explication.cle).toBe('cal.temps_vol.non_calculable');
+  });
+
+  it('texte du PO, mot pour mot', () => {
+    expect(i18n.t('cal.temps_vol.note_2_3_pouces')).toBe(
+      "L'appli n'a pu comparer ce calcul à aucun vol réel avec des hélices de 2 à 3 pouces. La fourchette est donc volontairement large vers le bas.",
+    );
+  });
+
+  it('quad trop lourd pour son tableau : toujours bloqué, sans note', () => {
     const quad = quadTaille(2.5, 4, 3);
     const lourd = { ...quad, lignes: [...quad.lignes, { role: 'divers', quantite: 1, libelle_divers: 'Lest', poids_divers_g: 2000 } as const] };
     expect(tempsVol(lourd, 'freestyle')).toMatchObject({ qualite: 'manquante', alerte: 'ne_vole_pas' });
+    expect(tempsVol(lourd, 'freestyle').notes).toBeUndefined();
   });
 });
 

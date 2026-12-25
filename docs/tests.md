@@ -151,7 +151,7 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 ### Règles 2 à 3 pouces (lot 041-11)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/regles-2-3-pouces.test.ts` | 270 résultats des autres tailles identiques à ceux d'avant le lot ; fourchette de 2 à 3 pouces et ses limites ; repères KV en 4S, « non vérifié » ailleurs |
+| `tests/domaine/regles-2-3-pouces.test.ts` | 270 résultats des autres tailles identiques à ceux d'avant le lot ; fourchette et note de 2 à 3 pouces, et leurs limites ; repères KV en 4S, « non vérifié » ailleurs |
 | `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles |
 | `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
 | `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
