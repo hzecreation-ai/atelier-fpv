@@ -349,8 +349,11 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/manta5-5inch-fpv-freestyle-1",
+        "urls_complementaires": ["https://www.axisflying.com/products/manta5-5inch-fpv-freestyle-squashed-x"],
+        "remarque": "Retirée (BUG-009), poids contradictoire : 133 g dans le texte de la page, 175 ± 5 g sur son image, pour la même version True X ; 173,5 g sur la balance pour la Squashed X, pièces imprimées montées.",
         "verifie_le": "2026-12-25"
-      }
+      },
+      "retiree": true
     },
     {
       "id": "chassis-speedybee-master-5-v2",
@@ -361,15 +364,18 @@
       "poids_g": 140,
       "caracteristiques": {
         "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
         "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
       },
       "source": {
         "type": "boutique",
         "url": "https://www.lumenier.com/products/speedybee-master-5-v2-frame-kit",
-        "remarque": "Poids annoncé « environ 140 g », hors pièces imprimées en 3D.",
-        "reserves": ["poids_approche", "poids_sans_tpu"],
+        "urls_complementaires": ["https://www.myfpvstore.com/quadcopter-frames/speedybee-master-5-v2-frame/", "https://www.hobbyrc.co.uk/speedybee-master-5-frame"],
+        "remarque": "Retirée (BUG-009), poids contradictoire : environ 140 g « including non-3D printed parts » chez Lumenier, « including hardware & TPU » chez MyFPVStore, sans précision chez HobbyRC. Entraxe moteur d’après MyFPVStore.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
-      }
+      },
+      "retiree": true
     },
     {
       "id": "chassis-rotor-riot-cl2-5",
