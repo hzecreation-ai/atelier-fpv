@@ -64,6 +64,9 @@ const CAS: [table: string, changements: Ligne, erreur: RegExp][] = [
   ['quad_piece', { quad_id: 'absent', role: 'fc' }, /FOREIGN KEY/],
   ['quad_piece', {}, /UNIQUE/],
   ['quad_piece', { role: 'autre' }, /CHECK/],
+  ['quad_piece', { role: 'fc', ref_type: 'autre' }, /CHECK/],
+  ['quad_piece', { role: 'divers', ref_type: null }, /CHECK/],
+  ['quad_piece', { role: 'fc', quantite: 0 }, /CHECK/],
   ['quad_piece', { role: 'fc', ref_type: null, ref_id: null }, /CHECK/],
   ['quad_piece', { role: 'fc', instantane: null }, /NOT NULL/],
   ['quad_historique', { quad_id: 'absent' }, /FOREIGN KEY/],
@@ -83,6 +86,8 @@ const CAS: [table: string, changements: Ligne, erreur: RegExp][] = [
   ['cycle', { tension_repos_mv_par_element: 0 }, /CHECK/],
   ['cycle', { annule: 2 }, /CHECK/],
   ['batterie_quad', {}, /UNIQUE/],
+  ['batterie_quad', { batterie_id: 'absente' }, /FOREIGN KEY/],
+  ['batterie_quad', { quad_id: 'absent' }, /FOREIGN KEY/],
   ['resistance_interne', { batterie_id: 'absente' }, /FOREIGN KEY/],
   ['resistance_interne', { valeur_totale_mohm: 0 }, /CHECK/],
   ['evenement_batterie', { batterie_id: 'absente' }, /FOREIGN KEY/],
@@ -105,13 +110,21 @@ describe('contraintes de la migration 001', () => {
     await expect(base.executer(sql)).rejects.toThrow(/FOREIGN KEY/);
   });
 
-  it('chaque clé étrangère est servie par un index', async () => {
+  // Un index partiel (`WHERE role <> 'divers'`) ne compte pas : SQLite ne peut pas s'en servir ici.
+  it('chaque clé étrangère est servie par un index complet', async () => {
     for (const table of Object.keys(VALABLES)) {
       const cles = await base.lire<{ from: string }>(`PRAGMA foreign_key_list(${table})`);
       const premieres = await base.lire<{ name: string }>(
-        `SELECT ii.name FROM pragma_index_list('${table}') il, pragma_index_info(il.name) ii WHERE ii.seqno = 0`,
+        `SELECT ii.name FROM pragma_index_list('${table}') il, pragma_index_info(il.name) ii WHERE ii.seqno = 0 AND il.partial = 0`,
       );
       for (const cle of cles) expect(premieres.map((c) => c.name)).toContain(cle.from);
     }
+  });
+
+  it('les recherches par pièce ont leur index', async () => {
+    const index = await base.lire<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'index'");
+    expect(index.map((i) => i.name)).toEqual(
+      expect.arrayContaining(['idx_piece_perso_origine', 'idx_build_piece_ref', 'idx_quad_piece_ref']),
+    );
   });
 });

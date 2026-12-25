@@ -37,6 +37,7 @@ describe('ouvrirDonnees', () => {
 
     expect(mockOuvrir).toHaveBeenCalledWith('atelier-fpv.db');
     expect(db.execAsync.mock.calls[0][0]).toContain('journal_mode = WAL');
+    expect(db.execAsync.mock.calls[0][0]).toContain('synchronous = FULL');
     const build = await donnees.builds.creer({ nom: 'Essai', style_vol: 'freestyle' });
     expect(build.id).toMatch(/^uuid-/);
     expect(await donnees.builds.lire(build.id)).toEqual(build);

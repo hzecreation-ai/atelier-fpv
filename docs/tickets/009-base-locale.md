@@ -56,3 +56,55 @@ Ranger toutes les données du pilote dans une base SQLite sur le téléphone : t
 3. PO, avant 024 : deux batteries peuvent porter le même `numero` (seul `code` est unique).
 4. L'appel d'`ouvrirDonnees()` au démarrage et le message en cas d'échec reviennent au premier écran qui utilise la base (013 ou 024).
 5. Raccord 010 : à date égale, `dernierCycle` prend le dernier de la liste, alors que `cycles.lister` rend le plus récent d'abord. Utiliser `cycles.annulerDernier` du dépôt.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun point bloquant. Une correction conseillée **avant que la migration 001 soit figée** (I1). Branche relue : `feature/009-base-locale` (commit 555d55a), passe faite sur `qa/009-base-locale`. Code de production non modifié.
+
+### Commandes rejouées (Windows, Node 24.24.0)
+- Types et lint : 0 erreur. Tests : **11 suites, 159 tests verts** (99 du développeur + 60 ajoutés en QA), 100 % des lignes de `src/donnees`.
+- `npm run verifier` : s'arrête sur `expo-doctor` (19/20). Seule cause : 5 versions correctives d'Expo (expo, expo-linking, expo-router, expo-splash-screen, jest-expo), connue sur `develop` ; aucune ne vient de ce ticket.
+- Export Android et iOS : réussi ; `dist-verif` supprimé.
+
+### Critères d'acceptation
+1. [x] 12 tables, champs comparés un par un à l'architecture §4 : aucun manquant, aucun en trop. Types, `NULL`, clés étrangères et index corrects ; `batterie.code` unique ; version 1 dans `user_version`. Aucune colonne manquante au vu des besoins §6.
+2. [x] Rejeu sans effet, échec au milieu sans trace. **Ajout QA** : sur un vrai fichier en WAL, processus tué au milieu de la migration → base vide en version 0, puis migration reprise.
+3. [x] SQL dans `001.ts` : chargé par Jest et par l'export. **Écart justifié** : un `.sql` demanderait une configuration de Metro et une autre de Jest, pour le même contenu. L'architecture §2 parle encore de `001.sql` : à mettre à jour par l'architecte. La présence du SQL dans les paquets (essai avec import temporaire) est reprise du développeur, non rejouée.
+4. [x] `BaseSql` et les deux adaptateurs. Relecture d'expo-sqlite 58.0.20 : WAL et clés étrangères réglés hors transaction, sur la seule connexion utilisée ; paramètres liés ; `withTransactionAsync` laisse bien entrer les autres requêtes et `withExclusiveTransactionAsync` ouvre bien une autre connexion : le choix d'une file à nous est fondé. SQLite 3.53.3 accepte `STRICT`.
+5. [x] Un dépôt par entité (les événements sont dans `batteries`, pièces et historique dans `quads`) ; « -1 » et comptes corrects.
+6. [x] Archivage ou refus vérifiés ; la base bloque aussi la suppression en SQL direct (cycle, mesure).
+7. [x] Retour arrière complet, y compris transactions imbriquées et appels concurrents. Limites : I2 et M1.
+8. [x] Voir les commandes ci-dessus.
+
+Sécurité : toutes les valeurs passent en paramètres liés, les noms de colonnes sont contrôlés ; essai avec du SQL dans les champs et les recherches sans effet. Aucun secret, aucune mention d'IA.
+
+### Tests ajoutés
+- `tests/donnees/contraintes.test.ts` : chaque contrainte de la migration, index des clés étrangères.
+- `tests/donnees/fichier.test.ts` : fichier réel en WAL, processus tué (SQLite de Node).
+- `depots.test.ts` : valeurs hostiles ; `ouverture.test.ts` : `synchronous = FULL`.
+
+### Contre-épreuves
+**78 sur 78 détectées**, une par une, puis code restauré (`git diff -- src` vide) : 62 sur la migration (chaque `CHECK`, `REFERENCES`, `UNIQUE` et index), 16 sur le code (transactions, file d'attente, réglages de connexion, cycles annulés, valeur collée dans le SQL, renvois ignorés…). Une première série avait laissé passer des cas : tests complétés, puis série rejouée en entier.
+
+### Remarques
+**Bloquant** : aucune.
+
+**Important** (ne bloque pas la fusion) :
+- **I1 — JSON abîmé.** Une seule ligne au JSON illisible fait échouer toute la liste (`piecesPerso.lister()` lève une erreur), et `supprimer` échoue aussi sur cette ligne. Peu probable, l'appli n'écrivant que par `JSON.stringify`. Conseil, tant que 001 est modifiable : `CHECK (json_valid(…))` sur les 5 colonnes JSON (`caracteristiques`, `instantane`, `piece_retiree`, `piece_posee`, `valeurs_par_element_mohm`). `json_valid` répond dans sql.js ; à essayer aussi sur expo-sqlite.
+- **I2 — Blocage définitif.** Attendre un dépôt global dans `enTransaction` bloque cette transaction **et toutes les opérations suivantes** jusqu'au redémarrage, sans message (reproduit). C'est documenté et aucun dépôt ne le fait. À prévoir avant les premiers écrans qui utilisent `enTransaction` (020, 026) : un délai maximal qui lève une erreur claire, au moins en développement.
+
+**Mineur** :
+- M1 : dans une transaction, une opération lancée sans `await` et dont l'erreur est ignorée n'empêche pas la validation du reste (reproduit). Piste : règle de lint `no-floating-promises`.
+- M2 : `modifier` n'interdit `code`, `etat` ou `archive` que par les types ; un objet non typé change le code d'une batterie (reproduit). Attention à l'import (011).
+- M3 : `NaN` est rangé en `NULL`, mais `creer` rend `NaN` ; `Infinity` est accepté. À filtrer à la saisie (014, 024) et à l'import (011).
+- M4 : `builds.supprimer` et `resistancesInternes.supprimer` ne disent rien si la ligne n'existe pas, contrairement aux autres dépôts.
+- M5 : deux `appliquerMigrations` simultanés : le second échoue, sans dégât. Sans effet aujourd'hui, `ouvrirDonnees` n'ouvrant qu'une fois.
+- M6 : supprimer un quad laisse son fichier photo : à traiter au ticket 021.
+- M7 : l'ordre des pièces suit `rowid` : l'import (011) doit réinsérer dans l'ordre de l'export.
+
+**Hors périmètre** : `BUG-001`, sauvegarde automatique d'Android vers Google Drive laissée active.
+
+### Non vérifié
+- **Non vérifié sur appareil** : adaptateur expo-sqlite réel (WAL, fermeture brutale), à essayer avec le premier écran qui utilise la base. Relu, et essayé seulement avec un faux module.
+- CI non exécutée. Conditions d'affichage : sans objet.
+- Points du PO (poussée d'un ou quatre moteurs, « +1 » et « chargée », numéros en double) : non jugés ici.
