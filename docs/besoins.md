@@ -205,14 +205,20 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 - Scan → la fiche s'ouvre → un gros bouton « +1 cycle » ; le tout en moins de 5 secondes.
 - Saisie facultative au même endroit : quad utilisé, durée du vol, tension au repos après le vol.
 - Une erreur peut être annulée (« -1 »).
+- « +1 cycle » retire la marque « chargée » : la batterie vient d'être vidée en vol. « -1 » remet la marque, avec sa date d'origine, si c'est ce cycle qui l'avait retirée (PO, 2026-12-25) [P]. Règle unique : une batterie est « chargée » si son dernier marquage est « chargée » (et non « stockage ») et si aucun cycle non annulé n'a été noté depuis.
 
 **BAT-4 (M)** — Je veux noter l'**état** d'une batterie (« bonne », « gonflée », « à surveiller », « retirée »), afin de ne plus voler avec une batterie dangereuse.
 - Une batterie « gonflée » ou « retirée » est mise en évidence (couleur et mention) et n'apparaît plus dans les choix par défaut.
 
 **BAT-5 (M)** — Je veux un **rappel de mise en stockage**, afin de ne pas laisser une batterie chargée trop longtemps.
 - Je peux marquer une batterie « chargée » (au scan ou à la main).
-- Si elle reste « chargée » plus de X jours (X réglable, 2 par défaut — hypothèse, Q6), l'appli envoie une notification sur le téléphone : « 4 batteries chargées depuis 3 jours : pense à les mettre en stockage (≈ 3,8 V par élément) ».
+- Si elle reste « chargée » X jours (X réglable, 2 par défaut, D12), l'appli envoie une notification sur le téléphone (textes exacts : §6.6).
 - La notification marche sans réseau.
+- Précisions du PO (2026-12-25) [P] :
+  - délai réglable de **1 à 7 jours** : au-delà, le rappel ne protège plus une lipo laissée pleine ;
+  - rappel à **18 h**, heure du téléphone, ou à l'heure exacte de l'échéance si elle tombe entre 18 h et 21 h ; échéance après 21 h : rappel le lendemain à 18 h (pas de notification la nuit) ;
+  - batterie **gonflée** et marquée « chargée » : jamais comptée dans le rappel de stockage, qui inciterait à la remettre sur le chargeur. Elle a son propre rappel (`bat.gonflee.notif.*`), aux mêmes échéances et avec la même relance, jusqu'à ce qu'elle passe en « Retirée » ;
+  - batterie **retirée** : aucun rappel.
 
 **BAT-6 (S)** — Je veux noter la **résistance interne** lue sur mon chargeur, afin de voir l'usure progresser.
 - Un petit historique (date, valeur) par batterie.
@@ -249,6 +255,14 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.stockage.notif.titre` | titre de la notification | Batteries à mettre en stockage |
 | `bat.stockage.notif.une` | corps, 1 batterie | 1 batterie chargée depuis {jours} jours : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
 | `bat.stockage.notif.plusieurs` | corps, plusieurs batteries | {n} batteries chargées depuis {jours} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.notif.une_un_jour` | corps, 1 batterie, 1 jour | 1 batterie chargée depuis 1 jour : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.notif.plusieurs_un_jour` | corps, plusieurs batteries, 1 jour | {n} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.gonflee.notif.titre` | titre de la notification, batterie gonflée encore marquée « chargée » | Batterie gonflée : ne plus utiliser |
+| `bat.gonflee.notif.une` | corps, 1 batterie gonflée | 1 batterie gonflée est encore notée chargée. Ne la remets pas sur le chargeur et ne vole plus avec. Garde-la loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-la en « Retirée ». |
+| `bat.gonflee.notif.plusieurs` | corps, plusieurs batteries gonflées | {n} batteries gonflées sont encore notées chargées. Ne les remets pas sur le chargeur et ne vole plus avec. Garde-les loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-les en « Retirée ». |
+| `bat.fiche.cycle_note_plus_chargee` | confirmation du « +1 cycle » si la batterie était marquée « chargée » | Cycle {n} noté. La batterie n'est plus marquée chargée. |
+| `bat.numero.deja_pris` | sous le champ du numéro, sans bloquer | Tu as déjà une batterie {numero}. Avec deux numéros identiques, tu risques de les confondre. Numéro libre : {libre}. |
+| `bat.numero.deja_pris_retiree` | même endroit, si l'autre batterie est retirée | Une batterie retirée porte déjà le numéro {numero}. Tu peux le réutiliser : pense à enlever l'ancien QR code. |
 | `bat.stockage.reglage.aide` | aide du réglage du délai | Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai. |
 | `bat.stockage.marquer` | bouton | Marquer chargée |
 | `bat.stockage.marquee_stockage` | bouton | Mise en stockage |
@@ -257,6 +271,8 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `glossaire.batterie_gonflee` | glossaire dans l'appli | Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec. |
 
 Proposition à valider par le porteur (hors critères actuels de BAT-3, donc **non obligatoire au MVP**) : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». »
+
+Autre proposition à valider par le porteur (PO, 2026-12-25) : `bat.etat.a_surveiller.aide` cite « léger gonflement » et dit d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Texte proposé : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». » Le texte du tableau reste en vigueur jusqu'à sa réponse.
 
 ## 7. Le calcul : données nécessaires, formules et limites
 

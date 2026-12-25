@@ -67,5 +67,53 @@
       "recepteur": "récepteur",
       "divers": "divers"
     }
+  },
+  "bat": {
+    "etat": {
+      "bonne": "Bonne",
+      "a_surveiller": "À surveiller",
+      "gonflee": "Gonflée",
+      "retiree": "Retirée",
+      "a_surveiller.aide": "Par exemple : léger gonflement, chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute.",
+      "gonflee.badge": "Gonflée : ne plus utiliser",
+      "gonflee.alerte": "Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle.",
+      "retiree.badge": "Retirée"
+    },
+    "liste": {
+      "masquees": {
+        "info": "Les batteries gonflées ou retirées ne sont plus proposées."
+      }
+    },
+    "stockage": {
+      "notif": {
+        "titre": "Batteries à mettre en stockage",
+        "une": "1 batterie chargée depuis {{jours}} jours : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs": "{{n}} batteries chargées depuis {{jours}} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "une_un_jour": "1 batterie chargée depuis 1 jour : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs_un_jour": "{{n}} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant)."
+      },
+      "reglage": {
+        "aide": "Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai."
+      },
+      "marquer": "Marquer chargée",
+      "marquee_stockage": "Mise en stockage"
+    },
+    "gonflee": {
+      "notif": {
+        "titre": "Batterie gonflée : ne plus utiliser",
+        "une": "1 batterie gonflée est encore notée chargée. Ne la remets pas sur le chargeur et ne vole plus avec. Garde-la loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-la en « Retirée ».",
+        "plusieurs": "{{n}} batteries gonflées sont encore notées chargées. Ne les remets pas sur le chargeur et ne vole plus avec. Garde-les loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-les en « Retirée »."
+      }
+    },
+    "fiche": {
+      "cycle_note_plus_chargee": "Cycle {{n}} noté. La batterie n'est plus marquée chargée."
+    },
+    "numero": {
+      "deja_pris": "Tu as déjà une batterie {{numero}}. Avec deux numéros identiques, tu risques de les confondre. Numéro libre : {{libre}}.",
+      "deja_pris_retiree": "Une batterie retirée porte déjà le numéro {{numero}}. Tu peux le réutiliser : pense à enlever l'ancien QR code."
+    },
+    "avertissement": {
+      "general": "Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
+    }
   }
 }

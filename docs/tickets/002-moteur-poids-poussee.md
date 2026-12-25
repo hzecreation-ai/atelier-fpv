@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-2, CAL-3 (partie calcul). Dépend de : 001.
 - Branche : `feature/002-moteur-poids-poussee`
-- Statut : **revue + QA verte** (2026-12-25)
+- Statut : **terminé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
