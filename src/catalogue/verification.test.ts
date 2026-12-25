@@ -96,6 +96,14 @@ describe('catalogue livré avec l’appli', () => {
     expect(pieces.filter((p) => p.source.remarque?.includes('± 20 g'))).toEqual(reservees);
   });
 
+  it('pose « socle_a_verifier » sur les deux AF2406-X, et sur aucune autre pièce', () => {
+    const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
+    expect(pieces.filter((p) => p.source.reserves?.includes('socle_a_verifier')).map((p) => p.id)).toEqual([
+      'moteur-axisflying-af2406-x-1860kv',
+      'moteur-axisflying-af2406-x-2080kv',
+    ]);
+  });
+
   it('affiche les points à relire, sans échouer', () => {
     const avertissements = avertissementsCatalogue(FICHIERS_CATALOGUE);
     if (avertissements.length > 0) console.warn(`Catalogue, à relire :\n${avertissements.join('\n')}`);
@@ -249,6 +257,7 @@ describe('réserves (ADR 0005)', () => {
     ['moteur', ['s_max_deduit', 'courant_bref', 'courant_autre_essai'], { s_max: 6, courant_max_a: 30 }],
     ['moteur', ['s_max_ambigu', 'courant_gamme', 'kv_contradictoire'], {}],
     ['moteur', ['helice_rapprochee'], { poussee: [tableauFictif()] }],
+    ['moteur', ['socle_a_verifier'], {}],
     ['chassis', ['pile_30_deconseillee', 'poids_avec_tpu'], { entraxes_pile_mm: [[20, 20], [30.5, 30.5]] }],
     ['batterie', ['poids_a_20g'], {}],
     ['helice', ['pas_contradictoire'], { pas_po: 3.6 }],
@@ -268,6 +277,7 @@ describe('réserves (ADR 0005)', () => {
     ['chassis', ['poids_a_20g'], {}, 'impossible pour la catégorie chassis'],
     ['batterie', ['poids_a_10g'], {}, 'impossible pour la catégorie batterie'],
     ['esc', ['courant_autre_essai'], {}, 'impossible pour la catégorie esc'],
+    ['chassis', ['socle_a_verifier'], {}, 'impossible pour la catégorie chassis'],
     ['fc', ['pile_30_deconseillee'], {}, 'impossible pour la catégorie fc'],
     ['moteur', ['courant_autre_essai'], {}, 'demande courant_max_a'],
     ['moteur', ['courant_bref'], {}, 'demande courant_max_a'],

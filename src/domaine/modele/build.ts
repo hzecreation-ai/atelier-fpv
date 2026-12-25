@@ -13,9 +13,11 @@ export type RoleBuild = CategoriePiece | 'divers';
 /**
  * Ligne portant une pièce ; une seule ligne au plus par rôle.
  * `quantite` est ignorée pour `moteur` et `helice` : un quad en porte toujours 4 (CAL-2).
+ * `piece` vide : pièce choisie mais introuvable ou illisible. La ligne reste, sinon une carte qui
+ * intègre ce rôle serait lue à sa place.
  */
 export type LignePiece = {
-  [C in CategoriePiece]: { role: C; quantite: number; piece: PieceDe<C> };
+  [C in CategoriePiece]: { role: C; quantite: number; piece: PieceDe<C> | undefined };
 }[CategoriePiece];
 
 /** Ligne « divers » à poids libre, sans prix (le modèle de données n'en prévoit pas). */

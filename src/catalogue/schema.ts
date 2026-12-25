@@ -179,6 +179,7 @@ export const CODES_RESERVE = [
   'courant_gamme',
   'courant_bref',
   'courant_autre_essai',
+  'socle_a_verifier',
   'pile_30_deconseillee',
   'poids_a_20g',
   'poids_a_10g',
