@@ -39,12 +39,12 @@ describe('corrections abîmées sur les pièces réelles', () => {
       for (const champ of CHAMPS) {
         for (const valeur of VALEURS) {
           const { piece, champsCorriges, caracteristiquesRefusees } = appliquerCorrection(origine, { caracteristiques: { [champ]: valeur } });
-          const cas = `${origine.id}, ${champ} = ${JSON.stringify(valeur)}`;
-          if (!schemasCaracteristiques[origine.categorie].safeParse(piece.caracteristiques).success) throw new Error(`schéma : ${cas}`);
+          const cas = () => `${origine.id}, ${champ} = ${JSON.stringify(valeur)}`;
+          if (!schemasCaracteristiques[origine.categorie].safeParse(piece.caracteristiques).success) throw new Error(`schéma : ${cas()}`);
           const lues = piece.caracteristiques as Record<string, unknown>;
-          if (lues.roles_integres !== roles_integres || lues.poussee !== poussee) throw new Error(`non corrigeable : ${cas}`);
-          if (caracteristiquesRefusees && piece !== origine) throw new Error(`refusée mais changée : ${cas}`);
-          if (caracteristiquesRefusees && champsCorriges.length > 0) throw new Error(`refusée mais annoncée : ${cas}`);
+          if (lues.roles_integres !== roles_integres || lues.poussee !== poussee) throw new Error(`non corrigeable : ${cas()}`);
+          if (caracteristiquesRefusees && piece !== origine) throw new Error(`refusée mais changée : ${cas()}`);
+          if (caracteristiquesRefusees && champsCorriges.length > 0) throw new Error(`refusée mais annoncée : ${cas()}`);
         }
       }
       expect(JSON.stringify(origine)).toBe(copie);
