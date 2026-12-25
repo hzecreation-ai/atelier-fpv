@@ -1,0 +1,24 @@
+{
+  "versionCatalogue": "2026.12.1",
+  "pieces": [
+    {
+      "id": "vtx-speedybee-tx-ultra",
+      "categorie": "vtx",
+      "nom": "TX Ultra",
+      "marque": "SpeedyBee",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_max": 6,
+        "tension_min_v": 7,
+        "tension_max_v": 28,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-tx-ultra/",
+        "verifie_le": "2026-12-25"
+      }
+    }
+  ]
+}

@@ -24,3 +24,23 @@ export const FACTEURS_STYLE_VOL: Readonly<Record<StyleVol, number>> = {
   freestyle: 2,
   course: 3,
 };
+
+// --- Batteries (ticket 010) ---
+
+/** Rappel de stockage : jours après le marquage « chargée », réglable (D12). */
+export const JOURS_AVANT_RAPPEL_STOCKAGE = 2;
+
+/** Plus long délai réglable [P] (BAT-5) : au-delà, le rappel ne protège plus une lipo laissée pleine. */
+export const JOURS_AVANT_RAPPEL_STOCKAGE_MAX = 7;
+
+/** Nombre maximal de jours de rappel planifiés d'avance (architecture §9). */
+export const JOURS_RAPPELS_PLANIFIES = 7;
+
+/** Heure locale du rappel quotidien de stockage [P], de 0 à 23. */
+export const HEURE_RAPPEL_STOCKAGE = 18;
+
+/** Une échéance après cette heure locale est rappelée le lendemain [P] (BAT-5) : rien la nuit. */
+export const HEURE_LIMITE_RAPPEL_STOCKAGE = 21;
+
+/** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
+export const CHIFFRES_NUMERO_BATTERIE = 2;
