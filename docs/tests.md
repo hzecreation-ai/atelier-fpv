@@ -212,6 +212,11 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 |---|---|
 | `tests/domaine/catalogue-moteurs-51466.test.ts` | neuf tableaux comparés au relevé de la QA (plein gaz et sommes) ; rapport, courant et temps de vol calculés à la main ; ESC de 50 et 60 A ; moteur laissé sans tableau ; dans tout le catalogue, aucun essai ne répète trois mesures d’un autre moteur |
 
+### ESC et cartes de vol vendues en pile (lot 041-1)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; deux courants douteux en `it.failing`, à remettre en `it` après correction |
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|
