@@ -158,7 +158,7 @@ Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
 - **M4.** Aucun test ne protégeait les courants volontairement absents ni l'entraxe ajouté. Tests ajoutés par la QA.
 
 ### Tests
-- Types et lint sans erreur ; **95 suites, 4 618 tests verts** ; export Android et iOS réussi ; `expo-doctor` 20 sur 20 (premier passage sans connexion à l'API d'Expo, relancé seul).
+- Types et lint sans erreur ; **100 suites, 4 685 tests verts** avec `develop` à jour (1c93b71) ; export Android et iOS réussi ; `expo-doctor` 20 sur 20 (premier passage sans connexion à l'API d'Expo, relancé seul).
 - Contre-épreuves, annulées ensuite : poussée changée de 10 g, courant baissé de 5 A, poids changé, tableau recopié sur le R5, courant du Wasp sous ses essais, 44 A au P2207 V3 1950KV, 36 A à l'IT'S, 49,53 A au XING2, entraxe du Velox à 19 mm. Toutes font échouer un test.
 - `docs/tests.md` complété.
 
