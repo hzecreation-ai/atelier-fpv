@@ -21,7 +21,7 @@ Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire
 |---|---|
 | `id` | `categorie-marque-modele`, minuscules, chiffres et tirets. **Ne change jamais** : les builds y renvoient. |
 | `nom`, `marque` | Nom sans la marque (la recherche porte sur les deux). |
-| `classes` | `5po`, `3.5po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. |
+| `classes` | `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, comme les repères KV. |
 | `poids_g` | Obligatoire, pour **une** unité (un moteur, une hélice). Poids non publié : la pièce n'entre pas au catalogue. |
 | `retiree` | `true` pour ne plus proposer une pièce. On ne supprime jamais une pièce livrée. |
 
@@ -104,8 +104,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `courant_bref`, `courant_autre_essai` | moteur | `courant_max_a` présent |
 | `socle_a_verifier` | moteur démontable | – |
 | `pile_30_deconseillee` | châssis | 30,5 mm dans `entraxes_pile_mm` |
-| `poids_a_20g` | batterie | – |
-| `poids_a_10g` | châssis | – |
+| `poids_a_10g`, `poids_a_15g` ou `poids_a_20g` | batterie, châssis | un seul des trois |
 | `pas_contradictoire` | hélice | `pas_po` présent |
 | `format_ambigu` | caméra, VTX | `format` absent |
 | `support_19` | caméra | – |
@@ -125,7 +124,12 @@ Pas de prix : il est saisi par le pilote (D15).
 | `poids_avec_tpu` ou `poids_sans_tpu` | châssis | jamais les deux |
 | `poids_avec_dissipateur` | ESC, FC, VTX | – |
 
-**Marge de poids** : montrée à partir de 10 g pour le quad entier (× 4 pour un moteur ou une hélice). En dessous, elle reste dans la remarque. Codes existants : `poids_a_20g` pour une batterie à ± 20 g, `poids_a_10g` pour un châssis à ± 10 g. Autre marge au-dessus du seuil : demander un texte au PO.
+**Marge de poids** : montrée à partir de 10 g pour le quad entier. En dessous, elle reste dans la remarque.
+
+- **Batterie ou châssis** : `poids_a_10g`, `poids_a_15g` ou `poids_a_20g`, selon la marge **écrite sur la page**. Un seul de ces codes par pièce.
+- Le code de marge **remplace** `poids_approche`, même si la page écrit aussi « approx. » : il dit la même chose, en plus précis. `poids_approche` sert quand aucune marge n'est chiffrée, ou si le poids est douteux pour une autre raison (deux sources qui se contredisent) ; dans ce dernier cas, les deux codes peuvent être posés.
+- **Autre marge de 10 g ou plus** (± 12 g, ± 25 g, ± 10 %) : ne pas arrondir à un code voisin, le texte serait faux. Demander un texte au PO.
+- **Moteur ou hélice** (marge × 4 au-dessus du seuil) : demander un texte au PO.
 
 ## Ce que le test refuse
 Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.

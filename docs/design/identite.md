@@ -165,6 +165,8 @@ Règles :
 | Hauteur minimale « +1 cycle » | **112**, pleine largeur |
 | Hauteur barre d'onglets | 68 (+ zone système) |
 | Icônes | 20 dans le texte, 24 dans les alertes, onglets et barres, 40 dans le bloc « Gonflée » |
+| Case à cocher | 28, rayon 8, contour 2 ; toute la ligne est tactile (014) |
+| Voile derrière une question | noir à 60 %, dans les deux thèmes (014) |
 | Ombres | aucune |
 | Animations | 150 ms au plus ; aucune si le téléphone demande de les réduire |
 | Retour tactile | vibration courte sur « +1 cycle », « -1 » et enregistrement (`expo-haptics`, à ajouter au ticket concerné) |

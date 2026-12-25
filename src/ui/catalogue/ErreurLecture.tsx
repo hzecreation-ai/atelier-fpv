@@ -1,0 +1,40 @@
+import type { ParseKeys } from 'i18next';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { ESPACES } from '@/ui/theme';
+
+import { Bouton } from '../composants/Bouton';
+import { EtatVide } from '../composants/EtatVide';
+import { Lien } from '../composants/Lien';
+import { MessageChamp } from '../composants/MessageChamp';
+
+interface Props {
+  /** Catalogue illisible, ou pièces du pilote illisibles. */
+  cle: ParseKeys & ('cat.erreur' | 'perso.erreur');
+  onReessayer: () => void;
+}
+
+/** Rien à montrer : le dire, et proposer de recommencer. */
+export function ErreurLecture({ cle, onReessayer }: Props) {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.bloc}>
+      <EtatVide icone="alert-circle-outline" texte={t(cle)} />
+      <Bouton texte={t('commun.reessayer')} onPress={onReessayer} />
+    </View>
+  );
+}
+
+/** Le catalogue s'affiche, mais sans les corrections ni les pièces du pilote : ses chiffres peuvent être ceux d'origine. */
+export function PilotePasLu({ onReessayer }: { onReessayer: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <View>
+      <MessageChamp avertissement texte={t('perso.erreur_catalogue')} />
+      <Lien bouton texte={t('commun.reessayer')} onPress={onReessayer} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ bloc: { flexGrow: 1, gap: ESPACES.esp6 } });
