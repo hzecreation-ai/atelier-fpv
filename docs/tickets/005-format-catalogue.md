@@ -63,6 +63,63 @@ Tableaux de poussée du XING2 (rapport d'essai iFlight, une image) :
 ### Conditions de vérification
 Aucun écran : thème, police et petit écran sans objet. Hors ligne : JSON embarqués, aucun accès réseau. **Non vérifié sur appareil** (rien de visible).
 
+### Réponses du PO (2026-12-25)
+
+Règles et textes exacts dans `docs/besoins.md`, CAL-5 (version du ticket 002) ; sources et valeurs [F]/[P] dans `docs/sources.md`.
+
+**1. Hélice maximale d'un châssis (point d'attention 2).** Ajouter au schéma un champ facultatif `helice_conseillee_po`, à côté de `helice_max_po`.
+- Fiche avec un maximum (« max 5.1" », « up to 5.1" ») ou une plage (« 5-5.1" ») : `helice_max_po`, borne haute.
+- Fiche avec une seule taille sans le mot maximum (« 5" », « suitable propeller size: 5" ») : `helice_conseillee_po`.
+- Ne jamais transformer soi-même 5 en 5,1. Si les deux sont publiés, remplir les deux : le contrôle utilise le maximum.
+
+Exemples à reprendre en tests (ticket 004), limites comprises :
+
+| Donnée du châssis | Hélice | Écart | Résultat |
+|---|---|---|---|
+| max 5,1 | 5,1 | 0 % | OK |
+| max 5,1 | 5,2 | 2,0 % | orange |
+| max 5,0 | 5,1 | 2,0 % | orange |
+| max 5,1 | 5,5 | 7,8 % | rouge |
+| max 1,22 (31 mm) | 1,26 (32 mm) | 3,3 % | rouge |
+| conseillée 5,0 | 5,0 | 0 % | OK |
+| conseillée 5,0 | 5,1 | 2,0 % | non vérifié |
+| conseillée 5,0 | 5,15 | 3,0 % (limite) | non vérifié |
+| conseillée 5,0 | 5,5 | 10,0 % (limite) | orange |
+| conseillée 5,0 | 6,0 | 20,0 % | rouge |
+| conseillée 3,5 | 3,6 | 2,9 % | non vérifié |
+| conseillée 3,5 | 4,0 | 14,3 % | rouge |
+| max 5,1 et conseillée 5,0 | 5,1 | 0 % (sur le maximum) | OK |
+| aucune | 5,1 | – | non vérifié |
+
+**2. Formats de caméra (point d'attention 4).** Oui, ajouter **deux** valeurs : `mini` et `20mm`. Le 20 mm est à part, car c'est la largeur de la DJI O4 Pro et des châssis l'annoncent (« 19/20 mm »). Liste complète, classée par largeur entre trous de fixation :
+
+| Valeur | Largeur nominale | Largeurs publiées à y ranger |
+|---|---|---|
+| `nano` | 14 mm | 13 à 15 mm |
+| `micro` | 19 mm | 19 mm |
+| `20mm` | 20 mm | 20 mm |
+| `mini` | 21 mm | 21 et 22 mm |
+| `standard` | 28 mm | 26 à 28 mm |
+
+Autre largeur : ne pas remplir `format`, le contrôle sera « non vérifié ». Châssis « 19-20 mm » → `["micro", "20mm"]` ; n'inscrire que les formats annoncés par le fabricant.
+
+Une micro dans un châssis mini : oui, en général avec un adaptateur ou des cales, donc **orange « à vérifier »**, ni OK ni rouge.
+
+| Châssis accepte | Caméra | Résultat |
+|---|---|---|
+| micro | micro | OK |
+| mini | micro | orange (adaptateur) |
+| micro | nano | orange (adaptateur) |
+| micro | 20mm | orange (serrée, + 1 mm) |
+| micro, 20mm | mini | orange (serrée, + 1 mm) |
+| micro | mini | rouge (+ 2 mm) |
+| micro | standard | rouge |
+| nano | micro | rouge |
+| nano, standard | micro | orange (adaptateur) |
+| inconnu | micro | non vérifié |
+
+**À appliquer par le développeur** : schéma et tests ; `docs/catalogue.md` (tableau des champs, pièges « Hélice maximale » et « Format de caméra », dont la phrase « Un châssis 19-20 mm accepte `micro` ») ; relire la fiche de la Source One V6 pour ajouter `20mm` si le fabricant l'annonce. Le type `FormatCamera` et le châssis de `src/domaine/modele/piece.ts` (ticket 002) sont à aligner.
+
 ### Points d'attention
 1. **Ticket 004, contrôle 2** : lire aussi `autres_entraxes_moteur_mm`, sinon fausse alerte rouge avec un moteur 19 × 19 sur ce châssis.
 2. **Ticket 004, contrôle 1** : beaucoup de châssis n'annoncent qu'une taille conseillée (« 5" »), pas un maximum ; le contrôle sera donc souvent « non vérifié ». Règle à décider (PO).
