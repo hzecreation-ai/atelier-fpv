@@ -226,6 +226,7 @@ describe('planifierRappels : heure du rappel et échéance passée', () => {
     ['échue, juste avant 18 h : aujourd’hui', '2026-12-10T09:00:00Z', '2026-12-21T16:59:59.999Z', '2026-12-21T17:00:00.000Z', 11],
     ['échue, 18 h pile : demain', '2026-12-10T09:00:00Z', '2026-12-21T17:00:00Z', '2026-12-22T17:00:00.000Z', 12],
     ['échue, après 18 h : demain', '2026-12-10T09:00:00Z', '2026-12-21T21:00:00Z', '2026-12-22T17:00:00.000Z', 12],
+    ['chargée 10 min dans le futur : calcul normal, rien avant l’échéance', '2026-12-21T09:10:00Z', '2026-12-21T09:00:00Z', '2026-12-23T17:00:00.000Z', 2],
     ['chargée 24 h pile dans le futur : calcul normal', '2026-12-22T09:00:00Z', '2026-12-21T09:00:00Z', '2026-12-24T17:00:00.000Z', 2],
   ])('%s', (_cas, chargee, maintenant, moment, jours) => {
     const rappels = planifier([batterie('a', chargee)], maintenant);
