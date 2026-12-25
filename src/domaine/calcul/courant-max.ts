@@ -63,7 +63,7 @@ function lireEssai(tableau: TableauPoussee, helice: Partial<DimensionsHelice> | 
  * Une alerte peut s'appuyer sur un minimum, un « ok » jamais :
  * 1. départ : plein gaz du tableau exact (même hélice, même S) ; sinon la fiche, relevée par les
  *    essais avec une autre hélice au même S ou moins ;
- * 2. fiche prévue pour moins de S que le build : elle n'est qu'un minimum ;
+ * 2. fiche qui ne couvre pas le S du build (`ficheCouvre`, BUG-008) : elle n'est qu'un minimum ;
  * 3. mesure plus forte avec la même hélice, au même S ou moins : elle l'emporte, comme minimum ;
  * 4. S d'un essai illisible : ses mesures ne prouvent rien, mais empêchent un « ok » si elles
  *    atteignent la fiche, ou si elles dépassent le tableau exact ou, pour une autre hélice, la fiche
@@ -112,16 +112,20 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
 }
 
 /**
- * La fiche vaut-elle pour le S du build ? Non s'il dépasse le `s_max` du moteur ou, à défaut de
- * `s_max`, si tous les essais au S lisible ont été faits avec moins d'éléments.
+ * La fiche vaut-elle pour le S du build ? Non s'il dépasse le `s_max` du moteur, ou si tous les essais
+ * à considérer ont moins d'éléments : son chiffre peut alors valoir pour une hélice plus petite
+ * (PO, BUG-008). À considérer : les essais avec l'hélice du build, ou impossible à comparer ; à défaut,
+ * tous ceux du moteur. Un essai au S illisible est laissé de côté ; sans aucun essai, la fiche vaut.
  */
 function ficheCouvre(s: number | undefined, sMax: number | undefined, essais: readonly Essai[]): boolean {
   if (s === undefined) {
     return true; // non vérifiable : la source reste la fiche, mais `okPossible` est faux
   }
-  if (sMax !== undefined) {
-    return s <= sMax;
+  if (sMax !== undefined && s > sMax) {
+    return false;
   }
-  const sEssais = essais.flatMap((e) => (e.s === undefined ? [] : [e.s]));
-  return sEssais.length === 0 || sEssais.some((sEssai) => sEssai >= s);
+  const lisibles = essais.flatMap((e) => (e.s === undefined ? [] : [{ s: e.s, helice: e.helice }]));
+  const proches = lisibles.filter((e) => e.helice !== 'autre');
+  const aConsiderer = proches.length > 0 ? proches : lisibles;
+  return aConsiderer.length === 0 || aConsiderer.some((e) => e.s >= s);
 }
