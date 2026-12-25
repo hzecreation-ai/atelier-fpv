@@ -166,6 +166,36 @@ export type CategoriePiece = keyof typeof schemasCaracteristiques;
 
 export const CATEGORIES = Object.keys(schemasCaracteristiques) as CategoriePiece[];
 
+/**
+ * Réserves montrées au pilote (ADR 0005), liste fermée. Texte : `cat.reserve.<code>` dans `fr.json`,
+ * fixé par le PO (maquettes 013-015, §8). Pièces concernées : `verification.ts`.
+ */
+export const CODES_RESERVE = [
+  's_max_deduit',
+  's_contradictoire',
+  's_max_ambigu',
+  'helice_rapprochee',
+  'kv_contradictoire',
+  'courant_gamme',
+  'courant_bref',
+  'courant_autre_essai',
+  'pile_30_deconseillee',
+  'poids_a_20g',
+  'pas_contradictoire',
+  'format_ambigu',
+  'support_19',
+  'alimentation',
+  'autre_entraxe',
+  'poids_approche',
+  'poids_sans_antenne',
+  'poids_avec_antenne',
+  'poids_sans_cable',
+  'poids_recepteur_seul',
+  'poids_avec_tpu',
+  'poids_sans_tpu',
+  'poids_avec_dissipateur',
+] as const;
+
 const urlHttps = z.url({ protocol: /^https$/ });
 
 /** Origine des chiffres : obligatoire pour chaque pièce (D16, ADR 0005). */
@@ -175,8 +205,14 @@ export const source = z
     url: urlHttps.optional(),
     /** Autres pages lues pour cette pièce (ex. rapport d'essai du moteur). */
     urls_complementaires: z.array(urlHttps).min(1).optional(),
-    /** Réserve sur un chiffre : valeur déduite, rapprochement entre deux pages… */
+    /** Note d'équipe, JAMAIS affichée : valeur déduite, rapprochement entre deux pages… */
     remarque: texteNonVide.optional(),
+    /** Réserves affichées au pilote ; pas de champ s'il n'y en a aucune. */
+    reserves: z
+      .array(z.enum(CODES_RESERVE))
+      .min(1)
+      .refine((codes) => new Set(codes).size === codes.length, { message: 'réserve en double' })
+      .optional(),
     /** Date de vérification, AAAA-MM-JJ. */
     verifie_le: z.iso.date(),
   })
@@ -228,3 +264,4 @@ export type FichierCatalogue = z.infer<typeof schemaFichierCatalogue>;
 export type ClasseQuad = z.infer<typeof classeQuad>;
 export type FormatCamera = z.infer<typeof formatCamera>;
 export type SourcePiece = z.infer<typeof source>;
+export type CodeReserve = (typeof CODES_RESERVE)[number];

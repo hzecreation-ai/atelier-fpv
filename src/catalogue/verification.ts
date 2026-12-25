@@ -5,7 +5,7 @@
  * Les bornes ci-dessous ne sont PAS des règles métier : elles sont très larges et servent
  * seulement à attraper une faute de saisie ou d'unité (kg au lieu de g, mm au lieu de pouces).
  */
-import { type CategoriePiece, type PieceCatalogue, schemaFichierCatalogue } from './schema';
+import { type CategoriePiece, type CodeReserve, type PieceCatalogue, schemaFichierCatalogue } from './schema';
 
 type Bornes = readonly [min: number, max: number];
 
@@ -74,12 +74,77 @@ function valeursImplausibles(valeur: unknown, champ: string): string[] {
   return [];
 }
 
+type Caracteristiques = Readonly<Record<string, unknown>>;
+
+/** Pièces auxquelles un code de réserve convient, d'après ce que dit son texte. */
+type RegleReserve = {
+  categories: readonly CategoriePiece[];
+  /** Condition sur les valeurs dont parle le texte. */
+  condition?: readonly [texte: string, verifie: (c: Caracteristiques) => boolean];
+};
+
+const avec = (champ: string) => [`demande ${champ}`, (c: Caracteristiques) => c[champ] !== undefined] as const;
+const sans = (champ: string) => [`demande l'absence de ${champ}`, (c: Caracteristiques) => c[champ] === undefined] as const;
+
+const AVEC_PLAGE_S = ['moteur', 'esc', 'fc', 'camera', 'vtx'] as const;
+const AVEC_ANTENNE = ['fc', 'vtx', 'recepteur'] as const;
+const TOUTES = Object.keys(POIDS_G) as CategoriePiece[];
+
+const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
+  s_max_deduit: { categories: AVEC_PLAGE_S, condition: avec('s_max') },
+  s_contradictoire: { categories: AVEC_PLAGE_S },
+  s_max_ambigu: { categories: AVEC_PLAGE_S, condition: sans('s_max') },
+  helice_rapprochee: { categories: ['moteur'], condition: avec('poussee') },
+  kv_contradictoire: { categories: ['moteur'], condition: sans('kv') },
+  courant_gamme: { categories: ['moteur'], condition: sans('courant_max_a') },
+  courant_bref: { categories: ['moteur'], condition: avec('courant_max_a') },
+  courant_autre_essai: { categories: ['moteur'], condition: avec('courant_max_a') },
+  pile_30_deconseillee: {
+    categories: ['chassis'],
+    condition: [
+      'demande une pile de 30,5 mm',
+      (c) => Array.isArray(c.entraxes_pile_mm) && c.entraxes_pile_mm.flat().includes(30.5),
+    ],
+  },
+  poids_a_20g: { categories: ['batterie'] },
+  pas_contradictoire: { categories: ['helice'], condition: avec('pas_po') },
+  format_ambigu: { categories: ['camera', 'vtx'], condition: sans('format') },
+  support_19: { categories: ['camera'] },
+  alimentation: { categories: ['camera', 'vtx'] },
+  autre_entraxe: { categories: ['moteur', 'esc', 'fc', 'vtx'], condition: avec('entraxe_mm') },
+  poids_approche: { categories: TOUTES },
+  poids_sans_antenne: { categories: AVEC_ANTENNE },
+  poids_avec_antenne: { categories: AVEC_ANTENNE },
+  poids_sans_cable: { categories: ['moteur', 'esc', 'fc', 'camera', 'vtx', 'recepteur'] },
+  poids_recepteur_seul: { categories: ['recepteur'] },
+  poids_avec_tpu: { categories: ['chassis'] },
+  poids_sans_tpu: { categories: ['chassis'] },
+  poids_avec_dissipateur: { categories: ['esc', 'fc', 'vtx'] },
+};
+
+/** Codes qui se contredisent sur une même pièce. */
+const RESERVES_CONTRAIRES: readonly (readonly [CodeReserve, CodeReserve])[] = [
+  ['poids_sans_antenne', 'poids_avec_antenne'],
+  ['poids_avec_tpu', 'poids_sans_tpu'],
+];
+
+function problemesReserves({ categorie, caracteristiques, source: { reserves = [] } }: PieceCatalogue): string[] {
+  const problemes = reserves.flatMap((code) => {
+    const { categories, condition } = RESERVES[code];
+    if (!categories.includes(categorie)) return [`réserve ${code} : impossible pour la catégorie ${categorie}`];
+    return condition && !condition[1](caracteristiques) ? [`réserve ${code} : ${condition[0]}`] : [];
+  });
+  const contraires = RESERVES_CONTRAIRES.filter((paire) => paire.every((code) => reserves.includes(code)));
+  return [...problemes, ...contraires.map((paire) => `réserves contraires : ${paire.join(' et ')}`)];
+}
+
 function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   const problemes = valeursImplausibles(piece.caracteristiques, '');
   const poids = bornesPoids(piece);
   if (horsBornes(piece.poids_g, poids)) {
     problemes.push(`poids_g = ${piece.poids_g} hors de [${poids.join(' ; ')}]`);
   }
+  problemes.push(...problemesReserves(piece));
   if (piece.source.verifie_le > aujourdhui) {
     problemes.push(`verifie_le = ${piece.source.verifie_le} est dans le futur`);
   }

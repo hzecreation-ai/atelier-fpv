@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -89,6 +89,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/Nazgul-XL5-ECO-Frame-Kit-Pro2197",
         "remarque": "Poids sans les pièces en TPU. helice_max_po d'après « 5\" version also fits 5.1\" style propellers ».",
+        "reserves": ["poids_sans_tpu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -259,6 +260,7 @@
         "type": "fabricant",
         "url": "https://www.flyfishrc.com/en/product/Volador-II-VX5-O4-FPV-Freestyle-T700-Frame-Kit",
         "remarque": "Poids avec les pièces en TPU.",
+        "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -279,6 +281,7 @@
         "type": "fabricant",
         "url": "https://www.flyfishrc.com/en/product/Volador-II-VD5-O4-Deadcat-FPV-T700-Frame-Kit",
         "remarque": "Poids avec les pièces en TPU.",
+        "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -299,6 +302,7 @@
         "type": "fabricant",
         "url": "https://www.flyfishrc.com/en/product/FIFTY5-O4-Pro-Freestyle-FPV-Frame-Kit",
         "remarque": "Poids avec les pièces en TPU.",
+        "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -319,6 +323,7 @@
         "type": "fabricant",
         "url": "https://www.flyfishrc.com/en/product/Tony5-Sub250-FPV-Freestyle-Frame",
         "remarque": "Poids avec les pièces en TPU.",
+        "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -356,6 +361,7 @@
         "type": "boutique",
         "url": "https://www.lumenier.com/products/speedybee-master-5-v2-frame-kit",
         "remarque": "Poids annoncé « environ 140 g », hors pièces imprimées en 3D.",
+        "reserves": ["poids_approche", "poids_sans_tpu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -433,6 +439,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/AOS-3.5-V5-FPV-Frame-Kit-Pro2126",
+        "remarque": "Poids annoncé à ± 5 g.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -473,6 +480,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/gep-ct35-frame-parts/",
+        "remarque": "Poids annoncé à ± 5 g.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -570,7 +578,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/gep-domain3-6-frame/",
-        "remarque": "Pile de 20 mm : la page écrit « 20.5 x 20.5 » dans le tableau et « 20 x 20 » dans le résumé.",
+        "remarque": "Pile de 20 mm : la page écrit « 20.5 x 20.5 » dans le tableau et « 20 x 20 » dans le résumé. Poids annoncé à ± 5 g.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -590,7 +598,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-bee35-3-5-inch-frame/",
-        "remarque": "Hélice annoncée de 90 mm, convertie en 3,5 pouces. Poids sans la nacelle de caméra (28 g) ni le dissipateur (15 g), annoncés à part.",
+        "remarque": "Hélice annoncée de 90 mm, convertie en 3,5 pouces. Poids sans la nacelle de caméra (28 g) ni le dissipateur (15 g), annoncés à part. Pile de 30,5 mm annoncée « Not recommended ».",
+        "reserves": ["pile_30_deconseillee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -633,7 +642,8 @@
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/manta-36-36inch-fpv-frame-squashed-x",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/11/photo/MANTA36-01.jpg"],
-        "remarque": "Caractéristiques lues sur une image de la page. Caméra annoncée de 14 à 20 mm.",
+        "remarque": "Caractéristiques lues sur une image de la page. Caméra annoncée de 14 à 20 mm. Pesé avec ses pièces en TPU.",
+        "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
     },

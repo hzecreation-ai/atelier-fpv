@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "vtx-speedybee-tx-ultra",
@@ -78,6 +78,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-maten-5-8g-3w-vtx-pro-v2/",
         "remarque": "Accepte aussi 25,5 x 25,5 mm.",
+        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -99,6 +100,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-maten-5-8g-5w-vtx-pro/",
         "remarque": "Accepte aussi 25,5 x 25,5 mm.",
+        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -118,6 +120,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/BLITZ-1.6W-VTX-Adjustable-Pro1703",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -137,6 +140,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/BLITZ-Whoop-1.6W-VTX-Adjustable-Pro1982",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -158,6 +162,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/BLITZ-Whoop-5.8G-2.5W-VTX-Pro2060",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -175,6 +180,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/succex-mini-force-5-8ghz-600mw-vtx-adjustable-pro1529",
         "remarque": "Accepte aussi 25 x 25 mm.",
+        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -304,6 +310,7 @@
         "type": "fabricant",
         "url": "https://www.team-blacksheep.com/product/tbs-unify-pro-5g8-hv-sma",
         "remarque": "Poids avec connecteur SMA, sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -362,6 +369,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/rushfpv-rush-max-solo-5-8ghz-2-5w-37ch-vtx-w-smart-audio",
         "remarque": "Poids sans câble.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -384,6 +392,7 @@
         "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
         "urls_complementaires": ["https://www.axisflying.com/products/dji-o4-air-unit-pro"],
         "remarque": "Poids avec la caméra, antennes non comprises (2,1 g pièce). Format d’après la largeur publiée du module caméra (20 mm). Second entraxe annoncé : 25,5 mm.",
+        "reserves": ["autre_entraxe", "poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -403,6 +412,7 @@
         "type": "boutique",
         "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
         "remarque": "Poids avec la caméra, sans support d’objectif ni antenne (0,75 g). Format non saisi : largeur entre les trous de fixation non publiée. Entraxe non saisi : publié seulement par une autre boutique (20 mm), pour un module de 30 mm.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -422,6 +432,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-mini-vtx-v3",
         "remarque": "Second entraxe annoncé : 20 mm (M3).",
+        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -441,6 +452,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-gt-kit-2w",
         "remarque": "Module seul, antennes comprises ; la caméra HD Pro du lot (9,5 g) est une pièce à part. Second entraxe annoncé : 20 mm.",
+        "reserves": ["autre_entraxe", "poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -476,6 +488,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-rad-tiny-5-8g-400mw-vtx/",
         "remarque": "Alimentation annoncée « DC 5V ». Poids sans l’antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -494,6 +507,7 @@
         "type": "fabricant",
         "url": "https://www.happymodel.cn/index.php/2021/07/27/happymodel-ovx300-ovx303-5-8g-40ch-300mw-vtx-openvtx/",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -513,6 +527,7 @@
         "type": "fabricant",
         "url": "https://www.happymodel.cn/index.php/2022/02/25/happymodel-ovx306-openvtx-5-8g-48ch-400mw-vtx-replacement-of-whoop_vtx/",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -531,6 +546,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/betafpv-air-vtx-analog-25mw-output-with-pit-mode-1",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -584,6 +600,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-rad-whoop-5-8g-vtx/",
         "remarque": "Poids sans câbles. Entraxe annoncé de 25,5 à 26,5 mm.",
+        "reserves": ["autre_entraxe", "poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -691,7 +708,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-5.8G-Micro-VTX-Pro2298",
-        "remarque": "Format de la caméra non publié.",
+        "remarque": "Format de la caméra non publié. La page publie « Input voltage: 5V DC » pour la caméra.",
+        "reserves": ["alimentation"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -711,6 +729,7 @@
         "type": "boutique",
         "url": "https://newbeedrone.com/products/walksnail-avatar-hd-mini-1s-lite-kit",
         "remarque": "Poids de l’ensemble. Format d’après la largeur publiée (14 mm). Alimentation contradictoire (3,1-5 V et 3,1-13 V) : non remplie.",
+        "reserves": ["alimentation"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -730,6 +749,7 @@
         "type": "boutique",
         "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
         "remarque": "Poids caméra comprise. Module caméra de 20,5 x 14 mm : format non rempli.",
+        "reserves": ["format_ambigu"],
         "verifie_le": "2026-12-25"
       }
     }

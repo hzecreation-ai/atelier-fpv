@@ -245,6 +245,33 @@
       "general": "Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
     }
   },
+  "cat": {
+    "reserve": {
+      "s_max_deduit": "Nombre d'éléments maximal déduit de l'essai ou de la batterie cités par le fabricant.",
+      "s_contradictoire": "Le fabricant annonce plusieurs nombres d'éléments pour cette pièce. Vérifie sur sa page avant de choisir ta batterie.",
+      "s_max_ambigu": "Nombre d'éléments maximal non indiqué : la fiche n'est pas claire.",
+      "helice_rapprochee": "Poussée : l'hélice d'essai n'est pas nommée en entier. L'appli la rapproche d'un modèle connu.",
+      "kv_contradictoire": "KV non indiqué : la page donne deux valeurs différentes.",
+      "courant_gamme": "Courant maximal non indiqué : il est publié pour toute la gamme, pas pour ce KV.",
+      "courant_bref": "Courant maximal annoncé pour une durée limitée.",
+      "courant_autre_essai": "Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché.",
+      "pile_30_deconseillee": "Le fabricant déconseille une pile de 30,5 mm sur ce châssis.",
+      "poids_a_20g": "Poids annoncé à ± 20 g par le fabricant. Pèse ta batterie si tu peux.",
+      "pas_contradictoire": "Pas de l'hélice : une autre source annonce une valeur différente.",
+      "format_ambigu": "Taille de caméra non indiquée : la largeur publiée n'est pas claire.",
+      "support_19": "Un support permet de la fixer en 19 mm.",
+      "alimentation": "Alimentation particulière : vérifie la tension demandée sur la page source.",
+      "autre_entraxe": "Accepte aussi un autre entraxe : vérifie sur la page source.",
+      "poids_approche": "Poids approximatif, d'après le fabricant.",
+      "poids_sans_antenne": "Poids sans antenne.",
+      "poids_avec_antenne": "Poids avec antenne.",
+      "poids_sans_cable": "Poids sans câble.",
+      "poids_recepteur_seul": "Poids du récepteur seul.",
+      "poids_avec_tpu": "Poids avec les pièces en TPU.",
+      "poids_sans_tpu": "Poids sans les pièces en TPU ou imprimées.",
+      "poids_avec_dissipateur": "Poids avec dissipateur."
+    }
+  },
   "sauvegarde": {
     "refus": {
       "trop_gros": "Ce fichier est trop gros pour que l'appli puisse le lire. Tes données n'ont pas changé.",

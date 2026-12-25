@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "moteur-iflight-xing2-2207-1855kv",
@@ -35,6 +35,7 @@
         "url": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-1855KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Hélice d'essai notée « GF51466 » par iFlight, rapprochée de la Gemfan Hurricane 51466-3 (3 pales d'après le nom). Le rapport ne précise pas la version ; la 51466 V2 a les mêmes dimensions en boutique. s_max déduit de « Input Volts 24V » et du nom « 4S 6S ».",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -72,6 +73,7 @@
         "url": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-2755KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 4 déduit de « Input Volts 16V ».",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -122,6 +124,7 @@
         "url": "https://shop.iflight.com/XING2-2207-4S-6S-FPV-Motor-Unibell-Black-for-Nazgul-Evoque-F5-pro1610",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-1750KV.png", "https://shop.iflight.com/nazgul-5140-tri-blades-cw-ccw-propellers-3sets-6-pairs-pro964", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "« Nazgul F5 » : iFlight Nazgul F5 5.1x3.5x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -172,6 +175,7 @@
         "url": "https://shop.iflight.com/XING2-2207-4S-6S-FPV-Motor-Unibell-Black-for-Nazgul-Evoque-F5-pro1610",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-2050KV.png", "https://hqprop.com/hq-racing-prop-r37-2cw2ccw-poly-carbonate-p0379.html", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "« HQ R37 » : HQProp Racing R37 5.1x3.7x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -222,6 +226,7 @@
         "url": "https://shop.iflight.com/XING2-2207-4S-6S-FPV-Motor-Unibell-Black-for-Nazgul-Evoque-F5-pro1610",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-2750KV.png", "https://shop.iflight.com/nazgul-5140-tri-blades-cw-ccw-propellers-3sets-6-pairs-pro964", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "« Nazgul F5 » : iFlight Nazgul F5 5.1x3.5x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 4 déduit de « Input Volts 16.8V ». tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -258,6 +263,7 @@
         "url": "https://shop.iflight.com/XING-E-Pro-2306-4S-6S-FPV-Motor-pro1565",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2306-1700KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "KV non saisi : la page dit 1700KV dans les options et 1750KV dans les caractéristiques. Hélice d'essai « GEMFAN 51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee", "kv_contradictoire"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -295,6 +301,7 @@
         "url": "https://shop.iflight.com/XING-E-Pro-2306-4S-6S-FPV-Motor-pro1565",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2306-2450KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Hélice d'essai « GEMFAN 51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 4 déduit de « Input Volts 16.8V ». tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -332,6 +339,7 @@
         "url": "https://shop.iflight.com/xing-e-pro-2207-2-6s-fpv-nextgen-motor-pro874",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2207-1800.png"],
         "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 6 déduit de « Input Volts 24V » et du nom « 2-6S ».",
+        "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -369,6 +377,7 @@
         "url": "https://shop.iflight.com/xing-e-pro-2207-2-6s-fpv-nextgen-motor-pro874",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2207-2450KV.png"],
         "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 4 déduit de « Input Volts 16V » ; la page s'appelle « 2-6S », 4 est le choix prudent. À 100 %, le rapport imprime 570,9 W alors que 36,68 A x 16 V font 587 W : incohérence du fabricant, courant imprimé conservé.",
+        "reserves": ["s_max_deduit", "s_contradictoire"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -406,6 +415,7 @@
         "url": "https://shop.iflight.com/xing-e-pro-2207-2-6s-fpv-nextgen-motor-pro874",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2207-2750KV.png"],
         "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 4 déduit de « Input Volts 16V » ; la page s'appelle « 2-6S », 4 est le choix prudent.",
+        "reserves": ["s_max_deduit", "s_contradictoire"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -443,6 +453,7 @@
         "url": "https://shop.iflight.com/XING2-2506-FPV-Long-Range-Motor-Black-Pro1748",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2506-1850KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Hélice d'essai « GEMFAN 51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -464,6 +475,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/xing2-2306-4s-6s-fpv-motor-unibell-pro1465",
         "remarque": "s_max 6 déduit de « Input Volts 24V ».",
+        "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -503,6 +515,7 @@
         "url": "https://www.axisflying.com/products/co-brand-with-blackbird-v4-2307-5inch-brushless",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/07.jpg", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw"],
         "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice d'essai « GF 51466 V2 » : Gemfan Hurricane MCK 51466-3 V2, dimensions lues en boutique. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -542,6 +555,7 @@
         "url": "https://www.axisflying.com/products/co-brand-with-blackbird-v4-2307-5inch-brushless",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/08.jpg", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw"],
         "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice d'essai « GF 51466 V2 » : Gemfan Hurricane MCK 51466-3 V2, dimensions lues en boutique. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -596,6 +610,7 @@
         "url": "https://www.axisflying.com/products/5-inch-brushless-motor-af2406-for-fpv-drone-freestyle",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/16/photo/AF240605.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/16/photo/AF240606.jpg", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw", "https://hqprop.com/ethix-p35-rad-berry-prop-2cw2ccw-poly-carbonate-p0362.html"],
         "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice d'essai « GF 51466 V2 » : Gemfan Hurricane MCK 51466-3 V2, dimensions lues en boutique. « HQ P3.5 » rapprochée de l'Ethix P3.5 Rad Berry 5.1x3.5x3 de HQProp. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -650,6 +665,7 @@
         "url": "https://www.axisflying.com/products/5-inch-brushless-motor",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/22075PC05-1758035f6d.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/22075PC06-1758031469.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/22075PC07-1758033353.jpg", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw", "https://hqprop.com/ethix-p35-rad-berry-prop-2cw2ccw-poly-carbonate-p0362.html"],
         "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice d'essai « GF 51466 V2 » : Gemfan Hurricane MCK 51466-3 V2, dimensions lues en boutique. « HQ P3.5 » rapprochée de l'Ethix P3.5 Rad Berry 5.1x3.5x3 de HQProp. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -719,6 +735,7 @@
         "url": "https://www.axisflying.com/products/5-inch-brushless-motor",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/22075PC05-1758035f6d.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/22075PC06-1758031469.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/22075PC07-1758033353.jpg", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html", "https://hqprop.com/hq-juicy-prop-j40-51x4x3-2cw2ccw-poly-carbonate-p0357.html"],
         "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice d'essai « GF 51466 V2 » : Gemfan Hurricane MCK 51466-3 V2, dimensions lues en boutique. « HQ J37 » : HQProp Juicy J37 4.9x3.7x3. « HQ J40 » : HQProp Juicy J40 5.1x4x3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -772,6 +789,7 @@
         "url": "https://www.axisflying.com/products/axisflying-fpv-brushless-motor-c246-2406-for-5-6-of-freestyle-sbang-cinematic-shooting-drone",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2605/28/photo/0f48c4e8044ea115474d02b0e167aca5.png", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Entraxe d'après « 4*M3 (Φ16mm) », s_max d'après la batterie annoncée 6S. « HQ J37 » : HQProp Juicy J37 4.9x3.7x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. Courant maximal non saisi : publié pour la gamme (« environ 45 A »), pas pour ce KV. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee", "courant_gamme"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -825,6 +843,7 @@
         "url": "https://www.axisflying.com/products/axisflying-fpv-brushless-motor-c246-2406-for-5-6-of-freestyle-sbang-cinematic-shooting-drone",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2605/28/photo/c251fe7ae3b14d62e8c405ea3b599355.png", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Entraxe d'après « 4*M3 (Φ16mm) », s_max d'après la batterie annoncée 6S. « HQ J37 » : HQProp Juicy J37 4.9x3.7x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. Courant maximal non saisi : publié pour la gamme (« environ 45 A »), pas pour ce KV, dont l'essai atteint 46,57 A. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee", "courant_gamme"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -864,6 +883,7 @@
         "url": "https://www.axisflying.com/products/5inch-brushless-economic-fpv-motor-ae2207-v2",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-08.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Le texte de la page décrit les autres KV ; valeurs de cette pièce prises sur les images du 2050KV. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -904,6 +924,7 @@
         "url": "https://www.axisflying.com/products/c227-5-inch-c2207-1960kv-brushless-motor",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/C22705.jpg"],
         "remarque": "Caractéristiques lues sur l'image de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Plage S : la fiche et l'image disent « 4-6S », le titre de la page « 6-8S » ; fiche retenue. Hélice d'essai notée « 5*5 » tripale, sans marque : dimensions reprises telles quelles. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_contradictoire"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -984,6 +1005,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/t-motor-velox-v3-2207-1750kv-motor",
         "remarque": "Courant maximal annoncé pour 60 s.",
+        "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1030,6 +1052,7 @@
         "type": "fabricant",
         "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1404",
         "remarque": "Essais au point « Max » saisis à 100 %. « HQ 3.5*2 » et « HQ 3.5*2.5 » rapprochées des HQProp T3.5x2x3 et T3.5x2.5x3 ; la GF3520, de mêmes dimensions que la première, donne plus de poussée et n’est pas saisie.",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1075,7 +1098,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1404",
-        "remarque": "Essais au point « Max » saisis à 100 %. « HQ 3.5*2 » et « HQ 3.5*2.5 » rapprochées des HQProp T3.5x2x3 et T3.5x2.5x3 ; la GF3520, de mêmes dimensions que la première, donne plus de poussée et n’est pas saisie.",
+        "remarque": "Essais au point « Max » saisis à 100 %. « HQ 3.5*2 » et « HQ 3.5*2.5 » rapprochées des HQProp T3.5x2x3 et T3.5x2.5x3 ; la GF3520, de mêmes dimensions que la première, donne plus de poussée et n’est pas saisie. Courant maximal annoncé à 4S pour de petites hélices (BUG-008).",
+        "reserves": ["helice_rapprochee", "courant_autre_essai"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1121,7 +1145,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1404",
-        "remarque": "Essais au point « Max » saisis à 100 %. « GF3520 » est la Gemfan Hurricane 3520-3 ; « HQ 3.5*2.5 » rapprochée de la HQProp T3.5x2.5x3.",
+        "remarque": "Essais au point « Max » saisis à 100 %. « GF3520 » est la Gemfan Hurricane 3520-3 ; « HQ 3.5*2.5 » rapprochée de la HQProp T3.5x2.5x3. Courant maximal annoncé à 4S pour de petites hélices (BUG-008).",
+        "reserves": ["helice_rapprochee", "courant_autre_essai"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1165,6 +1190,7 @@
           "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/10.jpg"
         ],
         "remarque": "Fiche et essais lus sur des images. Hélices d’essai « DT90-3 » et « DT90-4 » : marque non écrite dans le tableau ; les hélices de 90 mm HQProp et Gemfan à trois pales ont les mêmes dimensions, comme la HQProp DT90MMX4 à quatre pales. Entraxe : cercle de 12 mm du plan.",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1224,7 +1250,8 @@
           "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/09.jpg",
           "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/10.jpg"
         ],
-        "remarque": "Fiche et essais lus sur des images. Hélices d’essai « DT90-3 » et « DT90-4 » : marque non écrite dans le tableau ; les hélices de 90 mm HQProp et Gemfan à trois pales ont les mêmes dimensions, comme la HQProp DT90MMX4 à quatre pales. Entraxe : cercle de 12 mm du plan. Poids annoncé « 22.8g±5g ».",
+        "remarque": "Fiche et essais lus sur des images. Hélices d’essai « DT90-3 » et « DT90-4 » : marque non écrite dans le tableau ; les hélices de 90 mm HQProp et Gemfan à trois pales ont les mêmes dimensions, comme la HQProp DT90MMX4 à quatre pales. Entraxe : cercle de 12 mm du plan. Poids annoncé « 22.8g±5g » sur l’image, à ± 0,5 g dans le texte : contradictoire.",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1285,6 +1312,7 @@
           "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/10.jpg"
         ],
         "remarque": "Fiche et essais lus sur des images. Hélices d’essai « DT90-3 » et « DT90-4 » : marque non écrite dans le tableau ; les hélices de 90 mm HQProp et Gemfan à trois pales ont les mêmes dimensions, comme la HQProp DT90MMX4 à quatre pales. Entraxe : cercle de 12 mm du plan. Page : « Old version ».",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1323,7 +1351,8 @@
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/motor-c206-6s",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2610/28/photo/03.jpg"],
-        "remarque": "Fiche et essais lus sur une image. Poids annoncé SANS les câbles. Hélice d’essai « GF 3630-3 ». Entraxe : cercle de 12 mm du plan. Seule la tension « 6S » est annoncée : pas de minimum saisi.",
+        "remarque": "Fiche et essais lus sur une image. Poids annoncé SANS les câbles. Hélice d’essai « GF 3630-3 ». Entraxe : cercle de 12 mm du plan. Seule la tension « 6S » est annoncée : pas de minimum saisi. Le texte de la page (22 g avec câbles, environ 21,5 A, 2500KV) contredit l’image retenue (23,5 g, 34,74 A).",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1365,7 +1394,8 @@
           "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/C15504.jpg",
           "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/C15505.jpg"
         ],
-        "remarque": "Fiche et essais lus sur des images. Courant maximal absent : la fiche publie 16,07 A, relevés avec une hélice 2520, et ses propres essais montent à 18,63 A avec l’hélice de 3,5 pouces. Entraxe : cercle de 9 mm du plan. Hélice d’essai « T3.5*2.5*3 », de mêmes dimensions que la HQProp T3.5x2.5x3.",
+        "remarque": "Fiche et essais lus sur des images. Courant maximal absent : la fiche publie 16,07 A, relevés avec une hélice 2520, et ses propres essais montent à 18,63 A avec l’hélice de 3,5 pouces. Entraxe : cercle de 9 mm du plan. Hélice d’essai « T3.5*2.5*3 », de mêmes dimensions que la HQProp T3.5x2.5x3. La fiche publie aussi « Max current 18,63 A » avec la T3.5x2.5x3.",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1443,6 +1473,7 @@
         "url": "https://www.axisflying.com/products/fpv-brushless-motor-c224-22045",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c224.jpg"],
         "remarque": "Fiche et essais lus sur une image. Courant maximal absent : 24,09 A est publié sur une ligne commune aux 2300 et 3500KV. Plage S : le texte annonce « 2300KV @6S », l’image « 4-6S » pour les deux KV ; seul le maximum est saisi. Hélice d’essai « D90-3B » : la page conseille Gemfan D90-3 ou HQ D90-3, de mêmes dimensions. Au point 50 %, tension imprimée « 2385 » pour 23,85 V.",
+        "reserves": ["s_contradictoire", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1497,6 +1528,7 @@
         "url": "https://www.axisflying.com/products/fpv-brushless-motor-c224-22045",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c224.jpg"],
         "remarque": "Fiche et essais lus sur une image. Hélice d’essai « GF3630 » : Gemfan Hurricane 3630-3. Point 70 % en 4S non saisi : poussée imprimée « 42565 ». Une fiche en 4S (18,48 A) et une en 6S (34 A) : le plus fort courant est saisi, comme les deux bornes de tension.",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1535,6 +1567,7 @@
         "url": "https://www.axisflying.com/products/fpv-brushless-motor-c224-22045",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c224.jpg"],
         "remarque": "Fiche et essais lus sur une image. Courant maximal absent : 24,09 A est publié sur une ligne commune aux 2300 et 3500KV et reste sous le courant d’essai (30,71 A). Tension « 3500 KV is for 4S » d’après le texte de la page. Hélice d’essai « D90-3B » : la page conseille Gemfan D90-3 ou HQ D90-3, de mêmes dimensions.",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1680,7 +1713,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-speedx2-2105-5-2450kv-2650kv-3450kv-motor/",
-        "remarque": "Essais non publiés en texte.",
+        "remarque": "Essais publiés seulement en image. Courant maximal de 31,7 A relevé à 16 V avec une hélice de 6 pouces, d’après ce tableau ; la page écrit « (5S) ».",
+        "reserves": ["courant_autre_essai"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1702,7 +1736,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-speedx2-2105-5-2450kv-2650kv-3450kv-motor/",
-        "remarque": "Essais non publiés en texte.",
+        "remarque": "Essais publiés seulement en image. Courant maximal de 34,9 A relevé à 16 V avec une hélice de 6 pouces, d’après ce tableau ; la page écrit « (5S) ».",
+        "reserves": ["courant_autre_essai"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1724,7 +1759,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-speedx2-2105-5-2450kv-2650kv-3450kv-motor/",
-        "remarque": "Essais non publiés en texte.",
+        "remarque": "Essais publiés seulement en image, avec « GF D90*3 » : saisie prévue au 041.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1746,7 +1781,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-speedx2-1804-2450kv-3450kv-motor/",
-        "remarque": "Essais non publiés en texte.",
+        "remarque": "Essais publiés seulement en image, avec « GF D90*3 » : saisie prévue au 041.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1768,7 +1803,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-speedx2-1804-2450kv-3450kv-motor/",
-        "remarque": "Essais non publiés en texte.",
+        "remarque": "Essais publiés seulement en image, avec « GF D90*3 » : saisie prévue au 041.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2340,6 +2375,7 @@
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/59.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
+        "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2390,6 +2426,7 @@
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/59.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
+        "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2440,6 +2477,7 @@
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/59.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
+        "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2482,6 +2520,7 @@
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/55.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. La fiche du fabricant dit « 1~2S », avec des essais à 7,4 V ; Pyrodrone écrit « 1S ».",
+        "reserves": ["helice_rapprochee", "courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2523,6 +2562,7 @@
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/55.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
+        "reserves": ["helice_rapprochee", "courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2564,6 +2604,7 @@
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/55.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
+        "reserves": ["helice_rapprochee", "courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2616,6 +2657,7 @@
         "url": "https://pyrodrone.com/products/rcinpower-gts-v3-1003-10000kv-brushless-fpv-drone-motor-teal-blue-pink-1",
         "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
+        "reserves": ["helice_rapprochee", "courant_bref", "autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2667,6 +2709,7 @@
         "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-18000kv-brushless-fpv-drone-motor-teal-blue-pink",
         "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
+        "reserves": ["helice_rapprochee", "courant_bref", "autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2718,6 +2761,7 @@
         "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-22000kv-brushless-fpv-drone-motor-teal-blue-pink",
         "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
+        "reserves": ["helice_rapprochee", "courant_bref", "autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2754,6 +2798,7 @@
         "url": "https://pyrodrone.com/products/t-motor-m0703-19000kv-tinywhoop-brushless-motor",
         "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m0703-19000kv"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes.",
+        "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2816,6 +2861,7 @@
         "url": "https://pyrodrone.com/products/t-motor-m0802-0802-25000kv-fpv-drone-motor-blue",
         "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m0802-ii-22000kv", "https://www.hobbyrc.co.uk/t-motor-m0802ii-22000kv-whoop-motor"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Tableau marqué « 22000KV », identique chez Rotorama sous le nom M0802II, malgré l’adresse « 25000kv ». Courant maximal contradictoire (4,4 A chez Pyrodrone, 5,39 A chez HobbyRC) : non rempli. s_max déduit de la tension annoncée (4,2 V). Essai avec Gemfan 1220-4 écarté : rendement publié incohérent.",
+        "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2876,6 +2922,7 @@
         "url": "https://newbeedrone.com/products/t-motor-m1002-18000kv-motor",
         "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m1002-18000kv", "https://www.kiwiquads.co.nz/product/t-motor-m1002-18000kv-brushless-motor-for-75mm-tinywhoop"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes. Hélice d’essai « GF40MM-2 » : Gemfan 1610-2. Les autres chiffres publiés pour le M1002 concernent les 19000KV et 22000KV.",
+        "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
     },

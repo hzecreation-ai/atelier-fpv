@@ -1,6 +1,8 @@
+import fr from '@/i18n/fr.json';
+
 import { FICHIERS_CATALOGUE } from './chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale, tableauFictif } from './pieces-de-test';
-import { schemaFichierCatalogue } from './schema';
+import { CODES_RESERVE, schemaFichierCatalogue } from './schema';
 import { avertissementsCatalogue, verifierCatalogue } from './verification';
 
 const AUJOURDHUI = '2026-12-25';
@@ -83,6 +85,15 @@ describe('catalogue livré avec l’appli', () => {
       return essai_a > courant_max_a ? [`${p.id} : essai à ${essai_a} A, annoncé ${courant_max_a} A`] : [];
     });
     expect(sousEstimes).toEqual([]);
+  });
+
+  it('pose « poids_a_20g » sur les 15 batteries Tattu annoncées à ± 20 g, et sur aucune autre pièce', () => {
+    const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
+    const reservees = pieces.filter((p) => p.source.reserves?.includes('poids_a_20g'));
+    expect(reservees).toHaveLength(15);
+    expect(reservees.every((p) => p.categorie === 'batterie' && p.marque === 'Tattu')).toBe(true);
+    // Une remarque « ± 20 g » ajoutée plus tard sans son code doit être vue.
+    expect(pieces.filter((p) => p.source.remarque?.includes('± 20 g'))).toEqual(reservees);
   });
 
   it('affiche les points à relire, sans échouer', () => {
@@ -220,6 +231,54 @@ describe('verifierCatalogue', () => {
     const problemes = verifierMoteurs(moteur);
     expect(problemes.length).toBeGreaterThan(0);
     expect(problemes[0]).toContain(attendu);
+  });
+});
+
+describe('réserves (ADR 0005)', () => {
+  const verifier = (categorie: string, reserves: string[], caracteristiques: object = {}) => {
+    const source = { type: 'mesure_porteur', verifie_le: '2026-12-01', reserves };
+    const piece = pieceMinimale(categorie, { caracteristiques, source });
+    return verifierCatalogue({ ...VIDE, [categorie]: fichierFictif([piece]) }, AUJOURDHUI);
+  };
+
+  it('a un texte pour chaque code, et un code pour chaque texte', () => {
+    expect(Object.keys(fr.cat.reserve).sort()).toEqual([...CODES_RESERVE].sort());
+  });
+
+  it.each<[string, string[], object]>([
+    ['moteur', ['s_max_deduit', 'courant_bref', 'courant_autre_essai'], { s_max: 6, courant_max_a: 30 }],
+    ['moteur', ['s_max_ambigu', 'courant_gamme', 'kv_contradictoire'], {}],
+    ['moteur', ['helice_rapprochee'], { poussee: [tableauFictif()] }],
+    ['chassis', ['pile_30_deconseillee', 'poids_avec_tpu'], { entraxes_pile_mm: [[20, 20], [30.5, 30.5]] }],
+    ['batterie', ['poids_a_20g'], {}],
+    ['helice', ['pas_contradictoire'], { pas_po: 3.6 }],
+    ['camera', ['format_ambigu', 'support_19', 'alimentation'], {}],
+    ['vtx', ['autre_entraxe', 'poids_sans_antenne', 'poids_sans_cable'], { entraxe_mm: [20, 20] }],
+    ['recepteur', ['poids_recepteur_seul', 'poids_approche'], {}],
+    ['esc', ['poids_avec_dissipateur'], {}],
+  ])('accepte sur « %s » : %j', (categorie, reserves, caracteristiques) => {
+    expect(verifier(categorie, reserves, caracteristiques)).toEqual([]);
+  });
+
+  it.each<[string, string[], object, string]>([
+    ['chassis', ['poids_a_20g'], {}, 'impossible pour la catégorie chassis'],
+    ['esc', ['courant_autre_essai'], {}, 'impossible pour la catégorie esc'],
+    ['fc', ['pile_30_deconseillee'], {}, 'impossible pour la catégorie fc'],
+    ['moteur', ['courant_autre_essai'], {}, 'demande courant_max_a'],
+    ['moteur', ['courant_bref'], {}, 'demande courant_max_a'],
+    ['moteur', ['courant_gamme'], { courant_max_a: 30 }, "demande l'absence de courant_max_a"],
+    ['moteur', ['kv_contradictoire'], { kv: 1800 }, "demande l'absence de kv"],
+    ['moteur', ['helice_rapprochee'], {}, 'demande poussee'],
+    ['moteur', ['s_max_deduit'], { s_min: 4 }, 'demande s_max'],
+    ['fc', ['s_max_ambigu'], { s_max: 6 }, "demande l'absence de s_max"],
+    ['chassis', ['pile_30_deconseillee'], { entraxes_pile_mm: [[20, 20]] }, 'demande une pile de 30,5 mm'],
+    ['camera', ['format_ambigu'], { format: 'nano' }, "demande l'absence de format"],
+    ['helice', ['pas_contradictoire'], {}, 'demande pas_po'],
+    ['vtx', ['autre_entraxe'], {}, 'demande entraxe_mm'],
+    ['vtx', ['poids_avec_antenne', 'poids_sans_antenne'], {}, 'réserves contraires'],
+    ['chassis', ['poids_avec_tpu', 'poids_sans_tpu'], {}, 'réserves contraires'],
+  ])('refuse sur « %s » : %j avec %j', (categorie, reserves, caracteristiques, attendu) => {
+    expect(verifier(categorie, reserves, caracteristiques)).toEqual([expect.stringContaining(attendu)]);
   });
 });
 

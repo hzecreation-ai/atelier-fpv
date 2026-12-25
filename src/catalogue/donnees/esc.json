@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "esc-speedybee-bls-55a-30x30",
@@ -75,6 +75,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-v3-bl32-50a-4-in-1-esc/",
         "remarque": "Poids avec dissipateur.",
+        "reserves": ["poids_avec_dissipateur"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -113,6 +114,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/",
+        "remarque": "Annoncé « Discontinued » sur la page.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -209,6 +211,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-taker-h60-mini-am32-60a-4in1-esc/",
         "remarque": "Poids avec dissipateur.",
+        "reserves": ["poids_avec_dissipateur"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -477,6 +480,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/",
+        "remarque": "Annoncé « Discontinued » sur la page.",
         "verifie_le": "2026-12-25"
       }
     },
