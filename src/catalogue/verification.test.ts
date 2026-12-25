@@ -62,6 +62,18 @@ describe('catalogue livré avec l’appli', () => {
     expect(mesures.filter(({ g_par_w, minimum }) => g_par_w < minimum || g_par_w > 6)).toEqual([]);
   });
 
+  // Une pièce livrée ne se supprime plus : la même saisie sous deux identifiants doit être vue avant.
+  // `failing` : deux doublons connus (revue du 008) ; remettre `it` une fois réunis.
+  it.failing('ne contient pas deux fois la même pièce (même page, même poids, même KV)', () => {
+    const vues = new Map<string, string[]>();
+    for (const piece of Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces)) {
+      const kv = piece.categorie === 'moteur' ? piece.caracteristiques.kv : undefined;
+      const cle = [piece.categorie, piece.source.url, piece.poids_g, kv].join('|');
+      vues.set(cle, [...(vues.get(cle) ?? []), piece.id]);
+    }
+    expect([...vues.values()].filter((ids) => ids.length > 1)).toEqual([]);
+  });
+
   // Un ESC choisi sur ce courant serait jugé suffisant à tort : ne pas saisir le courant de la fiche.
   it('n’annonce jamais un courant maximal inférieur à l’essai du même moteur', () => {
     const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
