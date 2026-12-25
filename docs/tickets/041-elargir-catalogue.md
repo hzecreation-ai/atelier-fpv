@@ -52,6 +52,8 @@ Départ : 447 pièces avec le 007 et le 008. L'ordre part des lacunes, puis des 
 | 041-9 | Moteurs 3,5 pouces et whoops | idem | 45 |
 | 041-10 | Whoops : châssis, hélices, batteries | voir ci-dessus | 55 |
 
+**SpeedyBee, sans priorité** : 17 cartes et ESC du catalogue sont marqués « Discontinued » sur le site du fabricant, comme toutes les pages de ce type ouvertes, même récentes (043). Rien ne prouve qu'ils ne se vendent plus : ils restent au catalogue. Aux lots 041-1 et 041-5, ajouter les modèles SpeedyBee manquants comme ceux des autres marques. Une carte ou un ESC SpeedyBee **sans** ce mot : le dire au PO, le mot aurait alors un vrai sens.
+
 Total : environ 510 pièces, soit un catalogue d'environ 950. Les moteurs passent tard : c'est la catégorie la mieux fournie, et chaque tableau de poussée se relit point par point.
 
 **En parallèle** : jamais deux lots sur la même catégorie, donc le même fichier. Au départ, 041-1, 041-2, 041-3 et 041-4 peuvent tourner ensemble. 041-5 attend 041-1 ; 041-9 attend 041-8 ; 041-10 attend 041-3, 041-6 et 041-7. Le 039 (moteurs) ne tourne pas en même temps que 041-8 ou 041-9.

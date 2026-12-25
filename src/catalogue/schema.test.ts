@@ -111,6 +111,23 @@ describe('pièce refusée', () => {
   });
 });
 
+describe('réserves (ADR 0005)', () => {
+  const avecReserves = (reserves: unknown) =>
+    moteurFictif({ source: { type: 'mesure_porteur', verifie_le: '2026-12-01', reserves } });
+
+  it('accepte plusieurs codes connus', () => {
+    expect(champsRefuses(avecReserves(['s_max_deduit', 'courant_bref']))).toEqual([]);
+  });
+
+  it.each([
+    ['liste vide', [], 'source.reserves'],
+    ['code en double', ['s_max_deduit', 's_max_deduit'], 'source.reserves'],
+    ['code inconnu', ['poids_incertain'], 'source.reserves.0'],
+  ])('refuse : %s', (_cas, reserves, champ) => {
+    expect(champsRefuses(avecReserves(reserves))).toEqual([champ]);
+  });
+});
+
 describe('rôles intégrés refusés (ADR 0011)', () => {
   it.each([
     ['liste vide', 'fc', { roles_integres: [] }, 'roles_integres'],

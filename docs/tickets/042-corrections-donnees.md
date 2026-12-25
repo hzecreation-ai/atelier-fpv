@@ -45,7 +45,7 @@ Restent au 014 : écrans, formulaire, brouillon (ADR 0013), bornes de plausibili
 - [ ] Deux builds avec la même pièce corrigée : les deux suivent. Rétablir : les deux reprennent le catalogue.
 - [ ] Un build renvoie à l'identifiant du catalogue ; le dépôt refuse de poser une correction. Un renvoi vers une correction, dans un fichier modifié à la main, mène à la pièce d'origine corrigée.
 - [ ] L'instantané d'un quad ne change ni à la correction ni au rétablissement.
-- [ ] Pièce introuvable ou illisible : signalée pour son rôle, le reste du build est rendu.
+- [ ] Pièce introuvable ou illisible : signalée pour son rôle, le reste du build est rendu. **Sa ligne est gardée, avec une pièce vide**, jamais retirée : sinon les contrôles liraient l'ESC de la carte et diraient « ok » à tort (B1 du 038). Test : ESC à part introuvable et carte avec ESC intégré → contrôles 3, 4 et 5 « non vérifié », poids « manquante ».
 
 ### Base et sauvegarde
 - [ ] Aucune migration, aucune nouvelle version de format, `reference-v1.json` inchangé.

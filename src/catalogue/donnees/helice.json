@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "helice-gemfan-hurricane-51433-3",
@@ -456,6 +456,7 @@
         "url": "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw",
         "urls_complementaires": ["https://team-blacksheep.com/products/product:3843", "https://www.racedayquads.com/products/gemfan-hurricane-mck-51466-3-v2-tri-blade-5-1-prop-4-pack-choose-color"],
         "remarque": "La boutique écrit « 131.8mm (5.1\"~) » : pouces publiés repris. La page Gemfan ne donne pas de caractéristiques. TBS (131,8 mm, pas 3,6, 4,2 g) et RaceDayQuads (5,1, pas 3,6, 4,2 g) confirment ; Rotorvillage annonce un pas de 4,6, écarté.",
+        "reserves": ["pas_contradictoire"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1031,7 +1032,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/gemfan-40mm-2-tiny-whoop-props.html",
-        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Aussi vendue sous le nom 40MM-2.",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Aussi vendue sous le nom 40MM-2. Poids « Approx. » sur la page.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1127,6 +1129,7 @@
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/gemfan1811-3mircodronepropforbetafpvmeteor65pro.html",
         "remarque": "Diamètre converti de 45 mm (1,77 pouce). Pas publié 1,8, le nom dit 1,1.",
+        "reserves": ["pas_contradictoire"],
         "verifie_le": "2026-12-25"
       }
     },
