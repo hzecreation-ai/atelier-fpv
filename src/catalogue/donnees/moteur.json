@@ -1,0 +1,41 @@
+{
+  "versionCatalogue": "2026.12.1",
+  "pieces": [
+    {
+      "id": "moteur-iflight-xing2-2207-1855kv",
+      "categorie": "moteur",
+      "nom": "XING2 2207 1855KV",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 31.6,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1855,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 35.08,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 24,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 713, "courant_a": 7.53 },
+              { "gaz_pct": 60, "poussee_g": 909, "courant_a": 10.56 },
+              { "gaz_pct": 70, "poussee_g": 1081, "courant_a": 15.36 },
+              { "gaz_pct": 80, "poussee_g": 1231, "courant_a": 20.3 },
+              { "gaz_pct": 90, "poussee_g": 1334, "courant_a": 26.13 },
+              { "gaz_pct": 100, "poussee_g": 1436, "courant_a": 33.53 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464",
+        "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-1855KV.png", "https://shop.iflight.com/nazgul-5140-tri-blades-cw-ccw-propellers-3sets-6-pairs-pro964"],
+        "verifie_le": "2026-12-25"
+      }
+    }
+  ]
+}
