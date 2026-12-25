@@ -12,6 +12,7 @@ import {
   JOURS_AVANT_RAPPEL_STOCKAGE_MAX,
   JOURS_RAPPELS_PLANIFIES,
 } from '../parametres';
+import { estProposable } from './etats';
 import { MS_PAR_HEURE, type Fuseau } from './fuseau';
 
 export type BatterieARappeler = Pick<Batterie, 'id' | 'etat' | 'chargee_depuis'>;
@@ -143,7 +144,7 @@ function planifierType(
 /**
  * Notifications à planifier, dans l'ordre : au plus une par jour et par type à partir de la
  * première échéance, avec toutes les batteries déjà échues, sur 7 jours de rappel au plus.
- * Une batterie retirée n'en déclenche aucune.
+ * Une batterie retirée, ou dont l'état est inconnu, n'en déclenche aucune.
  *
  * - Heure : 18 h, ou l'heure de l'échéance si elle tombe entre 18 h et 21 h
  *   (jamais de rappel avant X jours complets).
@@ -174,7 +175,7 @@ export function planifierRappels(options: {
   return [
     ...planifier(
       'stockage',
-      batteries.filter(({ etat }) => etat !== 'gonflee' && etat !== 'retiree'),
+      batteries.filter(({ etat }) => estProposable(etat)),
     ),
     ...planifier(
       'gonflee',

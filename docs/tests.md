@@ -70,6 +70,14 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `src/i18n/batteries.test.ts` | textes assemblés, singulier et pluriel, aucune invitation à recharger une gonflée |
 | `tests/outillage/textes-batteries.test.ts` | bloc `bat` de `fr.json` identique au tableau §6.6 des besoins |
 
+### Raccord de la marque « chargée » (ticket 035)
+Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/donnees/charge.test.ts` | cas du PO en base (sql.js), toutes les suites de 4 actions, dates égales ou passées, échec au milieu sans trace, état inconnu écarté et signalé |
+| `src/domaine/batteries/rappels.test.ts` | complété : aucun rappel pour un état inconnu |
+
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
 
