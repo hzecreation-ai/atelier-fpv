@@ -612,7 +612,7 @@
       "categorie": "recepteur",
       "nom": "SuperX Nano ELRS",
       "marque": "BETAFPV",
-      "classes": ["5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 1.45,
       "caracteristiques": {},
       "source": {
@@ -642,7 +642,7 @@
       "categorie": "recepteur",
       "nom": "Crossfire Micro RX V2",
       "marque": "TBS",
-      "classes": ["5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 3.2,
       "caracteristiques": {},
       "source": {
@@ -678,7 +678,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.team-blacksheep.com/product/crossfire-nano-se",
-        "remarque": "La page ne dit pas si l'antenne est comprise dans le poids.",
+        "remarque": "Semble être le Crossfire Nano RX, vendu avec l'antenne Immortal-T V2 ; même poids. La page ne dit pas si l'antenne est comprise dans le poids.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -833,7 +833,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/ExpressLRS-ELRS-Dualband-Diversity-Receiver-Pro2300",
-        "remarque": "Poids annoncé à ± 0,5 g. La page ne dit pas si l'antenne est comprise dans le poids.",
+        "remarque": "Appelé « GemX » dans le tableau de la page. Poids annoncé à ± 0,5 g. La page ne dit pas si l'antenne est comprise dans le poids.",
         "verifie_le": "2026-12-25"
       }
     },

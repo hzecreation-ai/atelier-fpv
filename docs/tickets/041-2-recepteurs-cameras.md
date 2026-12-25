@@ -27,7 +27,9 @@ Ajouter environ 30 récepteurs et 30 caméras, avec une source lue pour chacun. 
 
 ### Sources
 - 65 pièces lues chez le fabricant. 6 chez un revendeur : Caddx et Walksnail dans la boutique TBS, FrSky XM+ chez BETAFPV. Baby Ratel 2 et Ratel 2 ont une seconde source, Flywoo, aux mêmes valeurs.
-- `robots.txt` lu avant chaque site. **RadioMaster, BETAFPV et RunCam répondent maintenant** sans vérification anti-robot : la liste des sites illisibles de la fiche 041 est à mettre à jour.
+- `robots.txt` lu avant chaque site.
+- **RadioMaster, BETAFPV, RunCam et HDZero** : pages lues le 2026-12-25 de 19 h 45 à 20 h 01, avec un script qui s'annonçait `catalogue-reader/1.0`, sans dire qu'il servait une IA. Aucun refus à ce moment. **Plus tard le même jour, la QA y a reçu une erreur 403 avec vérification anti-robot** : leur accès n'est pas stable. Plus aucune demande chez eux ; ils restent dans la liste des sites illisibles du 041 (RunCam et HDZero, qui n'y sont pas nommés, sont à y ajouter).
+- **Consigne du `robots.txt`** de RadioMaster, BETAFPV, RunCam et Caddx (Shopify) : « Agents must: Identify agent-initiated requests using the integration's required identity and authentication mechanisms », avec renvoi à une page `agents.md`, non ouverte. Le même fichier déclare les pages produits « crawlable » et les autorise (`Allow: /`). Lecture retenue par le chef de projet : la consigne vise les intégrations d'achat (panier, paiement), pas la simple lecture d'une fiche. Les 24 pièces lues chez RadioMaster, BETAFPV, RunCam et HDZero sont donc gardées.
 - Contrôle par script après saisie : poids et tensions de chaque pièce retrouvés dans le texte de sa page.
 
 ### Points d'attention pour la revue
@@ -66,7 +68,7 @@ Ajouter environ 30 récepteurs et 30 caméras, avec une source lue pour chacun. 
 
 ### Vu dans les pièces existantes, non corrigé
 - `recepteur-happymodel-es900-dual-rx` : marque « HappyModel », « Happymodel » partout ailleurs. Un filtre par marque en ferait deux.
-- **Relues chez le fabricant, valeurs identiques** ; leur source peut passer de `boutique` à `fabricant`, et celles des listes « à relire » en sortir :
+- **Relues chez le fabricant, valeurs identiques**. Ces sites refusant de nouveau la lecture, la QA n'a pas pu le confirmer : **leur source ne change pas**, et elles restent dans les listes « à relire » où elles figurent :
   - RadioMaster RP2 (la page s'appelle maintenant « RP2 V2 »), RP4TD, XR1, XR2, XR3 ; BETAFPV ELRS Nano 2.4G ;
   - BETAFPV C03 et Air Camera (une seule page pour les deux formats d'image) ; RunCam Nano 2 et Racer Nano 4 ; HDZero Lux et Eco ;
   - Caddx Ratel Pro : poids et largeur seulement.
@@ -92,6 +94,17 @@ Poids à relever pour toutes. Il est peut-être dans une image : aucune n'a ét�
 | 13 | RunCam SkyGuy Max | https://runcam.com/products/skyguy-max-2-4g-expresslrs-elrs-receiver | avec ou sans antenne |
 | 14 | Axisflying RX Diversity | https://www.axisflying.com/products/rx-diversity-receiver-915mhz-868mhz-24g-dual-rx-elrs-for-rc-airplane-fpv-long-range-drones-diy-parts | un poids par version |
 | 15 | iFlight ELRS 100mW Dualband | https://shop.iflight.com/ExpressLRS-ELRS-Dualband-Diversity-Receiver-Pro2300 | pesée réelle, si tu l'as : la page se contredit |
+
+### Pièces lues une seule fois (29)
+Non relues par la QA. À relire quand les sites l'accepteront, ou par le porteur, **au plus tard avant la publication publique**. À reporter dans la liste « tickets précédents » du 041.
+
+| Site | Pièces |
+|---|---|
+| RadioMaster (9) | RP1 V2, RP3 V2, RP3-H, RP4TD-M, XR4, DBR4, Bandit BR1, Bandit BR3, R81 V2 |
+| BETAFPV (8) | ELRS Lite antenne plate et antenne tour, SuperD 2.4G et 868/915MHz, SuperX Mono et Nano, caméra C04, FrSky XM+ |
+| RunCam (6) | Nano 4, Phoenix 2, Phoenix 2 Nite, Phoenix 2 SP V3, Phoenix 2 Special Edition, Robin 3 |
+| HDZero (1) | Nano V2 |
+| GEPRC (5), erreur 520 pendant la QA | 915M/2.4G Gemini Xrossband, DUAL 915M PA500, Nano 915M V2, LINKFLOW LR20 Dual-Band et Gemini Xrossband |
 
 ### Comment tester
 `npm ci`, `npx jest src/catalogue`, puis `npm run verifier`.
@@ -154,3 +167,18 @@ Sur les 6 pièces lues chez un revendeur, 5 sont relues ; il manque la XM+. Autr
 ### Non vérifié
 - Les 29 pièces ci-dessus ; les poids donnés seulement en image (aucune image ouverte).
 - CI (pas de dépôt distant). Appareil : aucun écran dans ce ticket.
+
+## Réponses du PO (2026-12-25) [P]
+1. **Antenne non précisée, 12 récepteurs** : **rien à montrer**. Quelques grammes, sous le seuil de 10 g.
+2. **Pico Razer, 12 × 12 mm** : **pas de code**. Le format reste absent et le contrôle caméra dit « non vérifié », ce qui est prudent. À revoir si d'autres caméras de ce format arrivent.
+3. **Support 22 → 28 mm** (Falkor 3, Mini Toothless 2) : **pas de code**. Sur un châssis standard, le contrôle 7 parle déjà de l'adaptateur à vérifier.
+4. **Crossfire Sixty9** : laissé de côté, pas de changement du modèle pour une seule pièce.
+5. **Crossfire Nano RX SE** (M2) : **gardée**, comme le Nano RX. TBS la vend sous sa propre référence, avec une page et un poids publiés ; les deux font 0,5 g, aucun calcul ne change. Que ce soit le même récepteur reste une déduction : rien à afficher. Remarque interne : « Semble être le Crossfire Nano RX, vendu avec l'antenne Immortal-T V2 ; même poids. »
+
+## Suites de la revue (2026-12-25)
+- **I1, I2** : section « Sources » corrigée, 29 pièces lues une seule fois listées plus haut.
+- **M1** : `3.5po` ajouté au SuperX Nano et au Crossfire Micro RX V2. Pour le SuperX Nano, BETAFPV conseille « 5'' + drones » : c'est notre classement, pas le sien.
+- **M2** : Crossfire Nano RX SE gardé (réponse 5 du PO), rapprochement avec le Nano RX écrit en remarque, sans réserve nouvelle.
+- **M3** : nom « GemX » en remarque de l'iFlight 100mW Dualband Diversity.
+- Branche mise à jour avec `develop`. Aucune page rouverte.
+- Types et lint sans erreur, **74 suites, 3494 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
