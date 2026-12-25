@@ -78,6 +78,37 @@ describe('arrêt ou refus au milieu', () => {
     },
   );
 
+  /** Rappels en place si l'appli est tuée après chaque nombre d'écritures, une fois `changer` appliqué. */
+  async function etatsSiTuee(ecritures: number, changer: (p: Awaited<ReturnType<typeof preparer>>, id: string) => unknown) {
+    const etats: string[][] = [];
+    for (let permises = 0; permises <= ecritures; permises++) {
+      const p = await preparer();
+      const { id } = await p.creer();
+      await p.depots.batteries.marquerChargee(id);
+      await p.replanifier();
+      await changer(p, id);
+      let faites = 0;
+      p.reglages.agir = () => (faites++ < permises ? Promise.resolve() : new Promise(() => {}));
+      void p.replanifier();
+      await jest.advanceTimersByTimeAsync(20);
+      etats.push(p.poses().map((r) => r.id.slice(PREFIXE_RAPPEL_BATTERIE.length)));
+    }
+    return etats;
+  }
+
+  it('batterie devenue gonflée : jamais un ancien rappel de stockage à côté d’un rappel « gonflée »', async () => {
+    const etats = await etatsSiTuee(14, ({ depots }, id) => depots.batteries.changerEtat(id, 'gonflee'));
+    const melanges = etats.filter((ids) => ids.some((i) => i.startsWith('stockage')) && ids.some((i) => i.startsWith('gonflee')));
+    expect(melanges).toEqual([]);
+    expect(etats[14]).toHaveLength(7);
+    expect(etats[14].every((i) => i.startsWith('gonflee'))).toBe(true);
+  });
+
+  it('délai allongé de 2 à 5 jours : au moins quatre rappels communs restent en place à tout instant', async () => {
+    const etats = await etatsSiTuee(10, ({ depots }) => depots.reglages.ecrire('jours_rappel_stockage', '5'));
+    expect(Math.min(...etats.map((ids) => ids.length))).toBe(4);
+  });
+
   it('téléphone qui refuse toute nouvelle planification : les rappels déjà justes restent en place (027a, B1)', async () => {
     const { depots, attente, reglages, replanifier, creer, poses } = await preparer();
     await depots.batteries.marquerChargee((await creer()).id);

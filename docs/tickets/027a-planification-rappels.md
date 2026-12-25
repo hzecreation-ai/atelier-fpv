@@ -77,6 +77,7 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 ### Limite connue
 - Heure du téléphone corrigée sans rouvrir l'appli : les rappels gardent leur mauvaise date jusqu'à la prochaine ouverture (037).
 - Rappel en retard : si Android tarde à l'afficher et que l'appli est ouverte entre-temps, il est annulé et le suivant arrive le lendemain (M1, accepté par le PO). À revoir si l'essai montre un retard habituel de plus de 15 minutes [P].
+- Appli tuée pendant un vrai changement (fuseau, délai, état) : les rappels périmés partent avant l'arrivée des nouveaux, il peut donc en manquer jusqu'à la prochaine ouverture. Ceux communs aux deux plannings restent. Accepté : voir « Contrôle des corrections ».
 
 ### Pour la livraison
 Build hors Expo Go : régler le module de configuration (icône Android ; `enableRemoteNotifications: false` pour ne pas demander le « push » sur iPhone).
@@ -153,3 +154,29 @@ Preuve relue dans le code de la 58.1.12 : à l'import, deux avertissements et au
 
 ### Non vérifié
 Appareil (Android et iPhone), CI (pas de dépôt distant). Thème, police, petit écran : sans objet.
+
+## Contrôle des corrections (QA, 2026-12-25)
+
+**Verdict : vert.** Relu : 67e53b7..8914797, puis tests lancés sur le tout réuni avec `develop` (2a9ed5c). Ce verdict remplace le rouge ci-dessus. Code de production non modifié.
+
+| Point | Résultat |
+|---|---|
+| B1 | corrigé : les 16 cas sont actifs et verts ; une ouverture sans changement n'annule plus rien |
+| I1 | corrigé : abandon après 30 s, appels suivants servis. Lecture tardive sans effet ; écriture tardive suivie d'une nouvelle replanification |
+| I2, règle du PO | conforme : autorisation ou canal coupé, les rappels restent planifiés et suivent la base, avec `autorise: false` |
+| M2 | création du canal refusée : erreur rendue, rappels en place gardés |
+
+### Limite restante : garder l'ordre actuel
+Planifier d'abord puis annuler, sauf pour une gonflée, est faisable mais **je le déconseille** :
+- **Gain faible.** Les rappels communs aux deux plannings restent toujours : 4 sur 7 en passant le délai de 2 à 5 jours. Tout perdre demande un planning sans moment commun (changement de fuseau, par exemple) **et** une appli tuée à cet instant. La prochaine ouverture répare.
+- **Risque ajouté.** Un rappel de stockage périmé resterait plus longtemps, et jusqu'à la prochaine ouverture si le téléphone ne répond plus. L'exception devrait couvrir la gonflée, mais aussi la retirée : deux ordres à maintenir pour un cas rare.
+
+Reste possible dans les deux ordres : une batterie devient gonflée alors qu'une autre attend au même moment, et l'appli est tuée aussitôt. Le rappel de stockage garde alors l'ancien nombre de batteries jusqu'à la prochaine ouverture.
+
+### Tests
+- Types et lint : 0 erreur. **99 suites, 4 551 tests verts, aucun désactivé.** Export Android et iOS réussi, dossier supprimé ; `expo-doctor` 20/20. Aucun délai dépassé.
+- Deux tests ajoutés dans `robustesse.test.ts` : appli tuée à chaque étape quand une batterie devient gonflée (jamais les deux sortes de rappel ensemble) et quand le délai change.
+- **Contre-épreuves : 10 sur 10 détectées**, hors de la suite, code restauré.
+
+### Non vérifié
+Appareil : essais 1 à 3 dès maintenant, 4 à 13 avec le 027. iPhone. CI (pas de dépôt distant).
