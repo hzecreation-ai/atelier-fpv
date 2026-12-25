@@ -6,6 +6,7 @@ import { chargerCatalogue } from '@/catalogue/chargeur';
 import { courantStationnaire } from '@/domaine/calcul/courant';
 import { rapportPousseePoids } from '@/domaine/calcul/rapport';
 import { tempsVol } from '@/domaine/calcul/temps-vol';
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 import type { PieceMoteur } from '@/domaine/modele/piece';
 
@@ -114,4 +115,25 @@ it('SPEEDX2 2207 2050KV, mesuré à 50 et 100 % : courant approché depuis le po
   expect(rapportPousseePoids(build).valeur).toBeCloseTo((4 * 2383) / total_g, 4);
   expect(courantStationnaire(build)).toMatchObject({ qualite: 'approchee', lecture: 'sous_tableau' });
   expect(courantStationnaire(build).valeur).toBeCloseTo((11.3 * total_g) / 4 / 969, 4);
+});
+
+const niveaux = (build: BuildResolu) => Object.fromEntries(controlerCompatibilite(build).map((c) => [c.controle, c.niveau]));
+
+// Courant annoncé sous l'essai du même moteur, recopié ou à confirmer : il doit rester absent.
+it.each([
+  't-motor-p2207-v3-1950kv',
+  't-motor-p2207-v3-2550kv',
+  'iflight-r5-2207-2050kv',
+  'iflight-xing2-2207-black-2050kv',
+  'geprc-speedx2-2407e-1750kv',
+])('%s, sans courant maximal ni tableau : ESC et batterie non vérifiés', (nom) => {
+  expect(niveaux(quad(nom, GF_51466))).toMatchObject({ esc: 'non_verifie', decharge: 'non_verifie' });
+});
+
+it("IT'S 2306.5 : 36 A annoncés sous l'essai à 36,1 A, courant maximal absent", () => {
+  expect((piece('moteur-t-motor-its-2306-5-1750kv') as PieceMoteur).caracteristiques.courant_max_a).toBeUndefined();
+});
+
+it('Velox V3 2207 1750KV : entraxe 16 x 16 du plan du fabricant', () => {
+  expect((piece('moteur-t-motor-velox-v3-2207-1750kv') as PieceMoteur).caracteristiques.entraxe_mm).toEqual([16, 16]);
 });
