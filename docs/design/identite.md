@@ -318,7 +318,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `cal.temps.titre` | carte | Temps de vol |
 | `cal.temps.fourchette` | carte | {min} à {max} |
 | `cal.temps.source` | carte | Estimation · batterie {s}S {mah} mAh |
-| `cal.style.calme` / `.freestyle` / `.course` | choix | Calme / Freestyle / Course |
+| `cal.style_vol.calme` / `.freestyle` / `.course` | choix | Calme / Freestyle / Course |
 | `cal.alertes.titre` | section | Compatibilité |
 | `cal.niveau.rouge` | tête d'alerte | Bloquant probable |
 | `cal.niveau.orange` | tête d'alerte | À vérifier |
