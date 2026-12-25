@@ -1,0 +1,27 @@
+# ADR 0013 — Préférences du téléphone et brouillons dans le stockage clé-valeur
+
+Date : 2026-12-25 — État : proposé
+
+## Contexte
+Trois données appartiennent au téléphone, pas à l'atelier : l'apparence (012), le dernier filtre de taille (013) et la saisie en cours d'une pièce (014, besoins §8). La table `reglage` est exportée en entier : elles n'y ont pas leur place.
+
+## Décision
+- **`expo-sqlite/kv-store`** : déjà installé avec `expo-sqlite`, inclus dans Expo Go, lecture synchrone (vérifié le 2026-12-25 sur docs.expo.dev). Il utilise son propre fichier, hors de nos tables : ni migration, ni sauvegarde. C'est le choix déjà fait par le 012.
+- **Préférences** : `apparence`, `catalogue.taille`. Valeur absente, inconnue ou illisible : valeur par défaut.
+- **Brouillon** : une clé par formulaire, `brouillon.piece.ajout` ou `brouillon.piece.<id>` (pièce modifiée, ou pièce du catalogue corrigée).
+  - Contenu : JSON avec un numéro de version et les champs **tels que tapés** (texte brut), pour rendre aussi une saisie incomplète ou fausse.
+  - Écrit 300 ms après la dernière frappe, et aussitôt quand l'appli passe en arrière-plan. Un arrêt brutal perd donc au plus 300 ms.
+  - Effacé après un enregistrement **réussi** ou un abandon confirmé.
+  - Contrôlé à la lecture : illisible ou d'une autre version, il est effacé et le formulaire s'ouvre normalement.
+  - Un échec d'écriture est sans message : la saisie reste à l'écran.
+- Un import (031) efface tous les brouillons : leurs pièces peuvent ne plus exister. Il ne touche pas aux préférences.
+
+## Options écartées
+- **Table `brouillon`** : migration, et une exception à écrire dans l'export.
+- **Pièce enregistrée incomplète dans `piece_perso`** : elle apparaîtrait dans les listes et les sauvegardes.
+- **AsyncStorage** : une bibliothèque de plus, sans gain.
+
+## Conséquences
+- Taille : **S**, faite dans le 014 (un module, son hook et ses tests). Aucune dépendance ajoutée.
+- Réutilisable par d'autres formulaires.
+- BUG-001 (copie automatique par le système) doit couvrir aussi ce fichier.

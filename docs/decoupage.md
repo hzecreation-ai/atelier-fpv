@@ -31,6 +31,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 | P1 — Calculateur de build | 015, 016, 017, 018 | 019 « rendre visible le calculateur » |
 | P2 — Atelier (fiches quad) | 020, 021, 022 | 023 « rendre visible l'atelier » |
 | P3 — Batteries | 024, 025, 026, 027, 028, 029 | 030 « rendre visible les batteries » |
+| 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
 Une fonction en cours est **visible dans Expo Go** (pour tes essais) mais **cachée dans une version diffusée** jusqu'à son ticket « rendre visible » (ADR 0010).
 
@@ -90,6 +91,41 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : « +1 cycle » et « -1 » mettent à jour la marque « chargée » en base selon la règle du PO ; un état de batterie inconnu n'entre jamais dans un rappel.
 - US : BAT-3, BAT-5. Dépend de : 009, 010. **À passer avant 026 et 027.** Fiche : `docs/tickets/035-raccord-chargee-depots.md`.
 
+**040 — Temps de vol par le tableau : whoops et essais défavorables** (S) — Écran : non
+- But : comparer le calcul par le tableau à des vols publiés (whoops, puis 5 pouces, dont certains moteurs Axisflying) ; garder, élargir la fourchette ou passer au repli.
+- US : CAL-4. Dépend de : 003, 038, 008 fusionné. **À passer avant 016.** Fiche : `docs/tickets/040-temps-vol-whoops.md`.
+
+**042 — Corrections et pièces du pilote, côté données** (S) — Écran : non
+- But : réunir catalogue, pièces ajoutées et corrections dans `src/pieces` (ADR 0012).
+- US : CAT-2, CAT-3. Dépend de : 005, 009, 011. **À passer avant 014 et 015.** Fiche : `docs/tickets/042-corrections-donnees.md`.
+
+**043 — Réserves du catalogue** (S) — Écran : non
+- But : codes et textes fixes pour les chiffres moins sûrs, posés sur les pièces (ADR 0005).
+- US : CAT-1. Dépend de : 005, 007 et 008 fusionnés. **À passer avant 013 et 041.** Fiche : `docs/tickets/043-reserves-catalogue.md`.
+
+### En continu — Élargir le catalogue (D17)
+
+**041 — Élargir le catalogue** (parent, lots M au plus) — Écran : non — **ne bloque aucun écran**
+- But : passer d'environ 450 à 950 pièces dans les tailles actuelles, puis ajouter les 2 à 3 pouces et le 7 pouces. Détail et règles : `docs/tickets/041-elargir-catalogue.md`.
+- US : CAT-1. Dépend de : 007, 008, 043.
+
+| Lot | Contenu | Attend |
+|---|---|---|
+| 041-1 | ESC et FC de pile | 043 |
+| 041-2 | Récepteurs, caméras | 043 |
+| 041-3 | Châssis 5 et 3,5 pouces | 043 |
+| 041-4 | VTX et unités vidéo | 043 |
+| 041-5 | FC et cartes tout-en-un | 041-1 |
+| 041-6 | Hélices 5 et 3,5 pouces | 043 |
+| 041-7 | Batteries 4S et 6S | 043 |
+| 041-8 | Moteurs 5 pouces | 043 ; pas en même temps que 039 |
+| 041-9 | Moteurs 3,5 pouces et whoops | 041-8 |
+| 041-10 | Whoops : châssis, hélices, batteries | 041-3, 041-6, 041-7 |
+| 041-11 | Règles 2 à 3 pouces | 040, 013 (filtre) |
+| 041-12, 041-13 | Données 2 à 3 pouces | 041-11, 041-9, 041-10 |
+| 041-14 | Règles 7 pouces, dont Li-ion | 040, 013 (filtre), avis de l'architecte |
+| 041-15, 041-16 | Données 7 pouces et batteries longue distance | 041-14, 041-12, 041-13 |
+
 ### Étape 3 — Catalogue
 
 **012 — Coquille de l'appli** (M) — Écran : **oui (premier écran avec design)**
@@ -97,20 +133,20 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : socle. Dépend de : 001, **D1 validée**.
 
 **013 — Catalogue : liste, recherche, fiche pièce** (M) — Écran : oui
-- US : CAT-1. Dépend de : 012, 005, 009.
+- US : CAT-1. Dépend de : 005, 012, 043. Fiche : `docs/tickets/013-catalogue.md`.
 
 **014 — Mes pièces : ajouter et corriger** (M) — Écran : oui
-- US : CAT-2, CAT-3. Dépend de : 013.
+- US : CAT-2, CAT-3. Dépend de : 013, 042. Fiche : `docs/tickets/014-mes-pieces.md`.
 
 ### Étape 4 — Calculateur (parent P1)
 
 **015 — Composer un build** (M) — Écran : oui
 - But : liste des builds, création, choix des pièces par rôle, divers, enregistrement immédiat (build incomplet possible).
-- US : CAL-1. Dépend de : 013, 009.
+- US : CAL-1. Dépend de : 009, 012, 013, 042 ; de préférence après 014 (« Ajouter ma pièce » pendant le choix). Fiche : `docs/tickets/015-composer-build.md`.
 
 **016 — Résultats du build** (M) — Écran : oui
 - But : poids, prix, poussée/poids, temps de vol en fourchette, style de vol, « d'où vient ce chiffre ? », saisie d'une poussée si absente.
-- US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 002, 003, 038.
+- US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 002, 003, 038, 040.
 - Temps de vol : `cal.temps_vol.securite` affiché **en permanence** sous le résultat. Tester `alerte` avant `qualite`. Quand `manquants` est vide sans valeur (`ne_vole_pas`, `au_dela_tableau`, `non_calculable`, plusieurs batteries, style), afficher le texte seul, sans « donnée manquante » ni « Il manque : ». `courant_inconnu`, lui, cite le courant du moteur.
 
 **017 — Alertes de compatibilité dans le build** (M) — Écran : oui
@@ -169,6 +205,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **031 — Exporter et importer mes données** (M) — Écran : oui
 - But : écran Sauvegarde (onglet Plus), partage du fichier, choix du fichier, confirmation, messages d'erreur clairs.
+- Après un import réussi, effacer tous les brouillons de pièce : leurs pièces peuvent ne plus exister. Les préférences du téléphone restent (ADR 0013). À écrire dans la fiche.
 - Consignes et textes exacts : fiche 011, section « Pour le ticket 031 ».
 - US : SAV-1, SAV-2. Dépend de : 011, 012, BUG-004. **Parallèle avec les étapes 4 à 8.**
 
@@ -193,9 +230,10 @@ Hors MVP mais à prévoir : **montée de version du SDK Expo** à chaque nouvell
 | B | 002, 005, 009, 010 | 001 fusionné |
 | C | 003, 006, 007, 011, 034, 035 | 002 (pour 003, 034), 005 (pour 006, 007, 034), 009 (pour 011, 035), 010 (pour 035) |
 | C bis | 004, 008 | 034 |
-| D | 012 | D1 validée |
-| E | 013, 024, 031 | 012 + leurs dépendances |
-| F | 014, 015, 025, 026, 027, 028 | 013 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027) |
-| G | 016, 017, 020 | 015 |
+| D | 012, 042, 043 | D1 validée (pour 012) ; 007 et 008 fusionnés (pour 043) |
+| En continu | lots du 041 | 043 ; à côté de toutes les vagues suivantes, sans les bloquer |
+| E | 013, 024, 031 | 012 + leurs dépendances ; 043 (pour 013) |
+| F | 014, 015, 025, 026, 027, 028, 040 | 013 et 042 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |
+| G | 016, 017, 020 | 015 ; 040 (pour 016) |
 | H | 018, 021, 022, 029, 032 | selon dépendances |
 | I | 019, 023, 030 puis 033 | fin de chaque parent |
