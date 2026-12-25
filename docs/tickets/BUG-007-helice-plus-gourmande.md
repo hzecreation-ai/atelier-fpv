@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-25 pendant la revue + QA du BUG-008, non essayé sur appareil.
 - Gravité : moyenne. L'écran dit déjà « chiffre approché » (`cal.esc.source_fiche`), mais l'avis rassure à tort.
 - Branche : `fix/BUG-007-helice-plus-gourmande` (contient le BUG-008).
-- Statut : **revue + QA verte** (2026-12-25), règle du PO codée, réponses d'avant la QA comprises.
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## Problème
 C224 1900KV en 6S, HQProp DT90MMX4 (4 pales), ESC 20 A → « ok ». La fiche, 16,1 A, est exactement l'essai publié en **3** pales. Avec 4 pales, l'estimation est de 18,5 A, soit 22,2 A avec la marge de 20 %.
