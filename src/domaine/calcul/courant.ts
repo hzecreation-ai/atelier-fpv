@@ -14,8 +14,13 @@ import { pousseeMax, pousseeMaxDuBuild, tableauRetenu } from './poussee';
  */
 export interface CourantStationnaire extends Estimation {
   alerte?: 'ne_vole_pas';
-  /** Façon dont la valeur a été lue ; présente en même temps que `valeur`. Fixe la marge du temps de vol. */
-  lecture?: 'dans_tableau' | 'sous_tableau';
+  /**
+   * Position du vol stationnaire par rapport au tableau. « dans_tableau » et « sous_tableau » vont avec
+   * `valeur` et fixent la marge du temps de vol. Les deux autres n'ont pas de valeur et interdisent le
+   * repli : « au_dela_tableau » (`manquants` vide), et « courant_inconnu », où le tableau donne une
+   * poussée suffisante mais plus le courant (`courant_a` cité).
+   */
+  lecture?: 'dans_tableau' | 'sous_tableau' | 'au_dela_tableau' | 'courant_inconnu';
 }
 
 /** Deux mesures au moins : avec une seule, rien ne dit comment le courant varie. */
@@ -29,6 +34,10 @@ const MESURES_MINIMALES = 2;
  *   tableaux comparés par le PO (ticket 003), le courant est nettement surestimé sur un moteur de
  *   5 pouces, et juste à ± 11 % environ sur un whoop, où il peut donc être un peu trop faible.
  * - Poussée maximale (saisie comprise) sous le poids : alerte « ne_vole_pas », pas de valeur.
+ * - Poids au-delà de la plus forte poussée du tableau, alors que la poussée saisie suffirait :
+ *   « au_dela_tableau », pas de valeur (PO, ticket 038, règle 1).
+ * - Poids au-delà de la plus forte mesure complète, mais pas de la plus forte poussée lisible :
+ *   « courant_inconnu », pas de valeur (règle 6).
  * - Mesure abîmée : ignorée, « approchee ». Mesures incohérentes ou insuffisantes : « manquante ».
  */
 export function courantStationnaire(build: BuildResolu): CourantStationnaire {
@@ -64,8 +73,16 @@ export function courantStationnaire(build: BuildResolu): CourantStationnaire {
   const voulue_g = poids.valeur / NOMBRE_MOTEURS;
   const mesures = mesuresUtilisables(tableau.points);
   const suivante = mesures.findIndex((m) => m.poussee_g >= voulue_g);
-  if (mesures.length < MESURES_MINIMALES || suivante === -1) {
-    return manquant([{ role: 'moteur', donnee: 'courant_a', nom: moteur?.nom }]);
+  const dernier_g = Math.max(...tableau.points.map((p) => p?.poussee_g).filter(estPositif));
+  const courantManquant = [{ role: 'moteur', donnee: 'courant_a', nom: moteur?.nom }] as const;
+  if (mesures.length < MESURES_MINIMALES) {
+    return manquant(courantManquant);
+  }
+  if (voulue_g > dernier_g) {
+    return horsMesures('au_dela_tableau', voulue_g, dernier_g, []);
+  }
+  if (suivante === -1) {
+    return horsMesures('courant_inconnu', voulue_g, mesures[mesures.length - 1].poussee_g, courantManquant);
   }
 
   const sousTableau = suivante === 0 && voulue_g < mesures[0].poussee_g;
@@ -94,7 +111,7 @@ export function courantStationnaire(build: BuildResolu): CourantStationnaire {
 
 /** Vrai si poussée et courant sont lisibles ; les données du pilote (base, import) ne le garantissent pas. */
 function estMesure(point: PointPoussee): boolean {
-  return estPositif(point.poussee_g) && estPositif(point.courant_a);
+  return estPositif(point?.poussee_g) && estPositif(point?.courant_a);
 }
 
 /**
@@ -108,6 +125,24 @@ function mesuresUtilisables(points: readonly PointPoussee[]): PointPoussee[] {
     .filter((m, i, triees) => i === 0 || m.poussee_g !== triees[i - 1].poussee_g);
   const coherentes = mesures.every((m, i) => i === 0 || m.courant_a >= mesures[i - 1].courant_a);
   return coherentes ? mesures : [];
+}
+
+/** Vol stationnaire hors des mesures : aucun chiffre, et un texte qui dit jusqu'où va le tableau. */
+function horsMesures(
+  lecture: 'au_dela_tableau' | 'courant_inconnu',
+  poussee_g: number,
+  dernier_g: number,
+  manquants: Estimation['manquants'],
+): CourantStationnaire {
+  // Assez de décimales pour que les deux nombres ne s'affichent pas pareil : une en général. i18next
+  // passe ce paramètre au format des nombres, où il remplace le « maximumFractionDigits: 0 » du texte.
+  const decimales = [0, 1, 2, 3, 4, 5, 6].find((d) => poussee_g.toFixed(d) !== dernier_g.toFixed(d)) ?? 7;
+  return {
+    qualite: 'manquante',
+    manquants,
+    explication: { cle: `cal.temps_vol.${lecture}`, parametres: { poussee_g, dernier_g, ...(decimales > 0 && { maximumFractionDigits: decimales }) } },
+    lecture,
+  };
 }
 
 function manquant(manquants: Estimation['manquants']): CourantStationnaire {

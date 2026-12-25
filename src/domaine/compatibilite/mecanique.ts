@@ -19,6 +19,7 @@ import {
   message,
   type MessageControle,
   type NiveauAlerte,
+  nommer,
   resumer,
   type Verdict,
 } from './resultat';
@@ -151,8 +152,8 @@ export function controlerEntraxePile(build: BuildResolu): Verdict {
   const alertes: { niveau: NiveauAlerte; message: MessageControle }[] = [];
   const manquants: DonneeControle[] = [];
   const comparer = (entraxe: Entraxe_mm) => chercher(entraxes_pile_mm, estEntraxe, (e) => sontProches(e, entraxe));
-  const different = (cle: string, nom: string, entraxe: Entraxe_mm, valides: readonly Entraxe_mm[]) =>
-    message(cle, { piece: nom }, { entraxe: [texteEntraxe(entraxe)], chassis: valides.map(texteEntraxe) });
+  const different = (cle: string, { parametres, textes }: ReturnType<typeof nommer>, entraxe: Entraxe_mm, valides: readonly Entraxe_mm[]) =>
+    message(cle, parametres, { ...textes, entraxe: [texteEntraxe(entraxe)], chassis: valides.map(texteEntraxe) });
   let chassisInconnu = chercher(entraxes_pile_mm, estEntraxe, () => false).valides.length === 0;
 
   const [fc_mm, esc_mm] = (['fc', 'esc'] as const).map((role): Entraxe_mm | undefined => {
@@ -169,7 +170,7 @@ export function controlerEntraxePile(build: BuildResolu): Verdict {
     if (resultat === 'absent') {
       alertes.push({
         niveau: NIVEAUX_COMPATIBILITE.entraxe_pile,
-        message: different('cal.entraxe_pile.different', piece.nom, entraxe, valides),
+        message: different('cal.entraxe_pile.different', nommer(role, piece), entraxe, valides),
       });
     }
     return entraxe;
@@ -191,7 +192,7 @@ export function controlerEntraxePile(build: BuildResolu): Verdict {
   if (vtx && estEntraxe(vtx_mm)) {
     const { resultat, valides } = comparer(vtx_mm);
     if (resultat === 'absent') {
-      remarques.push(different('cal.entraxe_pile.vtx_different', vtx.nom, vtx_mm, valides));
+      remarques.push(different('cal.entraxe_pile.vtx_different', nommer('vtx', vtx), vtx_mm, valides));
     }
   }
   return resumer(alertes, manquants, message('cal.entraxe_pile.non_verifie'), message('cal.entraxe_pile.ok'), remarques);
