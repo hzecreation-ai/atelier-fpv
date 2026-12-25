@@ -5,7 +5,8 @@
 import { type DonneesPilote, type LigneBrute, NOMS_TABLES, type NomTable, TABLES_PILOTE } from '@/donnees/depots/sauvegarde';
 
 import { creerControle, estJsonSain } from './controle';
-import { estIdManque, type Manque, NOM_MAX, SCHEMAS_LIGNES } from './format';
+import { batteriesContradictoires } from './doublons';
+import { estIdManque, estObjet, type Manque, NOM_MAX, SCHEMAS_LIGNES } from './format';
 
 /** Niveau d'une colonne dans le fichier : racine, `donnees`, table, ligne. */
 const PROFONDEUR_COLONNE = 4;
@@ -20,9 +21,6 @@ const PARENTS: Readonly<Partial<Record<NomTable, { table: 'builds' | 'quads' | '
   resistancesInternes: { table: 'batteries', colonne: 'batterie_id' },
   evenementsBatteries: { table: 'batteries', colonne: 'batterie_id' },
 };
-
-const estObjet = (valeur: unknown): valeur is LigneBrute =>
-  typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
 
 /** Une valeur qui n'est pas un texte peut faire échouer la conversion (objet du fichier avec un champ `toString`). */
 const enTexte = (valeur: unknown) => (typeof valeur === 'string' ? valeur : '');
@@ -69,15 +67,21 @@ function valeurManquante(table: NomTable, champ: string): unknown {
 export function trier(tout: Record<NomTable, readonly unknown[]>): { donnees: DonneesPilote; manques: Manque[] } {
   const controler = creerControle();
   const nommer = creerNommage(tout);
+  const contradictoires = batteriesContradictoires(tout.batteries);
   const manques: Manque[] = [];
 
   /** Rend la ligne à garder, ou `null` si elle doit être écartée. */
-  function reparer(table: NomTable, brute: unknown): LigneBrute | null {
+  function reparer(table: NomTable, brute: unknown, position: number): LigneBrute | null {
     if (!estObjet(brute)) {
       manques.push({ table, id: null, nom: null, champ: '?', effet: 'ligne_ecartee' });
       return null;
     }
     const base = { table, id: identifier(table, brute), nom: nommer(table, brute) };
+    if (table === 'batteries' && contradictoires.has(position)) {
+      // Jamais présentée au contrôle : son historique, qui y renvoie, sera écarté à son tour.
+      manques.push({ ...base, champ: 'etat', effet: 'ligne_ecartee' });
+      return null;
+    }
     const vides: Manque[] = [];
 
     // Champ inconnu : la base n'a pas où le ranger. Son nom vient du fichier, il n'est pas repris.
@@ -105,7 +109,7 @@ export function trier(tout: Record<NomTable, readonly unknown[]>): { donnees: Do
 
   const donnees = {} as Record<NomTable, LigneBrute[]>;
   for (const table of NOMS_TABLES) {
-    donnees[table] = tout[table].map((ligne) => reparer(table, ligne)).filter((ligne) => ligne !== null);
+    donnees[table] = tout[table].map((ligne, i) => reparer(table, ligne, i)).filter((ligne) => ligne !== null);
   }
   // Chaque ligne a passé le schéma de sa table.
   return { donnees: donnees as unknown as DonneesPilote, manques };

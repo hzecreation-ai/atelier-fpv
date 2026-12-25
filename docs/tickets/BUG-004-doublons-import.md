@@ -3,7 +3,8 @@
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 011 (remarques I1 et M1), reproduit en test, non essayé sur appareil.
 - Gravité : **importante (sécurité batterie)**, mais rare : il faut un fichier modifié à la main, mal fusionné ou piégé. Rien n'appelle encore l'import.
 - Taille : S — Écran : non — US : SAV-2. Dépend de : 011. **À passer avant le 031.**
-- Statut : à faire
+- Branche : `fix/BUG-004-doublons-import`
+- Statut : **en revue**
 
 ## Constats
 1. **Batterie en double (I1).** Même batterie deux fois, « bonne » puis « gonflée » : la première ligne est gardée, donc l'appli la montre « Bonne ». De même, un état illisible suivi d'un doublon « bonne » donne « Bonne ». Le pilote pourrait recharger une batterie gonflée.
@@ -48,12 +49,30 @@
 | quad `constructor` avec photo | gardé, aller-retour identique |
 
 ## Critères d'acceptation
-- [ ] Tous les cas ci-dessus en tests ; les 3 `it.failing` de `tests/sauvegarde/revue-robustesse.test.ts` deviennent des `it`.
-- [ ] Les tests existants de `tests/sauvegarde` restent verts, `reference-v1.json` non modifié.
-- [ ] `npm run verifier` passe.
+- [x] Tous les cas ci-dessus en tests ; les 3 `it.failing` de `tests/sauvegarde/revue-robustesse.test.ts` deviennent des `it`.
+- [x] Les tests existants de `tests/sauvegarde` restent verts, `reference-v1.json` non modifié.
+- [x] `npm run verifier` passe.
 
 ## Textes
 Aucun texte à ajouter dans ce ticket. Ceux de l'écran sont dans la fiche 011, « Pour le ticket 031 » : M4 y est tranché, et `sauvegarde.manque.batterie_double` y est ajouté pour un doublon sans conflit.
+
+## Réalisation (2026-12-25)
+- `src/sauvegarde/doublons.ts` : repère les groupes de batteries en double sur les lignes du fichier, avant le tri, et rend celles à écarter toutes.
+- `src/sauvegarde/tri.ts` : ces lignes ne sont pas retenues, donc leur historique est écarté et noté par la règle déjà en place pour les liens.
+- `src/sauvegarde/format.ts` : `__proto__` refusé dans tous les identifiants et renvois ; `null` dans le manque.
+- `fr.json` non modifié, comme demandé dans « Textes ».
+- Tests : `tests/sauvegarde/doublons-batteries.test.ts` (28 tests), tous les cas du tableau. Les conflits sont essayés dans tous les ordres, jusqu'à quatre lignes, plus une chaîne de 3 000 lignes. À chaque essai de batterie en double : lignes perdues toutes comptées, aucun lien orphelin, autre batterie intacte, `derniere_sauvegarde` effacée.
+- `revue-robustesse.test.ts` : 3 `it.failing` devenus `it`. Durée : environ 34 s → 15 s. Aucun cas retiré : chaque fichier abîmé est toujours analysé et contrôlé. Seule l'écriture en base est sautée quand les données à écrire sont exactement celles déjà importées dans le même test. Les comparaisons égales passent par un raccourci.
+
+### Résultats (Windows)
+- `npm run verifier` : passe, `expo-doctor` 20/20. 55 suites, 1 926 tests verts, 6 sautés (aucun dans `tests/sauvegarde`). 100 % des lignes de `src/sauvegarde`.
+- 11 contre-épreuves détectées, dont 4 par la suite de robustesse accélérée ; code restauré.
+
+### Comment tester
+`npx jest tests/sauvegarde`
+
+### Pour la revue
+Le nom noté pour l'historique d'une batterie en double est celui de la première ligne qui porte cet identifiant. Il peut donc changer avec l'ordre si les numéros diffèrent ; les données gardées, non.
 
 ## Non vérifié
 Non vérifié sur appareil : l'import n'est pas encore branché (031).

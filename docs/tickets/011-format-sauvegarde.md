@@ -37,7 +37,7 @@ Construire le fichier de sauvegarde à partir de la base, et le réimporter sans
 - **Données abîmées** : un champ facultatif abîmé est vidé, sinon la ligne est écartée avec celles qui en dépendent. Chaque cas est dans les manques. Une pièce perso aux caractéristiques illisibles garde son nom, son poids et son prix.
 - L'export relit son propre fichier et échoue s'il est refusé, si un nouveau manque apparaît ou si les manques notés ne se relisent pas à l'identique.
 - Un champ inconnu dans une ligne est retiré et noté avec le champ « ? » : son nom vient du fichier, il n'est pas repris. Même « ? » pour une ligne qui n'est pas un objet. Une entrée abîmée de `manques` a `table`, `id` et `nom` à `null`.
-- Doublon (identifiant, code de batterie, rôle, réglage) : la première ligne est gardée, les suivantes sont écartées et notées.
+- Doublon (identifiant, code de batterie, rôle, réglage) : la première ligne est gardée, les suivantes sont écartées et notées. Exception depuis BUG-004 : des batteries en double aux états différents ou illisibles sont toutes écartées.
 - Quand une photo est absente, `photo_chemin` est vidé dans le fichier. À l'import, un chemin sans photo est donc une photo perdue depuis, et compte comme un manque trouvé.
 - Photos à l'export : une photo qui ne tient pas est sautée, les suivantes sont essayées.
 - **Chemin des photos** : celui du fichier vient de l'autre téléphone (ou d'un fichier piégé), il n'est jamais repris. L'appelant range les photos avant l'import et donne leurs chemins ; une photo oubliée est une erreur.
