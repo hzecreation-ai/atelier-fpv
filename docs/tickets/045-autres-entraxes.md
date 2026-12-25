@@ -104,3 +104,42 @@ Le compte dépasse les 11 pièces prévues : le lot 041-4 avait ajouté 10 VTX a
 ### Points ouverts
 1. **PO** : les Lucid ont aussi des trous en 39,5 x 16 mm (« Gorilla »), sans support. Non saisis : la règle ne cite que 30,5 et 20 mm. La remarque de la pièce le garde.
 2. **014** : activer la liste d'entraxes pour ces quatre catégories, et transmettre le groupe entier (point 8).
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun faux « ok » aux contrôles 2 et 3, les 22 entraxes ajoutés sont publiés. Commit relu : fb50f90. Ni code ni données modifiés. **Changement visible : captures à valider par le porteur avant la fusion.**
+
+### Bloquant, important
+Aucun.
+
+### Mineur
+- **m1, fiche à 320 de large** : le libellé « Entraxe de fixation » passe sur trois lignes (« Entraxe / de / fixation ») alors qu'il reste de la place à droite. Lisible, rien de coupé.
+- **m2, pour le PO** : la réserve retirée disait au pilote de vérifier la page source. Pour les Lucid, le Matek VTX-mini et le Zeus Nano, un des entraxes demande un support ou une plaque ; la fiche et l'« ok » ne le disent plus. Conforme à la règle, l'information reste dans la remarque d'équipe, jamais affichée.
+
+### Contrôles 2 et 3
+- **Règle réécrite à part**, sans lire le code du contrôle : même avis sur 20 000 piles et 20 000 couples moteur et châssis, avec 20 % de valeurs illisibles. « ok » seulement avec une preuve parmi les valeurs lues ; une donnée n'est citée que si elle manque vraiment. Gardé : `tests/domaine/autres-entraxes-revue.test.ts`.
+- **Exemples** : les trois du PO (ok, ok, rouge à cause du FC) et ceux de l'architecte tombent juste. FC 20 + 25,5 et ESC 30,5 + 25,5 : orange sur un châssis 20 + 30,5, non vérifié sans donnée du châssis.
+- **Précision du développeur sur la règle 5 : confirmée.** Même paire, châssis 20 + 30,5 + une valeur illisible : si la valeur cachée est 25,5, c'est ok ; si c'est 16, c'est orange. « Non vérifié », donnée du châssis, est le seul avis sûr.
+- **Sans le nouveau champ** : 60 000 builds, avis, messages et données manquantes identiques à l'ancien code (essai non gardé).
+- **Contre-épreuves** : 8 modifications du contrôle, 8 détectées par le nouveau test. Code restauré.
+
+### Correction et sauvegarde
+Corriger `entraxe_mm` seul retire les autres entraxes du catalogue, comme prévu au point 3 : le formulaire du 014 doit envoyer le groupe entier. Aller-retour identique pour une pièce ajoutée et une correction. `reference-v1.json`, migrations et `VERSION_FORMAT` inchangés.
+
+### Données
+- **17 pages relues, une fois chacune**, après `robots.txt` lu à part : les 17 publient le ou les entraxes ajoutés. Aucun refus.
+- **5 pièces du 041-1** (Lucid 6S et 8S, BLS 55A, H743 et H743 V2) : conformes aux citations de sa fiche, pages non rouvertes.
+- O4 Wide Pro : Rotorama écrit « spacing of 25.5 × 25.5 mm ». Son premier entraxe, 20 mm, vient de flywoo.net, **non relu**.
+- 4 pièces gardent la réserve, aucune n'a le champ et la réserve. Par script, par rapport au point de départ de la branche : 22 pièces changent, et seulement par le champ et la réserve.
+- Trous 39,5 x 16 mm des Lucid non saisis : accepté.
+
+### Fiche pièce
+Vue dans un navigateur (méthode du 013), nuit et terrain, à 412, à 320 et à 320 en police × 2, avec deux et trois valeurs : aucun débordement, aucun entraxe coupé en deux, valeurs sous le libellé en police × 2. Aucun moteur du catalogue n'a le champ : son libellé, plus long, a été essayé avec une pièce fictive, hors dépôt.
+
+### Résultats (Windows)
+Types et lint 0 erreur, **83 suites, 3 885 tests verts** dont 3 ajoutés, aucun délai dépassé. `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+
+`develop` a avancé depuis (BUG-009, catalogue 2026.12.11) : fusion sans conflit d'après `git merge-tree`, à faire et à retester avant la PR.
+
+### Non vérifié
+Appareil (**non vérifié sur appareil**), iPhone, CI.

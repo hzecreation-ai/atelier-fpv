@@ -240,6 +240,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/autres-entraxes.test.ts` | exemples du PO avec la pile TBS Lucid ; entraxe commun refusé par le châssis, châssis mal connu, valeur illisible, tolérance, remarque du VTX, moteur dont seul le second entraxe convient, entraxes cités dans les messages |
+| `tests/domaine/autres-entraxes-revue.test.ts` | revue : contrôles 2 et 3 comparés à une règle réécrite à part, 20 000 tirages chacun avec valeurs illisibles ; châssis en partie illisible |
 
 Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauvegarde et de la fiche pièce.
 
