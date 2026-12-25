@@ -37,7 +37,7 @@ Tout est [P], sauf les plages KV [F].
 - **− 50 % avec un tableau** : dans les tailles voisines, les tableaux les plus optimistes donnent un temps 1,5 à 1,7 fois plus long que le repli (040). − 25 % ne couvrait pas cet écart.
 - **Le haut ne monte pas** : un temps trop long pousse à vider la batterie.
 - « Non calculable » écarté : le pilote perdrait un ordre de grandeur que la fourchette présente honnêtement.
-- **Conduit** : aucune donnée ne le décrit dans le modèle. La règle vaut donc pour toutes les hélices de ces tailles. Les hélices de 3,5 pouces sous conduit gardent leur calcul (question 3).
+- **Conduit** : aucune donnée ne le décrit dans le modèle. La règle vaut donc pour toutes les hélices de ces tailles. Les hélices de 3,5 pouces sous conduit gardent leur calcul (réponse 3).
 
 ### Bornes de plausibilité
 Relues, inchangées : toutes contiennent les pièces attendues de 2 à 3 pouces. Un test le garde.
@@ -53,7 +53,7 @@ Relues, inchangées : toutes contiennent les pièces attendues de 2 à 3 pouces.
 - [x] Autres tailles : mêmes résultats avant et après.
 - [x] Seuils dans `parametres.ts` ; `besoins.md`, `sources.md` et `catalogue.md` à jour.
 - [x] Types, lint, tests, expo-doctor et export passent.
-- [ ] Textes et valeurs [P] confirmés par le PO.
+- [x] Textes et valeurs [P] confirmés par le PO.
 
 ## Réalisation (2026-12-25)
 - `src/domaine/parametres.ts`, `src/domaine/calcul/temps-vol.ts` : règles 3 et 4.
@@ -77,11 +77,16 @@ Types, lint, expo-doctor (20/20), export Android + iOS verts ; 85 suites, 3 953 
 
 ### Pour la revue
 - Le filtre lit `chargerCatalogue()`, et non la liste reçue par l'écran : au 014, une pièce ajoutée par le pilote n'a pas de taille et passe tous les filtres, elle ferait donc proposer toutes les tailles.
-- Avec un tableau, le texte reste `cal.temps_vol.tableau` : vrai, mais il n'explique pas la fourchette large (question 4).
+- Avec un tableau, le texte reste `cal.temps_vol.tableau` ; la note explique la fourchette large (réponse 4).
 
-## Questions au PO
-1. **Trois tailles séparées**, ou une seule « 2 à 3 pouces » ? Retenu : trois ; les regrouper à l'affichage reste facile, les séparer ensuite demanderait de tout reclasser. Les trois textes conviennent-ils ?
-2. **KV en 2,5 pouces** : la plage publiée est celle d'un cinewhoop. L'appliquer aussi sans conduit ? Retenu : oui, au pire une alerte de trop.
-3. **Conduit** : faut-il un champ « sous conduit » (architecte), et revoir alors les 3,5 pouces sous conduit, jamais comparés à un vol ? Retenu : rien, pour ne changer aucun résultat actuel.
-4. **Texte** pour dire qu'aucun vol ne vérifie ces tailles ? Retenu : textes actuels.
-5. **− 50 et − 60 %** : à confirmer, puis à revoir avec de vrais vols (VOL-3).
+## Réponses du PO (2026-12-25) [P]
+1. **Trois tailles séparées** : oui, textes acceptés.
+2. **KV en 2,5 pouces** : plage appliquée avec ou sans conduit.
+3. **Champ « sous conduit »** : non pour l'instant, faute de chiffre. Limite inscrite dans `docs/sources.md` : aucun vol publié ne vérifie les 3,5 pouces, avec ou sans conduit.
+4. **Note à ajouter** après le texte existant, avec ou sans tableau, `tableau_incertain` compris ; rien si aucun temps n'est calculé. `cal.temps_vol.note_2_3_pouces` : « L'appli n'a pu comparer ce calcul à aucun vol réel avec des hélices de 2 à 3 pouces. La fourchette est donc volontairement large vers le bas. »
+5. **− 50 et − 60 %** : confirmés, à revoir avec de vrais vols. Saut de fourchette à 3,3 pouces accepté.
+
+### Complément
+`tempsVol` rend `notes`, une liste de textes à afficher après l'explication, absente s'il n'y en a pas. **Le 016 devra les afficher**, `cal.temps_vol.securite` restant dessous. La note Li-ion du 041-14b s'ajoutera à la même liste.
+
+Vérifications après ce complément : types, lint, expo-doctor (20/20), export verts ; 85 suites, 3 958 tests réussis.
