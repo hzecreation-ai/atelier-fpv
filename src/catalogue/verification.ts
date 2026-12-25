@@ -107,6 +107,7 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
     ],
   },
   poids_a_20g: { categories: ['batterie'] },
+  poids_a_10g: { categories: ['chassis'] },
   pas_contradictoire: { categories: ['helice'], condition: avec('pas_po') },
   format_ambigu: { categories: ['camera', 'vtx'], condition: sans('format') },
   support_19: { categories: ['camera'] },

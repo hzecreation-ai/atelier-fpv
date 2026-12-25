@@ -35,6 +35,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Nazgul-Evoque-F5-V3-Frame-Kit-Pro2407",
+        "remarque": "Poids annoncé à ± 10 g.",
+        "reserves": ["poids_a_10g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -144,6 +146,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/gep-mk5-o4-pro-dc-frame/",
+        "remarque": "Poids annoncé à ± 10 g.",
+        "reserves": ["poids_a_10g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -164,6 +168,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/gep-mk5-o4-pro-wide-x-frame/",
+        "remarque": "Poids annoncé à ± 10 g.",
+        "reserves": ["poids_a_10g"],
         "verifie_le": "2026-12-25"
       }
     },

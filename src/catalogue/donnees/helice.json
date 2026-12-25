@@ -1032,7 +1032,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/gemfan-40mm-2-tiny-whoop-props.html",
-        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Aussi vendue sous le nom 40MM-2.",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Aussi vendue sous le nom 40MM-2. Poids « Approx. » sur la page.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1128,6 +1129,7 @@
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/gemfan1811-3mircodronepropforbetafpvmeteor65pro.html",
         "remarque": "Diamètre converti de 45 mm (1,77 pouce). Pas publié 1,8, le nom dit 1,1.",
+        "reserves": ["pas_contradictoire"],
         "verifie_le": "2026-12-25"
       }
     },

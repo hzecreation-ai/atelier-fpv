@@ -181,6 +181,7 @@ export const CODES_RESERVE = [
   'courant_autre_essai',
   'pile_30_deconseillee',
   'poids_a_20g',
+  'poids_a_10g',
   'pas_contradictoire',
   'format_ambigu',
   'support_19',

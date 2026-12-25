@@ -16,6 +16,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/",
+        "remarque": "Pile annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -34,6 +36,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-v3-30x30-flight-controller/",
+        "remarque": "Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -52,6 +56,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-v3-flight-controller/",
+        "remarque": "Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -70,6 +76,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-v5-55a-stack/",
+        "remarque": "Pile annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -88,6 +96,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/",
+        "remarque": "Pile annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -106,6 +116,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/",
+        "remarque": "Pile annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },

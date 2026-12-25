@@ -259,13 +259,14 @@ describe('réserves (ADR 0005)', () => {
     ['fc', ['courant_esc_ambigu'], { roles_integres: ['esc'] }],
     ['batterie', ['decharge_max'], { s: 4 }],
     ['camera', ['vtx_walksnail'], {}],
-    ['chassis', ['montage_croix', 'poids_sans_nacelle'], {}],
+    ['chassis', ['montage_croix', 'poids_sans_nacelle', 'poids_a_10g'], {}],
   ])('accepte sur « %s » : %j', (categorie, reserves, caracteristiques) => {
     expect(verifier(categorie, reserves, caracteristiques)).toEqual([]);
   });
 
   it.each<[string, string[], object, string]>([
     ['chassis', ['poids_a_20g'], {}, 'impossible pour la catégorie chassis'],
+    ['batterie', ['poids_a_10g'], {}, 'impossible pour la catégorie batterie'],
     ['esc', ['courant_autre_essai'], {}, 'impossible pour la catégorie esc'],
     ['fc', ['pile_30_deconseillee'], {}, 'impossible pour la catégorie fc'],
     ['moteur', ['courant_autre_essai'], {}, 'demande courant_max_a'],

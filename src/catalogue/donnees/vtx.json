@@ -17,6 +17,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-tx-ultra/",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -77,8 +79,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-maten-5-8g-3w-vtx-pro-v2/",
-        "remarque": "Accepte aussi 25,5 x 25,5 mm.",
-        "reserves": ["autre_entraxe"],
+        "remarque": "Accepte aussi 25,5 x 25,5 mm. Poids « VTX only ».",
+        "reserves": ["autre_entraxe", "poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -99,8 +101,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-maten-5-8g-5w-vtx-pro/",
-        "remarque": "Accepte aussi 25,5 x 25,5 mm.",
-        "reserves": ["autre_entraxe"],
+        "remarque": "Accepte aussi 25,5 x 25,5 mm. Poids « VTX only ».",
+        "reserves": ["autre_entraxe", "poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -411,8 +413,8 @@
       "source": {
         "type": "boutique",
         "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
-        "remarque": "Poids avec la caméra, sans support d’objectif ni antenne (0,75 g). Format non saisi : largeur entre les trous de fixation non publiée. Entraxe non saisi : publié seulement par une autre boutique (20 mm), pour un module de 30 mm.",
-        "reserves": ["poids_sans_antenne"],
+        "remarque": "Poids avec la caméra, sans support d’objectif ni antenne (0,75 g). Format non saisi : largeur entre les trous de fixation non publiée. Entraxe non saisi : publié seulement par une autre boutique (20 mm), pour un module de 30 mm. Poids « Approx. » sur la page.",
+        "reserves": ["poids_approche", "poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },

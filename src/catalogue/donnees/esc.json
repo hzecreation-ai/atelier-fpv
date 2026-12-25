@@ -17,6 +17,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/",
+        "remarque": "Pile annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -36,6 +38,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-bls-60a-30x30-4-in-1-esc/",
+        "remarque": "Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -55,6 +59,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-bls-50a-30x30-4-in-1-esc/",
+        "remarque": "Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -74,8 +80,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-v3-bl32-50a-4-in-1-esc/",
-        "remarque": "Poids avec dissipateur.",
-        "reserves": ["poids_avec_dissipateur"],
+        "remarque": "Poids avec dissipateur. Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee", "poids_avec_dissipateur"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -95,6 +101,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-v5-55a-stack/",
+        "remarque": "Pile annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },

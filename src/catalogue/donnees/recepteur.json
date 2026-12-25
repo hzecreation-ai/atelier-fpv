@@ -12,6 +12,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-nano-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
