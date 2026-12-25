@@ -1610,6 +1610,279 @@
         "reserves": ["autre_entraxe", "poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "vtx-axisflying-s-murfs-1-6w",
+      "categorie": "vtx",
+      "nom": "S-MURFS 1.6W",
+      "marque": "Axisflying",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 12.7,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 36,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/axisflying-smurfs-vtx-1-6w",
+        "remarque": "Première version, distincte de la V2.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-axisflying-s-murfs-mini-100mw",
+      "categorie": "vtx",
+      "nom": "S-MURFS Mini 100mW",
+      "marque": "Axisflying",
+      "classes": ["3.5po", "75mm"],
+      "poids_g": 3.1,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 25,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/axisflying-smurfs-mini-vtx-5-8g-100mw",
+        "remarque": "Poids sans antenne. La page d’Axisflying ne publie aucun chiffre.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-axisflying-rock-3w",
+      "categorie": "vtx",
+      "nom": "ROCK 3W",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 23,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 28,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://rotorvillage.ca/axisflying-rock-analog-5-8ghz-vtx/",
+        "remarque": "3W dans le nom et le texte, 2,5 W au plus dans la liste des puissances.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-deepspace-talos-1-6w",
+      "categorie": "vtx",
+      "nom": "Talos 1.6W",
+      "marque": "DeepSpace",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 14.2,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 35,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://rotorvillage.ca/deepspacefpv-talos-analog-5-8ghz-vtx-1-6w/",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-darwinfpv-hulk",
+      "categorie": "vtx",
+      "nom": "HULK",
+      "marque": "DarwinFPV",
+      "classes": ["5po"],
+      "poids_g": 15.9,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 30,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/darwinfpv-5-8g-40ch-hulk-vtx",
+        "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-darwinfpv-ape-600mw",
+      "categorie": "vtx",
+      "nom": "Ape 600mW",
+      "marque": "DarwinFPV",
+      "classes": ["3.5po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/darwinfpv-25-600mw-vtx",
+        "remarque": "Annoncé pour des quads de 2 à 3 pouces. Entraxe non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-tbs-unify-evo",
+      "categorie": "vtx",
+      "nom": "Unify Evo",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "tension_min_v": 6,
+        "tension_max_v": 26
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/tbs-unify-evo-vtx",
+        "remarque": "Entraxe non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-tbs-unify-pro-5g8-v3-rp-sma",
+      "categorie": "vtx",
+      "nom": "Unify Pro 5G8 V3 RP-SMA",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 5,
+      "caracteristiques": {
+        "tension_min_v": 4.5,
+        "tension_max_v": 5.5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/unify-pro",
+        "remarque": "Poids avec connecteur, sans antenne.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-tbs-unify-pro-5g8-hv-rp-sma",
+      "categorie": "vtx",
+      "nom": "Unify Pro 5G8 HV RP-SMA",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 6,
+        "tension_min_v": 6,
+        "tension_max_v": 26
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/unify-pro-hv",
+        "remarque": "Poids avec connecteur, sans antenne. RP-SMA d’après le titre ; la fiche écrit « SMA Female Socket ».",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-foxeer-hdzero-race-edition",
+      "categorie": "vtx",
+      "nom": "HDZero VTX Race Edition",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 6.3,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "tension_min_v": 8,
+        "tension_max_v": 26,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/foxeer-hdzero-vtx-race-edition",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-flywoo-goku-hm850",
+      "categorie": "vtx",
+      "nom": "GOKU HM850 850mW",
+      "marque": "Flywoo",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 3,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 28
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://flywoo.net/products/goku-hm600-5-8ghz-ufl-850mw-vtx-w-agc-microphone",
+        "remarque": "Entraxe non publié ; dimensions mal écrites (« 30.5mm×3.5mm×3mm »).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-flywoo-naked-o3-lite",
+      "categorie": "vtx",
+      "nom": "Naked O3 Lite Air Unit (avec caméra)",
+      "marque": "Flywoo",
+      "classes": ["3.5po"],
+      "poids_g": 23.2,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 26,
+        "roles_integres": ["camera"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://flywoo.net/products/flywoo-naked-o3-lite-ultra-air-unit",
+        "remarque": "DJI O3 allégée par Flywoo, avec lecteur de carte SD. Poids total sans antenne. Caméra de 21,2 x 20 x 17,9 mm ou 16,5 x 18 x 14 mm selon l’endroit de la page : format non rempli. Entraxe non publié.",
+        "reserves": ["format_ambigu", "poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-flywoo-naked-o3-ultra",
+      "categorie": "vtx",
+      "nom": "Naked O3 Ultra Air Unit (avec caméra)",
+      "marque": "Flywoo",
+      "classes": ["3.5po"],
+      "poids_g": 18.3,
+      "caracteristiques": {
+        "tension_min_v": 7,
+        "tension_max_v": 26,
+        "roles_integres": ["camera"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://flywoo.net/products/flywoo-naked-o3-lite-ultra-air-unit",
+        "remarque": "DJI O3 allégée par Flywoo, sans lecteur de carte SD. Poids total sans antenne. Caméra de 21,2 x 20 x 17,9 mm ou 16,5 x 18 x 14 mm selon l’endroit de la page : format non rempli. Entraxe non publié.",
+        "reserves": ["format_ambigu", "poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-geprc-vtx200-whoop",
+      "categorie": "vtx",
+      "nom": "GEP-VTX200-Whoop",
+      "marque": "GEPRC",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "tension_min_v": 4.5,
+        "tension_max_v": 5.3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-vtx200-whoop/",
+        "remarque": "Poids sans antenne. Entraxe non publié.",
+        "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
