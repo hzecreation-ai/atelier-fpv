@@ -36,6 +36,16 @@ it.each([
   ['batterie-thefpv-1s-300-30c', 30],
   ['batterie-dogcom-1s-550-150c', 150],
   ['batterie-tattu-2s-hv-300-75c', 75],
+  ['batterie-dogcom-1s-300-75c', 75],
+  ['batterie-dogcom-1s-320-75c', 75],
+  ['batterie-cnhl-pizza-1s-350-75c', 75],
+  ['batterie-cnhl-ministar-1s-450-70c', 70],
+  ['batterie-cnhl-ministar-hv-2s-450-70c', 70],
+  ['batterie-betafpv-2s-300-45c', 45],
+  ['batterie-thefpv-2s-hv-ph2-0-350-70c', 70],
+  ['batterie-happymodel-1s-300-30c', 30],
+  ['batterie-gnb-hv-2s-380-90c', 90],
+  ['batterie-gnb-hv-2s-450-80c', 80],
 ])('%s : taux continu de %iC, pas la pointe', (id, c) => {
   expect(piece(id).caracteristiques).toMatchObject({ c });
 });
