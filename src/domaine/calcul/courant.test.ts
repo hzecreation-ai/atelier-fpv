@@ -68,9 +68,13 @@ describe('courantStationnaire', () => {
     });
   });
 
-  it('poussée saisie suffisante mais tableau trop court : courant manquant, sans alerte', () => {
+  it('poussée saisie suffisante mais tableau trop court : au-delà du tableau, sans alerte ni donnée à citer', () => {
     const courant = courantStationnaire(avecMesures([[50, 60, 2], [100, 120, 5]], { poussee_saisie_g: 1650 }));
-    expect(courant).toMatchObject({ qualite: 'manquante', manquants: COURANT_ILLISIBLE });
+    expect(courant).toMatchObject({
+      qualite: 'manquante', manquants: [], lecture: 'au_dela_tableau',
+      explication: { cle: 'cal.temps_vol.au_dela_tableau', parametres: { poussee_g: 132.625, dernier_g: 120 } },
+    });
+    expect(courant.valeur).toBeUndefined();
     expect(courant.alerte).toBeUndefined();
   });
 

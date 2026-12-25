@@ -1,4 +1,4 @@
-import { pieceDuRole, type BuildResolu } from '../modele/build';
+import { lireLignes, pieceDuRole, type BuildResolu } from '../modele/build';
 import type { DonneeManquante, Estimation, Explication } from '../modele/estimation';
 import {
   CAPACITE_UTILISABLE,
@@ -53,7 +53,15 @@ export function tempsVol(build: BuildResolu, style: StyleVol | undefined, facteu
     return sansValeur({ cle: 'cal.temps_vol.plusieurs_batteries', parametres: {} });
   }
 
+  // Un poids démesuré ou infime ne doit pas passer pour un quad qui ne vole pas.
+  if (!estPositif(poids.valeur)) {
+    return NON_CALCULABLE;
+  }
+
   const courant = courantStationnaire(build);
+  if (courant.lecture === 'au_dela_tableau' || courant.lecture === 'courant_inconnu') {
+    return sansValeur(courant.explication, courant.manquants);
+  }
   if (courant.alerte) {
     return { ...sansValeur(courant.explication), alerte: courant.alerte };
   }
@@ -64,12 +72,11 @@ export function tempsVol(build: BuildResolu, style: StyleVol | undefined, facteu
 
   if (courant.valeur !== undefined && courant.lecture) {
     const courant_moyen_a = courant.valeur * NOMBRE_MOTEURS * facteur;
-    return {
-      ...enFourchette((utilisable_ah / courant_moyen_a) * 60 * facteurCorrection, MARGE_TEMPS_VOL[courant.lecture]),
+    return enFourchette((utilisable_ah / courant_moyen_a) * 60 * facteurCorrection, MARGE_TEMPS_VOL[courant.lecture], {
       qualite: courant.qualite,
       manquants: courant.manquants,
       explication: { cle: 'cal.temps_vol.tableau', parametres: { ...communs, courant_moyen_a, facteur } },
-    };
+    });
   }
 
   const diametre_po = pieceDuRole(build, 'helice')?.caracteristiques.diametre_po;
@@ -77,12 +84,11 @@ export function tempsVol(build: BuildResolu, style: StyleVol | undefined, facteu
   const puissance_w_kg = PUISSANCE_STATIONNAIRE_W_PAR_KG[taille] * facteur;
   const energie_wh = utilisable_ah * s * TENSION_NOMINALE_ELEMENT_V;
   const puissance_w = puissance_w_kg * (poids.valeur / 1000);
-  return {
-    ...enFourchette((energie_wh / puissance_w) * 60 * facteurCorrection, MARGE_TEMPS_VOL.repli),
+  return enFourchette((energie_wh / puissance_w) * 60 * facteurCorrection, MARGE_TEMPS_VOL.repli, {
     qualite: 'tres_approximative',
     manquants: courant.manquants,
     explication: { cle: 'cal.temps_vol.repli', parametres: { ...communs, puissance_w_kg } },
-  };
+  });
 }
 
 interface BatterieLue {
@@ -93,11 +99,12 @@ interface BatterieLue {
 
 /** Données utiles de la batterie, ou ce qui empêche de les connaître. */
 function lireBatterie(build: BuildResolu): BatterieLue | { manquants: DonneeManquante[] } {
-  const ligne = build.lignes.find((l) => l.role === 'batterie');
-  if (!ligne) {
+  const ligne = lireLignes(build).lignes.find((l) => l.role === 'batterie');
+  const piece = pieceDuRole(build, 'batterie');
+  if (!ligne || !piece) {
     return { manquants: [{ role: 'batterie', donnee: 'piece' }] };
   }
-  const { nom, caracteristiques } = ligne.piece;
+  const { nom, caracteristiques } = piece;
   const { capacite_mah, s } = caracteristiques;
   const manquants: DonneeManquante[] = [];
   const quantite = nombreUnites(ligne);
@@ -113,11 +120,19 @@ function lireBatterie(build: BuildResolu): BatterieLue | { manquants: DonneeManq
   return manquants.length === 0 && quantite && capacite_mah && s ? { capacite_mah, s, quantite } : { manquants };
 }
 
-function enFourchette(minutes: number, marge: { bas: number; haut: number }): Pick<TempsVol, 'valeur' | 'fourchette_min'> {
-  return {
-    valeur: sansBruit(minutes),
-    fourchette_min: { basse: sansBruit(minutes * (1 - marge.bas)), haute: sansBruit(minutes * (1 + marge.haut)) },
-  };
+/** Données lisibles, mais résultat nul, infini ou `NaN` (PO, ticket 038) : aucun chiffre, et rien à citer. */
+const NON_CALCULABLE: TempsVol = {
+  qualite: 'manquante',
+  manquants: [],
+  explication: { cle: 'cal.temps_vol.non_calculable', parametres: {} },
+};
+
+/** Ajoute la valeur et sa fourchette à l'estimation, si les trois nombres ont un sens. */
+function enFourchette(minutes: number, marge: { bas: number; haut: number }, estimation: Estimation): TempsVol {
+  const valeur = sansBruit(minutes);
+  const basse = sansBruit(minutes * (1 - marge.bas));
+  const haute = sansBruit(minutes * (1 + marge.haut));
+  return [valeur, basse, haute].every(estPositif) ? { ...estimation, valeur, fourchette_min: { basse, haute } } : NON_CALCULABLE;
 }
 
 function sansValeur(explication: Explication, manquants: readonly DonneeManquante[] = []): TempsVol {

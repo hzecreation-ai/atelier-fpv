@@ -197,6 +197,9 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | | tout le reste, y compris une tension trop basse | non vérifié : série ou parallèle, l'appli ne le sait pas |
 | 8, quantité de batteries différente de 1 | tous | non vérifié |
 | 4 et 8, courant moteur connu seulement comme un minimum | fiche prévue pour moins de S que le build, ou mesure plus forte faite avec la même hélice et au plus le même S | alerte possible, jamais un OK |
+| 4 et 8, courant pris sur la fiche du moteur, essai au S illisible | l'essai atteint ou dépasse la fiche (même hélice, ou hélice impossible à comparer), ou la dépasse (autre hélice) | jamais un OK (ticket 038, règle 7) |
+| 4 et 8, S de la batterie inconnu ou pas de batterie | courant du moteur | alerte possible, jamais un OK : `cal.esc.non_verifie_s` |
+| 4 et 8, hélice du build ou de l'essai incomplète | essai peut-être fait avec la même hélice, et assez fort pour contredire la valeur retenue (ticket 038) | alerte possible, jamais un OK |
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 
@@ -353,7 +356,10 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 | Vol stationnaire sous la première mesure | droite entre (0 g, 0 A) et cette mesure [P] | − 25 % / + 30 % |
 | Pas de tableau utilisable (repli) | puissance en vol stationnaire par kilo × facteur de style | − 50 % / + 50 % |
 
-- **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads.
+- **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads. Les 300 W/kg sont confirmés pour les whoops par quatre vols publiés, contre des mesures de banc plus défavorables (ticket 038).
+- **Quad plus lourd que la plus forte mesure du tableau** (poids ÷ 4), alors qu'une poussée saisie suffirait : temps de vol non calculé, `cal.temps_vol.au_dela_tableau`, jamais de repli [P] (ticket 038).
+- **Courant inconnu dans le haut du tableau** : dès que le tableau a deux mesures complètes (poussée et courant) et cohérentes, le repli ne sert plus. Si poids ÷ 4 dépasse la plus forte mesure complète sans dépasser la plus forte poussée lisible : temps de vol non calculé, `cal.temps_vol.courant_inconnu` [P] (ticket 038, règle 6).
+- **Résultat nul, infini ou absurde** malgré des données lisibles : non calculé, `cal.temps_vol.non_calculable` [P] (ticket 038).
 - **Tension** : 3,7 V par élément (tension nominale d'une lipo). Gardée aussi pour les LiHV, par prudence.
 - **Pourquoi une droite et pas une loi en puissance 1,5** : la théorie (poussée ∝ vitesse², puissance ∝ vitesse³) suppose un rendement constant. Sur les tableaux T-Motor qui descendent à 20 % de gaz [F], la loi en puissance 1,5 donne un courant trop faible de 15 à 55 %, donc un temps trop long. La droite surestime le courant sur un moteur de 5 pouces (+ 33 à + 64 %) et tombe juste à ± 11 % environ sur un moteur de whoop.
 - **Pourquoi un bas de fourchette plus large** : les tableaux ne comptent pas la consommation de la vidéo et du FC, et les mesures de banc sont souvent optimistes. Le bas est volontairement prudent, pour ne pas pousser à trop décharger la batterie.

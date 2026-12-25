@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.3",
+  "versionCatalogue": "2026.12.4",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -652,6 +652,327 @@
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/c35-v3-35inch-fpv-drone-frame-cinewhoop",
         "remarque": "Taille d’hélice d’après le nom de la page (« 3.5inch »). Entraxes non publiés. Format pour la caméra analogique de 19 mm annoncée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-meteor65",
+      "categorie": "chassis",
+      "nom": "Meteor65",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 3.14,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.22,
+        "entraxes_pile_mm": [[26, 26]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/betafpv-meteor65-micro-brushless-whoop-frame",
+        "remarque": "Hélice convertie de 31 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-meteor65-air",
+      "categorie": "chassis",
+      "nom": "Meteor65 Air",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 2.67,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.22,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[26, 26]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/betafpv-meteor65-air-brushless-whoop-frame",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Hélice convertie de 31 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-meteor65-pro",
+      "categorie": "chassis",
+      "nom": "Meteor65 Pro",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 3.2,
+      "caracteristiques": {
+        "helice_max_po": 1.38,
+        "entraxes_pile_mm": [[26, 26]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-meteor65-pro-brushless-whoop-frame-choose-color",
+        "remarque": "Hélice convertie de 35 mm. Plage annoncée 31-35 mm, borne haute. Carte en croix seulement ; les HQProp 35 mm ne passent pas.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-air65-ii",
+      "categorie": "chassis",
+      "nom": "Air65 II",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 2.65,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/air65-ii-brushless-whoop-frame",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-air65-champion-edition",
+      "categorie": "chassis",
+      "nom": "Air65 Champion Edition",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 2.08,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/betafpv-x-webleedfpv-air65-champion-edition-frame",
+        "urls_complementaires": ["https://rotorvillage.ca/betafpv-air65-champion-whoop-frame-grey/"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids de l’édition weBLEEDfpv ; Rotorvillage annonce 2,20 g pour l’Air65 Champion (Air65 II), sans dire si c’est la même version.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-happymodel-mobula6-2024",
+      "categorie": "chassis",
+      "nom": "Mobula6 2024",
+      "marque": "Happymodel",
+      "classes": ["65mm"],
+      "poids_g": 2.8,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.22
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2024/02/24/frame-for-mobula6-2024-mobula6-eco-2024/",
+        "remarque": "Hélice convertie de 31 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-webleedfpv-crown-65",
+      "categorie": "chassis",
+      "nom": "Crown 65",
+      "marque": "weBLEEDfpv",
+      "classes": ["65mm"],
+      "poids_g": 3,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.22
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://webleedfpv.com/products/the-crown-fpv-65mm-whoop-frame",
+        "remarque": "Hélice convertie de 31 mm. Poids de 2,96 à 3 g selon la couleur, valeur haute.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-newbeedrone-cockroach-65-liteaf",
+      "categorie": "chassis",
+      "nom": "Cockroach 65 LiteAF",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 2.4,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/cockroach-brushless-liteaf",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-newbeedrone-cockroach-v3-65-pp",
+      "categorie": "chassis",
+      "nom": "Cockroach V3 65 PP",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 2.9,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-cockroach-v3-65mm-brushless-ultra-light-frame",
+        "remarque": "Sans la plaque carbone (environ 1 g).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-newbeedrone-cockroach-v3-65-pc",
+      "categorie": "chassis",
+      "nom": "Cockroach V3 65 PC",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 3.95,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-cockroach-v3-65mm-brushless-ultra-light-frame",
+        "remarque": "Sans la plaque carbone (environ 1 g).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-newbeedrone-cockroach-75-liteaf",
+      "categorie": "chassis",
+      "nom": "Cockroach 75 LiteAF",
+      "marque": "NewBeeDrone",
+      "classes": ["75mm"],
+      "poids_g": 3.3,
+      "caracteristiques": {
+        "helice_max_po": 1.57,
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-cockroach-75mm-brushless-liteaf-racing-frame",
+        "remarque": "Hélice convertie de 40 mm. Plage annoncée 31-40 mm, borne haute.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-newbeedrone-cockroach75-extreme-durable",
+      "categorie": "chassis",
+      "nom": "Cockroach75 Extreme-Durable",
+      "marque": "NewBeeDrone",
+      "classes": ["75mm"],
+      "poids_g": 5.6,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.57,
+        "entraxes_pile_mm": [[25.4, 25.4]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-75mm-cockroach75-brushless-extreme-durable-frame",
+        "remarque": "Hélice convertie de 40 mm. Poids du plastique seul, sans la plaque carbone.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-air75-ii",
+      "categorie": "chassis",
+      "nom": "Air75 II",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 4,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/air75-ii-brushless-whoop-frame",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-meteor75-v2",
+      "categorie": "chassis",
+      "nom": "Meteor75 V2",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 5.68,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.57,
+        "entraxes_pile_mm": [[26, 26]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/copy-of-betafpv-meteor75-v2-micro-brushless-whoop-frame-blue",
+        "remarque": "Hélice convertie de 40 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-meteor75-pro",
+      "categorie": "chassis",
+      "nom": "Meteor75 Pro",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 7.73,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.77,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[26, 26]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-meteor75-pro-micro-brushless-whoop-frame-choose-color",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Hélice convertie de 45 mm. Empattement réel 80,8 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-meteor75-pro-ii",
+      "categorie": "chassis",
+      "nom": "Meteor75 Pro II",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 5.8,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[26, 26]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-meteor75-pro-ii-brushless-whoop-frame-choose-color",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Empattement réel 80 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-happymodel-mobula7-v4",
+      "categorie": "chassis",
+      "nom": "Mobula7 V4",
+      "marque": "Happymodel",
+      "classes": ["75mm"],
+      "poids_g": 5.4,
+      "caracteristiques": {
+        "helice_max_po": 1.57
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/01/18/75mm-v4-whoop-frame-for-moblite7-and-mobula7/",
+        "remarque": "Hélice convertie de 40 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-sub250-whoopfly16",
+      "categorie": "chassis",
+      "nom": "Whoopfly16",
+      "marque": "Sub250",
+      "classes": ["75mm"],
+      "poids_g": 11.4,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://sub250.com/products/whoopfly16-frame",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Fixation de caméra publiée : 14 x 14 mm.",
         "verifie_le": "2026-12-25"
       }
     }

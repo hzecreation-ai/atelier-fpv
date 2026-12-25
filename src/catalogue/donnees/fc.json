@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.3",
+  "versionCatalogue": "2026.12.4",
   "pieces": [
     {
       "id": "fc-speedybee-f405-v4-30x30",
@@ -556,26 +556,6 @@
       }
     },
     {
-      "id": "fc-geprc-taker-f405-aio-20a-elrs",
-      "categorie": "fc",
-      "nom": "TAKER F405 AIO 20A ELRS 2.4G",
-      "marque": "GEPRC",
-      "classes": ["3.5po"],
-      "poids_g": 7,
-      "caracteristiques": {
-        "s_min": 2,
-        "s_max": 4,
-        "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "recepteur"],
-        "courant_continu_a": 20
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
       "id": "fc-iflight-blitz-whoop-f7-aio-55a",
       "categorie": "fc",
       "nom": "BLITZ Whoop F7 AIO 55A",
@@ -770,6 +750,291 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-Mini-H7-Flight-Controller-Pro3826",
         "remarque": "Récepteur ELRS 2,4 GHz soudé sur la carte. Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-happymodel-crazyg473-v1-0",
+      "categorie": "fc",
+      "nom": "CrazyG473 V1.0",
+      "marque": "Happymodel",
+      "classes": ["65mm"],
+      "poids_g": 3.8,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_continu_a": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2025/08/12/crazyg473-v1-0-aio-5-in-1-flight-controller-built-in-uart-elrs-and-5-8g-openvtx/",
+        "remarque": "Poids sans câble ni antenne VTX. Entraxe publié « 5mm x 25.5mm », faute probable : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-happymodel-x12-elrs",
+      "categorie": "fc",
+      "nom": "X12 ELRS",
+      "marque": "Happymodel",
+      "classes": ["75mm"],
+      "poids_g": 5.1,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 2,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "vtx", "recepteur"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/happymodel-x12-elrs-aio-flight-controller",
+        "remarque": "Poids approximatif. Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-newbeedrone-hummingbird-racespec-v2",
+      "categorie": "fc",
+      "nom": "HummingBird RaceSpec V2",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 4.71,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "vtx", "recepteur"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/hummingbird-whoop-racespec-v2-aio-flight-controller-expresslrselrs-2-4g-with-25-400mw-vtx",
+        "remarque": "Poids avec antennes et connecteur de batterie. Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-newbeedrone-beebrain-blv5",
+      "categorie": "fc",
+      "nom": "BeeBrain BLV5",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 5.8,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 2,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "vtx", "recepteur"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-beebrain-blv5-aio-flight-controller-expresslrselrs-2-4g-1",
+        "remarque": "Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-newbeedrone-beebrain-hd-g4",
+      "categorie": "fc",
+      "nom": "BeeBrain HD G4",
+      "marque": "NewBeeDrone",
+      "classes": ["75mm"],
+      "poids_g": 7.4,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 2,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "recepteur"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-beebrain-hd-g4-flight-controller-expresslrselrs2-4g",
+        "remarque": "Poids avec antenne et XT30. Courant contradictoire sur la page (15 et 20 A) : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-hdzero-aio5",
+      "categorie": "fc",
+      "nom": "AIO5",
+      "marque": "HDZero",
+      "classes": ["65mm"],
+      "poids_g": 5.7,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_continu_a": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/hdzero-aio5",
+        "remarque": "Poids sans connecteurs moteur (6,3 g avec).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-betafpv-matrix-1s-g4-5in1-ii-a-souder",
+      "categorie": "fc",
+      "nom": "Matrix 1S G4 5IN1 II à souder",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 3.76,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [26, 26],
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_continu_a": 12
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-no-plugs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs",
+      "categorie": "fc",
+      "nom": "Matrix 1S G4 5IN1 II avec connecteurs",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 4.1,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [26, 26],
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_continu_a": 12
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-plugs",
+        "remarque": "Poids annoncé à ± 0,1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-betafpv-matrix-1s-4in1",
+      "categorie": "fc",
+      "nom": "Matrix 1S 4IN1",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 3.6,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "recepteur"],
+        "courant_continu_a": 12
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/matrix-1s-brushless-flight-controller-4in1",
+        "remarque": "Poids sans connecteur de batterie (4,6 g avec), à ± 0,1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-betafpv-f4-aio-1s-frsky-futaba",
+      "categorie": "fc",
+      "nom": "F4 AIO 1S FrSky/Futaba",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 3.92,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "roles_integres": ["esc", "vtx", "recepteur"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/betafpv-f4-aio-1s-brushless-flight-controller-frsky-futaba",
+        "remarque": "Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-fractal-engineering-sp8-1s-rev-03",
+      "categorie": "fc",
+      "nom": "SP8 1S Rev-03",
+      "marque": "Fractal Engineering",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 4,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "recepteur"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/fractal-sp8-1s-aio-flight-controller-rev-03",
+        "remarque": "Poids approximatif, sans USB ni connecteurs (environ 4,5 g avec). Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-borg-g4-1s",
+      "categorie": "fc",
+      "nom": "Borg G4 1S",
+      "marque": "iFlight",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 4,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "recepteur"],
+        "courant_continu_a": 12
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Borg-G4-1S-AIO-Pro2392",
+        "remarque": "Poids annoncé à ± 0,5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-iflight-blitz-f411-1s-whoop",
+      "categorie": "fc",
+      "nom": "BLITZ F411 1S Whoop",
+      "marque": "iFlight",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 4.8,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 1,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_continu_a": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/BLITZ-F411-1S-5A-Whoop-AIO-Board-with-Built-in-Receiver-Pro1726",
+        "remarque": "Poids avec câble, VTX et antenne VTX.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "fc-geprc-taker-f405-20a-elrs",
+      "categorie": "fc",
+      "nom": "TAKER F405 20A ELRS",
+      "marque": "GEPRC",
+      "classes": ["75mm"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s_min": 2,
+        "s_max": 4,
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["esc", "recepteur"],
+        "courant_continu_a": 20
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/",
+        "remarque": "Annoncée pour des quads de 1,6 à 2,2 pouces.",
         "verifie_le": "2026-12-25"
       }
     }

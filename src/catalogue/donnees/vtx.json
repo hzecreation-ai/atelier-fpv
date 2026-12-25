@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.3",
+  "versionCatalogue": "2026.12.4",
   "pieces": [
     {
       "id": "vtx-speedybee-tx-ultra",
@@ -392,7 +392,7 @@
       "categorie": "vtx",
       "nom": "O4 Air Unit (avec caméra)",
       "marque": "DJI",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "65mm", "75mm"],
       "poids_g": 8.2,
       "caracteristiques": {
         "tension_min_v": 3.7,
@@ -449,7 +449,7 @@
       "categorie": "vtx",
       "nom": "Unify Pro32 Nano 5G8 V1.1",
       "marque": "TBS",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "65mm", "75mm"],
       "poids_g": 1,
       "caracteristiques": {
         "tension_min_v": 5,
@@ -480,19 +480,256 @@
       }
     },
     {
-      "id": "vtx-iflight-borg-5-8g-micro",
+      "id": "vtx-happymodel-ovx300",
       "categorie": "vtx",
-      "nom": "Borg 5.8G Micro VTX (avec caméra)",
+      "nom": "OVX300",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.9,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2021/07/27/happymodel-ovx300-ovx303-5-8g-40ch-300mw-vtx-openvtx/",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-happymodel-ovx306",
+      "categorie": "vtx",
+      "nom": "OVX306",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.5,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/02/25/happymodel-ovx306-openvtx-5-8g-48ch-400mw-vtx-replacement-of-whoop_vtx/",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-betafpv-air-vtx",
+      "categorie": "vtx",
+      "nom": "Air VTX",
+      "marque": "BETAFPV",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.6,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-air-vtx-analog-25mw-output-with-pit-mode-1",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-namelessrc-nano400",
+      "categorie": "vtx",
+      "nom": "Nano400",
+      "marque": "NamelessRC",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.7,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/namelessrc-nano400-vtx-25mw-400mw-5v",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-foxeer-reaper-nano-v2-350mw",
+      "categorie": "vtx",
+      "nom": "Reaper Nano V2 350mW",
+      "marque": "Foxeer",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 0.8,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/foxeer-reaper-nano-5-8g-350mw-vtx",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-geprc-rad-whoop",
+      "categorie": "vtx",
+      "nom": "RAD Whoop",
+      "marque": "GEPRC",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-rad-whoop-5-8g-vtx/",
+        "remarque": "Poids sans câbles. Entraxe annoncé de 25,5 à 26,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-sub250-send-t400",
+      "categorie": "vtx",
+      "nom": "Send T400",
+      "marque": "Sub250",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/sub250-send-t400-400mw-nano-vtx-ufl",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-succex-whoop",
+      "categorie": "vtx",
+      "nom": "SucceX Whoop",
       "marque": "iFlight",
-      "classes": ["3.5po"],
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/succex-whoop-vtx-25-100-200mw-adjustable",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-hdzero-whoop-lite",
+      "categorie": "vtx",
+      "nom": "Whoop Lite",
+      "marque": "HDZero",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 4.5,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/hdzero-whoop-lite-vtx",
+        "remarque": "Poids sans blindage. Entraxe publié « 25.5x25.2 », faute probable : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-hdzero-whoop-v2",
+      "categorie": "vtx",
+      "nom": "Whoop V2",
+      "marque": "HDZero",
+      "classes": ["75mm"],
+      "poids_g": 5.4,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 3,
+        "tension_min_v": 3,
+        "tension_max_v": 12.6,
+        "entraxe_mm": [25.5, 25.5]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/hdzero-whoop-v2-vtx",
+        "remarque": "Poids avec câbles (5,1 g sans).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-hdzero-eco",
+      "categorie": "vtx",
+      "nom": "Eco",
+      "marque": "HDZero",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 4.5,
+      "caracteristiques": {
+        "s_min": 1,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/hdzero-eco-bundle",
+        "remarque": "VTX du lot Eco, dont la caméra a son propre poids. Entraxe publié « 25 x 25 » : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-iflight-borg-5-8g-micro-vtx-cam",
+      "categorie": "vtx",
+      "nom": "Borg 5.8G Micro VTX & CAM",
+      "marque": "iFlight",
+      "classes": ["3.5po", "65mm", "75mm"],
       "poids_g": 3.8,
       "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5,
         "roles_integres": ["camera"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-5.8G-Micro-VTX-Pro2298",
-        "remarque": "Un seul poids pour l’ensemble. Tension admise non publiée ; puissances relevées à 5 V. Largeur de fixation de la caméra non publiée.",
+        "remarque": "Format de la caméra non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-walksnail-avatar-hd-mini-1s-lite-kit",
+      "categorie": "vtx",
+      "nom": "Avatar HD Mini 1S Lite Kit",
+      "marque": "Walksnail",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 7.8,
+      "caracteristiques": {
+        "entraxe_mm": [25.5, 25.5],
+        "roles_integres": ["camera"],
+        "format": "nano"
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/walksnail-avatar-hd-mini-1s-lite-kit",
+        "remarque": "Poids de l’ensemble. Format d’après la largeur publiée (14 mm). Alimentation contradictoire (3,1-5 V et 3,1-13 V) : non remplie.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-dji-o4-wide-air-unit",
+      "categorie": "vtx",
+      "nom": "O4 Wide Air Unit",
+      "marque": "DJI",
+      "classes": ["75mm"],
+      "poids_g": 13.3,
+      "caracteristiques": {
+        "tension_min_v": 3.7,
+        "tension_max_v": 13.2,
+        "roles_integres": ["camera"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
+        "remarque": "Poids caméra comprise. Module caméra de 20,5 x 14 mm : format non rempli.",
         "verifie_le": "2026-12-25"
       }
     }

@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.3",
+  "versionCatalogue": "2026.12.4",
   "pieces": [
     {
       "id": "moteur-iflight-xing2-2207-1855kv",
@@ -1855,6 +1855,1103 @@
         "url": "https://www.axisflying.com/products/fpv-brushless-motor-c204-2004",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c204.jpg"],
         "remarque": "Fiche lue sur une image. Essais publiés avec des hélices de 76 mm : non saisis. Seule la tension « 6S » est annoncée : pas de minimum saisi. Entraxe : cercle de 12 mm du plan.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-0702-champion-2026-36000kv",
+      "categorie": "moteur",
+      "nom": "0702 Champion 2026 36000KV",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 1.59,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 36000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 7.17,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 0.7, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.84,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 2, "courant_a": 0.74 },
+              { "gaz_pct": 30, "poussee_g": 6.4, "courant_a": 1.15 },
+              { "gaz_pct": 40, "poussee_g": 11, "courant_a": 1.93 },
+              { "gaz_pct": 50, "poussee_g": 15.7, "courant_a": 2.75 },
+              { "gaz_pct": 60, "poussee_g": 20.6, "courant_a": 3.48 },
+              { "gaz_pct": 70, "poussee_g": 25.5, "courant_a": 4.24 },
+              { "gaz_pct": 80, "poussee_g": 30.5, "courant_a": 5.13 },
+              { "gaz_pct": 90, "poussee_g": 34.8, "courant_a": 6.03 },
+              { "gaz_pct": 100, "poussee_g": 39.3, "courant_a": 7.17 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-0702-brushless-motor-2026-4-pcs-choose-version",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-0702-racing-2026-30000kv",
+      "categorie": "moteur",
+      "nom": "0702 Racing 2026 30000KV",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 1.5,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 30000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 6.03,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 0.7, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.86,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 1.8, "courant_a": 0.42 },
+              { "gaz_pct": 30, "poussee_g": 5.1, "courant_a": 1.01 },
+              { "gaz_pct": 40, "poussee_g": 9.3, "courant_a": 1.71 },
+              { "gaz_pct": 50, "poussee_g": 13.5, "courant_a": 2.39 },
+              { "gaz_pct": 60, "poussee_g": 17.9, "courant_a": 3.01 },
+              { "gaz_pct": 70, "poussee_g": 22, "courant_a": 3.62 },
+              { "gaz_pct": 80, "poussee_g": 26.8, "courant_a": 4.35 },
+              { "gaz_pct": 90, "poussee_g": 31.3, "courant_a": 5.07 },
+              { "gaz_pct": 100, "poussee_g": 35.7, "courant_a": 6.03 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-0702-brushless-motor-2026-4-pcs-choose-version",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-0702-freestyle-2026-25000kv",
+      "categorie": "moteur",
+      "nom": "0702 Freestyle 2026 25000KV",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 1.5,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 25000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 3.86,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 0.7, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.88,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 1.1, "courant_a": 0.21 },
+              { "gaz_pct": 30, "poussee_g": 3.5, "courant_a": 0.57 },
+              { "gaz_pct": 40, "poussee_g": 6.5, "courant_a": 0.97 },
+              { "gaz_pct": 50, "poussee_g": 10.4, "courant_a": 1.43 },
+              { "gaz_pct": 60, "poussee_g": 14.3, "courant_a": 1.84 },
+              { "gaz_pct": 70, "poussee_g": 17.7, "courant_a": 2.24 },
+              { "gaz_pct": 80, "poussee_g": 21.4, "courant_a": 2.68 },
+              { "gaz_pct": 90, "poussee_g": 25.2, "courant_a": 3.19 },
+              { "gaz_pct": 100, "poussee_g": 28.8, "courant_a": 3.86 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-0702-brushless-motor-2026-4-pcs-choose-version",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-0702-ii-30000kv",
+      "categorie": "moteur",
+      "nom": "0702 II 30000KV",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 1.55,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 30000,
+        "entraxe_mm": [6.6, 6.6],
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.2, "pas_po": 1.9, "pales": 3 },
+            "s": 1,
+            "tension_v": 4,
+            "points": [
+              { "gaz_pct": 10, "poussee_g": 0.71, "courant_a": 0.22 },
+              { "gaz_pct": 20, "poussee_g": 2.91, "courant_a": 0.76 },
+              { "gaz_pct": 30, "poussee_g": 6.5, "courant_a": 1.37 },
+              { "gaz_pct": 40, "poussee_g": 10, "courant_a": 1.9 },
+              { "gaz_pct": 50, "poussee_g": 14.36, "courant_a": 2.47 },
+              { "gaz_pct": 60, "poussee_g": 18.75, "courant_a": 2.87 },
+              { "gaz_pct": 70, "poussee_g": 24, "courant_a": 3.3 },
+              { "gaz_pct": 80, "poussee_g": 28.6, "courant_a": 3.8 },
+              { "gaz_pct": 90, "poussee_g": 32.4, "courant_a": 4.23 },
+              { "gaz_pct": 100, "poussee_g": 37.2, "courant_a": 5.15 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-0702-ii-brushless-motor-set-30000kv-4-pcs",
+        "urls_complementaires": ["https://1dronas.lt/en/produktas/betafpv-0702se-ii-brushless-motors-4-vnt/"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec connecteur. Courant maximal non annoncé : non rempli (5,15 A au plus fort de l’essai). La ligne du tableau dit « 0702SE II 30000KV » sous le titre « 0702 II 30000KV ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-0802-champion-2026-28000kv",
+      "categorie": "moteur",
+      "nom": "0802 Champion 2026 28000KV",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 1.95,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 28000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 9,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 1.4, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.81,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 4.1, "courant_a": 0.45 },
+              { "gaz_pct": 30, "poussee_g": 10, "courant_a": 1.17 },
+              { "gaz_pct": 40, "poussee_g": 17.2, "courant_a": 2.11 },
+              { "gaz_pct": 50, "poussee_g": 24.2, "courant_a": 3.06 },
+              { "gaz_pct": 60, "poussee_g": 31, "courant_a": 4.04 },
+              { "gaz_pct": 70, "poussee_g": 38.5, "courant_a": 5.16 },
+              { "gaz_pct": 80, "poussee_g": 45.7, "courant_a": 6.35 },
+              { "gaz_pct": 90, "poussee_g": 51.8, "courant_a": 7.52 },
+              { "gaz_pct": 100, "poussee_g": 58.2, "courant_a": 9 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-0802-brushless-motor-2026-4-pcs-choose-version",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-0802-racing-2026-25000kv",
+      "categorie": "moteur",
+      "nom": "0802 Racing 2026 25000KV",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 1.88,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 25000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 8.15,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 1.4, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.82,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 3.4, "courant_a": 0.4 },
+              { "gaz_pct": 30, "poussee_g": 9.5, "courant_a": 1.03 },
+              { "gaz_pct": 40, "poussee_g": 16.3, "courant_a": 1.86 },
+              { "gaz_pct": 50, "poussee_g": 22.9, "courant_a": 2.7 },
+              { "gaz_pct": 60, "poussee_g": 29.6, "courant_a": 3.58 },
+              { "gaz_pct": 70, "poussee_g": 36.8, "courant_a": 4.56 },
+              { "gaz_pct": 80, "poussee_g": 43.3, "courant_a": 5.66 },
+              { "gaz_pct": 90, "poussee_g": 49.2, "courant_a": 6.75 },
+              { "gaz_pct": 100, "poussee_g": 55, "courant_a": 8.15 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-0802-brushless-motor-2026-4-pcs-choose-version",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-0802-freestyle-2026-22000kv",
+      "categorie": "moteur",
+      "nom": "0802 Freestyle 2026 22000KV",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 1.88,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 22000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 5.9,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 1.4, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.86,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 2.3, "courant_a": 0.27 },
+              { "gaz_pct": 30, "poussee_g": 7.1, "courant_a": 0.69 },
+              { "gaz_pct": 40, "poussee_g": 12.4, "courant_a": 1.25 },
+              { "gaz_pct": 50, "poussee_g": 18, "courant_a": 1.87 },
+              { "gaz_pct": 60, "poussee_g": 24, "courant_a": 2.48 },
+              { "gaz_pct": 70, "poussee_g": 29.9, "courant_a": 3.18 },
+              { "gaz_pct": 80, "poussee_g": 36.3, "courant_a": 3.96 },
+              { "gaz_pct": 90, "poussee_g": 41.7, "courant_a": 4.76 },
+              { "gaz_pct": 100, "poussee_g": 47.7, "courant_a": 5.9 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-0802-brushless-motor-2026-4-pcs-choose-version",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-betafpv-1102-freestyle-2026-21000kv",
+      "categorie": "moteur",
+      "nom": "1102 Freestyle 2026 21000KV",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 2.85,
+      "caracteristiques": {
+        "taille": "1102",
+        "kv": 21000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 9.2,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.77, "pas_po": 1.8, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.81,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 9.6, "courant_a": 0.8 },
+              { "gaz_pct": 40, "poussee_g": 16.7, "courant_a": 1.54 },
+              { "gaz_pct": 50, "poussee_g": 24.8, "courant_a": 2.52 },
+              { "gaz_pct": 60, "poussee_g": 34.1, "courant_a": 3.57 },
+              { "gaz_pct": 70, "poussee_g": 42.4, "courant_a": 4.73 },
+              { "gaz_pct": 80, "poussee_g": 50.2, "courant_a": 6.01 },
+              { "gaz_pct": 90, "poussee_g": 58.5, "courant_a": 7.41 },
+              { "gaz_pct": 100, "poussee_g": 66.6, "courant_a": 9.18 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-1102-21000kv-brushless-motors-2026-blue-for-meteor75-pro-ii-4-pieces",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-0702-pro-db-23000kv",
+      "categorie": "moteur",
+      "nom": "0702 Pro DB 23000KV",
+      "marque": "VCI",
+      "classes": ["65mm"],
+      "poids_g": 1.47,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 23000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 3.8,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.2, "pas_po": 1.9, "pales": 3 },
+            "s": 1,
+            "tension_v": 4,
+            "points": [
+              { "gaz_pct": 10, "poussee_g": 0.56, "courant_a": 0.15 },
+              { "gaz_pct": 20, "poussee_g": 2.5, "courant_a": 0.56 },
+              { "gaz_pct": 30, "poussee_g": 5.25, "courant_a": 1.03 },
+              { "gaz_pct": 40, "poussee_g": 8.46, "courant_a": 1.38 },
+              { "gaz_pct": 50, "poussee_g": 12.07, "courant_a": 1.77 },
+              { "gaz_pct": 60, "poussee_g": 15.85, "courant_a": 2.18 },
+              { "gaz_pct": 70, "poussee_g": 20.52, "courant_a": 2.48 },
+              { "gaz_pct": 80, "poussee_g": 24.78, "courant_a": 2.84 },
+              { "gaz_pct": 90, "poussee_g": 27.7, "courant_a": 3.18 },
+              { "gaz_pct": 100, "poussee_g": 32.5, "courant_a": 3.8 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/vci-0702-pro-db-brushless-motor-set-23000kv-4-pcs",
+        "urls_complementaires": ["https://www.rotorama.com/product/vci-0702-pro-db-23000kv-4ks"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-0702-pro-db-27000kv",
+      "categorie": "moteur",
+      "nom": "0702 Pro DB 27000KV",
+      "marque": "VCI",
+      "classes": ["65mm"],
+      "poids_g": 1.49,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 27000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 5.1,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.2, "pas_po": 1.9, "pales": 3 },
+            "s": 1,
+            "tension_v": 4,
+            "points": [
+              { "gaz_pct": 10, "poussee_g": 0.66, "courant_a": 0.21 },
+              { "gaz_pct": 20, "poussee_g": 2.97, "courant_a": 0.76 },
+              { "gaz_pct": 30, "poussee_g": 5.99, "courant_a": 1.37 },
+              { "gaz_pct": 40, "poussee_g": 9.99, "courant_a": 1.89 },
+              { "gaz_pct": 50, "poussee_g": 14.44, "courant_a": 2.44 },
+              { "gaz_pct": 60, "poussee_g": 19.23, "courant_a": 2.9 },
+              { "gaz_pct": 70, "poussee_g": 23.9, "courant_a": 3.34 },
+              { "gaz_pct": 80, "poussee_g": 28.85, "courant_a": 3.89 },
+              { "gaz_pct": 90, "poussee_g": 32.5, "courant_a": 4.3 },
+              { "gaz_pct": 100, "poussee_g": 37.6, "courant_a": 5.1 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/vci-0702-pro-db-brushless-motor-set-27000kv-4-pcs",
+        "urls_complementaires": ["https://www.rotorama.com/product/vci-0702-pro-db-27000kv-4ks"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-0702-pro-db-30000kv",
+      "categorie": "moteur",
+      "nom": "0702 Pro DB 30000KV",
+      "marque": "VCI",
+      "classes": ["65mm"],
+      "poids_g": 1.49,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 30000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 5.9,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.2, "pas_po": 1.9, "pales": 3 },
+            "s": 1,
+            "tension_v": 4,
+            "points": [
+              { "gaz_pct": 10, "poussee_g": 0.8, "courant_a": 0.24 },
+              { "gaz_pct": 20, "poussee_g": 3.45, "courant_a": 0.87 },
+              { "gaz_pct": 30, "poussee_g": 6.43, "courant_a": 1.47 },
+              { "gaz_pct": 40, "poussee_g": 10.6, "courant_a": 2.07 },
+              { "gaz_pct": 50, "poussee_g": 15.31, "courant_a": 2.76 },
+              { "gaz_pct": 60, "poussee_g": 19.32, "courant_a": 3.17 },
+              { "gaz_pct": 70, "poussee_g": 25.1, "courant_a": 3.85 },
+              { "gaz_pct": 80, "poussee_g": 29.5, "courant_a": 4.38 },
+              { "gaz_pct": 90, "poussee_g": 33.8, "courant_a": 5 },
+              { "gaz_pct": 100, "poussee_g": 38.8, "courant_a": 5.9 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/vci-0702-pro-db-brushless-motor-set-30000kv-4-pcs",
+        "urls_complementaires": ["https://www.rotorama.com/product/vci-0702-pro-db-30000kv-4ks"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Rotorvillage annonce 3,8 A et 1,47 g : ce sont les valeurs du 23000KV.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-0802-22000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 0802 22000KV",
+      "marque": "RCinPower",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.97,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 22000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 5.8,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 4 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 16, "courant_a": 1.2 },
+              { "gaz_pct": 100, "poussee_g": 38, "courant_a": 4.5 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 23, "courant_a": 1.7 },
+              { "gaz_pct": 100, "poussee_g": 42, "courant_a": 5.3 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 4 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 24, "courant_a": 1.7 },
+              { "gaz_pct": 100, "poussee_g": 45, "courant_a": 5.6 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/59.html",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-0802-25000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 0802 25000KV",
+      "marque": "RCinPower",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.97,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 25000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 6.5,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 4 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 19, "courant_a": 1.5 },
+              { "gaz_pct": 100, "poussee_g": 44, "courant_a": 5.3 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 26, "courant_a": 2 },
+              { "gaz_pct": 100, "poussee_g": 48, "courant_a": 6.2 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 4 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 28, "courant_a": 2.1 },
+              { "gaz_pct": 100, "poussee_g": 51, "courant_a": 6.5 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/59.html",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-0802-27000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 0802 27000KV",
+      "marque": "RCinPower",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.97,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 27000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 7.2,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 4 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 21, "courant_a": 1.6 },
+              { "gaz_pct": 100, "poussee_g": 48, "courant_a": 5.9 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 28, "courant_a": 2.2 },
+              { "gaz_pct": 100, "poussee_g": 53, "courant_a": 6.9 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 4 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 31, "courant_a": 2.3 },
+              { "gaz_pct": 100, "poussee_g": 56, "courant_a": 7.2 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/59.html",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1002-14000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1002 14000KV",
+      "marque": "RCinPower",
+      "classes": ["75mm"],
+      "poids_g": 2.5,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 14000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 9,
+        "s_min": 1,
+        "s_max": 2,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 1, "pales": 2 },
+            "s": 2,
+            "tension_v": 7.4,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 39, "courant_a": 1.4 },
+              { "gaz_pct": 100, "poussee_g": 89, "courant_a": 5 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 2,
+            "tension_v": 7.4,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 40, "courant_a": 1.7 },
+              { "gaz_pct": 100, "poussee_g": 92, "courant_a": 6 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/55.html",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. La fiche du fabricant dit « 1~2S », avec des essais à 7,4 V ; Pyrodrone écrit « 1S ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1002-19000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1002 19000KV",
+      "marque": "RCinPower",
+      "classes": ["75mm"],
+      "poids_g": 2.5,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 19000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 11.8,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 1, "pales": 2 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 28, "courant_a": 1.8 },
+              { "gaz_pct": 100, "poussee_g": 62, "courant_a": 6.6 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 27, "courant_a": 2.1 },
+              { "gaz_pct": 100, "poussee_g": 64, "courant_a": 8 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/55.html",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1002-22000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1002 22000KV",
+      "marque": "RCinPower",
+      "classes": ["75mm"],
+      "poids_g": 2.5,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 22000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 14,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 1, "pales": 2 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 31, "courant_a": 2.2 },
+              { "gaz_pct": 100, "poussee_g": 72, "courant_a": 7.9 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 33, "courant_a": 2.7 },
+              { "gaz_pct": 100, "poussee_g": 75, "courant_a": 9.4 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/55.html",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1003-10000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1003 10000KV",
+      "marque": "RCinPower",
+      "classes": ["75mm"],
+      "poids_g": 3.45,
+      "caracteristiques": {
+        "taille": "1003",
+        "kv": 10000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 11.5,
+        "s_min": 1,
+        "s_max": 2,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 0.8, "pales": 3 },
+            "s": 2,
+            "tension_v": 7.4,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 44, "courant_a": 1.4 },
+              { "gaz_pct": 100, "poussee_g": 103, "courant_a": 5.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 2,
+            "tension_v": 7.4,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 45, "courant_a": 1.4 },
+              { "gaz_pct": 100, "poussee_g": 105, "courant_a": 5.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.77, "pas_po": 1.5, "pales": 3 },
+            "s": 2,
+            "tension_v": 7.4,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 56, "courant_a": 1.7 },
+              { "gaz_pct": 100, "poussee_g": 125, "courant_a": 7 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/rcinpower-gts-v3-1003-10000kv-brushless-fpv-drone-motor-teal-blue-pink-1",
+        "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1003-18000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1003 18000KV",
+      "marque": "RCinPower",
+      "classes": ["75mm"],
+      "poids_g": 3.45,
+      "caracteristiques": {
+        "taille": "1003",
+        "kv": 18000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 14.6,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 0.8, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 36, "courant_a": 2.5 },
+              { "gaz_pct": 100, "poussee_g": 87, "courant_a": 8.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 37, "courant_a": 2.3 },
+              { "gaz_pct": 100, "poussee_g": 87, "courant_a": 8.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.77, "pas_po": 1.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 47, "courant_a": 2.9 },
+              { "gaz_pct": 100, "poussee_g": 104, "courant_a": 10.8 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-18000kv-brushless-fpv-drone-motor-teal-blue-pink",
+        "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1003-22000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1003 22000KV",
+      "marque": "RCinPower",
+      "classes": ["75mm"],
+      "poids_g": 3.45,
+      "caracteristiques": {
+        "taille": "1003",
+        "kv": 22000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 18.1,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 0.8, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 43, "courant_a": 3.1 },
+              { "gaz_pct": 100, "poussee_g": 102, "courant_a": 10.8 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 44, "courant_a": 2.8 },
+              { "gaz_pct": 100, "poussee_g": 103, "courant_a": 10.8 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.77, "pas_po": 1.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 56, "courant_a": 3.6 },
+              { "gaz_pct": 100, "poussee_g": 123, "courant_a": 13.3 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-22000kv-brushless-fpv-drone-motor-teal-blue-pink",
+        "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-m0703-19000kv",
+      "categorie": "moteur",
+      "nom": "M0703 19000KV",
+      "marque": "T-Motor",
+      "classes": ["65mm"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "taille": "0703",
+        "kv": 19000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 2.03,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.2, "pas_po": 1.9, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 3.6, "courant_a": 0.4 },
+              { "gaz_pct": 40, "poussee_g": 11.4, "courant_a": 0.8 },
+              { "gaz_pct": 60, "poussee_g": 15.5, "courant_a": 1.2 },
+              { "gaz_pct": 80, "poussee_g": 18.7, "courant_a": 1.6 },
+              { "gaz_pct": 100, "poussee_g": 23, "courant_a": 2 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/t-motor-m0703-19000kv-tinywhoop-brushless-motor",
+        "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m0703-19000kv"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-m0802-v2-22000kv",
+      "categorie": "moteur",
+      "nom": "M0802 V2 22000KV",
+      "marque": "T-Motor",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.91,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 22000,
+        "entraxe_mm": [6.6, 6.6],
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 3 },
+            "s": 1,
+            "tension_v": 4.1,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 12, "courant_a": 1.4 },
+              { "gaz_pct": 60, "poussee_g": 16.3, "courant_a": 1.7 },
+              { "gaz_pct": 70, "poussee_g": 20.6, "courant_a": 2.1 },
+              { "gaz_pct": 80, "poussee_g": 22.7, "courant_a": 2.5 },
+              { "gaz_pct": 90, "poussee_g": 28.4, "courant_a": 3.1 },
+              { "gaz_pct": 100, "poussee_g": 32.9, "courant_a": 3.8 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.4, "pas_po": 0.6, "pales": 3 },
+            "s": 1,
+            "tension_v": 4.1,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 17.9, "courant_a": 1.5 },
+              { "gaz_pct": 60, "poussee_g": 22, "courant_a": 1.9 },
+              { "gaz_pct": 70, "poussee_g": 25.5, "courant_a": 2.3 },
+              { "gaz_pct": 80, "poussee_g": 29.1, "courant_a": 2.7 },
+              { "gaz_pct": 90, "poussee_g": 34.6, "courant_a": 3.3 },
+              { "gaz_pct": 100, "poussee_g": 39.6, "courant_a": 4.1 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.4, "pas_po": 0.6, "pales": 4 },
+            "s": 1,
+            "tension_v": 4.1,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 12.3, "courant_a": 1.5 },
+              { "gaz_pct": 60, "poussee_g": 16.2, "courant_a": 1.9 },
+              { "gaz_pct": 70, "poussee_g": 21.9, "courant_a": 2.4 },
+              { "gaz_pct": 80, "poussee_g": 27.6, "courant_a": 2.8 },
+              { "gaz_pct": 90, "poussee_g": 33, "courant_a": 3.5 },
+              { "gaz_pct": 100, "poussee_g": 37, "courant_a": 4.4 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/t-motor-m0802-0802-25000kv-fpv-drone-motor-blue",
+        "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m0802-ii-22000kv", "https://www.hobbyrc.co.uk/t-motor-m0802ii-22000kv-whoop-motor"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Tableau marqué « 22000KV », identique chez Rotorama sous le nom M0802II, malgré l’adresse « 25000kv ». Courant maximal contradictoire (4,4 A chez Pyrodrone, 5,39 A chez HobbyRC) : non rempli. s_max déduit de la tension annoncée (4,2 V). Essai avec Gemfan 1220-4 écarté : rendement publié incohérent.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-m1002-18000kv",
+      "categorie": "moteur",
+      "nom": "M1002 18000KV",
+      "marque": "T-Motor",
+      "classes": ["75mm"],
+      "poids_g": 2.4,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 18000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 5.16,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.4, "pas_po": 0.6, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 8.4, "courant_a": 0.4 },
+              { "gaz_pct": 40, "poussee_g": 16.1, "courant_a": 1.1 },
+              { "gaz_pct": 60, "poussee_g": 22.6, "courant_a": 1.6 },
+              { "gaz_pct": 80, "poussee_g": 27.8, "courant_a": 2.2 },
+              { "gaz_pct": 100, "poussee_g": 35.4, "courant_a": 3.1 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 1, "pales": 2 },
+            "s": 1,
+            "tension_v": 3.6,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 6.1, "courant_a": 0.4 },
+              { "gaz_pct": 40, "poussee_g": 13, "courant_a": 1.1 },
+              { "gaz_pct": 60, "poussee_g": 19.4, "courant_a": 1.8 },
+              { "gaz_pct": 80, "poussee_g": 25.2, "courant_a": 2.5 },
+              { "gaz_pct": 100, "poussee_g": 35.6, "courant_a": 3.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.6,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 1.8, "courant_a": 0.4 },
+              { "gaz_pct": 40, "poussee_g": 10.7, "courant_a": 1.2 },
+              { "gaz_pct": 60, "poussee_g": 20.4, "courant_a": 2 },
+              { "gaz_pct": 80, "poussee_g": 27.6, "courant_a": 2.8 },
+              { "gaz_pct": 100, "poussee_g": 40.3, "courant_a": 4.4 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/t-motor-m1002-18000kv-motor",
+        "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m1002-18000kv", "https://www.kiwiquads.co.nz/product/t-motor-m1002-18000kv-brushless-motor-for-75mm-tinywhoop"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes. Hélice d’essai « GF40MM-2 » : Gemfan 1610-2. Les autres chiffres publiés pour le M1002 concernent les 19000KV et 22000KV.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-happymodel-se0702-26000kv",
+      "categorie": "moteur",
+      "nom": "SE0702 26000KV",
+      "marque": "Happymodel",
+      "classes": ["65mm"],
+      "poids_g": 1.5,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 26000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2021/08/20/happymodel-se0702-kv26000-brushless-motors-for-1s-fpv-brushless-whoop/",
+        "remarque": "Essais publiés sans les gaz : tableau non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-happymodel-ex0802-19000kv",
+      "categorie": "moteur",
+      "nom": "EX0802 19000KV",
+      "marque": "Happymodel",
+      "classes": ["65mm"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 19000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2020/05/29/happymodel-ex0802-new-series-brushless-motor-for-mobula6-mobula6-hd/",
+        "remarque": "Essais publiés sans les gaz : tableau non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-happymodel-rs0802-20000kv",
+      "categorie": "moteur",
+      "nom": "RS0802 20000KV",
+      "marque": "Happymodel",
+      "classes": ["75mm"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 20000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/01/19/happymodel-rs0802-kv20000-new-series-brushless-motor-for-mobula7-1s/",
+        "remarque": "Essais publiés sans les gaz : tableau non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-happymodel-ex1002-20000kv",
+      "categorie": "moteur",
+      "nom": "EX1002 20000KV",
+      "marque": "Happymodel",
+      "classes": ["75mm"],
+      "poids_g": 2.45,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 20000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/09/14/happymodel-ex1002-kv20000-new-series-brushless-motor-for-mobula7-1s/",
+        "remarque": "Essais publiés sans les gaz : tableau non saisi.",
         "verifie_le": "2026-12-25"
       }
     }

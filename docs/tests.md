@@ -98,8 +98,16 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `src/domaine/calcul/courant.test.ts` | interpolation, point sous le tableau, mesures en désordre ou en double, trop lourd pour voler, mesures absurdes |
 | `src/domaine/calcul/temps-vol.test.ts` | trois styles et fourchettes, repli par puissance moyenne, facteur de correction, données manquantes ou absurdes |
 | `tests/domaine/temps-vol-builds.test.ts` | 5 pouces du vrai catalogue, 3,5 pouces et whoop calculés à la main |
-| `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; `it.failing` = remarque M1 de la revue, `it.skip` = BUG-003 |
+| `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; remarques M1 et M2 et BUG-003, corrigés au 038 |
 | `tests/i18n/textes-calcul.test.ts` | complété : textes du temps de vol, rappel de sécurité mot pour mot |
+
+### Robustesse du moteur (ticket 038, BUG-003)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/robustesse-moteur.test.ts` | exemples du PO : quad au-delà du tableau, résultat non calculable, contrôles 4 et 8 sans le S de la batterie ou avec une hélice incomplète, courant inconnu dans le haut du tableau, essai au S illisible, repli sur quatre vols de whoops |
+| `tests/domaine/structure-abimee.test.ts` | pièce, `caracteristiques`, tableaux et mesures remplacés par 10 formes de JSON abîmé, pour chaque rôle : aucune exception, même résultat que si la donnée était absente ; lignes illisibles, nom de pièce illisible ; 6 000 builds au hasard (graine fixe, quelques secondes) : une pièce illisible ne donne jamais un « ok » ni un chiffre de plus |
+| `tests/domaine/robustesse-revue.test.ts` | revue : chaque champ de deux builds remplacé par 13 valeurs abîmées (ni exception, ni chiffre infini, ni trou dans un texte) ; 20 000 tirages (graine fixe) : un « ok » du contrôle 4 a toujours le S de la batterie et 20 % de marge sur tout essai qui pourrait le contredire ; 4 textes du PO mot pour mot ; défauts B1, I1 et I2, corrigés |
+| `tests/domaine/robustesse-contre-verification.test.ts` | contre-vérification : pièce posée à part illisible ou introuvable, pour chaque rôle intégrable ; le temps de vol ne remonte jamais avec le poids, sur 4 000 tableaux abîmés (graine fixe, quelques secondes) et tous les moteurs du catalogue ; ni l'import ni la base ne rendent une ligne sans rôle |
 
 ### Règles batteries (ticket 010)
 | Fichier | Ce qui est vérifié |
@@ -154,10 +162,18 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 ### Données 5 pouces (ticket 006)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `src/catalogue/verification.test.ts` | complété : chaque tableau de poussée a une hélice de mêmes dimensions ; rendement de chaque mesure entre 1 et 6 g/W |
+| `src/catalogue/verification.test.ts` | complété : chaque tableau de poussée a une hélice de mêmes dimensions ; rendement de chaque mesure plausible (bornes : voir ticket 008) |
 | `tests/domaine/catalogue-builds.test.ts` | trois quads du catalogue livré (6S, 6S lourd, 4S) : poids, rapport, courant et temps de vol calculés à la main |
 
 Aucun test ne remplace la relecture à la source : une valeur plausible mais fausse passe.
+
+### Données whoops (ticket 008)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | complété : rendement de 1 à 6 g/W, ou dès 0,6 g/W pour un stator de 7 mm jusqu'à 20 % des gaz ; poids d'un `fc` limité à 40 g, 100 g avec `esc` intégré ; poussée de whoop saisie en kg refusée |
+| `tests/domaine/catalogue-builds.test.ts` | complété : trois whoops du catalogue (65 mm 1S, 75 mm 1S, 45 mm 2S) avec cartes tout-en-un : poids, rapport, courant, temps de vol et huit contrôles, calculés à la main |
+
+Passe du 2026-12-25 : **rouge**, deux pièces en double après la réunion avec le 007 (test en `it.failing`, à remettre en `it`). 32 tableaux sur 42 relus par la QA ; pièces à relire dans un navigateur : liste dans la fiche 008.
 
 ### Données 3,5 pouces (ticket 007)
 | Fichier | Ce qui est vérifié |
@@ -186,6 +202,6 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 | `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
 | `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés) ; chaque message et chaque donnée manquante s'affiche sans trou |
 | `tests/domaine/compatibilite-revue.test.ts` | revue : 3,5 pouces, whoop tout-en-un (et ses variantes) et build volontairement mauvais, calculés à la main ; chaque champ abîmé un par un (jamais « ok », jamais d'alerte inventée ni masquée) ; 0,501 mm refusé ; B1 et I1 corrigés, leurs tests réactivés |
-| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur ; échoue si un cas prévu n'est pas atteint |
+| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038) ; échoue si un cas prévu n'est pas atteint |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.

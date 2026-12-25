@@ -1,6 +1,6 @@
 import { pieceDuRole, type BuildResolu } from '../modele/build';
 import type { DonneeManquante, Estimation } from '../modele/estimation';
-import type { CaracteristiquesHelice, DimensionsHelice, PieceHelice, PieceMoteur, PointPoussee } from '../modele/piece';
+import type { CaracteristiquesHelice, DimensionsHelice, PieceHelice, PieceMoteur, PointPoussee, TableauPoussee } from '../modele/piece';
 import { ECART_MAX_HELICE, NOMBRE_MOTEURS } from '../parametres';
 
 import { estPositif, sansBruit } from './nombres';
@@ -109,10 +109,13 @@ export function pousseeMaxDuBuild(build: BuildResolu): Estimation {
  * Une dimension inconnue de l'hélice du build n'est pas vérifiable : elle n'écarte rien.
  */
 function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: number): Candidat[] {
-  return (moteur.caracteristiques.poussee ?? []).flatMap((tableau) => {
-    // Les types excluent un tableau abîmé, pas les données du pilote (base, import).
-    const pleinGaz = tableau.points?.filter((p) => p.gaz_pct === 100).map((p) => p.poussee_g) ?? [];
-    if (tableau.s !== s || pleinGaz.length === 0 || !pleinGaz.every(estPositif)) {
+  // Les types excluent une structure abîmée, pas les données du pilote (base, import).
+  const { poussee } = moteur.caracteristiques;
+  const tableaux: readonly TableauPoussee[] = Array.isArray(poussee) ? poussee : [];
+  return tableaux.flatMap((tableau) => {
+    const points: readonly PointPoussee[] = Array.isArray(tableau?.points) ? tableau.points : [];
+    const pleinGaz = points.filter((p) => p?.gaz_pct === 100).map((p) => p.poussee_g);
+    if (tableau?.s !== s || pleinGaz.length === 0 || !pleinGaz.every(estPositif)) {
       return [];
     }
     // Plein gaz mesuré deux fois : la poussée la plus faible, quel que soit l'ordre des points.
@@ -130,7 +133,7 @@ function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: numbe
     if (CRITERES_PROXIMITE.some((critere, i) => ecarts[i] > ECART_MAX_HELICE[critere])) {
       return [];
     }
-    return [{ helice: tableau.helice, poussee_g, points: tableau.points, ecarts }];
+    return [{ helice: tableau.helice, poussee_g, points, ecarts }];
   });
 }
 
