@@ -54,3 +54,24 @@ Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 - `versionCatalogue` non changé : à faire à la fusion.
 
 Non vérifié sur appareil. CI non exécutée.
+
+## Revue + QA (2026-12-25)
+
+### Première partie : VTX, marque, portée (commit 91a097e)
+**I1, important. Whoop Lite : l'entraxe de 25,5 mm et les 3-12,6 V ne sont pas prouvés, à enlever.**
+- Dans le tableau de HDZero, les cases « Mounting Pattern » et « Power Input » du Lite sont de vraies cases vides, ni fusionnées ni marquées « identique ». Ailleurs, la page n'écrit ces valeurs que pour le Whoop V2.
+- « Identique au V2 » est vraisemblable (mêmes 29 x 29 mm intérieurs), mais reste une déduction. La page générale « HDZero Whoop » du site ne publie aucun de ces chiffres en texte.
+- D'après la fiche, la boutique écrit « 25.5x25.2 », contradictoire ; page non rouverte par la QA.
+- À faire : retirer `entraxe_mm`, `tension_min_v` et `tension_max_v`, garder 1-3S (boutique). La remarque « Entraxe et tension écrits une seule fois pour les deux modèles » est à remplacer : ils ne sont écrits que pour le V2. Adapter le test, qui exige aujourd'hui ces valeurs.
+- Effet pour le pilote : aucun contrôle perdu. L'alimentation se vérifie avec 1-3S, et un entraxe de VTX absent n'est jamais réclamé.
+
+| Pièce | Constat |
+|---|---|
+| Tank Solo | Conforme à Rush : « Weight: 12g (without cable) », 7-36 V. Réserve `poids_sans_cable` juste. 2-8S vient de Pyrodrone, non rouverte |
+| Whoop Lite, poids | Conforme à HDZero, colonne du Lite : « 4.9 g (4.6 g w/o wires) ». Avec câbles, comme le Whoop V2 (5,4 g) |
+| Marque | « Happymodel » partout ; aucune autre marque écrite de deux façons |
+| Portée | Comparaison par script des neuf fichiers : cinq pièces changées, celles de la fiche. Identifiants, ordre et `versionCatalogue` (2026.12.10) inchangés |
+
+- Types et lint sans erreur, 82 suites, 3 853 tests verts en même temps que l'export, `expo-doctor` 20/20, export réussi.
+- Contre-épreuve : ancien poids du Tank Solo et ancienne marque remis dans les données, les tests concernés échouent ; annulée.
+- Pages : rushfpv.net et hd-zero.com, `robots.txt` lu d'abord, client `catalogue-reader/1.0 (automated AI assistant)`, aucun refus. Aucune demande à flywoo.net.
