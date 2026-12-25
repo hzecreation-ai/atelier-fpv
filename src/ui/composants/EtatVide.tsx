@@ -10,7 +10,7 @@ interface Props {
   icone: NomIcone;
   titre?: string;
   texte: string;
-  /** Écran dont la fonction n'existe pas encore ; retiré par le ticket qui la livre (015, 020, 024). */
+  /** Écran dont la fonction n'existe pas encore ; retiré par le ticket qui la livre (020, 024). */
   pasEncoreDisponible?: boolean;
 }
 

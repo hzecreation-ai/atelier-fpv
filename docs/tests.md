@@ -85,6 +85,15 @@ Tests longs (BUG-010) :
 | `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
 | `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
 
+### Composer un build (ticket 015)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/builds.test.tsx` | dans la vraie appli : liste, build neuf effacé ou gardé, nom, copie, suppression ; choix, remplacement, retrait et « Annuler » dans les 9 rôles ; rôles intégrés et doublons ; divers ; pièces introuvables, retirées ou non lues |
+| `tests/ui/builds-limites.test.tsx` | revue : appuis répétés, retours pendant un enregistrement, « Annuler » depuis la liste, échecs, pièce introuvable sous une carte tout-en-un. Les deux `it.failing` sont les défauts 1 et 2 de la revue, à passer en `it` une fois corrigés |
+| `tests/donnees/builds-composer.test.ts` | copie complète, effacement des seuls builds vides, « Annuler » dans la base |
+| `src/ui/builds/roles.test.ts`, `src/ui/builds/dates.test.ts` | état de chaque rôle ; dates de la liste et noms provisoires |
+| `tests/i18n/textes-builds.test.ts` | textes du §5.3 de la maquette |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
@@ -215,6 +224,17 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
 
+### Planification des rappels (ticket 027a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/rappels/replanification.test.ts` | de la base (sql.js) à un faux téléphone : textes, réglage, stockage, autorisation, état illisible, heure corrigée, appels simultanés, échecs |
+| `tests/rappels/telephone.test.ts` | adaptateur expo-notifications ; canal Android créé avant toute planification, coupé seul ; replanification au lancement et au retour au premier plan, sans demander l'autorisation |
+| `tests/rappels/expo-go.test.ts` | charger expo-notifications dans Expo Go sur Android (simulé) ne lève aucune erreur |
+| `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
+| `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
+
+Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
+
 ### Catalogue (ticket 005)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -293,6 +313,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés |
+
+### Moteurs 5 pouces (ticket 041-8)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-5-pouces.test.ts` | poids et sommes de chaque tableau de poussée ; moteurs sans tableau : poussée manquante, temps de vol par le repli ; courant maximal refusé (sous l'essai, recopié, à confirmer) : absent, ESC et batterie « non vérifiés » ; un calcul complet et un calcul sur deux points |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |

@@ -9,6 +9,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { estVisible } from '@/fonctions';
+import { suivreOuvertures } from '@/rappels';
 import { FournisseurConfirmation } from '@/ui/Confirmation';
 import { FournisseurPieces } from '@/ui/pieces/usePieces';
 import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
@@ -49,6 +50,7 @@ function Navigation() {
     // Fond de la fenêtre, visible un instant derrière les écrans (clavier, changement d'écran).
     SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});
   }, [couleurs.fond]);
+  useEffect(suivreOuvertures, []);
 
   return (
     <ThemeProvider
@@ -64,6 +66,7 @@ function Navigation() {
           {/* Le glissement de retour de l'iPhone fermerait le formulaire sans demander. */}
           <Stack.Screen name="catalogue/ajouter" options={{ gestureEnabled: false }} />
           <Stack.Screen name="catalogue/modifier/[id]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="build/[id]" />
         </Stack.Protected>
         <Stack.Protected guard={__DEV__} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="demonstration" />
