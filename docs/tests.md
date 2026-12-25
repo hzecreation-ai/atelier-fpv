@@ -97,8 +97,14 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 | `src/domaine/batteries/rappels.test.ts` | complété : date illisible ou à plus de 24 h dans le futur, limite de 24 h, texte sans durée, gonflée, retirée, ouverture quotidienne |
 | `tests/donnees/charge.test.ts` | complété : toutes les suites de 5 actions avec une horloge figée ou qui recule |
 | `tests/donnees/charge-robustesse.test.ts` | complété : 4 cas de `BUG-002` réactivés, critères du ticket de la base au rappel, aucune date réécrite |
-| `tests/donnees/horloge-dereglee.test.ts` | tests de la revue : 600 suites d'actions et de sauts d'heure (graine fixe), appli ouverte chaque jour ou une seule fois, rappel en moins de (réglage + 2) jours ; pause acceptée par le PO mesurée pour 1, 2 et 7 jours ; `it.skip` = BUG-005 |
+| `tests/donnees/horloge-dereglee.test.ts` | tests de la revue : 600 suites d'actions et de sauts d'heure (graine fixe), appli ouverte chaque jour ou une seule fois, rappel en moins de (réglage + 2) jours ; pause acceptée par le PO mesurée pour 1, 2 et 7 jours ; test de BUG-005 réactivé |
 | `tests/outillage/textes-batteries.test.ts`, `src/i18n/batteries.test.ts` | complétés : les deux textes sans date, mot pour mot et assemblés |
+
+### Durée fausse dans le rappel de stockage (BUG-005)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/rappels.test.ts` | complété : 60, 61 et 2 546 jours, mélange de 3 et 2 546 jours, passage du 60e au 61e jour dans les relances, changements d'heure d'été et d'hiver, gonflées inchangées |
+| `tests/donnees/horloge-dereglee.test.ts` | test reproducteur réactivé |
 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`

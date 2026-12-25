@@ -123,3 +123,6 @@ Mesures et nuance sur cette raison : voir la revue ci-dessous.
 - **Non vérifié sur appareil** : changement réel de l'heure du téléphone, notifications réelles (027), adaptateur expo-sqlite réel. CI non exécutée (pas de dépôt distant).
 - Changement d'heure été/hiver combiné à une date fausse : non testé ; un écart d'une heure est possible sur les durées ci-dessus.
 - Thème, police, petit écran : sans objet (aucun écran).
+
+## Autre limite connue et acceptée (PO, 2026-12-25)
+Après une action datée loin dans le futur, chaque nouvelle charge de cette batterie est rappelée au prochain créneau de 18 h, jusqu'à cette date. Le rappel arrive trop tôt, jamais trop tard. Ouvrir un ticket si le cas arrive en vrai.
