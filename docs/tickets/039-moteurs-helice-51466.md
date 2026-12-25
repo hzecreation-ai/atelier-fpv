@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1
 - Dépend de : 006, 007, 008 (mêmes fichiers de données).
-- Statut : **revue + QA verte** (2026-12-25), à fusionner
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## But
 Ajouter les moteurs 5 pouces écartés au 006 parce que leur tableau de poussée cite « 51466 » sans marque.
