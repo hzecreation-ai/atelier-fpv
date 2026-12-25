@@ -65,3 +65,21 @@ describe('unités avec caméra', () => {
     }
   });
 });
+
+// Rotorama écrit « 2–3S LiPo battery (3.7–13.2 V) » : ok seulement là où le S et les volts sont d'accord.
+it('O4 Wide Air Unit Pro : ok en 2S et 3S seulement, jamais en 1S ni au-dessus de 3S', () => {
+  const unite = VTX.find((p) => p.id === 'vtx-flywoo-o4-wide-air-unit-pro');
+  if (!unite) throw new Error('Pièce absente du catalogue');
+  const niveaux = [1, 2, 3, 4, 5, 6].map((s) => {
+    const build = build6s(unite);
+    const lignes = build.lignes.map((ligne) => {
+      if (ligne.role === 'divers' || !ligne.piece) return ligne;
+      const { role, piece } = ligne;
+      const plage = role === 'batterie' ? { s } : role === 'vtx' ? {} : { s_min: 1, s_max: 8 };
+      return { ...ligne, piece: { ...piece, caracteristiques: { ...piece.caracteristiques, ...plage } } } as LigneBuild;
+    });
+    return controlerElements({ ...build, lignes }).niveau;
+  });
+  expect(niveaux.map((n) => n === 'ok')).toEqual([false, true, true, false, false, false]);
+  expect(niveaux).not.toContain('non_verifie');
+});

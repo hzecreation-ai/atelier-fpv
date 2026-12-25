@@ -216,7 +216,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### VTX et unités vidéo (ticket 041-4)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-vtx.test.ts` | chaque VTX du catalogue dans un build 6S : alerte, « non vérifié » ou ok comparés à une règle réécrite à part ; unité avec caméra sans format publié : jamais « ok » ; caméra et VTX comptés une seule fois. Ne dépend pas du nombre de pièces |
+| `tests/domaine/catalogue-vtx.test.ts` | chaque VTX du catalogue dans un build 6S : alerte, « non vérifié » ou ok comparés à une règle réécrite à part ; unité avec caméra sans format publié : jamais « ok » ; caméra et VTX comptés une seule fois ; O4 Wide Pro ok en 2S et 3S seulement. Ne dépend pas du nombre de pièces |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
