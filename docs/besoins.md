@@ -218,7 +218,8 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
   - délai réglable de **1 à 7 jours** : au-delà, le rappel ne protège plus une lipo laissée pleine ;
   - rappel à **18 h**, heure du téléphone, ou à l'heure exacte de l'échéance si elle tombe entre 18 h et 21 h ; échéance après 21 h : rappel le lendemain à 18 h (pas de notification la nuit) ;
   - batterie **gonflée** et marquée « chargée » : jamais comptée dans le rappel de stockage, qui inciterait à la remettre sur le chargeur. Elle a son propre rappel (`bat.gonflee.notif.*`), aux mêmes échéances et avec la même relance, jusqu'à ce qu'elle passe en « Retirée » ;
-  - batterie **retirée** : aucun rappel.
+  - batterie **retirée** : aucun rappel ;
+  - durée citée dans le rappel de stockage : **60 jours au plus**, comptés en jours du calendrier. Dès 61 jours, l'heure du téléphone était sans doute fausse à la charge : si une seule batterie du rappel est dans ce cas, textes sans durée (`bat.stockage.notif.*_sans_date`). Le moment du rappel ne change pas (BUG-005). Même seuil dans la liste des batteries (ticket 024), avec « Chargée, date à vérifier ».
 
 **BAT-6 (S)** — Je veux noter la **résistance interne** lue sur mon chargeur, afin de voir l'usure progresser.
 - Un petit historique (date, valeur) par batterie.
@@ -257,6 +258,8 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.stockage.notif.plusieurs` | corps, plusieurs batteries | {n} batteries chargées depuis {jours} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
 | `bat.stockage.notif.une_un_jour` | corps, 1 batterie, 1 jour | 1 batterie chargée depuis 1 jour : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
 | `bat.stockage.notif.plusieurs_un_jour` | corps, plusieurs batteries, 1 jour | {n} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.notif.une_sans_date` | corps, 1 batterie, sans date de charge fiable | 1 batterie est notée chargée : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.notif.plusieurs_sans_date` | corps, plusieurs batteries, dont une au moins sans date de charge fiable | {n} batteries sont notées chargées : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
 | `bat.gonflee.notif.titre` | titre de la notification, batterie gonflée encore marquée « chargée » | Batterie gonflée : ne plus utiliser |
 | `bat.gonflee.notif.une` | corps, 1 batterie gonflée | 1 batterie gonflée est encore notée chargée. Ne la remets pas sur le chargeur et ne vole plus avec. Garde-la loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-la en « Retirée ». |
 | `bat.gonflee.notif.plusieurs` | corps, plusieurs batteries gonflées | {n} batteries gonflées sont encore notées chargées. Ne les remets pas sur le chargeur et ne vole plus avec. Garde-les loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-les en « Retirée ». |
