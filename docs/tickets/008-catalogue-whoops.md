@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005, 034.
 - Branche : `feature/008-catalogue-whoops` (partie du travail du 006)
-- Statut : **en revue** (corrigé après la revue + QA rouge du 2026-12-25)
+- Statut : **à corriger** (contre-vérification rouge du 2026-12-25 : deux doublons)
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -231,3 +231,37 @@ Il ne reste donc aucun tableau à contrôler dans un navigateur.
 `npx jest src/catalogue` : 149 tests verts. `npm run verifier` : types et lint sans erreur, **54 suites, 2 047 tests verts** (6 ignorés, déjà présents), `expo-doctor` 20/20.
 
 Non vérifié sur appareil : aucun écran dans ce ticket.
+
+## Contre-vérification QA (2026-12-25)
+
+**Verdict : rouge.** Les deux bloquants de la revue sont levés. La réunion avec le 007 laisse **deux pièces en double**, à réunir avant la fusion : une pièce livrée ne se supprime plus.
+
+### Bloquant : doublons nés de la réunion
+| 007 | 008 | À faire |
+|---|---|---|
+| `fc-geprc-taker-f405-aio-20a-elrs` | `fc-geprc-taker-f405-20a-elrs` | même page, valeurs identiques : garder un identifiant (celui du 008 sert dans `catalogue-builds.test.ts`), classes `3.5po` et `75mm` |
+| `vtx-iflight-borg-5-8g-micro` | `vtx-iflight-borg-5-8g-micro-vtx-cam` | même page, 3,8 g : garder un identifiant, les trois classes et l'alimentation 5 V (« Input voltage: 5V DC », absente de la saisie du 007) |
+
+**À trancher en même temps** : `vtx-tbs-unify-pro32-nano-5g8-v1-1` (007, 5 à 13 V, relu chez [TBS](https://www.team-blacksheep.com/product/unifypro32-nano)) et `vtx-tbs-unify-pro32-nano` (008, 3 à 13 V, Pyrodrone, non relu). Même nom, même poids : sans preuve de deux versions, garder celui du fabricant avec toutes les classes.
+
+Le test « ne contient pas deux fois la même pièce » trouve exactement les deux doublons sûrs. Il est en `it.failing` : le remettre en `it` après correction. Il ne voit pas le cas TBS (pages différentes).
+
+### Réunion des catalogues (comparée par programme)
+- 447 pièces, version `2026.12.4` partout, identifiants uniques, **aucune perdue** depuis `develop` et `0c497ff`.
+- Une seule pièce modifiée comme prévu : `vtx-dji-o4-air-unit`, trois tailles. Trois batteries 6S diffèrent de `0c497ff` par la taille `3.5po` ajoutée par le 007 : normal, identiques à `develop`.
+- « O4 Wide Air Unit » (13,3 g) est bien distincte de l'O4 (8,2 g) et de l'O4 Pro (32 g).
+
+### Corrections de la revue
+- OVX306, sources, Gemfan 1609-4, remarque Air65 Champion : conformes. Entraxe VCI : Ø 6,6 lu sur les trois dessins.
+- Seules valeurs techniques changées : celles annoncées (OVX306, trois VCI, `courant_max_a` du M0802 V2).
+
+### Tableaux de poussée
+- **10 relus point par point** sur les images de Rotorama, comparés par script : VCI x3, M0802 V2 x3, M1002 x3, M0703. **Aucun écart.** Les trois doutes sont levés : KV écrit sur chaque image.
+- Total relu par la QA : **32 sur 42 (160 points sur 188)**.
+- Lus deux fois par le développeur, pas par la QA : RCinPower 1003 x3 (9 tableaux ; RCDrone me répond 403, non contourné) et BETAFPV 0702 II (1 ; image non retrouvée chez 1dronas). Non bloquant.
+
+### Vérifications
+Types, lint, `expo-doctor` 20/20, construction Android/iOS réussis ; 57 suites, 2 225 tests verts, 6 ignorés, avant l'ajout du test de doublons (rejoué seul avec son fichier : 54 verts).
+
+### Non vérifié
+Pièces hors moteurs de la liste « à relire dans un navigateur » (non bloquant) ; appareil (aucun écran) ; CI (pas de dépôt distant).
