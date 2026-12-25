@@ -14,13 +14,21 @@ const POIDS_G: Readonly<Record<CategoriePiece, Bornes>> = {
   moteur: [1, 80],
   helice: [0.1, 15],
   esc: [1, 60],
-  // Jusqu'aux cartes tout-en-un et aux piles FC + ESC à poids unique (ADR 0011).
-  fc: [1, 100],
+  // Carte seule ; avec un ESC intégré, voir POIDS_FC_AVEC_ESC_G.
+  fc: [1, 40],
   batterie: [5, 700],
   camera: [0.5, 60],
   vtx: [0.5, 60],
   recepteur: [0.2, 30],
 };
+
+/** Cartes tout-en-un et piles FC + ESC à poids unique (ADR 0011) : bien plus lourdes qu'une FC seule. */
+const POIDS_FC_AVEC_ESC_G: Bornes = [1, 100];
+
+function bornesPoids(piece: PieceCatalogue): Bornes {
+  const avecEsc = piece.categorie === 'fc' && piece.caracteristiques.roles_integres?.includes('esc');
+  return avecEsc ? POIDS_FC_AVEC_ESC_G : POIDS_G[piece.categorie];
+}
 
 /** Bornes par nom de champ : l'unité est dans le nom, donc valable dans toutes les catégories. */
 const CHAMPS: Readonly<Record<string, Bornes>> = {
@@ -40,7 +48,8 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   tension_max_v: [3, 60],
   capacite_mah: [150, 6000],
   c: [5, 250],
-  poussee_g: [1, 4000],
+  // Un moteur de whoop pousse moins d'un gramme à 10 % des gaz.
+  poussee_g: [0.1, 4000],
   courant_a: [0.05, 90],
   entraxe_mm: [5, 40],
   entraxe_moteur_mm: [5, 40],
@@ -67,7 +76,7 @@ function valeursImplausibles(valeur: unknown, champ: string): string[] {
 
 function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   const problemes = valeursImplausibles(piece.caracteristiques, '');
-  const poids = POIDS_G[piece.categorie];
+  const poids = bornesPoids(piece);
   if (horsBornes(piece.poids_g, poids)) {
     problemes.push(`poids_g = ${piece.poids_g} hors de [${poids.join(' ; ')}]`);
   }

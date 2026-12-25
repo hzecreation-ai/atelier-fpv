@@ -134,10 +134,18 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 ### Données 5 pouces (ticket 006)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `src/catalogue/verification.test.ts` | complété : chaque tableau de poussée a une hélice de mêmes dimensions ; rendement de chaque mesure entre 1 et 6 g/W |
+| `src/catalogue/verification.test.ts` | complété : chaque tableau de poussée a une hélice de mêmes dimensions ; rendement de chaque mesure plausible (bornes : voir ticket 008) |
 | `tests/domaine/catalogue-builds.test.ts` | trois quads du catalogue livré (6S, 6S lourd, 4S) : poids, rapport, courant et temps de vol calculés à la main |
 
 Aucun test ne remplace la relecture à la source : une valeur plausible mais fausse passe.
+
+### Données whoops (ticket 008)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | complété : rendement de 1 à 6 g/W, ou dès 0,6 g/W pour un stator de 7 mm jusqu'à 20 % des gaz ; poids d'un `fc` limité à 40 g, 100 g avec `esc` intégré ; poussée de whoop saisie en kg refusée |
+| `tests/domaine/catalogue-builds.test.ts` | complété : trois whoops du catalogue (65 mm 1S, 75 mm 1S, 45 mm 2S) avec cartes tout-en-un : poids, rapport, courant, temps de vol et huit contrôles, calculés à la main |
+
+Passe du 2026-12-25 : **rouge**, deux pièces en double après la réunion avec le 007 (test en `it.failing`, à remettre en `it`). 32 tableaux sur 42 relus par la QA ; pièces à relire dans un navigateur : liste dans la fiche 008.
 
 ### Données 3,5 pouces (ticket 007)
 | Fichier | Ce qui est vérifié |
