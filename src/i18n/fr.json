@@ -422,6 +422,7 @@
       "texte": "Ajoute une pièce absente du catalogue. Celles que tu corriges apparaîtront ici aussi."
     },
     "erreur": "Impossible d'afficher tes pièces. Réessaie.",
+    "erreur_catalogue": "Impossible de lire tes pièces et tes corrections. Les valeurs affichées sont celles du catalogue. Réessaie.",
     "illisible_one": "{{count, number}} pièce est abîmée et ne peut pas être affichée.",
     "illisible_other": "{{count, number}} pièces sont abîmées et ne peuvent pas être affichées.",
     "ajouter": "Ajouter une pièce",
@@ -448,7 +449,8 @@
       "longueur": "Longueur"
     },
     "categorie": {
-      "manquante": "Choisis une catégorie."
+      "manquante": "Choisis une catégorie.",
+      "bloquee": "Cette pièce est utilisée dans un build : sa catégorie ne peut plus changer. Pour une autre catégorie, ajoute une nouvelle pièce."
     },
     "nom": {
       "manquant": "Donne un nom à cette pièce.",
@@ -463,7 +465,20 @@
     },
     "valeur": {
       "invalide": "Entre un nombre plus grand que 0.",
-      "douteuse": "Cette valeur paraît inhabituelle. Vérifie l'unité et la virgule."
+      "douteuse": "Cette valeur paraît inhabituelle. Vérifie l'unité et la virgule.",
+      "hors_limites": "Cette valeur est trop petite ou trop grande pour être enregistrée. Vérifie l'unité et la virgule."
+    },
+    "taille": {
+      "invalide": "Entre la taille en 4 chiffres, par exemple 2207 ou 2306,5."
+    },
+    "elements": {
+      "invalide": "Entre un nombre entier d'éléments, 1 ou plus."
+    },
+    "pales": {
+      "invalide": "Entre un nombre entier de pales, 2 ou plus."
+    },
+    "entraxe": {
+      "incomplet": "Entre la largeur et la longueur."
     },
     "plage": {
       "inversee": "Le minimum est plus grand que le maximum."

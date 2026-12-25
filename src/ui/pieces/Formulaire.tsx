@@ -186,7 +186,14 @@ export function Formulaire(props: Props) {
             {prete && builds !== 0
               ? bloc(
                   'categorie',
-                  <RangFerme libelle={t('perso.champ.categorie')} valeur={categorie ? t(`cat.categorie.${categorie}`) : undefined} />,
+                  <>
+                    <RangFerme libelle={t('perso.champ.categorie')} valeur={categorie ? t(`cat.categorie.${categorie}`) : undefined} />
+                    {builds !== undefined && (
+                      <Texte variante="petit" couleur="texte2">
+                        {t('perso.categorie.bloquee')}
+                      </Texte>
+                    )}
+                  </>,
                 )
               : bloc(
                   'categorie',

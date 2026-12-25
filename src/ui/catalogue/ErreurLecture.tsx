@@ -31,7 +31,7 @@ export function PilotePasLu({ onReessayer }: { onReessayer: () => void }) {
   const { t } = useTranslation();
   return (
     <View>
-      <MessageChamp avertissement texte={t('perso.erreur')} />
+      <MessageChamp avertissement texte={t('perso.erreur_catalogue')} />
       <Lien bouton texte={t('commun.reessayer')} onPress={onReessayer} />
     </View>
   );

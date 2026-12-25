@@ -31,6 +31,7 @@ Références : `docs/design/maquettes-013-015.md` §1, §4 et §5.3 ; planche, p
 - **Choix d'une pièce** : même liste et même filtre que le catalogue. L'appli ne masque pas une pièce peu compatible : les alertes viennent au 017 et n'empêchent rien.
 - **Rôles intégrés** : règles de l'ADR 0011, avec les fonctions du 034. L'appli ne retire jamais une pièce d'elle-même.
 - **Valeurs affichées** : celles du pilote s'il a corrigé la pièce (M2).
+- **Pièces du pilote non lues** (base illisible ; PO, 2026-12-25) : le build n'affiche ni résultat ni « ok » calculé avec les valeurs du catalogue. Il montre l'erreur et « Réessayer ».
 
 ## Textes
 Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste.vide` (012).
@@ -56,6 +57,7 @@ Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste
 - [ ] Dupliquer puis modifier la copie ne change pas l'original. Supprimer un build ne touche ni un quad ni une pièce du pilote.
 - [ ] Pièce introuvable : `build.piece.introuvable` sur sa ligne, le reste intact. De même pour un ESC introuvable quand la carte en intègre un ; si le pilote le retire, la ligne devient « Intégré à… ». Pièce retirée du catalogue : gardée.
 - [ ] Échec d'enregistrement : message, l'ancienne pièce reste affichée.
+- [ ] Pièces du pilote non lues : erreur et « Réessayer », aucun résultat ni « ok ».
 - [ ] Version diffusée simulée : l'onglet Builds reste caché (jusqu'au 019).
 - [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48, dont le « i » et la ligne à côté ; `npm run verifier` et l'export Android + iOS passent.
 
