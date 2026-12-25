@@ -172,7 +172,7 @@ it('double appui : un seul fichier préparé, un seul partage ouvert', async () 
   expect(shareAsync).toHaveBeenCalledTimes(1);
 });
 
-it('avec les minuteurs réels, le fichier partagé disparaît au bout d’une heure', async () => {
+it('avec le minuteur par défaut (temps simulé), le fichier partagé disparaît au bout d’une heure', async () => {
   const depots = await atelier();
   jest.useFakeTimers({ now: DEBUT });
   try {

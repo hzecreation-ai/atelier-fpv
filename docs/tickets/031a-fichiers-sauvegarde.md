@@ -101,7 +101,7 @@ Ajoutées par `npx expo install`, déjà prévues par l'ADR 0002. La documentati
 ### Vérifié
 - **Fichier du pilote jamais effacé** : iPhone, le sélecteur est ouvert avec `asCopy: true` ; Android, copie dans le cache. Seule la copie est effacée.
 - **Effacements** : cache voisin, dossier au nom proche et base de données intacts ; abandonner un export laisse celui qui est partagé.
-- **Données temporaires** : effacées à une heure pile avec de vrais minuteurs, après un arrêt brutal, un abandon ou une panne. Limites écrites dans la fiche : délai compté depuis la préparation après un redémarrage, et `nettoyer()` à brancher au démarrage.
+- **Données temporaires** : effacées à une heure pile (`setTimeout` par défaut, temps simulé par Jest), après un arrêt brutal, un abandon ou une panne. Limites écrites dans la fiche : délai compté depuis la préparation après un redémarrage, et `nettoyer()` à brancher au démarrage.
 - **Limite de 50 millions** : comptée en octets, à l'octet près. Photos retirées notées dans les manques avant le partage ; sans photo, « trop gros ».
 - **Aller-retour complet**, logique et adaptateur ensemble : toutes les tables et la photo, accents et émojis compris.
 - **Disque plein, double appui, annulation** : résultats conformes.
