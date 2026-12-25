@@ -157,7 +157,9 @@ Textes exacts (PO, 2026-12-25) :
 | `sauvegarde.import.bouton_reste` | bouton, à la place de « Importer » | Importer le reste |
 | `sauvegarde.manque.batterie` | batterie écartée | Batterie {nom}, avec son historique. Avant de la recréer, vérifie son état : si elle est gonflée, ne la recharge pas. |
 | `sauvegarde.manque.charge` | `chargee_depuis` vidé | Batterie {nom} : l'appli ne sait plus si elle est chargée. Vérifie-la, et marque-la chargée si c'est le cas. |
-| `sauvegarde.manque.historique_batterie` | cycle, mesure ou événement écarté | Batterie {nom} : une partie de l'historique. Son nombre de cycles peut être trop bas. |
+| `sauvegarde.manque.batterie_double` | batterie en double sans conflit d'état : une ligne est gardée (BUG-004) | Batterie {nom} : elle était en double dans le fichier, une seule est gardée. Vérifie sa fiche et son état. |
+| `sauvegarde.manque.historique_batterie` | cycle ou événement écarté | Batterie {nom} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou mise en stockage. |
+| `sauvegarde.manque.mesure_batterie` | mesure de résistance interne écartée | Batterie {nom} : une partie des mesures de résistance interne. |
 | `sauvegarde.manque.quad` | quad écarté | Quad {nom}, avec ses pièces et son historique. |
 | `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. |
 | `sauvegarde.manque.photo` | photo | Quad {nom} : la photo. |
@@ -168,6 +170,12 @@ Textes exacts (PO, 2026-12-25) :
 | `sauvegarde.manque.reglage` | réglage écarté | Un réglage de l'appli, remis à sa valeur de départ. |
 | `sauvegarde.manque.sans_nom` | à la place de {nom} | sans nom |
 | `sauvegarde.manque.autres` | fin de liste | et {n} autre / et {n} autres |
+
+**M4 de la revue, tranché par le PO (2026-12-25) [P]** : le texte `historique_batterie` ci-dessus est complété. Juste après l'import, la marque « chargée » est celle du fichier ; c'est un « -1 » fait plus tard qui peut la remettre ou la perdre à tort, car il la recalcule d'après un historique incomplet. Un nouveau marquage par le pilote suffit à la rendre fiable : le texte le demande. Pas de changement de code.
+
+Choix de la ligne pour une batterie :
+- ligne écartée, et son identifiant est absent des batteries gardées → `batterie` ; présent → `batterie_double` ;
+- une seule ligne par batterie, la première qui s'applique : `batterie`, `historique_batterie`, `charge`, `batterie_double`, `mesure_batterie`, `champ`.
 
 ## Non vérifié
 - **Non vérifié sur appareil** : `expo-sqlite` réel, durée et mémoire d'un gros fichier sur téléphone ; à essayer avec le 031.
