@@ -1,0 +1,220 @@
+/**
+ * Import (ticket 031b, revue + QA) : téléphones et fichiers tirés au hasard, importés pour de vrai.
+ * Les attentes sont recalculées ici d'après la base avant et après, sans le code testé. Graines fixes.
+ */
+import { creerBaseSql, type MoteurSql } from '@/donnees/base';
+import { creerDepots } from '@/donnees/depots';
+import { type LigneBrute, NOMS_TABLES, type NomTable } from '@/donnees/depots/sauvegarde';
+import { appliquerMigrations } from '@/donnees/migrations';
+import { comparerSauvegarde } from '@/sauvegarde/comparaison';
+
+import { creerMoteurSqlJs } from '../baseSqlJs';
+import { creerTelephone, type Donnees, importer, lireFichier, renommerBatterie, retirerBatterie, vider } from '../jeux/sauvegardes';
+import reference from './reference-v1.json';
+
+const ETATS = ['bonne', 'a_surveiller', 'gonflee', 'retiree'];
+const CODES = ['HJKLMNP2', 'HJKLMNP3', 'HJKLMNP4', ...reference.donnees.batteries.map((b) => b.code)];
+const [B, AUTRE] = reference.donnees.batteries;
+
+/** Générateur pseudo-aléatoire à graine (mulberry32). */
+function creerHasard(graine: number) {
+  let a = graine;
+  const reel = () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
+  };
+  return { chance: (p: number) => reel() < p, parmi: <T>(liste: readonly T[]): T => liste[Math.floor(reel() * liste.length)]! };
+}
+type Hasard = ReturnType<typeof creerHasard>;
+
+/** Retire une ligne et tout ce qui en dépend ; un lien facultatif devient `null`. */
+function retirer(d: Donnees, table: NomTable, id: unknown) {
+  d[table] = d[table].filter((l) => l.id !== id);
+  const enfants: Partial<Record<NomTable, [string, NomTable[]]>> = {
+    quads: ['quad_id', ['quadPieces', 'quadHistorique', 'batteriesQuads']], builds: ['build_id', ['buildPieces']],
+  };
+  const [colonne, tables] = enfants[table] ?? ['', []];
+  for (const enfant of tables) d[enfant] = d[enfant].filter((l) => l[colonne] !== id);
+  if (table === 'quads') for (const c of d.cycles) if (c.quad_id === id) c.quad_id = null;
+  if (table === 'builds') for (const q of d.quads) if (q.build_origine_id === id) q.build_origine_id = null;
+}
+
+/** Change au hasard un jeu de données : lignes perdues, renommées ou modifiées, états, codes, doublons, lignes abîmées. */
+function secouer(h: Hasard, { abimer }: { abimer: boolean }) {
+  return (d: Donnees) => {
+    const batteries = [...d.batteries];
+    if (h.chance(0.4)) {
+      batteries.push({ ...h.parmi(batteries), id: 'troisieme', code: h.parmi(CODES), numero: 'B-900' });
+      d.batteries = [...batteries];
+    }
+    for (const batterie of batteries) {
+      if (h.chance(0.7)) batterie.etat = h.parmi(ETATS);
+      if (h.chance(0.3)) batterie.code = h.parmi(CODES);
+      if (h.chance(0.2)) renommerBatterie(d, String(batterie.id), h.parmi(['autre-1', 'autre-2', B.id]));
+      if (h.chance(0.15)) retirerBatterie(d, String(batterie.id));
+      if (abimer && h.chance(0.1)) batterie[h.parmi(['etat', 'code', 's'])] = h.parmi(['Gonflée', 7, null]);
+      if (abimer && h.chance(0.1)) d.batteries.push({ ...batterie, etat: h.parmi(ETATS) });
+    }
+    for (const table of ['quads', 'builds', 'piecesPerso', 'cycles', 'resistancesInternes', 'evenementsBatteries'] as const) {
+      for (const ligne of [...d[table]]) {
+        if (h.chance(0.08)) retirer(d, table, ligne.id);
+        else if (h.chance(0.04)) ligne[table === 'cycles' ? 'date' : table === 'resistancesInternes' ? 'valeur_totale_mohm' : table === 'evenementsBatteries' ? 'date' : 'nom'] =
+          table === 'resistancesInternes' ? 77.5 : table === 'cycles' || table === 'evenementsBatteries' ? '2026-12-01T00:00:00.000Z' : 'changé';
+      }
+    }
+  };
+}
+
+const cle = (table: NomTable, l: LigneBrute) =>
+  table === 'reglages' ? l.cle : table === 'batteriesQuads' ? `${l.batterie_id}/${l.quad_id}` : l.id;
+const memeBatterie = (a: LigneBrute, b: LigneBrute) => a.id === b.id || a.code === b.code;
+const noms = (lignes: readonly LigneBrute[]) => lignes.map((l) => String(l.id));
+const ids = (lignes: readonly { id: string }[]) => lignes.map(({ id }) => id);
+
+/** Pertes réelles, d'après la base avant et après l'import. */
+function pertesReelles(avant: Donnees, apres: Donnees) {
+  const absentes = (table: NomTable) => {
+    const restantes = new Set(apres[table].map((l) => cle(table, l)));
+    return avant[table].filter((l) => !restantes.has(cle(table, l)));
+  };
+  const batteries = avant.batteries.filter((a) => !apres.batteries.some((b) => memeBatterie(a, b)));
+  const nommees = {
+    batteries: noms(batteries), quads: noms(absentes('quads')), builds: noms(absentes('builds')),
+    pieces: noms(absentes('piecesPerso').filter((p) => p.archive === 0)),
+  };
+  const cycles = absentes('cycles').filter((c) => c.annule === 0 && !nommees.batteries.includes(String(c.batterie_id)));
+  const annonces = new Set(cycles);
+  let autres = false;
+  for (const table of NOMS_TABLES) {
+    const restantes = new Map(apres[table].map((l) => [cle(table, l), l]));
+    for (const ligne of avant[table]) {
+      if (ligne.cle === 'derniere_sauvegarde') continue;
+      const reste = restantes.get(cle(table, ligne));
+      if (reste) {
+        if (JSON.stringify({ ...reste, photo_chemin: 0 }) !== JSON.stringify({ ...ligne, photo_chemin: 0 })) autres = true;
+        if (table === 'quads' && ligne.photo_chemin !== null && reste.photo_chemin === null) autres = true;
+        continue;
+      }
+      const dite =
+        annonces.has(ligne) || nommees.batteries.includes(String(table === 'batteries' ? ligne.id : ligne.batterie_id)) ||
+        nommees.quads.includes(String(table === 'quads' ? ligne.id : table === 'cycles' ? '' : ligne.quad_id)) ||
+        nommees.builds.includes(String(table === 'builds' ? ligne.id : ligne.build_id)) ||
+        (table === 'piecesPerso' && nommees.pieces.includes(String(ligne.id)));
+      if (!dite) autres = true;
+    }
+  }
+  return { ...nommees, cycles: cycles.length, autres };
+}
+
+it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moins prudent, et pertes annoncées = pertes réelles', async () => {
+  const h = creerHasard(31);
+  const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0 };
+  for (let essai = 0; essai < 400; essai += 1) {
+    const telephone = await creerTelephone(lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: false })));
+    for (let tour = 0; tour < 3; tour += 1) {
+      const analyse = lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: true }));
+      const avant = await vider(telephone.base);
+      const comparaison = comparerSauvegarde(await telephone.depots.sauvegarde.lireTout(), analyse);
+      if (comparaison.situation === 'base_illisible') throw new Error('base illisible');
+      const { etats } = await importer(telephone, analyse);
+      const apres = await vider(telephone.base);
+      expect(etats).toEqual(comparaison.etats);
+
+      // Sécurité : une gonflée d'ici reste gonflée, ou retirée si le fichier le dit, ou est signalée disparue.
+      const disparues: string[] = [];
+      for (const ici of avant.batteries) {
+        const memes = apres.batteries.filter((b) => memeBatterie(ici, b));
+        if (ici.etat === 'gonflee' && memes.length === 0) disparues.push(String(ici.id));
+        for (const b of memes) {
+          expect(ETATS.indexOf(String(b.etat))).toBeGreaterThanOrEqual(Math.min(ETATS.indexOf(String(ici.etat)), 2));
+          if (ici.id !== b.id) vus.parCode += 1;
+        }
+      }
+      expect(ids(comparaison.etats.gonfleesDisparues)).toEqual(disparues);
+      // Un état d'après l'import vient du fichier ou de ce téléphone, jamais d'ailleurs.
+      for (const b of apres.batteries) {
+        const duFichier = analyse.sauvegarde.donnees.batteries.find(({ id }) => id === b.id)!;
+        const change = b.etat !== duFichier.etat;
+        expect(comparaison.etats.gardes.some(({ id, ici }) => id === b.id && ici === b.etat)).toBe(change);
+        if (change) expect(avant.batteries.some((ici) => memeBatterie(ici, b) && ici.etat === b.etat)).toBe(true);
+      }
+
+      const { pertes, situation } = comparaison;
+      const annoncees = {
+        // Ordre d'enregistrement, gonflées comprises.
+        batteries: [...ids(pertes.batteries), ...disparues].sort(), quads: ids(pertes.quads), builds: ids(pertes.builds),
+        pieces: ids(pertes.pieces), cycles: pertes.cycles, autres: pertes.autres,
+      };
+      const reelles = pertesReelles(avant, apres);
+      expect(annoncees).toEqual({ ...reelles, batteries: [...reelles.batteries].sort() });
+      const nommees = reelles.batteries.length + reelles.quads.length + reelles.builds.length + reelles.pieces.length;
+      const perte = nommees > 0 || reelles.cycles > 0 || reelles.autres;
+      if (NOMS_TABLES.some((t) => t !== 'reglages' && avant[t].length > 0)) expect(situation).toBe(perte ? 'pertes' : 'aucune_perte');
+
+      vus.gardes += comparaison.etats.gardes.length;
+      vus.disparues += disparues.length;
+      vus.nommees += nommees;
+      vus.cycles += reelles.cycles;
+      vus.sansPerte += perte ? 0 : 1;
+      vus.seulementAutres += reelles.autres && nommees === 0 && reelles.cycles === 0 ? 1 : 0;
+    }
+  }
+  // Le tirage atteint bien chaque cas.
+  for (const [cas, nombre] of Object.entries(vus)) expect([cas, nombre >= 10]).toEqual([cas, true]);
+}, 120_000);
+
+const gonflee = (d: Donnees) => void (d.batteries[0].etat = 'gonflee');
+const bonnes = (d: Donnees) => void d.batteries.forEach((b) => (b.etat = 'bonne'));
+
+it('retirée d’après un premier fichier, puis fichier « Bonne » : elle ne redevient pas « Bonne »', async () => {
+  const telephone = await creerTelephone(lireFichier(gonflee));
+  await importer(telephone, lireFichier((d) => void (d.batteries[0].etat = 'retiree')));
+  await importer(telephone, lireFichier(bonnes));
+  expect((await vider(telephone.base)).batteries[0].etat).toBe('retiree');
+});
+
+it.each<[string, (d: Donnees) => void]>([
+  ['même identifiant', (d) => void d.batteries.push({ ...d.batteries[0], etat: 'gonflee', code: 'HJKLMNP2' })],
+  ['même code', (d) => void d.batteries.push({ ...d.batteries[0], etat: 'a_surveiller', id: 'double' })],
+])('doublons contradictoires dans le fichier (%s) : la gonflée d’ici est signalée, jamais « Bonne »', async (_cas, doubler) => {
+  const telephone = await creerTelephone(lireFichier(gonflee));
+  const { etats } = await importer(telephone, lireFichier((d) => { bonnes(d); doubler(d); }));
+  expect(etats?.gonfleesDisparues).toEqual([{ id: B.id, nom: B.numero }]);
+  expect(noms((await vider(telephone.base)).batteries)).toEqual([AUTRE.id]);
+});
+
+it('panne à chaque étape d’un import qui garde un état : base identique à avant, puis import réussi', async () => {
+  const moteur = await creerMoteurSqlJs();
+  let reste = Infinity;
+  const etape = () => {
+    reste -= 1;
+    if (reste === 0) throw new Error('panne');
+  };
+  const fragile: MoteurSql = {
+    ...moteur,
+    lire: async (sql, parametres) => { etape(); return moteur.lire(sql, parametres); },
+    executer: async (sql, parametres) => { etape(); return moteur.executer(sql, parametres); },
+  };
+  const base = creerBaseSql(fragile);
+  await base.executerScript('PRAGMA foreign_keys = ON');
+  await appliquerMigrations(base);
+  let n = 0;
+  const depots = creerDepots({ base, nouvelId: () => `neuf-${++n}`, maintenant: () => '2026-12-25T18:00:00.000Z' });
+  await importer({ depots }, lireFichier(gonflee));
+  const avant = await vider(base);
+  const analyse = lireFichier(bonnes);
+  let pannes = 0;
+  for (; pannes < 500; pannes += 1) {
+    reste = pannes + 1;
+    const erreur = await importer({ depots }, analyse).then(() => null, (e: Error) => e.message);
+    reste = Infinity;
+    if (erreur === null) break;
+    expect(erreur).toBe('panne');
+    expect(await vider(base)).toEqual(avant);
+  }
+  // Au moins la lecture, 12 effacements et une insertion par ligne.
+  expect(pannes).toBeGreaterThan(13 + NOMS_TABLES.reduce((total, t) => total + reference.donnees[t].length, 0) - 1);
+  expect((await vider(base)).batteries[0].etat).toBe('gonflee');
+});
