@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005, 034.
 - Branche : `feature/008-catalogue-whoops` (partie du travail du 006)
-- Statut : **à corriger** (contre-vérification rouge du 2026-12-25 : deux doublons)
+- Statut : **terminé** (2026-12-25), revue + QA : bloquants levés, doublons réunis ; pièces à relire dans un navigateur listées plus bas
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -265,3 +265,9 @@ Types, lint, `expo-doctor` 20/20, construction Android/iOS réussis ; 57 suites,
 
 ### Non vérifié
 Pièces hors moteurs de la liste « à relire dans un navigateur » (non bloquant) ; appareil (aucun écran) ; CI (pas de dépôt distant).
+
+## Doublons réunis (2026-12-25)
+- `fc-geprc-taker-f405-20a-elrs` gardée, classe `75mm` seulement (décision du PO : GEPRC la destine aux 1,6 à 2,2 pouces).
+- `vtx-iflight-borg-5-8g-micro-vtx-cam` gardée, avec les classes `3.5po`, `65mm` et `75mm`.
+- `vtx-tbs-unify-pro32-nano-5g8-v1-1` gardée (fiche du fabricant, 5 à 13 V), avec toutes les classes ; la saisie de boutique à 3 V est retirée.
+- Catalogue : 444 pièces. Le test des doublons est redevenu un test normal.

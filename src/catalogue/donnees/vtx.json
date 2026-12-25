@@ -449,7 +449,7 @@
       "categorie": "vtx",
       "nom": "Unify Pro32 Nano 5G8 V1.1",
       "marque": "TBS",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "65mm", "75mm"],
       "poids_g": 1,
       "caracteristiques": {
         "tension_min_v": 5,
@@ -476,23 +476,6 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-rad-tiny-5-8g-400mw-vtx/",
         "remarque": "Alimentation annoncée « DC 5V ». Poids sans l’antenne.",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
-      "id": "vtx-iflight-borg-5-8g-micro",
-      "categorie": "vtx",
-      "nom": "Borg 5.8G Micro VTX (avec caméra)",
-      "marque": "iFlight",
-      "classes": ["3.5po"],
-      "poids_g": 3.8,
-      "caracteristiques": {
-        "roles_integres": ["camera"]
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://shop.iflight.com/Borg-5.8G-Micro-VTX-Pro2298",
-        "remarque": "Un seul poids pour l’ensemble. Tension admise non publiée ; puissances relevées à 5 V. Largeur de fixation de la caméra non publiée.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -548,23 +531,6 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/betafpv-air-vtx-analog-25mw-output-with-pit-mode-1",
         "remarque": "Poids sans antenne.",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
-      "id": "vtx-tbs-unify-pro32-nano",
-      "categorie": "vtx",
-      "nom": "Unify Pro32 Nano",
-      "marque": "TBS",
-      "classes": ["65mm", "75mm"],
-      "poids_g": 1,
-      "caracteristiques": {
-        "tension_min_v": 3,
-        "tension_max_v": 13
-      },
-      "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/tbs-unify-pro32-nano-5g8",
         "verifie_le": "2026-12-25"
       }
     },
@@ -715,7 +681,7 @@
       "categorie": "vtx",
       "nom": "Borg 5.8G Micro VTX & CAM",
       "marque": "iFlight",
-      "classes": ["65mm", "75mm"],
+      "classes": ["3.5po", "65mm", "75mm"],
       "poids_g": 3.8,
       "caracteristiques": {
         "tension_min_v": 5,

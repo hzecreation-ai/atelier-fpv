@@ -556,26 +556,6 @@
       }
     },
     {
-      "id": "fc-geprc-taker-f405-aio-20a-elrs",
-      "categorie": "fc",
-      "nom": "TAKER F405 AIO 20A ELRS 2.4G",
-      "marque": "GEPRC",
-      "classes": ["3.5po"],
-      "poids_g": 7,
-      "caracteristiques": {
-        "s_min": 2,
-        "s_max": 4,
-        "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "recepteur"],
-        "courant_continu_a": 20
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
       "id": "fc-iflight-blitz-whoop-f7-aio-55a",
       "categorie": "fc",
       "nom": "BLITZ Whoop F7 AIO 55A",
