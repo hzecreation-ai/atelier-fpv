@@ -1,5 +1,5 @@
 /** Lance la vraie appli (dossier `app/`) dans un test d'écran. Le stockage du téléphone est simulé en mémoire. */
-import { renderRouter, screen } from 'expo-router/testing-library';
+import { renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import { StyleSheet } from 'react-native';
 
 import type { Fonction } from '@/fonctions';
@@ -8,6 +8,15 @@ import * as fonctions from '@/fonctions';
 export async function lancerAppli() {
   const rendu = await renderRouter('./app');
   await screen.findAllByRole('tab');
+  return rendu;
+}
+
+/** Ouvre un écran par son adresse et attend ses données : avant, il n'a que son bouton de retour. */
+export async function ouvrirEcran(initialUrl: string) {
+  const rendu = await renderRouter('./app', { initialUrl });
+  await waitFor(() =>
+    expect(screen.queryAllByRole('header').length + screen.queryAllByRole('button').length).toBeGreaterThan(1),
+  );
   return rendu;
 }
 
