@@ -80,8 +80,10 @@ function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
     }
   }
   if (piece.categorie === 'moteur') {
-    for (const { helice, s, tension_v, points } of piece.caracteristiques.poussee ?? []) {
+    const { s_min = 1, s_max = Infinity, poussee = [] } = piece.caracteristiques;
+    for (const { helice, s, tension_v, points } of poussee) {
       const tableau = `poussée ${helice.diametre_po}x${helice.pas_po}x${helice.pales} en ${s}S`;
+      if (horsBornes(s, [s_min, s_max])) problemes.push(`${tableau} : hors de la plage S du moteur`);
       // 3,0 à 4,4 V par élément : au-delà, le S ou la tension du tableau est faux.
       if (tension_v !== undefined && horsBornes(tension_v / s, [3, 4.4])) {
         problemes.push(`${tableau} : ${tension_v} V ne correspond pas à ${s}S`);
@@ -126,4 +128,28 @@ export function verifierCatalogue(
   }
   if (versions.size > 1) problemes.push(`versionCatalogue différentes : ${[...versions].join(', ')}`);
   return problemes;
+}
+
+/**
+ * Marge avant d'avertir qu'un tableau de poussée dépasse `courant_max_a` : 10 %.
+ * Les fiches arrondissent souvent le courant maximal et le donnent pour une autre hélice que
+ * celle de l'essai ; un petit dépassement est donc normal. Choix d'outillage, pas une règle métier.
+ */
+const TOLERANCE_COURANT_MAX = 0.1;
+
+/**
+ * Points à relire à la source, NON bloquants : un fabricant peut réellement publier un essai
+ * au-dessus du courant maximal de sa fiche. Suppose des fichiers valides (voir `verifierCatalogue`).
+ */
+export function avertissementsCatalogue(fichiers: Readonly<Record<CategoriePiece, unknown>>): string[] {
+  const { pieces } = schemaFichierCatalogue.parse(fichiers.moteur);
+  return pieces.flatMap((piece) => {
+    if (piece.categorie !== 'moteur') return [];
+    const { courant_max_a, poussee = [] } = piece.caracteristiques;
+    if (courant_max_a === undefined) return [];
+    return poussee
+      .map(({ points }) => Math.max(...points.map((p) => p.courant_a)))
+      .filter((courant) => courant > courant_max_a * (1 + TOLERANCE_COURANT_MAX))
+      .map((courant) => `${piece.id} : essai à ${courant} A pour courant_max_a = ${courant_max_a}, à relire`);
+  });
 }

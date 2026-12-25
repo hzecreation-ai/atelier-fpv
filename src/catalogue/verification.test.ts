@@ -1,6 +1,6 @@
 import { FICHIERS_CATALOGUE } from './chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale, tableauFictif } from './pieces-de-test';
-import { verifierCatalogue } from './verification';
+import { avertissementsCatalogue, verifierCatalogue } from './verification';
 
 const AUJOURDHUI = '2026-12-25';
 const VIDE = Object.fromEntries(
@@ -15,6 +15,11 @@ describe('catalogue livré avec l’appli', () => {
     // Fuseau en avance sur UTC : on tolère la date du lendemain UTC.
     const demain = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 10);
     expect(verifierCatalogue(FICHIERS_CATALOGUE, demain)).toEqual([]);
+  });
+
+  it('affiche les points à relire, sans échouer', () => {
+    const avertissements = avertissementsCatalogue(FICHIERS_CATALOGUE);
+    if (avertissements.length > 0) console.warn(`Catalogue, à relire :\n${avertissements.join('\n')}`);
   });
 });
 
@@ -95,6 +100,8 @@ describe('verifierCatalogue', () => {
     ['entraxe en cm', moteurFictif({}, { entraxe_mm: [1.6, 1.6] }), 'entraxe_mm'],
     ['courant en mA', moteurFictif({}, { courant_max_a: 40000 }), 'courant_max_a'],
     ['hélice en mm', poussee({ helice: { diametre_po: 127, pas_po: 4, pales: 3 } }), 'diametre_po'],
+    ['essai au-dessus de la plage S', poussee({ s: 8, tension_v: 32 }), 'hors de la plage S'],
+    ['essai sous la plage S', poussee({ s: 3, tension_v: 12 }), 'hors de la plage S'],
     ['tension qui ne va pas avec le S', poussee({ s: 4 }), '24 V'],
     [
       'poussée qui baisse quand les gaz montent',
@@ -110,5 +117,20 @@ describe('verifierCatalogue', () => {
     const problemes = verifierMoteurs(moteur);
     expect(problemes.length).toBeGreaterThan(0);
     expect(problemes[0]).toContain(attendu);
+  });
+});
+
+describe('avertissementsCatalogue', () => {
+  // Le tableau fictif monte à 38 A.
+  it.each([
+    ['courant de l’essai sous le maximum', 40, 0],
+    ['dépassement de moins de 10 %', 35, 0],
+    ['dépassement de plus de 10 %', 34, 1],
+    ['courant maximal inconnu', undefined, 0],
+  ])('%s', (_cas, courant_max_a, nombre) => {
+    const fichiers = { ...VIDE, moteur: fichierFictif([moteurFictif({}, { courant_max_a })]) };
+    expect(avertissementsCatalogue(fichiers)).toHaveLength(nombre);
+    // Jamais bloquant.
+    expect(verifierCatalogue(fichiers, AUJOURDHUI)).toEqual([]);
   });
 });

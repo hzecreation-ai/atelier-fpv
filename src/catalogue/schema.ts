@@ -144,6 +144,8 @@ export const source = z
     url: urlHttps.optional(),
     /** Autres pages lues pour cette pièce (ex. rapport d'essai du moteur). */
     urls_complementaires: z.array(urlHttps).min(1).optional(),
+    /** Réserve sur un chiffre : valeur déduite, rapprochement entre deux pages… */
+    remarque: texteNonVide.optional(),
     /** Date de vérification, AAAA-MM-JJ. */
     verifie_le: z.iso.date(),
   })

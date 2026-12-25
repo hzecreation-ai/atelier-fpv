@@ -35,7 +35,7 @@ Pages lues le 2026-12-25.
 | Pièce | Données absentes ou à savoir |
 |---|---|
 | Châssis TBS Source One V6 5" | – |
-| Moteur iFlight XING2 2207 1855KV | `s_min` (la fiche donne 24 V pour ce KV, d'où `s_max` 6) ; un des deux tableaux de poussée (voir ci-dessous) |
+| Moteur iFlight XING2 2207 1855KV | `s_min` ; `s_max` 6 **déduit** de « Input Volts 24V » et du nom ; un des deux tableaux de poussée (voir ci-dessous) |
 | Hélice Gemfan Hurricane 51433-3 | – (diamètre publié : 129,7 mm, soit 5,1 po) |
 | Hélice HQProp Ultralight Whoop 31 mm | – |
 | ESC SpeedyBee BLS 55A 30x30 | – |
@@ -46,8 +46,8 @@ Pages lues le 2026-12-25.
 | Récepteur GEPRC ELRS Nano | – (poids sans antenne) |
 
 Tableaux de poussée du XING2 (rapport d'essai iFlight, une image) :
-- « 5140 » : saisi. Pas (3,5) et pales (3) viennent de la page iFlight dont l'adresse contient `nazgul-5140` ; la page elle-même la nomme « Nazgul F5 ». **Rapprochement à confirmer en relecture.**
-- « GF51466 » : **non saisi**, Gemfan ne publie pas le pas. C'est l'essai qui donne le courant maximal de la fiche (35,08 A, 1 685 g à 100 %).
+- « 5140 » : **non saisi**, le rapport ne donne ni marque, ni pas, ni pales.
+- « GF51466 » : saisi. Hélice d'après la page Gemfan Hurricane 51466-3 : pas 3,6 pouces, 129,5 mm (soit 5,1 pouces), 3 pales d'après le nom. **Réserve** : Gemfan vend aussi une 51466 V2, sans caractéristiques publiées, et le rapport ne précise pas la version (noté dans `source.remarque`).
 
 ### Écarts avec l'architecture et le ticket 002
 - Noms du 002 repris tels quels ; assignabilité à `Piece` vérifiée par `tsc` avec une copie temporaire de son `piece.ts` (commit b982797).
@@ -134,6 +134,13 @@ Une micro dans un châssis mini : oui, en général avec un adaptateur ou des ca
 3. **Cartes AIO** (FC + ESC sur une carte, courantes en whoop) : pas représentables avec un seul poids sans fausser le total. À trancher avant le ticket 008 (architecte).
 4. **Caméras « mini »** (≈ 21-22 mm) : absentes des trois formats de CAL-5. **Réglé** : réponse 2 du PO.
 5. Sites BETAFPV, RadioMaster, Caddx, RunCam et Rush : ils ont refusé la lecture automatique (page de vérification anti-robot, non contournée). À lire à la main pour 006 à 008, surtout les whoops.
+
+### Corrections après la QA (2026-12-25)
+- XING2 : tableau « 5140 » et adresse Nazgul retirés, tableau « GF51466 » saisi. Rapport iFlight relu : les six points concordent avec la puissance et le rendement imprimés à côté.
+- Diamètre de la 51466 : le texte de la page Gemfan ne donne que 129,5 mm ; « 5,1 pouces » n'y a pas été retrouvé, 5,1 vient donc de la conversion. Règle pouces / mm ajoutée à `docs/catalogue.md`.
+- Champ facultatif `source.remarque` pour noter une réserve ou une valeur déduite.
+- Vérification : tableau de poussée hors de la plage S du moteur refusé. Essai à plus de 110 % de `courant_max_a` : avertissement affiché par le test, **jamais bloquant** (les fiches arrondissent ce courant et le donnent souvent pour une autre hélice). Aucun avertissement sur le catalogue actuel.
+- `npm run verifier` : types et lint sans erreur, **8 suites, 151 tests verts** ; expo-doctor 19/20 (écart connu).
 
 ## Revue + QA (2026-12-25)
 
