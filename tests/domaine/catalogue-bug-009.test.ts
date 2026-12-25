@@ -1,4 +1,4 @@
-/** BUG-009 : valeurs corrigées d'après la page du fabricant, pièces retirées faute de poids sûr, marques. */
+/** BUG-009 : valeurs corrigées d'après la page du fabricant, châssis tranchés par le PO, marques. */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 
 const catalogue = chargerCatalogue();
@@ -19,15 +19,14 @@ it('HDZero Whoop Lite : poids avec ses fils, entraxe et tension du fabricant', (
 });
 
 it.each([
-  ['chassis-axisflying-manta-5', 'Manta 5'],
-  ['chassis-speedybee-master-5-v2', 'Master 5 V2'],
-])('%s : plus proposé, mais toujours lisible par un ancien build', (id, nom) => {
-  expect(catalogue.pieceParId(id)).toMatchObject({ id, nom, retiree: true });
-  expect(catalogue.rechercher(nom, { categorie: 'chassis' }).map((piece) => piece.id)).not.toContain(id);
-});
-
-it('Master 5 V2 : n’affirme plus que le poids est sans TPU', () => {
-  expect(catalogue.pieceParId('chassis-speedybee-master-5-v2')?.source.reserves).toEqual(['poids_approche']);
+  ['chassis-axisflying-manta-5', 'Manta 5', 175, ['poids_avec_tpu', 'poids_approche']],
+  ['chassis-speedybee-master-5-v2', 'Master 5 V2', 140, ['poids_approche']],
+])('%s : toujours proposé, avec le poids et les réserves fixés par le PO', (id, nom, poids_g, reserves) => {
+  const piece = catalogue.pieceParId(id);
+  expect(piece).toMatchObject({ nom, poids_g, caracteristiques: { entraxe_moteur_mm: [16, 16] } });
+  expect(piece?.source.reserves).toEqual(reserves);
+  expect(piece).not.toHaveProperty('retiree');
+  expect(catalogue.rechercher(nom, { categorie: 'chassis' }).map((trouvee) => trouvee.id)).toContain(id);
 });
 
 it('une même marque s’écrit d’une seule façon dans tout le catalogue', () => {

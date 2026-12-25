@@ -43,9 +43,9 @@ const XING_E_4S = buildDuCatalogue('XING-E Pro 4S', [
 // Courant : droite entre (0 g, 0 A) et la première mesure du tableau, plus haute que poids ÷ 4.
 describe('quads complets du catalogue', () => {
   it.each<[string, BuildResolu, { poids_g: number; poussee_g: number; courant_a: number; minutes: number }]>([
-    // 133 + 4 × 34,74 + 4 × 4,2 + 14,9 + 8,1 + 212 + 8,5 + 17,5 + 0,7 ; 4 × 1856 g ;
-    // 3,94 × 137,615 ÷ 374,6 ; 1,184 Ah ÷ (× 4 × 2) × 60
-    [BLACKBIRD.nom, BLACKBIRD, { poids_g: 550.46, poussee_g: 7424, courant_a: 1.44742, minutes: 6.1351 }],
+    // 175 + 4 × 34,74 + 4 × 4,2 + 14,9 + 8,1 + 212 + 8,5 + 17,5 + 0,7 ; 4 × 1856 g ;
+    // 3,94 × 148,115 ÷ 374,6 ; 1,184 Ah ÷ (× 4 × 2) × 60
+    [BLACKBIRD.nom, BLACKBIRD, { poids_g: 592.46, poussee_g: 7424, courant_a: 1.55785, minutes: 5.7001 }],
     // 256 + 4 × 33,9 + 4 × 3,4 + 15,3 + 6,9 + 240 + 11,8 + 35,6 + 3,3 ; 4 × 1041 g ;
     // 4,5 × 179,525 ÷ 182 ; 1,28 Ah. Temps court : essai du fabricant bien moins favorable.
     [AF2207_5.nom, AF2207_5, { poids_g: 718.1, poussee_g: 4164, courant_a: 4.43880, minutes: 2.1627 }],
@@ -64,7 +64,7 @@ describe('quads complets du catalogue', () => {
 
 // Ticket 040 : seul le haut de l'AF2207.5 change, 1,28 Ah × 22,2 V ÷ (500 W/kg × 0,7181 kg) × 60.
 it.each([
-  [BLACKBIRD, 6.1351, 7.9756, 'tableau', 'approchee'],
+  [BLACKBIRD, 5.7001, 7.4102, 'tableau', 'approchee'],
   [XING_E_4S, 4.1245, 5.3619, 'tableau', 'approchee'],
   [AF2207_5, 2.1627, 4.7486, 'tableau_incertain', 'tres_approximative'],
 ] as const)('$nom : fourchette du temps de vol', (build, valeur, haute, texte, qualite) => {
