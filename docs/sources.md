@@ -60,7 +60,11 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 | Plages KV par taille d'hélice et S (section 7 bis) | voir tableau 7 bis | [F] | Oscar Liang, tableau hélice / moteur / KV / S | à créer (CAL-5) | non |
 | Seuils d'alerte KV | orange au-dessus du haut de la plage ; rouge au-dessus de + 25 % | [P] | choix du projet | à créer (CAL-5) | non |
 | Tension de stockage affichée | ≈ 3,8 V par élément (lipo), sinon valeur du fabricant | [F] | iFlight, Grepow, HobbyKing | à créer (BAT-5) | non |
-| Délai du rappel de stockage | 2 jours, réglable (D12) | [P] | décision du porteur | à créer (BAT-5) | non |
-| Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | à créer (BAT-4) | non |
+| Délai du rappel de stockage | 2 jours par défaut (D12), réglable de 1 à 7 jours | [P] | décision du porteur (défaut) ; bornes : choix du projet | 010, 027 (BAT-5) | non |
+| Heure du rappel de stockage | 18 h locale ; heure de l'échéance entre 18 h et 21 h ; après 21 h, lendemain 18 h | [P] | choix du projet | 010, 027 (BAT-5) | non |
+| Batterie gonflée encore marquée « chargée » | pas de rappel de stockage ; rappel dédié jusqu'à « Retirée » | [P] | choix du projet, d'après la règle « ne plus recharger » (iFlight, HobbyKing) | 010, 027 (BAT-5) | non |
+| « +1 cycle » et marque « chargée » | « +1 » la retire, « -1 » la remet avec sa date d'origine | [P] | choix du projet (cycle compté au retour du vol, D13) | 010, 026 (BAT-3) | non |
+| Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |
+| Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | 010, 024 (BAT-4) | non |
 | Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | à créer (CAL-4) | non |
 | Étiquettes poussée/poids (CAL-3) | < 3 juste ; 3–5 tranquille ; 5–8 freestyle ; > 8 course (D11, conservés) | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | à créer (CAL-3) | non |

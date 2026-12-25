@@ -71,6 +71,31 @@ Pour le PO :
 4. **« +1 cycle » après le vol** : la fiche ne dit pas s'il retire la marque « chargée ». Sans cela, une batterie vidée en vol continue de déclencher des rappels. À trancher avant 026 et 027.
 5. **`glossaire.tension_stockage` et `glossaire.batterie_gonflee`** (§6.6) non ajoutés : leur clé est hors du bloc `bat` et aucun ticket ne porte le glossaire. `bat.tension.basse` non ajouté non plus (proposition non validée).
 
+### Réponses du PO (2026-12-25)
+
+Textes exacts dans `docs/besoins.md` §6.6, règles dans BAT-3 et BAT-5, valeurs dans `docs/sources.md`.
+
+1. **Gonflée et chargée** : exclue du rappel de stockage, y compris du nombre `{n}`. Elle déclenche un rappel dédié, `bat.gonflee.notif.titre` / `.une` / `.plusieurs`, sans mention de stockage. Mêmes échéances, même heure, même relance ; il s'arrête quand la batterie passe en « Retirée ». S'il y a les deux cas le même jour : deux notifications séparées.
+   À tester : une bonne et une gonflée chargées le même jour → un rappel de stockage avec n = 1 et un rappel gonflée ; gonflée seule → aucun rappel de stockage.
+   Pour 026 et 027 : sur une batterie gonflée ou retirée, ni « Marquer chargée » ni « Mise en stockage ».
+2. **« 1 jours »** : le délai de 1 jour est gardé, avec des variantes au singulier : `bat.stockage.notif.une_un_jour` et `bat.stockage.notif.plusieurs_un_jour`, utilisées quand `jours` = 1.
+3. **Heure et délai** [P] :
+   - 18 h locale : validé, ainsi que l'heure exacte de l'échéance entre 18 h et 21 h (21 h compris) ;
+   - corrigé : échéance après 21 h → la batterie compte à partir du lendemain 18 h. Exemple : chargée le lundi à 23 h 50, délai 2 jours → rappel le jeudi à 18 h, « depuis 3 jours » ;
+   - corrigé : délai réglable de **1 à 7 jours**, et non 30. Une valeur hors limites redonne 2.
+4. **« +1 cycle » retire la marque « chargée »**, et « -1 » la remet avec sa date d'origine si ce cycle l'avait retirée. Règle unique, sans nouveau champ : on prend le dernier événement de type `chargee` ou `stockage` ; si c'est `chargee` et qu'aucun cycle non annulé n'est daté après, `chargee_depuis` = sa date ; sinon vide. Pour que « -1 » fonctionne, « +1 » n'écrit pas d'événement `stockage`.
+   À tester : chargée puis +1 → vide ; puis -1 → date d'origine ; chargée, +1, rechargée, -1 → date de la recharge ; chargée, +1, stockage, -1 → vide ; chargée, +1, +1, -1 → vide.
+   La fonction pure est à ajouter dans ce ticket ; 009 et 026 l'utilisent. Confirmation à l'écran (026) : `bat.fiche.cycle_note_plus_chargee`.
+5. **Glossaire** : `glossaire.batterie_gonflee` va au ticket **024** (choix de l'état) et `glossaire.tension_stockage` au ticket **027** (réglage du rappel), affichés comme aide à cet endroit, sous un bloc `glossaire` de `fr.json`. Pas d'écran glossaire complet au MVP : aucune user story ne le demande. `docs/decoupage.md` est à compléter en ce sens. `bat.tension.basse` reste en attente du porteur.
+6. **Deux batteries avec le même `numero`** (question du ticket 009) : **l'appli avertit et laisse faire** [P]. Pas de contrainte d'unicité en base sur `numero` ; seul `code` est unique.
+   - Saisie ou modification à la main : `bat.numero.deja_pris` sous le champ, avec le premier numéro libre ; si seules des batteries retirées portent ce numéro, `bat.numero.deja_pris_retiree`. L'enregistrement reste possible. Comparaison sans tenir compte des majuscules ni des espaces autour.
+   - Ajout en série : jamais de doublon créé par l'appli. La numérotation continue après le plus grand numéro existant de la même forme, batteries retirées comprises. Exemple : B-01 à B-06 et B-07 retirée → la série commence à B-08.
+   - Import : les numéros sont gardés tels quels, jamais refusés ni renumérotés, car ils sont collés sur les batteries.
+   - Le scan passe toujours par `code` : un doublon de numéro n'ouvre jamais la mauvaise fiche.
+7. **Rappel pour le ticket 009** : `poussee_saisie_g` est la poussée d'**un seul** moteur (réponse 1 du ticket 002) ; la règle `chargee_depuis` ci-dessus s'applique aussi à la base, dans la même transaction que le cycle ajouté ou annulé.
+
+Relevé pendant la relecture, à trancher par le porteur : `bat.etat.a_surveiller.aide` laisse recharger une batterie légèrement gonflée, ce que nos autres textes interdisent. Texte corrigé proposé sous le tableau du §6.6 ; ne rien changer dans `fr.json` avant sa réponse.
+
 Pour les autres tickets :
 - 009 : `nom`, `c`, `marque`, `date_achat`, `prix_centimes`, `poids_g` peuvent être `null` ; `s`, `capacite_mah`, `numero` et `code` sont obligatoires ; `annule` vaut 0 ou 1 comme en base. À aligner avec la migration.
 - 024 : pour un ajout en série, ajouter chaque code tiré à `codesExistants` avant le suivant.
