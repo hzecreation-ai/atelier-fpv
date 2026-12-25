@@ -107,6 +107,7 @@ Déjà rencontrés (006 à 008) : Pyrodrone, GetFPV, RaceDayQuads, Rotor Riot, C
 | 28 pièces du 006 et 57 du 008, listées dans leurs fiches | lues une seule fois |
 | 29 pièces du 041-2, listées dans sa fiche | lues une seule fois ; quatre sites refusent depuis la lecture |
 | 6 pièces Flywoo du 041-4, listées dans sa fiche | lues une seule fois ; le site refuse depuis la lecture |
+| Flywoo GOKU VTX625 V2 (045) : [page](https://flywoo.net/products/flywoo-goku-vtx625-transmitter), entraxes 20, 16 et 26 mm à confirmer | le site refuse la lecture automatique |
 | 32 pièces du 041-1 (Holybro, HGLRC, Rush, SEQURE, Lumenier, XILO), listées dans sa fiche | lues une seule fois |
 
 Les 22 pièces GEPRC du 007 ont été relues sur la page brute : plus rien à faire. Commencer par les huit premières, par une autre source ou par le porteur. Ce qui reste non confirmé avant la publication publique lui est présenté : garder ou retirer.
