@@ -65,6 +65,17 @@ Un fichier qui lance l'appli appelle `prechargerAppli()` : le premier lancement 
 
 `tests/jeux/catalogue.ts` fabrique les 1 500 pièces d'essai. Aucun de ces tests ne dépend du nombre de pièces livrées.
 
+### « Mes pièces » (ticket 014)
+`tests/ui/donnees-appli.ts` met une vraie base sql.js sous un test d'écran (`nouvelleBase()`), et simule sa panne (`mettreEnPanne()`). `ouvrirEcran(adresse)` attend les données de l'écran.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/mes-pieces.test.tsx` | dans la vraie appli : ajout depuis une recherche, erreurs, carte tout-en-un, double appui, échec d'enregistrement ; liste, pièce abîmée, base illisible ; modifier, retirer, « Annuler » 6 s ; corriger, rétablir, correction à vérifier, builds qui suivent ; abandon et brouillon ; version diffusée |
+| `src/ui/pieces/saisie.test.ts` | formulaire sans écran : chaque champ de chaque schéma se saisit, messages, bornes, aller-retour d'une pièce, champ vidé d'une correction, tableau de poussée gardé |
+| `tests/pieces/ajout.test.ts` | ajout, modification, retrait, refus sans écriture ; nombre de builds qui utilisent une pièce ; sauvegarde puis restauration |
+| `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
+| `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette, plus une liste fermée de libellés proposés |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 

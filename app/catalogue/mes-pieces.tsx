@@ -13,6 +13,7 @@ import { EtatVide } from '@/ui/composants/EtatVide';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { insecable } from '@/ui/nombres';
+import { ICONE_ONGLET } from '@/ui/onglets';
 import { lienAjouter } from '@/ui/pieces/navigation';
 import { usePieces } from '@/ui/pieces/usePieces';
 import { ESPACES } from '@/ui/theme';
@@ -39,7 +40,7 @@ export default function MesPieces() {
         <>
           <Entete illisibles={pieces.illisibles} />
           <View style={styles.vide}>
-            <EtatVide icone="tray" titre={t('perso.vide.titre')} texte={t('perso.vide.texte')} />
+            <EtatVide icone={ICONE_ONGLET.atelier} titre={t('perso.vide.titre')} texte={t('perso.vide.texte')} />
           </View>
           {ajouter}
         </>

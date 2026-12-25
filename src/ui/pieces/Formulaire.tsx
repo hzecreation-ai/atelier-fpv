@@ -122,11 +122,18 @@ export function Formulaire(props: Props) {
     </View>
   );
 
+  /** Trait entre deux lignes repliées seulement : un champ ouvert a déjà son contour. */
+  const cles = [...lignesDe(saisie).map(({ libelle }) => libelle as string), 'marque', 'prix'];
+  const apresLigne = (cle: string) => {
+    const precedente = cles[cles.indexOf(cle) - 1];
+    return precedente !== undefined && !ouvertes.includes(precedente);
+  };
+
   /** Marque ou prix : « Ajouter », puis le champ. */
   const facultatif = (cle: 'marque' | 'prix', libelle: string, valeur: string | undefined, champ: (actif: boolean) => ReactNode) =>
     ouvertes.includes(cle)
       ? bloc(cle, champ(touchee === cle))
-      : bloc(cle, <RangFerme filet libelle={libelle} valeur={valeur} onPress={() => ouvrir(cle)} />, true);
+      : bloc(cle, <RangFerme filet={apresLigne(cle)} libelle={libelle} valeur={valeur} onPress={() => ouvrir(cle)} />, true);
 
   const libPrix = t(libellePrix(categorie));
   const champPrix = (actif: boolean) => (
@@ -254,7 +261,7 @@ export function Formulaire(props: Props) {
             {t('perso.facultatif.aide')}
           </Texte>
         )}
-        {lignesDe(saisie).map((ligne, index) => {
+        {lignesDe(saisie).map((ligne) => {
           const cle = ligne.libelle;
           const lue = lireLigne(saisie, ligne, corrigee);
           const changer = (textes: string[]) => setSaisie(changerLigne(saisie, cle, textes));
@@ -271,7 +278,7 @@ export function Formulaire(props: Props) {
             return bloc(
               cle,
               <>
-                <RangFerme filet={index > 0} discret={discret} libelle={t(cle)} valeur={valeur} onPress={() => ouvrir(cle)} />
+                <RangFerme filet={apresLigne(cle)} discret={discret} libelle={t(cle)} valeur={valeur} onPress={() => ouvrir(cle)} />
                 {origine}
               </>,
               true,
