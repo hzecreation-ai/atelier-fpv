@@ -475,6 +475,470 @@
         "url": "https://shop.iflight.com/nazgul-5140-tri-blades-cw-ccw-propellers-3sets-6-pairs-pro964",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "helice-gemfan-1207-3",
+      "categorie": "helice",
+      "nom": "1207-3",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.15,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 0.7,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-new-prop-1207-3-tiny.html",
+        "remarque": "Diamètre converti de 31 mm (1,22 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1208-3",
+      "categorie": "helice",
+      "nom": "1208-3",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.21,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 0.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan1208-3.html",
+        "remarque": "Diamètre converti de 31 mm (1,22 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1209-4",
+      "categorie": "helice",
+      "nom": "1209-4",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.21,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 0.9,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan1209-4.html",
+        "remarque": "Diamètre converti de 31 mm (1,22 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1210-2",
+      "categorie": "helice",
+      "nom": "1210-2",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.19,
+      "caracteristiques": {
+        "diametre_po": 1.2,
+        "pas_po": 1,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/1210-31mm-pc-2-blade-1mm---clear-black.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1219-3",
+      "categorie": "helice",
+      "nom": "1219-3",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.28,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-31mm-1219-3-0-8-1-0mm-hole.html",
+        "remarque": "Diamètre converti de 31 mm (1,22 pouce). Pas publié 2, le nom dit 1,9.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1219s-3",
+      "categorie": "helice",
+      "nom": "1219S-3",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.18,
+      "caracteristiques": {
+        "diametre_po": 1.2,
+        "pas_po": 1.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/gemfan-props-31mm-1219s-3-blade",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1220-4",
+      "categorie": "helice",
+      "nom": "1220-4",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.31,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 2,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-31mm-1220-4-0-8-1-0mm-hole.html",
+        "remarque": "Diamètre converti de 31 mm (1,22 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-35mm-3",
+      "categorie": "helice",
+      "nom": "35mm-3",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.32,
+      "caracteristiques": {
+        "diametre_po": 1.4,
+        "pas_po": 0.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-micro-whoop-35.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-35mm-4",
+      "categorie": "helice",
+      "nom": "35mm-4",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.36,
+      "caracteristiques": {
+        "diametre_po": 1.4,
+        "pas_po": 0.6,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-35mm-1mm-shaft-diameter-4-blades.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1409-3",
+      "categorie": "helice",
+      "nom": "1409-3",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.2,
+      "caracteristiques": {
+        "diametre_po": 1.38,
+        "pas_po": 0.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan1409-3mircodronepropfor.html",
+        "remarque": "Diamètre converti de 35 mm (1,38 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1608-3",
+      "categorie": "helice",
+      "nom": "1608-3",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.42,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 0.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-1608-3-gemfan-1609-4.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1609-4",
+      "categorie": "helice",
+      "nom": "1609-4",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.5,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-1608-3-gemfan-1609-4.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Pas contradictoire (0,8 chez Gemfan, 0,9 en boutique) : non rempli.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1610-2",
+      "categorie": "helice",
+      "nom": "1610-2",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.241,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 1,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-40mm-2-tiny-whoop-props.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Aussi vendue sous le nom 40MM-2.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1614-3",
+      "categorie": "helice",
+      "nom": "1614-3",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.24,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 1.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-new-prop-1614-3-tiny.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1635-3",
+      "categorie": "helice",
+      "nom": "1635-3",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.54,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-40mm-1635-3-1-5-1-0mm-hole.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1636-4",
+      "categorie": "helice",
+      "nom": "1636-4",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.61,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 3.5,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-40mm-1636-4-1-5-1-0mm-hole.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Pas publié 3,5, le nom dit 3,6.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-45mm-3",
+      "categorie": "helice",
+      "nom": "45mm-3",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.43,
+      "caracteristiques": {
+        "diametre_po": 1.77,
+        "pas_po": 1.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-45mm-pc-3-blade.html",
+        "remarque": "Diamètre converti de 45 mm (1,77 pouce). Annoncée pour des quads de 80 à 85 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-1811-3",
+      "categorie": "helice",
+      "nom": "1811-3",
+      "marque": "Gemfan",
+      "classes": ["75mm"],
+      "poids_g": 0.32,
+      "caracteristiques": {
+        "diametre_po": 1.77,
+        "pas_po": 1.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan1811-3mircodronepropforbetafpvmeteor65pro.html",
+        "remarque": "Diamètre converti de 45 mm (1,77 pouce). Pas publié 1,8, le nom dit 1,1.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-t-motor-m12199",
+      "categorie": "helice",
+      "nom": "M12199",
+      "marque": "T-Motor",
+      "classes": ["65mm"],
+      "poids_g": 0.22,
+      "caracteristiques": {
+        "diametre_po": 1.2,
+        "pas_po": 1.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/t-motor-m12199-1-2-31mm-tri-blade-fpv-whoop-drone-propeller-2cw-2ccw-choose-color",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-2x0-9x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.2x0.9x3",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.18,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 0.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/hq-ultralight-whoop-prop-1-2x0-9x3-31mm-2cw-2ccw-pc-1mm-shaft",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-2x1-2x2",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.2x1.2x2",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.14,
+      "caracteristiques": {
+        "diametre_po": 1.2,
+        "pas_po": 1.2,
+        "pales": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/hq-ultralight-whoop-prop-1-2x1-2-31mm-bi-blade-micro-whoop-prop-1mm-shaft-grey-2cw-2ccw",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-6x1-2x2",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.6x1.2x2",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.2,
+      "caracteristiques": {
+        "diametre_po": 1.6,
+        "pas_po": 1.2,
+        "pales": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/hq-ultralight-whoop-prop-40mmx2-1-6x1-2-pc-1mm-shaft-2cw-2ccw-choose-color",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-6x0-9x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.6x0.9x3",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.25,
+      "caracteristiques": {
+        "diametre_po": 1.6,
+        "pas_po": 0.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/hqprop-ultralight-whoop-props-40mm-1-6x0-9x3-1mm-shaft",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-40mm-x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 40mm x3",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.28,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 1,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/hq-ultralight-whoop-prop-40mmx3-1-5mm-shafts",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-8x1-1x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.8x1.1x3",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.3,
+      "caracteristiques": {
+        "diametre_po": 1.8,
+        "pas_po": 1.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/hqprop-ultralight-whoop-props-45mm-1-8x1-1x3-4-pack",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
