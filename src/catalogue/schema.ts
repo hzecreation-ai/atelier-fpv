@@ -44,6 +44,14 @@ const PLAGE_INVERSEE = 'plage inversée : le minimum dépasse le maximum';
  */
 export const formatCamera = z.enum(['nano', 'micro', '20mm', 'mini', 'standard']);
 
+/** Rôles qu'une pièce assure en plus du sien (ADR 0011) : ne pas mettre le champ s'il n'y en a aucun. */
+function rolesIntegres<const R extends readonly string[]>(roles: R) {
+  return z
+    .array(z.enum(roles))
+    .min(1)
+    .refine((liste) => new Set(liste).size === liste.length, { message: 'rôle intégré en double' });
+}
+
 /** Classes de quads du catalogue de départ (décision D10). */
 export const classeQuad = z.enum(['5po', '3.5po', '65mm', '75mm']);
 
@@ -113,8 +121,19 @@ export const schemasCaracteristiques = {
     })
     .refine(plagesOrdonnees, { message: PLAGE_INVERSEE }),
   fc: z
-    .strictObject({ ...plageS, entraxe_mm: entraxe_mm.optional() })
-    .refine(plagesOrdonnees, { message: PLAGE_INVERSEE }),
+    .strictObject({
+      ...plageS,
+      entraxe_mm: entraxe_mm.optional(),
+      /** Carte tout-en-un : autres rôles assurés par cette carte. */
+      roles_integres: rolesIntegres(['esc', 'vtx', 'recepteur']).optional(),
+      /** Courant continu PAR MOTEUR de l'ESC intégré (contrôle 4). */
+      courant_continu_a: nombrePositif.optional(),
+    })
+    .refine(plagesOrdonnees, { message: PLAGE_INVERSEE })
+    .refine((c) => c.courant_continu_a === undefined || c.roles_integres?.includes('esc'), {
+      message: 'courant_continu_a demande « esc » dans roles_integres',
+      path: ['courant_continu_a'],
+    }),
   batterie: z.strictObject({
     s: nombreElements.optional(),
     capacite_mah: nombrePositif.optional(),
@@ -125,8 +144,20 @@ export const schemasCaracteristiques = {
     .strictObject({ format: formatCamera.optional(), ...plageS, ...plageTension })
     .refine(plagesOrdonnees, { message: PLAGE_INVERSEE }),
   vtx: z
-    .strictObject({ ...plageS, ...plageTension, entraxe_mm: entraxe_mm.optional() })
-    .refine(plagesOrdonnees, { message: PLAGE_INVERSEE }),
+    .strictObject({
+      ...plageS,
+      ...plageTension,
+      entraxe_mm: entraxe_mm.optional(),
+      /** Unité vidéo vendue avec sa caméra. */
+      roles_integres: rolesIntegres(['camera']).optional(),
+      /** Format de la caméra intégrée (contrôle 7). */
+      format: formatCamera.optional(),
+    })
+    .refine(plagesOrdonnees, { message: PLAGE_INVERSEE })
+    .refine((c) => c.format === undefined || c.roles_integres?.includes('camera'), {
+      message: 'format demande « camera » dans roles_integres',
+      path: ['format'],
+    }),
   /** Aucun calcul ni contrôle n'utilise le récepteur, à part son poids. */
   recepteur: z.strictObject({}),
 };

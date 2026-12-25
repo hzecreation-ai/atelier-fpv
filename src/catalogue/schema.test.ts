@@ -38,6 +38,16 @@ describe('pièce acceptée', () => {
     expect(champsRefuses(pieceMinimale('chassis', { caracteristiques: { formats_camera: [format] } }))).toEqual([]);
   });
 
+  it.each([
+    ['fc', { roles_integres: ['esc'] }],
+    ['fc', { roles_integres: ['esc', 'vtx', 'recepteur'], courant_continu_a: 12, s_min: 1, s_max: 2 }],
+    ['fc', { roles_integres: ['recepteur'] }],
+    ['vtx', { roles_integres: ['camera'] }],
+    ['vtx', { roles_integres: ['camera'], format: 'nano' }],
+  ])('accepte les rôles intégrés de « %s » : %j', (categorie, caracteristiques) => {
+    expect(champsRefuses(pieceMinimale(categorie, { caracteristiques }))).toEqual([]);
+  });
+
   it('accepte une mesure du porteur sans url', () => {
     expect(accepte(moteurFictif({ source: { type: 'mesure_porteur', verifie_le: '2026-12-01' } }))).toBe(true);
   });
@@ -98,6 +108,25 @@ describe('pièce refusée', () => {
     ['recepteur', { kv: 1900 }],
   ])('refuse des caractéristiques de « %s » mal formées : %j', (categorie, caracteristiques) => {
     expect(accepte(pieceMinimale(categorie, { caracteristiques }))).toBe(false);
+  });
+});
+
+describe('rôles intégrés refusés (ADR 0011)', () => {
+  it.each([
+    ['liste vide', 'fc', { roles_integres: [] }, 'roles_integres'],
+    ['liste vide', 'vtx', { roles_integres: [] }, 'roles_integres'],
+    ['rôle en double', 'fc', { roles_integres: ['esc', 'esc'] }, 'roles_integres'],
+    ['rôle en double', 'vtx', { roles_integres: ['camera', 'camera'] }, 'roles_integres'],
+    ['rôle inconnu', 'fc', { roles_integres: ['aimant'] }, 'roles_integres.0'],
+    ['rôle impossible pour un FC', 'fc', { roles_integres: ['camera'] }, 'roles_integres.0'],
+    ['rôle impossible pour un VTX', 'vtx', { roles_integres: ['recepteur'] }, 'roles_integres.0'],
+    ['courant sans rôle intégré', 'fc', { courant_continu_a: 12 }, 'courant_continu_a'],
+    ['courant sans ESC intégré', 'fc', { roles_integres: ['vtx'], courant_continu_a: 12 }, 'courant_continu_a'],
+    ['format sans caméra intégrée', 'vtx', { format: 'nano' }, 'format'],
+    ['rôles sur une pièce qui n’est pas hôte', 'esc', { roles_integres: ['recepteur'] }, ''],
+  ])('%s (%s) : %j', (_cas, categorie, caracteristiques, champ) => {
+    const chemin = ['caracteristiques', champ].filter(Boolean).join('.');
+    expect(champsRefuses(pieceMinimale(categorie, { caracteristiques }))).toEqual([chemin]);
   });
 });
 

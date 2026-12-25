@@ -88,3 +88,11 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `src/catalogue/verification.test.ts` | **tout le catalogue livré** (schéma, identifiants uniques, source, unités plausibles) ; chaque contrôle détecte bien un cas fautif |
 | `src/catalogue/schema.test.ts` | pièce minimale acceptée dans les neuf catégories ; pièces mal formées refusées |
 | `src/catalogue/chargeur.test.ts` | recherche sans accents ni casse, filtres, pièces retirées, présence de chaque catégorie |
+
+### Cartes tout-en-un (ticket 034, ADR 0011)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/modele/build.test.ts` | `rolesCouverts` et `pieceQuiAssure` : rôle posé, rôle intégré, priorité à la pièce posée à part, données abîmées |
+| `src/domaine/calcul/poids.test.ts`, `prix.test.ts` | complétés : carte comptée une fois, rôle intégré jamais signalé, rôle aussi posé à part compté |
+| `src/catalogue/schema.test.ts`, `verification.test.ts` | complétés : `roles_integres`, `courant_continu_a` et `format` acceptés ou refusés ; poids d'un `fc` jusqu'à 100 g |
+| `tests/domaine/cartes-tout-en-un.test.ts` | whoop avec AIO, AIO avec unité caméra + VTX, AIO avec ESC séparé, calculés à la main ; rôles intégrés absurdes ; types lus par les contrôles 4 et 7 ; pièces du schéma assignables à `Piece` |

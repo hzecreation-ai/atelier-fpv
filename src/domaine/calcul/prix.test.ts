@@ -1,4 +1,4 @@
-import { buildAvecPiece, buildComplet, buildSans } from '../../../tests/jeux/builds';
+import { buildAio, buildAvecPiece, buildComplet, buildSans } from '../../../tests/jeux/builds';
 
 import { prixTotal } from './prix';
 
@@ -11,6 +11,10 @@ describe('prixTotal', () => {
       manquants: [],
       diversNonComptes: 1,
     });
+  });
+
+  it('carte tout-en-un : son prix compte une fois, sans rôle intégré manquant', () => {
+    expect(prixTotal(buildAio())).toMatchObject({ valeur: 32400, qualite: 'exacte', incomplet: false, manquants: [] });
   });
 
   it('prix manquant : somme des prix connus, signalée « incomplet »', () => {
