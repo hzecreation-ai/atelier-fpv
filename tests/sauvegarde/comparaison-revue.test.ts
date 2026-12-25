@@ -110,11 +110,17 @@ function pertesReelles(avant: Donnees, apres: Donnees) {
 
 it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moins prudent, et pertes annoncées = pertes réelles', async () => {
   const h = creerHasard(31);
-  const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0 };
+  const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0 };
   for (let essai = 0; essai < 400; essai += 1) {
     const telephone = await creerTelephone(lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: false })));
     for (let tour = 0; tour < 3; tour += 1) {
       const analyse = lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: true }));
+      if (h.chance(0.25)) {
+        // Valeur que la base refuserait : état illisible sur ce téléphone.
+        await telephone.base.executerScript(
+          `PRAGMA ignore_check_constraints = ON; UPDATE batterie SET etat = 'Gonflée' WHERE rowid % 2 = ${h.parmi([0, 1])}; PRAGMA ignore_check_constraints = OFF`,
+        );
+      }
       const avant = await vider(telephone.base);
       const comparaison = comparerSauvegarde(await telephone.depots.sauvegarde.lireTout(), analyse);
       if (comparaison.situation === 'base_illisible') throw new Error('base illisible');
@@ -124,15 +130,28 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
 
       // Sécurité : une gonflée d'ici reste gonflée, ou retirée si le fichier le dit, ou est signalée disparue.
       const disparues: string[] = [];
+      const illisiblesDisparues: string[] = [];
       for (const ici of avant.batteries) {
         const memes = apres.batteries.filter((b) => memeBatterie(ici, b));
         if (ici.etat === 'gonflee' && memes.length === 0) disparues.push(String(ici.id));
+        if (!ETATS.includes(String(ici.etat)) && memes.length === 0) illisiblesDisparues.push(String(ici.id));
         for (const b of memes) {
           expect(ETATS.indexOf(String(b.etat))).toBeGreaterThanOrEqual(Math.min(ETATS.indexOf(String(ici.etat)), 2));
           if (ici.id !== b.id) vus.parCode += 1;
         }
       }
       expect(ids(comparaison.etats.gonfleesDisparues)).toEqual(disparues);
+      expect(ids(comparaison.etats.illisiblesDisparues)).toEqual(illisiblesDisparues);
+      // Gonflée après l'import alors qu'aucune batterie d'ici ne l'était ; illisible ici, et rien d'autre à dire.
+      const connues = apres.batteries.map((b) => ({ b, ici: avant.batteries.filter((a) => memeBatterie(a, b)) })).filter(({ ici }) => ici.length > 0);
+      const nouvelles = connues.filter(({ b, ici }) => b.etat === 'gonflee' && !ici.some((a) => a.etat === 'gonflee')).map(({ b }) => b.id);
+      expect(ids(comparaison.etats.gonfleesDuFichier)).toEqual(nouvelles);
+      const aVerifier = connues.filter(({ b, ici }) => b.etat !== 'gonflee' && !ici.some((a) => ETATS.includes(String(a.etat)))).map(({ b }) => b.id);
+      expect(ids(comparaison.etats.illisibles)).toEqual(aVerifier);
+      // La date n'est notée que si le téléphone contient exactement un fichier complet.
+      const date = apres.reglages.find((l) => l.cle === 'derniere_sauvegarde')?.valeur;
+      const fidele = comparaison.etats.gardes.length + analyse.dejaNotes.length + analyse.trouves.length === 0;
+      expect(date).toBe(fidele ? reference.exporteLe : undefined);
       // Un état d'après l'import vient du fichier ou de ce téléphone, jamais d'ailleurs.
       for (const b of apres.batteries) {
         const duFichier = analyse.sauvegarde.donnees.batteries.find(({ id }) => id === b.id)!;
@@ -143,8 +162,8 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
 
       const { pertes, situation } = comparaison;
       const annoncees = {
-        // Ordre d'enregistrement, gonflées comprises.
-        batteries: [...ids(pertes.batteries), ...disparues].sort(), quads: ids(pertes.quads), builds: ids(pertes.builds),
+        // Gonflées et illisibles comprises : chacune une seule fois.
+        batteries: [...ids(pertes.batteries), ...disparues, ...illisiblesDisparues].sort(), quads: ids(pertes.quads), builds: ids(pertes.builds),
         pieces: ids(pertes.pieces), cycles: pertes.cycles, autres: pertes.autres,
       };
       const reelles = pertesReelles(avant, apres);
@@ -156,6 +175,10 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
       vus.gardes += comparaison.etats.gardes.length;
       vus.disparues += disparues.length;
       vus.nommees += nommees;
+      vus.nouvelles += nouvelles.length;
+      vus.aVerifier += aVerifier.length;
+      vus.illisiblesDisparues += illisiblesDisparues.length;
+      vus.datees += date === undefined ? 0 : 1;
       vus.cycles += reelles.cycles;
       vus.sansPerte += perte ? 0 : 1;
       vus.seulementAutres += reelles.autres && nommees === 0 && reelles.cycles === 0 ? 1 : 0;
