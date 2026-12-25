@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-5 (partie calcul). Dépend de : 002, 034. Débloque : 017.
 - Branche : `feature/004-controles-compatibilite`
-- Statut : **revue + QA verte** (2026-12-25), deux questions au PO (P1 et P2, dernière section)
+- Statut : **terminé** (2026-12-25), revue + QA verte ; P1 et P2 tranchés par le PO puis codés dans le 038
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
