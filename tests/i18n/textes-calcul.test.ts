@@ -3,10 +3,13 @@
  * chaque explication avec la vraie configuration i18next.
  */
 import type { Estimation, Explication } from '@/domaine/modele/estimation';
+import { courantStationnaire } from '@/domaine/calcul/courant';
 import { poidsTotal } from '@/domaine/calcul/poids';
 import { pousseeMaxDuBuild } from '@/domaine/calcul/poussee';
 import { prixTotal } from '@/domaine/calcul/prix';
 import { rapportPousseePoids } from '@/domaine/calcul/rapport';
+import { tempsVol } from '@/domaine/calcul/temps-vol';
+import { FACTEURS_STYLE_VOL } from '@/domaine/parametres';
 import { i18n } from '@/i18n';
 
 import { buildAvecPiece, buildComplet, moteur, tableau } from '../jeux/builds';
@@ -16,6 +19,10 @@ const traduire = ({ cle, parametres }: Explication) => String(i18n.t(cle as neve
 
 const vide = buildComplet({ lignes: [] });
 const approche = buildAvecPiece('moteur', moteur([tableau(5, 4.1, 3, 6, 1500)]));
+
+const sansTableau = buildAvecPiece('moteur', moteur([]));
+const tropLourd = buildComplet({ poussee_saisie_g: 100 });
+const dansLeTableau = buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 10, poussee_g: 100, courant_a: 2 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] }]));
 
 const estimations: [string, Estimation][] = [
   ['poids avec batterie', poidsTotal(buildComplet()).avecBatterie],
@@ -31,6 +38,17 @@ const estimations: [string, Estimation][] = [
   ['poussée manquante', pousseeMaxDuBuild(vide)],
   ['rapport', rapportPousseePoids(buildComplet())],
   ['rapport manquant', rapportPousseePoids(vide)],
+  ['courant lu entre deux mesures', courantStationnaire(dansLeTableau)],
+  ['courant sous le tableau', courantStationnaire(buildComplet())],
+  ['courant, trop lourd', courantStationnaire(tropLourd)],
+  ['courant manquant', courantStationnaire(sansTableau)],
+  ['temps de vol', tempsVol(buildComplet(), 'calme')],
+  ['temps de vol, repli', tempsVol(sansTableau, 'freestyle')],
+  ['temps de vol, tableau sans courant', tempsVol(buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] }])), 'calme')],
+  ['temps de vol, trop lourd', tempsVol(tropLourd, 'calme')],
+  ['temps de vol, capacité manquante', tempsVol(buildAvecPiece('batterie', { caracteristiques: {} }), 'calme')],
+  ['temps de vol, style manquant', tempsVol(buildComplet(), undefined)],
+  ['temps de vol, correction invalide', tempsVol(buildComplet(), 'calme', 0)],
 ];
 
 describe('textes du calcul', () => {
@@ -48,6 +66,17 @@ describe('textes du calcul', () => {
     const texte = traduire(pousseeMaxDuBuild(approche).explication).replace(/\s/g, ' ');
     expect(texte).toContain('4 × 1 500 g');
     expect(texte).toContain('(5 × 4,1 pouces, 3 pales)');
+  });
+
+  it.each(Object.keys(FACTEURS_STYLE_VOL))('style de vol « %s »', (style) => {
+    expect(i18n.exists(`cal.style_vol.${style}`)).toBe(true);
+  });
+
+  it('arrondit courants et poids dans les phrases du temps de vol', () => {
+    // 530,5 ÷ 4 = 132,625 g ; 9 A × 132,625 ÷ 600 = 1,989375 A ; × 4 × 1,2 = 9,549 A
+    expect(traduire(courantStationnaire(buildComplet()).explication)).toMatch(/^1,99 A par moteur .* 132,6 g .* 600 g/);
+    expect(traduire(tempsVol(buildComplet(), 'calme').explication)).toContain('courant moyen de 9,5 A');
+    expect(traduire(tempsVol(sansTableau, 'freestyle').explication)).toContain('283 W par kilo');
   });
 
   it.each(['insuffisant', 'juste', 'tranquille', 'freestyle', 'tres_nerveux'])('étiquette « %s »', (etiquette) => {

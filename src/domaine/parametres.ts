@@ -24,6 +24,23 @@ export const FACTEURS_STYLE_VOL: Readonly<Record<StyleVol, number>> = {
   course: 3,
 };
 
+/**
+ * Demi-largeur de la fourchette du temps de vol, en part de la valeur centrale [P], à confirmer
+ * par le PO (ticket 003). `tableau` : ±15 %, l'ordre de grandeur annoncé par eCalc (besoins §7) ;
+ * `repli` : ±50 %, l'écart maximal cité au même endroit, faute de mesure du moteur.
+ */
+export const MARGE_TEMPS_VOL = { tableau: 0.15, repli: 0.5 } as const;
+
+/**
+ * Repli sans tableau de poussée : puissance électrique moyenne par kilo en vol CALME (besoins §7,
+ * formule 4 ; repère d'Omni Calculator) [P], à confirmer par le PO. Le facteur « calme » y est
+ * déjà compris : les autres styles se calculent par rapport à lui.
+ */
+export const PUISSANCE_VOL_CALME_W_PAR_KG = 170;
+
+/** Tension nominale d'un élément lipo, pour convertir les mAh en énergie dans le repli [P], à confirmer par le PO. */
+export const TENSION_NOMINALE_ELEMENT_V = 3.7;
+
 /** Nombre de moteurs, et donc d'hélices, d'un quad (besoins CAL-2 et §7, formules 1 et 2). */
 export const NOMBRE_MOTEURS = 4;
 
