@@ -43,6 +43,8 @@ export interface LigneBuild {
   style_vol: StyleVol | null;
   /** Poussée d'UN moteur (confirmé par le PO). */
   poussee_saisie_g: number | null;
+  /** Pièces pour lesquelles cette poussée a été saisie ; texte à comparer, jamais à décoder (ticket 046). */
+  poussee_saisie_pour: string | null;
   cree_le: string;
   modifie_le: string;
 }
@@ -65,6 +67,8 @@ export interface LigneQuad {
   build_origine_id: string | null;
   date_construction: string | null;
   poids_pese_g: number | null;
+  /** Date et heure de la pesée ; `null` : inconnue, même si le quad a un poids. */
+  poids_pese_le: string | null;
   notes: string | null;
   style_vol: StyleVol | null;
   cree_le: string;

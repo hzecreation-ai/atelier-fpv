@@ -122,12 +122,12 @@ Le **catalogue embarqué** n'est pas dans la base : il est lu depuis les fichier
 | Table | Champs principaux | Couvre |
 |---|---|---|
 | `piece_perso` | id, categorie, nom, marque, poids_g, prix_centimes, caracteristiques (JSON validé par catégorie), source_texte, **id_catalogue_origine** (si c'est une correction : seules les valeurs changées sont remplies), cree_le, modifie_le, archive | CAT-2, CAT-3 |
-| `build` | id, nom, notes, style_vol (calme/freestyle/course), poussee_saisie_g (valeur saisie par le pilote si le tableau manque), cree_le, modifie_le | CAL-1, CAL-3 |
+| `build` | id, nom, notes, style_vol (calme/freestyle/course), poussee_saisie_g (valeur saisie par le pilote si le tableau manque), poussee_saisie_pour (pièces pour lesquelles elle a été saisie), cree_le, modifie_le | CAL-1, CAL-3 |
 | `build_piece` | id, build_id, role (chassis, moteur, helice, esc, fc, batterie, camera, vtx, recepteur, divers), ref_type (catalogue/perso), ref_id, quantite, libelle_divers, poids_divers_g | CAL-1 |
-| `quad` | id, nom, photo_chemin, build_origine_id, date_construction, poids_pese_g, notes, style_vol, cree_le, modifie_le, archive | QUAD-1, QUAD-2 |
+| `quad` | id, nom, photo_chemin, build_origine_id, date_construction, poids_pese_g, poids_pese_le (date de la pesée, vide si inconnue), notes, style_vol, cree_le, modifie_le, archive | QUAD-1, QUAD-2 |
 | `quad_piece` | id, quad_id, role, ref_type, ref_id, quantite, **instantane** (JSON : copie complète de la pièce au moment de la pose) | QUAD-1, CAL-7 |
 | `quad_historique` | id, quad_id, date, role, piece_retiree (instantané), piece_posee (instantané), note | QUAD-3 |
-| `batterie` | id, **code** (identifiant court du QR), numero (affiché, ex. « B-012 »), nom, s, capacite_mah, c, marque, date_achat, prix_centimes, poids_g, etat (bonne/a_surveiller/gonflee/retiree), chargee_depuis (date ou vide), cree_le, modifie_le | BAT-1, BAT-2, BAT-4, BAT-5 |
+| `batterie` | id, **code** (identifiant court du QR), numero (affiché, ex. « B-012 »), nom, s, capacite_mah, c, chimie (lipo/lihv/li_ion, vide si inconnue), marque, date_achat, prix_centimes, poids_g, etat (bonne/a_surveiller/gonflee/retiree), chargee_depuis (date ou vide), cree_le, modifie_le | BAT-1, BAT-2, BAT-4, BAT-5 |
 | `cycle` | id, batterie_id, date, quad_id (facultatif), duree_vol_s (facultatif), tension_repos_mv_par_element (facultatif), annule (0/1) | BAT-3 (et V2) |
 | `batterie_quad` | batterie_id, quad_id | QUAD-4 |
 | `resistance_interne` | id, batterie_id, date, valeur_totale_mohm, valeurs_par_element_mohm (JSON, facultatif) | BAT-6 |
@@ -223,7 +223,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 ```json
 {
   "format": "atelier-fpv-sauvegarde",
-  "versionFormat": 1,
+  "versionFormat": 2,
   "versionAppli": "0.1.0",
   "versionCatalogue": "2026.12.1",
   "exporteLe": "2026-12-18T20:15:00Z",

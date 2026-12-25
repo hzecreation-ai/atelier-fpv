@@ -107,9 +107,9 @@ describe('builds', () => {
     const a = await creerBuild();
     const b = await creerBuild();
     expect((await depots.builds.lister()).map((x) => x.id)).toEqual([b.id, a.id]);
-    await depots.builds.modifier(a.id, { poussee_saisie_g: 1500, style_vol: 'course' });
+    await depots.builds.modifier(a.id, { poussee_saisie_g: 1500, poussee_saisie_pour: 'x|-|6', style_vol: 'course' });
     expect((await depots.builds.lister()).map((x) => x.id)).toEqual([a.id, b.id]);
-    expect(await depots.builds.lire(a.id)).toMatchObject({ poussee_saisie_g: 1500, style_vol: 'course' });
+    expect(await depots.builds.lire(a.id)).toMatchObject({ poussee_saisie_g: 1500, poussee_saisie_pour: 'x|-|6', style_vol: 'course' });
   });
 
   it('remplace la pièce du même rôle, ajoute les divers', async () => {
@@ -248,8 +248,9 @@ describe('quads', () => {
 
   it('modifie la fiche', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' });
-    await depots.quads.modifier(quad.id, { poids_pese_g: 612.4, notes: 'ok' });
-    expect(await depots.quads.lire(quad.id)).toMatchObject({ nom: 'Q', poids_pese_g: 612.4, notes: 'ok' });
+    const poids_pese_le = '2026-12-21T09:30:00.000Z';
+    await depots.quads.modifier(quad.id, { poids_pese_g: 612.4, poids_pese_le, notes: 'ok' });
+    expect(await depots.quads.lire(quad.id)).toMatchObject({ nom: 'Q', poids_pese_g: 612.4, poids_pese_le, notes: 'ok' });
   });
 });
 
@@ -259,7 +260,7 @@ describe('batteries', () => {
   });
 
   it('accepte null pour tous les champs facultatifs', async () => {
-    const inconnus = { nom: null, c: null, marque: null, date_achat: null, prix_centimes: null, poids_g: null };
+    const inconnus = { nom: null, c: null, chimie: null, marque: null, date_achat: null, prix_centimes: null, poids_g: null };
     expect(await depots.batteries.creer({ ...batterie('AAAAAAAA'), ...inconnus })).toMatchObject(inconnus);
   });
 
