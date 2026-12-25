@@ -58,6 +58,35 @@ describe('verifierCatalogue', () => {
     expect(verifierCatalogue({ ...VIDE, chassis }, AUJOURDHUI)).toEqual([expect.stringContaining(attendu)]);
   });
 
+  // Chaque champ numérique du schéma doit avoir sa borne : sans elle, une faute d'unité passerait.
+  it.each([
+    ['chassis', 'helice_max_po', 127],
+    ['chassis', 'helice_conseillee_po', 127],
+    ['chassis', 'entraxe_moteur_mm', [1.6, 1.6]],
+    ['chassis', 'autres_entraxes_moteur_mm', [[1.9, 1.9]]],
+    ['chassis', 'entraxes_pile_mm', [[3.05, 3.05]]],
+    ['moteur', 'kv', 1.855],
+    ['moteur', 'entraxe_mm', [1.6, 1.6]],
+    ['moteur', 'courant_max_a', 35080],
+    ['moteur', 's_min', 24],
+    ['moteur', 's_max', 24],
+    ['helice', 'diametre_po', 129.7],
+    ['helice', 'pas_po', 88.9],
+    ['helice', 'pales', 51],
+    ['esc', 'courant_continu_a', 55000],
+    ['fc', 's_max', 25],
+    ['batterie', 's', 22],
+    ['batterie', 'capacite_mah', 1.3],
+    ['batterie', 'c', 1600],
+    ['camera', 'tension_min_v', 4500],
+    ['vtx', 'tension_max_v', 28000],
+  ])('signale une faute d’unité : %s.%s = %j', (categorie, champ, valeur) => {
+    const piece = pieceMinimale(categorie, { poids_g: 10, caracteristiques: { [champ]: valeur } });
+    const problemes = verifierCatalogue({ ...VIDE, [categorie]: fichierFictif([piece]) }, AUJOURDHUI);
+    expect(problemes.length).toBeGreaterThan(0);
+    expect(problemes[0]).toContain(`${champ} = `);
+  });
+
   const poussee = (changements: object) => moteurFictif({}, { poussee: [tableauFictif(changements)] });
 
   it.each([
