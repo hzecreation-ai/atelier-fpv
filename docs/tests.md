@@ -72,6 +72,18 @@ Tests longs (BUG-010) :
 
 `tests/jeux/catalogue.ts` fabrique les 1 500 pièces d'essai. Aucun de ces tests ne dépend du nombre de pièces livrées.
 
+### « Mes pièces » (ticket 014)
+`tests/ui/donnees-appli.ts` met une vraie base sql.js sous un test d'écran (`nouvelleBase()`), et simule sa panne (`mettreEnPanne()`). `ouvrirEcran(adresse)` attend les données de l'écran.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/mes-pieces.test.tsx` | dans la vraie appli : ajout depuis une recherche, erreurs, carte tout-en-un, double appui, échec d'enregistrement ; liste, pièce abîmée, base illisible ; modifier, retirer, « Annuler » 6 s ; corriger, rétablir, correction à vérifier, builds qui suivent ; abandon et brouillon ; version diffusée |
+| `tests/ui/mes-pieces-limites.test.tsx` | revue : chaque pièce livrée rouverte puis enregistrée sans rien corriger ; bornes, prix seul, borne vidée ; appuis répétés ; pannes ; brouillon repris après une mise à jour du catalogue ; enregistrement lent ou en échec ; entraxes multiples, jusqu’au contrôle de la pile. Le `it.failing` est le défaut 6 de la revue, à passer en `it` une fois corrigé |
+| `src/ui/pieces/saisie.test.ts` | formulaire sans écran : chaque champ de chaque schéma se saisit, messages, bornes, aller-retour d'une pièce, champ vidé d'une correction, tableau de poussée gardé |
+| `tests/pieces/ajout.test.ts` | ajout, modification, retrait, refus sans écriture ; nombre de builds qui utilisent une pièce ; sauvegarde puis restauration |
+| `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
+| `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
@@ -260,6 +272,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-vtx.test.ts` | chaque VTX du catalogue dans un build 6S : alerte, « non vérifié » ou ok comparés à une règle réécrite à part ; unité avec caméra sans format publié : jamais « ok » ; caméra et VTX comptés une seule fois ; O4 Wide Pro ok en 2S et 3S seulement. Ne dépend pas du nombre de pièces |
+
+### Hélices 5 et 3,5 pouces (ticket 041-6)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO ; ces dernières, sans essai à leurs dimensions : jamais « exacte » |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

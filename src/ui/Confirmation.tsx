@@ -1,0 +1,170 @@
+import { usePathname, useSegments } from 'expo-router';
+import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { ESPACES, HAUTEURS, MARGE_ECRAN, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
+
+import { Texte } from './composants/Texte';
+
+const DUREE_MS = 6000;
+/** Un geste ouvre souvent un autre écran juste après : ce changement-là ne ferme pas la confirmation. */
+const DELAI_NAVIGATION_MS = 1000;
+
+/** Place d'un bouton d'une ligne et de ses marges, gardée même sans bouton fixe. */
+const PIED_MIN = ESPACES.esp3 + HAUTEURS.commande + ESPACES.esp4;
+
+type Annulation = () => Promise<void>;
+interface Message {
+  texte: string;
+  annuler?: Annulation;
+  ouvertLe: number;
+}
+
+const Contexte = createContext<(texte: string, annuler: Annulation) => void>(() => {});
+
+/** `confirmer(texte, annuler)` : dit ce qui vient d'être fait, avec « Annuler » pendant 6 s (identite.md §3.5). */
+export const useConfirmation = () => use(Contexte);
+
+const ContextePied = createContext<(hauteur: number) => void>(() => {});
+
+/** Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. */
+export const useDeclarerPied = () => use(ContextePied);
+
+/** À placer autour de la navigation : la confirmation survit au changement d'écran. */
+export function FournisseurConfirmation({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const [message, setMessage] = useState<Message | null>(null);
+  const [hauteurPied, setHauteurPied] = useState(0);
+  const confirmer = useCallback((texte: string, annuler: Annulation) => {
+    setMessage({ texte, annuler, ouvertLe: Date.now() });
+  }, []);
+
+  const annuler = async (operation: Annulation) => {
+    setMessage(null); // un seul appui
+    try {
+      await operation();
+    } catch {
+      setMessage({ texte: t('commun.erreur_enregistrement'), ouvertLe: Date.now() });
+    }
+  };
+
+  return (
+    <Contexte value={confirmer}>
+      <View style={styles.tout}>
+        <ContextePied value={setHauteurPied}>{children}</ContextePied>
+        {message && (
+          <Bandeau
+            key={message.ouvertLe}
+            message={message}
+            hauteurPied={hauteurPied}
+            onAnnuler={annuler}
+            onFermer={() => setMessage(null)}
+          />
+        )}
+      </View>
+    </Contexte>
+  );
+}
+
+interface PropsBandeau {
+  message: Message;
+  hauteurPied: number;
+  onAnnuler: (operation: Annulation) => void;
+  onFermer: () => void;
+}
+
+function Bandeau({ message: { texte, annuler, ouvertLe }, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
+  const { t } = useTranslation();
+  const bandeau = useStyles(STYLES);
+  const { bottom } = useSafeAreaInsets();
+  const avecOnglets = useSegments()[0] === '(onglets)';
+  const adresse = usePathname();
+  const adresseDepart = useRef(adresse);
+  const fermer = useRef(onFermer);
+  useEffect(() => {
+    fermer.current = onFermer;
+  });
+
+  // Avec un lecteur d'écran, il reste jusqu'à l'action suivante : 6 s ne suffisent pas pour l'atteindre.
+  useEffect(() => {
+    let minuterie: ReturnType<typeof setTimeout> | undefined;
+    let actif = true;
+    const compter = () => {
+      if (actif) minuterie = setTimeout(() => fermer.current(), DUREE_MS);
+    };
+    AccessibilityInfo.isScreenReaderEnabled().then((lu) => {
+      if (!lu) compter();
+      else AccessibilityInfo.announceForAccessibility(texte);
+    }, compter);
+    return () => {
+      actif = false;
+      clearTimeout(minuterie);
+    };
+  }, [texte]);
+  useEffect(() => {
+    if (adresse === adresseDepart.current) return;
+    adresseDepart.current = adresse;
+    if (Date.now() - ouvertLe > DELAI_NAVIGATION_MS) fermer.current();
+  }, [adresse, ouvertLe]);
+
+  return (
+    <View
+      style={[
+        bandeau.bande,
+        // Au-dessus des onglets, ou du bouton fixe en bas d'un écran plein.
+        { bottom: bottom + (avecOnglets ? HAUTEURS.onglets + ESPACES.esp3 : Math.max(PIED_MIN, hauteurPied)) },
+      ]}
+    >
+      <Texte fort couleur="fond" accessibilityLiveRegion="polite" style={bandeau.texte}>
+        {texte}
+      </Texte>
+      {annuler && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('commun.annuler')}
+          onPress={() => onAnnuler(annuler)}
+          style={bandeau.annuler}
+        >
+          <Texte fort couleur="fond" style={bandeau.souligne}>
+            {t('commun.annuler')}
+          </Texte>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ tout: { flex: 1 } });
+
+const STYLES = stylesParApparence(({ couleurs }) =>
+  StyleSheet.create({
+    bande: {
+      position: 'absolute',
+      left: MARGE_ECRAN,
+      right: MARGE_ECRAN,
+      minHeight: HAUTEURS.commande,
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      columnGap: ESPACES.esp2,
+      padding: ESPACES.esp1,
+      paddingLeft: ESPACES.esp4,
+      backgroundColor: couleurs.texte,
+      borderRadius: RAYONS.commande,
+    },
+    texte: { flexShrink: 1 },
+    annuler: {
+      minWidth: HAUTEURS.zoneTactile * 2,
+      // À droite, même seul sur sa ligne ; le mot agrandi ne touche pas le bord.
+      marginLeft: 'auto',
+      paddingHorizontal: ESPACES.esp3,
+      minHeight: HAUTEURS.zoneTactile,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    souligne: { textDecorationLine: 'underline' },
+  }),
+);

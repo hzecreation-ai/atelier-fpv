@@ -19,6 +19,14 @@ export const formaterUnite = (valeur: number, unite: 'g' | 'A' | 'mAh') => `${fo
 /** « 1 250 g » : résultat d'un calcul, arrondi au dixième. */
 export const formaterGrammes = (grammes: number) => `${formater(grammes, { maximumFractionDigits: 1 })}${INSECABLE}g`;
 
+/** « 21,90 € » */
+export const formaterPrix = (centimes: number) => formater(centimes / 100, { style: 'currency', currency: 'EUR' });
+
+/** Nombre à remettre dans un champ de saisie : « 33,1 », sans espace de milliers ; `lireNombre` relit la même valeur. */
+export const ecrireSaisie = (valeur: number) => String(valeur).replace('.', ',');
+export const ecrirePrix = (centimes: number) =>
+  (centimes / 100).toFixed(centimes % 100 === 0 ? 0 : 2).replace('.', ',');
+
 /** « 7,4:1 » */
 export const formaterRapport = (rapport: number) =>
   `${formater(rapport, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:1`;

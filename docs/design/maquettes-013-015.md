@@ -58,7 +58,10 @@ Les poids, noms et comptes de la planche viennent de `src/catalogue/donnees` (ve
 | Vide | Message et « Ajouter une pièce » |
 | Champ obligatoire vide | Contour rouge, icône et message sous le champ ; l'écran remonte au premier champ en erreur. Le bouton reste actif |
 | Poids à 0, négatif ou illisible | `perso.poids.invalide` |
-| Autre nombre à 0, négatif ou illisible | `perso.valeur.invalide` ; pour un prix, 0 est accepté : `perso.prix.invalide` |
+| Autre nombre à 0, négatif ou illisible | `perso.valeur.invalide` ; pour un prix, 0 est accepté : `perso.prix.invalide` ; taille de moteur, nombre d'éléments et de pales ont leur propre message |
+| Entraxe avec un seul côté rempli | `perso.entraxe.incomplet` |
+| Valeur démesurée | `perso.valeur.hors_limites`, enregistrement refusé |
+| Pièce déjà dans un build | La catégorie ne change plus : `perso.categorie.bloquee` |
 | Minimum plus grand que le maximum | `perso.plage.inversee` |
 | Valeur peu plausible | `perso.valeur.douteuse`, sans bloquer |
 | Même nom et même catégorie | `perso.nom.existe`, sans bloquer |
@@ -169,21 +172,29 @@ Pour un moteur, `entraxe_mm` s'affiche avec `cat.champ.entraxe_moteur_mm`.
 | `perso.vide.titre` | Rien ici pour l'instant |
 | `perso.vide.texte` | Ajoute une pièce absente du catalogue. Celles que tu corriges apparaîtront ici aussi. |
 | `perso.erreur` | Impossible d'afficher tes pièces. Réessaie. |
+| `perso.erreur_catalogue` (le catalogue reste visible : accueil, catégorie, fiche) | Impossible de lire tes pièces et tes corrections. Les valeurs affichées sont celles du catalogue. Réessaie. |
 | `perso.illisible` | {n} pièce est abîmée et ne peut pas être affichée. / {n} pièces sont abîmées et ne peuvent pas être affichées. |
 | `perso.ajouter` / `perso.modifier` | Ajouter une pièce / Modifier cette pièce |
 | `perso.mention.ajoutee` / `.corrigee` | Ma pièce / Corrigée par toi |
 | `perso.champ.categorie` / `.nom` / `.marque` | Catégorie / Nom / Marque |
+| `perso.champ.minimum` / `.maximum` / `.largeur` / `.longueur` | Minimum / Maximum / Largeur / Longueur |
 | `perso.champ.prix` / `.prix_moteur` / `.prix_helice` | Prix payé / Prix payé pour un seul moteur / Prix payé pour une seule hélice |
 | `perso.champ.prix.aide_lot` (moteur, hélice) | Achetés par lot ? Divise le prix du lot par le nombre de pièces. |
 | `perso.champ.continu.aide` (courant de l'ESC, C de la batterie) | Prends la valeur continue, pas la pointe (« burst »). |
 | `perso.categorie.manquante` | Choisis une catégorie. |
+| `perso.categorie.bloquee` (pièce dans au moins un build) | Cette pièce est utilisée dans un build : sa catégorie ne peut plus changer. Pour une autre catégorie, ajoute une nouvelle pièce. |
 | `perso.nom.manquant` | Donne un nom à cette pièce. |
 | `perso.poids.manquant` | Entre le poids : sans lui, l'appli ne peut pas calculer le poids total de tes builds. |
 | `perso.poids.invalide` | Entre un poids en grammes, plus grand que 0. |
 | `perso.prix.invalide` | Entre un prix en euros, 0 ou plus. |
 | `perso.valeur.invalide` | Entre un nombre plus grand que 0. |
+| `perso.taille.invalide` | Entre la taille en 4 chiffres, par exemple 2207 ou 2306,5. |
+| `perso.elements.invalide` | Entre un nombre entier d'éléments, 1 ou plus. |
+| `perso.pales.invalide` | Entre un nombre entier de pales, 2 ou plus. |
+| `perso.entraxe.incomplet` | Entre la largeur et la longueur. |
 | `perso.plage.inversee` | Le minimum est plus grand que le maximum. |
-| `perso.valeur.douteuse` | Cette valeur paraît inhabituelle. Vérifie l'unité et la virgule. |
+| `perso.valeur.douteuse` (avertissement seulement) | Cette valeur paraît inhabituelle. Vérifie l'unité et la virgule. |
+| `perso.valeur.hors_limites` (refus : moins de 0,001 ou plus de 1 000 000) | Cette valeur est trop petite ou trop grande pour être enregistrée. Vérifie l'unité et la virgule. |
 | `perso.nom.existe` | Tu as déjà une pièce avec ce nom dans cette catégorie. Tu peux quand même l'enregistrer. |
 | `perso.integre.titre` | Cette carte intègre aussi |
 | `perso.facultatif.titre` | Facultatif |

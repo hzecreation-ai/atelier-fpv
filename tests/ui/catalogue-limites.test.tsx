@@ -1,5 +1,5 @@
 /** Cas limites des écrans du catalogue (revue du ticket 013) : recherche, stockage en panne, liens directs, retours. */
-import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent, screen } from 'expo-router/testing-library';
 import Storage from 'expo-sqlite/kv-store';
 import { Dimensions, Linking } from 'react-native';
 
@@ -8,14 +8,17 @@ import { fichierFictif, moteurFictif } from '@/catalogue/pieces-de-test';
 import fr from '@/i18n/fr.json';
 import { CLE_TAILLE } from '@/ui/catalogue/taille';
 
-import { onglets, prechargerAppli, simulerVersionDiffusee } from './lancer-appli';
+import './donnees-appli'; // dès le départ : il ajoute un `beforeAll`
+import { onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
+jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 jest.mock('expo-sqlite/kv-store', () => ({
   __esModule: true,
   default: {
     getItemSync: jest.fn((cle: string) => mockStockage.get(cle) ?? null),
     setItemSync: jest.fn((cle: string, valeur: string) => void mockStockage.set(cle, valeur)),
+    removeItemSync: jest.fn((cle: string) => mockStockage.delete(cle)),
   },
 }));
 
@@ -26,11 +29,6 @@ const FICHIER = fichierFictif([
   moteurFictif({ id: 'm-2', nom: 'Ambre 1103', marque: 'Martinet', classes: ['75mm'] }),
 ]);
 
-const ouvrir = async (adresse: string) => {
-  const rendu = await renderRouter('./app', { initialUrl: adresse });
-  await act(async () => {});
-  return rendu;
-};
 const appuyer = async (nom: string | RegExp) => fireEvent.press(await screen.findByRole('button', { name: nom }));
 const chercher = async (texte: string) => fireEvent.changeText(screen.getByLabelText(fr.cat.recherche), texte);
 const pieces = () => screen.queryAllByRole('button', { name: /, 30 grammes$/ });
@@ -58,26 +56,26 @@ describe('recherche', () => {
     ['e\u0301clair', 1],
     ['a'.repeat(5000), 0],
   ])('« %s » : lu comme du texte, sans erreur', async (texte, nombre) => {
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await chercher(texte);
     expect(pieces()).toHaveLength(nombre);
     expect(screen.queryAllByText(fr.cat.vide.titre)).toHaveLength(nombre === 0 ? 1 : 0);
   });
 
   it('des espaces seuls ne cherchent rien : catégories à l’accueil, liste entière dans une catégorie', async () => {
-    const accueil = await ouvrir('/plus/catalogue');
+    const accueil = await ouvrirEcran('/plus/catalogue');
     await chercher('   ');
     expect(screen.getByRole('button', { name: 'Moteurs, 2 pièces' })).toBeTruthy();
     expect(screen.queryByText(fr.cat.vide.titre)).toBeNull();
     await accueil.unmount();
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await chercher('   ');
     expect(pieces()).toHaveLength(2);
   });
 
   it('catégorie vide pour une taille, sans texte cherché : dit et rattrapable', async () => {
     mockStockage.set(CLE_TAILLE, '65mm');
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     expect(screen.getByText(fr.cat.vide.titre)).toBeTruthy();
     await appuyer(fr.cat.vide.toutes_tailles);
     expect(pieces()).toHaveLength(2);
@@ -91,7 +89,7 @@ it('stockage en panne à chaque lecture et écriture : toutes tailles, et le fil
   jest.spyOn(Storage, 'getItemSync').mockImplementation(panne);
   jest.spyOn(Storage, 'setItemSync').mockImplementation(panne);
   jest.spyOn(chargeur, 'chargerCatalogue').mockReturnValue(chargeur.creerCatalogue([FICHIER]));
-  await ouvrir('/catalogue/moteur');
+  await ouvrirEcran('/catalogue/moteur');
   await appuyer('Quad : toutes tailles');
   await fireEvent.press(screen.getByRole('radio', { name: '5 pouces' }));
   expect(pieces()).toHaveLength(1);
@@ -99,7 +97,7 @@ it('stockage en panne à chaque lecture et écriture : toutes tailles, et le fil
 
 describe('liens directs et retours', () => {
   it('fiche → catégorie → catalogue → « Plus », sans rien derrière', async () => {
-    await ouvrir(XING);
+    await ouvrirEcran(XING);
     await appuyer(fr.cat.categorie.moteur);
     await appuyer(fr.cat.titre);
     expect(onglets()).toHaveLength(4);
@@ -112,7 +110,7 @@ describe('liens directs et retours', () => {
     async (adresse) => {
       simulerVersionDiffusee();
       jest.replaceProperty(globalThis as unknown as { __DEV__: boolean }, '__DEV__', false);
-      await ouvrir(adresse);
+      await ouvrirEcran(adresse);
       expect(onglets()).toEqual(['Plus']);
       await fireEvent.press(screen.getByRole('radio', { name: fr.reglages.apparence.terrain }));
       expect(screen.getByRole('radio', { name: fr.reglages.apparence.terrain })).toBeChecked();
@@ -128,7 +126,7 @@ it('chaque adresse de source s’ouvre telle quelle, une seule fois, et sans req
   expect(particulieres.length).toBeGreaterThan(0);
   for (const { id, source } of particulieres) {
     ouverture.mockClear();
-    const rendu = await ouvrir(`/catalogue/piece/${id}`);
+    const rendu = await ouvrirEcran(`/catalogue/piece/${id}`);
     await fireEvent.press(screen.getByRole('link'));
     expect(ouverture.mock.calls).toEqual([[source.url]]);
     await rendu.unmount();
