@@ -131,10 +131,21 @@ Limite de classe à tester : hélice de 4,0 pouces → 250 ; 3,9 pouces → 300 
 
 **À changer par le développeur** : `MARGE_TEMPS_VOL` en trois cas, avec un bas et un haut distincts ; choisir la marge « sous la première mesure » d'après le cas de calcul, pas d'après la qualité « approchée », qui couvre aussi d'autres cas ; `PUISSANCE_VOL_CALME_W_PAR_KG` remplacée par deux puissances en vol stationnaire et la limite de 4,0 pouces ; retirer la division par le facteur « calme » ; cas de plusieurs batteries ; textes ci-dessus ; tests ; commentaires de `courant.ts` et `parametres.ts` (la droite ne surestime pas toujours le courant). Les facteurs 1,2 / 2 / 3 ne changent pas.
 
+### Réponses du PO appliquées (2026-12-25)
+- **Fourchette** : `MARGE_TEMPS_VOL` a trois cas, avec bas et haut. `courantStationnaire` rend `lecture` (`dans_tableau` ou `sous_tableau`), qui choisit la marge ; la qualité n'intervient pas.
+- **Repli** : `PUISSANCE_STATIONNAIRE_W_PAR_KG` (250 / 300) et `GRANDE_HELICE_DES_PO` (4,0 compris), × facteur de style.
+- **Plusieurs batteries** : texte dédié, `manquants` vide ; ce cas passe avant l'alerte « ne vole pas ».
+- **Textes** : les 6 textes sont copiés de la fiche par script. `cal.temps_vol.securite` est dans `fr.json`, à afficher au ticket 016.
+- **Exemples** : les 8 lignes du tableau du PO sont en tests et tombent juste à 4 décimales, sans ajustement ; limite 4,0 / 3,9 pouces et diamètre inconnu aussi.
+- **Cartes tout-en-un (034)** : aucun changement de code, le poids compte déjà la carte une seule fois. Testé avec et sans rôles déclarés, avec tableau et par le repli (512,4 g, freestyle : 4,06 min et 5,41 min).
+- `cal.style.*` de `docs/design/identite.md` : fichier absent de cette branche, à corriger là où il est écrit.
+
+Résultats, `develop` (009, 034, 036) compris : `npm run verifier` **entièrement vert**, `expo-doctor` 20/20 ; **35 suites, 825 tests verts** ; couverture de `src/domaine` 100 %. 5 nouvelles contre-épreuves : 5 fois la suite devient rouge. Non vérifié : CI, appareil (aucun écran), construction non lancée.
+
 ### Comment tester
 `npx jest src/domaine/calcul tests/domaine tests/i18n`
 
-### Résultats (2026-12-25, Windows)
+### Résultats de la première version (2026-12-25, Windows)
 - Types et lint : 0 erreur. Tests : **27 suites, 592 tests, tous verts**. Couverture de `src/domaine` : 100 % des lignes et des branches.
 - 12 contre-épreuves (une modification du code à la fois) : 12 fois la suite devient rouge ; code restauré.
 - `npm run verifier` s'arrête sur `expo-doctor`, 19/20 : versions correctives d'Expo, connu, hors ticket.
