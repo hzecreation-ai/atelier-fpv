@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 007, reproduit en test, non essayé sur appareil.
 - Gravité : moyenne. Le contrôle KV alerte déjà sur ces deux builds, mais le contrôle ESC rassure à tort.
-- Statut : **revue + QA verte** (2026-12-25), règle tranchée par le PO, corrigée après la fusion du 038.
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## Constat
 Emax E3 1404 en 4S avec la HQProp T3.5x2.5x3 et un ESC de 35 A :
