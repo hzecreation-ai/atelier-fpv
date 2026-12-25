@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005, 034.
 - Branche : `feature/008-catalogue-whoops` (partie du travail du 006)
-- Statut : **en revue**
+- Statut : **à corriger** (revue + QA rouge, 2026-12-25)
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -113,3 +113,87 @@ Toutes viennent de Pyrodrone, signalée par la revue du 006 pour sa vérificatio
 `npm run verifier` : types et lint sans erreur, **38 suites, 1244 tests verts** (10 ignorés, déjà présents), `expo-doctor` 20/20.
 
 Non vérifié sur appareil : aucun écran dans ce ticket.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Un poids faux (correction d'une ligne), et 20 tableaux de poussée sur 42 que je n'ai pas pu relire. Aucune erreur dans les 22 tableaux relus.
+
+### Bloquant
+1. **`vtx-happymodel-ovx306`, `poids_g` : saisi 2, la [fiche Happymodel](https://www.happymodel.cn/index.php/2022/02/25/happymodel-ovx306-openvtx-5-8g-48ch-400mw-vtx-replacement-of-whoop_vtx/) publie 1,5 g sans antenne.** La notice fait passer le fabricant avant la boutique : mettre 1,5 et cette page en source (`fabricant`). 5 V et entraxe 25,5 mm confirmés.
+2. **20 tableaux à relire dans un navigateur avant la fusion** (10 pages, liste plus bas) : le critère 3 repose dessus et la boutique bloque la lecture automatique.
+
+### Test rouge connu : la saisie est exacte, borne ajustée
+- Le tableau BETAFPV imprime lui-même **0,69 g/W** pour le 0702 36000KV à 20 % (2,0 g, 0,74 A, 3,92 V). Le test trouve 0,70 car il prend la tension à 100 %.
+- 8 points sont sous 1 g/W, tous sur des 0702, à 10 ou 20 % des gaz : BETAFPV 36000KV (1), 0702 II (2), VCI (5). Seul le premier est relu à la source ; les 7 autres sont du même ordre (0,79 à 0,99).
+- Nouvelle borne basse : **0,6 g/W pour les stators de 7 mm jusqu'à 20 % des gaz seulement** ; 1 g/W partout ailleurs, y compris pour ces moteurs au-dessus de 20 %. À si faible poussée (moins de 4 g), le courant à vide pèse lourd.
+
+### Relu à la source
+Pyrodrone, weBLEEDfpv, NewBeeDrone, Sub250 et BETAFPV répondent 403 « Verifying your connection » : non contourné. J'ai cherché les mêmes données chez le fabricant ou dans une autre boutique lisible.
+
+- **22 tableaux sur 42 (92 points sur 188), aucun écart** (gaz, courant, poussée, tension, hélice) :
+  - RCinPower [0802](https://www.rcinpower.com/G-SERIES/59.html) (9) et [1002](https://www.rcinpower.com/G-SERIES/55.html) (6), chez le fabricant ;
+  - BETAFPV [0702](https://rotorvillage.ca/betafpv-0702-2026-brushless-motors-champion-racing-freestyle-4-pack/) (3), [0802](https://rotorvillage.ca/betafpv-0802-2026-motors-champion-racing-freestyle-4-pack/) (3) et [1102](https://rotorvillage.ca/betafpv-1102-21000kv-brushless-motors-2026-4pk/) (1), images BETAFPV affichées par Rotorvillage.
+- **78 pièces sur 138**, un seul écart (OVX306) :
+
+| Catégorie | Relues | À relire dans un navigateur |
+|---|---|---|
+| Châssis | 6/18 | Meteor65, Meteor65 Air, Meteor65 Pro, Air65 Champion, Crown 65, Cockroach V3 PP et PC, Cockroach75 Extreme-Durable, Meteor75 V2, Meteor75 Pro, Meteor75 Pro II, Whoopfly16 |
+| Moteurs | 17/27 | **avec leurs 20 tableaux** : BETAFPV 0702 II (1), VCI 23000, 27000 et 30000KV (3), RCinPower 1003 x3 (9), T-Motor M0703 (1), M0802 V2 (3), M1002 (3) |
+| Hélices | 22/25 | 1219S-3 (pas seulement ; 31 mm, 3 pales et 0,18 g confirmés), M12199, HQProp 40mm x3 |
+| FC | 8/14 | X12, BeeBrain BLV5 et HD G4, Matrix 1S 4IN1, F4 AIO FrSky, SP8 |
+| Batteries | 11/20 | LAVA 300 ; GNB PH2.0 300, 380, 450, 550 ; GNB 2S 350 ; Nitro Nectar Gold 250 ; Dogcom 330 ; Sub250 530 |
+| Caméras | 5/15 | Nano 2, Atom-W, HDZero Lux, Ant Lite FPVCycle, BeeEye, BeeEye V2, Air Camera x2, BLEEDeye, MiniWING |
+| VTX | 6/16 | Air VTX, Unify Pro32 Nano, Nano400, Reaper Nano V2, Send T400, SucceX Whoop, HDZero Whoop Lite, Whoop V2 et Eco, Walksnail 1S Lite |
+| Récepteurs | 3/3 | – |
+
+Cette liste remplace celle de la réalisation (57 pièces).
+
+À regarder en premier :
+- **T-Motor M0802 V2** : la fiche dit 22000KV, l'adresse citée « 25000kv ». Vérifier que les tableaux sont ceux du 22000KV.
+- **T-Motor M1002** : la remarque signale d'autres chiffres publiés par T-Motor ; dire lesquels, ou retirer les tableaux si la contradiction est réelle.
+- **VCI 30000KV** : [Rotorvillage](https://rotorvillage.ca/vci-0702-pro-db-30000kv-4pcs/) annonce 3,8 A et 1,47 g (saisi 5,9 A et 1,49 g). Ce sont les valeurs saisies pour le 23000KV : sans doute une erreur de cette boutique.
+
+### Mineur
+1. `helice-gemfan-1609-4` : la page citée ne décrit que la 1608-3. Valeurs justes, mais la bonne source est [cette page](https://www.gfprops.com/products/gemfan-1609-4.html).
+2. `chassis-betafpv-air65-champion-edition` : 2,08 g saisi, 2,20 g pour l'Air65 Champion chez [Rotorvillage](https://rotorvillage.ca/betafpv-air65-champion-whoop-frame-grey/). Version différente ou contradiction : à préciser en remarque.
+3. Source à passer au fabricant, valeurs identiques : RCinPower 0802 et 1002, OVX300, Mobula7 V4, RAD Whoop, cinq hélices HQProp (toutes sauf la 40mm x3).
+4. VCI : Rotorvillage publie une fixation de 6,6 mm à 3 trous pour le 30000KV ; l'entraxe pourrait être rempli.
+
+### Règles métier
+| Règle | Résultat |
+|---|---|
+| `courant_max_a` propre au KV | confirmé pour les 13 moteurs relus qui en ont un ; 9 autres à relire. Aucun des 22 n'est inférieur à ses essais |
+| Courant d'ESC continu | confirmé sur 7 cartes ; Matrix 1S 4IN1 à relire. Les 6 autres n'ont pas de valeur |
+| AIO et caméra + VTX | 14 cartes et 4 unités, une seule pièce chacune, rôles renseignés |
+| Poids `fc` 40 g, 100 g avec `esc` | OK, testé aux limites |
+| `poussee_g` minimum 0,1 g | justifié (plus petite valeur : 0,56 g) ; le test manquait, ajouté |
+| Doublons avec le 006 | aucun ; aucune pièce existante modifiée |
+
+### Trois builds calculés à la main (freestyle)
+| Build | Poids | Poussée/poids | Temps de vol | Contrôles |
+|---|---|---|---|---|
+| Air65 II, 0702 25000KV, 1207-3, 1S 320 | 22,66 g | 5,1 | 2,2 min | 6 ok ; hélice et caméra non vérifiées |
+| Air75 II, 0802 22000KV, 1614-3, 1S 580 | 32,48 g | 5,9 | 4,4 min | 6 ok ; hélice et caméra non vérifiées |
+| Meteor75 Pro, 1003 10000KV, 45 mm, 2S 350, DJI O4 | 55,45 g | 9,0 | 5,0 min | 6 ok ; décharge orange (24,5 A pour 28 A) ; caméra non vérifiée |
+
+- Résultats de l'appli identiques au calcul à la main, ordres de grandeur plausibles.
+- **Pas de vrai 2 pouces** : le catalogue n'a ni châssis ni hélice de cette taille. Le troisième build en est le plus proche (hélice de 45 mm, 2S).
+- Le contrôle de caméra ne sera presque jamais « ok » sur un whoop : 17 châssis sur 18 ne publient pas de format. Donnée absente, pas une erreur.
+
+### Critères d'acceptation
+| # | Résultat |
+|---|---|
+| 1 | OK : manques expliqués (ESC, récepteurs) |
+| 2 | **Non** : bloquant 1, mineur 1 ; 60 pièces non relues |
+| 3 | Hélices correspondantes : OK, testé. Tableaux : 22 relus, **20 à relire** |
+| 4 | OK |
+| 5 | OK |
+| 6 | OK : pièces existantes inchangées, version `2026.12.3` partout, vérifications vertes |
+
+### Tests
+- Types, lint, `expo-doctor` 20/20 et construction Android/iOS réussis ; **54 suites, 2 047 tests verts**, 6 ignorés, déjà présents. Avant l'ajustement : 1 échec, celui du rendement.
+- Ajoutés : borne de rendement par taille de moteur, poussée saisie en kg, trois whoops complets avec leurs contrôles.
+- Contre-épreuves, toutes détectées puis annulées : 0802 à 0,87 g/W ; 0702 sous 1 g/W à 30 % ; 0702 sous 0,6 et au-dessus de 6 g/W à 20 % ; poussée 12,4 → 14,2 ; poids d'un châssis et d'une carte ; borne `fc` remise à 100 g ; minimum de `poussee_g` supprimé.
+
+### Non vérifié
+Les 60 pièces et 20 tableaux ci-dessus ; appareil (aucun écran) ; CI (pas de dépôt distant).
