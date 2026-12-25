@@ -23,7 +23,7 @@ Ajouter au catalogue embarqué les pièces courantes des whoops 65 et 75 mm, don
 | Catégorie | Ajoutées | Données absentes |
 |---|---|---|
 | Châssis | 18 (10 en 65 mm, 8 en 75 mm) | entraxe moteur (11), hélice (8), entraxe de pile (3), caméra (17) |
-| Moteurs | 27 | tableau et courant (4 Happymodel), entraxe (4 Happymodel, 3 VCI) |
+| Moteurs | 27 | tableau (4 Happymodel), courant maximal (4 Happymodel, BETAFPV 0702 II), entraxe (4 Happymodel, 3 VCI) |
 | Hélices | 25 | pas (Gemfan 1609-4) |
 | ESC | 0 | pas d'ESC séparé courant dans ces tailles : il est sur la carte AIO |
 | FC (toutes AIO) | 14 | courant continu (6), entraxe (2) |
@@ -73,6 +73,18 @@ Essais publiés sans les gaz, donc absents du catalogue, mais lisibles en pouss�
 - Format `nano` déduit d'un boîtier de 14 mm de large ; absent si une autre dimension laisse un doute.
 - BETAFPV, RunCam, Caddx, T-Motor : valeurs lues en boutique, les sites des fabricants refusant la lecture automatique.
 - **007 en parallèle** : il modifiera aussi la fin des neuf fichiers et `versionCatalogue`. Conflit attendu à la fusion : garder les deux ajouts et choisir une version supérieure. Doublons possibles entre les deux tickets : DJI O4, GEPRC TAKER F405 20A.
+
+### Courants maximaux (règle ajoutée par la revue du 006)
+Les 27 moteurs ont été revérifiés. Les 22 `courant_max_a` restants sont publiés pour ce KV précis et aucun n'est inférieur au plus fort courant de ses essais. Celui du BETAFPV 0702 II, tiré du tableau et non annoncé, est retiré. Le test bloquant du 006 arrivera à la fusion.
+
+### Source lue une seule fois, à relire dans un navigateur (57 pièces)
+Toutes viennent de Pyrodrone, signalée par la revue du 006 pour sa vérification anti-robot. Elle ne s'est pas affichée pendant nos lectures et rien n'a été contourné. Les images des tableaux ont été relues deux fois, mais à partir d'un seul téléchargement.
+- Moteurs (22) : tous les BETAFPV, VCI et RCinPower ; T-Motor M0703 et M0802 V2.
+- Batteries (15) : tous les BETAFPV LAVA et LAVA II ; GNB 1S 300 (60C et 80C), 380, 450, 530 et 550 mAh ; Dogcom 330 mAh.
+- VTX (8) : OVX306, Air VTX, Unify Pro32 Nano, Nano400, Reaper Nano V2, RAD Whoop, Send T400, SucceX Whoop.
+- Caméras (5) : RunCam Nano 2 et Atom-W ; BETAFPV C03, Air Camera 4:3 et 16:9.
+- Châssis (4) : Meteor65 Pro, Meteor75 V2, Meteor75 Pro, Meteor75 Pro II.
+- Hélices (3) : T-Motor M12199 ; HQProp Ultralight 1.2x1.2x2 et 1.6x1.2x2.
 
 ### Pièces laissées de côté
 | Pièces | Raison |
