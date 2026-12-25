@@ -185,6 +185,8 @@ describe('aller-retour de bases au hasard', () => {
 
       const cible = await creerDepotsDeTest();
       await remplirAuHasard(cible.base, h); // données d'avant, à remplacer
+      // D'autres batteries que celles du fichier : l'état le plus prudent a ses propres tests (031b).
+      await cible.base.executer("UPDATE batterie SET code = 'Z' || substr(code, 2)");
       await importerSauvegarde(cible.depots, analyse, { cheminsPhotos: chemins, maintenant: MAINTENANT });
       verifierEgal(await vider(cible.base), avant);
       verifierEgal(await vider(source.base), avant);
@@ -411,8 +413,8 @@ describe('tout ou rien : panne à chaque étape', () => {
 
     const lignes = NOMS_TABLES.reduce((n, t) => n + reference.donnees[t].length, 0);
     expect(reference.donnees.reglages.map((r) => r.cle)).toContain('derniere_sauvegarde');
-    // Ouverture, 12 effacements, une insertion par ligne (`derniere_sauvegarde` est remplacée), validation.
-    const attendues = 1 + 12 + lignes + 1;
+    // Ouverture, lecture des états (031b), 12 effacements, une insertion par ligne (`derniere_sauvegarde` est remplacée), validation.
+    const attendues = 1 + 1 + 12 + lignes + 1;
     for (let n = 1; n <= attendues; n += 1) {
       preparerPanne(n);
       await expect(importer()).rejects.toThrow('panne');
