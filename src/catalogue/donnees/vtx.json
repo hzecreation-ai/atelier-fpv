@@ -914,24 +914,26 @@
       }
     },
     {
-      "id": "vtx-walksnail-ascent-lite-kit",
+      "id": "vtx-walksnail-ascent-lite-plus-kit",
       "categorie": "vtx",
-      "nom": "Ascent Lite Kit",
+      "nom": "Ascent Lite+ (avec caméra)",
       "marque": "Walksnail",
       "classes": ["3.5po", "75mm"],
-      "poids_g": 6,
+      "poids_g": 10.5,
       "caracteristiques": {
+        "s_min": 1,
+        "s_max": 3,
         "tension_min_v": 3,
         "tension_max_v": 12.6,
-        "roles_integres": ["camera"],
-        "format": "nano"
+        "entraxe_mm": [20, 20],
+        "roles_integres": ["camera"]
       },
       "source": {
         "type": "fabricant",
-        "url": "https://www.caddxfpv.com/products/walksnail-ascent-lite-kit",
-        "urls_complementaires": ["https://www.rotorama.com/product/walksnail-ascent-vtx"],
-        "remarque": "Poids de l’ensemble d’après la page : « The Ascent Lite Kit combines ultra-light weight (6g) » ; ailleurs, elle l’attribue au VTX. Entraxe publié « 25mm » : non rempli. Format « Nano » écrit par Rotorama.",
-        "reserves": ["poids_sans_antenne"],
+        "url": "https://www.caddxfpv.com/products/walksnail-ascent-hd-lite-plus-kit",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/walksnail-ascent-lite-kit"],
+        "remarque": "Poids caméra comprise d’après HobbyRC (« Combined system weight: 10.5g ») ; antenne comprise ou non : non précisé. Plage en S écrite par HobbyRC. Caméra de 12 x 14 x 15,8 mm, largeur de fixation non publiée : format non rempli.",
+        "reserves": ["format_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -997,7 +999,7 @@
     {
       "id": "vtx-betafpv-p1-air-unit",
       "categorie": "vtx",
-      "nom": "P1 Air Unit HD (avec caméra)",
+      "nom": "P1 Air Unit HD (avec caméra, ArtLynk)",
       "marque": "BETAFPV",
       "classes": ["3.5po", "65mm", "75mm"],
       "poids_g": 6.5,
@@ -1055,7 +1057,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-rad-vtx-5-8g-2-5w/",
         "urls_complementaires": ["https://www.hobbyrc.co.uk/rad-vtx-58g-25w"],
-        "remarque": "Poids « without wire », imprimé « 1 5 g » ; 15 g écrit chez HobbyRC.",
+        "remarque": "Poids sans câble.",
         "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
@@ -1189,16 +1191,21 @@
       "categorie": "vtx",
       "nom": "O4 Wide Air Unit Pro (avec caméra)",
       "marque": "Flywoo",
-      "classes": ["3.5po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 19,
       "caracteristiques": {
+        "s_min": 2,
+        "s_max": 3,
+        "tension_min_v": 3.7,
+        "tension_max_v": 13.2,
         "entraxe_mm": [20, 20],
         "roles_integres": ["camera"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://flywoo.net/products/o4-wide-air-unit",
-        "remarque": "DJI O4 Wide avec coque Flywoo. Poids « including 150mm coaxial cable ». Second entraxe annoncé : 25,5 mm. Caméra de 14 mm, coques de 18 et 20 mm fournies : format non rempli. Alimentation non publiée.",
+        "urls_complementaires": ["https://www.rotorama.com/product/flywoo-o4-wide-air-unit-pro"],
+        "remarque": "DJI O4 Wide avec coque Flywoo. Poids « including 150mm coaxial cable ». Second entraxe annoncé : 25,5 mm. Caméra de 14 mm, coques de 18 et 20 mm fournies : format non rempli. Alimentation et usage en 5 pouces d’après Rotorama (« 2–3S LiPo battery (3.7–13.2 V) »).",
         "reserves": ["format_ambigu", "autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
@@ -1408,7 +1415,7 @@
     {
       "id": "vtx-runcam-wifilink-2",
       "categorie": "vtx",
-      "nom": "WiFiLink 2 (VTX seul)",
+      "nom": "WiFiLink 2 (VTX seul, OpenIPC)",
       "marque": "RunCam",
       "classes": ["5po"],
       "poids_g": 30,
@@ -1706,24 +1713,6 @@
         "url": "https://www.unmannedtechshop.co.uk/products/darwinfpv-5-8g-40ch-hulk-vtx",
         "remarque": "Poids sans antenne.",
         "reserves": ["poids_sans_antenne"],
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
-      "id": "vtx-darwinfpv-ape-600mw",
-      "categorie": "vtx",
-      "nom": "Ape 600mW",
-      "marque": "DarwinFPV",
-      "classes": ["3.5po"],
-      "poids_g": 3.5,
-      "caracteristiques": {
-        "tension_min_v": 5,
-        "tension_max_v": 5
-      },
-      "source": {
-        "type": "boutique",
-        "url": "https://www.rotorama.com/product/darwinfpv-25-600mw-vtx",
-        "remarque": "Annoncé pour des quads de 2 à 3 pouces. Entraxe non publié.",
         "verifie_le": "2026-12-25"
       }
     },
