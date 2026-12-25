@@ -491,13 +491,13 @@ describe('valeurs figées de la version 1', () => {
   const E = [30.5, 30.5];
   const CARACTERISTIQUES: Record<string, object> = {
     chassis: { helice_max_po: 5.1, helice_conseillee_po: 5, entraxe_moteur_mm: E, autres_entraxes_moteur_mm: [E], entraxes_pile_mm: [E], formats_camera: ['nano', 'micro', '20mm', 'mini', 'standard'] },
-    moteur: { taille: '1303.5', kv: 1950, entraxe_mm: E, courant_max_a: 40, s_min: 4, s_max: 6, poussee: [{ helice: { diametre_po: 5, pas_po: 4, pales: 3 }, s: 6, tension_v: 24, points: [{ gaz_pct: 100, poussee_g: 1, courant_a: 1 }] }] },
+    moteur: { taille: '1303.5', kv: 1950, entraxe_mm: E, autres_entraxes_mm: [E], courant_max_a: 40, s_min: 4, s_max: 6, poussee: [{ helice: { diametre_po: 5, pas_po: 4, pales: 3 }, s: 6, tension_v: 24, points: [{ gaz_pct: 100, poussee_g: 1, courant_a: 1 }] }] },
     helice: { diametre_po: 5, pas_po: 4.3, pales: 3 },
-    esc: { courant_continu_a: 45, s_min: 3, s_max: 6, entraxe_mm: E },
-    fc: { s_min: 1, s_max: 2, entraxe_mm: E, roles_integres: ['esc', 'vtx', 'recepteur'], courant_continu_a: 12 },
+    esc: { courant_continu_a: 45, s_min: 3, s_max: 6, entraxe_mm: E, autres_entraxes_mm: [E] },
+    fc: { s_min: 1, s_max: 2, entraxe_mm: E, autres_entraxes_mm: [E], roles_integres: ['esc', 'vtx', 'recepteur'], courant_continu_a: 12 },
     batterie: { s: 6, capacite_mah: 1100, c: 120 },
     camera: { format: 'micro', s_min: 1, s_max: 6, tension_min_v: 5, tension_max_v: 26 },
-    vtx: { s_min: 1, s_max: 6, tension_min_v: 5, tension_max_v: 26, entraxe_mm: E, roles_integres: ['camera'], format: 'nano' },
+    vtx: { s_min: 1, s_max: 6, tension_min_v: 5, tension_max_v: 26, entraxe_mm: E, autres_entraxes_mm: [E], roles_integres: ['camera'], format: 'nano' },
     recepteur: {},
   };
 

@@ -68,10 +68,15 @@ Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste
 
 ## Technique (architecte, 2026-12-25)
 - **Pièces** : listes, recherche et build résolu viennent de `src/pieces` (ADR 0012). Aucun écran n'applique une correction lui-même.
+- **Garder `Pieces` en mémoire** dès ce ticket, le 016 recalculera à chaque choix :
+  - `chargerPieces` une fois à l'ouverture. Ne pas appeler `lireBuildPret` à chaque choix : il relit les pièces du pilote, puis refait et retrie tout le catalogue.
+  - Après un choix : relire seulement le build et ses lignes, puis `resoudre`.
+  - Recharger les pièces après un ajout, une correction ou un retrait de pièce, et au retour sur l'écran.
+  - Build résolu gardé par `useMemo`, pour que le résumé et les résultats du 016 s'en servent tous les deux. Ni délai, ni résultat enregistré en base. `lireLignes` n'est pas à optimiser (BUG-010).
 - **Référence posée** : identifiant du catalogue pour une pièce du catalogue, corrigée ou non ; `perso` seulement pour une pièce ajoutée.
 - **Pièce introuvable ou illisible** : le build résolu (042) la signale par rôle au lieu d'échouer, et **garde sa ligne** avec une pièce vide. L'écran ne la retire pas et n'affiche pas « Intégré à… » à sa place, même si une carte couvre ce rôle : sinon le faux « ok » B1 du 038 revient.
 - **Liste des builds** : lire les pièces de tous les builds en une requête (méthode à ajouter au dépôt), pas une par build ; « à choisir » utilise `rolesCouverts` du 034.
-- **Dupliquer** : méthode du dépôt, dans une seule transaction.
+- **Dupliquer** : méthode du dépôt, dans une seule transaction. Copier la ligne entière, sauf identifiant, nom et dates : le 046 y ajoute une colonne.
 - **Annuler** : reposer l'ancienne référence, ou les mêmes nom, poids et quantité pour un divers. Pas de suppression différée : chaque geste est déjà écrit.
 - **Build laissé vide** : effacé en quittant l'écran s'il a été créé pendant cette visite, sans pièce ni nom changé. Après un arrêt brutal, la liste efface à son ouverture ceux qui n'ont aucune ligne et dont `modifie_le` égale `cree_le`, donc jamais touchés.
 

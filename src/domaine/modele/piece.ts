@@ -27,6 +27,14 @@ export interface PlageTension {
   tension_max_v?: number;
 }
 
+/** Trous de fixation d'un moteur ou d'une carte. */
+export interface Fixation {
+  /** Premier entraxe annoncé. */
+  entraxe_mm?: Entraxe_mm;
+  /** Autres entraxes publiés, ex. 20 × 20 en plus de 30,5 × 30,5 avec les supports fournis. */
+  autres_entraxes_mm?: readonly Entraxe_mm[];
+}
+
 /** Dimensions d'une hélice, telles qu'écrites dans un tableau de poussée. */
 export interface DimensionsHelice {
   diametre_po: number;
@@ -62,21 +70,19 @@ export interface CaracteristiquesChassis {
   formats_camera?: readonly FormatCamera[];
 }
 
-export interface CaracteristiquesMoteur extends PlageS {
+export interface CaracteristiquesMoteur extends PlageS, Fixation {
   /** Taille du stator, ex. « 2207 ». */
   taille?: string;
   kv?: number;
-  entraxe_mm?: Entraxe_mm;
   courant_max_a?: number;
   poussee?: readonly TableauPoussee[];
 }
 
 export type CaracteristiquesHelice = Partial<DimensionsHelice>;
 
-export interface CaracteristiquesEsc extends PlageS {
+export interface CaracteristiquesEsc extends PlageS, Fixation {
   /** Courant continu par moteur, jamais le courant de pointe (besoins §12, H3). */
   courant_continu_a?: number;
-  entraxe_mm?: Entraxe_mm;
 }
 
 /** Rôles qu'une carte contenant un FC peut assurer en plus du sien (carte tout-en-un, ADR 0011). */
@@ -86,8 +92,7 @@ export type RoleIntegrableFc = 'esc' | 'vtx' | 'recepteur';
 export type RoleIntegrableVtx = 'camera';
 
 /** La plage de S et l'entraxe valent pour toute la carte, rôles intégrés compris. */
-export interface CaracteristiquesFc extends PlageS {
-  entraxe_mm?: Entraxe_mm;
+export interface CaracteristiquesFc extends PlageS, Fixation {
   roles_integres?: readonly RoleIntegrableFc[];
   /** Courant continu par moteur de l'ESC intégré ; seulement si `roles_integres` contient `esc`. */
   courant_continu_a?: number;
@@ -103,8 +108,7 @@ export interface CaracteristiquesCamera extends PlageS, PlageTension {
   format?: FormatCamera;
 }
 
-export interface CaracteristiquesVtx extends PlageS, PlageTension {
-  entraxe_mm?: Entraxe_mm;
+export interface CaracteristiquesVtx extends PlageS, PlageTension, Fixation {
   roles_integres?: readonly RoleIntegrableVtx[];
   /** Format de la caméra intégrée ; seulement si `roles_integres` contient `camera`. */
   format?: FormatCamera;

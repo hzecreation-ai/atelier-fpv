@@ -108,6 +108,18 @@ describe('valeurs', () => {
     ]);
   });
 
+  it.each<[Parameters<typeof lignes>[0], string]>([
+    ['moteur', 'Entraxe des trous moteur'],
+    ['esc', 'Entraxe de fixation'],
+    ['fc', 'Entraxe de fixation'],
+    ['vtx', 'Entraxe de fixation'],
+  ])('%s : tous les entraxes sur une ligne', (categorie, libelle) => {
+    expect(lignes(categorie, { entraxe_mm: [30.5, 30.5], autres_entraxes_mm: [[20, 20]] })).toContainEqual([
+      libelle,
+      insecable('30,5 × 30,5 mm, 20 × 20 mm'),
+    ]);
+  });
+
   it('VTX : une plage suffit ; format seulement avec une caméra intégrée', () => {
     expect(lignes('vtx', { s_min: 2, s_max: 6 })).toEqual([
       ['Batteries acceptées', '2S à 6S'],

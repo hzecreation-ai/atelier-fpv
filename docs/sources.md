@@ -128,6 +128,9 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Étiquettes poussée/poids (CAL-3) | < 2 insuffisant (orange) ; 2–3 juste ; 3–5 tranquille / cinéma ; 5–8 freestyle ; > 8 très nerveux (A5) ; bornes : 2 → juste, 3 → tranquille, 5 et 8 → freestyle | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | 002 (CAL-3) | non |
 | Poussée approchée : écart maximal d'hélice (section 7) | diamètre 4 %, pas 15 %, même nombre de pales, même S ; au-delà « manquante » | [P] | choix du projet ; forte influence du diamètre (puissance 4) : MIT [F] | 002 (CAL-3) | non |
 | Poussée saisie par le pilote | poussée d'un seul moteur, × 4 par l'appli | [P] | usage des fiches de fabricants | 002 (CAL-3) | non |
+| Poussée saisie peu plausible | avertissement au-delà du double du tableau ; sans tableau, rapport au-delà de 15:1 ou plus de 4 000 g par moteur | [P] | choix du projet, pour repérer le total des quatre moteurs saisi par erreur | 016 (CAL-3) | non |
+| Affichage du temps de vol | deux bornes arrondies aux 10 s inférieures ; sous 1 min, à la seconde inférieure | [P] | choix prudent : ne jamais annoncer plus que le calcul | 016 (CAL-4) | non |
+| Style de vol d'un nouveau build | freestyle, modifiable | [P] | choix du projet | 016 (CAL-4) | non |
 | Contrôle hélice / châssis (CAL-5 n° 1) | maximum annoncé : orange jusqu'à + 3 %, rouge au-delà ; taille conseillée : non vérifié jusqu'à + 3 %, orange jusqu'à + 10 %, rouge au-delà | [P] | choix du projet ; châssis « 5 pouces » acceptant 5,1 : SpeedyBee Mario 5 | 004, 005 (CAL-5) | non |
 | Largeurs de caméra (CAL-5 n° 7) | nano 14, micro 19, « 20 mm », mini 21, standard 28 mm | [F] | Oscar Liang, Unmanned Tech | 004, 005 (CAL-5) | non |
 | Contrôle caméra / châssis | plus étroite : orange (adaptateur) ; plus large de 1 mm au plus : orange ; au-delà : rouge | [P] | choix du projet ; adaptateur : Oscar Liang | 004 (CAL-5) | non |

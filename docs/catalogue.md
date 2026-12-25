@@ -31,16 +31,17 @@ Pas de prix : il est saisi par le pilote (D15).
 | Catégorie | Champs | Contrôles CAL-5 |
 |---|---|---|
 | `chassis` | `helice_max_po`, `helice_conseillee_po`, `entraxe_moteur_mm`, `autres_entraxes_moteur_mm`, `entraxes_pile_mm`, `formats_camera` | 1, 2, 3, 7 |
-| `moteur` | `taille`, `kv`, `entraxe_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
+| `moteur` | `taille`, `kv`, `entraxe_mm`, `autres_entraxes_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
 | `helice` | `diametre_po`, `pas_po`, `pales` | 1, 6 |
-| `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm` | 3, 4, 5 |
-| `fc` | `s_min`, `s_max`, `entraxe_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
+| `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm` | 3, 4, 5 |
+| `fc` | `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
 | `batterie` | `s`, `capacite_mah`, `c` | 5, 6, 8 |
 | `camera` | `format`, `s_min`, `s_max`, `tension_min_v`, `tension_max_v` | 7 |
-| `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm`, `roles_integres`, `format` (seulement avec `camera` intégrée) | 5 ; 7 avec `camera` intégrée |
+| `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `format` (seulement avec `camera` intégrée) | 3 (remarque), 5 ; 7 avec `camera` intégrée |
 | `recepteur` | aucun | – |
 
 ## Pièges
+- **Plusieurs entraxes** pour un moteur, un ESC, une FC ou un VTX : le premier annoncé dans `entraxe_mm`, les suivants dans `autres_entraxes_mm`, avec les supports fournis s'il en faut. Seulement des valeurs publiées. Autre fixation sans valeur publiée, ou qui ne se décrit pas par un entraxe (« 2 trous M2 à 9 mm ») : code `autre_entraxe`, jamais avec le champ. Un des entraxes demande un support ou une plaque d'après la source : code `entraxe_avec_support`, avec le champ.
 - **Hélice du châssis** : deux champs différents, à remplir tous les deux si les deux sont publiés.
   - `helice_max_po` : la fiche annonce un maximum (« max 5.1" », « up to 5.1" ») ou une plage (« 5-5.1" », prendre la borne haute).
   - `helice_conseillee_po` : une seule taille sans le mot maximum (« 5" », « suitable propeller size: 5" »).
@@ -109,7 +110,8 @@ Pas de prix : il est saisi par le pilote (D15).
 | `format_ambigu` | caméra, VTX | `format` absent |
 | `support_19` | caméra | – |
 | `alimentation` | caméra, VTX | – |
-| `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent |
+| `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent, `autres_entraxes_mm` absent |
+| `entraxe_avec_support` | ESC, FC, VTX | `autres_entraxes_mm` présent |
 | `courant_esc_ambigu` | ESC, FC avec `esc` intégré | `courant_continu_a` absent |
 | `decharge_max` | batterie | `c` absent |
 | `vtx_walksnail` | caméra | – |
@@ -126,6 +128,6 @@ Pas de prix : il est saisi par le pilote (D15).
 **Marge de poids** : montrée à partir de 10 g pour le quad entier (× 4 pour un moteur ou une hélice). En dessous, elle reste dans la remarque. Codes existants : `poids_a_20g` pour une batterie à ± 20 g, `poids_a_10g` pour un châssis à ± 10 g. Autre marge au-dessus du seuil : demander un texte au PO.
 
 ## Ce que le test refuse
-Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
+Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
 
 Avertissement **non bloquant**, affiché par `npx jest src/catalogue/verification.test.ts` (à lancer seul : selon le terminal, la suite complète masque la sortie des tests réussis) : un essai de poussée dépasse `courant_max_a` de plus de 10 %. Relire la source ; si le fabricant publie bien ces chiffres, les garder.

@@ -316,6 +316,7 @@ Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une
 | `support_19` | Un support permet de la fixer en 19 mm. |
 | `alimentation` | Alimentation particulière : vérifie la tension demandée sur la page source. |
 | `autre_entraxe` | Accepte aussi un autre entraxe : vérifie sur la page source. |
+| `entraxe_avec_support` | Au moins un des entraxes demande un support ou une plaque. Vérifie sur la page source lequel, et si la pièce est fournie. |
 | `courant_esc_ambigu` (ESC, ou carte avec ESC intégré) | Courant continu de l'ESC non indiqué : la page source n'est pas claire ou se contredit. N'entre une valeur que si elle est donnée comme continue, pour un seul moteur et sans contradiction. Dans le doute, laisse le champ vide. |
 | `decharge_max` (batterie) | Taux de décharge (C) non indiqué : le fabricant ne publie qu'un maximum. Ne l'entre pas comme une valeur continue. |
 | `vtx_walksnail` (caméra) | Caméra numérique à brancher sur un VTX Walksnail Avatar, qui l'alimente. |
