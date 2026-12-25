@@ -149,9 +149,12 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : liste des builds, création, choix des pièces par rôle, divers, enregistrement immédiat (build incomplet possible).
 - US : CAL-1. Dépend de : 009, 012, 013, 042 ; de préférence après 014 (« Ajouter ma pièce » pendant le choix). Fiche : `docs/tickets/015-composer-build.md`.
 
+**047 — Migration 002 et sauvegarde v2** (S) — Écran : non
+- But : colonnes `build.poussee_saisie_pour`, `batterie.chimie`, `quad.poids_pese_le`, en une seule migration. Dépend de : 009, 011.
+
 **046 — Poussée saisie : savoir quand elle est à vérifier** (S) — Écran : non
-- But : retenir pour quel moteur, quelle hélice et quel S la poussée a été saisie ; migration 002 et format de sauvegarde v2.
-- US : CAL-3. Dépend de : 015. **À passer avant 016. Parallèle avec 020.** Fiche : `docs/tickets/046-poussee-saisie-a-verifier.md`.
+- But : retenir pour quel moteur, quelle hélice et quel S la poussée a été saisie (migration et format v2 : 047).
+- US : CAL-3. Dépend de : 015, 047. **À passer avant 016. Parallèle avec 020.** Fiche : `docs/tickets/046-poussee-saisie-a-verifier.md`.
 
 **016 — Résultats du build** (M) — Écran : oui
 - But : poids, prix, poussée/poids, temps de vol en fourchette, style de vol, « d'où vient ce chiffre ? », saisie d'une poussée si absente.
@@ -176,14 +179,17 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **020 — Valider un build en quad ; liste et fiche quad** (M) — Écran : oui
 - But : copie avec instantanés des pièces, liste, fiche (pièces, poids, prix, date, notes).
-- US : CAL-7, QUAD-1. Dépend de : 015, 020a. **Parallèle avec 016–018.**
+- US : CAL-7, QUAD-1. Dépend de : 020a, 015 ; 017 pour « Voir les alertes ». **Parallèle avec 016–018.** Fiche : `docs/tickets/020-valider-build-en-quad.md`.
 - Ni poussée/poids ni temps de vol sur la fiche quad (PO, 2026-12-25) : QUAD-1 ne les demande pas, et ces estimations servent avant de construire. Le build d'origine les garde. À revoir en V2 avec les vols réels (VOL-3).
 
 **021 — Poids pesé et photo du quad** (S) — Écran : oui
-- US : QUAD-2, QUAD-1 (photo). Dépend de : 020.
+- US : QUAD-2, QUAD-1 (photo). Dépend de : 020, 047, 049. Fiche : `docs/tickets/021-poids-pese-photo.md`.
+
+**049 — Quad : annuler, corriger, pièce illisible, côté données** (S) — Écran : non
+- But : annuler un changement avec sa ligne d’historique, corriger une pièce montée, traiter une pièce illisible, dire si une pesée est dépassée. Dépend de : 009, 047 (pour la pesée).
 
 **022 — Remplacer une pièce + historique** (M) — Écran : oui
-- US : QUAD-3. Dépend de : 020. **Parallèle avec 021.**
+- US : QUAD-3. Dépend de : 020, 049. **Parallèle avec 021.** Fiche : `docs/tickets/022-remplacer-piece-historique.md`.
 
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
 
@@ -220,7 +226,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.** Fiche : `docs/tickets/028-resistance-interne.md`.
 
 **029 — Batteries d'un quad** (S) — Écran : oui
-- US : QUAD-4. Dépend de : 024, 020.
+- US : QUAD-4. Dépend de : 024, 020, 004 ; de préférence après 022. Fiche : `docs/tickets/029-batteries-quad.md`.
 
 **030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
 

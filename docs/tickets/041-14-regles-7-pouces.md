@@ -1,0 +1,161 @@
+# 041-14 — Règles 7 pouces longue distance, dont Li-ion
+
+- Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
+- Statut : à faire
+- Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
+
+| Ordre | Partie | Taille | Écran | Dépend de |
+|---|---|---|---|---|
+| 1 | **a** : bornes, 12S, repère KV | S | non | 041-11 (mêmes fichiers) |
+| 2 | **b** : type de batterie dans les calculs | S | non | a, **047** (type `ChimieBatterie`) ; pas en même temps que le 048 |
+| 3 | **c** : type de batterie dans la fiche et le formulaire | S | oui | b, 014 |
+
+Une branche et une PR par partie. Ensuite : 041-15 après a, 041-16 après b.
+
+## But
+Préparer l'appli avant d'ajouter des pièces 7 pouces et des batteries Li-ion, pour ne pas proposer des pièces qu'elle calcule mal. **Aucune pièce ajoutée ici.**
+
+---
+
+## 041-14a — Bornes, 12S et repère KV
+
+### Bornes de plausibilité [P]
+Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
+
+| Borne | Avant | Après |
+|---|---|---|
+| `s_min`, `s_max` d'un ESC ou d'un FC | 1 à 8 | **1 à 12** |
+| `s_min`, `s_max` ailleurs ; `s` partout | 1 à 8 | inchangé |
+| Poids d'une batterie | 5 à 700 g | **5 à 2 000 g** |
+| Capacité | 150 à 6 000 mAh | **150 à 16 000 mAh** |
+| Taux C | 5 à 250 | **1 à 250** |
+| KV | 800 à 45 000 | **500 à 45 000** |
+
+- Pourquoi 2 000 g : à 16 000 mAh, un pack 6S4P compte 24 cellules de 70 g au plus (Molicel P45B), soit jusqu'à 1 680 g sans les câbles.
+- Une seule fonction (catégorie, champ) donne la borne, pour que l'écran de saisie puisse s'en servir. Une borne n'empêche jamais le pilote d'enregistrer sa pièce.
+- 12S : rien d'autre à changer (ni schéma, ni base, ni sauvegarde, ni contrôle 5).
+
+### Repère KV, contrôle 6
+| Hélice | Diamètres, bornes comprises | S | Plage | Orange au-dessus de | Rouge au-dessus de |
+|---|---|---|---|---|---|
+| 7 pouces | 6,8 à 7,2 pouces | 6 | 980 à 1 300 KV | 1 300 | 1 600 |
+
+- Plage **[F], à relire par une personne** : tableau d'Oscar Liang déjà noté dans `docs/sources.md`. L'équipe ne rouvre pas ce site.
+- Rouge [P] : 1 300 + 25 % = 1 625, arrondi à la centaine.
+- Autre nombre de S : « non vérifié ». KV sous la plage : pas d'alerte, comme ailleurs.
+- Provisoire : des moteurs de 1 500 KV sont vendus pour cette taille et seront orange. À revoir avec les fiches du 041-15.
+
+### Ne change pas
+- Puissance du repli (250 W/kg) et facteurs de style : aucun vol publié ne permet de les ajuster.
+- Taille `7po` du filtre : ajoutée au 041-15, avec les premières pièces.
+
+### Critères d'acceptation (tests)
+- [ ] ESC et FC : 12S accepté, 13S refusé. Moteur, VTX, caméra et batterie : 8S accepté, 9S refusé.
+- [ ] Chaque nouvelle borne testée des deux côtés : 2 000 / 2 001 g, 16 000 / 16 001 mAh, 1 / 0,9 C, 500 / 499 KV.
+- [ ] Hélice de 7 pouces en 6S : 1 300 KV « ok », 1 301 et 1 600 orange, 1 601 rouge.
+- [ ] Diamètres 6,8 et 7,2 : repère trouvé. 6,7 et 7,3, ou 4S avec 7 pouces : « non vérifié ».
+- [ ] Batterie 6S et ESC 4-12S : contrôle 5 « ok » pour l'ESC.
+- [ ] Autres tailles : mêmes résultats avant et après.
+- [ ] `docs/besoins.md` (7 bis) et `docs/catalogue.md` (bornes) à jour ; `npm run verifier` et l'export Android + iOS passent.
+
+**Fichiers** : `src/catalogue/verification.ts`, `src/domaine/parametres.ts`, tests.
+
+---
+
+## 041-14b — Type de batterie dans les calculs
+
+### Champ
+- `chimie`, facultatif, dans les caractéristiques d'une **pièce batterie** : `lipo`, `lihv` ou `li_ion`. Liste existante du 047 (`CHIMIES_BATTERIE`), à réutiliser.
+- **Absent = « je ne sais pas »**, pas « lipo » : les calculs sont alors exactement ceux d'aujourd'hui. Valeur inconnue du moteur : traitée comme absente.
+- **Jamais déduit** du nom, de la capacité ou du C.
+- JSON : ni migration, ni changement du format de sauvegarde. Les batteries déjà au catalogue ne changent pas ici.
+
+### Valeurs par élément
+| Valeur | Li-ion | Lipo, LiHV ou absent | Statut |
+|---|---|---|---|
+| Nominale (repli, contrôle 5) | **3,6 V** | 3,7 V | [F] pour la cellule lue ; [P] pour toutes les Li-ion |
+| Pleine (contrôle 5) | **4,2 V** | 4,2 V | idem |
+| Fin de vol (contrôle 5 seulement) | **3,0 V** | 3,5 V | [P] |
+| Part de capacité utilisable | **80 %** | 80 % | [P], inchangée (H4) |
+
+- **Source** : Molicel, « Cell Specifications of INR-21700-P45B », version 0.2, pages 3, 8 et 9 : https://www.kronium.cz/uploads/p45b-datasheet.pdf. « Nominal voltage 3.6V », « End of charge voltage 4.20 ± 0.05V », « Avoid discharge to voltage less than 2.5V ». Une seule cellule lue.
+- 3,0 V garde une marge au-dessus de ces 2,5 V. **Cette valeur n'est jamais affichée ni présentée comme une tension d'atterrissage** ; le nom de la constante dit qu'elle sert à la plage des pièces.
+- Un tableau par type dans `parametres.ts`, lu par une seule fonction.
+
+### Effets
+1. **Contrôle 5** : les tensions ci-dessus. La remarque `cal.elements.lihv` disparaît pour `lipo` et `li_ion` ; elle reste pour `lihv` et type absent.
+2. **Repli du temps de vol** : même formule, avec 3,6 V. Vaut aussi quand le repli sert de haut de fourchette (040).
+3. **Qualité au mieux « approchée »** [P] pour la poussée et le temps lus dans un tableau, donc aussi pour poussée/poids. Raison : les essais sont faits à une tension que la Li-ion ne tient pas à fort courant. Les chiffres ne changent pas. « Saisie », « très approximative » et « manquante » restent telles quelles.
+4. **Notes**, en plus de l'explication :
+   - `cal.poussee.note_li_ion` : poussée lue dans un tableau. Hélice exacte : garder `cal.poussee.exacte` et ajouter la note, car `cal.poussee.approchee` dirait à tort que l'hélice n'a pas été retrouvée.
+   - `cal.temps_vol.note_li_ion` : temps lu dans un tableau, `tableau_incertain` compris. Pas pour le repli.
+   - Champ facultatif `notes` sur l'estimation. Le 016 les affiche sous l'explication ; si le 016 est déjà fusionné, l'ajouter ici.
+5. **Contrôle 8** : même seuil, même orange. Le texte d'alerte devient `cal.decharge.insuffisante_li_ion`.
+6. **Rappels de stockage et règles des batteries du pilote** : rien ne change.
+
+### Taux C calculé, pour la saisie du catalogue [P]
+À écrire dans `docs/catalogue.md` ; utilisé au 041-16.
+> Si la page donne un **courant continu** mais pas de C : `c` = courant continu ÷ capacité en Ah, arrondi au dixième inférieur. Exemple de remarque : « C calculé : 45 A continus ÷ 4,5 Ah = 10. »
+> - « continuous », « continue » ou « constant » doit être écrit. Un nombre d'ampères seul (« 140A ») ne suffit pas.
+> - Le courant est celui du **pack entier**. Ne jamais multiplier celui d'une cellule : câbles, soudures et prise peuvent limiter avant.
+> - C continu publié : le prendre tel quel. S'il s'écarte de plus de 10 % du courant continu publié : champ absent, et le noter.
+> - Seulement un maximum bref : champ absent et réserve `decharge_max`.
+
+### Textes
+| Clé | Texte |
+|---|---|
+| `cal.poussee.note_li_ion` | Batterie Li-ion : à plein gaz, sa tension baisse souvent plus que celle d'une lipo. La vraie poussée sera sans doute plus faible. |
+| `cal.temps_vol.note_li_ion` | Batterie Li-ion : sa tension est un peu plus basse que celle d'une lipo, donc tes moteurs demandent plus de courant. Prévois plutôt le bas de la fourchette. |
+| `cal.decharge.insuffisante_li_ion` | Ta batterie Li-ion annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de trop chauffer, de s'user plus vite et de perdre beaucoup de tension. Évite les pleins gaz, ou choisis une batterie qui accepte plus de courant, et suis les consignes du fabricant. |
+
+### Critères d'acceptation (tests)
+- [ ] Type absent ou inconnu : tous les résultats identiques à avant, sur tout le catalogue. `lipo` : seule la remarque LiHV disparaît. `lihv` : rien ne change.
+- [ ] Contrôle 5, 6S, pièce sans S annoncé, de 20 à 27 V : « ok » en lipo (fin de vol 21 V), orange « limite » en Li-ion (18 V). De 18 à 27 V : « ok » pour les deux.
+- [ ] Contrôle 5, 6S, pièce de 18 à 26 V : remarque LiHV pour `lihv` et type absent, aucune pour `lipo` et `li_ion`.
+- [ ] Repli : 6S 8 000 mAh, 1 200 g, hélice de 7 pouces, vol calme : 23,04 min en Li-ion (11,52 à 34,56), 23,68 min sans type.
+- [ ] Li-ion, hélice du tableau : même poussée qu'en lipo, « approchée », `cal.poussee.exacte` et la note. Hélice proche : `cal.poussee.approchee` et la note.
+- [ ] Li-ion, poussée saisie : « saisie », sans note. Repli : « très approximative », sans note.
+- [ ] Li-ion, temps lu dans le tableau : au mieux « approchée », avec la note ; même chose pour `tableau_incertain`, qui reste « très approximative ».
+- [ ] Contrôle 8 : 4 500 mAh à 10C et 4 moteurs de 35 A : orange, `cal.decharge.insuffisante_li_ion`, 45 A contre 140 A. Même batterie sans type : texte actuel.
+- [ ] Aucun texte n'affiche 3,0 V.
+- [ ] `docs/besoins.md` et `docs/catalogue.md` à jour ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
+
+**Fichiers** : `src/catalogue/schema.ts`, `src/domaine/parametres.ts`, `calcul/poussee.ts`, `calcul/temps-vol.ts`, `modele/estimation.ts`, `compatibilite/electrique.ts`, `src/i18n/fr.json`, tests.
+
+---
+
+## 041-14c — Type de batterie dans la fiche et le formulaire
+
+### Règles
+- Formulaire d'une **pièce batterie** (ajout et correction, 014) : un choix parmi quatre. **Rien n'est présélectionné** sur une nouvelle pièce ; ne rien choisir ou « Je ne sais pas » laisse le champ absent.
+- Jamais obligatoire, jamais d'alerte s'il manque.
+- Fiche d'une batterie : le type s'il est connu ; sinon, comme les autres caractéristiques absentes.
+- Correction : elle vaut pour tous les builds (D18) et leurs résultats suivent.
+- Les mêmes textes serviront au 024 pour les batteries du pilote.
+
+### Textes
+| Clé | Texte |
+|---|---|
+| `cat.champ.chimie` | Type de batterie |
+| `bat.chimie.libelle` | Type de batterie (facultatif) |
+| `bat.chimie.lipo` | Lipo |
+| `bat.chimie.lihv` | LiHV |
+| `bat.chimie.li_ion` | Li-ion |
+| `bat.chimie.inconnu` | Je ne sais pas |
+| `bat.chimie.aide` | Il est écrit sur l'étiquette ou sur la fiche du fabricant. Dans le doute, laisse « Je ne sais pas ». |
+
+`cat.champ.chimie` sert à la fiche, `bat.chimie.libelle` au formulaire.
+
+### Critères d'acceptation
+- [ ] Nouvelle batterie sans toucher au type : enregistrée, champ absent.
+- [ ] Li-ion choisi, puis « Je ne sais pas » : champ retiré, calculs d'avant.
+- [ ] Type corrigé sur une batterie du catalogue : un build qui l'utilise change de résultat ; une fiche quad ne change pas.
+- [ ] Type retrouvé après fermeture, puis après export et import.
+- [ ] Le champ n'apparaît que pour une batterie.
+- [ ] Choix lu avec son état par le lecteur d'écran ; zones tactiles ≥ 48 × 48 ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
+- [ ] Galaxy S25 Ultra, avant la PR : formulaire et fiche, police au maximum ; captures nuit et terrain pour le porteur.
+
+---
+
+## Hors périmètre
+Pièces 7 pouces (041-15), batteries longue distance (041-16), alerte de tension basse, tension de stockage propre à la Li-ion (le texte renvoie déjà au fabricant), type dans l'enregistrement des batteries du pilote (colonne : 047, écran : 024).
