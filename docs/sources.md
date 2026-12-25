@@ -60,7 +60,7 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 |---|---|---|---|---|---|
 | Contrôle ESC (CAL-5 n° 4, H3) : grandeur comparée côté ESC | courant **continu** (pas le burst) | [F] | Oscar Liang, choisir un ESC | à créer (CAL-5) | non |
 | Contrôle ESC : marge | rouge sous 100 % du courant max moteur, orange de 100 à 120 %, OK à 120 % et plus | [P] | usage courant ; aucune source ne chiffre la marge | à créer (CAL-5) | non |
-| Capacité utilisable (section 7, H4) | 80 % (lipo, LiHV, Li-ion) | [P] | cohérent avec iFlight (atterrir ≈ 3,5 V en charge / 3,7 V au repos) ; Li-ion : Oscar Liang | à créer (CAL-4) | non |
+| Capacité utilisable (section 7, H4) | 80 % (lipo, LiHV, Li-ion) | [P] | cohérent avec iFlight (atterrir ≈ 3,5 V en charge / 3,7 V au repos) ; Li-ion : Oscar Liang | 003 (CAL-4) | non |
 | Plages KV par taille d'hélice et S (section 7 bis) | voir tableau 7 bis | [F] | Oscar Liang, tableau hélice / moteur / KV / S | à créer (CAL-5) | non |
 | Seuils d'alerte KV | orange au-dessus du haut de la plage ; rouge au-dessus de + 25 % | [P] | choix du projet | à créer (CAL-5) | non |
 | Tension de stockage affichée | ≈ 3,8 V par élément (lipo), sinon valeur du fabricant | [F] | iFlight, Grepow, HobbyKing | à créer (BAT-5) | non |
@@ -70,7 +70,9 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 | « +1 cycle » et marque « chargée » | « +1 » la retire, « -1 » la remet avec sa date d'origine | [P] | choix du projet (cycle compté au retour du vol, D13) | 010, 026 (BAT-3) | non |
 | Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |
 | Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | 010, 024 (BAT-4) | non |
-| Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | à créer (CAL-4) | non |
+| Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | 003 (CAL-4) | non |
+| Fourchette du temps de vol | ± 15 % avec un tableau de poussée, ± 50 % pour le repli | [P] | ordre de grandeur annoncé par eCalc ; à confirmer par le PO | 003 (CAL-4) | non |
+| Repli sans tableau de poussée | 170 W/kg en vol calme, autres styles en proportion ; 3,7 V par élément | [P] | Omni Calculator pour 170 W/kg ; à confirmer par le PO | 003 (CAL-4) | non |
 | Étiquettes poussée/poids (CAL-3) | < 2 insuffisant (orange) ; 2–3 juste ; 3–5 tranquille / cinéma ; 5–8 freestyle ; > 8 très nerveux (A5) ; bornes : 2 → juste, 3 → tranquille, 5 et 8 → freestyle | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | 002 (CAL-3) | non |
 | Poussée approchée : écart maximal d'hélice (section 7) | diamètre 4 %, pas 15 %, même nombre de pales, même S ; au-delà « manquante » | [P] | choix du projet ; forte influence du diamètre (puissance 4) : MIT [F] | 002 (CAL-3) | non |
 | Poussée saisie par le pilote | poussée d'un seul moteur, × 4 par l'appli | [P] | usage des fiches de fabricants | 002 (CAL-3) | non |

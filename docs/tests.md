@@ -45,6 +45,13 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `tests/i18n/textes-calcul.test.ts` | chaque clé rendue par le moteur existe et s'affiche sans trou |
 | `tests/outillage/regle-domaine-pur.test.ts` | complété : `react-i18next`, `require()` et `import()` refusés dans `src/domaine` |
 
+### Moteur : temps de vol (ticket 003)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/calcul/courant.test.ts` | interpolation, point sous le tableau, mesures en désordre ou en double, trop lourd pour voler, mesures absurdes |
+| `src/domaine/calcul/temps-vol.test.ts` | trois styles et fourchettes, repli par puissance moyenne, facteur de correction, données manquantes ou absurdes |
+| `tests/domaine/temps-vol-builds.test.ts` | 5 pouces du vrai catalogue, 3,5 pouces et whoop calculés à la main |
+
 ### Règles batteries (ticket 010)
 | Fichier | Ce qui est vérifié |
 |---|---|
