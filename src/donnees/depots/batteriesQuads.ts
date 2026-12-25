@@ -1,4 +1,4 @@
-import { lireLignes, TABLES } from '../tables';
+import { lireAvecIllisibles, lireLignes, TABLES } from '../tables';
 import type { Contexte } from './contexte';
 
 /** Quelles batteries vont avec quel quad (QUAD-4). */
@@ -17,8 +17,9 @@ export function depotBatteriesQuads({ base }: Contexte) {
         quadId,
       ]);
     },
+    /** Une batterie à l'état inconnu est rendue dans `illisibles` : l'écran doit la signaler. */
     batteriesDuQuad: (quadId: string) =>
-      lireLignes(
+      lireAvecIllisibles(
         base,
         TABLES.batterie,
         'JOIN batterie_quad ON batterie_quad.batterie_id = batterie.id WHERE quad_id = ? ORDER BY numero',
