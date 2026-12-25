@@ -4,7 +4,7 @@
 - Gravité : **importante (sécurité batterie)**, mais rare : il faut un fichier modifié à la main, mal fusionné ou piégé. Rien n'appelle encore l'import.
 - Taille : S — Écran : non — US : SAV-2. Dépend de : 011. **À passer avant le 031.**
 - Branche : `fix/BUG-004-doublons-import`
-- Statut : **revue + QA verte** (2026-12-25), à fusionner
+- Statut : **corrigé** (2026-12-25), revue + QA verte ; m1 (fiche à préciser) et m2 (codes qui ne diffèrent que par la casse) à voir par le PO avec le 031
 
 ## Constats
 1. **Batterie en double (I1).** Même batterie deux fois, « bonne » puis « gonflée » : la première ligne est gardée, donc l'appli la montre « Bonne ». De même, un état illisible suivi d'un doublon « bonne » donne « Bonne ». Le pilote pourrait recharger une batterie gonflée.
