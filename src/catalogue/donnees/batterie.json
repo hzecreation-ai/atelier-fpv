@@ -2499,7 +2499,7 @@
         "type": "fabricant",
         "url": "https://zeeebattery.com/products/zeee-4s-lipo-battery-650mah-14-8v-100c-xt30",
         "remarque": "Poids approximatif annoncé par le fabricant, à ± 15 g.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_a_15g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2519,7 +2519,7 @@
         "type": "fabricant",
         "url": "https://zeeebattery.com/products/zeee-4s-lipo-battery-850mah-14-8v-100c-xt60",
         "remarque": "Poids approximatif annoncé par le fabricant, à ± 15 g.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_a_15g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2599,7 +2599,7 @@
         "type": "fabricant",
         "url": "https://zeeebattery.com/products/zeee-premium-series-6s-lipo-battery-650mah-22-2v-100c-xt30-drone-helicopter",
         "remarque": "Poids approximatif annoncé par le fabricant, à ± 15 g.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_a_15g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2993,6 +2993,26 @@
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-650mah-4s-80c-battery-xt30",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-4s-850-120c",
+      "categorie": "batterie",
+      "nom": "4S 850 mAh 120C",
+      "marque": "TheFPV",
+      "classes": ["3.5po"],
+      "poids_g": 110,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-battery-850mah-4s-14-8v-120c",
+        "remarque": "Poids annoncé à ± 10 g.",
+        "reserves": ["poids_a_10g"],
         "verifie_le": "2026-12-25"
       }
     },

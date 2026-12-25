@@ -152,6 +152,14 @@ describe('catalogue livré avec l’appli', () => {
     expect(pieces.filter((p) => p.source.remarque?.includes('± 20 g'))).toEqual(reservees);
   });
 
+  it.each([10, 15])('pose « poids_a_%ig » sur les pièces dont la remarque dit cette marge, et sur aucune autre', (marge) => {
+    const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
+    const annoncees = pieces.filter((p) => p.source.remarque?.includes(`à ± ${marge} g`)).map((p) => p.id);
+    expect(annoncees.length).toBeGreaterThan(0);
+    const reservees = pieces.filter((p) => p.source.reserves?.some((code) => code === `poids_a_${marge}g`)).map((p) => p.id);
+    expect(reservees).toEqual(annoncees);
+  });
+
   it('pose « socle_a_verifier » sur les deux AF2406-X, et sur aucune autre pièce', () => {
     const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
     expect(pieces.filter((p) => p.source.reserves?.includes('socle_a_verifier')).map((p) => p.id)).toEqual([
@@ -316,6 +324,10 @@ describe('réserves (ADR 0005)', () => {
     ['moteur', ['socle_a_verifier'], {}],
     ['chassis', ['pile_30_deconseillee', 'poids_avec_tpu'], { entraxes_pile_mm: [[20, 20], [30.5, 30.5]] }],
     ['batterie', ['poids_a_20g'], {}],
+    ['batterie', ['poids_a_15g'], {}],
+    ['batterie', ['poids_a_10g', 'poids_approche'], {}],
+    ['chassis', ['poids_a_20g'], {}],
+    ['chassis', ['poids_a_15g'], {}],
     ['helice', ['pas_contradictoire'], { pas_po: 3.6 }],
     ['camera', ['format_ambigu', 'support_19', 'alimentation'], {}],
     ['vtx', ['autre_entraxe', 'poids_sans_antenne', 'poids_sans_cable'], { entraxe_mm: [20, 20] }],
@@ -331,8 +343,9 @@ describe('réserves (ADR 0005)', () => {
   });
 
   it.each<[string, string[], object, string]>([
-    ['chassis', ['poids_a_20g'], {}, 'impossible pour la catégorie chassis'],
-    ['batterie', ['poids_a_10g'], {}, 'impossible pour la catégorie batterie'],
+    ['esc', ['poids_a_10g'], {}, 'impossible pour la catégorie esc'],
+    ['moteur', ['poids_a_15g'], {}, 'impossible pour la catégorie moteur'],
+    ['helice', ['poids_a_20g'], {}, 'impossible pour la catégorie helice'],
     ['esc', ['courant_autre_essai'], {}, 'impossible pour la catégorie esc'],
     ['chassis', ['socle_a_verifier'], {}, 'impossible pour la catégorie chassis'],
     ['fc', ['pile_30_deconseillee'], {}, 'impossible pour la catégorie fc'],
@@ -363,6 +376,9 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['poids_sans_nacelle'], {}, 'impossible pour la catégorie camera'],
     ['vtx', ['poids_avec_antenne', 'poids_sans_antenne'], {}, 'réserves contraires'],
     ['chassis', ['poids_avec_tpu', 'poids_sans_tpu'], {}, 'réserves contraires'],
+    ['batterie', ['poids_a_10g', 'poids_a_15g'], {}, 'réserves contraires'],
+    ['batterie', ['poids_a_10g', 'poids_a_20g'], {}, 'réserves contraires'],
+    ['chassis', ['poids_a_15g', 'poids_a_20g'], {}, 'réserves contraires'],
   ])('refuse sur « %s » : %j avec %j', (categorie, reserves, caracteristiques, attendu) => {
     expect(verifier(categorie, reserves, caracteristiques)).toEqual([expect.stringContaining(attendu)]);
   });

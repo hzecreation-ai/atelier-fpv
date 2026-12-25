@@ -107,8 +107,9 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
       (c) => Array.isArray(c.entraxes_pile_mm) && c.entraxes_pile_mm.flat().includes(30.5),
     ],
   },
-  poids_a_20g: { categories: ['batterie'] },
-  poids_a_10g: { categories: ['chassis'] },
+  poids_a_20g: { categories: ['batterie', 'chassis'] },
+  poids_a_15g: { categories: ['batterie', 'chassis'] },
+  poids_a_10g: { categories: ['batterie', 'chassis'] },
   pas_contradictoire: { categories: ['helice'], condition: avec('pas_po') },
   format_ambigu: { categories: ['camera', 'vtx'], condition: sans('format') },
   support_19: { categories: ['camera'] },
@@ -142,6 +143,10 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
 const RESERVES_CONTRAIRES: readonly (readonly [CodeReserve, CodeReserve])[] = [
   ['poids_sans_antenne', 'poids_avec_antenne'],
   ['poids_avec_tpu', 'poids_sans_tpu'],
+  // Une seule marge est écrite sur la page.
+  ['poids_a_10g', 'poids_a_15g'],
+  ['poids_a_10g', 'poids_a_20g'],
+  ['poids_a_15g', 'poids_a_20g'],
 ];
 
 function problemesReserves({ categorie, caracteristiques, source: { reserves = [] } }: PieceCatalogue): string[] {
