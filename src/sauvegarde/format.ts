@@ -1,7 +1,7 @@
 /**
  * Format du fichier de sauvegarde (architecture §7, ADR 0006), validé par zod.
  *
- * - Objets stricts : un champ inconnu ou absent est refusé, jamais ignoré ni deviné.
+ * - Objets stricts : un champ inconnu ou absent est un défaut, que `tri.ts` traite et note.
  * - Les règles reprennent les contraintes de la base, et ajoutent ce que SQLite ne voit pas
  *   (code de batterie, dates, caractéristiques par catégorie).
  * - **Toute modification de ce fichier, des tables ou de `schemasCaracteristiques` qui refuserait
@@ -16,7 +16,7 @@ import { CATEGORIES, schemasCaracteristiques } from '@/catalogue/schema';
 import { estCodeBatterie } from '@/domaine/batteries/code';
 import { ETATS_BATTERIE } from '@/domaine/modele/batterie';
 import { FACTEURS_STYLE_VOL, type StyleVol } from '@/domaine/parametres';
-import type { DonneesPilote, NomTable } from '@/donnees/depots/sauvegarde';
+import { type DonneesPilote, NOMS_TABLES, type NomTable } from '@/donnees/depots/sauvegarde';
 
 export const FORMAT = 'atelier-fpv-sauvegarde';
 export const VERSION_FORMAT = 1;
@@ -223,7 +223,38 @@ export function estPhotoValide(photo: unknown): photo is string {
   );
 }
 
-/** Enveloppe du fichier ; les lignes sont contrôlées ensuite, une par une (`controle.ts`). */
+/** Longueur maximale du nom repris dans un manque, en caractères. */
+export const NOM_MAX = 100;
+
+/** Donnée absente de la sauvegarde, notée dans le fichier (réponse 3 du PO, ticket 011). */
+export interface Manque {
+  /** `null` : entrée elle-même abîmée dans le fichier, un manque dont on ne sait rien. */
+  table: NomTable | null;
+  /** Identifiant de la ligne, clé du réglage ou `batterie/quad` pour une association ; `null` s'il est illisible. */
+  id: string | null;
+  /** Numéro ou nom à montrer au pilote (celui du parent pour une pièce, un cycle…) ; `null` s'il est illisible. */
+  nom: string | null;
+  /** Colonne fautive, « photo », ou « ? » pour un champ inconnu ou une ligne entière. */
+  champ: string;
+  /** `champ_vide` : la ligne est gardée sans ce champ ; `ligne_ecartee` : elle n'est pas dans la sauvegarde. */
+  effet: 'champ_vide' | 'ligne_ecartee';
+}
+
+export const MANQUE_ANONYME: Manque = { table: null, id: null, nom: null, champ: '?', effet: 'champ_vide' };
+
+/** Un identifiant, ou deux séparés par « / ». */
+const idManque = z.string().regex(/^[A-Za-z0-9_-]{1,100}(\/[A-Za-z0-9_-]{1,100})?$/);
+export const estIdManque = (valeur: unknown): valeur is string => idManque.safeParse(valeur).success;
+
+export const schemaManque = z.strictObject({
+  table: z.enum(NOMS_TABLES),
+  id: idManque.nullable(),
+  nom: texteNonVide.refine((nom) => Array.from(nom).length <= NOM_MAX).nullable(),
+  champ: z.string().regex(/^([a-z_]{1,50}|\?)$/),
+  effet: z.enum(['champ_vide', 'ligne_ecartee']),
+}) satisfies z.ZodType<Manque>;
+
+/** Enveloppe du fichier : seul un défaut ici le fait refuser. Lignes, photos et manques sont triés ensuite. */
 export const schemaEnveloppe = z.strictObject({
   format: z.literal(FORMAT),
   versionFormat: entierPositif,
@@ -237,7 +268,8 @@ export const schemaEnveloppe = z.strictObject({
     >,
   ),
   /** Par identifiant de quad. */
-  photos: z.record(id, z.unknown().refine(estPhotoValide)),
+  photos: z.record(z.string(), z.unknown()),
+  manques: z.array(z.unknown()),
 });
 
 export interface Sauvegarde {
@@ -248,4 +280,6 @@ export interface Sauvegarde {
   exporteLe: string;
   donnees: DonneesPilote;
   photos: Record<string, string>;
+  /** Vide si la sauvegarde est complète. */
+  manques: Manque[];
 }

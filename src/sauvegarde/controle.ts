@@ -1,4 +1,4 @@
-/** Contrôles communs à l'export et à l'import : ce que l'un écrit, l'autre l'accepte. */
+/** Contrôles communs à l'export et à l'import : ce que l'un écrit, l'autre l'accepte (voir `tri.ts`). */
 import type { LigneBrute, NomTable } from '@/donnees/depots/sauvegarde';
 
 import { RENVOIS, SCHEMAS_LIGNES, UNICITES } from './format';
@@ -69,7 +69,7 @@ export function creerControle() {
   return function controler(table: NomTable, brute: unknown): string | null {
     const lecture = SCHEMAS_LIGNES[table].safeParse(brute);
     if (!lecture.success) {
-      // Sans chemin : ligne qui n'est pas un objet, ou champ inconnu (son nom vient du fichier, on ne l'affiche pas).
+      // Sans chemin : la ligne entière est en cause.
       return String(lecture.error.issues[0].path[0] ?? '?');
     }
     const ligne = brute as LigneBrute;

@@ -1,27 +1,16 @@
 /** Construction du fichier de sauvegarde (SAV-1), sans accès aux fichiers du téléphone. */
+import { type DateHeureLocale, MS_PAR_JOUR } from '@/domaine/batteries/fuseau';
 import type { Depots } from '@/donnees/depots';
-import { type LigneBrute, type NomTable, NOMS_TABLES } from '@/donnees/depots/sauvegarde';
 
-import { creerControle, estJsonSain } from './controle';
-import { estPhotoValide, FORMAT, type Sauvegarde, SCHEMAS_LIGNES, VERSION_FORMAT } from './format';
+import { estPhotoValide, FORMAT, type Manque, type Sauvegarde, TAILLE_MAX, VERSION_FORMAT } from './format';
 import { analyserSauvegarde } from './import';
-
-/** Donnée de la base absente du fichier. L'écran doit le dire : la sauvegarde est incomplète. */
-export interface Signalement {
-  table: NomTable;
-  /** Identifiant de la ligne (clé du réglage, ou `batterie/quad` pour une association). */
-  id: string;
-  champ: string;
-  /** `champ_vide` : la ligne est gardée sans ce champ ; `ligne_ecartee` : elle n'est pas dans le fichier. */
-  effet: 'champ_vide' | 'ligne_ecartee';
-}
+import { photoManquante, trier } from './tri';
 
 export interface Export {
   nomFichier: string;
   contenu: string;
-  signalements: Signalement[];
-  /** Quads dont la photo n'est pas dans le fichier, alors qu'ils en ont une. */
-  photosAbsentes: string[];
+  /** Aussi notés dans le fichier. L'écran doit les dire : la sauvegarde est incomplète. */
+  manques: Manque[];
 }
 
 export interface OptionsExport {
@@ -29,96 +18,90 @@ export interface OptionsExport {
   versionCatalogue: string;
   /** Date et heure ISO 8601 UTC. */
   exporteLe: string;
+  /** Le même moment à l'heure du téléphone (`fuseauDuTelephone.versLocal`), pour le nom du fichier. */
+  momentLocal: DateHeureLocale;
   /** Photos réduites, en JPEG base64, par identifiant de quad. */
   photos: ReadonlyMap<string, string>;
 }
 
-function identifier(ligne: LigneBrute): string {
-  return String(ligne.id ?? ligne.cle ?? `${ligne.batterie_id}/${ligne.quad_id}`);
-}
-
-/** Valeur « donnée manquante » admise pour ce champ, ou `undefined` si la ligne ne peut pas s'en passer. */
-function valeurManquante(table: NomTable, champ: string): unknown {
-  // Toutes les caractéristiques sont facultatives : la pièce, et ce qui y renvoie, est gardée.
-  if (table === 'piecesPerso' && champ === 'caracteristiques') return {};
-  const schemas: Record<string, { safeParse(valeur: unknown): { success: boolean } }> = SCHEMAS_LIGNES[table].shape;
-  return Object.hasOwn(schemas, champ) && schemas[champ].safeParse(null).success ? null : undefined;
-}
-
-/** Garde tout ce qui peut l'être, et note ce qui manque. */
-function trier(tout: Record<NomTable, LigneBrute[]>) {
-  const controler = creerControle();
-  const signalements: Signalement[] = [];
-
-  /** Rend la ligne à écrire, ou `null` si elle doit être écartée. */
-  function reparer(table: NomTable, brute: LigneBrute): LigneBrute | null {
-    const id = identifier(brute);
-    const vides: Signalement[] = [];
-    let ligne = brute;
-    for (;;) {
-      const insalubre = Object.keys(ligne).find((colonne) => !estJsonSain(ligne[colonne], PROFONDEUR_COLONNE));
-      const champ = insalubre ?? controler(table, ligne);
-      if (champ === null) {
-        signalements.push(...vides);
-        return ligne;
-      }
-      const remplacement = valeurManquante(table, champ);
-      if (remplacement === undefined || vides.some((vide) => vide.champ === champ)) {
-        signalements.push({ table, id, champ, effet: 'ligne_ecartee' });
-        return null;
-      }
-      vides.push({ table, id, champ, effet: 'champ_vide' });
-      ligne = { ...ligne, [champ]: remplacement };
-    }
+/** Les données dépassent la taille maximale, même sans aucune photo. `cle` : texte à afficher. */
+export class ErreurExportTropGros extends Error {
+  readonly cle = 'sauvegarde.export.trop_gros';
+  constructor() {
+    super('Sauvegarde impossible : données au-delà de la taille maximale.');
+    this.name = 'ErreurExportTropGros';
   }
-
-  const donnees = {} as Record<NomTable, LigneBrute[]>;
-  for (const table of NOMS_TABLES) {
-    donnees[table] = tout[table].map((ligne) => reparer(table, ligne)).filter((ligne) => ligne !== null);
-  }
-  // Chaque ligne a passé le schéma de sa table.
-  return { donnees: donnees as unknown as Sauvegarde['donnees'], signalements };
 }
 
-/** Niveau d'une colonne dans le fichier : racine, `donnees`, table, ligne. */
-const PROFONDEUR_COLONNE = 4;
+/** `atelier-fpv-2026-12-25-2115.atelierfpv.json` : l'heure évite de remplacer une sauvegarde du même jour. */
+function nommerFichier({ jour, heure_ms }: DateHeureLocale): string {
+  const [date, heure] = new Date(jour * MS_PAR_JOUR + heure_ms).toISOString().split('T');
+  return `atelier-fpv-${date}-${heure.slice(0, 5).replace(':', '')}.atelierfpv.json`;
+}
+
+type Quad = Sauvegarde['donnees']['quads'][number];
+
+/** Quads non archivés d'abord, puis modifiés le plus récemment d'abord. */
+const parPriorite = (a: Quad, b: Quad) =>
+  a.archive - b.archive || Date.parse(b.modifie_le) - Date.parse(a.modifie_le);
+
+/** Ajoute les photos tant que le fichier tient ; `place` est ce qui reste une fois les données écrites. */
+function choisirPhotos(quads: readonly Quad[], photos: ReadonlyMap<string, string>, place: number) {
+  const gardees = new Map<string, string>();
+  let reste = place;
+  for (const quad of [...quads].sort(parPriorite)) {
+    const photo = photos.get(quad.id);
+    if (!estPhotoValide(photo)) continue;
+    // Clé, valeur et ponctuation, plus le chemin rendu au quad ; le manque retiré n'est pas déduit.
+    const cout = quad.id.length + photo.length + 6 + JSON.stringify(quad.photo_chemin).length;
+    if (cout > reste) continue;
+    reste -= cout;
+    gardees.set(quad.id, photo);
+  }
+  return gardees;
+}
 
 /**
- * Lit toute la base et rend le contenu du fichier. Échoue plutôt que de rendre un fichier
- * que l'import refuserait (par exemple trop gros).
+ * Lit toute la base et rend le contenu du fichier. Les données passent avant les photos.
+ * Échoue plutôt que de rendre un fichier que l'import ne relirait pas à l'identique.
  */
 export async function exporterSauvegarde(
   depots: Pick<Depots, 'sauvegarde'>,
-  { versionAppli, versionCatalogue, exporteLe, photos }: OptionsExport,
+  { versionAppli, versionCatalogue, exporteLe, momentLocal, photos }: OptionsExport,
+  { tailleMax = TAILLE_MAX } = {},
 ): Promise<Export> {
-  const { donnees, signalements } = trier(await depots.sauvegarde.lireTout());
+  const { donnees, manques: manquesDonnees } = trier(await depots.sauvegarde.lireTout());
 
-  const photosGardees: Record<string, string> = {};
-  const photosAbsentes: string[] = [];
-  for (const quad of donnees.quads) {
-    const photo = photos.get(quad.id);
-    if (estPhotoValide(photo)) photosGardees[quad.id] = photo;
-    else if (photo !== undefined || quad.photo_chemin !== null) photosAbsentes.push(quad.id);
+  function construire(gardees: ReadonlyMap<string, string>): Sauvegarde {
+    const absente = (quad: Quad) => !gardees.has(quad.id) && (photos.has(quad.id) || quad.photo_chemin !== null);
+    return {
+      format: FORMAT,
+      versionFormat: VERSION_FORMAT,
+      versionAppli,
+      versionCatalogue,
+      exporteLe,
+      manques: [...manquesDonnees, ...donnees.quads.filter(absente).map(photoManquante)],
+      donnees: {
+        ...donnees,
+        quads: donnees.quads.map((quad) => (absente(quad) ? { ...quad, photo_chemin: null } : quad)),
+      },
+      photos: Object.fromEntries(gardees),
+    };
   }
 
-  const sauvegarde: Sauvegarde = {
-    format: FORMAT,
-    versionFormat: VERSION_FORMAT,
-    versionAppli,
-    versionCatalogue,
-    exporteLe,
-    donnees,
-    photos: photosGardees,
-  };
+  const sansPhoto = JSON.stringify(construire(new Map())).length;
+  if (sansPhoto > tailleMax) throw new ErreurExportTropGros();
+  const sauvegarde = construire(choisirPhotos(donnees.quads, photos, tailleMax - sansPhoto));
+
   const contenu = JSON.stringify(sauvegarde);
   const relecture = analyserSauvegarde(contenu);
-  if (!relecture.valide) {
-    throw new Error(`Sauvegarde non relisible : ${JSON.stringify(relecture.refus)}`);
+  const { manques } = sauvegarde;
+  if (
+    !relecture.valide ||
+    relecture.trouves.length > 0 ||
+    JSON.stringify(relecture.dejaNotes) !== JSON.stringify(manques)
+  ) {
+    throw new Error(`Sauvegarde non relisible : ${relecture.valide ? 'nouveaux manques' : relecture.refus}`);
   }
-  return {
-    nomFichier: `atelier-fpv-${exporteLe.slice(0, 10)}.atelierfpv.json`,
-    contenu,
-    signalements,
-    photosAbsentes,
-  };
+  return { nomFichier: nommerFichier(momentLocal), contenu, manques };
 }

@@ -118,12 +118,13 @@
   },
   "sauvegarde": {
     "refus": {
-      "trop_gros": "Ce fichier est trop gros pour être une sauvegarde d'Atelier FPV. Tes données n'ont pas changé.",
-      "illisible": "Ce fichier est abîmé ou incomplet. Tes données n'ont pas changé.",
-      "autre_appli": "Ce fichier n'est pas une sauvegarde d'Atelier FPV. Tes données n'ont pas changé.",
-      "version_recente": "Cette sauvegarde vient d'une version plus récente de l'appli. Mets l'appli à jour, puis réessaie. Tes données n'ont pas changé.",
-      "etat_inconnu": "Sauvegarde refusée : l'état d'une batterie n'est pas reconnu ({{table}}, ligne {{ligne}}). Tes données n'ont pas changé.",
-      "donnee_invalide": "Sauvegarde refusée : une donnée n'est pas valable ({{table}}, ligne {{ligne}}, champ {{champ}}). Tes données n'ont pas changé."
+      "trop_gros": "Ce fichier est trop gros pour que l'appli puisse le lire. Tes données n'ont pas changé.",
+      "illisible": "Ce fichier est abîmé ou incomplet : l'appli ne peut pas le lire. Si tu as une autre copie de ta sauvegarde, essaie-la. Tes données n'ont pas changé.",
+      "autre_appli": "Ce fichier n'est pas une sauvegarde d'Atelier FPV. Choisis un fichier dont le nom contient « atelierfpv ». Tes données n'ont pas changé.",
+      "version_recente": "Cette sauvegarde vient d'une version plus récente de l'appli. Mets l'appli à jour, puis réessaie. Tes données n'ont pas changé."
+    },
+    "export": {
+      "trop_gros": "Sauvegarde impossible : tes données dépassent la taille maximale du fichier. Rien n'a été effacé."
     }
   }
 }

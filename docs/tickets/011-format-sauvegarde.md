@@ -12,55 +12,61 @@ Construire le fichier de sauvegarde à partir de la base, et le réimporter sans
 ## Critères d'acceptation
 - [x] Le fichier contient les 12 tables ; une table ou une colonne oubliée fait échouer un test.
 - [x] Aller-retour : base remplie dans toutes les tables → fichier → base vide → bases identiques, ordre des lignes compris.
-- [x] Validation complète avant toute écriture ; chaque refus donne une clé de texte.
+- [x] Lecture et tri complets avant toute écriture ; chaque refus donne une clé de texte.
+- [x] Fichier lisible mais abîmé : le reste est importable, et les manques sont rendus avant la confirmation (réponse 2 du PO).
 - [x] Import = remplacement complet, dans une seule transaction : une erreur au milieu laisse la base intacte.
 - [x] Version plus récente refusée, version plus ancienne convertie par des fonctions pures.
-- [x] Fichiers hostiles refusés : JSON tronqué, trop gros, trop imbriqué, mauvais type, version inconnue, clés ou identifiants en double, renvois vers une ligne absente, `__proto__`, nombre infini.
-- [x] État de batterie inconnu refusé avec un message dédié ; `code` de batterie validé.
+- [x] Fichiers hostiles refusés : JSON tronqué, trop gros, trop imbriqué, version inconnue, clés en double, `__proto__`, nombre infini. Mauvais type, identifiant en double ou renvoi vers une ligne absente : ligne ou champ écarté et noté.
+- [x] État de batterie inconnu ou `code` non valable : batterie écartée, avec son historique, et nommée ; jamais reclassée.
 - [x] À l'export, toute donnée illisible est signalée, jamais omise en silence.
 - [x] La batterie importée est identique à l'originale, marque « chargée » et événements compris.
 
 ## Réalisation (2026-12-25)
 
 ### Fichiers
-- `src/sauvegarde/export.ts` : `exporterSauvegarde(depots, options)` rend `{ nomFichier, contenu, signalements, photosAbsentes }`.
-- `src/sauvegarde/import.ts` : `analyserSauvegarde(texte)` (pur, sans la base), puis `importerSauvegarde(depots, sauvegarde, cheminsPhotos)`. La confirmation du pilote se place entre les deux.
+- `src/sauvegarde/export.ts` : `exporterSauvegarde(depots, options)` rend `{ nomFichier, contenu, manques }`.
+- `src/sauvegarde/import.ts` : `analyserSauvegarde(texte)` (pur, sans la base) rend un refus, ou `{ sauvegarde, dejaNotes, trouves }` ; puis `importerSauvegarde(depots, analyse, { cheminsPhotos, maintenant })`. La confirmation du pilote se place entre les deux.
+- `src/sauvegarde/tri.ts` : tri des données abîmées, le même à l'export et à l'import.
 - `src/sauvegarde/format.ts` (schémas zod, renvois, unicités), `controle.ts` (contrôles communs à l'export et à l'import), `migrations.ts` (conversions de format, aucune pour l'instant).
 - `src/donnees/depots/sauvegarde.ts` : nouveau dépôt, `lireTout` et `remplacerTout`. **Ajout dans `src/donnees`**, avec deux lignes dans `depots/index.ts` ; aucun dépôt existant modifié.
-- `src/i18n/fr.json` : bloc `sauvegarde.refus` (6 textes).
+- `src/i18n/fr.json` : 4 textes `sauvegarde.refus.*` et `sauvegarde.export.trop_gros`. Les textes des manques sont à ajouter au 031, avec l'écran.
 - Tests : `tests/sauvegarde/`, `tests/jeux/atelier.ts`.
 
 ### Choix
 - **Lecture directe des tables, par `rowid`**, sans passer par les listes des autres dépôts : l'ordre d'enregistrement est gardé et rien n'est recalculé à l'import (`chargee_depuis`, `modifie_le`).
-- **Données illisibles à l'export** : un champ facultatif abîmé est vidé, sinon la ligne est écartée avec celles qui en dépendent. Chaque cas est dans `signalements`. Une pièce perso aux caractéristiques illisibles garde son nom, son poids et son prix.
-- L'export relit son propre fichier et échoue plutôt que d'en rendre un que l'import refuserait.
+- **Données abîmées** : un champ facultatif abîmé est vidé, sinon la ligne est écartée avec celles qui en dépendent. Chaque cas est dans les manques. Une pièce perso aux caractéristiques illisibles garde son nom, son poids et son prix.
+- L'export relit son propre fichier et échoue s'il est refusé, si un nouveau manque apparaît ou si les manques notés ne se relisent pas à l'identique.
+- Un champ inconnu dans une ligne est retiré et noté avec le champ « ? » : son nom vient du fichier, il n'est pas repris. Même « ? » pour une ligne qui n'est pas un objet. Une entrée abîmée de `manques` a `table`, `id` et `nom` à `null`.
+- Doublon (identifiant, code de batterie, rôle, réglage) : la première ligne est gardée, les suivantes sont écartées et notées.
+- Quand une photo est absente, `photo_chemin` est vidé dans le fichier. À l'import, un chemin sans photo est donc une photo perdue depuis, et compte comme un manque trouvé.
+- Photos à l'export : une photo qui ne tient pas est sautée, les suivantes sont essayées.
 - **Chemin des photos** : celui du fichier vient de l'autre téléphone (ou d'un fichier piégé), il n'est jamais repris. L'appelant range les photos avant l'import et donne leurs chemins ; une photo oubliée est une erreur.
 - Une pièce du catalogue inconnue est acceptée : le fichier peut venir d'un catalogue plus récent.
 - Les instantanés des quads ne sont contrôlés que sur leurs champs communs, pour qu'un ancien instantané ne bloque jamais une sauvegarde.
-- **Règle pour la suite** : une modification des tables ou de `schemasCaracteristiques` qui refuserait une ancienne sauvegarde demande une nouvelle version de format et sa conversion. `tests/sauvegarde/reference-v1.json` le vérifie, dans la limite des données qu'il contient ; ne jamais le régénérer.
+- **Règle pour la suite** : une modification des tables ou de `schemasCaracteristiques` qui refuserait une ancienne sauvegarde demande une nouvelle version de format et sa conversion. `tests/sauvegarde/reference-v1.json` le vérifie, dans la limite des données qu'il contient ; ne jamais le régénérer (`"manques": []` ajouté à la main le 2026-12-25, avant toute diffusion).
 
 ### Remarques de la revue du 009
 - M1 : toutes les opérations de l'import sont attendues, dans une seule transaction.
-- M2 : `code`, `etat` et `archive` validés avant écriture. M3 : `NaN` et infinis refusés à l'import, vidés ou écartés et signalés à l'export. M7 : ordre conservé.
+- M2 : `code`, `etat` et `archive` validés avant écriture. M3 : `NaN` et infinis refusés à l'import, vidés ou écartés et notés à l'export. M7 : ordre conservé.
 - M4, M5, M6 : hors de ce ticket.
 
 ### Comment tester
 `npx jest tests/sauvegarde`, puis `npm run verifier`.
 
 ### Résultats (Windows)
-- Types et lint : 0 erreur. **32 suites, 739 tests verts**, dont 92 pour ce ticket ; 100 % des lignes de `src/sauvegarde` et du nouveau dépôt.
-- `expo-doctor` : 19/20 (versions correctives d'Expo, cause connue, corrigée sur `develop` par le 036), donc `npm run verifier` se termine en erreur.
-- 11 contre-épreuves (ordre, transaction, renvois, unicité, `__proto__`, infini, clés en double, code, signalement, chemin de photo, événements), toutes détectées ; code restauré.
-- Fichier de 15 Mo (100 photos, 10 000 cycles), sur PC avec sql.js : export 0,24 s, validation 0,08 s, import 0,23 s.
+Après les réponses du PO :
+- `npm run verifier` passe entièrement : types et lint 0 erreur, **35 suites, 867 tests verts** dont 152 pour ce ticket, `expo-doctor` 20/20. 100 % des lignes de `src/sauvegarde` et du nouveau dépôt.
+- 12 contre-épreuves (manques non notés, état reclassé, date de dernière sauvegarde, priorité et coût des photos, relecture, transaction…), toutes détectées ; code restauré. 11 autres sur la première version.
+- Mesure de la première version, non refaite : fichier de 15 Mo (100 photos, 10 000 cycles), sur PC avec sql.js, moins de 0,3 s par étape.
 
 ## À la fusion du 035
-Essayé le 2026-12-25 dans une copie jetable du 035 (dae330f) avec les fichiers de ce ticket : types sans erreur, 270 tests de `tests/sauvegarde` et `tests/donnees` verts. Aucun ajustement de code attendu.
-- Les nouvelles formes de `batteries.lister()`, `batteriesDuQuad()`, `cycles.lister()` et `listerEvenements()` n'ont pas d'effet : l'export ne les utilise pas. Une batterie à l'état inconnu est déjà signalée.
+Essayé le 2026-12-25 dans une copie jetable du 035 (dae330f) avec la première version de ce ticket (non refait depuis ; le dépôt de sauvegarde n'a pas changé) : types sans erreur, 270 tests de `tests/sauvegarde` et `tests/donnees` verts. Aucun ajustement de code attendu.
+- Les nouvelles formes de `batteries.lister()`, `batteriesDuQuad()`, `cycles.lister()` et `listerEvenements()` n'ont pas d'effet : l'export ne les utilise pas. Une batterie à l'état inconnu est déjà notée.
 - Relancer `tests/sauvegarde` après la fusion : le test « +1 » puis « -1 » après import n'éprouve vraiment les dépôts qu'avec le 035. Avant, « +1 » ne touche pas à la marque.
 - Conflits possibles seulement dans `docs/tests.md`.
 
 ## À confirmer par le PO
-Questions tranchées le 2026-12-25, réponses à la section suivante.
+Questions posées sur la première version, tranchées le 2026-12-25 : la section suivante fait foi, et le code la suit.
 1. **Textes** `sauvegarde.refus.*` de `fr.json` : proposés ici, aucun n'était fixé. Les deux derniers affichent le nom technique de la table et du champ (« batteries, ligne 2, champ code »).
 2. Un fichier avec **une seule** donnée non valable est refusé en entier, y compris pour une photo abîmée : jamais d'import partiel.
 3. Export d'une base abîmée : le fichier est produit, et l'écran 031 devra dire ce qui manque. Le fichier lui-même ne note pas qu'il est incomplet ; l'ajouter plus tard demanderait une version 2 du format.
@@ -132,6 +138,9 @@ Date et heure **du téléphone** : `atelier-fpv-2026-12-25-2115.atelierfpv.json`
 
 ## Pour le ticket 031
 - Vérifier la taille du fichier (`TAILLE_MAX`) avant de le lire.
+- Donner `momentLocal` avec `fuseauDuTelephone.versLocal`, pris au même instant qu'`exporteLe`.
+- Après un export réussi, écrire `derniere_sauvegarde`.
+- Une photo que le téléphone n'arrive pas à ranger (`null` dans `cheminsPhotos`) n'est pas un manque du fichier : à dire à part.
 - Ne pas filtrer les fichiers sur leur extension : un partage peut les renommer.
 - Conseiller d'exporter avant d'importer si le téléphone contient déjà des données (architecture, risques).
 - Afficher les manques, après l'export comme avant la confirmation de l'import. Au-delà de 10 lignes, les 10 premières puis `sauvegarde.manque.autres`. Une ligne par quad ou batterie, pas une par cycle. Les batteries d'abord.

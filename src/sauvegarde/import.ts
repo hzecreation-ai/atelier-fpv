@@ -1,30 +1,39 @@
 /**
- * Import d'une sauvegarde (SAV-2) en deux temps : `analyserSauvegarde` valide tout le fichier sans
- * toucher à la base ; après la confirmation du pilote, `importerSauvegarde` remplace ses données.
+ * Import d'une sauvegarde (SAV-2) en deux temps : `analyserSauvegarde` valide et trie tout le fichier
+ * sans toucher à la base ; après la confirmation du pilote, `importerSauvegarde` remplace ses données.
  */
 import type { Depots } from '@/donnees/depots';
-import { NOMS_TABLES, type NomTable } from '@/donnees/depots/sauvegarde';
+import type { CleReglage } from '@/donnees/depots/reglages';
+import type { DonneesPilote } from '@/donnees/depots/sauvegarde';
 
-import { aCleEnDouble, creerControle, estJsonSain } from './controle';
-import { FORMAT, schemaEnveloppe, TAILLE_MAX, VERSION_FORMAT, type Sauvegarde } from './format';
+import { aCleEnDouble, estJsonSain } from './controle';
+import {
+  estPhotoValide,
+  FORMAT,
+  type Manque,
+  MANQUE_ANONYME,
+  type Sauvegarde,
+  schemaEnveloppe,
+  schemaManque,
+  TAILLE_MAX,
+  VERSION_FORMAT,
+} from './format';
 import { type Fichier, MIGRATIONS_FORMAT, migrerFichier } from './migrations';
+import { photoManquante, trier } from './tri';
 
-/** Clé de `fr.json` à afficher, avec de quoi situer le problème (jamais le contenu du fichier). */
-export type Refus =
-  | {
-      cle:
-        | 'sauvegarde.refus.trop_gros'
-        | 'sauvegarde.refus.illisible'
-        | 'sauvegarde.refus.autre_appli'
-        | 'sauvegarde.refus.version_recente';
-    }
-  | {
-      cle: 'sauvegarde.refus.etat_inconnu' | 'sauvegarde.refus.donnee_invalide';
-      /** `ligne` commence à 1. */
-      parametres: { table: NomTable; ligne: number; champ: string };
-    };
+/** Clé de `fr.json` à afficher quand le fichier n'est pas lisible dans son ensemble. */
+export type Refus = `sauvegarde.refus.${'trop_gros' | 'illisible' | 'autre_appli' | 'version_recente'}`;
 
-export type Analyse = { valide: true; sauvegarde: Sauvegarde } | { valide: false; refus: Refus };
+export interface AnalyseValide {
+  valide: true;
+  /** Seulement ce qui peut être importé. */
+  sauvegarde: Sauvegarde;
+  /** Manques que l'export avait notés dans le fichier. */
+  dejaNotes: Manque[];
+  /** Manques trouvés à la lecture : le fichier a été abîmé depuis. */
+  trouves: Manque[];
+}
+export type Analyse = AnalyseValide | { valide: false; refus: Refus };
 
 const refuser = (refus: Refus): Analyse => ({ valide: false, refus });
 
@@ -36,79 +45,111 @@ function lireJson(texte: string): unknown {
   }
 }
 
-/** Valide un fichier en entier. Ne lève pas d'erreur et n'écrit rien, quel que soit le contenu. */
+/**
+ * Lit un fichier en entier. Ne lève pas d'erreur et n'écrit rien, quel que soit le contenu.
+ * Les deux listes de manques sont à montrer au pilote **avant** sa confirmation.
+ */
 export function analyserSauvegarde(
   contenu: string,
   { version = VERSION_FORMAT, migrations = MIGRATIONS_FORMAT } = {},
 ): Analyse {
-  if (contenu.length > TAILLE_MAX) return refuser({ cle: 'sauvegarde.refus.trop_gros' });
+  if (contenu.length > TAILLE_MAX) return refuser('sauvegarde.refus.trop_gros');
   // Un passage par un PC peut ajouter une marque d'ordre des octets, que JSON.parse refuse.
   const texte = contenu.startsWith('\uFEFF') ? contenu.slice(1) : contenu;
   const brut = lireJson(texte);
-  if (brut === undefined) return refuser({ cle: 'sauvegarde.refus.illisible' });
+  if (brut === undefined) return refuser('sauvegarde.refus.illisible');
   if (typeof brut !== 'object' || brut === null || (brut as Fichier).format !== FORMAT) {
-    return refuser({ cle: 'sauvegarde.refus.autre_appli' });
+    return refuser('sauvegarde.refus.autre_appli');
   }
-  if (!estJsonSain(brut) || aCleEnDouble(texte)) return refuser({ cle: 'sauvegarde.refus.illisible' });
+  if (!estJsonSain(brut) || aCleEnDouble(texte)) return refuser('sauvegarde.refus.illisible');
 
   const { versionFormat } = brut as Fichier;
   if (!Number.isSafeInteger(versionFormat) || (versionFormat as number) < 1) {
-    return refuser({ cle: 'sauvegarde.refus.illisible' });
+    return refuser('sauvegarde.refus.illisible');
   }
-  if ((versionFormat as number) > version) return refuser({ cle: 'sauvegarde.refus.version_recente' });
+  if ((versionFormat as number) > version) return refuser('sauvegarde.refus.version_recente');
 
   let fichier: Fichier;
   try {
     fichier = migrerFichier(brut as Fichier, versionFormat as number, version, migrations);
   } catch {
     // Une étape de conversion n'a pas trouvé la forme attendue.
-    return refuser({ cle: 'sauvegarde.refus.illisible' });
+    return refuser('sauvegarde.refus.illisible');
   }
-  return controlerContenu(fichier);
+  return trierContenu(fichier);
 }
 
-function controlerContenu(fichier: Fichier): Analyse {
+const compter = (donnees: Record<string, readonly unknown[]>) =>
+  Object.values(donnees).reduce((total, lignes) => total + lignes.length, 0);
+
+function trierContenu(fichier: Fichier): Analyse {
   const enveloppe = schemaEnveloppe.safeParse(fichier);
-  if (!enveloppe.success) return refuser({ cle: 'sauvegarde.refus.illisible' });
+  if (!enveloppe.success) return refuser('sauvegarde.refus.illisible');
+  const { donnees: brutes, photos: photosBrutes, manques: manquesBruts, ...entete } = enveloppe.data;
 
-  const controler = creerControle();
-  for (const table of NOMS_TABLES) {
-    for (const [index, ligne] of enveloppe.data.donnees[table].entries()) {
-      const champ = controler(table, ligne);
-      if (champ === null) continue;
-      const etat = table === 'batteries' ? champ === 'etat' : table === 'evenementsBatteries' && champ === 'valeur';
-      return refuser({
-        cle: etat ? 'sauvegarde.refus.etat_inconnu' : 'sauvegarde.refus.donnee_invalide',
-        parametres: { table, ligne: index + 1, champ },
-      });
+  const { donnees, manques: trouves } = trier(brutes);
+  if (compter(brutes) > 0 && compter(donnees) === 0) return refuser('sauvegarde.refus.illisible');
+
+  // Une photo dont le quad n'est pas dans les données est ignorée.
+  const photos: Record<string, string> = {};
+  const quads = donnees.quads.map((quad) => {
+    const photo = Object.hasOwn(photosBrutes, quad.id) ? photosBrutes[quad.id] : undefined;
+    if (estPhotoValide(photo)) {
+      photos[quad.id] = photo;
+      return quad;
     }
-  }
+    // L'export vide `photo_chemin` quand il note l'absence d'une photo : ici, elle s'est perdue depuis.
+    if (photo !== undefined || quad.photo_chemin !== null) trouves.push(photoManquante(quad));
+    return { ...quad, photo_chemin: null };
+  });
 
-  const sauvegarde = enveloppe.data as unknown as Sauvegarde;
-  const quads = new Set(sauvegarde.donnees.quads.map((quad) => quad.id));
-  if (Object.keys(sauvegarde.photos).some((quadId) => !quads.has(quadId))) {
-    return refuser({ cle: 'sauvegarde.refus.illisible' });
-  }
-  return { valide: true, sauvegarde };
+  const dejaNotes = manquesBruts.map((manque): Manque => {
+    const lu = schemaManque.safeParse(manque);
+    return lu.success ? lu.data : MANQUE_ANONYME;
+  });
+  const sauvegarde: Sauvegarde = { ...entete, donnees: { ...donnees, quads }, photos, manques: dejaNotes };
+  return { valide: true, sauvegarde, dejaNotes, trouves };
+}
+
+const DERNIERE_SAUVEGARDE: CleReglage = 'derniere_sauvegarde';
+
+/**
+ * La valeur du fichier est celle de la sauvegarde d'avant. Après l'import, la dernière sauvegarde est
+ * ce fichier lui-même ; s'il est incomplet, le réglage est effacé pour que le pilote en refasse une.
+ */
+function reglagesImportes({ sauvegarde, dejaNotes, trouves }: AnalyseValide, maintenant: string) {
+  const reglages: DonneesPilote['reglages'] = sauvegarde.donnees.reglages.filter((r) => r.cle !== DERNIERE_SAUVEGARDE);
+  if (dejaNotes.length + trouves.length > 0) return reglages;
+  const futur = Date.parse(sauvegarde.exporteLe) > Date.parse(maintenant);
+  return [...reglages, { cle: DERNIERE_SAUVEGARDE, valeur: futur ? maintenant : sauvegarde.exporteLe }];
+}
+
+export interface OptionsImport {
+  /**
+   * Où l'appelant a rangé chaque photo du fichier, **avant** l'import (une transaction n'attend que
+   * la base) ; `null` si l'écriture d'une photo a échoué. Le chemin noté dans le fichier est celui
+   * de l'ancien téléphone : il n'est jamais repris.
+   */
+  cheminsPhotos: ReadonlyMap<string, string | null>;
+  /** Date et heure de l'import, ISO 8601 UTC. */
+  maintenant: string;
 }
 
 /**
  * Remplace **toutes** les données du pilote, tout ou rien. À n'appeler qu'après sa confirmation,
- * avec une sauvegarde rendue par `analyserSauvegarde`.
- *
- * `cheminsPhotos` : où l'appelant a rangé chaque photo du fichier, **avant** cet appel (une
- * transaction n'attend que la base) ; `null` si l'écriture d'une photo a échoué. Le chemin noté
- * dans le fichier est celui de l'ancien téléphone : il n'est jamais repris.
+ * avec le résultat d'`analyserSauvegarde`.
  */
 export async function importerSauvegarde(
   depots: Pick<Depots, 'sauvegarde'>,
-  { donnees, photos }: Sauvegarde,
-  cheminsPhotos: ReadonlyMap<string, string | null>,
+  analyse: AnalyseValide,
+  { cheminsPhotos, maintenant }: OptionsImport,
 ): Promise<void> {
+  const { donnees, photos } = analyse.sauvegarde;
   const oubliee = Object.keys(photos).find((quadId) => !cheminsPhotos.has(quadId));
   if (oubliee !== undefined) throw new Error(`Photo du fichier non traitée : quad ${oubliee}`);
   await depots.sauvegarde.remplacerTout({
     ...donnees,
     quads: donnees.quads.map((quad) => ({ ...quad, photo_chemin: cheminsPhotos.get(quad.id) ?? null })),
+    reglages: reglagesImportes(analyse, maintenant),
   });
 }
