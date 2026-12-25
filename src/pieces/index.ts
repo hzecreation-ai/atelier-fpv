@@ -24,6 +24,14 @@ import {
   type ValeursPilote,
 } from './correction';
 
+export {
+  ajouterPiece,
+  ErreurPieceInvalide,
+  modifierPieceAjoutee,
+  remettrePieceAjoutee,
+  retirerPieceAjoutee,
+  type PieceAjoutee,
+} from './ajout';
 export { CHAMPS_LIES, type ValeursPilote } from './correction';
 
 export type PieceDeCategorie<C extends CategoriePiece> = Extract<Piece, { categorie: C }>;
