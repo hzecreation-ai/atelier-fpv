@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.10",
+  "versionCatalogue": "2026.12.11",
   "pieces": [
     {
       "id": "vtx-speedybee-tx-ultra",
@@ -650,16 +650,13 @@
       "poids_g": 4.9,
       "caracteristiques": {
         "s_min": 1,
-        "s_max": 3,
-        "tension_min_v": 3,
-        "tension_max_v": 12.6,
-        "entraxe_mm": [25.5, 25.5]
+        "s_max": 3
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.hd-zero.com/product-page/hdzero-whoop-lite-v2-vtx",
         "urls_complementaires": ["https://webleedfpv.com/products/hdzero-whoop-lite-vtx"],
-        "remarque": "Poids avec câbles (4,6 g sans), colonne « Whoop Lite » de la page du Whoop V2. Entraxe et tension écrits une seule fois pour les deux modèles ; WebleedFPV publie 1-3S et « 25.5x25.2 ».",
+        "remarque": "Poids avec câbles (4,6 g sans), colonne « Whoop Lite » de la page du Whoop V2. Entraxe et tension écrits seulement pour le V2 : non remplis. 1-3S d’après WebleedFPV, qui publie aussi un entraxe « 25.5x25.2 », faute probable.",
         "verifie_le": "2026-12-25"
       }
     },

@@ -10,12 +10,11 @@ it('Rush Tank Solo : poids du fabricant, annoncé sans câble', () => {
   });
 });
 
-it('HDZero Whoop Lite : poids avec ses fils, entraxe et tension du fabricant', () => {
-  expect(catalogue.pieceParId('vtx-hdzero-whoop-lite')).toMatchObject({
-    poids_g: 4.9,
-    caracteristiques: { s_min: 1, s_max: 3, tension_min_v: 3, tension_max_v: 12.6, entraxe_mm: [25.5, 25.5] },
-    source: { type: 'fabricant' },
-  });
+it('HDZero Whoop Lite : poids avec ses fils ; entraxe et tension absents, publiés seulement pour le V2', () => {
+  const piece = catalogue.pieceParId('vtx-hdzero-whoop-lite');
+  expect(piece).toMatchObject({ poids_g: 4.9, source: { type: 'fabricant' } });
+  // Égalité stricte : ni `entraxe_mm`, ni `tension_min_v`, ni `tension_max_v`.
+  expect(piece?.caracteristiques).toStrictEqual({ s_min: 1, s_max: 3 });
 });
 
 it.each([

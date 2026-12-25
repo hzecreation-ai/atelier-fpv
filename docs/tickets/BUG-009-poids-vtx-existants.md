@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant les lots 041-2 et 041-4, dont les sites de fabricants sont redevenus lisibles.
 - Gravité : faible (moins de 1 g par quad), mais un chiffre faux décrédibilise le catalogue.
-- Statut : **à corriger** (2026-12-25), revue + QA rouge (I1 seul)
+- Statut : **terminé** (2026-12-25), revue + QA verte
 - Branche : `fix/BUG-009-poids-existants`
 
 ## Constat
@@ -29,7 +29,7 @@ Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 | Pièce | Décision | Texte lu |
 |---|---|---|
 | `vtx-rush-tank-solo-1-6w` | 11,4 → **12 g**, source Rush, réserve `poids_sans_cable` | « Weight: 12g (without cable) » |
-| `vtx-hdzero-whoop-lite` | 4,5 → **4,9 g** avec câbles, comme le Whoop V2 ; source HDZero ; entraxe 25,5 mm et 3-12,6 V ajoutés | « 4.9 g (4.6 g w/o wires) », colonne « Whoop Lite » |
+| `vtx-hdzero-whoop-lite` | 4,5 → **4,9 g** avec câbles, comme le Whoop V2 ; source HDZero ; 1-3S gardé, entraxe et tension absents | « 4.9 g (4.6 g w/o wires) », colonne « Whoop Lite » |
 | `chassis-axisflying-manta-5` | 133 → **175 g**, réserves `poids_avec_tpu` et `poids_approche` (PO) | voir ci-dessous |
 | `chassis-speedybee-master-5-v2` | **140 g** gardés ; réserve `poids_sans_tpu` enlevée, `poids_approche` seule ; entraxe moteur 16 mm ajouté (PO) | voir ci-dessous |
 | `recepteur-happymodel-es900-dual-rx` | marque « Happymodel » | – |
@@ -40,7 +40,7 @@ Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 - **Autres erreurs des fiches 041-1 à 041-4** : aucune autre à corriger (Nazgul XL5 : aucun écart).
 
 ### Points d'attention pour la revue
-- **Whoop Lite** : dans le tableau de HDZero, l'entraxe et la tension ne sont écrits que pour le V2, la case du Lite est vide. Lu comme « identique » : c'est notre déduction, appuyée par la boutique (1-3S, « 25.5x25.2 »).
+- **Whoop Lite** : dans le tableau de HDZero, l'entraxe et la tension ne sont écrits que pour le V2, la case du Lite est vide : champs laissés absents. 1-3S vient de la boutique.
 - **Tank Solo** : Rush ne parle pas en S ; 2-8S reste celui de Pyrodrone, page non rouverte.
 - **Manta 5 et Master 5 V2** : retirés dans un premier commit, remis ensuite sur décision du PO. Un build existant avec la Manta 5 gagne 42 g : son temps de vol baisse (quad BlackBird V4 des tests : 6,1 → 5,7 min).
 - **À faire peser** par le pilote expérimenté, s'il les a : les deux châssis, avec et sans leurs pièces imprimées.
@@ -52,15 +52,15 @@ Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 ### Tests
 - `tests/domaine/catalogue-bug-009.test.ts`, 5 tests ; première version rouge avant la correction : valeurs, réserves des deux châssis, écriture des marques dans tout le catalogue.
 - `tests/domaine/catalogue-builds.test.ts` : poids, courant et temps du quad BlackBird V4 recalculés à la main avec 175 g.
-- Après la décision du PO : types et lint sans erreur, **82 suites, 3 852 tests verts** (suite lancée seule, aucun dépassement de 5 s). `expo-doctor` 20/20 et export Android et iOS réussis avant cette décision, non relancés depuis.
-- `versionCatalogue` non changé : à faire à la fusion.
+- Après la décision du PO : types et lint sans erreur, **82 suites, 3 852 tests verts** (suite lancée seule, aucun dépassement de 5 s). `expo-doctor` et export : relancés avec la correction de I1, en fin de fiche.
+- `versionCatalogue` : `2026.12.11` dans les neuf fichiers, après la revue.
 
 Non vérifié sur appareil. CI non exécutée.
 
 ## Revue + QA (2026-12-25)
 
 ### Première partie : VTX, marque, portée (commit 91a097e)
-**I1, important. Whoop Lite : l'entraxe de 25,5 mm et les 3-12,6 V ne sont pas prouvés, à enlever.**
+**I1, important, corrigé. Whoop Lite : l'entraxe de 25,5 mm et les 3-12,6 V ne sont pas prouvés, à enlever.**
 - Dans le tableau de HDZero, les cases « Mounting Pattern » et « Power Input » du Lite sont de vraies cases vides, ni fusionnées ni marquées « identique ». Ailleurs, la page n'écrit ces valeurs que pour le Whoop V2.
 - « Identique au V2 » est vraisemblable (mêmes 29 x 29 mm intérieurs), mais reste une déduction. La page générale « HDZero Whoop » du site ne publie aucun de ces chiffres en texte.
 - D'après la fiche, la boutique écrit « 25.5x25.2 », contradictoire ; page non rouverte par la QA.
@@ -129,3 +129,8 @@ Appliquer I1 : trois champs, la remarque et le test du Whoop Lite, puis la ligne
 
 ### Non vérifié
 Pyrodrone (2-8S du Tank Solo) et WebleedFPV (1-3S du Whoop Lite), non rouvertes. Appareil et CI.
+
+### Correction de I1 (2026-12-25)
+Les trois champs du Whoop Lite sont retirés, la remarque, le test et les deux passages de la fiche sont corrigés. Correction contrôlée par le chef de projet avant la fusion, sans nouvelle passe de QA.
+
+Types et lint sans erreur, **82 suites, 3 852 tests verts** (suite lancée seule), `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
