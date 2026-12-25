@@ -1,0 +1,19 @@
+{
+  "versionCatalogue": "2026.12.1",
+  "pieces": [
+    {
+      "id": "recepteur-geprc-elrs-nano",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po", "65mm", "75mm"],
+      "poids_g": 0.6,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-nano-receiver/",
+        "verifie_le": "2026-12-25"
+      }
+    }
+  ]
+}
