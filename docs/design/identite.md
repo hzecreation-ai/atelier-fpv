@@ -362,7 +362,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 
 Corrections de la relecture : `cal.prix.incomplet` devient `cal.prix.sans_prix` (la clé existe déjà dans le moteur, avec un autre sens) ; `cal.rapport.source_fiche` est supprimée (elle citait la fiche du fabricant même pour une valeur approchée ou saisie) ; `cal.vide` cite aussi l'ESC, sans lequel le poids n'est pas calculé ; l'échec d'un « +1 cycle » a son propre message.
 
-À reporter dans la planche `identite-a.html` : les bannières « gonflée » (composants et maquette §8) et le bouton « Noter un vol déjà fait » avec sa ligne d'aide.
+Reporté dans la planche `identite-a.html` le 2026-12-25 : les bannières « gonflée » (composants et maquette §8) et le bouton « Noter un vol déjà fait » avec sa ligne d'aide.
 
 ---
 
