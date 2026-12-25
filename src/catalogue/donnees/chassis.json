@@ -1321,6 +1321,180 @@
       }
     },
     {
+      "id": "chassis-five33-footy",
+      "categorie": "chassis",
+      "nom": "Footy",
+      "marque": "Five33",
+      "classes": ["5po"],
+      "poids_g": 123,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/five33-footy-frame-kit-hero-strap-mount",
+        "remarque": "Pile « 30x30 » saisie en 30,5 mm. Taille d'hélice, entraxe moteur et caméra non publiés.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flightone-skinny-kid",
+      "categorie": "chassis",
+      "nom": "Skinny Kid",
+      "marque": "FlightOne",
+      "classes": ["5po"],
+      "poids_g": 61,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/flightone-skinny-kid-racing-drone-frame/",
+        "remarque": "Version à bras « Beef Cake » de 5,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-foxeer-caesar-5",
+      "categorie": "chassis",
+      "nom": "Caesar 5\"",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 68,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/foxeer-5-caesar-racing-frame-t700/",
+        "remarque": "Poids annoncé « ~68g ». Taille d'hélice et entraxe moteur non publiés.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-odysseyaerials-hades",
+      "categorie": "chassis",
+      "nom": "Hades",
+      "marque": "OdysseyAerials",
+      "classes": ["5po"],
+      "poids_g": 152,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/hades-freestyle-frame/",
+        "remarque": "Poids annoncé « approx. 152g ». Hélice annoncée « 5 inch / 5.1 inch ». Caméra non publiée.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-transtec-freedom-hd",
+      "categorie": "chassis",
+      "nom": "Freedom HD",
+      "marque": "TransTEC",
+      "classes": ["5po"],
+      "poids_g": 122,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/transtec-freedom-hd-frame/",
+        "remarque": "Poids annoncé « ~122 g ». Taille d'hélice et caméra non publiées.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-bqe-bandolero-5",
+      "categorie": "chassis",
+      "nom": "Bandolero 5\"",
+      "marque": "BQE",
+      "classes": ["5po"],
+      "poids_g": 132,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/5-quadcopter-frames/bqe-bandolero-5-freestyle-frame/",
+        "remarque": "Poids annoncé « ~132 g ». Caméra « full-size or micro » : largeur non claire, non saisie. Entraxe moteur non publié.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-smoothstyle-smoothstyle-5",
+      "categorie": "chassis",
+      "nom": "SmoothStyle 5\"",
+      "marque": "SmoothStyle",
+      "classes": ["5po"],
+      "poids_g": 153,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/freestyle-frames/smoothstyle-5inch-freestyle-frame/",
+        "remarque": "Poids annoncé « approx weight 153g », avec la visserie seule. Caméra « nano, micro & DJI O3 » : largeur de la DJI non publiée, champ non saisi pour ne pas laisser croire à une liste complète.",
+        "reserves": ["poids_approche", "poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-ground-control-sky-yacht-5",
+      "categorie": "chassis",
+      "nom": "Sky Yacht 5\"",
+      "marque": "Ground Control",
+      "classes": ["5po"],
+      "poids_g": 120,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/5-quadcopter-frames/ground-control-sky-yacht-5-fpv-frame/",
+        "remarque": "Poids annoncé « approximately 120g when dry ». Entraxe moteur non publié.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-pirat-shorty-5",
+      "categorie": "chassis",
+      "nom": "Shorty 5\"",
+      "marque": "PIRAT",
+      "classes": ["5po"],
+      "poids_g": 128,
+      "caracteristiques": {
+        "helice_max_po": 5.2,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/pirat-shorty-5-fpv-drone-frame-kit/",
+        "remarque": "Poids annoncé « ~128 g ». Entraxe moteur et caméra non publiés.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
       "id": "chassis-iflight-aos-3-5-v5-1",
       "categorie": "chassis",
       "nom": "AOS 3.5 V5.1",
