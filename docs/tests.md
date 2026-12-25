@@ -115,6 +115,7 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
 | `src/domaine/calcul/courant-max.test.ts` | courant du tableau (même hélice, même S), sinon de la fiche ; tableaux abîmés |
 | `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
-| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 ; chaque message et chaque donnée manquante s'affiche sans trou |
+| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés) ; chaque message et chaque donnée manquante s'affiche sans trou |
+| `tests/domaine/compatibilite-revue.test.ts` | revue : 3,5 pouces, whoop tout-en-un (et ses variantes) et build volontairement mauvais, calculés à la main ; chaque champ abîmé un par un (jamais « ok », jamais d'alerte inventée ni masquée) ; 0,501 mm refusé ; 2 `it.failing` (B1, I1), à passer en `it` après correction |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.

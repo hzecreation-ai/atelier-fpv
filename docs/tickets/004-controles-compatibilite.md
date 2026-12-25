@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-5 (partie calcul). Dépend de : 002, 034. Débloque : 017.
 - Branche : `feature/004-controles-compatibilite`
-- Statut : **en revue**
+- Statut : **à corriger** (revue + QA rouge du 2026-12-25)
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -198,3 +198,61 @@ Pour le 017, titres qui manquent au design D1 §8 : `cal.sujet.helice` « Taille
 - Le ticket 003 modifie les types de données manquantes : ce ticket a les siens (`DonneeControle`, textes `cal.donnee.*`) pour éviter le conflit.
 - Titres des contrôles et niveaux (`cal.sujet.*`, `cal.niveau.*`, design D1 §8) : à ajouter par le 017, avec l'écran.
 - Conditions de vérification : aucun écran, donc thème, police et petit écran sans objet ; hors ligne : aucun accès réseau. **Non vérifié sur appareil.** Construction (`expo export`) non lancée.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Un faux « ok » reproduit (B1). Le reste est conforme. Passe faite sur `qa/004-controles-compatibilite`, commit relu : e0432b1. Code de production non modifié.
+
+### Bloquant
+- **B1 : plusieurs batteries, faux « ok »** (`electrique.ts`). La quantité de la ligne batterie n'est pas lue. Avec 2 batteries 6S, les 8 contrôles sont « ok » ; branchées en série, elles font 12S sur un ESC 6S. La base accepte une quantité supérieure à 1, et le PO a déjà tranché au 003 : « série ou parallèle, le modèle ne le dit pas ».
+  - Attendu, quantité différente de 1 ou illisible : une batterie déjà trop haute à elle seule reste en alerte (vrai en série comme en parallèle) ; un « ok » du contrôle 5 ou 6 devient « non vérifié ». Contrôles 4 et 8 : ne pas lire le tableau de poussée au S d'une seule batterie ; « insuffisante » au contrôle 8 n'est plus certain en parallèle.
+  - Règle exacte et texte à confirmer par le PO : `cal.elements.non_verifie` ne dit pas pourquoi. Proposition : un texte proche de `cal.temps_vol.plusieurs_batteries`.
+  - Test prêt en `it.failing`.
+
+### Important
+- **I1 : tableau sans mesure à plein gaz** (`courant-max.ts`). Même hélice et même S, 50 A mesurés à 90 % de gaz, fiche à 30 A, ESC 45 A : « ok ». La mesure prouve pourtant que l'ESC est dépassé. Même effet si le point à 100 % est illisible. La règle H3 est suivie à la lettre, d'où « important » ; cas rare, un tableau allant d'habitude jusqu'à 100 %. Proposition au PO : sans plein gaz lisible, prendre le plus élevé entre la fiche et les mesures lisibles de ce tableau. Test prêt en `it.failing`.
+
+### Mineur
+- **M1** : maximum en S illisible (`NaN`) et volts lisibles hors plage : « non vérifié », alors que les volts prouvent l'alerte (VTX 7–13 V en 6S). Jamais « ok » ; valeur impossible par une saisie normale.
+- **M2** : diamètre d'hélice absurde mais positif (0,01 pouce) : classé en whoop, KV « ok » possible en 1S. À borner à la saisie (014).
+
+### Les 4 lectures du développeur
+| Lecture | Faux « ok » ? | Fausse alerte ? |
+|---|---|---|
+| Pas de remarque LiHV si un maximum en S est publié | non : le fabricant annonce ce S ; au pire une remarque en moins | non |
+| 16 × 19 sur 16 et 19 carrés : dimensions exactes | non | possible mais improbable : rouge au lieu d'orange pour un châssis noté 19,1. Conforme au texte du PO |
+| Liste du châssis en partie illisible | non | non |
+| S minimum d'un moteur illisible : non vérifié | non | non |
+
+### Critères d'acceptation
+1. [x] 8 contrôles toujours rendus, avec clé et valeurs.
+2. [x] Tri par gravité puis ordre de CAL-5 ; rien ne bloque l'enregistrement.
+3. [x] Seuils et niveaux dans `parametres.ts`, avec origine ; tableau KV identique aux besoins §7 bis.
+4. [x] Pièces physiques (3 et 5), pièce qui assure le rôle (4 et 7) ; ESC et caméra posés à part prioritaires.
+5. [x] Exemples du PO repris ; les 26 exemples des contrôles 2, 3, 5 et 8 aussi.
+6. [ ] Donnée douteuse jamais « ok » : tenu pour chaque champ de pièce, pas pour la quantité de batteries (B1).
+7. [x] Textes identiques à la fiche et aux besoins, vérifiés par script, y compris les 42 textes gardés sans changement (test ajouté). Aucun trou ; un nom de pièce contenant `{{s}}` ou `$t(...)` s'affiche tel quel.
+8. [x] Cas et limites des deux côtés ; vrai catalogue ; couverture 100 % des lignes.
+
+Réponses 1 à 8 du PO : appliquées. ADR 0004 et 0011 respectés. Rien hors périmètre.
+
+### Recalculs à la main
+| Build | Résultat |
+|---|---|
+| 5 pouces du catalogue, 6S | 8 ok : hélice 5,1 pour 5,1 ; ESC 55 A pour 35,08 × 1,2 = 42,1 A ; KV 1 855 ≤ 2 100 ; 208 A pour 140,32 A |
+| 3,5 pouces 4S | hélice + 2,86 % sur taille conseillée : non vérifié ; pile 25,5 sur 26 : ok ; ESC 35 A pour 30 A : orange ; VTX 7–17 V : ok et remarque LiHV (17,4 V) ; caméra + 1 mm : orange ; 63,75 A pour 120 A : orange |
+| Whoop 1S, carte tout-en-un | 8 ok : 5 A pour 4,32 A ; 22,5 A pour 14,4 A. Avec un ESC séparé de 3,5 A : rouge, malgré les 5 A de la carte |
+| Build mauvais | 7 rouges et 1 orange (décharge, 30 A pour 180 A) |
+
+Le moteur donne les mêmes niveaux. Affichage : au plus 3 décimales, aucun pourcentage calculé, donc pas de « 120 % » à côté d'une alerte.
+
+### Tests et contre-épreuves
+- Types et lint : 0 erreur. **46 suites, 1383 tests verts, 10 désactivés** (BUG-002, BUG-003) ; 82 ajoutés, dont 2 `it.failing` comptés verts. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+- Règles réécrites à part, en nombres entiers, puis comparées sur **60 000 builds différents** tirés au hasard (graine fixe, 10 s) : aucun écart de niveau ni de tri. Script non gardé. Il ne tire ni quantité, ni tableau sans plein gaz (B1 et I1 trouvés à la relecture).
+- **29 modifications du code, une par une : 28 détectées.** La 29e, tolérance portée à 0,505 mm, passait ; test ajouté (0,501 mm refusé), détectée depuis. Code restauré, aucune différence dans `src/`.
+
+### Non vérifié
+- CI (pas de dépôt distant).
+- Non vérifié sur appareil : aucun écran dans ce ticket.
+- Justesse des valeurs [P] ; sources web du PO non rouvertes.
+- Structures abîmées : BUG-003, ticket 038.

@@ -130,6 +130,20 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     }
   });
 
+  // Textes « gardés sans changement » par le PO : ceux du premier tableau, sauf les 12 réécrits.
+  it('les textes gardés par le PO sont repris mot pour mot, y compris ceux des plages et des données', () => {
+    const lire = (cle: string) => cle.split('.').reduce<unknown>((bloc, nom) => (bloc as Record<string, unknown>)[nom], fr);
+    const tableau = fiche.slice(fiche.indexOf('### Textes à relire par le PO'), fiche.indexOf('### Réponses du PO (2026-12-25)'));
+    const reecrits = reponses.map(([, cle]) => cle);
+    const gardes = [...tableau.matchAll(/^\| `(cal\.[\w.]+)(\.\*)?` \| (.*?) \|\r?$/gm)].flatMap(([, cle, groupe, texte]) =>
+      groupe ? texte.split(' ; ').map((t) => [`${cle}.${t.split('`')[1]}`, t.split('` ')[1]]) : [[cle, texte]],
+    ).filter(([cle]) => !reecrits.includes(cle));
+    expect(gardes).toHaveLength(42);
+    for (const [cle, texte] of gardes) {
+      expect([cle, lire(cle)]).toEqual([cle, texte]);
+    }
+  });
+
   it('formats de caméra', () => {
     expect(Object.values(fr.cal.format_camera).join(' / ')).toBe('nano (14 mm) / micro (19 mm) / 20 mm / mini (21 mm) / standard (28 mm)');
     expect(besoins).toContain(`| ${Object.values(fr.cal.format_camera).join(' / ')} |`);
