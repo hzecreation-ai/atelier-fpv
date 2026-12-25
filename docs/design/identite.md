@@ -178,7 +178,7 @@ Règles :
 - **Champ numérique** : libellé au-dessus, 56, `surface`, contour `bordure`, valeur en `valeur`, unité `texte2` à droite, clavier numérique avec virgule. En saisie : contour 2 `accent`. Erreur : contour 2 `rouge` + icône + message sous le champ.
 - **Groupe** : `surface`, rayon 24, marge intérieure 20, sans contour. Réunit plusieurs résultats. Tout résultat calculé garde le mot « estimation ».
 - **Rappel d'alerte** : une ligne icône + mot sous le nom du build, pour le niveau **le plus grave** seulement, et seulement s'il est rouge ou orange. Un appui défile jusqu'aux alertes.
-- **Alerte dépliable** : sur le fond de l'écran, sans carte. Icône 24 et niveau en couleur d'état, sujet en SemiBold, première phrase visible, suite au dépliage. **Les alertes rouges sont ouvertes d'office.** Le texte validé est coupé après sa première phrase, jamais reformulé : deux clés, `….court` et `….detail`, dont l'enchaînement redonne le texte exact. Lecteur d'écran : état « déplié / replié » annoncé.
+- **Alerte dépliable** : sur le fond de l'écran, sans carte. Icône 24 et niveau en couleur d'état, sujet en SemiBold, constat et risque visibles, suite au dépliage. **Les alertes rouges sont ouvertes d'office**, à chaque ouverture de l'écran. Le texte validé est coupé selon le tableau du §8, jamais reformulé : deux clés, `….court` et `….detail`, dont l'enchaînement redonne le texte exact. Sans `.detail`, l'alerte n'est pas dépliable. Aucun texte `bat.*` n'est coupé. Lecteur d'écran : état « déplié / replié » annoncé.
 - **Bloc « Gonflée »** : fond `rouge`, tout en `surPlein`, icône 40, titre, texte, ligne tactile de 56. Seul grand aplat rouge de l'appli.
 - **État de batterie** : voir §4.
 - **Contrôle segmenté** : fond `surface2`, segments de 48, segment actif en `texte` sur lequel le mot est en `fond`. Pas d'accent.
@@ -275,7 +275,7 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 11. Les polices s'affichent en mode avion.
 12. Au soleil sur le S25 Ultra, en mode terrain et avec des gants fins, le porteur lit le compteur et appuie sur la bonne zone. Au ticket 012, l'essai porte sur un écran de démonstration ; il est refait sur la vraie fiche au ticket 026.
 13. Aucun texte mis en capitales par style ; au plus un bouton principal par écran ; aucun grand aplat rouge hors du bloc « Gonflée ».
-14. Une alerte rouge s'ouvre dépliée ; une fois toute alerte dépliée, on lit mot pour mot le texte de `docs/besoins.md`.
+14. Une alerte rouge s'ouvre dépliée ; le risque d'une alerte rouge ou orange se lit sans déplier ; une fois toute alerte dépliée, on lit mot pour mot le texte de `docs/besoins.md`.
 
 ---
 
@@ -368,9 +368,9 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.scan.camera_refusee` | caméra refusée | Pour scanner tes batteries, l'appli a besoin de la caméra. Tu peux l'autoriser dans les réglages du téléphone. |
 | `bat.scan.ouvrir_reglages` | bouton | Ouvrir les réglages |
 
-### Textes ajoutés par la version 2, à relire par le PO
+### Textes ajoutés par la version 2, relus par le PO le 2026-12-25
 
-| Clé | Où | Texte proposé |
+| Clé | Où | Texte exact |
 |---|---|---|
 | `commun.ajouter` | ligne facultative, liste | Ajouter |
 | `commun.reessayer` | bouton après une erreur | Réessayer |
@@ -378,11 +378,29 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.liste.scanner` | bouton fixe | Scanner |
 | `bat.liste.tri.etat` | tri actif | Tri : état |
 | `bat.liste.cycles` | sous le nombre | cycle / cycles |
-| `bat.liste.chargee_depuis` | ligne d'une batterie | Chargée depuis {jours} jour / Chargée depuis {jours} jours |
+| `bat.liste.chargee_aujourdhui` | ligne d'une batterie, 0 jour | Chargée aujourd'hui |
+| `bat.liste.chargee_depuis` | ligne d'une batterie, 1 jour ou plus | Chargée depuis {jours} jour / Chargée depuis {jours} jours |
+| `bat.liste.chargee_sans_date` | ligne d'une batterie, date de charge illisible ou dans le futur | Chargée, date inconnue |
 | `bat.liste.vide` | liste vide | Ajoute ta première batterie pour suivre ses cycles et son état. |
 | `bat.liste.erreur` | erreur de lecture | Impossible d'afficher tes batteries. Réessaie. |
 
-`bat.scan.badge` (« QR scanné ») est supprimée. Les textes d'alerte validés sont coupés en deux clés, `.court` et `.detail`, sans changer un mot (§3.5) : découpage à confirmer par le PO et le `tech-lead`.
+Relecture du PO : les 9 textes sont gardés, deux sont ajoutés pour ne jamais afficher « depuis 0 jours » ni une durée fausse. `{jours}` se compte comme dans la notification : jours du calendrier du téléphone. Une batterie gonflée encore chargée affiche son badge **et** la mention « Chargée… ».
+
+`bat.scan.badge` (« QR scanné ») est supprimée.
+
+**Découpage `.court` / `.detail` des alertes du calculateur** : accepté par le PO, à une condition. Couper toujours après la première phrase cachait le risque de plusieurs alertes orange (« Risque de surchauffe… »). La partie visible va donc **jusqu'au risque compris** ; seul le conseil est au dépliage. Côté code, à confirmer par le `tech-lead`.
+
+| Clé | `.court`, toujours visible | `.detail`, au dépliage |
+|---|---|---|
+| `cal.esc.rouge`, `cal.kv.rouge`, `cal.kv.orange`, `cal.helice.rouge_max`, `cal.helice.rouge_conseillee` | deux premières phrases (constat, risque) | dernière phrase |
+| `cal.esc.orange`, `cal.helice.orange_max` | texte entier | aucun |
+| `cal.helice.orange_conseillee`, `cal.camera.adaptateur`, `cal.camera.serree`, `cal.camera.trop_large` | première phrase | le reste |
+| Textes « non vérifié » de plusieurs phrases | première phrase | le reste |
+| Toute alerte à venir | jusqu'au risque compris | le reste |
+
+**Batteries : aucun texte `bat.*` n'est coupé ni replié.** `bat.scan.gonflee.resume` et `bat.scan.retiree.resume` restent visibles en entier ; ils contiennent les interdictions (ne plus recharger, ne plus voler, ne pas percer ni écraser). Le lien « Que faire de cette batterie ? » ouvre le texte complet, sans dépliage, avec le rangement et la mise au rebut. Ce même texte s'affiche en entier quand le pilote choisit « Gonflée ».
+
+À reporter dans la planche `identite-a-v2.html` : « Risque de surchauffe… » visible sur l'alerte KV orange, et le risque de l'alerte ESC rouge dans la partie toujours visible.
 
 ### Réponses du PO (2026-12-25)
 
