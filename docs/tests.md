@@ -28,9 +28,23 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/domaine/parametres.test.ts` | valeurs initiales de `parametres.ts` (capacité utilisable 80 %, facteurs de style A6) |
 | `src/fonctions.test.ts` | fonctions visibles en développement, cachées en version diffusée tant que leur ticket « rendre visible » n'est pas fusionné |
 | `src/i18n/langue.test.ts` | choix de la langue du téléphone, repli sur le français |
-| `tests/ecrans/accueil.test.tsx` | page provisoire : titre et mention tirés de `fr.json` |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
+
+### Coquille de l'appli (ticket 012)
+`tests/ui/lancer-appli.tsx` lance la vraie appli (dossier `app/`) et simule une version diffusée.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/appli.test.tsx` | onglets et leur ordre, onglets cachés d'une version diffusée, états vides ; choix du thème (défaut, valeur inconnue, stockage en panne, relance sans l'autre thème) ; démonstration : 41 à 42, saisie gardée, absente d'une version diffusée |
+| `tests/ui/composants.test.tsx` | hauteurs minimales, bouton désactivé et sa raison, coche, segments, champ numérique, icône **et** mot de chaque état, police agrandie, petit écran |
+| `tests/ui/contrastes.test.ts` | contrastes WCAG calculés d'après les jetons, seuils du ticket, tableau §3.2 de `identite.md` |
+| `tests/ui/apparence-sauvegarde.test.ts` | choix du thème absent de la sauvegarde, inchangé par un import |
+| `src/ui/nombres.test.ts` | virgule et point acceptés, saisies refusées, format français |
+| `tests/outillage/regles-interface.test.ts` | `app` et `src/ui` : ni couleur, ni taille, ni texte en dur hors du thème, pas de capitales par style ; chaque détection a son cas fautif |
+| `tests/i18n/textes-coquille.test.ts` | textes mot pour mot ceux de la fiche 012 et de `identite.md` §8 |
+
+Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).

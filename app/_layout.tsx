@@ -1,14 +1,58 @@
 import '@/i18n';
 
-import { Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { NavigationBar } from 'expo-navigation-bar';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
+import { useEffect } from 'react';
 
-/** Navigation racine provisoire (les onglets arrivent avec l'identité visuelle validée). */
+import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
+import { POLICES } from '@/ui/theme/polices';
+
+// L'écran de lancement reste jusqu'à ce que les polices soient prêtes. Un échec ici est sans conséquence.
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 export default function RootLayout() {
+  const [policesChargees, erreurPolices] = useFonts(POLICES);
+  // Police illisible : l'appli s'ouvre quand même, avec celle du téléphone.
+  if (!policesChargees && !erreurPolices) return null;
   return (
-    <>
-      <Stack screenOptions={{ headerShown: false }} />
-      <StatusBar style="auto" />
-    </>
+    <ThemeAtelier>
+      <Navigation />
+    </ThemeAtelier>
+  );
+}
+
+function Navigation() {
+  const { apparence, couleurs } = useThemeAtelier();
+  const nuit = apparence === 'nuit';
+  // Icônes claires sur fond sombre, et l'inverse, quel que soit le réglage du téléphone.
+  const icones = nuit ? 'light' : 'dark';
+  const theme = nuit ? DarkTheme : DefaultTheme;
+
+  useEffect(() => {
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+  useEffect(() => {
+    // Fond de la fenêtre, visible un instant derrière les écrans (clavier, changement d'écran).
+    SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});
+  }, [couleurs.fond]);
+
+  return (
+    <ThemeProvider
+      value={{ ...theme, colors: { ...theme.colors, background: couleurs.fond, card: couleurs.surface, text: couleurs.texte } }}
+    >
+      <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: { backgroundColor: couleurs.fond } }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(onglets)" />
+        <Stack.Protected guard={__DEV__}>
+          <Stack.Screen name="demonstration" />
+        </Stack.Protected>
+      </Stack>
+      <StatusBar style={icones} />
+      <NavigationBar style={icones} />
+    </ThemeProvider>
   );
 }

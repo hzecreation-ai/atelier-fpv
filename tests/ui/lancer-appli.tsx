@@ -1,0 +1,27 @@
+/** Lance la vraie appli (dossier `app/`) dans un test d'écran. Le stockage du téléphone est simulé en mémoire. */
+import { renderRouter, screen } from 'expo-router/testing-library';
+import { StyleSheet } from 'react-native';
+
+import type { Fonction } from '@/fonctions';
+import * as fonctions from '@/fonctions';
+
+export async function lancerAppli() {
+  const rendu = await renderRouter('./app');
+  await screen.findAllByRole('tab');
+  return rendu;
+}
+
+/** Version diffusée simulée, avec seulement ces fonctions rendues visibles. */
+export function simulerVersionDiffusee(...visibles: Fonction[]) {
+  jest
+    .spyOn(fonctions, 'estVisible')
+    .mockImplementation((fonction) => visibles.includes(fonction));
+}
+
+type Element = ReturnType<typeof screen.getByRole>;
+
+/** Style final d'un élément, tous tableaux aplatis. */
+export const styleDe = (element: Element) => StyleSheet.flatten(element.props.style) as Record<string, unknown>;
+
+/** Noms des onglets affichés, dans l'ordre. */
+export const onglets = () => screen.getAllByRole('tab').map((onglet) => onglet.props.accessibilityLabel as string);

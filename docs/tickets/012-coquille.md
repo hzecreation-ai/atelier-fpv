@@ -3,7 +3,7 @@
 - Taille : M — Écran : **oui, premier écran avec design**
 - US : aucune (socle). Dépend de : 001, D1 (validée par le porteur le 2026-12-25).
 - Branche : `feature/012-coquille`
-- Statut : à faire
+- Statut : **en revue** (2026-12-25) — **Non vérifié sur appareil**, non vérifié sur iPhone
 
 ## But
 Ouvrir l'appli sur ses quatre onglets, avec l'identité visuelle validée et le choix nuit / terrain, pour que les écrans suivants n'aient plus qu'à poser leur contenu.
@@ -92,14 +92,14 @@ Clés de `fr.json`. « Existe » : texte déjà validé dans `identite.md` §8, 
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
-- [ ] Les quatre onglets s'affichent dans l'ordre, avec icône et mot ; l'appli s'ouvre sur Batteries.
-- [ ] Version diffusée simulée, aucune fonction visible : seul « Plus » s'affiche et l'appli s'ouvre dessus. Avec `batteries` seule visible : Batteries et Plus.
-- [ ] Sans choix enregistré : nuit, avec un téléphone en clair comme en sombre. Choix enregistré inconnu (« bleu ») : nuit.
-- [ ] Appui sur « Terrain » : les couleurs changent, le bouton devient « Nuit », le réglage de « Plus » suit. Même chose dans l'autre sens, depuis « Plus ».
-- [ ] Une valeur en cours de saisie dans un champ reste là après un changement de thème.
-- [ ] Appli relancée : le choix est repris, et **aucun rendu** ne se fait dans l'autre thème.
-- [ ] Le choix n'est pas dans le fichier de sauvegarde ; un import ne le change pas.
-- [ ] **Contrastes** : un test calcule, d'après les jetons eux-mêmes et la formule WCAG 2.x, toutes les paires de §3.2 dans les deux thèmes. Il échoue sous ces seuils :
+- [x] Les quatre onglets s'affichent dans l'ordre, avec icône et mot ; l'appli s'ouvre sur Batteries.
+- [x] Version diffusée simulée, aucune fonction visible : seul « Plus » s'affiche et l'appli s'ouvre dessus. Avec `batteries` seule visible : Batteries et Plus.
+- [x] Sans choix enregistré : nuit, avec un téléphone en clair comme en sombre. Choix enregistré inconnu (« bleu ») : nuit.
+- [x] Appui sur « Terrain » : les couleurs changent, le bouton devient « Nuit », le réglage de « Plus » suit. Même chose dans l'autre sens, depuis « Plus ».
+- [x] Une valeur en cours de saisie dans un champ reste là après un changement de thème.
+- [x] Appli relancée : le choix est repris, et **aucun rendu** ne se fait dans l'autre thème.
+- [x] Le choix n'est pas dans le fichier de sauvegarde ; un import ne le change pas.
+- [x] **Contrastes** : un test calcule, d'après les jetons eux-mêmes et la formule WCAG 2.x, toutes les paires de §3.2 dans les deux thèmes. Il échoue sous ces seuils :
 
 | Paires | Minimum |
 |---|---|
@@ -109,14 +109,14 @@ Clés de `fr.json`. « Existe » : texte déjà validé dans `identite.md` §8, 
 | `surAccent` sur `accent` et `accentAppui` ; `accent`, `rouge`, `orange`, `vert`, `gris` sur `fond` et `surface` | 4,5:1 |
 | `bordure` sur `fond` et `surface` | 3:1 |
 
-- [ ] Si une valeur calculée diffère du tableau de §3.2 à un dixième près, le tableau est corrigé et « à recontrôler avec un outil » est retiré.
-- [ ] Aucun code couleur hors de `src/ui/theme` dans `app` et `src/ui` (test ou règle de lint). Exception : `app.json`.
-- [ ] Boutons, champs et lignes ≥ 56 de haut, bouton de mode et segments ≥ 48, « +1 cycle » ≥ 112.
-- [ ] Chaque état de §4 a son icône **et** son mot ; l'icône seule est ignorée par le lecteur d'écran.
-- [ ] Bouton désactivé : la raison est écrite dessous, et le lecteur d'écran annonce qu'il est désactivé.
-- [ ] Champ numérique : la virgule et le point sont acceptés comme séparateur décimal ; une erreur s'affiche avec icône et message.
-- [ ] Les textes sont mot pour mot ceux du tableau ; aucun texte en dur, aucune mise en capitales par style.
-- [ ] `npm run verifier` et l'export Android + iOS passent. `@expo-google-fonts/figtree`, `expo-font` et `@expo/vector-icons` installés par `npx expo install`, compatibles Expo Go.
+- [x] Si une valeur calculée diffère du tableau de §3.2 à un dixième près, le tableau est corrigé et « à recontrôler avec un outil » est retiré.
+- [x] Aucun code couleur hors de `src/ui/theme` dans `app` et `src/ui` (test ou règle de lint). Exception : `app.json`.
+- [x] Boutons, champs et lignes ≥ 56 de haut, bouton de mode et segments ≥ 48, « +1 cycle » ≥ 112.
+- [x] Chaque état de §4 a son icône **et** son mot ; l'icône seule est ignorée par le lecteur d'écran.
+- [x] Bouton désactivé : la raison est écrite dessous, et le lecteur d'écran annonce qu'il est désactivé.
+- [x] Champ numérique : la virgule et le point sont acceptés comme séparateur décimal ; une erreur s'affiche avec icône et message.
+- [x] Les textes sont mot pour mot ceux du tableau ; aucun texte en dur, aucune mise en capitales par style.
+- [x] `npm run verifier` et l'export Android + iOS passent. `@expo-google-fonts/figtree`, `expo-font` et `@expo/vector-icons` installés par `npx expo install`, compatibles Expo Go.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR (Expo Go)
 - [ ] Les deux thèmes sur les quatre onglets et la démonstration ; captures jointes pour validation par le porteur.
@@ -137,3 +137,54 @@ Clés de `fr.json`. « Existe » : texte déjà validé dans `identite.md` §8, 
 
 ## Hors périmètre
 Contenu des onglets, scanner, base de données, autres réglages (027, 032), écran « À propos » (033), traduction anglaise.
+
+## Réalisation (2026-12-25)
+
+### Ce qui est fait
+- Les neuf points du périmètre. L'appli s'ouvre par `app/index.tsx`, qui mène au premier onglet visible ; les onglets sont dans `app/(onglets)`, la démonstration dans `app/demonstration.tsx` (absente d'une version diffusée, même par son adresse).
+- **Piste de stockage confirmée** : `expo-sqlite/kv-store`, lu de façon synchrone avant le premier rendu (`src/ui/theme/stockage.ts`). C'est un fichier à part de la base de l'atelier, donc hors sauvegarde.
+- **Pas d'éclair** : l'écran de lancement reste jusqu'au chargement des polices, puis le premier rendu est déjà dans le bon thème. Le fond de la fenêtre suit aussi le thème.
+- **Aucune animation** dans l'appli : le réglage « animations réduites » est respecté d'office.
+- Barre d'onglets écrite pour le projet : celle du routeur a une hauteur fixe, qui couperait les mots en police agrandie. Un mot trop large pour son onglet est réduit pour tenir.
+- Contrastes : les valeurs de §3.2 étaient justes au dixième. Lignes `texte` sur `trait` et `gris` ajoutées ; un test compare maintenant le tableau et le thème.
+- Base de données non ouverte ici : elle est hors périmètre.
+
+### Bibliothèques (toutes par `npx expo install`, incluses dans Expo Go)
+| Paquet | Pourquoi |
+|---|---|
+| `@expo-google-fonts/figtree`, `expo-font`, `@expo/vector-icons` | prévus par la fiche ; seuls 2 fichiers Figtree et 1 jeu d'icônes sont embarqués (vérifié à l'export) |
+| `expo-asset` | **en plus** : demandé par `expo-font`, npm le rangeait là où `expo-font` ne le trouvait pas dans les tests |
+| `expo-navigation-bar` | **en plus** : icônes de la barre de navigation Android lisibles quand le téléphone est réglé à l'inverse de l'appli |
+
+### Textes ajoutés hors du tableau
+Repris mot pour mot de `identite.md` §8, car la démonstration en a besoin : `commun.fermer`, `cal.niveau.*` (4), `bat.liste.chargee_depuis`, `bat.fiche.tension_repos` avec `.unite` et `.erreur`. `accueil.titre`, qui ne servait plus, est supprimée avec `accueil.provisoire`.
+
+### Fichiers
+- `src/ui/theme/` (jetons, polices, stockage, thème), `src/ui/composants/`, `src/ui/BarreOnglets.tsx`, `src/ui/onglets.ts`, `src/ui/nombres.ts`.
+- `app/`, `app.json`, `assets/images/` (4 images ; celles du gabarit et `assets/expo.icon` sont supprimées), `src/i18n/fr.json`.
+- Tests : voir `docs/tests.md`, « Coquille de l'appli ». `tests/outillage/textes-batteries.test.ts` admet maintenant une liste fermée de textes d'écran en plus du tableau des besoins.
+
+### Résultats
+- Types, lint, tests (60 suites, 2 072 réussis, 6 sautés, aucun échec) et expo-doctor (20/20) verts, export Android + iOS réussi.
+- 8 contre-épreuves (code cassé volontairement), toutes détectées.
+- Icône Android mesurée sur l'image : le dessin tient dans un rayon de 32,8 sur les 33 garantis.
+- **Le rendu n'a pas été vu** : pas de `react-native-web` dans le projet, et aucun essai sur téléphone.
+
+### À regarder sur le S25 (Expo Go)
+1. Batteries, Builds, Atelier, Plus et la démonstration (en bas de « Plus »), en nuit puis en terrain : captures à valider.
+2. Bouton « Terrain » / « Nuit » : tout change d'un coup ; le choix de « Plus » suit.
+3. Démonstration : taper « 3,7 », changer de thème **clavier ouvert** : la saisie reste, un seul appui suffit. Taper « 14,8 » : erreur rouge avec son message ; le champ n'est pas caché par le clavier.
+4. Barre d'état et barre de navigation lisibles dans les deux thèmes, téléphone en clair puis en sombre ; avec les trois boutons Android si possible.
+5. Fermer et rouvrir en terrain : pas d'éclair sombre après l'écran de lancement.
+6. Police du téléphone au maximum : mots des onglets, titre à côté du bouton, compteur, lignes de la démonstration.
+7. « +1 cycle » de 41 à 42 : rien ne bouge. « 1 250 g » et « 7,4:1 » sans signe étrange.
+8. Mode avion, appli déjà chargée : police et icônes correctes.
+9. TalkBack : onglets, bouton de mode, choix d'apparence (coché ou non), bouton désactivé ; aucune icône lue.
+10. Captures en niveaux de gris : chaque état se reconnaît.
+11. Au soleil, en terrain, avec des gants fins : lire le compteur, appuyer sur « +1 cycle » du premier coup.
+
+### Points d'attention pour la revue
+- `expo-navigation-bar` : dans Expo Go, le voile que le système pose derrière les trois boutons ne se règle pas ; `app.json` le retire pour la version installable, à voir à ce moment-là.
+- Icônes d'onglets Builds (`tune-variant`), Atelier (`quadcopter`) et Plus (`dots-horizontal`) choisies d'après les dessins de la planche.
+- La démonstration a son bouton de mode, pour l'essai au soleil, et trois boutons forts : elle montre les composants et ne suit pas la règle « un seul bouton principal ».
+- Une adresse inconnue ouvre la page d'erreur du routeur, en anglais. Aucun lien de l'appli n'y mène ; à traiter avec les liens externes, s'il y en a un jour.
