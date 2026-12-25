@@ -99,11 +99,18 @@ describe('choix du thème', () => {
   });
 
   it('stockage illisible : nuit, et l’appli s’ouvre', async () => {
-    jest.mocked(Storage.getItemSync).mockImplementationOnce(() => {
+    // À chaque lecture : React refait un rendu qui échoue, une seule panne passerait inaperçue.
+    const lecture = jest.mocked(Storage.getItemSync);
+    const normale = lecture.getMockImplementation()!;
+    lecture.mockImplementation(() => {
       throw new Error('base abîmée');
     });
-    await lancerAppli();
-    expect(fondBarre()).toBe(JETONS.nuit.couleurs.surface);
+    try {
+      await lancerAppli();
+      expect(fondBarre()).toBe(JETONS.nuit.couleurs.surface);
+    } finally {
+      lecture.mockImplementation(normale);
+    }
   });
 
   it('bouton « Terrain » : couleurs, bouton et réglage de « Plus » suivent ; retour depuis « Plus »', async () => {
