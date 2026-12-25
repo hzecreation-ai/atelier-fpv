@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : BAT-3, BAT-5
 - Dépend de : 010 et 035. **À passer avant 026 et 027.**
 - Branche : `feature/037-horloge-dereglee`
-- Statut : **revue + QA verte** (2026-12-25), à fusionner
+- Statut : **terminé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
