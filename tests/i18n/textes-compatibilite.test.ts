@@ -47,6 +47,7 @@ const BUILDS = {
   mesurePartielle: buildCompatible({
     moteur: { poussee: [tableau(5.1, 3.6, 3, 6, null)], courant_max_a: undefined }, esc: { courant_continu_a: 8 },
   }),
+  sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
   conseilleeNonVerifiee: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 5 }, batterie: { s: 5 } }),

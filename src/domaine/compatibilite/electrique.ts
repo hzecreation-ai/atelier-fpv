@@ -2,7 +2,7 @@
 import { courantMaxMoteur, type CourantMaxMoteur } from '../calcul/courant-max';
 import { estPositif, sansBruit } from '../calcul/nombres';
 import { nombreUnites } from '../calcul/poids';
-import { type BuildResolu, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
+import { type BuildResolu, lireLignes, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
 import type { Explication } from '../modele/estimation';
 import type { PlageS, PlageTension } from '../modele/piece';
 import {
@@ -24,6 +24,7 @@ import {
   message,
   type MessageControle,
   type NiveauAlerte,
+  nommer,
   resumer,
   type Verdict,
 } from './resultat';
@@ -40,7 +41,7 @@ function sourceCourant({ source }: CourantMaxMoteur): MessageControle[] {
 
 /** Quantité de batteries différente de 1 ou illisible, ou plusieurs lignes de batterie. */
 function aPlusieursBatteries(build: BuildResolu): boolean {
-  const lignes = build.lignes.filter((l) => l.role === 'batterie');
+  const lignes = lireLignes(build).lignes.filter((l) => l.role === 'batterie');
   return lignes.length > 1 || lignes.some((l) => nombreUnites(l) !== 1);
 }
 
@@ -64,12 +65,16 @@ export function controlerEsc(build: BuildResolu): Verdict {
   return selonBatteries(build, comparerEsc(build));
 }
 
-/** Le courant n'est qu'un minimum : il ne suffit pas à dire « ok ». */
-const courantInsuffisant = (build: BuildResolu, cle: string): Verdict => ({
-  niveau: 'non_verifie',
-  message: message(cle),
-  manquants: [manquant('moteur', pieceDuRole(build, 'moteur'), 'courant_max_a')],
-});
+/**
+ * Le courant connu ne suffit pas à dire « ok ». Sans le S de la batterie, c'est lui qu'il faut citer :
+ * le courant du moteur est connu, mais rien ne dit qu'il vaut pour ce build (ticket 038, règle 3).
+ */
+function courantInsuffisant(build: BuildResolu, cle: string): Verdict {
+  const batterie = pieceDuRole(build, 'batterie');
+  return estNombreElements(caracteristiquesDe(batterie).s)
+    ? { niveau: 'non_verifie', message: message(cle), manquants: [manquant('moteur', pieceDuRole(build, 'moteur'), 'courant_max_a')] }
+    : { niveau: 'non_verifie', message: message('cal.esc.non_verifie_s'), manquants: [manquant('batterie', batterie, 's')] };
+}
 
 function comparerEsc(build: BuildResolu): Verdict {
   const esc = pieceQuiAssure(build, 'esc');
@@ -223,6 +228,7 @@ export function controlerElements(build: BuildResolu): Verdict {
     if (!estNombreElements(s)) {
       continue;
     }
+    const { parametres, textes } = nommer(role, piece);
     const { avis, depasseeParLihv } = comparerPlage(s, piece.caracteristiques ?? {}, {
       minFacultatif: role === 'moteur',
       tropBasIncertain,
@@ -231,13 +237,13 @@ export function controlerElements(build: BuildResolu): Verdict {
       manquants.push(manquant(role, piece, 'plage_s'));
     } else if (avis !== 'ok') {
       const { niveau, cle } = alerteElements(role, avis.cas);
-      alertes.push({ niveau, message: message(cle, { s, piece: piece.nom }, { plage: [avis.plage] }) });
+      alertes.push({ niveau, message: message(cle, { s, ...parametres }, { plage: [avis.plage], ...textes }) });
       if (role === 'vtx' && avis.cas === 'limite') {
         remarques.push(message('cal.elements.vtx_regule'));
       }
     }
     if (depasseeParLihv) {
-      remarques.push(message('cal.elements.lihv', { piece: piece.nom }, { plage: [depasseeParLihv] }));
+      remarques.push(message('cal.elements.lihv', parametres, { plage: [depasseeParLihv], ...textes }));
     }
   }
   const verdict = resumer(

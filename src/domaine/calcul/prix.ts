@@ -1,4 +1,4 @@
-import type { BuildResolu } from '../modele/build';
+import { type BuildResolu, lireLignes, pieceLisible } from '../modele/build';
 import type { DonneeManquante, Estimation } from '../modele/estimation';
 import { NOMBRE_MOTEURS } from '../parametres';
 
@@ -21,12 +21,21 @@ export function prixTotal(build: BuildResolu): PrixTotal {
   let prixConnus = 0;
   let diversNonComptes = 0;
 
-  for (const ligne of build.lignes) {
+  const { lignes, illisible } = lireLignes(build);
+  if (illisible) {
+    manquants.push({ role: 'divers', donnee: 'prix_centimes' });
+  }
+  for (const ligne of lignes) {
     if (ligne.role === 'divers') {
       diversNonComptes += 1;
       continue;
     }
-    const { prix_centimes, nom } = ligne.piece;
+    const piece = pieceLisible(ligne);
+    if (!piece) {
+      manquants.push({ role: ligne.role, donnee: 'piece' });
+      continue;
+    }
+    const { prix_centimes, nom } = piece;
     const prixConnu = typeof prix_centimes === 'number' && Number.isFinite(prix_centimes) && prix_centimes >= 0;
     const unites = nombreUnites(ligne);
     if (!prixConnu) {
