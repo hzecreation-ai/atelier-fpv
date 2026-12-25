@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 043 et 039, fusionnés.
 - Branche : `feature/041-8-moteurs-5`
-- Statut : **revue + QA verte** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## But
 Ajouter environ 45 moteurs 5 pouces récents et courants, avec leur tableau de poussée quand il porte sur une hélice du catalogue. Règles et critères : fiche 041.
