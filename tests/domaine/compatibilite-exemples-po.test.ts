@@ -3,8 +3,10 @@
  * `docs/tickets/004-controles-compatibilite.md`. Attendu : niveau, puis fin de la clé du message,
  * clés des compléments et rôles dont une donnée manque.
  */
+import { chargerCatalogue } from '@/catalogue/chargeur';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import type { Controle } from '@/domaine/compatibilite/resultat';
+import type { LigneBuild } from '@/domaine/modele/build';
 
 import { buildCompatible } from '../jeux/compatibilite';
 
@@ -72,4 +74,84 @@ it.each(EXEMPLES)('%s', (_cas, controle, modifs, [niveau, message, complements =
   expect([resultat?.niveau, fin(resultat?.message.cle ?? '')]).toEqual([niveau, message]);
   expect(resultat?.complements.map((c) => fin(c.cle))).toEqual(complements);
   expect(resultat?.manquants.map((m) => m.role)).toEqual(manquants);
+});
+
+/** Réponses du PO à la revue : build 5 pouces du catalogue, 35,08 A sur la fiche du moteur, 1 855 KV. */
+describe('réponses à la revue', () => {
+  const IDS = [
+    'chassis-tbs-source-one-v6-5po', 'moteur-iflight-xing2-2207-1855kv', 'helice-gemfan-hurricane-51433-3', 'esc-speedybee-bls-55a-30x30',
+    'fc-speedybee-f405-v4-30x30', 'batterie-tattu-r-line-v6-6s-1300-160c-st', 'camera-foxeer-micro-razer', 'vtx-speedybee-tx-ultra',
+  ];
+
+  function resultats(quantite: unknown, modifs: Modifs = {}) {
+    const lignes = IDS.map((id) => {
+      const piece = chargerCatalogue().pieceParId(id);
+      if (!piece) {
+        throw new Error(`Pièce absente du catalogue : ${id}`);
+      }
+      const caracteristiques = { ...piece.caracteristiques, ...modifs[piece.categorie] };
+      return { role: piece.categorie, quantite: piece.categorie === 'batterie' ? quantite : 1, piece: { ...piece, caracteristiques } } as LigneBuild;
+    });
+    return Object.fromEntries(controlerCompatibilite({ id: 'b', nom: 'b', lignes }).map((r) => [
+      r.controle, [r.niveau, ...[r.message, ...r.complements].map((m) => m.cle.replace('cal.', ''))],
+    ]));
+  }
+
+  it.each([2, 0, 1.5, Number.NaN])('quantité de batteries %s : 4, 5, 6 et 8 non vérifiés, les autres ok', (quantite) => {
+    const bilan = resultats(quantite);
+    for (const controle of ['esc', 'elements', 'kv', 'decharge']) {
+      expect([controle, ...bilan[controle]]).toEqual([controle, 'non_verifie', 'batteries.non_verifie']);
+    }
+    for (const controle of ['helice', 'entraxe_moteur', 'entraxe_pile', 'camera']) {
+      expect([controle, bilan[controle][0]]).toEqual([controle, 'ok']);
+    }
+  });
+
+  it('une seule batterie : inchangé, 8 ok', () => {
+    expect(Object.values(resultats(1)).map(([niveau]) => niveau)).toEqual(Array(8).fill('ok'));
+  });
+
+  const ALERTE = 'batteries.alerte';
+  const NON_VERIFIE = ['non_verifie', 'batteries.non_verifie'];
+  it.each<[string, Controle, Modifs, string[]]>([
+    ['ESC 30 A', 'esc', { esc: { courant_continu_a: 30 } }, ['rouge', 'esc.rouge', 'esc.source_fiche', ALERTE]],
+    ['ESC 40 A', 'esc', { esc: { courant_continu_a: 40 } }, ['orange', 'esc.orange', 'esc.source_fiche', ALERTE]],
+    ['ESC 3S à 4S', 'elements', { esc: { s_min: 3, s_max: 4 } }, ['rouge', 'elements.trop', ALERTE]],
+    ['ESC 6 à 24 V', 'elements', { esc: volts(6, 24) }, ['orange', 'elements.limite', ALERTE]],
+    ['VTX 7 à 13 V', 'elements', { vtx: volts(7, 13) }, ['orange', 'elements.vtx_trop', ALERTE]],
+    ['3S, ESC 4S à 6S', 'elements', { batterie: { s: 3 }, esc: { s_min: 4, s_max: 6 } }, NON_VERIFIE],
+    ['4S, moteur 6S seulement', 'elements', { batterie: { s: 4 }, moteur: { s_min: 6, s_max: 6 } }, NON_VERIFIE],
+    ['2 500 KV', 'kv', { moteur: { kv: 2500 } }, ['orange', 'kv.orange', ALERTE]],
+    ['2 700 KV', 'kv', { moteur: { kv: 2700 } }, ['rouge', 'kv.rouge', ALERTE]],
+    ['20C', 'decharge', { batterie: { c: 20 } }, NON_VERIFIE],
+  ])('2 batteries, %s', (_cas, controle, modifs, attendu) => {
+    expect(resultats(2, modifs)[controle]).toEqual(attendu);
+  });
+
+  const essai = (courant_max_a: number | undefined, ...points: [gaz_pct: number, courant_a: number][]) => ({
+    courant_max_a,
+    poussee: [{ helice: { diametre_po: 5.1, pas_po: 3.5, pales: 3 }, s: 6, points: points.map(([gaz_pct, courant_a]) => ({ gaz_pct, poussee_g: 1400, courant_a })) }],
+  });
+  const esc = (courant_continu_a: number) => ({ courant_continu_a });
+  const batterie = (capacite_mah: number) => ({ capacite_mah, c: 100 });
+  it.each<[string, Controle, Modifs, string[]]>([
+    ['fiche 30 A, ESC 45 A', 'esc', { moteur: essai(30, [90, 50]), esc: esc(45) }, ['rouge', 'esc.rouge', 'esc.source_partielle']],
+    ['fiche 30 A, ESC 55 A', 'esc', { moteur: essai(30, [90, 50]), esc: esc(55) }, ['orange', 'esc.orange', 'esc.source_partielle']],
+    ['fiche 30 A, ESC 65 A', 'esc', { moteur: essai(30, [90, 50]), esc: esc(65) }, ['non_verifie', 'esc.non_verifie']],
+    ['fiche 60 A, ESC 75 A', 'esc', { moteur: essai(60, [90, 50]), esc: esc(75) }, ['ok', 'esc.ok', 'esc.source_fiche']],
+    ['sans fiche, ESC 45 A', 'esc', { moteur: essai(undefined, [90, 50]), esc: esc(45) }, ['rouge', 'esc.rouge', 'esc.source_partielle']],
+    ['sans fiche, ESC 65 A', 'esc', { moteur: essai(undefined, [90, 50]), esc: esc(65) }, ['non_verifie', 'esc.non_verifie']],
+    ['100 % illisible, fiche 30 A, ESC 45 A', 'esc', { moteur: essai(30, [90, 50], [100, Number.NaN]), esc: esc(45) }, ['rouge', 'esc.rouge', 'esc.source_partielle']],
+    ['50 A à 100 %, fiche 60 A, ESC 60 A', 'esc', { moteur: essai(60, [100, 50]), esc: esc(60) }, ['ok', 'esc.ok']],
+    ['fiche 30 A, batterie 150 A', 'decharge', { moteur: essai(30, [90, 50]), batterie: batterie(1500) }, ['orange', 'decharge.insuffisante', 'esc.source_partielle']],
+    ['fiche 30 A, batterie 250 A', 'decharge', { moteur: essai(30, [90, 50]), batterie: batterie(2500) }, ['non_verifie', 'decharge.non_verifie']],
+  ])('50 A à 90 %% de gaz, %s', (_cas, controle, modifs, attendu) => {
+    expect(resultats(1, modifs)[controle]).toEqual(attendu);
+  });
+
+  it('courant minimum : le courant maximal du moteur est cité comme manquant', () => {
+    const modifs = { moteur: { poussee: essai(30, [90, 7]).poussee, courant_max_a: undefined }, helice: { pas_po: 3.5 } };
+    const cites = controlerCompatibilite(buildCompatible(modifs)).filter((r) => ['esc', 'decharge'].includes(r.controle));
+    expect(cites.map((r) => [r.niveau, r.manquants.map((m) => m.donnee)])).toEqual([['non_verifie', ['courant_max_a']], ['non_verifie', ['courant_max_a']]]);
+  });
 });

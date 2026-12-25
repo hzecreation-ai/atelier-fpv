@@ -1,6 +1,7 @@
 /** Contrôles 4, 5, 6 et 8 de CAL-5 : courants, nombre d'éléments et KV. */
 import { courantMaxMoteur, type CourantMaxMoteur } from '../calcul/courant-max';
 import { estPositif, sansBruit } from '../calcul/nombres';
+import { nombreUnites } from '../calcul/poids';
 import { type BuildResolu, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
 import type { Explication } from '../modele/estimation';
 import type { PlageS, PlageTension } from '../modele/piece';
@@ -30,11 +31,47 @@ import {
 const MM_PAR_POUCE = 25.4;
 
 /** Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). */
-const sourceCourant = ({ source }: CourantMaxMoteur): MessageControle[] =>
-  source === 'fiche' ? [message('cal.esc.source_fiche')] : [];
+function sourceCourant({ source }: CourantMaxMoteur): MessageControle[] {
+  if (source === 'tableau') {
+    return [];
+  }
+  return [message(source === 'fiche' ? 'cal.esc.source_fiche' : 'cal.esc.source_partielle')];
+}
+
+/** Quantité de batteries différente de 1 ou illisible, ou plusieurs lignes de batterie. */
+function aPlusieursBatteries(build: BuildResolu): boolean {
+  const lignes = build.lignes.filter((l) => l.role === 'batterie');
+  return lignes.length > 1 || lignes.some((l) => nombreUnites(l) !== 1);
+}
+
+/**
+ * Plusieurs batteries (PO, 2026-12-25) : en série la tension monte, en parallèle c'est la capacité,
+ * et le modèle ne dit pas lequel. Une alerte vraie dans les deux cas reste, tout le reste devient
+ * « non vérifié ». Le contrôle ne doit rendre ici que des alertes vraies dans les deux cas.
+ */
+function selonBatteries(build: BuildResolu, verdict: Verdict): Verdict {
+  if (!aPlusieursBatteries(build)) {
+    return verdict;
+  }
+  return verdict.niveau === 'rouge' || verdict.niveau === 'orange'
+    ? { ...verdict, complements: [...(verdict.complements ?? []), message('cal.batteries.alerte')] }
+    : { niveau: 'non_verifie', message: message('cal.batteries.non_verifie'), manquants: verdict.manquants ?? [] };
+}
 
 /** Contrôle 4 : courant continu de l'ESC, posé à part ou intégré au FC, et courant d'un moteur. */
 export function controlerEsc(build: BuildResolu): Verdict {
+  // En série, le courant ne peut que monter : une alerte avec une seule batterie reste vraie.
+  return selonBatteries(build, comparerEsc(build));
+}
+
+/** Le courant n'est qu'un minimum : il ne suffit pas à dire « ok ». */
+const courantInsuffisant = (build: BuildResolu, cle: string): Verdict => ({
+  niveau: 'non_verifie',
+  message: message(cle),
+  manquants: [manquant('moteur', pieceDuRole(build, 'moteur'), 'courant_max_a')],
+});
+
+function comparerEsc(build: BuildResolu): Verdict {
   const esc = pieceQuiAssure(build, 'esc');
   const esc_a = esc?.caracteristiques?.courant_continu_a;
   const courant = courantMaxMoteur(build);
@@ -51,6 +88,9 @@ export function controlerEsc(build: BuildResolu): Verdict {
   }
   const moteur_a = courant.courant_a;
   const niveau = esc_a < moteur_a ? 'rouge' : esc_a < sansBruit(moteur_a * (1 + MARGE_ESC)) ? 'orange' : 'ok';
+  if (niveau === 'ok' && courant.source === 'tableau_partiel') {
+    return courantInsuffisant(build, 'cal.esc.non_verifie');
+  }
   return {
     niveau,
     message: message(`cal.esc.${niveau}`, { esc: esc_a, moteur: moteur_a }),
@@ -97,8 +137,13 @@ interface ComparaisonPlage {
  * fabricant l'emporte sur les volts. Une seule borne de S publiée et égale au S de la batterie
  * suffit : la plage la contient forcément. Sinon, une borne inconnue empêche de dire « ok »,
  * sauf le minimum d'un moteur (`minFacultatif`) : il n'a pas de minimum de fonctionnement.
+ * `tropBasIncertain` : plusieurs batteries, peut-être en série ; « trop bas » n'est plus une alerte.
  */
-function comparerPlage(s: number, piece: PlageS & PlageTension, minFacultatif: boolean): ComparaisonPlage {
+function comparerPlage(
+  s: number,
+  piece: PlageS & PlageTension,
+  { minFacultatif, tropBasIncertain }: { minFacultatif: boolean; tropBasIncertain: boolean },
+): ComparaisonPlage {
   const plageS = lirePlage(piece.s_min, piece.s_max, estNombreElements);
   const plageV = lirePlage(piece.tension_min_v, piece.tension_max_v, estPositif);
   const volts = (parElement: number) => sansBruit(s * parElement);
@@ -126,7 +171,8 @@ function comparerPlage(s: number, piece: PlageS & PlageTension, minFacultatif: b
     return depasse(volts(cote === 'min' ? fin_de_vol : pleine), borneV) ? { cas: 'limite', plage } : 'ok';
   };
 
-  const avis = [evaluer('max'), evaluer('min')];
+  const avisMin = evaluer('min');
+  const avis = [evaluer('max'), tropBasIncertain && typeof avisMin === 'object' ? 'ok' : avisMin];
   const alertes = avis.filter((a) => typeof a === 'object');
   const lihv =
     plageS.max === 'absente' && typeof plageV.max === 'number' && volts(pleine) <= plageV.max && volts(pleine_lihv) > plageV.max;
@@ -164,6 +210,7 @@ export function controlerElements(build: BuildResolu): Verdict {
   const alertes: { niveau: NiveauAlerte; message: MessageControle }[] = [];
   const manquants: DonneeControle[] = estNombreElements(s) ? [] : [manquant('batterie', batterie, 's')];
   const remarques: MessageControle[] = [];
+  const tropBasIncertain = aPlusieursBatteries(build);
 
   for (const role of ['esc', 'fc', 'vtx', 'moteur'] as const) {
     const piece = pieceDuRole(build, role);
@@ -176,7 +223,10 @@ export function controlerElements(build: BuildResolu): Verdict {
     if (!estNombreElements(s)) {
       continue;
     }
-    const { avis, depasseeParLihv } = comparerPlage(s, piece.caracteristiques ?? {}, role === 'moteur');
+    const { avis, depasseeParLihv } = comparerPlage(s, piece.caracteristiques ?? {}, {
+      minFacultatif: role === 'moteur',
+      tropBasIncertain,
+    });
     if (avis === 'inconnu') {
       manquants.push(manquant(role, piece, 'plage_s'));
     } else if (avis !== 'ok') {
@@ -190,17 +240,22 @@ export function controlerElements(build: BuildResolu): Verdict {
       remarques.push(message('cal.elements.lihv', { piece: piece.nom }, { plage: [depasseeParLihv] }));
     }
   }
-  return resumer(
+  const verdict = resumer(
     alertes,
     manquants,
     message('cal.elements.non_verifie'),
     message('cal.elements.ok', estNombreElements(s) ? { s } : {}),
     remarques,
   );
+  return selonBatteries(build, verdict);
 }
 
 /** Contrôle 6 : KV trop élevé pour la tension et la taille d'hélice (besoins §7 bis). */
 export function controlerKv(build: BuildResolu): Verdict {
+  return selonBatteries(build, comparerKv(build));
+}
+
+function comparerKv(build: BuildResolu): Verdict {
   const moteur = pieceDuRole(build, 'moteur');
   const helice = pieceDuRole(build, 'helice');
   const batterie = pieceDuRole(build, 'batterie');
@@ -243,6 +298,12 @@ export function controlerKv(build: BuildResolu): Verdict {
 
 /** Contrôle 8 : courant que la batterie annonce (capacité × C) et courant maximal des moteurs. */
 export function controlerDecharge(build: BuildResolu): Verdict {
+  const verdict = comparerDecharge(build);
+  // Plusieurs batteries : même « insuffisante » peut être faux (en parallèle, les courants s'ajoutent).
+  return aPlusieursBatteries(build) ? selonBatteries(build, { ...verdict, niveau: 'non_verifie' }) : verdict;
+}
+
+function comparerDecharge(build: BuildResolu): Verdict {
   const batterie = pieceDuRole(build, 'batterie');
   const { capacite_mah, c } = caracteristiquesDe(batterie);
   const courant = courantMaxMoteur(build);
@@ -258,6 +319,9 @@ export function controlerDecharge(build: BuildResolu): Verdict {
   const batterie_a = sansBruit((capacite_mah / 1000) * c);
   const moteurs_a = sansBruit(NOMBRE_MOTEURS * courant.courant_a);
   const suffisante = batterie_a >= moteurs_a;
+  if (suffisante && courant.source === 'tableau_partiel') {
+    return courantInsuffisant(build, 'cal.decharge.non_verifie');
+  }
   return {
     niveau: suffisante ? 'ok' : NIVEAUX_COMPATIBILITE.decharge,
     message: message(suffisante ? 'cal.decharge.ok' : 'cal.decharge.insuffisante', {

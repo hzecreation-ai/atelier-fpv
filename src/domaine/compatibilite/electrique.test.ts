@@ -1,4 +1,4 @@
-import { buildCompatible, NOMBRES_ILLISIBLES } from '../../../tests/jeux/compatibilite';
+import { avecBatteries, buildCompatible, NOMBRES_ILLISIBLES } from '../../../tests/jeux/compatibilite';
 import { REPERES_KV } from '../parametres';
 
 import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from './electrique';
@@ -292,5 +292,57 @@ describe('contrôle 8 : décharge de la batterie', () => {
     expect(controlerDecharge(buildCompatible({ batterie: null, moteur: null })).manquants).toEqual([
       { role: 'batterie', donnee: 'piece' }, { role: 'moteur', donnee: 'piece' },
     ]);
+  });
+});
+
+describe('plusieurs batteries, ou quantité illisible (contrôles 4, 5, 6 et 8)', () => {
+  const CONTROLES = { esc: controlerEsc, elements: controlerElements, kv: controlerKv, decharge: controlerDecharge };
+  const NON_VERIFIE = { niveau: 'non_verifie', message: { cle: 'cal.batteries.non_verifie', parametres: {} } };
+
+  it.each([...NOMBRES_ILLISIBLES, ['deux', 2], ['une et demie', 1.5], ['en texte « 1 »', '1']])('quantité %s : aucun ok', (_cas, quantite) => {
+    for (const controler of Object.values(CONTROLES)) {
+      expect(controler(avecBatteries(quantite))).toEqual({ ...NON_VERIFIE, manquants: [] });
+    }
+  });
+
+  it('deux lignes de batterie : comme deux batteries', () => {
+    const build = buildCompatible();
+    const lignes = [...build.lignes, ...build.lignes.filter((l) => l.role === 'batterie')];
+    for (const controler of Object.values(CONTROLES)) {
+      expect(controler({ ...build, lignes })).toMatchObject(NON_VERIFIE);
+    }
+  });
+
+  it('aucune batterie : pièce manquante, comme avant', () => {
+    expect(controlerElements(buildCompatible({ batterie: null }))).toMatchObject({
+      message: { cle: 'cal.elements.non_verifie' }, manquants: [{ role: 'batterie', donnee: 'piece' }],
+    });
+  });
+
+  it('une donnée manque aussi : message des batteries, donnée gardée dans manquants', () => {
+    const modifs = { batterie: { s: undefined, c: undefined }, esc: { courant_continu_a: undefined } };
+    const manquants = Object.fromEntries(Object.entries(CONTROLES).map(([nom, controler]) => {
+      const verdict = controler(avecBatteries(2, modifs));
+      expect(verdict).toMatchObject(NON_VERIFIE);
+      return [nom, verdict.manquants?.map((m) => m.donnee)];
+    }));
+    expect(manquants).toEqual({ esc: ['courant_continu_a'], elements: ['s'], kv: ['s'], decharge: ['c'] });
+  });
+
+  // 6S : 21 V en fin de vol, 25,2 V pleine. Trop bas n'est plus certain, trop haut le reste.
+  it.each([
+    [21.1, 28, 'non_verifie', 'cal.batteries.non_verifie'],
+    [23, 28, 'non_verifie', 'cal.batteries.non_verifie'],
+    [21.1, 25.1, 'orange', 'cal.elements.limite'],
+    [23, 22.1, 'non_verifie', 'cal.batteries.non_verifie'], // plage inversée
+  ])('ESC de %s à %s V : %s', (tension_min_v, tension_max_v, niveau, cle) => {
+    const esc = { s_min: undefined, s_max: undefined, tension_min_v, tension_max_v };
+    expect(controlerElements(avecBatteries(2, { esc }))).toMatchObject({ niveau, message: { cle } });
+  });
+
+  it('une pièce trop haute et une trop basse : seule la première reste, avec un seul complément', () => {
+    const verdict = controlerElements(avecBatteries(2, { esc: { s_max: 4 }, moteur: { s_min: 7, s_max: 8 }, fc: { s_min: undefined } }));
+    expect(verdict).toMatchObject({ niveau: 'rouge', message: { cle: 'cal.elements.trop' }, manquants: [] });
+    expect(verdict.complements).toEqual([{ cle: 'cal.batteries.alerte', parametres: {} }]);
   });
 });

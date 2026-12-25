@@ -9,8 +9,8 @@ import { i18n } from '@/i18n';
 import fr from '@/i18n/fr.json';
 import { traduireMessage } from '@/i18n/messages';
 
-import { buildComplet } from '../jeux/builds';
-import { buildCompatible } from '../jeux/compatibilite';
+import { buildComplet, tableau } from '../jeux/builds';
+import { avecBatteries, buildCompatible } from '../jeux/compatibilite';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
@@ -43,6 +43,10 @@ const BUILDS = {
     moteur: { entraxe_mm: [16.5, 16.5], s_min: 7, s_max: 8 },
     esc: { s_max: undefined, tension_max_v: 25.2 },
   }),
+  plusieursBatteries: avecBatteries(2, { esc: { courant_continu_a: 30 } }),
+  mesurePartielle: buildCompatible({
+    moteur: { poussee: [tableau(5.1, 3.6, 3, 6, null)], courant_max_a: undefined }, esc: { courant_continu_a: 8 },
+  }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
   conseilleeNonVerifiee: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 5 }, batterie: { s: 5 } }),
@@ -60,8 +64,8 @@ const messages = resultats.flatMap((r) => [r.message, ...r.complements]);
 const textesDe = (nom: keyof typeof BUILDS) =>
   controlerCompatibilite(BUILDS[nom]).flatMap((r) => [r.message, ...r.complements]).map((m) => lisible(traduireMessage(i18n.t, m)));
 
-/** Blocs de `cal` propres aux contrôles : un par contrôle. */
-const BLOCS = ['helice', 'entraxe_moteur', 'entraxe_pile', 'esc', 'elements', 'kv', 'camera', 'decharge'] as const;
+/** Blocs de `cal` propres aux contrôles : un par contrôle, et un commun à ceux de la batterie. */
+const BLOCS = ['batteries', 'helice', 'entraxe_moteur', 'entraxe_pile', 'esc', 'elements', 'kv', 'camera', 'decharge'] as const;
 const clesMessages = BLOCS.flatMap((bloc) => Object.keys(fr.cal[bloc]).map((cle) => `cal.${bloc}.${cle}`));
 
 describe('messages des contrôles', () => {
@@ -127,6 +131,15 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     for (const [, cle, texte] of reponses) {
       const [, bloc, nom] = cle.split('.');
       expect([cle, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([cle, texte]);
+    }
+  });
+
+  it('les 3 textes de la réponse à la revue sont repris mot pour mot', () => {
+    const revue = fiche.slice(fiche.indexOf('### Réponses du PO à la revue'));
+    const nouveaux = [...revue.matchAll(/^\| `cal\.(\w+)\.(\w+)` \| (.*) \|\r?$/gm)];
+    expect(nouveaux).toHaveLength(3);
+    for (const [, bloc, nom, texte] of nouveaux) {
+      expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
     }
   });
 

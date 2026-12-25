@@ -116,7 +116,12 @@
       "orange": "Le courant continu de l'ESC ({{esc, number}} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({{moteur, number}} A). Ça peut passer, mais l'ESC risque de chauffer en vol très agressif.",
       "rouge": "Le courant continu de l'ESC ({{esc, number}} A) est inférieur au courant maximal du moteur ({{moteur, number}} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants.",
       "source_fiche": "Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché.",
-      "non_verifie": "Donnée manquante : courant continu de l'ESC ou courant maximal du moteur. Contrôle non vérifié."
+      "non_verifie": "Donnée manquante : courant continu de l'ESC ou courant maximal du moteur. Contrôle non vérifié.",
+      "source_partielle": "Courant moteur pris sur la plus forte mesure lisible du tableau de poussée avec ton hélice. Il manque la mesure à plein gaz : le vrai maximum est sans doute plus élevé."
+    },
+    "batteries": {
+      "non_verifie": "Contrôle non vérifié : l'appli ne sait le faire qu'avec une seule batterie dans le build, car un branchement en série ou en parallèle change le résultat. N'y compte pas tes batteries de rechange.",
+      "alerte": "Contrôle fait avec une seule de tes batteries. Si tu en branches plusieurs en série, la tension monte et le risque aussi."
     },
     "elements": {
       "ok": "D'après les fiches, l'ESC, le FC, le VTX et les moteurs acceptent une batterie {{s}}S.",

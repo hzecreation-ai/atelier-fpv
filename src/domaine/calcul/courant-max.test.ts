@@ -37,6 +37,25 @@ describe('courantMaxMoteur', () => {
     expect(courant(poussee)).toEqual(FICHE);
   });
 
+  describe('tableau sans plein gaz lisible : un minimum, s’il dépasse la fiche (45 A)', () => {
+    const points = (...liste: [unknown, unknown][]) => essai({ points: liste.map(([gaz_pct, courant_a]) => ({ gaz_pct, poussee_g: 900, courant_a })) });
+
+    it.each<[string, unknown[], unknown, object | undefined]>([
+      ['au-dessus de la fiche', [points([80, 40], [90, 50])], 45, { courant_a: 50, source: 'tableau_partiel' }],
+      ['égale à la fiche', [points([90, 45])], 45, FICHE],
+      ['sans fiche', [points([90, 20])], undefined, { courant_a: 20, source: 'tableau_partiel' }],
+      ['plein gaz illisible', [points([90, 50], [100, Number.NaN])], 45, { courant_a: 50, source: 'tableau_partiel' }],
+      ['une mesure illisible sur deux', [points([80, null], [90, 50])], 45, { courant_a: 50, source: 'tableau_partiel' }],
+      ['aucune mesure lisible, sans fiche', [points([90, -50])], undefined, undefined],
+      ['plein gaz dans le même tableau', [points([90, 50], [100, 48])], 45, { courant_a: 48, source: 'tableau' }],
+      ['plein gaz plus élevé dans un autre tableau', [points([90, 50]), essai({}, 52)], 45, { courant_a: 52, source: 'tableau' }],
+      ['plein gaz plus faible dans un autre tableau', [points([90, 50]), essai({}, 48)], 45, { courant_a: 50, source: 'tableau_partiel' }],
+      ['autre S', [{ ...points([90, 50]), s: 4 }], 45, FICHE],
+    ])('%s', (_cas, poussee, courant_max_a, attendu) => {
+      expect(courantMaxMoteur(buildCompatible({ moteur: { poussee, courant_max_a } }))).toEqual(attendu);
+    });
+  });
+
   it('hélice ou batterie incomplète : courant de la fiche', () => {
     expect(courant([essai({}, 38)], { helice: { pales: undefined } })).toEqual(FICHE);
     expect(courant([essai({}, 38)], { batterie: null })).toEqual(FICHE);

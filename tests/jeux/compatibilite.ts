@@ -42,6 +42,12 @@ export function buildCompatible(modifs: Modifs = {}): BuildResolu {
   return buildComplet({ lignes });
 }
 
+/** Le même build avec une autre quantité de batteries, éventuellement illisible. */
+export function avecBatteries(quantite: unknown, modifs?: Modifs): BuildResolu {
+  const { lignes, ...reste } = buildCompatible(modifs);
+  return { ...reste, lignes: lignes.map((l) => (l.role === 'batterie' ? ({ ...l, quantite } as LigneBuild) : l)) };
+}
+
 /** Valeurs qui ne sont pas une donnée : jamais « ok » ni une alerte. */
 export const NOMBRES_ILLISIBLES: readonly [string, unknown][] = [
   ['absente', undefined],

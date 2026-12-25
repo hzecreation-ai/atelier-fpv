@@ -165,7 +165,7 @@ describe('une donnée abîmée à la fois', () => {
   });
 });
 
-/** Faux « ok » trouvés par la revue du 004 : passer `it.failing` en `it` après correction. */
+/** Faux « ok » trouvés par la revue du 004, corrigés depuis. */
 describe('défauts de la revue', () => {
   const avecDeuxBatteries = (fiches: Fiches): BuildResolu => {
     const { lignes, ...reste } = build(fiches);
@@ -174,7 +174,7 @@ describe('défauts de la revue', () => {
   const niveauDe = (controle: string, b: BuildResolu) => controlerCompatibilite(b).find((r) => r.controle === controle)?.niveau;
 
   // Série ou parallèle, le modèle ne le dit pas (ticket 003) : deux 1S en série font 2S sur une carte 1S.
-  it.failing('B1 : deux batteries, le nombre d’éléments n’est pas « ok »', () => {
+  it('B1 : deux batteries, le nombre d’éléments n’est pas « ok »', () => {
     expect(niveauDe('elements', avecDeuxBatteries(WHOOP))).toBe('non_verifie');
   });
 
@@ -183,7 +183,7 @@ describe('défauts de la revue', () => {
   });
 
   // Mesure à 90 % de gaz, même hélice et même S : 50 A, plus que la fiche (30 A) et que l'ESC (45 A).
-  it.failing('I1 : tableau sans plein gaz, un courant mesuré supérieur à l’ESC n’est pas « ok »', () => {
+  it('I1 : tableau sans plein gaz, un courant mesuré supérieur à l’ESC n’est pas « ok »', () => {
     const poussee = [{ helice: TROIS_POUCES_ET_DEMI.helice, s: 4, points: [{ gaz_pct: 90, poussee_g: 900, courant_a: 50 }] }];
     const fiches = { ...TROIS_POUCES_ET_DEMI, moteur: { ...TROIS_POUCES_ET_DEMI.moteur, poussee }, esc: { ...TROIS_POUCES_ET_DEMI.esc, courant_continu_a: 45 } };
     expect(niveauDe('esc', build(fiches))).not.toBe('ok');
