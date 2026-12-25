@@ -4,7 +4,8 @@
 
 - Taille : M — Écran : oui — US : CAT-1
 - Dépend de : 005, 012 et 043 (réserves), donc du 007 et du 008.
-- Statut : à faire
+- Branche : `feature/013-catalogue`
+- Statut : **en revue** (2026-12-25) — **Non vérifié sur appareil**, non vérifié sur iPhone
 
 ## But
 Retrouver une pièce parmi environ 450 au départ et jusqu'à 1 500 (D17, ticket 041), voir ses caractéristiques, ce qui manque et d'où vient le chiffre, sans réseau.
@@ -35,22 +36,23 @@ Ceux du §5.1 et du §8 de la maquette, mot pour mot.
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
-- [ ] Les 9 catégories s'affichent dans l'ordre de la maquette, avec leur compte.
-- [ ] Accueil : « xing 2306 » donne les 3 moteurs iFlight 2306, sous le titre « Moteurs ». Effacer la recherche ramène les catégories.
-- [ ] Catégorie : recherche sans accents ni casse, sur le nom et la marque ; liste triée par nom ; compte juste au singulier et au pluriel.
-- [ ] Filtre : une pièce à deux classes apparaît dans les deux ; le choix est repris après relance ; il n'est pas dans le fichier de sauvegarde.
-- [ ] Aucun résultat avec un filtre actif : « Chercher dans toutes les tailles » passe le filtre à « toutes tailles » et garde le texte cherché. Sans filtre, l'action n'est pas là.
-- [ ] Fiche du XING2 2306 1755KV : 32,5 g, « Poids d'un seul moteur », tableau de poussée manquant avec son explication, réserve `s_max_deduit`, source et date.
-- [ ] Pour **chaque** pièce du catalogue, la fiche s'affiche sans erreur ; aucune donnée absente n'apparaît comme 0, vide ou « OK » ; aucun nom de champ (`s_max`, `tension_v`…) n'est visible.
-- [ ] Une pièce `retiree` est absente des listes, mais sa fiche s'ouvre par son identifiant avec `cat.fiche.retiree`.
-- [ ] Carte tout-en-un : « Intègre aussi : … » dans la liste et dans la fiche.
-- [ ] Pièce à plusieurs réserves : une ligne chacune, sous la source ; `source.remarque` n'apparaît dans aucune fiche.
-- [ ] Avec 1 500 pièces générées pour l'essai, dont 300 dans une catégorie : comptes, tri, filtre et recherche justes ; seules les lignes proches de l'écran sont dessinées. Ces pièces ne sont jamais livrées dans l'appli.
-- [ ] Erreur de lecture : `cat.erreur` et « Réessayer ».
-- [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; une ligne se lit d'un bloc au lecteur d'écran.
-- [ ] `npm run verifier` et l'export Android + iOS passent.
+- [x] Les 9 catégories s'affichent dans l'ordre de la maquette, avec leur compte.
+- [x] Accueil : « xing 2306 » donne les 3 moteurs iFlight 2306, sous le titre « Moteurs ». Effacer la recherche ramène les catégories.
+- [x] Catégorie : recherche sans accents ni casse, sur le nom et la marque ; liste triée par nom ; compte juste au singulier et au pluriel.
+- [x] Filtre : une pièce à deux classes apparaît dans les deux ; le choix est repris après relance ; il n'est pas dans le fichier de sauvegarde.
+- [x] Aucun résultat avec un filtre actif : « Chercher dans toutes les tailles » passe le filtre à « toutes tailles » et garde le texte cherché. Sans filtre, l'action n'est pas là.
+- [x] Fiche du XING2 2306 1755KV : 32,5 g, « Poids d'un seul moteur », tableau de poussée manquant avec son explication, réserve `s_max_deduit`, source et date.
+- [x] Pour **chaque** pièce du catalogue, la fiche s'affiche sans erreur ; aucune donnée absente n'apparaît comme 0, vide ou « OK » ; aucun nom de champ (`s_max`, `tension_v`…) n'est visible.
+- [x] Une pièce `retiree` est absente des listes, mais sa fiche s'ouvre par son identifiant avec `cat.fiche.retiree`.
+- [x] Carte tout-en-un : « Intègre aussi : … » dans la liste et dans la fiche.
+- [x] Pièce à plusieurs réserves : une ligne chacune, sous la source ; `source.remarque` n'apparaît dans aucune fiche.
+- [x] Avec 1 500 pièces générées pour l'essai, dont 300 dans une catégorie : comptes, tri, filtre et recherche justes ; seules les lignes proches de l'écran sont dessinées. Ces pièces ne sont jamais livrées dans l'appli.
+- [x] Erreur de lecture : `cat.erreur` et « Réessayer ».
+- [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; une ligne se lit d'un bloc au lecteur d'écran.
+- [x] `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
+**Non vérifié sur appareil** : les quatre points restent à faire. Les captures existent, mais faites dans un navigateur.
 - [ ] Mode avion : liste, recherche et fiche complètes ; le lien laisse la fiche ouverte.
 - [ ] Avec les 1 500 pièces d'essai [P] : première ouverture du catalogue en moins de 300 ms, résultats moins de 100 ms après la frappe, défilement rapide sans saccade ni zone vide qui dure. Mesures notées ici.
 - [ ] Police du téléphone au maximum : rien de coupé ni superposé.
@@ -66,3 +68,45 @@ Ceux du §5.1 et du §8 de la maquette, mot pour mot.
 
 ## Hors périmètre
 Ajout et correction (014), choix pour un build (015), saisie d'une poussée (016), mise à jour en ligne.
+
+## Réalisation (2026-12-25)
+
+### Ce qui est fait
+- « Plus » → « Catalogue » : accueil (avec les onglets), catégorie et fiche en plein écran, comme sur la planche. Tout suit l'interrupteur `calculateur`.
+- Lignes de la fiche décrites par catégorie dans `src/ui/catalogue/caracteristiques.ts`, à réutiliser au 014.
+- Filtre : `catalogue.taille`. La lecture et l'écriture d'une préférence sont sorties du thème (`src/ui/preferences.ts`), qui s'en sert aussi.
+- **Remarque 6 du 012 corrigée** : un lien direct vers un écran caché (démonstration, catalogue, catégorie, fiche) mène à « Plus », avec ses onglets. C'est l'option `redirectTo` du routeur, avec un nom d'écran (une adresse y est dépréciée). Le test `it.failing` est devenu normal. Constaté aussi sur l'export web de la version diffusée.
+- **Délai des tests d'écran** (ajout demandé en cours de ticket) : le premier test de `appli.test.tsx` chargeait tous les modules de l'appli (1,5 s sur un poste libre, 0,1 s pour les suivants), et pouvait dépasser 5 s sur un poste chargé. `prechargerAppli()` fait ce chargement avant les tests, avec un délai de 30 s ; chaque test garde 5 s et vérifie la même chose. Même traitement pour `catalogue.test.tsx`.
+- Aucune bibliothèque ajoutée.
+
+### Choix faits, à confirmer en revue
+| Sujet | Choix |
+|---|---|
+| Choix de la taille (non dessiné) | la liste s'ouvre sous le bouton et se referme au choix ; textes en minuscules, tels que fixés |
+| Deux tailles d'hélice absentes, ou S et volts d'un VTX absents | une seule ligne « Donnée manquante » : « Taille d'hélice annoncée », « Alimentation » |
+| Autres entraxes moteur d'un châssis | sur la même ligne que le premier : aucun libellé séparé n'est fixé |
+| Hélice, FC simple, VTX simple, récepteur dans une liste | marque seule : la maquette ne fixe pas de donnée utile |
+| Poids | tel que publié (« 0,16 g ») : l'arrondi au dixième des calculs aurait affiché « 0,2 g » |
+| Tri | « 900KV » avant « 1700KV » |
+| Retour depuis une fiche ouverte par la recherche de l'accueil | « Catalogue », recherche gardée |
+| Identifiant ou catégorie inconnus | retour à l'accueil du catalogue |
+
+**Texte hors tableau** : `cat.poids.a11y` (« 33,1 grammes », lecteur d'écran), d'après le §1 de la maquette. À valider par le PO.
+
+### Fichiers
+- `app/(onglets)/plus/` (`plus.tsx` y devient `index.tsx`), `app/catalogue/`, `app/_layout.tsx`.
+- `src/ui/catalogue/`, `src/ui/preferences.ts`, `src/ui/useRetour.ts`, `src/ui/nombres.ts`, `src/i18n/fr.json`.
+- `src/ui/composants/` : `ChampRecherche`, `Rang`, `BoutonNavigation` (nouveaux), `Ecran` (accepte une liste), `BoutonFermer`.
+- Tests : voir `docs/tests.md`, « Catalogue, écrans ».
+
+### Résultats
+- Après fusion de `develop` (039 compris) : types, lint, expo-doctor (20/20), export Android + iOS verts ; 74 suites, 3 378 tests réussis, aucun échec.
+- Rendu vu dans un navigateur (méthode du 012), en nuit et en terrain à 412 de large ; en nuit seulement à 320, et à 320 avec police × 2. Aucun texte ne déborde sur les écrans du catalogue, aucune zone tactile sous 48.
+- **Durées sur le PC, à titre indicatif seulement** : lecture de 1 500 pièces 20 ms, recherche 2 ms. Elles ne disent rien du téléphone, et les pièces d'essai sont plus simples que les vraies.
+
+### Points ouverts
+- Mesures sur le S25 : si la première ouverture dépasse 300 ms, demander à l'architecte (contrôle complet au premier appel).
+- Les 1 500 pièces d'essai sont dans `tests/jeux/catalogue.ts`, hors de l'appli : pour la mesure sur le S25, il faut un moyen temporaire de les charger, à ne pas fusionner.
+- Dans le navigateur, le texte du champ de recherche ne suit pas la police agrandie simulée : à regarder sur le téléphone.
+- Date du 1er du mois : « 1 janvier 2027 », sans « 1er » (format du système).
+- Une adresse inconnue de l'appli ouvre toujours la page d'erreur du routeur, en anglais (déjà noté au 012).
