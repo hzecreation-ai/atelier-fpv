@@ -42,6 +42,17 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D22 | Pages que l'équipe ne peut pas lire : le porteur les ouvre lui-même, **20 au plus par lot**, en commençant par les 6 pages de temps de vol, **avant la publication publique**. | 2026-12-25 |
 | D23 | Résultats d’un build : **écran à part**, avec un résumé (poussée/poids et poids) sous la liste des pièces, qui suit chaque changement. | 2026-12-25 |
 | D24 | Comparaison de deux builds : **côte à côte, sans désigner de gagnant**, car les fourchettes se recouvrent souvent. | 2026-12-25 |
+| D25 | Valider un build en quad : **un court écran prérempli** avant de créer la fiche. | 2026-12-25 |
+| D26 | Poids pesé d’un quad : **toujours sans batterie**. | 2026-12-25 |
+| D27 | Remplacer une pièce d’un quad : **en un appui**, avec « Annuler » pendant 6 secondes. | 2026-12-25 |
+| D28 | Supprimer un quad : **définitif après confirmation** ; ses batteries et leurs cycles restent. | 2026-12-25 |
+| D29 | Après « +1 cycle » : **rester sur la fiche**, avec « Annuler » et « Scanner la suivante ». | 2026-12-25 |
+| D30 | **Marquer plusieurs batteries d’un coup**, chargées ou en stockage. | 2026-12-25 |
+| D31 | Message « tension au repos basse » : **pas au MVP** ; le type de batterie étant facultatif, son absence pourrait rassurer à tort. | 2026-12-25 |
+| D32 | Après un export : l’appli **demande si le fichier est arrivé** avant de noter la date de sauvegarde. | 2026-12-25 |
+| D33 | Avant un import : **« Sauvegarder d’abord ce téléphone » est le bouton principal**. | 2026-12-25 |
+| D34 | Transfert direct d’un téléphone Android à l’autre : **laissé possible** (BUG-001). | 2026-12-25 |
+| D35 | iPhone : **un petit module local exclut la base de la sauvegarde iCloud**, dans un ticket à part, avant toute diffusion sur iPhone (BUG-001). | 2026-12-25 |
 
 ## 3. Principes produit
 
@@ -239,7 +250,7 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 ### 6.4 Batteries (BAT)
 
 **BAT-1 (M)** — En tant que pilote, je veux enregistrer mes batteries, afin de suivre leur usure.
-- Champs : nom ou numéro, nombre d'éléments (S), capacité (mAh), C, marque, date d'achat, prix (facultatif), poids.
+- Champs : nom ou numéro, nombre d'éléments (S), capacité (mAh), type (lipo, LiHV, Li-ion ; facultatif, jamais deviné : PO, 2026-12-25 [P]), C, marque, date d'achat, prix (facultatif), poids.
 - Ajout en série : créer N batteries identiques en une fois (ex. « 6 × 6S 1100 mAh »), numérotées automatiquement.
 
 **BAT-2 (M)** — Je veux un **QR code par batterie** à coller dessus, afin de la retrouver en un scan.
@@ -254,9 +265,11 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 
 **BAT-4 (M)** — Je veux noter l'**état** d'une batterie (« bonne », « gonflée », « à surveiller », « retirée »), afin de ne plus voler avec une batterie dangereuse.
 - Une batterie « gonflée » ou « retirée » est mise en évidence (couleur et mention) et n'apparaît plus dans les choix par défaut.
+- Une batterie qui a été notée gonflée ne redevient « Bonne » ou « À surveiller » qu'après confirmation (PO, 2026-12-25) [P].
 
 **BAT-5 (M)** — Je veux un **rappel de mise en stockage**, afin de ne pas laisser une batterie chargée trop longtemps.
 - Je peux marquer une batterie « chargée » (au scan ou à la main).
+- (D30) Je peux marquer plusieurs batteries d'un coup, chargées ou en stockage.
 - Si elle reste « chargée » X jours (X réglable, 2 par défaut, D12), l'appli envoie une notification sur le téléphone (textes exacts : §6.6).
 - La notification marche sans réseau.
 - Précisions du PO (2026-12-25) [P] :
@@ -320,7 +333,13 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `glossaire.tension_stockage` | glossaire dans l'appli | Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler. |
 | `glossaire.batterie_gonflee` | glossaire dans l'appli | Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec. |
 
-Proposition à valider par le porteur (hors critères actuels de BAT-3, donc **non obligatoire au MVP**) : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». »
+Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote expérimenté. Textes exacts : `docs/design/maquettes-024-028.md` §8.3. Un test compare le tableau ci-dessus à `fr.json` : **chaque ticket ajoute ses textes aux deux endroits en même temps**, et met à jour le nombre de lignes attendu par `tests/outillage/textes-batteries.test.ts`.
+- 024 : `bat.illisible.texte`, `bat.etat.quitter_gonflee`, `bat.etat.a_ete_gonflee`, `bat.supprimer.question_gonflee`.
+- 025 : `bat.planche.decoupe`.
+- 027 : `bat.fiche.charge_sans_date.aide`.
+- 028 : `bat.ri.aide`, `bat.ri.limite`, `bat.ri.arret_gonflee`.
+
+**Pas au MVP, décidé par le porteur le 2026-12-25 (D31).** Proposition gardée pour plus tard : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». » Recommandation du PO du 2026-12-25 (choix B3), si le porteur accepte : pas au MVP. Le type de batterie est facultatif : le message manquerait souvent, et son absence pourrait rassurer à tort. S'il est fait un jour, seulement pour une batterie notée « Lipo ».
 
 Validé par le porteur le 2026-12-25 (proposition du PO) : `bat.etat.a_surveiller.aide` citait « léger gonflement » et disait d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Nouveau texte, reporté dans le tableau : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». »
 
@@ -375,6 +394,7 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 
 - **Hélice de moins de 2 pouces (whoops)** : repli toujours, même avec un tableau, `cal.temps_vol.petite_helice` [P] (ticket 040). Le banc donne parfois un temps bien plus court que les vols publiés, parfois plus long. Preuves minces : quatre vols, moteurs proches mais non identiques. Exemple : 25,0 g, 1S 300 mAh, freestyle : 3,55 min (1,78 à 5,33).
 - **Hélice de 2 pouces ou plus, tableau et repli éloignés** : valeur centrale et bas du tableau gardés. Si la valeur centrale du repli dépasse le haut du tableau, elle devient le haut, l'estimation passe en « très approximative », `cal.temps_vol.tableau_incertain` [P] (ticket 040). Exemple : AF2207.5 1960KV, J40, 718 g, 6S 1600 mAh, freestyle : 2,2 min (1,6 à 4,7). Le repli ne remplace jamais un tableau lisible à partir de 2 pouces : un temps trop long pousserait à vider la batterie.
+- **Hélice de 2 à 3 pouces (de 2 compris à 3,3 exclu)** [P] (ticket 041-11) : aucun vol publié ne vérifie nos calculs, et l'appli ne sait pas si l'hélice est sous conduit. Valeur centrale et haut inchangés ; le bas descend à − 50 % avec un tableau, à − 60 % au repli. Toujours « très approximative », avec la note `cal.temps_vol.note_2_3_pouces` après le texte, sauf si aucun temps n'est calculé : « L'appli n'a pu comparer ce calcul à aucun vol réel avec des hélices de 2 à 3 pouces. La fourchette est donc volontairement large vers le bas. »
 - **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads. Pour les whoops, les 300 W/kg encadrent quatre vols publiés, à relire par une personne (`docs/sources.md`), contre des mesures de banc souvent plus défavorables (tickets 038 et 040).
 - **Quad plus lourd que la plus forte mesure du tableau** (poids ÷ 4), alors qu'une poussée saisie suffirait : temps de vol non calculé, `cal.temps_vol.au_dela_tableau`, jamais de repli [P] (ticket 038).
 - **Courant inconnu dans le haut du tableau** : dès que le tableau a deux mesures complètes (poussée et courant) et cohérentes, le repli ne sert plus. Si poids ÷ 4 dépasse la plus forte mesure complète sans dépasser la plus forte poussée lisible : temps de vol non calculé, `cal.temps_vol.courant_inconnu` [P] (ticket 038, règle 6).
@@ -398,16 +418,18 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | 40 mm (whoop 75 mm) | 1S | 20 000 – 25 000 | 25 000 | 31 300 |
 | 40 mm (whoop 75 mm) | 2S | 12 000 – 14 000 (bipales : souvent un peu plus) | 14 000 | 17 500 |
 | 40 mm (whoop 75 mm) | 3S | 8 000 – 11 000 | 11 000 | 13 800 |
+| 2 pouces | 4S | 5 000 – 6 000 | 6 000 | 7 500 |
+| 2,5 pouces (plage publiée pour un cinewhoop) | 4S | 4 500 – 5 000 | 5 000 | 6 300 |
 | 3 pouces | 4S | 3 000 – 4 200 | 4 200 | 5 300 |
 | 3 pouces | 6S | 2 500 – 3 000 | 3 000 | 3 800 |
 | 3,5 pouces (freestyle et cinewhoop) | 4S | 2 500 – 4 000 | 4 000 | 5 000 |
 | 3,5 pouces (freestyle et cinewhoop) | 6S | 1 800 – 3 000 | 3 000 | 3 800 |
 | 5 pouces freestyle | 4S | 2 300 – 2 700 (course légère : jusqu'à 3 000) | 2 700 | 3 400 |
 | 5 pouces freestyle | 6S | 1 700 – 2 100 (course légère : jusqu'à 2 300) | 2 100 | 2 600 |
-| Toute autre combinaison (ex. 5 pouces en 3S ou 5S, whoop 65 mm en 2S, 4 pouces, 6 pouces et plus) | – | pas de repère | – | – (contrôle « non vérifié ») |
+| Toute autre combinaison (ex. 2 ou 2,5 pouces hors 4S, 5 pouces en 3S ou 5S, whoop 65 mm en 2S, 4 pouces, 6 pouces et plus) | – | pas de repère | – | – (contrôle « non vérifié ») |
 
 **Règles d'application** [P]
-- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
+- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 1,9 à 2,2 pouces → 2 pouces (1,8 pouce est une hélice de whoop) ; 2,3 à 2,7 pouces → 2,5 pouces ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
 - **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
 - KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
 - La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).

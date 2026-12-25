@@ -26,6 +26,7 @@ const TEXTES_D_ECRAN = [
   'bat.liste.chargee_depuis_other',
   'bat.liste.titre',
   'bat.liste.vide',
+  'bat.rappel.canal',
 ];
 
 it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {

@@ -4,7 +4,9 @@ import {
   CAPACITE_UTILISABLE,
   FACTEURS_STYLE_VOL,
   GRANDE_HELICE_DES_PO,
+  HELICE_SANS_VOL_PUBLIE_PO,
   HELICE_WHOOP_SOUS_PO,
+  MARGE_BASSE_SANS_VOL_PUBLIE,
   MARGE_TEMPS_VOL,
   NOMBRE_MOTEURS,
   PUISSANCE_STATIONNAIRE_W_PAR_KG,
@@ -22,6 +24,8 @@ export interface TempsVol extends Estimation {
   fourchette_min?: { basse: number; haute: number };
   /** Le quad est trop lourd pour décoller : voir `CourantStationnaire`. */
   alerte?: CourantStationnaire['alerte'];
+  /** Textes à afficher après l'explication, dans l'ordre. Absent s'il n'y en a pas, ou si aucun temps n'est calculé. */
+  notes?: readonly Explication[];
 }
 
 /**
@@ -33,6 +37,8 @@ export interface TempsVol extends Estimation {
  * Deux règles du ticket 040 (PO, 2026-12-25) :
  * - hélice de moins de `HELICE_WHOOP_SOUS_PO` : repli toujours, sans rien citer, car un tableau n'y changerait rien ;
  * - sinon, si la valeur centrale du repli dépasse le haut du tableau, elle devient le haut.
+ * De 2 à 3 pouces, aucun vol publié (ticket 041-11) : bas de la fourchette plus bas, toujours « tres_approximative »,
+ * et une note qui le dit.
  * Les blocages de `courantStationnaire` (quad trop lourd, courant inconnu) passent avant.
  *
  * `facteurCorrection` : recalage par quad d'après les vols réels, en V2 (VOL-3).
@@ -93,21 +99,30 @@ export function tempsVol(build: BuildResolu, style: StyleVol | undefined, facteu
     });
   }
 
+  const sansVolPublie =
+    estPositif(diametre_po) && diametre_po >= HELICE_SANS_VOL_PUBLIE_PO.des && diametre_po < HELICE_SANS_VOL_PUBLIE_PO.sous;
+  const notes = sansVolPublie ? { notes: [{ cle: 'cal.temps_vol.note_2_3_pouces', parametres: {} }] } : {};
+
   if (courant.valeur !== undefined && courant.lecture) {
     const courant_moyen_a = courant.valeur * NOMBRE_MOTEURS * facteur;
     const parametres = { ...communs, courant_moyen_a, facteur };
-    const temps = enFourchette((utilisable_ah / courant_moyen_a) * 60 * facteurCorrection, MARGE_TEMPS_VOL[courant.lecture], {
-      qualite: courant.qualite,
+    const marge = MARGE_TEMPS_VOL[courant.lecture];
+    const margeRetenue = sansVolPublie ? { ...marge, bas: MARGE_BASSE_SANS_VOL_PUBLIE.tableau } : marge;
+    const temps = enFourchette((utilisable_ah / courant_moyen_a) * 60 * facteurCorrection, margeRetenue, {
+      qualite: sansVolPublie ? 'tres_approximative' : courant.qualite,
       manquants: courant.manquants,
       explication: { cle: 'cal.temps_vol.tableau', parametres },
+      ...notes,
     });
     return elargirAuRepli(temps, sansBruit(repli_min), parametres);
   }
 
-  return enFourchette(repli_min, MARGE_TEMPS_VOL.repli, {
+  const margeRepli = sansVolPublie ? { ...MARGE_TEMPS_VOL.repli, bas: MARGE_BASSE_SANS_VOL_PUBLIE.repli } : MARGE_TEMPS_VOL.repli;
+  return enFourchette(repli_min, margeRepli, {
     qualite: 'tres_approximative',
     manquants: courant.manquants,
     explication: { cle: 'cal.temps_vol.repli', parametres: { ...communs, puissance_w_kg } },
+    ...notes,
   });
 }
 
@@ -164,7 +179,7 @@ const NON_CALCULABLE: TempsVol = {
 };
 
 /** Ajoute la valeur et sa fourchette à l'estimation, si les trois nombres ont un sens. */
-function enFourchette(minutes: number, marge: { bas: number; haut: number }, estimation: Estimation): TempsVol {
+function enFourchette(minutes: number, marge: { bas: number; haut: number }, estimation: Estimation & Pick<TempsVol, 'notes'>): TempsVol {
   const valeur = sansBruit(minutes);
   const basse = sansBruit(minutes * (1 - marge.bas));
   const haute = sansBruit(minutes * (1 + marge.haut));
