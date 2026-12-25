@@ -8,6 +8,7 @@ import {
   changerLigne,
   changerRole,
   controler,
+  lireLigne,
   pieceAjoutee,
   reprendreSaisie,
   SAISIE_VIDE,
@@ -89,6 +90,25 @@ describe('poids et prix', () => {
   ])('%s de %s g, rôles %j : inhabituel = %p, sans bloquer', (categorie, poids, roles, poidsDouteux) => {
     expect(controler(saisir(categorie, { poids, roles }))).toMatchObject({ erreurs: [], poidsDouteux });
   });
+});
+
+// Bornes élargies au 041-14a : une faute d'unité ou un zéro de trop reste signalé, sans jamais bloquer.
+it.each<[CategoriePiece, string, string[], string[]]>([
+  ['esc', 'plage_s', ['4', '12'], ['4', '13']],
+  ['fc', 'plage_s', ['4', '12'], ['4', '36']],
+  ['moteur', 'plage_s', ['4', '8'], ['4', '12']],
+  ['moteur', 'kv', ['500'], ['196']],
+  ['batterie', 'capacite_mah', ['16000'], ['130000']],
+  ['batterie', 'capacite_mah', ['8000'], ['1,3']],
+  ['batterie', 'c', ['1'], ['0,5']],
+])('%s, %s : « %s » sans avertissement, « %s » avec', (categorie, cle, normale, absurde) => {
+  const caracteristique = CARACTERISTIQUES[categorie].find(({ libelle }) => libelle === `cat.champ.${cle}`)!;
+  const lues = [normale, absurde].map((textes) => lireLigne(saisir(categorie, ligne(cle, ...textes)), caracteristique));
+  expect(lues.map(({ erreur, douteuse }) => [erreur, douteuse])).toEqual([[undefined, false], [undefined, true]]);
+});
+
+it.each([['2000', false], ['2001', true], ['0,2', true]])('batterie de « %s » g : avertissement %s', (poids, attendu) => {
+  expect(controler(saisir('batterie', { poids }))).toMatchObject({ erreurs: [], poidsDouteux: attendu });
 });
 
 describe('caractéristiques', () => {
