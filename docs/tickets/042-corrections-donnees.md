@@ -5,7 +5,7 @@
 - Taille : S — Écran : non — US : CAT-2, CAT-3
 - Dépend de : 005, 009, 011. **À passer avant 014 et 015.**
 - Branche : `feature/042-corrections-donnees`
-- Statut : **en revue** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## But
 Donner aux écrans des pièces prêtes à l'emploi : catalogue, pièces ajoutées et corrections du pilote réunis au même endroit.
@@ -141,3 +141,6 @@ L'interface suffit. À savoir :
 - **m4** : `listerCorrections` retirée ; ni l'export ni l'import ne s'en servaient. Ses tests passent par `lireToutes` et `effacerCorrection`.
 - **m3** et le texte de `caracteristiquesRefusees` : chez le PO, rien de changé.
 - `develop` (avec le 039) réuni à la branche. Types et lint 0 erreur, **74 suites, 3 418 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé ; tout lancé en parallèle, sans dépassement de délai. Non vérifié sur appareil, CI non exécutée.
+
+## m3, catalogue qui rejoint la valeur du pilote : réponse du PO (2026-12-25) [P]
+**On garde, sans texte.** La valeur du pilote passe avant celle du catalogue (D18), même si les deux sont égales un moment. S'il enregistre à nouveau pendant qu'elles sont égales, ce n'est plus une correction : elle est effacée, comme prévu.
