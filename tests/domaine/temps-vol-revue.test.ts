@@ -22,7 +22,7 @@ function modifier(build: BuildResolu, role: RoleBuild, champs: object, caracteri
     ...build,
     lignes: build.lignes.map((l) =>
       l.role === role && l.role !== 'divers'
-        ? ({ ...l, piece: { ...l.piece, ...champs, caracteristiques: { ...l.piece.caracteristiques, ...caracteristiques } } } as LigneBuild)
+        ? ({ ...l, piece: { ...l.piece, ...champs, caracteristiques: { ...l.piece?.caracteristiques, ...caracteristiques } } } as LigneBuild)
         : l,
     ),
   };

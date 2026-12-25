@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.5",
+  "versionCatalogue": "2026.12.6",
   "pieces": [
     {
       "id": "moteur-iflight-xing2-2207-1855kv",
@@ -884,6 +884,391 @@
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-08.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
         "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Le texte de la page décrit les autres KV ; valeurs de cette pièce prises sur les images du 2050KV. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. tension_v : tension relevée au point 100 %.",
         "reserves": ["s_max_deduit", "helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2207-v2-1750kv",
+      "categorie": "moteur",
+      "nom": "AE2207 V2 1750KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 35.2,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1750,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 32.46,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.78,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 189.2, "courant_a": 1.6 },
+              { "gaz_pct": 40, "poussee_g": 324.1, "courant_a": 2.98 },
+              { "gaz_pct": 50, "poussee_g": 513.4, "courant_a": 5.46 },
+              { "gaz_pct": 60, "poussee_g": 724.7, "courant_a": 8.79 },
+              { "gaz_pct": 70, "poussee_g": 985.1, "courant_a": 13.58 },
+              { "gaz_pct": 80, "poussee_g": 1245.8, "courant_a": 19.4 },
+              { "gaz_pct": 90, "poussee_g": 1476, "courant_a": 25.77 },
+              { "gaz_pct": 100, "poussee_g": 1633.5, "courant_a": 32.46 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/5inch-brushless-economic-fpv-motor-ae2207-v2",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-07.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-10.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice notée « 51466 » sans marque, rapprochée de la Gemfan 51466-3. La page écrit « GF 51466 » pour l'essai du 2050KV. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2207-v2-1860kv",
+      "categorie": "moteur",
+      "nom": "AE2207 V2 1860KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 35.13,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1860,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 36.01,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.4,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 212.3, "courant_a": 2.3 },
+              { "gaz_pct": 40, "poussee_g": 371.4, "courant_a": 4.57 },
+              { "gaz_pct": 50, "poussee_g": 570.2, "courant_a": 7.95 },
+              { "gaz_pct": 60, "poussee_g": 773.1, "courant_a": 11.89 },
+              { "gaz_pct": 70, "poussee_g": 1004.4, "courant_a": 16.86 },
+              { "gaz_pct": 80, "poussee_g": 1227.9, "courant_a": 22.1 },
+              { "gaz_pct": 90, "poussee_g": 1482.2, "courant_a": 28.98 },
+              { "gaz_pct": 100, "poussee_g": 1675.6, "courant_a": 36.01 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/5inch-brushless-economic-fpv-motor-ae2207-v2",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-07.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-09.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Le texte de la page donne pour ce KV les valeurs du 1960KV ; valeurs prises sur les images. Hélice notée « 51466 » sans marque, rapprochée de la Gemfan 51466-3. La page écrit « GF 51466 » pour l'essai du 2050KV. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2207-v2-1960kv",
+      "categorie": "moteur",
+      "nom": "AE2207 V2 1960KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 35.2,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1960,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 38.65,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.35,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 209.9, "courant_a": 2.44 },
+              { "gaz_pct": 40, "poussee_g": 366.4, "courant_a": 4.75 },
+              { "gaz_pct": 50, "poussee_g": 562.1, "courant_a": 8.26 },
+              { "gaz_pct": 60, "poussee_g": 778.7, "courant_a": 12.54 },
+              { "gaz_pct": 70, "poussee_g": 1021.9, "courant_a": 17.77 },
+              { "gaz_pct": 80, "poussee_g": 1241.1, "courant_a": 23.4 },
+              { "gaz_pct": 90, "poussee_g": 1545, "courant_a": 30.96 },
+              { "gaz_pct": 100, "poussee_g": 1702.7, "courant_a": 38.65 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/5inch-brushless-economic-fpv-motor-ae2207-v2",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-07.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-09.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice notée « 51466 » sans marque, rapprochée de la Gemfan 51466-3. La page écrit « GF 51466 » pour l'essai du 2050KV. Axisflying imprime les mêmes mesures de 30 à 90 % pour l'AE2306.5 V2 1960KV ; elles sont gardées ici, où le point à 100 % suit la courbe et la fiche. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2207-v2-2100kv",
+      "categorie": "moteur",
+      "nom": "AE2207 V2 2100KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 35.5,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2100,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 46.07,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.68,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 253.6, "courant_a": 2.37 },
+              { "gaz_pct": 40, "poussee_g": 431.3, "courant_a": 4.77 },
+              { "gaz_pct": 50, "poussee_g": 665.3, "courant_a": 8.43 },
+              { "gaz_pct": 60, "poussee_g": 952.1, "courant_a": 13.83 },
+              { "gaz_pct": 70, "poussee_g": 1247.5, "courant_a": 21.19 },
+              { "gaz_pct": 80, "poussee_g": 1485.5, "courant_a": 29.02 },
+              { "gaz_pct": 90, "poussee_g": 1635.9, "courant_a": 36.92 },
+              { "gaz_pct": 100, "poussee_g": 1798.2, "courant_a": 46.07 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/5inch-brushless-economic-fpv-motor-ae2207-v2",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-06.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/15/photo/AE2207-08.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice notée « 51466 » sans marque, rapprochée de la Gemfan 51466-3. La page écrit « GF 51466 » pour l'essai du 2050KV. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2306-5-v2-1860kv",
+      "categorie": "moteur",
+      "nom": "AE2306.5 V2 1860KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 33.45,
+      "caracteristiques": {
+        "taille": "2306.5",
+        "kv": 1860,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 36.86,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.32,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 201, "courant_a": 2.11 },
+              { "gaz_pct": 40, "poussee_g": 344, "courant_a": 4.15 },
+              { "gaz_pct": 50, "poussee_g": 517, "courant_a": 7 },
+              { "gaz_pct": 60, "poussee_g": 731, "courant_a": 11.04 },
+              { "gaz_pct": 70, "poussee_g": 973, "courant_a": 16.22 },
+              { "gaz_pct": 80, "poussee_g": 1200, "courant_a": 21.6 },
+              { "gaz_pct": 90, "poussee_g": 1488, "courant_a": 29.37 },
+              { "gaz_pct": 100, "poussee_g": 1670, "courant_a": 36.86 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/5inch-brushless-economic-fpv-motor-ae23065-v2",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/AE2306505.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/AE2306506.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice notée « 51466 » sans marque, rapprochée de la Gemfan 51466-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2306-5-v2-1960kv",
+      "categorie": "moteur",
+      "nom": "AE2306.5 V2 1960KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 33.7,
+      "caracteristiques": {
+        "taille": "2306.5",
+        "kv": 1960,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 44.54,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/5inch-brushless-economic-fpv-motor-ae23065-v2",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/AE2306505.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/AE2306506.jpg"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Essai « 51466 » non saisi : de 30 à 90 %, il répète les mesures de l'AE2207 V2 1960KV.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2505-1750kv",
+      "categorie": "moteur",
+      "nom": "AE2505 1750KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 37.2,
+      "caracteristiques": {
+        "taille": "2505",
+        "kv": 1750,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 39.82,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.23,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 195, "courant_a": 3.26 },
+              { "gaz_pct": 40, "poussee_g": 297.15, "courant_a": 4.73 },
+              { "gaz_pct": 50, "poussee_g": 403.25, "courant_a": 7.39 },
+              { "gaz_pct": 60, "poussee_g": 547.78, "courant_a": 10.57 },
+              { "gaz_pct": 70, "poussee_g": 720.61, "courant_a": 16.03 },
+              { "gaz_pct": 80, "poussee_g": 867.87, "courant_a": 20.89 },
+              { "gaz_pct": 90, "poussee_g": 1058.32, "courant_a": 27.45 },
+              { "gaz_pct": 100, "poussee_g": 1232.07, "courant_a": 35.68 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/ae2505-ae-series-motors",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/03-1740555750.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/04-174055a6f4.jpg", "https://team-blacksheep.com/products/product:3843"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. Courant maximal annoncé avec une hélice de 6 pouces (« HQ 6*3*3 »). Avec la 51466 V2, la fiche dit 32,68 A et le tableau 35,68 A ; la puissance publiée confirme le tableau. La fiche dit « 6S », le titre de la page « 4-6S » (et « 1800KV », KV absent de la fiche) ; fiche retenue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "s_contradictoire", "helice_rapprochee", "courant_autre_essai"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-ae2505-2050kv",
+      "categorie": "moteur",
+      "nom": "AE2505 2050KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 37.5,
+      "caracteristiques": {
+        "taille": "2505",
+        "kv": 2050,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 47.66,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 22.95,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 223.53, "courant_a": 3.84 },
+              { "gaz_pct": 40, "poussee_g": 341.17, "courant_a": 6.03 },
+              { "gaz_pct": 50, "poussee_g": 490.55, "courant_a": 9.52 },
+              { "gaz_pct": 60, "poussee_g": 675.5, "courant_a": 15.16 },
+              { "gaz_pct": 70, "poussee_g": 857.15, "courant_a": 21.19 },
+              { "gaz_pct": 80, "poussee_g": 1033.93, "courant_a": 27.72 },
+              { "gaz_pct": 90, "poussee_g": 1278, "courant_a": 38.09 },
+              { "gaz_pct": 100, "poussee_g": 1421.71, "courant_a": 47.66 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/ae2505-ae-series-motors",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/03-1740555750.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/02/photo/05.jpg", "https://team-blacksheep.com/products/product:3843"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3, s_max d'après la batterie annoncée 6S. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. La fiche dit « 6S », le titre de la page « 4-6S » (et « 1800KV », KV absent de la fiche) ; fiche retenue. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "s_contradictoire", "helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-af2406-x-1860kv",
+      "categorie": "moteur",
+      "nom": "AF2406-X 1860KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 35.1,
+      "caracteristiques": {
+        "taille": "2406",
+        "kv": 1860,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 40.95,
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.46,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 358, "courant_a": 4.17 },
+              { "gaz_pct": 40, "poussee_g": 530, "courant_a": 6.81 },
+              { "gaz_pct": 50, "poussee_g": 693, "courant_a": 9.91 },
+              { "gaz_pct": 60, "poussee_g": 924, "courant_a": 14.13 },
+              { "gaz_pct": 70, "poussee_g": 1189, "courant_a": 20.28 },
+              { "gaz_pct": 80, "poussee_g": 1475, "courant_a": 28.68 },
+              { "gaz_pct": 90, "poussee_g": 1633, "courant_a": 36.79 },
+              { "gaz_pct": 100, "poussee_g": 1826, "courant_a": 40.95 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/modular-motor-af2406-4-6s",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-11.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-12.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-13.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-14.jpg", "https://team-blacksheep.com/products/product:3843"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Moteur démontable : poids total avec fils (corps seul 32 g), socle vendu à part d'après le texte, montré dans le contenu d'après l'image ; poids du socle publié sur une autre image : 2,1 g sans les fils ; le total ne précise pas s'il comprend le socle. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee", "socle_a_verifier"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-af2406-x-2080kv",
+      "categorie": "moteur",
+      "nom": "AF2406-X 2080KV",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 35.1,
+      "caracteristiques": {
+        "taille": "2406",
+        "kv": 2080,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 47.44,
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.38,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 470, "courant_a": 5.54 },
+              { "gaz_pct": 40, "poussee_g": 663, "courant_a": 8.75 },
+              { "gaz_pct": 50, "poussee_g": 851, "courant_a": 12.54 },
+              { "gaz_pct": 60, "poussee_g": 1117, "courant_a": 17.74 },
+              { "gaz_pct": 70, "poussee_g": 1368, "courant_a": 24.91 },
+              { "gaz_pct": 80, "poussee_g": 1631, "courant_a": 34.13 },
+              { "gaz_pct": 90, "poussee_g": 1824, "courant_a": 43.01 },
+              { "gaz_pct": 100, "poussee_g": 1929, "courant_a": 47.44 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/modular-motor-af2406-4-6s",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-11.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-12.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-13.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-14.jpg", "https://team-blacksheep.com/products/product:3843"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Moteur démontable : poids total avec fils (corps seul 32 g), socle vendu à part d'après le texte, montré dans le contenu d'après l'image ; poids du socle publié sur une autre image : 2,1 g sans les fils ; le total ne précise pas s'il comprend le socle. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee", "socle_a_verifier"],
         "verifie_le": "2026-12-25"
       }
     },

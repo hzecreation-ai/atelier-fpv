@@ -75,7 +75,7 @@ describe('temps de vol de quads réalistes', () => {
 function sansTableau(build: BuildResolu): BuildResolu {
   return {
     ...build,
-    lignes: build.lignes.map((l) => (l.role === 'moteur' ? { ...l, piece: { ...l.piece, caracteristiques: {} } } : l)),
+    lignes: build.lignes.map((l) => (l.role === 'moteur' ? { ...l, piece: { ...l.piece!, caracteristiques: {} } } : l)),
   };
 }
 
