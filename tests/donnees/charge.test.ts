@@ -121,6 +121,7 @@ describe('dates égales ou écrites autrement', () => {
     ['qui recule', -1] as const,
   ].flatMap(([nom, pas]) => ACTIONS.map((premiere, reste) => [nom, premiere, pas, reste] as const)))(
     'horloge %s : la dernière action l’emporte sur toutes les suites de 5 actions commençant par « %s »', async (_nom, _premiere, pas, reste) => {
+      let vues = 0;
       for (let n = reste; n < 4 ** 5; n += 4) {
         const actions = Array.from({ length: 5 }, (_, i) => ACTIONS[Math.floor(n / 4 ** i) % 4]!);
         const code = `T${String(n).padStart(7, '0')}`;
@@ -140,8 +141,11 @@ describe('dates égales ou écrites autrement', () => {
           // `expect` seulement en cas d'écart : 1 280 comparaisons par test (BUG-010).
           const [obtenue, attendue] = [await marque(b), cyclesDepuis === 0 ? charge : null];
           if (obtenue !== attendue) expect([actions, i, obtenue]).toEqual([actions, i, attendue]);
+          vues += 1;
         }
       }
+      // Sans quoi une boucle vide passerait en silence.
+      expect(vues).toBe(256 * 5);
     },
   );
 

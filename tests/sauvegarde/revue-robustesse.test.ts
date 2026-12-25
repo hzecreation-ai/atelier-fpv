@@ -164,7 +164,7 @@ const UTC = {
 describe('aller-retour de bases au hasard', () => {
   it('150 bases : identiques ligne à ligne, puis mêmes effets de « +1 », « -1 », « chargée », « stockage » et mêmes rappels', async () => {
     const h = creerHasard(11);
-    const vues = { photos: 0, rappels: 0, gonflees: 0 };
+    const vues = { photos: 0, rappels: 0, gonflees: 0, actions: 0 };
     for (let essai = 0; essai < 150; essai += 1) {
       const source = await creerDepotsDeTest();
       const { batteries, quads } = await remplirAuHasard(source.base, h);
@@ -221,6 +221,7 @@ describe('aller-retour de bases au hasard', () => {
         await agir(b);
         verifierEgal(await vider(cible.base, TABLES_ACTIONS), await vider(source.base, TABLES_ACTIONS));
         await comparerRappels();
+        vues.actions += 1;
       }
       // Les 12 tables une seule fois, à la fin : une écriture ailleurs y resterait visible (BUG-010).
       verifierEgal(await vider(cible.base), await vider(source.base));
@@ -338,6 +339,8 @@ describe('fichier abîmé : rien de perdu sans être noté, et la base accepte t
         }
       }
     }
+    // Sans quoi une boucle vide passerait en silence.
+    expect(dejaImportees.size).toBeGreaterThan(1);
   }, 60_000);
 
   it('500 fichiers avec 2 à 9 défauts à la fois', async () => {
