@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAT-2, CAT-3
 - Dépend de : 013 et 042 (données des corrections).
-- Statut : en revue (2026-12-25) — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-25), revue + QA verte, captures validées par le porteur le 2026-12-25 — **Non vérifié sur appareil**, non vérifié sur iPhone ; défaut mineur 6 à corriger avant la première version diffusée
 
 ## But
 Ajouter une pièce absente du catalogue en moins d'une minute, et faire passer ses propres valeurs (poids pesé, prix payé) avant celles du catalogue.
