@@ -599,7 +599,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-bee35-3-5-inch-frame/",
         "remarque": "Hélice annoncée de 90 mm, convertie en 3,5 pouces. Poids sans la nacelle de caméra (28 g) ni le dissipateur (15 g), annoncés à part. Pile de 30,5 mm annoncée « Not recommended ».",
-        "reserves": ["pile_30_deconseillee"],
+        "reserves": ["pile_30_deconseillee", "poids_sans_nacelle"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -717,6 +717,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/betafpv-meteor65-pro-brushless-whoop-frame-choose-color",
         "remarque": "Hélice convertie de 35 mm. Plage annoncée 31-35 mm, borne haute. Carte en croix seulement ; les HQProp 35 mm ne passent pas.",
+        "reserves": ["montage_croix"],
         "verifie_le": "2026-12-25"
       }
     },

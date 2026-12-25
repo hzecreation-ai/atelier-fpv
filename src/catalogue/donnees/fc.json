@@ -410,7 +410,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-aio-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
         "remarque": "Poids annoncé avec le dissipateur. Annoncée « Discontinued » sur la page.",
-        "reserves": ["poids_avec_dissipateur"],
+        "reserves": ["piece_arretee", "poids_avec_dissipateur"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -432,6 +432,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
         "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -453,6 +454,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
         "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -474,6 +476,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f745-35a-bls-25-5x25-5-aio-flight-controller/",
         "remarque": "Annoncée « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -794,7 +797,7 @@
         "type": "boutique",
         "url": "https://webleedfpv.com/products/happymodel-x12-elrs-aio-flight-controller",
         "remarque": "Poids approximatif. Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
-        "reserves": ["poids_approche"],
+        "reserves": ["courant_esc_ambigu", "poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -815,7 +818,7 @@
         "type": "fabricant",
         "url": "https://newbeedrone.com/products/hummingbird-whoop-racespec-v2-aio-flight-controller-expresslrselrs-2-4g-with-25-400mw-vtx",
         "remarque": "Poids avec antennes et connecteur de batterie. Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
-        "reserves": ["poids_avec_antenne"],
+        "reserves": ["courant_esc_ambigu", "poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -836,6 +839,7 @@
         "type": "fabricant",
         "url": "https://newbeedrone.com/products/newbeedrone-beebrain-blv5-aio-flight-controller-expresslrselrs-2-4g-1",
         "remarque": "Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -856,7 +860,7 @@
         "type": "fabricant",
         "url": "https://newbeedrone.com/products/newbeedrone-beebrain-hd-g4-flight-controller-expresslrselrs2-4g",
         "remarque": "Poids avec antenne et XT30. Courant contradictoire sur la page (15 et 20 A) : non rempli.",
-        "reserves": ["poids_avec_antenne"],
+        "reserves": ["courant_esc_ambigu", "poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -959,6 +963,7 @@
         "type": "boutique",
         "url": "https://webleedfpv.com/products/betafpv-f4-aio-1s-brushless-flight-controller-frsky-futaba",
         "remarque": "Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -979,7 +984,7 @@
         "type": "boutique",
         "url": "https://webleedfpv.com/products/fractal-sp8-1s-aio-flight-controller-rev-03",
         "remarque": "Poids approximatif, sans USB ni connecteurs (environ 4,5 g avec). Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
-        "reserves": ["poids_approche"],
+        "reserves": ["courant_esc_ambigu", "poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },

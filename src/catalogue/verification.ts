@@ -112,6 +112,19 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
   support_19: { categories: ['camera'] },
   alimentation: { categories: ['camera', 'vtx'] },
   autre_entraxe: { categories: ['moteur', 'esc', 'fc', 'vtx'], condition: avec('entraxe_mm') },
+  courant_esc_ambigu: {
+    categories: ['fc'],
+    condition: [
+      'demande un ESC intégré sans courant_continu_a',
+      (c) =>
+        Array.isArray(c.roles_integres) && c.roles_integres.includes('esc') && c.courant_continu_a === undefined,
+    ],
+  },
+  decharge_max: { categories: ['batterie'], condition: sans('c') },
+  vtx_walksnail: { categories: ['camera'] },
+  montage_croix: { categories: ['chassis'] },
+  piece_arretee: { categories: TOUTES },
+  poids_sans_nacelle: { categories: ['chassis'] },
   poids_approche: { categories: TOUTES },
   poids_sans_antenne: { categories: AVEC_ANTENNE },
   poids_avec_antenne: { categories: AVEC_ANTENNE },

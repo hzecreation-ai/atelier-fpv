@@ -763,6 +763,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-storm2-0-4s-850-2000mah-150c-lipo-battery/",
         "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -781,6 +782,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
         "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
         "verifie_le": "2026-12-25"
       }
     },

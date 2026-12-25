@@ -101,7 +101,7 @@
     {
       "id": "esc-speedybee-bls-35a-mini-v2-4-en-1",
       "categorie": "esc",
-      "nom": "BLS 35A Mini V2 4-en-1",
+      "nom": "BLS 35A Mini V2 4-en-1 (pile F405 Mini)",
       "marque": "SpeedyBee",
       "classes": ["5po", "3.5po"],
       "poids_g": 7.2,
@@ -115,6 +115,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/",
         "remarque": "Annoncé « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -467,7 +468,7 @@
     {
       "id": "esc-speedybee-blheli-s-35a-mini-4-en-1",
       "categorie": "esc",
-      "nom": "BLHeli_S 35A Mini 4-en-1",
+      "nom": "BLHeli_S 35A Mini 4-en-1 (pile F7 Mini)",
       "marque": "SpeedyBee",
       "classes": ["5po", "3.5po"],
       "poids_g": 7,
@@ -481,6 +482,7 @@
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/",
         "remarque": "Annoncé « Discontinued » sur la page.",
+        "reserves": ["piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },

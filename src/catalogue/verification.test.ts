@@ -255,7 +255,11 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['format_ambigu', 'support_19', 'alimentation'], {}],
     ['vtx', ['autre_entraxe', 'poids_sans_antenne', 'poids_sans_cable'], { entraxe_mm: [20, 20] }],
     ['recepteur', ['poids_recepteur_seul', 'poids_approche'], {}],
-    ['esc', ['poids_avec_dissipateur'], {}],
+    ['esc', ['poids_avec_dissipateur', 'piece_arretee'], {}],
+    ['fc', ['courant_esc_ambigu'], { roles_integres: ['esc'] }],
+    ['batterie', ['decharge_max'], { s: 4 }],
+    ['camera', ['vtx_walksnail'], {}],
+    ['chassis', ['montage_croix', 'poids_sans_nacelle'], {}],
   ])('accepte sur « %s » : %j', (categorie, reserves, caracteristiques) => {
     expect(verifier(categorie, reserves, caracteristiques)).toEqual([]);
   });
@@ -275,6 +279,19 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['format_ambigu'], { format: 'nano' }, "demande l'absence de format"],
     ['helice', ['pas_contradictoire'], {}, 'demande pas_po'],
     ['vtx', ['autre_entraxe'], {}, 'demande entraxe_mm'],
+    ['esc', ['courant_esc_ambigu'], {}, 'impossible pour la catégorie esc'],
+    ['fc', ['courant_esc_ambigu'], { roles_integres: ['vtx'] }, 'demande un ESC intégré sans courant_continu_a'],
+    [
+      'fc',
+      ['courant_esc_ambigu'],
+      { roles_integres: ['esc'], courant_continu_a: 12 },
+      'demande un ESC intégré sans courant_continu_a',
+    ],
+    ['batterie', ['decharge_max'], { c: 150 }, "demande l'absence de c"],
+    ['moteur', ['decharge_max'], {}, 'impossible pour la catégorie moteur'],
+    ['vtx', ['vtx_walksnail'], {}, 'impossible pour la catégorie vtx'],
+    ['fc', ['montage_croix'], {}, 'impossible pour la catégorie fc'],
+    ['camera', ['poids_sans_nacelle'], {}, 'impossible pour la catégorie camera'],
     ['vtx', ['poids_avec_antenne', 'poids_sans_antenne'], {}, 'réserves contraires'],
     ['chassis', ['poids_avec_tpu', 'poids_sans_tpu'], {}, 'réserves contraires'],
   ])('refuse sur « %s » : %j avec %j', (categorie, reserves, caracteristiques, attendu) => {

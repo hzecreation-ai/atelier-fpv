@@ -397,6 +397,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-camera-v2",
         "remarque": "Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
+        "reserves": ["vtx_walksnail"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -414,6 +415,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-pro-camera",
         "remarque": "Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
+        "reserves": ["vtx_walksnail"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -431,7 +433,7 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-nano-camera-v3",
         "remarque": "Poids annoncé sans le câble. Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
-        "reserves": ["poids_sans_cable"],
+        "reserves": ["vtx_walksnail", "poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
