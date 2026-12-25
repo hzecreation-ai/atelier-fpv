@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 037, reproduit en test, non essayé sur appareil.
 - Gravité : mineure (le rappel part bien, seul le nombre de jours est faux), rare. Existait avant le 037.
-- Statut : **corrigé, en revue** (2026-12-25), branche `feature/bug-005-duree-fausse`.
+- Statut : **corrigé, revue + QA verte** (2026-12-25), à fusionner, branche `feature/bug-005-duree-fausse`.
 
 ## Constat
 Batterie neuve marquée « chargée » avec un téléphone réglé en 2020, puis heure corrigée au 21/12/2026. Rappel le jour même à 18 h : « 1 batterie chargée depuis **2546 jours** ». Contraire à la règle « jamais un chiffre faux ».
@@ -39,3 +39,15 @@ Au-delà de 60 jours [P], employer les textes sans durée (`bat.stockage.notif.*
 - **024** (pas encore codé) : la liste des batteries doit reprendre `JOURS_CHARGE_AFFICHES_MAX` ; le texte « Chargée, date à vérifier » n'a pas encore de clé dans `fr.json`.
 - Horloge en retard de 60 jours ou moins : la durée fausse reste affichée, limite de la règle.
 - **Non vérifié sur appareil** : notifications pas encore branchées (027).
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucune remarque bloquante ou importante. Relu : a44f51d. Code de production non modifié.
+
+- [x] **Cas du PO** : 60, 61 et 2 546 jours, mélange de 3 et 2 546 jours ; changements d'heure d'été et d'hiver à 60 et 61 jours ; singulier et pluriel.
+- [x] **Moment des rappels inchangé** : 20 000 parcs de 1 à 4 batteries tirés au hasard, 158 893 rappels comparés à ceux de `develop` (essai temporaire, non versionné). Même moment, même type, mêmes batteries partout. Jusqu'à 60 jours, rappel de stockage identique en tout point ; au-delà, texte sans durée. Texte affiché des gonflées identique. Les 600 suites du 037 restent vertes.
+- [x] **Textes** : `fr.json` inchangé et identique à §6.6 (test mot pour mot) ; aucun trou ni « null » dans les textes assemblés.
+- [x] **Limites** notées plus haut : horloge en retard de 60 jours ou moins, clé de texte à créer au 024.
+- **Contre-épreuves** : 4 sur 4 détectées, code restauré (seuil exclu, seuil retiré, durée citée dans un mélange, durée la plus longue au lieu de la plus courte).
+- **Commandes (Windows)** : types et lint 0 erreur ; 39 suites, 968 tests verts, 6 désactivés (BUG-003) ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
+- **Non vérifié sur appareil** (notifications pas encore branchées, 027). CI non exécutée. Thème, police, petit écran : sans objet.
