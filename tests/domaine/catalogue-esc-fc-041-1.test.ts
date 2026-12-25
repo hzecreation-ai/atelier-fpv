@@ -87,7 +87,29 @@ describe('dans un 5 pouces 6S', () => {
   });
 });
 
-// Revue du 041-1, points I1 et I2 : courant douteux, à ne pas saisir (ou pièce à retirer). Corrigé : remettre `it`.
-it.failing.each(['esc-hakrc-bls-55a-4-en-1', 'esc-rush-blade-50a-sport-f4-4-en-1'])('%s : pas de courant continu saisi', (id) => {
-  expect(chargerCatalogue().pieceParId(id)?.caracteristiques).not.toMatchObject({ courant_continu_a: expect.any(Number) });
+// Revue du 041-1 : la page ne dit pas clairement que ce courant est continu, ou se contredit.
+it.each([
+  'esc-hakrc-bls-55a-4-en-1',
+  'esc-rush-blade-50a-sport-f4-4-en-1',
+  'esc-rush-blade-60a-extreme-4-en-1',
+  'esc-hglrc-65a-6s-8bit-4-en-1',
+  'esc-hglrc-60a-mini-6s-8bit-v1-4-en-1',
+])('%s : pas de courant continu saisi, donc ESC « non vérifié »', (id) => {
+  expect(piece(id).caracteristiques).not.toHaveProperty('courant_continu_a');
+  expect(niveaux('moteur-iflight-xing2-2207-1855kv', 'helice-gemfan-hurricane-51433-3', 'batterie-tattu-r-line-v6-6s-1300-160c-st', id).esc).toBe('non_verifie');
+});
+
+// Pièces du lot dont la page publie un second entraxe ; le ticket 045 en a besoin.
+it.each([
+  'esc-tbs-lucid-6s-60a-4-en-1',
+  'esc-tbs-lucid-8s-60a-4-en-1',
+  'esc-hakrc-bls-55a-4-en-1',
+  'fc-sequre-h743-v2',
+  'fc-sequre-h743',
+])('%s : réserve « autre_entraxe »', (id) => {
+  expect(piece(id).source.reserves).toContain('autre_entraxe');
+});
+
+it.each(['esc-rush-blade-60a-extreme-4-en-1', 'esc-rush-blade-50a-sport-f4-4-en-1'])('%s : poids avec la coque qui dissipe', (id) => {
+  expect(piece(id).source.reserves).toContain('poids_avec_dissipateur');
 });
