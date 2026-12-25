@@ -19,6 +19,7 @@ import {
   VERSION_FORMAT,
 } from './format';
 import { type Fichier, MIGRATIONS_FORMAT, migrerFichier } from './migrations';
+import { appliquerEtats, comparerEtats, type EtatsCompares } from './etats';
 import { photoManquante, trier } from './tri';
 
 /** Clé de `fr.json` à afficher quand le fichier n'est pas lisible dans son ensemble. */
@@ -115,11 +116,12 @@ const DERNIERE_SAUVEGARDE: CleReglage = 'derniere_sauvegarde';
 
 /**
  * La valeur du fichier est celle de la sauvegarde d'avant. Après l'import, la dernière sauvegarde est
- * ce fichier lui-même ; s'il est incomplet, le réglage est effacé pour que le pilote en refasse une.
+ * ce fichier lui-même. S'il est incomplet, ou si un état d'ici a été gardé (`etatGarde`), il n'est pas
+ * une copie fidèle du téléphone : le réglage est effacé pour que le pilote en refasse une.
  */
-function reglagesImportes({ sauvegarde, dejaNotes, trouves }: AnalyseValide, maintenant: string) {
+function reglagesImportes({ sauvegarde, dejaNotes, trouves }: AnalyseValide, maintenant: string, etatGarde: boolean) {
   const reglages: DonneesPilote['reglages'] = sauvegarde.donnees.reglages.filter((r) => r.cle !== DERNIERE_SAUVEGARDE);
-  if (dejaNotes.length + trouves.length > 0) return reglages;
+  if (etatGarde || dejaNotes.length + trouves.length > 0) return reglages;
   const futur = Date.parse(sauvegarde.exporteLe) > Date.parse(maintenant);
   return [...reglages, { cle: DERNIERE_SAUVEGARDE, valeur: futur ? maintenant : sauvegarde.exporteLe }];
 }
@@ -133,23 +135,48 @@ export interface OptionsImport {
   cheminsPhotos: ReadonlyMap<string, string | null>;
   /** Date et heure de l'import, ISO 8601 UTC. */
   maintenant: string;
+  /**
+   * `true` seulement si le pilote a lu que l'appli ne peut pas lire les données de ce téléphone
+   * (`sauvegarde.perte.inconnue`) : l'import continue alors même si les états d'ici sont illisibles.
+   */
+  piloteAvertiBaseIllisible?: boolean;
+}
+
+/** Ce qui s'est réellement passé, pour le bilan. `etats` à `null` : états d'ici illisibles, rien n'a pu être comparé. */
+export interface ResultatImport {
+  etats: EtatsCompares | null;
 }
 
 /**
  * Remplace **toutes** les données du pilote, tout ou rien. À n'appeler qu'après sa confirmation,
- * avec le résultat d'`analyserSauvegarde`.
+ * avec le résultat d'`analyserSauvegarde`. L'état de chaque batterie est le plus prudent des deux
+ * (`etats.ts`), d'après la base au moment de l'import et non d'après la comparaison montrée avant.
  */
 export async function importerSauvegarde(
   depots: Pick<Depots, 'sauvegarde'>,
   analyse: AnalyseValide,
-  { cheminsPhotos, maintenant }: OptionsImport,
-): Promise<void> {
+  { cheminsPhotos, maintenant, piloteAvertiBaseIllisible = false }: OptionsImport,
+): Promise<ResultatImport> {
   const { donnees, photos } = analyse.sauvegarde;
   const oubliee = Object.keys(photos).find((quadId) => !cheminsPhotos.has(quadId));
   if (oubliee !== undefined) throw new Error(`Photo du fichier non traitée : quad ${oubliee}`);
-  await depots.sauvegarde.remplacerTout({
+  const importees: DonneesPilote = {
     ...donnees,
     quads: donnees.quads.map((quad) => ({ ...quad, photo_chemin: cheminsPhotos.get(quad.id) ?? null })),
-    reglages: reglagesImportes(analyse, maintenant),
-  });
+    reglages: reglagesImportes(analyse, maintenant, false),
+  };
+  let etats: EtatsCompares | null = null;
+  await depots.sauvegarde.remplacerTout(
+    (batteries, nouvelId) => {
+      if (batteries === null) return importees;
+      etats = comparerEtats(batteries, importees.batteries);
+      if (etats.gardes.length === 0) return importees;
+      return {
+        ...appliquerEtats(importees, etats.gardes, maintenant, nouvelId),
+        reglages: reglagesImportes(analyse, maintenant, true),
+      };
+    },
+    { tolererIllisible: piloteAvertiBaseIllisible },
+  );
+  return { etats };
 }

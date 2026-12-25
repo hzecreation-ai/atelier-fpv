@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : SAV-1, SAV-2 (accès aux fichiers). Dépend de : 011, BUG-004. Suite : 031 (écran).
 - Branche : `feature/031a-fichiers-sauvegarde`
-- Statut : **revue + QA verte** (2026-12-25, contrôle des corrections) — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-25), revue + QA verte — **Non vérifié sur appareil**
 
 ## But
 Écrire la sauvegarde dans un fichier et ouvrir le partage du téléphone ; faire choisir un fichier et le lire. Partie du 031 qui n'attend pas la maquette (cadrage de l'architecte du 2026-12-25).
