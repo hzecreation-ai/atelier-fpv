@@ -8,6 +8,7 @@ import { courantStationnaire } from '@/domaine/calcul/courant';
 import { poidsTotal } from '@/domaine/calcul/poids';
 import { rapportPousseePoids } from '@/domaine/calcul/rapport';
 import { tempsVol } from '@/domaine/calcul/temps-vol';
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 
 function buildDuCatalogue(nom: string, ids: readonly string[]): BuildResolu {
@@ -58,5 +59,53 @@ describe('quads complets du catalogue', () => {
     expect(courantStationnaire(build)).toMatchObject({ lecture: 'sous_tableau', manquants: [] });
     expect(courantStationnaire(build).valeur).toBeCloseTo(attendu.courant_a, 4);
     expect(tempsVol(build, 'freestyle').valeur).toBeCloseTo(attendu.minutes, 3);
+  });
+});
+
+// Cartes tout-en-un : ESC, récepteur et parfois VTX sont comptés dans le poids de la carte.
+const WHOOP_65 = buildDuCatalogue('65 mm 1S', [
+  'chassis-betafpv-air65-ii', 'moteur-betafpv-0702-freestyle-2026-25000kv', 'helice-gemfan-1207-3',
+  'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', 'batterie-betafpv-lava-ii-1s-320-95c', 'camera-betafpv-c03',
+]);
+const WHOOP_75 = buildDuCatalogue('75 mm 1S', [
+  'chassis-betafpv-air75-ii', 'moteur-betafpv-0802-freestyle-2026-22000kv', 'helice-gemfan-1614-3',
+  'fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs', 'batterie-betafpv-lava-ii-1s-580-95c', 'camera-runcam-nano7',
+]);
+// Le plus proche d'un 2 pouces : le catalogue ne contient ni châssis ni hélice de 2 pouces.
+const WHOOP_45MM_2S = buildDuCatalogue('45 mm 2S, DJI O4', [
+  'chassis-betafpv-meteor75-pro', 'moteur-rcinpower-gts-v3-1003-10000kv', 'helice-gemfan-45mm-3',
+  'fc-geprc-taker-f405-20a-elrs', 'batterie-gnb-hv-2s-350-70c', 'vtx-dji-o4-air-unit',
+]);
+
+describe('whoops complets du catalogue', () => {
+  it.each<[string, BuildResolu, { poids_g: number; poussee_g: number; courant_a: number; lecture: string; minutes: number }]>([
+    // 2,65 + 4 × 1,5 + 4 × 0,15 + 3,76 + 8,2 + 1,45 ; 4 × 28,8 g ;
+    // 5,665 g par moteur : 0,57 + (2,165 ÷ 3) × 0,4 ; 0,256 Ah ÷ (× 4 × 2) × 60
+    [WHOOP_65.nom, WHOOP_65, { poids_g: 22.66, poussee_g: 115.2, courant_a: 0.858667, lecture: 'dans_tableau', minutes: 2.23602 }],
+    // 4 + 4 × 1,88 + 4 × 0,24 + 4,1 + 14,1 + 1,8 ; 4 × 47,7 g ;
+    // 8,12 g : 0,69 + (1,02 ÷ 5,3) × 0,56 ; 0,464 Ah
+    [WHOOP_75.nom, WHOOP_75, { poids_g: 32.48, poussee_g: 190.8, courant_a: 0.797774, lecture: 'dans_tableau', minutes: 4.36214 }],
+    // 7,73 + 4 × 3,45 + 4 × 0,43 + 7 + 17 + 8,2 ; 4 × 125 g ;
+    // 13,8625 g, sous la première mesure : 1,7 × 13,8625 ÷ 56 ; 0,28 Ah
+    [WHOOP_45MM_2S.nom, WHOOP_45MM_2S, { poids_g: 55.45, poussee_g: 500, courant_a: 0.420826, lecture: 'sous_tableau', minutes: 4.99018 }],
+  ])('%s', (_nom, build, attendu) => {
+    expect(poidsTotal(build).avecBatterie).toMatchObject({ manquants: [] });
+    expect(poidsTotal(build).avecBatterie.valeur).toBeCloseTo(attendu.poids_g, 6);
+    expect(rapportPousseePoids(build)).toMatchObject({ qualite: 'exacte', manquants: [] });
+    expect(rapportPousseePoids(build).valeur).toBeCloseTo(attendu.poussee_g / attendu.poids_g, 4);
+    expect(courantStationnaire(build)).toMatchObject({ lecture: attendu.lecture, manquants: [] });
+    expect(courantStationnaire(build).valeur).toBeCloseTo(attendu.courant_a, 5);
+    expect(tempsVol(build, 'freestyle').valeur).toBeCloseTo(attendu.minutes, 4);
+  });
+
+  // « non_verifie » : taille d'hélice du châssis ou format de caméra non publiés, jamais « ok ».
+  it.each<[string, BuildResolu, Record<string, string>]>([
+    [WHOOP_65.nom, WHOOP_65, { helice: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
+    [WHOOP_75.nom, WHOOP_75, { helice: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
+    // 0,35 Ah × 70 C = 24,5 A pour 4 × 7 = 28 A.
+    [WHOOP_45MM_2S.nom, WHOOP_45MM_2S, { helice: 'ok', camera: 'non_verifie', decharge: 'orange' }],
+  ])('%s : contrôles de compatibilité', (_nom, build, attendu) => {
+    const niveaux = Object.fromEntries(controlerCompatibilite(build).map((r) => [r.controle, r.niveau]));
+    expect(niveaux).toEqual({ entraxe_moteur: 'ok', entraxe_pile: 'ok', esc: 'ok', elements: 'ok', kv: 'ok', ...attendu });
   });
 });
