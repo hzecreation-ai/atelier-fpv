@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : QUAD-2, QUAD-3 (parent P2)
 - Dépend de : 009 ; **047** pour la pesée (colonne `quad.poids_pese_le`). Les règles 1 à 3 peuvent commencer avant, la fusion attend le 047.
 - **À passer avant 021 et 022.**
-- Statut : **en revue** (2026-12-25). À fusionner après le 047.
+- Statut : **revue + QA verte** (2026-12-25). À fusionner après le 047.
 - Branche : `feature/049-depots-quads`, partie du 020a, avec le 047
 
 ## But
@@ -104,3 +104,33 @@ La section « Technique » excluait `src/quads`. Ces deux points y touchent, ave
 - Annuler après une pesée : permis pour la batterie, refusé pour le reste. Retirer la pesée rend l'annulation possible.
 - Les dates sont lues en SQL et comparées en TypeScript : une date importée sans millisecondes se comparerait mal comme un texte.
 - Date d'historique illisible : pesée à vérifier, par prudence.
+
+## Revue + QA (2026-12-25)
+**Verdict : vert**, sur 802ec17 réuni avec le 047 et `develop` (027a compris). Aucun défaut bloquant ni important. Pas d'écran, donc rien à voir sur l'appareil.
+
+Types, lint, expo-doctor (20/20) et export Android + iOS verts ; 102 suites, 4 685 tests réussis. Ajouté : `tests/donnees/quads-revue.test.ts` (40 tests).
+
+| Priorité | Vérifié en plus des tests du ticket |
+|---|---|
+| Annuler rend l'état d'avant, ou refuse | 30 suites de 60 gestes au hasard sur trois quads, comparées après chaque geste à un modèle écrit à part ; annulations anciennes ou déjà faites comprises |
+| Aucune perte d'historique | lignes brutes comparées après chaque geste |
+| D18 | mêmes suites : builds, « Mes pièces » et autres quads inchangés |
+| Pesée à vérifier | mêmes suites, heure du téléphone avancée ou reculée au hasard, jusqu'à 400 jours : seul l'ordre des gestes compte |
+| Batterie annulée après une pesée (correction du PO) | permis dans les suites au hasard ; refusé pour toute autre pièce |
+| Panne au milieu | chaque écriture de ajouter, retirer, annuler un ajout ou un retrait, peser, retirer la pesée |
+| Total jamais complet à tort | poids ou prix vidé, prix d'un divers abîmé en base |
+| Prix des builds | relu : un build n'a jamais `prix_divers_centimes`, son calcul suit le même chemin qu'avant |
+
+Pièce illisible, refus de correction, réouverture et sauvegarde : tests du ticket relus et rejoués, suffisants.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | mineur, pour le 022 | L'historique est trié par date. Heure reculée et quad jamais pesé : le dernier geste n'est pas en tête, alors que c'est lui qui s'annule. Tri déjà présent avant ce ticket. |
+| 2 | mineur, pour le 022 | `corrigerPiece` accepte un nom vide (`''`) pour un divers : l'écran doit envoyer `null`. |
+| 3 | mineur, fichier modifié à la main seulement | Pesée datée du 9999-12-31 à 23:59:59.999 : le changement suivant passe en l'an 10000, et l'export écarte le quad, en le disant. |
+
+**Contre-épreuves** (18, code restauré) : toutes détectées. Un prix de divers abîmé puis ignoré n'est vu que par le test de revue.
+
+**Réunion avec `develop`** : conflits dans `docs/decoupage.md` et la fiche du 020a, textes des deux côtés gardés, doublons du 047 et du 049 retirés.
+
+**Non vérifié** : appareil (aucun écran n'appelle encore ces méthodes), CI.
