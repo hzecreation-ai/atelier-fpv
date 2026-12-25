@@ -1,0 +1,139 @@
+# 012 — Coquille de l'appli
+
+- Taille : M — Écran : **oui, premier écran avec design**
+- US : aucune (socle). Dépend de : 001, D1 (validée par le porteur le 2026-12-25).
+- Branche : `feature/012-coquille`
+- Statut : à faire
+
+## But
+Ouvrir l'appli sur ses quatre onglets, avec l'identité visuelle validée et le choix nuit / terrain, pour que les écrans suivants n'aient plus qu'à poser leur contenu.
+
+Références : `docs/design/identite.md` (§2.4 mode terrain, §3 jetons et composants, §4 états, §6 critères, §9 accessibilité, §11 points à vérifier), planche `docs/design/identite-a-v2.html`, architecture §10 et §11, ADR 0010.
+
+## Périmètre
+
+### Dans ce ticket
+1. **Thème** nuit et terrain : tous les jetons de §3.1, §3.3 et §3.4 dans `src/ui/theme`.
+2. **Police Figtree**, deux fichiers : Medium et SemiBold (§3.3).
+3. **Quatre onglets**, dans cet ordre : Batteries (ouvert au démarrage), Builds, Atelier, Plus.
+4. **Bouton « Terrain » / « Nuit »** en haut de l'onglet Batteries : **oui, il fait partie du ticket**. Le scanner et la fiche batterie le reprendront au 026. Pas de bouton sur les trois autres onglets.
+5. **Page « Plus »** : une section Réglages avec le choix de l'apparence, rien d'autre. Pas d'entrée qui ne mène nulle part : catalogue, sauvegarde et à propos arrivent avec leur ticket.
+6. **États vides** de Batteries, Builds et Atelier (textes plus bas).
+7. **Composants de base** : bouton principal, secondaire et désactivé ; lien ; ligne ; groupe ; champ numérique ; contrôle segmenté ; bouton de mode ; état vide ; mention d'état (icône + mot, avec et sans fond plein, tous les états de §4).
+8. **Écran de démonstration**, visible seulement en développement, ouvert depuis le bas de « Plus » : les composants du point 7, un compteur en taille `compteur` et un bouton « +1 cycle » de 112. Rien n'y est enregistré. Il sert à l'essai au soleil et sera retiré au 026.
+9. **Icône de l'appli** et écran de démarrage, d'après `docs/design/logo-a-v2.svg`.
+
+La page provisoire du 001 et la clé `accueil.provisoire` sont supprimées.
+
+### Reporté au ticket qui s'en sert
+Pour que le ticket reste de taille M :
+
+| Composant de §3.5 | Ticket |
+|---|---|
+| Graduation poussée/poids, rappel d'alerte | 016 |
+| Alerte dépliable (critère 14 de §6) | 017 |
+| Bloc « Gonflée » | 024 |
+| « Scanner », vrai « +1 cycle », confirmation avec « Annuler », vibration | 026 |
+
+La « carte estimation » du découpage est remplacée par le groupe (identité v2).
+
+## Règles
+
+### Choix du thème [P]
+- Premier lancement, ou choix enregistré illisible : **nuit**, même si le téléphone est en clair. L'appli ne suit jamais le réglage du téléphone.
+- Un appui sur le bouton change tout l'écran aussitôt, sans confirmation, sans changer d'onglet et sans perdre une saisie. Le bouton et le réglage de « Plus » montrent toujours le même choix.
+- Le choix est gardé après la fermeture de l'appli.
+- **Il appartient au téléphone, pas aux données de l'atelier** : il n'est pas dans la sauvegarde, et un import ne le change pas. Sinon l'écran pourrait basculer tout seul. Conséquence : ne pas l'écrire dans la table `reglage`, exportée en entier. Piste à confirmer par le développeur : le stockage clé-valeur fourni par `expo-sqlite`, lisible dès l'ouverture.
+- Si l'enregistrement du choix échoue, le thème change quand même jusqu'à la fermeture, sans message.
+- **Au démarrage** : l'écran de lancement du téléphone est toujours sombre (`#121417` et le logo), car il ne peut pas connaître le choix. Le premier écran dessiné par l'appli est directement dans le bon thème.
+
+### Fonctions pas encore visibles (ADR 0010)
+- En développement, les quatre onglets sont là.
+- Dans une version diffusée, un onglet dont la fonction n'est pas visible (`estVisible`) n'apparaît pas. L'appli s'ouvre sur le premier onglet visible, à défaut sur « Plus ».
+
+### Icône
+- iPhone : carré plein et opaque, sans coins arrondis ni transparence (le système les ajoute).
+- Android : fond `#121417`, dessin seul au premier plan, et une version à une couleur. Tout le dessin tient dans le cercle central de 66/108 : à 72 %, le disque cyan en sort un peu, le réduire à 68 % environ.
+- Les images du gabarit Expo, dont `assets/expo.icon`, sont remplacées ou supprimées, et `app.json` est mis à jour.
+
+## Textes exacts
+
+Clés de `fr.json`. « Existe » : texte déjà validé dans `identite.md` §8, à recopier sans changement.
+
+| Clé | Où | Texte | |
+|---|---|---|---|
+| `onglets.batteries` | onglet | Batteries | nouveau |
+| `onglets.builds` | onglet | Builds | nouveau |
+| `onglets.atelier` | onglet | Atelier | nouveau |
+| `onglets.plus` | onglet | Plus | nouveau |
+| `bat.liste.titre` | titre | Batteries | existe |
+| `bat.liste.vide` | état vide | Ajoute ta première batterie pour suivre ses cycles et son état. | existe |
+| `cal.liste.titre` | titre | Builds | nouveau |
+| `cal.liste.vide` | état vide | Compose ton premier build pour estimer son poids, son rapport poussée/poids et son temps de vol. | nouveau |
+| `atelier.liste.titre` | titre | Atelier | nouveau |
+| `atelier.liste.vide` | état vide | Quand un build est prêt, valide-le en quad : tu retrouveras ici sa fiche, avec ses pièces et son historique. | nouveau |
+| `commun.pas_encore_disponible` | sous les trois états vides | Cette partie n'est pas encore disponible. | nouveau |
+| `plus.titre` | titre | Plus | nouveau |
+| `plus.demo` | ligne, en développement seulement | Écran de démonstration | nouveau |
+| `reglages.titre` | section | Réglages | nouveau |
+| `reglages.apparence.titre` | libellé | Apparence | existe |
+| `reglages.apparence.nuit` | choix | Nuit (sombre) | existe |
+| `reglages.apparence.terrain` | choix | Terrain (clair, pour le plein soleil) | existe |
+| `apparence.terrain` | bouton, en nuit | Terrain | existe |
+| `apparence.nuit` | bouton, en terrain | Nuit | existe |
+| `apparence.terrain.a11y` | lecteur d'écran | Passer en mode terrain, clair, pour le plein soleil | existe |
+| `apparence.nuit.a11y` | lecteur d'écran | Passer en mode nuit, sombre | existe |
+| `bat.fiche.bouton_cycle` | démonstration | +1 cycle | existe |
+
+- **Pas de bouton « Ajouter »** dans les états vides : il n'aurait aucun effet. Chaque ticket d'écran (015, 020, 024) ajoute le sien et retire `commun.pas_encore_disponible` de son onglet. Le dernier supprime la clé.
+- Les deux choix d'apparence sont deux lignes de 56, l'une sous l'autre : leurs textes ne tiennent pas dans un contrôle segmenté. Le choix actif porte une coche, pas seulement une couleur.
+- Ailleurs dans la démonstration, réutiliser des clés existantes ; pas de texte en dur.
+
+## Critères d'acceptation
+
+### Vérifiés par des tests
+- [ ] Les quatre onglets s'affichent dans l'ordre, avec icône et mot ; l'appli s'ouvre sur Batteries.
+- [ ] Version diffusée simulée, aucune fonction visible : seul « Plus » s'affiche et l'appli s'ouvre dessus. Avec `batteries` seule visible : Batteries et Plus.
+- [ ] Sans choix enregistré : nuit, avec un téléphone en clair comme en sombre. Choix enregistré inconnu (« bleu ») : nuit.
+- [ ] Appui sur « Terrain » : les couleurs changent, le bouton devient « Nuit », le réglage de « Plus » suit. Même chose dans l'autre sens, depuis « Plus ».
+- [ ] Une valeur en cours de saisie dans un champ reste là après un changement de thème.
+- [ ] Appli relancée : le choix est repris, et **aucun rendu** ne se fait dans l'autre thème.
+- [ ] Le choix n'est pas dans le fichier de sauvegarde ; un import ne le change pas.
+- [ ] **Contrastes** : un test calcule, d'après les jetons eux-mêmes et la formule WCAG 2.x, toutes les paires de §3.2 dans les deux thèmes. Il échoue sous ces seuils :
+
+| Paires | Minimum |
+|---|---|
+| `texte` sur `fond`, `surface`, `surface2` ; `fond` sur `texte` ; `surPlein` sur `rouge` et `gris` | 7:1 |
+| `texte` sur `trait` (bouton secondaire appuyé) | 7:1 |
+| `texte2` sur `fond`, `surface`, `surface2` | 4,5:1 |
+| `surAccent` sur `accent` et `accentAppui` ; `accent`, `rouge`, `orange`, `vert`, `gris` sur `fond` et `surface` | 4,5:1 |
+| `bordure` sur `fond` et `surface` | 3:1 |
+
+- [ ] Si une valeur calculée diffère du tableau de §3.2 à un dixième près, le tableau est corrigé et « à recontrôler avec un outil » est retiré.
+- [ ] Aucun code couleur hors de `src/ui/theme` dans `app` et `src/ui` (test ou règle de lint). Exception : `app.json`.
+- [ ] Boutons, champs et lignes ≥ 56 de haut, bouton de mode et segments ≥ 48, « +1 cycle » ≥ 112.
+- [ ] Chaque état de §4 a son icône **et** son mot ; l'icône seule est ignorée par le lecteur d'écran.
+- [ ] Bouton désactivé : la raison est écrite dessous, et le lecteur d'écran annonce qu'il est désactivé.
+- [ ] Champ numérique : la virgule et le point sont acceptés comme séparateur décimal ; une erreur s'affiche avec icône et message.
+- [ ] Les textes sont mot pour mot ceux du tableau ; aucun texte en dur, aucune mise en capitales par style.
+- [ ] `npm run verifier` et l'export Android + iOS passent. `@expo-google-fonts/figtree`, `expo-font` et `@expo/vector-icons` installés par `npx expo install`, compatibles Expo Go.
+
+### Vérifiés sur le Galaxy S25 Ultra, avant la PR (Expo Go)
+- [ ] Les deux thèmes sur les quatre onglets et la démonstration ; captures jointes pour validation par le porteur.
+- [ ] Barre d'état et barre de navigation du téléphone lisibles dans les deux thèmes, y compris quand le téléphone est réglé à l'inverse.
+- [ ] Fermer puis rouvrir en mode terrain : pas d'éclair sombre après l'écran de lancement.
+- [ ] Mode avion, appli déjà chargée : police et icônes correctes.
+- [ ] Police du téléphone au maximum : rien de coupé ni superposé, onglets compris.
+- [ ] Compteur de démonstration de 41 à 42 : rien ne bouge autour (chiffres à largeur fixe). « 1 250 g » et « 7,4:1 » s'affichent sans carré ni signe étrange.
+- [ ] Animations réduites sur le téléphone : aucune animation.
+- [ ] TalkBack : onglets, bouton de mode et choix d'apparence annoncés clairement, avec leur état.
+- [ ] Captures passées en niveaux de gris : chaque état se reconnaît encore.
+- [ ] **Au soleil, en mode terrain, avec des gants fins** : le porteur lit le compteur et appuie sur « +1 cycle » du premier coup. À refaire sur la vraie fiche au 026. S'il n'y a pas de soleil, écrire « Non vérifié au soleil » ici ; cela ne bloque pas la fusion.
+
+## Limites connues
+- **Icône et écran de lancement ne se voient pas dans Expo Go**, qui montre les siens. Ici, on contrôle les images et `app.json` ; l'essai réel attend la première version installable. À écrire « Non vérifié sur appareil ».
+- iPhone : pas d'appareil de test. À écrire « Non vérifié sur iPhone ».
+- Logo provisoire (DV5).
+
+## Hors périmètre
+Contenu des onglets, scanner, base de données, autres réglages (027, 032), écran « À propos » (033), traduction anglaise.
