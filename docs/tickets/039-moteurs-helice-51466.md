@@ -66,3 +66,19 @@ Aucune de ces pages ne donne une autre marque à la 51466 : « HQ » n'y désign
 
 ### Résultats
 Types et lint sans erreur ; 70 suites, 3 273 tests verts ; `expo-doctor` 20/20 ; construction Android et iOS réussie. Non vérifié sur appareil : aucun écran dans ce ticket.
+
+## Réponses du PO (2026-12-25) [P]
+
+1. **« 51466 V2 » sans marque : accepté.** Les 4 tableaux (AE2505 1750 et 2050KV, AF2406-X 1860 et 2080KV) restent, avec `helice_rapprochee`, et la mention « V2 » reste dans `docs/catalogue.md`. Raisons : le même fabricant écrit « GF 51466 V2 » sur la page AF2207.5, aucune page lue ne donne une autre marque, mêmes dimensions (5,1 × 3,6, 3 pales). Cela reste une déduction ; la règle ne s'étend à aucun autre code ni à une autre version.
+2. **AF2406-X : réserve affichée**, code `socle_a_verifier`, moteur seulement, posé sur les 1860 et 2080KV et aucune autre pièce, après `helice_rapprochee`. Texte exact :
+   « Moteur démontable : la page source ne dit pas clairement si le socle est compris. Vérifie-le avant de choisir ce moteur, et pèse le moteur complet si tu peux. »
+   - Le PO avait écrit « avant d'acheter » : reformulé, car D20 du porteur exclut le mot « acheter ».
+   - Poids de 35,1 g gardé : c'est le « poids total » publié et le plus élevé des deux. Il peut être trop bas si le socle n'est pas compris.
+
+**Correction du développeur, à relire par le PO** : sa réponse disait le poids du socle non publié. Il l'est, sur l'[image 11 de la page](https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-11.jpg) : « Base Cap Weight 2.1g (excluding motor wires) », oublié dans le premier rapport. La remarque interne donne donc ce chiffre au lieu de « non publié ». Il ne dit pas si les 35,1 g comprennent le socle : la réserve et le poids restent valables. Si le socle n'est pas compris, il manque 2,1 g par moteur, soit 8,4 g par quad.
+
+- [x] Code dans `schema.ts` et `verification.ts`, refusé hors moteur, avec ses tests.
+- [x] Texte mot pour mot dans `fr.json` et au §8 des maquettes 013-015 ; code dans `docs/catalogue.md`.
+- [x] Code posé sur les deux AF2406-X seulement ; un test le vérifie.
+
+Vérifications : types et lint sans erreur, 70 suites, 3 276 tests verts, `expo-doctor` 20/20, construction Android et iOS réussie. Premier passage, lancé en même temps que la construction : un test de `tests/ui/appli.test.tsx` a dépassé son délai de 5 s ; vert rejoué seul, puis dans la suite complète.

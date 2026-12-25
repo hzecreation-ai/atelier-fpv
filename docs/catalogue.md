@@ -84,6 +84,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `kv_contradictoire` | moteur | `kv` absent |
 | `courant_gamme` | moteur | `courant_max_a` absent |
 | `courant_bref`, `courant_autre_essai` | moteur | `courant_max_a` présent |
+| `socle_a_verifier` | moteur démontable | – |
 | `pile_30_deconseillee` | châssis | 30,5 mm dans `entraxes_pile_mm` |
 | `poids_a_20g` | batterie | – |
 | `poids_a_10g` | châssis | – |

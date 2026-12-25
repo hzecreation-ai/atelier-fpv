@@ -1225,9 +1225,9 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/modular-motor-af2406-4-6s",
-        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-12.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-13.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-14.jpg", "https://team-blacksheep.com/products/product:3843"],
-        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Moteur démontable : poids total avec fils (corps seul 32 g), socle vendu à part. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. tension_v : tension relevée au point 100 %.",
-        "reserves": ["helice_rapprochee"],
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-11.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-12.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-13.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-14.jpg", "https://team-blacksheep.com/products/product:3843"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Moteur démontable : poids total avec fils (corps seul 32 g), socle vendu à part d'après le texte, montré dans le contenu d'après l'image ; poids du socle publié sur une autre image : 2,1 g sans les fils. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee", "socle_a_verifier"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1266,9 +1266,9 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/modular-motor-af2406-4-6s",
-        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-12.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-13.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-14.jpg", "https://team-blacksheep.com/products/product:3843"],
-        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Moteur démontable : poids total avec fils (corps seul 32 g), socle vendu à part. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. tension_v : tension relevée au point 100 %.",
-        "reserves": ["helice_rapprochee"],
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-11.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-12.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-13.jpg", "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2612/15/photo/-AF2406-X-14.jpg", "https://team-blacksheep.com/products/product:3843"],
+        "remarque": "Caractéristiques lues sur les images de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Moteur démontable : poids total avec fils (corps seul 32 g), socle vendu à part d'après le texte, montré dans le contenu d'après l'image ; poids du socle publié sur une autre image : 2,1 g sans les fils. Hélice notée « 51466 V2 » sans marque, rapprochée de la Gemfan 51466-3 V2, de mêmes dimensions que la 51466-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee", "socle_a_verifier"],
         "verifie_le": "2026-12-25"
       }
     },

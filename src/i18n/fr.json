@@ -294,6 +294,7 @@
       "courant_gamme": "Courant maximal non indiqué : il est publié pour toute la gamme, pas pour ce KV.",
       "courant_bref": "Courant maximal annoncé pour une durée limitée.",
       "courant_autre_essai": "Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché.",
+      "socle_a_verifier": "Moteur démontable : la page source ne dit pas clairement si le socle est compris. Vérifie-le avant de choisir ce moteur, et pèse le moteur complet si tu peux.",
       "pile_30_deconseillee": "Le fabricant déconseille une pile de 30,5 mm sur ce châssis.",
       "poids_a_20g": "Poids annoncé à ± 20 g par le fabricant. Pèse ta batterie si tu peux.",
       "poids_a_10g": "Poids annoncé à ± 10 g par le fabricant. Pèse ton châssis si tu peux.",
