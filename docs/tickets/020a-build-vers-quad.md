@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-7, QUAD-1 (parent P2)
 - Dépend de : 009, 034, 042. **À passer avant 020.** Parallèle avec 014 à 018.
 - Branche : `feature/020a-build-vers-quad`
-- Statut : **en revue** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte ; BUG-013 à corriger avant l'écran du 020
 
 ## But
 Copier les pièces d'un build pour créer un quad, puis retrouver le poids et le prix du quad à partir de ces copies. L'écran vient au 020.
@@ -45,3 +45,26 @@ Aucune méthode ne manque aux dépôts. Aucune bibliothèque, aucun texte, aucun
 - Une ligne au JSON illisible n'a pas de rôle connu : même le poids **sans batterie** manque si c'est la batterie qui est abîmée. Réglé au 049.
 - Pièce illisible : `prixTotal` rend un minimum, marqué incomplet. La maquette du 020, pas encore validée, prévoit de ne montrer aucun prix : à faire dans l'écran.
 - `prixTotal` ne compte pas les divers. Le 049 compte ceux qui ont un prix sur la fiche.
+
+## Revue + QA (2026-12-25)
+**Verdict : vert**, sur 332fcd7 réuni avec `develop` (014, 045 et hélices). Aucun défaut dans le code du ticket. Pas d'écran, donc rien à essayer sur l'appareil.
+
+Types, lint, expo-doctor (20/20) et export verts ; 91 suites, 4 305 tests réussis, lancés en trois parts sur un poste chargé. Ajouté : `tests/quads/quads-revue.test.ts`, dont 5 `it.failing` pour le BUG-013.
+
+| Critère | Vérifié en plus |
+|---|---|
+| Mêmes totaux | chaque pièce livrée, sans exception : copie identique après la base |
+| D18 | poids, prix, plage et entraxes corrigés de nouveau, puis catalogue changé : quad inchangé ; un second quad prend les valeurs du jour |
+| Copie complète | pièce du pilote à plusieurs entraxes et rôles intégrés ; pièce retirée avec sa mention |
+| Tout-en-un | carte et unité vidéo : une ligne chacune, comptées une fois |
+| Copie abîmée | 7 façons d'abîmer × 7 rôles : jamais de poids avec batterie |
+| Export puis import | intact pour un quad sain ; pour une copie abîmée, voir la remarque 1 |
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | important, rare, **hors périmètre** | Copie abîmée puis sauvegarde et import : la ligne est écartée, et le poids se dit exact si une carte intègre ce rôle. Perte signalée à l'export et à l'import. Voir [BUG-013](BUG-013-quad-abime-apres-import.md), à corriger avant l'écran du 020. |
+| 2 | mineur, corrigé | Le test « chaque pièce du catalogue livré » n'en prenait que 5 par catégorie : renommé, et complété par le test de revue. |
+
+**Contre-épreuves** (17, code restauré) : 15 détectées. Les deux autres ne sont pas des trous :
+- copier la pièce sans nouvel objet (`{ ...prete.piece }`) : `quads.creer` l'écrit aussitôt en JSON, le résultat est le même ;
+- rendre une ligne sans pièce au lieu d'une ligne illisible, quand la copie n'est pas un objet : le poids manque dans les deux cas.

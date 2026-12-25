@@ -10,7 +10,7 @@ import { LigneChoix } from '../composants/Ligne';
 import { Texte } from '../composants/Texte';
 import { insecable } from '../nombres';
 import { enDebutDeLigne } from '../textes';
-import { LIBELLE_TAILLE, TAILLES, type TailleQuad } from './taille';
+import { LIBELLE_TAILLE, taillesProposees, type TailleQuad } from './taille';
 
 interface Props {
   taille: TailleQuad;
@@ -45,7 +45,7 @@ export function FiltreTaille({ taille, onChangeTaille, children }: Props) {
       {ouvert && (
         <Groupe>
           <View accessibilityRole="radiogroup">
-            {TAILLES.map((choix, index) => (
+            {taillesProposees(taille).map((choix, index) => (
               <LigneChoix
                 key={choix}
                 libelle={enDebutDeLigne(insecable(t(LIBELLE_TAILLE[choix])))}
