@@ -1,0 +1,33 @@
+{
+  "versionCatalogue": "2026.12.1",
+  "pieces": [
+    {
+      "id": "helice-gemfan-hurricane-51433-3",
+      "categorie": "helice",
+      "nom": "Hurricane 51433-3",
+      "marque": "Gemfan",
+      "classes": ["5po"],
+      "poids_g": 3.8,
+      "caracteristiques": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-hurricane-51433-3-for-freestyle.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-31mm-3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.2x0.8x3 (31 mm)",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.16,
+      "caracteristiques": { "diametre_po": 1.22, "pas_po": 0.8, "pales": 3 },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-12x08x331mm-2cw2ccw-pc-1mm-shaft-p0570.html",
+        "verifie_le": "2026-12-25"
+      }
+    }
+  ]
+}

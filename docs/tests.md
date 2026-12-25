@@ -43,3 +43,10 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `tests/domaine/moteur-builds.test.ts` | builds 3,5 pouces et whoop calculés à la main, limites de 4 % et 15 % des deux côtés, données absurdes (`it.failing` jusqu'à la correction de R1 et R2) |
 | `tests/i18n/textes-calcul.test.ts` | chaque clé rendue par le moteur existe et s'affiche sans trou |
 | `tests/outillage/regle-domaine-pur.test.ts` | complété : `react-i18next`, `require()` et `import()` refusés dans `src/domaine` |
+
+### Catalogue (ticket 005)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | **tout le catalogue livré** (schéma, identifiants uniques, source, unités plausibles) ; chaque contrôle détecte bien un cas fautif |
+| `src/catalogue/schema.test.ts` | pièce minimale acceptée dans les neuf catégories ; pièces mal formées refusées |
+| `src/catalogue/chargeur.test.ts` | recherche sans accents ni casse, filtres, pièces retirées, présence de chaque catégorie |

@@ -1,0 +1,23 @@
+{
+  "versionCatalogue": "2026.12.1",
+  "pieces": [
+    {
+      "id": "fc-speedybee-f405-v4-30x30",
+      "categorie": "fc",
+      "nom": "F405 V4 30x30",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 10.5,
+      "caracteristiques": {
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [30.5, 30.5]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/",
+        "verifie_le": "2026-12-25"
+      }
+    }
+  ]
+}
