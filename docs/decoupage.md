@@ -90,6 +90,10 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : « +1 cycle » et « -1 » mettent à jour la marque « chargée » en base selon la règle du PO ; un état de batterie inconnu n'entre jamais dans un rappel.
 - US : BAT-3, BAT-5. Dépend de : 009, 010. **À passer avant 026 et 027.** Fiche : `docs/tickets/035-raccord-chargee-depots.md`.
 
+**040 — Temps de vol par le tableau : whoops et essais défavorables** (S) — Écran : non
+- But : comparer le calcul par le tableau à des vols publiés (whoops, puis 5 pouces, dont certains moteurs Axisflying) ; garder, élargir la fourchette ou passer au repli.
+- US : CAL-4. Dépend de : 003, 038, 008 fusionné. **À passer avant 016.** Fiche : `docs/tickets/040-temps-vol-whoops.md`.
+
 ### Étape 3 — Catalogue
 
 **012 — Coquille de l'appli** (M) — Écran : **oui (premier écran avec design)**
@@ -97,20 +101,20 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : socle. Dépend de : 001, **D1 validée**.
 
 **013 — Catalogue : liste, recherche, fiche pièce** (M) — Écran : oui
-- US : CAT-1. Dépend de : 012, 005, 009.
+- US : CAT-1. Dépend de : 012, 005, 009. Fiche : `docs/tickets/013-catalogue.md`. Codes de réserve posés sur les pièces **après** la fusion du 007 et du 008 (mêmes fichiers).
 
 **014 — Mes pièces : ajouter et corriger** (M) — Écran : oui
-- US : CAT-2, CAT-3. Dépend de : 013.
+- US : CAT-2, CAT-3. Dépend de : 013. Trois points de l'architecte à régler avant. Fiche : `docs/tickets/014-mes-pieces.md`.
 
 ### Étape 4 — Calculateur (parent P1)
 
 **015 — Composer un build** (M) — Écran : oui
 - But : liste des builds, création, choix des pièces par rôle, divers, enregistrement immédiat (build incomplet possible).
-- US : CAL-1. Dépend de : 013, 009.
+- US : CAL-1. Dépend de : 013, 009 ; de préférence après 014 (« Ajouter ma pièce » pendant le choix). Fiche : `docs/tickets/015-composer-build.md`.
 
 **016 — Résultats du build** (M) — Écran : oui
 - But : poids, prix, poussée/poids, temps de vol en fourchette, style de vol, « d'où vient ce chiffre ? », saisie d'une poussée si absente.
-- US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 002, 003.
+- US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 002, 003, 040.
 
 **017 — Alertes de compatibilité dans le build** (M) — Écran : oui
 - US : CAL-5. Dépend de : 015, 004. **Parallèle avec 016.**
@@ -193,7 +197,7 @@ Hors MVP mais à prévoir : **montée de version du SDK Expo** à chaque nouvell
 | C bis | 004, 008 | 034 |
 | D | 012 | D1 validée |
 | E | 013, 024, 031 | 012 + leurs dépendances |
-| F | 014, 015, 025, 026, 027, 028 | 013 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027) |
-| G | 016, 017, 020 | 015 |
+| F | 014, 015, 025, 026, 027, 028, 040 | 013 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |
+| G | 016, 017, 020 | 015 ; 040 (pour 016) |
 | H | 018, 021, 022, 029, 032 | selon dépendances |
 | I | 019, 023, 030 puis 033 | fin de chaque parent |

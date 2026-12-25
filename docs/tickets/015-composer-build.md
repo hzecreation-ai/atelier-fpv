@@ -1,0 +1,76 @@
+# 015 — Composer un build
+
+> **En attente du porteur** : la maquette et le choix M3 ne sont pas encore validés (M2 joue aussi sur les valeurs affichées). Fiche écrite sur les propositions par défaut ; ce qui changerait sinon est isolé plus bas. Ne pas commencer les écrans avant.
+
+- Taille : M — Écran : oui — US : CAL-1 (parent P1)
+- Dépend de : 009, 012, 013. « Ajouter ma pièce » demande le **014** : à passer après lui de préférence ; sinon ce lien n'est pas affiché et arrive avec le 014.
+- Statut : à faire
+
+## But
+Composer un quad pièce par pièce, dans n'importe quel ordre, s'arrêter et reprendre sans rien perdre.
+
+Références : `docs/design/maquettes-013-015.md` §1, §4 et §5.3 ; planche, partie « Builds » ; ADR 0011.
+
+## Dans ce ticket
+1. Liste des builds, à la place de l'état vide du 012 ; `commun.pas_encore_disponible` disparaît de cet onglet.
+2. Créer, renommer, dupliquer, supprimer un build.
+3. Choisir, remplacer, retirer la pièce de chaque rôle ; divers.
+4. Affichage des rôles intégrés et des doublons.
+5. Confirmation avec « Annuler » pendant 6 s (composant de `identite.md` §3.5), si aucun autre ticket ne l'a déjà faite.
+
+**Arrivent avec le 016** : « Voir les résultats » et tout chiffre calculé. Seuls les poids des pièces s'affichent ici, sans total.
+
+## Règles
+- **Enregistrement immédiat** : chaque choix est écrit aussitôt. Aucun bouton « Enregistrer » pour le build.
+- **Un build = une pièce par rôle**, sauf les divers. Moteurs et hélices : × 4 d'office. **Une seule batterie** : pas de quantité à saisir, les batteries de rechange n'en font pas partie.
+- **Rôle à choisir** : ni pièce posée, ni rôle intégré à une autre pièce. Les divers ne sont jamais « à choisir ».
+- **Nom provisoire** (M3, par défaut) : date du téléphone ; « (2) », « (3) »… si le nom existe déjà. Quitter le build sans pièce, sans divers et sans nom changé l'efface. Un nom vidé reprend l'ancien.
+- **Dupliquer** : copie les pièces, les divers, le style de vol et la poussée saisie, sous le nom « … (copie) », puis l'ouvre.
+- **Supprimer** : après confirmation. Les quads issus du build et les pièces du pilote restent.
+- **Annuler** une pose, un remplacement ou un retrait remet exactement l'état d'avant.
+- **Choix d'une pièce** : même liste et même filtre que le catalogue. L'appli ne masque pas une pièce peu compatible : les alertes viennent au 017 et n'empêchent rien.
+- **Rôles intégrés** : règles de l'ADR 0011, avec les fonctions du 034. L'appli ne retire jamais une pièce d'elle-même.
+- **Valeurs affichées** : celles du pilote s'il a corrigé la pièce (M2).
+
+## Textes
+Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste.vide` (012).
+
+## Critères d'acceptation
+
+### Vérifiés par des tests
+- [ ] Aucun build : `cal.liste.vide` et « Nouveau build ».
+- [ ] « Nouveau build » deux fois le même jour, avec une pièce dans chacun : « Build du 25 déc. », puis « Build du 25 déc. (2) ».
+- [ ] Ouvert puis quitté sans rien toucher : aucun build en plus. Avec un seul divers : il reste.
+- [ ] Un build vide renommé, ou incomplet, s'enregistre et se rouvre à l'identique.
+- [ ] Base rouverte juste après un choix : la pièce est là.
+- [ ] Liste triée par date de modification ; « aujourd'hui », « hier » et la date changent à minuit, heure du téléphone.
+- [ ] De 1 à 4 rôles vides : ils sont nommés. À partir de 5 : leur nombre. Aucun : `build.pieces_choisies`.
+- [ ] Moteur posé : « 4 × 31,6 g ». Aucun total affiché.
+- [ ] AIO avec ESC, VTX et récepteur : trois lignes « Intégré à… », sans poids ; restent à choisir châssis, moteurs, hélices, batterie et caméra.
+- [ ] Récepteur posé en plus : note `build.doublon.recepteur`, les deux poids visibles ; « Retirer… » enlève le récepteur seul, et la ligne redevient « Intégré à… ».
+- [ ] AIO retirée : les rôles couverts repassent à « Choisir » ; un récepteur posé à part reste.
+- [ ] Unité caméra + VTX : la caméra est intégrée.
+- [ ] Les rappels « cartes tout-en-un » s'affichent pour l'ESC, le VTX, le récepteur et la caméra, pas pour les autres rôles.
+- [ ] Remplacer puis « Annuler » remet l'ancienne pièce ; de même après un retrait. Chaque message est bien accordé, pour les 9 rôles.
+- [ ] Divers : ajouter, modifier, retirer ; nom vide ou poids à 0 refusés avec leur message.
+- [ ] Dupliquer puis modifier la copie ne change pas l'original. Supprimer un build ne touche ni un quad ni une pièce du pilote.
+- [ ] Pièce introuvable : `build.piece.introuvable` sur sa ligne, le reste intact. Pièce retirée du catalogue : gardée.
+- [ ] Échec d'enregistrement : message, l'ancienne pièce reste affichée.
+- [ ] Version diffusée simulée : l'onglet Builds reste caché (jusqu'au 019).
+- [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48, dont le « i » et la ligne à côté ; `npm run verifier` et l'export Android + iOS passent.
+
+### Vérifiés sur le Galaxy S25 Ultra, avant la PR
+- [ ] Composer un 5 pouces complet, puis un whoop avec une AIO.
+- [ ] Tuer l'appli juste après un choix, rouvrir : rien n'est perdu.
+- [ ] Le « i » s'ouvre sans choisir la pièce par erreur.
+- [ ] Police au maximum, noms longs : rien de coupé ni superposé.
+- [ ] Captures nuit et terrain jointes pour le porteur.
+
+## Si le porteur choisit autrement
+| Choix | Ce qui change |
+|---|---|
+| M3 : demander le nom d'abord | Un écran de nom avant la composition ; les règles et les critères du nom provisoire et du build effacé disparaissent |
+| M2 : seulement les prochains builds | Un ancien build affiche les valeurs du catalogue (voir 014) |
+
+## Hors périmètre
+Résultats (016), alertes (017), comparaison (018), « Valider en quad » (020), notes du build, partage.
