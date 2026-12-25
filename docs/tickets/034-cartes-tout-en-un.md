@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAT-1, CAL-1, CAL-2, CAL-5
 - Dépend de : 002 et 005 fusionnés. **À passer avant 004 et 008.** Parallèle avec 003 et 009.
 - Référence : ADR 0011.
-- Statut : revue + QA **verte** le 2026-12-25, à fusionner
+- Statut : **terminé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 
 ## But
 Représenter les cartes AIO (FC + ESC, parfois VTX et récepteur), les unités caméra + VTX et les stacks à poids unique, sans compter deux fois le poids ou le prix ni signaler comme manquant un rôle déjà assuré.
@@ -87,3 +87,6 @@ ADR 0011 respecté, rien hors périmètre. Les lignes sur 035 dans `decoupage.md
 - CI (pas de dépôt distant).
 - Non vérifié sur appareil : aucun écran dans ce ticket.
 - Aucune vraie carte tout-en-un dans le catalogue : seules des pièces fictives ont été essayées, les vraies viennent avec 008.
+
+## Suite à donner
+- Ticket 008 (M1 de la revue) : dans `src/catalogue/verification.ts`, poids maximal d'une `fc` à 40 g par défaut, et à 100 g seulement si `roles_integres` contient `esc`, avec un test. À confirmer par l'architecte.
