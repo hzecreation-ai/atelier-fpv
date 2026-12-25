@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1
 - Dépend de : 006, 007, 008 (mêmes fichiers de données).
-- Statut : **en revue** (2026-12-25)
+- Statut : **revue + QA verte** (2026-12-25), à fusionner
 
 ## But
 Ajouter les moteurs 5 pouces écartés au 006 parce que leur tableau de poussée cite « 51466 » sans marque.
@@ -86,3 +86,50 @@ Vérifications : types et lint sans erreur, 70 suites, 3 276 tests verts, `expo-
 ### Complément du PO (2026-12-25) [P]
 - **Socle de l'AF2406-X : confirmé.** Réserve, code et poids de 35,1 g gardés, le poids du socle étant bien publié (2,1 g). L'écart possible, 8,4 g par quad, reste sous notre seuil de 10 g : c'est le montage qui justifie la réserve. Ne pas ajouter 2,1 g à 35,1 g, le socle y est peut-être déjà compté.
 - **Mot « acheter » (D20)** : `cat.reserve.piece_arretee` devient « Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu ne l'as pas déjà, vérifie d'abord qu'elle se trouve encore. » C'était le seul texte de l'appli concerné ; `cal.prix.*` vise le prix saisi par le pilote et ne change pas.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucune erreur de saisie. Passe faite sur la branche à jour du complément du PO.
+
+### Relecture à la source
+- **Tableaux** : 9 tableaux, 72 points (poussée et courant) et 9 tensions relevés sur les images avant d'ouvrir les données, puis comparés par script : **0 écart**. Tension × courant = puissance publiée à 0,21 % près.
+- **Fiches** : poids, KV, S, courant maximal, entraxe et taille des 10 moteurs : 0 écart.
+- **Hélice** : « GF 51466 V2 » est bien écrit dans les tableaux des 1860 et 1960KV de l'AF2207.5, et « GF 51466 » pour l'AE2207 V2 2050KV. Texte et images des quatre pages retenues lus : aucune autre marque pour la 51466, « HQ » n'y désigne que « 6*3*3 » et « MCK ». Cotes relues chez Gemfan (129,5 mm, pas 3,6) et TBS (131,8 mm, 5,1 pouces, pas 3,6, 3 pales).
+- **AF2406-X** : socle de 2,1 g (image 11), « sold separately » dans le texte et socle montré dans le contenu (image 15) : la remarque est exacte.
+
+### AE2306.5 V2 1960KV sans tableau : le choix tient
+- De 30 à 90 %, tension, courant, régime, puissance et température sont ceux de l'AE2207 V2 1960KV ; la poussée est la même, arrondie.
+- **Indice de plus, qui dit à qui sont les mesures** : sur l'AE2207 V2, la 51466 consomme plus que la BB4943.5 à tous les gaz. Sur l'AE2306.5 V2, elle consommerait moins de 30 à 90 % (30,96 contre 33,58 A), puis plus à 100 % (44,54 contre 41,15 A). Les points répétés ne vont donc pas avec ce moteur.
+- Garder le tableau de l'AE2207 V2 est prudent : à 90 %, ses 30,96 A se placent entre le 1860KV (28,98 A) et le 2050KV (38,42 A), et le point à 100 % est celui de la fiche. Cela reste une déduction.
+- Aucun autre essai du catalogue ne partage plus de deux points avec un autre moteur.
+
+### Effet sur les calculs
+Quad 5 pouces, 51466-3, 6S 1300, ESC 60 A, environ 535 g, en freestyle :
+
+| Moteurs | Poussée/poids | Temps de vol |
+|---|---|---|
+| AE2207 V2, AE2306.5 V2 1860KV | 12,2 à 13,4 | 5,0 à 6,9 min |
+| AF2406-X | 13,7 et 14,5 | 5,0 min |
+| AE2505 | 9,1 et 10,5 | 3,3 à 3,4 min, « incertain » |
+| AE2306.5 V2 1960KV | manquante | 5,3 min, par le repli |
+
+Plausible, et dans la plage des moteurs Axisflying déjà au catalogue. ESC de 50 A : orange dès que le courant mesuré dépasse 41,7 A. **Aucun faux « ok » avec la 51466-3.** Hélice à 4 pales : « non vérifié » ou orange quand la marge manque.
+
+### Code et textes
+Code `socle_a_verifier` limité aux moteurs et aux deux AF2406-X, textes identiques au §8 et à cette fiche, « acheter » absent de `fr.json`. Pas de doublon, classes et réserves justes.
+
+### Bloquant, important
+Aucun.
+
+### Mineur
+1. **Pour le PO : AE2306.5 V2 1960KV avec une hélice de pas plus grand.** Avec une 5,1 × 4 × 3 et un ESC de 55 A, le contrôle 4 dit « ok » (44,54 A). C'est la règle des moteurs sans essai (BUG-007), appliquée correctement. Mais ici l'hélice de la fiche est connue : avec un tableau, le courant prudent serait de 49,5 A, il faudrait 59,4 A, et ce serait « non vérifié ». Proposition : garder la règle, un seul moteur est concerné dans ce lot.
+2. AE2207 V2 : la page écrit « 35.2g±0.5g ». Sous le seuil d'affichage (2 g par quad), mais absent de la remarque.
+3. « De mêmes dimensions » (51466-3 V2) : vrai en pouces publiés, pas en millimètres (131,8 contre 129,5).
+
+### Tests
+- Ajouté : `tests/domaine/catalogue-moteurs-51466.test.ts`, 29 tests (mesures, calculs à la main, ESC, moteur sans tableau, mesures répétées dans tout le catalogue).
+- Contre-épreuves, toutes détectées puis annulées : un courant de milieu de tableau 27,72 → 27,27 ; tableau répété saisi sur l'AE2306.5 V2 1960KV ; `socle_a_verifier` sur une autre pièce ; ancien texte de `piece_arretee`.
+- Types et lint sans erreur, **71 suites, 3 305 tests verts**, `expo-doctor` 20/20, construction Android et iOS réussie, le tout en parallèle, sans dépassement de délai.
+
+### Non vérifié
+Appareil (aucun écran dans ce ticket). CI non exécutée. Exactitude des bancs d'essai du fabricant. Pages AF2306-X, AF2207.5-X et Bando, écartées, non rouvertes.
