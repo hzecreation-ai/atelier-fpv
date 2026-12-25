@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005.
 - Branche : `feature/006-catalogue-5-pouces`
-- Statut : **en revue**
+- Statut : **revue + QA rouge** (2026-12-25), une correction demandée
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -88,3 +88,78 @@ Accepter « 51466 » sans marque comme la 51466-3 de Gemfan ? Oui rendrait utili
 - `npx expo export` (Android et iOS) : réussi.
 
 Non vérifié sur appareil : aucun écran dans ce ticket.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Une seule correction bloquante, d'une ligne. Les 29 tableaux de poussée sont exacts.
+
+### Relu à la source
+- **29 tableaux sur 29** (204 points), sur les images des fabricants téléchargées à nouveau : gaz, courant, poussée, tension à 100 %, pales. **Aucun écart.** Tension × courant = puissance publiée à moins de 2 %, sauf un point (mineur 1).
+- **168 pièces sur 199** (catalogue entier), page source relue champ par champ :
+
+| Catégorie | Relues | Bloquées |
+|---|---|---|
+| Châssis | 18/22 | Master 5 V2, CL2, Skyliner MK3, Roma L5 |
+| Moteurs | 24/25 | Velox V3 |
+| Hélices | 25/26 | 51466-3 V2 |
+| ESC | 24/24 | – |
+| FC | 22/22 | – |
+| Batteries | 12/24 | les 12 CNHL |
+| Caméras | 12/15 | Racer 3, Ratel Pro, Ant |
+| VTX | 16/19 | Unify Pro32, Tank Solo, Max Solo |
+| Récepteurs | 15/22 | Crossfire Nano, 5 RadioMaster, BETAFPV |
+
+### Correction demandée
+1. **Bloquant — `moteur-axisflying-c246-2406-2050kv`, `courant_max_a` : saisi 45, à retirer**, et adapter la remarque. La [page](https://www.axisflying.com/products/axisflying-fpv-brushless-motor-c246-2406-for-5-6-of-freestyle-sbang-cinematic-shooting-drone) écrit « most current is about 45A » pour toute la gamme, pas pour ce KV. La notice demande le courant de ce KV, et la même phrase a été écartée pour le 1850KV. L'essai publié du 2050KV atteint 46,57 A : un ESC de 45 A serait jugé suffisant à tort. Mettre à jour le tableau « Contenu » (courant maximal absent : 2 ; moteurs complets : 17).
+
+### Mineur (non bloquant)
+1. `moteur-iflight-xing-e-pro-2207-2450kv`, 100 % : 36,68 A × 16 V = 587 W, mais le rapport imprime 570,9 W (soit 35,68 A). Incohérence du fabricant, saisie fidèle : la noter en remarque.
+2. Citation inexacte : le rapport écrit « GEMFAN 51466 », pas « GF51466 », pour les XING-E Pro 2306 1700KV et 2450KV et le XING2 2506 1850KV. Marque écrite en entier : la preuve est meilleure.
+3. XING-E Pro 2207 (trois KV) : `s_max` est dit déduit « de l'essai » ; le rapport publie « Input Volts 24V » et « 16V », à citer. Pour 2450 et 2750KV, noter que la page s'appelle « 2-6S » : 4 est le choix prudent.
+4. C227 : le titre de la page dit « 6-8S », la fiche et l'image « 4-6S ». Valeur juste, contradiction à noter.
+5. Châssis FlyFish RC (VX5, VD5, FIFTY5, Tony 5) : poids publiés « with TPU parts », à noter comme pour le XL5 ECO.
+
+### Hélices d'essai rapprochées
+| Notation | Avis | Raison |
+|---|---|---|
+| « GF51466 », « GF 51466 », « GEMFAN 51466 » → 51466-3 | accepté | marque écrite, dimensions chez Gemfan, réserve notée (cas du 005) |
+| « HQ P3.5 » → Ethix P3.5 | accepté | marque et modèle écrits ; page HQProp : 5,1 x 3,5 x 3 ; réserve notée |
+| « 5.1x3.1x3 » | accepté | ce n'est pas un nom : les trois dimensions sont publiées |
+| « 5*5 » tripale (« 三叶 ») | accepté | idem : diamètre, pas et pales publiés |
+
+La notice exige les trois dimensions, pas la marque. Aucun « 51466 » sans marque n'est saisi.
+
+### Points demandés
+- **XING2 contre P2207** : les deux sources confirment. XING2 1855KV à 50 % : 864 g, 8,23 A, 24 V, 197,5 W, 4,37 g/W. [P2207 V3 1750KV](https://www.ligpower.com/product/p2207-v3-fpv-motor.html) à 60 % : 853,4 g, 14,0 A, 25,1 V, 2,42 g/W. L'écart vient des bancs d'essai, pas de la saisie.
+- **`s_max` iFlight** : 24 et 25,2 V → 6S, 16 et 16,8 V → 4S. Déduction juste, signalée sur chaque pièce.
+- **Pièces simples** : aucune AIO, caméra + VTX ou pile à poids unique. Les piles SpeedyBee publient bien un poids par carte.
+- **ESC** : les 24 courants sont continus, par moteur.
+
+### Builds complets (freestyle)
+| Build | Poids | Poussée/poids | Temps de vol |
+|---|---|---|---|
+| BlackBird V4 1960KV, 51466-3 V2, 6S 1480 | 550,5 g | 13,5 | 6,1 min |
+| XING-E Pro 2207 2450KV, R31, 4S 1300 | 498,5 g | 11,2 | 4,1 min |
+| AF2207.5 1960KV, J40, 6S 1600 | 718,1 g | 5,8 | 2,2 min |
+
+Poids et rapports plausibles. **Le troisième temps est trop court** pour un vrai 5 pouces : Axisflying publie pour ses AF des essais bien moins favorables (1,7 g/W à 30 % avec la J40, contre 4,0 pour le BlackBird). Saisie exacte, résultat prudent, mais deux moteurs du catalogue ne se comparent pas bien entre eux. **À voir par le PO** (texte d'aide ou recalage).
+
+### Critères d'acceptation
+| # | Résultat |
+|---|---|
+| 1 | OK : 15 à 25 pièces par catégorie |
+| 2 | **Non** : correction 1 ; 31 pièces non relues |
+| 3 | OK, test vérifié par contre-épreuve |
+| 4 | OK (classement à nous, pas une donnée de source) |
+| 5 | OK |
+| 6 | Versions identiques, types, lint et tests verts ; `expo-doctor` non rejoué |
+
+### Tests
+- Types et lint sans erreur ; **39 suites, 1 106 tests verts**, 10 désactivés, déjà connus (BUG-002, BUG-003) ; construction Android et iOS réussie.
+- Ajoutés : trois builds du catalogue calculés à la main (`tests/domaine/catalogue-builds.test.ts`) ; rendement de chaque mesure entre 1 et 6 g/W (`verification.test.ts`).
+- Contre-épreuves, détectées puis annulées : courant 8,82 → 0,882 (3 échecs) ; poussée 1856 → 1586 (2 échecs) ; pas de la J40 4 → 4,1 (2 échecs).
+
+### Non vérifié
+- **31 pièces** : les boutiques Shopify (Pyrodrone, CNHL, Rotor Riot, Lumenier, Diatone) ont répondu 403 « Verifying your connection », encore au second essai. Protection non contournée ; à relire à la main dans un navigateur. Le poids du Crossfire Nano (0,5 g) est confirmé sur le site de TBS.
+- Dimensions de la 51466-3 V2, dont dépendent 5 tableaux (BlackBird x2, AF2406, AF2207.5 x2) : lues par le développeur chez Pyrodrone, non relues. La page Gemfan de la V2 ne les donne pas.
+- Appareil (aucun écran) et CI (pas de dépôt distant).
