@@ -77,7 +77,7 @@ Aucun.
 
 ### Tests
 - Ajouté : `tests/donnees/migration-002-revue.test.ts`, 6 tests sur un vrai fichier. Les essais avec l'ancien code et avec le dépôt du 015 ne sont pas gardés.
-- **Contre-épreuves** : 14 modifications (type par défaut ou deviné, contrainte retirée, date inventée, poids arrondi, base ou fichier plus récent accepté, version écrite hors de la transaction, conversion fausse, format trop souple ou trop strict, colonne oubliée), 14 détectées, code restauré. Trois ne l'étaient que par le nouveau test : type deviné d'après le nom, poids arrondi, version hors transaction.
+- **Contre-épreuves** : 14 modifications (type par défaut ou deviné, contrainte retirée, date inventée, poids arrondi, base ou fichier plus récent accepté, version écrite hors de la transaction, conversion fausse, format trop souple ou trop strict, colonne oubliée), 14 détectées, code restauré. Parmi les fichiers lancés (migrations, contraintes, dépôts, aller-retour, fichiers abîmés), trois ne sont vues que par le nouveau test : type deviné d'après le nom, poids arrondi, version hors transaction.
 - Types et lint sans erreur, **92 suites, 4 358 tests verts**, aucun délai dépassé, `expo-doctor` 20/20, export Android et iOS réussi, en parallèle.
 
 ### Non vérifié
