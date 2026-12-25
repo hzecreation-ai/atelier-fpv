@@ -86,6 +86,7 @@ src/
     base.ts               interface minimale « BaseSql » + adaptateur expo-sqlite
     depots/               lecture/écriture par entité (pieces, builds, quads, batteries…)
   pieces/                 catalogue + pièces du pilote + corrections : listes, recherche, build résolu (ADR 0012)
+  quads/                  du build au quad : copie des pièces, puis relecture pour les totaux (pur)
   sauvegarde/             export / import : format, validation, migrations de format (pur)
   qr/                     contenu du code, génération SVG, page HTML A4 (pur) + impression
   rappels/                planification des notifications locales

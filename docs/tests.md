@@ -29,6 +29,7 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/fonctions.test.ts` | fonctions visibles en développement, cachées en version diffusée tant que leur ticket « rendre visible » n'est pas fusionné |
 | `src/i18n/langue.test.ts` | choix de la langue du téléphone, repli sur le français |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
+| `tests/outillage/sauvegarde-systeme.test.ts` | BUG-001 : sauvegarde automatique d'Android coupée dans la configuration et le manifeste calculés par Expo |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
 
 ### Coquille de l'appli (ticket 012)
@@ -72,6 +73,18 @@ Tests longs (BUG-010) :
 
 `tests/jeux/catalogue.ts` fabrique les 1 500 pièces d'essai. Aucun de ces tests ne dépend du nombre de pièces livrées.
 
+### « Mes pièces » (ticket 014)
+`tests/ui/donnees-appli.ts` met une vraie base sql.js sous un test d'écran (`nouvelleBase()`), et simule sa panne (`mettreEnPanne()`). `ouvrirEcran(adresse)` attend les données de l'écran.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/mes-pieces.test.tsx` | dans la vraie appli : ajout depuis une recherche, erreurs, carte tout-en-un, double appui, échec d'enregistrement ; liste, pièce abîmée, base illisible ; modifier, retirer, « Annuler » 6 s ; corriger, rétablir, correction à vérifier, builds qui suivent ; abandon et brouillon ; version diffusée |
+| `tests/ui/mes-pieces-limites.test.tsx` | revue : chaque pièce livrée rouverte puis enregistrée sans rien corriger ; bornes, prix seul, borne vidée ; appuis répétés ; pannes ; brouillon repris après une mise à jour du catalogue ; enregistrement lent ou en échec ; entraxes multiples, jusqu’au contrôle de la pile. Le `it.failing` est le défaut 6 de la revue, à passer en `it` une fois corrigé |
+| `src/ui/pieces/saisie.test.ts` | formulaire sans écran : chaque champ de chaque schéma se saisit, messages, bornes, aller-retour d'une pièce, champ vidé d'une correction, tableau de poussée gardé |
+| `tests/pieces/ajout.test.ts` | ajout, modification, retrait, refus sans écriture ; nombre de builds qui utilisent une pièce ; sauvegarde puis restauration |
+| `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
+| `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
@@ -92,6 +105,12 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 | `tests/pieces/correction.test.ts` | fusion pure : valeurs changées seulement, champs liés, champs non corrigeables, caractéristiques refusées, valeur égale au catalogue, borne vidée |
 | `tests/pieces/pieces.test.ts` | une seule ligne par correction, effacement, doublons, saisie refusée, panne au milieu ; listes, recherche, pièces retirées ou abîmées ; builds qui suivent, instantané figé, renvoi vers une correction, pièce introuvable jamais « ok » ; aller-retour de sauvegarde |
 | `tests/pieces/pieces-revue.test.ts` | revue : valeurs absurdes sur les pièces réelles, pièce introuvable dans chacun des 9 rôles, panne à chaque écriture, dates égales avant et après une sauvegarde |
+
+### Du build au quad (ticket 020a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/quads/quads.test.ts` | copie entière, corrections comprises, puis figée ; mêmes totaux que le build ; carte tout-en-un comptée une fois ; pièce introuvable dans chacun des 9 rôles : liste complète, aucun quad ; copies abîmées ; export puis import |
+| `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde d'un quad abîmé (`it.failing` du BUG-013) |
 
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
@@ -139,6 +158,15 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 |---|---|
 | `tests/domaine/temps-vol-helices.test.ts` | exemples du PO, vols publiés dans la fourchette, limite de 2 pouces, repli égal au haut du tableau, diamètre illisible, donnée manquante gardée quand le haut est élargi, blocages des whoops, textes mot pour mot ; sur chaque tableau du catalogue et dans les trois styles, minutes jamais croissantes avec le poids et sans saut là où le repli prend le dessus |
 | `tests/domaine/catalogue-builds.test.ts` | fourchette des témoins 5 pouces : BlackBird V4 et XING-E Pro inchangés, haut de l'AF2207.5 élargi |
+
+### Règles 2 à 3 pouces (lot 041-11)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/regles-2-3-pouces.test.ts` | 270 résultats des autres tailles identiques à ceux d'avant le lot ; fourchette et note de 2 à 3 pouces, et leurs limites ; repères KV en 4S, « non vérifié » ailleurs |
+| `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles |
+| `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
+| `tests/ui/mes-pieces.test.tsx` | complété : une pièce ajoutée, sans taille, reste visible en 2,5 pouces et ne fait proposer aucune taille de plus |
+| `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
 
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
@@ -225,7 +253,7 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `src/catalogue/schema.test.ts` | codes connus acceptés ; liste vide, doublon et code inconnu refusés |
-| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 15 batteries Tattu à ± 20 g, et aucune autre |
+| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 32 batteries Tattu à ± 20 g, et aucune autre ; marges de 10, 15 et 20 g : permises pour une batterie ou un châssis, une seule par pièce, posées quand la remarque les dit |
 | `src/catalogue/verification.test.ts` (041-2) | aucun nom en double dans une catégorie, à la casse et à la ponctuation près ; récepteurs et caméras : une remarque sur l'antenne, le câble ou le récepteur seul a son code |
 | `src/catalogue/chargeur.test.ts` | la TAKER F405 20A sort au filtre 75 mm, pas au filtre 3,5 pouces |
 | `tests/i18n/textes-reserves.test.ts` | textes identiques, mot pour mot, au §8 de `docs/design/maquettes-013-015.md` |
@@ -259,6 +287,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-vtx.test.ts` | chaque VTX du catalogue dans un build 6S : alerte, « non vérifié » ou ok comparés à une règle réécrite à part ; unité avec caméra sans format publié : jamais « ok » ; caméra et VTX comptés une seule fois ; O4 Wide Pro ok en 2S et 3S seulement. Ne dépend pas du nombre de pièces |
+
+### Batteries 4S et 6S (ticket 041-7)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
