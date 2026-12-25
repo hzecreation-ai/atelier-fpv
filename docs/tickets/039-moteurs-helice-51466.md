@@ -113,7 +113,7 @@ Quad 5 pouces, 51466-3, 6S 1300, ESC 60 A, environ 535 g, en freestyle :
 | AE2505 | 9,1 et 10,5 | 3,3 à 3,4 min, « incertain » |
 | AE2306.5 V2 1960KV | manquante | 5,3 min, par le repli |
 
-Plausible, et dans la plage des moteurs Axisflying déjà au catalogue. ESC de 50 A : orange dès que le courant mesuré dépasse 41,7 A. **Aucun faux « ok » avec la 51466-3.** Hélice à 4 pales : « non vérifié » ou orange quand la marge manque.
+Plausible : les moteurs Axisflying déjà au catalogue donnent 10,1 à 14,2 et 3,3 à 5,6 min sur un quad proche. L'AE2207 V2 1750KV monte à 6,9 min, car son essai est le plus économe du lot à bas régime (1,6 A à 30 %). ESC de 50 A : orange dès que le courant mesuré dépasse 41,7 A. **Aucun faux « ok » avec la 51466-3.** Hélice à 4 pales : « non vérifié » ou orange quand la marge manque.
 
 ### Code et textes
 Code `socle_a_verifier` limité aux moteurs et aux deux AF2406-X, textes identiques au §8 et à cette fiche, « acheter » absent de `fr.json`. Pas de doublon, classes et réserves justes.
