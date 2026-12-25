@@ -41,7 +41,7 @@ Contexte de la poussée et avis (046) ; annuler, corriger, peser (048 et 049) ; 
 - **Tests** : `reference-v2.json` (les trois types, une batterie sans type, un quad pesé sans date), `tests/jeux/sauvegardeV1.ts` (résultat attendu d'un fichier v1, écrit sans le code de conversion). `revue-robustesse` abîme maintenant le fichier v2, donc aussi les nouvelles colonnes ; ses valeurs figées restent lues dans le fichier v1.
 - **Comparaison avec l'ancien code** (essai non gardé) : 20 000 fichiers v1 abîmés au hasard, 82 857 manques et 107 refus, résultats identiques aux trois nouvelles colonnes près.
 - **Contre-épreuves** : 6 modifications du code (contrainte, conversion, format), 6 détectées.
-- **Suite complète** (Windows) : types et lint 0 erreur, **84 suites, 3 924 tests verts**, aucun délai dépassé, `expo-doctor` 20/20, export Android et iOS réussi.
+- **Suite complète** (Windows), après fusion de `develop` (4e48243) : types et lint 0 erreur, **91 suites, 4 352 tests verts**, aucun délai dépassé, `expo-doctor` 20/20, export Android et iOS réussi.
 
 ### Points d'attention pour la revue
 - `ALTER TABLE … ADD COLUMN … CHECK` : essayé avec sql.js et le SQLite de Node, **pas avec celui du téléphone**.
