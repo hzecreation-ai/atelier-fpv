@@ -16,7 +16,7 @@ import { CATEGORIES, schemasCaracteristiques } from '@/catalogue/schema';
 import { estCodeBatterie } from '@/domaine/batteries/code';
 import { ETATS_BATTERIE } from '@/domaine/modele/batterie';
 import { FACTEURS_STYLE_VOL, type StyleVol } from '@/domaine/parametres';
-import { type DonneesPilote, NOMS_TABLES, type NomTable } from '@/donnees/depots/sauvegarde';
+import { type DonneesPilote, type LigneBrute, NOMS_TABLES, type NomTable } from '@/donnees/depots/sauvegarde';
 
 export const FORMAT = 'atelier-fpv-sauvegarde';
 export const VERSION_FORMAT = 1;
@@ -24,8 +24,16 @@ export const VERSION_FORMAT = 1;
 /** En caractères. Une photo réduite en fait environ 135 000 : la place d'environ 350 quads avec photo. */
 export const TAILLE_MAX = 50_000_000;
 
-/** Caractères sûrs seulement : l'identifiant d'un quad sert aussi à nommer sa photo. */
-const id = z.string().regex(/^[A-Za-z0-9_-]{1,100}$/);
+/**
+ * Caractères sûrs seulement : l'identifiant d'un quad sert aussi à nommer sa photo. `__proto__` est
+ * refusé : c'est aussi une clé de `photos`, et l'import refuse un fichier qui la contient (BUG-004).
+ */
+const id = z.string().regex(/^(?!__proto__$)[A-Za-z0-9_-]{1,100}$/);
+export const estId = (valeur: unknown): valeur is string => id.safeParse(valeur).success;
+
+export const estObjet = (valeur: unknown): valeur is LigneBrute =>
+  typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
+
 const texte = z.string();
 const texteNonVide = texte.min(1);
 /** Date et heure ISO 8601 en UTC, ex. « 2026-12-18T20:15:00.000Z ». */
@@ -243,7 +251,10 @@ export interface Manque {
 export const MANQUE_ANONYME: Manque = { table: null, id: null, nom: null, champ: '?', effet: 'champ_vide' };
 
 /** Un identifiant, ou deux séparés par « / ». */
-const idManque = z.string().regex(/^[A-Za-z0-9_-]{1,100}(\/[A-Za-z0-9_-]{1,100})?$/);
+const idManque = z.string().refine((valeur) => {
+  const parties = valeur.split('/', 3);
+  return parties.length <= 2 && parties.every(estId);
+});
 export const estIdManque = (valeur: unknown): valeur is string => idManque.safeParse(valeur).success;
 
 export const schemaManque = z.strictObject({
