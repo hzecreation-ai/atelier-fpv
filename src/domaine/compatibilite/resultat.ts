@@ -83,6 +83,13 @@ export function manquant(
   return piece ? { role, donnee, nom: piece.nom } : { role, donnee: 'piece' };
 }
 
+/** Nom d'une pièce dans un message ; à défaut de nom lisible, celui de son rôle, à traduire. */
+export function nommer(role: CategoriePiece, { nom }: { nom: string }): Pick<Required<MessageControle>, 'parametres' | 'textes'> {
+  return nom.trim() === ''
+    ? { parametres: {}, textes: { piece: [{ cle: `cal.role.${role}`, parametres: {} }] } }
+    : { parametres: { piece: nom }, textes: {} };
+}
+
 /** Donnée non renseignée, à distinguer d'une donnée illisible (NaN, négative, mauvais type). */
 export function estAbsente(valeur: unknown): valeur is null | undefined {
   return valeur === null || valeur === undefined;

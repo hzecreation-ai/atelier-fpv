@@ -1,5 +1,6 @@
 /**
- * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après la fiche du ticket 004 et sans
+ * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
+ * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7), et sans
  * reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est en entiers : centièmes
  * d'ampère, de volt et de pouce. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
@@ -21,7 +22,9 @@ const centieme = (valeur: number | undefined) => (valeur === undefined ? undefin
 
 type Niveau = 'rouge' | 'orange' | 'non_verifie' | 'ok';
 /** `a` ou `s` absent : illisible. */
-interface Essai { s?: number; meme: boolean; points: { gaz: number; a?: number }[] }
+/** Hélice de l'essai : la même, un autre pas, le pas effacé, ou un autre diamètre avec le pas effacé. */
+type HeliceEssai = 'meme' | 'autre_pas' | 'sans_pas' | 'autre_diametre_sans_pas';
+interface Essai { s?: number; helice: HeliceEssai; points: { gaz: number; a?: number }[] }
 interface Plage { sMin?: number; sMax?: number; vMin?: number; vMax?: number }
 interface Tirage {
   s?: number; quantite: unknown; secondeLigne: boolean; mah: number; c: number;
@@ -31,7 +34,7 @@ interface Tirage {
 
 function tirer(): Tirage {
   const essai = (): Essai => ({
-    s: un([undefined, 3, 4, 4, 6, 6, 6, 8]), meme: hasard() < 0.6,
+    s: un([undefined, 3, 4, 4, 6, 6, 6, 8]), helice: un<HeliceEssai>(['meme', 'meme', 'meme', 'autre_pas', 'autre_pas', 'sans_pas', 'autre_diametre_sans_pas']),
     points: Array.from({ length: un([0, 1, 2, 2]) }, () => ({ gaz: un([50, 90, 100, 100]), a: un([undefined, 2500, 3000, 3500, 4000, 5000, 8000]) })),
   });
   const plage = (): Plage => {
@@ -56,7 +59,9 @@ function versBuild(t: Tirage): BuildResolu {
   const plage = ({ sMin, sMax, vMin, vMax }: Plage) => ({ s_min: sMin, s_max: sMax, tension_min_v: centieme(vMin), tension_max_v: centieme(vMax) });
   const hel = { diametre_po: t.helice / 100, pas_po: 3.6, pales: 3 };
   const poussee = t.essais.map((e) => ({
-    helice: e.meme ? hel : { ...hel, pas_po: 3.1 }, s: e.s,
+    helice: {
+      meme: hel, autre_pas: { ...hel, pas_po: 3.1 }, sans_pas: { ...hel, pas_po: undefined }, autre_diametre_sans_pas: { ...hel, diametre_po: 7, pas_po: undefined },
+    }[e.helice], s: e.s,
     points: e.points.map(({ gaz, a }) => ({ gaz_pct: gaz, poussee_g: 900, courant_a: a === undefined ? Number.NaN : a / 100 })),
   }));
   const batterie = { s: t.s, capacite_mah: t.mah, c: t.c };
@@ -69,38 +74,54 @@ function versBuild(t: Tirage): BuildResolu {
   return { id: 'tirage', nom: 'tirage', lignes: lignes as unknown as BuildResolu['lignes'] };
 }
 
-/** Courant retenu, sa source, et s'il peut justifier un « ok » (règle générale, points 1 à 5). */
+/** Même hélice, autre hélice, ou impossible à savoir (ticket 038, règle 4). */
+function comparer(t: Tirage, { helice }: Essai): 'meme' | 'autre' | 'inconnue' {
+  if (helice === 'autre_diametre_sans_pas') return 'autre';
+  if (!t.pasConnu || helice === 'sans_pas') return 'inconnue';
+  return helice === 'meme' ? 'meme' : 'autre';
+}
+
+/** Courant retenu, sa source, et s'il peut justifier un « ok » (004, règle générale ; 038, règles 3, 4 et 7). */
 function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | 'partielle'; sur: boolean } | undefined {
   let exact = 0;
   let fiche = t.fiche_a ?? 0;
   let mesure = 0;
   let douteuse = 0;
-  for (const { s, meme, points } of t.essais) {
+  let douteuseProche = 0;
+  let incomparable = 0;
+  for (const essai of t.essais) {
+    const { s, points } = essai;
+    const hel = comparer(t, essai);
     for (const { a = 0, gaz } of points) {
       if (!s || !t.s) {
         douteuse = Math.max(douteuse, a);
-      } else if (s <= t.s && meme && t.pasConnu) {
+        if (hel !== 'autre') douteuseProche = Math.max(douteuseProche, a);
+      } else if (s <= t.s && hel === 'meme') {
         mesure = Math.max(mesure, a);
         const pleinGazLisible = points.every((p) => p.gaz !== 100 || p.a !== undefined);
         if (s === t.s && gaz === 100 && pleinGazLisible) exact = Math.max(exact, a);
+      } else if (s <= t.s && hel === 'inconnue') {
+        incomparable = Math.max(incomparable, a);
       } else if (s <= t.s && t.fiche_a) {
         fiche = Math.max(fiche, a);
       }
     }
   }
   if (exact) {
-    return mesure > exact ? { a: mesure, source: 'partielle', sur: false } : { a: exact, source: 'tableau', sur: douteuse <= exact };
+    return mesure > exact ? { a: mesure, source: 'partielle', sur: false } : { a: exact, source: 'tableau', sur: douteuse <= exact && incomparable <= exact };
   }
   if (!fiche) {
     return mesure ? { a: mesure, source: 'partielle', sur: false } : undefined;
   }
+  const atteinte = Math.max(incomparable, douteuseProche) >= fiche;
+  fiche = Math.max(fiche, incomparable);
   const { sMax } = t.plages.moteur;
   const lisibles = t.essais.flatMap(({ s }) => (s ? [s] : []));
   const tropDeS = t.s !== undefined && (sMax ? t.s > sMax : lisibles.length > 0 && Math.max(...lisibles) < t.s);
   if (mesure >= fiche || tropDeS) {
     return { a: Math.max(mesure, fiche), source: 'partielle', sur: false };
   }
-  return { a: fiche, source: 'fiche', sur: douteuse <= fiche };
+  return { a: fiche, source: 'fiche', sur: t.s !== undefined && !atteinte && douteuse <= fiche };
 }
 
 /** Niveau de chaque borne de chaque pièce ; `seule` faux : une tension trop basse ne prouve rien. */
