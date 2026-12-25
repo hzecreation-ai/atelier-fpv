@@ -133,7 +133,7 @@ Sur les 6 pièces lues chez un revendeur, 5 sont relues ; il manque la XM+. Autr
 
 **Mineur**
 - **M1, classes inégales entre récepteurs voisins** : SuperX Nano (1,45 g) et Crossfire Micro RX V2 (3,2 g) sont en 5 pouces seulement, alors que GEPRC PA500 (3,2 g), iFlight 100mW Diversity (4,9 g) et RP3-H (5,1 g) sont aussi en 3,5 pouces. Le filtre 3,5 pouces cache donc deux récepteurs plus légers que d'autres qu'il montre.
-- **M2, Crossfire Nano RX SE** : d'après la page, c'est le Nano RX déjà au catalogue, vendu avec l'antenne Immortal-T V2 ; même poids, même certificat FCC. Référence de vente distincte, donc pas une erreur, mais deux lignes pour un même récepteur : au PO de dire s'il garde les deux.
+- **M2, Crossfire Nano RX SE** : d'après la page, il semble que ce soit le Nano RX déjà au catalogue, vendu avec l'antenne Immortal-T V2 ; même poids, certificat FCC au nom du Nano RX. Référence de vente distincte, donc pas une erreur, mais deux lignes pour un même récepteur : au PO de dire s'il garde les deux.
 - **M3, iFlight 100mW Dualband Diversity** : le nom est bien celui de l'option de la page, mais le tableau l'appelle « GemX ». À mettre dans la remarque, pour ne pas la confondre avec la version simple écartée.
 
 ### Contrôles
@@ -141,7 +141,7 @@ Sur les 6 pièces lues chez un revendeur, 5 sont relues ; il manque la XM+. Autr
 - **Orthographe des marques** : seul écart, « HappyModel », dans une pièce existante déjà signalée.
 - **Réserves** : posées partout où les 42 pages le demandent. Récepteurs TBS et iFlight : la page ne dit pas si l'antenne est comprise, confirmé.
 - **Données absentes** : aucune largeur connue pour la Pico Razer (12 x 12 mm), aucune tension sur les pages Walksnail : confirmé. HDZero Nano V2 : non vérifié.
-- **Contrôle caméra** : sans format, le résultat est « non vérifié », jamais « ok » (lecture de `controlerCamera`). Formats conformes à la notice pour les 25 caméras relues.
+- **Contrôle caméra** : sans format, le résultat est « non vérifié », jamais « ok » (lecture de `controlerCamera`). Formats conformes à la notice pour les 24 caméras relues.
 - **Pièces existantes** : inchangées, comparées une par une avec `develop`.
 - **Écartées** : raisons confirmées pour iFlight 100mW (0,5 et 0,8 g) et quatre Axisflying (C2, OWL Pro, Firefly 1800TVL, RX Diversity). Les autres n'ont pas été rouvertes. Liste du porteur : 15 pièces, sous la limite de 20.
 
