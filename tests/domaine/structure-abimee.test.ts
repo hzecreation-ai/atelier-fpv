@@ -1,6 +1,7 @@
 /**
  * BUG-003 (ticket 038) : une structure abîmée vaut une donnée absente. Aucune exception, et le même
- * résultat que si la donnée n'était pas là, dans tous les calculs et les 8 contrôles.
+ * résultat que si la donnée n'était pas là, dans tous les calculs et les 8 contrôles. Une exception
+ * (PO, BUG-007) : un essai du moteur illisible interdit un « ok » fondé sur la fiche.
  */
 import { courantStationnaire } from '@/domaine/calcul/courant';
 import { courantMaxMoteur } from '@/domaine/calcul/courant-max';
@@ -57,12 +58,20 @@ describe('tableaux de poussée', () => {
   const bon = { ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 50, poussee_g: 600, courant_a: 8 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] };
   const LISTES = [...ABIMES, {}].filter((v) => !Array.isArray(v));
 
-  it.each(LISTES.map((v) => [montrer(v), v]))('poussee, tableau ou points = %s : comme sans tableau', (_nom, v) => {
+  it.each(LISTES.map((v) => [montrer(v), v]))('poussee, tableau ou points = %s : comme sans tableau, « ok » de l’ESC en moins', (_nom, v) => {
     const sans = TOUT(avecPoussee(undefined));
-    expect(TOUT(avecPoussee(v))).toEqual(sans);
-    expect(TOUT(avecPoussee([v]))).toEqual(sans);
-    expect(TOUT(avecPoussee([{ ...bon, points: v }]))).toEqual(sans);
-    expect(TOUT(avecPoussee([{ ...bon, points: [v] }]))).toEqual(sans);
+    const saufEsc = ({ controles, courantMax, ...calculs }: typeof sans) =>
+      ({ ...calculs, courant_a: courantMax?.courant_a, source: courantMax?.source, controles: controles.filter((c) => c.controle !== 'esc') });
+    const esc = ({ controles }: typeof sans) => controles.find((c) => c.controle === 'esc');
+    expect(esc(sans)).toMatchObject({ niveau: 'ok' });
+    if (v === undefined || v === null) {
+      expect(TOUT(avecPoussee(v))).toEqual(sans); // aucun essai : rien d'illisible
+    }
+    for (const poussee of [...(v === undefined || v === null ? [] : [v]), [v], [{ ...bon, points: v }], [{ ...bon, points: [v] }]]) {
+      const abime = TOUT(avecPoussee(poussee));
+      expect(saufEsc(abime)).toEqual(saufEsc(sans));
+      expect(esc(abime)).toMatchObject({ niveau: 'non_verifie', message: { cle: 'cal.esc.non_verifie' }, manquants: [{ role: 'moteur', donnee: 'courant_max_a' }] });
+    }
   });
 
   it.each(LISTES.map((v) => [montrer(v), v]))('un élément = %s n’empêche pas de lire les autres', (_nom, v) => {

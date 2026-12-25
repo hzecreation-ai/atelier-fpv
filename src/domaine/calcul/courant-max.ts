@@ -3,7 +3,7 @@ import type { DimensionsHelice, PointPoussee, TableauPoussee } from '../modele/p
 
 import { estPositif, sansBruit } from './nombres';
 
-const DIMENSIONS: readonly (keyof DimensionsHelice)[] = ['diametre_po', 'pas_po', 'pales'];
+export const DIMENSIONS_HELICE: readonly (keyof DimensionsHelice)[] = ['diametre_po', 'pas_po', 'pales'];
 
 export interface CourantMaxMoteur {
   /** Courant maximal d'UN moteur, en ampères. */
@@ -29,14 +29,14 @@ interface Essai {
 }
 
 /** Le plus élevé, ou 0 sans aucune valeur : tout courant lisible est positif. */
-const plusFort = (valeurs: readonly number[]): number => Math.max(0, ...valeurs);
+export const plusFort = (valeurs: readonly number[]): number => Math.max(0, ...valeurs);
 
-const lireS = (s: unknown): number | undefined =>
+export const lireS = (s: unknown): number | undefined =>
   typeof s === 'number' && Number.isInteger(s) && s > 0 ? s : undefined;
 
 /** Compare l'hélice du build et celle de l'essai (PO, ticket 038, règle 4). */
 function comparerHelices(voulue: Partial<DimensionsHelice> | undefined, essai: Partial<DimensionsHelice> | undefined): Essai['helice'] {
-  const avis = DIMENSIONS.map((dimension) => {
+  const avis = DIMENSIONS_HELICE.map((dimension) => {
     const [a, b] = [voulue?.[dimension], essai?.[dimension]];
     if (!estPositif(a) || !estPositif(b)) {
       return 'inconnue';
@@ -46,14 +46,25 @@ function comparerHelices(voulue: Partial<DimensionsHelice> | undefined, essai: P
   return avis.find((a) => a === 'autre') ?? avis.find((a) => a === 'inconnue') ?? 'meme';
 }
 
+/** Points d'un essai ; les types excluent un tableau abîmé, pas les données du pilote (base, import). */
+const lirePoints = (tableau: TableauPoussee): readonly PointPoussee[] =>
+  Array.isArray(tableau?.points) ? tableau.points : [];
+
+/** Courants lisibles d'un essai, à n'importe quel pourcentage de gaz. */
+export const lireMesures = (tableau: TableauPoussee): readonly number[] =>
+  lirePoints(tableau).map((p) => p?.courant_a).filter(estPositif);
+
+/** Essais publiés d'un moteur, éventuellement abîmés. */
+export const lireTableaux = (poussee: unknown): readonly TableauPoussee[] =>
+  Array.isArray(poussee) ? (poussee as TableauPoussee[]) : [];
+
 function lireEssai(tableau: TableauPoussee, helice: Partial<DimensionsHelice> | undefined): Essai {
-  // Les types excluent un tableau abîmé, pas les données du pilote (base, import).
-  const points: readonly PointPoussee[] = Array.isArray(tableau?.points) ? tableau.points : [];
+  const points = lirePoints(tableau);
   const pleinGaz_a = points.filter((p) => p?.gaz_pct === 100).map((p) => p.courant_a);
   return {
     s: lireS(tableau?.s),
     helice: comparerHelices(helice, tableau?.helice),
-    mesures_a: points.map((p) => p?.courant_a).filter(estPositif),
+    mesures_a: lireMesures(tableau),
     pleinGaz_a: pleinGaz_a.every(estPositif) ? pleinGaz_a : [],
   };
 }
@@ -71,14 +82,15 @@ function lireEssai(tableau: TableauPoussee, helice: Partial<DimensionsHelice> | 
  * 5. S du build inconnu : la fiche ne vaut peut-être pas pour ce build, jamais de « ok » (ticket 038, règle 3) ;
  * 6. hélice impossible à comparer, au même S ou moins : l'essai relève la fiche comme une autre hélice,
  *    mais empêche un « ok » s'il l'atteint, ou s'il dépasse le tableau exact (ticket 038, règle 4).
- * Un essai avec plus de S que le build ne prouve rien. `undefined` si rien n'est connu.
+ * 7. fiche, et un essai sans aucun courant lisible, quel que soit son S : jamais de « ok » (BUG-007).
+ * Un essai avec plus de S que le build ne prouve rien. Une hélice plus gourmande que celles des essais
+ * est vue à part, par `courantPrudent` (BUG-007). `undefined` si rien n'est connu.
  */
 export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefined {
   const moteur = pieceDuRole(build, 'moteur')?.caracteristiques;
   const helice = pieceDuRole(build, 'helice')?.caracteristiques;
   const s = lireS(pieceDuRole(build, 'batterie')?.caracteristiques?.s);
-  const tableaux: readonly TableauPoussee[] = Array.isArray(moteur?.poussee) ? moteur.poussee : [];
-  const essais = tableaux.map((tableau) => lireEssai(tableau, helice));
+  const essais = lireTableaux(moteur?.poussee).map((tableau) => lireEssai(tableau, helice));
 
   const auPlusMemeS = essais.filter((e) => s !== undefined && e.s !== undefined && e.s <= s);
   const memeHelice = auPlusMemeS.filter((e) => e.helice === 'meme');
@@ -91,6 +103,11 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
   const sansSProche_a = plusFort(sansS.filter((e) => e.helice !== 'autre').flatMap((e) => e.mesures_a));
   const annonce_a = moteur?.courant_max_a;
 
+  // Une donnée illisible ne crée jamais de « ok », à n'importe quel S ; une liste vide n'est pas illisible.
+  const poussee: unknown = moteur?.poussee;
+  const essaiIllisible =
+    (poussee !== undefined && poussee !== null && !Array.isArray(poussee)) || essais.some((e) => e.mesures_a.length === 0);
+
   let retenu: Omit<CourantMaxMoteur, 'okPossible'> | undefined;
   let contredit = false;
   if (exact_a > 0) {
@@ -100,7 +117,8 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
     const fiche_a = plusFort([annonce_a, autre_a, douteux_a]);
     const minimum = mesure_a >= fiche_a || !ficheCouvre(s, lireS(moteur?.s_max), essais);
     retenu = { courant_a: plusFort([fiche_a, mesure_a]), source: minimum ? 'minimum' : 'fiche' };
-    contredit = plusFort([douteux_a, sansSProche_a]) >= plusFort([annonce_a, autre_a]) || sansS_a > fiche_a;
+    contredit =
+      essaiIllisible || plusFort([douteux_a, sansSProche_a]) >= plusFort([annonce_a, autre_a]) || sansS_a > fiche_a;
   } else if (mesure_a > 0) {
     retenu = { courant_a: mesure_a, source: 'minimum' };
   }

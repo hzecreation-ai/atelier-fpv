@@ -101,7 +101,9 @@
       "non_verifie_conseillee": "Le fabricant du châssis annonce une taille de {{chassis, number}} pouces, sans maximum précis, et tes hélices mesurent {{helice, number}} pouces. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié.",
       "orange_conseillee": "Tes hélices ({{helice, number}} pouces) sont plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Vérifie auprès du fabricant qu'elles passent.",
       "rouge_conseillee": "Tes hélices ({{helice, number}} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis.",
-      "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié."
+      "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié.",
+      "a_choisir": "Contrôle non vérifié : choisis d'abord tes hélices. Le courant que demandent tes moteurs dépend de leur taille.",
+      "non_comparable": "Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice."
     },
     "entraxe_moteur": {
       "ok": "Les trous de tes moteurs ({{moteur}}) correspondent à un entraxe annoncé pour les bras de ce châssis.",
@@ -123,7 +125,8 @@
       "source_fiche": "Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché.",
       "non_verifie": "Donnée manquante : courant continu de l'ESC ou courant maximal du moteur. Contrôle non vérifié.",
       "source_partielle": "Ce courant moteur est un minimum : les chiffres publiés sont mesurés avec moins de gaz ou moins d'éléments que ton build, ou se contredisent. Le vrai maximum est sans doute plus élevé.",
-      "non_verifie_s": "Nombre d'éléments (S) de la batterie inconnu : l'appli ne peut pas dire si le courant annoncé pour ton moteur vaut pour ton build. Contrôle non vérifié."
+      "non_verifie_s": "Nombre d'éléments (S) de la batterie inconnu : l'appli ne peut pas dire si le courant annoncé pour ton moteur vaut pour ton build. Contrôle non vérifié.",
+      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. L'ESC ({{esc, number}} A) convient au courant annoncé ({{moteur, number}} A), mais sa marge n'est pas sûre avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois un ESC avec plus de marge."
     },
     "batteries": {
       "non_verifie": "Contrôle non vérifié : l'appli ne sait le faire qu'avec une seule batterie dans le build, car un branchement en série ou en parallèle change le résultat. N'y compte pas tes batteries de rechange.",
@@ -159,7 +162,8 @@
     "decharge": {
       "ok": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). Le C annoncé est souvent optimiste : garde de la marge.",
       "insuffisante": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de chauffer, de s'user plus vite et de gonfler. Choisis une batterie avec plus de capacité ou un C plus élevé, et suis les consignes du fabricant.",
-      "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié."
+      "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié.",
+      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. Ta batterie annonce environ {{batterie_a, number}} A, assez pour le courant annoncé des {{nombre}} moteurs ({{moteurs_a, number}} A), mais peut-être pas avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois une batterie avec plus de capacité ou un C plus élevé."
     },
     "format_camera": {
       "nano": "nano (14 mm)",
@@ -187,6 +191,8 @@
       "piece": "pièce non choisie",
       "taille_helice": "taille d'hélice acceptée",
       "diametre_po": "diamètre de l'hélice",
+      "pas_po": "pas de l'hélice",
+      "pales": "nombre de pales",
       "entraxe_moteur_mm": "entraxe des trous moteur",
       "entraxes_pile_mm": "entraxe de la pile FC/ESC",
       "entraxe_mm": "entraxe des trous de fixation",

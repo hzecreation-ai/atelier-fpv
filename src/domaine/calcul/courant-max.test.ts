@@ -25,11 +25,14 @@ describe('courantMaxMoteur', () => {
     ['un plein gaz illisible sur deux : tableau douteux', [essai(6, HELICE, [100, 48], [100, Number.NaN])], {}, minimum(48)],
     // 1. Valeur de départ : fiche.
     ['pas de tableau', undefined, {}, fiche(45)],
-    ['tableaux illisibles', 'aucun', {}, fiche(45)],
-    ['tableau null', [null], {}, fiche(45)],
-    ['points illisibles', [{ helice: HELICE, s: 6, points: 'abîmé' }], {}, fiche(45)],
-    ['point null', [{ helice: HELICE, s: 6, points: [null] }], {}, fiche(45)],
-    ['courant négatif', [essai(6, HELICE, [100, -50])], {}, fiche(45)],
+    ['tableau absent', null, {}, fiche(45)],
+    ['aucun essai', [], {}, fiche(45)],
+    // 7. Essai sans aucun courant lisible, quel que soit son S (BUG-007).
+    ['tableaux illisibles', 'aucun', {}, fiche(45, false)],
+    ['tableau null', [null], {}, fiche(45, false)],
+    ['points illisibles', [{ helice: HELICE, s: 6, points: 'abîmé' }], {}, fiche(45, false)],
+    ['point null', [{ helice: HELICE, s: 6, points: [null] }], {}, fiche(45, false)],
+    ['courant négatif', [essai(6, HELICE, [100, -50])], {}, fiche(45, false)],
     ['autre hélice plus faible', [essai(6, AUTRE, [100, 38])], {}, fiche(45)],
     ['autre hélice plus forte : fiche relevée', [essai(6, AUTRE, [100, 50])], {}, fiche(50)],
     ['autre hélice plus forte, à moins de S', [essai(4, AUTRE, [90, 50]), essai(6, AUTRE, [100, 30])], {}, fiche(50)],
@@ -63,6 +66,12 @@ describe('courantMaxMoteur', () => {
     ['s_max inconnu, un essai en 6S', [essai(4, AUTRE, [100, 30]), essai(6, AUTRE, [100, 40])], { s_max: undefined }, fiche(45)],
     ['s_max inconnu, un essai au S illisible en plus', [essai(4, AUTRE, [100, 30]), essai(null, AUTRE, [100, 40])], { s_max: undefined }, minimum(45)],
     ['s_max 4, mais tableau exact', [essai(6, HELICE, [100, 38])], { s_max: 4 }, tableau(38)],
+    // 7. Essai sans aucun courant lisible (BUG-007) : jamais « ok » sur la fiche, source inchangée.
+    ['essai en 6S sans mesure, autre hélice en 4S', [essai(6, HELICE), essai(4, AUTRE, [100, 30])], {}, fiche(45, false)],
+    ['essai en 4S sans mesure, seul', [essai(4, HELICE, [100, Number.NaN])], {}, minimum(45)],
+    ['essai en 8S sans mesure, autre hélice en 6S', [essai(8, HELICE), essai(6, AUTRE, [100, 30])], {}, fiche(45, false)],
+    ['essai au S illisible et sans mesure', [essai(null, HELICE), essai(6, AUTRE, [100, 30])], {}, fiche(45, false)],
+    ['essai sans mesure, mais tableau exact', [essai(4, HELICE), essai(6, HELICE, [100, 38])], {}, tableau(38)],
     // 3. Mesure plus forte dans des conditions moins exigeantes.
     ['au-dessus de la fiche', [essai(6, HELICE, [80, 40], [90, 50])], {}, minimum(50)],
     ['égale à la fiche', [essai(6, HELICE, [90, 45])], {}, minimum(45)],
