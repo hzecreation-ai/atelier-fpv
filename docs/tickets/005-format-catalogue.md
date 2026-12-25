@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 001. Débloque : 006, 007, 008.
 - Branche : `feature/005-format-catalogue`
-- Statut : **en revue**
+- Statut : **corrections demandées** (revue + QA du 2026-12-25)
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -134,3 +134,62 @@ Une micro dans un châssis mini : oui, en général avec un adaptateur ou des ca
 3. **Cartes AIO** (FC + ESC sur une carte, courantes en whoop) : pas représentables avec un seul poids sans fausser le total. À trancher avant le ticket 008 (architecte).
 4. **Caméras « mini »** (≈ 21-22 mm) : absentes des trois formats de CAL-5. **Réglé** : réponse 2 du PO.
 5. Sites BETAFPV, RadioMaster, Caddx, RunCam et Rush : ils ont refusé la lecture automatique (page de vérification anti-robot, non contournée). À lire à la main pour 006 à 008, surtout les whoops.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Une seule correction bloquante, sur les données du moteur XING2 ; le code est bon. Passe faite sur `qa/005-format-catalogue`, commit 36675f3 inclus (ADR 0011 et ticket 034 non jugés).
+
+### Corrections demandées
+1. **Bloquant — tableau de poussée « 5140 » du XING2 : à retirer**, avec l'URL complémentaire de la page Nazgul. Les six points sont bien ceux du rapport iFlight, mais celui-ci n'écrit que « 5140 » : ni marque, ni pas, ni pales. La page Nazgul F5 publie bien 5,1 pouces, pas 3,5, 3 pales, mais « 5140 » n'y figure que dans l'adresse, et rien ne dit que c'est l'hélice de l'essai. Règle de `docs/catalogue.md` : pas ou pales non prouvés, pas de tableau.
+2. **Important — « Gemfan ne publie pas le pas » de la 51466 est inexact.** https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html (« Gemfan Hurricane 51466-3 ») annonce : pas 3,6 pouces, diamètre 129,5 mm (5,1 pouces) ; 3 pales d'après le nom et la photo. Corriger la fiche, et de préférence saisir le tableau « GF51466 » à la place du « 5140 », avec cette page en URL complémentaire (24 V, 6S) :
+
+| Gaz % | 50 | 60 | 70 | 80 | 90 | 100 |
+|---|---|---|---|---|---|---|
+| Poussée g | 864 | 1021 | 1208 | 1339 | 1509 | 1685 |
+| Courant A | 8,23 | 11,86 | 17,63 | 22,48 | 27,38 | 35,08 |
+
+Réserve : Gemfan vend aussi une « 51466 V2 » (page sans caractéristiques) ; le rapport ne dit pas « V2 ». Rapprochement à noter dans la fiche.
+
+### Mineur (non bloquant)
+- `s_max` 6 du XING2 est déduit de « Input Volts 24V » et du nom « 4S 6S », pas annoncé en S pour ce KV. Cohérent, mais la notice demande de ne mettre que les bornes annoncées : préciser ce cas dans `docs/catalogue.md`.
+- Recherche : « source-one », « f405v4 », « rline » et « 1300mah » ne trouvent rien (tirets et espaces comptent). Conforme au critère 4 ; à revoir au ticket 013 si gênant.
+- Aucun contrôle ne compare le S d'un tableau de poussée à la plage S du moteur, ni son courant à `courant_max_a`. Utile avant les saisies en masse (006 à 008).
+
+### Critères d'acceptation
+| # | Résultat | Preuve |
+|---|---|---|
+| 1 | OK | neuf schémas stricts relus ; champs des 8 contrôles présents, dont `helice_conseillee_po` et les cinq formats de caméra du PO |
+| 2 | OK | tests sur les neuf catégories ; refus sans nom, catégorie, poids ou source |
+| 3 | OK | `tsc` avec une copie temporaire du `piece.ts` de la branche 002 à jour (b2f64b3) : 0 erreur. Échoue avec 2c4f2b7 et avant (`20mm`, `mini` absents) : fusionner la version à jour du 002 |
+| 4 | OK | tests, plus essais sur le vrai catalogue (vide, espaces, plusieurs mots, caractères spéciaux) |
+| 5 | **Non** | 10 pièces, neuf catégories, URL et date présentes ; mais correction 1 |
+| 6 | OK | contre-épreuves ci-dessous |
+| 7 | OK | notice relue, conforme aux règles du PO |
+| 8 | OK | `zod` seule dépendance ajoutée |
+
+### Données recontrôlées à la source (pages lues le 2026-12-25)
+| Pièce | Recontrôlé | Réserve |
+|---|---|---|
+| Source One V6 | tout : 136,5 g, max 5,1 in, 16x16 et 19x19, 20x20 et 30.5x30.5, caméra 19 et 20 mm | – |
+| XING2 1855KV | 31,6 g, KV, 16x16, 35,08 A, 24 V, points du tableau | hélice « 5140 » non prouvée ; `s_max` déduit |
+| Gemfan 51433-3 | 3,8 g, pas 3,5, 129,7 mm | 3 pales : nom et photo, pas écrit dans la fiche |
+| HQProp 31 mm | tout : 0,16 g, 1,22 in, 0,8, 3 pales | – |
+| ESC BLS 55A | tout : 23,5 g, 55 A x 4 continu, 3-6S, 30.5 | – |
+| FC F405 V4 | tout : 10,5 g, 3-6S, 30.5 | – |
+| Tattu R-Line V6 | tout : 203 g, 6S, 1300 mAh, 160C | poids à ± 20 g |
+| Foxeer Micro Razer | 4,5 g, 4,5-25 V, 19*19 mm | sans câble |
+| TX Ultra | tout : 7 g, 7-28 V (6S), 20*20 | sans antenne |
+| GEPRC ELRS Nano | 0,6 g | sans antenne |
+
+Les classes sont notre classement, pas une donnée de source.
+
+### Tests
+- Après fusion : types et lint sans erreur, **8 suites, 144 tests verts** (124 du développeur, 20 ajoutés en QA).
+- `npm run verifier` joué avant la fusion de 36675f3 : seul échec, expo-doctor 19/20 (cinq versions correctives d'Expo, écart connu de `develop`). `package.json` inchangé depuis.
+- Construction Android et iOS réussie avec le catalogue importé temporairement dans l'accueil : `zod` et les JSON sont bien dans les deux paquets.
+- Test ajouté : une faute d'unité est signalée pour 20 champs. Avant, retirer les bornes de `courant_continu_a`, `capacite_mah` et `c` ne faisait échouer aucun test ; maintenant, trois échouent.
+- Contre-épreuves, toutes détectées puis annulées. Données : poids en kg, URL absente, champ mal orthographié, identifiant en double, versions différentes. Règles : doublon, accents, plusieurs mots, pièce retirée, plages inversées, conseillée au-dessus du maximum, format `mini`, borne de `helice_conseillee_po`.
+- Aucun secret, aucune mention d'IA dans le diff et les commits.
+
+### Non vérifié
+- Exécution sur appareil (catalogue pas encore branché à un écran) et CI (pas de dépôt distant).
