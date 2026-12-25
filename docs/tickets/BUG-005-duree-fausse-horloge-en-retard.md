@@ -14,3 +14,9 @@ Au-delà de 60 jours [P], employer les textes sans durée (`bat.stockage.notif.*
 
 ## Test reproducteur
 `tests/donnees/horloge-dereglee.test.ts`, `it.skip` « BUG-005 ».
+
+## Règle du PO (2026-12-25) [P]
+- Jusqu'à 60 jours : durée affichée. Dès 61 jours : textes `bat.stockage.notif.une_sans_date` et `plusieurs_sans_date`. Le rappel, lui, part comme avant.
+- Il suffit qu'**une** batterie du rappel dépasse 60 jours pour passer au texte sans durée, comme pour une date non fiable.
+- Liste des batteries (024) : même seuil, avec « Chargée, date à vérifier ».
+- À tester : 60 jours ; 61 jours ; 2 546 jours ; une batterie à 3 jours avec une à 2 546 jours (« 2 batteries sont notées chargées… »).
