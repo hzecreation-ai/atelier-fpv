@@ -160,7 +160,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 |---|---|---|
 | `poidsTotal(build)` | somme des poids (moteurs × 4, hélices × 4) + divers ; avec et sans batterie | poids manquant → listé dans `manquants` |
 | `prixTotal(build)` | somme des prix connus | prix manquant → `incomplet` |
-| `pousseeMax(moteur, helice, s)` | 4 × poussée à 100 % du tableau du moteur pour cette hélice et ce nombre d'éléments | combinaison absente → la plus proche (même S, diamètre puis pas puis pales) marquée « approchée » ; valeur saisie par le pilote → « saisie » et prioritaire |
+| `pousseeMax(moteur, helice, s)` | 4 × poussée à 100 % du tableau du moteur pour cette hélice et ce nombre d'éléments | combinaison absente → la plus proche dans les limites du PO (même S, mêmes pales, diamètre ≤ 4 %, pas ≤ 15 %) marquée « approchée », au-delà « manquante » ; valeur saisie par le pilote → « saisie » et prioritaire |
 | `rapportPousseePoids` | poussée max ÷ poids total, avec étiquette selon les seuils | |
 | `courantStationnaire` | interpolation linéaire du courant dans le tableau au point « poids total ÷ 4 » par moteur | poussée insuffisante pour voler → alerte dédiée |
 | `tempsVol(build, style)` | capacité utilisable (Ah) ÷ (courant stationnaire × 4 × facteur de style) × 60, × `facteurCorrection` | sans tableau : repli par puissance moyenne par kilo, qualité « très approximative » ; résultat en **fourchette** |
@@ -280,7 +280,7 @@ Le scanner est un écran plein, ouvert depuis le bouton de l'onglet Batteries.
 
 - `i18next` + `react-i18next`, langue du téléphone lue par `expo-localization`.
 - Un fichier `src/i18n/fr.json` ; **aucun texte en dur** dans les écrans ni dans les messages du moteur (vérifié en revue).
-- Clés hiérarchiques (`batteries.fiche.bouton_cycle`), pluriels gérés par i18next (« 1 batterie » / « 4 batteries »).
+- Clés hiérarchiques (`bat.fiche.bouton_cycle`), pluriels gérés par i18next (« 1 batterie » / « 4 batteries »).
 - Nombres et dates formatés via `Intl` selon la langue (virgule décimale en français).
 - Anglais en V2 : ajouter `en.json`, rien d'autre à changer.
 
