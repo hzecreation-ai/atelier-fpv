@@ -64,6 +64,36 @@ describe('catalogue livré avec l’appli', () => {
     expect(mesures.filter(({ g_par_w, minimum }) => g_par_w < minimum || g_par_w > 6)).toEqual([]);
   });
 
+  // Sans le code, le pilote ne saurait pas pourquoi le courant manque et recopierait le chiffre de la page.
+  it('explique chaque courant continu absent d’un ESC', () => {
+    const muets = schemaFichierCatalogue
+      .parse(FICHIERS_CATALOGUE.esc)
+      .pieces.filter(
+        (p) =>
+          p.categorie === 'esc' &&
+          p.caracteristiques.courant_continu_a === undefined &&
+          !p.source.reserves?.includes('courant_esc_ambigu'),
+      );
+    expect(muets.map((p) => p.id)).toEqual([]);
+  });
+
+  // Seuils [P] du PO (041-1) : au-delà, le chiffre peut être un total ou une pointe.
+  // Si la page écrit « par moteur », la pièce est acceptée hors des seuils : ajouter ici son identifiant.
+  it('a, pour chaque ESC, un courant continu de 30 à 80 A et d’au plus 8 A par gramme', () => {
+    const PAR_MOTEUR_ECRIT: string[] = [];
+    const mesures = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.esc).pieces.flatMap((p) => {
+      const courant_a = p.categorie === 'esc' ? p.caracteristiques.courant_continu_a : undefined;
+      return courant_a === undefined ? [] : [{ id: p.id, courant_a, a_par_g: courant_a / p.poids_g }];
+    });
+    expect(mesures.length).toBeGreaterThan(0);
+    expect(
+      mesures.filter(
+        ({ id, courant_a, a_par_g }) =>
+          !PAR_MOTEUR_ECRIT.includes(id) && (courant_a < 30 || courant_a > 80 || a_par_g > 8),
+      ),
+    ).toEqual([]);
+  });
+
   // Une pièce livrée ne se supprime plus : la même saisie sous deux identifiants doit être vue avant.
   it('ne contient pas deux fois la même pièce (même page, même poids, même KV)', () => {
     const vues = new Map<string, string[]>();
@@ -292,6 +322,7 @@ describe('réserves (ADR 0005)', () => {
     ['recepteur', ['poids_recepteur_seul', 'poids_approche'], {}],
     ['esc', ['poids_avec_dissipateur', 'piece_arretee'], {}],
     ['fc', ['courant_esc_ambigu'], { roles_integres: ['esc'] }],
+    ['esc', ['courant_esc_ambigu', 'poids_avec_dissipateur'], {}],
     ['batterie', ['decharge_max'], { s: 4 }],
     ['camera', ['vtx_walksnail'], {}],
     ['chassis', ['montage_croix', 'poids_sans_nacelle', 'poids_a_10g'], {}],
@@ -316,13 +347,14 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['format_ambigu'], { format: 'nano' }, "demande l'absence de format"],
     ['helice', ['pas_contradictoire'], {}, 'demande pas_po'],
     ['vtx', ['autre_entraxe'], {}, 'demande entraxe_mm'],
-    ['esc', ['courant_esc_ambigu'], {}, 'impossible pour la catégorie esc'],
-    ['fc', ['courant_esc_ambigu'], { roles_integres: ['vtx'] }, 'demande un ESC intégré sans courant_continu_a'],
+    ['vtx', ['courant_esc_ambigu'], {}, 'impossible pour la catégorie vtx'],
+    ['esc', ['courant_esc_ambigu'], { courant_continu_a: 50 }, 'demande un ESC, seul ou intégré, sans courant_continu_a'],
+    ['fc', ['courant_esc_ambigu'], { roles_integres: ['vtx'] }, 'demande un ESC, seul ou intégré, sans courant_continu_a'],
     [
       'fc',
       ['courant_esc_ambigu'],
       { roles_integres: ['esc'], courant_continu_a: 12 },
-      'demande un ESC intégré sans courant_continu_a',
+      'demande un ESC, seul ou intégré, sans courant_continu_a',
     ],
     ['batterie', ['decharge_max'], { c: 150 }, "demande l'absence de c"],
     ['moteur', ['decharge_max'], {}, 'impossible pour la catégorie moteur'],
