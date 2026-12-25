@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.2",
+  "versionCatalogue": "2026.12.3",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -413,6 +413,245 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.diatone.us/collections/roma-frame/products/diatone-roma-l5-frame-kit",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-aos-3-5-v5-1",
+      "categorie": "chassis",
+      "nom": "AOS 3.5 V5.1",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 81,
+      "caracteristiques": {
+        "helice_max_po": 3.5,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/AOS-3.5-V5-FPV-Frame-Kit-Pro2126",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-aos-cine35-v5",
+      "categorie": "chassis",
+      "nom": "AOS Cine35 V5",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 145,
+      "caracteristiques": {
+        "helice_max_po": 3.5,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/AOS-Cine35-V5-Frame-Kit-Pro2297",
+        "remarque": "Caméra de 14 mm possible seulement avec un support imprimé : format nano non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-ct35",
+      "categorie": "chassis",
+      "nom": "CT35 (Cinebot35)",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 201,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-ct35-frame-parts/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl35-v3",
+      "categorie": "chassis",
+      "nom": "CL35 V3",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 126.8,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl35-v3-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl35-v2",
+      "categorie": "chassis",
+      "nom": "CL35 V2",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 133.7,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl35-v2-frame/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl35-performance",
+      "categorie": "chassis",
+      "nom": "CL35 Performance",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 105.7,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["nano", "micro"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl35-performance-frame-parts/",
+        "remarque": "Poids annoncé avec protections d’hélices et pièces imprimées. Caméra annoncée de 14 à 19 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl35",
+      "categorie": "chassis",
+      "nom": "CL35",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 130.7,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "formats_camera": ["nano", "micro"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl35-frame/",
+        "remarque": "Poids annoncé avec protections d’hélices, support de caméra d’action et pièces imprimées. Entraxe de pile non saisi : la page donne 25,5 et 26,5 mm. Caméra annoncée de 14 à 19 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-domain3-6",
+      "categorie": "chassis",
+      "nom": "DoMain3.6",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 110,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.6,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-domain3-6-frame/",
+        "remarque": "Pile de 20 mm : la page écrit « 20.5 x 20.5 » dans le tableau et « 20 x 20 » dans le résumé.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-speedybee-bee35",
+      "categorie": "chassis",
+      "nom": "Bee35",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 138,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-bee35-3-5-inch-frame/",
+        "remarque": "Hélice annoncée de 90 mm, convertie en 3,5 pouces. Poids sans la nacelle de caméra (28 g) ni le dissipateur (15 g), annoncés à part.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-speedybee-master3x",
+      "categorie": "chassis",
+      "nom": "Master3X, tête injectée",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 93,
+      "caracteristiques": {
+        "helice_max_po": 3.6,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-master3x-frame/",
+        "remarque": "Plage d’hélices annoncée « 3–3.6 inches » : borne haute saisie. Trous de moteur annoncés « 9–12mm », saisis 9 et 12. Le châssis sans tête pèse 87 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-3-6-squashed-x",
+      "categorie": "chassis",
+      "nom": "Manta 3.6 Squashed X",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 120,
+      "caracteristiques": {
+        "helice_max_po": 3.6,
+        "helice_conseillee_po": 3.6,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["nano", "micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/manta-36-36inch-fpv-frame-squashed-x",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/11/photo/MANTA36-01.jpg"],
+        "remarque": "Caractéristiques lues sur une image de la page. Caméra annoncée de 14 à 20 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-c35-v3",
+      "categorie": "chassis",
+      "nom": "C35 V3",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 206,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/c35-v3-35inch-fpv-drone-frame-cinewhoop",
+        "remarque": "Taille d’hélice d’après le nom de la page (« 3.5inch »). Entraxes non publiés. Format pour la caméra analogique de 19 mm annoncée.",
         "verifie_le": "2026-12-25"
       }
     }
