@@ -271,7 +271,7 @@
       "decharge_max": "Taux de décharge (C) non indiqué : le fabricant ne publie qu'un maximum. Ne l'entre pas comme une valeur continue.",
       "vtx_walksnail": "Caméra numérique à brancher sur un VTX Walksnail Avatar, qui l'alimente.",
       "montage_croix": "Ce châssis ne prend que les cartes à fixation en croix. Les hélices HQProp de 35 mm ne passent pas.",
-      "piece_arretee": "Annoncée comme arrêtée par le fabricant : elle peut être difficile à trouver neuve.",
+      "piece_arretee": "Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu dois l'acheter, vérifie d'abord qu'elle se trouve encore.",
       "poids_sans_nacelle": "Poids sans la nacelle de caméra ni le dissipateur. Si tu les montes, ajoute leur poids dans « Divers » : il est sur la page source.",
       "poids_approche": "Poids approximatif, d'après la page source.",
       "poids_sans_antenne": "Poids sans antenne.",
