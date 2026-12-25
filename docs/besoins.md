@@ -35,6 +35,11 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D15 | Prix : **en euros, saisis par le pilote**. | 2026-12-18 |
 | D16 | Poussée : **fiches des fabricants**, plus les sources du porteur s'il en donne. | 2026-12-18 |
 | D17 | Catalogue **le plus complet possible**, pièces regroupées par catégorie (complète D3 et D10, qui fixaient un petit catalogue de départ). Une pièce absente s'**ajoute à la main**. La règle de qualité ne change pas : source notée pour chaque pièce, donnée non publiée laissée manquante. | 2026-12-25 |
+| D18 | Corriger une pièce du catalogue vaut pour **tous les builds** qui l'utilisent, **jamais pour les fiches quad**. | 2026-12-25 |
+| D19 | Un nouveau build est **créé tout de suite, avec un nom provisoire**. | 2026-12-25 |
+| D20 | Lien **« Voir la source »** gardé sur la fiche d'une pièce, même quand la page est une boutique : il prouve le chiffre. Jamais de prix, de mot « acheter » ni de lien affilié (précise le §3). | 2026-12-25 |
+| D21 | Nouvelles tailles du catalogue : **2 à 3 pouces d'abord, puis 7 pouces**. | 2026-12-25 |
+| D22 | Pages que l'équipe ne peut pas lire : le porteur les ouvre lui-même, **20 au plus par lot**, en commençant par les 6 pages de temps de vol, **avant la publication publique**. | 2026-12-25 |
 
 ## 3. Principes produit
 

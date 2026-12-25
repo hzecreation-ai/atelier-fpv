@@ -1,6 +1,6 @@
 # 014 — Mes pièces : ajouter et corriger
 
-> **En attente du porteur** : la maquette et le choix M2 ne sont pas encore validés. Fiche écrite sur la proposition par défaut ; ce qui changerait sinon est isolé plus bas. Points de l'architecte réglés le 2026-12-25 (section « Technique »).
+> **Validé par le porteur le 2026-12-25** : la maquette et la portée d'une correction, tous les builds et jamais les fiches quad (M2, D18). Points de l'architecte réglés le même jour (section « Technique »).
 
 - Taille : M — Écran : oui — US : CAT-2, CAT-3
 - Dépend de : 013 et 042 (données des corrections).
@@ -81,13 +81,8 @@ Ceux du §5.2 de la maquette et les libellés `cat.champ.*`, mot pour mot.
 - [ ] Tuer l'appli en pleine saisie, rouvrir : la saisie est là.
 - [ ] Captures nuit et terrain jointes, dont les deux fiches non dessinées.
 
-## Si le porteur choisit autrement
-| Choix | Ce qui change |
-|---|---|
-| M2 : seulement les prochains builds | Un ancien build garde les valeurs du catalogue. `perso.corriger.effet` devient « Tes builds déjà faits et tes fiches quad ne changent pas. » ; critère des deux builds inversé ; la même pièce peut alors avoir deux poids selon le build, à montrer dans la fiche. Coût : ADR 0012, le 042 passe de S à M, avec des ajouts ici, au 015 et au 018 |
-
 ## Technique (architecte, 2026-12-25)
-1. **Où la correction s'applique** : à la lecture (ADR 0012), selon l'avis du PO et le choix M2 par défaut. Les builds gardent l'identifiant du catalogue ; les quads gardent leur instantané.
+1. **Où la correction s'applique** : à la lecture (ADR 0012), selon l'avis du PO et le choix M2 du porteur. Les builds gardent l'identifiant du catalogue ; les quads gardent leur instantané.
 2. **Valeurs changées seulement** : même table, une donnée absente veut dire « non corrigée ». **Ni migration, ni nouvelle version de sauvegarde** ; `reference-v1.json` ne change pas.
 3. **Ticket 042, sans écran, avant celui-ci** : fusion pure, enregistrement et effacement d'une correction, module `src/pieces` (listes, recherche, fiche, build résolu), assouplissement de `format.ts`. Le 015 s'en sert aussi. Ce ticket-ci garde les écrans, le formulaire et le brouillon.
 4. **Brouillon** : stockage clé-valeur, une clé par formulaire (ADR 0013). Taille S, compris dans ce ticket.

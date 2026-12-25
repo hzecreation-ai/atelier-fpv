@@ -6,7 +6,7 @@
 - Statut : à faire
 
 ## But
-Décision D17 du porteur (2026-12-25) : le catalogue le plus complet possible ; une pièce absente s'ajoute à la main (014).
+Décision D17 du porteur (2026-12-25) : le catalogue le plus complet possible ; une pièce absente s'ajoute à la main (014). D21 : 2 à 3 pouces d'abord, puis 7 pouces. D22 : pages à lire par le porteur, 20 au plus par lot, les 6 pages de temps de vol en premier.
 
 **La source passe avant la quantité.** Les nombres visés sont des ordres de grandeur : un lot qui trouve moins de pièces prouvées reste bon, s'il dit pourquoi. 1 500 pièces est la taille que l'appli doit supporter (013), pas un objectif.
 

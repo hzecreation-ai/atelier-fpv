@@ -1,6 +1,6 @@
 # 013 — Catalogue : liste, recherche, fiche pièce
 
-> **M1 confirmé** par D17 (2026-12-25) : entrée par catégories. **En attente du porteur** : la maquette et le choix M4. Fiche écrite sur les propositions par défaut ; ce qui changerait sinon est isolé plus bas. Ne pas commencer les écrans avant.
+> **Validé par le porteur le 2026-12-25** : la maquette, l'entrée par catégories (M1, D17) et le lien « Voir la source » (M4, D20).
 
 - Taille : M — Écran : oui — US : CAT-1
 - Dépend de : 005, 012 et 043 (réserves), donc du 007 et du 008.
@@ -55,11 +55,6 @@ Ceux du §5.1 et du §8 de la maquette, mot pour mot.
 - [ ] Avec les 1 500 pièces d'essai [P] : première ouverture du catalogue en moins de 300 ms, résultats moins de 100 ms après la frappe, défilement rapide sans saccade ni zone vide qui dure. Mesures notées ici.
 - [ ] Police du téléphone au maximum : rien de coupé ni superposé.
 - [ ] Captures nuit et terrain jointes pour le porteur.
-
-## Si le porteur choisit autrement
-| Choix | Ce qui change |
-|---|---|
-| M4 : pas de lien | `cat.fiche.source_ouvrir` devient un simple nom de site ; le critère du lien disparaît |
 
 ## Technique (architecte, 2026-12-25)
 - **Réserves sorties du 013** : ticket 043, après la fusion du 007 et du 008, avant le 013. Il porte `source.reserves` (ADR 0005), son contrôle, les textes `cat.reserve.*`, les codes sur les pièces et `docs/catalogue.md`. Le 013 ne fait que les afficher. Le 039, s'il passe après, pose lui-même son code `helice_rapprochee`.
