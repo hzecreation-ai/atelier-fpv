@@ -32,6 +32,22 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
 
+### Règles batteries (ticket 010)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/code.test.ts` | alphabet, code valide, collisions, tirage sans biais |
+| `src/qr/contenu.test.ts` | contenu `AFPV:B:<code>`, contenus hostiles ou tronqués refusés |
+| `src/domaine/batteries/cycles.test.ts` | comptage, « -1 » sans effacement, dates égales |
+| `src/domaine/batteries/charge.test.ts` | marque « chargée » après « +1 » / « -1 », toutes les suites de 7 actions |
+| `src/domaine/batteries/etats.test.ts` | états proposés par défaut, badges |
+| `src/domaine/batteries/numeros.test.ts` | séries, doublons, retirées, zéros en tête, passage de 99 à 100 |
+| `src/domaine/batteries/rappels.test.ts` | échéances, créneau de 18 h à 21 h, changements d'heure, fuseaux, 7 jours au plus, parcs tirés au hasard |
+| `src/i18n/batteries.test.ts` | textes assemblés, singulier et pluriel, aucune invitation à recharger une gonflée |
+| `tests/outillage/textes-batteries.test.ts` | bloc `bat` de `fr.json` identique au tableau §6.6 des besoins |
+
+Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
+`node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
+
 ### Catalogue (ticket 005)
 | Fichier | Ce qui est vérifié |
 |---|---|
