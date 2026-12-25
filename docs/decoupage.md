@@ -103,9 +103,9 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : codes et textes fixes pour les chiffres moins sûrs, posés sur les pièces (ADR 0005).
 - US : CAT-1. Dépend de : 005, 007 et 008 fusionnés. **À passer avant 013 et 041.** Fiche : `docs/tickets/043-reserves-catalogue.md`.
 
-**045 — Plusieurs entraxes pour une carte ou un moteur** (S à M) — Écran : non
+**045 — Plusieurs entraxes pour une carte ou un moteur** (S) — Écran : non
 - But : plus de rouge à tort pour une carte qui accepte aussi un autre entraxe.
-- US : CAL-5. Dépend de : 004, 043, 041-1 à 041-4 ; avis de l'architecte. **À passer avant 017.** Fiche : `docs/tickets/045-autres-entraxes.md`.
+- US : CAL-5. Dépend de : 004, 043, 041-1 à 041-4. **À passer avant 017, de préférence avant 014.** Fiche : `docs/tickets/045-autres-entraxes.md`.
 
 ### En continu — Élargir le catalogue (D17)
 
