@@ -1,0 +1,110 @@
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+
+import {
+  ESPACES,
+  FILET,
+  HAUTEURS,
+  ICONES,
+  POLICE_AGRANDIE,
+  RAYONS,
+  stylesParApparence,
+  useStyles,
+} from '@/ui/theme';
+
+import { Icone } from './Icone';
+import { Texte } from './Texte';
+
+interface PropsCommunes {
+  libelle: string;
+  /** Filet au-dessus : sur toutes les lignes d'une liste sauf la première. */
+  filet?: boolean;
+}
+
+interface PropsLigne extends PropsCommunes {
+  valeur?: string;
+  /** Toute la ligne devient tactile. */
+  onPress?: () => void;
+}
+
+/** Libellé à gauche, valeur à droite ; la valeur passe dessous quand la police est agrandie. */
+export function Ligne({ libelle, valeur, filet, onPress }: PropsLigne) {
+  const styles = useStyles(STYLES);
+  const empilee = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
+  const contenu: ReactNode = (
+    <>
+      <View style={[styles.textes, empilee && styles.textesEmpiles]}>
+        <Texte style={styles.libelle}>{libelle}</Texte>
+        {valeur !== undefined && (
+          <Texte fort style={[styles.valeur, empilee && styles.valeurEmpilee]}>
+            {valeur}
+          </Texte>
+        )}
+      </View>
+      {onPress && <Icone nom="chevron-right" taille="barre" couleur="texte2" />}
+    </>
+  );
+  if (!onPress) return <View style={[styles.ligne, filet && styles.filet]}>{contenu}</View>;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={valeur === undefined ? libelle : `${libelle}, ${valeur}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
+    >
+      {contenu}
+    </Pressable>
+  );
+}
+
+interface PropsLigneChoix extends PropsCommunes {
+  choisie: boolean;
+  onPress: () => void;
+}
+
+/** Un choix parmi plusieurs, en pleine largeur. Le choix actif porte une coche, pas seulement une couleur. */
+export function LigneChoix({ libelle, filet, choisie, onPress }: PropsLigneChoix) {
+  const styles = useStyles(STYLES);
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityLabel={libelle}
+      accessibilityState={{ checked: choisie }}
+      onPress={onPress}
+      style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
+    >
+      <Texte fort={choisie} style={styles.libelle}>
+        {libelle}
+      </Texte>
+      <View style={styles.coche}>{choisie && <Icone nom="check" taille="barre" />}</View>
+    </Pressable>
+  );
+}
+
+const STYLES = stylesParApparence(({ couleurs }) =>
+  StyleSheet.create({
+    ligne: {
+      minHeight: HAUTEURS.commande,
+      paddingVertical: ESPACES.esp2,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: ESPACES.esp3,
+    },
+    filet: { borderTopWidth: FILET, borderTopColor: couleurs.trait },
+    appui: { backgroundColor: couleurs.surface2, borderRadius: RAYONS.petit },
+    textes: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: ESPACES.esp3,
+    },
+    textesEmpiles: { flexDirection: 'column', alignItems: 'stretch', gap: ESPACES.esp1 },
+    libelle: { flexShrink: 1 },
+    valeur: { flexShrink: 1, textAlign: 'right' },
+    valeurEmpilee: { textAlign: 'left' },
+    // Place réservée : le texte ne bouge pas quand la coche change de ligne.
+    coche: { width: ICONES.barre },
+  }),
+);

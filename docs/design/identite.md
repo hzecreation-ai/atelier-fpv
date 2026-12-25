@@ -89,13 +89,14 @@ Les fonds d'alerte teintés de la version 1 sont supprimés.
 
 ### 3.2 Contrastes (formule WCAG 2.x)
 
-Calculés à la main sur les codes ci-dessus, arrondis au dixième. **À recontrôler avec un outil** au ticket 012.
+Arrondis au dixième. Recalculés à partir des jetons du code par `tests/ui/contrastes.test.ts` (ticket 012), qui échoue si ce tableau et le thème ne disent plus la même chose.
 
 | Paire | Sombre | Clair | Niveau |
 |---|---|---|---|
 | `texte` sur `fond` | 16,6:1 | 17,7:1 | AAA |
 | `texte` sur `surface` | 14,7:1 | 19,3:1 | AAA |
 | `texte` sur `surface2` | 13,0:1 | 15,2:1 | AAA |
+| `texte` sur `trait` (bouton secondaire appuyé) | 11,4:1 | 11,8:1 | AAA |
 | `fond` sur `texte` (segment actif, confirmation) | 16,6:1 | 17,7:1 | AAA |
 | `texte2` sur `fond` | 8,4:1 | 9,3:1 | AAA |
 | `texte2` sur `surface` | 7,4:1 | 10,2:1 | AAA |
@@ -110,6 +111,8 @@ Calculés à la main sur les codes ci-dessus, arrondis au dixième. **À recontr
 | `orange` sur `surface` | 9,3:1 | 7,3:1 | AAA |
 | `vert` sur `fond` | 10,1:1 | 7,0:1 | AAA |
 | `vert` sur `surface` | 8,9:1 | 7,7:1 | AAA |
+| `gris` sur `fond` | 8,4:1 | 9,3:1 | AAA |
+| `gris` sur `surface` | 7,4:1 | 10,2:1 | AAA |
 | `surPlein` sur `rouge` | 7,3:1 | 7,4:1 | AAA |
 | `surPlein` sur `gris` | 8,4:1 | 10,2:1 | AAA |
 | `bordure` sur `fond` (3:1 exigé) | 3,8:1 | 5,3:1 | conforme |
@@ -190,9 +193,9 @@ Règles :
 
 ## 4. États : couleur + icône + mot, toujours
 
-Icônes : `@expo/vector-icons`, jeu **MaterialCommunityIcons**. Noms indicatifs, à confirmer par le développeur ; la planche montre des dessins équivalents.
+Icônes : `@expo/vector-icons`, jeu **MaterialCommunityIcons**. Noms confirmés au ticket 012 ; la planche montre des dessins équivalents.
 
-| État | Couleur | Forme de l'icône | Nom indicatif | Mot affiché (clé) |
+| État | Couleur | Forme de l'icône | Nom | Mot affiché (clé) |
 |---|---|---|---|---|
 | Contrôle bloquant probable | rouge | octogone plein avec « ! » | `alert-octagon` | `cal.niveau.rouge` |
 | Contrôle à vérifier | orange | triangle plein avec « ! » | `alert` | `cal.niveau.orange` |
@@ -201,9 +204,9 @@ Icônes : `@expo/vector-icons`, jeu **MaterialCommunityIcons**. Noms indicatifs,
 | Batterie bonne | vert, sans fond | batterie avec coche | `battery-check` | `bat.etat.bonne` |
 | Batterie à surveiller | orange, sans fond | œil | `eye-outline` | `bat.etat.a_surveiller` |
 | Batterie chargée | `texte`, sans fond | éclair | `lightning-bolt` | `bat.liste.chargee_depuis` |
-| Batterie gonflée | **rouge plein** | batterie déformée avec « ! » | `battery-alert-variant` ou `alert-octagon` | `bat.etat.gonflee.badge` |
+| Batterie gonflée | **rouge plein** | batterie déformée avec « ! » | dessin de la planche (`src/ui/composants/dessins.tsx`) | `bat.etat.gonflee.badge` |
 | Batterie retirée | **gris plein** | cercle barré | `cancel` | `bat.etat.retiree.badge` |
-| Mode terrain / nuit | `texte` | soleil / lune | `white-balance-sunny` / `weather-night` | `apparence.terrain` / `apparence.nuit` |
+| Mode terrain / nuit | `texte` | soleil / lune | `white-balance-sunny` / `moon-waning-crescent` | `apparence.terrain` / `apparence.nuit` |
 
 - Gonflée et retirée ont un **fond plein** (badge dans la liste, bloc en tête de fiche), les autres états n'ont pas de fond : on les distingue aussi en noir et blanc.
 - Une donnée manquante n'est jamais verte ni « OK ».
@@ -455,11 +458,9 @@ La colonne « Proposition par défaut » est la décision retenue ; l'autre opti
 ## 11. Points non vérifiés
 
 - Lisibilité réelle au soleil et avec des gants : aucun essai sur appareil.
-- Contrastes calculés à la main, à recontrôler avec un outil (critère 5).
 - Figtree : chiffres à largeur fixe à constater sur l'appareil (seuls les codes sources ont été lus) ; présence de l'espace fine insécable (U+202F) dans la police, à défaut le téléphone la prend dans une autre.
 - Figtree distingue mal « I » et « l » : sans effet sur les numéros proposés par l'appli (« B-07 »), possible sur un nom saisi par le pilote.
-- Noms d'icônes MaterialCommunityIcons.
-- Icône Android : le dessin est réduit à 72 % pour limiter le rognage en cercle ; à vérifier à l'export, une fois DV5 validé.
+- Icône Android : le dessin est réduit à 68 % pour tenir dans le cercle garanti par le système (mesuré sur l'image au ticket 012) ; rendu réel à voir sur la première version installable.
 
 ## Relecture de la planche version 1 (2026-12-25)
 - `identite-a.html` vérifiée à l'affichage en 1280 px et en 360 px de large.

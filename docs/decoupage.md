@@ -129,8 +129,9 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 ### Étape 3 — Catalogue
 
 **012 — Coquille de l'appli** (M) — Écran : **oui (premier écran avec design)**
-- But : thème issu de l'identité visuelle, 4 onglets, composants de base (gros boutons, champ numérique, badge d'alerte, carte « estimation »), page « Plus » vide.
+- But : thèmes nuit et terrain, 4 onglets avec leur état vide, composants de base, page « Plus » avec le réglage du thème, icône. Fiche : `docs/tickets/012-coquille.md`.
 - US : socle. Dépend de : 001, **D1 validée**.
+- Composants reportés au ticket qui s'en sert : graduation et rappel d'alerte (016), alerte dépliable (017), bloc « Gonflée » (024), « Scanner », « +1 cycle » et confirmation (026).
 
 **013 — Catalogue : liste, recherche, fiche pièce** (M) — Écran : oui
 - US : CAT-1. Dépend de : 005, 012, 043. Fiche : `docs/tickets/013-catalogue.md`.

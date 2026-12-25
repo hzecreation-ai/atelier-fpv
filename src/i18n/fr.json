@@ -1,7 +1,13 @@
 {
-  "accueil": {
-    "titre": "Atelier FPV",
-    "provisoire": "Page provisoire : l'appli est en construction."
+  "onglets": {
+    "batteries": "Batteries",
+    "builds": "Builds",
+    "atelier": "Atelier",
+    "plus": "Plus"
+  },
+  "commun": {
+    "fermer": "Fermer",
+    "pas_encore_disponible": "Cette partie n'est pas encore disponible."
   },
   "cal": {
     "poids": {
@@ -205,6 +211,19 @@
       "formats_camera": "taille de caméra acceptée",
       "capacite_mah": "capacité (mAh)",
       "c": "taux de décharge (C)"
+    },
+    "liste": {
+      "titre": "Builds",
+      "vide": "Compose ton premier build pour estimer son poids, son rapport poussée/poids et son temps de vol."
+    },
+    "lien": {
+      "origine": "D'où viennent ces chiffres ?"
+    },
+    "niveau": {
+      "rouge": "Bloquant probable",
+      "orange": "À vérifier",
+      "non_verifie": "Non vérifié",
+      "ok": "OK"
     }
   },
   "bat": {
@@ -219,6 +238,10 @@
       "retiree.badge": "Retirée"
     },
     "liste": {
+      "titre": "Batteries",
+      "vide": "Ajoute ta première batterie pour suivre ses cycles et son état.",
+      "chargee_depuis_one": "Chargée depuis {{jours}} jour",
+      "chargee_depuis_other": "Chargée depuis {{jours}} jours",
       "masquees": {
         "info": "Les batteries gonflées ou retirées ne sont plus proposées."
       }
@@ -247,6 +270,10 @@
       }
     },
     "fiche": {
+      "bouton_cycle": "+1 cycle",
+      "tension_repos": "Tension au repos",
+      "tension_repos.unite": "V par élément",
+      "tension_repos.erreur": "Valeur trop haute pour un seul élément. Entre par exemple 3,7 et non la tension de toute la batterie.",
       "cycle_note_plus_chargee": "Cycle {{n}} noté. La batterie n'est plus marquée chargée."
     },
     "numero": {
@@ -290,6 +317,30 @@
       "poids_sans_tpu": "Poids sans les pièces en TPU ou imprimées.",
       "poids_avec_dissipateur": "Poids avec dissipateur."
     }
+  },
+  "atelier": {
+    "liste": {
+      "titre": "Atelier",
+      "vide": "Quand un build est prêt, valide-le en quad : tu retrouveras ici sa fiche, avec ses pièces et son historique."
+    }
+  },
+  "plus": {
+    "titre": "Plus",
+    "demo": "Écran de démonstration"
+  },
+  "reglages": {
+    "titre": "Réglages",
+    "apparence": {
+      "titre": "Apparence",
+      "nuit": "Nuit (sombre)",
+      "terrain": "Terrain (clair, pour le plein soleil)"
+    }
+  },
+  "apparence": {
+    "terrain": "Terrain",
+    "nuit": "Nuit",
+    "terrain.a11y": "Passer en mode terrain, clair, pour le plein soleil",
+    "nuit.a11y": "Passer en mode nuit, sombre"
   },
   "sauvegarde": {
     "refus": {

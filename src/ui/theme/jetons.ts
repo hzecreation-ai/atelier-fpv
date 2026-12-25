@@ -1,0 +1,114 @@
+/**
+ * Jetons de design (docs/design/identite.md, §3). Seul endroit de l'appli où figurent
+ * des codes couleur et des tailles ; tailles en dp.
+ */
+import { POLICE_MEDIUM, POLICE_SEMIBOLD } from './noms-polices';
+
+export const APPARENCES = ['nuit', 'terrain'] as const;
+export type Apparence = (typeof APPARENCES)[number];
+
+const nuit = {
+  fond: '#121417',
+  surface: '#1D2026',
+  surface2: '#262A31',
+  trait: '#2E333B',
+  texte: '#F2F3F5',
+  texte2: '#A9AFB8',
+  bordure: '#6B717C',
+  accent: '#4CC3FF',
+  accentAppui: '#8AD8FF',
+  surAccent: '#121417',
+  rouge: '#FF7A70',
+  orange: '#FFB547',
+  gris: '#A9AFB8',
+  vert: '#5FD68A',
+  surPlein: '#121417',
+};
+
+export type Couleur = keyof typeof nuit;
+
+const terrain: Record<Couleur, string> = {
+  fond: '#F2F5F7',
+  surface: '#FFFFFF',
+  surface2: '#DFE5EA',
+  trait: '#C3CBD3',
+  texte: '#0B0E12',
+  texte2: '#3A424C',
+  bordure: '#5C6672',
+  accent: '#00558A',
+  accentAppui: '#003F68',
+  surAccent: '#FFFFFF',
+  rouge: '#A81C14',
+  orange: '#8A4200',
+  gris: '#3A424C',
+  vert: '#14602B',
+  surPlein: '#FFFFFF',
+};
+
+export interface Jetons {
+  couleurs: Readonly<Record<Couleur, string>>;
+  /** Fond des commandes secondaires (bouton secondaire, bouton de mode). */
+  fondCommande: string;
+  /** Épaisseur du contour des commandes secondaires. */
+  contourCommande: number;
+  /** Épaisseur du contour d'un champ au repos. */
+  contourChamp: number;
+}
+
+export const JETONS: Readonly<Record<Apparence, Jetons>> = {
+  nuit: { couleurs: nuit, fondCommande: nuit.surface2, contourCommande: 0, contourChamp: 1 },
+  terrain: { couleurs: terrain, fondCommande: terrain.surface, contourCommande: 2, contourChamp: 2 },
+};
+
+/** Contour d'un champ en saisie ou en erreur, dans les deux thèmes. */
+export const CONTOUR_CHAMP_FORT = 2;
+/** Filet entre deux lignes d'une liste. */
+export const FILET = 1;
+
+/** La police suffit à donner la graisse : jamais de `fontWeight`. */
+export const TYPOGRAPHIE = {
+  compteur: { fontFamily: POLICE_SEMIBOLD, fontSize: 112, lineHeight: 112, letterSpacing: -3 },
+  rapport: { fontFamily: POLICE_SEMIBOLD, fontSize: 80, lineHeight: 84, letterSpacing: -2 },
+  /** `rapport` sur un écran de moins de `LARGEUR_PETIT_ECRAN`. */
+  rapportPetitEcran: { fontFamily: POLICE_SEMIBOLD, fontSize: 68, lineHeight: 72, letterSpacing: -2 },
+  boutonCycle: { fontFamily: POLICE_SEMIBOLD, fontSize: 34, lineHeight: 40 },
+  titre: { fontFamily: POLICE_SEMIBOLD, fontSize: 28, lineHeight: 34 },
+  valeur: { fontFamily: POLICE_SEMIBOLD, fontSize: 22, lineHeight: 28 },
+  titreSection: { fontFamily: POLICE_SEMIBOLD, fontSize: 20, lineHeight: 26 },
+  corps: { fontFamily: POLICE_MEDIUM, fontSize: 17, lineHeight: 24 },
+  petit: { fontFamily: POLICE_MEDIUM, fontSize: 15, lineHeight: 21 },
+  onglet: { fontFamily: POLICE_MEDIUM, fontSize: 13, lineHeight: 16 },
+  graduation: { fontFamily: POLICE_MEDIUM, fontSize: 13, lineHeight: 16 },
+} as const;
+export type VarianteTexte = keyof typeof TYPOGRAPHIE;
+
+/** Agrandissement maximal des très gros chiffres ; tous les autres textes suivent le téléphone. */
+export const AGRANDISSEMENT_MAX: Partial<Record<VarianteTexte, number>> = {
+  compteur: 1.3,
+  rapport: 1.3,
+  rapportPetitEcran: 1.3,
+  boutonCycle: 1.3,
+};
+
+export const ESPACES = { esp1: 4, esp2: 8, esp3: 12, esp4: 16, esp5: 20, esp6: 24, esp7: 32, esp8: 48 } as const;
+export const MARGE_ECRAN = 20;
+export const ECART_SECTIONS = 28;
+
+export const RAYONS = { grand: 32, groupe: 24, scanner: 20, commande: 16, petit: 12 } as const;
+
+export const HAUTEURS = {
+  /** Zone tactile minimale : bouton de mode, segment, lien. */
+  zoneTactile: 48,
+  /** Bouton, champ, ligne. */
+  commande: 56,
+  scanner: 64,
+  onglets: 68,
+  cycle: 112,
+} as const;
+
+export const ICONES = { texte: 20, barre: 24, bloc: 40 } as const;
+
+/** À partir de cet agrandissement du texte, les valeurs passent sous leur libellé et les segments s'empilent. */
+export const POLICE_AGRANDIE = 1.3;
+/** En dessous de cette largeur : petit écran. */
+export const LARGEUR_PETIT_ECRAN = 346;
