@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.10",
+  "versionCatalogue": "2026.12.11",
   "pieces": [
     {
       "id": "vtx-speedybee-tx-ultra",
@@ -345,7 +345,7 @@
       "nom": "Tank Solo 1.6W",
       "marque": "Rush",
       "classes": ["5po", "3.5po"],
-      "poids_g": 11.4,
+      "poids_g": 12,
       "caracteristiques": {
         "s_min": 2,
         "s_max": 8,
@@ -353,8 +353,11 @@
         "tension_max_v": 36
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/rushfpv-rush-tank-solo-5-8ghz-1-6w-37ch-vtx-us-version",
+        "type": "fabricant",
+        "url": "https://rushfpv.net/products/tank-solo-vtx",
+        "urls_complementaires": ["https://pyrodrone.com/products/rushfpv-rush-tank-solo-5-8ghz-1-6w-37ch-vtx-us-version"],
+        "remarque": "« Weight: 12g (without cable) » chez Rush ; 11,4 g chez Pyrodrone. Plage en S d’après Pyrodrone.",
+        "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -649,15 +652,16 @@
       "nom": "Whoop Lite",
       "marque": "HDZero",
       "classes": ["65mm", "75mm"],
-      "poids_g": 4.5,
+      "poids_g": 4.9,
       "caracteristiques": {
         "s_min": 1,
         "s_max": 3
       },
       "source": {
-        "type": "boutique",
-        "url": "https://webleedfpv.com/products/hdzero-whoop-lite-vtx",
-        "remarque": "Poids sans blindage. Entraxe publié « 25.5x25.2 », faute probable : non rempli.",
+        "type": "fabricant",
+        "url": "https://www.hd-zero.com/product-page/hdzero-whoop-lite-v2-vtx",
+        "urls_complementaires": ["https://webleedfpv.com/products/hdzero-whoop-lite-vtx"],
+        "remarque": "Poids avec câbles (4,6 g sans), colonne « Whoop Lite » de la page du Whoop V2. Entraxe et tension écrits seulement pour le V2 : non remplis. 1-3S d’après WebleedFPV, qui publie aussi un entraxe « 25.5x25.2 », faute probable.",
         "verifie_le": "2026-12-25"
       }
     },

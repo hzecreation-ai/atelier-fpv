@@ -69,6 +69,7 @@ Pas de prix : il est saisi par le pilote (D15).
 - `s_min`, `s_max` et `entraxe_mm` valent pour toute la carte : ne pas les répéter par rôle intégré. Aucun rôle intégré : ne pas mettre `roles_integres` (liste vide refusée).
 - **Format de caméra**, d'après la largeur publiée entre les trous de fixation : `nano` 13 à 15 mm, `micro` 19 mm, `20mm` 20 mm, `mini` 21 et 22 mm, `standard` 26 à 28 mm. Autre largeur : ne pas remplir. Un châssis « 19-20 mm » donne `["micro", "20mm"]` ; n'inscrire que les formats annoncés par le fabricant.
 - **Alimentation en volts** : la recopier dans `tension_min_v` / `tension_max_v`. Ne remplir `s_min` / `s_max` que si la fiche parle en S.
+- **Deux poids pour la même version** : retenir celui qu'une pesée du fabricant confirme, même sur une version sœur annoncée au même poids, avec `poids_approche`. Si rien ne tranche, `retiree`. Si seul le contenu du poids est contradictoire (TPU, visserie), garder le poids avec `poids_approche`, sans code sur le contenu.
 - Pages en français ou en anglais : la virgule décimale devient un point en JSON.
 
 ## Réserves montrées au pilote
