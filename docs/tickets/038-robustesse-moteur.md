@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-2 à CAL-5
 - Dépend de : 003, 004. **À passer avant 016.**
 - Branche : `feature/038-robustesse-moteur`
-- Statut : **en revue**
+- Statut : **à corriger** (revue + QA rouge du 2026-12-25)
 
 ## But
 Qu'aucune donnée abîmée ne fasse planter le moteur ni ne donne un chiffre absurde.
@@ -154,3 +154,49 @@ Tous tombent juste, sans ajustement.
 - Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,64 % des branches.
 - Contre-épreuves : 14 modifications du code, 14 détectées. Code restauré.
 - **Non vérifié sur appareil** (aucun écran) ; CI non exécutée ; `expo export` non relancé.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Un faux « ok » reproduit avec une pièce illisible (B1). Le reste est conforme. Commit relu : f667ec2, passe faite sur `qa/038-robustesse-moteur`. Code de production non modifié.
+
+### Bloquant
+- **B1 : pièce posée à part mais illisible, rôle aussi intégré : faux « ok »** (`modele/build.ts`). « Une pièce illisible vaut une pièce absente » fait lire la pièce hôte à sa place.
+  - ESC séparé illisible + FC avec ESC intégré : contrôles 3, 4 et 5 « ok », sur l'ESC de la carte. Caméra séparée illisible + VTX avec caméra intégrée : contrôle 7 « ok ». Or c'est la pièce posée à part qui compte (ADR 0011), et le premier critère demande « non vérifié ». Le poids, lui, est bien « manquante ».
+  - Peut arriver : l'import ne contrôle pas qu'une référence au catalogue existe (`RENVOIS` ne suit que les pièces perso). Une sauvegarde faite avec un catalogue plus récent peut donc laisser une ligne sans pièce. Il faut en plus une carte ou une unité qui intègre ce rôle, courante en whoop.
+  - Attendu, quelques lignes : si une ligne existe pour le rôle, `pieceQuiAssure` ne se rabat jamais sur l'hôte ; `rolesCouverts` ne compte pas un rôle dont la propre ligne est illisible. Deux tests prêts en `it.failing`.
+
+### Important
+- **I1 (point ouvert 1) : le temps remonte encore avec le poids** quand le courant du plein gaz est illisible, **aussi sans poussée saisie**, contrairement à ce que dit la fiche. Règle à fixer par le PO, voir plus bas. Test en `it.failing`.
+- **I2 (point ouvert 3) : une ligne `null` lève une exception** dans tous les calculs. À corriger dans la même passe que B1. Ne pas la filtrer sans rien dire : le poids serait faux et annoncé « exacte ». Attendu : ligne ignorée par les contrôles, mais poids « manquante » et prix incomplet. Test en `it.failing`.
+
+### Points ouverts du développeur
+| Point | Catalogue | Saisie | Import | Bloquant ? |
+|---|---|---|---|---|
+| 1. Courant du plein gaz illisible | non : courant obligatoire | selon le formulaire 014 | pièce perso : non, contrôlée ; **quad : oui**, les caractéristiques d'un instantané ne sont pas contrôlées | non, règle du PO à attendre, avant le 016 |
+| 2. Poids ou poussée démesurés | non | 1e305 seulement, aucune faute de frappe réaliste | possible en théorie, aucune borne haute | non : borner au 014 et à l'import |
+| 3. Ligne `null` | – | non | non : chaque ligne est contrôlée, et la base rend des lignes entières | non, mais à corriger ici (I2) |
+
+Point 2, constaté : poids infini annoncé « exacte » avec un rapport 0 « insuffisant » ; poussée infinie, rapport infini « très nerveux ».
+
+### Question au PO (I1)
+Tableau : 600 g à 9 A, 1 200 g à 25 A, 1 650 g au courant illisible. Freestyle : **0,312 min à 4 800 g** (tableau), puis **0,576 min à 4 810 g** (repli), et 0,420 à 6 600 g.
+- **Règle proposée** : dès que le tableau a deux mesures complètes et cohérentes, le repli n'est plus utilisé. Si poids ÷ 4 dépasse la plus forte mesure **complète** (poussée et courant), sans dépasser la plus forte poussée lisible : « manquante », sans chiffre. À 4 810 g, donc plus de 0,576 min.
+- **Texte à part** : `au_dela_tableau` serait faux, car le moteur porte ce poids. Proposition, `cal.temps_vol.courant_inconnu` : « Temps de vol non calculé : ton quad demande {{poussee_g}} g de poussée par moteur rien que pour tenir en l'air, et le tableau du moteur ne donne le courant que jusqu'à {{dernier_g}} g. »
+
+### Mineur
+- **M1 : nom de pièce illisible.** `null` laisse un trou entre les guillemets, un objet donne « [object Object] ». Un instantané de quad peut avoir un nom `null` à l'import. Proposition : nom du rôle à la place.
+- **M2 : essai au S illisible qui atteint exactement la fiche** : ok reste possible (« dépasse », règle 5 du 004), alors que la règle 4 dit « atteint ou dépasse ». Rare. À aligner si le PO le veut.
+- **M3 : `s_max` du moteur inconnu, sans tableau** : la fiche permet un ok au contrôle 4, le contrôle 5 est non vérifié. C'est la règle du 004 ; les 25 moteurs du catalogue ont tous un `s_max`, seule une pièce du pilote est concernée.
+- **M4 : écart de moins de 0,05 g** entre les deux poussées de `au_dela_tableau` : elles s'affichent pareil malgré la décimale (6 600,08 g). Sans conséquence.
+
+### Vérifié
+- **P1 et P2 : réglés.** L'adaptation de `compatibilite-regles.test.ts` suit le texte du PO, pas le code : trois réponses pour l'hélice, « atteint ou dépasse » comparé à la fiche déjà relevée, « dépasse » pour le tableau exact, jamais d'ok sans S. Elle n'efface que le pas ; un second test à part efface aussi diamètre, pales, hélice et batterie, sur 20 000 tirages.
+- **Recherche d'un « ok » par donnée effacée** : environ 2 500 builds au hasard, chaque champ effacé un par un, sur les 8 contrôles (script non gardé). Cas trouvés : B1, M2, M3, et des cas voulus par les règles (taille conseillée à défaut de maximum, volts à défaut de S, fiche à défaut de tableau).
+- **BUG-003** : 7 755 remplacements par du JSON abîmé sur trois builds, dont un du catalogue. Aucune exception hors I2, aucun chiffre infini ou négatif.
+- **Textes** : les 3 du PO sont identiques à la fiche. Arrondis de `au_dela_tableau` justes (réserve : M4). Seuil strict, égalité par le tableau.
+- **Contre-épreuves** : 20 modifications, 19 détectées. La 20e, un des 3 textes modifié, passait ; test mot pour mot ajouté, détectée depuis. Code restauré.
+- Types et lint : 0 erreur. **57 suites, 2425 tests verts**, dont les 4 `it.failing` de cette revue. Couverture de `src/domaine` : 100 % des lignes. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+
+### Non vérifié
+- CI (pas de dépôt distant). Non vérifié sur appareil : aucun écran.
+- Vols publiés cités par le PO (règle 5) : sources non rouvertes.
