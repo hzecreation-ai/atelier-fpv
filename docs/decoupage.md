@@ -119,7 +119,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-2 | Récepteurs, caméras | 043 |
 | 041-3 | Châssis 5 et 3,5 pouces | 043 |
 | 041-4 | VTX et unités vidéo | 043 |
-| 041-5 | FC et cartes tout-en-un | 041-1 |
+| 041-5 | FC et cartes tout-en-un | 041-1, BUG-011 |
 | 041-6 | Hélices 5 et 3,5 pouces | 043 |
 | 041-7 | Batteries 4S et 6S | 043 |
 | 041-8 | Moteurs 5 pouces | 043 ; pas en même temps que 039 |

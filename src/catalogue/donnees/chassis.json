@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.7",
+  "versionCatalogue": "2026.12.10",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -429,6 +429,1094 @@
       }
     },
     {
+      "id": "chassis-iflight-aos-5r-v5-1",
+      "categorie": "chassis",
+      "nom": "AOS 5R V5.1",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 133,
+      "caracteristiques": {
+        "helice_max_po": 5.3,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/AOS-5R-Race-Frame-Kit-Pro2128",
+        "remarque": "Poids annoncé à ± 5 g. Caméra : la page parle seulement d'impressions 3D pour caméra de 14 mm, format non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-mach-r5-sport-canopy",
+      "categorie": "chassis",
+      "nom": "Mach R5 Sport Canopy",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 107,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Mach-R5-Sport-Race-Frame-Kit-Pro2179",
+        "remarque": "Deux versions sur la même page : Canopy 107 g, Lite 128 g. Taille d'hélice et caméra non publiées.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-mach-r5-sport-lite",
+      "categorie": "chassis",
+      "nom": "Mach R5 Sport Lite",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 128,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Mach-R5-Sport-Race-Frame-Kit-Pro2179",
+        "remarque": "Deux versions sur la même page : Canopy 107 g, Lite 128 g. Taille d'hélice et caméra non publiées.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-mach-r5-ultra",
+      "categorie": "chassis",
+      "nom": "Mach R5 Ultra",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 92,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Mach-R5-Ultra-Race-Frame-Kit-Pro2387",
+        "remarque": "Taille d'hélice et caméra non publiées.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-mach-r5-ultra-trainer",
+      "categorie": "chassis",
+      "nom": "Mach R5 Ultra Trainer",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 73,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Mach-R5-Ultra-Trainer-Frame-Kit-Pro3839",
+        "remarque": "Poids annoncé à ± 3 g. Taille d'hélice et caméra non publiées.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-nazgul-evoque-f5-v2-squashed-x",
+      "categorie": "chassis",
+      "nom": "Nazgul Evoque F5 V2 Squashed X",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 240,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Evoque-F5-V2-Frame-Kit-Pro1887",
+        "remarque": "Poids annoncé à ± 5 g. Pile : une boutique écrit 30,5 mm, iFlight confirme 20 mm sur sa page. Taille d'hélice non publiée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-nazgul-evoque-f5-v2-deadcat",
+      "categorie": "chassis",
+      "nom": "Nazgul Evoque F5 V2 DeadCat",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 242,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/Evoque-F5-V2-Frame-Kit-Pro1887",
+        "remarque": "Poids annoncé à ± 5 g. Pile : une boutique écrit 30,5 mm, iFlight confirme 20 mm sur sa page. Taille d'hélice non publiée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-aos-5-v5",
+      "categorie": "chassis",
+      "nom": "AOS 5 V5",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 150,
+      "caracteristiques": {
+        "helice_max_po": 5.2,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/aos-5-v5-frame-kit",
+        "urls_complementaires": ["https://rotorvillage.ca/iflight-aos-5-v5-1-freestyle-fpv-frame/"],
+        "remarque": "Mêmes valeurs publiées pour le V5.1.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-bando-5",
+      "categorie": "chassis",
+      "nom": "Bando 5",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 205,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/bando-5-frame-kit",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/01/photo/bando5-03.jpg"],
+        "remarque": "Caractéristiques lues sur une image de la page. Poids annoncé à ± 5 g. Pesé avec ses pièces imprimées.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-5-se",
+      "categorie": "chassis",
+      "nom": "Manta 5 SE",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 155,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["nano", "micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/manta5-se-frame",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/09/photo/MANTA5-SE--01.jpg"],
+        "remarque": "Caractéristiques lues sur une image de la page. Poids annoncé à ± 5 g. Pesé avec ses pièces imprimées. Caméra annoncée de 14 à 20 mm.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-5-se-dc",
+      "categorie": "chassis",
+      "nom": "Manta 5 SE DC",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 179,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["nano", "micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/deadcat-manta-5-se-dc-frame",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/09/photo/MANTA5-SE-DC--01.jpg"],
+        "remarque": "Caractéristiques lues sur une image de la page. Poids annoncé à ± 5 g. Pesé avec ses pièces imprimées. Caméra annoncée de 14 à 20 mm.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-5-se-v2-squashed-x",
+      "categorie": "chassis",
+      "nom": "Manta 5 SE V2 Squashed X",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 155,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["nano", "micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/axisflying/axisflying-manta-5-se-v2-x-5-zoll-fpv-frame-kit",
+        "urls_complementaires": ["https://www.rotorama.com/product/axisflying-manta5-se-v2-ram"],
+        "remarque": "Poids annoncé à ± 5 g. Pesé avec ses pièces imprimées. Caméra annoncée de 14 à 20 mm.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-5-se-v2-dc",
+      "categorie": "chassis",
+      "nom": "Manta 5 SE V2 DC",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 172,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["nano", "micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/axisflying/axisflying-manta-5-se-v2-deadcat-5-zoll-fpv-frame-kit",
+        "remarque": "Poids annoncé à ± 5 g. Pesé avec ses pièces imprimées. Caméra annoncée de 14 à 20 mm.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-5-pro-dc",
+      "categorie": "chassis",
+      "nom": "Manta 5 Pro DC",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 212,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/manta-5-pro-dc-frame-for-5inch-drone",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/09/photo/MANTA5Pro-DC-140001.jpg"],
+        "remarque": "Caractéristiques lues sur une image de la page. Poids annoncé à ± 5 g. Habillage et pièces en aluminium compris ; 217,7 g sur la photo de balance de la même page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-manta-5-pro-squashed-x",
+      "categorie": "chassis",
+      "nom": "Manta 5 Pro Squashed X",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 212,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/squashed-x-manta-5-pro-frame-for-5inch-drone-32-leds",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/09/photo/MANTA5Pro-X-140001.jpg"],
+        "remarque": "Caractéristiques lues sur une image de la page. Poids annoncé à ± 5 g. Habillage et pièces en aluminium compris.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-rex-5-se",
+      "categorie": "chassis",
+      "nom": "Rex 5 SE",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 58,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/rex-5-se-frame",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/06/photo/06.jpg"],
+        "remarque": "Caractéristiques lues sur une image de la page. Poids annoncé à ± 5 g. Hors pièces imprimées.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-vertex-5-dc",
+      "categorie": "chassis",
+      "nom": "Vertex 5 DC",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 198,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/vertex-5-frame",
+        "remarque": "Poids annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-vertex-5-squashed-x",
+      "categorie": "chassis",
+      "nom": "Vertex 5 Squashed X",
+      "marque": "Axisflying",
+      "classes": ["5po"],
+      "poids_g": 190,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/vertex-5-frame",
+        "remarque": "Poids annoncé à ± 5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-five33-flip-switch",
+      "categorie": "chassis",
+      "nom": "Flip Switch",
+      "marque": "Five33",
+      "classes": ["5po"],
+      "poids_g": 122,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/five33-flip-switch-frame-kit",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-tbs-source-one-v5-1-5",
+      "categorie": "chassis",
+      "nom": "Source One V5.1 5\"",
+      "marque": "TBS",
+      "classes": ["5po"],
+      "poids_g": 123.5,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/tbs-source-one-v5-5inch/",
+        "remarque": "Entraxe moteur et caméra non publiés sur la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-tbs-source-two-v0-1-5",
+      "categorie": "chassis",
+      "nom": "Source Two V0.1 5\"",
+      "marque": "TBS",
+      "classes": ["5po"],
+      "poids_g": 72,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/source-two-5in",
+        "remarque": "Caméra : support fourni « for micro cameras ». Hélice conseillée d'après les pièces recommandées : « HQ V1S 5x4.5x3 ». Entraxe moteur non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-tbs-source-v-5",
+      "categorie": "chassis",
+      "nom": "Source V 5\"",
+      "marque": "TBS",
+      "classes": ["5po"],
+      "poids_g": 63,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/source-v",
+        "remarque": "Taille d'hélice, entraxe moteur et caméra non publiés.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-tbs-source-podracer-5",
+      "categorie": "chassis",
+      "nom": "Source PodRacer 5\"",
+      "marque": "TBS",
+      "classes": ["5po"],
+      "poids_g": 47,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [12, 12],
+        "autres_entraxes_moteur_mm": [[9, 9]],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/source-podracer5",
+        "remarque": "Hélice conseillée d'après les pièces recommandées : « 5\" - HQ Durable Prop T5 ». Pile annoncée aussi en 19 x 19 et 26 x 26 mm, non saisis.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-sniperx-light-5",
+      "categorie": "chassis",
+      "nom": "Light 5\"",
+      "marque": "SniperX",
+      "classes": ["5po"],
+      "poids_g": 61,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/sniperx-light",
+        "remarque": "Pièces imprimées non fournies. Hélice : « fits 5.1 inch props ». Entraxe moteur et caméra non publiés.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-mk5d-pro-o3-deadcat",
+      "categorie": "chassis",
+      "nom": "MK5D Pro O3 DeadCat",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 197,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/geprc-mk5d-pro-o3-deadcat-frame-orange",
+        "remarque": "Version Pro. La version Standard est annoncée à 168 g par une autre boutique.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-mk5x-pro-o3-squashed-x",
+      "categorie": "chassis",
+      "nom": "MK5X Pro O3 Squashed X",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 156.1,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/geprc-mk5x-pro-o3-squashed-x-frame-orange",
+        "remarque": "Version Pro.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-mark5-hd-pro",
+      "categorie": "chassis",
+      "nom": "Mark5 HD Pro",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 130,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/5-quadcopter-frames/geprc-mark5-hd-5-frame-kit-pro-kit-choose-your-color/",
+        "urls_complementaires": ["https://www.fpv24.com/de/geprc/geprc-mark-5-mk-frame-5-zoll-cinewhoop-frame-kit-pro-edition-green"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-mark4-5",
+      "categorie": "chassis",
+      "nom": "Mark4 5\"",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 102,
+      "caracteristiques": {
+        "helice_conseillee_po": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/geprc-mark4-frame-5678-inch",
+        "remarque": "Page commune aux tailles 5, 6, 7 et 8 pouces : valeurs du « Mark 4-5 ». L'introduction, commune aux quatre tailles, annonce « 30.5x30.5mm and 20x20mm mounting holes for flight controllers and ESCs » sans dire lesquelles : pile non saisie. Entraxe moteur et caméra non publiés.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-deepspace-raven5",
+      "categorie": "chassis",
+      "nom": "Raven5",
+      "marque": "DeepSpace",
+      "classes": ["5po"],
+      "poids_g": 56.6,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/deepspace-raven5-racing-fpv-frame-kit",
+        "remarque": "Hors pièces en TPU.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-kd-drones-kd5",
+      "categorie": "chassis",
+      "nom": "KD5",
+      "marque": "KD Drones",
+      "classes": ["5po"],
+      "poids_g": 95,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/kd-drones-kd5-quad-frame",
+        "remarque": "Poids sans le support de caméra d'action. Moteur de moins de 29 mm de diamètre et de plus de 19 mm de haut, selon la page.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-speedybee-mario-5-dc",
+      "categorie": "chassis",
+      "nom": "Mario 5 DC",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 129,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/speedybee-mario-5-frame",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/speedybee-mario-5-dc-o4-frame-kit", "https://www.myfpvstore.com/quadcopter-frames/speedybee-mario-5-frame/"],
+        "remarque": "Poids annoncé à ± 5 g, hors pièces imprimées ; 170 g avec pièces imprimées et injectées.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-speedybee-mario-5-xh",
+      "categorie": "chassis",
+      "nom": "Mario 5 XH",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 126,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/mario-5-xh-o4-frame-kit",
+        "urls_complementaires": ["https://www.myfpvstore.com/quadcopter-frames/speedybee-mario-5-frame/"],
+        "remarque": "Poids annoncé à ± 5 g, hors pièces imprimées ; 167 g avec pièces imprimées et injectées.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-speedybee-fs225",
+      "categorie": "chassis",
+      "nom": "FS225",
+      "marque": "SpeedyBee",
+      "classes": ["5po"],
+      "poids_g": 112,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/speedy-bee-5-inch-freestyle-frame/",
+        "remarque": "Entraxe moteur non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flyfish-rc-hunter-5",
+      "categorie": "chassis",
+      "nom": "Hunter 5",
+      "marque": "FlyFish RC",
+      "classes": ["5po"],
+      "poids_g": 51,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://rotorvillage.ca/flyfishrc-hunter-5-fpv-racing-t700-frame-kit-hzn/",
+        "remarque": "Hors pièces en TPU.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-hglrc-nblade-max-dc",
+      "categorie": "chassis",
+      "nom": "Nblade MAX DC",
+      "marque": "HGLRC",
+      "classes": ["5po"],
+      "poids_g": 216,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/hglrc/hglrc-nblade-max-5-zoll-deadcat-freestyle-frame",
+        "remarque": "Poids des deux versions sur la même page : True X 220 g, Deadcat 216 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-hglrc-nblade-max-true-x",
+      "categorie": "chassis",
+      "nom": "Nblade MAX True X",
+      "marque": "HGLRC",
+      "classes": ["5po"],
+      "poids_g": 220,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/hglrc/hglrc-nblade-max-5-zoll-true-x-freestyle-frame",
+        "remarque": "Poids des deux versions sur la même page : True X 220 g, Deadcat 216 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-oddityrc-toothpick-5",
+      "categorie": "chassis",
+      "nom": "Toothpick 5\"",
+      "marque": "OddityRC",
+      "classes": ["5po"],
+      "poids_g": 47,
+      "caracteristiques": {
+        "helice_max_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/oddityrc-5inch-toothpick-frame",
+        "remarque": "Pile annoncée aussi en 26,5 x 26,5 mm, non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-oddityrc-echo5-dc",
+      "categorie": "chassis",
+      "nom": "Echo5 DC",
+      "marque": "OddityRC",
+      "classes": ["5po"],
+      "poids_g": 203,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/oddityrc-echo5-frame-kit-dc-dual-antenna",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-oddityrc-echo5-x",
+      "categorie": "chassis",
+      "nom": "Echo5 X",
+      "marque": "OddityRC",
+      "classes": ["5po"],
+      "poids_g": 199,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/oddityrc-echo5-frame-kit-x-single-antenna",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-foxeer-aura-lite-5",
+      "categorie": "chassis",
+      "nom": "Aura Lite 5",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 71,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/foxeer-5-aura-lite-freestyle-long-range-t700-green-frame/",
+        "remarque": "Poids annoncé « around 71 g », hors pièces en TPU. Taille d'hélice non publiée.",
+        "reserves": ["poids_approche", "poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-foxeer-mega-5-deadcat",
+      "categorie": "chassis",
+      "nom": "Mega 5 DeadCat",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 136,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/foxeer-freestyle-5-mega-deadcat-frame-for-o3-analog-vista-hdzero-walksnail/",
+        "remarque": "Hors pièces en TPU. Pile : fixation centrale seule ; l'arrière accepte 20, 25,5 et 30,5 mm. Taille d'hélice non publiée.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-impulserc-echo-5",
+      "categorie": "chassis",
+      "nom": "Echo 5\"",
+      "marque": "ImpulseRC",
+      "classes": ["5po"],
+      "poids_g": 121,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/5-quadcopter-frames/impulserc-echo-5-frame-dji-o4-pro-support/",
+        "remarque": "Poids « carbon + hardware ». Même poids publié pour l'Echo Pro BlackBird. Hélice, entraxes et caméra non publiés sur la page.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-ummagawd-remix-v2",
+      "categorie": "chassis",
+      "nom": "Remix V2",
+      "marque": "Ummagawd",
+      "classes": ["5po"],
+      "poids_g": 126,
+      "caracteristiques": {
+        "helice_max_po": 5.5,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/ummagawd-the-remix-v2-fpv-freestyle-frame-warragp-blue/",
+        "remarque": "Poids annoncé « approx. 126 g ». Caméra « Micro & Full-Size (with adapter) » : largeur non claire, non saisie. Entraxe moteur non publié.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-vanover-vannystyle-5",
+      "categorie": "chassis",
+      "nom": "Vannystyle 5\"",
+      "marque": "Vanover",
+      "classes": ["5po"],
+      "poids_g": 125,
+      "caracteristiques": {
+        "helice_max_po": 5.5,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/vannystyle-5-frame/",
+        "remarque": "Poids avec la visserie ; aucune pièce en TPU dans le kit. Entraxe moteur et caméra non publiés.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-armattan-beaver-5",
+      "categorie": "chassis",
+      "nom": "Beaver 5\"",
+      "marque": "Armattan",
+      "classes": ["5po"],
+      "poids_g": 126,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[16, 19], [19, 19]],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/armattan-beaver-5-quadcopter-frame-kit/",
+        "remarque": "Poids annoncé « approx. 126 g ». Taille d'hélice non publiée.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-five33-footy",
+      "categorie": "chassis",
+      "nom": "Footy",
+      "marque": "Five33",
+      "classes": ["5po"],
+      "poids_g": 123,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/five33-footy-frame-kit-hero-strap-mount",
+        "remarque": "Pile « 30x30 » saisie en 30,5 mm. Taille d'hélice, entraxe moteur et caméra non publiés.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flightone-skinny-kid",
+      "categorie": "chassis",
+      "nom": "Skinny Kid",
+      "marque": "FlightOne",
+      "classes": ["5po"],
+      "poids_g": 61,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/flightone-skinny-kid-racing-drone-frame/",
+        "remarque": "Version à bras « Beef Cake » de 5,5 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-foxeer-caesar-5",
+      "categorie": "chassis",
+      "nom": "Caesar 5\"",
+      "marque": "Foxeer",
+      "classes": ["5po"],
+      "poids_g": 68,
+      "caracteristiques": {
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/foxeer-5-caesar-racing-frame-t700/",
+        "remarque": "Poids annoncé « ~68g ». Taille d'hélice et entraxe moteur non publiés.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-odysseyaerials-hades",
+      "categorie": "chassis",
+      "nom": "Hades",
+      "marque": "OdysseyAerials",
+      "classes": ["5po"],
+      "poids_g": 152,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/hades-freestyle-frame/",
+        "remarque": "Poids annoncé « approx. 152g ». Hélice annoncée « 5 inch / 5.1 inch ». Caméra non publiée.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-transtec-freedom-hd",
+      "categorie": "chassis",
+      "nom": "Freedom HD",
+      "marque": "TransTEC",
+      "classes": ["5po"],
+      "poids_g": 122,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [16, 16],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/transtec-freedom-hd-frame/",
+        "remarque": "Poids annoncé « ~122 g ». Taille d'hélice et caméra non publiées.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-bqe-bandolero-5",
+      "categorie": "chassis",
+      "nom": "Bandolero 5\"",
+      "marque": "BQE",
+      "classes": ["5po"],
+      "poids_g": 132,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/5-quadcopter-frames/bqe-bandolero-5-freestyle-frame/",
+        "remarque": "Poids annoncé « ~132 g ». Caméra « full-size or micro » : largeur non claire, non saisie. Entraxe moteur non publié.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-msmoothfpv-smoothstyle-5",
+      "categorie": "chassis",
+      "nom": "SmoothStyle 5\"",
+      "marque": "MsmoothFPV",
+      "classes": ["5po"],
+      "poids_g": 153,
+      "caracteristiques": {
+        "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
+        "autres_entraxes_moteur_mm": [[19, 19]],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/freestyle-frames/smoothstyle-5inch-freestyle-frame/",
+        "remarque": "Poids annoncé « approx weight 153g », avec la visserie seule. Caméra « nano, micro & DJI O3 » : largeur de la DJI non publiée, champ non saisi pour ne pas laisser croire à une liste complète.",
+        "reserves": ["poids_approche", "poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-ground-control-sky-yacht-5",
+      "categorie": "chassis",
+      "nom": "Sky Yacht 5\"",
+      "marque": "Ground Control",
+      "classes": ["5po"],
+      "poids_g": 120,
+      "caracteristiques": {
+        "helice_conseillee_po": 5.1,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/5-quadcopter-frames/ground-control-sky-yacht-5-fpv-frame/",
+        "remarque": "Poids annoncé « approximately 120g when dry ». Entraxe moteur non publié.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-pirat-shorty-5",
+      "categorie": "chassis",
+      "nom": "Shorty 5\"",
+      "marque": "PIRAT",
+      "classes": ["5po"],
+      "poids_g": 128,
+      "caracteristiques": {
+        "helice_max_po": 5.2,
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/pirat-shorty-5-fpv-drone-frame-kit/",
+        "remarque": "Poids annoncé « ~128 g ». Entraxe moteur et caméra non publiés.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-geprc-racer",
+      "categorie": "chassis",
+      "nom": "Racer",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 78,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5], [30.5, 30.5]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/geprc/geprc-racer-fpv-frame-5-zoll-schwarz-rot",
+        "remarque": "Poids annoncé à ± 2 g. Entraxe moteur contradictoire sur la page (16 x 16 mm dans le texte, 19 x 19 mm dans la liste) : non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
       "id": "chassis-iflight-aos-3-5-v5-1",
       "categorie": "chassis",
       "nom": "AOS 3.5 V5.1",
@@ -668,6 +1756,271 @@
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/c35-v3-35inch-fpv-drone-frame-cinewhoop",
         "remarque": "Taille d’hélice d’après le nom de la page (« 3.5inch »). Entraxes non publiés. Format pour la caméra analogique de 19 mm annoncée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-aos-3-5-v5",
+      "categorie": "chassis",
+      "nom": "AOS 3.5 V5",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 68,
+      "caracteristiques": {
+        "helice_max_po": 3.5,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/aos-35-v5-frame-kit",
+        "remarque": "Version différente du V5.1 déjà au catalogue (81 g).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-axisflying-cineon-c35-o3",
+      "categorie": "chassis",
+      "nom": "CineON C35 O3",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 140.7,
+      "caracteristiques": {
+        "helice_max_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "autres_entraxes_moteur_mm": [[9, 9]]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/axisflying-cineon-c35-35inch-fpv-frame-kit-with-guard-cinewhoop-for-fpv-freestyle-cinematic-drone-o3-version",
+        "remarque": "Pesé avec toutes ses pièces en TPU. Entraxe de la pile et caméra non publiés en texte.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flyfish-rc-volador-vx3-5-o4",
+      "categorie": "chassis",
+      "nom": "Volador VX3.5 O4",
+      "marque": "FlyFish RC",
+      "classes": ["3.5po"],
+      "poids_g": 70.5,
+      "caracteristiques": {
+        "helice_max_po": 3.5,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://rotorvillage.ca/flyfishrc-volador-vx3-5-o4-3-5-fpv-frame/",
+        "urls_complementaires": ["https://www.myfpvstore.com/quadcopter-frames/flyfishrc-volador-vx3-5-3-5-o4-pro-freestyle-frame-kit-choose-your-color/"],
+        "remarque": "Pesé avec ses pièces en TPU. Hélice annoncée de 3 à 3,5 pouces, pour le VX3 et le VX3.5.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-hglrc-rekon35-v2",
+      "categorie": "chassis",
+      "nom": "Rekon35 V2",
+      "marque": "HGLRC",
+      "classes": ["3.5po"],
+      "poids_g": 95,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[20, 20]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/hglrc/hglrc-rekon35-3-5-zoll-v2-cinematic-long-range-frame",
+        "remarque": "Poids annoncé à ± 5 g. Pièces imprimées, visserie et carte d'alimentation pour 18650 comprises. Hélice de 3,5 pouces annoncée dans le texte.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-foxeer-mega-3-5-deadcat",
+      "categorie": "chassis",
+      "nom": "Mega 3.5 DeadCat",
+      "marque": "Foxeer",
+      "classes": ["3.5po"],
+      "poids_g": 85,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/foxeer-freestyle-3-5-mega-deadcat-o3-analog-vista-hdzero-walksnail/",
+        "remarque": "Hors pièces en TPU. Pile : fixation centrale seule ; l'arrière accepte 20 et 25,5 mm. Taille d'hélice non publiée.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-foxeer-foxwhoop-35",
+      "categorie": "chassis",
+      "nom": "Foxwhoop 35",
+      "marque": "Foxeer",
+      "classes": ["3.5po"],
+      "poids_g": 127,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["nano", "micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/foxeer-foxwhoop-35-whoop-frame-for-o3-vista-hdzero-analog/",
+        "remarque": "Poids brut annoncé avec toutes les pièces du kit, protections d'hélices et supports en TPU compris. Taille d'hélice non publiée.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-diatone-roma-f35",
+      "categorie": "chassis",
+      "nom": "Roma F35",
+      "marque": "Diatone",
+      "classes": ["3.5po"],
+      "poids_g": 70,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "autres_entraxes_moteur_mm": [[16, 16]],
+        "entraxes_pile_mm": [[20, 20], [30.5, 30.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/diatone-roma-f35-3-5inch-fpv-frame-kit/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-pavo35",
+      "categorie": "chassis",
+      "nom": "Pavo35",
+      "marque": "BETAFPV",
+      "classes": ["3.5po"],
+      "poids_g": 113.9,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/betafpv-pavo35-brushless-whoop-frame/",
+        "remarque": "Les entraxes 20 et 25,5 mm de la page sont ceux du VTX : pile non saisie. Hélice : « 3.5-inch props » dans le texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-ummagawd-grinderino-3-5",
+      "categorie": "chassis",
+      "nom": "Grinderino 3.5\"",
+      "marque": "Ummagawd",
+      "classes": ["3.5po"],
+      "poids_g": 65,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [12, 12],
+        "autres_entraxes_moteur_mm": [[9, 9]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/ummagawd-grinderino-3-5-freestyle-frame/",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/ummagawd-grinderino-35-frame-2"],
+        "remarque": "Version percée en 9 et 12 mm. Taille d'hélice et caméra non publiées.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-dlqfpv-asbo-xl-3-5",
+      "categorie": "chassis",
+      "nom": "Asbo XL 3.5\"",
+      "marque": "DLQFPV",
+      "classes": ["3.5po"],
+      "poids_g": 68,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/dlqfpv-asbo-xl-3-5-freestyle-racing-frame/",
+        "remarque": "Poids annoncé « ~ 68 g ».",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-happymodel-crux35",
+      "categorie": "chassis",
+      "nom": "Crux35",
+      "marque": "Happymodel",
+      "classes": ["3.5po"],
+      "poids_g": 26,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/happymodel-crux35-crux35-hd-3-5%e2%80%b3-frame-kit/",
+        "remarque": "Entraxe moteur non publié.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-sniperx-mx-hdzero-3-5",
+      "categorie": "chassis",
+      "nom": "MX HDZero 3.5\"",
+      "marque": "SniperX",
+      "classes": ["3.5po"],
+      "poids_g": 29.3,
+      "caracteristiques": {
+        "helice_conseillee_po": 3.5,
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.myfpvstore.com/quadcopter-frames/sniperx-mx-hdzero-3-5-inch-frame/",
+        "remarque": "Pièces imprimées non fournies. Entraxe moteur et caméra non publiés.",
+        "reserves": ["poids_sans_tpu"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-rvs-smolyeet35-v2",
+      "categorie": "chassis",
+      "nom": "SmolYeet35 V2",
+      "marque": "RVS",
+      "classes": ["3.5po"],
+      "poids_g": 51,
+      "caracteristiques": {
+        "helice_max_po": 3.5,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://rotorvillage.ca/rvs-smolyeet35-v2-frame-kit/",
+        "remarque": "Pesé avec toutes ses pièces en TPU et la visserie. Hélice annoncée de 3 à 3,5 pouces. Caméra : « Micro size or DJI HD FPV Camera » dans le texte, « Camera width: 19mm, 20mm » en bas de page ; nano avec un adaptateur.",
+        "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
     },

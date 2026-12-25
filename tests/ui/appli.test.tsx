@@ -7,7 +7,7 @@ import fr from '@/i18n/fr.json';
 import { JETONS } from '@/ui/theme';
 import { CLE_APPARENCE } from '@/ui/theme/stockage';
 
-import { lancerAppli, onglets, simulerVersionDiffusee, styleDe } from './lancer-appli';
+import { lancerAppli, onglets, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('expo-sqlite/kv-store', () => ({
@@ -28,6 +28,7 @@ const fondsAppliques = () => jest.mocked(SystemUI.setBackgroundColorAsync).mock.
 const VERS_TERRAIN = fr.apparence['terrain.a11y'];
 const VERS_NUIT = fr.apparence['nuit.a11y'];
 
+prechargerAppli();
 beforeEach(() => {
   mockStockage.clear();
   jest.clearAllMocks();
@@ -168,12 +169,13 @@ describe('écran de démonstration', () => {
     expect(screen.queryByRole('button', { name: fr.bat.fiche.bouton_cycle })).toBeNull();
   });
 
-  // Remarque 6 de la revue du ticket 012 : écran vide, sans onglet, au lieu de « Plus ».
-  it.failing('version diffusée : l’adresse de la démonstration mène à « Plus »', async () => {
+  // Remarque 6 de la revue du ticket 012, corrigée au 013 : écran vide, sans onglet, au lieu de « Plus ».
+  it('version diffusée : l’adresse de la démonstration mène à « Plus »', async () => {
     jest.replaceProperty(globalThis as unknown as { __DEV__: boolean }, '__DEV__', false);
     await renderRouter('./app', { initialUrl: '/demonstration' });
     await act(async () => {});
-    expect(screen.queryAllByRole('tab')).toHaveLength(1);
+    expect(onglets()).toEqual(['Plus']);
+    expect(screen.getByRole('header', { name: 'Plus' })).toBeTruthy();
   });
 
   async function ouvrir() {

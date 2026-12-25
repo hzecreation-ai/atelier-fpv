@@ -129,6 +129,7 @@ Préfixes : `cat.` catalogue, `perso.` mes pièces, `build.` composition d'un bu
 | `cat.liste.ajouter` | Ta pièce n'est pas là ? Ajoute-la. |
 | `cat.erreur` | Impossible d'afficher le catalogue. Réessaie. |
 | `cat.poids.unite` / `.moteur` / `.helice` | Poids / Poids d'un seul moteur / Poids d'une seule hélice |
+| `cat.poids.a11y` (lecteur d'écran) | {n} gramme / {n} grammes |
 | `cat.fiche.poussee` | Tableau de poussée |
 | `cat.fiche.poussee_connue` | Disponible |
 | `cat.fiche.poussee_manquante` | Sans ce tableau, l'appli ne connaît pas la poussée : tu pourras la saisir dans ton build. Le temps de vol sera très approximatif. |

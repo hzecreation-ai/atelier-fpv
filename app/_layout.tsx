@@ -8,11 +8,15 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
+import { estVisible } from '@/fonctions';
 import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
 import { POLICES } from '@/ui/theme/polices';
 
 // L'écran de lancement reste jusqu'à ce que les polices soient prêtes. Un échec ici est sans conséquence.
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/** Où mène un lien direct vers un écran caché ; sans `redirectTo`, il donnerait un écran vide. */
+const PAGE_PLUS = { name: '(onglets)', params: { screen: 'plus' } };
 
 export default function RootLayout() {
   const [policesChargees, erreurPolices] = useFonts(POLICES);
@@ -47,7 +51,11 @@ function Navigation() {
       <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: { backgroundColor: couleurs.fond } }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(onglets)" />
-        <Stack.Protected guard={__DEV__}>
+        <Stack.Protected guard={estVisible('calculateur')} redirectTo={PAGE_PLUS}>
+          <Stack.Screen name="catalogue/[categorie]" />
+          <Stack.Screen name="catalogue/piece/[id]" />
+        </Stack.Protected>
+        <Stack.Protected guard={__DEV__} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="demonstration" />
         </Stack.Protected>
       </Stack>

@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { estVisible } from '@/fonctions';
 import { Ecran } from '@/ui/composants/Ecran';
 import { Groupe } from '@/ui/composants/Groupe';
 import { Ligne, LigneChoix } from '@/ui/composants/Ligne';
@@ -14,6 +15,11 @@ export default function Plus() {
   const { apparence, changerApparence } = useThemeAtelier();
   return (
     <Ecran titre={t('plus.titre')}>
+      {estVisible('calculateur') && (
+        <Groupe>
+          <Ligne libelle={t('cat.titre')} onPress={() => router.push('/plus/catalogue')} />
+        </Groupe>
+      )}
       <View style={styles.section}>
         <Texte variante="titreSection" accessibilityRole="header">
           {t('reglages.titre')}
