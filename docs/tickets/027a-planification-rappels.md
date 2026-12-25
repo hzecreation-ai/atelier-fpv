@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : BAT-5
 - Dépend de : 010, 035, 037. **À passer avant 027 (écran) et 032.**
 - Branche : `feature/027a-planification-rappels`
-- Statut : **en revue** — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## But
 Que le téléphone prévienne le pilote quand une batterie reste chargée, même hors ligne et appli fermée. Partie sans écran du 027 : demande d'autorisation, boutons et réglage restent dans le 027.
