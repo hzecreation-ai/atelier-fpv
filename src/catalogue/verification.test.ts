@@ -50,6 +50,18 @@ describe('catalogue livré avec l’appli', () => {
     expect(mesures.filter(({ g_par_w }) => g_par_w < 1 || g_par_w > 6)).toEqual([]);
   });
 
+  // Un ESC choisi sur ce courant serait jugé suffisant à tort : ne pas saisir le courant de la fiche.
+  it('n’annonce jamais un courant maximal inférieur à l’essai du même moteur', () => {
+    const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
+    const sousEstimes = pieces.flatMap((p) => {
+      if (p.categorie !== 'moteur' || p.caracteristiques.courant_max_a === undefined) return [];
+      const { courant_max_a, poussee = [] } = p.caracteristiques;
+      const essai_a = Math.max(0, ...poussee.flatMap(({ points }) => points.map((m) => m.courant_a)));
+      return essai_a > courant_max_a ? [`${p.id} : essai à ${essai_a} A, annoncé ${courant_max_a} A`] : [];
+    });
+    expect(sousEstimes).toEqual([]);
+  });
+
   it('affiche les points à relire, sans échouer', () => {
     const avertissements = avertissementsCatalogue(FICHIERS_CATALOGUE);
     if (avertissements.length > 0) console.warn(`Catalogue, à relire :\n${avertissements.join('\n')}`);
