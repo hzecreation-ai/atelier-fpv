@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : SAV-1, SAV-2 (partie logique). Dépend de : 009.
 - Branche : `feature/011-format-sauvegarde`
-- Statut : **en revue**
+- Statut : **revue + QA verte** (2026-12-25), à fusionner ; I1 à régler avant 031
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -172,3 +172,51 @@ Textes exacts (PO, 2026-12-25) :
 ## Non vérifié
 - **Non vérifié sur appareil** : `expo-sqlite` réel, durée et mémoire d'un gros fichier sur téléphone ; à essayer avec le 031.
 - CI non exécutée. Conditions d'affichage : sans objet.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun point bloquant pour la fusion : aucune perte silencieuse trouvée. **I1 est à régler avant 031** (rien n'appelle encore l'import). Relu : `feature/011-format-sauvegarde` avec `develop` à jour (cfc1433), passe faite sur `qa/011-format-sauvegarde`. Code de production non modifié.
+
+### Commandes (Windows)
+- Types et lint : 0 erreur. `expo-doctor` : 20/20. Export Android et iOS : réussi, dossier supprimé.
+- Tests : **42 suites, 1 089 tests verts**, 10 désactivés (BUG-002, BUG-003) ; 1 064 avant la passe, 25 ajoutés dans `tests/sauvegarde/revue-robustesse.test.ts`, dont 3 `it.failing` (I1, M1).
+- Couverture : 100 % des lignes de `src/sauvegarde` et du dépôt de sauvegarde.
+
+### Critères d'acceptation et réponses du PO
+1. [x] 12 tables, toutes les colonnes ; colonne renommée ou table absente : échec.
+2. [x] Aller-retour : 150 bases au hasard (graine fixe), remplies en SQL direct, identiques ligne à ligne et dans l'ordre. Puis 8 actions par base (« +1 », « -1 », « chargée », « stockage ») des deux côtés : mêmes tables et mêmes rappels à chaque pas.
+3. [x] Tri avant écriture : `analyserSauvegarde` ne reçoit pas la base. Quatre refus, textes conformes à la réponse 1.
+4. [x] Fichier abîmé : **chaque champ de chaque ligne** du fichier de référence avec 24 valeurs, et 500 fichiers à plusieurs défauts. Comparaison écrite à part : toute différence est notée, rien n'est remplacé par une autre valeur, aucun lien orphelin, et la base accepte toujours le reste.
+5. [x] Tout ou rien : panne à chacune des étapes de l'import, de l'ouverture à la validation : base intacte. Aucune opération ne passe par la base globale, à l'import comme à l'export.
+6. [x] Versions récente et ancienne. 7. [x] Fichiers hostiles, dont 1 million de niveaux, SQL dans les noms de table et de champ, photo de 40 millions de caractères.
+8. [x] État inconnu : batterie écartée et nommée, avec son historique (sauf doublon, voir I1).
+9. [x] Export d'une base abîmée : manques notés, relus à l'identique. 10. [x] Marque « chargée » et événements.
+11. [x] Réglages, `derniere_sauvegarde`, `manques` obligatoire, données avant photos : conformes aux réponses 3 à 5.
+12. [x] Nom du fichier : 12 instants, changements d'heure compris, comparés à `Intl` sous 6 fuseaux (Los Angeles, Inde, Kiritimati, UTC, Paris, Lord Howe).
+
+Rien hors périmètre dans le diff.
+
+### Contre-épreuves
+**27 sur 27 détectées**, une par une, code restauré (`git diff` de `src` vide) : manques non notés (4), état reclassé, cascade, unicité, ordre, transaction (3), réglages (2), chemin de photo, clé en double, version, `__proto__`, profondeur, `manques` facultatif, nom, photos (2), format modifié (3), schéma plus large que la base.
+
+### Choix du développeur
+- **Doublon, première ligne gardée** : peut tromper le pilote pour une batterie, voir I1. Sans danger pour les autres tables.
+- **Champ inconnu retiré, noté « ? »** : ne trompe pas, le pilote est averti.
+- **Photo trop grosse sautée** : ne trompe pas, elle est dans les manques.
+
+### Remarques
+**Bloquant** : aucune.
+
+**Important, non bloquant** :
+- **I1 — batterie en double avec deux états (sécurité).** Même identifiant (ou même code) deux fois, « bonne » puis « gonflee » : la batterie reste « bonne », et la ligne « gonflee » est écartée. De même, un état illisible suivi d'un doublon « bonne » donne « bonne ». Le manque est noté, mais il annonce comme absente une batterie que l'appli montre « bonne ». Il faut un fichier modifié à la main ou mal fusionné, donc rare. Correction proposée, à confirmer par le PO : si deux lignes de batterie ont le même identifiant ou le même code et des états différents, les écarter toutes, avec leur historique. Deux tests `it.failing` prêts.
+
+**Mineur** :
+- **M1 — identifiant `__proto__`** (fichier piégé) : accepté à l'import, puis tout export avec une photo de ce quad échoue. Correction : refuser cet identifiant dans le schéma `id` de `format.ts`. Test `it.failing` prêt.
+- **M2 — ce que le format ne peut pas voir** : une valeur changée mais plausible, une ligne effacée dont rien ne dépend, une photo coupée proprement. Une empreinte du contenu les détecterait ; gratuit à ajouter tant qu'aucun fichier n'est diffusé, une version 2 ensuite. À trancher par l'architecte.
+- **M3 — caractéristiques des instantanés non contrôlées** (choix noté plus haut) : l'import ne remplace donc pas la correction de BUG-003.
+- **M4 — cycle ou événement écarté** : un « -1 » fait après l'import peut remettre ou perdre à tort la marque « chargée ». Le texte `sauvegarde.manque.historique_batterie` ne parle que du nombre de cycles : à compléter par le PO avant 031.
+- `reference-v1.json` contient toutes les tables, mais 2 catégories sur 9 et 2 états sur 4. Les autres valeurs de la version 1 sont figées dans `revue-robustesse.test.ts`.
+
+### Non vérifié
+- **Non vérifié sur appareil** : `expo-sqlite` et moteur Hermes réels, durée et mémoire d'un gros fichier. À faire avec 031.
+- CI non exécutée (pas de dépôt distant). Thème, police, petit écran : sans objet.

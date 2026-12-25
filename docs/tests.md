@@ -53,6 +53,9 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/fichiers-hostiles.test.ts` | refus total : fichiers tronqués, trop gros, étrangers, clés en double, piégés (`__proto__`, imbrication, nombre infini), versions, enveloppe |
 | `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder |
 | `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
+| `tests/sauvegarde/revue-robustesse.test.ts` | tests de la revue : 150 bases au hasard remplies en SQL direct (aller-retour, puis mêmes actions et mêmes rappels des deux côtés), chaque champ de chaque ligne avec 24 valeurs abîmées, 500 fichiers à plusieurs défauts, panne à chaque étape de l'import, fichiers hostiles, valeurs figées de la version 1 (catégories, caractéristiques, rôles, styles, états) : **ne jamais en retirer** ; `it.failing` = remarques I1 et M1 de la revue |
+
+Durée de `revue-robustesse` : environ 40 s. Nom du fichier : à rejouer dans plusieurs fuseaux, avec la méthode ci-dessous (ticket 035) et les arguments `tests/sauvegarde -t "nom du fichier"`.
 
 ### Moteur : poids, prix, poussée, rapport (ticket 002)
 | Fichier | Ce qui est vérifié |
