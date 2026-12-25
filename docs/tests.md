@@ -85,6 +85,15 @@ Tests longs (BUG-010) :
 | `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
 | `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
 
+### Composer un build (ticket 015)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/builds.test.tsx` | dans la vraie appli : liste, build neuf effacé ou gardé, nom, copie, suppression ; choix, remplacement, retrait et « Annuler » dans les 9 rôles ; rôles intégrés et doublons ; divers ; pièces introuvables, retirées ou non lues |
+| `tests/ui/builds-limites.test.tsx` | revue : appuis répétés, retours pendant un enregistrement, « Annuler » depuis la liste, échecs, pièce introuvable sous une carte tout-en-un. Les deux `it.failing` sont les défauts 1 et 2 de la revue, à passer en `it` une fois corrigés |
+| `tests/donnees/builds-composer.test.ts` | copie complète, effacement des seuls builds vides, « Annuler » dans la base |
+| `src/ui/builds/roles.test.ts`, `src/ui/builds/dates.test.ts` | état de chaque rôle ; dates de la liste et noms provisoires |
+| `tests/i18n/textes-builds.test.ts` | textes du §5.3 de la maquette |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
