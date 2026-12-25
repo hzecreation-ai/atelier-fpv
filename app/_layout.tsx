@@ -9,6 +9,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { estVisible } from '@/fonctions';
+import { suivreOuvertures } from '@/rappels';
 import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
 import { POLICES } from '@/ui/theme/polices';
 
@@ -43,6 +44,7 @@ function Navigation() {
     // Fond de la fenêtre, visible un instant derrière les écrans (clavier, changement d'écran).
     SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});
   }, [couleurs.fond]);
+  useEffect(suivreOuvertures, []);
 
   return (
     <ThemeProvider

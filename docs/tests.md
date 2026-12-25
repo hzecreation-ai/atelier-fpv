@@ -187,6 +187,15 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
 
+### Planification des rappels (ticket 027a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/rappels/replanification.test.ts` | de la base (sql.js) à un faux téléphone : textes, réglage, stockage, autorisation, état illisible, heure corrigée, appels simultanés, échecs |
+| `tests/rappels/telephone.test.ts` | adaptateur expo-notifications ; replanification au lancement et au retour au premier plan, sans demander l'autorisation |
+| `tests/rappels/expo-go.test.ts` | charger expo-notifications dans Expo Go sur Android (simulé) ne lève aucune erreur |
+
+Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
+
 ### Catalogue (ticket 005)
 | Fichier | Ce qui est vérifié |
 |---|---|
