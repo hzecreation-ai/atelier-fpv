@@ -8,6 +8,7 @@ import { fichierFictif, moteurFictif } from '@/catalogue/pieces-de-test';
 import fr from '@/i18n/fr.json';
 import { CLE_TAILLE } from '@/ui/catalogue/taille';
 
+import './donnees-appli'; // dès le départ : il ajoute un `beforeAll`
 import { onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();

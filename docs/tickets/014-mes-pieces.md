@@ -129,6 +129,11 @@ Saisie d'un tableau de poussée, photo d'une pièce, stock de pièces de rechang
 ### Rendu
 Vu dans un navigateur, en nuit et en terrain, à 412, 360 et 320, et avec police × 2 à 412 et 320. Captures remises à part, dont les deux fiches non dessinées, **à valider par le porteur**.
 
+### Résultats
+Après fusion de `develop` (BUG-009 et BUG-010 compris) : types, lint, expo-doctor (20/20), export Android + iOS verts ; 85 suites, 4 007 tests réussis. Version diffusée, essayée sur l'export web : les trois nouvelles adresses mènent à « Plus ».
+
+Défaut trouvé sur les captures et corrigé : en police × 2 à 320, « Pièce retirée » cachait le haut du bouton « Ajouter une pièce ». La confirmation se pose maintenant au-dessus du bouton fixe, quelle que soit sa hauteur.
+
 ### Reste à vérifier
 - **Non vérifié sur appareil** : clavier à virgule, champ et bouton visibles clavier ouvert, bouton retour d'Android, appli tuée en pleine saisie, moins d'une minute pour une carte tout-en-un. Non vérifié sur iPhone.
 - iPhone : le glissement de retour est coupé sur le formulaire, pour ne pas perdre une saisie sans question.

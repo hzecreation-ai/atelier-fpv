@@ -9,6 +9,7 @@ import fr from '@/i18n/fr.json';
 import { CLE_TAILLE } from '@/ui/catalogue/taille';
 
 import { fichiersDe1500Pieces } from '../jeux/catalogue';
+import './donnees-appli'; // dès le départ : il ajoute un `beforeAll`
 import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
