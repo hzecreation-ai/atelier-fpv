@@ -122,6 +122,12 @@ export const JOURS_CHARGE_AFFICHES_MAX = 60;
 /** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
 export const CHIFFRES_NUMERO_BATTERIE = 2;
 
+/** Début de numéro proposé quand aucune batterie n'en donne un [P] (BAT-1). */
+export const DEBUT_NUMERO_BATTERIE = 'B-';
+
+/** Nombre maximal de batteries ajoutées en une fois [P] (BAT-1) : au-delà, on ajoute une autre série. */
+export const BATTERIES_PAR_AJOUT_MAX = 20;
+
 // --- Compatibilité (ticket 004, besoins CAL-5) ---
 
 /**
