@@ -78,7 +78,7 @@ Tests longs (BUG-010) :
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/mes-pieces.test.tsx` | dans la vraie appli : ajout depuis une recherche, erreurs, carte tout-en-un, double appui, échec d'enregistrement ; liste, pièce abîmée, base illisible ; modifier, retirer, « Annuler » 6 s ; corriger, rétablir, correction à vérifier, builds qui suivent ; abandon et brouillon ; version diffusée |
-| `tests/ui/mes-pieces-limites.test.tsx` | revue : chaque pièce livrée rouverte puis enregistrée sans rien corriger ; bornes, prix seul, borne vidée ; appuis répétés ; pannes ; brouillon après une mise à jour du catalogue. Les `it.failing` sont les défauts de la revue, à passer en `it` une fois corrigés |
+| `tests/ui/mes-pieces-limites.test.tsx` | revue : chaque pièce livrée rouverte puis enregistrée sans rien corriger ; bornes, prix seul, borne vidée ; appuis répétés ; pannes ; brouillon repris après une mise à jour du catalogue ; enregistrement lent ou en échec ; entraxes multiples, jusqu’au contrôle de la pile. Le `it.failing` est le défaut 6 de la revue, à passer en `it` une fois corrigé |
 | `src/ui/pieces/saisie.test.ts` | formulaire sans écran : chaque champ de chaque schéma se saisit, messages, bornes, aller-retour d'une pièce, champ vidé d'une correction, tableau de poussée gardé |
 | `tests/pieces/ajout.test.ts` | ajout, modification, retrait, refus sans écriture ; nombre de builds qui utilisent une pièce ; sauvegarde puis restauration |
 | `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |

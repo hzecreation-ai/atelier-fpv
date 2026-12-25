@@ -168,7 +168,7 @@ Deuxième passe, après les réponses du PO : textes appliqués, un test par mes
 
 ## Revue + QA (2026-12-25)
 
-**Verdict : vert**, pour 86bce5c et les réponses du PO (7fbd4f2), avant réunion avec le 045. Aucun défaut bloquant. Remarque 3 à corriger avant la première mise à jour diffusée ; les autres sont mineures. **Non vérifié sur appareil.**
+**Verdict : vert**, pour 86bce5c et les réponses du PO (7fbd4f2), confirmé sur 316e87b, réuni avec le 045 (voir « Contre-vérification »). Aucun défaut bloquant. **Non vérifié sur appareil.**
 
 ### Première passe, sur 86bce5c
 Types, lint, expo-doctor (20/20) et export Android + iOS verts ; 86 suites, 4 020 tests réussis, dont 13 ajoutés (`tests/ui/mes-pieces-limites.test.tsx`).
@@ -215,3 +215,18 @@ Galaxy S25 et iPhone : clavier à virgule, champ visible clavier ouvert, bouton 
 **Format du brouillon** : `depart` s'ajoute, la version reste 1. Un brouillon d'avant se lit toujours, repris tel quel : sans valeurs de départ, le défaut 3 reste possible pour lui.
 
 Les quatre `it.failing` sont devenus des `it`. Réunion avec le 045 : plusieurs entraxes pour moteur, ESC, FC et VTX, groupe toujours transmis en entier ; essayé sur la Lucid 6S livrée.
+
+## Contre-vérification (2026-12-25)
+**Verdict : vert**, sur 316e87b. **Non vérifié sur appareil** : la liste « Non vérifié » de la revue reste entière.
+
+Types, lint, expo-doctor (20/20) et export verts ; 88 suites, 4 112 tests réussis, dont 10 ajoutés ici. Un premier passage a eu un dépassement de délai (« Annuler » demande seulement s'il y a une saisie), poste chargé : réussi 3 fois sur 3 seul, puis dans la suite complète.
+
+- **Les cinq corrections tiennent.** 11 contre-épreuves, code restauré, toutes détectées, dont une au moins par correction. La marge du bandeau (5) n'avait pas de test : ajouté.
+- **Brouillon et catalogue changé** : prix seul, une borne, un entraxe, champ vidé, correction déjà faite. Seul ce qui a été touché est gardé, plage et groupe d'entraxes entiers. Ancien brouillon sans `depart` : repris tel quel.
+- **Pas d'écran bloqué** : pendant un enregistrement lent, « Annuler » attend ; après l'échec, il marche de nouveau et la saisie est là. « Retirer » se refait après un échec.
+- **Entraxes multiples** : aucune fausse correction sur les pièces livrées. Lucid 6S sur un châssis en 20 mm : « ok » grâce au second entraxe, rouge dès qu'il est retiré ou changé, « ok » une fois rétabli.
+- **Captures** 26 (toutes tailles), 35, 36 et 37 (412 et 320), nuit et terrain : pas d'écart net avec ce qui est validé. 35 à 37 n'existent pas à 360 ni en police × 2.
+
+| N° | Classe | Défaut restant | Reproduction |
+|---|---|---|---|
+| 6 | mineur, très rare | Valeur déjà corrigée, puis « Rétablir » sans enregistrer, puis mise à jour du catalogue sur cette même valeur : le brouillon garde l'ancienne valeur du catalogue, enregistrée comme correction. « Rétablir » l'enlève. | test `it.failing` |
