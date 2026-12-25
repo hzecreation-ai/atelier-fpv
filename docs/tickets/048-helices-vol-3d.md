@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : petit ajout (fiche et formulaire d'une hélice) — US : CAT-1, CAL-3, CAL-4, CAL-5
 - Dépend de : 041-6, 014 (formulaire). **Pas en même temps que le 041-14b** : mêmes fichiers de calcul.
-- Statut : en revue (2026-12-25). Non vérifié sur appareil.
+- Statut : revue + QA verte (2026-12-25). « Oui » et « Non » à valider par le PO. Non vérifié sur appareil.
 - Porteur : rien à trancher. Règles et textes [P], à faire relire par un pilote expérimenté avant la publication.
 
 ## But
@@ -60,20 +60,20 @@ Si `cat.champ.profil_3d` ne peut pas être à la fois un texte et un groupe dans
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
-- [ ] Même moteur, même S, hélice de mêmes dimensions que l'essai : poussée « exacte » en classique, « manquante » avec `cal.poussee.manquante_3d` en 3D.
-- [ ] Essai 3D et hélice 3D identiques : « exacte ». Un peu différentes, dans les limites : « approchée ».
-- [ ] Essai 3D seul et hélice classique : « manquante », `cal.poussee.manquante`.
-- [ ] Hélice 3D trop différente de tous les essais, même sans la règle 3D : `cal.poussee.manquante`.
-- [ ] Hélice 3D et poussée saisie : « saisie », rapport calculé.
-- [ ] Hélice 3D sans essai 3D : temps de vol égal au repli, « très approximative ».
-- [ ] Hélice 3D sans essai 3D, ESC et batterie très larges : contrôles 4 et 8 « non vérifiés », `cal.helice.non_comparable_3d`. Même résultat pour un moteur sans aucun essai, et si le pas de l'hélice manque.
-- [ ] Même build, ESC sous le courant du moteur : l'alerte rouge reste. Batterie trop faible : l'alerte orange reste.
-- [ ] Essai 3D exact et ESC assez large : « ok » possible.
-- [ ] Hélices classiques : aucun résultat ne change sur le catalogue d'avant.
-- [ ] `profil_3d: false` ou un champ mal écrit : refusés dans le catalogue.
-- [ ] Les quatre pièces sont au catalogue, avec les valeurs ci-dessus ; contrôle du catalogue vert.
-- [ ] Hélice ajoutée ou corrigée par le pilote : la case se coche, se décoche, et se retrouve après fermeture, puis après export et import.
-- [ ] Case lue « cochée » ou « non cochée » ; zones tactiles ≥ 48 × 48 ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Même moteur, même S, hélice de mêmes dimensions que l'essai : poussée « exacte » en classique, « manquante » avec `cal.poussee.manquante_3d` en 3D.
+- [x] Essai 3D et hélice 3D identiques : « exacte ». Un peu différentes, dans les limites : « approchée ».
+- [x] Essai 3D seul et hélice classique : « manquante », `cal.poussee.manquante`.
+- [x] Hélice 3D trop différente de tous les essais, même sans la règle 3D : `cal.poussee.manquante`.
+- [x] Hélice 3D et poussée saisie : « saisie », rapport calculé.
+- [x] Hélice 3D sans essai 3D : temps de vol égal au repli, « très approximative ».
+- [x] Hélice 3D sans essai 3D, ESC et batterie très larges : contrôles 4 et 8 « non vérifiés », `cal.helice.non_comparable_3d`. Même résultat pour un moteur sans aucun essai, et si le pas de l'hélice manque.
+- [x] Même build, ESC sous le courant du moteur : l'alerte rouge reste. Batterie trop faible : l'alerte orange reste.
+- [x] Essai 3D exact et ESC assez large : « ok » possible.
+- [x] Hélices classiques : aucun résultat ne change sur le catalogue d'avant.
+- [x] `profil_3d: false` ou un champ mal écrit : refusés dans le catalogue.
+- [x] Les quatre pièces sont au catalogue, avec les valeurs ci-dessus ; contrôle du catalogue vert.
+- [x] Hélice ajoutée ou corrigée par le pilote : la case se coche, se décoche, et se retrouve après fermeture, puis après export et import.
+- [x] Case lue « cochée » ou « non cochée » ; zones tactiles ≥ 48 × 48 ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Fiche de la 353D et formulaire d'une hélice, nuit et terrain : captures pour le porteur.
@@ -114,3 +114,39 @@ Catalogue, Hélices, « 353D (vol 3D) » : la ligne « Hélice de vol 3D » est 
 Types, lint et export Android + iOS : verts. `expo-doctor` : 20/20. `npm test` : 94 suites, 4 442 tests verts.
 
 **Non vérifié sur appareil** : captures de la fiche 353D et du formulaire, nuit et terrain, à faire avant la PR.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Commit relu : 226ba07, réuni avec `develop` (020a compris).
+
+| Contrôle | Résultat |
+|---|---|
+| Tests | 96 suites, 4 548 tests verts, dont 3 ajoutés par la QA |
+| Types, lint | verts |
+| Export Android + iOS, `expo-doctor` | verts ; lancés avant l'ajout des 3 tests, le code n'a pas changé depuis |
+| Comparaison avant / après, refaite par la QA | 87 moteurs × 126 hélices × 6 nombres d'éléments × 4 couples ESC et batterie : 263 088 builds, aucun écart (poussée, rapport, temps dans deux styles, courant maximal, 8 contrôles) |
+| Quatre hélices 3D sur ces mêmes builds | 8 352 builds : aucune poussée, aucun rapport, aucun « ok » aux contrôles 4 et 8 ; temps « très approximative » ou manquant |
+| Pièces | les quatre hélices sont conformes au tableau de cette fiche et au 041-6 |
+| Textes | les quatre textes sont ceux du PO, mot pour mot |
+| Sauvegarde | fichier de version 1 toujours lu ; `false` accepté seulement dans la correction d'une hélice |
+
+**Tests ajoutés** : 200 moteurs tirés au hasard (sans essai 3D : ni poussée ni « ok » ; mêmes essais passés en 3D : poussée et courant de l'hélice classique) ; profil dans une sauvegarde de version 1, accepté ou refusé selon la pièce.
+
+**Contre-épreuves**, code rétabli après chacune :
+
+| Code cassé | Tests en échec |
+|---|---|
+| `poussee.ts` : profil ignoré | 8 |
+| `courant-max.ts` : essais d'un autre profil comptés (BUG-008) | 1 |
+| `courant-prudent.ts` : sans le refus 3D | 7 |
+| `format.ts` : `false` refusé dans une correction | 2 |
+| `correction.ts` : `false` laissé dans la pièce | 2 |
+
+**Règle du BUG-008** : le changement est juste. Il ne retire un « ok » ou n'en permet un que si le moteur a un essai 3D, ou si l'hélice est 3D ; aucun moteur du catalogue n'a d'essai 3D aujourd'hui.
+
+**Captures** (version web, nuit et terrain, 412 et 320 de large, et 320 avec police × 2) : fiche de la 353D, fiche corrigée, formulaires de correction et d'ajout. Aucun débordement mesuré ; ligne de la case haute de 56 au moins.
+
+**Remarques** : aucune bloquante ni importante.
+- Mineur, pour le PO : « Oui » et « Non » (`commun.oui`, `commun.non`) ne sont pas encore validés.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra, lecture par TalkBack, CI. Les pages des fabricants n'ont pas été relues pendant cette passe : valeurs comparées au relevé du 041-6.
