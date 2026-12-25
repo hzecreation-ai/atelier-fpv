@@ -149,3 +149,4 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Même règle, moteur sans aucun essai | OK gardé jusqu'à 3 pales ; au-delà, fiche × 1,2 par pale | [P] | choix du projet ; suppose une fiche mesurée avec 3 pales | BUG-007 (CAL-5) | non |
 | Limite acceptée : pas plus petit mais plus gourmand | non détecté ; couvert par les 20 % de l'ESC dans le seul cas connu, pas par le contrôle 8 | [P] | AF2207.5 1960KV : 42,81 A en 5,1 × 3,6, 38,59 A en 5,1 × 4 (essais Axisflying) | BUG-007 (CAL-5) | non |
 | Contrôles 4 et 8 : S de la batterie inconnu, ou hélice impossible à comparer | alerte possible, jamais OK | [P] | choix du projet : pas de OK quand une donnée manque | 038 (CAL-5) | non |
+| Pièce introuvable ou illisible à la validation d'un build | aucun quad créé tant qu'elle n'est pas remplacée ou retirée ; un rôle vide ne bloque pas | [P] | choix du projet : sans la fiche, poids et prix seraient faux | 020a (CAL-7) | non |
