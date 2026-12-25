@@ -185,6 +185,9 @@ it('6 000 builds au hasard : rendre une pièce illisible ne donne jamais un « o
     if (chiffres.some((c) => c !== undefined) || !prixTotal(sansPiece).incomplet) expect([...chiffres, prixTotal(sansPiece).incomplet]).toEqual([undefined, undefined, undefined, true]);
     const poussee = pousseeMaxDuBuild(sansPiece).valeur;
     if (poussee !== undefined) expect(poussee).toBe(pousseeMaxDuBuild(build).valeur);
+    // Build intact, parfois à deux batteries : pas d'exception non plus (cas vu nulle part ailleurs).
+    poidsTotal(build);
+    prixTotal(build);
   }
   // Le tirage doit atteindre tous les niveaux, sinon il ne prouve rien.
   expect(Math.min(...Object.values(vus), okApres)).toBeGreaterThan(1000);
