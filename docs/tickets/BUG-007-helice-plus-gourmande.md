@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-25 pendant la revue + QA du BUG-008, non essayé sur appareil.
 - Gravité : moyenne. L'écran dit déjà « chiffre approché » (`cal.esc.source_fiche`), mais l'avis rassure à tort.
 - Branche : `fix/BUG-007-helice-plus-gourmande` (contient le BUG-008).
-- Statut : **en revue** (2026-12-25), règle du PO codée.
+- Statut : **en revue** (2026-12-25), règle du PO codée, réponses d'avant la QA comprises (dernière section).
 
 ## Problème
 C224 1900KV en 6S, HQProp DT90MMX4 (4 pales), ESC 20 A → « ok ». La fiche, 16,1 A, est exactement l'essai publié en **3** pales. Avec 4 pales, l'estimation est de 18,5 A, soit 22,2 A avec la marge de 20 %.
@@ -182,7 +182,7 @@ Les 2 051 builds valent pour la règle D d'origine. Recompter avec cette décisi
 ## Réalisation (2026-12-25)
 - `src/domaine/calcul/courant-prudent.ts` (nouveau) : la règle. Coefficients dans `COURANT_PRUDENT` (`parametres.ts`).
 - `src/domaine/compatibilite/electrique.ts`, `refusHelice` : appelé par les contrôles 4 et 8, seulement quand ils diraient « ok » sur la fiche.
-- `src/domaine/calcul/courant-max.ts` : un essai sans courant lisible ne compte plus pour savoir si la fiche couvre le S.
+- `src/domaine/calcul/courant-max.ts` : un essai sans courant lisible interdit un « ok » sur la fiche (version corrigée, voir la dernière section).
 - `fr.json` : les trois textes, mot pour mot. `cal.donnee` n'avait ni le pas ni le nombre de pales : ajoutés avec les libellés de `cal.manquant` (« pas de l'hélice », « nombre de pales »), car cette fiche n'en fixe pas.
 - Tests : `tests/domaine/helice-gourmande.test.ts` (nouveau), tous les exemples du PO et les cas limites. `compatibilite-regles.test.ts` : règle réécrite à part, 40 000 builds sans écart. Il a trouvé un arrondi trop précoce, corrigé : un ESC exactement à la limite était refusé.
 
@@ -218,7 +218,7 @@ Ancien et nouveau code comparés sur les 8 contrôles :
 - catalogue, avec les vrais ESC et batteries puis des valeurs inventées, S inconnu et plusieurs batteries compris : 3 174 280 résultats. Seule différence : « ok » → « non vérifié », aux contrôles 4 et 8.
 - 200 000 builds au hasard aux données abîmées : aucun rouge ni orange créé ou retiré.
 
-Quand un essai n'a **aucun courant lisible**, le laisser de côté (point 1 de la règle) a deux autres effets, hors catalogue :
+**Corrigé depuis, voir la dernière section.** Quand un essai n'a **aucun courant lisible**, le laisser de côté (point 1 de la règle) a deux autres effets, hors catalogue :
 - « non vérifié » peut devenir « ok », si c'était le seul essai et qu'il était à moins de S ;
 - sous une alerte de même niveau, le complément peut passer de `source_fiche` à `source_partielle`, ou l'inverse.
 
@@ -229,7 +229,7 @@ Quand un essai n'a **aucun courant lisible**, le laisser de côté (point 1 de l
 Types et lint : 0 erreur. **62 suites, 2881 tests verts**. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé. Couverture de `src/domaine` : 100 % des lignes.
 
 ### Pour la revue
-- **Build sans hélice** : ESC et batterie passent de « ok » à « non vérifié » avec `cal.helice.non_comparable`, et `manquants` cite la pièce. Le texte dit « une dimension de ton hélice manque », alors qu'aucune hélice n'est choisie. Le PO n'a pas prévu ce cas : un texte à part serait plus juste.
+- **Réglé depuis par `a_choisir`.** Build sans hélice : ESC et batterie passent de « ok » à « non vérifié » avec `cal.helice.non_comparable`, et `manquants` cite la pièce. Le texte dit « une dimension de ton hélice manque », alors qu'aucune hélice n'est choisie. Le PO n'a pas prévu ce cas : un texte à part serait plus juste.
 - **Non vérifié sur appareil** : aucun écran n'affiche encore ces contrôles.
 
 ## Réponses du PO avant la QA (2026-12-25) [P]
@@ -271,6 +271,22 @@ Clé nouvelle, pour les contrôles 4 et 8 :
 Contrôle 8, premier cas (4 × 30 = 120 A) : 1 500 mAh 100C (150 A) → non vérifié ; 1 000 mAh 100C (100 A) → orange, inchangé.
 
 ### À vérifier avant la QA
-- [ ] Texte `cal.helice.a_choisir` mot pour mot, et ordre des refus testé avec et sans batterie.
-- [ ] Exemples ci-dessus en tests.
-- [ ] Comparaison avant et après refaite, données abîmées comprises : aucun « non vérifié » ne devient « ok », aucun rouge ni orange ne change, compléments compris.
+- [x] Texte `cal.helice.a_choisir` mot pour mot, et ordre des refus testé avec et sans batterie.
+- [x] Exemples ci-dessus en tests.
+- [x] Comparaison avant et après refaite, données abîmées comprises : aucun « non vérifié » ne devient « ok », aucun rouge ni orange ne change, compléments compris.
+
+## Réalisation des réponses d'avant la QA (2026-12-25)
+- `electrique.ts` : une seule fonction, `refuserOk`, donne les refus dans l'ordre du PO aux contrôles 4 et 8. `courant-max.ts` : essai sans courant lisible, ou liste d'essais illisible. Une liste absente ou vide reste « aucun essai ».
+- Les exemples du PO sont dans `helice-gourmande.test.ts` et **tombent tous juste**.
+- Tests adaptés : `structure-abimee.test.ts` (BUG-003 : un essai abîmé valait un essai absent, il retire maintenant le « ok » de l'ESC), `courant-max.test.ts` (5 cas d'essais abîmés), `robustesse-moteur.test.ts` (sans hélice : `a_choisir`), `compatibilite-regles.test.ts`.
+
+### Comparaison avec le code d'avant le BUG-007
+Catalogue (3 174 280 résultats) et 200 000 builds aux données abîmées, avec ou sans hélice :
+- aucun « non vérifié » ne devient « ok » ;
+- aucun rouge ni orange ne change, message et compléments compris ;
+- deux autres différences, entre deux « non vérifié » : sans hélice, `a_choisir` remplace « Donnée manquante » (voulu) ; avec plusieurs batteries et un essai illisible, le texte reste le même mais `manquants` cite aussi le courant du moteur, comme pour tout courant incertain.
+
+« Ok » perdus sur le catalogue mis à jour par le 043 : inchangés (2 047 avec essai, 1 494 sans essai). 54 paires : toujours une seule sous-estimée, de 2,2 %.
+
+### Vérifications
+8 contre-épreuves, 8 détectées. Types et lint : 0 erreur. **64 suites, 3071 tests verts**. `expo-doctor` 20/20. `expo export` Android + iOS : OK, dossier supprimé. Non vérifié sur appareil : aucun écran n'affiche ces contrôles.
