@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 043. Ticket parent : 041.
 - Branche : `feature/041-3-chassis`
-- Statut : **en revue** (2026-12-25)
+- Statut : **à corriger** (2026-12-25), revue + QA rouge
 - Réalisé en local ; CI non exécutée.
 
 ## But
@@ -143,3 +143,50 @@ Non vérifié sur appareil : aucun écran dans ce ticket. Thème, police, petit 
 3. **Manta 5, 133 g ou 175 g** : traité au BUG-009. D'abord vérifier que les deux chiffres décrivent la même version. Si oui et que rien ne tranche, la pièce passe en `retiree` ; elle n'est pas corrigée au hasard.
 
 La réponse 1 vaut de la même façon pour le **Bandolero** et le **SmoothStyle** : pas de code, caméra en « donnée manquante », contrôle 7 « non vérifié ».
+
+## Revue + QA (2026-12-25)
+
+**Verdict : rouge.** Aucun chiffre saisi n'est faux, et aucun n'est rattaché au mauvais champ. Mais deux tailles d'hélice publiées sont notées « non publiée », une largeur de caméra est déduite, une marque est fausse et des réserves manquent. Corrections de données et de fiche seulement.
+
+### Ce qui a été relu
+**Les 68 pièces**, sur la page citée : 62 en texte, 6 sur l'image Axisflying en pleine taille. Poids, hélice, entraxes, caméra et réserves relevés d'abord, puis comparés aux données par script : 60 pièces identiques, 8 écarts examinés un par un, dont 2 en faveur de la fiche (Grinderino percé en 9 et 12 mm d'après sa seconde page ; SniperX MX sans pièces imprimées). Tout le lot étant relu, la règle « une erreur trouvée : tout le lot est relu » est déjà remplie ; il reste à contrôler les corrections.
+
+Pas de confusion entre empattement et entraxe, version DC et X, taille voisine de la même page, colis et châssis. Les 52 châssis existants sont inchangés.
+
+### Bloquant
+Aucun.
+
+### Important
+1. **`chassis-sniperx-light-5`, hélice** : la page dit « fits 5.1 inch props ». Saisir `helice_conseillee_po: 5.1` et corriger la remarque « non publiée ».
+2. **`chassis-hglrc-rekon35-v2`, hélice** : la page dit « Unterstützung von 3,5-Zoll-Propellern ». Saisir `helice_conseillee_po: 3.5` et corriger la remarque.
+3. **`chassis-rvs-smolyeet35-v2`, caméra** : la page dit « Micro size or DJI HD FPV Camera », sans largeur pour la DJI. Le `20mm` est déduit, et peut donner un faux « ok ». C'est le cas du SmoothStyle, laissé vide : retirer `formats_camera` et l'écrire dans la remarque.
+4. **`chassis-smoothstyle-smoothstyle-5`, marque** : « SmoothStyle » est le nom du châssis ; la page donne « Brand : MsmoothFPV ». Corriger la marque **et l'identifiant avant la fusion** : il ne change plus ensuite. Le test `tests/domaine/chassis-041-3.test.ts` cite cet identifiant.
+5. **Réserves oubliées** :
+   - `chassis-foxeer-foxwhoop-35` : 127 g « Including all parts », et la liste du kit compte trois supports en TPU. → `poids_avec_tpu`.
+   - `chassis-impulserc-echo-5` : 121 g « carbon + hardware ». Même cas que le Vannystyle et le SmoothStyle, qui ont le code. → `poids_sans_tpu`.
+6. **Liste pour le porteur : 25 pièces, pas 20.** La ligne 1 en compte 2, la 19 en compte 4, la 20 en compte 2. Il manque aussi l'adresse de chaque page, demandée par le 041. AOS 5 EVO et AOS UL5 ne figurent pas dans le tableau des pièces laissées de côté.
+
+### Mineur
+- `chassis-armattan-beaver-5` : la page annonce aussi 16 x 19 mm. Sans lui, un tel moteur donne « à vérifier » au lieu de « ok ». Aucun moteur 16 x 19 au catalogue aujourd'hui. À ajouter dans `autres_entraxes_moteur_mm`.
+- `chassis-geprc-mark4-5` : l'introduction, commune aux quatre tailles, annonce une pile de 20 et 30,5 mm. La laisser vide est prudent, mais la remarque « non publiés pour cette taille » doit citer cette phrase.
+- `chassis-betafpv-pavo35` : le texte parle d'hélices de 3,5 pouces (« compact efficiency of 3.5-inch props »). À saisir en taille conseillée, ou à citer dans la remarque.
+- `chassis-tbs-source-two-v0-1-5` : hélice conseillée « HQ V1S 5x4.5x3 » dans les pièces recommandées. Le PodRacer a été rempli sur cette base : traiter les deux de la même façon.
+- **Manta 5 SE et Manta 5 SE V2 Squashed X** : tous les chiffres sont identiques (155 ± 5 g, 223 mm, bras de 5,5 mm). Références différentes chez Axisflying et fpv24, donc pas de doublon prouvé. Mais les Volador O3 ont été écartés pour ce même motif : dire dans la fiche pourquoi on garde les deux.
+
+### Vérifié sans défaut
+- **Doublons** : aucun nom en double après retrait des espaces, accents et majuscules ; aucune marque du lot écrite de deux façons. « HappyModel » vient d'un récepteur existant, déjà au BUG-009. MK5D Pro O3 et MK5 O4 Pro DC ont les mêmes chiffres, mais sont deux versions.
+- **Réserves posées** : toutes vraies. `pile_30_deconseillee` et `montage_croix` : aucune page du lot ne le dit.
+- **Chiffres de la fiche** : 68 pièces, 30 complètes, 19 pages de fabricant, 21, 17, 4 et 25 champs absents : exacts avant corrections.
+- **Pièces écartées, par sondage** : Lightswitch V2, Little Flipper, Switchback Pro et X Bow sans poids sur la page TBS ; Manta 5 DC à 133 g chez TBS ; XL5 V1.1 à 233 g sans TPU.
+- **Contrôles de compatibilité** : trois jeux de pièces (freestyle, course, 3,5 pouces) essayés sur tous les châssis 5 et 3,5 pouces. Niveaux plausibles ; un champ absent donne toujours « non vérifié ». Seul faux « ok » possible : la caméra du SmolYeet35.
+
+### Tests
+- Ajouté : `tests/domaine/chassis-041-3.test.ts`, 12 cas sur de vrais châssis, niveaux attendus tirés des pages.
+- **Contre-épreuve** : entraxe moteur inventé sur le GEPRC Racer, pile 30,5 ajoutée au Manta 5 Pro DC, hélice inventée sur le Mach R5 Ultra, caméra inventée sur le SmoothStyle : les 4 cas visés échouent, les 8 autres passent. Données rétablies.
+- Types, lint, tests, export et `expo-doctor` en parallèle : types et lint sans erreur, **74 suites, 3486 tests verts**, export Android et iOS réussi (dossier supprimé), `expo-doctor` 20/20. Suite relancée avec le nouveau fichier : **75 suites, 3498 tests verts**.
+
+### Non vérifié
+- Pages des fabricants pour les 49 pièces lues en boutique.
+- Photo de balance du Manta 5 Pro DC (217,7 g) et 168 g de la version Standard du MK5D : cités en remarque seulement.
+- Autres pièces laissées de côté : leur adresse n'est pas dans la fiche.
+- CI non exécutée. Appareil : sans objet, aucun écran.
