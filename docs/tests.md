@@ -231,6 +231,11 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 |---|---|
 | `tests/domaine/catalogue-moteurs-51466.test.ts` | neuf tableaux comparés au relevé de la QA (plein gaz et sommes) ; rapport, courant et temps de vol calculés à la main ; ESC de 50 et 60 A ; moteur laissé sans tableau ; dans tout le catalogue, aucun essai ne répète trois mesures d’un autre moteur |
 
+### VTX et unités vidéo (ticket 041-4)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-vtx.test.ts` | chaque VTX du catalogue dans un build 6S : alerte, « non vérifié » ou ok comparés à une règle réécrite à part ; unité avec caméra sans format publié : jamais « ok » ; caméra et VTX comptés une seule fois ; O4 Wide Pro ok en 2S et 3S seulement. Ne dépend pas du nombre de pièces |
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|
