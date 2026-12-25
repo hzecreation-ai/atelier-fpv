@@ -32,6 +32,18 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
 
+### Base de données locale (ticket 009)
+Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/donnees/base.test.ts` | transactions (retour arrière au milieu, transactions imbriquées), écritures concurrentes, opération après la fin, transaction bloquée annulée après 10 s d'inactivité, long import non coupé, écriture tardive ou en cours au moment de l’annulation |
+| `tests/donnees/migrations.test.ts` | base vide → toutes les tables, colonnes conformes à `src/donnees/tables.ts`, migration rejouée sans effet, échec au milieu, base plus récente refusée |
+| `tests/donnees/depots.test.ts` | chaque dépôt, contraintes, archivage ou suppression, « +1 / -1 », opérations multi-lignes annulées en entier, valeurs hostiles (SQL dans les champs), JSON abîmé écarté et signalé |
+| `tests/donnees/ouverture.test.ts` | adaptateur expo-sqlite avec un **faux** module natif (branché sur sql.js) : réglages, ouverture unique, nouvel essai après échec |
+| `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
+| `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
+
 ### Moteur : poids, prix, poussée, rapport (ticket 002)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -74,3 +86,11 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `src/catalogue/verification.test.ts` | **tout le catalogue livré** (schéma, identifiants uniques, source, unités plausibles) ; chaque contrôle détecte bien un cas fautif |
 | `src/catalogue/schema.test.ts` | pièce minimale acceptée dans les neuf catégories ; pièces mal formées refusées |
 | `src/catalogue/chargeur.test.ts` | recherche sans accents ni casse, filtres, pièces retirées, présence de chaque catégorie |
+
+### Cartes tout-en-un (ticket 034, ADR 0011)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/modele/build.test.ts` | `rolesCouverts` et `pieceQuiAssure` : rôle posé, rôle intégré, priorité à la pièce posée à part, données abîmées |
+| `src/domaine/calcul/poids.test.ts`, `prix.test.ts` | complétés : carte comptée une fois, rôle intégré jamais signalé, rôle aussi posé à part compté |
+| `src/catalogue/schema.test.ts`, `verification.test.ts` | complétés : `roles_integres`, `courant_continu_a` et `format` acceptés ou refusés ; poids d'un `fc` jusqu'à 100 g |
+| `tests/domaine/cartes-tout-en-un.test.ts` | whoop avec AIO, AIO avec unité caméra + VTX, AIO avec ESC séparé, calculés à la main ; rôles intégrés absurdes ; types lus par les contrôles 4 et 7 ; pièces du schéma assignables à `Piece` |

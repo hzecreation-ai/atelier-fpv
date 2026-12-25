@@ -14,7 +14,8 @@ const POIDS_G: Readonly<Record<CategoriePiece, Bornes>> = {
   moteur: [1, 80],
   helice: [0.1, 15],
   esc: [1, 60],
-  fc: [1, 40],
+  // Jusqu'aux cartes tout-en-un et aux piles FC + ESC à poids unique (ADR 0011).
+  fc: [1, 100],
   batterie: [5, 700],
   camera: [0.5, 60],
   vtx: [0.5, 60],
