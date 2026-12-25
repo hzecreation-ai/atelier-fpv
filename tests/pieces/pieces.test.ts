@@ -181,6 +181,12 @@ describe('listes et recherche', () => {
     expect(pieces.rechercher('ete', { categorie: 'helice' })).toEqual([]);
   });
 
+  it('virgule décimale et guillemets courbes : même règle que le catalogue, pièces ajoutées comprises', async () => {
+    await depots.piecesPerso.creer({ ...AJOUTEE, nom: 'Été 2306.5 5.1"' });
+    const pieces = await charger();
+    for (const texte of ['2306,5', 'été, 2306', '5,1”']) expect(noms(pieces.rechercher(texte))).toEqual(['Été 2306.5 5.1"']);
+  });
+
   it.each(['', 'hélios', '  ECUREUIL 22 ', 'minimale', 'zzz'])('sans donnée du pilote, « %s » donne les pièces de la recherche du catalogue', async (texte) => {
     const ids = (liste: { id: string }[]) => liste.map(({ id }) => id).sort();
     const pieces = (await charger()).rechercher(texte).map(({ piece }) => piece);

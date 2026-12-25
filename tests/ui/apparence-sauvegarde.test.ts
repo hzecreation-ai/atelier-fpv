@@ -1,9 +1,10 @@
 /**
- * Le choix nuit / terrain appartient au téléphone (ticket 012) : il n'est pas dans la
- * sauvegarde, et un import ne le change pas.
+ * Le choix nuit / terrain (ticket 012) et le filtre de taille du catalogue (ticket 013)
+ * appartiennent au téléphone : ils ne sont pas dans la sauvegarde, et un import ne les change pas.
  */
 import { exporterSauvegarde } from '@/sauvegarde/export';
 import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
+import { enregistrerTaille, lireTaille } from '@/ui/catalogue/taille';
 import { enregistrerApparence, lireApparence } from '@/ui/theme/stockage';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
@@ -35,8 +36,10 @@ it('absent du fichier de sauvegarde, inchangé par un import', async () => {
     ).contenu;
 
   enregistrerApparence('nuit');
+  enregistrerTaille('toutes');
   const enNuit = await exporter();
   enregistrerApparence('terrain');
+  enregistrerTaille('65mm');
   const enTerrain = await exporter();
   expect(enTerrain).toBe(enNuit);
 
@@ -44,4 +47,5 @@ it('absent du fichier de sauvegarde, inchangé par un import', async () => {
   if (!analyse.valide) throw new Error(analyse.refus);
   await importerSauvegarde(depots, analyse, { cheminsPhotos: new Map(), maintenant: DATE });
   expect(lireApparence()).toBe('terrain');
+  expect(lireTaille()).toBe('65mm');
 });

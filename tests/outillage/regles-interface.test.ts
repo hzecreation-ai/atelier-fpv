@@ -60,7 +60,7 @@ const fichiers = ['app', 'src/ui'].flatMap((dossier) =>
 );
 
 it('trouve bien les fichiers des écrans', () => {
-  expect(fichiers).toEqual(expect.arrayContaining(['app/(onglets)/plus.tsx', 'src/ui/composants/Bouton.tsx']));
+  expect(fichiers).toEqual(expect.arrayContaining(['app/(onglets)/plus/index.tsx', 'src/ui/composants/Bouton.tsx']));
 });
 
 it.each(fichiers)('%s', (fichier) => {

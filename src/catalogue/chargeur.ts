@@ -53,12 +53,20 @@ export interface Catalogue {
   ): PieceCatalogueDe<C>[];
 }
 
-/** Minuscules, sans accents, espaces réduits. */
+/**
+ * Forme commune du texte cherché et des noms : minuscules, sans accents, espaces réduits, apostrophes et
+ * guillemets droits (le clavier d'un iPhone les courbe). Entre deux chiffres, une virgule vaut un point
+ * (« 2306,5 ») ; ailleurs, elle sépare deux mots (« xing, 2306 »).
+ */
 export function normaliser(texte: string): string {
   return texte
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    .replace(/[‘’‚‛′]/g, "'")
+    .replace(/[“”„‟″]/g, '"')
+    .replace(/(\d),(?=\d)/g, '$1.')
+    .replace(/,/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

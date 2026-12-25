@@ -93,6 +93,8 @@ export const AGRANDISSEMENT_MAX: Partial<Record<VarianteTexte, number>> = {
 export const ESPACES = { esp1: 4, esp2: 8, esp3: 12, esp4: 16, esp5: 20, esp6: 24, esp7: 32, esp8: 48 } as const;
 export const MARGE_ECRAN = 20;
 export const ECART_SECTIONS = 28;
+/** Marge au-dessus et au-dessous du texte d'un rang de liste (planche 013 à 015). */
+export const MARGE_RANG = 10;
 
 export const RAYONS = { grand: 32, groupe: 24, scanner: 20, commande: 16, petit: 12 } as const;
 
