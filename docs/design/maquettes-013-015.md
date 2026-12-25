@@ -303,12 +303,19 @@ Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une
 | `courant_autre_essai` | Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché. |
 | `pile_30_deconseillee` | Le fabricant déconseille une pile de 30,5 mm sur ce châssis. |
 | `poids_a_20g` (batterie) | Poids annoncé à ± 20 g par le fabricant. Pèse ta batterie si tu peux. |
-| `pas_contradictoire` | Pas de l'hélice : une autre source annonce une valeur différente. |
+| `poids_a_10g` (châssis) | Poids annoncé à ± 10 g par le fabricant. Pèse ton châssis si tu peux. |
+| `pas_contradictoire` | Pas de l'hélice à vérifier : une autre valeur est aussi annoncée. |
 | `format_ambigu` | Taille de caméra non indiquée : la largeur publiée n'est pas claire. |
 | `support_19` | Un support permet de la fixer en 19 mm. |
 | `alimentation` | Alimentation particulière : vérifie la tension demandée sur la page source. |
 | `autre_entraxe` | Accepte aussi un autre entraxe : vérifie sur la page source. |
-| `poids_approche` | Poids approximatif, d'après le fabricant. |
+| `courant_esc_ambigu` (carte avec ESC intégré) | Courant continu de l'ESC intégré non indiqué : la page source n'est pas claire. N'entre une valeur que si elle est donnée comme continue. |
+| `decharge_max` (batterie) | Taux de décharge (C) non indiqué : le fabricant ne publie qu'un maximum. Ne l'entre pas comme une valeur continue. |
+| `vtx_walksnail` (caméra) | Caméra numérique à brancher sur un VTX Walksnail Avatar, qui l'alimente. |
+| `montage_croix` (châssis) | Ce châssis ne prend que les cartes à fixation en croix. Les hélices HQProp de 35 mm ne passent pas. |
+| `piece_arretee` | Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu dois l'acheter, vérifie d'abord qu'elle se trouve encore. |
+| `poids_sans_nacelle` (châssis) | Poids sans la nacelle de caméra ni le dissipateur. Si tu les montes, ajoute leur poids dans « Divers » : il est sur la page source. |
+| `poids_approche` | Poids approximatif, d'après la page source. |
 | `poids_sans_antenne` / `poids_avec_antenne` | Poids sans antenne. / Poids avec antenne. |
 | `poids_sans_cable` | Poids sans câble. |
 | `poids_recepteur_seul` | Poids du récepteur seul. |

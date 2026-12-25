@@ -29,7 +29,8 @@ export const FACTEURS_STYLE_VOL: Readonly<Record<StyleVol, number>> = {
  * PO 2026-12-25) [P]. Choisie d'après la façon dont le courant est obtenu, pas d'après la qualité :
  * - `dans_tableau` : entre deux mesures du tableau de poussée ;
  * - `sous_tableau` : sous la première mesure, où le calcul est le plus souvent prudent ;
- * - `repli` : aucun tableau utilisable.
+ * - `repli` : aucun tableau utilisable, ou hélice de whoop.
+ * Le haut du tableau monte jusqu'à la valeur centrale du repli si elle le dépasse (ticket 040).
  * Le bas est large : la vidéo et le FC ne sont pas comptés, et le banc est souvent optimiste.
  */
 export const MARGE_TEMPS_VOL = {
@@ -45,6 +46,12 @@ export const MARGE_TEMPS_VOL = {
  */
 export const PUISSANCE_STATIONNAIRE_W_PAR_KG = { grande_helice: 250, petite_helice: 300 } as const;
 export const GRANDE_HELICE_DES_PO = 4;
+
+/**
+ * Sous ce diamètre (limite exclue), le temps de vol vient toujours du repli, même avec un tableau : le
+ * banc y donne parfois des temps très éloignés des vols publiés (besoins §7, ticket 040, PO 2026-12-25) [P].
+ */
+export const HELICE_WHOOP_SOUS_PO = 2;
 
 /** Tension nominale d'un élément, pour le repli (besoins §7) [P] ; gardée aussi pour les LiHV, par prudence. */
 export const TENSION_NOMINALE_ELEMENT_V = 3.7;

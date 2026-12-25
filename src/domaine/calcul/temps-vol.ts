@@ -4,6 +4,7 @@ import {
   CAPACITE_UTILISABLE,
   FACTEURS_STYLE_VOL,
   GRANDE_HELICE_DES_PO,
+  HELICE_WHOOP_SOUS_PO,
   MARGE_TEMPS_VOL,
   NOMBRE_MOTEURS,
   PUISSANCE_STATIONNAIRE_W_PAR_KG,
@@ -28,6 +29,11 @@ export interface TempsVol extends Estimation {
  * capacité utilisable (Ah) ÷ (courant stationnaire × 4 × facteur de style) × 60 × `facteurCorrection`.
  * Sans courant lisible dans un tableau : repli par puissance moyenne par kilo, « tres_approximative »,
  * avec dans `manquants` ce qui a empêché le vrai calcul.
+ *
+ * Deux règles du ticket 040 (PO, 2026-12-25) :
+ * - hélice de moins de `HELICE_WHOOP_SOUS_PO` : repli toujours, sans rien citer, car un tableau n'y changerait rien ;
+ * - sinon, si la valeur centrale du repli dépasse le haut du tableau, elle devient le haut.
+ * Les blocages de `courantStationnaire` (quad trop lourd, courant inconnu) passent avant.
  *
  * `facteurCorrection` : recalage par quad d'après les vols réels, en V2 (VOL-3).
  */
@@ -70,25 +76,55 @@ export function tempsVol(build: BuildResolu, style: StyleVol | undefined, facteu
   const utilisable_ah = (capacite_mah / 1000) * CAPACITE_UTILISABLE;
   const communs = { utilisable_pct: sansBruit(CAPACITE_UTILISABLE * 100), capacite_mah };
 
-  if (courant.valeur !== undefined && courant.lecture) {
-    const courant_moyen_a = courant.valeur * NOMBRE_MOTEURS * facteur;
-    return enFourchette((utilisable_ah / courant_moyen_a) * 60 * facteurCorrection, MARGE_TEMPS_VOL[courant.lecture], {
-      qualite: courant.qualite,
-      manquants: courant.manquants,
-      explication: { cle: 'cal.temps_vol.tableau', parametres: { ...communs, courant_moyen_a, facteur } },
-    });
-  }
-
   const diametre_po = pieceDuRole(build, 'helice')?.caracteristiques.diametre_po;
   const taille = estPositif(diametre_po) && diametre_po >= GRANDE_HELICE_DES_PO ? 'grande_helice' : 'petite_helice';
   const puissance_w_kg = PUISSANCE_STATIONNAIRE_W_PAR_KG[taille] * facteur;
   const energie_wh = utilisable_ah * s * TENSION_NOMINALE_ELEMENT_V;
-  const puissance_w = puissance_w_kg * (poids.valeur / 1000);
-  return enFourchette((energie_wh / puissance_w) * 60 * facteurCorrection, MARGE_TEMPS_VOL.repli, {
+  const repli_min = (energie_wh / (puissance_w_kg * (poids.valeur / 1000))) * 60 * facteurCorrection;
+
+  if (estPositif(diametre_po) && diametre_po < HELICE_WHOOP_SOUS_PO) {
+    return enFourchette(repli_min, MARGE_TEMPS_VOL.repli, {
+      qualite: 'tres_approximative',
+      manquants: [],
+      explication: {
+        cle: 'cal.temps_vol.petite_helice',
+        parametres: { ...communs, puissance_w_kg, diametre_po: HELICE_WHOOP_SOUS_PO },
+      },
+    });
+  }
+
+  if (courant.valeur !== undefined && courant.lecture) {
+    const courant_moyen_a = courant.valeur * NOMBRE_MOTEURS * facteur;
+    const parametres = { ...communs, courant_moyen_a, facteur };
+    const temps = enFourchette((utilisable_ah / courant_moyen_a) * 60 * facteurCorrection, MARGE_TEMPS_VOL[courant.lecture], {
+      qualite: courant.qualite,
+      manquants: courant.manquants,
+      explication: { cle: 'cal.temps_vol.tableau', parametres },
+    });
+    return elargirAuRepli(temps, sansBruit(repli_min), parametres);
+  }
+
+  return enFourchette(repli_min, MARGE_TEMPS_VOL.repli, {
     qualite: 'tres_approximative',
     manquants: courant.manquants,
     explication: { cle: 'cal.temps_vol.repli', parametres: { ...communs, puissance_w_kg } },
   });
+}
+
+/**
+ * Temps lu dans le tableau, dont le haut monte jusqu'au repli s'il le dépasse strictement. La valeur
+ * centrale et le bas restent ceux du tableau : un temps trop long pousserait à vider la batterie.
+ */
+function elargirAuRepli(temps: TempsVol, repli_min: number, parametres: Explication['parametres']): TempsVol {
+  if (!temps.fourchette_min || !estPositif(repli_min) || repli_min <= temps.fourchette_min.haute) {
+    return temps;
+  }
+  return {
+    ...temps,
+    qualite: 'tres_approximative',
+    fourchette_min: { ...temps.fourchette_min, haute: repli_min },
+    explication: { cle: 'cal.temps_vol.tableau_incertain', parametres: { ...parametres, repli_min } },
+  };
 }
 
 interface BatterieLue {

@@ -62,6 +62,19 @@ describe('quads complets du catalogue', () => {
   });
 });
 
+// Ticket 040 : seul le haut de l'AF2207.5 change, 1,28 Ah × 22,2 V ÷ (500 W/kg × 0,7181 kg) × 60.
+it.each([
+  [BLACKBIRD, 6.1351, 7.9756, 'tableau', 'approchee'],
+  [XING_E_4S, 4.1245, 5.3619, 'tableau', 'approchee'],
+  [AF2207_5, 2.1627, 4.7486, 'tableau_incertain', 'tres_approximative'],
+] as const)('$nom : fourchette du temps de vol', (build, valeur, haute, texte, qualite) => {
+  const temps = tempsVol(build, 'freestyle');
+  expect(temps).toMatchObject({ qualite, explication: { cle: `cal.temps_vol.${texte}` } });
+  expect(temps.valeur).toBeCloseTo(valeur, 3);
+  expect(temps.fourchette_min?.basse).toBeCloseTo(valeur * 0.75, 3);
+  expect(temps.fourchette_min?.haute).toBeCloseTo(haute, 3);
+});
+
 // Cartes tout-en-un : ESC, récepteur et parfois VTX sont comptés dans le poids de la carte.
 const WHOOP_65 = buildDuCatalogue('65 mm 1S', [
   'chassis-betafpv-air65-ii', 'moteur-betafpv-0702-freestyle-2026-25000kv', 'helice-gemfan-1207-3',
@@ -77,17 +90,18 @@ const WHOOP_45MM_2S = buildDuCatalogue('45 mm 2S, DJI O4', [
   'fc-geprc-taker-f405-20a-elrs', 'batterie-gnb-hv-2s-350-70c', 'vtx-dji-o4-air-unit',
 ]);
 
+// Temps par le repli, même avec un tableau (ticket 040) : Ah × S × 3,7 V ÷ (600 W/kg × poids) × 60.
 describe('whoops complets du catalogue', () => {
   it.each<[string, BuildResolu, { poids_g: number; poussee_g: number; courant_a: number; lecture: string; minutes: number }]>([
     // 2,65 + 4 × 1,5 + 4 × 0,15 + 3,76 + 8,2 + 1,45 ; 4 × 28,8 g ;
-    // 5,665 g par moteur : 0,57 + (2,165 ÷ 3) × 0,4 ; 0,256 Ah ÷ (× 4 × 2) × 60
-    [WHOOP_65.nom, WHOOP_65, { poids_g: 22.66, poussee_g: 115.2, courant_a: 0.858667, lecture: 'dans_tableau', minutes: 2.23602 }],
+    // 5,665 g par moteur : 0,57 + (2,165 ÷ 3) × 0,4 ; 0,9472 Wh
+    [WHOOP_65.nom, WHOOP_65, { poids_g: 22.66, poussee_g: 115.2, courant_a: 0.858667, lecture: 'dans_tableau', minutes: 4.18005 }],
     // 4 + 4 × 1,88 + 4 × 0,24 + 4,1 + 14,1 + 1,8 ; 4 × 47,7 g ;
-    // 8,12 g : 0,69 + (1,02 ÷ 5,3) × 0,56 ; 0,464 Ah
-    [WHOOP_75.nom, WHOOP_75, { poids_g: 32.48, poussee_g: 190.8, courant_a: 0.797774, lecture: 'dans_tableau', minutes: 4.36214 }],
+    // 8,12 g : 0,69 + (1,02 ÷ 5,3) × 0,56 ; 1,7168 Wh
+    [WHOOP_75.nom, WHOOP_75, { poids_g: 32.48, poussee_g: 190.8, courant_a: 0.797774, lecture: 'dans_tableau', minutes: 5.28571 }],
     // 7,73 + 4 × 3,45 + 4 × 0,43 + 7 + 17 + 8,2 ; 4 × 125 g ;
-    // 13,8625 g, sous la première mesure : 1,7 × 13,8625 ÷ 56 ; 0,28 Ah
-    [WHOOP_45MM_2S.nom, WHOOP_45MM_2S, { poids_g: 55.45, poussee_g: 500, courant_a: 0.420826, lecture: 'sous_tableau', minutes: 4.99018 }],
+    // 13,8625 g, sous la première mesure : 1,7 × 13,8625 ÷ 56 ; 2,072 Wh
+    [WHOOP_45MM_2S.nom, WHOOP_45MM_2S, { poids_g: 55.45, poussee_g: 500, courant_a: 0.420826, lecture: 'sous_tableau', minutes: 3.7367 }],
   ])('%s', (_nom, build, attendu) => {
     expect(poidsTotal(build).avecBatterie).toMatchObject({ manquants: [] });
     expect(poidsTotal(build).avecBatterie.valeur).toBeCloseTo(attendu.poids_g, 6);

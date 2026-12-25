@@ -25,8 +25,10 @@ describe('règle 1 : quad plus lourd que la poussée du tableau', () => {
   it('6 100 g, saisie 3 000 g : par le tableau', () => {
     // 1 525 g ; 9 + 925 ÷ 1 050 × 31 = 36,30952 A ; 1,04 ÷ (× 8) × 60
     const temps = tempsVol(pesant(6100, 3000), 'freestyle');
-    expect(temps).toMatchObject({ qualite: 'exacte', explication: { cle: 'cal.temps_vol.tableau' } });
     expect(temps.valeur).toBeCloseTo(0.21482, 4);
+    // Haut : repli, 23,088 Wh ÷ (500 W/kg × 6,1 kg) × 60 (ticket 040)
+    expect(temps).toMatchObject({ qualite: 'tres_approximative', explication: { cle: 'cal.temps_vol.tableau_incertain' } });
+    expect(temps.fourchette_min?.haute).toBeCloseTo(0.45419, 4);
   });
 
   it('poids ÷ 4 égal à la dernière mesure : par le tableau ; juste au-dessus : aucun chiffre', () => {

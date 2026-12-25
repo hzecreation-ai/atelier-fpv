@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "recepteur-geprc-elrs-nano",
@@ -12,6 +12,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-nano-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -27,6 +29,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-nano-2-4g-pa100-receiver/",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -42,6 +45,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-nano-915m-v3-receiver/",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -57,6 +61,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-nano-915m-pa500-receiver/",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -72,6 +77,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-nano-dual-2-4g-c3-true-diversity-receiver/",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -87,6 +93,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-nano-915m-2-4g-dual-band-receiver/",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -102,6 +109,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-915m-2-4g-c3-gemini-xrossband-receiver/",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -117,6 +125,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-elrs-dual-915m-diversity-receiver/",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -189,6 +198,7 @@
         "url": "https://www.team-blacksheep.com/product/crossfire-nano-rx",
         "urls_complementaires": ["https://pyrodrone.com/products/tbs-crossfire-nano-rx"],
         "remarque": "Poids du récepteur seul, d'après la boutique.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -232,6 +242,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/radiomaster-rp2-elrs-2-4ghz-nano-receiver-w-ceramic-antenna",
         "remarque": "Poids avec antenne intégrée.",
+        "reserves": ["poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -247,6 +258,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/radiomaster-rp4td-elrs-2-4ghz-diversity-receiver",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -262,6 +274,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/radiomasterxr1-nano-multi-frequency-expresslrs-receiver-choose-antenna-1",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -291,6 +304,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/radiomasterxr3-nano-multi-frequency-antenna-diversity-expresslrs-receiver-choose-antenna",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -306,6 +320,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/betafpv-elrs-nano-receiver-2-4ghz",
         "remarque": "Poids du récepteur seul.",
+        "reserves": ["poids_recepteur_seul"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -321,6 +336,7 @@
         "type": "fabricant",
         "url": "https://www.happymodel.cn/index.php/2023/07/29/es900-dual-rx-elrs-diversity-receiver-915mhz-868mhz-long-range-receiver/",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -336,6 +352,7 @@
         "type": "fabricant",
         "url": "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -365,6 +382,7 @@
         "type": "fabricant",
         "url": "https://www.happymodel.cn/index.php/2022/11/07/2-4g-elrs-ep1-ep2-ep1dual-tcxo-receiver/",
         "remarque": "Poids sans antenne.",
+        "reserves": ["poids_sans_antenne"],
         "verifie_le": "2026-12-25"
       }
     }

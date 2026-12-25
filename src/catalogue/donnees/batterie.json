@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.4",
+  "versionCatalogue": "2026.12.5",
   "pieces": [
     {
       "id": "batterie-tattu-r-line-v6-6s-1300-160c-st",
@@ -16,6 +16,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-v6-1300mah-6s-160c-22-2v-st-lipo-battery-with-xt60-plug/",
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -149,6 +151,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1400mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -168,6 +171,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1800mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -187,6 +191,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1300mah-4s-14-8v-150c-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -206,6 +211,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1300mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -225,6 +231,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1500mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -244,6 +251,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-pizza-series-1350mah-22-2v-6s-150c-lipo-battery",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -263,6 +271,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-pizza-series-v2-0-1200mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -282,6 +291,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1050mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -301,6 +311,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1400mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -320,6 +331,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1550mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -339,6 +351,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-black-series-1100mah-22-2v-6s-130c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -358,6 +371,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/2-packs-cnhl-black-series-v2-0-1300mah-22-2v-6s-130c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -377,6 +391,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/2-packs-cnhl-black-series-v2-0-1500mah-22-2v-6s-130c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -396,6 +411,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-black-series-v2-0-1300mah-14-8v-4s-130c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -415,6 +431,7 @@
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1500mah-14-8v-4s-120c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -472,6 +489,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-95c-650mah-4s1p-xt30-plug-lipo-battery.html",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -491,6 +509,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-650mah-4s-15-2v-95c-lipo-battery-long-pack-with-xt30-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -510,6 +529,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-750mah-4s-95c-14-8v-r-line-g-tech-lipo-battery-pack-with-xt30-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -529,6 +549,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-750mah-4s-95c-15-2v-r-line-hv-lipo-battery-pack-with-xt30-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -548,6 +569,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-850mah-14-8v-95c-4s1p-lipo-battery-pack-with-xt30-plug.html",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -567,6 +589,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-850mah-4s-95c-15-2v-hv-lipo-battery-long-pack-with-xt30-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -586,6 +609,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-1000mah-4s-160c-14-8v-lipo-battery-xt30-plug-r-line-6-0/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -605,6 +629,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-550mah-22-2v-95c-6s-1p-lipo-battery-pack-with-xt30-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Le tableau imprime 11,1 V ; le titre (22,2 V) et la configuration confirment 6S.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -624,6 +649,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-rl-95c-650-6s1p-xt30.html",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -643,6 +669,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-850mah-6s-95c22-8v-hv-lipo-battery-long-pack-with-xt30-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -662,6 +689,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1050mah-6s-22-2v-150c-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -735,6 +763,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-storm2-0-4s-850-2000mah-150c-lipo-battery/",
         "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -753,6 +782,7 @@
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/",
         "remarque": "Taux de décharge non saisi : la fiche annonce 150C comme un maximum, sans taux continu.",
+        "reserves": ["decharge_max"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1178,6 +1208,7 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/dogcom-330mah-1s-3-8v-hv-95c-micro-drone-lipo-battery-bt2-0",
         "remarque": "Poids approximatif.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },

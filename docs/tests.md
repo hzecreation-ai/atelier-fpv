@@ -81,6 +81,12 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; remarques M1 et M2 et BUG-003, corrigés au 038 |
 | `tests/i18n/textes-calcul.test.ts` | complété : textes du temps de vol, rappel de sécurité mot pour mot |
 
+### Temps de vol selon la taille d'hélice (ticket 040)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/temps-vol-helices.test.ts` | exemples du PO, vols publiés dans la fourchette, limite de 2 pouces, repli égal au haut du tableau, diamètre illisible, donnée manquante gardée quand le haut est élargi, blocages des whoops, textes mot pour mot ; sur chaque tableau du catalogue et dans les trois styles, minutes jamais croissantes avec le poids et sans saut là où le repli prend le dessus |
+| `tests/domaine/catalogue-builds.test.ts` | fourchette des témoins 5 pouces : BlackBird V4 et XING-E Pro inchangés, haut de l'AF2207.5 élargi |
+
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -161,6 +167,16 @@ Passe du 2026-12-25 : **rouge**, deux pièces en double après la réunion avec 
 | `tests/domaine/catalogue-builds-3-5-pouces.test.ts` | trois quads du catalogue livré (4S, 6S, 6S avec AIO) : poids, rapport, courant et temps de vol calculés à la main, niveaux des 8 contrôles ; exemples du PO du BUG-008 (moteur essayé seulement à moins de S : jamais « ok ») |
 
 Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces pièces : hélice de chaque tableau, rendement, courant maximal jamais sous l'essai.
+
+### Réserves du catalogue (ticket 043, ADR 0005)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/schema.test.ts` | codes connus acceptés ; liste vide, doublon et code inconnu refusés |
+| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 15 batteries Tattu à ± 20 g, et aucune autre |
+| `src/catalogue/chargeur.test.ts` | la TAKER F405 20A sort au filtre 75 mm, pas au filtre 3,5 pouces |
+| `tests/i18n/textes-reserves.test.ts` | textes identiques, mot pour mot, au §8 de `docs/design/maquettes-013-015.md` |
+
+Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page source.
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
