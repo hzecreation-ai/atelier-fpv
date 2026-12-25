@@ -642,12 +642,14 @@
       "classes": ["75mm"],
       "poids_g": 13.3,
       "caracteristiques": {
+        "tension_min_v": 3.7,
+        "tension_max_v": 13.2,
         "roles_integres": ["camera"]
       },
       "source": {
         "type": "boutique",
         "url": "https://shop.iflight.com/DJI-O4-Air-Unit-Pro3801",
-        "remarque": "Poids caméra comprise. Format et alimentation non remplis.",
+        "remarque": "Poids caméra comprise. Module caméra de 20,5 x 14 mm : format non rempli.",
         "verifie_le": "2026-12-25"
       }
     }
