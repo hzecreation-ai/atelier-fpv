@@ -55,8 +55,8 @@ function rolesIntegres<const R extends readonly string[]>(roles: R) {
     .refine((liste) => new Set(liste).size === liste.length, { message: 'rôle intégré en double' });
 }
 
-/** Classes de quads du catalogue de départ (décision D10). */
-export const classeQuad = z.enum(['5po', '3.5po', '65mm', '75mm']);
+/** Tailles de quad (décisions D10 et D21), dans l'ordre du filtre du catalogue. */
+export const classeQuad = z.enum(['5po', '3.5po', '3po', '2.5po', '2po', '65mm', '75mm']);
 
 const pointPoussee = z.strictObject({
   gaz_pct: z.number().positive().max(100),
@@ -185,6 +185,7 @@ export const CODES_RESERVE = [
   'socle_a_verifier',
   'pile_30_deconseillee',
   'poids_a_20g',
+  'poids_a_15g',
   'poids_a_10g',
   'pas_contradictoire',
   'format_ambigu',

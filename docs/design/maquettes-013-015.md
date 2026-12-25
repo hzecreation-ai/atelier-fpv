@@ -121,7 +121,7 @@ Préfixes : `cat.` catalogue, `perso.` mes pièces, `build.` composition d'un bu
 | `cat.categorie.camera` / `.vtx` / `.recepteur` | Caméras / VTX / Récepteurs |
 | `cat.type.*` (sous le nom, dans la fiche) | Châssis / Moteur / Hélice / ESC / FC / Batterie / Caméra / VTX / Récepteur |
 | `cat.filtre.quad` | Quad : {taille} |
-| `cat.taille.toutes` / `.5po` / `.3_5po` / `.65mm` / `.75mm` | toutes tailles / 5 pouces / 3,5 pouces / whoop 65 mm / whoop 75 mm |
+| `cat.taille.toutes` / `.5po` / `.3_5po` / `.3po` / `.2_5po` / `.2po` / `.65mm` / `.75mm` | toutes tailles / 5 pouces / 3,5 pouces / 3 pouces / 2,5 pouces / 2 pouces / whoop 65 mm / whoop 75 mm |
 | `cat.nombre` | {n} pièce / {n} pièces |
 | `cat.vide.titre` | Aucune pièce trouvée |
 | `cat.vide.texte` | Vérifie l'orthographe ou ajoute ta propre pièce. |
@@ -320,8 +320,9 @@ Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une
 | `courant_autre_essai` | Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché. |
 | `socle_a_verifier` (moteur) | Moteur démontable : la page source ne dit pas clairement si le socle est compris. Vérifie-le avant de choisir ce moteur, et pèse le moteur complet si tu peux. |
 | `pile_30_deconseillee` | Le fabricant déconseille une pile de 30,5 mm sur ce châssis. |
-| `poids_a_20g` (batterie) | Poids annoncé à ± 20 g par le fabricant. Pèse ta batterie si tu peux. |
-| `poids_a_10g` (châssis) | Poids annoncé à ± 10 g par le fabricant. Pèse ton châssis si tu peux. |
+| `poids_a_20g` (batterie, châssis) | Poids annoncé à ± 20 g par le fabricant. Pèse la pièce si tu peux. |
+| `poids_a_15g` (batterie, châssis) | Poids annoncé à ± 15 g par le fabricant. Pèse la pièce si tu peux. |
+| `poids_a_10g` (batterie, châssis) | Poids annoncé à ± 10 g par le fabricant. Pèse la pièce si tu peux. |
 | `pas_contradictoire` | Pas de l'hélice à vérifier : une autre valeur est aussi annoncée. |
 | `format_ambigu` | Taille de caméra non indiquée : la largeur publiée n'est pas claire. |
 | `support_19` | Un support permet de la fixer en 19 mm. |
