@@ -164,7 +164,7 @@ Passe du 2026-12-25 : **rouge**, deux pièces en double après la réunion avec 
 ### Données 3,5 pouces (ticket 007)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-builds-3-5-pouces.test.ts` | trois quads du catalogue livré (4S, 6S, 6S avec AIO) : poids, rapport, courant et temps de vol calculés à la main, niveaux des 8 contrôles ; `it.failing` = BUG-008 |
+| `tests/domaine/catalogue-builds-3-5-pouces.test.ts` | trois quads du catalogue livré (4S, 6S, 6S avec AIO) : poids, rapport, courant et temps de vol calculés à la main, niveaux des 8 contrôles ; exemples du PO du BUG-008 (moteur essayé seulement à moins de S : jamais « ok ») |
 
 Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces pièces : hélice de chaque tableau, rendement, courant maximal jamais sous l'essai.
 
@@ -183,11 +183,11 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 | `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles |
 | `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre |
 | `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
-| `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée ou prévue pour moins de S), minimum, S illisible ; tableaux abîmés |
-| `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |
+| `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée, prévue pour moins de S ou essayée seulement à moins de S, BUG-008), minimum, S illisible ; tableaux abîmés |
+| `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle, et le cas hors catalogue du BUG-008 ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |
 | `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
 | `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés) ; chaque message et chaque donnée manquante s'affiche sans trou |
 | `tests/domaine/compatibilite-revue.test.ts` | revue : 3,5 pouces, whoop tout-en-un (et ses variantes) et build volontairement mauvais, calculés à la main ; chaque champ abîmé un par un (jamais « ok », jamais d'alerte inventée ni masquée) ; 0,501 mm refusé ; B1 et I1 corrigés, leurs tests réactivés |
-| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038) ; échoue si un cas prévu n'est pas atteint |
+| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038), essais seulement à moins de S (BUG-008) ; échoue si un cas prévu n'est pas atteint |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.

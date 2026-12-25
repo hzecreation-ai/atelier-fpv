@@ -81,11 +81,56 @@ describe('quads 3,5 pouces complets du catalogue', () => {
   });
 });
 
-// Essai publié avec cette hélice : 17,22 A en 2S. En 4S, le courant dépasse sans doute les 19,8 A de la fiche.
-it.failing('BUG-008 : 6000KV en 4S, un ESC de 35 A n’est pas « ok »', () => {
-  const build = buildDuCatalogue('E3 1404 6000KV 4S', [
-    'chassis-iflight-aos-3-5-v5-1', 'moteur-emax-e3-1404-6000kv', 'helice-hqprop-durable-t3-5x2-5x3',
-    'fc-geprc-taker-f722-aio-35a-32bit', 'batterie-tattu-r-line-4s-650-95c',
-  ]);
-  expect(niveaux(build).esc).not.toBe('ok');
+// BUG-008 : la fiche d'un moteur essayé seulement à moins de S que le build ne donne jamais « ok ».
+describe('BUG-008 : exemples du PO', () => {
+  const T3_5X2_5X3 = 'helice-hqprop-durable-t3-5x2-5x3';
+
+  /** ESC et batterie aux valeurs de l'exemple, le reste vient du catalogue. */
+  function controler(controle: 'esc' | 'decharge', moteur: string, helice: string, s: number, esc_a = 35) {
+    const { lignes, ...build } = buildDuCatalogue(`${moteur}, ${s}S`, [moteur, helice]);
+    const resultat = controlerCompatibilite({
+      ...build,
+      lignes: [
+        ...lignes,
+        { role: 'esc', quantite: 1, piece: { id: 'esc', categorie: 'esc', nom: 'ESC', caracteristiques: { courant_continu_a: esc_a } } } as LigneBuild,
+        { role: 'batterie', quantite: 1, piece: { id: 'batterie', categorie: 'batterie', nom: 'Batterie', caracteristiques: { s, capacite_mah: 850, c: 95 } } } as LigneBuild,
+      ],
+    }).find((r) => r.controle === controle);
+    if (!resultat) throw new Error(`Contrôle absent : ${controle}`);
+    return resultat;
+  }
+
+  it.each<[moteur: string, helice: string, s: number, esc_a: number, niveau: string, courant_a: number | null]>([
+    ['moteur-emax-e3-1404-4800kv', T3_5X2_5X3, 4, 15, 'rouge', 16.9],
+    ['moteur-emax-e3-1404-4800kv', T3_5X2_5X3, 4, 20, 'orange', 16.9],
+    ['moteur-emax-e3-1404-4800kv', T3_5X2_5X3, 4, 35, 'non_verifie', null],
+    ['moteur-emax-e3-1404-6000kv', T3_5X2_5X3, 4, 35, 'non_verifie', null],
+    ['moteur-emax-e3-1404-6000kv', 'helice-gemfan-hurricane-3520-3', 4, 35, 'non_verifie', null],
+    ['moteur-emax-e3-1404-6000kv', T3_5X2_5X3, 3, 35, 'non_verifie', null],
+    ['moteur-emax-e3-1404-4800kv', T3_5X2_5X3, 3, 35, 'ok', 16.17],
+    ['moteur-axisflying-c224-2750kv', 'helice-gemfan-hurricane-3630-3', 5, 45, 'ok', 34],
+    ['moteur-geprc-speedx2-2207e-1960kv', 'helice-hqprop-juicy-j40-5-1x4x3', 6, 55, 'ok', 44.57],
+  ])('contrôle 4 : %s, %s, %iS, ESC %i A : %s', (moteur, helice, s, esc_a, niveau, courant_a) => {
+    const { niveau: obtenu, message, complements } = controler('esc', moteur, helice, s, esc_a);
+    expect(obtenu).toBe(niveau);
+    if (courant_a !== null) {
+      expect(message.parametres).toEqual({ esc: esc_a, moteur: courant_a });
+    }
+    // Une alerte sur un minimum le dit, avec le texte déjà fixé par le PO.
+    expect(complements.some((c) => c.cle === 'cal.esc.source_partielle')).toBe(niveau === 'rouge' || niveau === 'orange');
+  });
+
+  it('contrôle 8 : 6000KV en 4S, 80,75 A pour 79,2 A au moins', () => {
+    expect(controler('decharge', 'moteur-emax-e3-1404-6000kv', T3_5X2_5X3, 4)).toMatchObject({
+      niveau: 'non_verifie', manquants: [{ donnee: 'courant_max_a' }],
+    });
+  });
+
+  it('build complet, AIO de 35 A et batterie du catalogue', () => {
+    const build = buildDuCatalogue('E3 1404 6000KV 4S', [
+      'chassis-iflight-aos-3-5-v5-1', 'moteur-emax-e3-1404-6000kv', T3_5X2_5X3,
+      'fc-geprc-taker-f722-aio-35a-32bit', 'batterie-tattu-r-line-4s-650-95c',
+    ]);
+    expect(niveaux(build).esc).toBe('non_verifie');
+  });
 });

@@ -1,5 +1,5 @@
 /**
- * Règle générale du courant moteur (PO, 2026-12-25, fiche 004) : ses 13 lignes d'exemples, puis des
+ * Règle générale du courant moteur (PO, 2026-12-25, fiches 004 et BUG-008) : ses exemples, puis des
  * tirages au hasard (graine fixe) sur ses deux conséquences pour le contrôle 4.
  */
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
@@ -57,6 +57,7 @@ describe('exemples du PO', () => {
     ['moteur « max 4S », fiche 40 A, sans tableau', { s: 6, s_max: 4, poussee: [], courant_max_a: 40 },
       [[35, 'rouge', 40, MINIMUM], [45, 'orange', 40, MINIMUM], [60, 'non_verifie']]],
     ['s_max inconnu, autre hélice en 4S seulement, fiche 40 A', { s: 6, poussee: [essai(4, AUTRE, [100, 30])], courant_max_a: 40 }, [[60, 'non_verifie']]],
+    ['BUG-008 : 40 A en 4S, fiche 50 A', { s: 6, s_max: 6, poussee: [essai(4, HELICE, [100, 40])], courant_max_a: 50 }, [[65, 'non_verifie']]],
     ['S du tableau illisible, 80 A, fiche 30 A', { s: 6, s_max: 6, poussee: [essai(undefined, HELICE, [100, 80])], courant_max_a: 30 }, [[60, 'non_verifie']]],
   ])('contrôle 4, %s', (_cas, cas, attendus) => {
     for (const [esc_a, niveau, courant_a, source] of attendus) {
@@ -136,10 +137,14 @@ describe('tirages au hasard, graine fixe', () => {
       const montee = (helice: Helice, sEssai: number, facteur: number) =>
         essai(sEssai, helice, ...[50, 75, 100].map((gaz): [number, number] => [gaz, (plein_a * facteur * sEssai * gaz) / (s * 100)]));
       const exact = chance(0.5);
+      const moinsDeS = chance(0.5);
+      // Complet : sans tableau exact, un essai au S du build ou plus, ou aucun essai (BUG-008).
+      const sMinAutre = exact || moinsDeS ? 2 : s;
       const poussee = [
         ...(exact ? [montee(HELICE, s, 1)] : []),
-        ...(chance(0.5) ? [montee(HELICE, s - 1, 1)] : []),
-        ...(chance(0.5) ? [montee(AUTRE, entier(2, s_max), entier(80, 130) / 100)] : []),
+        ...(moinsDeS ? [montee(HELICE, s - 1, 1)] : []),
+        ...(moinsDeS && !exact ? [montee(HELICE, s + 1, 1)] : []),
+        ...(chance(0.5) ? [montee(AUTRE, entier(sMinAutre, s_max), entier(80, 130) / 100)] : []),
       ];
       // Sans tableau exact, la fiche est nécessaire ; cohérente, elle dépasse tous les essais à moins de S.
       const courant_max_a = exact && chance(0.5) ? undefined : plein_a + entier(0, 5);
