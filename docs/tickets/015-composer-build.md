@@ -1,6 +1,6 @@
 # 015 — Composer un build
 
-> **En attente du porteur** : la maquette et le choix M3 ne sont pas encore validés (M2 joue aussi sur les valeurs affichées). Fiche écrite sur les propositions par défaut ; ce qui changerait sinon est isolé plus bas. Ne pas commencer les écrans avant.
+> **Validé par le porteur le 2026-12-25** : la maquette, le build créé tout de suite avec un nom provisoire (M3, D19) et la portée d'une correction (M2, D18).
 
 - Taille : M — Écran : oui — US : CAL-1 (parent P1)
 - Dépend de : 009, 012, 013 et 042 (données des corrections). « Ajouter ma pièce » demande le **014** : à passer après lui de préférence ; sinon ce lien n'est pas affiché et arrive avec le 014.
@@ -65,12 +65,6 @@ Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste
 - [ ] Le « i » s'ouvre sans choisir la pièce par erreur.
 - [ ] Police au maximum, noms longs : rien de coupé ni superposé.
 - [ ] Captures nuit et terrain jointes pour le porteur.
-
-## Si le porteur choisit autrement
-| Choix | Ce qui change |
-|---|---|
-| M3 : demander le nom d'abord | Un écran de nom avant la composition ; les règles et les critères du nom provisoire et du build effacé disparaissent |
-| M2 : seulement les prochains builds | Un ancien build affiche les valeurs du catalogue (voir 014) |
 
 ## Technique (architecte, 2026-12-25)
 - **Pièces** : listes, recherche et build résolu viennent de `src/pieces` (ADR 0012). Aucun écran n'applique une correction lui-même.
