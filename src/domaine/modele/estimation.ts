@@ -10,7 +10,9 @@ export type Qualite = 'exacte' | 'approchee' | 'saisie' | 'tres_approximative' |
 export interface DonneeManquante {
   role: RoleBuild;
   /** Nom du champ absent, ou « piece » si aucune pièce n'est choisie pour ce rôle. */
-  donnee: 'piece' | 'quantite' | 'poids_g' | 'prix_centimes' | 'poussee' | 'diametre_po' | 'pas_po' | 'pales' | 's';
+  donnee:
+    | 'piece' | 'quantite' | 'poids_g' | 'prix_centimes' | 'poussee' | 'courant_a'
+    | 'diametre_po' | 'pas_po' | 'pales' | 's' | 'capacite_mah';
   nom?: string;
 }
 

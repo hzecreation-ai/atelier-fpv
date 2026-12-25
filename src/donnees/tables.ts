@@ -1,5 +1,5 @@
 /** Description des tables et écriture/lecture génériques, partagées par les dépôts. */
-import type { Batterie, Cycle, EvenementBatterie } from '@/domaine/modele/batterie';
+import { ETATS_BATTERIE, type Batterie, type Cycle, type EvenementBatterie } from '@/domaine/modele/batterie';
 
 import type { BaseSql, ValeurSql } from './base';
 import type {
@@ -15,7 +15,8 @@ import type {
   Saisie,
 } from './types';
 
-type Codage = 'simple' | 'json';
+/** `etat` : état d'une batterie, vérifié à la lecture (sécurité : jamais un état inconnu dans l'appli). */
+type Codage = 'simple' | 'json' | 'etat';
 
 export interface Table<T> {
   nom: string;
@@ -75,7 +76,7 @@ export const TABLES: {
     nom: 'batterie',
     colonnes: {
       id: S, code: S, numero: S, nom: S, s: S, capacite_mah: S, c: S, marque: S, date_achat: S,
-      prix_centimes: S, poids_g: S, etat: S, chargee_depuis: S, cree_le: S, modifie_le: S,
+      prix_centimes: S, poids_g: S, etat: 'etat', chargee_depuis: S, cree_le: S, modifie_le: S,
     },
   },
   cycle: {
@@ -107,6 +108,9 @@ function encoder(codage: Codage, valeur: unknown): ValeurSql {
 }
 
 function decoder(codage: Codage, valeur: ValeurSql): unknown {
+  if (codage === 'etat' && !(ETATS_BATTERIE as readonly unknown[]).includes(valeur)) {
+    throw new Error('État de batterie inconnu');
+  }
   if (valeur === null) return null;
   if (codage === 'json') return JSON.parse(valeur as string);
   return valeur;
@@ -116,7 +120,7 @@ function entrees<T>(table: Table<T>): [string, Codage][] {
   return Object.entries<Codage>(table.colonnes);
 }
 
-/** Ligne présente dans la base, mais dont une colonne JSON est abîmée. */
+/** Ligne présente dans la base, mais dont une colonne est abîmée (JSON illisible, état de batterie inconnu). */
 export interface LigneIllisible {
   table: string;
   id: string;
@@ -131,7 +135,7 @@ export class ErreurLigneIllisible extends Error {
 }
 
 /**
- * Résultat d'une liste dont les lignes contiennent du JSON. Une ligne abîmée n'empêche pas de lire
+ * Résultat d'une liste dont les lignes contiennent du JSON ou un état de batterie. Une ligne abîmée n'empêche pas de lire
  * les autres : elle est rendue à part, et l'écran doit le dire (un total serait incomplet).
  */
 export interface Lecture<T> {
@@ -139,7 +143,7 @@ export interface Lecture<T> {
   illisibles: LigneIllisible[];
 }
 
-/** Lève `ErreurLigneIllisible` si une colonne JSON est abîmée. */
+/** Lève `ErreurLigneIllisible` si une colonne est abîmée. */
 export function decoderLigne<T>(table: Table<T>, ligne: Record<string, ValeurSql>): T {
   return Object.fromEntries(
     entrees(table).map(([colonne, codage]) => {
@@ -193,7 +197,7 @@ export async function modifierLigne<T>(
 
 /**
  * Lit des lignes ; `suite` est le reste de la requête (`WHERE … ORDER BY …`).
- * Pour lister une table qui a du JSON, utiliser `lireAvecIllisibles`.
+ * Pour lister des batteries ou une table qui a du JSON, utiliser `lireAvecIllisibles`.
  */
 export async function lireLignes<T>(
   base: BaseSql,
@@ -217,10 +221,15 @@ export async function lireAvecIllisibles<T>(
     `SELECT ${table.nom}.* FROM ${table.nom} ${suite}`,
     parametres,
   );
+  return decoderLignes(brutes, (brute) => decoderLigne(table, brute));
+}
+
+/** Décode chaque ligne et met à part celles qui sont abîmées. */
+export function decoderLignes<B, T>(brutes: readonly B[], decoderUne: (brute: B) => T): Lecture<T> {
   const lecture: Lecture<T> = { lignes: [], illisibles: [] };
   for (const brute of brutes) {
     try {
-      lecture.lignes.push(decoderLigne(table, brute));
+      lecture.lignes.push(decoderUne(brute));
     } catch (erreur) {
       if (!(erreur instanceof ErreurLigneIllisible)) throw erreur;
       lecture.illisibles.push(erreur.ligne);

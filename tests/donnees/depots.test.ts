@@ -282,20 +282,20 @@ describe('batteries', () => {
     await expect(
       depots.batteries.creerSerie([batterie('CCCCCCCC'), batterie('AAAAAAAA'), batterie('DDDDDDDD')]),
     ).rejects.toThrow(/UNIQUE/);
-    expect((await depots.batteries.lister()).map((b) => b.code)).toEqual(['AAAAAAAA', 'BBBBBBBB']);
+    expect((await depots.batteries.lister()).lignes.map((b) => b.code)).toEqual(['AAAAAAAA', 'BBBBBBBB']);
   });
 
   it('change l’état et la charge en notant chaque événement', async () => {
     const { id } = await depots.batteries.creer(batterie('AAAAAAAA'));
-    await depots.batteries.marquerChargee(id, '2026-01-02T08:00:00.000Z');
-    expect((await depots.batteries.lire(id))!.chargee_depuis).toBe('2026-01-02T08:00:00.000Z');
+    await depots.batteries.marquerChargee(id, '2026-01-01T08:00:00.000Z');
+    expect((await depots.batteries.lire(id))!.chargee_depuis).toBe('2026-01-01T08:00:00.000Z');
     await depots.batteries.marquerEnStockage(id);
     await depots.batteries.changerEtat(id, 'gonflee');
     expect(await depots.batteries.lire(id)).toMatchObject({ etat: 'gonflee', chargee_depuis: null });
     expect((await depots.batteries.listerEvenements(id)).map((e) => [e.type, e.valeur])).toEqual([
       ['chargee', null],
-      ['etat', 'gonflee'],
       ['stockage', null],
+      ['etat', 'gonflee'],
     ]);
   });
 
@@ -321,7 +321,7 @@ describe('batteries', () => {
     expect(await depots.batteries.supprimer(a.id)).toBe('supprimee');
     expect(await depots.batteries.supprimer(b.id)).toBe('refusee');
     expect(await depots.batteries.supprimer(c.id)).toBe('refusee');
-    expect(await depots.batteries.lister()).toHaveLength(2);
+    expect((await depots.batteries.lister()).lignes).toHaveLength(2);
     expect(await compterLignes(base, 'evenement_batterie')).toBe(0);
     // La base elle-même s'y oppose, même sans passer par le dépôt.
     await expect(base.executer('DELETE FROM batterie WHERE id = ?', [b.id])).rejects.toThrow(/FOREIGN KEY/);
@@ -341,7 +341,7 @@ describe('cycles', () => {
 
     expect((await depots.cycles.annulerDernier(id))!.id).toBe(second.id);
     expect(await depots.cycles.compter(id)).toBe(1);
-    expect((await depots.batteries.lister())[0].nombre_cycles).toBe(1);
+    expect((await depots.batteries.lister()).lignes[0].nombre_cycles).toBe(1);
     expect((await depots.cycles.annulerDernier(id))!.id).toBe(premier.id);
     expect(await depots.cycles.annulerDernier(id)).toBeNull();
     expect(await depots.cycles.compter(id)).toBe(0);
@@ -382,10 +382,10 @@ describe('liens batterie-quad', () => {
     await depots.batteriesQuads.associer(b2.id, quad.id);
     await depots.batteriesQuads.associer(b2.id, quad.id);
     await depots.batteriesQuads.associer(b1.id, quad.id);
-    expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual([b1, b2]);
+    expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b1, b2], illisibles: [] });
     expect(await depots.batteriesQuads.quadsDeLaBatterie(b1.id)).toEqual([quad]);
     await depots.batteriesQuads.dissocier(b1.id, quad.id);
-    expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual([b2]);
+    expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b2], illisibles: [] });
     await expect(depots.batteriesQuads.associer(b1.id, 'absent')).rejects.toThrow(/FOREIGN KEY/);
   });
 });
@@ -446,7 +446,7 @@ describe('valeurs hostiles', () => {
   it('range et cherche du SQL comme un simple texte', async () => {
     const texte = "x'); DROP TABLE batterie; -- \" ? é 🔋";
     await depots.batteries.creer({ ...batterie('AAAAAAAA', texte), nom: texte });
-    expect(await depots.batteries.lister()).toMatchObject([{ numero: texte, nom: texte }]);
+    expect((await depots.batteries.lister()).lignes).toMatchObject([{ numero: texte, nom: texte }]);
     const piece = await depots.piecesPerso.creer({ ...MOTEUR, nom: texte, caracteristiques: { note: texte } });
     expect(await depots.piecesPerso.lire(piece.id)).toEqual(piece);
 

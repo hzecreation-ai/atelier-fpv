@@ -67,6 +67,15 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/i18n/textes-calcul.test.ts` | chaque clé rendue par le moteur existe et s'affiche sans trou |
 | `tests/outillage/regle-domaine-pur.test.ts` | complété : `react-i18next`, `require()` et `import()` refusés dans `src/domaine` |
 
+### Moteur : temps de vol (ticket 003)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/calcul/courant.test.ts` | interpolation, point sous le tableau, mesures en désordre ou en double, trop lourd pour voler, mesures absurdes |
+| `src/domaine/calcul/temps-vol.test.ts` | trois styles et fourchettes, repli par puissance moyenne, facteur de correction, données manquantes ou absurdes |
+| `tests/domaine/temps-vol-builds.test.ts` | 5 pouces du vrai catalogue, 3,5 pouces et whoop calculés à la main |
+| `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; `it.failing` = remarque M1 de la revue, `it.skip` = BUG-003 |
+| `tests/i18n/textes-calcul.test.ts` | complété : textes du temps de vol, rappel de sécurité mot pour mot |
+
 ### Règles batteries (ticket 010)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -79,6 +88,15 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `src/domaine/batteries/rappels.test.ts` | échéances, créneau de 18 h à 21 h, changements d'heure, fuseaux, 7 jours au plus, parcs tirés au hasard |
 | `src/i18n/batteries.test.ts` | textes assemblés, singulier et pluriel, aucune invitation à recharger une gonflée |
 | `tests/outillage/textes-batteries.test.ts` | bloc `bat` de `fr.json` identique au tableau §6.6 des besoins |
+
+### Raccord de la marque « chargée » (ticket 035)
+Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/donnees/charge.test.ts` | cas du PO en base (sql.js), toutes les suites de 4 actions, dates égales ou passées, échec au milieu sans trace, état inconnu écarté et signalé |
+| `tests/donnees/charge-robustesse.test.ts` | 300 suites d'actions au hasard (graine fixe) comparées à un modèle à part, panne à chaque étape, aucune opération sur la base globale, 200 parcs de la base au rappel de stockage ; 4 cas désactivés pour `BUG-002` (date dans le futur) |
+| `src/domaine/batteries/rappels.test.ts` | complété : aucun rappel pour un état inconnu |
 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
