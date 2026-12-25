@@ -14,7 +14,7 @@ const catalogue = creerCatalogue([
   ]),
 ]);
 const BUILD: LigneBuild = {
-  id: 'b', nom: 'B', notes: null, style_vol: null, poussee_saisie_g: null, cree_le: '', modifie_le: '',
+  id: 'b', nom: 'B', notes: null, style_vol: null, poussee_saisie_g: null, poussee_saisie_pour: null, cree_le: '', modifie_le: '',
 };
 const ligne = (role: Role, ref_id: string | null, suite: Partial<LigneBuildPiece> = {}): LigneBuildPiece => ({
   id: `l-${role}`, build_id: 'b', role, ref_type: ref_id === null ? null : 'catalogue', ref_id, quantite: 1,

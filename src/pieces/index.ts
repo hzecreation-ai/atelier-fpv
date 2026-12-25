@@ -10,7 +10,7 @@ import { type Catalogue, chargerCatalogue, normaliser } from '@/catalogue/charge
 import { CATEGORIES, type CategoriePiece, type ClasseQuad, type PieceCatalogue } from '@/catalogue/schema';
 import type { BuildResolu, LigneBuild as LigneResolue } from '@/domaine/modele/build';
 import type { Piece } from '@/domaine/modele/piece';
-import type { Depots } from '@/donnees/depots';
+import type { creerDepots, Depots } from '@/donnees/depots';
 import type { LignePiecePersoBrute } from '@/donnees/depots/piecesPerso';
 import type { LigneBuild, LigneBuildPiece, RefType, Role } from '@/donnees/types';
 
@@ -23,6 +23,7 @@ import {
   extraireCorrection,
   type ValeursPilote,
 } from './correction';
+import { empreintePoussee, estPousseeAVerifier } from './poussee';
 
 export {
   ajouterPiece,
@@ -64,6 +65,8 @@ export interface BuildPret {
   lignes: readonly { ligne: LigneBuildPiece; prete?: PiecePrete }[];
   /** Rôles dont la pièce est introuvable ou illisible. */
   introuvables: readonly Role[];
+  /** Poussée saisie pour un autre moteur, une autre hélice ou un autre S. Simple avis : elle sert toujours aux calculs. */
+  pousseeAVerifier: boolean;
 }
 
 export interface Pieces {
@@ -206,6 +209,7 @@ function creerPieces(lignes: readonly LignePiecePersoBrute[], catalogue: Catalog
         },
         lignes: resolues,
         introuvables: resolues.filter(({ ligne, prete }) => ligne.role !== 'divers' && !prete).map(({ ligne }) => ligne.role),
+        pousseeAVerifier: estPousseeAVerifier(build, empreintePoussee(resolues)),
       };
     },
   };
@@ -270,3 +274,50 @@ export async function corrigerPiece(
 /** « Tout rétablir » : la pièce reprend les valeurs du catalogue dans tous les builds. */
 export const retablirPiece = (depots: Pick<Depots, 'piecesPerso'>, idCatalogue: string): Promise<void> =>
   depots.piecesPerso.effacerCorrection(idCatalogue);
+
+/** Poussée refusée : rien n'a été enregistré. Le formulaire contrôle avant ; ceci est le dernier rempart. */
+export class ErreurPousseeInvalide extends Error {
+  constructor() {
+    super('Poussée refusée');
+    this.name = 'ErreurPousseeInvalide';
+  }
+}
+
+type DepotsOuverts = Pick<ReturnType<typeof creerDepots>, 'enTransaction'>;
+
+/** Pièces relues dans la transaction de l'écriture : l'empreinte est celle du build au même instant. */
+async function exigerBuildPret(tx: Pick<Depots, 'builds' | 'piecesPerso'>, buildId: string, catalogue?: Catalogue) {
+  const pret = await lireBuildPret(tx, buildId, catalogue);
+  if (!pret) throw new Error(`Build introuvable : ${buildId}`);
+  return pret;
+}
+
+/** Enregistre la poussée d'UN moteur, avec les pièces pour lesquelles elle est saisie. */
+export async function saisirPoussee(
+  depots: DepotsOuverts,
+  buildId: string,
+  poussee_saisie_g: number,
+  catalogue?: Catalogue,
+): Promise<void> {
+  if (!Number.isFinite(poussee_saisie_g) || poussee_saisie_g <= 0) throw new ErreurPousseeInvalide();
+  await depots.enTransaction(async (tx) => {
+    const { lignes } = await exigerBuildPret(tx, buildId, catalogue);
+    await tx.builds.modifier(buildId, { poussee_saisie_g, poussee_saisie_pour: empreintePoussee(lignes) });
+  });
+}
+
+/** « La garder » : la valeur vaut aussi pour les pièces d'aujourd'hui. Sans poussée saisie, ne fait rien. */
+export const garderPoussee = (
+  depots: DepotsOuverts,
+  buildId: string,
+  catalogue?: Catalogue,
+): Promise<void> =>
+  depots.enTransaction(async (tx) => {
+    const { build, lignes } = await exigerBuildPret(tx, buildId, catalogue);
+    if (build.poussee_saisie_g === undefined) return;
+    await tx.builds.modifier(buildId, { poussee_saisie_pour: empreintePoussee(lignes) });
+  });
+
+/** « Retirer ma valeur » : le calcul revient au tableau de poussée, s'il y en a un. */
+export const retirerPoussee = (depots: Pick<Depots, 'builds'>, buildId: string): Promise<void> =>
+  depots.builds.modifier(buildId, { poussee_saisie_g: null, poussee_saisie_pour: null });
