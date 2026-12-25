@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005.
 - Branche : `feature/006-catalogue-5-pouces`
-- Statut : **revue + QA verte** (2026-12-25, contre-vérification) ; 28 pièces à relire dans un navigateur
+- Statut : **terminé** (2026-12-25), revue + QA verte ; 28 pièces à relire dans un navigateur
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
