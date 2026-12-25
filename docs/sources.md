@@ -24,6 +24,9 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 - Oscar Liang, GEPRC Vapor D5 (698 g avec 6S 1100 mAh ; environ 3 min en vol agressif, 4 min en vol plus doux) : https://oscarliang.com/geprc-vapor-d5-o4/
 - Oscar Liang, iFlight CineFlow 5 (environ 685 g avec 6S 1100 mAh ; environ 5 min, style non précisé) : https://oscarliang.com/iflight-cineflow-5/
 - Oscar Liang, BetaFPV Air75 (33,5 g avec 1S 450 mAh ; 5 min 30 à 6 min ; il descend à 3,0-3,1 V) : https://oscarliang.com/betafpv-air75/
+- Oscar Liang, BetaFPV Air65 (17,25 g sans batterie ; 1S 300 mAh : 4 min à 4 min 30 en vol agressif, selon le moteur) : https://oscarliang.com/betafpv-air65/
+- Oscar Liang, Mobula6 HDZero (23,8 g sans batterie, 31,5 g avec 1S 300 mAh ; environ 2 min 45) : https://oscarliang.com/mobula6-hdzero
+- Oscar Liang, Mobula6 (19,5 g sans batterie ; environ 4 min 30 avec 1S 300 mAh, style non précisé ; deux lecteurs annoncent 2 min à 2 min 30) : https://oscarliang.com/mobula6
 - Deters et al., AIAA 2018-4122, hélices de 30 à 66 mm (sous 1,4 pouce, couple trop faible pour être mesuré avec précision : pas de rendement publié) : https://m-selig.web.engr.illinois.edu/pubs/Deters-et-al-2018-AIAA-Paper-2018-4122.pdf
 
 ## Partage de builds
@@ -88,7 +91,8 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 | Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | 003 (CAL-4) | non |
 | Fourchette du temps de vol | tableau : − 25 / + 15 % ; sous la première mesure : − 25 / + 30 % ; repli : ± 50 % | [P] | choix du projet ; ± 15 % et 50 % : ordres de grandeur annoncés par eCalc ; bas élargi car vidéo et FC ne sont pas comptés et le banc est optimiste (Unmanned Tech) | 003 (CAL-4) | non |
 | Courant sous la première mesure du tableau | droite depuis (0 g, 0 A) | [P] | choix prudent, comparé aux tableaux T-Motor P2207 V3 et M1002 | 003 (CAL-4) | non |
-| Repli sans tableau : puissance en vol stationnaire | 250 W/kg dès 4 pouces ; 300 W/kg en dessous ou diamètre inconnu ; × facteur de style | [P] | ordres de grandeur T-Motor (P2207 V3, F1404, M1002) et temps de vol d'Oscar Liang ; les 170 W/kg d'Omni Calculator sont abandonnés. Whoops : sources contradictoires, à recaler | 003 (CAL-4) | non |
+| Repli sans tableau : puissance en vol stationnaire | 250 W/kg dès 4 pouces ; 300 W/kg en dessous ou diamètre inconnu ; × facteur de style | [P] | ordres de grandeur T-Motor (P2207 V3, F1404, M1002) et temps de vol d'Oscar Liang ; les 170 W/kg d'Omni Calculator sont abandonnés. Whoops : quatre vols publiés (Mobula6, Mobula6 HDZero, Air65, Air75) préférés aux mesures de banc du 008, plus défavorables ; à recaler avec des vols réels | 003, 038 (CAL-4) | non |
+| Temps de vol non calculé au-delà du tableau, ou si le résultat est absurde | poids ÷ 4 strictement au-dessus de la plus forte mesure ; valeur ou borne nulle ou infinie | [P] | choix du projet : le temps ne doit jamais augmenter avec le poids | 038 (CAL-4) | non |
 | Tension nominale dans le repli | 3,7 V par élément, LiHV comprises | [P] | usage courant pour une lipo ; prudent pour une LiHV | 003 (CAL-4) | non |
 | Étiquettes poussée/poids (CAL-3) | < 2 insuffisant (orange) ; 2–3 juste ; 3–5 tranquille / cinéma ; 5–8 freestyle ; > 8 très nerveux (A5) ; bornes : 2 → juste, 3 → tranquille, 5 et 8 → freestyle | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | 002 (CAL-3) | non |
 | Poussée approchée : écart maximal d'hélice (section 7) | diamètre 4 %, pas 15 %, même nombre de pales, même S ; au-delà « manquante » | [P] | choix du projet ; forte influence du diamètre (puissance 4) : MIT [F] | 002 (CAL-3) | non |
@@ -104,3 +108,4 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 | Décharge de la batterie (CAL-5 n° 8) | capacité × C sous 4 × courant max moteur : orange, jamais rouge | [P] | choix du projet ; C souvent exagéré : Oscar Liang, guide lipo [F] | 004 (CAL-5) | non |
 | Plusieurs batteries dans le build (CAL-5 n° 4, 5, 6 et 8) | une alerte vraie en série comme en parallèle reste ; sinon non vérifié ; n° 8 toujours non vérifié | [P] | choix du projet ; en série la tension s'additionne, en parallèle la capacité | 004 (CAL-5) | non |
 | Courant moteur connu comme un minimum (CAL-5 n° 4 et 8) | fiche prévue pour moins de S, ou mesure plus forte avec la même hélice et au plus le même S : alerte possible, jamais OK ; une autre hélice relève seulement la fiche | [P] | choix du projet, contrôlé sur les moteurs du catalogue (006) | 004 (CAL-5) | non |
+| Contrôles 4 et 8 : S de la batterie inconnu, ou hélice impossible à comparer | alerte possible, jamais OK | [P] | choix du projet : pas de OK quand une donnée manque | 038 (CAL-5) | non |
