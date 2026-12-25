@@ -4,8 +4,10 @@ import type { LigneQuad, LigneQuadPiece, ObjetJson, Role, Saisie } from '../type
 import { verifierReference, type Contexte } from './contexte';
 
 type Gere = 'id' | 'cree_le' | 'modifie_le' | 'archive';
-export type NouveauQuad = Saisie<Omit<LigneQuad, Gere>>;
-export type ChangementsQuad = Partial<Omit<LigneQuad, Gere | 'build_origine_id'>>;
+/** Poids et date vont ensemble : seuls `peser` et `retirerPesee` les écrivent. */
+type Pesee = 'poids_pese_g' | 'poids_pese_le';
+export type NouveauQuad = Saisie<Omit<LigneQuad, Gere | Pesee>>;
+export type ChangementsQuad = Partial<Omit<LigneQuad, Gere | Pesee | 'build_origine_id'>>;
 /** `instantane` : copie complète de la pièce, fournie par l'appelant (le catalogue n'est pas en base). */
 export type NouvellePieceQuad = Saisie<Omit<LigneQuadPiece, 'id' | 'quad_id'>>;
 
@@ -31,10 +33,10 @@ export interface ChangementPiece<P extends LigneQuadPiece | null = LigneQuadPiec
   annulation: AnnulationChangement | null;
 }
 
-/** Un autre changement a suivi, ou celui-ci est déjà annulé : rien n'a été modifié. */
+/** Un autre changement a suivi, le quad a été pesé depuis, ou c'est déjà annulé : rien n'a été modifié. */
 export class ErreurAnnulationRefusee extends Error {
   constructor() {
-    super('Annulation refusée : ce n’est plus le dernier changement du quad.');
+    super('Annulation refusée : un autre changement ou une pesée a suivi.');
     this.name = 'ErreurAnnulationRefusee';
   }
 }
@@ -48,6 +50,19 @@ export interface CorrectionPieceQuad {
   /** Divers seulement. */
   quantite?: number;
 }
+
+/** Instant en ms ; `-Infinity` pour une date absente ou illisible. */
+function instantDe(date: string | null): number {
+  const instant = date === null ? NaN : Date.parse(date);
+  return Number.isNaN(instant) ? -Infinity : instant;
+}
+
+/**
+ * L'heure du téléphone, ou `minimum` si elle est en retard sur lui (heure reculée) : l'ordre des gestes du
+ * pilote est gardé, comme `daterAction` pour les batteries.
+ */
+const auPlusTot = (maintenant: string, minimum: number) =>
+  Date.parse(maintenant) >= minimum ? maintenant : new Date(minimum).toISOString();
 
 const estObjet = (valeur: unknown): valeur is ObjetJson =>
   typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
@@ -76,6 +91,11 @@ function verifierCorrection(role: Role, { poids_g, prix_centimes, nom, quantite 
 }
 
 export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
+  async function instantPesee(tx: BaseSql, quadId: string) {
+    const [quad] = await tx.lire<{ poids_pese_le: string | null }>('SELECT poids_pese_le FROM quad WHERE id = ?', [quadId]);
+    return instantDe(quad?.poids_pese_le ?? null);
+  }
+
   const changerArchive = (id: string, archive: 0 | 1) =>
     modifierLigne(base, TABLES.quad, id, { archive, modifie_le: maintenant() });
 
@@ -113,7 +133,8 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
   ) {
     const role = posee?.role ?? retiree?.role;
     if (role === undefined) throw new Error('Aucune pièce à changer.');
-    const date = maintenant();
+    // Toujours après la pesée, pour qu'elle soit vue comme dépassée.
+    const date = auPlusTot(maintenant(), (await instantPesee(tx, quadId)) + 1);
     await modifierLigne(tx, TABLES.quad, quadId, { modifie_le: date });
     if (retiree) await tx.executer('DELETE FROM quad_piece WHERE id = ?', [retiree.id]);
     const piece = posee ? await insererPiece(tx, quadId, posee) : null;
@@ -206,16 +227,19 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
       }),
     /**
      * Défait le dernier changement de pièce du quad : pièces et historique redeviennent ce qu'ils étaient.
-     * Lève `ErreurAnnulationRefusee`, sans rien modifier, si un autre changement a suivi.
+     * Lève `ErreurAnnulationRefusee`, sans rien modifier, si un autre changement a suivi, ou si le
+     * quad a été pesé depuis : la pesée vaut pour la nouvelle pièce.
      */
     annulerChangement: ({ quadId, historiqueId, poseeId, retiree }: AnnulationChangement): Promise<void> =>
       base.transaction(async (tx) => {
         // Par rang et non par date : l'heure du téléphone a pu reculer.
-        const [dernier] = await tx.lire<{ id: string }>(
-          'SELECT id FROM quad_historique WHERE quad_id = ? ORDER BY rowid DESC LIMIT 1',
+        const [dernier] = await tx.lire<{ id: string; date: string }>(
+          'SELECT id, date FROM quad_historique WHERE quad_id = ? ORDER BY rowid DESC LIMIT 1',
           [quadId],
         );
         if (dernier?.id !== historiqueId) throw new ErreurAnnulationRefusee();
+        const pesee = await instantPesee(tx, quadId);
+        if (pesee !== -Infinity && pesee >= instantDe(dernier.date)) throw new ErreurAnnulationRefusee();
         await tx.executer('DELETE FROM quad_historique WHERE id = ?', [historiqueId]);
         if (poseeId !== null) await tx.executer('DELETE FROM quad_piece WHERE id = ?', [poseeId]);
         if (retiree) await remettrePiece(tx, retiree);
@@ -240,6 +264,35 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
         await modifierLigne(tx, TABLES.quadPiece, pieceId, { quantite, instantane: copie });
         await modifierLigne(tx, TABLES.quad, quadId, { modifie_le: maintenant() });
       }),
+    /** Enregistre le poids pesé et sa date (QUAD-2). Le même chiffre confirme la pesée. */
+    peser: (id: string, poids_pese_g: number): Promise<void> =>
+      base.transaction(async (tx) => {
+        if (!(Number.isFinite(poids_pese_g) && poids_pese_g > 0)) throw new Error('Pesée refusée : poids_pese_g');
+        const changements = await tx.lire<{ date: string }>('SELECT date FROM quad_historique WHERE quad_id = ?', [id]);
+        // Jamais avant le dernier changement : la pièce posée était sur la balance.
+        const dernier = changements.reduce((max, { date }) => Math.max(max, instantDe(date)), -Infinity);
+        const instant = maintenant();
+        await modifierLigne(tx, TABLES.quad, id, { poids_pese_g, poids_pese_le: auPlusTot(instant, dernier), modifie_le: instant });
+      }),
+    retirerPesee: (id: string): Promise<void> =>
+      modifierLigne(base, TABLES.quad, id, { poids_pese_g: null, poids_pese_le: null, modifie_le: maintenant() }),
+    /**
+     * Quads dont la pesée est « à vérifier » : une pièce a changé depuis. La batterie ne compte pas, le quad
+     * se pèse sans elle. Dans le doute (pesée sans date, date illisible), un changement suffit. Une seule
+     * requête pour toute la liste ; les copies de pièces ne sont pas lues.
+     */
+    listerPeseesAVerifier: async (): Promise<ReadonlySet<string>> => {
+      const changements = await base.lire<{ id: string; poids_pese_le: string | null; date: string }>(
+        `SELECT quad.id, quad.poids_pese_le, quad_historique.date
+         FROM quad JOIN quad_historique ON quad_historique.quad_id = quad.id
+         WHERE quad.poids_pese_g IS NOT NULL AND quad_historique.role <> 'batterie'`,
+      );
+      const depassees = changements.filter(({ poids_pese_le, date }) => {
+        const changement = instantDe(date);
+        return changement === -Infinity || changement > instantDe(poids_pese_le);
+      });
+      return new Set(depassees.map(({ id }) => id));
+    },
     /** Le changement le plus récent d'abord. */
     listerHistorique: (quadId: string) =>
       lireAvecIllisibles(base, TABLES.quadHistorique, 'WHERE quad_id = ? ORDER BY date DESC, rowid DESC', [quadId]),

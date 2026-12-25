@@ -248,9 +248,8 @@ describe('quads', () => {
 
   it('modifie la fiche', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' });
-    const poids_pese_le = '2026-12-21T09:30:00.000Z';
-    await depots.quads.modifier(quad.id, { poids_pese_g: 612.4, poids_pese_le, notes: 'ok' });
-    expect(await depots.quads.lire(quad.id)).toMatchObject({ nom: 'Q', poids_pese_g: 612.4, poids_pese_le, notes: 'ok' });
+    await depots.quads.modifier(quad.id, { nom: 'R', notes: 'ok' });
+    expect(await depots.quads.lire(quad.id)).toMatchObject({ nom: 'R', style_vol: 'calme', notes: 'ok', poids_pese_g: null, poids_pese_le: null });
   });
 });
 

@@ -3,8 +3,8 @@
 - Taille : S — Écran : non — US : QUAD-2, QUAD-3 (parent P2)
 - Dépend de : 009 ; **047** pour la pesée (colonne `quad.poids_pese_le`). Les règles 1 à 3 peuvent commencer avant, la fusion attend le 047.
 - **À passer avant 021 et 022.**
-- Statut : **en cours** (2026-12-25) : règles 1 à 3 faites ; la règle 4 (pesée) attend le 047
-- Branche : `feature/049-depots-quads`, partie du 020a
+- Statut : **en revue** (2026-12-25). À fusionner après le 047.
+- Branche : `feature/049-depots-quads`, partie du 020a, avec le 047
 
 ## But
 Donner aux écrans 021 et 022 ce que le dépôt des quads ne sait pas encore faire, sans jamais laisser une fiche à moitié changée.
@@ -54,18 +54,18 @@ Une pièce dont les données sont abîmées peut être remplacée ou retirée. A
 - [x] Pièce illisible : son rôle est rendu ; la remplacer et la retirer fonctionnent, avec une ligne d'historique chacun. L'export puis l'import se font ensuite sans manque.
 - [x] Ajouter, remplacer ou retirer, puis annuler : pièces (identifiant, référence, quantité, copie, ordre) et historique identiques à avant.
 - [x] Deux changements, annuler le premier : refus, rien ne change. Annuler deux fois le même : refus au second appel.
-- [ ] Remplacer, peser, puis annuler : refus, rien ne change.
+- [x] Remplacer, peser, puis annuler : refus, rien ne change.
 - [x] Échec à chaque écriture d'une annulation : tout reste comme avant.
 - [x] Remplacer une pièce illisible : `annulation` vaut `null`.
 - [x] Corriger le poids, puis le prix : seules ces valeurs changent, aucune ligne d'historique ; builds et autres quads intacts. `null` : valeur vidée.
 - [x] Poids de 0, prix de -1, quantité de 0 : refus. Prix de 0 : accepté. Nom ou quantité sur une pièce qui n'est pas un divers : refus.
-- [ ] Peser, puis remplacer l'ESC : à vérifier, même après réouverture de la base. Peser à nouveau, même chiffre : plus d'avis.
-- [ ] Peser, puis retirer un divers : à vérifier. Changer la batterie, corriger un poids, renommer ou noter : pas d'avis.
-- [ ] Peser, remplacer, annuler : pas d'avis.
-- [ ] Poids sans date : pas d'avis sans changement ou après un changement de batterie ; avis après un changement d'ESC.
-- [ ] Heure reculée d'un jour entre la pesée et le changement, puis entre le changement et la pesée : mêmes résultats qu'à l'heure juste.
-- [ ] Retirer le poids pesé : poids et date vides, pas d'avis.
-- [ ] `npm run verifier` et l'export Android + iOS passent.
+- [x] Peser, puis remplacer l'ESC : à vérifier, même après réouverture de la base. Peser à nouveau, même chiffre : plus d'avis.
+- [x] Peser, puis retirer un divers : à vérifier. Changer la batterie, corriger un poids, renommer ou noter : pas d'avis.
+- [x] Peser, remplacer, annuler : pas d'avis.
+- [x] Poids sans date : pas d'avis sans changement ou après un changement de batterie ; avis après un changement d'ESC.
+- [x] Heure reculée d'un jour entre la pesée et le changement, puis entre le changement et la pesée : mêmes résultats qu'à l'heure juste.
+- [x] Retirer le poids pesé : poids et date vides, pas d'avis.
+- [x] `npm run verifier` et l'export Android + iOS passent.
 
 ## Technique
 - Fichiers : `src/donnees/depots/quads.ts`, `src/donnees/tables.ts` (`LigneIllisible` seulement), tests. Ni `src/ui`, ni `builds.ts`, ni `src/quads` (020a).
@@ -80,11 +80,13 @@ Une pièce dont les données sont abîmées peut être remplacée ou retirée. A
 1. Un changement de batterie ne rend pas la pesée « à vérifier » : **oui**.
 2. « Corriger ici » permet de vider un poids ou un prix : **oui**. Mieux vaut « donnée manquante » qu'un chiffre que le pilote sait faux.
 
-## Réalisation des règles 1 à 3 (2026-12-25)
+## Réalisation (2026-12-25)
 - `src/donnees/tables.ts` : `role` sur `LigneIllisible`, pour les tables qui ont cette colonne.
 - `src/donnees/depots/quads.ts` : `ajouterPiece`, `remplacerPiece` et `retirerPiece` rendent `{ piece, annulation }` ; `annulerChangement` et `corrigerPiece` sont nouvelles. Refus d'annuler : `ErreurAnnulationRefusee`, à distinguer d'une panne.
 - L'ancienne pièce est gardée telle qu'en base et remise au caractère près, à son rang.
 - « Dernier changement » suit l'ordre d'écriture, pas la date : l'heure du téléphone a pu reculer.
+- Pesée : `peser`, `retirerPesee` et `listerPeseesAVerifier`, qui rend les identifiants des quads à vérifier en une requête. Pour une fiche : `.has(id)`.
+- `poids_pese_g` et `poids_pese_le` ne s'écrivent plus par `creer` ni `modifier`.
 - Valeur vidée : le champ est enlevé de la copie, comme pour une pièce copiée sans cette donnée.
 
 ### Suites du 020a, demandées par le chef de projet
@@ -98,4 +100,6 @@ La section « Technique » excluait `src/quads`. Ces deux points y touchent, ave
 ### Points d'attention
 - Une copie lisible mais inutilisable (sans nom, ou d'une autre catégorie que son rôle) ne se corrige pas : il faut la remplacer. Ce changement-là peut s'annuler, car la base sait la réécrire.
 - Pièce de « Mes pièces » effacée pour de bon avant « Annuler » : refus, sinon la sauvegarde écarterait sa ligne.
-- Reste à faire avec le 047 : pesée, avis « à vérifier », dates si l'heure a reculé, refus d'annuler après une pesée, retrait de `poids_pese_g` de `ChangementsQuad`.
+- Refus d'annuler après une pesée : vaut aussi pour un changement de batterie, comme écrit à la règle 2, même si cette pesée se fait sans elle. Retirer la pesée rend l'annulation possible.
+- Les dates sont lues en SQL et comparées en TypeScript : une date importée sans millisecondes se comparerait mal comme un texte.
+- Date d'historique illisible : pesée à vérifier, par prudence.

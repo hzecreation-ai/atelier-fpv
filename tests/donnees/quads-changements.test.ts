@@ -1,4 +1,4 @@
-/** Pièces d'un quad : pièce illisible, annuler un changement, corriger une pièce montée (ticket 049). */
+/** Pièces d'un quad : pièce illisible, annuler un changement, corriger une pièce montée, pesée (ticket 049). */
 import { type BaseSql, creerBaseSql, type MoteurSql } from '@/donnees/base';
 import { creerDepots } from '@/donnees/depots';
 import { type AnnulationChangement, ErreurAnnulationRefusee, type NouvellePieceQuad } from '@/donnees/depots/quads';
@@ -137,6 +137,13 @@ describe('annuler un changement', () => {
     expect(await etat()).toEqual(avant);
   });
 
+  it('date d’historique abîmée, quad jamais pesé : l’annulation reste possible', async () => {
+    const { annulation } = await depots.quads.retirerPiece(await idDe('e'));
+    await base.executer("UPDATE quad_historique SET date = 'hier'");
+    await depots.quads.annulerChangement(annulation!);
+    expect(await historique()).toEqual([]);
+  });
+
   it('quad ou pièce du pilote supprimé entre-temps : refus, rien ne change', async () => {
     const perso = await depots.piecesPerso.creer({ categorie: 'vtx', nom: 'V', poids_g: 5, caracteristiques: {} });
     const { piece: vtx } = await depots.quads.ajouterPiece(quadId, piece('vtx', 'v', { ref_type: 'perso', ref_id: perso.id }));
@@ -169,6 +176,20 @@ describe('annuler un changement', () => {
       pannes += 1;
     }
     expect(pannes).toBe({ changer: 4, annuler: 4, corriger: 2 }[geste]);
+  });
+
+  it.each([0, -86_400_000])('remplacer, peser, puis annuler : refus, rien ne change (heure décalée de %d ms)', async (decalage_ms) => {
+    await depots.quads.peser(quadId, 500); // une pesée d'avant ne gêne pas
+    const { annulation } = await depots.quads.remplacerPiece(await idDe('e'), piece('esc', 'e2'));
+    horloge.decalage_ms = decalage_ms;
+    await depots.quads.peser(quadId, 600);
+    const avant = [await etat(), await depots.quads.lire(quadId)];
+    await expect(depots.quads.annulerChangement(annulation!)).rejects.toThrow(ErreurAnnulationRefusee);
+    expect([await etat(), await depots.quads.lire(quadId)]).toEqual(avant);
+    // Pesée retirée : plus rien ne dépend de la nouvelle pièce.
+    await depots.quads.retirerPesee(quadId);
+    await depots.quads.annulerChangement(annulation!);
+    expect(await historique()).toEqual([]);
   });
 });
 
@@ -265,5 +286,132 @@ describe('corriger une pièce montée', () => {
   it.each([['JSON abîmé', '{abîmé'], ['sans nom', '{}'], ['autre catégorie', '{"nom":"F","categorie":"fc"}']])('refuse une pièce illisible : %s', async (_, valeur) => {
     const id = await abimer('e', valeur);
     await expect(depots.quads.corrigerPiece(id, { poids_g: 9 })).rejects.toThrow('illisible');
+  });
+});
+
+describe('pesée à vérifier', () => {
+  const JOUR_MS = 86_400_000;
+  const aVerifier = async (id = quadId) => (await depots.quads.listerPeseesAVerifier()).has(id);
+  const pesee = async () => {
+    const { poids_pese_g, poids_pese_le } = (await depots.quads.lire(quadId))!;
+    return { poids_pese_g, poids_pese_le };
+  };
+
+  it.each<[string, () => Promise<unknown>, boolean]>([
+    ['ESC remplacé', async () => depots.quads.remplacerPiece(await idDe('e'), piece('esc', 'e2')), true],
+    ['pièce posée', () => depots.quads.ajouterPiece(quadId, piece('vtx', 'v')), true],
+    ['divers retiré', async () => depots.quads.retirerPiece(await idDe('Sangle')), true],
+    ['batterie remplacée', async () => depots.quads.remplacerPiece(await idDe('b'), piece('batterie', 'b2')), false],
+    ['batterie retirée', async () => depots.quads.retirerPiece(await idDe('b')), false],
+    ['poids corrigé ici', async () => depots.quads.corrigerPiece(await idDe('e'), { poids_g: 9 }), false],
+    ['fiche modifiée', () => depots.quads.modifier(quadId, { nom: 'R', notes: 'n', photo_chemin: 'p', date_construction: '2026-01-02' }), false],
+    ['changement annulé', async () => depots.quads.annulerChangement((await depots.quads.retirerPiece(await idDe('e'))).annulation!), false],
+  ])('%s après la pesée', async (_, geste, attendu) => {
+    await depots.quads.retirerPiece(await idDe('c')); // changement d'avant la pesée
+    await depots.quads.peser(quadId, 612.4);
+    expect(await aVerifier()).toBe(false);
+    await geste();
+    expect(await aVerifier()).toBe(attendu);
+    // Même base, dépôts rouverts : l'avis ne vit pas en mémoire.
+    const rouverts = creerDepots({ base, nouvelId: () => 'x', maintenant: () => '2026-01-11T00:00:00.000Z' });
+    expect((await rouverts.quads.listerPeseesAVerifier()).has(quadId)).toBe(attendu);
+    await depots.quads.peser(quadId, 612.4);
+    expect(await aVerifier()).toBe(false);
+  });
+
+  it('la batterie changée après l’ESC n’efface pas l’avis', async () => {
+    await depots.quads.peser(quadId, 600);
+    await depots.quads.retirerPiece(await idDe('e'));
+    await depots.quads.retirerPiece(await idDe('b'));
+    expect(await aVerifier()).toBe(true);
+  });
+
+  it('peser : même chiffre, nouvelle date ; retirer : poids et date vides, sans avis', async () => {
+    await depots.quads.peser(quadId, 600);
+    const premiere = await pesee();
+    await depots.quads.peser(quadId, 600);
+    const seconde = await pesee();
+    expect(seconde.poids_pese_g).toBe(600);
+    expect(seconde.poids_pese_le! > premiere.poids_pese_le!).toBe(true);
+    await depots.quads.retirerPiece(await idDe('e'));
+    await depots.quads.retirerPesee(quadId);
+    expect(await pesee()).toEqual({ poids_pese_g: null, poids_pese_le: null });
+    expect(await aVerifier()).toBe(false);
+  });
+
+  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])('refuse un poids de %s, garde la pesée', async (poids) => {
+    await depots.quads.peser(quadId, 600);
+    const avant = await depots.quads.lire(quadId);
+    await expect(depots.quads.peser(quadId, poids)).rejects.toThrow('Pesée refusée');
+    expect(await depots.quads.lire(quadId)).toEqual(avant);
+  });
+
+  it('quad absent : erreur ; jamais pesé : pas d’avis', async () => {
+    await expect(depots.quads.peser('absent', 600)).rejects.toThrow('introuvable');
+    await expect(depots.quads.retirerPesee('absent')).rejects.toThrow('introuvable');
+    await depots.quads.retirerPiece(await idDe('e'));
+    expect(await aVerifier()).toBe(false);
+  });
+
+  it.each([['absente', null], ['illisible', 'hier']])('poids dont la date est %s : avis dès qu’un changement hors batterie existe', async (_, date) => {
+    await depots.quads.peser(quadId, 600);
+    const effacerDate = () => base.executer('UPDATE quad SET poids_pese_le = ?', [date]);
+    await effacerDate();
+    expect(await aVerifier()).toBe(false);
+    await depots.quads.retirerPiece(await idDe('b'));
+    expect(await aVerifier()).toBe(false);
+    const { annulation } = await depots.quads.remplacerPiece(await idDe('e'), piece('esc', 'e2'));
+    expect(await aVerifier()).toBe(true);
+    await depots.quads.annulerChangement(annulation!);
+    expect(await aVerifier()).toBe(false);
+  });
+
+  it.each([-JOUR_MS, -1000])('heure reculée entre la pesée et le changement (%d ms) : à vérifier, 1 ms après au moins', async (decalage_ms) => {
+    await depots.quads.peser(quadId, 600);
+    horloge.decalage_ms = decalage_ms;
+    const { annulation } = await depots.quads.remplacerPiece(await idDe('e'), piece('esc', 'e2'));
+    const { poids_pese_le } = await pesee();
+    expect(Date.parse((await historique())[0].date)).toBeGreaterThan(Date.parse(poids_pese_le!));
+    expect(await aVerifier()).toBe(true);
+    await depots.quads.annulerChangement(annulation!);
+    expect(await aVerifier()).toBe(false);
+  });
+
+  it('heure reculée entre le changement et la pesée : pas d’avis ; le changement suivant compte', async () => {
+    await depots.quads.remplacerPiece(await idDe('e'), piece('esc', 'e2'));
+    horloge.decalage_ms = -JOUR_MS;
+    await depots.quads.peser(quadId, 600);
+    expect(await aVerifier()).toBe(false);
+    await depots.quads.retirerPiece(await idDe('Sangle'));
+    expect(await aVerifier()).toBe(true);
+    await depots.quads.peser(quadId, 590);
+    expect(await aVerifier()).toBe(false);
+  });
+
+  it('ligne d’historique abîmée : elle compte aussi, copie ou date', async () => {
+    await depots.quads.peser(quadId, 600);
+    await depots.quads.retirerPiece(await idDe('e'));
+    await base.executerScript('PRAGMA ignore_check_constraints = ON');
+    await base.executer("UPDATE quad_historique SET piece_retiree = '{abîmé'");
+    expect(await aVerifier()).toBe(true);
+    await base.executer("UPDATE quad_historique SET date = 'hier'");
+    expect(await aVerifier()).toBe(true);
+  });
+
+  it('date importée sans millisecondes : comparée comme un instant, pas comme un texte', async () => {
+    await depots.quads.peser(quadId, 600);
+    await depots.quads.retirerPiece(await idDe('e'));
+    await base.executer("UPDATE quad SET poids_pese_le = '2026-01-10T12:00:00Z'");
+    await base.executer("UPDATE quad_historique SET date = '2026-01-10T12:00:00.500Z'");
+    expect(await aVerifier()).toBe(true);
+  });
+
+  it('toute la liste en une seule requête, chaque quad pour lui-même', async () => {
+    const autres = await Promise.all(['A', 'B', 'C'].map((nom) => depots.quads.creer({ nom }, [piece('esc', nom)])));
+    for (const { id } of autres) await depots.quads.peser(id, 500);
+    for (const { id } of autres.slice(0, 2)) await depots.quads.retirerPiece((await pieces(id))[0].id);
+    const lire = jest.spyOn(base, 'lire');
+    expect(await depots.quads.listerPeseesAVerifier()).toEqual(new Set([autres[0].id, autres[1].id]));
+    expect(lire).toHaveBeenCalledTimes(1);
   });
 });
