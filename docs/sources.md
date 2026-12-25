@@ -91,6 +91,10 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 - HobbyKing, lipo gonflée : quand la retirer : https://hobbyking.com/jp_jp/blog/swollen-puffy-lipo-when-to-retire
 - HobbyKing, consignes de sécurité batteries (LiHV, LiFePO4 : tension de stockage du fabricant) : https://hobbyking.com/battery-safety-guidelines
 - Oscar Liang, Li-ion en long range (décharge jusqu'à ≈ 3,0–2,8 V par élément ; stockage ≈ 3,8 V ; C bien plus faible que les lipo) : https://oscarliang.com/li-ion-battery-long-range/
+- CNHL (fabricant de batteries), résistance interne (mesurer au même niveau de charge, de préférence pleine, et batterie revenue à température ambiante ; une batterie chaude donne une valeur plus basse ; ne parle pas du choix du chargeur ; consulté le 2026-12-25) : https://chinahobbyline.com/blogs/news/lipo-internal-resistance-explained
+- SkyRC, notice de l'appareil de mesure i-Meter, copie hébergée par un tiers (résistance plus basse près de la pleine charge, mauvaise près de 0 °C ; consulté le 2026-12-25) : https://www.manualsdir.com/manuals/741851/skyrc-multimeter.html?page=9
+
+- Molicel, fiche de la cellule Li-ion INR-21700-P45B, version 0.2, hébergée par un revendeur (3,6 V nominale ; 4,20 ± 0,05 V pleine ; ne pas descendre sous 2,5 V ; 70 g au plus ; consultée le 2026-12-25) : https://www.kronium.cz/uploads/p45b-datasheet.pdf
 
 ## Registre des règles métier
 
@@ -119,6 +123,15 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | « +1 cycle » et marque « chargée » | « +1 » la retire, « -1 » la remet avec sa date d'origine | [P] | choix du projet (cycle compté au retour du vol, D13) | 010, 026 (BAT-3) | non |
 | Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |
 | Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | 010, 024 (BAT-4) | non |
+| Import d'une sauvegarde : même batterie, états différents | l'état le plus prudent est gardé (Bonne, puis À surveiller, puis Gonflée ou Retirée) et annoncé avant et après ; entre Gonflée et Retirée, celui du fichier | [P] | choix du projet, d'après la règle « ne plus recharger » (iFlight, HobbyKing) | 031 (SAV-2) | non |
+| Rappel de sauvegarde | actif au départ ; 30 jours après la dernière sauvegarde notée, sinon après la première donnée ; vers 18 h, sans relance entre deux | [P] | choix du projet ; « tous les mois » : besoins, SAV-3 | 032 (SAV-3) | non |
+| Quitter « Gonflée », ou quitter « Retirée » ou un état illisible après avoir été gonflée | confirmation ; « une batterie qui a gonflé reste abîmée » | [P] | choix prudent, d'après « ne plus l'utiliser » (iFlight, HobbyKing) | 024 (BAT-4) | non |
+| Batterie à l'état illisible | ni cycle, ni charge, ni stockage, ni mesure, ni QR code avant le choix de l'état ; toujours signalée | [P] | choix du projet : elle est peut-être gonflée | 024 à 028 | non |
+| Ajout en série | 1 à 20 batteries | [P] | choix du projet | 024 (BAT-1) | non |
+| Tension au repos saisie | refusée au-dessus de 4,5 V par élément | [P] | au-dessus d'une LiHV pleine (4,35 V) : presque toujours la tension totale | 026 (BAT-3) | non |
+| Étiquettes découpées avant la pose | consigne dans l'appli et sur la planche | [P] | choix prudent, d'après « ne pas percer » (iFlight) | 025 (BAT-2) | non |
+| Comparer des résistances internes | même niveau de charge, batterie à température ambiante [F] ; même chargeur [P] ; aucun seuil ni jugement [P] | [F] et [P] | CNHL, SkyRC | 028 (BAT-6) | non |
+| Résistance interne d'une gonflée ou d'une retirée | aucune nouvelle mesure | [P] | choix du projet, d'après « ne plus recharger » (iFlight, HobbyKing) | 028 (BAT-6) | non |
 | Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | 003 (CAL-4) | non |
 | Fourchette du temps de vol | tableau : − 25 / + 15 % ; sous la première mesure : − 25 / + 30 % ; repli : ± 50 % | [P] | choix du projet ; ± 15 % et 50 % : ordres de grandeur annoncés par eCalc ; bas élargi car vidéo et FC ne sont pas comptés et le banc est optimiste (Unmanned Tech) | 003 (CAL-4) | non |
 | Courant sous la première mesure du tableau | droite depuis (0 g, 0 A) | [P] | choix prudent, comparé aux tableaux T-Motor P2207 V3 et M1002 | 003 (CAL-4) | non |
@@ -150,4 +163,12 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Même règle, moteur sans aucun essai | OK gardé jusqu'à 3 pales ; au-delà, fiche × 1,2 par pale | [P] | choix du projet ; suppose une fiche mesurée avec 3 pales | BUG-007 (CAL-5) | non |
 | Limite acceptée : pas plus petit mais plus gourmand | non détecté ; couvert par les 20 % de l'ESC dans le seul cas connu, pas par le contrôle 8 | [P] | AF2207.5 1960KV : 42,81 A en 5,1 × 3,6, 38,59 A en 5,1 × 4 (essais Axisflying) | BUG-007 (CAL-5) | non |
 | Contrôles 4 et 8 : S de la batterie inconnu, ou hélice impossible à comparer | alerte possible, jamais OK | [P] | choix du projet : pas de OK quand une donnée manque | 038 (CAL-5) | non |
+| Li-ion : tension nominale et pleine | 3,6 V et 4,2 V par élément | [F] pour la cellule lue, [P] pour toutes les Li-ion | Molicel INR-21700-P45B ; une seule cellule lue | 041-14b (CAL-4, CAL-5) | non |
+| Li-ion : fin de vol, pour comparer S à une plage en volts | 3,0 V par élément ; jamais affichée comme tension d'atterrissage | [P] | choix du projet, au-dessus des 2,5 V à ne pas dépasser (Molicel P45B) | 041-14b (CAL-5) | non |
+| Li-ion : qualité de la poussée et du temps lus dans un tableau | au mieux « approchée » ; chiffres inchangés, note ajoutée | [P] | choix du projet : sa tension baisse plus à fort courant que pendant les essais | 041-14b (CAL-3, CAL-4) | non |
+| Type de batterie absent | jamais deviné ; calculs d'une lipo, remarque LiHV gardée | [P] | choix du projet | 041-14b (CAL-5) | non |
+| Taux C absent, mais courant continu du pack publié | courant ÷ capacité en Ah, arrondi au dixième inférieur ; jamais depuis le courant d'une cellule | [P] | choix du projet | 041-14b, 041-16 | non |
+| Repère KV, hélice de 7 pouces en 6S | 980 à 1 300 KV ; orange au-dessus de 1 300, rouge au-dessus de 1 600 | [F] plage, à relire par une personne ; [P] seuils | Oscar Liang, tableau hélice / moteur / KV / S ; aucune fiche de fabricant lue pour la confirmer | 041-14a (CAL-5) | non |
+| Hélice de vol 3D | comparée seulement à un essai fait avec une hélice 3D ; sinon poussée manquante, temps par le repli, contrôles 4 et 8 jamais OK | [P] | choix du projet : profil différent ; aucune mesure trouvée qui chiffre l'écart | 048 (CAL-3, CAL-4, CAL-5) | non |
+| Gemfan 513D-3 classée vol 3D | d'après son nom, comme les 353D et 493D | [P] | la page ne l'écrit pas | 048 | non |
 | Pièce introuvable ou illisible à la validation d'un build | aucun quad créé tant qu'elle n'est pas remplacée ou retirée ; un rôle vide ne bloque pas | [P] | choix du projet : sans la fiche, poids et prix seraient faux | 020a (CAL-7) | non |
