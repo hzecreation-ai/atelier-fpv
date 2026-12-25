@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-4
 - Dépend de : 003, 038, et **008 fusionné**. **À passer avant 016**, qui affiche ces temps.
-- Statut : en cours, points 1 à 4 faits, **en attente de la décision du PO**
+- Statut : en cours, points 1 à 4 faits, **décision du PO rendue (2026-12-25), règle à coder**
 
 ## Problème
 Quand un moteur a un tableau de poussée, le temps de vol part de mesures **au banc, hélice sans conduit**. Pour un whoop, le résultat peut être nettement trop court, avec une fourchette étroite (− 25 / + 15 %), donc un chiffre faux qui paraît précis. Le repli sans tableau, lui, encadre les vols publiés (038, règle 5).
@@ -177,13 +177,65 @@ Part des tableaux de la classe qui placent **tout** le vol publié dans la fourc
 4. Avec C ou D, faut-il encore bloquer le repli pour `au_dela_tableau` et `courant_inconnu` (038, règles 1 et 6) ? Proposition : oui, inchangé.
 5. Six pages d'essai interdites par `robots.txt` : quelqu'un relève-t-il le moteur dans un navigateur ? Elles ont déjà servi de source au 003 et au 038.
 
+## Décision du PO (2026-12-25)
+**C pour les whoops. D refusée. À partir de 2 pouces, seul le haut de la fourchette peut monter.** Tout est [P].
+
+### 1. Hélice de moins de 2 pouces : repli toujours
+- Diamètre connu et **strictement inférieur à 2 pouces** : 300 W/kg × style, ± 50 %, qualité `tres_approximative`, avec ou sans tableau. `manquants` est vide : un tableau ne changerait pas ce temps.
+- Pourquoi : cette règle encadre les quatre vols publiés (à 0,04 min près pour les 6 min de l'Air75) et les deux temps annoncés par Happymodel. Elle corrige aussi les tableaux trop optimistes (T-Motor M1002 en 35 mm : 6,8 min pour 5,5 à 6).
+- Point faible : sur le Mobula6 2024, la valeur centrale (3,5) dépasse de 40 % le haut du temps annoncé (2 à 2,5). Ce temps reste dans la fourchette (1,7 à 5,2). L'écran montre donc la fourchette d'abord, et `cal.temps_vol.securite` reste affiché en permanence (016).
+- Bas du tableau avec haut du repli : non retenu pour les whoops. L'Air65 donnerait 1,0 à 5,3 min, trop large pour servir.
+
+### 2. Hélice de 2 pouces ou plus, tableau lisible : valeur centrale et bas inchangés
+- **Haut = le plus grand des deux** : haut du tableau (+ 15 ou + 30 %), ou **valeur centrale du repli** (même batterie, même poids, même style, même `facteurCorrection`).
+- Si le repli l'emporte strictement : qualité `tres_approximative` et texte `cal.temps_vol.tableau_incertain`. Sinon, rien ne change.
+- Pas de seuil de 1,25, donc pas de saut des minutes. Le temps ne remonte pas quand le poids augmente : les deux calculs baissent.
+- **D refusée** : aucun vol publié avec ces moteurs ne justifie de passer de 2,2 à 4,7 min. Un temps trop long pousse à vider la batterie, un temps trop court est seulement gênant. L'élargissement dit que nos deux calculs divergent ; il ne prouve pas que le tableau est faux.
+- **3,5 pouces** : même règle. Sans vol de comparaison, la valeur centrale ne bouge pas.
+- Diamètre inconnu : comme aujourd'hui.
+
+### 3. Textes exacts
+`cal.temps_vol.repli` : **inchangé**. Il ne sert plus qu'à partir de 2 pouces ou si le diamètre est inconnu, sans tableau utilisable : il reste vrai. Deux clés nouvelles :
+
+| Clé | Texte |
+|---|---|
+| `cal.temps_vol.petite_helice` | Estimation très approximative : avec une hélice de moins de {{diametre_po, number}} pouces, l'appli n'utilise pas le tableau de poussée du moteur, car il peut donner un temps très éloigné des vols réels. Elle compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon le style de vol. À poids et batterie égaux, changer de moteur ne change donc pas ce temps. Le vrai temps de vol peut être très différent. |
+| `cal.temps_vol.tableau_incertain` | Estimation très approximative : deux calculs donnent des temps éloignés. Le premier part du tableau de poussée du moteur : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). Le second part du poids du quad et donne {{repli_min, number(maximumFractionDigits: 1)}} min : c'est le haut de la fourchette. Rien ne dit lequel est le plus juste : prévois plutôt le bas. Le vent, la température, l'âge de la batterie, la vidéo et ton pilotage changent aussi le résultat. |
+
+`diametre_po` = la limite (2), lue dans `parametres.ts`.
+
+### 4. Blocages : inchangés, whoops compris
+`au_dela_tableau`, `courant_inconnu` et l'alerte « ne vole pas » passent **avant** le repli. Sinon, un quad trop lourd retrouverait un temps de vol.
+
+### 5. Exemples à tester (freestyle, minutes)
+| Build | Valeur | Fourchette | Texte |
+|---|---|---|---|
+| Air65, 25,0 g, 1S 300, avec ou sans tableau | 3,55 | 1,78 à 5,33 | `petite_helice` |
+| Mobula6 HDZero, 31,5 g, 1S 300 | 2,82 | 1,41 à 4,23 | `petite_helice` |
+| Mobula6, 27,2 g, 1S 300 | 3,26 | 1,63 à 4,90 | `petite_helice` |
+| Air75, 33,5 g, 1S 450 | 3,98 | 1,99 à 5,96 | `petite_helice` |
+| Mobula6 2024, 25,4 g, 1S 300 | 3,50 | 1,75 à 5,24 | `petite_helice` |
+| AF2207.5 1960KV, J40, 718 g, 6S 1600 | 2,2, comme avant | 1,6 à **4,7** (repli : 4,75) | `tableau_incertain` |
+| AF2207.5 1960KV, J40, 698 g, 6S 1100 | 1,53, comme avant | 1,15 à **3,36** | `tableau_incertain` |
+| XING2 Black 2050KV, 5,1 × 3,6, 685 g, 6S 1100 | 3,78 | 2,84 à 4,91, inchangée (repli : 3,42) | `tableau` |
+| BlackBird V4, 6S ; XING-E Pro 2207 2450KV, 4S | 6,1 ; 4,1 | inchangées | `tableau` |
+
+Limites à tester : 1,99 pouce → `petite_helice` ; 2,00 pouces → tableau. Repli égal au haut du tableau → `tableau`. Minutes et bornes jamais croissantes avec le poids, avant et après le point où le repli prend le dessus. Whoop avec tableau dont poids ÷ 4 dépasse la plus forte mesure : bloqué.
+
+### 6. Preuves et réponses aux questions
+- **Preuves minces** : quatre vols de whoops, d'un seul testeur, moteurs proches mais non identiques, style rarement précisé. Restent [P] : la limite de 2 pouces, les 300 W/kg, les ± 50 %, le haut élargi. À revoir avec les vols de VOL-3, la relecture ci-dessous et, pour 2 à 3 pouces, les lots du 041.
+- **Repère de décision** : tenu pour les quatre whoops publiés, sauf les 6 min de l'Air75 (0,04 min) ; pas en valeur centrale pour le Mobula6 2024 ; pas pour tous les 5 pouces. Choix le plus prudent retenu, comme prévu.
+- **Vols publiés** : oscarliang.com n'est plus lu par l'équipe. Les pages et les valeurs à relever par une personne sont dans `docs/sources.md`. Les tests gardent les chiffres déjà notés, avec un commentaire « à relire ».
+- **Modèles Air65 et Air75 du point 1** : ils viennent d'un résumé de recherche d'une page qui refuse la lecture automatique, ce que la règle du 041 exclut. Ils n'ont pas servi à cette décision et sont **à confirmer** dans un navigateur.
+
 ## Critères d'acceptation
+- [ ] Règles 1 et 2 de la décision codées, tous les exemples et limites du point 5 en tests, deux textes ajoutés mot pour mot.
 - [ ] Tableau de comparaison dans cette fiche : quad, moteur, hélice, poids, vol publié, temps par le tableau, temps par le repli, source.
 - [x] Liste des moteurs du catalogue qui s'écartent, toutes marques.
-- [ ] Décision du PO datée ici, reportée dans `docs/besoins.md` §7 et `docs/sources.md`.
+- [x] Décision du PO datée ici, reportée dans `docs/besoins.md` §7 et `docs/sources.md`.
 - [ ] La règle est codée, ses seuils dans `parametres.ts` ; les vols publiés deviennent des tests.
 - [ ] Le résultat dit la bonne qualité : un temps issu du repli est « très approximatif », jamais « estimation » seule.
-- [ ] Si le repli s'applique alors qu'un tableau existe, le texte affiché reste vrai : `cal.temps_vol.repli` à relire par le PO.
+- [ ] Si le repli s'applique alors qu'un tableau existe, le texte affiché reste vrai : `cal.temps_vol.petite_helice`, jamais `cal.temps_vol.repli`.
 - [ ] Poussée maximale, rapport poussée/poids et contrôles 4 et 8 ne changent pas.
 - [ ] Les builds 5 pouces témoins hors moteurs concernés gardent leur temps (BlackBird V4 : 6,1 min ; XING-E Pro 2207 2450KV : 4,1 min).
 - [ ] `npm run verifier` passe.
