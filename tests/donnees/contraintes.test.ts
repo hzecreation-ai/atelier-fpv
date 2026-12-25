@@ -1,4 +1,5 @@
-/** Contraintes de la migration 001 : figées une fois livrées, donc vérifiées une par une, en SQL direct. */
+/** Contraintes des migrations : figées une fois livrées, donc vérifiées une par une, en SQL direct. */
+import { CHIMIES_BATTERIE } from '@/domaine/modele/batterie';
 import type { BaseSql, ValeurSql } from '@/donnees/base';
 import { appliquerMigrations } from '@/donnees/migrations';
 
@@ -84,6 +85,8 @@ const CAS: [table: string, changements: Ligne, erreur: RegExp][] = [
   ['batterie', { code: 'BBBBBBBB', prix_centimes: -1 }, /CHECK/],
   ['batterie', { code: 'BBBBBBBB', poids_g: -1 }, /CHECK/],
   ['batterie', { code: 'BBBBBBBB', etat: 'autre' }, /CHECK/],
+  ['batterie', { code: 'BBBBBBBB', chimie: 'nimh' }, /CHECK/],
+  ['batterie', { code: 'BBBBBBBB', chimie: '' }, /CHECK/],
   ['cycle', { batterie_id: 'absente' }, /FOREIGN KEY/],
   ['cycle', { quad_id: 'absent' }, /FOREIGN KEY/],
   ['cycle', { duree_vol_s: -1 }, /CHECK/],
@@ -100,12 +103,16 @@ const CAS: [table: string, changements: Ligne, erreur: RegExp][] = [
   ['reglage', {}, /UNIQUE/],
 ];
 
-describe('contraintes de la migration 001', () => {
+describe('contraintes des migrations', () => {
   it.each(CAS)('%s refuse %j', async (table, changements, erreur) => {
     const ligne = { ...VALABLES[table], ...changements };
     // Identifiant neuf : seule la contrainte visée peut faire échouer l'insertion.
     if ('id' in ligne) ligne.id = 'nouveau';
     await expect(inserer(base, table, ligne)).rejects.toThrow(erreur);
+  });
+
+  it.each([...CHIMIES_BATTERIE, null])('type de batterie %s : accepté', async (chimie) => {
+    await inserer(base, 'batterie', { ...VALABLES.batterie, id: 'nouveau', code: 'BBBBBBBB', chimie });
   });
 
   it.each([
