@@ -194,7 +194,7 @@ Repris mot pour mot de `identite.md` §8, car la démonstration en a besoin : `c
 **Verdict : vert.** Aucun bloquant. Mineur 1 à corriger de préférence avant de montrer les captures au porteur. **Non vérifié sur appareil**, non vérifié sur iPhone.
 
 ### Résultats
-- Types, lint, expo-doctor (20/20), export Android + iOS : verts. Tests : 60 suites, 2 072 réussis, 6 sautés, aucun échec.
+- Types, lint, expo-doctor (20/20), export Android + iOS : verts. Tests : 60 suites, 2 072 réussis, 6 sautés, aucun échec. Suite complète lancée avant la correction du test de panne ; tests d'interface, de textes et d'outillage rejoués après (235 réussis).
 - Les 16 critères « vérifiés par des tests » sont remplis. Ceux du S25 restent tous à faire.
 - **Rendu vu dans un navigateur** (copie jetable avec `react-native-web`, Edge, 412 et 320 de large, hors dépôt) : quatre onglets et démonstration dans les deux thèmes. Dans cette copie, le stockage est remplacé par celui du navigateur et la police agrandie est simulée : cela ne remplace pas le téléphone.
 
@@ -220,7 +220,7 @@ Repris mot pour mot de `identite.md` §8, car la démonstration en a besoin : `c
 5. À 320 et police × 2, « démonstration » est coupé en fin de mot dans « Plus » : ligne de développement seulement.
 
 ### Contre-épreuves
-Quatorze défauts introduits puis annulés : démonstration ouverte, terrain par défaut, premier rendu en nuit puis lecture, contraste, hauteurs 56 et 112, icône lue, couleur en dur, texte de l'écran, texte de sécurité, onglets cachés, panne de lecture, panne d'écriture. Treize détectés.
+Treize défauts introduits puis annulés : démonstration ouverte, terrain par défaut, premier rendu en nuit puis lecture, contraste, hauteurs 56 et 112, icône lue, couleur en dur, texte de l'écran, texte de sécurité, onglets cachés, panne de lecture, panne d'écriture. Douze détectés d'emblée.
 - **Panne de lecture non détectée** : le test simulait une seule panne, et React refait le rendu, qui réussissait. Test corrigé dans cette passe (panne à chaque lecture) ; il échoue maintenant si la protection est retirée.
 
 ### Non vérifié
