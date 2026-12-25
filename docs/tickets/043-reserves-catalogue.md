@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1
 - Dépend de : 005, puis 007 et 008 **fusionnés** (mêmes fichiers). **À passer avant 013 et avant les lots du 041.**
-- Statut : **en revue** (troisième passe après la QA rouge, 2026-12-25)
+- Statut : **revue + QA verte** (contre-vérification, 2026-12-25)
 
 ## But
 Préparer les réserves que la fiche d'une pièce montrera au pilote (013) : un texte court et fixe quand un chiffre est moins sûr, à la place de nos notes d'équipe.
@@ -160,7 +160,7 @@ Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
 
 ## Revue + QA (2026-12-25)
 
-**Verdict : rouge.** Le code, les textes et les valeurs sont bons, et aucune réserve posée n'a été trouvée fausse. Mais il en manque : la pose est partie des remarques, et une pièce sans remarque n'a donc pas été relue. Corrections de données seulement.
+**Verdict : rouge, passé au vert à la contre-vérification (en fin de fiche).** Le code, les textes et les valeurs sont bons, et aucune réserve posée n'a été trouvée fausse. Mais il en manque : la pose est partie des remarques, et une pièce sans remarque n'a donc pas été relue. Corrections de données seulement.
 
 ### Bloquant
 Aucun.
@@ -279,4 +279,18 @@ Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
 - `piece_arretee` : « Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu dois l'acheter, vérifie d'abord qu'elle se trouve encore. » Il remplace l'ancien texte, et la phrase « Le texte affiché reste exact » de la troisième passe ne vaut plus.
 - Code non retiré : la mention existe, et le pilote qui ouvre la source la verra. Remarques et totaux inchangés (177 pièces, 30 codes).
 - **Remplaçantes SpeedyBee : plus de priorité au 041**, rien ne prouve que ces pièces ne se vendent plus. Fiche 041 corrigée.
-- [ ] Texte reporté mot pour mot dans `fr.json`.
+- [x] Texte reporté mot pour mot dans `fr.json`.
+
+## Contre-vérification QA (2026-12-25)
+
+**Verdict : vert.** Aucun point bloquant ni important ne reste.
+
+- **Réserves signalées** : toutes posées, avec la remarque prévue par le PO. Par rapport à ma revue, 23 pièces changent, et ce sont celles de son tableau. 177 pièces, 30 codes, `piece_arretee` sur 17 pièces ; les totaux par code sont ceux attendus.
+- **`poids_a_10g`** : châssis seulement, refus testé sur une batterie. Aucune pièce ne peut avoir aussi `poids_a_20g`, réservé aux batteries. Contre-épreuve : code permis sur une batterie, le test échoue ; annulé.
+- **Textes** : les 30 sont identiques au §8, dont les nouveaux `pas_contradictoire` et `piece_arretee`.
+- **Valeurs** : par script, seuls changent par rapport à `develop` les remarques, les réserves, `versionCatalogue` et les deux noms d'ESC ; ordre conservé.
+- **Tests** : types et lint sans erreur, 62 suites, 2 867 tests verts, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+
+**Mineur, pour le PO, sans bloquer** : les Gemfan 1219-3 (pas publié 2, nom 1,9) et 1636-4 (3,5 et 3,6) ont le même écart entre page et nom que la 1811-3, mais de 0,1 seulement. Elles n'ont pas `pas_contradictoire`.
+
+Non vérifié : les mêmes pages illisibles automatiquement qu'à la première passe, l'appareil (aucun écran) et la CI.
