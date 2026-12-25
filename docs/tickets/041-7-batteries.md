@@ -8,11 +8,11 @@
 Ajouter les batteries 4S et 6S courantes pour les quads de 5 et 3,5 pouces, avec poids, capacité et taux de décharge **continu**. Règles et critères : fiche 041.
 
 ## Réalisation (2026-12-25)
-**111 batteries ajoutées, 176 au total** (65 avant). La fiche 041 en prévoyait environ 60 ; les pages lues en donnaient davantage, et le porteur veut le catalogue le plus complet possible (D17). Aucune pièce existante modifiée, `versionCatalogue` inchangé.
+**110 batteries ajoutées, 175 au total** (65 avant). La fiche 041 en prévoyait environ 60 ; les pages lues en donnaient davantage, et le porteur veut le catalogue le plus complet possible (D17). Aucune pièce existante modifiée, `versionCatalogue` inchangé.
 
-- **Éléments** : 54 en 4S, 57 en 6S. **Tailles** : 79 en 5 pouces, 45 en 3,5 pouces, dont 13 dans les deux.
-- **Sources** : 71 pages de fabricant, 40 de boutique.
-- **Réserves** : `poids_approche` 55, `poids_a_20g` 17, `decharge_max` 19.
+- **Éléments** : 53 en 4S, 57 en 6S. **Tailles** : 82 en 5 pouces, 44 en 3,5 pouces, dont 16 dans les deux.
+- **Sources** : 69 pages de fabricant, 41 de boutique.
+- **Réserves** : `poids_approche` 50, `poids_a_20g` 17, `poids_a_15g` 3, `poids_a_10g` 1, `decharge_max` 19.
 - **Sans taux de décharge** : 24, soit 19 GEPRC (maximum seulement), 1 SMC et 4 TheFPV V3.
 
 ### Choix de saisie
@@ -20,7 +20,7 @@ Ajouter les batteries 4S et 6S courantes pour les quads de 5 et 3,5 pouces, avec
 - **LiHV** : écrit dans le nom seulement si la page le dit. « HV » est gardé tel quel pour la Flywoo Explorer 900 (« HV 15.2V »).
 - **Câbles et prise** : une seule page précise que le poids les comprend (SLS XTRON). Les autres ne le disent pas, et aucune ne dit le contraire.
 - **Prise** : lue sur la page, dans les tableaux ci-dessous. Elle n'est dans le nom que pour distinguer deux versions, ou si elle est inhabituelle. SY60 (Dogcom) est recopié tel quel.
-- **Tailles** : celles annoncées par la page ; sinon notre classement, d'après les batteries voisines. Moins de 1000 mAh : 3,5 pouces ; 1000 et 1100 mAh en 4S : 3,5 pouces, sauf GEPRC Storm 1050 (deux classes) ; 6S de 1050 à 1150 mAh : les deux, sauf TheFPV V3 1100, vendue pour 5 pouces ; au-dessus : 5 pouces.
+- **Tailles** : celles annoncées par la page ; sinon notre classement, d'après les batteries voisines. Moins de 1000 mAh : 3,5 pouces, et 5 pouces si la page l'annonce ; 1000 et 1100 mAh en 4S : 3,5 pouces, sauf GEPRC Storm 1050 (deux classes) ; 6S de 1050 à 1150 mAh : les deux, sauf TheFPV V3 1100, vendue pour 5 pouces ; au-dessus : 5 pouces.
 
 ### Pièces ajoutées et texte des pages
 Citations recherchées par script dans les copies des pages : toutes présentes. « ; » sépare deux passages.
@@ -89,13 +89,11 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | [MiniStar 4S 1000 mAh 100C (prise T/Dean)](https://chinahobbyline.com/products/cnhl-ministar-series-1000mah-14-8v-4s-100c-lipo-battery-with-t-plug) | 125 g | 100 | T/Dean | « Approx Weight(±5g) 125g » ; « 100C Continual / 200C Burst » ; « T/Dean Plug » |
 | [MiniStar 4S 1300 mAh 120C](https://chinahobbyline.com/products/cnhl-ministar-series-1300mah-14-8v-4s-120c-lipo-battery-with-xt60-plug) | 152 g | 120 | XT60 | « Approx Weight(±5g) : 152g » ; « Discharge Rate: 120C Continual » ; « Output Connector: XT60 » |
 | [MiniStar 4S 1800 mAh 120C](https://chinahobbyline.com/products/cnhl-ministar-series-1800mah-14-8v-4s-120c-lipo-battery-with-xt60-plug) | 209 g | 120 | XT60 | « Approx. Weight 209g » ; « 120C Continuous / 240C Burst » ; « XT60 » |
-| [MiniStar 4S 650 mAh 70C](https://chinahobbyline.com/products/cnhl-ministar-series-650mah-14-8v-4s-70c-lipo-battery-with-xt30-plug) | 87 g | 70 | XT30U | « Approx Weight(±5g) : 87g » ; « Discharge Rate: 70C Continual » ; « Output Connector: XT30U » |
 | [MiniStar 4S 850 mAh 70C XT30](https://chinahobbyline.com/products/cnhl-ministar-series-850mah-14-8v-4s-70c-lipo-battery-with-xt30-plug) | 110 g | 70 | XT30U | « 110g per Battery » ; « 70C Continuous / 140C Burst » ; « XT30U » |
 | [MiniStar 4S 850 mAh 70C XT60](https://chinahobbyline.com/products/cnhl-ministar-series-850mah-14-8v-4s-70c-lipo-battery-with-xt60-plug) | 110 g | 70 | XT60 | « Approx. 110g per pack » ; « Discharge Rate (Continuous/Burst) 70C / 140C » ; « XT60 » |
 | [MiniStar 4S 850 mAh 150C XT30](https://chinahobbyline.com/products/2-packs-cnhl-ministar-850mah-4s-150c-lipo-xt30) | 96 g | 150 | XT30U | « 96g per Battery » ; « 150C Continuous / 300C Burst » ; « XT30U » |
 | [MiniStar 4S 850 mAh 150C XT60](https://chinahobbyline.com/products/2-packs-cnhl-ministar-850mah-4s-150c-lipo-xt60) | 98 g | 150 | XT60 | « 98g per Battery » ; « 150C Continuous / 300C Burst » ; « XT60 » |
 | [Lightning 4S LiHV 750 mAh 120C](https://chinahobbyline.com/products/cnhl-lightning-lihv-750mah-15-2v-4s-120c-hv-lipo-battery-with-xt30-plug) | 79 g | 120 | XT30 | « Approx. Weight 79g » ; « 120C Continuous / 240C Burst » ; « 4.35V per cell » ; « XT30 » |
-| [Pizza 4S 600 mAh 120C](https://chinahobbyline.com/products/cnhl-pizza-series-600mah-14-8v-4s-120c-lipo-battery-with-xt60) | 75 g | 120 | XT30 | « Approx Weight(±5g) : 75g » ; « Discharge Rate: 120C Continual » ; « Output Connector: XT30 » |
 | [Pizza V2 4S 1200 mAh 120C](https://chinahobbyline.com/products/cnhl-speedy-pizza-v2-0-1200mah-14-8-v-4s-120c-lipo-battery-with-xt60-plug) | 152 g | 120 | XT60 | « Approx Weight(±5g) : 152g » ; « Discharge Rate: 120C Continual » ; « Output Connector: XT60 » |
 | [Pizza 4S 2200 mAh 120C](https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-4s-120c-lipo-battery) | 221 g | 120 | XT60 | « Approx. Weight 221g » ; « 120C stated discharge rating » ; « XT60 » |
 | [MiniStar 6S 1250 mAh 70C](https://chinahobbyline.com/products/cnhl-ministar-series-1250mah-22-2v-6s-70c-lipo-battery-with-xt60-plug) | 209 g | 70 | XT60 | « Approx Weight(±5g) : 209g » ; « Discharge Rate: 70C Continual » ; « Output Connector: XT60 » |
@@ -149,15 +147,16 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | Batterie | Poids | C | Prise | Texte de la page |
 |---|---|---|---|---|
 | [4S 650 mAh 80C](https://www.unmannedtechshop.co.uk/products/thefpv-650mah-4s-80c-battery-xt30) | 80 g | 80 | XT30 | « Weight: 80g » ; « Discharge Rate: 80C » ; « Connector: XT30 » |
+| [4S 850 mAh 120C](https://www.unmannedtechshop.co.uk/products/thefpv-battery-850mah-4s-14-8v-120c) | 110 g | 120 | XT30 | « Weight: 110g ±10g » ; « Discharge Rate: 120C with bursts to 240C » ; « Connector: XT30 » ; « 3-inch quads » |
 | [The Battery V3 4S 1500 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-4s-1500mah-120c) | 182 g | absent | non écrite | « 182g average. » ; « if they weren't labelled as 120C » |
-| [The Battery V3 6S 850 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-850mah-120c-xt30) | 150 g | absent | XT30 | « At 150g » ; « most C ratings are as believable as » ; « Connector: XT30 » |
+| [The Battery V3 6S 850 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-850mah-120c-xt30) | 150 g | absent | XT30 | « At 150g » ; « most C ratings are as believable as » ; « 5-inch-freestyle-quad » ; « Connector: XT30 » |
 | [The Battery V3 6S 1100 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-1100mah-120c) | 202 g | absent | non écrite | « 202g average. » ; « if they weren't labelled as 100C » |
 | [The Battery V3 6S 2000 mAh](https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-2000mah-100c-xt60) | 325 g | absent | XT60 | « A featherlight 325g. » ; « 75mm of XT60 cabling » ; « 5-inch » ; « SKU: TF-6S-2000-120C » |
 
 #### BETAFPV
 | Batterie | Poids | C | Prise | Texte de la page |
 |---|---|---|---|---|
-| [4S 850 mAh 75C](https://www.unmannedtechshop.co.uk/products/betafpv-850mah-4s-75c-lipo-battery-2pcs) | 101,94 g | 75 | XT30 | « Weight: 101.94g » ; « Rate: 75C » ; « XT30 Plug and JST-XH Plug » ; « 4'' » |
+| [4S 850 mAh 75C](https://www.unmannedtechshop.co.uk/products/betafpv-850mah-4s-75c-lipo-battery-2pcs) | 101,94 g | 75 | XT30 | « Weight: 101.94g » ; « Rate: 75C » ; « XT30 Plug and JST-XH Plug » ; « 3-5 inch Toothpick Quad » |
 
 #### Flywoo
 | Batterie | Poids | C | Prise | Texte de la page |
@@ -181,7 +180,7 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | [P7 4S 850 mAh 95C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-850mah-148v-4s-95c-lipo-akku-xt30-plug) | 91 g | 95 | XT30 | « Gewicht: ca. 91 g » ; « Entladerate: 95C » ; « XT30 » |
 | [P7 4S 1300 mAh 150C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-148v-4s-150c-lipo-akku-xt60-plug) | 140 g | 150 | XT60 | « Gewicht: ca. 140 g » ; « Entladerate: 150C » ; « XT60 » |
 | [P7 4S 1550 mAh 150C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-148v-4s-150c-lipo-akku-xt60-plug) | 171 g | 150 | XT60 | « Gewicht: ca. 171 g » ; « Entladerate: 150C » ; « XT60 » |
-| [P7 6S 650 mAh 95C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-650mah-222v-6s-95c-lipo-akku-xt30-plug) | 106 g | 95 | XT30 | « Gewicht: ca. 106 g » ; « Entladerate: 95C » ; « XT30 » |
+| [P7 6S 650 mAh 95C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-650mah-222v-6s-95c-lipo-akku-xt30-plug) | 106 g | 95 | XT30 | « Gewicht: ca. 106 g » ; « Entladerate: 95C » ; « XT30 » ; « 3- bis 5-Zoll-Builds » |
 | [P7 6S 1050 mAh 150C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1050mah-222v-6s-150c-lipo-akku-xt60-plug) | 182 g | 150 | XT60 | « Gewicht: ca. 182 g » ; « Entladerate: 150C » ; « XT60 » |
 | [P7 6S 1300 mAh 150C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-222v-6s-150c-lipo-akku-xt60-plug) | 210 g | 150 | XT60 | « Gewicht: ca. 210 g » ; « Entladerate: 150C » ; « XT60 » |
 | [P7 6S 1550 mAh 150C](https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-222v-6s-150c-lipo-akku-xt60-plug) | 256 g | 150 | XT60 | « Gewicht: ca. 256 g » ; « Entladerate: 150C » ; « XT60 » |
@@ -193,15 +192,15 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | [XTRON 4S 1550 mAh 40C](https://www.fpv24.com/de/sls-lipo-akku/sls-lipo-akku-xtron-1550mah-4s1p-148v-40c80c) | 176 g | 40 | XT60 | « Gewicht: ca. 176 g (inklusive Kabel und Stecker) » ; « Dauerentladestrom: max. 40C / 62 A » ; « XT60 » |
 
 ### Points d'attention pour la revue
-- **Zeee à ± 15 g** (4S 650, 4S 850, 6S 650) : marge au-dessus du seuil de 10 g, sans code propre. `poids_approche` est posé, car la page écrit « Approx Weight » ; la marge exacte est en remarque. **Texte à demander au PO.**
+- **TheFPV 4S 850** : ajoutée sur la réponse du PO à propos de sa marge. Mais la page ne parle que de quads de **3 pouces** (« perfectly tailored for your 3-inch quads »), une taille sans classe : d'après la règle du PO au 041-4, elle devrait attendre le 041-12. Classée en 3,5 pouces en attendant. **À trancher par le PO.**
+- **CNHL MiniStar 4S 850 150C XT30 et Lightning 4S LiHV 750** : la page cite 2,5 et 3 pouces, mais aussi des quads freestyle compacts sans taille. Gardées en 3,5 pouces.
 - **GEPRC 6S LiHV 1550, 193 g** : légère pour sa capacité, mais dans le même rapport que la 6S LiHV 1100 60C déjà présente. La page écrit « 60C » continu et « X60 » pour la prise.
 - **TheFPV V3** : la page plaisante sur les taux affichés (« if they weren't labelled as 120C, half of you wouldn't be reading this »). Taux laissé absent. La 2000 mAh se contredit : 100C dans le titre, 120C dans la référence.
 - **Dogcom UCELL 6S 1350** : prise SY60 chez Unmanned Tech, XT60 chez fpv24 ; même poids. **6S 1300** : la page nomme la SY60 « Charge Plug ».
-- **CNHL Pizza 4S 600** : l'adresse dit XT60, la fiche et le titre XT30.
 - **Tattu R-Line V5 4S 1550** : prise d'équilibrage « JST-XHR-7P » (6S) sur la fiche ; titre et 14,8 V confirment 4S.
 - **CNHL MiniStar 4S 1000** : prise T/Dean, rare sur un quad. Dite dans le nom.
 - **2000 et 2200 mAh** : classées en 5 pouces quand la page n'annonce pas 7 pouces. Les 6S de 2200 mAh attendent (voir plus bas).
-- **Test existant modifié** : `verification.test.ts` comptait 15 batteries Tattu à ± 20 g, il en compte 32. Rien d'autre n'y change.
+- **Test existant modifié** : `verification.test.ts` comptait 15 batteries Tattu à ± 20 g, il en compte 32. Les refus de `poids_a_10g` sur une batterie et de `poids_a_20g` sur un châssis sont remplacés par des refus sur un ESC, un moteur et une hélice.
 
 ### Pièces laissées de côté
 | Pièces | Raison |
@@ -210,13 +209,12 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | Tattu R-Line V4 4S 1400 | [233 g](https://genstattu.com/tattu-1400mah-4s-130c-14-8v-r-line-version-4-0-lipo-battery-pack-with-xt60-plug/), plus que la 6S 1400 V4 (222 g) et autant que la 6S 1400 V3 : sans doute recopié |
 | GEPRC Storm2.0 6S 700 | [la page](https://geprc.com/product/geprc-storm2-0-6s-700-2200mah-150c-lipo-battery/) donne « Configuration: 4S1P », prise d'équilibrage à 5 broches et 22,2 V |
 | Flywoo Explorer 4S 450 HV | « HV » dans le titre, « 14.8V » dans le contenu du paquet : tension de charge incertaine, donc risque |
-| TheFPV 4S 850 120C | 110 g ± 10 g : marge sans texte prévu, à reprendre après la réponse du PO |
 | CNHL MiniStar 6S 1000 | poids seulement dans un avis de client (186 g) |
 | Dogcom UCELL 4S 1300 et 1350 ; TheFPV V3 6S 1200 | poids non publié |
 | Sunpadow S-ERC 4S et 6S, 1100 à 1500 mAh (six) | ni poids ni fiche en texte |
 | CNHL Black 6S 2000 | annoncée pour 7 pouces : lot longue distance |
 | 6S 2200 mAh : Tattu V5 (346 g), GEPRC Storm2.0 (350 g), Zeee (356 g), GNB (357 g ± 10 g) | aucune taille annoncée, lourdes pour un 5 pouces : lot longue distance |
-| GEPRC 4S 530, 4S 660 et 6S 380 LiHV ; GNB 4S LiHV 720 ; CNHL 4S 550 LiHV 70C, 4S 650 150C | annoncées pour 1,6 à 3 pouces : 041-12 |
+| GEPRC 4S 530, 4S 660 et 6S 380 LiHV ; GNB 4S LiHV 720 ; CNHL 4S 550 LiHV 70C, 4S 600 Pizza, 4S 650 70C et 150C | annoncées pour 1,6 à 3 pouces : 041-12 |
 | CNHL 4S 450 (trois), 4S 550 LiHV 150C, 6S 450 ; Tattu 4S 450 (trois) ; TBS 4S 380 ; TheFPV 6S 550 ; Lava 4S 550 ; BETAFPV 4S 750 | trop petites pour nos tailles ou annoncées pour whoops et 3 pouces : 041-12 |
 
 ### À lire par le porteur (13 pièces)
@@ -241,26 +239,68 @@ Dans un navigateur : le poids en grammes, et s'il comprend câbles et prise.
 ### Accès aux sites, le 2026-12-25
 - **Client** : un script Python (`urllib`), avec le User-Agent `catalogue-reader/1.0 (automated AI assistant)` pour toutes les demandes. Ni navigateur, ni cache, ni moteur de recherche, ni outil de résumé.
 - **`robots.txt`** lus d'abord, dans une commande séparée. Les règles pour tous, celles des robots d'IA (ClaudeBot, Claude-User, anthropic-ai et autres) et les délais ont été appliqués : 10 s sur genstattu.com, 3 s ailleurs. Le script s'arrête seul au premier refus.
-- **Pages lues** : 233 demandes, `robots.txt` compris, sans aucun refus sur une page. Quelques catégories ont servi à trouver les adresses ; chaque pièce a été lue sur sa propre page.
+- **Pages lues** : 233 demandes, `robots.txt` compris, sans aucun refus sur une page. Aucune nouvelle demande pour les corrections : copies de la première lecture. Quelques catégories ont servi à trouver les adresses ; chaque pièce a été lue sur sa propre page.
 - **Refus au `robots.txt`, rien d'autre demandé** : fpvracing.ch (403) ; hrb-power.com et dogcomrc.com (injoignables). ovonicshop.com interdit les robots d'IA : aucune page lue. Recherche d'iFlight interdite par ses règles : non lue.
 - **Boutiques Shopify** (CNHL, Zeee, Unmanned Tech, Phaser) : leur `robots.txt` autorise les pages de produits et demande aux agents de s'identifier par le moyen prévu par leur intégration. Le nôtre s'annonce comme assistant d'IA dans son User-Agent, sans cette authentification. Le même fichier invite les assistants à faire installer un fichier de shop.com : ignoré.
 - chinahobbyline.com et unmannedtechshop.co.uk refusaient lors de lots précédents ; ils ont répondu cette fois. Cause inconnue.
 - RadioMaster, BETAFPV, RunCam et HDZero : aucune demande. La batterie BETAFPV vient d'Unmanned Tech.
 
 ### Fichiers
-`src/catalogue/donnees/batterie.json` (ajouts seuls), `src/catalogue/verification.test.ts` (compte Tattu), `tests/domaine/catalogue-batteries-041-7.test.ts` (nouveau), `docs/tests.md` et cette fiche.
+`src/catalogue/donnees/batterie.json` (ajouts seuls), `schema.ts`, `verification.ts` et son test (marges de poids), `fr.json`, `docs/catalogue.md`, `docs/design/maquettes-013-015.md` §8, `tests/domaine/catalogue-batteries-041-7.test.ts` (nouveau), `docs/tests.md` et cette fiche.
 
 ### Comment tester
 `npm ci`, `npx jest src/catalogue tests/domaine/catalogue-batteries-041-7.test.ts`, puis `npm run verifier`.
 
+### Corrections après le premier rendu (2026-12-25)
+Le premier rendu (e701109) comptait 111 batteries.
+
+- **Marge de poids**, réponse du PO ci-dessous : code `poids_a_15g`, trois textes, trois Zeee, TheFPV 4S 850 ajoutée.
+- **Tailles, erreurs du premier rendu** : le tri des tailles annoncées avait été coupé par les menus des boutiques. Refait sur toutes les pages du lot :
+  - retirées, annoncées pour 2 à 2,5 pouces : CNHL MiniStar 4S 650 70C (« go-to choice for 2–2.5-inch 4S FPV quads ») et Pizza 4S 600 (« Keeps your 2–2.5” build agile ») ;
+  - 5 pouces ajouté au 3,5 : BETAFPV 4S 850, BosLipo P7 6S 650 et TheFPV V3 6S 850, d'après leurs pages.
+
 ### Résultats
-Types et lint sans erreur, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé. Suite complète, dernier passage : **83 suites, 3 974 tests verts**.
+Après les corrections, vérifications lancées en parallèle : types et lint sans erreur, export Android et iOS réussi, dossier supprimé. `npm test -- --maxWorkers=4` : **83 suites, 3 983 tests verts**, aucun dépassement de délai. `expo-doctor` : 19/20 au premier passage (API Expo injoignable), 20/20 relancé seul.
 
-Deux passages rouges avant celui-là :
+Contre-épreuves, annulées ensuite : `poids_a_10g` permis sur un ESC, deux marges permises ensemble, code retiré d'une Zeee. Un test échoue à chaque fois.
+
+Au premier rendu, deux passages rouges avant un vert (83 suites, 3 974 tests) :
 - le premier, juste après l'export : plus de vingt tests d'écran en échec, cause non relevée ;
-- le deuxième, seul : le premier test « onglets » de `tests/ui/appli.test.tsx` a dépassé 5 s. Ce fichier rejoué seul : 19 tests verts.
+- le deuxième : le premier test « onglets » de `tests/ui/appli.test.tsx` a dépassé 5 s ; ce fichier rejoué seul, 19 tests verts.
 
-Poste lent à ce moment-là (66 s pour ce seul fichier). Aucun écran n'est touché par le lot, mais le catalogue grossit : à surveiller à la revue.
+**Non vérifié sur appareil** : aucun écran modifié, mais trois textes de réserve changent sur les fiches de pièces (batteries et trois châssis GEPRC). CI non exécutée. Photos et notices non ouvertes.
 
-Non vérifié sur appareil : aucun écran dans ce ticket. Thème, police, petit écran : sans objet. CI non exécutée. Photos et notices non ouvertes.
+## Réponse du PO (2026-12-25) [P]
 
+**Une règle : la marge publiée est montrée telle quelle, avec le même texte pour toutes.** Trois codes, `poids_a_10g`, `poids_a_15g` (nouveau) et `poids_a_20g`, permis pour une **batterie ou un châssis**. Pas de nouveau champ, et les Tattu déjà saisies ne changent pas.
+
+| Clé | Texte |
+|---|---|
+| `cat.reserve.poids_a_10g` | Poids annoncé à ± 10 g par le fabricant. Pèse la pièce si tu peux. |
+| `cat.reserve.poids_a_15g` | Poids annoncé à ± 15 g par le fabricant. Pèse la pièce si tu peux. |
+| `cat.reserve.poids_a_20g` | Poids annoncé à ± 20 g par le fabricant. Pèse la pièce si tu peux. |
+
+« La pièce » remplace « ton châssis » et « ta batterie » : le même code sert aux deux.
+
+#### À mettre dans `docs/catalogue.md`, paragraphe « Marge de poids »
+> **Marge de poids** : montrée à partir de 10 g pour le quad entier. En dessous, elle reste dans la remarque.
+> - **Batterie ou châssis** : `poids_a_10g`, `poids_a_15g` ou `poids_a_20g`, selon la marge **écrite sur la page**. Un seul de ces codes par pièce.
+> - Le code de marge **remplace** `poids_approche`, même si la page écrit aussi « approx. » : il dit la même chose, en plus précis. `poids_approche` sert quand aucune marge n'est chiffrée, ou si le poids est douteux pour une autre raison (deux sources qui se contredisent) ; dans ce dernier cas, les deux codes peuvent être posés.
+> - **Autre marge de 10 g ou plus** (± 12 g, ± 25 g, ± 10 %) : ne pas arrondir à un code voisin, le texte serait faux. Demander un texte au PO.
+> - **Moteur ou hélice** (marge × 4 au-dessus du seuil) : demander un texte au PO.
+
+#### À corriger
+| Pièce | Changement |
+|---|---|
+| Zeee 4S 650, 4S 850 et 6S 650 | `poids_approche` → `poids_a_15g` ; remarque inchangée |
+| TheFPV 4S 850 | peut entrer : 110 g, `poids_a_10g`, remarque « Poids annoncé à ± 10 g. ». Son taux C suit la règle du lot : absent si la page plaisante sur le chiffre, comme pour la V3 |
+| Tattu à ± 20 g, trois châssis GEPRC à ± 10 g | codes inchangés, seul le texte affiché change |
+| CNHL et GNB à ± 3, 5 ou 6 g | rien : sous le seuil |
+| GNB 6S 2200 (± 10 g), lot longue distance | `poids_a_10g` le moment venu |
+
+#### Vérifications
+- `poids_a_10g` et `poids_a_15g` acceptés pour batterie et châssis, `poids_a_20g` aussi ; refusés ailleurs. Le test qui refuse `poids_a_10g` sur une batterie est à remplacer par un refus sur un ESC.
+- Deux codes de marge sur la même pièce : refusé.
+- Le poids calculé ne change pas : la réserve informe, elle n'élargit aucun chiffre.
+
+Porteur : rien à trancher.
