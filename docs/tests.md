@@ -47,3 +47,10 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
+
+### Catalogue (ticket 005)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | **tout le catalogue livré** (schéma, identifiants uniques, source, unités plausibles) ; chaque contrôle détecte bien un cas fautif |
+| `src/catalogue/schema.test.ts` | pièce minimale acceptée dans les neuf catégories ; pièces mal formées refusées |
+| `src/catalogue/chargeur.test.ts` | recherche sans accents ni casse, filtres, pièces retirées, présence de chaque catégorie |

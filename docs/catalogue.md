@@ -1,0 +1,57 @@
+# Remplir le catalogue
+
+Notice pour les tickets 006 à 008. Format : `src/catalogue/schema.ts` (fait foi). Contrôle : `npx jest src/catalogue`.
+
+## Ajouter une pièce
+1. Ouvrir la page **du fabricant** (à défaut : boutique, `type: "boutique"`). Jamais eCalc ni une base concurrente, jamais un résumé de moteur de recherche.
+2. Ajouter la pièce dans `src/catalogue/donnees/<categorie>.json`, en copiant la forme d'une pièce existante.
+3. Ne recopier que ce qui est **publié**. Donnée non publiée ou contradictoire : ne pas mettre le champ (pas de `null`, `0` ou « à vérifier ») et le noter dans le ticket.
+4. Mettre `source.verifie_le` à la date de lecture. Si des chiffres viennent d'une autre page (rapport d'essai…), l'ajouter dans `source.urls_complementaires`.
+5. Lancer `npx jest src/catalogue`.
+
+À la livraison d'un lot, changer `versionCatalogue` (`année.mois.numéro`) **dans les neuf fichiers**.
+
+## Champs communs
+| Champ | Règle |
+|---|---|
+| `id` | `categorie-marque-modele`, minuscules, chiffres et tirets. **Ne change jamais** : les builds y renvoient. |
+| `nom`, `marque` | Nom sans la marque (la recherche porte sur les deux). |
+| `classes` | `5po`, `3.5po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. |
+| `poids_g` | Obligatoire, pour **une** unité (un moteur, une hélice). Poids non publié : la pièce n'entre pas au catalogue. |
+| `retiree` | `true` pour ne plus proposer une pièce. On ne supprime jamais une pièce livrée. |
+
+Pas de prix : il est saisi par le pilote (D15).
+
+## Caractéristiques (toutes facultatives)
+| Catégorie | Champs | Contrôles CAL-5 |
+|---|---|---|
+| `chassis` | `helice_max_po`, `helice_conseillee_po`, `entraxe_moteur_mm`, `autres_entraxes_moteur_mm`, `entraxes_pile_mm`, `formats_camera` | 1, 2, 3, 7 |
+| `moteur` | `taille`, `kv`, `entraxe_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
+| `helice` | `diametre_po`, `pas_po`, `pales` | 1, 6 |
+| `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm` | 3, 4, 5 |
+| `fc` | `s_min`, `s_max`, `entraxe_mm` | 3, 5 |
+| `batterie` | `s`, `capacite_mah`, `c` | 5, 6, 8 |
+| `camera` | `format`, `s_min`, `s_max`, `tension_min_v`, `tension_max_v` | 7 |
+| `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm` | 5 |
+| `recepteur` | aucun | – |
+
+## Pièges
+- **Hélice du châssis** : deux champs différents, à remplir tous les deux si les deux sont publiés.
+  - `helice_max_po` : la fiche annonce un maximum (« max 5.1" », « up to 5.1" ») ou une plage (« 5-5.1" », prendre la borne haute).
+  - `helice_conseillee_po` : une seule taille sans le mot maximum (« 5" », « suitable propeller size: 5" »).
+  - Ne jamais transformer soi-même 5 en 5,1.
+- **Diamètre d'hélice** : si la fiche le donne en mm, diviser par 25,4 et arrondir au dixième de pouce (au centième sous 3 pouces). Ex. : 129,7 mm → 5,1 ; 31 mm → 1,22. Si la fiche donne les deux, prendre les **pouces publiés** tels quels ; un écart d'arrondi est normal. Écart de plus de 0,1 pouce : donnée contradictoire, ne pas remplir et le noter.
+- **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
+- **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
+- **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket.
+- **Tableau de poussée** : valeurs pour **un** moteur, points rangés par gaz croissants, avec le point à 100 % s'il est publié. Diamètre, pas et pales de l'hélice d'essai sont obligatoires : si l'un d'eux n'est publié nulle part, ne pas saisir le tableau. Un nom d'hélice sans marque (« 5140 ») ne prouve rien. Rapprochement avec une réserve (version, variante) : la noter dans `source.remarque`.
+- **ESC** : courant **continu par moteur**, jamais la pointe (« burst »).
+- **Pile FC + ESC** : deux pièces (`fc` et `esc`), chacune avec son poids.
+- **Format de caméra**, d'après la largeur publiée entre les trous de fixation : `nano` 13 à 15 mm, `micro` 19 mm, `20mm` 20 mm, `mini` 21 et 22 mm, `standard` 26 à 28 mm. Autre largeur : ne pas remplir. Un châssis « 19-20 mm » donne `["micro", "20mm"]` ; n'inscrire que les formats annoncés par le fabricant.
+- **Alimentation en volts** : la recopier dans `tension_min_v` / `tension_max_v`. Ne remplir `s_min` / `s_max` que si la fiche parle en S.
+- Pages en français ou en anglais : la virgule décimale devient un point en JSON.
+
+## Ce que le test refuse
+Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, tableau de poussée hors de la plage S du moteur, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
+
+Avertissement **non bloquant**, affiché par `npx jest src/catalogue/verification.test.ts` (à lancer seul : selon le terminal, la suite complète masque la sortie des tests réussis) : un essai de poussée dépasse `courant_max_a` de plus de 10 %. Relire la source ; si le fabricant publie bien ces chiffres, les garder.
