@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-4
 - Dépend de : 003, 038, et **008 fusionné**. **À passer avant 016**, qui affiche ces temps.
-- Statut : en cours, points 1 à 4 faits, **décision du PO rendue (2026-12-25), règle à coder**
+- Statut : en revue, points 1 à 4 faits, **règle codée selon la décision du PO (2026-12-25)**
 
 ## Problème
 Quand un moteur a un tableau de poussée, le temps de vol part de mesures **au banc, hélice sans conduit**. Pour un whoop, le résultat peut être nettement trop court, avec une fourchette étroite (− 25 / + 15 %), donc un chiffre faux qui paraît précis. Le repli sans tableau, lui, encadre les vols publiés (038, règle 5).
@@ -51,10 +51,10 @@ Vols de comparaison (Oscar Liang ; détail dans `docs/sources.md` et la fiche 03
 |---|---|---|---|---|
 | Mobula6 HDZero | EX0802 19000KV | Gemfan 1210 **ou** 1219 bipale : la page se contredit | non | [Happymodel](https://www.happymodel.cn/index.php/2022/06/22/mobula6-hdzero-1s-65mm-hd-brushless-whoop/) |
 | Mobula6 | SE0802, 19000 ou 25000KV selon l'édition ; édition essayée inconnue | Gemfan 1219-3 | non | [Happymodel](https://www.happymodel.cn/index.php/2019/11/22/happymodel-mobula6-1s-65mm-brushless-whoop-drone/) |
-| Air65 | 0702SE II 27000KV (Racing), 0702SE II 23000KV (Freestyle) ou **0702 II 30000KV** (Champion) ; version essayée inconnue | 1219S-3 (Racing), 31 mm tripale (Freestyle), non relevée (Champion) | seul le 0702 II 30000KV | résumé de recherche de la page BETAFPV, **non lue** (erreur 429) |
-| Air75 | 0802SE 23000KV | Gemfan 40 mm bipale | non | idem |
+| Air65 | **à confirmer** dans un navigateur | à confirmer | à confirmer | page BETAFPV refusée (erreur 429) |
+| Air75 | **à confirmer** dans un navigateur | à confirmer | à confirmer | page BETAFPV refusée (erreur 429) |
 | Vapor D5 | SPEEDX2 2207E 1960KV | Gemfan 5136 | non | [GEPRC](https://geprc.com/product/geprc-vapor-d5-hd-o4-pro-fpv-drone/) |
-| CineFlow 5 | XING2 2207 2050KV | Nazgul F5 | peut-être : XING2 2207 **Black** 2050KV, même taille et même KV, identité non vérifiée | résumé de recherche de la page iFlight, **non lue** (erreur 404) |
+| CineFlow 5 | **à confirmer** | à confirmer | à confirmer | page iFlight introuvable (erreur 404) |
 
 ### 2. Vols publiés : tableau contre repli
 Presque aucun de ces moteurs n'est au catalogue. Le temps « par le tableau » est donc celui du même quad **avec les moteurs du catalogue les plus proches** : une indication, pas une mesure de ce quad.
@@ -157,7 +157,7 @@ Part des tableaux de la classe qui placent **tout** le vol publié dans la fourc
 - **B** : il faudrait + 195 à + 232 % pour le 0702 II sur l'Air65, et + 68 à + 116 % pour les BETAFPV 0802 sur l'Air75. La valeur centrale reste fausse.
 - **C** : seule option qui encadre les quatre whoops avec tous les tableaux, à 0,04 min près pour les 6 min de l'Air75 (déjà accepté au 038). Elle corrige aussi les tableaux trop optimistes.
 - **D seule** : ne suffit pas pour l'Air75. Le BETAFPV 0802 22000KV (écart de 1,21) garde son tableau et s'arrête à 3,8 min.
-- **D en 5 pouces** : aucune option raisonnable ne passe avec tous les tableaux. Les échecs restants sont petits pour le Vapor D5 (haut à 3,6 à 3,96 pour 4). Pour le CineFlow 5, le tableau du moteur de même taille et même KV s'arrête à 4,91 pour « environ 5 ».
+- **D en 5 pouces** : aucune option raisonnable ne passe avec tous les tableaux. Les échecs restants sont petits pour le Vapor D5 (haut à 3,6 à 3,96 pour 4). Pour le CineFlow 5, le tableau du XING2 Black 2050KV (moteur supposé) s'arrête à 4,91 pour « environ 5 ».
 
 ### Recommandation
 **C + D, repère non tenu à la lettre** : 6 min de l'Air75, et une partie des 5 pouces.
@@ -228,17 +228,32 @@ Limites à tester : 1,99 pouce → `petite_helice` ; 2,00 pouces → tableau. Re
 - **Vols publiés** : oscarliang.com n'est plus lu par l'équipe. Les pages et les valeurs à relever par une personne sont dans `docs/sources.md`. Les tests gardent les chiffres déjà notés, avec un commentaire « à relire ».
 - **Modèles Air65 et Air75 du point 1** : ils viennent d'un résumé de recherche d'une page qui refuse la lecture automatique, ce que la règle du 041 exclut. Ils n'ont pas servi à cette décision et sont **à confirmer** dans un navigateur.
 
+## Réalisation (2026-12-25)
+- `src/domaine/calcul/temps-vol.ts` : règles 1 et 2 ; les blocages passent avant. `src/domaine/parametres.ts` : `HELICE_WHOOP_SOUS_PO` = 2. `src/i18n/fr.json` : les deux textes, copiés de cette fiche.
+- Poussée, rapport et contrôles : code non touché, leurs tests passent sans changement.
+- **Exemples du PO : tous justes.** L'AF2207.5 de 718 g donne 2,16 (1,62 à 4,75).
+- **Prouvé sur chaque tableau du catalogue**, dans les trois styles, du dixième de la première mesure jusqu'au-delà de la dernière : bas, centre et haut ne remontent jamais avec le poids, et rien ne saute quand le repli prend le dessus.
+- **Une marche existait déjà et reste** : à la première mesure du tableau, la marge haute passe de + 30 à + 15 % (003), donc le haut baisse d'un coup, de 12 % au plus. Il ne remonte pas, et le centre et le bas ne bougent pas. L'éviter demanderait une décision du PO.
+- **Diamètre absent ou illisible** : comme avant, repli à 300 W/kg, `cal.temps_vol.repli`, diamètre cité dans « Il manque ». Le tableau ne sert pas, puisque l'hélice n'est pas reconnue.
+- Modèles venus d'un résumé de recherche (Air65, Air75, CineFlow 5) retirés du point 1 ; aucun n'est utilisé dans le code.
+
+**Tests modifiés parce que la règle change leur résultat** : whoops de `catalogue-builds`, `temps-vol-builds` et `temps-vol-revue` (maintenant au repli) ; hauts élargis dans ces fichiers, `temps-vol.test.ts` et `robustesse-moteur`. Là où le test visait la marge du tableau ou une mesure abîmée, les courants inventés ont été baissés pour que le tableau reste au-dessus du repli (`temps-vol.test.ts`, `temps-vol-revue`, `structure-abimee`).
+
+**Contre-épreuves**, toutes détectées puis annulées : 2 pouces compris ; limite à 1,9 ; égalité élargie ; haut + 2 % ; centre remplacé par le repli ; correction oubliée ; diamètre inconnu traité en whoop ; blocages levés pour les whoops.
+
+**Pour la revue** : rien de visible avant le 016, donc rien à essayer sur l'appareil. Les vols publiés restent à relire par une personne.
+
 ## Critères d'acceptation
-- [ ] Règles 1 et 2 de la décision codées, tous les exemples et limites du point 5 en tests, deux textes ajoutés mot pour mot.
-- [ ] Tableau de comparaison dans cette fiche : quad, moteur, hélice, poids, vol publié, temps par le tableau, temps par le repli, source.
+- [x] Règles 1 et 2 de la décision codées, tous les exemples et limites du point 5 en tests, deux textes ajoutés mot pour mot.
+- [ ] Tableau de comparaison dans cette fiche : quad, moteur, hélice, poids, vol publié, temps par le tableau, temps par le repli, source. **Incomplet** : moteur et hélice essayés à relever par une personne (`docs/sources.md`).
 - [x] Liste des moteurs du catalogue qui s'écartent, toutes marques.
 - [x] Décision du PO datée ici, reportée dans `docs/besoins.md` §7 et `docs/sources.md`.
-- [ ] La règle est codée, ses seuils dans `parametres.ts` ; les vols publiés deviennent des tests.
-- [ ] Le résultat dit la bonne qualité : un temps issu du repli est « très approximatif », jamais « estimation » seule.
-- [ ] Si le repli s'applique alors qu'un tableau existe, le texte affiché reste vrai : `cal.temps_vol.petite_helice`, jamais `cal.temps_vol.repli`.
-- [ ] Poussée maximale, rapport poussée/poids et contrôles 4 et 8 ne changent pas.
-- [ ] Les builds 5 pouces témoins hors moteurs concernés gardent leur temps (BlackBird V4 : 6,1 min ; XING-E Pro 2207 2450KV : 4,1 min).
-- [ ] `npm run verifier` passe.
+- [x] La règle est codée, ses seuils dans `parametres.ts` ; les vols publiés deviennent des tests.
+- [x] Le résultat dit la bonne qualité : un temps issu du repli est « très approximatif », jamais « estimation » seule.
+- [x] Si le repli s'applique alors qu'un tableau existe, le texte affiché reste vrai : `cal.temps_vol.petite_helice`, jamais `cal.temps_vol.repli`.
+- [x] Poussée maximale, rapport poussée/poids et contrôles 4 et 8 ne changent pas.
+- [x] Les builds 5 pouces témoins hors moteurs concernés gardent leur temps (BlackBird V4 : 6,1 min ; XING-E Pro 2207 2450KV : 4,1 min).
+- [x] `npm run verifier` passe.
 
 ## Limites
 Quatre vols de whoops et deux de 5 pouces, d'un seul testeur, style rarement précisé, batterie souvent vidée plus bas que nos 80 %. À revoir avec de vrais vols (VOL-3, V2).

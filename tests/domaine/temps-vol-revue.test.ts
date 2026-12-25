@@ -84,7 +84,8 @@ describe('recalculs à la main de la revue', () => {
   });
 
   it('build d’exemple entre deux mesures, les trois styles', () => {
-    verifier(avecMesures([[10, 100, 2], [20, 200, 5], [100, 1650, 40]]), { calme: [4.3642, 3.2732, 5.0189], freestyle: [2.6185, 1.9639, 3.0113], course: [1.7457, 1.3093, 2.0076] });
+    // Haut : valeur centrale du repli, plus grande que + 15 % (ticket 040).
+    verifier(avecMesures([[10, 100, 2], [20, 200, 5], [100, 1650, 40]]), { calme: [4.3642, 3.2732, 8.7042], freestyle: [2.6185, 1.9639, 5.2225], course: [1.7457, 1.3093, 3.4817] });
   });
 
   it('repli de chaque côté de 4,0 pouces, les trois styles', () => {
@@ -93,19 +94,19 @@ describe('recalculs à la main de la revue', () => {
     verifier(modifier(sansTableau, 'helice', {}, { diametre_po: 3.9 }), { calme: [7.2535, 3.6268, 10.8803], freestyle: [4.3521, 2.1761, 6.5282], course: [2.9014, 1.4507, 4.3521] });
   });
 
-  it('whoop avec carte tout-en-un, tableau puis repli', () => {
+  it('whoop avec carte tout-en-un : même temps avec ou sans tableau (ticket 040)', () => {
     expect(poidsTotal(WHOOP_AIO).avecBatterie.valeur).toBe(26.44);
-    // 6,61 g ; 0,8 × 6,61 ÷ 8 = 0,661 A ; 0,24 Ah
-    verifier(WHOOP_AIO, { calme: [4.5386, 3.4039, 5.9002], freestyle: [2.7231, 2.0424, 3.5401], course: [1.8154, 1.3616, 2.3601] });
+    // 0,888 Wh ÷ (300 W/kg × style × 0,02644 kg) × 60
+    verifier(WHOOP_AIO, { calme: [5.5976, 2.7988, 8.3964], freestyle: [3.3585, 1.6793, 5.0378], course: [2.239, 1.1195, 3.3585] });
     verifier(modifier(WHOOP_AIO, 'moteur', {}, { poussee: undefined }), { calme: [5.5976, 2.7988, 8.3964], freestyle: [3.3585, 1.6793, 5.0378], course: [2.239, 1.1195, 3.3585] });
   });
 });
 
 describe('limites exactes du poids (132,625 g par moteur)', () => {
   it.each<[string, Mesure[], number, 'dans_tableau' | 'sous_tableau', number]>([
-    ['égal à la première mesure', [[20, 132.625, 3], [100, 1650, 40]], 3, 'dans_tableau', 1.15],
-    ['juste sous la première mesure', [[20, 132.626, 3], [100, 1650, 40]], 2.99998, 'sous_tableau', 1.3],
-    ['égal à la dernière mesure', [[50, 60, 2], [100, 132.625, 5]], 5, 'dans_tableau', 1.15],
+    ['égal à la première mesure', [[20, 132.625, 1.5], [100, 1650, 40]], 1.5, 'dans_tableau', 1.15],
+    ['juste sous la première mesure', [[20, 132.626, 1.5], [100, 1650, 40]], 1.49999, 'sous_tableau', 1.3],
+    ['égal à la dernière mesure', [[50, 60, 1], [100, 132.625, 1.5]], 1.5, 'dans_tableau', 1.15],
   ])('%s', (_cas, mesures, courant_a, lecture, haut) => {
     const build = avecMesures(mesures);
     const courant = courantStationnaire(build);
@@ -160,11 +161,11 @@ describe('données absurdes : jamais un chiffre faux', () => {
       expect(temps.manquants).toHaveLength(1);
       expect(temps.valeur).toBe(REPLI);
     }
-    // Mesure abîmée entre deux bonnes : 2,97875 A comme sans elle.
-    for (const abimee of [[15, v, 3], [15, 150, v]] as Mesure[]) {
-      const temps = tempsVol(avecMesures([[10, 100, 2], abimee, [20, 200, 5], [100, 1650, 40]]), 'freestyle');
+    // Mesure abîmée entre deux bonnes : 1,489375 A comme sans elle.
+    for (const abimee of [[15, v, 1.5], [15, 150, v]] as Mesure[]) {
+      const temps = tempsVol(avecMesures([[10, 100, 1], abimee, [20, 200, 2.5], [100, 1650, 40]]), 'freestyle');
       expect(temps.qualite).toBe('approchee');
-      expect(temps.valeur).toBeCloseTo(2.6185, 4);
+      expect(temps.valeur).toBeCloseTo(5.2371, 4);
     }
   });
 
