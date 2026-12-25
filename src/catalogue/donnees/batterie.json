@@ -455,6 +455,378 @@
         "remarque": "Poids annoncé à ± 5 g.",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "batterie-betafpv-lava-ii-1s-280-95c",
+      "categorie": "batterie",
+      "nom": "LAVA II 1S 280 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 6.8,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 280,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-ii-1s-280mah-4-35v-hv-95c-bt2-0-battery-5pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-ii-1s-320-95c",
+      "categorie": "batterie",
+      "nom": "LAVA II 1S 320 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 8.2,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 320,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-ii-1s-320mah-4-35v-hv-95c-bt2-0-battery-5pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-ii-1s-480-95c",
+      "categorie": "batterie",
+      "nom": "LAVA II 1S 480 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 12.6,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 480,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-ii-1s-480mah-4-35v-hv-95c-bt2-0-battery-4pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-ii-1s-580-95c",
+      "categorie": "batterie",
+      "nom": "LAVA II 1S 580 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 14.1,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 580,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-ii-1s-580mah-4-35v-hv-95c-bt2-0-battery-4pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-ii-1s-680-95c",
+      "categorie": "batterie",
+      "nom": "LAVA II 1S 680 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 16.2,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 680,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-ii-1s-680mah-4-35v-hv-95c-bt2-0-battery-4pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-1s-260-80c",
+      "categorie": "batterie",
+      "nom": "LAVA 1S 260 mAh 80C",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 7.11,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 260,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-1s-260mah-80c-bt2-0-battery-5pcs",
+        "remarque": "6,9 g sur la page des LAVA II.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-1s-300-75c",
+      "categorie": "batterie",
+      "nom": "LAVA 1S 300 mAh 75C",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 8.3,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-1s-300mah-75c-bt2-0-battery-5pcs",
+        "remarque": "8,2 g sur la page des LAVA II.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-1s-450-75c",
+      "categorie": "batterie",
+      "nom": "LAVA 1S 450 mAh 75C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 12.2,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 450,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-lava-1s-450mah-75c-bt2-0-battery-4pcs",
+        "remarque": "12,5 g sur la page des LAVA II.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-a30-1s-300-60c",
+      "categorie": "batterie",
+      "nom": "A30 1S 300 mAh 60C",
+      "marque": "GNB",
+      "classes": ["65mm"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 60
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-300mah-hv-3-8v-1s-60c-hv-lipo-whoop-battery-a30-connector",
+        "remarque": "Poids annoncé à ± 0,5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-ph2-0-1s-300-80c",
+      "categorie": "batterie",
+      "nom": "PH2.0 1S 300 mAh 80C",
+      "marque": "GNB",
+      "classes": ["65mm"],
+      "poids_g": 8.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-1s-300mah-80c-3-8v-hv-li-po-battery-for-whoop-micro-ph2-0-cabled",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-ph2-0-1s-380-90c",
+      "categorie": "batterie",
+      "nom": "PH2.0 1S 380 mAh 90C",
+      "marque": "GNB",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 9.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 380,
+        "c": 90
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-1s-380mah-90c-3-8v-hv-li-po-battery-for-whoop-micro-ph2-0-plastic-head",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-ph2-0-1s-450-80c",
+      "categorie": "batterie",
+      "nom": "PH2.0 1S 450 mAh 80C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 12,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 450,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-1s-450mah-80c-3-8v-hv-li-po-battery-for-whoop-micro-ph2-0-plastic-head",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-a30-1s-530-90c",
+      "categorie": "batterie",
+      "nom": "A30 1S 530 mAh 90C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 12,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 530,
+        "c": 90
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-1s-530mah-90c-3-8v-hv-li-po-battery-for-whoop-micro-a30-cabled",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-ph2-0-1s-550-100c",
+      "categorie": "batterie",
+      "nom": "PH2.0 1S 550 mAh 100C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 13.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 550,
+        "c": 100
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-1s-550mah-100c-3-8v-hv-li-po-battery-for-whoop-micro-ph2-0-cabled",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-newbeedrone-nitro-nectar-gold-1s-250-40c",
+      "categorie": "batterie",
+      "nom": "Nitro Nectar Gold 1S 250 mAh 40C",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 250,
+        "c": 40
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/flash-sale-newbeedrone-nitro-nectar-gold-250mah-1s-hv-lipo-battery-4-battery",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-newbeedrone-nitro-nectar-nx69-1s-300-80c",
+      "categorie": "batterie",
+      "nom": "Nitro Nectar NX69 1S 300 mAh 80C",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 8.4,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 80
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-nitro-nectar-nx69-300mah-1s-hv-lipo-battery-4x-battery",
+        "remarque": "Poids annoncé de 8,3 à 8,4 g, valeur haute.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-newbeedrone-nitro-nectar-nx69-1s-550-80c",
+      "categorie": "batterie",
+      "nom": "Nitro Nectar NX69 1S 550 mAh 80C",
+      "marque": "NewBeeDrone",
+      "classes": ["75mm"],
+      "poids_g": 14.3,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 550,
+        "c": 80
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-nitro-nectar-nx69-550mah-1s-80c-hv-lipo-battery-2xbatteries",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-bt2-0-1s-330-95c",
+      "categorie": "batterie",
+      "nom": "BT2.0 1S 330 mAh 95C",
+      "marque": "Dogcom",
+      "classes": ["65mm"],
+      "poids_g": 8.8,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 330,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/dogcom-330mah-1s-3-8v-hv-95c-micro-drone-lipo-battery-bt2-0",
+        "remarque": "Poids approximatif.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-sub250-a30-1s-530-90c",
+      "categorie": "batterie",
+      "nom": "A30 1S 530 mAh 90C",
+      "marque": "Sub250",
+      "classes": ["75mm"],
+      "poids_g": 12.9,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 530,
+        "c": 90
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://sub250.com/products/sub250-1s-530mah-90c",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-hv-2s-350-70c",
+      "categorie": "batterie",
+      "nom": "HV 2S 350 mAh 70C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 17,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 350,
+        "c": 70
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/gnb-350mah-2s-7-6v-hv-70c-140c",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
