@@ -82,7 +82,7 @@ Rien ne change à l'écran. **Non vérifié sur appareil.**
 | Hélice retirée **et** moteur changé | avis : chaque élément connu est comparé séparément, sans être interprété |
 | « La garder » pendant que l'hélice manque | l'hélice est notée absente : en choisir une, même l'ancienne, redonne l'avis |
 | Référence de la pièce | celle de `PiecePrete.reference`. Identique à celle du build, sauf si un fichier modifié à la main renvoie à la correction : la pièce du catalogue est alors reconnue |
-| `|` ou `%` dans un identifiant (fichier modifié à la main) | encodé, pour ne pas être pris pour un séparateur |
+| Barre verticale ou `%` dans un identifiant (fichier modifié à la main) | encodé, pour ne pas être pris pour un séparateur |
 | Poussée nulle, négative ou non finie | refusée (`ErreurPousseeInvalide`), l'ancienne reste |
 
 ### Comment tester
