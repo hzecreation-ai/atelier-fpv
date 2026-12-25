@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du 041-4, hors de son périmètre.
 - Gravité : faible pour le pilote (aucun effet dans l'appli), gênante pour l'équipe : une CI rouge sans vraie erreur.
-- Statut : revue + QA verte (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## Constat
 Lancée seule, la suite complète échoue parfois sur « Exceeded timeout of 5000 ms », jamais au même endroit :
