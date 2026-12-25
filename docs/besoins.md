@@ -206,6 +206,8 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | 4 et 8, courant pris sur la fiche, hélice peut-être plus gourmande [P] (BUG-007) | aucun essai au S du build ou plus n'égale ou ne dépasse l'hélice à la fois en diamètre, en pas et en pales | OK seulement si l'ESC ou la batterie convient aussi à un courant prudent : essai le plus fort × 1,2 par pale de plus × (rapport des diamètres)³ × rapport des pas (au plus 1,25 sous 2 pouces). Sinon non vérifié, `non_verifie_helice` |
 | | moteur sans aucun essai, plus de 3 pales | même principe : fiche × 1,2 par pale au-dessus de 3 |
 | | dimension de l'hélice inconnue (sans aucun essai : seulement les pales) | non vérifié, `cal.helice.non_comparable` |
+| | aucune hélice choisie | alerte possible, jamais un OK : `cal.helice.a_choisir` |
+| | un essai du moteur, à n'importe quel S, sans aucun courant lisible | alerte possible, jamais un OK |
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 

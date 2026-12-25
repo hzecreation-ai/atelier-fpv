@@ -120,7 +120,7 @@ Un essai au S du build sans courant lisible valide la fiche. Aucun cas dans le c
 ### 1. Règle
 Elle ne joue que si le courant vient de la fiche (`source: 'fiche'`) et que tout dirait « ok » aujourd'hui. Les refus actuels passent avant, avec leurs textes. Rouge et orange ne changent pas.
 
-1. **Essais retenus** : au S du build ou plus, avec au moins un courant lisible. Un essai sans courant lisible est laissé de côté (question 4 : oui), ici comme pour savoir si la fiche couvre le S.
+1. **Essais retenus** : au S du build ou plus, avec au moins un courant lisible. Un essai sans courant lisible n'est pas retenu, et il empêche un « ok » sur la fiche (**corrigé**, voir « Réponses du PO avant la QA », point 2).
 2. **Hélice couverte** : **un même essai** l'égale ou la dépasse en diamètre, en pas **et** en pales. Rien ne change. Prendre le maximum de chaque dimension dans des essais différents ferait passer pour essayée une combinaison qui ne l'est pas.
 3. **Sinon, courant prudent** = courant de l'essai le plus fort, chacun étant d'abord ramené au S du build (× S du build ÷ S de l'essai), puis, par rapport aux dimensions de **cet essai** :
    - × 1,2 par pale de plus ;
@@ -167,7 +167,7 @@ Contrôle 4 :
 
 Contrôle 8, C224 1900KV, 6S, DT90MMX4 : fiche 64,4 A, prudent 77,28 A. 1 000 mAh 75C (75 A) → non vérifié ; 1 000 mAh 80C (80 A) → ok ; 1 000 mAh 60C (60 A) → orange, inchangé.
 
-Autres cas : Gemfan 1609-4 (pas inconnu) sur un moteur avec essai → `non_comparable` ; essai sans courant lisible → comme s'il n'existait pas ; deux essais, l'un plus grand en diamètre, l'autre en pales, hélice du build grande des deux côtés → non couverte.
+Autres cas : Gemfan 1609-4 (pas inconnu) sur un moteur avec essai → `non_comparable` ; essai sans courant lisible → jamais « ok » sur la fiche (corrigé, exemples en fin de fiche) ; deux essais, l'un plus grand en diamètre, l'autre en pales, hélice du build grande des deux côtés → non couverte.
 
 ### 5. À mesurer avant la revue
 Les 2 051 builds valent pour la règle D d'origine. Recompter avec cette décision, en séparant les moteurs sans essai, et refaire le contrôle des 54 paires. **Revenir vers le PO** si les moteurs avec essai perdent plus de 2 500 « ok » (5 %), ou si une paire est sous-estimée de plus de 5 %.
@@ -231,3 +231,46 @@ Types et lint : 0 erreur. **62 suites, 2881 tests verts**. `expo-doctor` 20/20. 
 ### Pour la revue
 - **Build sans hélice** : ESC et batterie passent de « ok » à « non vérifié » avec `cal.helice.non_comparable`, et `manquants` cite la pièce. Le texte dit « une dimension de ton hélice manque », alors qu'aucune hélice n'est choisie. Le PO n'a pas prévu ce cas : un texte à part serait plus juste.
 - **Non vérifié sur appareil** : aucun écran n'affiche encore ces contrôles.
+
+## Réponses du PO avant la QA (2026-12-25) [P]
+
+### 1. Aucune hélice choisie
+Clé nouvelle, pour les contrôles 4 et 8 :
+
+| Clé | Texte |
+|---|---|
+| `cal.helice.a_choisir` | Contrôle non vérifié : choisis d'abord tes hélices. Le courant que demandent tes moteurs dépend de leur taille. |
+
+- `manquants` cite la pièce « hélices », une seule fois.
+- **Ordre**, quand le contrôle dirait « ok » : S de la batterie inconnu (`cal.esc.non_verifie_s`), puis aucune hélice (`a_choisir`), puis les autres refus. Sans cet ordre, un moteur dont l'essai atteint la fiche (C224 1900KV : 16,1 A des deux côtés) donnerait `cal.esc.non_verifie`, « Donnée manquante : … courant maximal du moteur », tout aussi inexact.
+- Rouge et orange restent affichés sans hélice. ESC ou courant du moteur inconnu : textes actuels.
+- `cal.helice.non_comparable` ne sert plus que si une hélice est choisie.
+
+### 2. Essai sans aucun courant lisible : corrigé
+**Le principe l'emporte** : une donnée illisible ne crée jamais de « ok ». Ceci remplace « laissé de côté » (point 1 de la règle, réponse à la question 4, « comme s'il n'existait pas »).
+
+**Règle** : si le courant vient de la fiche et qu'un essai du moteur n'a aucun courant lisible, **quel que soit son S**, le contrôle ne dit jamais « ok ». Même chose si la liste des essais existe mais est illisible.
+- Pourquoi pas seulement au S du build ou au-dessus : le « ok » créé vient justement d'un essai à **moins** de S. Mis de côté, le moteur passe pour un moteur sans essai, et la fiche vaut.
+- Cet essai ne sert ni à couvrir l'hélice, ni au courant prudent.
+- Tableau exact lisible (même hélice, même S) : rien ne change.
+- Alertes et compléments (`source_fiche`, `source_partielle`) : comme avant le BUG-007.
+- Texte : `cal.esc.non_verifie` ou `cal.decharge.non_verifie`, avec le courant maximal du moteur dans `manquants`.
+- Le catalogue n'est pas touché : tous ses essais sont lisibles.
+
+**Exemples** : fiche 30 A, batterie 6S, hélice 5,1 × 3,6 à 3 pales, donc « ok » à partir de 36 A.
+
+| Essais du moteur | ESC | Résultat |
+|---|---|---|
+| un seul, 4S, même hélice, aucun courant lisible | 40 A | **non vérifié** (« ok » s'il était laissé de côté) |
+| un seul, 6S, même hélice, aucun courant lisible | 40 A | non vérifié |
+| 6S, 5,1 × 4, 3 pales, 28 A lisible ; et 4S sans courant lisible | 40 A | non vérifié |
+| 6S, même hélice, 30 A à 100 % de gaz ; et un autre sans courant lisible | 40 A | ok (tableau exact) |
+| aucun essai | 40 A | ok, comme décidé (3 pales) |
+| premier cas | 32 A ; 25 A | orange ; rouge, inchangés |
+
+Contrôle 8, premier cas (4 × 30 = 120 A) : 1 500 mAh 100C (150 A) → non vérifié ; 1 000 mAh 100C (100 A) → orange, inchangé.
+
+### À vérifier avant la QA
+- [ ] Texte `cal.helice.a_choisir` mot pour mot, et ordre des refus testé avec et sans batterie.
+- [ ] Exemples ci-dessus en tests.
+- [ ] Comparaison avant et après refaite, données abîmées comprises : aucun « non vérifié » ne devient « ok », aucun rouge ni orange ne change, compléments compris.
