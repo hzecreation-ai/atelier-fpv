@@ -36,18 +36,30 @@ describe('catalogue livré avec l’appli', () => {
     expect(orphelins).toEqual([]);
   });
 
-  // Attrape une virgule décalée ou deux colonnes inversées ; les essais lus vont de 1,1 à 4,4 g/W.
-  it('a, à chaque mesure de poussée, un rendement plausible (1 à 6 g/W)', () => {
+  /**
+   * Rendement plausible, en g/W : attrape une virgule décalée ou deux colonnes inversées.
+   * Exception réservée aux stators de 7 mm, jusqu'à 20 % des gaz : l'hélice de 31 mm pousse alors
+   * moins de 4 g, et le courant à vide pèse lourd. BETAFPV imprime 0,69 g/W pour son 0702 36000KV à 20 %.
+   */
+  const minimumGParW = (taille: string | undefined, gaz_pct: number) =>
+    taille?.startsWith('07') && gaz_pct <= 20 ? 0.6 : 1;
+
+  it('a, à chaque mesure de poussée, un rendement plausible pour la taille du moteur', () => {
     const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
     const mesures = pieces.flatMap((p) =>
       p.categorie === 'moteur'
         ? (p.caracteristiques.poussee ?? []).flatMap(({ s, tension_v = 4 * s, points }) =>
-            points.map((m) => ({ id: p.id, gaz_pct: m.gaz_pct, g_par_w: m.poussee_g / (m.courant_a * tension_v) })),
+            points.map((m) => ({
+              id: p.id,
+              gaz_pct: m.gaz_pct,
+              g_par_w: m.poussee_g / (m.courant_a * tension_v),
+              minimum: minimumGParW(p.caracteristiques.taille, m.gaz_pct),
+            })),
           )
         : [],
     );
     expect(mesures.length).toBeGreaterThan(0);
-    expect(mesures.filter(({ g_par_w }) => g_par_w < 1 || g_par_w > 6)).toEqual([]);
+    expect(mesures.filter(({ g_par_w, minimum }) => g_par_w < minimum || g_par_w > 6)).toEqual([]);
   });
 
   // Un ESC choisi sur ce courant serait jugé suffisant à tort : ne pas saisir le courant de la fiche.
@@ -170,6 +182,16 @@ describe('verifierCatalogue', () => {
     ['entraxe en cm', moteurFictif({}, { entraxe_mm: [1.6, 1.6] }), 'entraxe_mm'],
     ['courant en mA', moteurFictif({}, { courant_max_a: 40000 }), 'courant_max_a'],
     ['hélice en mm', poussee({ helice: { diametre_po: 127, pas_po: 4, pales: 3 } }), 'diametre_po'],
+    [
+      'poussée de whoop en kg',
+      poussee({
+        points: [
+          { gaz_pct: 50, poussee_g: 0.0144, courant_a: 9 },
+          { gaz_pct: 100, poussee_g: 0.0372, courant_a: 38 },
+        ],
+      }),
+      'poussee_g = 0.0144',
+    ],
     ['essai au-dessus de la plage S', poussee({ s: 8, tension_v: 32 }), 'hors de la plage S'],
     ['essai sous la plage S', poussee({ s: 3, tension_v: 12 }), 'hors de la plage S'],
     ['tension qui ne va pas avec le S', poussee({ s: 4 }), '24 V'],
