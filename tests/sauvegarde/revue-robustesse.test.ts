@@ -291,6 +291,23 @@ describe('fichier abîmé : rien de perdu sans être noté, et la base accepte t
     // Une contrainte de la base refusée ici bloquerait tout l'import.
     await importerSauvegarde(cible.depots, analyse, { cheminsPhotos, maintenant: MAINTENANT });
     expect(await cible.base.lire('PRAGMA foreign_key_check')).toEqual([]);
+    // Relu en SQL direct : une ligne perdue ou changée à l'écriture, sans erreur, se verrait ici.
+    const enBase = await vider(cible.base);
+    const donnees = analyse.sauvegarde.donnees as unknown as Record<NomTable, LigneBrute[]>;
+    for (const table of NOMS_TABLES) {
+      const { nom, colonnes } = TABLES_PILOTE[table];
+      const attendues = donnees[table]
+        .filter((l) => table !== 'reglages' || l.cle !== 'derniere_sauvegarde')
+        .map((l) =>
+          Object.fromEntries(
+            Object.entries<string>(colonnes).map(([colonne, codage]) => {
+              if (colonne === 'photo_chemin') return [colonne, cheminsPhotos.get(String(l.id)) ?? null];
+              return [colonne, codage === 'json' && l[colonne] !== null ? JSON.stringify(l[colonne]) : l[colonne]];
+            }),
+          ),
+        );
+      verifierEgal(enBase[nom], attendues);
+    }
   };
 
   it.each(NOMS_TABLES)('%s : chaque champ de chaque ligne, avec 24 valeurs', async (table) => {
