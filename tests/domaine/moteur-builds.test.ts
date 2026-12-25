@@ -133,3 +133,40 @@ describe('données absurdes : jamais un chiffre faux', () => {
     expect(pousseeMax(moteur([abime]), helice(5.1, 3.6, 3), 6).qualite).toBe('manquante');
   });
 });
+
+describe('données absurdes, variantes de la contre-vérification', () => {
+  const avecQuantite = (roles: string[], quantite: unknown): BuildResolu => {
+    const build = buildComplet();
+    return { ...build, lignes: build.lignes.map((l) => (roles.includes(l.role) ? { ...l, quantite: quantite as number } : l)) };
+  };
+  const ABSURDES = [undefined, null, NaN, Infinity, -1, 0, 1.5, '2', ''];
+
+  it.each(ABSURDES)('quantité « %s » de la batterie : seul le poids en vol manque', (quantite) => {
+    const { avecBatterie, sansBatterie } = poidsTotal(avecQuantite(['batterie'], quantite));
+    expect(avecBatterie.valeur).toBeUndefined();
+    expect(avecBatterie.manquants).toEqual([{ role: 'batterie', donnee: 'quantite', nom: 'Lipo 6S' }]);
+    expect(sansBatterie.valeur).toBe(320.5);
+  });
+
+  it.each(ABSURDES)('quantité « %s » des moteurs et hélices : non lue, toujours × 4', (quantite) => {
+    const build = avecQuantite(['moteur', 'helice'], quantite);
+    expect(poidsTotal(build).avecBatterie).toMatchObject({ valeur: 530.5, qualite: 'exacte' });
+    expect(prixTotal(build)).toMatchObject({ valeur: 36400, incomplet: false });
+    expect(rapportPousseePoids(build).valeur).toBeCloseTo(12.4411, 4); // 6 600 ÷ 530,5
+  });
+
+  it.each(['diametre_po', 'pas_po', 'pales'])('tableau dont « %s » est une chaîne ou null : ignoré', (dimension) => {
+    for (const valeur of ['3', null, -3, Infinity]) {
+      const bon = tableau(5.1, 3.6, 3, 6, 1650);
+      const abime = { ...bon, helice: { ...bon.helice, [dimension]: valeur } } as TableauPoussee;
+      expect(pousseeMax(moteur([abime]), helice(5.1), 6).valeur).toBeUndefined();
+    }
+  });
+
+  it('tableau avec « points » à null ou poussée en chaîne : ignoré', () => {
+    const bon = tableau(5.1, 3.6, 3, 6, 1650);
+    for (const points of [null, [{ gaz_pct: 100, poussee_g: '1650', courant_a: 40 }]]) {
+      expect(pousseeMax(moteur([{ ...bon, points } as unknown as TableauPoussee]), helice(5.1, 3.6, 3), 6).valeur).toBeUndefined();
+    }
+  });
+});
