@@ -1,0 +1,42 @@
+{
+  "versionCatalogue": "2026.12.1",
+  "pieces": [
+    {
+      "id": "moteur-iflight-xing2-2207-1855kv",
+      "categorie": "moteur",
+      "nom": "XING2 2207 1855KV",
+      "marque": "iFlight",
+      "classes": ["5po"],
+      "poids_g": 31.6,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1855,
+        "entraxe_mm": [16, 16],
+        "courant_max_a": 35.08,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 864, "courant_a": 8.23 },
+              { "gaz_pct": 60, "poussee_g": 1021, "courant_a": 11.86 },
+              { "gaz_pct": 70, "poussee_g": 1208, "courant_a": 17.63 },
+              { "gaz_pct": 80, "poussee_g": 1339, "courant_a": 22.48 },
+              { "gaz_pct": 90, "poussee_g": 1509, "courant_a": 27.38 },
+              { "gaz_pct": 100, "poussee_g": 1685, "courant_a": 35.08 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464",
+        "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2207-1855KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
+        "remarque": "Hélice d'essai notée « GF51466 » par iFlight, rapprochée de la Gemfan Hurricane 51466-3 (3 pales d'après le nom). Gemfan vend aussi une 51466 V2, sans caractéristiques publiées : le rapport ne précise pas la version. s_max déduit de « Input Volts 24V » et du nom « 4S 6S ».",
+        "verifie_le": "2026-12-25"
+      }
+    }
+  ]
+}

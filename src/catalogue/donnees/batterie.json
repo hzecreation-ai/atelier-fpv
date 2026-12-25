@@ -1,0 +1,23 @@
+{
+  "versionCatalogue": "2026.12.1",
+  "pieces": [
+    {
+      "id": "batterie-tattu-r-line-v6-6s-1300-160c-st",
+      "categorie": "batterie",
+      "nom": "R-Line V6 6S 1300 mAh 160C ST",
+      "marque": "Tattu",
+      "classes": ["5po"],
+      "poids_g": 203,
+      "caracteristiques": {
+        "s": 6,
+        "capacite_mah": 1300,
+        "c": 160
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-r-line-v6-1300mah-6s-160c-22-2v-st-lipo-battery-with-xt60-plug/",
+        "verifie_le": "2026-12-25"
+      }
+    }
+  ]
+}

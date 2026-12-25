@@ -1,0 +1,150 @@
+import { FICHIERS_CATALOGUE } from './chargeur';
+import { fichierFictif, moteurFictif, pieceMinimale, tableauFictif } from './pieces-de-test';
+import { avertissementsCatalogue, verifierCatalogue } from './verification';
+
+const AUJOURDHUI = '2026-12-25';
+const VIDE = Object.fromEntries(
+  Object.keys(FICHIERS_CATALOGUE).map((categorie) => [categorie, fichierFictif([])]),
+) as typeof FICHIERS_CATALOGUE;
+
+const verifierMoteurs = (...moteurs: object[]) =>
+  verifierCatalogue({ ...VIDE, moteur: fichierFictif(moteurs) }, AUJOURDHUI);
+
+describe('catalogue livré avec l’appli', () => {
+  it('ne contient aucun problème', () => {
+    // Fuseau en avance sur UTC : on tolère la date du lendemain UTC.
+    const demain = new Date(Date.now() + 24 * 3600 * 1000).toISOString().slice(0, 10);
+    expect(verifierCatalogue(FICHIERS_CATALOGUE, demain)).toEqual([]);
+  });
+
+  it('affiche les points à relire, sans échouer', () => {
+    const avertissements = avertissementsCatalogue(FICHIERS_CATALOGUE);
+    if (avertissements.length > 0) console.warn(`Catalogue, à relire :\n${avertissements.join('\n')}`);
+  });
+});
+
+describe('verifierCatalogue', () => {
+  it('ne signale rien pour une pièce correcte', () => {
+    expect(verifierMoteurs(moteurFictif())).toEqual([]);
+  });
+
+  it('signale un identifiant en double, même entre deux fichiers', () => {
+    const fichiers = {
+      ...VIDE,
+      moteur: fichierFictif([moteurFictif({ id: 'meme-id' })]),
+      fc: fichierFictif([pieceMinimale('fc', { id: 'meme-id' })]),
+    };
+    expect(verifierCatalogue(fichiers, AUJOURDHUI)).toEqual(['meme-id : identifiant en double']);
+  });
+
+  it('signale une pièce rangée dans le mauvais fichier', () => {
+    expect(verifierCatalogue({ ...VIDE, esc: fichierFictif([moteurFictif()]) }, AUJOURDHUI)).toEqual([
+      'moteur-fictif : catégorie moteur dans le fichier esc',
+    ]);
+  });
+
+  it('signale des versions différentes', () => {
+    const problemes = verifierCatalogue({ ...VIDE, esc: fichierFictif([], '2027.1.1') }, AUJOURDHUI);
+    expect(problemes).toHaveLength(1);
+    expect(problemes[0]).toContain('versionCatalogue différentes');
+  });
+
+  it('signale une pièce mal formée avec le champ en cause', () => {
+    expect(verifierMoteurs(moteurFictif({ source: undefined }))).toEqual([
+      expect.stringContaining('moteur : pieces.0.source'),
+    ]);
+  });
+
+  it.each([
+    ['taille conseillée au-dessus du maximum', { helice_max_po: 5.1, helice_conseillee_po: 6 }, 'dépasse helice_max_po'],
+    ['taille conseillée en mm', { helice_conseillee_po: 127 }, 'helice_conseillee_po'],
+  ])('signale sur un châssis : %s', (_cas, caracteristiques, attendu) => {
+    const chassis = fichierFictif([pieceMinimale('chassis', { caracteristiques })]);
+    expect(verifierCatalogue({ ...VIDE, chassis }, AUJOURDHUI)).toEqual([expect.stringContaining(attendu)]);
+  });
+
+  it.each([
+    [100, 0],
+    [100.1, 1],
+  ])('poids d’une carte FC de %s g (tout-en-un, pile à poids unique) : %i problème', (poids_g, nombre) => {
+    const fc = fichierFictif([pieceMinimale('fc', { poids_g, caracteristiques: { roles_integres: ['esc'] } })]);
+    expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toHaveLength(nombre);
+  });
+
+  it('signale une faute d’unité sur le courant d’un ESC intégré', () => {
+    const caracteristiques = { roles_integres: ['esc'], courant_continu_a: 12000 };
+    const fc = fichierFictif([pieceMinimale('fc', { caracteristiques })]);
+    expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toEqual([expect.stringContaining('courant_continu_a = 12000')]);
+  });
+
+  // Chaque champ numérique du schéma doit avoir sa borne : sans elle, une faute d'unité passerait.
+  it.each([
+    ['chassis', 'helice_max_po', 127],
+    ['chassis', 'helice_conseillee_po', 127],
+    ['chassis', 'entraxe_moteur_mm', [1.6, 1.6]],
+    ['chassis', 'autres_entraxes_moteur_mm', [[1.9, 1.9]]],
+    ['chassis', 'entraxes_pile_mm', [[3.05, 3.05]]],
+    ['moteur', 'kv', 1.855],
+    ['moteur', 'entraxe_mm', [1.6, 1.6]],
+    ['moteur', 'courant_max_a', 35080],
+    ['moteur', 's_min', 24],
+    ['moteur', 's_max', 24],
+    ['helice', 'diametre_po', 129.7],
+    ['helice', 'pas_po', 88.9],
+    ['helice', 'pales', 51],
+    ['esc', 'courant_continu_a', 55000],
+    ['fc', 's_max', 25],
+    ['batterie', 's', 22],
+    ['batterie', 'capacite_mah', 1.3],
+    ['batterie', 'c', 1600],
+    ['camera', 'tension_min_v', 4500],
+    ['vtx', 'tension_max_v', 28000],
+  ])('signale une faute d’unité : %s.%s = %j', (categorie, champ, valeur) => {
+    const piece = pieceMinimale(categorie, { poids_g: 10, caracteristiques: { [champ]: valeur } });
+    const problemes = verifierCatalogue({ ...VIDE, [categorie]: fichierFictif([piece]) }, AUJOURDHUI);
+    expect(problemes.length).toBeGreaterThan(0);
+    expect(problemes[0]).toContain(`${champ} = `);
+  });
+
+  const poussee = (changements: object) => moteurFictif({}, { poussee: [tableauFictif(changements)] });
+
+  it.each([
+    ['poids en kg', moteurFictif({ poids_g: 0.03 }), 'poids_g'],
+    ['date dans le futur', moteurFictif({ source: { type: 'mesure_porteur', verifie_le: '2027-01-01' } }), 'futur'],
+    ['entraxe en cm', moteurFictif({}, { entraxe_mm: [1.6, 1.6] }), 'entraxe_mm'],
+    ['courant en mA', moteurFictif({}, { courant_max_a: 40000 }), 'courant_max_a'],
+    ['hélice en mm', poussee({ helice: { diametre_po: 127, pas_po: 4, pales: 3 } }), 'diametre_po'],
+    ['essai au-dessus de la plage S', poussee({ s: 8, tension_v: 32 }), 'hors de la plage S'],
+    ['essai sous la plage S', poussee({ s: 3, tension_v: 12 }), 'hors de la plage S'],
+    ['tension qui ne va pas avec le S', poussee({ s: 4 }), '24 V'],
+    [
+      'poussée qui baisse quand les gaz montent',
+      poussee({
+        points: [
+          { gaz_pct: 50, poussee_g: 1500, courant_a: 9 },
+          { gaz_pct: 100, poussee_g: 600, courant_a: 38 },
+        ],
+      }),
+      'baisse',
+    ],
+  ])('signale : %s', (_cas, moteur, attendu) => {
+    const problemes = verifierMoteurs(moteur);
+    expect(problemes.length).toBeGreaterThan(0);
+    expect(problemes[0]).toContain(attendu);
+  });
+});
+
+describe('avertissementsCatalogue', () => {
+  // Le tableau fictif monte à 38 A.
+  it.each([
+    ['courant de l’essai sous le maximum', 40, 0],
+    ['dépassement de moins de 10 %', 35, 0],
+    ['dépassement de plus de 10 %', 34, 1],
+    ['courant maximal inconnu', undefined, 0],
+  ])('%s', (_cas, courant_max_a, nombre) => {
+    const fichiers = { ...VIDE, moteur: fichierFictif([moteurFictif({}, { courant_max_a })]) };
+    expect(avertissementsCatalogue(fichiers)).toHaveLength(nombre);
+    // Jamais bloquant.
+    expect(verifierCatalogue(fichiers, AUJOURDHUI)).toEqual([]);
+  });
+});

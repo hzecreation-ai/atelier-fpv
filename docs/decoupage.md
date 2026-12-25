@@ -60,7 +60,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **004 — Moteur : les 8 contrôles de compatibilité** (M) — Écran : non
 - But : `controlerCompatibilite`, statuts ok / alerte rouge-orange / non vérifié, clés de message.
-- US : CAL-5. Dépend de : 002. **Parallèle avec 003.**
+- US : CAL-5. Dépend de : 002, 034. **Parallèle avec 003.**
 
 **005 — Format du catalogue + validation + 10 pièces d'exemple** (S) — Écran : non
 - But : schéma zod par catégorie, chargeur, index de recherche (sans accents), test de validation du catalogue entier.
@@ -68,7 +68,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **006 — Données catalogue : 5 pouces freestyle** (M) — **007 — 3,5 pouces** (M) — **008 — Whoops 65/75 mm** (M) — Écran : non
 - But : 15 à 25 pièces par catégorie et par classe, source fabricant et date pour chacune ; relecture par le porteur (étape 2).
-- US : CAT-1, D10, D16. Dépendent de : 005. **Parallèles entre eux et avec 002–004.**
+- US : CAT-1, D10, D16. Dépendent de : 005 ; **008 dépend aussi de 034** (cartes tout-en-un). **Parallèles entre eux et avec 002–004.**
 
 **009 — Base de données locale** (M) — Écran : non
 - But : migration 001 avec **toutes** les tables du MVP, interface `BaseSql`, adaptateurs expo-sqlite et sql.js, dépôts, tests.
@@ -81,6 +81,14 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **011 — Format de sauvegarde (pur)** (M) — Écran : non
 - But : construction du fichier, validation complète, migration de format, tests aller-retour avec sql.js.
 - US : SAV-1, SAV-2 (partie logique). Dépend de : 009.
+
+**034 — Cartes tout-en-un : modèle, schéma, poids** (S) — Écran : non
+- But : rôles intégrés à une pièce (AIO, caméra + VTX, pile à poids unique), poids et prix comptés une seule fois (ADR 0011).
+- US : CAT-1, CAL-1, CAL-2, CAL-5. Dépend de : 002, 005. **À passer avant 004 et 008. Parallèle avec 003 et 009.**
+
+**035 — Raccord de la marque « chargée » entre règles batteries et dépôts** (S) — Écran : non
+- But : « +1 cycle » et « -1 » mettent à jour la marque « chargée » en base selon la règle du PO ; un état de batterie inconnu n'entre jamais dans un rappel.
+- US : BAT-3, BAT-5. Dépend de : 009, 010. **À passer avant 026 et 027.** Fiche : `docs/tickets/035-raccord-chargee-depots.md`.
 
 ### Étape 3 — Catalogue
 
@@ -130,6 +138,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 ### Étapes 6 à 8 — Batteries (parent P3)
 
 **024 — Mes batteries : enregistrer, série, états, tri** (M) — Écran : oui
+- Aide au choix de l'état : `glossaire.batterie_gonflee` (besoins §6.6).
 - US : BAT-1, BAT-4, BAT-7. Dépend de : 012, 009, 010. **Parallèle avec toute l'étape 4 et 5.**
 
 **025 — Planche A4 de QR codes (PDF)** (M) — Écran : oui (écran + mise en page du PDF)
@@ -138,11 +147,13 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **026 — Scanner et « +1 cycle »** (M) — Écran : oui
 - But : bouton Scanner dans l'onglet Batteries, caméra, fiche ouverte, +1 / -1, saisie facultative (quad, durée, tension) ; objectif < 5 s.
-- US : BAT-3. Dépend de : 024. **Parallèle avec 025.**
+- US : BAT-3. Dépend de : 024, 035. **Parallèle avec 025.**
 
 **027 — Chargée / stockage et rappel de stockage** (M) — Écran : oui
-- But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (2 par défaut).
-- US : BAT-5. Dépend de : 024, 010. **Parallèle avec 025, 026.**
+- But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (de 1 à 7, 2 par défaut).
+- Aide du réglage : `glossaire.tension_stockage` (besoins §6.6).
+- US : BAT-5. Dépend de : 024, 010, 035. **Parallèle avec 025, 026.**
+- Limite relevée au 037 : si l'heure du téléphone est corrigée sans rouvrir l'appli, les notifications restent planifiées à la mauvaise date jusqu'à la prochaine ouverture. À écrire dans la fiche, et à replanifier à chaque ouverture. Afficher aussi les batteries à l'état illisible, qui n'ont plus de rappel.
 
 **028 — Résistance interne** (S) — Écran : oui
 - US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.**
@@ -177,10 +188,11 @@ Hors MVP mais à prévoir : **montée de version du SDK Expo** à chaque nouvell
 |---|---|---|
 | A | D1 (design), 001 | dès la validation de l'architecture |
 | B | 002, 005, 009, 010 | 001 fusionné |
-| C | 003, 004, 006, 007, 008, 011 | 002 (pour 003, 004), 005 (pour 006–008), 009 (pour 011) |
+| C | 003, 006, 007, 011, 034, 035 | 002 (pour 003, 034), 005 (pour 006, 007, 034), 009 (pour 011, 035), 010 (pour 035) |
+| C bis | 004, 008 | 034 |
 | D | 012 | D1 validée |
 | E | 013, 024, 031 | 012 + leurs dépendances |
-| F | 014, 015, 025, 026, 027, 028 | 013 (pour 014, 015), 024 (pour 025–028) |
+| F | 014, 015, 025, 026, 027, 028 | 013 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027) |
 | G | 016, 017, 020 | 015 |
 | H | 018, 021, 022, 029, 032 | selon dépendances |
 | I | 019, 023, 030 puis 033 | fin de chaque parent |

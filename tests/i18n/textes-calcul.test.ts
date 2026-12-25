@@ -1,0 +1,94 @@
+/**
+ * Le moteur rend des clés, sans pouvoir vérifier qu'elles existent : ce test affiche
+ * chaque explication avec la vraie configuration i18next.
+ */
+import type { Estimation, Explication } from '@/domaine/modele/estimation';
+import { courantStationnaire } from '@/domaine/calcul/courant';
+import { poidsTotal } from '@/domaine/calcul/poids';
+import { pousseeMaxDuBuild } from '@/domaine/calcul/poussee';
+import { prixTotal } from '@/domaine/calcul/prix';
+import { rapportPousseePoids } from '@/domaine/calcul/rapport';
+import { tempsVol } from '@/domaine/calcul/temps-vol';
+import { FACTEURS_STYLE_VOL } from '@/domaine/parametres';
+import { i18n } from '@/i18n';
+
+import { buildAvecPiece, buildComplet, moteur, tableau } from '../jeux/builds';
+
+// Clé connue seulement à l'exécution : le typage strict des clés ne s'applique pas ici.
+const traduire = ({ cle, parametres }: Explication) => String(i18n.t(cle as never, parametres as never));
+
+const vide = buildComplet({ lignes: [] });
+const approche = buildAvecPiece('moteur', moteur([tableau(5, 4.1, 3, 6, 1500)]));
+
+const sansTableau = buildAvecPiece('moteur', moteur([]));
+const deuxBatteries = buildComplet({ lignes: buildComplet().lignes.map((l) => (l.role === 'batterie' ? { ...l, quantite: 2 } : l)) });
+const tropLourd = buildComplet({ poussee_saisie_g: 100 });
+const dansLeTableau = buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 10, poussee_g: 100, courant_a: 2 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] }]));
+
+const estimations: [string, Estimation][] = [
+  ['poids avec batterie', poidsTotal(buildComplet()).avecBatterie],
+  ['poids sans batterie', poidsTotal(buildComplet()).sansBatterie],
+  ['poids manquant', poidsTotal(vide).avecBatterie],
+  ['quantité manquante', prixTotal({ ...vide, lignes: [{ role: 'vtx', quantite: 0, piece: { id: 'v', categorie: 'vtx', nom: 'VTX', caracteristiques: {} } }] })],
+  ['prix complet', prixTotal(buildComplet())],
+  ['prix incomplet', prixTotal(buildAvecPiece('vtx', { prix_centimes: undefined }))],
+  ['prix manquant', prixTotal(vide)],
+  ['poussée exacte', pousseeMaxDuBuild(buildComplet())],
+  ['poussée approchée', pousseeMaxDuBuild(approche)],
+  ['poussée saisie', pousseeMaxDuBuild(buildComplet({ poussee_saisie_g: 1500 }))],
+  ['poussée manquante', pousseeMaxDuBuild(vide)],
+  ['rapport', rapportPousseePoids(buildComplet())],
+  ['rapport manquant', rapportPousseePoids(vide)],
+  ['courant lu entre deux mesures', courantStationnaire(dansLeTableau)],
+  ['courant sous le tableau', courantStationnaire(buildComplet())],
+  ['courant, trop lourd', courantStationnaire(tropLourd)],
+  ['courant manquant', courantStationnaire(sansTableau)],
+  ['temps de vol', tempsVol(buildComplet(), 'calme')],
+  ['temps de vol, repli', tempsVol(sansTableau, 'freestyle')],
+  ['temps de vol, tableau sans courant', tempsVol(buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] }])), 'calme')],
+  ['temps de vol, trop lourd', tempsVol(tropLourd, 'calme')],
+  ['temps de vol, capacité manquante', tempsVol(buildAvecPiece('batterie', { caracteristiques: {} }), 'calme')],
+  ['temps de vol, plusieurs batteries', tempsVol(deuxBatteries, 'calme')],
+  ['temps de vol, style manquant', tempsVol(buildComplet(), undefined)],
+  ['temps de vol, correction invalide', tempsVol(buildComplet(), 'calme', 0)],
+];
+
+describe('textes du calcul', () => {
+  it.each(estimations)('%s : texte existant et entièrement rempli', (_cas, { explication, manquants }) => {
+    expect(i18n.exists(explication.cle)).toBe(true);
+    const texte = traduire(explication);
+    expect(texte).not.toMatch(/\{\{|undefined|NaN/);
+    for (const { role, donnee } of manquants) {
+      expect(i18n.exists(`cal.role.${role}`)).toBe(true);
+      expect(i18n.exists(`cal.manquant.${donnee}`)).toBe(true);
+    }
+  });
+
+  it('écrit les nombres à la française et cite l’hélice du tableau', () => {
+    const texte = traduire(pousseeMaxDuBuild(approche).explication).replace(/\s/g, ' ');
+    expect(texte).toContain('4 × 1 500 g');
+    expect(texte).toContain('(5 × 4,1 pouces, 3 pales)');
+  });
+
+  // Texte de sécurité fixé par le PO (ticket 003, réponse 4) : mot pour mot.
+  it('a le rappel de sécurité affiché sous le temps de vol', () => {
+    expect(i18n.t('cal.temps_vol.securite')).toBe(
+      'Ne te fie pas à ce temps pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant.',
+    );
+  });
+
+  it.each(Object.keys(FACTEURS_STYLE_VOL))('style de vol « %s »', (style) => {
+    expect(i18n.exists(`cal.style_vol.${style}`)).toBe(true);
+  });
+
+  it('arrondit courants et poids dans les phrases du temps de vol', () => {
+    // 530,5 ÷ 4 = 132,625 g ; 9 A × 132,625 ÷ 600 = 1,989375 A ; × 4 × 1,2 = 9,549 A
+    expect(traduire(courantStationnaire(buildComplet()).explication)).toMatch(/^1,99 A par moteur .* 132,6 g .* 600 g/);
+    expect(traduire(tempsVol(buildComplet(), 'calme').explication)).toContain('courant moyen de 9,5 A');
+    expect(traduire(tempsVol(sansTableau, 'freestyle').explication)).toContain("500 W par kilo, selon la taille d'hélice");
+  });
+
+  it.each(['insuffisant', 'juste', 'tranquille', 'freestyle', 'tres_nerveux'])('étiquette « %s »', (etiquette) => {
+    expect(i18n.exists(`cal.etiquette.${etiquette}`)).toBe(true);
+  });
+});
