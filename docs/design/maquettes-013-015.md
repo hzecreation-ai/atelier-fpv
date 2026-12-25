@@ -201,6 +201,9 @@ Pour un moteur, `entraxe_mm` s'affiche avec `cat.champ.entraxe_moteur_mm`.
 | `perso.retirer` | Retirer de mes pièces |
 | `perso.retirer.aide` | Elle ne sera plus proposée. Les builds et les quads qui l'utilisent la gardent. |
 | `perso.retiree` | Pièce retirée |
+| `perso.mention.a_verifier` | Correction à vérifier |
+| `perso.correction_ignoree` | Les caractéristiques que tu as corrigées ne peuvent pas être utilisées : l'appli prend celles du catalogue. Ton poids et ton prix, si tu les as changés, sont gardés. |
+| `perso.correction_ignoree.aide` | Les caractéristiques que tu avais corrigées ne peuvent pas être utilisées : celles du catalogue sont affichées. Entre à nouveau tes valeurs si besoin. Enregistrer efface les anciennes. |
 
 `perso.corriger.effet` ne s'affiche pas si aucun build n'utilise la pièce.
 
