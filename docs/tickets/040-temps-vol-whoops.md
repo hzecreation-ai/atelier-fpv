@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-4
 - Dépend de : 003, 038, et **008 fusionné**. **À passer avant 016**, qui affiche ces temps.
-- Statut : en revue, points 1 à 4 faits, **règle codée selon la décision du PO (2026-12-25)**
+- Statut : **revue + QA verte** (2026-12-25), règle codée selon la décision du PO ; reste ouvert : le critère du tableau de comparaison, qui attend une lecture humaine
 
 ## Problème
 Quand un moteur a un tableau de poussée, le temps de vol part de mesures **au banc, hélice sans conduit**. Pour un whoop, le résultat peut être nettement trop court, avec une fourchette étroite (− 25 / + 15 %), donc un chiffre faux qui paraît précis. Le repli sans tableau, lui, encadre les vols publiés (038, règle 5).
@@ -260,3 +260,24 @@ Quatre vols de whoops et deux de 5 pouces, d'un seul testeur, style rarement pr�
 
 ## Hors périmètre
 `gaz_pct` facultatif : à décider **après** ce ticket (038). Valeur du repli : fixée au 038. Correction propre à chaque quad : V2.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Commit relu : `7d4065f`. Code de production non modifié. Aucun bloquant, aucun important.
+
+### Vérifié
+- **Règle, catalogue** : 39 519 calculs (chaque moteur, toutes les dimensions d'hélice, 3 poids, 3 styles), comparés à l'ancien code et à la règle réécrite à part. Aucun écart. Sous 2 pouces, tout passe au repli. À partir de 2 pouces, seul le haut change, dans 576 calculs sur les 2 466 faits par un tableau, avec la qualité et le texte ; valeur centrale et bas identiques. Tout le reste est inchangé.
+- **Règle, hors catalogue** : 71 277 calculs (graine fixe), avec tableaux abîmés, poussée saisie, correction, hélices à 1,99, 2, 3,99 et 4 pouces, absentes ou illisibles. Aucun écart. Les blocages `au_dela_tableau`, `courant_inconnu` et « ne vole pas » rendent exactement le résultat d'avant, whoops compris. Scripts non gardés.
+- **Propriétés** : bas ≤ centre ≤ haut partout ; aucun des trois ne remonte avec le poids. La marche du 003 fait seulement baisser le haut.
+- **2,0 pouces pile** : tableau. **Diamètre absent ou illisible** : comme avant.
+- **Tests modifiés** : chacun suit la règle. Les whoops passent au repli, recalculés à la main, et leur courant reste vérifié. Les hauts élargis sont la valeur du repli. Les courants baissés gardent l'objet du test (marge de 15 ou 30 %, mesure abîmée ignorée) ; sans cela, le haut élargi l'aurait caché. Aucune régression masquée.
+- **Textes** : les deux sont identiques à la fiche, comparés par script, et vrais dans les cas où ils s'affichent (réserve : m1). `cal.temps_vol.repli` ne s'affiche plus jamais sous 2 pouces.
+- **Contre-épreuves** : 11 modifications, 10 détectées du premier coup. La 11e, « Il manque » effacé quand le haut est élargi, passait : test ajouté dans `temps-vol-helices.test.ts`, détectée depuis. Code restauré.
+- Types et lint : 0 erreur. **62 suites, 2946 tests verts**. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+
+### Mineur
+- **m1 : « deux calculs donnent des temps éloignés »** s'affiche dès 15 % d'écart entre les deux valeurs centrales (30 % sous la première mesure). « Éloignés » est alors un peu fort. Texte du PO, gardé ; à revoir avec la maquette du 016 si besoin.
+
+### Non vérifié
+- Tableau de comparaison : moteurs et hélices des vols publiés, à relever par une personne. Critère laissé ouvert, non bloquant. Aucune page consultée pendant cette passe.
+- CI (pas de dépôt distant). Non vérifié sur appareil : aucun écran n'affiche ces temps avant le 016.

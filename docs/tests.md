@@ -84,7 +84,7 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 ### Temps de vol selon la taille d'hélice (ticket 040)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/temps-vol-helices.test.ts` | exemples du PO, vols publiés dans la fourchette, limite de 2 pouces, repli égal au haut du tableau, diamètre illisible, blocages des whoops, textes mot pour mot ; sur chaque tableau du catalogue et dans les trois styles, minutes jamais croissantes avec le poids et sans saut là où le repli prend le dessus |
+| `tests/domaine/temps-vol-helices.test.ts` | exemples du PO, vols publiés dans la fourchette, limite de 2 pouces, repli égal au haut du tableau, diamètre illisible, donnée manquante gardée quand le haut est élargi, blocages des whoops, textes mot pour mot ; sur chaque tableau du catalogue et dans les trois styles, minutes jamais croissantes avec le poids et sans saut là où le repli prend le dessus |
 | `tests/domaine/catalogue-builds.test.ts` | fourchette des témoins 5 pouces : BlackBird V4 et XING-E Pro inchangés, haut de l'AF2207.5 élargi |
 
 ### Robustesse du moteur (ticket 038, BUG-003)

@@ -109,6 +109,11 @@ describe('limites', () => {
     expect(chiffres(temps)).toEqual([3.55, 1.78, 5.33]);
   });
 
+  it('haut élargi, pas de l’hélice inconnu : la donnée manquante reste citée', () => {
+    const temps = tempsVol(quad(718.1, 6, 1600, { diametre_po: 5.1, pales: 3 }, [J40]), 'freestyle');
+    expect(temps).toMatchObject({ manquants: [{ role: 'helice', donnee: 'pas_po' }], explication: { cle: 'cal.temps_vol.tableau_incertain' } });
+  });
+
   it('whoop trop lourd pour son tableau, ou courant inconnu : bloqué, jamais de repli', () => {
     const max_g = Math.max(...T0702.points.map((p) => p.poussee_g));
     const lourd = quad(max_g * 4 + 1, 1, 300, T0702.helice, [T0702]);
