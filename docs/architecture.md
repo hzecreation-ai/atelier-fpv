@@ -11,7 +11,7 @@
 - A6 : facteurs de style de vol **inchangés** (1,2 / 2 / 3), à ajuster avec les temps de vol réels du porteur.
 - A7 : ordre du découpage accepté (calculateur, atelier, batteries ; batteries en parallèle dès la coquille).
 Base : `docs/besoins.md`, validé le 2026-12-18 (D1 à D16).
-Décisions détaillées : `docs/adr/0001` à `docs/adr/0010`. Découpage : `docs/decoupage.md`.
+Décisions détaillées : `docs/adr/0001` à `docs/adr/0011`. Découpage : `docs/decoupage.md`.
 
 ---
 
@@ -136,6 +136,7 @@ Points de conception :
 - **« Ma valeur passe avant celle du catalogue »** (principe 3) : corriger une pièce du catalogue crée une `piece_perso` avec `id_catalogue_origine` ; l'écran montre la valeur d'origine lue dans le catalogue.
 - **Instantanés dans les quads** : une fiche quad garde la copie exacte des pièces posées ; une future mise à jour du catalogue ne modifie jamais un quad déjà construit.
 - **Cycles** : comptés par `COUNT` des cycles non annulés ; « -1 » marque le dernier cycle comme annulé (rien n'est effacé).
+- **Cartes tout-en-un** (ADR 0011) : une pièce physique = une seule ligne, dans son rôle hôte (`fc` ou `vtx`). Les autres rôles assurés sont dans `roles_integres`, dans le JSON `caracteristiques` (et donc dans `instantane`) : aucune table ni migration en plus.
 - Suppression : les quads et pièces perso sont **archivés** (pas effacés) quand d'autres données y renvoient.
 
 ### Préparer la V2 sans la construire
@@ -160,6 +161,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 |---|---|---|
 | `poidsTotal(build)` | somme des poids (moteurs × 4, hélices × 4) + divers ; avec et sans batterie | poids manquant → listé dans `manquants` |
 | `prixTotal(build)` | somme des prix connus | prix manquant → `incomplet` |
+| `rolesCouverts(build)`, `pieceQuiAssure(build, role)` | rôles assurés par une ligne ou intégrés à une pièce hôte ; pièce du rôle, sinon pièce hôte (ADR 0011) | rôle intégré : ni manquant ni « non compté », poids et prix de la carte comptés une fois ; aussi posé à part : les deux comptent, la pièce posée à part l'emporte ; rôle inconnu : ignoré |
 | `pousseeMax(moteur, helice, s)` | 4 × poussée à 100 % du tableau du moteur pour cette hélice et ce nombre d'éléments | combinaison absente → la plus proche dans les limites du PO (même S, mêmes pales, diamètre ≤ 4 %, pas ≤ 15 %) marquée « approchée », au-delà « manquante » ; valeur saisie par le pilote → « saisie » et prioritaire |
 | `rapportPousseePoids` | poussée max ÷ poids total, avec étiquette selon les seuils | |
 | `courantStationnaire` | interpolation linéaire du courant dans le tableau au point « poids total ÷ 4 » par moteur | poussée insuffisante pour voler → alerte dédiée |
@@ -201,6 +203,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 
 (Valeurs ci-dessus purement illustratives, pas des données réelles.)
 
+- **Carte tout-en-un** (ADR 0011) : une pièce `fc` avec `roles_integres` (`esc`, `vtx`, `recepteur`) et, si `esc` est intégré, `courant_continu_a` par moteur ; caméra + VTX : une pièce `vtx` avec `roles_integres: ["camera"]` et `format`. Règles de saisie : `docs/catalogue.md`.
 - **Source obligatoire pour chaque pièce** (`fabricant`, `mesure_porteur` ou `boutique`), avec date de vérification. Jamais de données reprises d'eCalc ou d'une base concurrente.
 - Un test automatique valide tout le catalogue (schéma, identifiants uniques, source présente, unités plausibles) : une pièce mal saisie fait échouer la CI.
 - Recherche : index en mémoire (≈ 500 pièces), texte normalisé sans accents ni majuscules, recherche par morceau de nom ou de marque.
