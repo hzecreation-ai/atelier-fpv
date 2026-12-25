@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-25 pendant la revue + QA du BUG-008, non essayé sur appareil.
 - Gravité : moyenne. L'écran dit déjà « chiffre approché » (`cal.esc.source_fiche`), mais l'avis rassure à tort.
 - Branche : `fix/BUG-007-helice-plus-gourmande` (contient le BUG-008).
-- Statut : **ouvert, le PO doit trancher la règle**. Étape 1 faite (mesures), aucun code de production modifié.
+- Statut : **ouvert, règle tranchée par le PO (2026-12-25), à coder**. Étape 1 faite (mesures), aucun code de production modifié.
 
 ## Problème
 C224 1900KV en 6S, HQProp DT90MMX4 (4 pales), ESC 20 A → « ok ». La fiche, 16,1 A, est exactement l'essai publié en **3** pales. Avec 4 pales, l'estimation est de 18,5 A, soit 22,2 A avec la marge de 20 %.
@@ -113,3 +113,68 @@ Un essai au S du build sans courant lisible valide la fiche. Aucun cas dans le c
 3. Dimension d'hélice inconnue → « non vérifié » ? (recommandé : oui)
 4. Essai sans mesure lisible laissé de côté ? (recommandé : oui)
 5. Moteurs sans aucun essai : « ok » gardé sur la fiche ? (recommandé : oui, comme au BUG-008)
+
+## Décision du PO (2026-12-25)
+**Règle D acceptée, avec quatre changements** : comparaison à un même essai, pas plafonné en whoop, moteurs sans essai traités aussi, nouveaux textes. Coefficients tous [P] : ils sont comparés aux essais des fabricants, mais aucune source ne les publie.
+
+### 1. Règle
+Elle ne joue que si le courant vient de la fiche (`source: 'fiche'`) et que tout dirait « ok » aujourd'hui. Les refus actuels passent avant, avec leurs textes. Rouge et orange ne changent pas.
+
+1. **Essais retenus** : au S du build ou plus, avec au moins un courant lisible. Un essai sans courant lisible est laissé de côté (question 4 : oui), ici comme pour savoir si la fiche couvre le S.
+2. **Hélice couverte** : **un même essai** l'égale ou la dépasse en diamètre, en pas **et** en pales. Rien ne change. Prendre le maximum de chaque dimension dans des essais différents ferait passer pour essayée une combinaison qui ne l'est pas.
+3. **Sinon, courant prudent** = courant de l'essai le plus fort, chacun étant d'abord ramené au S du build (× S du build ÷ S de l'essai), puis, par rapport aux dimensions de **cet essai** :
+   - × 1,2 par pale de plus ;
+   - × (rapport des diamètres)³, s'il est plus grand ;
+   - × rapport des pas, s'il est plus grand ; **au plus × 1,25 si l'hélice du build fait moins de 2 pouces**.
+   - Deux essais à égalité : garder le résultat le plus élevé.
+4. **« Ok »** seulement si l'ESC (avec ses 20 %) ou la batterie convient à la fiche **et** au courant prudent. Sinon « non vérifié ». Le courant prudent n'est jamais affiché.
+
+### 2. Réponses
+- **Whoops : pas plafonné à + 25 %.** De 0,8 à 3,5 pouces de pas, les RCinPower 1003 tirent autant. Sans plafond, le 0702 Champion passerait à 20,5 A pour 7,17 A de fiche. En 5 et 3,5 pouces, pas de plafond : aucun essai ne va assez loin.
+- **Pas plus petit mais plus gourmand** : accepté comme limite.
+  - Contrôle 4 : l'écart connu (+ 11 %) tient dans les 20 % de marge de l'ESC. C'est un seul cas : la marge n'est pas une garantie.
+  - Contrôle 8 : aucune marge, donc un « ok » peut être faux d'environ 11 %. On l'accepte : ce contrôle ne va jamais au rouge, et son texte dit déjà que le C est optimiste et de garder de la marge. À relire par le pilote expérimenté.
+  - Le plus exposé : C227 1960KV, essayé seulement en 5 × 5.
+- **Moteur sans aucun essai** (16) : « ok » gardé jusqu'à **3 pales**, l'hélice la plus courante dans les essais. Au-delà, courant prudent = fiche × 1,2 par pale au-dessus de 3. Sinon, une hélice à 8 pales serait « ok » sans contrôle sur ces moteurs, et refusée sur les autres. Diamètre et pas : rien à comparer, `cal.esc.source_fiche` dit déjà « chiffre approché ».
+- **Dimension inconnue** : « non vérifié » si un essai est retenu et qu'il manque le diamètre, le pas ou les pales de l'hélice du build. Moteur sans aucun essai : seules les pales comptent. Dimension manquante dans un essai : il ne peut pas couvrir l'hélice ; si c'est l'essai le plus fort, « non vérifié » avec `non_verifie_helice`.
+
+### 3. Textes exacts
+`cal.esc.non_verifie` et `cal.decharge.non_verifie` disent « Donnée manquante » : ce serait **faux** ici, les deux courants sont connus. Trois clés nouvelles :
+
+| Clé | Texte |
+|---|---|
+| `cal.esc.non_verifie_helice` | Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. L'ESC ({{esc, number}} A) convient au courant annoncé ({{moteur, number}} A), mais sa marge n'est pas sûre avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois un ESC avec plus de marge. |
+| `cal.decharge.non_verifie_helice` | Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. Ta batterie annonce environ {{batterie_a, number}} A, assez pour le courant annoncé des {{nombre}} moteurs ({{moteurs_a, number}} A), mais peut-être pas avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois une batterie avec plus de capacité ou un C plus élevé. |
+| `cal.helice.non_comparable` | Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice. |
+
+`cal.helice.non_comparable` sert aux contrôles 4 et 8, et `manquants` cite la dimension absente de l'hélice. Pour les deux autres, `manquants` est vide : l'écran n'affiche pas « Il manque : ». Si un groupe `cal.helice` existe déjà pour un autre contrôle, y ajouter la clé.
+
+### 4. Exemples à tester
+Contrôle 4 :
+
+| Moteur, S, hélice | Fiche | Courant prudent | « ok » à partir de | Non vérifié | Ok |
+|---|---|---|---|---|---|
+| C224 1900KV, 6S, DT90MMX4 | 16,1 A | 19,32 A | 23,18 A | 20 A | 35 A |
+| XING2 2207 1855KV, 6S, 51455-4 (5,1 × 3,86, 4 pales) | 35,08 A | 45,14 A | 54,16 A | 50 A | 55 A |
+| AF2207.5 1960KV, 6S, 51499-3 (5,1 × 4,2) | 42,81 A | 49,95 A, depuis l'essai 5,1 × 3,6 | 59,93 A | 55 A | 60 A |
+| Le même, 5,1 × 3,7, 3 pales | 42,81 A | – (couverte par 5,1 × 4) | 51,37 A | – | 55 A |
+| C227 1960KV, 6S, 5,1 × 3,6, 3 pales | 42,74 A | 45,36 A | 54,43 A | 52 A | 55 A |
+| C224 2750KV, 5S, DT90MMX4 | 34 A | 34 A | 40,8 A | – | 45 A |
+| BetaFPV 0702 Champion, 1S, 1219-3 (pas 2) | 7,17 A | 8,96 A (pas plafonné) | 10,76 A | 10 A | 12 A |
+| SpeedyBee 2006 1950KV, 6S, sans essai, 3 pales | 21,63 A | – | 25,96 A | – | 35 A |
+| Le même, 4 pales | 21,63 A | 25,96 A | 31,15 A | 30 A | 35 A |
+| Le même, 8 pales | 21,63 A | 53,82 A | 64,59 A | 55 A | 65 A |
+
+Contrôle 8, C224 1900KV, 6S, DT90MMX4 : fiche 64,4 A, prudent 77,28 A. 1 000 mAh 75C (75 A) → non vérifié ; 1 000 mAh 80C (80 A) → ok ; 1 000 mAh 60C (60 A) → orange, inchangé.
+
+Autres cas : Gemfan 1609-4 (pas inconnu) sur un moteur avec essai → `non_comparable` ; essai sans courant lisible → comme s'il n'existait pas ; deux essais, l'un plus grand en diamètre, l'autre en pales, hélice du build grande des deux côtés → non couverte.
+
+### 5. À mesurer avant la revue
+Les 2 051 builds valent pour la règle D d'origine. Recompter avec cette décision, en séparant les moteurs sans essai, et refaire le contrôle des 54 paires. **Revenir vers le PO** si les moteurs avec essai perdent plus de 2 500 « ok » (5 %), ou si une paire est sous-estimée de plus de 5 %.
+
+### Critères d'acceptation
+- [ ] Règle codée pour les contrôles 4 et 8, coefficients dans `parametres.ts`.
+- [ ] Exemples du point 4 en tests ; trois textes ajoutés mot pour mot.
+- [ ] Aucun rouge ni orange créé, retiré ou modifié ; un tableau exact donne le même avis qu'avant.
+- [ ] Mesures du point 5 notées ici.
+- [ ] `npm run verifier` passe.
