@@ -102,3 +102,55 @@ Poids à relever pour toutes. Il est peut-être dans une image : aucune n'a ét�
 - Au premier passage, lancé en même temps que l'export et le lint, un test de `tests/ui/appli.test.tsx` a dépassé son délai de 5 s. Rejoué seul puis dans la suite complète : vert.
 
 Non vérifié sur appareil : aucun écran dans ce ticket.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert, avec une réserve de couverture.** 42 pièces sur 71 relues à la source, aucune erreur de valeur. Mais **29 pièces de 6 marques n'ont pas pu être relues** : leurs sites ont refusé la lecture pendant la passe. Le critère du 041 (une sur trois) est tenu ; la demande de couvrir toutes les marques ne l'est pas. Aucun code ni donnée modifiés.
+
+### Relecture à la source
+Poids, tensions, largeur et variante relevés dans le texte des pages, puis comparés. `robots.txt` lu avant chaque site ; Matek n'en a pas (404).
+
+| Marque | Relues | Résultat |
+|---|---|---|
+| Foxeer | 16 sur 16 | conformes, dont « Naked » / « Full Case » et « Plug » / « Solder Pad » |
+| TBS | 6 sur 6 | conformes |
+| Caddx, Walksnail (boutique TBS) | 5 sur 5 | conformes ; Baby Ratel 2 et Ratel 2 confirmées chez Flywoo |
+| Axisflying | 4 sur 4 | conformes |
+| Happymodel | 4 sur 4 | conformes |
+| iFlight, JHEMCU, Flywoo | 2 sur 2 chacune | conformes |
+| Matek | 1 sur 1 | conforme ; « Discontinued » y est un titre de menu et vise le R24-S, pas le R24-D |
+| **RadioMaster (9), BETAFPV (7), RunCam (6), HDZero (1), FrSky XM+ (1, page BETAFPV)** | **0 sur 24** | erreur 403 et vérification anti-robot dès le `robots.txt` : non lues, rien de contourné |
+| **GEPRC (5)** | **0 sur 5** | `robots.txt` lu, mais erreur serveur 520 sur les pages, à trois moments |
+
+Sur les 6 pièces lues chez un revendeur, 5 sont relues ; il manque la XM+. Autres sources cherchées pour les marques manquantes : NewBeeDrone, DefianceRC, Unmanned Tech et FPV Faster refusent (403) ; Rotor Village et Drone-FPV-Racer l'interdisent dans leur `robots.txt`.
+
+### Remarques
+**Bloquant** : aucune.
+
+**Important**
+- **I1, sites « qui répondent maintenant »** (section Sources) : RadioMaster, BETAFPV et RunCam ont refusé la lecture le même jour. Leur accès n'est pas stable : ne pas les retirer de la liste du 041. Les relectures de pièces existantes notées plus haut pour ces sites et pour HDZero et Caddx n'ont pas pu être confirmées non plus.
+- **I2, 29 pièces lues une seule fois** : à relire quand les sites répondront, au plus tard avant la publication publique. À ajouter à la liste « tickets précédents » du 041.
+
+**Mineur**
+- **M1, classes inégales entre récepteurs voisins** : SuperX Nano (1,45 g) et Crossfire Micro RX V2 (3,2 g) sont en 5 pouces seulement, alors que GEPRC PA500 (3,2 g), iFlight 100mW Diversity (4,9 g) et RP3-H (5,1 g) sont aussi en 3,5 pouces. Le filtre 3,5 pouces cache donc deux récepteurs plus légers que d'autres qu'il montre.
+- **M2, Crossfire Nano RX SE** : d'après la page, c'est le Nano RX déjà au catalogue, vendu avec l'antenne Immortal-T V2 ; même poids, même certificat FCC. Référence de vente distincte, donc pas une erreur, mais deux lignes pour un même récepteur : au PO de dire s'il garde les deux.
+- **M3, iFlight 100mW Dualband Diversity** : le nom est bien celui de l'option de la page, mais le tableau l'appelle « GemX ». À mettre dans la remarque, pour ne pas la confondre avec la version simple écartée.
+
+### Contrôles
+- **Doublons** : aucun nom en double, casse et ponctuation ignorées ; aucune pièce ajoutée n'est déjà dans une carte ou une unité caméra + VTX. La Flywoo 1S Nano V3 ressemble à la Caddx Ant (14 mm, 3,7 à 18 V, 1,8 mm) : poids différents (2,1 et 2 g) et aucune page ne les dit identiques, donc gardée.
+- **Orthographe des marques** : seul écart, « HappyModel », dans une pièce existante déjà signalée.
+- **Réserves** : posées partout où les 42 pages le demandent. Récepteurs TBS et iFlight : la page ne dit pas si l'antenne est comprise, confirmé.
+- **Données absentes** : aucune largeur connue pour la Pico Razer (12 x 12 mm), aucune tension sur les pages Walksnail : confirmé. HDZero Nano V2 : non vérifié.
+- **Contrôle caméra** : sans format, le résultat est « non vérifié », jamais « ok » (lecture de `controlerCamera`). Formats conformes à la notice pour les 25 caméras relues.
+- **Pièces existantes** : inchangées, comparées une par une avec `develop`.
+- **Écartées** : raisons confirmées pour iFlight 100mW (0,5 et 0,8 g) et quatre Axisflying (C2, OWL Pro, Firefly 1800TVL, RX Diversity). Les autres n'ont pas été rouvertes. Liste du porteur : 15 pièces, sous la limite de 20.
+
+### Tests
+- Ajoutés dans `src/catalogue/verification.test.ts` (5 cas) : nom en double à la casse et à la ponctuation près ; code de réserve présent quand la remarque parle de l'antenne, du câble ou du récepteur seul. Aucun ne dépend du nombre de pièces.
+- **Contre-épreuves** : un nom rendu presque identique, puis une réserve retirée ; un échec attendu à chaque fois, données restaurées.
+- Types et lint : 0 erreur. **70 suites, 3 330 tests verts.** `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+- Lors d'un passage en parallèle de l'export, un test de `tests/ui/appli.test.tsx` a dépassé 5 s. Rejoué seul (19 verts), puis suite complète seule : vert.
+
+### Non vérifié
+- Les 29 pièces ci-dessus ; les poids donnés seulement en image (aucune image ouverte).
+- CI (pas de dépôt distant). Appareil : aucun écran dans ce ticket.

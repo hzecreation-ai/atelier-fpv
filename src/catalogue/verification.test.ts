@@ -75,6 +75,32 @@ describe('catalogue livré avec l’appli', () => {
     expect([...vues.values()].filter((ids) => ids.length > 1)).toEqual([]);
   });
 
+  // « EP1-RX » et « ep1 rx » : le même nom, écrit autrement, resterait une pièce en double pour le pilote.
+  it('ne contient pas deux fois le même nom dans une catégorie, à la casse et à la ponctuation près', () => {
+    const normaliser = (texte: string) => texte.toLowerCase().replace(/[^\p{L}\p{N}+]/gu, '');
+    const vues = new Map<string, string[]>();
+    for (const piece of Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces)) {
+      const cle = [piece.categorie, normaliser(piece.marque ?? ''), normaliser(piece.nom)].join('|');
+      vues.set(cle, [...(vues.get(cle) ?? []), piece.id]);
+    }
+    expect([...vues.values()].filter((ids) => ids.length > 1)).toEqual([]);
+  });
+
+  // La remarque n'est jamais affichée : sans son code, le pilote ne saurait pas ce que le poids comprend.
+  it.each([
+    ['Poids sans antenne', 'poids_sans_antenne'],
+    ['Poids avec antenne', 'poids_avec_antenne'],
+    ['Poids sans câble', 'poids_sans_cable'],
+    ['Poids du récepteur seul', 'poids_recepteur_seul'],
+  ] as const)('pose le code de réserve de chaque récepteur et caméra dont la remarque dit « %s »', (texte, code) => {
+    const pieces = [FICHIERS_CATALOGUE.recepteur, FICHIERS_CATALOGUE.camera].flatMap(
+      (fichier) => schemaFichierCatalogue.parse(fichier).pieces,
+    );
+    const concernees = pieces.filter((p) => p.source.remarque?.includes(texte));
+    expect(concernees.length).toBeGreaterThan(0);
+    expect(concernees.filter((p) => !p.source.reserves?.includes(code)).map((p) => p.id)).toEqual([]);
+  });
+
   // Un ESC choisi sur ce courant serait jugé suffisant à tort : ne pas saisir le courant de la fiche.
   it('n’annonce jamais un courant maximal inférieur à l’essai du même moteur', () => {
     const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
