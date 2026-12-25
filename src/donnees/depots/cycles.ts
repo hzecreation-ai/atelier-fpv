@@ -1,16 +1,17 @@
+import type { Cycle } from '@/domaine/modele/batterie';
+
 import { inserer, lireLignes, modifierLigne, TABLES } from '../tables';
-import type { LigneCycle } from '../types';
 import type { Contexte } from './contexte';
 
 /** Saisie facultative au moment du « +1 » (BAT-3). */
 export type DetailsCycle = Partial<
-  Pick<LigneCycle, 'quad_id' | 'duree_vol_s' | 'tension_repos_mv_par_element'>
+  Pick<Cycle, 'quad_id' | 'duree_vol_s' | 'tension_repos_mv_par_element'>
 >;
 
 export function depotCycles({ base, nouvelId, maintenant }: Contexte) {
   return {
     /** « +1 cycle ». */
-    ajouter: (batterieId: string, details: DetailsCycle = {}): Promise<LigneCycle> =>
+    ajouter: (batterieId: string, details: DetailsCycle = {}): Promise<Cycle> =>
       inserer(base, TABLES.cycle, {
         ...details,
         id: nouvelId(),
@@ -19,7 +20,7 @@ export function depotCycles({ base, nouvelId, maintenant }: Contexte) {
         annule: 0,
       }),
     /** « -1 » : marque annulé le dernier cycle compté, sans rien effacer. `null` s'il n'y en a pas. */
-    annulerDernier: (batterieId: string): Promise<LigneCycle | null> =>
+    annulerDernier: (batterieId: string): Promise<Cycle | null> =>
       base.transaction(async (tx) => {
         const [dernier] = await lireLignes(
           tx,

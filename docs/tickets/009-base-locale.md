@@ -51,9 +51,9 @@ Ranger toutes les données du pilote dans une base SQLite sur le téléphone : t
 - CI non exécutée. Conditions d'affichage (thème, police, petit écran) : sans objet.
 
 ### Points ouverts
-1. PO : `build.poussee_saisie_g` = poussée d'**un** moteur (hypothèse du ticket 002, en commentaire dans la migration).
-2. PO, avant 026/027 : « +1 cycle » doit-il effacer « chargée » ? Aujourd'hui non, donc le rappel de stockage resterait actif après un vol.
-3. PO, avant 024 : deux batteries peuvent porter le même `numero` (seul `code` est unique).
+1. ~~PO : `build.poussee_saisie_g` = poussée d'**un** moteur.~~ Confirmé par le PO le 2026-12-25.
+2. PO, avant 026/027 : « +1 cycle » doit-il effacer « chargée » ? Aujourd'hui non, donc le rappel de stockage resterait actif après un vol. → Ticket 035.
+3. ~~PO : deux batteries peuvent porter le même `numero`.~~ Confirmé par le PO le 2026-12-25 : pas de contrainte d'unicité.
 4. L'appel d'`ouvrirDonnees()` au démarrage et le message en cas d'échec reviennent au premier écran qui utilise la base (013 ou 024).
 5. Raccord 010 : à date égale, `dernierCycle` prend le dernier de la liste, alors que `cycles.lister` rend le plus récent d'abord. Utiliser `cycles.annulerDernier` du dépôt.
 
@@ -108,3 +108,13 @@ Sécurité : toutes les valeurs passent en paramètres liés, les noms de colonn
 - **Non vérifié sur appareil** : adaptateur expo-sqlite réel (WAL, fermeture brutale), à essayer avec le premier écran qui utilise la base. Relu, et essayé seulement avec un faux module.
 - CI non exécutée. Conditions d'affichage : sans objet.
 - Points du PO (poussée d'un ou quatre moteurs, « +1 » et « chargée », numéros en double) : non jugés ici.
+
+## Renforcements après la revue (2026-12-25)
+
+- **I1 — JSON abîmé, traité.** `CHECK (json_valid(…))` sur les 5 colonnes JSON. `json_valid` est présent dans le code SQLite 3.53.3 livré par expo-sqlite (aucune option de compilation ne l'exclut) et fonctionne dans sql.js et le SQLite de Node (tests).
+- À la lecture, `piecesPerso.lister`, `piecesPerso.listerCorrections`, `quads.listerPieces`, `quads.listerHistorique` et `resistancesInternes.lister` rendent `{ lignes, illisibles }` : **l'écran doit signaler les illisibles** (un poids total serait incomplet). La lecture d'une seule ligne abîmée lève `ErreurLigneIllisible`. Une pièce perso illisible peut être supprimée ; une pièce de quad illisible ne peut être ni remplacée ni retirée (erreur nommée), son instantané ne pouvant plus aller dans l'historique.
+- **I2 — Blocage, traité.** Une transaction restée **10 s sans aucune opération en cours** est annulée avec `ErreurTransactionBloquee`, et la base reste utilisable. Le délai porte sur l'inactivité, pas sur la durée totale : un import ou un ajout en série n'est jamais coupé, même avec des opérations plus longues que 10 s (testé). Entre deux opérations il n'y a que du calcul en mémoire, d'où une marge très large. Conséquence : dans une transaction, ne rien attendre d'autre que la base (ni fichier, ni réponse du pilote).
+- Limite : l'appel fait par erreur sur la base extérieure s'exécute après l'annulation, seul. Rien ne le distingue d'une écriture concurrente légitime.
+- Types `Batterie`, `Cycle`, `EvenementBatterie` et `EtatBatterie` pris dans le domaine ; doublons supprimés. Architecture §2 : `001.ts`.
+
+Résultats : types et lint 0 erreur, **23 suites, 481 tests verts** (dont 140 pour la base), `expo-doctor` 19/20 (cause connue). Contre-épreuves : `json_valid` retiré → 5 échecs ; ligne illisible non signalée → 3 ; délai retiré → 2 ; délai compté pendant une opération → 1 ; code restauré. Export et essai sur appareil non refaits.

@@ -1,12 +1,11 @@
 /** Description des tables et écriture/lecture génériques, partagées par les dépôts. */
+import type { Batterie, Cycle, EvenementBatterie } from '@/domaine/modele/batterie';
+
 import type { BaseSql, ValeurSql } from './base';
 import type {
-  LigneBatterie,
   LigneBatterieQuad,
   LigneBuild,
   LigneBuildPiece,
-  LigneCycle,
-  LigneEvenementBatterie,
   LignePiecePerso,
   LigneQuad,
   LigneQuadHistorique,
@@ -33,11 +32,11 @@ export const TABLES: {
   readonly quad: Table<LigneQuad>;
   readonly quadPiece: Table<LigneQuadPiece>;
   readonly quadHistorique: Table<LigneQuadHistorique>;
-  readonly batterie: Table<LigneBatterie>;
-  readonly cycle: Table<LigneCycle>;
+  readonly batterie: Table<Batterie>;
+  readonly cycle: Table<Cycle>;
   readonly batterieQuad: Table<LigneBatterieQuad>;
   readonly resistanceInterne: Table<LigneResistanceInterne>;
-  readonly evenementBatterie: Table<LigneEvenementBatterie>;
+  readonly evenementBatterie: Table<EvenementBatterie>;
   readonly reglage: Table<LigneReglage>;
 } = {
   piecePerso: {
@@ -117,9 +116,39 @@ function entrees<T>(table: Table<T>): [string, Codage][] {
   return Object.entries<Codage>(table.colonnes);
 }
 
+/** Ligne présente dans la base, mais dont une colonne JSON est abîmée. */
+export interface LigneIllisible {
+  table: string;
+  id: string;
+  colonne: string;
+}
+
+export class ErreurLigneIllisible extends Error {
+  constructor(readonly ligne: LigneIllisible) {
+    super(`Ligne illisible : ${ligne.table} ${ligne.id}, colonne ${ligne.colonne}`);
+    this.name = 'ErreurLigneIllisible';
+  }
+}
+
+/**
+ * Résultat d'une liste dont les lignes contiennent du JSON. Une ligne abîmée n'empêche pas de lire
+ * les autres : elle est rendue à part, et l'écran doit le dire (un total serait incomplet).
+ */
+export interface Lecture<T> {
+  lignes: T[];
+  illisibles: LigneIllisible[];
+}
+
+/** Lève `ErreurLigneIllisible` si une colonne JSON est abîmée. */
 export function decoderLigne<T>(table: Table<T>, ligne: Record<string, ValeurSql>): T {
   return Object.fromEntries(
-    entrees(table).map(([colonne, codage]) => [colonne, decoder(codage, ligne[colonne])]),
+    entrees(table).map(([colonne, codage]) => {
+      try {
+        return [colonne, decoder(codage, ligne[colonne])];
+      } catch {
+        throw new ErreurLigneIllisible({ table: table.nom, id: String(ligne.id), colonne });
+      }
+    }),
   ) as T;
 }
 
@@ -162,22 +191,52 @@ export async function modifierLigne<T>(
   if (modifiees === 0) throw new Error(`Ligne introuvable : ${table.nom} ${id}`);
 }
 
-/** Lit des lignes ; `suite` est le reste de la requête (`WHERE … ORDER BY …`). */
+/**
+ * Lit des lignes ; `suite` est le reste de la requête (`WHERE … ORDER BY …`).
+ * Pour lister une table qui a du JSON, utiliser `lireAvecIllisibles`.
+ */
 export async function lireLignes<T>(
   base: BaseSql,
   table: Table<T>,
   suite: string,
   parametres: ValeurSql[] = [],
 ): Promise<T[]> {
-  const lignes = await base.lire<Record<string, ValeurSql>>(
+  const { lignes, illisibles } = await lireAvecIllisibles(base, table, suite, parametres);
+  if (illisibles.length > 0) throw new ErreurLigneIllisible(illisibles[0]);
+  return lignes;
+}
+
+/** Comme `lireLignes`, mais met à part les lignes abîmées au lieu d'échouer. */
+export async function lireAvecIllisibles<T>(
+  base: BaseSql,
+  table: Table<T>,
+  suite: string,
+  parametres: ValeurSql[] = [],
+): Promise<Lecture<T>> {
+  const brutes = await base.lire<Record<string, ValeurSql>>(
     `SELECT ${table.nom}.* FROM ${table.nom} ${suite}`,
     parametres,
   );
-  return lignes.map((ligne) => decoderLigne(table, ligne));
+  const lecture: Lecture<T> = { lignes: [], illisibles: [] };
+  for (const brute of brutes) {
+    try {
+      lecture.lignes.push(decoderLigne(table, brute));
+    } catch (erreur) {
+      if (!(erreur instanceof ErreurLigneIllisible)) throw erreur;
+      lecture.illisibles.push(erreur.ligne);
+    }
+  }
+  return lecture;
 }
 
 export async function lireParId<T>(base: BaseSql, table: Table<T>, id: string): Promise<T | null> {
   return (await lireLignes(base, table, 'WHERE id = ?', [id]))[0] ?? null;
+}
+
+/** Échoue si la ligne n'existe pas ; ne la décode pas, donc accepte une ligne illisible. */
+export async function exigerExistence<T>(base: BaseSql, table: Table<T>, id: string): Promise<void> {
+  const trouvees = await base.lire(`SELECT 1 FROM ${table.nom} WHERE id = ?`, [id]);
+  if (trouvees.length === 0) throw new Error(`Ligne introuvable : ${table.nom} ${id}`);
 }
 
 /** Comme `lireParId`, mais échoue si la ligne n'existe pas. */

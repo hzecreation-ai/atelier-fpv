@@ -1,5 +1,6 @@
 /**
  * Types des lignes de la base, mêmes noms de champs que les colonnes (architecture §4).
+ * Batteries, cycles et événements : types du domaine (`@/domaine/modele/batterie`).
  * `null` = donnée inconnue. Le JSON est déjà décodé par les dépôts.
  */
 import type { StyleVol } from '@/domaine/parametres';
@@ -16,8 +17,6 @@ export type Role =
   | 'recepteur'
   | 'divers';
 export type RefType = 'catalogue' | 'perso';
-export type EtatBatterie = 'bonne' | 'a_surveiller' | 'gonflee' | 'retiree';
-export type TypeEvenementBatterie = 'etat' | 'chargee' | 'stockage';
 /** Objet JSON dont la forme est validée en amont (schéma par catégorie). */
 export type ObjetJson = Record<string, unknown>;
 
@@ -42,7 +41,7 @@ export interface LigneBuild {
   nom: string;
   notes: string | null;
   style_vol: StyleVol | null;
-  /** Poussée d'UN moteur (à confirmer par le PO). */
+  /** Poussée d'UN moteur (confirmé par le PO). */
   poussee_saisie_g: number | null;
   cree_le: string;
   modifie_le: string;
@@ -95,35 +94,6 @@ export interface LigneQuadHistorique {
   note: string | null;
 }
 
-export interface LigneBatterie {
-  id: string;
-  code: string;
-  numero: string;
-  nom: string | null;
-  s: number;
-  capacite_mah: number;
-  c: number | null;
-  marque: string | null;
-  date_achat: string | null;
-  prix_centimes: number | null;
-  poids_g: number | null;
-  etat: EtatBatterie;
-  chargee_depuis: string | null;
-  cree_le: string;
-  modifie_le: string;
-}
-
-export interface LigneCycle {
-  id: string;
-  batterie_id: string;
-  date: string;
-  quad_id: string | null;
-  duree_vol_s: number | null;
-  tension_repos_mv_par_element: number | null;
-  /** 1 = annulé par « -1 » : gardé, mais plus compté. */
-  annule: 0 | 1;
-}
-
 export interface LigneBatterieQuad {
   batterie_id: string;
   quad_id: string;
@@ -135,14 +105,6 @@ export interface LigneResistanceInterne {
   date: string;
   valeur_totale_mohm: number;
   valeurs_par_element_mohm: number[] | null;
-}
-
-export interface LigneEvenementBatterie {
-  id: string;
-  batterie_id: string;
-  date: string;
-  type: TypeEvenementBatterie;
-  valeur: string | null;
 }
 
 export interface LigneReglage {

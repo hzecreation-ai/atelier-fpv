@@ -1,4 +1,4 @@
-import { exigerParId, inserer, lireLignes, lireParId, modifierLigne, TABLES } from '../tables';
+import { exigerExistence, inserer, lireAvecIllisibles, lireParId, modifierLigne, TABLES } from '../tables';
 import type { LignePiecePerso, Saisie } from '../types';
 import type { Contexte } from './contexte';
 
@@ -22,13 +22,13 @@ export function depotPiecesPerso({ base, nouvelId, maintenant }: Contexte) {
     /** Pièces proposées au choix (non archivées), par nom. */
     lister: (categorie?: string) =>
       categorie === undefined
-        ? lireLignes(base, TABLE, 'WHERE archive = 0 ORDER BY nom COLLATE NOCASE, id')
-        : lireLignes(base, TABLE, 'WHERE archive = 0 AND categorie = ? ORDER BY nom COLLATE NOCASE, id', [
+        ? lireAvecIllisibles(base, TABLE, 'WHERE archive = 0 ORDER BY nom COLLATE NOCASE, id')
+        : lireAvecIllisibles(base, TABLE, 'WHERE archive = 0 AND categorie = ? ORDER BY nom COLLATE NOCASE, id', [
             categorie,
           ]),
     /** Copies corrigées d'une pièce du catalogue (CAT-3), la plus récente d'abord. */
     listerCorrections: (idCatalogue: string) =>
-      lireLignes(
+      lireAvecIllisibles(
         base,
         TABLE,
         'WHERE archive = 0 AND id_catalogue_origine = ? ORDER BY modifie_le DESC, rowid DESC',
@@ -41,7 +41,7 @@ export function depotPiecesPerso({ base, nouvelId, maintenant }: Contexte) {
     /** Supprime la pièce, ou l'archive si un build ou un quad y renvoie. */
     supprimer: (id: string): Promise<'supprimee' | 'archivee'> =>
       base.transaction(async (tx) => {
-        await exigerParId(tx, TABLE, id);
+        await exigerExistence(tx, TABLE, id);
         const renvois = await tx.lire(
           `SELECT 1 FROM build_piece WHERE ref_type = 'perso' AND ref_id = ?
            UNION ALL SELECT 1 FROM quad_piece WHERE ref_type = 'perso' AND ref_id = ? LIMIT 1`,

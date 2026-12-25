@@ -2,6 +2,7 @@ import type { BaseSql } from '@/donnees/base';
 import type { NouvelleBatterie } from '@/donnees/depots/batteries';
 import type { NouvellePiecePerso } from '@/donnees/depots/piecesPerso';
 import type { NouvellePieceQuad } from '@/donnees/depots/quads';
+import { ErreurLigneIllisible } from '@/donnees/tables';
 
 import { compterLignes, creerDepotsDeTest } from '../baseSqlJs';
 
@@ -41,8 +42,8 @@ describe('pièces perso', () => {
     await depots.piecesPerso.creer({ ...MOTEUR, nom: 'zeta' });
     await depots.piecesPerso.creer({ ...MOTEUR, nom: 'Beta' });
     await depots.piecesPerso.creer({ ...MOTEUR, nom: 'alpha', categorie: 'esc' });
-    expect((await depots.piecesPerso.lister()).map((p) => p.nom)).toEqual(['alpha', 'Beta', 'zeta']);
-    expect((await depots.piecesPerso.lister('moteur')).map((p) => p.nom)).toEqual(['Beta', 'zeta']);
+    expect((await depots.piecesPerso.lister()).lignes.map((p) => p.nom)).toEqual(['alpha', 'Beta', 'zeta']);
+    expect((await depots.piecesPerso.lister('moteur')).lignes.map((p) => p.nom)).toEqual(['Beta', 'zeta']);
   });
 
   it('modifie les champs fournis, efface avec null, garde les autres', async () => {
@@ -64,7 +65,7 @@ describe('pièces perso', () => {
     await expect(depots.piecesPerso.creer({ ...MOTEUR, poids_g: null })).rejects.toThrow(/CHECK/);
     const copie = await depots.piecesPerso.creer({ ...MOTEUR, poids_g: null, id_catalogue_origine: 'mot-1' });
     expect(copie.poids_g).toBeNull();
-    expect((await depots.piecesPerso.listerCorrections('mot-1')).map((p) => p.id)).toEqual([copie.id]);
+    expect((await depots.piecesPerso.listerCorrections('mot-1')).lignes.map((p) => p.id)).toEqual([copie.id]);
   });
 
   it('supprime une pièce libre, archive une pièce utilisée par un build ou un quad', async () => {
@@ -83,12 +84,12 @@ describe('pièces perso', () => {
     await expect(depots.piecesPerso.supprimer(libre.id)).rejects.toThrow('introuvable');
 
     expect(await depots.piecesPerso.lire(libre.id)).toBeNull();
-    expect(await depots.piecesPerso.lister()).toEqual([]);
+    expect((await depots.piecesPerso.lister()).lignes).toEqual([]);
     expect((await depots.piecesPerso.lire(duBuild.id))!.archive).toBe(1);
     await depots.piecesPerso.restaurer(duBuild.id);
-    expect(await depots.piecesPerso.lister()).toHaveLength(1);
+    expect((await depots.piecesPerso.lister()).lignes).toHaveLength(1);
     await depots.piecesPerso.archiver(duBuild.id);
-    expect(await depots.piecesPerso.lister()).toHaveLength(0);
+    expect((await depots.piecesPerso.lister()).lignes).toHaveLength(0);
   });
 });
 
@@ -164,7 +165,7 @@ describe('builds', () => {
     await depots.builds.supprimer(build.id);
     expect(await compterLignes(base, 'build_piece')).toBe(0);
     expect((await depots.quads.lire(quad.id))!.build_origine_id).toBeNull();
-    expect(await depots.quads.listerPieces(quad.id)).toHaveLength(1);
+    expect((await depots.quads.listerPieces(quad.id)).lignes).toHaveLength(1);
   });
 });
 
@@ -175,12 +176,12 @@ describe('quads', () => {
       pieceQuad('moteur', 'm'),
     ]);
     expect(await depots.quads.lire(quad.id)).toEqual(quad);
-    const pieces = await depots.quads.listerPieces(quad.id);
+    const { lignes: pieces } = await depots.quads.listerPieces(quad.id);
     expect(pieces.map((p) => p.instantane)).toEqual([
       { nom: 'c', poids_g: 10 },
       { nom: 'm', poids_g: 10 },
     ]);
-    expect(await depots.quads.listerHistorique(quad.id)).toEqual([]);
+    expect((await depots.quads.listerHistorique(quad.id)).lignes).toEqual([]);
   });
 
   it('ne crée rien si une pièce est refusée au milieu', async () => {
@@ -197,13 +198,13 @@ describe('quads', () => {
 
   it('remplace, ajoute et retire une pièce en gardant l’historique', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' }, [pieceQuad('esc', 'e1')]);
-    const [esc1] = await depots.quads.listerPieces(quad.id);
+    const [esc1] = (await depots.quads.listerPieces(quad.id)).lignes;
     const esc2 = await depots.quads.remplacerPiece(esc1.id, pieceQuad('esc', 'e2'), 'grillé');
     await depots.quads.ajouterPiece(quad.id, pieceQuad('vtx', 'v'));
     await depots.quads.retirerPiece(esc2.id);
 
-    expect((await depots.quads.listerPieces(quad.id)).map((p) => p.role)).toEqual(['vtx']);
-    const historique = await depots.quads.listerHistorique(quad.id);
+    expect((await depots.quads.listerPieces(quad.id)).lignes.map((p) => p.role)).toEqual(['vtx']);
+    const { lignes: historique } = await depots.quads.listerHistorique(quad.id);
     expect(historique.map((h) => [h.role, h.piece_retiree?.nom, h.piece_posee?.nom, h.note])).toEqual([
       ['esc', 'e2', undefined, null],
       ['vtx', undefined, 'v', null],
@@ -213,13 +214,13 @@ describe('quads', () => {
 
   it('annule le remplacement en entier s’il échoue après le retrait', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' }, [pieceQuad('esc', 'e1')]);
-    const avant = await depots.quads.listerPieces(quad.id);
+    const { lignes: avant } = await depots.quads.listerPieces(quad.id);
     await expect(
       depots.quads.remplacerPiece(avant[0].id, { ...pieceQuad('esc', 'e2'), quantite: 0 }),
     ).rejects.toThrow(/CHECK/);
     await expect(depots.quads.remplacerPiece(avant[0].id, pieceQuad('vtx', 'v'))).rejects.toThrow('Rôle différent');
-    expect(await depots.quads.listerPieces(quad.id)).toEqual(avant);
-    expect(await depots.quads.listerHistorique(quad.id)).toEqual([]);
+    expect((await depots.quads.listerPieces(quad.id)).lignes).toEqual(avant);
+    expect((await depots.quads.listerHistorique(quad.id)).lignes).toEqual([]);
     expect(await depots.quads.lire(quad.id)).toEqual(quad);
   });
 
@@ -402,9 +403,9 @@ describe('résistance interne', () => {
       valeur_totale_mohm: 12,
       date: '2025-06-01T00:00:00.000Z',
     });
-    expect(await depots.resistancesInternes.lister(id)).toEqual([recente, ancienne]);
+    expect((await depots.resistancesInternes.lister(id)).lignes).toEqual([recente, ancienne]);
     await depots.resistancesInternes.supprimer(ancienne.id);
-    expect(await depots.resistancesInternes.lister(id)).toEqual([recente]);
+    expect((await depots.resistancesInternes.lister(id)).lignes).toEqual([recente]);
   });
 });
 
@@ -452,10 +453,54 @@ describe('valeurs hostiles', () => {
     const toujoursVrai = "x' OR '1'='1";
     expect(await depots.batteries.trouverParCode(toujoursVrai)).toBeNull();
     expect(await depots.batteries.lire(toujoursVrai)).toBeNull();
-    expect(await depots.piecesPerso.lister(toujoursVrai)).toEqual([]);
-    expect(await depots.piecesPerso.listerCorrections(toujoursVrai)).toEqual([]);
+    expect((await depots.piecesPerso.lister(toujoursVrai)).lignes).toEqual([]);
+    expect((await depots.piecesPerso.listerCorrections(toujoursVrai)).lignes).toEqual([]);
     await depots.builds.supprimer(toujoursVrai);
     await depots.resistancesInternes.supprimer(toujoursVrai);
     expect(await compterLignes(base, 'batterie')).toBe(1);
+  });
+});
+
+describe('JSON abîmé', () => {
+  /** Écrit un JSON illisible malgré la contrainte, comme le ferait un fichier endommagé. */
+  async function abimer(table: string, colonne: string, id: string) {
+    await base.executerScript('PRAGMA ignore_check_constraints = ON');
+    await base.executer(`UPDATE ${table} SET ${colonne} = '{"kv":' WHERE id = ?`, [id]);
+    await base.executerScript('PRAGMA ignore_check_constraints = OFF');
+  }
+
+  it('écarte la pièce illisible, la signale et garde les autres', async () => {
+    const abimee = await depots.piecesPerso.creer({ ...MOTEUR, id_catalogue_origine: 'mot-1' });
+    const saine = await depots.piecesPerso.creer({ ...MOTEUR, id_catalogue_origine: 'mot-1' });
+    await abimer('piece_perso', 'caracteristiques', abimee.id);
+    const attendu = {
+      lignes: [saine],
+      illisibles: [{ table: 'piece_perso', id: abimee.id, colonne: 'caracteristiques' }],
+    };
+    expect(await depots.piecesPerso.lister()).toEqual(attendu);
+    expect(await depots.piecesPerso.lister('moteur')).toEqual(attendu);
+    expect(await depots.piecesPerso.listerCorrections('mot-1')).toEqual(attendu);
+  });
+
+  it('signale la ligne demandée par une erreur nommée, et permet de la supprimer', async () => {
+    const { id } = await depots.piecesPerso.creer(MOTEUR);
+    await abimer('piece_perso', 'caracteristiques', id);
+    await expect(depots.piecesPerso.lire(id)).rejects.toThrow(ErreurLigneIllisible);
+    expect(await depots.piecesPerso.supprimer(id)).toBe('supprimee');
+  });
+
+  it('signale aussi pièces de quad, historique et mesures', async () => {
+    const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' });
+    const piece = await depots.quads.ajouterPiece(quad.id, pieceQuad('esc', 'e'));
+    const [change] = (await depots.quads.listerHistorique(quad.id)).lignes;
+    const { id } = await depots.batteries.creer(batterie('AAAAAAAA'));
+    const mesure = await depots.resistancesInternes.ajouter({ batterie_id: id, valeur_totale_mohm: 12 });
+    await abimer('quad_piece', 'instantane', piece.id);
+    await abimer('quad_historique', 'piece_posee', change.id);
+    await abimer('resistance_interne', 'valeurs_par_element_mohm', mesure.id);
+
+    expect(await depots.quads.listerPieces(quad.id)).toMatchObject({ lignes: [], illisibles: [{ id: piece.id }] });
+    expect(await depots.quads.listerHistorique(quad.id)).toMatchObject({ lignes: [], illisibles: [{ id: change.id }] });
+    expect(await depots.resistancesInternes.lister(id)).toMatchObject({ lignes: [], illisibles: [{ id: mesure.id }] });
   });
 });

@@ -1,5 +1,5 @@
 import type { BaseSql } from '../base';
-import { exigerParId, inserer, lireLignes, lireParId, modifierLigne, TABLES } from '../tables';
+import { exigerExistence, exigerParId, inserer, lireAvecIllisibles, lireLignes, lireParId, modifierLigne, TABLES } from '../tables';
 import type { LigneQuad, LigneQuadPiece, Saisie } from '../types';
 import { verifierReference, type Contexte } from './contexte';
 
@@ -69,7 +69,7 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
     /** Supprime le quad, ses pièces et son historique, ou l'archive si une batterie ou un cycle y renvoie. */
     supprimer: (id: string): Promise<'supprime' | 'archive'> =>
       base.transaction(async (tx) => {
-        await exigerParId(tx, TABLES.quad, id);
+        await exigerExistence(tx, TABLES.quad, id);
         const renvois = await tx.lire(
           `SELECT 1 FROM cycle WHERE quad_id = ?
            UNION ALL SELECT 1 FROM batterie_quad WHERE quad_id = ? LIMIT 1`,
@@ -84,7 +84,7 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
       }),
 
     listerPieces: (quadId: string) =>
-      lireLignes(base, TABLES.quadPiece, 'WHERE quad_id = ? ORDER BY rowid', [quadId]),
+      lireAvecIllisibles(base, TABLES.quadPiece, 'WHERE quad_id = ? ORDER BY rowid', [quadId]),
     ajouterPiece: (quadId: string, piece: NouvellePieceQuad, note?: string): Promise<LigneQuadPiece> =>
       base.transaction(async (tx) => (await changerPiece(tx, quadId, null, piece, note)) as LigneQuadPiece),
     remplacerPiece: (pieceId: string, nouvelle: NouvellePieceQuad, note?: string): Promise<LigneQuadPiece> =>
@@ -102,6 +102,6 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
       }),
     /** Le changement le plus récent d'abord. */
     listerHistorique: (quadId: string) =>
-      lireLignes(base, TABLES.quadHistorique, 'WHERE quad_id = ? ORDER BY date DESC, rowid DESC', [quadId]),
+      lireAvecIllisibles(base, TABLES.quadHistorique, 'WHERE quad_id = ? ORDER BY date DESC, rowid DESC', [quadId]),
   };
 }

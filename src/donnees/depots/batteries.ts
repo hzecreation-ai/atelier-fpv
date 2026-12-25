@@ -1,19 +1,21 @@
+import type { Batterie, EtatBatterie, EvenementBatterie } from '@/domaine/modele/batterie';
+
 import type { BaseSql, ValeurSql } from '../base';
-import { decoderLigne, exigerParId, inserer, lireLignes, lireParId, modifierLigne, TABLES } from '../tables';
-import type { EtatBatterie, LigneBatterie, Saisie, TypeEvenementBatterie } from '../types';
+import { decoderLigne, exigerExistence, inserer, lireLignes, lireParId, modifierLigne, TABLES } from '../tables';
+import type { Saisie } from '../types';
 import type { Contexte } from './contexte';
 
 const TABLE = TABLES.batterie;
 
 type Gere = 'id' | 'etat' | 'chargee_depuis' | 'cree_le' | 'modifie_le';
 /** `code` et `numero` sont fournis par l'appelant (règles du domaine, ticket 010). */
-export type NouvelleBatterie = Saisie<Omit<LigneBatterie, Gere>>;
+export type NouvelleBatterie = Saisie<Omit<Batterie, Gere>>;
 /** Ni `code` (collé sur la batterie), ni état ou charge (opérations dédiées, avec historique). */
-export type ChangementsBatterie = Partial<Omit<LigneBatterie, Gere | 'code'>>;
-export type BatterieAvecCycles = LigneBatterie & { nombre_cycles: number };
+export type ChangementsBatterie = Partial<Omit<Batterie, Gere | 'code'>>;
+export type BatterieAvecCycles = Batterie & { nombre_cycles: number };
 
 export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
-  function creerDans(tx: BaseSql, batterie: NouvelleBatterie): Promise<LigneBatterie> {
+  function creerDans(tx: BaseSql, batterie: NouvelleBatterie): Promise<Batterie> {
     const date = maintenant();
     return inserer(tx, TABLE, {
       ...batterie,
@@ -28,8 +30,8 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
   /** Change la batterie et note l'événement, ensemble ou pas du tout. */
   function changerAvecEvenement(
     id: string,
-    changements: Pick<Partial<LigneBatterie>, 'etat' | 'chargee_depuis'>,
-    evenement: { type: TypeEvenementBatterie; date: string; valeur?: string },
+    changements: Pick<Partial<Batterie>, 'etat' | 'chargee_depuis'>,
+    evenement: { type: EvenementBatterie['type']; date: string; valeur?: string },
   ): Promise<void> {
     return base.transaction(async (tx) => {
       await modifierLigne(tx, TABLE, id, { ...changements, modifie_le: maintenant() });
@@ -40,15 +42,15 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
   return {
     creer: (batterie: NouvelleBatterie) => creerDans(base, batterie),
     /** Ajout en série (BAT-1) : toutes les batteries ou aucune. */
-    creerSerie: (batteries: NouvelleBatterie[]): Promise<LigneBatterie[]> =>
+    creerSerie: (batteries: NouvelleBatterie[]): Promise<Batterie[]> =>
       base.transaction(async (tx) => {
-        const creees: LigneBatterie[] = [];
+        const creees: Batterie[] = [];
         for (const batterie of batteries) creees.push(await creerDans(tx, batterie));
         return creees;
       }),
     lire: (id: string) => lireParId(base, TABLE, id),
     /** Batterie correspondant à un QR scanné, ou `null` si le code est inconnu. */
-    trouverParCode: async (code: string): Promise<LigneBatterie | null> =>
+    trouverParCode: async (code: string): Promise<Batterie | null> =>
       (await lireLignes(base, TABLE, 'WHERE code = ?', [code]))[0] ?? null,
     /** Toutes les batteries, y compris gonflées et retirées, dans l'ordre de création. */
     async lister(): Promise<BatterieAvecCycles[]> {
@@ -58,7 +60,7 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
          FROM batterie ORDER BY cree_le, rowid`,
       );
       return lignes.map((ligne) => ({
-        ...decoderLigne<LigneBatterie>(TABLE, ligne),
+        ...decoderLigne<Batterie>(TABLE, ligne),
         nombre_cycles: ligne.nombre_cycles,
       }));
     },
@@ -79,7 +81,7 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
      */
     supprimer: (id: string): Promise<'supprimee' | 'refusee'> =>
       base.transaction(async (tx) => {
-        await exigerParId(tx, TABLE, id);
+        await exigerExistence(tx, TABLE, id);
         const renvois = await tx.lire(
           `SELECT 1 FROM cycle WHERE batterie_id = ?
            UNION ALL SELECT 1 FROM resistance_interne WHERE batterie_id = ? LIMIT 1`,

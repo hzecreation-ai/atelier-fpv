@@ -26,11 +26,31 @@ export interface BaseSql {
   /**
    * Tout ou rien : si `operation` échoue, rien n'est écrit et l'erreur est relancée.
    *
-   * Dans `operation`, passer **uniquement** par la base reçue en paramètre : un appel attendu
-   * sur la base extérieure resterait en file derrière la transaction, qui ne finirait jamais.
+   * Dans `operation`, passer **uniquement** par la base reçue en paramètre, et n'attendre rien
+   * d'autre (fichier, réponse du pilote…) : un appel attendu sur la base extérieure resterait en
+   * file derrière la transaction. Après `DELAI_INACTIVITE_MS` sans activité, elle est annulée et
+   * échoue avec `ErreurTransactionBloquee` ; l'appel extérieur, lui, s'exécute ensuite seul.
    * Une transaction dans une transaction devient un point de sauvegarde (SAVEPOINT).
    */
   transaction<T>(operation: (tx: BaseSql) => Promise<T>): Promise<T>;
+}
+
+/**
+ * Temps maximal passé dans une transaction **sans aucune opération en cours**, et non durée totale :
+ * un import ou un ajout en série, même très long, enchaîne les opérations et n'est jamais coupé.
+ * Entre deux opérations il n'y a que du calcul en mémoire (quelques millisecondes) : 10 s laissent
+ * une marge très large, tout en rendant la main avant que le pilote ne ferme l'appli.
+ */
+export const DELAI_INACTIVITE_MS = 10_000;
+
+export class ErreurTransactionBloquee extends Error {
+  constructor() {
+    super(
+      `Transaction annulée après ${DELAI_INACTIVITE_MS / 1000} s sans activité : ` +
+        'elle attend sans doute la base ou un dépôt extérieur au lieu de ceux reçus en paramètre.',
+    );
+    this.name = 'ErreurTransactionBloquee';
+  }
 }
 
 function commandesTransaction(profondeur: number) {
@@ -48,13 +68,27 @@ function commandesTransaction(profondeur: number) {
 function creerNiveau(moteur: MoteurSql, profondeur: number) {
   let file: Promise<unknown> = Promise.resolve();
   let ferme = false;
+  let enCours = 0;
+  let minuterie: ReturnType<typeof setTimeout> | undefined;
+  /** Défini pendant l'exécution d'une transaction seulement. */
+  let signalerBlocage: (() => void) | undefined;
+
+  function surveillerInactivite() {
+    clearTimeout(minuterie);
+    if (signalerBlocage && enCours === 0) minuterie = setTimeout(signalerBlocage, DELAI_INACTIVITE_MS);
+  }
 
   /** Une opération à la fois : sans cela, une écriture concurrente tomberait dans la transaction d'une autre. */
   function enFile<T>(operation: () => Promise<T>): Promise<T> {
     if (ferme) {
       return Promise.reject(new Error('Transaction déjà terminée : une opération n’a pas été attendue.'));
     }
-    const resultat = file.then(operation);
+    enCours++;
+    surveillerInactivite();
+    const resultat = file.then(operation).finally(() => {
+      enCours--;
+      surveillerInactivite();
+    });
     file = resultat.catch(() => undefined);
     return resultat;
   }
@@ -70,7 +104,7 @@ function creerNiveau(moteur: MoteurSql, profondeur: number) {
         const interieur = creerNiveau(moteur, profondeur + 1);
         await moteur.executerScript(debut);
         try {
-          const resultat = await operation(interieur.base);
+          const resultat = await interieur.surveiller(operation);
           await interieur.fermer();
           await moteur.executerScript(fin);
           return resultat;
@@ -88,6 +122,19 @@ function creerNiveau(moteur: MoteurSql, profondeur: number) {
 
   return {
     base,
+    /** Exécute `operation` sur ce niveau ; échoue si elle reste trop longtemps sans rien demander à la base. */
+    async surveiller<T>(operation: (tx: BaseSql) => Promise<T>): Promise<T> {
+      const blocage = new Promise<never>((_, rejeter) => {
+        signalerBlocage = () => rejeter(new ErreurTransactionBloquee());
+      });
+      surveillerInactivite();
+      try {
+        return await Promise.race([operation(base), blocage]);
+      } finally {
+        signalerBlocage = undefined;
+        clearTimeout(minuterie);
+      }
+    },
     /** Refuse toute nouvelle opération et attend celles déjà lancées. */
     async fermer() {
       ferme = true;

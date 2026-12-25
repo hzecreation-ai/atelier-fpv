@@ -1,4 +1,4 @@
-import { inserer, lireLignes, TABLES } from '../tables';
+import { inserer, lireAvecIllisibles, TABLES } from '../tables';
 import type { LigneResistanceInterne, Saisie } from '../types';
 import type { Contexte } from './contexte';
 
@@ -10,7 +10,7 @@ export function depotResistancesInternes({ base, nouvelId, maintenant }: Context
       inserer(base, TABLES.resistanceInterne, { ...mesure, date, id: nouvelId() }),
     /** La mesure la plus récente d'abord. */
     lister: (batterieId: string) =>
-      lireLignes(base, TABLES.resistanceInterne, 'WHERE batterie_id = ? ORDER BY date DESC, rowid DESC', [
+      lireAvecIllisibles(base, TABLES.resistanceInterne, 'WHERE batterie_id = ? ORDER BY date DESC, rowid DESC', [
         batterieId,
       ]),
     /** Efface une mesure mal saisie. */

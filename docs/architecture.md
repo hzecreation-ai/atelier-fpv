@@ -82,7 +82,7 @@ src/
     schema.ts             validation du format (zod)
     chargeur.ts           chargement + index de recherche (sans accents, sans casse)
   donnees/                stockage local
-    sql/                  migrations numérotées 001.sql, 002.sql…
+    sql/                  migrations numérotées 001.ts, 002.ts… (SQL dans une chaîne TypeScript : Metro et Jest le chargent sans configuration)
     base.ts               interface minimale « BaseSql » + adaptateur expo-sqlite
     depots/               lecture/écriture par entité (pieces, builds, quads, batteries…)
   sauvegarde/             export / import : format, validation, migrations de format (pur)

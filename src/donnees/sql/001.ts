@@ -3,7 +3,8 @@
  *
  * Tables STRICT : SQLite refuse une valeur du mauvais type au lieu de la ranger telle quelle.
  * Une donnée inconnue vaut NULL (« donnée manquante »), jamais 0.
- * Dates : ISO 8601 UTC. Oui/non : 1/0. Colonnes JSON : texte, encodé par les dépôts.
+ * Dates : ISO 8601 UTC. Oui/non : 1/0. Colonnes JSON : texte encodé par les dépôts, vérifié par
+ * `json_valid` (qui laisse passer NULL là où la colonne l'accepte).
  */
 export const MIGRATION_001 = `
 CREATE TABLE piece_perso (
@@ -14,7 +15,7 @@ CREATE TABLE piece_perso (
   marque TEXT,
   poids_g REAL CHECK (poids_g >= 0),
   prix_centimes INTEGER CHECK (prix_centimes >= 0),
-  caracteristiques TEXT NOT NULL,
+  caracteristiques TEXT NOT NULL CHECK (json_valid(caracteristiques)),
   source_texte TEXT,
   id_catalogue_origine TEXT,
   cree_le TEXT NOT NULL,
@@ -30,7 +31,7 @@ CREATE TABLE build (
   nom TEXT NOT NULL,
   notes TEXT,
   style_vol TEXT CHECK (style_vol IN ('calme', 'freestyle', 'course')),
-  -- Poussée à plein gaz d'UN moteur, comme sur une fiche de fabricant (à confirmer par le PO).
+  -- Poussée à plein gaz d'UN moteur, comme sur une fiche de fabricant (confirmé par le PO).
   poussee_saisie_g REAL CHECK (poussee_saisie_g > 0),
   cree_le TEXT NOT NULL,
   modifie_le TEXT NOT NULL
@@ -79,7 +80,7 @@ CREATE TABLE quad_piece (
   ref_type TEXT CHECK (ref_type IN ('catalogue', 'perso')),
   ref_id TEXT,
   quantite INTEGER NOT NULL CHECK (quantite > 0),
-  instantane TEXT NOT NULL,
+  instantane TEXT NOT NULL CHECK (json_valid(instantane)),
   CHECK ((ref_type IS NULL) = (ref_id IS NULL)),
   CHECK (ref_id IS NOT NULL OR role = 'divers')
 ) STRICT;
@@ -93,8 +94,8 @@ CREATE TABLE quad_historique (
   date TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN
     ('chassis', 'moteur', 'helice', 'esc', 'fc', 'batterie', 'camera', 'vtx', 'recepteur', 'divers')),
-  piece_retiree TEXT,
-  piece_posee TEXT,
+  piece_retiree TEXT CHECK (json_valid(piece_retiree)),
+  piece_posee TEXT CHECK (json_valid(piece_posee)),
   note TEXT,
   CHECK (piece_retiree IS NOT NULL OR piece_posee IS NOT NULL)
 ) STRICT;
@@ -144,7 +145,7 @@ CREATE TABLE resistance_interne (
   batterie_id TEXT NOT NULL REFERENCES batterie (id) ON DELETE RESTRICT,
   date TEXT NOT NULL,
   valeur_totale_mohm REAL NOT NULL CHECK (valeur_totale_mohm > 0),
-  valeurs_par_element_mohm TEXT
+  valeurs_par_element_mohm TEXT CHECK (json_valid(valeurs_par_element_mohm))
 ) STRICT;
 CREATE INDEX idx_resistance_interne_batterie ON resistance_interne (batterie_id, date);
 
