@@ -122,7 +122,7 @@ Priorités : **M** = indispensable, **S** = souhaitable, **C** = si le temps le 
 - Si la poussée moteur+hélice+tension n'est pas connue, l'appli le dit et propose de saisir une valeur (ex. lue sur la fiche du fabricant).
 
 **CAL-4 (M)** — Je veux un **temps de vol estimé**, afin de choisir ma batterie.
-- Affiché en fourchette (ex. « 3 min 30 à 5 min ») avec la mention « estimation ».
+- Affiché en fourchette (ex. « 3 min 30 à 5 min ») avec la mention « estimation ». Les deux bornes sont arrondies vers le bas, aux 10 secondes (PO, 2026-12-25) [P].
 - Trois styles de vol au choix : vol calme / freestyle / course (le temps baisse de l'un à l'autre).
 - Changer la batterie met à jour poids, rapport poussée/poids et temps de vol immédiatement.
 
@@ -215,6 +215,7 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | | un essai du moteur, à n'importe quel S, sans aucun courant lisible | alerte possible, jamais un OK |
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
+- La compatibilité est montrée aussi (PO, 2026-12-25) : sans elle, un build qui ne se monte pas pourrait paraître meilleur.
 
 **CAL-7 (M)** — Je veux **valider un build** pour qu'il devienne une fiche quad dans mon atelier.
 - Le build validé est copié en fiche quad ; le build d'origine reste disponible pour d'autres essais.
