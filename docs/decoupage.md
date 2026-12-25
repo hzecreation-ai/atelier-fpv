@@ -182,6 +182,9 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **021 — Poids pesé et photo du quad** (S) — Écran : oui
 - US : QUAD-2, QUAD-1 (photo). Dépend de : 020.
 
+**049 — Quad : annuler, corriger, pièce illisible, côté données** (S) — Écran : non
+- US : QUAD-2, QUAD-3. Dépend de : 009, 020a, 047 (pesée). **À passer avant 021 et 022.** Fiche : `docs/tickets/049-depots-quads.md`.
+
 **022 — Remplacer une pièce + historique** (M) — Écran : oui
 - US : QUAD-3. Dépend de : 020. **Parallèle avec 021.**
 

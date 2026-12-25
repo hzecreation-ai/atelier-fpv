@@ -12,6 +12,7 @@ import type {
   LigneQuadPiece,
   LigneReglage,
   LigneResistanceInterne,
+  Role,
   Saisie,
 } from './types';
 
@@ -125,6 +126,8 @@ export interface LigneIllisible {
   table: string;
   id: string;
   colonne: string;
+  /** Rôle de la pièce, si la table en a un : l'écran peut nommer ce qui est à remplacer. */
+  role?: Role;
 }
 
 export class ErreurLigneIllisible extends Error {
@@ -150,7 +153,12 @@ export function decoderLigne<T>(table: Table<T>, ligne: Record<string, ValeurSql
       try {
         return [colonne, decoder(codage, ligne[colonne])];
       } catch {
-        throw new ErreurLigneIllisible({ table: table.nom, id: String(ligne.id), colonne });
+        throw new ErreurLigneIllisible({
+          table: table.nom,
+          id: String(ligne.id),
+          colonne,
+          ...('role' in table.colonnes && { role: ligne.role as Role }),
+        });
       }
     }),
   ) as T;
