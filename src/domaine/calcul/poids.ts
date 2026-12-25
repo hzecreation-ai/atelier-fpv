@@ -1,4 +1,4 @@
-import type { BuildResolu, LigneBuild } from '../modele/build';
+import { type BuildResolu, type LigneBuild, rolesCouverts } from '../modele/build';
 import type { DonneeManquante, Estimation } from '../modele/estimation';
 import type { CategoriePiece } from '../modele/piece';
 import { NOMBRE_MOTEURS } from '../parametres';
@@ -8,15 +8,16 @@ import { estPositif, sansBruit } from './nombres';
 /** Sans ces pièces un quad ne vole pas : tant qu'il en manque une, le poids total serait faux. */
 const ROLES_INDISPENSABLES: readonly CategoriePiece[] = ['chassis', 'moteur', 'helice'];
 
-/** Rôles qui peuvent être légitimement vides : fonction absente ou intégrée à une autre pièce. */
+/** Rôles qui peuvent être légitimement vides : fonction absente, ou intégrée sans que la pièce le déclare. */
 const ROLES_FACULTATIFS: readonly CategoriePiece[] = ['esc', 'fc', 'camera', 'vtx', 'recepteur'];
 
 export interface PoidsTotal {
   avecBatterie: Estimation;
   sansBatterie: Estimation;
   /**
-   * Rôles facultatifs sans pièce, donc non comptés dans le poids (caméra pas encore choisie,
-   * ou récepteur intégré au FC). À signaler à l'écran : le moteur ne peut pas trancher.
+   * Rôles facultatifs qu'aucune pièce n'assure, donc non comptés dans le poids (caméra pas encore
+   * choisie, ou récepteur intégré à un FC qui ne le déclare pas). À signaler à l'écran : le moteur
+   * ne peut pas trancher. Un rôle intégré déclaré (ADR 0011) est déjà dans le poids de sa carte.
    */
   rolesNonComptes: readonly CategoriePiece[];
 }
@@ -35,13 +36,13 @@ export function nombreUnites(ligne: LigneBuild): number | undefined {
 /** Poids total en grammes, avec et sans batterie (besoins §7, formule 1). */
 export function poidsTotal(build: BuildResolu): PoidsTotal {
   const lignesSansBatterie = build.lignes.filter((l) => l.role !== 'batterie');
-  const roles = new Set(build.lignes.map((l) => l.role));
+  const roles = rolesCouverts(build);
 
   const piecesAbsentes = (indispensables: readonly CategoriePiece[]): DonneeManquante[] =>
     indispensables.filter((role) => !roles.has(role)).map((role) => ({ role, donnee: 'piece' }));
 
   const manquantsSansBatterie = piecesAbsentes(ROLES_INDISPENSABLES);
-  // FC et ESC peuvent être une seule pièce (pile ou carte tout-en-un), rangée dans l'un ou l'autre rôle.
+  // Une carte tout-en-un qui ne déclare pas ses rôles peut être rangée en FC ou en ESC : l'un des deux suffit.
   if (!roles.has('esc') && !roles.has('fc')) {
     manquantsSansBatterie.push({ role: 'esc', donnee: 'piece' });
   }

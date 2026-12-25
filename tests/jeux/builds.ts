@@ -65,3 +65,15 @@ export function buildAvecPiece(role: RoleBuild, modifs: object): BuildResolu {
     lignes: lignes.map((l) => (l.role === role && l.role !== 'divers' ? ({ ...l, piece: { ...l.piece, ...modifs } } as LigneBuild) : l)),
   });
 }
+
+/**
+ * Le même build avec une carte tout-en-un (FC + ESC + VTX + récepteur) à la place des quatre pièces.
+ *
+ * Poids : 120,5 + 4 × 32,5 + 4 × 4,1 + 14,5 + 9 + 2 × 6 = 302,4 g sans batterie, + 210 = 512,4 g avec.
+ * Prix : 55 + 4 × 22 + 4 × 1 + 120 + 25 + 32 = 324 €.
+ */
+export function buildAio(caracteristiques: object = { roles_integres: ['esc', 'vtx', 'recepteur'], courant_continu_a: 45 }): BuildResolu {
+  const aio = { id: 'aio', categorie: 'fc', nom: 'AIO', poids_g: 14.5, prix_centimes: 12000, caracteristiques } as const;
+  const autres = lignes.filter((l) => !['fc', 'esc', 'vtx', 'recepteur'].includes(l.role));
+  return buildComplet({ lignes: [...autres, { role: 'fc', quantite: 1, piece: aio }] });
+}
