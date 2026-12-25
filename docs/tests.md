@@ -87,3 +87,15 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `src/domaine/calcul/poids.test.ts`, `prix.test.ts` | complétés : carte comptée une fois, rôle intégré jamais signalé, rôle aussi posé à part compté |
 | `src/catalogue/schema.test.ts`, `verification.test.ts` | complétés : `roles_integres`, `courant_continu_a` et `format` acceptés ou refusés ; poids d'un `fc` jusqu'à 100 g |
 | `tests/domaine/cartes-tout-en-un.test.ts` | whoop avec AIO, AIO avec unité caméra + VTX, AIO avec ESC séparé, calculés à la main ; rôles intégrés absurdes ; types lus par les contrôles 4 et 7 ; pièces du schéma assignables à `Piece` |
+
+### Contrôles de compatibilité (ticket 004, CAL-5)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés, listes du châssis en partie illisibles |
+| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension, tableau KV complet et bornes de diamètre |
+| `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
+| `src/domaine/calcul/courant-max.test.ts` | courant du tableau (même hélice, même S), sinon de la fiche ; tableaux abîmés |
+| `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
+| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` ; chaque message et chaque donnée manquante s'affiche sans trou |
+
+Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié ».

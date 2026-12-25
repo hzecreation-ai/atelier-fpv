@@ -77,3 +77,6 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 | Contrôle hélice / châssis (CAL-5 n° 1) | maximum annoncé : orange jusqu'à + 3 %, rouge au-delà ; taille conseillée : non vérifié jusqu'à + 3 %, orange jusqu'à + 10 %, rouge au-delà | [P] | choix du projet ; châssis « 5 pouces » acceptant 5,1 : SpeedyBee Mario 5 | 004, 005 (CAL-5) | non |
 | Largeurs de caméra (CAL-5 n° 7) | nano 14, micro 19, « 20 mm », mini 21, standard 28 mm | [F] | Oscar Liang, Unmanned Tech | 004, 005 (CAL-5) | non |
 | Contrôle caméra / châssis | plus étroite : orange (adaptateur) ; plus large de 1 mm au plus : orange ; au-delà : rouge | [P] | choix du projet ; adaptateur : Oscar Liang | 004 (CAL-5) | non |
+| Entraxes moteur et pile (CAL-5 n° 2 et 3) | égalité stricte (tolérance 0 mm) ; rouge ; VTX : orange | [P] | choix du projet, à confirmer par le PO | 004 (CAL-5) | non |
+| S hors plage (CAL-5 n° 5) | rouge ; plage en volts : 3,5 / 3,7 / 4,2 V par élément (fin de vol / nominale / pleine) ; rouge si la nominale sort de la plage, orange si seule la pleine charge ou la fin de vol en sort | [P] | choix du projet, à confirmer par le PO ; 3,5 V : iFlight | 004 (CAL-5) | non |
+| Décharge de la batterie (CAL-5 n° 8) | capacité × C sous 4 × courant max moteur : orange | [P] | niveau proposé par l'architecture §5, à confirmer par le PO | 004 (CAL-5) | non |
