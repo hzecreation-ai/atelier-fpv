@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-5 (partie calcul). Dépend de : 002, 034. Débloque : 017.
 - Branche : `feature/004-controles-compatibilite`
-- Statut : **à corriger** (revue + QA rouge du 2026-12-25)
+- Statut : **en revue** (corrections B1 et I1 faites, à contre-vérifier)
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -318,3 +318,27 @@ Lectures du développeur et remarques M1 et M2 : acceptées telles quelles. M2 e
 - Non vérifié sur appareil : aucun écran dans ce ticket.
 - Justesse des valeurs [P] ; sources web du PO non rouvertes.
 - Structures abîmées : BUG-003, ticket 038.
+
+## Corrections après revue (2026-12-25)
+- **B1** (`electrique.ts`) : plusieurs batteries, quantité illisible ou deux lignes de batterie → seules les alertes vraies en série comme en parallèle restent, avec `cal.batteries.alerte` ; tout le reste est non vérifié, `cal.batteries.non_verifie`. Contrôle 8 toujours non vérifié.
+- **I1** (`courant-max.ts`) : source `tableau_partiel` quand une mesure dépasse la fiche sans plein gaz lisible. C'est un minimum : alerte possible, jamais ok, aux contrôles 4 et 8.
+- 3 textes recopiés par script et comparés à cette fiche par un test. Tous les exemples du PO tombent juste. Les deux `it.failing` sont devenus des `it`.
+- Lectures retenues là où la réponse ne dit rien :
+  - deux tableaux de la même hélice et du même S, l'un avec plein gaz, l'autre sans : si l'autre montre un courant plus élevé, il l'emporte, comme minimum ;
+  - une mesure dont le courant est lisible compte, même si son pourcentage de gaz ne l'est pas ;
+  - contrôle rendu non vérifié par la quantité de batteries : aucun complément.
+
+### Autres chemins vers un faux « ok », cherchés un par un
+| Chemin | Constat |
+|---|---|
+| **Tableau de la même hélice mesuré avec moins de S** | **Faux « ok » possible, non corrigé, à trancher par le PO.** Ex. : 80 A mesurés en 4S, fiche à 30 A, build 6S, ESC 60 A → ok. Le courant monte avec la tension : cette mesure est aussi un minimum. Proposition : la traiter comme un tableau partiel. |
+| Même tableau, 80 A à 90 % et 30 A à 100 % | ok sur 30 A, car « plein gaz lisible : inchangé ». Données contradictoires. Proposition : prendre la plus forte mesure du tableau. |
+| Deux lignes pour le même rôle (hors batterie) | Le moteur lit la première seulement. Impossible en base : index unique `idx_build_piece_role` et `idx_quad_piece_role`. |
+| Quantité des autres lignes | Sans effet : moteurs et hélices valent toujours 4 (CAL-2) ; une seconde pièce identique ne change ni sa plage, ni son entraxe, ni le courant par moteur. |
+| Alimentation de la caméra (volts) | Non lue, choix déjà noté : CAL-5 n° 5 et son texte ok ne citent pas la caméra. |
+
+### Résultats (Windows)
+- `npm run verifier` : passe entièrement. Types et lint 0 erreur, **47 suites, 1483 tests verts**, 7 désactivés (BUG-003 et BUG-005, hors de ce ticket), `expo-doctor` 20/20.
+- Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,63 % des branches.
+- Contre-épreuves : 13 modifications du code, 13 détectées. Code restauré.
+- **Non vérifié sur appareil** (aucun écran) ; CI non exécutée ; `expo export` non relancé.
