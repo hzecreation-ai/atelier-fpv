@@ -102,3 +102,47 @@ Les autres remarques relèvent de la saisie ou d'un écart sous le seuil de 10 g
 `npx jest src/catalogue` : 183 tests verts. `npm run verifier` : types et lint sans erreur, **57 suites, 2 256 tests verts** (6 ignorés, déjà présents), `expo-doctor` 20/20. Export Android et iOS réussi, dossier supprimé.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
+
+## Réponses du PO (2026-12-25) [P]
+
+### 1. Six codes de plus, à poser avant la QA
+Retenu : ce qui change un achat ou évite un faux « ok ». Textes exacts : maquettes §8.
+
+| Code | Pièces | Pourquoi |
+|---|---|---|
+| `courant_esc_ambigu` | X12, Hummingbird RaceSpec V2, BeeBrain BLV5, BeeBrain HD G4, F4 AIO FrSky/Futaba, SP8 (6) | le pilote trouverait un chiffre sur la page et le saisirait comme continu : faux « ok » de l'ESC |
+| `decharge_max` | GEPRC Storm2.0 4S et 6S 850 (2) | même piège : 150C saisi comme continu |
+| `vtx_walksnail` | Avatar HD V2, HD Pro, HD Nano V3 (3) | inutilisable avec un autre système vidéo |
+| `montage_croix` | Meteor65 Pro (1) | carte à acheter en conséquence ; le contrôle 1 dit « ok » pour une HQProp de 35 mm qui ne passe pas |
+| `piece_arretee` | AIO SpeedyBee F405 40A, F405 V2 35A et 40A, F745 35A ; ESC BLS 35A Mini V2 et BLHeli_S 35A Mini (6) | change un achat. Remplace le « – » du tableau plus haut pour les deux ESC |
+| `poids_sans_nacelle` | Bee35 (1) | 43 g en tout, au-dessus du seuil de 10 g |
+
+Contrôles : `courant_esc_ambigu` demande une carte `fc` avec `esc` intégré et sans `courant_continu_a` ; `decharge_max`, une batterie sans `c` ; `vtx_walksnail`, une caméra ; `montage_croix` et `poids_sans_nacelle`, un châssis. `piece_arretee` : toute catégorie.
+
+**Écartés, la remarque suffit :**
+- courant maximal d'un moteur, entraxe ou pas absents : « Donnée manquante » le dit déjà ;
+- autres poids sans une pièce, avec câble ou avec connecteur : sous 10 g, donc sous le seuil ;
+- CL35 et CL35 Performance, poids avec protections : c'est le châssis tel qu'il est vendu ;
+- poids d'un ensemble : `roles_integres` le montre déjà ; Avatar GT 2W : la caméra se choisit à part ;
+- Cine35 V5 : le contrôle 7 signale déjà l'adaptateur ;
+- Gemfan 45mm-3 : le contrôle 1 compare déjà la taille.
+
+### 2. `poids_approche`
+Texte corrigé, sans variante : « Poids approximatif, d'après la page source. » Il vaut pour un fabricant et pour une boutique. Quatre pièces de boutique sont concernées, pas trois : le Master 5 V2 aussi.
+
+### 3. Les deux ESC SpeedyBee 35A mini
+Même courant, même S, même entraxe, 7,2 et 7 g : seule la pile d'origine les distingue pour le pilote. L'ajouter au **nom** ; les identifiants ne changent pas :
+- « BLS 35A Mini V2 4-en-1 (pile F405 Mini) » ;
+- « BLHeli_S 35A Mini 4-en-1 (pile F7 Mini) ».
+
+### 4. Pièce introuvable, ligne écartée à l'import
+- **Pièce introuvable** : la ligne est gardée, avec une pièce vide. Écrit dans le 042, qui construit le build résolu, et dans le 015, qui l'affiche.
+- **ESC écarté à l'import** : rien de plus dans le build au MVP. La ligne ESC affiche « Intégré à « … » », et les contrôles lisent bien cet ESC-là : l'écran et le contrôle disent la même chose. Garder une trace durable demanderait une migration, pour un fichier abîmé ou modifié à la main. C'est donc l'import qui doit être clair : texte et consigne ajoutés au 031 dans `docs/decoupage.md`.
+
+### À vérifier avant la QA
+- [ ] Les six codes sont sur les pièces citées, et sur aucune autre.
+- [ ] Un test de refus pour chaque contrôle ci-dessus.
+- [ ] Les deux noms d'ESC sont changés, pas leurs identifiants.
+- [ ] Le nombre de pièces avec une réserve est recompté (147 avant ; 159 attendues).
+
+**Idée pour après le MVP** : aucun contrôle ne vérifie que la caméra et le VTX numériques sont du même système (DJI, Walksnail, HDZero).
