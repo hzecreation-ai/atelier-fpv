@@ -1,0 +1,115 @@
+/**
+ * Revue + QA du ticket 002 : le moteur entier sur deux autres classes de quads, avec des
+ * résultats calculés à la main (valeurs inventées), et les données absurdes.
+ */
+import { poidsTotal } from '@/domaine/calcul/poids';
+import { pousseeMax } from '@/domaine/calcul/poussee';
+import { prixTotal } from '@/domaine/calcul/prix';
+import { rapportPousseePoids } from '@/domaine/calcul/rapport';
+import type { BuildResolu } from '@/domaine/modele/build';
+import type { TableauPoussee } from '@/domaine/modele/piece';
+
+import { buildComplet, helice, moteur, tableau } from '../jeux/builds';
+
+const TROIS_POUCES_ET_DEMI: BuildResolu = {
+  id: 'b35', nom: '3,5 pouces 4S, carte tout-en-un',
+  lignes: [
+    { role: 'chassis', quantite: 1, piece: { id: 'c', categorie: 'chassis', nom: 'Châssis', poids_g: 62.3, prix_centimes: 3990, caracteristiques: {} } },
+    { role: 'moteur', quantite: 4, piece: { ...moteur([tableau(3.5, 2, 3, 4, 462), tableau(3.6, 2, 3, 4, 480)]), poids_g: 14.2, prix_centimes: 1690 } },
+    { role: 'helice', quantite: 4, piece: { ...helice(3.5, 2, 3), poids_g: 1.9, prix_centimes: 75 } },
+    { role: 'fc', quantite: 1, piece: { id: 'f', categorie: 'fc', nom: 'AIO', poids_g: 12.4, prix_centimes: 7490, caracteristiques: {} } },
+    { role: 'camera', quantite: 1, piece: { id: 'k', categorie: 'camera', nom: 'Caméra', poids_g: 6.2, prix_centimes: 2990, caracteristiques: {} } },
+    { role: 'vtx', quantite: 1, piece: { id: 'v', categorie: 'vtx', nom: 'VTX', poids_g: 5.1, prix_centimes: 3490, caracteristiques: {} } },
+    { role: 'recepteur', quantite: 1, piece: { id: 'r', categorie: 'recepteur', nom: 'Récepteur', poids_g: 0.8, prix_centimes: 1290, caracteristiques: {} } },
+    { role: 'batterie', quantite: 1, piece: { id: 'b', categorie: 'batterie', nom: 'Lipo 4S', poids_g: 78.5, prix_centimes: 1890, caracteristiques: { s: 4 } } },
+    { role: 'divers', quantite: 3, poids_divers_g: 1.1 },
+  ],
+};
+
+const WHOOP: BuildResolu = {
+  id: 'b65', nom: 'Whoop 65 mm 1S, récepteur intégré',
+  lignes: [
+    { role: 'chassis', quantite: 1, piece: { id: 'c', categorie: 'chassis', nom: 'Châssis', poids_g: 3.4, prix_centimes: 690, caracteristiques: {} } },
+    { role: 'moteur', quantite: 4, piece: { ...moteur([tableau(1.2, 0.8, 3, 1, 18.5)]), poids_g: 1.45, prix_centimes: 990 } },
+    { role: 'helice', quantite: 4, piece: { ...helice(1.22, 0.8, 3), poids_g: 0.16, prix_centimes: 40 } },
+    { role: 'fc', quantite: 1, piece: { id: 'f', categorie: 'fc', nom: 'AIO 1S', poids_g: 4.3, caracteristiques: {} } },
+    { role: 'camera', quantite: 1, piece: { id: 'k', categorie: 'camera', nom: 'Caméra', poids_g: 1.2, prix_centimes: 1500, caracteristiques: {} } },
+    { role: 'vtx', quantite: 1, piece: { id: 'v', categorie: 'vtx', nom: 'VTX', poids_g: 0.9, prix_centimes: 1200, caracteristiques: {} } },
+    { role: 'batterie', quantite: 1, piece: { id: 'b', categorie: 'batterie', nom: 'Lipo 1S', poids_g: 8.2, prix_centimes: 590, caracteristiques: { s: 1 } } },
+  ],
+};
+
+describe('moteur entier, calculé à la main', () => {
+  it('3,5 pouces 4S', () => {
+    // 62,3 + 4 × 14,2 + 4 × 1,9 + 12,4 + 6,2 + 5,1 + 0,8 + 3 × 1,1 = 154,5 ; + 78,5 = 233
+    const poids = poidsTotal(TROIS_POUCES_ET_DEMI);
+    expect(poids.sansBatterie.valeur).toBe(154.5);
+    expect(poids.avecBatterie.valeur).toBe(233);
+    expect(poids.rolesNonComptes).toEqual(['esc']);
+    // 3990 + 4 × 1690 + 4 × 75 + 7490 + 2990 + 3490 + 1290 + 1890
+    expect(prixTotal(TROIS_POUCES_ET_DEMI)).toMatchObject({ valeur: 28200, incomplet: false });
+    // 4 × 462 = 1848 ; 1848 ÷ 233 = 7,93133
+    const rapport = rapportPousseePoids(TROIS_POUCES_ET_DEMI);
+    expect(rapport).toMatchObject({ qualite: 'exacte', etiquette: 'freestyle' });
+    expect(rapport.valeur).toBeCloseTo(7.93133, 5);
+  });
+
+  it('whoop 65 mm 1S, hélice de 31 mm et tableau en 1,2 pouce', () => {
+    // 3,4 + 4 × 1,45 + 4 × 0,16 + 4,3 + 1,2 + 0,9 = 16,24 ; + 8,2 = 24,44
+    const poids = poidsTotal(WHOOP);
+    expect(poids.sansBatterie.valeur).toBe(16.24);
+    expect(poids.avecBatterie.valeur).toBe(24.44);
+    // 690 + 4 × 990 + 4 × 40 + 1500 + 1200 + 590, sans le FC
+    expect(prixTotal(WHOOP)).toMatchObject({ valeur: 8100, incomplet: true, manquants: [{ role: 'fc' }] });
+    // 4 × 18,5 = 74 ; 74 ÷ 24,44 = 3,02782
+    const rapport = rapportPousseePoids(WHOOP);
+    expect(rapport).toMatchObject({ qualite: 'approchee', etiquette: 'tranquille' });
+    expect(rapport.valeur).toBeCloseTo(3.02782, 5);
+  });
+});
+
+describe('limites d’écart d’hélice, des deux côtés, au centième de pouce', () => {
+  const accepte = (build: [number, number], essai: [number, number]) =>
+    pousseeMax(moteur([tableau(...essai, 3, 6, 1000)]), helice(...build, 3), 6).valeur !== undefined;
+
+  // Comparaison attendue faite en entiers (centièmes), donc sans bruit de virgule.
+  it('diamètre : 4 % compris', () => {
+    for (let voulu = 100; voulu <= 800; voulu += 5) {
+      const max = Math.floor((voulu * 4) / 100);
+      for (const [ecart, attendu] of [[-max - 1, false], [-max, true], [max, true], [max + 1, false]] as const) {
+        expect([voulu, ecart, accepte([voulu / 100, 3], [(voulu + ecart) / 100, 3])]).toEqual([voulu, ecart, attendu]);
+      }
+    }
+  });
+
+  it('pas : 15 % compris', () => {
+    for (let voulu = 60; voulu <= 800; voulu += 5) {
+      const max = Math.floor((voulu * 15) / 100);
+      for (const [ecart, attendu] of [[-max - 1, false], [-max, true], [max, true], [max + 1, false]] as const) {
+        expect([voulu, ecart, accepte([5, voulu / 100], [5, (voulu + ecart) / 100])]).toEqual([voulu, ecart, attendu]);
+      }
+    }
+  });
+});
+
+/**
+ * Défauts relevés en revue le 2026-12-25 (ticket 002, R1 et R2). `it.failing` : ces tests
+ * deviennent rouges dès que le code est corrigé ; remplacer alors `it.failing` par `it`.
+ */
+describe('données absurdes : jamais un chiffre faux', () => {
+  it.failing.each([undefined, null, NaN, -1, 0])('R1 : quantité « %s » → poids et rapport manquants', (quantite) => {
+    const build = buildComplet();
+    const lignes = build.lignes.map((l) => (l.role === 'divers' ? { ...l, quantite: quantite as number } : l));
+    expect(poidsTotal({ ...build, lignes }).avecBatterie.valeur).toBeUndefined();
+    expect(rapportPousseePoids({ ...build, lignes }).etiquette).toBeUndefined();
+  });
+
+  it.failing.each<[string, object]>([
+    ['diamètre absent', { pas_po: 3.6, pales: 3 }],
+    ['pas absent', { diametre_po: 5.1, pales: 3 }],
+    ['pas illisible', { diametre_po: 5.1, pas_po: NaN, pales: 3 }],
+  ])('R2 : hélice du tableau, %s → tableau ignoré', (_cas, dimensions) => {
+    const abime = { ...tableau(5.1, 3.6, 3, 6, 1650), helice: dimensions } as TableauPoussee;
+    expect(pousseeMax(moteur([abime]), helice(5.1, 3.6, 3), 6).valeur).toBeUndefined();
+  });
+});
