@@ -7,7 +7,7 @@ import * as chargeur from '@/catalogue/chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale } from '@/catalogue/pieces-de-test';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import fr from '@/i18n/fr.json';
-import { ajouterPiece, chargerPieces, corrigerPiece, lireBuildPret } from '@/pieces';
+import { ajouterPiece, chargerPieces, corrigerPiece, lireBuildPret, retirerPieceAjoutee } from '@/pieces';
 
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { ouvrirEcran, prechargerAppli, simulerVersionDiffusee, onglets, styleDe } from './lancer-appli';
@@ -158,6 +158,23 @@ describe('ajouter', () => {
     expect(screen.getByLabelText(/^Prix payé pour un seul moteur, 0,00/)).toBeTruthy();
   });
 
+  it('valeurs refusées : chacune son message, sur sa ligne', async () => {
+    await ouvrirEcran('/catalogue/ajouter?depuis=moteur&nom=M');
+    await taper(POIDS_MOTEUR, '9999999');
+    await appuyer(`${cat.champ.taille}, ${commun.ajouter}`);
+    await taper(cat.champ.taille, '23');
+    await appuyer(`${cat.champ.plage_s}, ${commun.ajouter}`);
+    await taper('Batteries acceptées, Maximum, S', '4,5');
+    await appuyer(`${cat.champ.entraxe_moteur_mm}, ${commun.ajouter}`);
+    await taper(`${cat.champ.entraxe_moteur_mm}, Largeur, mm`, '16');
+    await appuyer(perso.enregistrer);
+    for (const texte of [perso.valeur.hors_limites, perso.taille.invalide, perso.elements.invalide, perso.entraxe.incomplet]) {
+      expect(screen.getByText(texte)).toBeTruthy();
+    }
+    expect(champ(POIDS_MOTEUR).props.value).toBe('9999999');
+    expect(await mesPieces()).toEqual([]);
+  });
+
   it('carte tout-en-un : comptée une fois, rôles assurés, courant inconnu jamais « ok »', async () => {
     await ouvrirEcran('/catalogue/ajouter?depuis=fc&nom=AIO');
     await taper(POIDS, '4,6');
@@ -251,11 +268,34 @@ describe('liste', () => {
     mettreEnPanne();
     await ouvrirEcran('/catalogue/moteur');
     expect(await bouton('XING2 2306, iFlight, jusqu\'à 6S, 32,5 grammes')).toBeTruthy();
-    expect(screen.getByText(perso.erreur)).toBeTruthy();
+    expect(screen.getByText(perso.erreur_catalogue)).toBeTruthy();
     mettreEnPanne(false);
     await appuyer(commun.reessayer);
     expect(await bouton(/^XING2.*33,1 grammes$/)).toBeTruthy();
+    expect(screen.queryByText(perso.erreur_catalogue)).toBeNull();
+  });
+
+  it.each(['/plus/catalogue', '/catalogue/piece/xing'])('base illisible, %s : dit que les valeurs sont celles du catalogue', async (adresse) => {
+    mettreEnPanne();
+    await ouvrirEcran(adresse);
+    expect(screen.getByText(perso.erreur_catalogue)).toBeTruthy();
     expect(screen.queryByText(perso.erreur)).toBeNull();
+  });
+
+  it('le compte de l’accueil est celui de la liste, corrections à vérifier comprises, pièces abîmées exclues', async () => {
+    await ajouterMoteur('Abeille');
+    await ajouterMoteur('Bourdon');
+    await corriger({ poids_g: 33.1 });
+    await donnees.depots.piecesPerso.creer({
+      categorie: 'moteur', nom: 'Hélios 2207', poids_g: null, caracteristiques: REFUSEES, id_catalogue_origine: 'autre',
+    });
+    const abimee = await ajouterMoteur('Zèbre');
+    await donnees.depots.piecesPerso.modifier(abimee, { caracteristiques: { kv: 'vite' } });
+    await retirerPieceAjoutee(donnees.depots, await ajouterMoteur('Retirée'));
+    await ouvrirEcran('/plus/catalogue');
+    await appuyer('Mes pièces, 4 pièces');
+    await titre(perso.titre);
+    expect(screen.getAllByRole('button', { name: / grammes$/ })).toHaveLength(4);
   });
 
   it('base illisible : une correction ne s’ouvre pas, elle effacerait la précédente', async () => {
@@ -298,6 +338,22 @@ describe('modifier et retirer', () => {
     expect(await screen.findByText(/^Utilisée dans 1.build : ses calculs suivront/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Catégorie, Moteurs' })).toBeNull();
     expect(screen.getByLabelText('Catégorie, Moteurs')).toBeTruthy();
+    expect(screen.getByText(perso.categorie.bloquee)).toBeTruthy();
+  });
+
+  it('dans aucun build : la catégorie se change, sans explication', async () => {
+    await ouvrirEcran(`/catalogue/modifier/${await ajouterMoteur('Abeille')}`);
+    expect(await bouton('Catégorie, Moteurs')).toBeTruthy();
+    expect(screen.queryByText(perso.categorie.bloquee)).toBeNull();
+  });
+
+  it('nombre de builds inconnu : catégorie bloquée, sans explication', async () => {
+    const id = await ajouterMoteur('Abeille');
+    jest.spyOn(donnees.depots.builds, 'compterAvecPiece').mockRejectedValue(new Error('panne'));
+    await ouvrirEcran(`/catalogue/modifier/${id}`);
+    expect(screen.getByLabelText('Catégorie, Moteurs')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Catégorie, Moteurs' })).toBeNull();
+    expect(screen.queryByText(perso.categorie.bloquee)).toBeNull();
   });
 
   it('retirer : hors des listes, gardée dans le build ; « Annuler » la remet, pendant 6 s', async () => {

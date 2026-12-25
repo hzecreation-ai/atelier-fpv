@@ -12,9 +12,6 @@ const { readFileSync } = require('fs') as { readFileSync(chemin: string, format:
 /** Texte de la maquette qui arrive avec le choix d'une pièce (015). */
 const PAS_ENCORE = ['cat.fiche.voir.a11y'];
 
-/** Libellés des champs doubles, absents du tableau : proposés au 014, à valider par le PO. */
-const PROPOSES = ['perso.champ.minimum', 'perso.champ.maximum', 'perso.champ.largeur', 'perso.champ.longueur'];
-
 const CATEGORIES = ['chassis', 'moteur', 'helice', 'esc', 'fc', 'batterie', 'camera', 'vtx', 'recepteur'];
 
 /** Clé → texte. Une ligne peut porter plusieurs clés (« `cat.a.x` / `.y` ») et autant de textes. */
@@ -59,13 +56,8 @@ it('bloc « cat » de fr.json = tableau du PO, moins ce qui arrive plus tard', (
   expect(Object.fromEntries(livres)).toEqual(attendus);
 });
 
-it('bloc « perso » de fr.json = tableau du PO, plus les libellés proposés', () => {
-  const livres = Object.fromEntries(livrer(fr.perso, 'perso'));
-  for (const cle of PROPOSES) {
-    expect(livres).toHaveProperty([cle]);
-    delete livres[cle];
-  }
-  expect(livres).toEqual(textesDeLaMaquette('5.2', '5.3'));
+it('bloc « perso » de fr.json = tableau du PO', () => {
+  expect(Object.fromEntries(livrer(fr.perso, 'perso'))).toEqual(textesDeLaMaquette('5.2', '5.3'));
 });
 
 it.each([

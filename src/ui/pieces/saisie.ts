@@ -35,13 +35,20 @@ export const ROLES_INTEGRABLES: Readonly<Partial<Record<CategoriePiece, readonly
 };
 
 /**
- * Au-delà, ce n'est plus une pièce de drone : la valeur est refusée, avec le texte d'une valeur inhabituelle.
+ * Au-delà, ce n'est plus une pièce de drone : la valeur est refusée, avec son propre texte.
  * En dessous, elle s'afficherait « 0 ».
  */
 const LIMITES = { min: 0.001, max: 1_000_000 } as const;
 
 type Valeurs = Record<string, unknown>;
-type CleErreur = ParseKeys & (`perso.${string}.invalide` | `perso.${string}.manquant${'' | 'e'}` | 'perso.plage.inversee' | 'perso.valeur.douteuse');
+type CleErreur = ParseKeys &
+  (
+    | `perso.${string}.invalide`
+    | `perso.${string}.manquant${'' | 'e'}`
+    | 'perso.plage.inversee'
+    | 'perso.entraxe.incomplet'
+    | 'perso.valeur.hors_limites'
+  );
 interface Lecture<V> {
   /** Absente si le champ est vide ou en erreur. */
   valeur?: V;
@@ -54,14 +61,14 @@ function lireMesure(texte: string, invalide: CleErreur): Lecture<number> {
   if (vide(texte)) return {};
   const valeur = lireNombre(texte);
   if (valeur === null || !(valeur > 0)) return { erreur: invalide };
-  return valeur < LIMITES.min || valeur > LIMITES.max ? { erreur: 'perso.valeur.douteuse' } : { valeur };
+  return valeur < LIMITES.min || valeur > LIMITES.max ? { erreur: 'perso.valeur.hors_limites' } : { valeur };
 }
 
 function lirePrix(texte: string): Lecture<number> {
   if (vide(texte)) return {};
   const euros = lireNombre(texte);
   if (euros === null) return { erreur: 'perso.prix.invalide' };
-  return euros > LIMITES.max ? { erreur: 'perso.valeur.douteuse' } : { valeur: Math.round(euros * 100) };
+  return euros > LIMITES.max ? { erreur: 'perso.valeur.hors_limites' } : { valeur: Math.round(euros * 100) };
 }
 
 /** Le schéma du catalogue dit si une valeur seule convient à son champ (entier, forme « 2207 »…). */
@@ -70,12 +77,19 @@ function accepte(categorie: CategoriePiece, champ: string, valeur: unknown): boo
   return (shape as Record<string, z.ZodType>)[champ].safeParse(valeur).success;
 }
 
+/** Ce qu'il faut écrire dans la ligne, quand la saisie n'y convient pas. */
+function messageInvalide(saisie: Caracteristique['saisie']): CleErreur {
+  if ('unite' in saisie && saisie.unite === 'S') return 'perso.elements.invalide';
+  if (saisie.type === 'nombre' && saisie.champ === 'pales') return 'perso.pales.invalide';
+  return saisie.type === 'texte' ? 'perso.taille.invalide' : 'perso.valeur.invalide';
+}
+
 /** Ensembles sans ordre : cocher dans un autre ordre que le catalogue ne corrige rien. */
 const sansOrdre = (valeur: unknown) =>
   Array.isArray(valeur) ? JSON.stringify(valeur.map((v) => JSON.stringify(v)).sort()) : JSON.stringify(valeur);
 
 function lireTextes(categorie: CategoriePiece, { saisie }: Caracteristique, textes: readonly string[]): Lecture<Valeurs> {
-  const invalide: CleErreur = 'perso.valeur.invalide';
+  const invalide = messageInvalide(saisie);
   const nombre = (champ: string, texte = ''): Lecture<number> => {
     const lu = lireMesure(texte, invalide);
     return lu.valeur !== undefined && !accepte(categorie, champ, lu.valeur) ? { erreur: invalide } : lu;
@@ -88,7 +102,8 @@ function lireTextes(categorie: CategoriePiece, { saisie }: Caracteristique, text
     case 'texte': {
       if (vide(textes[0])) return { valeur: {} };
       const valeur = textes[0].trim().replace(',', '.');
-      return accepte(categorie, saisie.champ, valeur) ? { valeur: { [saisie.champ]: valeur } } : { erreur: invalide };
+      if (accepte(categorie, saisie.champ, valeur)) return { valeur: { [saisie.champ]: valeur } };
+      return { erreur: lireMesure(valeur, invalide).erreur ?? invalide };
     }
     case 'plage': {
       const min = nombre(saisie.min, textes[0]);
@@ -105,7 +120,7 @@ function lireTextes(categorie: CategoriePiece, { saisie }: Caracteristique, text
         const [largeur, longueur] = [textes[i], textes[i + 1] ?? ''].map((texte) => lireMesure(texte, invalide));
         // Un seul côté rempli : l'autre n'est jamais deviné.
         if (largeur.valeur === undefined || longueur.valeur === undefined) {
-          return { erreur: largeur.erreur ?? longueur.erreur ?? invalide };
+          return { erreur: largeur.erreur ?? longueur.erreur ?? 'perso.entraxe.incomplet' };
         }
         paires.push([largeur.valeur, longueur.valeur]);
       }

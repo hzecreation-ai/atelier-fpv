@@ -82,7 +82,7 @@ Tests longs (BUG-010) :
 | `src/ui/pieces/saisie.test.ts` | formulaire sans écran : chaque champ de chaque schéma se saisit, messages, bornes, aller-retour d'une pièce, champ vidé d'une correction, tableau de poussée gardé |
 | `tests/pieces/ajout.test.ts` | ajout, modification, retrait, refus sans écriture ; nombre de builds qui utilisent une pièce ; sauvegarde puis restauration |
 | `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
-| `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette, plus une liste fermée de libellés proposés |
+| `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
 
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).

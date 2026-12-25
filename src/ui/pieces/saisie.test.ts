@@ -72,12 +72,12 @@ describe('poids et prix', () => {
     expect(controler(saisir('fc', { poids })).erreurs).toEqual([{ champ: 'poids', texte: 'perso.poids.invalide' }]);
   });
   it.each(['9'.repeat(400), '1000001', '0,0004'])('poids démesuré refusé avec un message (%#)', (poids) => {
-    expect(controler(saisir('fc', { poids })).erreurs).toEqual([{ champ: 'poids', texte: 'perso.valeur.douteuse' }]);
+    expect(controler(saisir('fc', { poids })).erreurs).toEqual([{ champ: 'poids', texte: 'perso.valeur.hors_limites' }]);
   });
   it.each([['0', 0], ['21,90', 2190], ['22,475', 2248], ['0,29', 29], ['', undefined]])('prix « %s »', (prix, centimes) => {
     expect(controler(saisir('moteur', { prix }))).toMatchObject({ erreurs: [], prix_centimes: centimes });
   });
-  it.each([['-1', 'perso.prix.invalide'], ['x', 'perso.prix.invalide'], ['9'.repeat(400), 'perso.valeur.douteuse']])(
+  it.each([['-1', 'perso.prix.invalide'], ['x', 'perso.prix.invalide'], ['9'.repeat(400), 'perso.valeur.hors_limites']])(
     'prix « %.5s » refusé',
     (prix, texte) => expect(controler(saisir('moteur', { prix })).erreurs).toEqual([{ champ: 'prix', texte }]),
   );
@@ -95,22 +95,36 @@ describe('caractéristiques', () => {
   it.each<[CategoriePiece, string, string[], unknown]>([
     ['moteur', 'kv', ['1 755'], { kv: 1755 }],
     ['moteur', 'taille', ['1303,5'], { taille: '1303.5' }],
-    ['moteur', 'taille', ['23'], ['perso.valeur.invalide']],
+    ['moteur', 'taille', ['23'], ['perso.taille.invalide']],
+    ['moteur', 'taille', ['22070'], ['perso.taille.invalide']],
+    ['moteur', 'taille', ['grand'], ['perso.taille.invalide']],
+    ['moteur', 'taille', ['99999999'], ['perso.valeur.hors_limites']],
+    ['moteur', 'kv', ['x'], ['perso.valeur.invalide']],
     ['moteur', 'kv', ['0'], ['perso.valeur.invalide']],
     ['moteur', 'plage_s', ['4', '6'], { s_min: 4, s_max: 6 }],
     ['moteur', 'plage_s', ['', '6'], { s_max: 6 }],
     ['moteur', 'plage_s', ['6', '4'], ['perso.plage.inversee']],
-    ['moteur', 'plage_s', ['4,5', '6'], ['perso.valeur.invalide']],
+    ['moteur', 'plage_s', ['4,5', '6'], ['perso.elements.invalide']],
+    ['moteur', 'plage_s', ['', 'x'], ['perso.elements.invalide']],
+    ['moteur', 'plage_s', ['4', '9999999'], ['perso.valeur.hors_limites']],
+    ['batterie', 's', ['0'], ['perso.elements.invalide']],
+    ['vtx', 'tension', ['x', '26'], ['perso.valeur.invalide']],
     ['vtx', 'tension', ['7', '26,4'], { tension_min_v: 7, tension_max_v: 26.4 }],
     ['moteur', 'entraxe_moteur_mm', ['16', '19'], { entraxe_mm: [16, 19] }],
-    ['moteur', 'entraxe_moteur_mm', ['16', ''], ['perso.valeur.invalide']],
+    ['moteur', 'entraxe_moteur_mm', ['16', ''], ['perso.entraxe.incomplet']],
+    ['moteur', 'entraxe_moteur_mm', ['', '16'], ['perso.entraxe.incomplet']],
+    ['moteur', 'entraxe_moteur_mm', ['16', 'x'], ['perso.valeur.invalide']],
+    ['moteur', 'entraxe_moteur_mm', ['16', '9999999'], ['perso.valeur.hors_limites']],
+    ['chassis', 'entraxes_pile_mm', ['20', '20', '30,5'], ['perso.entraxe.incomplet']],
     ['chassis', 'entraxe_moteur_mm', ['16', '16', '', '', '19', '19'],
       { entraxe_moteur_mm: [16, 16], autres_entraxes_moteur_mm: [[19, 19]] }],
     ['chassis', 'entraxes_pile_mm', ['20', '20', '30,5', '30,5'], { entraxes_pile_mm: [[20, 20], [30.5, 30.5]] }],
     ['chassis', 'formats_camera', ['micro', 'nano'], { formats_camera: ['micro', 'nano'] }],
     ['camera', 'format', ['micro'], { format: 'micro' }],
-    ['helice', 'pales', ['1'], ['perso.valeur.invalide']],
-    ['batterie', 'capacite_mah', ['99999999'], ['perso.valeur.douteuse']],
+    ['helice', 'pales', ['1'], ['perso.pales.invalide']],
+    ['helice', 'pales', ['2,5'], ['perso.pales.invalide']],
+    ['helice', 'pales', ['trois'], ['perso.pales.invalide']],
+    ['batterie', 'capacite_mah', ['99999999'], ['perso.valeur.hors_limites']],
   ])('%s, %s = %j', (categorie, cle, textes, attendu) => {
     expect(lire(categorie, ligne(cle, ...textes))).toEqual(attendu);
   });

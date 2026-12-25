@@ -114,7 +114,7 @@ Saisie d'un tableau de poussée, photo d'une pièce, stock de pièces de rechang
 - **Pour le 045** : `ListeEntraxes` sait déjà gérer plusieurs entraxes (châssis). Pour moteur, ESC, FC et VTX, une ligne à changer : `CHAMPS_ENTRAXE = ['entraxe_mm', 'autres_entraxes_mm']` dans `src/ui/catalogue/caracteristiques.ts`, puis retirer `autres_entraxes_mm` des exceptions du premier test de `saisie.test.ts`.
 - Aucune bibliothèque ajoutée.
 
-### À valider par le PO
+### Choix soumis au PO (réponses plus bas, appliquées)
 | Sujet | Choix fait |
 |---|---|
 | 4 libellés absents du §5.2 | « Minimum », « Maximum », « Largeur », « Longueur » (`perso.champ.*`) |
@@ -134,6 +134,8 @@ Après fusion de `develop` (BUG-009 et BUG-010 compris) : types, lint, expo-doct
 
 Défaut trouvé sur les captures et corrigé : en police × 2 à 320, « Pièce retirée » cachait le haut du bouton « Ajouter une pièce ». La confirmation se pose maintenant au-dessus du bouton fixe, quelle que soit sa hauteur.
 
+Deuxième passe, après les réponses du PO : textes appliqués, un test par message ; 85 suites, 4 027 tests réussis, types, lint, expo-doctor et export verts ; le compte de l'accueil est comparé à la liste par un test. Les captures `01-accueil` et `03-mes-pieces` utilisaient deux jeux d'exemples différents (2 et 4 pièces) : elles ont maintenant le même.
+
 ### Reste à vérifier
 - **Non vérifié sur appareil** : clavier à virgule, champ et bouton visibles clavier ouvert, bouton retour d'Android, appli tuée en pleine saisie, moins d'une minute pour une carte tout-en-un. Non vérifié sur iPhone.
 - iPhone : le glissement de retour est coupé sur le formulaire, pour ne pas perdre une saisie sans question.
@@ -141,6 +143,28 @@ Défaut trouvé sur les captures et corrigé : en police × 2 à 320, « Pièce 
 
 ### Comment tester
 « Plus » → « Catalogue » → « Mes pièces », ou chercher un nom absent. Tests : voir `docs/tests.md`, « Mes pièces ».
+
+## Réponses du PO (2026-12-25) [P]
+1. **Libellés** « Minimum », « Maximum », « Largeur », « Longueur » : acceptés.
+2. **Catégorie bloquée** : acceptée, avec un texte sous « Catégorie », seulement si la pièce est dans au moins un build.
+   - `perso.categorie.bloquee` : « Cette pièce est utilisée dans un build : sa catégorie ne peut plus changer. Pour une autre catégorie, ajoute une nouvelle pièce. »
+   - Tant que le nombre de builds n'est pas connu : bloquée, sans ce texte.
+3. **Valeur démesurée** : refus confirmé, texte à part, pour le poids, le prix et toutes les caractéristiques.
+   - `perso.valeur.hors_limites` : « Cette valeur est trop petite ou trop grande pour être enregistrée. Vérifie l'unité et la virgule. »
+   - `perso.valeur.douteuse` ne sert plus qu'à l'avertissement.
+4. **Messages plus précis**, pour toute saisie refusée, lettres comprises ; une valeur démesurée garde le texte du point 3.
+
+| Cas | Clé | Texte exact |
+|---|---|---|
+| Taille de moteur mal écrite | `perso.taille.invalide` | Entre la taille en 4 chiffres, par exemple 2207 ou 2306,5. |
+| Nombre d'éléments (S) invalide | `perso.elements.invalide` | Entre un nombre entier d'éléments, 1 ou plus. |
+| Nombre de pales invalide | `perso.pales.invalide` | Entre un nombre entier de pales, 2 ou plus. |
+| Entraxe : un seul côté rempli | `perso.entraxe.incomplet` | Entre la largeur et la longueur. |
+
+5. **Base illisible** : comportement accepté, texte changé quand le catalogue reste visible (`PilotePasLu` : accueil, catégorie, fiche). `perso.erreur` reste ailleurs.
+   - `perso.erreur_catalogue` : « Impossible de lire tes pièces et tes corrections. Les valeurs affichées sont celles du catalogue. Réessaie. »
+   - Pour le 015, à écrire dans sa fiche : si les pièces du pilote ne sont pas lues, un build n'affiche ni résultat ni « ok » calculé avec les valeurs du catalogue. Il montre l'erreur et « Réessayer ».
+6. Acceptés aussi : « Catalogue : Donnée manquante », `perso.corriger.effet` pour une pièce modifiée, prix arrondi au centime.
 
 ## Revue + QA (2026-12-25)
 
