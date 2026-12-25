@@ -1,0 +1,190 @@
+/** Cas limites de « Mes pièces » (revue du ticket 014) : rien de perdu, rien de faussé. */
+import { act, fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { Dimensions } from 'react-native';
+
+import * as chargeur from '@/catalogue/chargeur';
+import { fichierFictif, moteurFictif } from '@/catalogue/pieces-de-test';
+import fr from '@/i18n/fr.json';
+import { ajouterPiece, chargerPieces, corrigerPiece } from '@/pieces';
+import { controler, saisieDe, valeursCorrigees } from '@/ui/pieces/saisie';
+
+import { mettreEnPanne, nouvelleBase } from './donnees-appli';
+import { ouvrirEcran, prechargerAppli } from './lancer-appli';
+
+const mockStockage = new Map<string, string>();
+jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
+jest.mock('expo-sqlite/kv-store', () => ({
+  __esModule: true,
+  default: {
+    getItemSync: jest.fn((cle: string) => mockStockage.get(cle) ?? null),
+    setItemSync: jest.fn((cle: string, valeur: string) => void mockStockage.set(cle, valeur)),
+    removeItemSync: jest.fn((cle: string) => mockStockage.delete(cle)),
+  },
+}));
+
+const { perso, cat, commun } = fr;
+const reel = chargeur.chargerCatalogue();
+const xing = (caracteristiques: object = {}) =>
+  chargeur.creerCatalogue([
+    fichierFictif([moteurFictif({ id: 'xing', nom: 'XING2', poids_g: 32.5 }, { kv: 1755, s_min: 4, s_max: 6, poussee: undefined, ...caracteristiques })]),
+  ]);
+const catalogue = xing();
+const POIDS_MOTEUR = `${cat.poids.moteur}, g`;
+
+let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
+const appuyer = async (nom: string | RegExp) => fireEvent.press(await screen.findByRole('button', { name: nom }));
+const taper = (libelle: string, texte: string) => fireEvent.changeText(screen.getByLabelText(libelle), texte);
+const titre = (name: string) => screen.findByRole('header', { name });
+const lignes = () => donnees.depots.piecesPerso.lireToutes();
+const ajouterMoteur = () =>
+  ajouterPiece(donnees.depots, { categorie: 'moteur', nom: 'Abeille', marque: null, poids_g: 31, prix_centimes: null, caracteristiques: {} });
+const MIN = 'Batteries acceptées, Minimum, S';
+const MAX = 'Batteries acceptées, Maximum, S';
+
+prechargerAppli('/plus/catalogue', '/catalogue/moteur', '/catalogue/mes-pieces', '/catalogue/ajouter');
+beforeEach(async () => {
+  mockStockage.clear();
+  donnees = await nouvelleBase();
+  jest.spyOn(chargeur, 'chargerCatalogue').mockReturnValue(catalogue);
+  Dimensions.set({ window: { width: 412, height: 915, scale: 2, fontScale: 1 } });
+});
+afterEach(() => jest.restoreAllMocks());
+
+it('chaque pièce du catalogue livré : rouvrir puis enregistrer sans rien changer ne corrige rien', async () => {
+  const { depots } = await nouvelleBase();
+  const pieces = await chargerPieces(depots, reel);
+  const fautives: string[] = [];
+  for (const { id } of reel.pieces) {
+    const prete = pieces.lire('catalogue', id)!;
+    const controle = controler(saisieDe(prete), prete.catalogue);
+    if (controle.erreurs.length > 0) fautives.push(`${id} : ${controle.erreurs[0].champ}`);
+    await corrigerPiece(depots, id, valeursCorrigees(controle, prete), reel);
+  }
+  expect(fautives).toEqual([]);
+  expect(await depots.piecesPerso.lireToutes()).toEqual([]);
+});
+
+it.each([
+  ['les deux bornes', { caracteristiques: { s_min: 3, s_max: 8 } }],
+  ['une seule borne', { caracteristiques: { s_min: 4 } }],
+  ['prix seul', { prix_centimes: 0 }],
+  ['tout', { poids_g: 33.15, prix_centimes: 2199, caracteristiques: { kv: 1800, s_max: 5, taille: '1303.5', entraxe_mm: [16, 19] } }],
+])('correction rouverte et enregistrée sans changement (%s) : identique', async (_, saisie) => {
+  await corrigerPiece(donnees.depots, 'xing', saisie, catalogue);
+  const [avant] = await lignes();
+  await ouvrirEcran('/catalogue/modifier/xing');
+  await appuyer(perso.corriger.enregistrer);
+  await titre('XING2');
+  const apres = await lignes();
+  expect(apres).toEqual([{ ...avant, modifie_le: apres[0].modifie_le }]);
+});
+
+it('une borne vidée d’une plage du catalogue reste vide, sans reprendre l’ancienne', async () => {
+  await ouvrirEcran('/catalogue/modifier/xing');
+  await appuyer(/^Batteries acceptées, 4S/);
+  await taper(MAX, '');
+  await appuyer(perso.corriger.enregistrer);
+  await titre('XING2');
+  expect((await lignes())[0].caracteristiques).toEqual({ s_min: 4 });
+  await appuyer(cat.fiche.corriger);
+  await appuyer(/^Batteries acceptées, /);
+  expect(screen.getByLabelText(MIN).props.value).toBe('4');
+  expect(screen.getByLabelText(MAX).props.value).toBe('');
+});
+
+it('échec d’une correction : saisie et correction précédente gardées', async () => {
+  await corrigerPiece(donnees.depots, 'xing', { prix_centimes: 100 }, catalogue);
+  await ouvrirEcran('/catalogue/modifier/xing');
+  await taper(POIDS_MOTEUR, '33');
+  mettreEnPanne();
+  await appuyer(perso.corriger.enregistrer);
+  expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+  expect(screen.getByLabelText(POIDS_MOTEUR).props.value).toBe('33');
+  mettreEnPanne(false);
+  expect(await lignes()).toMatchObject([{ poids_g: null, prix_centimes: 100 }]);
+});
+
+/** Appuis répétés jusqu'à la fin de l'écriture et juste après, avant que l'écran suivant soit dessiné. */
+const marteler = (appui: () => void) =>
+  act(async () => {
+    for (let i = 0; i < 300; i++) {
+      appui();
+      await Promise.resolve();
+    }
+  });
+
+// Défaut de la revue du 014, remarque 1 : à passer en `it` une fois corrigé.
+it.failing('appuis répétés sur « Enregistrer la pièce » : une seule pièce', async () => {
+  await ouvrirEcran('/catalogue/ajouter?depuis=moteur&nom=M');
+  await taper(POIDS_MOTEUR, '31');
+  const bouton = await screen.findByRole('button', { name: perso.enregistrer });
+  await marteler(bouton.props.onClick as () => void);
+  await titre('M');
+  expect(await lignes()).toHaveLength(1);
+});
+
+it('appuis répétés sur « Enregistrer la correction » : retour à la fiche, pas plus loin', async () => {
+  await ouvrirEcran('/catalogue/moteur');
+  await appuyer(/^XING2/);
+  await appuyer(cat.fiche.corriger);
+  await screen.findByText(perso.corriger.aide);
+  await taper(POIDS_MOTEUR, '33');
+  const bouton = await screen.findByRole('button', { name: perso.corriger.enregistrer });
+  await marteler(bouton.props.onClick as () => void);
+  expect(await screen.findByRole('button', { name: cat.fiche.corriger })).toBeTruthy();
+});
+
+// Défaut de la revue du 014, remarque 2 : à passer en `it` une fois corrigé.
+it.failing('double appui sur « Retirer » : un seul retour en arrière', async () => {
+  await ajouterMoteur();
+  await ouvrirEcran('/plus/catalogue');
+  await appuyer(/^Mes pièces/);
+  await appuyer(/^Abeille/);
+  const bouton = await screen.findByRole('button', { name: perso.retirer });
+  const appui = bouton.props.onClick as () => void;
+  await act(async () => {
+    appui();
+    appui();
+  });
+  await titre(perso.titre);
+  await appuyer(commun.annuler);
+  expect(await screen.findByRole('button', { name: /^Abeille/ })).toBeTruthy();
+});
+
+// Défaut de la revue du 014, remarque 3 : à passer en `it` une fois corrigé.
+it.failing('brouillon d’une correction retrouvé après une mise à jour du catalogue : seule la valeur tapée est corrigée', async () => {
+  const premiere = await ouvrirEcran('/catalogue/modifier/xing');
+  await taper(POIDS_MOTEUR, '33');
+  await act(async () => jest.advanceTimersByTime(300));
+  const garde = mockStockage.get('brouillon.piece.xing')!;
+  await premiere.unmount();
+  mockStockage.set('brouillon.piece.xing', garde);
+  jest.spyOn(chargeur, 'chargerCatalogue').mockReturnValue(xing({ kv: 1800 }));
+  await ouvrirEcran('/catalogue/modifier/xing');
+  expect(screen.getByText(perso.brouillon)).toBeTruthy();
+  await appuyer(perso.corriger.enregistrer);
+  await titre('XING2');
+  expect((await lignes()).map(({ poids_g, caracteristiques }) => ({ poids_g, caracteristiques }))).toEqual([{ poids_g: 33, caracteristiques: {} }]);
+});
+
+// Défaut de la revue du 014, remarque 4 : à passer en `it` une fois corrigé.
+it.failing('catalogue illisible : le formulaire d’ajout garde un moyen de sortir', async () => {
+  jest.spyOn(chargeur, 'chargerCatalogue').mockImplementation(() => {
+    throw new Error('illisible');
+  });
+  await renderRouter('./app', { initialUrl: '/catalogue/ajouter' });
+  await screen.findByText(cat.erreur);
+  expect(screen.getByRole('button', { name: commun.annuler })).toBeTruthy();
+});
+
+it('« Annuler » un retrait, base en panne : c’est dit, et la pièce n’est pas perdue', async () => {
+  const id = await ajouterMoteur();
+  await ouvrirEcran(`/catalogue/piece/${id}`);
+  await appuyer(perso.retirer);
+  await screen.findByText(perso.retiree);
+  mettreEnPanne();
+  await appuyer(commun.annuler);
+  expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+  mettreEnPanne(false);
+  expect(await lignes()).toMatchObject([{ id, nom: 'Abeille', poids_g: 31, archive: 1 }]);
+});
