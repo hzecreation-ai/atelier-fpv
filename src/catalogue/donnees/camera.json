@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.2",
+  "versionCatalogue": "2026.12.3",
   "pieces": [
     {
       "id": "camera-foxeer-micro-razer",
@@ -273,6 +273,150 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/caddx-ant-4-3-black-nano-fpv-camera",
         "remarque": "Un support la porte à 19 x 19 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-razer-nano",
+      "categorie": "camera",
+      "nom": "Razer Nano",
+      "marque": "Foxeer",
+      "classes": ["3.5po"],
+      "poids_g": 3.9,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 5,
+        "tension_max_v": 17
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-razer-nano-low-latency-fpv-camera-g-273",
+        "remarque": "Poids annoncé sans le câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-nano-toothless-2",
+      "categorie": "camera",
+      "nom": "Nano Toothless 2",
+      "marque": "Foxeer",
+      "classes": ["3.5po"],
+      "poids_g": 3.1,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 5,
+        "tension_max_v": 16
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-nano-toothless-2-starlight-fpv-camera-0-0001lux-hdr-1-2-sensor-g-284",
+        "remarque": "Poids annoncé sans le câble. Passe en 19 mm avec un support.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-foxeer-micro-toothless-2",
+      "categorie": "camera",
+      "nom": "Micro Toothless 2",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 8.5,
+      "caracteristiques": {
+        "format": "micro",
+        "tension_min_v": 5,
+        "tension_max_v": 16
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-micro-toothless-2-angle-switchable-fpv-starlight-camera-1-2-sensor-super-hdr-g-281",
+        "remarque": "Poids annoncé sans le câble.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-runcam-racer-nano-4",
+      "categorie": "camera",
+      "nom": "Racer Nano 4",
+      "marque": "RunCam",
+      "classes": ["3.5po"],
+      "poids_g": 4.5,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 5,
+        "tension_max_v": 36
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/runcam-racer-nano-4",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-caddx-ant-lite-16-9",
+      "categorie": "camera",
+      "nom": "Ant Lite 16:9",
+      "marque": "Caddx",
+      "classes": ["3.5po"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "format": "nano",
+        "tension_min_v": 3.7,
+        "tension_max_v": 18
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/caddx-ant-lite-16-9-black",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-walksnail-avatar-hd-v2",
+      "categorie": "camera",
+      "nom": "Avatar HD Camera V2",
+      "marque": "Walksnail",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7.2,
+      "caracteristiques": {
+        "format": "micro"
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-camera-v2",
+        "remarque": "Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-walksnail-avatar-hd-pro",
+      "categorie": "camera",
+      "nom": "Avatar HD Pro Camera",
+      "marque": "Walksnail",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 9.5,
+      "caracteristiques": {
+        "format": "micro"
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-pro-camera",
+        "remarque": "Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "camera-walksnail-avatar-hd-nano-v3",
+      "categorie": "camera",
+      "nom": "Avatar HD Nano Camera V3",
+      "marque": "Walksnail",
+      "classes": ["3.5po"],
+      "poids_g": 3,
+      "caracteristiques": {
+        "format": "nano"
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.team-blacksheep.com/product/walksnail-avatar-hd-nano-camera-v3",
+        "remarque": "Poids annoncé sans le câble. Caméra numérique alimentée par le VTX Walksnail Avatar : aucune tension propre publiée.",
         "verifie_le": "2026-12-25"
       }
     }

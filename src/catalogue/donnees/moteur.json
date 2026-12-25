@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.2",
+  "versionCatalogue": "2026.12.3",
   "pieces": [
     {
       "id": "moteur-iflight-xing2-2207-1855kv",
@@ -984,6 +984,877 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/t-motor-velox-v3-2207-1750kv-motor",
         "remarque": "Courant maximal annoncé pour 60 s.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-1404-3700kv",
+      "categorie": "moteur",
+      "nom": "E3 1404 3700KV",
+      "marque": "Emax",
+      "classes": ["3.5po"],
+      "poids_g": 9.9,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3700,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 14.2,
+        "s_min": 3,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 4,
+            "tension_v": 16,
+            "points": [
+              { "gaz_pct": 40, "poussee_g": 97, "courant_a": 1.64 },
+              { "gaz_pct": 60, "poussee_g": 199, "courant_a": 4.04 },
+              { "gaz_pct": 80, "poussee_g": 294, "courant_a": 7.35 },
+              { "gaz_pct": 100, "poussee_g": 399, "courant_a": 12.92 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2.5, "pales": 3 },
+            "s": 4,
+            "tension_v": 16,
+            "points": [
+              { "gaz_pct": 40, "poussee_g": 112, "courant_a": 1.78 },
+              { "gaz_pct": 60, "poussee_g": 227, "courant_a": 4.59 },
+              { "gaz_pct": 80, "poussee_g": 327, "courant_a": 8.26 },
+              { "gaz_pct": 100, "poussee_g": 420, "courant_a": 13.84 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1404",
+        "remarque": "Essais au point « Max » saisis à 100 %. « HQ 3.5*2 » et « HQ 3.5*2.5 » rapprochées des HQProp T3.5x2x3 et T3.5x2.5x3 ; la GF3520, de mêmes dimensions que la première, donne plus de poussée et n’est pas saisie.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-1404-4800kv",
+      "categorie": "moteur",
+      "nom": "E3 1404 4800KV",
+      "marque": "Emax",
+      "classes": ["3.5po"],
+      "poids_g": 9.9,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 4800,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 16.9,
+        "s_min": 3,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 3,
+            "tension_v": 12,
+            "points": [
+              { "gaz_pct": 40, "poussee_g": 97, "courant_a": 2.11 },
+              { "gaz_pct": 60, "poussee_g": 175, "courant_a": 4.6 },
+              { "gaz_pct": 80, "poussee_g": 257, "courant_a": 8.38 },
+              { "gaz_pct": 100, "poussee_g": 352, "courant_a": 14.6 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2.5, "pales": 3 },
+            "s": 3,
+            "tension_v": 12,
+            "points": [
+              { "gaz_pct": 40, "poussee_g": 110, "courant_a": 2.33 },
+              { "gaz_pct": 60, "poussee_g": 203, "courant_a": 5.26 },
+              { "gaz_pct": 80, "poussee_g": 290, "courant_a": 9.45 },
+              { "gaz_pct": 100, "poussee_g": 387, "courant_a": 16.17 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1404",
+        "remarque": "Essais au point « Max » saisis à 100 %. « HQ 3.5*2 » et « HQ 3.5*2.5 » rapprochées des HQProp T3.5x2x3 et T3.5x2.5x3 ; la GF3520, de mêmes dimensions que la première, donne plus de poussée et n’est pas saisie.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-1404-6000kv",
+      "categorie": "moteur",
+      "nom": "E3 1404 6000KV",
+      "marque": "Emax",
+      "classes": ["3.5po"],
+      "poids_g": 9.9,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 6000,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 19.8,
+        "s_min": 2,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 2,
+            "tension_v": 8.4,
+            "points": [
+              { "gaz_pct": 40, "poussee_g": 89, "courant_a": 2.43 },
+              { "gaz_pct": 60, "poussee_g": 153, "courant_a": 4.94 },
+              { "gaz_pct": 80, "poussee_g": 225, "courant_a": 8.89 },
+              { "gaz_pct": 100, "poussee_g": 317, "courant_a": 15.42 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2.5, "pales": 3 },
+            "s": 2,
+            "tension_v": 8.4,
+            "points": [
+              { "gaz_pct": 40, "poussee_g": 93, "courant_a": 2.61 },
+              { "gaz_pct": 60, "poussee_g": 166, "courant_a": 5.82 },
+              { "gaz_pct": 80, "poussee_g": 239, "courant_a": 10.23 },
+              { "gaz_pct": 100, "poussee_g": 321, "courant_a": 17.22 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1404",
+        "remarque": "Essais au point « Max » saisis à 100 %. « GF3520 » est la Gemfan Hurricane 3520-3 ; « HQ 3.5*2.5 » rapprochée de la HQProp T3.5x2.5x3.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c206-v1-1960kv",
+      "categorie": "moteur",
+      "nom": "C206 V1 1960KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 22,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 1960,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 19.9,
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.75,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 217, "courant_a": 3.13 },
+              { "gaz_pct": 40, "poussee_g": 293, "courant_a": 4.61 },
+              { "gaz_pct": 50, "poussee_g": 368, "courant_a": 6.09 },
+              { "gaz_pct": 60, "poussee_g": 441, "courant_a": 7.68 },
+              { "gaz_pct": 70, "poussee_g": 537, "courant_a": 10.05 },
+              { "gaz_pct": 80, "poussee_g": 665, "courant_a": 13.66 },
+              { "gaz_pct": 90, "poussee_g": 796, "courant_a": 17.63 },
+              { "gaz_pct": 100, "poussee_g": 869, "courant_a": 19.9 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c206-2006",
+        "urls_complementaires": [
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/09.jpg",
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/10.jpg"
+        ],
+        "remarque": "Fiche et essais lus sur des images. Hélices d’essai « DT90-3 » et « DT90-4 » : marque non écrite dans le tableau ; les hélices de 90 mm HQProp et Gemfan à trois pales ont les mêmes dimensions, comme la HQProp DT90MMX4 à quatre pales. Entraxe : cercle de 12 mm du plan.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c206-v1-2100kv",
+      "categorie": "moteur",
+      "nom": "C206 V1 2100KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 22.8,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 2100,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 27.59,
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 151, "courant_a": 1.86 },
+              { "gaz_pct": 30, "poussee_g": 246, "courant_a": 3.6 },
+              { "gaz_pct": 40, "poussee_g": 339, "courant_a": 5.47 },
+              { "gaz_pct": 50, "poussee_g": 430, "courant_a": 6.92 },
+              { "gaz_pct": 60, "poussee_g": 527, "courant_a": 8.94 },
+              { "gaz_pct": 70, "poussee_g": 660, "courant_a": 12.2 },
+              { "gaz_pct": 80, "poussee_g": 811, "courant_a": 16.36 },
+              { "gaz_pct": 90, "poussee_g": 967, "courant_a": 21.29 },
+              { "gaz_pct": 100, "poussee_g": 1047, "courant_a": 23.89 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 4 },
+            "s": 6,
+            "tension_v": 23.65,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 148, "courant_a": 1.93 },
+              { "gaz_pct": 30, "poussee_g": 248, "courant_a": 3.69 },
+              { "gaz_pct": 40, "poussee_g": 335, "courant_a": 5.53 },
+              { "gaz_pct": 50, "poussee_g": 422, "courant_a": 7.39 },
+              { "gaz_pct": 60, "poussee_g": 527, "courant_a": 9.96 },
+              { "gaz_pct": 70, "poussee_g": 670, "courant_a": 14.11 },
+              { "gaz_pct": 80, "poussee_g": 817, "courant_a": 19 },
+              { "gaz_pct": 90, "poussee_g": 963, "courant_a": 24.58 },
+              { "gaz_pct": 100, "poussee_g": 1023, "courant_a": 27.59 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c206-2006",
+        "urls_complementaires": [
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/09.jpg",
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/10.jpg"
+        ],
+        "remarque": "Fiche et essais lus sur des images. Hélices d’essai « DT90-3 » et « DT90-4 » : marque non écrite dans le tableau ; les hélices de 90 mm HQProp et Gemfan à trois pales ont les mêmes dimensions, comme la HQProp DT90MMX4 à quatre pales. Entraxe : cercle de 12 mm du plan. Poids annoncé « 22.8g±5g ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c206-v1-2500kv",
+      "categorie": "moteur",
+      "nom": "C206 V1 2500KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 22.4,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 2500,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 37.73,
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.57,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 197, "courant_a": 2.91 },
+              { "gaz_pct": 30, "poussee_g": 278, "courant_a": 5.58 },
+              { "gaz_pct": 40, "poussee_g": 398, "courant_a": 7.8 },
+              { "gaz_pct": 50, "poussee_g": 526, "courant_a": 10.56 },
+              { "gaz_pct": 60, "poussee_g": 629, "courant_a": 13.51 },
+              { "gaz_pct": 70, "poussee_g": 770, "courant_a": 18.04 },
+              { "gaz_pct": 80, "poussee_g": 936, "courant_a": 23.3 },
+              { "gaz_pct": 90, "poussee_g": 1092, "courant_a": 29.64 },
+              { "gaz_pct": 100, "poussee_g": 1153, "courant_a": 32.92 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 4 },
+            "s": 6,
+            "tension_v": 23.51,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 205, "courant_a": 3.15 },
+              { "gaz_pct": 30, "poussee_g": 305, "courant_a": 5.68 },
+              { "gaz_pct": 40, "poussee_g": 447, "courant_a": 8.12 },
+              { "gaz_pct": 50, "poussee_g": 577, "courant_a": 10.97 },
+              { "gaz_pct": 60, "poussee_g": 720, "courant_a": 14.86 },
+              { "gaz_pct": 70, "poussee_g": 886, "courant_a": 20.72 },
+              { "gaz_pct": 80, "poussee_g": 1076, "courant_a": 26.89 },
+              { "gaz_pct": 90, "poussee_g": 1238, "courant_a": 33.68 },
+              { "gaz_pct": 100, "poussee_g": 1311, "courant_a": 37.73 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c206-2006",
+        "urls_complementaires": [
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/09.jpg",
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2608/14/photo/10.jpg"
+        ],
+        "remarque": "Fiche et essais lus sur des images. Hélices d’essai « DT90-3 » et « DT90-4 » : marque non écrite dans le tableau ; les hélices de 90 mm HQProp et Gemfan à trois pales ont les mêmes dimensions, comme la HQProp DT90MMX4 à quatre pales. Entraxe : cercle de 12 mm du plan. Page : « Old version ».",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c206-2750kv",
+      "categorie": "moteur",
+      "nom": "C206 2750KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 23.5,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 2750,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 34.74,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.6, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.35,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 159.39, "courant_a": 3.08 },
+              { "gaz_pct": 40, "poussee_g": 320.07, "courant_a": 6.39 },
+              { "gaz_pct": 50, "poussee_g": 484.21, "courant_a": 10.41 },
+              { "gaz_pct": 60, "poussee_g": 629.16, "courant_a": 13.87 },
+              { "gaz_pct": 70, "poussee_g": 776.68, "courant_a": 17.81 },
+              { "gaz_pct": 80, "poussee_g": 966.74, "courant_a": 22.72 },
+              { "gaz_pct": 90, "poussee_g": 1149.58, "courant_a": 29.03 },
+              { "gaz_pct": 100, "poussee_g": 1262.18, "courant_a": 34.74 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/motor-c206-6s",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2610/28/photo/03.jpg"],
+        "remarque": "Fiche et essais lus sur une image. Poids annoncé SANS les câbles. Hélice d’essai « GF 3630-3 ». Entraxe : cercle de 12 mm du plan. Seule la tension « 6S » est annoncée : pas de minimum saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c155-4800kv",
+      "categorie": "moteur",
+      "nom": "C155 4800KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 11.2,
+      "caracteristiques": {
+        "taille": "1505",
+        "kv": 4800,
+        "entraxe_mm": [9, 9],
+        "s_min": 3,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2.5, "pales": 3 },
+            "s": 3,
+            "tension_v": 11.79,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 51.4, "courant_a": 1.61 },
+              { "gaz_pct": 40, "poussee_g": 87.5, "courant_a": 3.13 },
+              { "gaz_pct": 50, "poussee_g": 128.6, "courant_a": 4.94 },
+              { "gaz_pct": 60, "poussee_g": 167.4, "courant_a": 6.86 },
+              { "gaz_pct": 70, "poussee_g": 215.9, "courant_a": 10.07 },
+              { "gaz_pct": 80, "poussee_g": 267, "courant_a": 13.19 },
+              { "gaz_pct": 90, "poussee_g": 308.5, "courant_a": 16.61 },
+              { "gaz_pct": 100, "poussee_g": 326.2, "courant_a": 18.63 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c155",
+        "urls_complementaires": [
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/C15504.jpg",
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/C15505.jpg"
+        ],
+        "remarque": "Fiche et essais lus sur des images. Courant maximal absent : la fiche publie 16,07 A, relevés avec une hélice 2520, et ses propres essais montent à 18,63 A avec l’hélice de 3,5 pouces. Entraxe : cercle de 9 mm du plan. Hélice d’essai « T3.5*2.5*3 », de mêmes dimensions que la HQProp T3.5x2.5x3.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c224-1900kv",
+      "categorie": "moteur",
+      "nom": "C224 1900KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 24.5,
+      "caracteristiques": {
+        "taille": "2204.5",
+        "kv": 1900,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 16.1,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 24,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 112, "courant_a": 1.25 },
+              { "gaz_pct": 40, "poussee_g": 195, "courant_a": 2.39 },
+              { "gaz_pct": 50, "poussee_g": 289, "courant_a": 4.02 },
+              { "gaz_pct": 60, "poussee_g": 393, "courant_a": 5.97 },
+              { "gaz_pct": 70, "poussee_g": 500, "courant_a": 8.38 },
+              { "gaz_pct": 80, "poussee_g": 608, "courant_a": 10.5 },
+              { "gaz_pct": 90, "poussee_g": 724, "courant_a": 13.2 },
+              { "gaz_pct": 100, "poussee_g": 846.2, "courant_a": 16.1 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c224-22045",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c224.jpg"],
+        "remarque": "Fiche et essais lus sur une image. Hélice d’essai « GF D90-3P » : Gemfan D90-3. Seule la tension « 6S » est annoncée : pas de minimum saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c224-2300kv",
+      "categorie": "moteur",
+      "nom": "C224 2300KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 21,
+      "caracteristiques": {
+        "taille": "2204.5",
+        "kv": 2300,
+        "entraxe_mm": [12, 12],
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.57,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 78.7, "courant_a": 1.29 },
+              { "gaz_pct": 40, "poussee_g": 160.7, "courant_a": 2.88 },
+              { "gaz_pct": 50, "poussee_g": 260.1, "courant_a": 5.11 },
+              { "gaz_pct": 60, "poussee_g": 363.5, "courant_a": 8.93 },
+              { "gaz_pct": 70, "poussee_g": 467, "courant_a": 11.93 },
+              { "gaz_pct": 80, "poussee_g": 568.8, "courant_a": 15 },
+              { "gaz_pct": 90, "poussee_g": 725.8, "courant_a": 19.82 },
+              { "gaz_pct": 100, "poussee_g": 850.9, "courant_a": 24.09 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c224-22045",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c224.jpg"],
+        "remarque": "Fiche et essais lus sur une image. Courant maximal absent : 24,09 A est publié sur une ligne commune aux 2300 et 3500KV. Plage S : le texte annonce « 2300KV @6S », l’image « 4-6S » pour les deux KV ; seul le maximum est saisi. Hélice d’essai « D90-3B » : la page conseille Gemfan D90-3 ou HQ D90-3, de mêmes dimensions. Au point 50 %, tension imprimée « 2385 » pour 23,85 V.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c224-2750kv",
+      "categorie": "moteur",
+      "nom": "C224 2750KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 23.5,
+      "caracteristiques": {
+        "taille": "2204.5",
+        "kv": 2750,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 34,
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.6, "pas_po": 3, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.65,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 90.88, "courant_a": 1.38 },
+              { "gaz_pct": 40, "poussee_g": 161.16, "courant_a": 2.65 },
+              { "gaz_pct": 50, "poussee_g": 245.21, "courant_a": 4.48 },
+              { "gaz_pct": 60, "poussee_g": 342.41, "courant_a": 6.82 },
+              { "gaz_pct": 80, "poussee_g": 510.92, "courant_a": 11.7 },
+              { "gaz_pct": 90, "poussee_g": 612.71, "courant_a": 14.64 },
+              { "gaz_pct": 100, "poussee_g": 720.12, "courant_a": 18.48 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.6, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.39,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 201.65, "courant_a": 2.85 },
+              { "gaz_pct": 40, "poussee_g": 347.72, "courant_a": 5.58 },
+              { "gaz_pct": 50, "poussee_g": 502.04, "courant_a": 9.87 },
+              { "gaz_pct": 60, "poussee_g": 635.26, "courant_a": 12.29 },
+              { "gaz_pct": 70, "poussee_g": 770.51, "courant_a": 16.22 },
+              { "gaz_pct": 80, "poussee_g": 973.9, "courant_a": 22.04 },
+              { "gaz_pct": 90, "poussee_g": 1152.09, "courant_a": 28.08 },
+              { "gaz_pct": 100, "poussee_g": 1294.38, "courant_a": 34 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c224-22045",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c224.jpg"],
+        "remarque": "Fiche et essais lus sur une image. Hélice d’essai « GF3630 » : Gemfan Hurricane 3630-3. Point 70 % en 4S non saisi : poussée imprimée « 42565 ». Une fiche en 4S (18,48 A) et une en 6S (34 A) : le plus fort courant est saisi, comme les deux bornes de tension.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c224-3500kv",
+      "categorie": "moteur",
+      "nom": "C224 3500KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 21,
+      "caracteristiques": {
+        "taille": "2204.5",
+        "kv": 3500,
+        "entraxe_mm": [12, 12],
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.53,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 147.6, "courant_a": 2.82 },
+              { "gaz_pct": 40, "poussee_g": 249.8, "courant_a": 5.49 },
+              { "gaz_pct": 50, "poussee_g": 359.4, "courant_a": 8.8 },
+              { "gaz_pct": 60, "poussee_g": 465.5, "courant_a": 12.65 },
+              { "gaz_pct": 70, "poussee_g": 566.5, "courant_a": 16.65 },
+              { "gaz_pct": 80, "poussee_g": 680.4, "courant_a": 20.19 },
+              { "gaz_pct": 90, "poussee_g": 816.6, "courant_a": 25.22 },
+              { "gaz_pct": 100, "poussee_g": 938.4, "courant_a": 30.71 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c224-22045",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c224.jpg"],
+        "remarque": "Fiche et essais lus sur une image. Courant maximal absent : 24,09 A est publié sur une ligne commune aux 2300 et 3500KV et reste sous le courant d’essai (30,71 A). Tension « 3500 KV is for 4S » d’après le texte de la page. Hélice d’essai « D90-3B » : la page conseille Gemfan D90-3 ou HQ D90-3, de mêmes dimensions.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-speedybee-1507-3600kv",
+      "categorie": "moteur",
+      "nom": "1507 3600KV (Master3X)",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 15.2,
+      "caracteristiques": {
+        "taille": "1507",
+        "kv": 3600,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 23.73,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.6, "pas_po": 3, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.76,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 93.6, "courant_a": 1.4 },
+              { "gaz_pct": 40, "poussee_g": 158.6, "courant_a": 2.63 },
+              { "gaz_pct": 50, "poussee_g": 247.3, "courant_a": 4.59 },
+              { "gaz_pct": 60, "poussee_g": 354.4, "courant_a": 7.6 },
+              { "gaz_pct": 70, "poussee_g": 461, "courant_a": 11.25 },
+              { "gaz_pct": 80, "poussee_g": 553.8, "courant_a": 15.09 },
+              { "gaz_pct": 90, "poussee_g": 640, "courant_a": 19.24 },
+              { "gaz_pct": 100, "poussee_g": 706.6, "courant_a": 23.73 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-1507-3600kv-motor-master3x-3-3-6-inch-fpv/",
+        "urls_complementaires": [
+          "https://store-fhxxhuiq8q.mybigcommerce.com/product_images/img_speedybee_1507-3600kv_motor/sb_1507-3600kv-4.jpg",
+          "https://store-fhxxhuiq8q.mybigcommerce.com/product_images/img_speedybee_1507-3600kv_motor/sb_1507-3600kv-5.jpg"
+        ],
+        "remarque": "Essais et plan lus sur des images. Hélice d’essai « GF 3630-3 ». Second essai « HQ 3.5X3X3 » non saisi : hélice introuvable sur le site HQProp. Entraxe : cercle de 12 mm du plan.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing2-2205-3200kv",
+      "categorie": "moteur",
+      "nom": "XING2 2205 3200KV",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 25.2,
+      "caracteristiques": {
+        "taille": "2205",
+        "kv": 3200,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 33.06,
+        "s_min": 2,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3.5, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.58,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 267, "courant_a": 7.76 },
+              { "gaz_pct": 60, "poussee_g": 354, "courant_a": 11.74 },
+              { "gaz_pct": 70, "poussee_g": 424, "courant_a": 15.92 },
+              { "gaz_pct": 80, "poussee_g": 528, "courant_a": 20.58 },
+              { "gaz_pct": 90, "poussee_g": 625, "courant_a": 27.59 },
+              { "gaz_pct": 100, "poussee_g": 710, "courant_a": 33.06 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING2-2205-Motor-Pro3744",
+        "urls_complementaires": [
+          "https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2205-2300KV-Data.png",
+          "https://shop.iflight.com/nazgul-3535-cine-tri-blade-propeller-3sets-6pairs-pro1402"
+        ],
+        "remarque": "Fiche et essais lus sur une image, dont le nom de fichier indique 2300KV mais qui est bien titrée 3200KV. Hélice d’essai « Nazgul 3535 » : iFlight la publie en 3,5 x 3,5 à trois pales, mêmes dimensions que la HQProp T3.5x3.5x3 du catalogue.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-vyro-2006-2500kv",
+      "categorie": "moteur",
+      "nom": "VYRO 2006 2500KV",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 25,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 2500,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 44.44,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/VYRO-2006-2550KV-Pro4087",
+        "remarque": "Essais non saisis : hélice « 3630 » sans marque.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-speedybee-2006-1950kv",
+      "categorie": "moteur",
+      "nom": "2006 1950KV (Bee35)",
+      "marque": "SpeedyBee",
+      "classes": ["3.5po"],
+      "poids_g": 23,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 1950,
+        "courant_max_a": 21.63,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-2006-1950kv-motor-bee35-3-5-inch-fpv/",
+        "remarque": "Entraxe et essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2105-5-2450kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2105.5 2450KV",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 21,
+      "caracteristiques": {
+        "taille": "2105.5",
+        "kv": 2450,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 31.7,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2105-5-2450kv-2650kv-3450kv-motor/",
+        "remarque": "Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2105-5-2650kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2105.5 2650KV",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 21,
+      "caracteristiques": {
+        "taille": "2105.5",
+        "kv": 2650,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 34.9,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2105-5-2450kv-2650kv-3450kv-motor/",
+        "remarque": "Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2105-5-3450kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2105.5 3450KV",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 21,
+      "caracteristiques": {
+        "taille": "2105.5",
+        "kv": 3450,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 34.9,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2105-5-2450kv-2650kv-3450kv-motor/",
+        "remarque": "Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1804-2450kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1804 2450KV",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 13.2,
+      "caracteristiques": {
+        "taille": "1804",
+        "kv": 2450,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 18.8,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1804-2450kv-3450kv-motor/",
+        "remarque": "Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1804-3450kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1804 3450KV",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 13.2,
+      "caracteristiques": {
+        "taille": "1804",
+        "kv": 3450,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 25.3,
+        "s_min": 2,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1804-2450kv-3450kv-motor/",
+        "remarque": "Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-2004-3000kv",
+      "categorie": "moteur",
+      "nom": "E3 2004 3000KV",
+      "marque": "Emax",
+      "classes": ["3.5po"],
+      "poids_g": 18.4,
+      "caracteristiques": {
+        "taille": "2004",
+        "kv": 3000,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 32.6,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-2004",
+        "remarque": "Essais non saisis : l’hélice « GF D90S » n’a pas été retrouvée chez Gemfan.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-1507-2700kv",
+      "categorie": "moteur",
+      "nom": "E3 1507 2700KV",
+      "marque": "Emax",
+      "classes": ["3.5po"],
+      "poids_g": 16.3,
+      "caracteristiques": {
+        "taille": "1507",
+        "kv": 2700,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 23.2,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1507",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-e3-1507-3600kv",
+      "categorie": "moteur",
+      "nom": "E3 1507 3600KV",
+      "marque": "Emax",
+      "classes": ["3.5po"],
+      "poids_g": 16.3,
+      "caracteristiques": {
+        "taille": "1507",
+        "kv": 3600,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 24.4,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://emaxmodel.com/motor-detail-dark.html?motor=e3-1507",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c204-2650kv",
+      "categorie": "moteur",
+      "nom": "C204 2650KV",
+      "marque": "Axisflying",
+      "classes": ["3.5po"],
+      "poids_g": 18.36,
+      "caracteristiques": {
+        "taille": "2004",
+        "kv": 2650,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 23.27,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c204-2004",
+        "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/c204.jpg"],
+        "remarque": "Fiche lue sur une image. Essais publiés avec des hélices de 76 mm : non saisis. Seule la tension « 6S » est annoncée : pas de minimum saisi. Entraxe : cercle de 12 mm du plan.",
         "verifie_le": "2026-12-25"
       }
     }
