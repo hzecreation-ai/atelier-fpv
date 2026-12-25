@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1
 - Dépend de : 005, puis 007 et 008 **fusionnés** (mêmes fichiers). **À passer avant 013 et avant les lots du 041.**
-- Statut : à faire
+- Statut : **en revue** (2026-12-25)
 
 ## But
 Préparer les réserves que la fiche d'une pièce montrera au pilote (013) : un texte court et fixe quand un chiffre est moins sûr, à la place de nos notes d'équipe.
@@ -44,15 +44,15 @@ Code `poids_a_20g` sur **15 batteries Tattu** : les 14 dont la remarque dit « �
 GEPRC la destine aux 1,6 à 2,2 pouces : `["3.5po"]` devient `["75mm"]` (1,6 pouce = 40 mm, l'hélice d'un whoop de 75 mm). La taille 2 pouces s'ajoutera au 041-12. Un pilote peut toujours la choisir pour un 3,5 pouces : le filtre ne bloque rien.
 
 ## Critères d'acceptation
-- [ ] Les 15 batteries à ± 20 g ont `poids_a_20g`, aucune autre pièce ; ce code est refusé hors batterie, `courant_autre_essai` hors moteur ou sans `courant_max_a`, `pile_30_deconseillee` hors châssis.
-- [ ] Chaque ligne du tableau « Remarques à préciser » est appliquée, d'après la revue du 007.
-- [ ] Le TAKER F405 AIO 20A sort au filtre whoop 75 mm, plus au filtre 3,5 pouces.
-- [ ] Chaque code de réserve a son texte, et chaque texte son code ; un code inconnu dans les données fait échouer le test du catalogue.
-- [ ] Les remarques existantes sont toutes passées en revue, 007 et 008 compris ; celles qui sont utiles au pilote mais sans code sont listées ici pour le PO. Aucune valeur technique ne change.
-- [ ] `docs/catalogue.md` explique les réserves aux tickets de données.
-- [ ] Liste vide, code en double, `poids_avec_antenne` avec `poids_sans_antenne`, `s_max_deduit` sans `s_max`, `s_max_ambigu` avec `s_max` : refusés, un test pour chacun.
-- [ ] XING2 2306 1755KV : `s_max_deduit`.
-- [ ] `npm run verifier` passe.
+- [x] Les 15 batteries à ± 20 g ont `poids_a_20g`, aucune autre pièce ; ce code est refusé hors batterie, `courant_autre_essai` hors moteur ou sans `courant_max_a`, `pile_30_deconseillee` hors châssis.
+- [x] Chaque ligne du tableau « Remarques à préciser » est appliquée, d'après la revue du 007.
+- [x] Le TAKER F405 AIO 20A sort au filtre whoop 75 mm, plus au filtre 3,5 pouces.
+- [x] Chaque code de réserve a son texte, et chaque texte son code ; un code inconnu dans les données fait échouer le test du catalogue.
+- [x] Les remarques existantes sont toutes passées en revue, 007 et 008 compris ; celles qui sont utiles au pilote mais sans code sont listées ici pour le PO. Aucune valeur technique ne change.
+- [x] `docs/catalogue.md` explique les réserves aux tickets de données.
+- [x] Liste vide, code en double, `poids_avec_antenne` avec `poids_sans_antenne`, `s_max_deduit` sans `s_max`, `s_max_ambigu` avec `s_max` : refusés, un test pour chacun.
+- [x] XING2 2306 1755KV : `s_max_deduit`.
+- [x] `npm run verifier` passe.
 
 ## Points d'attention
 - Une remarque sans code correspondant : la signaler au PO, ne pas inventer de texte.
@@ -61,3 +61,44 @@ GEPRC la destine aux 1,6 à 2,2 pouces : `["3.5po"]` devient `["75mm"]` (1,6 pou
 
 ## Hors périmètre
 Affichage dans la fiche (013), ajout ou correction de pièces (039, 041).
+
+## Réalisation (2026-12-25)
+- **147 pièces** portent au moins un code ; les 23 codes servent tous. 19 remarques précisées. Version `2026.12.5` dans les neuf fichiers.
+- Contrôlé par script : hors `remarque` et `reserves`, aucune valeur ni aucun ordre ne change.
+- Textes de `fr.json` extraits du tableau §8, donc identiques.
+- TAKER F405 20A : classe déjà en `75mm`, un test la garde.
+- Fichiers : `src/catalogue/schema.ts`, `verification.ts` et leurs tests, `chargeur.test.ts`, `donnees/*.json`, `src/i18n/fr.json`, `docs/catalogue.md`.
+
+### Choix à vérifier en revue
+- **« ESC SpeedyBee 35A mini »** désigne deux pièces : BLS 35A Mini V2 et BLHeli_S 35A Mini. Les deux pages disent « Discontinued » (relues) ; les deux remarques sont complétées.
+- **Emax E3** : aucune remarque ne disait la puissance non publiée ; rien à corriger dans les données.
+- `s_contradictoire` (4) : XING-E Pro 2207 2450 et 2750KV (page « 2-6S », essai à 16 V), C227 1960KV, C224 2300KV.
+- `helice_rapprochee` posé aussi quand la marque manque dans le tableau (C206 V1, C155, C224 2300 et 3500KV) ou le nombre de pales (C224 2750KV). Pas posé pour « 5.1x3.1x3 » et « 5*5 » : dimensions reprises telles quelles, exclues par le §8.
+- `poids_approche` posé sur trois pièces lues en boutique (Dogcom 330, X12, SP8), alors que le texte dit « d'après le fabricant ».
+- `pas_contradictoire` demande un pas saisi : « une autre source annonce une valeur différente » n'a pas de sens sans première valeur.
+
+### Pour le PO : remarques utiles au pilote, sans code
+Aucun texte inventé. Par ordre d'intérêt.
+
+| Remarque | Pièces |
+|---|---|
+| Courant de l'ESC intégré non indiqué : publié sans dire s'il est continu, ou contradictoire | X12, Hummingbird RaceSpec V2, BeeBrain BLV5, F4 AIO FrSky, SP8 ; BeeBrain HD G4 (15 et 20 A) |
+| Taux de décharge non indiqué : 150C annoncé comme un maximum | GEPRC Storm2 4S et 6S 850 |
+| Courant maximal non indiqué : sources contradictoires, ou ligne commune à deux KV seulement | M0802 V2, C155 ; C224 2300 et 3500KV |
+| Poids sans une pièce à prévoir | Bee35 (nacelle 28 g, dissipateur 15 g), Cockroach V3 PP et PC et Cockroach75 Extreme-Durable (plaque carbone), Matrix 1S 4IN1 (connecteur de batterie), AIO5 (connecteurs moteur), SP8 (connecteurs), Master3X (sans tête : 87 g), BeeEye (support), O4 Air Unit (support d'objectif), Whoop Lite (blindage) |
+| Poids avec câble ou connecteur | RunCam Nano 7 et Atom-W, HDZero Eco et Whoop V2, BLEEDeye, MiniWING, trois VCI, 0702 II, M0703, M0802 V2, M1002 |
+| Poids avec protections d'hélices et pièces imprimées (matière non précisée) | CL35, CL35 Performance |
+| Poids de l'ensemble ou du module seul | Raptor Mini (FC et ESC), Avatar 1S Lite (caméra comprise), Avatar GT 2W (sans caméra), O4, O4 Pro et O4 Wide (caméra comprise) |
+| Alimentée par le VTX Walksnail : `alimentation` renverrait à une page qui ne publie aucune tension | Avatar HD V2, HD Pro, Nano V3 |
+| Montage particulier | Meteor65 Pro (carte en croix, HQProp de 35 mm refusées), Cine35 V5 (caméra de 14 mm avec support imprimé) |
+| Entraxe non indiqué : publié de façon contradictoire ou douteuse | CL35 (25,5 et 26,5 mm), CrazyG473, Whoop Lite, HDZero Eco, O4 Air Unit |
+| Pas non indiqué : 0,8 ou 0,9 selon la source | Gemfan 1609-4 |
+| Pièce arrêtée par le fabricant (« Discontinued ») | AIO SpeedyBee F405 40A, V2 35A et 40A, F745 35A ; les deux ESC 35A Mini |
+| Hélice annoncée pour des quads de 80 à 85 mm | Gemfan 45mm-3 |
+
+Les autres remarques relèvent de la saisie ou d'un écart sous le seuil de 10 g : rien à montrer.
+
+### Résultats
+`npx jest src/catalogue` : 183 tests verts. `npm run verifier` : types et lint sans erreur, **57 suites, 2 256 tests verts** (6 ignorés, déjà présents), `expo-doctor` 20/20. Export Android et iOS réussi, dossier supprimé.
+
+Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
