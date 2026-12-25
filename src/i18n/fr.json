@@ -201,7 +201,7 @@
       "a_surveiller": "À surveiller",
       "gonflee": "Gonflée",
       "retiree": "Retirée",
-      "a_surveiller.aide": "Par exemple : léger gonflement, chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute.",
+      "a_surveiller.aide": "Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ».",
       "gonflee.badge": "Gonflée : ne plus utiliser",
       "gonflee.alerte": "Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle.",
       "retiree.badge": "Retirée"
