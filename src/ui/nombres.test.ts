@@ -1,4 +1,4 @@
-import { formaterGrammes, formaterRapport, lireNombre } from './nombres';
+import { formaterDate, formaterGrammes, formaterRapport, insecable, lireNombre } from './nombres';
 
 describe('lireNombre', () => {
   it.each([
@@ -20,4 +20,10 @@ it('format français : espace fine pour les milliers, virgule décimale', () => 
   expect(formaterGrammes(1250)).toBe('1\u202F250\u00A0g');
   expect(formaterRapport(7.4)).toBe('7,4:1');
   expect(formaterRapport(7)).toBe('7,0:1');
+});
+
+it('un nombre ne se sépare pas de ce qui le suit', () => {
+  expect(insecable('whoop 65 mm · 5 pouces')).toBe('whoop 65\u00A0mm · 5\u00A0pouces');
+  expect(insecable('30,5 × 30,5 mm')).toBe('30,5\u00A0×\u00A030,5\u00A0mm');
+  expect(formaterDate('2026-12-25')).toBe('25\u00A0décembre 2026');
 });

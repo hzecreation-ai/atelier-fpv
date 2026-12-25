@@ -21,6 +21,8 @@ const styles = StyleSheet.create({
   zone: {
     minHeight: HAUTEURS.zoneTactile,
     minWidth: HAUTEURS.zoneTactile,
+    // Un nom de site plus large que l'écran se coupe au lieu de dépasser.
+    maxWidth: '100%',
     paddingVertical: ESPACES.esp1,
     justifyContent: 'center',
     alignSelf: 'flex-start',

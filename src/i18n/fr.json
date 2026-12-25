@@ -7,6 +7,8 @@
   },
   "commun": {
     "fermer": "Fermer",
+    "reessayer": "Réessayer",
+    "donnee_manquante": "Donnée manquante",
     "pas_encore_disponible": "Cette partie n'est pas encore disponible."
   },
   "cal": {
@@ -285,6 +287,88 @@
     }
   },
   "cat": {
+    "titre": "Catalogue",
+    "recherche": "Nom ou marque",
+    "recherche.effacer.a11y": "Effacer la recherche",
+    "categorie": {
+      "chassis": "Châssis",
+      "moteur": "Moteurs",
+      "helice": "Hélices",
+      "esc": "ESC",
+      "fc": "FC et cartes tout-en-un",
+      "batterie": "Batteries",
+      "camera": "Caméras",
+      "vtx": "VTX",
+      "recepteur": "Récepteurs"
+    },
+    "type": {
+      "chassis": "Châssis",
+      "moteur": "Moteur",
+      "helice": "Hélice",
+      "esc": "ESC",
+      "fc": "FC",
+      "batterie": "Batterie",
+      "camera": "Caméra",
+      "vtx": "VTX",
+      "recepteur": "Récepteur"
+    },
+    "filtre": {
+      "quad": "Quad : {{taille}}"
+    },
+    "taille": {
+      "toutes": "toutes tailles",
+      "5po": "5 pouces",
+      "3_5po": "3,5 pouces",
+      "65mm": "whoop 65 mm",
+      "75mm": "whoop 75 mm"
+    },
+    "nombre_one": "{{count, number}} pièce",
+    "nombre_other": "{{count, number}} pièces",
+    "vide": {
+      "titre": "Aucune pièce trouvée",
+      "toutes_tailles": "Chercher dans toutes les tailles"
+    },
+    "erreur": "Impossible d'afficher le catalogue. Réessaie.",
+    "poids": {
+      "unite": "Poids",
+      "moteur": "Poids d'un seul moteur",
+      "helice": "Poids d'une seule hélice",
+      "a11y_one": "{{count, number}} gramme",
+      "a11y_other": "{{count, number}} grammes"
+    },
+    "champ": {
+      "helice_max_po": "Hélice maximale annoncée",
+      "helice_conseillee_po": "Taille d'hélice annoncée",
+      "entraxe_moteur_mm": "Entraxe des trous moteur",
+      "entraxes_pile_mm": "Entraxe de la pile FC/ESC",
+      "formats_camera": "Tailles de caméra acceptées",
+      "format": "Taille de la caméra",
+      "taille": "Taille",
+      "kv": "KV",
+      "courant_max_a": "Courant maximal",
+      "diametre_po": "Diamètre",
+      "pas_po": "Pas",
+      "pales": "Nombre de pales",
+      "courant_continu_a": "Courant continu par moteur",
+      "entraxe_mm": "Entraxe de fixation",
+      "plage_s": "Batteries acceptées",
+      "tension": "Alimentation",
+      "s": "Nombre d'éléments (S)",
+      "capacite_mah": "Capacité",
+      "c": "Taux de décharge (C)"
+    },
+    "fiche": {
+      "poussee": "Tableau de poussée",
+      "poussee_connue": "Disponible",
+      "poussee_manquante": "Sans ce tableau, l'appli ne connaît pas la poussée : tu pourras la saisir dans ton build. Le temps de vol sera très approximatif.",
+      "integre": "Intègre aussi : {{roles}}",
+      "source": "Source",
+      "source_fabricant": "Fiche du fabricant, consultée le {{date}}.",
+      "source_boutique": "Page d'une boutique, consultée le {{date}}.",
+      "source_mesure": "Mesurée par l'équipe d'Atelier FPV le {{date}}.",
+      "source_ouvrir": "Voir la source ({{site}})",
+      "retiree": "Cette pièce n'est plus proposée dans le catalogue. Les builds qui l'utilisent la gardent."
+    },
     "reserve": {
       "s_max_deduit": "Nombre d'éléments maximal déduit de l'essai ou de la batterie cités par le fabricant.",
       "s_contradictoire": "Le fabricant annonce plusieurs nombres d'éléments pour cette pièce. Vérifie sur sa page avant de choisir ta batterie.",
