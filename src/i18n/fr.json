@@ -102,6 +102,7 @@
       "orange_conseillee": "Tes hélices ({{helice, number}} pouces) sont plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Vérifie auprès du fabricant qu'elles passent.",
       "rouge_conseillee": "Tes hélices ({{helice, number}} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({{chassis, number}} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis.",
       "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié.",
+      "a_choisir": "Contrôle non vérifié : choisis d'abord tes hélices. Le courant que demandent tes moteurs dépend de leur taille.",
       "non_comparable": "Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice."
     },
     "entraxe_moteur": {

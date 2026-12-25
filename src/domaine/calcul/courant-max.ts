@@ -82,6 +82,7 @@ function lireEssai(tableau: TableauPoussee, helice: Partial<DimensionsHelice> | 
  * 5. S du build inconnu : la fiche ne vaut peut-être pas pour ce build, jamais de « ok » (ticket 038, règle 3) ;
  * 6. hélice impossible à comparer, au même S ou moins : l'essai relève la fiche comme une autre hélice,
  *    mais empêche un « ok » s'il l'atteint, ou s'il dépasse le tableau exact (ticket 038, règle 4).
+ * 7. fiche, et un essai sans aucun courant lisible, quel que soit son S : jamais de « ok » (BUG-007).
  * Un essai avec plus de S que le build ne prouve rien. Une hélice plus gourmande que celles des essais
  * est vue à part, par `courantPrudent` (BUG-007). `undefined` si rien n'est connu.
  */
@@ -102,6 +103,11 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
   const sansSProche_a = plusFort(sansS.filter((e) => e.helice !== 'autre').flatMap((e) => e.mesures_a));
   const annonce_a = moteur?.courant_max_a;
 
+  // Une donnée illisible ne crée jamais de « ok », à n'importe quel S ; une liste vide n'est pas illisible.
+  const poussee: unknown = moteur?.poussee;
+  const essaiIllisible =
+    (poussee !== undefined && poussee !== null && !Array.isArray(poussee)) || essais.some((e) => e.mesures_a.length === 0);
+
   let retenu: Omit<CourantMaxMoteur, 'okPossible'> | undefined;
   let contredit = false;
   if (exact_a > 0) {
@@ -111,7 +117,8 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
     const fiche_a = plusFort([annonce_a, autre_a, douteux_a]);
     const minimum = mesure_a >= fiche_a || !ficheCouvre(s, lireS(moteur?.s_max), essais);
     retenu = { courant_a: plusFort([fiche_a, mesure_a]), source: minimum ? 'minimum' : 'fiche' };
-    contredit = plusFort([douteux_a, sansSProche_a]) >= plusFort([annonce_a, autre_a]) || sansS_a > fiche_a;
+    contredit =
+      essaiIllisible || plusFort([douteux_a, sansSProche_a]) >= plusFort([annonce_a, autre_a]) || sansS_a > fiche_a;
   } else if (mesure_a > 0) {
     retenu = { courant_a: mesure_a, source: 'minimum' };
   }
@@ -126,8 +133,7 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
  * La fiche vaut-elle pour le S du build ? Non s'il dépasse le `s_max` du moteur, ou si tous les essais
  * à considérer ont moins d'éléments : son chiffre peut alors valoir pour une hélice plus petite
  * (PO, BUG-008). À considérer : les essais avec l'hélice du build, ou impossible à comparer ; à défaut,
- * tous ceux du moteur. Un essai au S illisible ou sans courant lisible (BUG-007) est laissé de côté ;
- * sans aucun essai, la fiche vaut.
+ * tous ceux du moteur. Un essai au S illisible est laissé de côté ; sans aucun essai, la fiche vaut.
  */
 function ficheCouvre(s: number | undefined, sMax: number | undefined, essais: readonly Essai[]): boolean {
   if (s === undefined) {
@@ -136,7 +142,7 @@ function ficheCouvre(s: number | undefined, sMax: number | undefined, essais: re
   if (sMax !== undefined && s > sMax) {
     return false;
   }
-  const lisibles = essais.flatMap((e) => (e.s === undefined || e.mesures_a.length === 0 ? [] : [{ s: e.s, helice: e.helice }]));
+  const lisibles = essais.flatMap((e) => (e.s === undefined ? [] : [{ s: e.s, helice: e.helice }]));
   const proches = lisibles.filter((e) => e.helice !== 'autre');
   const aConsiderer = proches.length > 0 ? proches : lisibles;
   return aConsiderer.length === 0 || aConsiderer.some((e) => e.s >= s);

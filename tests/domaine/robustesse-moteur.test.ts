@@ -183,16 +183,18 @@ describe('règle 4 : hélice incomplète, build 6S', () => {
     ['fiche 45 A atteinte', [essai(6, SANS_PAS, 90, 45)], 45, {}, [[60, 'non_verifie']]],
     ['fiche 60 A non atteinte', [essai(6, SANS_PAS, 90, 45)], 60, {}, [[65, 'orange', true], [75, 'non_verifie_helice']]],
     ['tableau exact 50 A, second essai 70 A sans pas', [essai(6, COMPLETE, 100, 50), essai(6, SANS_PAS, 100, 70)], undefined, {}, [[60, 'non_verifie']]],
-    ['aucune hélice choisie, essai complet 46,57 A', [essai(6, COMPLETE, 100, 46.57)], 45, null, [[50, 'orange', true], [60, 'non_verifie']]],
+    ['aucune hélice choisie, essai complet 46,57 A', [essai(6, COMPLETE, 100, 46.57)], 45, null, [[50, 'orange', true], [60, 'a_choisir']]],
   ])('contrôle 4, %s', (_cas, poussee, courant_max_a, hel, attendus) => {
     for (const [esc_a, attendu, source] of attendus) {
       const obtenu = controler('esc', { moteur: { poussee, courant_max_a }, helice: hel, esc: { courant_continu_a: esc_a } });
       // « ok » jusqu'au BUG-007 : un essai au pas inconnu ne peut pas couvrir l'hélice du build.
-      const niveau = attendu === 'non_verifie_helice' ? 'non_verifie' : attendu;
+      const niveau = ['non_verifie_helice', 'a_choisir'].includes(attendu) ? 'non_verifie' : attendu;
       expect([esc_a, obtenu.niveau]).toEqual([esc_a, niveau]);
       expect(obtenu.complements.map((c) => c.cle)).toEqual(source ? ['cal.esc.source_fiche'] : []);
       if (attendu === 'non_verifie_helice') {
         expect(obtenu).toMatchObject({ message: { cle: 'cal.esc.non_verifie_helice' }, manquants: [] });
+      } else if (attendu === 'a_choisir') {
+        expect(obtenu).toMatchObject({ message: { cle: 'cal.helice.a_choisir' }, manquants: [{ role: 'helice', donnee: 'piece' }] });
       } else if (niveau === 'non_verifie') {
         expect(obtenu).toMatchObject({ message: { cle: 'cal.esc.non_verifie' }, manquants: [{ role: 'moteur', donnee: 'courant_max_a' }] });
       }

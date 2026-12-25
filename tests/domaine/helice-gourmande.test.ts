@@ -136,6 +136,77 @@ describe('courant prudent', () => {
   });
 });
 
+describe('aucune hélice choisie (réponse du PO avant la QA)', () => {
+  const A_CHOISIR = {
+    niveau: 'non_verifie', message: { cle: 'cal.helice.a_choisir', parametres: {} }, complements: [], manquants: [{ role: 'helice', donnee: 'piece' }],
+  };
+
+  /** Le même build du catalogue, sans la ligne de l'hélice. */
+  const sansHelice = (moteur: string, options: { esc_a?: number; c?: number }) => {
+    const b = build(moteur, DT90_4_PALES, 6, options);
+    return { ...b, lignes: b.lignes.filter((l) => l.role !== 'helice') };
+  };
+
+  it.each([C224, SPEEDYBEE])('%s : l’hélice est demandée aux contrôles 4 et 8', (moteur) => {
+    // C224 : son essai atteint la fiche, ce qui citait à tort le courant du moteur.
+    const b = sansHelice(moteur, { esc_a: 60, c: 200 });
+    expect(controler('esc', b)).toEqual({ controle: 'esc', ...A_CHOISIR });
+    expect(controler('decharge', b)).toEqual({ controle: 'decharge', ...A_CHOISIR });
+  });
+
+  it('rouge et orange restent affichés', () => {
+    expect(controler('esc', sansHelice(C224, { esc_a: 16 }))).toMatchObject({ niveau: 'rouge', message: { cle: 'cal.esc.rouge' } });
+    expect(controler('esc', sansHelice(C224, { esc_a: 19 }))).toMatchObject({ niveau: 'orange', message: { cle: 'cal.esc.orange' } });
+    expect(controler('decharge', sansHelice(C224, { c: 60 }))).toMatchObject({ niveau: 'orange', message: { cle: 'cal.decharge.insuffisante' } });
+  });
+
+  it('ordre : ESC ou moteur inconnu, puis S de la batterie, puis hélice, puis courant du moteur', () => {
+    const cle = (modifs: Parameters<typeof buildCompatible>[0]) => controler('esc', buildCompatible({ helice: null, ...modifs })).message.cle;
+    expect(cle({ esc: { courant_continu_a: undefined }, batterie: null })).toBe('cal.esc.non_verifie');
+    expect(cle({ moteur: { courant_max_a: undefined, poussee: undefined } })).toBe('cal.esc.non_verifie');
+    expect(cle({ batterie: null })).toBe('cal.esc.non_verifie_s');
+    expect(cle({ batterie: { s: undefined } })).toBe('cal.esc.non_verifie_s');
+    expect(cle({})).toBe('cal.helice.a_choisir');
+    expect(cle({ moteur: { s_max: 4 } })).toBe('cal.helice.a_choisir');
+    expect(cle({ helice: {}, moteur: { s_max: 4, poussee: undefined } })).toBe('cal.esc.non_verifie');
+    const decharge = (modifs: Parameters<typeof buildCompatible>[0]) => controler('decharge', buildCompatible({ helice: null, ...modifs })).message.cle;
+    expect(decharge({ batterie: { s: undefined, c: 200 } })).toBe('cal.esc.non_verifie_s');
+    expect(decharge({ batterie: { c: 200 } })).toBe('cal.helice.a_choisir');
+  });
+});
+
+describe('essai sans aucun courant lisible (réponse du PO avant la QA)', () => {
+  const HELICE = { diametre_po: 5.1, pas_po: 3.6, pales: 3 };
+  const essai = (s: number, courant_a: number | null, pas_po = 3.6) => ({ s, helice: { ...HELICE, pas_po }, points: [{ gaz_pct: 100, poussee_g: 900, courant_a }] });
+  const avec = (poussee: unknown, courant_continu_a: number, batterie: object = {}) =>
+    buildCompatible({ moteur: { poussee, courant_max_a: 30 }, helice: HELICE, esc: { courant_continu_a }, batterie });
+  const REFUS = { niveau: 'non_verifie', complements: [], manquants: [{ role: 'moteur', donnee: 'courant_max_a' }] };
+  const SEUL_EN_4S = [essai(4, null)];
+
+  it.each<[string, unknown, number, string]>([
+    ['un seul, 4S', SEUL_EN_4S, 40, 'non_verifie'],
+    ['un seul, 6S', [essai(6, null)], 40, 'non_verifie'],
+    ['autre hélice en 6S à 28 A, et 4S illisible', [essai(6, 28, 4), essai(4, null)], 40, 'non_verifie'],
+    ['tableau exact à 30 A, et un essai illisible', [essai(6, 30), essai(4, null)], 40, 'ok'],
+    ['aucun essai', [], 40, 'ok'],
+    ['un seul, 4S, ESC trop juste', SEUL_EN_4S, 32, 'orange'],
+    ['un seul, 4S, ESC trop faible', SEUL_EN_4S, 25, 'rouge'],
+    ['liste des essais illisible', 'abîmée', 40, 'non_verifie'],
+  ])('contrôle 4, %s, ESC %#', (_cas, poussee, esc_a, niveau) => {
+    const obtenu = controler('esc', avec(poussee, esc_a));
+    expect(obtenu.niveau).toBe(niveau);
+    if (niveau === 'non_verifie') {
+      expect(obtenu).toMatchObject({ ...REFUS, message: { cle: 'cal.esc.non_verifie' } });
+    }
+  });
+
+  it('contrôle 8, un seul essai en 4S', () => {
+    const decharge = (capacite_mah: number) => controler('decharge', avec(SEUL_EN_4S, 40, { capacite_mah, c: 100 }));
+    expect(decharge(1500)).toMatchObject({ ...REFUS, message: { cle: 'cal.decharge.non_verifie' } });
+    expect(decharge(1000)).toMatchObject({ niveau: 'orange', message: { parametres: { batterie_a: 100, moteurs_a: 120 } } });
+  });
+});
+
 describe('ce qui ne change pas', () => {
   it('ESC et batterie exactement à la limite : ok, malgré les décimales du S', () => {
     // 40 A en 6S : 26,67 A en 4S, × 1,5 pour le pas = 40 A.
@@ -147,12 +218,6 @@ describe('ce qui ne change pas', () => {
     expect([controler('esc', limite(47.99, 159.9)).niveau, controler('decharge', limite(47.99, 159.9)).niveau]).toEqual(['non_verifie', 'non_verifie']);
   });
 
-  it('sans hélice : la pièce est citée une seule fois', () => {
-    expect(controler('esc', buildCompatible({ helice: null }))).toMatchObject({
-      niveau: 'non_verifie', message: { cle: 'cal.helice.non_comparable' }, manquants: [{ role: 'helice', donnee: 'piece' }],
-    });
-  });
-
   it('tableau exact, alerte, S inconnu et plusieurs batteries passent avant', () => {
     expect(controler('esc', buildCompatible())).toMatchObject({ niveau: 'ok', complements: [] });
     const gourmande = { helice: { pales: 8 } };
@@ -160,7 +225,9 @@ describe('ce qui ne change pas', () => {
     expect(controler('esc', buildCompatible({ ...gourmande, esc: { courant_continu_a: 40 } }))).toMatchObject({ niveau: 'rouge' });
     expect(controler('esc', buildCompatible({ ...gourmande, batterie: { s: undefined } }))).toMatchObject({ message: { cle: 'cal.esc.non_verifie_s' } });
     for (const nom of ['esc', 'decharge'] as const) {
-      expect(controler(nom, avecBatteries(2, { helice: { pas_po: undefined } }))).toMatchObject({ message: { cle: 'cal.batteries.non_verifie' }, manquants: [] });
+      for (const helice of [{ pas_po: undefined }, null]) {
+        expect(controler(nom, avecBatteries(2, { helice, moteur: { courant_max_a: 50 }, esc: { courant_continu_a: 80 } }))).toMatchObject({ message: { cle: 'cal.batteries.non_verifie' }, manquants: [] });
+      }
     }
   });
 });

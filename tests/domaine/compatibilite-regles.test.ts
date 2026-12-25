@@ -125,14 +125,14 @@ function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | '
   const { sMax } = t.plages.moteur;
   // BUG-008 : essais avec cette hélice ou une hélice incomparable, sinon tous ; le plus haut S décide.
   const sLePlusHaut = (essais: Essai[]) => Math.max(0, ...essais.map((e) => e.s ?? 0));
-  // BUG-007 : un essai sans courant lisible ne compte pas.
-  const mesures = t.essais.filter((e) => e.points.some((p) => p.a));
-  const sEssaye = sLePlusHaut(mesures.filter((e) => comparer(t, e) !== 'autre')) || sLePlusHaut(mesures);
+  const sEssaye = sLePlusHaut(t.essais.filter((e) => comparer(t, e) !== 'autre')) || sLePlusHaut(t.essais);
   const tropDeS = t.s !== undefined && ((sMax !== undefined && t.s > sMax) || (sEssaye > 0 && sEssaye < t.s));
   if (mesure >= fiche || tropDeS) {
     return { a: Math.max(mesure, fiche), source: 'partielle', sur: false };
   }
-  return { a: fiche, source: 'fiche', sur: t.s !== undefined && !atteinte && douteuse <= fiche };
+  // BUG-007 : un essai sans aucun courant lisible interdit un « ok » sur la fiche.
+  const essaisLisibles = t.essais.every((e) => e.points.some((p) => p.a));
+  return { a: fiche, source: 'fiche', sur: t.s !== undefined && essaisLisibles && !atteinte && douteuse <= fiche };
 }
 
 /** Courant à accepter en plus de la fiche (BUG-007), ou « incomparable » si le pas de l'hélice manque. */

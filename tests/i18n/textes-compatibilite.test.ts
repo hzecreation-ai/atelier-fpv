@@ -48,6 +48,7 @@ const BUILDS = {
     moteur: { poussee: [tableau(5.1, 3.6, 3, 6, null)], courant_max_a: undefined }, esc: { courant_continu_a: 8 },
   }),
   helicePlusGourmande: buildCompatible({ helice: { pales: 4 }, moteur: { courant_max_a: 40 }, esc: { courant_continu_a: 50 }, batterie: { c: 130 } }),
+  sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
@@ -150,10 +151,10 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     }
   });
 
-  it('les 3 textes du BUG-007 sont repris mot pour mot, et chaque dimension de l’hélice a son nom', () => {
+  it('les 4 textes du BUG-007 sont repris mot pour mot, et chaque dimension de l’hélice a son nom', () => {
     const bug = readFileSync(`${process.cwd()}/docs/tickets/BUG-007-helice-plus-gourmande.md`, 'utf8');
     const nouveaux = [...bug.matchAll(/^\| `cal\.(\w+)\.(\w+)` \| (.*) \|\r?$/gm)];
-    expect(nouveaux).toHaveLength(3);
+    expect(nouveaux).toHaveLength(4);
     for (const [, bloc, nom, texte] of nouveaux) {
       expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
     }

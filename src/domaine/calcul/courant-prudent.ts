@@ -43,7 +43,7 @@ function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice
  * 1. Essais retenus : au S du build ou plus, avec un courant lisible.
  * 2. Un même essai égale ou dépasse l'hélice en diamètre, en pas et en pales : la fiche suffit.
  * 3. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent.
- * 4. Aucun essai retenu : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale.
+ * 4. Aucun essai retenu, donc aucun essai utilisable (`courantMaxMoteur` refuse déjà les autres cas) : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale.
  */
 export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrudent {
   const helice: Partial<DimensionsHelice> = pieceDuRole(build, 'helice')?.caracteristiques ?? {};
