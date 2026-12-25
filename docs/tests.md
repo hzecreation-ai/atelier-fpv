@@ -252,7 +252,15 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### ESC et cartes de vol vendues en pile (lot 041-1)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC sans courant prouvé, donc « non vérifié » ; réserves de second entraxe et de coque |
+| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC sans courant prouvé, donc « non vérifié » ; seconds entraxes et réserve de coque |
+
+### Plusieurs entraxes (ticket 045)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/autres-entraxes.test.ts` | exemples du PO avec la pile TBS Lucid ; entraxe commun refusé par le châssis, châssis mal connu, valeur illisible, tolérance, remarque du VTX, moteur dont seul le second entraxe convient, entraxes cités dans les messages |
+| `tests/domaine/autres-entraxes-revue.test.ts` | revue : contrôles 2 et 3 comparés à une règle réécrite à part, 20 000 tirages chacun avec valeurs illisibles ; châssis en partie illisible |
+
+Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauvegarde et de la fiche pièce.
 
 ### VTX et unités vidéo (ticket 041-4)
 | Fichier | Ce qui est vérifié |

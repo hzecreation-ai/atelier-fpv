@@ -109,92 +109,120 @@ function chercher<T>(
   return { resultat: valides.length > 0 && valides.length === valeurs.length ? 'absent' : 'inconnu', valides };
 }
 
-/** Contrôle 2 : entraxe des trous du moteur et des bras du châssis. */
+interface EntraxesLus {
+  valides: readonly Entraxe_mm[];
+  /** Faux si une valeur est absente ou illisible : la bonne s'y trouve peut-être, rien n'est alors incompatible. */
+  complets: boolean;
+}
+
+const lireListe = (liste: readonly unknown[]): EntraxesLus => {
+  const valides = liste.filter(estEntraxe);
+  return { valides, complets: valides.length > 0 && valides.length === liste.length };
+};
+
+/** Premier entraxe annoncé, puis les autres. Une valeur illisible reste comptée. */
+function lireEntraxes(premier: unknown, autres: unknown): EntraxesLus {
+  return lireListe([premier, ...(Array.isArray(autres) ? autres : estAbsente(autres) ? [] : [autres])]);
+}
+
+/** Contrôle 2 : entraxe des trous du moteur et des bras du châssis ; le meilleur avis parmi les entraxes du moteur. */
 export function controlerEntraxeMoteur(build: BuildResolu): Verdict {
   const chassis = pieceDuRole(build, 'chassis');
   const moteur = pieceDuRole(build, 'moteur');
   const { entraxe_moteur_mm, autres_entraxes_moteur_mm } = caracteristiquesDe(chassis);
-  const { entraxe_mm } = caracteristiquesDe(moteur);
+  const { entraxe_mm, autres_entraxes_mm } = caracteristiquesDe(moteur);
+  const duChassis = lireEntraxes(entraxe_moteur_mm, autres_entraxes_moteur_mm);
+  const duMoteur = lireEntraxes(entraxe_mm, autres_entraxes_mm);
 
-  // Une valeur illisible reste dans la liste : elle empêche de conclure à une incompatibilité.
-  const autres: unknown = autres_entraxes_moteur_mm ?? [];
-  const acceptes = [entraxe_moteur_mm, ...(Array.isArray(autres) ? autres : [autres])];
-  const { resultat, valides } = chercher(acceptes, estEntraxe, (e) => estEntraxe(entraxe_mm) && ecartEntraxes_mm(e, entraxe_mm) === 0);
-
-  if (!estEntraxe(entraxe_mm) || resultat === 'inconnu') {
+  const identique = duMoteur.valides.find((m) => duChassis.valides.some((e) => ecartEntraxes_mm(e, m) === 0));
+  if (identique) {
+    return { niveau: 'ok', message: message('cal.entraxe_moteur.ok', {}, { moteur: [texteEntraxe(identique)] }) };
+  }
+  if (!duMoteur.complets || !duChassis.complets) {
     return {
       niveau: 'non_verifie',
       message: message('cal.entraxe_moteur.non_verifie'),
       manquants: [
-        ...(valides.length === acceptes.length ? [] : [manquant('chassis', chassis, 'entraxe_moteur_mm')]),
-        ...(estEntraxe(entraxe_mm) ? [] : [manquant('moteur', moteur, 'entraxe_mm')]),
+        ...(duChassis.complets ? [] : [manquant('chassis', chassis, 'entraxe_moteur_mm')]),
+        ...(duMoteur.complets ? [] : [manquant('moteur', moteur, 'entraxe_mm')]),
       ],
     };
   }
-  const textes = { moteur: [texteEntraxe(entraxe_mm)], chassis: valides.map(texteEntraxe) };
-  if (resultat === 'trouve') {
-    return { niveau: 'ok', message: message('cal.entraxe_moteur.ok', {}, { moteur: textes.moteur }) };
-  }
-  return valides.some((e) => sontProches(e, entraxe_mm)) || dimensionsPresentes(entraxe_mm, valides)
+  const textes = { moteur: duMoteur.valides.map(texteEntraxe), chassis: duChassis.valides.map(texteEntraxe) };
+  const proche = duMoteur.valides.some(
+    (m) => duChassis.valides.some((e) => sontProches(e, m)) || dimensionsPresentes(m, duChassis.valides),
+  );
+  return proche
     ? { niveau: NIVEAUX_COMPATIBILITE.entraxe_moteur_proche, message: message('cal.entraxe_moteur.proche', {}, textes) }
     : { niveau: NIVEAUX_COMPATIBILITE.entraxe_moteur, message: message('cal.entraxe_moteur.different', {}, textes) };
 }
+
+const ontPaireProche = (a: readonly Entraxe_mm[], b: readonly Entraxe_mm[]) => a.some((x) => b.some((y) => sontProches(x, y)));
 
 /**
  * Contrôle 3 : entraxe du FC et de l'ESC. Porte sur les pièces physiques (ADR 0011) : un rôle
  * intégré est déjà contrôlé avec sa carte. Un VTX se fixe souvent ailleurs : s'il diffère, simple
  * remarque, et son entraxe n'est jamais réclamé.
+ *
+ * Une carte à plusieurs entraxes convient dès qu'un seul convient (ticket 045).
  */
 export function controlerEntraxePile(build: BuildResolu): Verdict {
   const chassis = pieceDuRole(build, 'chassis');
   const { entraxes_pile_mm } = caracteristiquesDe(chassis);
+  const duChassis = lireListe(Array.isArray(entraxes_pile_mm) ? entraxes_pile_mm : []);
+  const accepte = (entraxe: Entraxe_mm) => duChassis.valides.some((e) => sontProches(e, entraxe));
   const couverts = rolesCouverts(build);
   const alertes: { niveau: NiveauAlerte; message: MessageControle }[] = [];
-  const manquants: DonneeControle[] = [];
-  const comparer = (entraxe: Entraxe_mm) => chercher(entraxes_pile_mm, estEntraxe, (e) => sontProches(e, entraxe));
-  const different = (cle: string, { parametres, textes }: ReturnType<typeof nommer>, entraxe: Entraxe_mm, valides: readonly Entraxe_mm[]) =>
-    message(cle, parametres, { ...textes, entraxe: [texteEntraxe(entraxe)], chassis: valides.map(texteEntraxe) });
-  let chassisInconnu = chercher(entraxes_pile_mm, estEntraxe, () => false).valides.length === 0;
+  const different = (cle: string, { parametres, textes }: ReturnType<typeof nommer>, valides: readonly Entraxe_mm[]) =>
+    message(cle, parametres, { ...textes, entraxe: valides.map(texteEntraxe), chassis: duChassis.valides.map(texteEntraxe) });
+  let chassisInconnu = duChassis.valides.length === 0;
 
-  const [fc_mm, esc_mm] = (['fc', 'esc'] as const).map((role): Entraxe_mm | undefined => {
+  const cartes = (['fc', 'esc'] as const).map((role) => {
     const piece = pieceDuRole(build, role);
-    const entraxe = piece?.caracteristiques?.entraxe_mm;
-    if (!piece || !estEntraxe(entraxe)) {
-      if (piece || !couverts.has(role)) {
-        manquants.push(manquant(role, piece, 'entraxe_mm'));
-      }
-      return undefined;
+    const lus = lireEntraxes(piece?.caracteristiques?.entraxe_mm, piece?.caracteristiques?.autres_entraxes_mm);
+    if (!piece) {
+      return { role, piece, ...lus, aSignaler: !couverts.has(role) };
     }
-    const { resultat, valides } = comparer(entraxe);
-    chassisInconnu ||= resultat === 'inconnu';
-    if (resultat === 'absent') {
+    const convient = lus.valides.some(accepte);
+    if (!convient && lus.valides.length > 0 && !duChassis.complets) {
+      chassisInconnu = true;
+    }
+    if (!convient && lus.complets && duChassis.complets) {
       alertes.push({
         niveau: NIVEAUX_COMPATIBILITE.entraxe_pile,
-        message: different('cal.entraxe_pile.different', nommer(role, piece), entraxe, valides),
+        message: different('cal.entraxe_pile.different', nommer(role, piece), lus.valides),
       });
     }
-    return entraxe;
+    return { role, piece, ...lus, aSignaler: !convient && !lus.complets };
   });
-  // Deux cartes séparées aux trous différents ne s'empilent pas, même si le châssis accepte les deux.
-  if (alertes.length === 0 && fc_mm && esc_mm && !sontProches(fc_mm, esc_mm)) {
-    alertes.push({
-      niveau: NIVEAUX_COMPATIBILITE.cartes_differentes,
-      message: message('cal.entraxe_pile.cartes_differentes', {}, { fc: [texteEntraxe(fc_mm)], esc: [texteEntraxe(esc_mm)] }),
-    });
-  }
-  if (chassisInconnu) {
-    manquants.unshift(manquant('chassis', chassis, 'entraxes_pile_mm'));
-  }
 
-  const vtx = pieceDuRole(build, 'vtx');
-  const vtx_mm = vtx?.caracteristiques?.entraxe_mm;
-  const remarques: MessageControle[] = [];
-  if (vtx && estEntraxe(vtx_mm)) {
-    const { resultat, valides } = comparer(vtx_mm);
-    if (resultat === 'absent') {
-      remarques.push(different('cal.entraxe_pile.vtx_different', nommer('vtx', vtx), vtx_mm, valides));
+  // Deux cartes séparées sans entraxe commun ne s'empilent pas, même si le châssis accepte chacune.
+  const [fc, esc] = cartes;
+  if (alertes.length === 0 && fc.valides.length > 0 && esc.valides.length > 0) {
+    const acceptes = cartes.map(({ valides }) => valides.filter(accepte));
+    // Châssis mal connu : il accepte peut-être aussi les autres entraxes des cartes.
+    const [fc_mm, esc_mm] = duChassis.complets ? acceptes : [fc.valides, esc.valides];
+    if (ontPaireProche(fc_mm, esc_mm)) {
+      chassisInconnu ||= !ontPaireProche(acceptes[0], acceptes[1]);
+    } else if (fc.complets && esc.complets) {
+      alertes.push({
+        niveau: NIVEAUX_COMPATIBILITE.cartes_differentes,
+        message: message('cal.entraxe_pile.cartes_differentes', {}, { fc: fc_mm.map(texteEntraxe), esc: esc_mm.map(texteEntraxe) }),
+      });
+    } else {
+      // L'entraxe commun est peut-être celui qui est illisible.
+      for (const carte of cartes) carte.aSignaler ||= !carte.complets;
     }
   }
+  const manquants: DonneeControle[] = [
+    ...(chassisInconnu ? [manquant('chassis', chassis, 'entraxes_pile_mm')] : []),
+    ...cartes.filter(({ aSignaler }) => aSignaler).map(({ role, piece }) => manquant(role, piece, 'entraxe_mm')),
+  ];
+
+  const vtx = pieceDuRole(build, 'vtx');
+  const duVtx = lireEntraxes(vtx?.caracteristiques?.entraxe_mm, vtx?.caracteristiques?.autres_entraxes_mm);
+  const vtxDifferent = duVtx.complets && duChassis.complets && !duVtx.valides.some(accepte);
+  const remarques = vtx && vtxDifferent ? [different('cal.entraxe_pile.vtx_different', nommer('vtx', vtx), duVtx.valides)] : [];
   return resumer(alertes, manquants, message('cal.entraxe_pile.non_verifie'), message('cal.entraxe_pile.ok'), remarques);
 }
 

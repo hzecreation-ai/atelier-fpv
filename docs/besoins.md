@@ -40,6 +40,8 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D20 | Lien **« Voir la source »** gardé sur la fiche d'une pièce, même quand la page est une boutique : il prouve le chiffre. Jamais de prix, de mot « acheter » ni de lien affilié (précise le §3). | 2026-12-25 |
 | D21 | Nouvelles tailles du catalogue : **2 à 3 pouces d'abord, puis 7 pouces**. | 2026-12-25 |
 | D22 | Pages que l'équipe ne peut pas lire : le porteur les ouvre lui-même, **20 au plus par lot**, en commençant par les 6 pages de temps de vol, **avant la publication publique**. | 2026-12-25 |
+| D23 | Résultats d’un build : **écran à part**, avec un résumé (poussée/poids et poids) sous la liste des pièces, qui suit chaque changement. | 2026-12-25 |
+| D24 | Comparaison de deux builds : **côte à côte, sans désigner de gagnant**, car les fourchettes se recouvrent souvent. | 2026-12-25 |
 
 ## 3. Principes produit
 
@@ -122,7 +124,7 @@ Priorités : **M** = indispensable, **S** = souhaitable, **C** = si le temps le 
 - Si la poussée moteur+hélice+tension n'est pas connue, l'appli le dit et propose de saisir une valeur (ex. lue sur la fiche du fabricant).
 
 **CAL-4 (M)** — Je veux un **temps de vol estimé**, afin de choisir ma batterie.
-- Affiché en fourchette (ex. « 3 min 30 à 5 min ») avec la mention « estimation ».
+- Affiché en fourchette (ex. « 3 min 30 à 5 min ») avec la mention « estimation ». Les deux bornes sont arrondies vers le bas, aux 10 secondes (PO, 2026-12-25) [P].
 - Trois styles de vol au choix : vol calme / freestyle / course (le temps baisse de l'un à l'autre).
 - Changer la batterie met à jour poids, rapport poussée/poids et temps de vol immédiatement.
 
@@ -185,13 +187,14 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 
 | Contrôle | Cas | Résultat |
 |---|---|---|
-| 2, moteur / châssis | entraxe annoncé par le châssis | OK |
+| 2, moteur / châssis | un des entraxes du moteur est annoncé par le châssis | OK |
 | | écart de 0,5 mm au plus par dimension, ou moteur 16 × 19 sur un châssis 16 × 16 et 19 × 19 | orange |
 | | autre | rouge |
 | 3, FC et ESC / châssis | écart de 0,5 mm au plus par dimension (« 30 × 30 » = 30,5 × 30,5) | OK |
 | | au-delà | rouge |
-| | FC et ESC séparés, d'entraxes différents entre eux | orange |
-| | VTX | n'entre pas dans le niveau ; simple remarque si son entraxe diffère |
+| | carte à plusieurs entraxes (045) | OK si un seul convient au châssis ; rouge si aucun |
+| | FC et ESC séparés, sans entraxe commun accepté par le châssis | orange |
+| | VTX | n'entre pas dans le niveau ; simple remarque si aucun de ses entraxes ne convient |
 | 5, ESC, FC, moteur | batterie au-dessus du maximum | rouge |
 | 5, ESC, FC | batterie sous le minimum | rouge |
 | 5, moteur | batterie sous le minimum | orange (moins de poussée) |
@@ -215,6 +218,7 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | | un essai du moteur, à n'importe quel S, sans aucun courant lisible | alerte possible, jamais un OK |
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
+- La compatibilité est montrée aussi (PO, 2026-12-25) : sans elle, un build qui ne se monte pas pourrait paraître meilleur.
 
 **CAL-7 (M)** — Je veux **valider un build** pour qu'il devienne une fiche quad dans mon atelier.
 - Le build validé est copié en fiche quad ; le build d'origine reste disponible pour d'autres essais.
@@ -327,11 +331,11 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
 **Données par pièce**
 - Toutes : poids (g), prix (facultatif).
 - Châssis : taille d'hélice maximale (pouces), entraxe moteur, entraxe pile FC/ESC, taille de caméra acceptée.
-- Moteur : taille (ex. 2207), KV, entraxe de fixation, courant maximal, plage de S, **tableau de poussée** (poussée et courant selon hélice et tension, tiré des fiches des fabricants).
+- Moteur : taille (ex. 2207), KV, entraxe de fixation (un ou plusieurs), courant maximal, plage de S, **tableau de poussée** (poussée et courant selon hélice et tension, tiré des fiches des fabricants).
 - Hélice : diamètre, pas, nombre de pales.
-- ESC : courant continu maximal, plage de S, entraxe.
+- ESC : courant continu maximal, plage de S, entraxe (un ou plusieurs).
 - Batterie : S, capacité (mAh), C, poids.
-- FC, VTX, caméra : plage de tension, entraxe ou format.
+- FC, VTX, caméra : plage de tension, entraxe (un ou plusieurs) ou format.
 
 **Formules (version simple, expliquée dans l'appli)**
 1. *Poids total* = somme des poids (+ divers).

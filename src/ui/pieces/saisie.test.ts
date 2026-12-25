@@ -41,8 +41,7 @@ const telle = (catalogue: PieceCatalogue) => ({
 it.each(CATEGORIES)('%s : chaque champ du schéma se saisit, sauf les rôles et le tableau de poussée', (categorie) => {
   const saisis = CARACTERISTIQUES[categorie].flatMap(({ saisie }) => champsDeSaisie(saisie));
   const attendus = Object.keys(schemasCaracteristiques[categorie].shape).filter(
-    // `autres_entraxes_mm` : arrive avec le ticket 045, qui l'active dans `CHAMPS_ENTRAXE`.
-    (champ) => !['roles_integres', 'poussee', 'autres_entraxes_mm'].includes(champ),
+    (champ) => !['roles_integres', 'poussee'].includes(champ),
   );
   expect([...new Set(saisis)].sort()).toEqual(attendus.sort());
 });
@@ -153,6 +152,7 @@ describe('relire une pièce', () => {
   it.each<[CategoriePiece, object]>([
     ['chassis', { helice_max_po: 5.1, entraxe_moteur_mm: [16, 16], autres_entraxes_moteur_mm: [[19, 19]], entraxes_pile_mm: [[20, 20]], formats_camera: ['micro', 'nano'] }],
     ['moteur', { taille: '1303.5', kv: 1755, entraxe_mm: [16, 16], s_max: 6 }],
+    ['esc', { entraxe_mm: [30.5, 30.5], autres_entraxes_mm: [[20, 20]] }],
     ['fc', { roles_integres: ['esc', 'vtx'], courant_continu_a: 45, s_min: 3 }],
     ['vtx', { roles_integres: ['camera'], format: 'nano', tension_min_v: 7 }],
     ['batterie', { s: 6, capacite_mah: 1300, c: 150 }],

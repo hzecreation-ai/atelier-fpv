@@ -17,7 +17,7 @@ Une ligne de `piece_perso` avec `id_catalogue_origine`, où **une donnée absent
 | `categorie`, `nom` | copiés du catalogue car obligatoires ; `nom` ne sert qu'à nommer la ligne si elle manque à une sauvegarde |
 | `marque`, `source_texte`, `archive` | `NULL`, `NULL`, 0 |
 
-- **Champs liés, corrigés ensemble** : `s_min` et `s_max` ; `tension_min_v` et `tension_max_v` ; `entraxe_moteur_mm` et `autres_entraxes_moteur_mm`. Si l'un est dans la correction, tout le groupe vient d'elle. Sinon, une mise à jour du catalogue pourrait donner une plage inversée.
+- **Champs liés, corrigés ensemble** : `s_min` et `s_max` ; `tension_min_v` et `tension_max_v` ; `entraxe_moteur_mm` et `autres_entraxes_moteur_mm` ; `entraxe_mm` et `autres_entraxes_mm` (ticket 045). Si l'un est dans la correction, tout le groupe vient d'elle. Sinon, une mise à jour du catalogue pourrait donner une plage inversée.
 - Une valeur saisie égale à celle du catalogue n'est pas une correction. Vider un champ le rétablit. Plus aucune valeur ni prix : la ligne est effacée.
 - `roles_integres` et `poussee` ne se corrigent pas ; présents dans une correction, ils sont ignorés.
 - **Une seule par pièce** : le dépôt cherche la ligne existante et la modifie, dans une transaction. S'il y en a plusieurs (fichier modifié à la main), la plus récente compte et les autres sont effacées au prochain enregistrement.

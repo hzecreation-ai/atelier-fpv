@@ -5,6 +5,7 @@ import { AccessibilityInfo, AppState, BackHandler, Dimensions, ScrollView, type 
 
 import * as chargeur from '@/catalogue/chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale } from '@/catalogue/pieces-de-test';
+import type { PieceCatalogue } from '@/catalogue/schema';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import fr from '@/i18n/fr.json';
 import { ajouterPiece, chargerPieces, corrigerPiece, lireBuildPret, retirerPieceAjoutee } from '@/pieces';
@@ -497,6 +498,79 @@ it('châssis : plusieurs entraxes sur une seule ligne, un seul « Rétablir »',
   expect(await mesPieces()).toMatchObject([
     { caracteristiques: { entraxe_moteur_mm: [16, 16], autres_entraxes_moteur_mm: [[19, 19]] } },
   ]);
+});
+
+it.each(['moteur', 'esc', 'fc', 'vtx'] as const)('%s ajouté avec deux entraxes : les deux sont gardés et affichés', async (categorie) => {
+  await ouvrirEcran(`/catalogue/ajouter?depuis=${categorie}&nom=Double`);
+  const ligne = categorie === 'moteur' ? cat.champ.entraxe_moteur_mm : cat.champ.entraxe_mm;
+  await taper(categorie === 'moteur' ? POIDS_MOTEUR : POIDS, '12');
+  await appuyer(`${ligne}, ${commun.ajouter}`);
+  await taper(`${ligne}, Largeur, mm`, '30,5');
+  await taper(`${ligne}, Longueur, mm`, '30,5');
+  await appuyer(`${commun.ajouter}, ${ligne}`);
+  await taper(`${ligne} 2, Largeur, mm`, '20');
+  await taper(`${ligne} 2, Longueur, mm`, '20');
+  await appuyer(perso.enregistrer);
+  await titre('Double');
+  expect((await mesPieces())[0].caracteristiques).toEqual({ entraxe_mm: [30.5, 30.5], autres_entraxes_mm: [[20, 20]] });
+  expect(screen.getByLabelText(/^Entraxe.*30,5 × 30,5.mm, 20 × 20.mm$/)).toBeTruthy();
+});
+
+describe('Lucid 6S du catalogue livré, avec deux entraxes', () => {
+  const LUCID = 'esc-tbs-lucid-6s-60a-4-en-1';
+  const LIGNE = cat.champ.entraxe_mm;
+  const RETABLIR = `${perso.corriger.retablir}, ${LIGNE}`;
+  let lucid: PieceCatalogue;
+  beforeEach(() => {
+    jest.mocked(chargeur.chargerCatalogue).mockRestore();
+    lucid = chargeur.chargerCatalogue().pieces.find(({ id }) => id === LUCID)!;
+    expect(lucid.caracteristiques).toMatchObject({ entraxe_mm: expect.any(Array), autres_entraxes_mm: [expect.any(Array)] });
+  });
+  const lireLucid = async () => (await chargerPieces(donnees.depots, chargeur.chargerCatalogue())).lire('catalogue', LUCID)!;
+  const enregistrer = async () => {
+    await appuyer(perso.corriger.enregistrer);
+    await screen.findByRole('button', { name: cat.fiche.corriger });
+  };
+
+  it('poids corrigé seul : entraxes intacts, aucune autre correction', async () => {
+    await ouvrirEcran(`/catalogue/modifier/${LUCID}`);
+    await taper(POIDS, '15,2');
+    expect(screen.queryByRole('button', { name: RETABLIR })).toBeNull();
+    await enregistrer();
+    expect(await donnees.depots.piecesPerso.lireToutes()).toMatchObject([{ poids_g: 15.2, caracteristiques: {} }]);
+    expect(await lireLucid()).toMatchObject({ champsCorriges: ['poids_g'], piece: { caracteristiques: lucid.caracteristiques } });
+  });
+
+  it('second entraxe changé : le groupe entier est corrigé ; un seul « Rétablir » le remet', async () => {
+    await ouvrirEcran(`/catalogue/modifier/${LUCID}`);
+    await appuyer(new RegExp(`^${LIGNE}, 30,5`));
+    await taper(`${LIGNE} 2, Largeur, mm`, '25,5');
+    await taper(`${LIGNE} 2, Longueur, mm`, '25,5');
+    expect(screen.getAllByRole('button', { name: /^Rétablir/ })).toHaveLength(1);
+    await enregistrer();
+    const [{ caracteristiques }] = await donnees.depots.piecesPerso.lireToutes();
+    expect(caracteristiques).toEqual({ entraxe_mm: [30.5, 30.5], autres_entraxes_mm: [[25.5, 25.5]] });
+
+    await appuyer(cat.fiche.corriger);
+    await appuyer(RETABLIR);
+    await enregistrer();
+    expect(await donnees.depots.piecesPerso.lireToutes()).toEqual([]);
+    expect((await lireLucid()).piece.caracteristiques).toEqual(lucid.caracteristiques);
+  });
+
+  it('second entraxe vidé : il est retiré, « Rétablir » le ramène dans le formulaire', async () => {
+    await ouvrirEcran(`/catalogue/modifier/${LUCID}`);
+    await appuyer(new RegExp(`^${LIGNE}, 30,5`));
+    await taper(`${LIGNE} 2, Largeur, mm`, '');
+    await taper(`${LIGNE} 2, Longueur, mm`, '');
+    await enregistrer();
+    expect((await lireLucid()).piece.caracteristiques).toMatchObject({ entraxe_mm: [30.5, 30.5] });
+    expect((await lireLucid()).piece.caracteristiques).not.toHaveProperty('autres_entraxes_mm');
+    await appuyer(cat.fiche.corriger);
+    await appuyer(RETABLIR);
+    await appuyer(new RegExp(`^${LIGNE}, 30,5`));
+    expect(champ(`${LIGNE} 2, Largeur, mm`).props.value).toBe('20');
+  });
 });
 
 describe('annuler et brouillon', () => {

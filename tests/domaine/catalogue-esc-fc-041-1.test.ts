@@ -99,15 +99,16 @@ it.each([
   expect(niveaux('moteur-iflight-xing2-2207-1855kv', 'helice-gemfan-hurricane-51433-3', 'batterie-tattu-r-line-v6-6s-1300-160c-st', id).esc).toBe('non_verifie');
 });
 
-// Pièces du lot dont la page publie un second entraxe ; le ticket 045 en a besoin.
+// Second entraxe publié (« Pièces à second entraxe » de la fiche), saisi au ticket 045 à la place de la réserve.
 it.each([
-  'esc-tbs-lucid-6s-60a-4-en-1',
-  'esc-tbs-lucid-8s-60a-4-en-1',
-  'esc-hakrc-bls-55a-4-en-1',
-  'fc-sequre-h743-v2',
-  'fc-sequre-h743',
-])('%s : réserve « autre_entraxe »', (id) => {
-  expect(piece(id).source.reserves).toContain('autre_entraxe');
+  ['esc-tbs-lucid-6s-60a-4-en-1', 30.5, 20],
+  ['esc-tbs-lucid-8s-60a-4-en-1', 30.5, 20],
+  ['esc-hakrc-bls-55a-4-en-1', 30.5, 20],
+  ['fc-sequre-h743-v2', 20, 30.5],
+  ['fc-sequre-h743', 20, 30.5],
+])('%s : entraxes %s et %s mm', (id, premier, second) => {
+  expect(piece(id).caracteristiques).toMatchObject({ entraxe_mm: [premier, premier], autres_entraxes_mm: [[second, second]] });
+  expect(piece(id).source.reserves ?? []).not.toContain('autre_entraxe');
 });
 
 it.each(['esc-rush-blade-60a-extreme-4-en-1', 'esc-rush-blade-50a-sport-f4-4-en-1'])('%s : poids avec la coque qui dissipe', (id) => {

@@ -72,6 +72,10 @@ const enumerer = (valeurs: readonly string[]) => valeurs.map(insecable).join(', 
 const entraxes = (t: TFunction, liste: readonly Entraxe_mm[]) =>
   enumerer(liste.map(([largeur_mm, longueur_mm]) => t('cal.entraxe', { largeur_mm, longueur_mm })));
 
+/** Le premier entraxe annoncé, puis les autres, sur une seule ligne. */
+const tousEntraxes = (t: TFunction, premier?: Entraxe_mm, autres: readonly Entraxe_mm[] = []) =>
+  entraxes(t, [...(premier ? [premier] : []), ...autres]);
+
 const formats = (t: TFunction, liste: readonly FormatCamera[]) =>
   enumerer(liste.map((format) => t(`cal.format_camera.${format}`)));
 
@@ -88,17 +92,14 @@ const lireTension: Lecture = (c, t) => siConnu(plage(t, 'v', c.tension_min_v, c.
 /** Ligne d'entraxes : la fiche lit les champs que le formulaire remplit. */
 function ligneEntraxes(libelle: Caracteristique['libelle'], premier?: Champ, liste?: Champ): Caracteristique {
   const lire: Lecture = (c, t) => {
-    const valeurs = c as Readonly<Record<string, unknown>>;
-    return entraxes(t, [
-      ...(premier && valeurs[premier] ? [valeurs[premier] as Entraxe_mm] : []),
-      ...((liste && (valeurs[liste] as Entraxe_mm[] | undefined)) || []),
-    ]);
+    const valeur = (champ?: Champ) => (champ ? c[champ] : undefined);
+    return tousEntraxes(t, valeur(premier) as Entraxe_mm | undefined, valeur(liste) as Entraxe_mm[] | undefined);
   };
   return { libelle, lire, saisie: { type: 'entraxes', premier, liste } };
 }
 
-/** Moteur, ESC, FC et VTX. Le ticket 045 y ajoute sa liste : `['entraxe_mm', 'autres_entraxes_mm']`. */
-const CHAMPS_ENTRAXE: [premier: Champ, liste?: Champ] = ['entraxe_mm'];
+/** Moteur, ESC, FC et VTX : la pièce se fixe sur un entraxe ou sur l'autre (ticket 045). */
+const CHAMPS_ENTRAXE = ['entraxe_mm', 'autres_entraxes_mm'] as const;
 
 const FORMATS = formatCamera.options.map((valeur) => ({ valeur, libelle: `cal.format_camera.${valeur}` as const }));
 

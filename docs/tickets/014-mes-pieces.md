@@ -111,7 +111,7 @@ Saisie d'un tableau de poussée, photo d'une pièce, stock de pièces de rechang
 - Brouillon : `brouillon.piece.ajout` et `brouillon.piece.<id>` (`src/ui/brouillon.ts`), écrits 300 ms après la dernière frappe et au passage en arrière-plan.
 - Bornes peu plausibles : `estPeuPlausible(catégorie, champ, valeur, rôles)` dans `verification.ts`. `CHAMPS_PAR_CATEGORIE`, vide, attend les bornes propres à une catégorie (12S).
 - Nombre de builds d'une pièce : `builds.compterAvecPiece`.
-- **Pour le 045** : `ListeEntraxes` sait déjà gérer plusieurs entraxes (châssis). Pour moteur, ESC, FC et VTX, une ligne à changer : `CHAMPS_ENTRAXE = ['entraxe_mm', 'autres_entraxes_mm']` dans `src/ui/catalogue/caracteristiques.ts`, puis retirer `autres_entraxes_mm` des exceptions du premier test de `saisie.test.ts`.
+- **Plusieurs entraxes** : `ListeEntraxes`, pour le châssis et, depuis la fusion du 045, pour moteur, ESC, FC et VTX (`CHAMPS_ENTRAXE` dans `src/ui/catalogue/caracteristiques.ts`). `entraxe_mm` et `autres_entraxes_mm` sont toujours transmis ensemble.
 - Aucune bibliothèque ajoutée.
 
 ### Choix soumis au PO (réponses plus bas, appliquées)

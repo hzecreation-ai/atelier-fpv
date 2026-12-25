@@ -182,7 +182,7 @@ Règles :
 - **Ligne facultative** : libellé à gauche, valeur ou « Ajouter » à droite, 56, toute la ligne est tactile. L'appui ouvre le champ sur place.
 - **Champ numérique** : libellé au-dessus, 56, `surface`, contour `bordure`, valeur en `valeur`, unité `texte2` à droite, clavier numérique avec virgule. En saisie : contour 2 `accent`. Erreur : contour 2 `rouge` + icône + message sous le champ.
 - **Groupe** : `surface`, rayon 24, marge intérieure 20, sans contour. Réunit plusieurs résultats. Tout résultat calculé garde le mot « estimation ».
-- **Rappel d'alerte** : une ligne icône + mot sous le nom du build, pour le niveau **le plus grave** seulement, et seulement s'il est rouge ou orange. Un appui défile jusqu'aux alertes.
+- **Rappel d'alerte** : une ligne icône + mot sous le nom du build, pour le niveau **le plus grave** seulement : rouge, sinon orange, sinon gris pour les contrôles non vérifiés qui n'attendent pas seulement une pièce (PO, 2026-12-25 ; `maquettes-016-018.md` §3). Jamais vert. Un appui défile jusqu'aux alertes.
 - **Alerte dépliable** : sur le fond de l'écran, sans carte. Icône 24 et niveau en couleur d'état, sujet en SemiBold, constat et risque visibles, suite au dépliage. **Les alertes rouges sont ouvertes d'office**, à chaque ouverture de l'écran. Le texte validé est coupé selon le tableau du §8, jamais reformulé : deux clés, `….court` et `….detail`, dont l'enchaînement redonne le texte exact. Sans `.detail`, l'alerte n'est pas dépliable. Aucun texte `bat.*` n'est coupé. Lecteur d'écran : état « déplié / replié » annoncé.
 - **Bloc « Gonflée »** : fond `rouge`, tout en `surPlein`, icône 40, titre, texte, ligne tactile de 56. Seul grand aplat rouge de l'appli.
 - **État de batterie** : voir §4.
@@ -338,7 +338,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `cal.sujet.kv` | sujet d'alerte | KV des moteurs ({kv} KV) |
 | `cal.sujet.camera` | sujet d'alerte | Taille de caméra |
 | `cal.camera.non_verifie` | message | Donnée manquante : taille de caméra acceptée par le châssis. Contrôle non vérifié. |
-| `cal.alertes.pas_bloquant` | sous la liste | Une alerte n'empêche jamais d'enregistrer ton build, mais vérifie-la avant d'acheter ou de voler. |
+| `cal.alertes.pas_bloquant` | sous la liste | Une alerte n'empêche jamais d'enregistrer ton build. Vérifie-la avant de monter tes pièces ou de voler. |
 | `cal.vide` | build vide | Ajoute au moins un châssis, des moteurs, des hélices, un ESC (seul ou intégré au FC) et une batterie pour voir les résultats. |
 | `cal.bouton.valider_quad` | bouton | Valider en quad |
 | `cal.lien.origine` | lien | D'où viennent ces chiffres ? |
@@ -400,7 +400,7 @@ Relecture du PO : les 9 textes sont gardés, deux sont ajoutés pour ne jamais a
 | `cal.esc.rouge`, `cal.kv.rouge`, `cal.kv.orange`, `cal.helice.rouge_max`, `cal.helice.rouge_conseillee` | deux premières phrases (constat, risque) | dernière phrase |
 | `cal.esc.orange`, `cal.helice.orange_max` | texte entier | aucun |
 | `cal.helice.orange_conseillee`, `cal.camera.adaptateur`, `cal.camera.serree`, `cal.camera.trop_large` | première phrase | le reste |
-| Textes « non vérifié » de plusieurs phrases | première phrase | le reste |
+| Textes « non vérifié » de plusieurs phrases, sauf `cal.helice.non_verifie_conseillee` (`maquettes-016-018.md` §4) | première phrase | le reste |
 | Toute alerte à venir | jusqu'au risque compris | le reste |
 
 **Batteries : aucun texte `bat.*` n'est coupé ni replié.** `bat.scan.gonflee.resume` et `bat.scan.retiree.resume` restent visibles en entier ; ils contiennent les interdictions (ne plus recharger, ne plus voler, ne pas percer ni écraser). Le lien « Que faire de cette batterie ? » ouvre le texte complet, sans dépliage, avec le rangement et la mise au rebut. Ce même texte s'affiche en entier quand le pilote choisit « Gonflée ».
