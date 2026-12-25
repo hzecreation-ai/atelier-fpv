@@ -399,3 +399,20 @@ Même hélice que le build et contrôle 4, sauf mention.
 - Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,63 % des branches.
 - Contre-épreuves : 13 modifications du code, 13 détectées. Code restauré.
 - **Non vérifié sur appareil** (aucun écran) ; CI non exécutée ; `expo export` non relancé.
+
+## Règle générale du courant moteur appliquée (2026-12-25)
+- `courant-max.ts` réécrit selon les cinq points du PO. Il rend le courant, sa source (`tableau`, `fiche`, `minimum`) et `okPossible`, lu par les contrôles 4 et 8.
+- Les 13 lignes d'exemples tombent juste ; les exemples de I1 passent sans changement. Les 5 moteurs du « Contrôle sur le catalogue » recoupés avec les données de la branche 006 : mêmes courants et mêmes sources (contrôle ponctuel, non gardé en test).
+- **Test de la revue modifié** : « build volontairement mauvais » (moteur 4S monté en 6S) garde ses niveaux, mais son complément devient `source_partielle`, conséquence du point 2.
+- Tirages au hasard : 2 × 20 000 builds, graine fixe, environ 4 s ; aucun faux « ok », aucun « non vérifié » à tort.
+- Lectures retenues là où la règle ne dit rien, à confirmer :
+  - deux valeurs à 100 % dans un même tableau, dont une illisible : le tableau n'est pas exact, ses mesures lisibles comptent selon le point 3 ;
+  - `s_max` inconnu : les essais au S illisible sont laissés de côté pour savoir si « tous » ont moins de S ; sans aucun essai, la fiche reste valable ;
+  - hélice du build ou de l'essai incomplète : comptée comme une autre hélice, elle ne fait que relever la fiche ;
+  - S de la batterie illisible : le point 2 n'est pas vérifiable, la fiche reste valable au contrôle 4 (le contrôle 5, lui, est non vérifié).
+
+### Résultats (Windows)
+- `npm run verifier` : passe entièrement. Types et lint 0 erreur, **48 suites, 1525 tests verts**, 6 désactivés (BUG-003, hors de ce ticket), `expo-doctor` 20/20.
+- Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,63 % des branches.
+- Contre-épreuves : 15 modifications du code, 15 détectées. Code restauré.
+- **Non vérifié sur appareil** (aucun écran) ; CI non exécutée ; `expo export` non relancé.
