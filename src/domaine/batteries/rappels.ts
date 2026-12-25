@@ -8,6 +8,7 @@ import type { Batterie } from '../modele/batterie';
 import {
   HEURE_LIMITE_RAPPEL_STOCKAGE,
   HEURE_RAPPEL_STOCKAGE,
+  HEURES_FUTUR_TOLEREES,
   JOURS_AVANT_RAPPEL_STOCKAGE,
   JOURS_AVANT_RAPPEL_STOCKAGE_MAX,
   JOURS_RAPPELS_PLANIFIES,
@@ -27,6 +28,8 @@ type CleCorpsRappel =
   | 'bat.stockage.notif.plusieurs'
   | 'bat.stockage.notif.une_un_jour'
   | 'bat.stockage.notif.plusieurs_un_jour'
+  | 'bat.stockage.notif.une_sans_date'
+  | 'bat.stockage.notif.plusieurs_sans_date'
   | 'bat.gonflee.notif.une'
   | 'bat.gonflee.notif.plusieurs';
 
@@ -38,15 +41,17 @@ export interface RappelBatteries {
   cleCorps: CleCorpsRappel;
   /**
    * Valeurs à insérer dans le texte. `jours` est la durée de la batterie chargée le plus
-   * récemment : la phrase reste ainsi vraie pour toutes les batteries du groupe.
+   * récemment : la phrase reste ainsi vraie pour toutes les batteries du groupe. `null` si l'une
+   * d'elles n'a pas de date de charge fiable : le texte ne cite alors aucune durée.
    */
-  valeurs: { n: number; jours: number };
+  valeurs: { n: number; jours: number | null };
   batterieIds: string[];
 }
 
 interface Echeance {
   id: string;
-  jourCharge: number;
+  /** `null` si la date de charge n'est pas fiable. */
+  jourCharge: number | null;
   /** Premier jour où la batterie figure dans un rappel. */
   jourRappel: number;
   instant_ms: number;
@@ -65,16 +70,26 @@ export function joursAvantRappelValides(reglage: number | null): number {
 /**
  * Échéance d'une batterie : `chargee_depuis` + X jours du calendrier, à la même heure locale.
  * Après 21 h, le rappel attend le lendemain (pas de notification la nuit).
- * `null` si la batterie n'est pas chargée ou si la date est illisible.
+ * `null` si la batterie n'est pas chargée.
+ *
+ * Date illisible, ou à plus de 24 h dans le futur (horloge du téléphone déréglée, ticket 037) :
+ * la batterie est déjà échue, donc rappelée au prochain créneau de 18 h. La date n'est pas ramenée
+ * à `maintenant` : le rappel serait repoussé à chaque ouverture de l'appli.
  */
 function calculerEcheance(
   batterie: BatterieARappeler,
   joursAvantRappel: number,
+  maintenant_ms: number,
   fuseau: Fuseau,
 ): Echeance | null {
   if (batterie.chargee_depuis === null) return null;
   const chargee_ms = Date.parse(batterie.chargee_depuis);
-  if (Number.isNaN(chargee_ms)) return null;
+  if (
+    Number.isNaN(chargee_ms) ||
+    chargee_ms > maintenant_ms + HEURES_FUTUR_TOLEREES * MS_PAR_HEURE
+  ) {
+    return { id: batterie.id, jourCharge: null, jourRappel: -Infinity, instant_ms: -Infinity };
+  }
 
   const charge = fuseau.versLocal(chargee_ms);
   const jourEcheance = charge.jour + joursAvantRappel;
@@ -90,14 +105,16 @@ function calculerEcheance(
 function choisirTextes(
   type: TypeRappel,
   n: number,
-  jours: number,
+  jours: number | null,
 ): Pick<RappelBatteries, 'cleTitre' | 'cleCorps'> {
   const nombre = n === 1 ? 'une' : 'plusieurs';
   if (type === 'gonflee') {
     return { cleTitre: 'bat.gonflee.notif.titre', cleCorps: `bat.gonflee.notif.${nombre}` };
   }
+  const cleTitre = 'bat.stockage.notif.titre';
+  if (jours === null) return { cleTitre, cleCorps: `bat.stockage.notif.${nombre}_sans_date` };
   return {
-    cleTitre: 'bat.stockage.notif.titre',
+    cleTitre,
     cleCorps:
       jours === 1 ? `bat.stockage.notif.${nombre}_un_jour` : `bat.stockage.notif.${nombre}`,
   };
@@ -129,7 +146,8 @@ function planifierType(
     if (moment_ms <= maintenant_ms) continue;
 
     const n = echues.length;
-    const jours = Math.min(...echues.map((e) => jour - e.jourCharge));
+    const joursCharge = echues.map((e) => e.jourCharge).filter((j) => j !== null);
+    const jours = joursCharge.length < n ? null : jour - Math.max(...joursCharge);
     rappels.push({
       type,
       moment: new Date(moment_ms).toISOString(),
@@ -148,7 +166,8 @@ function planifierType(
  *
  * - Heure : 18 h, ou l'heure de l'échéance si elle tombe entre 18 h et 21 h
  *   (jamais de rappel avant X jours complets).
- * - Échéance déjà passée : rappel au prochain créneau à venir, jamais dans le passé.
+ * - Échéance déjà passée, ou date de charge non fiable : rappel au prochain créneau à venir,
+ *   jamais dans le passé.
  * - Les 7 jours partent du premier rappel et non d'aujourd'hui, sinon un délai réglé
  *   à 7 jours ne laisserait presque aucune relance tant que l'appli n'est pas rouverte.
  */
@@ -166,7 +185,7 @@ export function planifierRappels(options: {
     planifierType(
       type,
       concernees
-        .map((batterie) => calculerEcheance(batterie, joursAvantRappel, fuseau))
+        .map((batterie) => calculerEcheance(batterie, joursAvantRappel, maintenant.getTime(), fuseau))
         .filter((echeance) => echeance !== null),
       maintenant.getTime(),
       fuseau,

@@ -92,6 +92,9 @@ export const HEURE_RAPPEL_STOCKAGE = 18;
 /** Une échéance après cette heure locale est rappelée le lendemain [P] (BAT-5) : rien la nuit. */
 export const HEURE_LIMITE_RAPPEL_STOCKAGE = 21;
 
+/** Une date de charge plus loin dans le futur n'est pas fiable [P] : la batterie est rappelée sans attendre. */
+export const HEURES_FUTUR_TOLEREES = 24;
+
 /** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
 export const CHIFFRES_NUMERO_BATTERIE = 2;
 
