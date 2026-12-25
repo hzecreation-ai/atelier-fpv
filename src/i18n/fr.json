@@ -2,5 +2,140 @@
   "accueil": {
     "titre": "Atelier FPV",
     "provisoire": "Page provisoire : l'appli est en construction."
+  },
+  "cal": {
+    "poids": {
+      "avec_batterie": "Somme des poids des pièces choisies (moteurs × {{nombre}}, hélices × {{nombre}}) et des divers, batterie comprise.",
+      "sans_batterie": "Somme des poids des pièces choisies (moteurs × {{nombre}}, hélices × {{nombre}}) et des divers, sans la batterie.",
+      "manquant": "Poids total non calculé. Il manque :",
+      "non_comptes": "Non comptés dans le poids, car aucune pièce n'est choisie :"
+    },
+    "prix": {
+      "complet": "Somme des prix des pièces choisies (moteurs × {{nombre}}, hélices × {{nombre}}).",
+      "incomplet": "Prix incomplet : somme des prix connus seulement (moteurs × {{nombre}}, hélices × {{nombre}}).",
+      "manquant": "Aucun prix connu pour ce build.",
+      "divers_non_comptes": "Les divers n'ont pas de prix : ils ne sont pas comptés."
+    },
+    "poussee": {
+      "exacte": "{{nombre}} × {{poussee_g, number}} g : poussée à plein gaz du tableau du moteur, avec cette hélice en {{s}}S. Mesure sur banc : en vol, c'est souvent un peu moins.",
+      "approchee": "{{nombre}} × {{poussee_g, number}} g : valeur approchée. Ton hélice n'a pas pu être retrouvée exactement dans le tableau du moteur en {{s}}S : l'appli prend la plus proche ({{diametre_po, number}} × {{pas_po, number}} pouces, {{pales}} pales). La vraie poussée peut être nettement différente.",
+      "saisie": "{{nombre}} × {{poussee_g, number}} g : poussée d'un seul moteur, que tu as saisie.",
+      "manquante": "Poussée inconnue pour cette combinaison moteur, hélice et batterie. Tu peux saisir la poussée à plein gaz d'un seul moteur, lue sur la fiche du fabricant avec la même hélice et la même tension.",
+      "saisie_libelle": "Poussée maximale d'un seul moteur",
+      "saisie_aide": "À plein gaz, avec ton hélice et ta tension de batterie. N'entre pas le total des quatre moteurs : l'appli multiplie déjà par {{nombre}}.",
+      "saisie_total": "Soit {{total_g, number}} g pour les {{nombre}} moteurs.",
+      "saisie_a_verifier": "Tu as changé le moteur, l'hélice ou la tension depuis cette saisie. Vérifie que cette poussée est toujours la bonne."
+    },
+    "rapport": {
+      "explication": "Poussée maximale estimée ({{poussee_g, number}} g) ÷ poids total avec batterie ({{poids_g, number}} g).",
+      "manquant": "Rapport poussée/poids non calculé. Il manque :"
+    },
+    "courant": {
+      "interpole": "{{courant_a, number(maximumFractionDigits: 2)}} A par moteur en vol stationnaire : courant lu dans le tableau du moteur pour {{poussee_g, number(maximumFractionDigits: 1)}} g de poussée (poids total ÷ {{nombre}}), d'après les mesures les plus proches.",
+      "sous_tableau": "{{courant_a, number(maximumFractionDigits: 2)}} A par moteur en vol stationnaire : valeur approchée. Il faut {{poussee_g, number(maximumFractionDigits: 1)}} g de poussée par moteur (poids total ÷ {{nombre}}), mais le tableau du moteur commence à {{premier_g, number(maximumFractionDigits: 1)}} g. L'appli réduit donc le courant dans la même proportion que la poussée : un calcul simple, plutôt prudent.",
+      "ne_vole_pas": "La poussée maximale estimée ({{poussee_g, number(maximumFractionDigits: 0)}} g) est inférieure au poids total avec batterie ({{poids_g, number(maximumFractionDigits: 0)}} g) : avec ces pièces, ton quad ne pourrait pas décoller.",
+      "manquant": "Courant en vol stationnaire non calculé. Il manque :"
+    },
+    "temps_vol": {
+      "tableau": "Estimation : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). La consommation de la vidéo et du FC n'est pas comptée. Le vent, la température, l'âge de la batterie et ton pilotage changent beaucoup le résultat.",
+      "repli": "Estimation très approximative : le tableau de poussée du moteur manque ou n'est pas utilisable. L'appli compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon la taille d'hélice et le style de vol. Le vrai temps de vol peut être très différent.",
+      "manquant": "Temps de vol non calculé. Il manque :",
+      "style_manquant": "Choisis un style de vol pour estimer le temps de vol.",
+      "correction_invalide": "Temps de vol non calculé : la correction enregistrée pour ce quad n'est pas valable.",
+      "plusieurs_batteries": "Temps de vol non calculé : l'appli ne sait le faire qu'avec une seule batterie dans le build.",
+      "securite": "Ne te fie pas à ce temps pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant."
+    },
+    "style_vol": {
+      "calme": "Vol calme",
+      "freestyle": "Freestyle",
+      "course": "Course"
+    },
+    "etiquette": {
+      "insuffisant": "Insuffisant",
+      "juste": "Juste",
+      "tranquille": "Tranquille / cinéma",
+      "freestyle": "Freestyle",
+      "tres_nerveux": "Très nerveux (freestyle musclé / course)"
+    },
+    "qualite": {
+      "exacte": "estimation",
+      "approchee": "estimation approchée",
+      "saisie": "estimation d'après ta saisie",
+      "tres_approximative": "estimation très approximative",
+      "manquante": "donnée manquante"
+    },
+    "manquant": {
+      "piece": "pièce non choisie",
+      "quantite": "quantité",
+      "poids_g": "poids",
+      "prix_centimes": "prix",
+      "poussee": "tableau de poussée pour cette hélice et cette tension",
+      "diametre_po": "diamètre de l'hélice",
+      "pas_po": "pas de l'hélice",
+      "pales": "nombre de pales",
+      "s": "nombre d'éléments (S)",
+      "capacite_mah": "capacité (mAh)",
+      "courant_a": "courant utilisable dans le tableau de poussée"
+    },
+    "role": {
+      "chassis": "châssis",
+      "moteur": "moteurs",
+      "helice": "hélices",
+      "esc": "ESC",
+      "fc": "FC",
+      "batterie": "batterie",
+      "camera": "caméra",
+      "vtx": "VTX",
+      "recepteur": "récepteur",
+      "divers": "divers"
+    }
+  },
+  "bat": {
+    "etat": {
+      "bonne": "Bonne",
+      "a_surveiller": "À surveiller",
+      "gonflee": "Gonflée",
+      "retiree": "Retirée",
+      "a_surveiller.aide": "Par exemple : léger gonflement, chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute.",
+      "gonflee.badge": "Gonflée : ne plus utiliser",
+      "gonflee.alerte": "Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle.",
+      "retiree.badge": "Retirée"
+    },
+    "liste": {
+      "masquees": {
+        "info": "Les batteries gonflées ou retirées ne sont plus proposées."
+      }
+    },
+    "stockage": {
+      "notif": {
+        "titre": "Batteries à mettre en stockage",
+        "une": "1 batterie chargée depuis {{jours}} jours : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs": "{{n}} batteries chargées depuis {{jours}} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "une_un_jour": "1 batterie chargée depuis 1 jour : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs_un_jour": "{{n}} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant)."
+      },
+      "reglage": {
+        "aide": "Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai."
+      },
+      "marquer": "Marquer chargée",
+      "marquee_stockage": "Mise en stockage"
+    },
+    "gonflee": {
+      "notif": {
+        "titre": "Batterie gonflée : ne plus utiliser",
+        "une": "1 batterie gonflée est encore notée chargée. Ne la remets pas sur le chargeur et ne vole plus avec. Garde-la loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-la en « Retirée ».",
+        "plusieurs": "{{n}} batteries gonflées sont encore notées chargées. Ne les remets pas sur le chargeur et ne vole plus avec. Garde-les loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-les en « Retirée »."
+      }
+    },
+    "fiche": {
+      "cycle_note_plus_chargee": "Cycle {{n}} noté. La batterie n'est plus marquée chargée."
+    },
+    "numero": {
+      "deja_pris": "Tu as déjà une batterie {{numero}}. Avec deux numéros identiques, tu risques de les confondre. Numéro libre : {{libre}}.",
+      "deja_pris_retiree": "Une batterie retirée porte déjà le numéro {{numero}}. Tu peux le réutiliser : pense à enlever l'ancien QR code."
+    },
+    "avertissement": {
+      "general": "Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
+    }
   }
 }

@@ -15,6 +15,17 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 - Tyto Robotics, hypothèses de calcul : https://www.tytorobotics.com/blogs/articles/the-drone-design-loop-for-brushless-motors-and-propellers
 - Calctool, rapports poussée/poids par usage : https://www.calctool.org/machines-and-mechanisms/drone-motor
 
+### Courant et puissance en vol stationnaire (consultées le 2026-12-25)
+Tableaux de banc du fabricant, « pour référence » selon lui.
+- T-Motor P2207 V3, 5 pouces, mesures de 20 à 100 % de gaz (KV1750 : 229,5 g pour 2,3 A à 25,2 V, soit 4,0 g/W) : https://www.ligpower.com/product/p2207-v3-fpv-motor.html
+- T-Motor F1404, 3 à 4 pouces, mesures de 50 à 100 % (de 1,9 à 4,2 g/W à 50 % de gaz selon KV et hélice) : https://www.ligpower.com/product/f1404-kv3800-fpv-motor.html
+- T-Motor M1002, 1S et 2S, hélices de 40 à 50 mm environ, mesures de 10 à 100 % (1,0 à 2,0 g/W à 20 et 30 % de gaz en 1S) : https://www.ligpower.com/product/m1002-fpv-uav-motor.html
+- T-Motor M1002 KV18000, autre page (1,1 à 5,6 g/W à 20 % de gaz : contredit fortement la précédente) : https://www.ligpower.com/product/m1002-fpv-motor.html
+- Oscar Liang, GEPRC Vapor D5 (698 g avec 6S 1100 mAh ; environ 3 min en vol agressif, 4 min en vol plus doux) : https://oscarliang.com/geprc-vapor-d5-o4/
+- Oscar Liang, iFlight CineFlow 5 (environ 685 g avec 6S 1100 mAh ; environ 5 min, style non précisé) : https://oscarliang.com/iflight-cineflow-5/
+- Oscar Liang, BetaFPV Air75 (33,5 g avec 1S 450 mAh ; 5 min 30 à 6 min ; il descend à 3,0-3,1 V) : https://oscarliang.com/betafpv-air75/
+- Deters et al., AIAA 2018-4122, hélices de 30 à 66 mm (sous 1,4 pouce, couple trop faible pour être mesuré avec précision : pas de rendement publié) : https://m-selig.web.engr.illinois.edu/pubs/Deters-et-al-2018-AIAA-Paper-2018-4122.pdf
+
 ## Partage de builds
 - RotorBuilds (exemple de build avec détail des poids) : https://rotorbuilds.com/build/20370
 - Forum IntoFPV, poids des composants : https://intofpv.com/archive/index.php/thread-13221.html
@@ -40,6 +51,10 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 - Planification de build (moteur / hélice / batterie) : https://blog.uavmodel.com/fpv-drone-build-planning-motor-prop-battery-matching-for-freestyle-racing-and-long-range/
 - Oscar Liang, choisir un ESC (courant continu / pointe moins de 10 s ; l'ESC doit tenir le courant moteur+hélice à plein gaz ; pas de marge chiffrée) : https://oscarliang.com/choose-esc-racing-drones/
 - Unmanned Tech, rapport poussée/poids (poids en vol batterie comprise ; poussée de banc souvent optimiste ; 2:1 = minimum de conception ; pas de seuil universel par usage) : https://www.unmannedtechshop.co.uk/fr/blogs/knowledge-base/fpv-drone-thrust-to-weight-ratio-how-to-calculate-twr
+- Oscar Liang, choisir une caméra FPV (largeur entre trous de fixation : standard 28 mm, mini 21 mm, DJI O4 Pro 20 mm, micro 19 mm, nano 14 mm ; caméra trop petite : adaptateur imprimé en 3D ; consulté le 2026-12-25) : https://oscarliang.com/fpv-camera
+- Unmanned Tech, choisir une caméra FPV (mêmes largeurs, standard 26-28 mm ; consulté le 2026-12-25) : https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-choose-the-right-fpv-camera-for-your-build
+- SpeedyBee Mario 5, fiche boutique (châssis « 5 pouces » : hélice de 5,1 pouces au maximum, caméras 19 et 20 mm ; consulté le 2026-12-25) : https://myfpvstore.com/quadcopter-frames/speedybee-mario-5-frame
+- MIT, cours de propulsion, performance des hélices (poussée = coefficient × densité de l'air × vitesse de rotation² × diamètre⁴ ; le coefficient dépend du dessin de l'hélice ; consulté le 2026-12-25) : https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node86.html
 
 ## Sécurité des batteries
 - iFlight, guide charge / stockage / sécurité des lipo (stockage ≈ 3,7–3,85 V par élément ; ne pas descendre sous ≈ 3,5 V en charge, ≈ 3,7 V au repos ; batterie gonflée : ne plus l'utiliser, ne pas percer ni écraser, pas à la poubelle) : https://help.iflight-rc.eu/fpv-lipo-battery-charging-storage-and-safety-guide-790766
@@ -56,11 +71,24 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 |---|---|---|---|---|---|
 | Contrôle ESC (CAL-5 n° 4, H3) : grandeur comparée côté ESC | courant **continu** (pas le burst) | [F] | Oscar Liang, choisir un ESC | à créer (CAL-5) | non |
 | Contrôle ESC : marge | rouge sous 100 % du courant max moteur, orange de 100 à 120 %, OK à 120 % et plus | [P] | usage courant ; aucune source ne chiffre la marge | à créer (CAL-5) | non |
-| Capacité utilisable (section 7, H4) | 80 % (lipo, LiHV, Li-ion) | [P] | cohérent avec iFlight (atterrir ≈ 3,5 V en charge / 3,7 V au repos) ; Li-ion : Oscar Liang | à créer (CAL-4) | non |
+| Capacité utilisable (section 7, H4) | 80 % (lipo, LiHV, Li-ion) | [P] | cohérent avec iFlight (atterrir ≈ 3,5 V en charge / 3,7 V au repos) ; Li-ion : Oscar Liang | 003 (CAL-4) | non |
 | Plages KV par taille d'hélice et S (section 7 bis) | voir tableau 7 bis | [F] | Oscar Liang, tableau hélice / moteur / KV / S | à créer (CAL-5) | non |
 | Seuils d'alerte KV | orange au-dessus du haut de la plage ; rouge au-dessus de + 25 % | [P] | choix du projet | à créer (CAL-5) | non |
 | Tension de stockage affichée | ≈ 3,8 V par élément (lipo), sinon valeur du fabricant | [F] | iFlight, Grepow, HobbyKing | à créer (BAT-5) | non |
-| Délai du rappel de stockage | 2 jours, réglable (D12) | [P] | décision du porteur | à créer (BAT-5) | non |
-| Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | à créer (BAT-4) | non |
-| Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | à créer (CAL-4) | non |
-| Étiquettes poussée/poids (CAL-3) | < 3 juste ; 3–5 tranquille ; 5–8 freestyle ; > 8 course (D11, conservés) | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | à créer (CAL-3) | non |
+| Délai du rappel de stockage | 2 jours par défaut (D12), réglable de 1 à 7 jours | [P] | décision du porteur (défaut) ; bornes : choix du projet | 010, 027 (BAT-5) | non |
+| Heure du rappel de stockage | 18 h locale ; heure de l'échéance entre 18 h et 21 h ; après 21 h, lendemain 18 h | [P] | choix du projet | 010, 027 (BAT-5) | non |
+| Batterie gonflée encore marquée « chargée » | pas de rappel de stockage ; rappel dédié jusqu'à « Retirée » | [P] | choix du projet, d'après la règle « ne plus recharger » (iFlight, HobbyKing) | 010, 027 (BAT-5) | non |
+| « +1 cycle » et marque « chargée » | « +1 » la retire, « -1 » la remet avec sa date d'origine | [P] | choix du projet (cycle compté au retour du vol, D13) | 010, 026 (BAT-3) | non |
+| Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |
+| Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | 010, 024 (BAT-4) | non |
+| Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | 003 (CAL-4) | non |
+| Fourchette du temps de vol | tableau : − 25 / + 15 % ; sous la première mesure : − 25 / + 30 % ; repli : ± 50 % | [P] | choix du projet ; ± 15 % et 50 % : ordres de grandeur annoncés par eCalc ; bas élargi car vidéo et FC ne sont pas comptés et le banc est optimiste (Unmanned Tech) | 003 (CAL-4) | non |
+| Courant sous la première mesure du tableau | droite depuis (0 g, 0 A) | [P] | choix prudent, comparé aux tableaux T-Motor P2207 V3 et M1002 | 003 (CAL-4) | non |
+| Repli sans tableau : puissance en vol stationnaire | 250 W/kg dès 4 pouces ; 300 W/kg en dessous ou diamètre inconnu ; × facteur de style | [P] | ordres de grandeur T-Motor (P2207 V3, F1404, M1002) et temps de vol d'Oscar Liang ; les 170 W/kg d'Omni Calculator sont abandonnés. Whoops : sources contradictoires, à recaler | 003 (CAL-4) | non |
+| Tension nominale dans le repli | 3,7 V par élément, LiHV comprises | [P] | usage courant pour une lipo ; prudent pour une LiHV | 003 (CAL-4) | non |
+| Étiquettes poussée/poids (CAL-3) | < 2 insuffisant (orange) ; 2–3 juste ; 3–5 tranquille / cinéma ; 5–8 freestyle ; > 8 très nerveux (A5) ; bornes : 2 → juste, 3 → tranquille, 5 et 8 → freestyle | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | 002 (CAL-3) | non |
+| Poussée approchée : écart maximal d'hélice (section 7) | diamètre 4 %, pas 15 %, même nombre de pales, même S ; au-delà « manquante » | [P] | choix du projet ; forte influence du diamètre (puissance 4) : MIT [F] | 002 (CAL-3) | non |
+| Poussée saisie par le pilote | poussée d'un seul moteur, × 4 par l'appli | [P] | usage des fiches de fabricants | 002 (CAL-3) | non |
+| Contrôle hélice / châssis (CAL-5 n° 1) | maximum annoncé : orange jusqu'à + 3 %, rouge au-delà ; taille conseillée : non vérifié jusqu'à + 3 %, orange jusqu'à + 10 %, rouge au-delà | [P] | choix du projet ; châssis « 5 pouces » acceptant 5,1 : SpeedyBee Mario 5 | 004, 005 (CAL-5) | non |
+| Largeurs de caméra (CAL-5 n° 7) | nano 14, micro 19, « 20 mm », mini 21, standard 28 mm | [F] | Oscar Liang, Unmanned Tech | 004, 005 (CAL-5) | non |
+| Contrôle caméra / châssis | plus étroite : orange (adaptateur) ; plus large de 1 mm au plus : orange ; au-delà : rouge | [P] | choix du projet ; adaptateur : Oscar Liang | 004 (CAL-5) | non |

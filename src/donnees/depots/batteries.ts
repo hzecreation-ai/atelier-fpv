@@ -1,0 +1,120 @@
+import type { Batterie, EtatBatterie, EvenementBatterie } from '@/domaine/modele/batterie';
+
+import type { BaseSql, ValeurSql } from '../base';
+import {
+  decoderLigne,
+  decoderLignes,
+  exigerExistence,
+  inserer,
+  lireLignes,
+  lireParId,
+  modifierLigne,
+  TABLES,
+  type Lecture,
+} from '../tables';
+import type { Saisie } from '../types';
+import { recalculerCharge } from './charge';
+import type { Contexte } from './contexte';
+
+const TABLE = TABLES.batterie;
+
+type Gere = 'id' | 'etat' | 'chargee_depuis' | 'cree_le' | 'modifie_le';
+/** `code` et `numero` sont fournis par l'appelant (règles du domaine, ticket 010). */
+export type NouvelleBatterie = Saisie<Omit<Batterie, Gere>>;
+/** Ni `code` (collé sur la batterie), ni état ou charge (opérations dédiées, avec historique). */
+export type ChangementsBatterie = Partial<Omit<Batterie, Gere | 'code'>>;
+export type BatterieAvecCycles = Batterie & { nombre_cycles: number };
+
+export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
+  function creerDans(tx: BaseSql, batterie: NouvelleBatterie): Promise<Batterie> {
+    const date = maintenant();
+    return inserer(tx, TABLE, {
+      ...batterie,
+      id: nouvelId(),
+      etat: 'bonne',
+      chargee_depuis: null,
+      cree_le: date,
+      modifie_le: date,
+    });
+  }
+
+  /** Note un marquage et en déduit `chargee_depuis`, ensemble ou pas du tout. */
+  function marquer(id: string, type: Exclude<EvenementBatterie['type'], 'etat'>, date: string): Promise<void> {
+    return base.transaction(async (tx) => {
+      const modifie_le = maintenant();
+      await modifierLigne(tx, TABLE, id, { modifie_le });
+      await inserer(tx, TABLES.evenementBatterie, { id: nouvelId(), batterie_id: id, type, date });
+      await recalculerCharge(tx, id, modifie_le);
+    });
+  }
+
+  return {
+    creer: (batterie: NouvelleBatterie) => creerDans(base, batterie),
+    /** Ajout en série (BAT-1) : toutes les batteries ou aucune. */
+    creerSerie: (batteries: NouvelleBatterie[]): Promise<Batterie[]> =>
+      base.transaction(async (tx) => {
+        const creees: Batterie[] = [];
+        for (const batterie of batteries) creees.push(await creerDans(tx, batterie));
+        return creees;
+      }),
+    lire: (id: string) => lireParId(base, TABLE, id),
+    /** Batterie correspondant à un QR scanné, ou `null` si le code est inconnu. */
+    trouverParCode: async (code: string): Promise<Batterie | null> =>
+      (await lireLignes(base, TABLE, 'WHERE code = ?', [code]))[0] ?? null,
+    /**
+     * Toutes les batteries, y compris gonflées et retirées, dans l'ordre de création.
+     * Une batterie à l'état inconnu est rendue dans `illisibles` : l'écran doit la signaler.
+     */
+    async lister(): Promise<Lecture<BatterieAvecCycles>> {
+      const lignes = await base.lire<Record<string, ValeurSql> & { nombre_cycles: number }>(
+        `SELECT batterie.*,
+           (SELECT COUNT(*) FROM cycle WHERE batterie_id = batterie.id AND annule = 0) AS nombre_cycles
+         FROM batterie ORDER BY cree_le, rowid`,
+      );
+      return decoderLignes(lignes, (ligne) => ({
+        ...decoderLigne(TABLE, ligne),
+        nombre_cycles: ligne.nombre_cycles,
+      }));
+    },
+    modifier: (id: string, changements: ChangementsBatterie) =>
+      modifierLigne(base, TABLE, id, { ...changements, modifie_le: maintenant() }),
+    changerEtat: (id: string, etat: EtatBatterie) =>
+      base.transaction(async (tx) => {
+        const date = maintenant();
+        await modifierLigne(tx, TABLE, id, { etat, modifie_le: date });
+        await inserer(tx, TABLES.evenementBatterie, {
+          id: nouvelId(),
+          batterie_id: id,
+          type: 'etat',
+          date,
+          valeur: etat,
+        });
+      }),
+    /**
+     * Le marquage est toujours noté ; si `depuis` précède un cycle ou une mise en stockage,
+     * la batterie reste non chargée. Une date illisible est refusée (`RangeError`).
+     */
+    marquerChargee: async (id: string, depuis: string = maintenant()): Promise<void> =>
+      marquer(id, 'chargee', new Date(depuis).toISOString()),
+    marquerEnStockage: (id: string) => marquer(id, 'stockage', maintenant()),
+    /** Du plus ancien au plus récent (ordre des fonctions du domaine). */
+    listerEvenements: (id: string) =>
+      lireLignes(base, TABLES.evenementBatterie, 'WHERE batterie_id = ? ORDER BY date, rowid', [id]),
+    /**
+     * Supprime une batterie saisie par erreur. Si elle a des cycles (même annulés) ou des mesures,
+     * rien n'est effacé (`'refusee'`) : l'écran propose alors l'état « retirée ».
+     */
+    supprimer: (id: string): Promise<'supprimee' | 'refusee'> =>
+      base.transaction(async (tx) => {
+        await exigerExistence(tx, TABLE, id);
+        const renvois = await tx.lire(
+          `SELECT 1 FROM cycle WHERE batterie_id = ?
+           UNION ALL SELECT 1 FROM resistance_interne WHERE batterie_id = ? LIMIT 1`,
+          [id, id],
+        );
+        if (renvois.length > 0) return 'refusee';
+        await tx.executer('DELETE FROM batterie WHERE id = ?', [id]);
+        return 'supprimee';
+      }),
+  };
+}

@@ -1,0 +1,185 @@
+/**
+ * Rappels sur les batteries restées chargées (BAT-5, D12, architecture §9, ADR 0008).
+ *
+ * Fonctions pures : elles disent quoi planifier, `src/rappels` (ticket 027) s'en charge
+ * en annulant puis replanifiant tout à chaque changement et à chaque ouverture.
+ */
+import type { Batterie } from '../modele/batterie';
+import {
+  HEURE_LIMITE_RAPPEL_STOCKAGE,
+  HEURE_RAPPEL_STOCKAGE,
+  JOURS_AVANT_RAPPEL_STOCKAGE,
+  JOURS_AVANT_RAPPEL_STOCKAGE_MAX,
+  JOURS_RAPPELS_PLANIFIES,
+} from '../parametres';
+import { estProposable } from './etats';
+import { MS_PAR_HEURE, type Fuseau } from './fuseau';
+
+export type BatterieARappeler = Pick<Batterie, 'id' | 'etat' | 'chargee_depuis'>;
+
+/** `gonflee` : rappel à part, car parler de stockage inciterait à remettre la batterie en charge. */
+export type TypeRappel = 'stockage' | 'gonflee';
+
+type CleTitreRappel = 'bat.stockage.notif.titre' | 'bat.gonflee.notif.titre';
+
+type CleCorpsRappel =
+  | 'bat.stockage.notif.une'
+  | 'bat.stockage.notif.plusieurs'
+  | 'bat.stockage.notif.une_un_jour'
+  | 'bat.stockage.notif.plusieurs_un_jour'
+  | 'bat.gonflee.notif.une'
+  | 'bat.gonflee.notif.plusieurs';
+
+export interface RappelBatteries {
+  type: TypeRappel;
+  /** Moment de la notification, ISO 8601 en UTC. */
+  moment: string;
+  cleTitre: CleTitreRappel;
+  cleCorps: CleCorpsRappel;
+  /**
+   * Valeurs à insérer dans le texte. `jours` est la durée de la batterie chargée le plus
+   * récemment : la phrase reste ainsi vraie pour toutes les batteries du groupe.
+   */
+  valeurs: { n: number; jours: number };
+  batterieIds: string[];
+}
+
+interface Echeance {
+  id: string;
+  jourCharge: number;
+  /** Premier jour où la batterie figure dans un rappel. */
+  jourRappel: number;
+  instant_ms: number;
+}
+
+/** Rend le réglage s'il est un nombre entier de jours admis, sinon la valeur par défaut (D12). */
+export function joursAvantRappelValides(reglage: number | null): number {
+  return reglage !== null &&
+    Number.isInteger(reglage) &&
+    reglage >= 1 &&
+    reglage <= JOURS_AVANT_RAPPEL_STOCKAGE_MAX
+    ? reglage
+    : JOURS_AVANT_RAPPEL_STOCKAGE;
+}
+
+/**
+ * Échéance d'une batterie : `chargee_depuis` + X jours du calendrier, à la même heure locale.
+ * Après 21 h, le rappel attend le lendemain (pas de notification la nuit).
+ * `null` si la batterie n'est pas chargée ou si la date est illisible.
+ */
+function calculerEcheance(
+  batterie: BatterieARappeler,
+  joursAvantRappel: number,
+  fuseau: Fuseau,
+): Echeance | null {
+  if (batterie.chargee_depuis === null) return null;
+  const chargee_ms = Date.parse(batterie.chargee_depuis);
+  if (Number.isNaN(chargee_ms)) return null;
+
+  const charge = fuseau.versLocal(chargee_ms);
+  const jourEcheance = charge.jour + joursAvantRappel;
+  const tropTard = charge.heure_ms > HEURE_LIMITE_RAPPEL_STOCKAGE * MS_PAR_HEURE;
+  return {
+    id: batterie.id,
+    jourCharge: charge.jour,
+    jourRappel: tropTard ? jourEcheance + 1 : jourEcheance,
+    instant_ms: fuseau.versInstant({ jour: jourEcheance, heure_ms: charge.heure_ms }),
+  };
+}
+
+function choisirTextes(
+  type: TypeRappel,
+  n: number,
+  jours: number,
+): Pick<RappelBatteries, 'cleTitre' | 'cleCorps'> {
+  const nombre = n === 1 ? 'une' : 'plusieurs';
+  if (type === 'gonflee') {
+    return { cleTitre: 'bat.gonflee.notif.titre', cleCorps: `bat.gonflee.notif.${nombre}` };
+  }
+  return {
+    cleTitre: 'bat.stockage.notif.titre',
+    cleCorps:
+      jours === 1 ? `bat.stockage.notif.${nombre}_un_jour` : `bat.stockage.notif.${nombre}`,
+  };
+}
+
+function planifierType(
+  type: TypeRappel,
+  echeances: readonly Echeance[],
+  maintenant_ms: number,
+  fuseau: Fuseau,
+): RappelBatteries[] {
+  if (echeances.length === 0) return [];
+
+  const premierJour = Math.max(
+    fuseau.versLocal(maintenant_ms).jour,
+    Math.min(...echeances.map((e) => e.jourRappel)),
+  );
+
+  const rappels: RappelBatteries[] = [];
+  // Seul le créneau d'aujourd'hui peut être passé : un jour de marge suffit.
+  for (let jour = premierJour; jour <= premierJour + JOURS_RAPPELS_PLANIFIES; jour += 1) {
+    if (rappels.length === JOURS_RAPPELS_PLANIFIES) break;
+
+    const echues = echeances.filter((e) => e.jourRappel <= jour);
+    const moment_ms = Math.max(
+      fuseau.versInstant({ jour, heure_ms: HEURE_RAPPEL_STOCKAGE * MS_PAR_HEURE }),
+      ...echues.map((e) => e.instant_ms),
+    );
+    if (moment_ms <= maintenant_ms) continue;
+
+    const n = echues.length;
+    const jours = Math.min(...echues.map((e) => jour - e.jourCharge));
+    rappels.push({
+      type,
+      moment: new Date(moment_ms).toISOString(),
+      ...choisirTextes(type, n, jours),
+      valeurs: { n, jours },
+      batterieIds: echues.map((e) => e.id),
+    });
+  }
+  return rappels;
+}
+
+/**
+ * Notifications à planifier, dans l'ordre : au plus une par jour et par type à partir de la
+ * première échéance, avec toutes les batteries déjà échues, sur 7 jours de rappel au plus.
+ * Une batterie retirée, ou dont l'état est inconnu, n'en déclenche aucune.
+ *
+ * - Heure : 18 h, ou l'heure de l'échéance si elle tombe entre 18 h et 21 h
+ *   (jamais de rappel avant X jours complets).
+ * - Échéance déjà passée : rappel au prochain créneau à venir, jamais dans le passé.
+ * - Les 7 jours partent du premier rappel et non d'aujourd'hui, sinon un délai réglé
+ *   à 7 jours ne laisserait presque aucune relance tant que l'appli n'est pas rouverte.
+ */
+export function planifierRappels(options: {
+  batteries: readonly BatterieARappeler[];
+  maintenant: Date;
+  /** Réglage du pilote ; `null` s'il n'a rien réglé. */
+  joursAvantRappel: number | null;
+  fuseau: Fuseau;
+}): RappelBatteries[] {
+  const { batteries, maintenant, fuseau } = options;
+  const joursAvantRappel = joursAvantRappelValides(options.joursAvantRappel);
+
+  const planifier = (type: TypeRappel, concernees: readonly BatterieARappeler[]) =>
+    planifierType(
+      type,
+      concernees
+        .map((batterie) => calculerEcheance(batterie, joursAvantRappel, fuseau))
+        .filter((echeance) => echeance !== null),
+      maintenant.getTime(),
+      fuseau,
+    );
+
+  return [
+    ...planifier(
+      'stockage',
+      batteries.filter(({ etat }) => estProposable(etat)),
+    ),
+    ...planifier(
+      'gonflee',
+      batteries.filter(({ etat }) => etat === 'gonflee'),
+    ),
+  ].sort((a, b) => Date.parse(a.moment) - Date.parse(b.moment));
+}

@@ -32,9 +32,76 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
 
+### Base de données locale (ticket 009)
+Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/donnees/base.test.ts` | transactions (retour arrière au milieu, transactions imbriquées), écritures concurrentes, opération après la fin, transaction bloquée annulée après 10 s d'inactivité, long import non coupé, écriture tardive ou en cours au moment de l’annulation |
+| `tests/donnees/migrations.test.ts` | base vide → toutes les tables, colonnes conformes à `src/donnees/tables.ts`, migration rejouée sans effet, échec au milieu, base plus récente refusée |
+| `tests/donnees/depots.test.ts` | chaque dépôt, contraintes, archivage ou suppression, « +1 / -1 », opérations multi-lignes annulées en entier, valeurs hostiles (SQL dans les champs), JSON abîmé écarté et signalé |
+| `tests/donnees/ouverture.test.ts` | adaptateur expo-sqlite avec un **faux** module natif (branché sur sql.js) : réglages, ouverture unique, nouvel essai après échec |
+| `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
+| `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
+
+### Moteur : poids, prix, poussée, rapport (ticket 002)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/calcul/poids.test.ts` | poids avec et sans batterie, 4 moteurs et 4 hélices, poids ou pièce manquants |
+| `src/domaine/calcul/prix.test.ts` | somme en centimes, prix incomplet, aucun prix connu |
+| `src/domaine/calcul/poussee.test.ts` | exacte, approchée (17 exemples du PO), saisie, manquante |
+| `src/domaine/calcul/rapport.test.ts` | rapport, étiquettes et bornes 2, 3, 5, 8 |
+| `src/domaine/parametres.test.ts` | seuils poussée/poids et écarts d'hélice |
+| `tests/domaine/moteur-builds.test.ts` | builds 3,5 pouces et whoop calculés à la main, limites de 4 % et 15 % des deux côtés, données absurdes (R1, R2) |
+| `tests/domaine/catalogue-assignable.test.ts` | pièces du vrai catalogue assignables à `Piece`, sans champ inconnu (contrôle par `npm run typecheck`), et comptées dans un build |
+| `tests/i18n/textes-calcul.test.ts` | chaque clé rendue par le moteur existe et s'affiche sans trou |
+| `tests/outillage/regle-domaine-pur.test.ts` | complété : `react-i18next`, `require()` et `import()` refusés dans `src/domaine` |
+
+### Moteur : temps de vol (ticket 003)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/calcul/courant.test.ts` | interpolation, point sous le tableau, mesures en désordre ou en double, trop lourd pour voler, mesures absurdes |
+| `src/domaine/calcul/temps-vol.test.ts` | trois styles et fourchettes, repli par puissance moyenne, facteur de correction, données manquantes ou absurdes |
+| `tests/domaine/temps-vol-builds.test.ts` | 5 pouces du vrai catalogue, 3,5 pouces et whoop calculés à la main |
+| `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; `it.failing` = remarque M1 de la revue, `it.skip` = BUG-003 |
+| `tests/i18n/textes-calcul.test.ts` | complété : textes du temps de vol, rappel de sécurité mot pour mot |
+
+### Règles batteries (ticket 010)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/code.test.ts` | alphabet, code valide, collisions, tirage sans biais |
+| `src/qr/contenu.test.ts` | contenu `AFPV:B:<code>`, contenus hostiles ou tronqués refusés |
+| `src/domaine/batteries/cycles.test.ts` | comptage, « -1 » sans effacement, dates égales |
+| `src/domaine/batteries/charge.test.ts` | marque « chargée » après « +1 » / « -1 », toutes les suites de 7 actions |
+| `src/domaine/batteries/etats.test.ts` | états proposés par défaut, badges |
+| `src/domaine/batteries/numeros.test.ts` | séries, doublons, retirées, zéros en tête, passage de 99 à 100 |
+| `src/domaine/batteries/rappels.test.ts` | échéances, créneau de 18 h à 21 h, changements d'heure, fuseaux, 7 jours au plus, parcs tirés au hasard |
+| `src/i18n/batteries.test.ts` | textes assemblés, singulier et pluriel, aucune invitation à recharger une gonflée |
+| `tests/outillage/textes-batteries.test.ts` | bloc `bat` de `fr.json` identique au tableau §6.6 des besoins |
+
+### Raccord de la marque « chargée » (ticket 035)
+Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/donnees/charge.test.ts` | cas du PO en base (sql.js), toutes les suites de 4 actions, dates égales ou passées, échec au milieu sans trace, état inconnu écarté et signalé |
+| `tests/donnees/charge-robustesse.test.ts` | 300 suites d'actions au hasard (graine fixe) comparées à un modèle à part, panne à chaque étape, aucune opération sur la base globale, 200 parcs de la base au rappel de stockage ; 4 cas désactivés pour `BUG-002` (date dans le futur) |
+| `src/domaine/batteries/rappels.test.ts` | complété : aucun rappel pour un état inconnu |
+
+Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
+`node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
+
 ### Catalogue (ticket 005)
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `src/catalogue/verification.test.ts` | **tout le catalogue livré** (schéma, identifiants uniques, source, unités plausibles) ; chaque contrôle détecte bien un cas fautif |
 | `src/catalogue/schema.test.ts` | pièce minimale acceptée dans les neuf catégories ; pièces mal formées refusées |
 | `src/catalogue/chargeur.test.ts` | recherche sans accents ni casse, filtres, pièces retirées, présence de chaque catégorie |
+
+### Cartes tout-en-un (ticket 034, ADR 0011)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/modele/build.test.ts` | `rolesCouverts` et `pieceQuiAssure` : rôle posé, rôle intégré, priorité à la pièce posée à part, données abîmées |
+| `src/domaine/calcul/poids.test.ts`, `prix.test.ts` | complétés : carte comptée une fois, rôle intégré jamais signalé, rôle aussi posé à part compté |
+| `src/catalogue/schema.test.ts`, `verification.test.ts` | complétés : `roles_integres`, `courant_continu_a` et `format` acceptés ou refusés ; poids d'un `fc` jusqu'à 100 g |
+| `tests/domaine/cartes-tout-en-un.test.ts` | whoop avec AIO, AIO avec unité caméra + VTX, AIO avec ESC séparé, calculés à la main ; rôles intégrés absurdes ; types lus par les contrôles 4 et 7 ; pièces du schéma assignables à `Piece` |

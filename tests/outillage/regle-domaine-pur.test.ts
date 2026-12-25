@@ -1,8 +1,8 @@
 /**
  * @jest-environment node
  *
- * Garde-fou d'architecture (§2, ticket 001) : la règle de lint qui garde
- * `src/domaine` pur (sans React, React Native ni Expo) doit rester en place.
+ * Garde-fou d'architecture (§2, tickets 001 et 002) : la règle de lint qui garde
+ * `src/domaine` pur (sans React, React Native, react-i18next ni Expo) doit rester en place.
  * Le texte est analysé avec la configuration réelle du projet (eslint.config.js),
  * sans créer de fichier. Contre-épreuve faite en revue + QA : sans la règle, ce test échoue.
  */
@@ -13,10 +13,14 @@ import { ESLint } from 'eslint';
 const configuration = require('../../eslint.config.js');
 const eslint = new ESLint({ cwd: process.cwd(), overrideConfigFile: true, overrideConfig: configuration });
 
+const REGLES_DU_DOMAINE = ['no-restricted-imports', 'no-restricted-syntax'];
+/** Gravité « erreur » d'ESLint : un simple avertissement ne ferait pas échouer la CI. */
+const ERREUR = 2;
+
 async function importsRefuses(code: string, chemin: string): Promise<string[]> {
   const [resultat] = await eslint.lintText(code, { filePath: chemin });
   return resultat.messages
-    .filter((m) => m.ruleId === 'no-restricted-imports')
+    .filter((m) => m.ruleId !== null && REGLES_DU_DOMAINE.includes(m.ruleId) && m.severity === ERREUR)
     .map((m) => m.message);
 }
 
@@ -29,6 +33,10 @@ const importsInterdits = [
   "import Constants from 'expo-constants';",
   "import { registerRootComponent } from 'expo';",
   "import { Ionicons } from '@expo/vector-icons';",
+  "import { useTranslation } from 'react-i18next';",
+  "import { Trans } from 'react-i18next/TransWithoutContext';",
+  "const { View } = require('react-native');",
+  "void import('react-native');",
 ];
 
 describe('règle de lint « src/domaine reste pur »', () => {
@@ -44,5 +52,6 @@ describe('règle de lint « src/domaine reste pur »', () => {
 
   it('ne s’applique pas en dehors de src/domaine', async () => {
     expect(await importsRefuses("import { View } from 'react-native';", 'src/ui/essai.ts')).toEqual([]);
+    expect(await importsRefuses("const { View } = require('react-native');", 'src/ui/essai.ts')).toEqual([]);
   });
 });

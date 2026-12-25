@@ -120,16 +120,58 @@ Priorités : **M** = indispensable, **S** = souhaitable, **C** = si le temps le 
 
 **CAL-5 (M)** — Je veux être **averti des incompatibilités**, afin d'éviter d'acheter des pièces qui ne vont pas ensemble.
 Contrôles minimum (chacun avec un message en français simple et la raison) :
-1. Hélices plus grandes que ce que le châssis accepte.
+1. Hélices plus grandes que ce que le châssis accepte (règle exacte ci-dessous).
 2. Entraxe des trous moteur différent de celui des bras du châssis.
 3. Entraxe de la pile FC/ESC différent de celui du châssis.
 4. Courant maximal de l'ESC inférieur au courant maximal du moteur + 20 % de marge.
 5. Nombre d'éléments de la batterie (S) hors de la plage acceptée par l'ESC, le FC, le VTX ou le moteur.
 6. KV trop élevé pour la tension et la taille d'hélice (risque de surchauffe), selon le tableau de repères de la section « 7 bis. Repères KV » (ex. 5 pouces : environ 1700–2100 KV en 6S, 2300–2700 KV en 4S). Sans repère pour la combinaison : « non vérifié ».
-7. Taille de caméra (nano / micro / standard) non prévue par le châssis.
+7. Taille de caméra (nano / micro / 20 mm / mini / standard) non prévue par le châssis (règle exacte ci-dessous).
 8. Décharge maximale de la batterie (capacité × C) inférieure au courant maximal total estimé.
 - Chaque alerte a un niveau : « bloquant probable » (rouge) ou « à vérifier » (orange). Aucune n'empêche d'enregistrer (principe 4).
 - Si une donnée manque pour un contrôle, le contrôle est marqué « non vérifié » (et pas « OK »).
+
+**Contrôle 1, hélice et châssis** (PO, 2026-12-25). Deux données différentes : le **maximum annoncé** par le fabricant (`helice_max_po`) et la **taille conseillée** ou nominale (« 5" », `helice_conseillee_po`). Des châssis vendus comme « 5 pouces » annoncent un maximum de 5,1 pouces [F] ; les seuils sont des choix du projet [P]. Écart = (hélice − taille du châssis) ÷ taille du châssis, limites comprises.
+
+| Donnée du châssis | Écart | Résultat |
+|---|---|---|
+| Maximum annoncé (prioritaire) | 0 % ou moins | OK |
+| | jusqu'à 3 % | orange `cal.helice.orange_max` |
+| | plus de 3 % | rouge `cal.helice.rouge_max` |
+| Taille conseillée seulement | 0 % ou moins | OK |
+| | jusqu'à 3 % | non vérifié `cal.helice.non_verifie_conseillee` |
+| | jusqu'à 10 % | orange `cal.helice.orange_conseillee` |
+| | plus de 10 % | rouge `cal.helice.rouge_conseillee` |
+| Aucune, ou diamètre d'hélice inconnu | – | non vérifié `cal.helice.non_verifie` |
+
+| Clé | Texte exact |
+|---|---|
+| `cal.helice.orange_max` | Tes hélices ({helice} pouces) dépassent un peu le maximum annoncé pour ce châssis ({chassis} pouces). Vérifie qu'elles ne touchent ni le châssis ni les autres hélices. |
+| `cal.helice.rouge_max` | Tes hélices ({helice} pouces) sont plus grandes que le maximum annoncé pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.non_verifie_conseillee` | Le fabricant du châssis annonce une taille de {chassis} pouces, sans maximum précis, et tes hélices mesurent {helice} pouces. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié. |
+| `cal.helice.orange_conseillee` | Tes hélices ({helice} pouces) sont plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Vérifie auprès du fabricant qu'elles passent. |
+| `cal.helice.rouge_conseillee` | Tes hélices ({helice} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.non_verifie` | Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié. |
+
+**Contrôle 7, caméra et châssis** (PO, 2026-12-25). Largeur = distance entre les trous de fixation des deux côtés. Largeurs nominales [F] : nano 14 mm, micro 19 mm, « 20 mm » (DJI O4 Pro), mini 21 mm, standard 28 mm. Une caméra plus étroite se monte avec un adaptateur [F]. Seuils et niveaux [P]. On compare les largeurs nominales des formats :
+
+| Cas | Résultat |
+|---|---|
+| Format dans la liste acceptée par le châssis | OK |
+| Sinon, plus étroite que le plus grand format accepté | orange `cal.camera.adaptateur` |
+| Sinon, plus large de 1 mm au plus | orange `cal.camera.serree` |
+| Sinon, plus large de plus de 1 mm | rouge `cal.camera.trop_large` |
+| Format de la caméra ou formats du châssis inconnus | non vérifié |
+
+| Clé | Texte exact |
+|---|---|
+| `cal.camera.adaptateur` | Caméra {camera} plus étroite que ce que prévoit le châssis ({chassis}). Il faudra sans doute un adaptateur ou des cales : vérifie qu'il en existe pour ce châssis. |
+| `cal.camera.serree` | Caméra {camera} un peu plus large que ce que prévoit le châssis ({chassis}). Elle peut ne pas entrer : vérifie la largeur acceptée sur la fiche du châssis. |
+| `cal.camera.trop_large` | Caméra {camera} trop large pour ce châssis ({chassis}). Choisis une caméra plus étroite ou un autre châssis. |
+| `cal.camera.non_verifie_camera` | Donnée manquante : taille de la caméra. Contrôle non vérifié. |
+| `cal.format_camera.nano` / `.micro` / `.20mm` / `.mini` / `.standard` | nano (14 mm) / micro (19 mm) / 20 mm / mini (21 mm) / standard (28 mm) |
+
+Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `docs/design/identite.md` §8.
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 
@@ -163,14 +205,20 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 - Scan → la fiche s'ouvre → un gros bouton « +1 cycle » ; le tout en moins de 5 secondes.
 - Saisie facultative au même endroit : quad utilisé, durée du vol, tension au repos après le vol.
 - Une erreur peut être annulée (« -1 »).
+- « +1 cycle » retire la marque « chargée » : la batterie vient d'être vidée en vol. « -1 » remet la marque, avec sa date d'origine, si c'est ce cycle qui l'avait retirée (PO, 2026-12-25) [P]. Règle unique : une batterie est « chargée » si son dernier marquage est « chargée » (et non « stockage ») et si aucun cycle non annulé n'a été noté depuis.
 
 **BAT-4 (M)** — Je veux noter l'**état** d'une batterie (« bonne », « gonflée », « à surveiller », « retirée »), afin de ne plus voler avec une batterie dangereuse.
 - Une batterie « gonflée » ou « retirée » est mise en évidence (couleur et mention) et n'apparaît plus dans les choix par défaut.
 
 **BAT-5 (M)** — Je veux un **rappel de mise en stockage**, afin de ne pas laisser une batterie chargée trop longtemps.
 - Je peux marquer une batterie « chargée » (au scan ou à la main).
-- Si elle reste « chargée » plus de X jours (X réglable, 2 par défaut — hypothèse, Q6), l'appli envoie une notification sur le téléphone : « 4 batteries chargées depuis 3 jours : pense à les mettre en stockage (≈ 3,8 V par élément) ».
+- Si elle reste « chargée » X jours (X réglable, 2 par défaut, D12), l'appli envoie une notification sur le téléphone (textes exacts : §6.6).
 - La notification marche sans réseau.
+- Précisions du PO (2026-12-25) [P] :
+  - délai réglable de **1 à 7 jours** : au-delà, le rappel ne protège plus une lipo laissée pleine ;
+  - rappel à **18 h**, heure du téléphone, ou à l'heure exacte de l'échéance si elle tombe entre 18 h et 21 h ; échéance après 21 h : rappel le lendemain à 18 h (pas de notification la nuit) ;
+  - batterie **gonflée** et marquée « chargée » : jamais comptée dans le rappel de stockage, qui inciterait à la remettre sur le chargeur. Elle a son propre rappel (`bat.gonflee.notif.*`), aux mêmes échéances et avec la même relance, jusqu'à ce qu'elle passe en « Retirée » ;
+  - batterie **retirée** : aucun rappel.
 
 **BAT-6 (S)** — Je veux noter la **résistance interne** lue sur mon chargeur, afin de voir l'usure progresser.
 - Un petit historique (date, valeur) par batterie.
@@ -207,6 +255,14 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.stockage.notif.titre` | titre de la notification | Batteries à mettre en stockage |
 | `bat.stockage.notif.une` | corps, 1 batterie | 1 batterie chargée depuis {jours} jours : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
 | `bat.stockage.notif.plusieurs` | corps, plusieurs batteries | {n} batteries chargées depuis {jours} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.notif.une_un_jour` | corps, 1 batterie, 1 jour | 1 batterie chargée depuis 1 jour : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.stockage.notif.plusieurs_un_jour` | corps, plusieurs batteries, 1 jour | {n} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). |
+| `bat.gonflee.notif.titre` | titre de la notification, batterie gonflée encore marquée « chargée » | Batterie gonflée : ne plus utiliser |
+| `bat.gonflee.notif.une` | corps, 1 batterie gonflée | 1 batterie gonflée est encore notée chargée. Ne la remets pas sur le chargeur et ne vole plus avec. Garde-la loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-la en « Retirée ». |
+| `bat.gonflee.notif.plusieurs` | corps, plusieurs batteries gonflées | {n} batteries gonflées sont encore notées chargées. Ne les remets pas sur le chargeur et ne vole plus avec. Garde-les loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-les en « Retirée ». |
+| `bat.fiche.cycle_note_plus_chargee` | confirmation du « +1 cycle » si la batterie était marquée « chargée » | Cycle {n} noté. La batterie n'est plus marquée chargée. |
+| `bat.numero.deja_pris` | sous le champ du numéro, sans bloquer | Tu as déjà une batterie {numero}. Avec deux numéros identiques, tu risques de les confondre. Numéro libre : {libre}. |
+| `bat.numero.deja_pris_retiree` | même endroit, si l'autre batterie est retirée | Une batterie retirée porte déjà le numéro {numero}. Tu peux le réutiliser : pense à enlever l'ancien QR code. |
 | `bat.stockage.reglage.aide` | aide du réglage du délai | Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai. |
 | `bat.stockage.marquer` | bouton | Marquer chargée |
 | `bat.stockage.marquee_stockage` | bouton | Mise en stockage |
@@ -215,6 +271,8 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `glossaire.batterie_gonflee` | glossaire dans l'appli | Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec. |
 
 Proposition à valider par le porteur (hors critères actuels de BAT-3, donc **non obligatoire au MVP**) : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». »
+
+Autre proposition à valider par le porteur (PO, 2026-12-25) : `bat.etat.a_surveiller.aide` cite « léger gonflement » et dit d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Texte proposé : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». » Le texte du tableau reste en vigueur jusqu'à sa réponse.
 
 ## 7. Le calcul : données nécessaires, formules et limites
 
@@ -231,14 +289,45 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
 
 **Formules (version simple, expliquée dans l'appli)**
 1. *Poids total* = somme des poids (+ divers).
-2. *Poussée maximale* = 4 × poussée d'un moteur avec cette hélice et cette tension (lue dans le tableau de poussée ; si la combinaison exacte manque, valeur la plus proche signalée comme « approchée »).
+2. *Poussée maximale* = 4 × poussée d'un moteur avec cette hélice et cette tension (lue dans le tableau de poussée ; si la combinaison exacte manque, valeur la plus proche signalée comme « approchée », dans les limites ci-dessous). La valeur saisie par le pilote passe avant le tableau : c'est la poussée d'**un seul** moteur.
 3. *Rapport poussée/poids* = poussée maximale ÷ poids total.
 4. *Temps de vol* (minutes) = capacité utilisable (Ah) ÷ courant moyen (A) × 60, avec :
    - capacité utilisable ≈ 80 % de la capacité (on ne vide pas une lipo) ;
    - courant moyen = courant en vol stationnaire (lu dans le tableau de poussée au point « poids total ÷ 4 » par moteur) × un facteur de style de vol (calme ≈ 1,2 ; freestyle ≈ 2 ; course ≈ 3 — **hypothèses à caler**, Q5).
-   - Si aucun tableau de poussée n'est connu : repli grossier par puissance moyenne par kilo (ex. 170 W/kg pour du vol calme), affiché comme « très approximatif ».
+   - si le vol stationnaire demande moins que la première mesure du tableau : courant réduit dans la même proportion que la poussée ;
+   - Si aucun tableau de poussée n'est connu : repli grossier par puissance moyenne par kilo, selon la taille d'hélice, affiché comme « très approximatif ».
+   - Valeurs et fourchettes : « Règles du temps de vol » ci-dessous.
 5. *Vitesse moteur à vide* ≈ KV × tension (sert au contrôle « KV trop élevé »).
 6. *Courant maximal total* ≈ 4 × courant maximal moteur (sert aux contrôles ESC et batterie).
+
+**Limites de la poussée approchée** (PO, 2026-12-25) [P]
+
+Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces conditions sont remplies ; sinon la poussée est « manquante » et l'appli propose de la saisir.
+
+| Grandeur | Écart maximal (limite comprise) | Exemple accepté | Exemple refusé |
+|---|---|---|---|
+| Nombre d'éléments (S) | aucun | 6S pour 6S | 4S pour 6S |
+| Diamètre | 4 % du diamètre de l'hélice du build | 5,0 pour 5,1 pouces ; 32 pour 31 mm | 3 pour 3,5 pouces ; 35 pour 31 mm |
+| Pas | 15 % du pas de l'hélice du build | 4,1 pour 3,6 pouces | 4,3 pour 3,6 pouces |
+| Nombre de pales | aucun | 3 pour 3 | 2 pour 3 |
+
+- Écarts en pourcentage, et non en pouces, pour valoir aussi bien sur un whoop que sur un 5 pouces. Diamètres en mm convertis en pouces, arrondis à deux décimales (31 mm = 1,22 ; 40 mm = 1,57).
+- Pourquoi si peu sur le diamètre : à vitesse de rotation égale, la poussée varie comme le diamètre puissance 4, avec un coefficient qui dépend du dessin de l'hélice [F] (cours du MIT, voir `docs/sources.md`). 4 % de diamètre représentent donc déjà environ 17 % de poussée. Les seuils eux-mêmes sont un choix du projet [P].
+- Pas ou nombre de pales inconnu pour l'hélice du build : la condition n'est pas vérifiable, le résultat est « approchée » au mieux et la donnée manquante est citée. Diamètre inconnu : poussée « manquante ».
+
+**Règles du temps de vol** (PO, 2026-12-25)
+
+| Cas | Calcul | Fourchette autour de la valeur centrale [P] |
+|---|---|---|
+| Vol stationnaire dans le tableau de poussée | interpolation entre les deux mesures | − 25 % / + 15 % |
+| Vol stationnaire sous la première mesure | droite entre (0 g, 0 A) et cette mesure [P] | − 25 % / + 30 % |
+| Pas de tableau utilisable (repli) | puissance en vol stationnaire par kilo × facteur de style | − 50 % / + 50 % |
+
+- **Repli, puissance en vol stationnaire** [P] : **250 W/kg** pour une hélice de 4 pouces ou plus, **300 W/kg** en dessous (3,5 et 3 pouces, whoops) ou si le diamètre est inconnu. Le facteur de style (1,2 / 2 / 3) s'applique ensuite normalement : le vol calme est donc à 300 ou 360 W/kg. Ces valeurs remplacent l'exemple de 170 W/kg, trop optimiste pour nos quads.
+- **Tension** : 3,7 V par élément (tension nominale d'une lipo). Gardée aussi pour les LiHV, par prudence.
+- **Pourquoi une droite et pas une loi en puissance 1,5** : la théorie (poussée ∝ vitesse², puissance ∝ vitesse³) suppose un rendement constant. Sur les tableaux T-Motor qui descendent à 20 % de gaz [F], la loi en puissance 1,5 donne un courant trop faible de 15 à 55 %, donc un temps trop long. La droite surestime le courant sur un moteur de 5 pouces (+ 33 à + 64 %) et tombe juste à ± 11 % environ sur un moteur de whoop.
+- **Pourquoi un bas de fourchette plus large** : les tableaux ne comptent pas la consommation de la vidéo et du FC, et les mesures de banc sont souvent optimistes. Le bas est volontairement prudent, pour ne pas pousser à trop décharger la batterie.
+- Détail des mesures et exemples chiffrés : `docs/tickets/003-moteur-temps-de-vol.md`.
 
 **Limites à afficher** : vent, température, âge de la batterie, style de pilotage et poids réel changent beaucoup le résultat. Le temps de vol réel (version suivante, VOL-3) servira à recaler l'estimation pour chaque quad.
 
