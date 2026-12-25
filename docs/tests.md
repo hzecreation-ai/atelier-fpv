@@ -76,8 +76,14 @@ Durée de `revue-robustesse` : environ 40 s. Nom du fichier : à rejouer dans pl
 | `src/domaine/calcul/courant.test.ts` | interpolation, point sous le tableau, mesures en désordre ou en double, trop lourd pour voler, mesures absurdes |
 | `src/domaine/calcul/temps-vol.test.ts` | trois styles et fourchettes, repli par puissance moyenne, facteur de correction, données manquantes ou absurdes |
 | `tests/domaine/temps-vol-builds.test.ts` | 5 pouces du vrai catalogue, 3,5 pouces et whoop calculés à la main |
-| `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; `it.failing` = remarque M1 de la revue, `it.skip` = BUG-003 |
+| `tests/domaine/temps-vol-revue.test.ts` | tests de la revue : recalculs à la main (trois styles, bas et haut), limites exactes du poids, 12 valeurs absurdes par donnée, 5 000 builds tirés au hasard (graine fixe), plein gaz mesuré deux fois ; remarques M1 et M2 et BUG-003, corrigés au 038 |
 | `tests/i18n/textes-calcul.test.ts` | complété : textes du temps de vol, rappel de sécurité mot pour mot |
+
+### Robustesse du moteur (ticket 038, BUG-003)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/robustesse-moteur.test.ts` | exemples du PO : quad au-delà du tableau, résultat non calculable, contrôles 4 et 8 sans le S de la batterie ou avec une hélice incomplète, repli sur quatre vols de whoops |
+| `tests/domaine/structure-abimee.test.ts` | pièce, `caracteristiques`, tableaux et mesures remplacés par 10 formes de JSON abîmé, pour chaque rôle : aucune exception, même résultat que si la donnée était absente |
 
 ### Règles batteries (ticket 010)
 | Fichier | Ce qui est vérifié |
@@ -157,6 +163,6 @@ Aucun test ne remplace la relecture à la source : une valeur plausible mais fau
 | `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
 | `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés) ; chaque message et chaque donnée manquante s'affiche sans trou |
 | `tests/domaine/compatibilite-revue.test.ts` | revue : 3,5 pouces, whoop tout-en-un (et ses variantes) et build volontairement mauvais, calculés à la main ; chaque champ abîmé un par un (jamais « ok », jamais d'alerte inventée ni masquée) ; 0,501 mm refusé ; B1 et I1 corrigés, leurs tests réactivés |
-| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur ; échoue si un cas prévu n'est pas atteint |
+| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038) ; échoue si un cas prévu n'est pas atteint |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.

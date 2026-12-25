@@ -2,19 +2,20 @@
 
 - Taille : S — Écran : non — US : CAL-2 à CAL-5
 - Dépend de : 003, 004. **À passer avant 016.**
-- Statut : à faire
+- Branche : `feature/038-robustesse-moteur`
+- Statut : **en revue**
 
 ## But
 Qu'aucune donnée abîmée ne fasse planter le moteur ni ne donne un chiffre absurde.
 
 ## Critères d'acceptation
-- [ ] BUG-003 : une structure de pièce abîmée (`caracteristiques` à `null`, `points` qui n'est pas une liste…) donne « manquante » ou « non vérifié », jamais une exception, dans le poids, le prix, la poussée, le temps de vol et les 8 contrôles. Les 6 tests désactivés sont réactivés.
-- [ ] M1 de la revue du 003 : une valeur ou une borne de temps de vol qui n'est pas finie et positive donne « manquante ». Les 3 `it.failing` deviennent des `it`.
-- [ ] M2 de la revue du 003 : quad plus lourd que la poussée du tableau alors qu'une poussée saisie plus forte existe. Règle 1 du PO, plus bas.
+- [x] BUG-003 : une structure de pièce abîmée (`caracteristiques` à `null`, `points` qui n'est pas une liste…) donne « manquante » ou « non vérifié », jamais une exception, dans le poids, le prix, la poussée, le temps de vol et les 8 contrôles. Les 6 tests désactivés sont réactivés.
+- [x] M1 de la revue du 003 : une valeur ou une borne de temps de vol qui n'est pas finie et positive donne « manquante ». Les 3 `it.failing` deviennent des `it`.
+- [x] M2 de la revue du 003 : quad plus lourd que la poussée du tableau alors qu'une poussée saisie plus forte existe. Règle 1 du PO, plus bas.
 - [x] Une seule constante de tension nominale par élément (3,7 V), partagée par le 003 et le 004 : `TENSION_NOMINALE_ELEMENT_V`, fait dans le 004.
-- [ ] P1 et P2 de la contre-vérification du 004 : plus aucun « ok » aux contrôles 4 et 8 quand le S de la batterie est inconnu, ni quand une hélice incomplète cache une mesure qui l'interdirait (règles 3 et 4 du PO). `compatibilite-regles.test.ts` est adapté.
-- [ ] Le repli du temps de vol ne change pas (règle 5) ; les quatre vols de whoops de la règle 5 sont ajoutés en tests.
-- [ ] `docs/decoupage.md`, fiche 016 : `cal.temps_vol.securite` affiché en permanence, et `alerte` testée avant `qualite` (M4 de la revue du 003).
+- [x] P1 et P2 de la contre-vérification du 004 : plus aucun « ok » aux contrôles 4 et 8 quand le S de la batterie est inconnu, ni quand une hélice incomplète cache une mesure qui l'interdirait (règles 3 et 4 du PO). `compatibilite-regles.test.ts` est adapté.
+- [x] Le repli du temps de vol ne change pas (règle 5) ; les quatre vols de whoops de la règle 5 sont ajoutés en tests.
+- [x] `docs/decoupage.md`, fiche 016 : `cal.temps_vol.securite` affiché en permanence, et `alerte` testée avant `qualite` (M4 de la revue du 003).
 
 ## Réponses du PO (2026-12-25)
 ### Règle 1 : quad plus lourd que la poussée du tableau [P]
@@ -124,3 +125,32 @@ Les mesures du 008 (330 à 460 W/kg en 75 mm, 500 à 900 en 65 mm) sont faites *
 - Son seul gain serait le temps de vol, justement là où le banc s'accorde mal avec les vols : à décider **après** la vérification ci-dessus.
 - Règle si on le fait un jour : une mesure sans les gaz ne vaut jamais 100 %. Elle ne donne ni poussée maximale ni tableau exact ; son courant compte seulement comme une mesure, et peut servir au vol stationnaire.
 - Le moteur, lui, continue d'accepter une mesure du pilote aux gaz illisibles (004).
+
+## Réalisation (2026-12-25)
+### Ce qui change
+- **BUG-003** : `pieceLisible` (`modele/build.ts`). Une pièce illisible vaut une pièce absente : elle n'assure aucun rôle, le poids est « manquante » et le prix incomplet. Des caractéristiques illisibles valent des caractéristiques vides. Un tableau ou une mesure illisible est ignoré.
+- **Règle 1** (`courant.ts`) : `lecture: 'au_dela_tableau'`, sans valeur, `manquants` vide. Une décimale si les deux poussées s'affichent pareil : le paramètre `maximumFractionDigits` remplace celui du texte, qui reste mot pour mot.
+- **Règle 2** (`temps-vol.ts`) : valeur et bornes contrôlées à la fin, pour le tableau et le repli. Un poids total infini ou nul est écarté avant l'alerte « ne vole pas ».
+- **Règles 3 et 4** (`courant-max.ts`, `electrique.ts`) : `okPossible` faux sans le S ; hélice « même », « autre » ou « inconnue ».
+- **Règle 5** : aucun changement de code, quatre vols en tests.
+- Les trois textes sont copiés de la fiche par script. Fiche 016 de `docs/decoupage.md` complétée.
+
+### Exemples du PO
+Tous tombent juste, sans ajustement.
+
+### Tests existants modifiés
+- `compatibilite-regles.test.ts` (QA) : ses règles réécrites à part suivaient les anciennes lectures. Sans le S de la batterie, la fiche ne permet plus un ok. Le tirage ajoute deux essais au pas effacé, dont un d'un autre diamètre, et une fonction `comparer` rend les trois réponses de la règle 4. Les 40 000 builds sont d'accord avec le moteur.
+- `courant-max.test.ts` : hélice inconnue et S du build inconnu, 3 tests adaptés, 8 cas ajoutés.
+- `courant.test.ts` et le test M2 de `temps-vol-revue.test.ts` : attendaient le repli au-delà du tableau.
+- `temps-vol-revue.test.ts` : les 3 `it.failing` et les 6 tests BUG-003 sont actifs. Son tirage vérifie aussi qu'on n'est jamais « au-delà du tableau » sans poussée saisie.
+
+### Points ouverts
+1. **Tableau dont le courant à plein gaz est illisible, avec une poussée saisie.** Si le poids tombe entre la dernière mesure complète et la plus forte poussée lisible, la condition de la règle 1 n'est pas remplie : le repli reste, comme avant. Le temps peut donc encore remonter avec le poids dans ce seul cas. À trancher par le PO.
+2. **Poids, poussée et rapport démesurés** (1e305 g) : la règle 2 ne parle que du temps de vol. Ces trois résultats peuvent encore être infinis, ou nuls pour une valeur infime. Aucun texte n'est prévu ; un contrôle à la saisie (014) et à l'import suffirait.
+3. Une ligne de build elle-même illisible (`null` dans `lignes`) n'est pas couverte : BUG-003 porte sur les pièces.
+
+### Résultats (Windows)
+- `npm run verifier` : passe entièrement. Types et lint 0 erreur, **56 suites, 2143 tests verts**, aucun désactivé (les `it.failing` restants sont ceux du 011), `expo-doctor` 20/20.
+- Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,64 % des branches.
+- Contre-épreuves : 14 modifications du code, 14 détectées. Code restauré.
+- **Non vérifié sur appareil** (aucun écran) ; CI non exécutée ; `expo export` non relancé.
