@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 007, reproduit en test, non essayé sur appareil.
 - Gravité : moyenne. Le contrôle KV alerte déjà sur ces deux builds, mais le contrôle ESC rassure à tort.
-- Statut : **ouvert**, règle tranchée par le PO (2026-12-25), à corriger **après la fusion du 038** (même fichier, `courant-max.ts`).
+- Statut : **en revue** (2026-12-25), règle tranchée par le PO, corrigée après la fusion du 038.
 
 ## Constat
 Emax E3 1404 en 4S avec la HQProp T3.5x2.5x3 et un ESC de 35 A :
@@ -18,7 +18,7 @@ Emax annonce ces maximums à 4S pour de petites hélices. En 3,5 pouces, le cour
 Si un essai avec la même hélice existe à **moins** de S que le build, la fiche ne vaut que « minimum » : « non vérifié », jamais « ok ».
 
 ## Test reproducteur
-`tests/domaine/catalogue-builds-3-5-pouces.test.ts`, « BUG-008 » (`it.failing`).
+`tests/domaine/catalogue-builds-3-5-pouces.test.ts`, « BUG-008 » (`it.failing` à l'origine, test normal depuis la correction).
 
 ## Réponse du PO (2026-12-25) [P]
 Proposition **acceptée dans son principe, élargie**. Telle quelle, elle a deux défauts :
@@ -51,4 +51,31 @@ Le reste ne change pas : tableau exact d'abord, rouge et orange toujours possibl
 
 Cas sans le catalogue : 6S, `s_max` 6, fiche 50 A, un seul essai, 40 A en 4S avec la même hélice, ESC 65 A → **non vérifié** (avant : ok).
 
-Effet sur les whoops du 008 : à compter après sa fusion.
+Effet sur les whoops du 008 : aucun, voir « Réalisation ».
+
+## Réalisation (2026-12-25)
+- `src/domaine/calcul/courant-max.ts`, `ficheCouvre` : règle du PO, lue par les contrôles 4 et 8. Aucun texte, aucun seuil ajouté.
+- `tests/domaine/catalogue-builds-3-5-pouces.test.ts` : `it.failing` remis en test normal, tous les exemples du tableau ajoutés avec les vraies pièces.
+- `src/domaine/calcul/courant-max.test.ts` : 10 cas ajoutés. Deux cas anciens changés à cause de la règle : « s_max 6, essais en 4S seulement » devient un minimum ; « autre hélice plus forte, à moins de S » reçoit un essai en 6S pour continuer à tester la fiche relevée.
+- `tests/domaine/courant-moteur-po.test.ts` : cas sans le catalogue ajouté. Dans le tirage « données complètes », un moteur sans tableau exact a maintenant un essai au S du build ou plus, ou aucun essai.
+- `tests/domaine/compatibilite-regles.test.ts` : règle réécrite à part, 40 000 builds sans écart.
+
+### Effet sur le catalogue complet (77 moteurs, whoops compris)
+Ancienne et nouvelle règle comparées pour chaque moteur, avec toutes les hélices de sa classe et chaque S de `s_min` à `s_max`. **2 moteurs perdent leur « ok »**, ceux qu'attendait le PO :
+
+| Moteur | S du build | Hélices touchées | Essais publiés | Fiche |
+|---|---|---|---|---|
+| E3 1404 4800KV | 4S | les 17 de 3,5 pouces | 3S seulement | 16,9 A |
+| E3 1404 6000KV | 3S et 4S | les 17 de 3,5 pouces | 2S seulement | 19,8 A |
+
+Aucun whoop touché, aucun « ok » gagné, aucun « ok » manifestement juste retiré : ces deux moteurs n'ont aucun essai à ces tensions.
+
+### Contre-épreuves
+9 altérations de `ficheCouvre` (bornes de S, « tous » ou « un seul », hélice incomparable, repli sur tous les essais, `s_max`, aucun essai, retour à l'ancienne règle) : les 9 font échouer `courant-max.test.ts` et `compatibilite-regles.test.ts`.
+
+### Vérifications
+Types et lint : 0 erreur. **61 suites, 2841 tests verts**. `expo-doctor` 20/20. Construction `expo export` non relancée (aucune dépendance ni fichier d'écran touché).
+
+### Pour la revue
+- Un essai au S du build suffit à valider la fiche, même s'il ne va pas jusqu'à plein gaz : c'est la règle telle qu'écrite.
+- Non vérifié sur appareil : aucun écran n'affiche encore ces contrôles.
