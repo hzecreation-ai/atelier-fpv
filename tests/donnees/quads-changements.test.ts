@@ -191,6 +191,21 @@ describe('annuler un changement', () => {
     await depots.quads.annulerChangement(annulation!);
     expect(await historique()).toEqual([]);
   });
+
+  it.each<[string, () => ReturnType<Geste[1]>]>([
+    ['remplacée', async () => depots.quads.remplacerPiece(await idDe('b'), piece('batterie', 'b2'))],
+    ['retirée', async () => depots.quads.retirerPiece(await idDe('b'))],
+  ])('peser, batterie %s, peser à nouveau, annuler : l’ancienne batterie revient, la dernière pesée reste sans avis', async (_, geste) => {
+    await depots.quads.peser(quadId, 500);
+    const avant = await etat();
+    const { annulation } = await geste();
+    await depots.quads.peser(quadId, 600);
+    const { poids_pese_le } = (await depots.quads.lire(quadId))!;
+    await depots.quads.annulerChangement(annulation!);
+    expect(await etat()).toEqual(avant);
+    expect(await depots.quads.lire(quadId)).toMatchObject({ poids_pese_g: 600, poids_pese_le });
+    expect(await depots.quads.listerPeseesAVerifier()).toEqual(new Set());
+  });
 });
 
 describe('pièce illisible', () => {
