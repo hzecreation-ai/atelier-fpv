@@ -99,16 +99,16 @@ it('contrôle 4 : un « ok » a le S de la batterie, et 20 % de marge sur tout e
   expect(Math.min(ok, incertains)).toBeGreaterThan(1000);
 });
 
-it('les 3 textes du PO sont repris mot pour mot de la fiche', () => {
+it('les 4 textes du PO sont repris mot pour mot de la fiche', () => {
   const fiche = readFileSync(`${process.cwd()}/docs/tickets/038-robustesse-moteur.md`, 'utf8');
   const textes = [...fiche.matchAll(/^`(cal\.\w+\.\w+)` : « (.*) »\r?$/gm)].map(([, cle, texte]) => [cle, texte]);
-  expect(textes.map(([cle]) => cle)).toEqual(['cal.temps_vol.au_dela_tableau', 'cal.temps_vol.non_calculable', 'cal.esc.non_verifie_s']);
+  expect(textes.map(([cle]) => cle)).toEqual(['cal.temps_vol.au_dela_tableau', 'cal.temps_vol.non_calculable', 'cal.esc.non_verifie_s', 'cal.temps_vol.courant_inconnu']);
   for (const [cle, texte] of textes) {
     expect([cle, i18n.getResource('fr', 'translation', cle)]).toEqual([cle, texte]);
   }
 });
 
-/** Passer `it.failing` en `it` après correction. */
+/** Défauts B1, I1 et I2 de la revue, corrigés ensuite. */
 describe('défauts de la revue', () => {
   const sansPiece = (build: BuildResolu, role: string) => ({
     ...build, lignes: build.lignes.map((l) => (l.role === role ? { ...l, piece: null } : l)),
@@ -116,17 +116,17 @@ describe('défauts de la revue', () => {
   const niveaux = (build: BuildResolu, ...controles: string[]) =>
     controlerCompatibilite(build).filter((r) => controles.includes(r.controle)).map((r) => [r.controle, r.niveau]);
 
-  it.failing('B1 : ESC posé à part mais illisible, FC avec ESC intégré : contrôles 3, 4 et 5 non vérifiés', () => {
+  it('B1 : ESC posé à part mais illisible, FC avec ESC intégré : contrôles 3, 4 et 5 non vérifiés', () => {
     expect(niveaux(sansPiece(buildCompatible({ fc: AIO }), 'esc'), 'entraxe_pile', 'esc', 'elements')).toEqual([
       ['entraxe_pile', 'non_verifie'], ['esc', 'non_verifie'], ['elements', 'non_verifie'],
     ]);
   });
 
-  it.failing('B1 : caméra posée à part mais illisible, VTX avec caméra intégrée : contrôle 7 non vérifié', () => {
+  it('B1 : caméra posée à part mais illisible, VTX avec caméra intégrée : contrôle 7 non vérifié', () => {
     expect(niveaux(sansPiece(buildCompatible({ vtx: CAMERA_DU_VTX }), 'camera'), 'camera')).toEqual([['camera', 'non_verifie']]);
   });
 
-  it.failing('I2 : une ligne `null` ne fait pas planter, et le poids n’est pas donné comme complet', () => {
+  it('I2 : une ligne `null` ne fait pas planter, et le poids n’est pas donné comme complet', () => {
     const build = buildCompatible();
     const abime = { ...build, lignes: [...build.lignes, null] } as unknown as BuildResolu;
     expect(controlerCompatibilite(abime)).toHaveLength(8);
@@ -136,7 +136,7 @@ describe('défauts de la revue', () => {
   });
 
   // 4 800 g : 0,312 min par le tableau ; 4 810 g : 0,576 min par le repli. Même sans poussée saisie.
-  it.failing('I1 : courant illisible à plein gaz, le temps ne remonte pas avec le poids', () => {
+  it('I1 : courant illisible à plein gaz, le temps ne remonte pas avec le poids', () => {
     const points = [[50, 600, 9], [75, 1200, 25], [100, 1650, Number.NaN]].map(([gaz_pct, poussee_g, courant_a]) => ({ gaz_pct, poussee_g, courant_a }));
     const temps = (poids_g: number) => {
       const build = buildAvecPiece('chassis', { poids_g: poids_g - 410 });

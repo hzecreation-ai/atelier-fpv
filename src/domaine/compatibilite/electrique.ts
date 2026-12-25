@@ -2,7 +2,7 @@
 import { courantMaxMoteur, type CourantMaxMoteur } from '../calcul/courant-max';
 import { estPositif, sansBruit } from '../calcul/nombres';
 import { nombreUnites } from '../calcul/poids';
-import { type BuildResolu, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
+import { type BuildResolu, lireLignes, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
 import type { Explication } from '../modele/estimation';
 import type { PlageS, PlageTension } from '../modele/piece';
 import {
@@ -24,6 +24,7 @@ import {
   message,
   type MessageControle,
   type NiveauAlerte,
+  nommer,
   resumer,
   type Verdict,
 } from './resultat';
@@ -40,7 +41,7 @@ function sourceCourant({ source }: CourantMaxMoteur): MessageControle[] {
 
 /** Quantité de batteries différente de 1 ou illisible, ou plusieurs lignes de batterie. */
 function aPlusieursBatteries(build: BuildResolu): boolean {
-  const lignes = build.lignes.filter((l) => l.role === 'batterie');
+  const lignes = lireLignes(build).lignes.filter((l) => l.role === 'batterie');
   return lignes.length > 1 || lignes.some((l) => nombreUnites(l) !== 1);
 }
 
@@ -227,6 +228,7 @@ export function controlerElements(build: BuildResolu): Verdict {
     if (!estNombreElements(s)) {
       continue;
     }
+    const { parametres, textes } = nommer(role, piece);
     const { avis, depasseeParLihv } = comparerPlage(s, piece.caracteristiques ?? {}, {
       minFacultatif: role === 'moteur',
       tropBasIncertain,
@@ -235,13 +237,13 @@ export function controlerElements(build: BuildResolu): Verdict {
       manquants.push(manquant(role, piece, 'plage_s'));
     } else if (avis !== 'ok') {
       const { niveau, cle } = alerteElements(role, avis.cas);
-      alertes.push({ niveau, message: message(cle, { s, piece: piece.nom }, { plage: [avis.plage] }) });
+      alertes.push({ niveau, message: message(cle, { s, ...parametres }, { plage: [avis.plage], ...textes }) });
       if (role === 'vtx' && avis.cas === 'limite') {
         remarques.push(message('cal.elements.vtx_regule'));
       }
     }
     if (depasseeParLihv) {
-      remarques.push(message('cal.elements.lihv', { piece: piece.nom }, { plage: [depasseeParLihv] }));
+      remarques.push(message('cal.elements.lihv', parametres, { plage: [depasseeParLihv], ...textes }));
     }
   }
   const verdict = resumer(

@@ -93,6 +93,36 @@ describe('règle 2 : résultat non calculable, avec le tableau comme avec le rep
   });
 });
 
+describe('règle 6 : courant inconnu dans le haut du tableau', () => {
+  /** Tableau de la revue ; `milieu_a` : courant à 1 200 g. */
+  function build(poids_g: number, saisie_g?: number, milieu_a = 25): BuildResolu {
+    const points = [[50, 600, 9], [75, 1200, milieu_a], [100, 1650, NaN]].map(([gaz_pct, poussee_g, courant_a]) => ({ gaz_pct, poussee_g, courant_a }));
+    const piece = moteur([{ helice: { diametre_po: 5.1, pas_po: 3.6, pales: 3 }, s: 6, points }]);
+    const pese = pesant(poids_g, saisie_g);
+    return { ...pese, lignes: pese.lignes.map((l) => (l.role === 'moteur' ? { ...l, piece } : l)) };
+  }
+
+  it.each([[4000, 0.397], [4800, 0.312]])('%s g : par le tableau, %s min', (poids_g, minutes) => {
+    expect(tempsVol(build(poids_g), 'freestyle').valeur).toBeCloseTo(minutes, 3);
+  });
+
+  it.each([[4801, undefined], [4810, undefined], [4810, 3000], [6600, undefined], [6600, 3000]])('%s g, saisie %s : aucun chiffre, courant cité', (poids_g, saisie_g) => {
+    expect({ valeur: undefined, fourchette_min: undefined, ...tempsVol(build(poids_g, saisie_g), 'freestyle') }).toMatchObject({
+      ...SANS_CHIFFRE, manquants: [{ role: 'moteur', donnee: 'courant_a', nom: 'Moteur 2207' }],
+      explication: { cle: 'cal.temps_vol.courant_inconnu', parametres: { poussee_g: poids_g / 4, dernier_g: 1200 } },
+    });
+  });
+
+  it('6 610 g : « ne vole pas » d’abord, puis « au-delà du tableau » avec une saisie', () => {
+    expect(tempsVol(build(6610), 'freestyle').alerte).toBe('ne_vole_pas');
+    expect(tempsVol(build(6610, 3000), 'freestyle').explication.cle).toBe('cal.temps_vol.au_dela_tableau');
+  });
+
+  it('une seule mesure complète : repli, inchangé', () => {
+    expect(tempsVol(build(4810, undefined, NaN), 'freestyle')).toMatchObject({ qualite: 'tres_approximative', valeur: expect.closeTo(0.576, 3) });
+  });
+});
+
 type Modifs = NonNullable<Parameters<typeof buildCompatible>[0]>;
 function controler(controle: Controle, modifs: Modifs) {
   const resultat = controlerCompatibilite(buildCompatible(modifs)).find((r) => r.controle === controle);
@@ -167,6 +197,23 @@ describe('règle 4 : hélice incomplète, build 6S', () => {
     const decharge = (c: number) => controler('decharge', { moteur: { poussee: [essai(6, SANS_PAS, 90, 45)], courant_max_a: 30 }, batterie: { capacite_mah: 1000, c } });
     expect(decharge(150)).toMatchObject({ niveau: 'orange', message: { parametres: { moteurs_a: 180 } } });
     expect(decharge(200)).toMatchObject({ niveau: 'non_verifie', manquants: [{ donnee: 'courant_max_a' }] });
+  });
+});
+
+describe('règle 7 : essai au S illisible, build 6S, contrôle 4', () => {
+  const HELICE = { diametre_po: 5.1, pas_po: 3.6, pales: 3 };
+  const essai = (s: number | undefined, courant_a: number, pas_po = 3.6) => ({ s, helice: { ...HELICE, pas_po }, points: [{ gaz_pct: 100, poussee_g: 900, courant_a }] });
+
+  it.each<[string, object[], number | undefined, number, string, string[]]>([
+    ['45 A, même hélice', [essai(undefined, 45)], 45, 60, 'non_verifie', []],
+    ['45 A, même hélice', [essai(undefined, 45)], 45, 50, 'orange', ['cal.esc.source_fiche']],
+    ['44 A, même hélice', [essai(undefined, 44)], 45, 60, 'ok', ['cal.esc.source_fiche']],
+    ['45 A, autre hélice', [essai(undefined, 45, 4)], 45, 60, 'ok', ['cal.esc.source_fiche']],
+    ['45 A, tableau exact 45 A', [essai(6, 45), essai(undefined, 45)], undefined, 60, 'ok', []],
+  ])('%s, fiche ou tableau, ESC : %#', (_cas, poussee, courant_max_a, courant_continu_a, niveau, complements) => {
+    const obtenu = controler('esc', { moteur: { poussee, courant_max_a }, esc: { courant_continu_a } });
+    expect([obtenu.niveau, obtenu.complements.map((c) => c.cle)]).toEqual([niveau, complements]);
+    expect(obtenu.manquants.map((m) => m.donnee)).toEqual(niveau === 'non_verifie' ? ['courant_max_a'] : []);
   });
 });
 

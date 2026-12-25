@@ -68,7 +68,12 @@ describe('courantMaxMoteur', () => {
     ['aucune mesure lisible, sans fiche', [essai(6, HELICE, [90, -50])], SANS_FICHE, undefined],
     // 5. S d'un essai illisible.
     ['S illisible, plus fort que la fiche', [essai('6', HELICE, [100, 50])], {}, fiche(45, false)],
-    ['S illisible, égal à la fiche', [essai(undefined, HELICE, [100, 45])], {}, fiche(45)],
+    ['S illisible, égal à la fiche', [essai(undefined, HELICE, [100, 45])], {}, fiche(45, false)],
+    ['S illisible, autre hélice, égal à la fiche', [essai(undefined, AUTRE, [100, 45])], {}, fiche(45)],
+    ['S illisible, autre hélice, plus fort que la fiche', [essai(undefined, AUTRE, [100, 50])], {}, fiche(45, false)],
+    ['S illisible, hélice inconnue, égal à la fiche', [essai(undefined, undefined, [100, 45])], {}, fiche(45, false)],
+    ['S illisible, sous la fiche', [essai(undefined, HELICE, [100, 44.9])], {}, fiche(45)],
+    ['S illisible, égal au tableau exact', [essai(undefined, HELICE, [100, 48]), essai(6, HELICE, [100, 48])], {}, tableau(48)],
     ['S non entier, plus fort que le tableau exact', [essai(5.5, AUTRE, [100, 50]), essai(6, HELICE, [100, 48])], {}, tableau(48, false)],
     ['S illisible, sans fiche', [essai(null, HELICE, [100, 50])], SANS_FICHE, undefined],
   ])('%s', (_cas, poussee, moteur, attendu) => {

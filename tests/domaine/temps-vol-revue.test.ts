@@ -222,7 +222,7 @@ describe('bon sens sur 5 000 builds tirés au hasard (graine fixe)', () => {
   const minutes = (build: BuildResolu, style: StyleVol = 'freestyle') => tempsVol(build, style);
 
   it('fourchette ordonnée, styles ordonnés, effet du poids et de la capacité', () => {
-    const vus = { dans_tableau: 0, sous_tableau: 0, repli: 0, ne_vole_pas: 0, au_dela_tableau: 0 };
+    const vus = { dans_tableau: 0, sous_tableau: 0, repli: 0, ne_vole_pas: 0, au_dela_tableau: 0, courant_inconnu: 0 };
     for (let i = 0; i < 5000; i++) {
       const avecTableau = tirage() < 0.8;
       const capacite_mah = entre(200, 6000);
@@ -258,9 +258,9 @@ describe('bon sens sur 5 000 builds tirés au hasard (graine fixe)', () => {
       expect(leger.fourchette_min?.haute).toBeGreaterThanOrEqual(temps[1].fourchette_min?.haute ?? NaN);
     }
     // Sans cela, le tirage pourrait ne passer que par un seul cas de calcul.
-    // Sans poussée saisie, le quad ne vole pas : jamais « au-delà du tableau ».
-    const { au_dela_tableau, ...atteints } = vus;
-    expect(au_dela_tableau).toBe(0);
+    // Sans poussée saisie, le quad ne vole pas : jamais « au-delà du tableau » ; tous les courants sont lisibles.
+    const { au_dela_tableau, courant_inconnu, ...atteints } = vus;
+    expect(au_dela_tableau + courant_inconnu).toBe(0);
     expect(Math.min(...Object.values(atteints))).toBeGreaterThan(200);
   });
 

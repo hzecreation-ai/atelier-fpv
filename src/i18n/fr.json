@@ -45,7 +45,8 @@
       "plusieurs_batteries": "Temps de vol non calculé : l'appli ne sait le faire qu'avec une seule batterie dans le build.",
       "securite": "Ne te fie pas à ce temps pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant.",
       "au_dela_tableau": "Temps de vol non calculé : ton quad demande {{poussee_g, number(maximumFractionDigits: 0)}} g de poussée par moteur rien que pour tenir en l'air, plus que la plus forte mesure du tableau du moteur ({{dernier_g, number(maximumFractionDigits: 0)}} g). Vérifie la poussée que tu as saisie et le poids de tes pièces.",
-      "non_calculable": "Temps de vol non calculé : une des valeurs de ton build est beaucoup trop grande ou trop petite. Vérifie le poids des pièces, la capacité de la batterie et la poussée."
+      "non_calculable": "Temps de vol non calculé : une des valeurs de ton build est beaucoup trop grande ou trop petite. Vérifie le poids des pièces, la capacité de la batterie et la poussée.",
+      "courant_inconnu": "Temps de vol non calculé : ton quad demande {{poussee_g, number(maximumFractionDigits: 0)}} g de poussée par moteur rien que pour tenir en l'air, et le tableau du moteur ne donne plus le courant au-delà de {{dernier_g, number(maximumFractionDigits: 0)}} g. Vérifie le poids de tes pièces."
     },
     "style_vol": {
       "calme": "Vol calme",

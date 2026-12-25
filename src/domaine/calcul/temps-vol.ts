@@ -1,4 +1,4 @@
-import { pieceDuRole, type BuildResolu } from '../modele/build';
+import { lireLignes, pieceDuRole, type BuildResolu } from '../modele/build';
 import type { DonneeManquante, Estimation, Explication } from '../modele/estimation';
 import {
   CAPACITE_UTILISABLE,
@@ -59,8 +59,8 @@ export function tempsVol(build: BuildResolu, style: StyleVol | undefined, facteu
   }
 
   const courant = courantStationnaire(build);
-  if (courant.lecture === 'au_dela_tableau') {
-    return sansValeur(courant.explication);
+  if (courant.lecture === 'au_dela_tableau' || courant.lecture === 'courant_inconnu') {
+    return sansValeur(courant.explication, courant.manquants);
   }
   if (courant.alerte) {
     return { ...sansValeur(courant.explication), alerte: courant.alerte };
@@ -99,7 +99,7 @@ interface BatterieLue {
 
 /** Données utiles de la batterie, ou ce qui empêche de les connaître. */
 function lireBatterie(build: BuildResolu): BatterieLue | { manquants: DonneeManquante[] } {
-  const ligne = build.lignes.find((l) => l.role === 'batterie');
+  const ligne = lireLignes(build).lignes.find((l) => l.role === 'batterie');
   const piece = pieceDuRole(build, 'batterie');
   if (!ligne || !piece) {
     return { manquants: [{ role: 'batterie', donnee: 'piece' }] };

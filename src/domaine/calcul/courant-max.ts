@@ -65,8 +65,9 @@ function lireEssai(tableau: TableauPoussee, helice: Partial<DimensionsHelice> | 
  *    essais avec une autre hélice au même S ou moins ;
  * 2. fiche prévue pour moins de S que le build : elle n'est qu'un minimum ;
  * 3. mesure plus forte avec la même hélice, au même S ou moins : elle l'emporte, comme minimum ;
- * 4. S du build ou d'un essai illisible : ses mesures ne prouvent rien, mais empêchent un « ok »
- *    si elles dépassent la valeur retenue ;
+ * 4. S d'un essai illisible : ses mesures ne prouvent rien, mais empêchent un « ok » si elles
+ *    atteignent la fiche, ou si elles dépassent le tableau exact ou, pour une autre hélice, la fiche
+ *    (ticket 038, règle 7) ;
  * 5. S du build inconnu : la fiche ne vaut peut-être pas pour ce build, jamais de « ok » (ticket 038, règle 3) ;
  * 6. hélice impossible à comparer, au même S ou moins : l'essai relève la fiche comme une autre hélice,
  *    mais empêche un « ok » s'il l'atteint, ou s'il dépasse le tableau exact (ticket 038, règle 4).
@@ -85,26 +86,28 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
   const douteux_a = plusFort(auPlusMemeS.filter((e) => e.helice === 'inconnue').flatMap((e) => e.mesures_a));
   const mesure_a = plusFort(memeHelice.flatMap((e) => e.mesures_a));
   const exact_a = plusFort(memeHelice.filter((e) => e.s === s).flatMap((e) => e.pleinGaz_a));
+  const sansS = essais.filter((e) => e.s === undefined);
+  const sansS_a = plusFort(sansS.flatMap((e) => e.mesures_a));
+  const sansSProche_a = plusFort(sansS.filter((e) => e.helice !== 'autre').flatMap((e) => e.mesures_a));
   const annonce_a = moteur?.courant_max_a;
 
   let retenu: Omit<CourantMaxMoteur, 'okPossible'> | undefined;
   let contredit = false;
   if (exact_a > 0) {
     retenu = mesure_a > exact_a ? { courant_a: mesure_a, source: 'minimum' } : { courant_a: exact_a, source: 'tableau' };
-    contredit = douteux_a > exact_a;
+    contredit = plusFort([douteux_a, sansS_a]) > exact_a;
   } else if (estPositif(annonce_a)) {
     const fiche_a = plusFort([annonce_a, autre_a, douteux_a]);
     const minimum = mesure_a >= fiche_a || !ficheCouvre(s, lireS(moteur?.s_max), essais);
     retenu = { courant_a: plusFort([fiche_a, mesure_a]), source: minimum ? 'minimum' : 'fiche' };
-    contredit = douteux_a >= plusFort([annonce_a, autre_a]);
+    contredit = plusFort([douteux_a, sansSProche_a]) >= plusFort([annonce_a, autre_a]) || sansS_a > fiche_a;
   } else if (mesure_a > 0) {
     retenu = { courant_a: mesure_a, source: 'minimum' };
   }
   if (!retenu) {
     return undefined;
   }
-  const sansS_a = plusFort(essais.filter((e) => s === undefined || e.s === undefined).flatMap((e) => e.mesures_a));
-  const okPossible = s !== undefined && retenu.source !== 'minimum' && !contredit && sansS_a <= retenu.courant_a;
+  const okPossible = s !== undefined && retenu.source !== 'minimum' && !contredit;
   return { ...retenu, okPossible };
 }
 

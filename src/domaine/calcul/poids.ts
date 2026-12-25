@@ -1,4 +1,4 @@
-import { type BuildResolu, type LigneBuild, pieceLisible, rolesCouverts } from '../modele/build';
+import { type BuildResolu, type LigneBuild, lireLignes, pieceLisible, rolesCouverts } from '../modele/build';
 import type { DonneeManquante, Estimation } from '../modele/estimation';
 import type { CategoriePiece } from '../modele/piece';
 import { NOMBRE_MOTEURS } from '../parametres';
@@ -35,7 +35,8 @@ export function nombreUnites(ligne: LigneBuild): number | undefined {
 
 /** Poids total en grammes, avec et sans batterie (besoins §7, formule 1). */
 export function poidsTotal(build: BuildResolu): PoidsTotal {
-  const lignesSansBatterie = build.lignes.filter((l) => l.role !== 'batterie');
+  const { lignes, illisible } = lireLignes(build);
+  const lignesSansBatterie = lignes.filter((l) => l.role !== 'batterie');
   const roles = rolesCouverts(build);
 
   const piecesAbsentes = (indispensables: readonly CategoriePiece[]): DonneeManquante[] =>
@@ -46,10 +47,14 @@ export function poidsTotal(build: BuildResolu): PoidsTotal {
   if (!roles.has('esc') && !roles.has('fc')) {
     manquantsSansBatterie.push({ role: 'esc', donnee: 'piece' });
   }
+  if (illisible) {
+    // Rôle inconnu, donc rangé dans les divers : le poids n'est pas complet.
+    manquantsSansBatterie.push({ role: 'divers', donnee: 'poids_g' });
+  }
 
   return {
     avecBatterie: additionner(
-      build.lignes,
+      lignes,
       [...manquantsSansBatterie, ...piecesAbsentes(['batterie'])],
       'cal.poids.avec_batterie',
     ),
@@ -68,7 +73,7 @@ function additionner(
   const manquants = [...piecesAbsentes];
   let total_g = 0;
   for (const ligne of lignes) {
-    const piece = ligne.role === 'divers' ? { poids_g: ligne.poids_divers_g, nom: ligne.libelle_divers } : pieceLisible(ligne);
+    const piece = ligne.role === 'divers' ? { poids_g: ligne.poids_divers_g, nom: typeof ligne.libelle_divers === 'string' ? ligne.libelle_divers : undefined } : pieceLisible(ligne);
     if (!piece) {
       if (!manquants.some((m) => m.role === ligne.role && m.donnee === 'piece')) {
         manquants.push({ role: ligne.role, donnee: 'piece' });

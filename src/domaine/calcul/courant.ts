@@ -16,9 +16,11 @@ export interface CourantStationnaire extends Estimation {
   alerte?: 'ne_vole_pas';
   /**
    * Position du vol stationnaire par rapport au tableau. « dans_tableau » et « sous_tableau » vont avec
-   * `valeur` et fixent la marge du temps de vol. « au_dela_tableau » : pas de valeur, `manquants` vide.
+   * `valeur` et fixent la marge du temps de vol. Les deux autres n'ont pas de valeur et interdisent le
+   * repli : « au_dela_tableau » (`manquants` vide), et « courant_inconnu », où le tableau donne une
+   * poussée suffisante mais plus le courant (`courant_a` cité).
    */
-  lecture?: 'dans_tableau' | 'sous_tableau' | 'au_dela_tableau';
+  lecture?: 'dans_tableau' | 'sous_tableau' | 'au_dela_tableau' | 'courant_inconnu';
 }
 
 /** Deux mesures au moins : avec une seule, rien ne dit comment le courant varie. */
@@ -33,7 +35,9 @@ const MESURES_MINIMALES = 2;
  *   5 pouces, et juste à ± 11 % environ sur un whoop, où il peut donc être un peu trop faible.
  * - Poussée maximale (saisie comprise) sous le poids : alerte « ne_vole_pas », pas de valeur.
  * - Poids au-delà de la plus forte poussée du tableau, alors que la poussée saisie suffirait :
- *   « au_dela_tableau », pas de valeur (PO, ticket 038).
+ *   « au_dela_tableau », pas de valeur (PO, ticket 038, règle 1).
+ * - Poids au-delà de la plus forte mesure complète, mais pas de la plus forte poussée lisible :
+ *   « courant_inconnu », pas de valeur (règle 6).
  * - Mesure abîmée : ignorée, « approchee ». Mesures incohérentes ou insuffisantes : « manquante ».
  */
 export function courantStationnaire(build: BuildResolu): CourantStationnaire {
@@ -70,12 +74,15 @@ export function courantStationnaire(build: BuildResolu): CourantStationnaire {
   const mesures = mesuresUtilisables(tableau.points);
   const suivante = mesures.findIndex((m) => m.poussee_g >= voulue_g);
   const dernier_g = Math.max(...tableau.points.map((p) => p?.poussee_g).filter(estPositif));
-  if (mesures.length >= MESURES_MINIMALES && voulue_g > dernier_g) {
-    return auDelaDuTableau(voulue_g, dernier_g);
+  const courantManquant = [{ role: 'moteur', donnee: 'courant_a', nom: moteur?.nom }] as const;
+  if (mesures.length < MESURES_MINIMALES) {
+    return manquant(courantManquant);
   }
-  if (mesures.length < MESURES_MINIMALES || suivante === -1) {
-    // Trop peu de mesures, ou courant illisible au-dessus du point cherché.
-    return manquant([{ role: 'moteur', donnee: 'courant_a', nom: moteur?.nom }]);
+  if (voulue_g > dernier_g) {
+    return horsMesures('au_dela_tableau', voulue_g, dernier_g, []);
+  }
+  if (suivante === -1) {
+    return horsMesures('courant_inconnu', voulue_g, mesures[mesures.length - 1].poussee_g, courantManquant);
   }
 
   const sousTableau = suivante === 0 && voulue_g < mesures[0].poussee_g;
@@ -120,15 +127,21 @@ function mesuresUtilisables(points: readonly PointPoussee[]): PointPoussee[] {
   return coherentes ? mesures : [];
 }
 
-function auDelaDuTableau(poussee_g: number, dernier_g: number): CourantStationnaire {
-  // Les deux nombres s'afficheraient pareil : une décimale. i18next passe ce paramètre au format
-  // des nombres, où il remplace le « maximumFractionDigits: 0 » du texte.
-  const memeArrondi = Math.round(poussee_g) === Math.round(dernier_g);
+/** Vol stationnaire hors des mesures : aucun chiffre, et un texte qui dit jusqu'où va le tableau. */
+function horsMesures(
+  lecture: 'au_dela_tableau' | 'courant_inconnu',
+  poussee_g: number,
+  dernier_g: number,
+  manquants: Estimation['manquants'],
+): CourantStationnaire {
+  // Assez de décimales pour que les deux nombres ne s'affichent pas pareil : une en général. i18next
+  // passe ce paramètre au format des nombres, où il remplace le « maximumFractionDigits: 0 » du texte.
+  const decimales = [0, 1, 2, 3, 4, 5, 6].find((d) => poussee_g.toFixed(d) !== dernier_g.toFixed(d)) ?? 7;
   return {
     qualite: 'manquante',
-    manquants: [],
-    explication: { cle: 'cal.temps_vol.au_dela_tableau', parametres: { poussee_g, dernier_g, ...(memeArrondi && { maximumFractionDigits: 1 }) } },
-    lecture: 'au_dela_tableau',
+    manquants,
+    explication: { cle: `cal.temps_vol.${lecture}`, parametres: { poussee_g, dernier_g, ...(decimales > 0 && { maximumFractionDigits: decimales }) } },
+    lecture,
   };
 }
 

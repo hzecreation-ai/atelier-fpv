@@ -1,6 +1,6 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
- * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4), et sans
+ * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7), et sans
  * reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est en entiers : centièmes
  * d'ampère, de volt et de pouce. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
@@ -81,12 +81,13 @@ function comparer(t: Tirage, { helice }: Essai): 'meme' | 'autre' | 'inconnue' {
   return helice === 'meme' ? 'meme' : 'autre';
 }
 
-/** Courant retenu, sa source, et s'il peut justifier un « ok » (004, règle générale ; 038, règles 3 et 4). */
+/** Courant retenu, sa source, et s'il peut justifier un « ok » (004, règle générale ; 038, règles 3, 4 et 7). */
 function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | 'partielle'; sur: boolean } | undefined {
   let exact = 0;
   let fiche = t.fiche_a ?? 0;
   let mesure = 0;
   let douteuse = 0;
+  let douteuseProche = 0;
   let incomparable = 0;
   for (const essai of t.essais) {
     const { s, points } = essai;
@@ -94,6 +95,7 @@ function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | '
     for (const { a = 0, gaz } of points) {
       if (!s || !t.s) {
         douteuse = Math.max(douteuse, a);
+        if (hel !== 'autre') douteuseProche = Math.max(douteuseProche, a);
       } else if (s <= t.s && hel === 'meme') {
         mesure = Math.max(mesure, a);
         const pleinGazLisible = points.every((p) => p.gaz !== 100 || p.a !== undefined);
@@ -111,7 +113,7 @@ function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | '
   if (!fiche) {
     return mesure ? { a: mesure, source: 'partielle', sur: false } : undefined;
   }
-  const atteinte = incomparable >= fiche;
+  const atteinte = Math.max(incomparable, douteuseProche) >= fiche;
   fiche = Math.max(fiche, incomparable);
   const { sMax } = t.plages.moteur;
   const lisibles = t.essais.flatMap(({ s }) => (s ? [s] : []));
