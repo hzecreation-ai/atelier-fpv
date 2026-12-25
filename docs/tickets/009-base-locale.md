@@ -118,3 +118,22 @@ Sécurité : toutes les valeurs passent en paramètres liés, les noms de colonn
 - Types `Batterie`, `Cycle`, `EvenementBatterie` et `EtatBatterie` pris dans le domaine ; doublons supprimés. Architecture §2 : `001.ts`.
 
 Résultats : types et lint 0 erreur, **23 suites, 481 tests verts** (dont 140 pour la base), `expo-doctor` 19/20 (cause connue). Contre-épreuves : `json_valid` retiré → 5 échecs ; ligne illisible non signalée → 3 ; délai retiré → 2 ; délai compté pendant une opération → 1 ; code restauré. Export et essai sur appareil non refaits.
+
+## Contre-vérification (2026-12-25)
+
+**Verdict : vert.** I1 et I2 sont corrigés, aucun nouveau point bloquant. Relu : commit 6ca19f2, après fusion de `develop` (002, 005, 010). Code de production non modifié.
+
+1. [x] **Migration** : `json_valid` sur les 5 colonnes, `NULL` accepté sur les 3 facultatives et refusé sur les 2 obligatoires. Les tests de contraintes passent.
+2. [x] **Lecture** : les 5 listes qui ont du JSON rendent `{ lignes, illisibles }` ; partout ailleurs, une ligne illisible lève `ErreurLigneIllisible`. Aucune perte silencieuse. Une pièce illisible peut aussi être archivée ou réparée (test ajouté).
+3. [x] **Transactions** :
+   - La minuterie n'est armée que si aucune opération n'est en cours : elle ne peut pas couper une écriture. À l'échéance exacte, c'est tout ou rien.
+   - Le code qui continue après l'annulation ne peut plus écrire par la transaction, même pendant la suivante, qui reste saine.
+   - Aucune minuterie ne reste après réussite, échec ou annulation.
+   - **Appel extérieur tardif : donnée partielle possible, risque faible.** L'écriture faite par erreur sur un dépôt global survit seule à l'annulation, et un nouvel essai la répète. Il faut pour cela une faute de code, qui échoue avec une erreur nommée à chaque passage par ce chemin : elle se voit au premier essai. Non bloquant ; à surveiller en revue pour chaque usage d'`enTransaction` (020, 026).
+4. [x] **Types** `Batterie`, `Cycle`, `EvenementBatterie` : pris dans le domaine, plus de doublon ; un champ ajouté au domaine sans colonne fait échouer les types.
+
+**Contre-épreuves** : 13 cassures, au moins une par point, toutes détectées, code restauré. L'une (ne plus attendre l'opération en cours avant d'annuler) passait d'abord inaperçue : test ajouté, puis cassure détectée.
+
+**Résultats** : types et lint 0 erreur ; **30 suites, 647 tests verts** (dont 147 pour la base) ; export Android et iOS réussi, dossier supprimé. `expo-doctor` non relancé (cause connue).
+
+**Toujours non vérifié** : adaptateur expo-sqlite sur appareil, dont `json_valid` ; CI. Les remarques M1 à M7 et BUG-001 restent ouverts.

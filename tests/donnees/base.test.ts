@@ -151,4 +151,79 @@ describe('BaseSql : transaction bloquée', () => {
     expect(await compterLignes(base, 't')).toBe(20);
     expect(jest.getTimerCount()).toBe(0);
   });
+
+  const pause = (ms: number) => new Promise((suite) => setTimeout(suite, ms));
+  const valeurs = async () => (await base.lire<{ v: number }>('SELECT v FROM t ORDER BY v')).map((l) => l.v);
+
+  it('le code qui continue après l’annulation ne peut plus rien écrire, même dans la transaction suivante', async () => {
+    let tardive: Promise<unknown> | undefined;
+    const bloquee = base.transaction(async (tx) => {
+      await inserer(tx, 1);
+      await pause(DELAI_INACTIVITE_MS + 5);
+      tardive = inserer(tx, 2);
+      await tardive;
+    });
+    const verdict = expect(bloquee).rejects.toThrow(ErreurTransactionBloquee);
+    await jest.advanceTimersByTimeAsync(DELAI_INACTIVITE_MS);
+    await verdict;
+
+    const suivante = base.transaction(async (tx) => {
+      await inserer(tx, 3);
+      await pause(10); // l'écriture tardive tombe ici
+      await inserer(tx, 4);
+    });
+    await jest.advanceTimersByTimeAsync(10);
+    await suivante;
+    await expect(tardive).rejects.toThrow('Transaction déjà terminée');
+    expect(await valeurs()).toEqual([3, 4]);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it.each([
+    ['juste avant', -1, [1, 2]],
+    ['au même instant que', 0, []],
+  ])('opération demandée %s l’échéance : tout ou rien', async (_, ecart_ms, attendu) => {
+    lenteur_ms = 50;
+    const transaction = base
+      .transaction(async (tx) => {
+        await inserer(tx, 1);
+        await pause(DELAI_INACTIVITE_MS + ecart_ms);
+        await inserer(tx, 2);
+      })
+      .catch((erreur: unknown) => erreur);
+    await jest.advanceTimersByTimeAsync(DELAI_INACTIVITE_MS * 2);
+    const issue = await transaction;
+    expect(issue instanceof ErreurTransactionBloquee).toBe(attendu.length === 0);
+    expect(await valeurs()).toEqual(attendu);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  it('attendre la transaction parente depuis l’intérieure : tout est annulé', async () => {
+    const bloquee = base.transaction(async (tx) => {
+      await inserer(tx, 1);
+      await tx.transaction(() => inserer(tx, 2));
+    });
+    const verdict = expect(bloquee).rejects.toThrow(ErreurTransactionBloquee);
+    await jest.advanceTimersByTimeAsync(DELAI_INACTIVITE_MS);
+    await verdict;
+    expect(await valeurs()).toEqual([]);
+  });
+
+  it('attend l’opération encore en cours avant d’annuler : elle ne s’écrit pas après coup', async () => {
+    lenteur_ms = 50;
+    const echouee = base.transaction(async (tx) => {
+      void inserer(tx, 1);
+      throw new Error('panne');
+    });
+    const verdict = expect(echouee).rejects.toThrow('panne');
+    await jest.advanceTimersByTimeAsync(100);
+    await verdict;
+    expect(await valeurs()).toEqual([]);
+  });
+
+  it('ne laisse aucune minuterie après une réussite ou un échec ordinaire', async () => {
+    await base.transaction((tx) => inserer(tx, 1));
+    await expect(base.transaction((tx) => inserer(tx, 1))).rejects.toThrow(/UNIQUE/);
+    expect(jest.getTimerCount()).toBe(0);
+  });
 });

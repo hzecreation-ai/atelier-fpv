@@ -489,6 +489,16 @@ describe('JSON abîmé', () => {
     expect(await depots.piecesPerso.supprimer(id)).toBe('supprimee');
   });
 
+  it('archive une pièce illisible encore utilisée, et permet de la réparer', async () => {
+    const { id } = await depots.piecesPerso.creer(MOTEUR);
+    const build = await depots.builds.creer({ nom: 'B' });
+    await depots.builds.poserPiece(build.id, { role: 'moteur', ref_type: 'perso', ref_id: id, quantite: 4 });
+    await abimer('piece_perso', 'caracteristiques', id);
+    expect(await depots.piecesPerso.supprimer(id)).toBe('archivee');
+    await depots.piecesPerso.modifier(id, { caracteristiques: { kv: 1 } });
+    expect(await depots.piecesPerso.lire(id)).toMatchObject({ archive: 1, caracteristiques: { kv: 1 } });
+  });
+
   it('signale aussi pièces de quad, historique et mesures', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' });
     const piece = await depots.quads.ajouterPiece(quad.id, pieceQuad('esc', 'e'));
