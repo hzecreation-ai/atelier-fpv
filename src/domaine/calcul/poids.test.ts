@@ -106,7 +106,7 @@ describe('poidsTotal', () => {
 
   it('carte tout-en-un sans poids : aucun chiffre, et la carte est nommée une seule fois', () => {
     const build = buildAio();
-    const lignes = build.lignes.map((l) => (l.role === 'fc' ? { ...l, piece: { ...l.piece, poids_g: undefined } } : l));
+    const lignes = build.lignes.map((l) => (l.role === 'fc' ? { ...l, piece: { ...l.piece!, poids_g: undefined } } : l));
     const { sansBatterie } = poidsTotal({ ...build, lignes });
     expect(sansBatterie.valeur).toBeUndefined();
     expect(sansBatterie.manquants).toEqual([{ role: 'fc', donnee: 'poids_g', nom: 'AIO' }]);
