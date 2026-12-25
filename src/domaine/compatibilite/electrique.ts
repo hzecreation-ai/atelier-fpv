@@ -10,7 +10,8 @@ import {
   NIVEAUX_COMPATIBILITE,
   NOMBRE_MOTEURS,
   REPERES_KV,
-  TENSIONS_ELEMENT_LIPO_V,
+  TENSION_NOMINALE_ELEMENT_V,
+  TENSIONS_ELEMENT_V,
 } from '../parametres';
 
 import {
@@ -85,16 +86,23 @@ function textePlage(unite: 's' | 'v', { min, max }: { min: Borne; max: Borne }):
 
 type AvisPlage = 'ok' | 'inconnu' | { cas: 'trop' | 'pas_assez' | 'limite'; plage: Explication };
 
+interface ComparaisonPlage {
+  avis: AvisPlage;
+  /** Plage en volts qui convient à une lipo pleine, mais pas à une LiHV pleine. */
+  depasseeParLihv?: Explication;
+}
+
 /**
  * Compare le nombre d'éléments à la plage d'une pièce. Pour chaque borne, le S annoncé par le
  * fabricant l'emporte sur les volts. Une seule borne de S publiée et égale au S de la batterie
- * suffit : la plage la contient forcément. Sinon, une borne inconnue empêche de dire « ok ».
+ * suffit : la plage la contient forcément. Sinon, une borne inconnue empêche de dire « ok »,
+ * sauf le minimum d'un moteur (`minFacultatif`) : il n'a pas de minimum de fonctionnement.
  */
-function comparerPlage(s: number, pieces: PlageS & PlageTension): AvisPlage {
-  const plageS = lirePlage(pieces.s_min, pieces.s_max, estNombreElements);
-  const plageV = lirePlage(pieces.tension_min_v, pieces.tension_max_v, estPositif);
+function comparerPlage(s: number, piece: PlageS & PlageTension, minFacultatif: boolean): ComparaisonPlage {
+  const plageS = lirePlage(piece.s_min, piece.s_max, estNombreElements);
+  const plageV = lirePlage(piece.tension_min_v, piece.tension_max_v, estPositif);
   const volts = (parElement: number) => sansBruit(s * parElement);
-  const { fin_de_vol, nominale, pleine } = TENSIONS_ELEMENT_LIPO_V;
+  const { fin_de_vol, pleine, pleine_lihv } = TENSIONS_ELEMENT_V;
 
   const evaluer = (cote: 'min' | 'max'): AvisPlage => {
     const autre = cote === 'min' ? 'max' : 'min';
@@ -109,10 +117,10 @@ function comparerPlage(s: number, pieces: PlageS & PlageTension): AvisPlage {
       return 'inconnu';
     }
     if (borneV === 'absente') {
-      return plageS[autre] === s ? 'ok' : 'inconnu';
+      return plageS[autre] === s || (cote === 'min' && minFacultatif) ? 'ok' : 'inconnu';
     }
     const plage = textePlage('v', plageV);
-    if (depasse(volts(nominale), borneV)) {
+    if (depasse(volts(TENSION_NOMINALE_ELEMENT_V), borneV)) {
       return { cas, plage };
     }
     return depasse(volts(cote === 'min' ? fin_de_vol : pleine), borneV) ? { cas: 'limite', plage } : 'ok';
@@ -120,7 +128,29 @@ function comparerPlage(s: number, pieces: PlageS & PlageTension): AvisPlage {
 
   const avis = [evaluer('max'), evaluer('min')];
   const alertes = avis.filter((a) => typeof a === 'object');
-  return alertes.find((a) => a.cas !== 'limite') ?? alertes[0] ?? (avis.includes('inconnu') ? 'inconnu' : 'ok');
+  const lihv =
+    plageS.max === 'absente' && typeof plageV.max === 'number' && volts(pleine) <= plageV.max && volts(pleine_lihv) > plageV.max;
+  return {
+    avis: alertes.find((a) => a.cas !== 'limite') ?? alertes[0] ?? (avis.includes('inconnu') ? 'inconnu' : 'ok'),
+    depasseeParLihv: lihv ? textePlage('v', plageV) : undefined,
+  };
+}
+
+/** Niveau et texte selon la pièce : un VTX séparé ou un moteur ne risque pas la même chose qu'une carte. */
+function alerteElements(
+  role: 'esc' | 'fc' | 'vtx' | 'moteur',
+  cas: 'trop' | 'pas_assez' | 'limite',
+): { niveau: NiveauAlerte; cle: string } {
+  if (cas === 'limite') {
+    return { niveau: NIVEAUX_COMPATIBILITE.elements_limite, cle: 'cal.elements.limite' };
+  }
+  if (role === 'vtx') {
+    return { niveau: NIVEAUX_COMPATIBILITE.elements_vtx, cle: `cal.elements.vtx_${cas}` };
+  }
+  if (role === 'moteur' && cas === 'pas_assez') {
+    return { niveau: NIVEAUX_COMPATIBILITE.elements_moteur_pas_assez, cle: 'cal.elements.moteur_pas_assez' };
+  }
+  return { niveau: NIVEAUX_COMPATIBILITE.elements_hors_plage, cle: `cal.elements.${cas}` };
 }
 
 /**
@@ -133,7 +163,7 @@ export function controlerElements(build: BuildResolu): Verdict {
   const couverts = rolesCouverts(build);
   const alertes: { niveau: NiveauAlerte; message: MessageControle }[] = [];
   const manquants: DonneeControle[] = estNombreElements(s) ? [] : [manquant('batterie', batterie, 's')];
-  let vtxEnCause = false;
+  const remarques: MessageControle[] = [];
 
   for (const role of ['esc', 'fc', 'vtx', 'moteur'] as const) {
     const piece = pieceDuRole(build, role);
@@ -146,26 +176,27 @@ export function controlerElements(build: BuildResolu): Verdict {
     if (!estNombreElements(s)) {
       continue;
     }
-    const avis = comparerPlage(s, piece.caracteristiques ?? {});
+    const { avis, depasseeParLihv } = comparerPlage(s, piece.caracteristiques ?? {}, role === 'moteur');
     if (avis === 'inconnu') {
       manquants.push(manquant(role, piece, 'plage_s'));
     } else if (avis !== 'ok') {
-      vtxEnCause ||= role === 'vtx';
-      alertes.push({
-        niveau: avis.cas === 'limite' ? NIVEAUX_COMPATIBILITE.elements_limite : NIVEAUX_COMPATIBILITE.elements_hors_plage,
-        message: message(`cal.elements.${avis.cas}`, { s, piece: piece.nom }, { plage: [avis.plage] }),
-      });
+      const { niveau, cle } = alerteElements(role, avis.cas);
+      alertes.push({ niveau, message: message(cle, { s, piece: piece.nom }, { plage: [avis.plage] }) });
+      if (role === 'vtx' && avis.cas === 'limite') {
+        remarques.push(message('cal.elements.vtx_regule'));
+      }
+    }
+    if (depasseeParLihv) {
+      remarques.push(message('cal.elements.lihv', { piece: piece.nom }, { plage: [depasseeParLihv] }));
     }
   }
-  const verdict = resumer(
+  return resumer(
     alertes,
     manquants,
     message('cal.elements.non_verifie'),
     message('cal.elements.ok', estNombreElements(s) ? { s } : {}),
+    remarques,
   );
-  return vtxEnCause
-    ? { ...verdict, complements: [...(verdict.complements ?? []), message('cal.elements.vtx_regule')] }
-    : verdict;
 }
 
 /** Contrôle 6 : KV trop élevé pour la tension et la taille d'hélice (besoins §7 bis). */

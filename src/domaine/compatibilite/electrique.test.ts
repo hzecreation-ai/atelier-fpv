@@ -57,18 +57,25 @@ describe('contrôle 4 : courant de l’ESC', () => {
 describe('contrôle 5 : nombre d’éléments', () => {
   const plageS = (cle: string, parametres: object) => ({ plage: [{ cle: `cal.plage.${cle}`, parametres }] });
 
+  type Attendu = [niveau: string, cle: string];
+  const ROUGE_TROP: Attendu = ['rouge', 'trop'];
+  const ROUGE_PAS_ASSEZ: Attendu = ['rouge', 'pas_assez'];
+  const TROP: Record<string, Attendu> = { esc: ROUGE_TROP, fc: ROUGE_TROP, vtx: ['orange', 'vtx_trop'], moteur: ROUGE_TROP };
+  const PAS_ASSEZ: Record<string, Attendu> = { esc: ROUGE_PAS_ASSEZ, fc: ROUGE_PAS_ASSEZ, vtx: ['orange', 'vtx_pas_assez'], moteur: ['orange', 'moteur_pas_assez'] };
+
   describe.each(['esc', 'fc', 'vtx', 'moteur'] as const)('plage de « %s »', (role) => {
-    it.each([
-      [3, 5, 'rouge', 'trop'],
+    it.each<[number | undefined, number | undefined, ...Attendu]>([
+      [3, 5, ...TROP[role]],
       [3, 6, 'ok', 'ok'],
       [6, 8, 'ok', 'ok'],
-      [7, 8, 'rouge', 'pas_assez'],
+      [7, 8, ...PAS_ASSEZ[role]],
       // Une seule borne publiée : suffit si elle est égale au S de la batterie ou dépassée.
       [undefined, 6, 'ok', 'ok'],
       [6, undefined, 'ok', 'ok'],
-      [undefined, 5, 'rouge', 'trop'],
-      [7, undefined, 'rouge', 'pas_assez'],
-      [undefined, 8, 'non_verifie', 'non_verifie'],
+      [undefined, 5, ...TROP[role]],
+      [7, undefined, ...PAS_ASSEZ[role]],
+      // Un moteur n'a pas de minimum de fonctionnement.
+      [undefined, 8, ...((role === 'moteur' ? ['ok', 'ok'] : ['non_verifie', 'non_verifie']) as Attendu)],
       [3, undefined, 'non_verifie', 'non_verifie'],
       [undefined, undefined, 'non_verifie', 'non_verifie'],
       // Bornes qui se contredisent : aucune conclusion.
@@ -81,9 +88,11 @@ describe('contrôle 5 : nombre d’éléments', () => {
       }
     });
 
-    it.each(NOMBRES_ILLISIBLES)('borne %s : jamais « ok » ni alerte', (_cas, valeur) => {
+    it.each(NOMBRES_ILLISIBLES)('borne %s : jamais « ok » ni alerte, sauf minimum absent d’un moteur', (_cas, valeur) => {
       expect(controlerElements(buildCompatible({ [role]: { s_min: 3, s_max: valeur } })).niveau).toBe('non_verifie');
-      expect(controlerElements(buildCompatible({ [role]: { s_min: valeur, s_max: 8 } })).niveau).toBe('non_verifie');
+      expect(controlerElements(buildCompatible({ [role]: { s_min: valeur, s_max: 8 } })).niveau).toBe(
+        role === 'moteur' && (valeur === undefined || valeur === null) ? 'ok' : 'non_verifie',
+      );
     });
 
     it('pièce absente : non vérifié', () => {
@@ -110,9 +119,28 @@ describe('contrôle 5 : nombre d’éléments', () => {
     [Number.NaN, 28, 'non_verifie', 'non_verifie'],
     [7, '28', 'non_verifie', 'non_verifie'],
     [28, 7, 'non_verifie', 'non_verifie'],
-  ])('VTX annoncé de %s à %s V avec 6S : %s', (tension_min_v, tension_max_v, niveau, cle) => {
-    const vtx = { s_min: undefined, s_max: undefined, tension_min_v, tension_max_v };
-    expect(controlerElements(buildCompatible({ vtx }))).toMatchObject({ niveau, message: { cle: `cal.elements.${cle}` } });
+  ])('plage de %s à %s V avec 6S : ESC %s ; un VTX n’est jamais rouge', (tension_min_v, tension_max_v, niveau, cle) => {
+    const volts = { s_min: undefined, s_max: undefined, tension_min_v, tension_max_v };
+    expect(controlerElements(buildCompatible({ esc: volts }))).toMatchObject({ niveau, message: { cle: `cal.elements.${cle}` } });
+    const verdict = controlerElements(buildCompatible({ vtx: volts }));
+    expect(verdict).toMatchObject(
+      niveau === 'rouge' ? { niveau: 'orange', message: { cle: `cal.elements.vtx_${cle}` } } : { niveau, message: { cle: `cal.elements.${cle}` } },
+    );
+    expect((verdict.complements ?? []).some((c) => c.cle === 'cal.elements.vtx_regule')).toBe(cle === 'limite');
+  });
+
+  // 6S : 25,2 V pour une lipo pleine, 26,1 V pour une LiHV pleine.
+  it.each([
+    [25.19, 'orange', []],
+    [25.2, 'ok', ['cal.elements.lihv']],
+    [26.09, 'ok', ['cal.elements.lihv']],
+    [26.1, 'ok', []],
+  ])('remarque LiHV, maximum %s V : %s %j', (tension_max_v, niveau, cles) => {
+    const esc = { s_min: 3, s_max: undefined, tension_max_v };
+    const verdict = controlerElements(buildCompatible({ esc }));
+    expect([verdict.niveau, (verdict.complements ?? []).map((c) => c.cle)]).toEqual([niveau, cles]);
+    // Le S annoncé l'emporte sur les volts : pas de remarque.
+    expect(controlerElements(buildCompatible({ esc: { ...esc, s_max: 6 } }))).toMatchObject({ niveau: 'ok', complements: [] });
   });
 
   it('le S annoncé l’emporte sur les volts, borne par borne', () => {
@@ -122,9 +150,9 @@ describe('contrôle 5 : nombre d’éléments', () => {
     const { niveau, message } = controlerElements(
       buildCompatible({ batterie: { s: 1 }, vtx, esc: { s_min: 1 }, fc: { s_min: 1 }, moteur: { s_min: 1 } }),
     );
-    expect(niveau).toBe('rouge');
+    expect(niveau).toBe('orange');
     expect(message).toEqual({
-      cle: 'cal.elements.pas_assez', parametres: { s: 1, piece: 'VTX' }, textes: plageS('v', { min: 7, max: 25 }),
+      cle: 'cal.elements.vtx_pas_assez', parametres: { s: 1, piece: 'VTX' }, textes: plageS('v', { min: 7, max: 25 }),
     });
     // S illisible : les volts ne le remplacent pas.
     expect(controlerElements(buildCompatible({ vtx: { ...vtx, s_max: Number.NaN } })).niveau).toBe('non_verifie');

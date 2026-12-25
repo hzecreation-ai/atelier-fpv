@@ -69,11 +69,21 @@ function estEntraxe(valeur: unknown): valeur is Entraxe_mm {
   return Array.isArray(valeur) && valeur.length === 2 && valeur.every(estPositif);
 }
 
-/** 16 × 19 et 19 × 16 désignent le même perçage. */
-function memeEntraxe(a: Entraxe_mm, b: Entraxe_mm): boolean {
+/** Plus grand écart entre deux perçages ; 16 × 19 et 19 × 16 désignent le même. */
+function ecartEntraxes_mm(a: Entraxe_mm, b: Entraxe_mm): number {
   const [a1, a2] = [...a].sort((x, y) => x - y);
   const [b1, b2] = [...b].sort((x, y) => x - y);
-  return [a1 - b1, a2 - b2].every((ecart) => sansBruit(Math.abs(ecart)) <= TOLERANCE_ENTRAXE_MM);
+  return sansBruit(Math.max(Math.abs(a1 - b1), Math.abs(a2 - b2)));
+}
+
+const sontProches = (a: Entraxe_mm, b: Entraxe_mm) => ecartEntraxes_mm(a, b) <= TOLERANCE_ENTRAXE_MM;
+
+/**
+ * Moteur 16 × 19 sur un châssis 16 × 16 et 19 × 19 : chaque dimension existe sur le châssis, le
+ * montage est probable sans être annoncé.
+ */
+function dimensionsPresentes(moteur: Entraxe_mm, chassis: readonly Entraxe_mm[]): boolean {
+  return moteur.every((dimension) => chassis.some((e) => ecartEntraxes_mm(e, [dimension, dimension]) === 0));
 }
 
 const texteEntraxe = ([largeur_mm, longueur_mm]: Entraxe_mm): Explication => ({
@@ -108,7 +118,7 @@ export function controlerEntraxeMoteur(build: BuildResolu): Verdict {
   // Une valeur illisible reste dans la liste : elle empêche de conclure à une incompatibilité.
   const autres: unknown = autres_entraxes_moteur_mm ?? [];
   const acceptes = [entraxe_moteur_mm, ...(Array.isArray(autres) ? autres : [autres])];
-  const { resultat, valides } = chercher(acceptes, estEntraxe, (e) => estEntraxe(entraxe_mm) && memeEntraxe(e, entraxe_mm));
+  const { resultat, valides } = chercher(acceptes, estEntraxe, (e) => estEntraxe(entraxe_mm) && ecartEntraxes_mm(e, entraxe_mm) === 0);
 
   if (!estEntraxe(entraxe_mm) || resultat === 'inconnu') {
     return {
@@ -121,14 +131,18 @@ export function controlerEntraxeMoteur(build: BuildResolu): Verdict {
     };
   }
   const textes = { moteur: [texteEntraxe(entraxe_mm)], chassis: valides.map(texteEntraxe) };
-  return resultat === 'trouve'
-    ? { niveau: 'ok', message: message('cal.entraxe_moteur.ok', {}, { moteur: textes.moteur }) }
+  if (resultat === 'trouve') {
+    return { niveau: 'ok', message: message('cal.entraxe_moteur.ok', {}, { moteur: textes.moteur }) };
+  }
+  return valides.some((e) => sontProches(e, entraxe_mm)) || dimensionsPresentes(entraxe_mm, valides)
+    ? { niveau: NIVEAUX_COMPATIBILITE.entraxe_moteur_proche, message: message('cal.entraxe_moteur.proche', {}, textes) }
     : { niveau: NIVEAUX_COMPATIBILITE.entraxe_moteur, message: message('cal.entraxe_moteur.different', {}, textes) };
 }
 
 /**
- * Contrôle 3 : entraxe de la pile FC/ESC. Porte sur les pièces physiques (ADR 0011) : un rôle
- * intégré est déjà contrôlé avec sa carte. Un VTX choisi est contrôlé aussi, à un niveau moindre.
+ * Contrôle 3 : entraxe du FC et de l'ESC. Porte sur les pièces physiques (ADR 0011) : un rôle
+ * intégré est déjà contrôlé avec sa carte. Un VTX se fixe souvent ailleurs : s'il diffère, simple
+ * remarque, et son entraxe n'est jamais réclamé.
  */
 export function controlerEntraxePile(build: BuildResolu): Verdict {
   const chassis = pieceDuRole(build, 'chassis');
@@ -136,39 +150,51 @@ export function controlerEntraxePile(build: BuildResolu): Verdict {
   const couverts = rolesCouverts(build);
   const alertes: { niveau: NiveauAlerte; message: MessageControle }[] = [];
   const manquants: DonneeControle[] = [];
+  const comparer = (entraxe: Entraxe_mm) => chercher(entraxes_pile_mm, estEntraxe, (e) => sontProches(e, entraxe));
+  const different = (cle: string, nom: string, entraxe: Entraxe_mm, valides: readonly Entraxe_mm[]) =>
+    message(cle, { piece: nom }, { entraxe: [texteEntraxe(entraxe)], chassis: valides.map(texteEntraxe) });
   let chassisInconnu = chercher(entraxes_pile_mm, estEntraxe, () => false).valides.length === 0;
 
-  for (const role of ['fc', 'esc', 'vtx'] as const) {
+  const [fc_mm, esc_mm] = (['fc', 'esc'] as const).map((role): Entraxe_mm | undefined => {
     const piece = pieceDuRole(build, role);
-    if (!piece) {
-      if (role !== 'vtx' && !couverts.has(role)) {
-        manquants.push(manquant(role, undefined, 'piece'));
+    const entraxe = piece?.caracteristiques?.entraxe_mm;
+    if (!piece || !estEntraxe(entraxe)) {
+      if (piece || !couverts.has(role)) {
+        manquants.push(manquant(role, piece, 'entraxe_mm'));
       }
-      continue;
+      return undefined;
     }
-    const entraxe = piece.caracteristiques?.entraxe_mm;
-    if (!estEntraxe(entraxe)) {
-      manquants.push(manquant(role, piece, 'entraxe_mm'));
-      continue;
-    }
-    const { resultat, valides } = chercher(entraxes_pile_mm, estEntraxe, (e) => memeEntraxe(e, entraxe));
+    const { resultat, valides } = comparer(entraxe);
     chassisInconnu ||= resultat === 'inconnu';
     if (resultat === 'absent') {
-      const vtx = role === 'vtx';
       alertes.push({
-        niveau: vtx ? NIVEAUX_COMPATIBILITE.entraxe_vtx : NIVEAUX_COMPATIBILITE.entraxe_pile,
-        message: message(
-          vtx ? 'cal.entraxe_pile.vtx_different' : 'cal.entraxe_pile.different',
-          { piece: piece.nom },
-          { entraxe: [texteEntraxe(entraxe)], chassis: valides.map(texteEntraxe) },
-        ),
+        niveau: NIVEAUX_COMPATIBILITE.entraxe_pile,
+        message: different('cal.entraxe_pile.different', piece.nom, entraxe, valides),
       });
     }
+    return entraxe;
+  });
+  // Deux cartes séparées aux trous différents ne s'empilent pas, même si le châssis accepte les deux.
+  if (alertes.length === 0 && fc_mm && esc_mm && !sontProches(fc_mm, esc_mm)) {
+    alertes.push({
+      niveau: NIVEAUX_COMPATIBILITE.cartes_differentes,
+      message: message('cal.entraxe_pile.cartes_differentes', {}, { fc: [texteEntraxe(fc_mm)], esc: [texteEntraxe(esc_mm)] }),
+    });
   }
   if (chassisInconnu) {
     manquants.unshift(manquant('chassis', chassis, 'entraxes_pile_mm'));
   }
-  return resumer(alertes, manquants, message('cal.entraxe_pile.non_verifie'), message('cal.entraxe_pile.ok'));
+
+  const vtx = pieceDuRole(build, 'vtx');
+  const vtx_mm = vtx?.caracteristiques?.entraxe_mm;
+  const remarques: MessageControle[] = [];
+  if (vtx && estEntraxe(vtx_mm)) {
+    const { resultat, valides } = comparer(vtx_mm);
+    if (resultat === 'absent') {
+      remarques.push(different('cal.entraxe_pile.vtx_different', vtx.nom, vtx_mm, valides));
+    }
+  }
+  return resumer(alertes, manquants, message('cal.entraxe_pile.non_verifie'), message('cal.entraxe_pile.ok'), remarques);
 }
 
 function estFormat(valeur: unknown): valeur is FormatCamera {

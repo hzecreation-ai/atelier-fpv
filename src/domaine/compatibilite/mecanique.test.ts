@@ -84,8 +84,19 @@ describe('contrôle 2 : entraxe du moteur', () => {
     ['différent', [16, 16], undefined, [19, 19], 'rouge'],
     ['différent de tous', [16, 16], [[19, 19]], [12, 12], 'rouge'],
     ['un seul côté différent', [16, 16], undefined, [16, 19], 'rouge'],
-    ['à peine plus grand', [16, 16], undefined, [16.1, 16.1], 'rouge'],
-    ['à peine plus petit', [16, 16], undefined, [15.9, 15.9], 'rouge'],
+    // Tolérance de 0,5 mm par dimension, limite comprise.
+    ['0,5 mm de plus', [16, 16], undefined, [16.5, 16.5], 'orange'],
+    ['0,5 mm de moins', [16, 16], undefined, [15.5, 15.5], 'orange'],
+    // En virgule flottante, 16,1 − 15,6 vaut un peu plus que 0,5.
+    ['limite avec décimales', [15.6, 15.6], undefined, [16.1, 16.1], 'orange'],
+    ['0,51 mm de plus', [16, 16], undefined, [16.51, 16.51], 'rouge'],
+    ['0,51 mm de moins', [16, 16], undefined, [15.49, 15.49], 'rouge'],
+    ['une seule dimension hors tolérance', [16, 16], undefined, [16, 16.6], 'rouge'],
+    ['proche d’un autre entraxe', [16, 16], [[19, 19]], [19.3, 19.3], 'orange'],
+    // Dimensions prises sur des entraxes carrés du châssis, exactement.
+    ['16 × 19 sur 16 et 19 carrés', [16, 16], [[19, 19]], [19, 16], 'orange'],
+    ['16 × 19 sur 16 et 19,1 carrés', [16, 16], [[19.1, 19.1]], [16, 19], 'rouge'],
+    ['12 × 16 sur 16 × 19 et 12 carré', [16, 19], [[12, 12]], [12, 16], 'rouge'],
   ])('%s : %s + %s, moteur %s → %s', (_cas, entraxe_moteur_mm, autres_entraxes_moteur_mm, moteur, niveau) => {
     expect(controler({ entraxe_moteur_mm, autres_entraxes_moteur_mm }, moteur).niveau).toBe(niveau);
   });
@@ -127,16 +138,45 @@ describe('contrôle 3 : entraxe de la pile', () => {
     ['tout correspond', {}, 'ok', 'ok'],
     ['ESC différent', { esc: { entraxe_mm: [25.5, 25.5] } }, 'rouge', 'different'],
     ['FC différent', { fc: { entraxe_mm: [25.5, 25.5] } }, 'rouge', 'different'],
-    ['à peine plus grand', { fc: { entraxe_mm: [30.6, 30.6] } }, 'rouge', 'different'],
-    ['à peine plus petit', { fc: { entraxe_mm: [30.4, 30.4] } }, 'rouge', 'different'],
-    ['VTX différent', { vtx: { entraxe_mm: [25.5, 25.5] } }, 'orange', 'vtx_different'],
+    ['FC 0,5 mm plus grand', { fc: { entraxe_mm: [31, 31] } }, 'ok', 'ok'],
+    ['FC 0,5 mm plus petit', { fc: { entraxe_mm: [30, 30] } }, 'ok', 'ok'],
+    ['FC 0,51 mm plus grand', { fc: { entraxe_mm: [31.01, 31.01] } }, 'rouge', 'different'],
+    ['FC 0,51 mm plus petit', { fc: { entraxe_mm: [29.99, 29.99] } }, 'rouge', 'different'],
+    // Chacune à 0,5 mm du châssis, mais à 1 mm l'une de l'autre.
+    ['FC 31, ESC 30', { fc: { entraxe_mm: [31, 31] }, esc: { entraxe_mm: [30, 30] } }, 'orange', 'cartes_differentes'],
+    ['FC 20, ESC 30,5', { fc: { entraxe_mm: [20, 20] } }, 'orange', 'cartes_differentes'],
     ['pas de VTX', { vtx: null }, 'ok', 'ok'],
-    ['VTX sans entraxe', { vtx: { entraxe_mm: undefined } }, 'non_verifie', 'non_verifie'],
     ['ESC absent', { esc: null }, 'non_verifie', 'non_verifie'],
     ['ESC intégré au FC', { esc: null, fc: { roles_integres: ['esc'] } }, 'ok', 'ok'],
     ['AIO différente', { esc: null, vtx: null, fc: { entraxe_mm: [25.5, 25.5], roles_integres: ['esc', 'vtx'] } }, 'rouge', 'different'],
   ])('%s', (_cas, modifs, niveau, cle) => {
     expect(controlerEntraxePile(buildCompatible(modifs))).toMatchObject({ niveau, message: { cle: `${PILE}.${cle}` } });
+  });
+
+  it.each(ENTRAXES_ILLISIBLES)('VTX, entraxe %s : ni remarque ni donnée manquante', (_cas, entraxe_mm) => {
+    expect(controlerEntraxePile(buildCompatible({ vtx: { entraxe_mm } }))).toMatchObject({ niveau: 'ok', complements: [], manquants: [] });
+  });
+
+  it('VTX différent : remarque au-delà de 0,5 mm, quel que soit le niveau, jamais si le châssis est mal connu', () => {
+    const cles = (modifs: Parameters<typeof buildCompatible>[0]) => {
+      const { niveau, complements } = controlerEntraxePile(buildCompatible(modifs));
+      return [niveau, ...(complements ?? []).map((c) => c.cle)];
+    };
+    const vtx = { entraxe_mm: [25.5, 25.5] };
+    expect(cles({ vtx })).toEqual(['ok', `${PILE}.vtx_different`]);
+    expect(cles({ vtx: { entraxe_mm: [20.5, 20.5] } })).toEqual(['ok']);
+    expect(cles({ vtx, fc: { entraxe_mm: undefined } })).toEqual(['non_verifie', `${PILE}.vtx_different`]);
+    expect(cles({ vtx, fc: { entraxe_mm: [20, 20] } })).toEqual(['orange', `${PILE}.vtx_different`]);
+    expect(cles({ vtx, chassis: { entraxes_pile_mm: undefined } })).toEqual(['non_verifie']);
+  });
+
+  it('cartes différentes : cite les deux entraxes ; rien si l’une est inconnue ou intégrée', () => {
+    const fc = { entraxe_mm: [20, 20] };
+    expect(controlerEntraxePile(buildCompatible({ fc })).message).toEqual({
+      cle: `${PILE}.cartes_differentes`, parametres: {}, textes: { fc: [entraxe(20, 20)], esc: [entraxe(30.5, 30.5)] },
+    });
+    expect(controlerEntraxePile(buildCompatible({ fc, esc: { entraxe_mm: undefined } })).niveau).toBe('non_verifie');
+    expect(controlerEntraxePile(buildCompatible({ esc: null, fc: { ...fc, roles_integres: ['esc'] } })).niveau).toBe('ok');
   });
 
   it('plusieurs pièces en cause : la plus grave d’abord, les autres en complément, manquants gardés', () => {
@@ -152,7 +192,7 @@ describe('contrôle 3 : entraxe de la pile', () => {
   });
 
   it.each(ENTRAXES_ILLISIBLES)('entraxe %s : non vérifié', (_cas, valeur) => {
-    for (const role of ['fc', 'esc', 'vtx'] as const) {
+    for (const role of ['fc', 'esc'] as const) {
       expect(controlerEntraxePile(buildCompatible({ [role]: { entraxe_mm: valeur } }))).toMatchObject({
         niveau: 'non_verifie', manquants: [{ role, donnee: 'entraxe_mm' }],
       });
@@ -166,8 +206,9 @@ describe('contrôle 3 : entraxe de la pile', () => {
 
   it('liste du châssis en partie illisible : pas d’alerte inventée', () => {
     const entraxes_pile_mm = [[30.5, 30.5], null];
-    expect(controlerEntraxePile(buildCompatible({ chassis: { entraxes_pile_mm } })).niveau).toBe('non_verifie');
-    expect(controlerEntraxePile(buildCompatible({ chassis: { entraxes_pile_mm }, vtx: null })).niveau).toBe('ok');
+    const autres = { entraxe_mm: [25.5, 25.5] };
+    expect(controlerEntraxePile(buildCompatible({ chassis: { entraxes_pile_mm }, fc: autres, esc: autres })).niveau).toBe('non_verifie');
+    expect(controlerEntraxePile(buildCompatible({ chassis: { entraxes_pile_mm }, vtx: autres }))).toMatchObject({ niveau: 'ok', complements: [] });
   });
 });
 

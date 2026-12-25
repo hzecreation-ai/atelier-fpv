@@ -100,14 +100,16 @@
     },
     "entraxe_moteur": {
       "ok": "Les trous de tes moteurs ({{moteur}}) correspondent à un entraxe annoncé pour les bras de ce châssis.",
+      "proche": "Les trous de tes moteurs ({{moteur}}) sont proches de ceux annoncés pour ce châssis ({{chassis}}), mais pas identiques. Tu risques de ne pas pouvoir les visser : vérifie les deux fiches.",
       "different": "Les trous de tes moteurs ({{moteur}}) ne correspondent pas aux bras de ce châssis ({{chassis}}). Tu risques de ne pas pouvoir les visser. Choisis des moteurs ou un châssis avec le même entraxe, ou vérifie les deux fiches.",
       "non_verifie": "Donnée manquante : entraxe des trous du moteur ou des bras du châssis. Contrôle non vérifié."
     },
     "entraxe_pile": {
-      "ok": "Les trous de tes cartes correspondent à un entraxe annoncé pour ce châssis.",
+      "ok": "Les trous du FC et de l'ESC correspondent à ce que le châssis annonce.",
       "different": "Les trous de « {{piece}} » ({{entraxe}}) ne correspondent pas aux fixations de ce châssis ({{chassis}}). Tu risques de ne pas pouvoir la visser. Choisis une carte ou un châssis avec le même entraxe, ou vérifie s'il existe un adaptateur.",
-      "vtx_different": "Les trous du VTX « {{piece}} » ({{entraxe}}) ne correspondent pas aux fixations de ce châssis ({{chassis}}). Il faudra sans doute le fixer autrement : vérifie qu'il a sa place.",
-      "non_verifie": "Donnée manquante : entraxe des cartes ou des fixations du châssis. Contrôle non vérifié."
+      "vtx_different": "Les trous du VTX « {{piece}} » ({{entraxe}}) ne correspondent pas aux fixations annoncées pour ce châssis ({{chassis}}). Il se fixe peut-être ailleurs : vérifie qu'il a sa place.",
+      "non_verifie": "Donnée manquante : entraxe du FC, de l'ESC ou des fixations du châssis. Contrôle non vérifié.",
+      "cartes_differentes": "Ton FC ({{fc}}) et ton ESC ({{esc}}) n'ont pas le même entraxe. Ils risquent de ne pas s'empiler sans adaptateur. Vérifie que le châssis a une place pour chacun."
     },
     "esc": {
       "ok": "Le courant continu de l'ESC ({{esc, number}} A) laisse au moins 20 % de marge au-dessus du courant maximal du moteur ({{moteur, number}} A).",
@@ -120,9 +122,13 @@
       "ok": "D'après les fiches, l'ESC, le FC, le VTX et les moteurs acceptent une batterie {{s}}S.",
       "trop": "Ta batterie {{s}}S dépasse ce que « {{piece}} » accepte ({{plage}}). Risque de surchauffe ou de casse. Choisis une batterie avec moins d'éléments ou une autre pièce.",
       "pas_assez": "Ta batterie {{s}}S est en dessous de ce que « {{piece}} » accepte ({{plage}}). Cette pièce risque de ne pas démarrer ou de mal fonctionner. Choisis une batterie avec plus d'éléments ou une autre pièce.",
-      "limite": "Pleine ou en fin de vol, ta batterie {{s}}S sort un peu de ce que « {{piece}} » accepte ({{plage}}). Vérifie sur la fiche du fabricant que cette pièce est prévue pour une batterie {{s}}S.",
+      "limite": "Pleine ou en fin de vol, ta batterie {{s}}S sort un peu de ce que « {{piece}} » accepte ({{plage}}). Cette pièce risque de s'abîmer ou de s'éteindre. Vérifie sur la fiche du fabricant qu'elle est prévue pour une batterie {{s}}S.",
       "vtx_regule": "Si ton VTX est alimenté par une sortie régulée du FC, et non par la batterie, compare plutôt sa plage à la tension de cette sortie.",
-      "non_verifie": "Donnée manquante : nombre d'éléments de la batterie, ou nombre accepté par l'ESC, le FC, le VTX ou les moteurs. Contrôle non vérifié."
+      "non_verifie": "Donnée manquante : nombre d'éléments de la batterie, ou nombre accepté par l'ESC, le FC, le VTX ou les moteurs. Contrôle non vérifié.",
+      "vtx_trop": "Ta batterie {{s}}S dépasse ce que le VTX « {{piece}} » accepte ({{plage}}). Branché directement sur la batterie, il risque de casser. Alimente-le par une sortie régulée du FC dont la tension lui convient, ou choisis un autre VTX.",
+      "vtx_pas_assez": "Ta batterie {{s}}S est en dessous de ce que le VTX « {{piece}} » accepte ({{plage}}). Branché directement sur la batterie, il risque de ne pas démarrer ou de s'éteindre en vol. Vérifie comment l'alimenter, ou choisis un autre VTX.",
+      "moteur_pas_assez": "Ta batterie {{s}}S est en dessous de ce qui est annoncé pour « {{piece}} » ({{plage}}). Tes moteurs tourneront moins vite et pousseront moins. Vérifie le rapport poussée/poids, ou choisis une batterie avec plus d'éléments.",
+      "lihv": "Si ta batterie est une LiHV chargée à 4,35 V par élément, elle dépasse un peu ce que « {{piece}} » accepte ({{plage}}). Vérifie sur la fiche du fabricant que cette pièce est prévue pour une LiHV."
     },
     "kv": {
       "ok": "Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de {{taille}} en {{s}}S ({{min, number}}–{{max, number}} KV).",
@@ -140,7 +146,7 @@
       "non_verifie_camera": "Donnée manquante : taille de la caméra. Contrôle non vérifié."
     },
     "decharge": {
-      "ok": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A).",
+      "ok": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). Le C annoncé est souvent optimiste : garde de la marge.",
       "insuffisante": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de chauffer, de s'user plus vite et de gonfler. Choisis une batterie avec plus de capacité ou un C plus élevé, et suis les consignes du fabricant.",
       "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié."
     },
@@ -181,7 +187,7 @@
       "format": "taille de la caméra",
       "formats_camera": "taille de caméra acceptée",
       "capacite_mah": "capacité (mAh)",
-      "c": "C"
+      "c": "taux de décharge (C)"
     }
   },
   "bat": {

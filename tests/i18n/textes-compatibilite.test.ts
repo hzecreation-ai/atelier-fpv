@@ -26,7 +26,7 @@ const BUILDS = {
     helice: { diametre_po: 5.5 },
     moteur: { entraxe_mm: [12, 12], s_max: 4, kv: 3000 },
     fc: { entraxe_mm: [25.5, 25.5], s_min: 8, s_max: undefined },
-    vtx: { entraxe_mm: [25.5, 26], s_min: 4, s_max: 4 },
+    vtx: { entraxe_mm: [16, 16], s_min: 4, s_max: 4 },
     esc: { courant_continu_a: 30, s_min: undefined, s_max: 4 },
     camera: { format: 'standard' },
     batterie: { s: 6, c: 45 },
@@ -37,6 +37,11 @@ const BUILDS = {
     esc: { courant_continu_a: 50 },
     vtx: { s_min: undefined, s_max: undefined, tension_min_v: 7, tension_max_v: 25 },
     camera: { format: 'mini' },
+  }),
+  proches: buildCompatible({
+    fc: { entraxe_mm: [20, 20] },
+    moteur: { entraxe_mm: [16.5, 16.5], s_min: 7, s_max: 8 },
+    esc: { s_max: undefined, tension_max_v: 25.2 },
   }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
@@ -84,7 +89,7 @@ describe('messages des contrôles', () => {
     expect(textesDe('orange')).toEqual(expect.arrayContaining([
       'Tes hélices (5,2 pouces) dépassent un peu le maximum annoncé pour ce châssis (5,1 pouces). Vérifie qu\'elles ne touchent ni le châssis ni les autres hélices.',
       'Caméra mini (21 mm) un peu plus large que ce que prévoit le châssis (micro (19 mm), 20 mm). Elle peut ne pas entrer : vérifie la largeur acceptée sur la fiche du châssis.',
-      'Pleine ou en fin de vol, ta batterie 6S sort un peu de ce que « VTX » accepte (7 à 25 V). Vérifie sur la fiche du fabricant que cette pièce est prévue pour une batterie 6S.',
+      'Pleine ou en fin de vol, ta batterie 6S sort un peu de ce que « VTX » accepte (7 à 25 V). Cette pièce risque de s\'abîmer ou de s\'éteindre. Vérifie sur la fiche du fabricant qu\'elle est prévue pour une batterie 6S.',
     ]));
     expect(textesDe('orange').find((t) => t.startsWith('KV élevé'))).toContain('hélices de 5,2 pouces en 6S : le repère courant est 1 700–2 100 KV.');
     expect(textesDe('rouge').find((t) => t.startsWith('Les trous de « FC »'))).toContain('(25,5 × 25,5 mm)');
@@ -111,6 +116,18 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     const [, bloc, nom] = cle.split('.');
     const affiche = (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom];
     expect(affiche.replace(/\{\{(\w+)(?:, number)?\}\}/g, '{$1}')).toBe(texte);
+  });
+
+  // Réponses du PO du 2026-12-25 : la fiche du ticket porte les textes exacts.
+  const fiche = readFileSync(`${process.cwd()}/docs/tickets/004-controles-compatibilite.md`, 'utf8');
+  const reponses = [...fiche.slice(fiche.indexOf('#### 9. Textes exacts')).matchAll(/^\| `(cal\.[\w.]+)` \| [^|]* \| (.*?) \|\r?$/gm)];
+
+  it('les 12 textes de la fiche sont repris mot pour mot', () => {
+    expect(reponses).toHaveLength(12);
+    for (const [, cle, texte] of reponses) {
+      const [, bloc, nom] = cle.split('.');
+      expect([cle, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([cle, texte]);
+    }
   });
 
   it('formats de caméra', () => {

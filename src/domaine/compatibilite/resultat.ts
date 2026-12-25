@@ -93,16 +93,22 @@ export function estNombreElements(valeur: unknown): valeur is number {
   return Number.isInteger(valeur) && (valeur as number) > 0;
 }
 
-/** Résume les alertes de plusieurs pièces : la plus grave d'abord, sinon « non vérifié », sinon ok. */
+/**
+ * Résume les alertes de plusieurs pièces : la plus grave d'abord, sinon « non vérifié », sinon ok.
+ * Les remarques s'ajoutent aux compléments sans changer le niveau.
+ */
 export function resumer(
   alertes: readonly { niveau: NiveauAlerte; message: MessageControle }[],
   manquants: readonly DonneeControle[],
   nonVerifie: MessageControle,
   ok: MessageControle,
+  remarques: readonly MessageControle[],
 ): Verdict {
   const [pire, ...autres] = [...alertes].sort((a, b) => NIVEAUX.indexOf(a.niveau) - NIVEAUX.indexOf(b.niveau));
   if (pire) {
-    return { ...pire, complements: autres.map((a) => a.message), manquants };
+    return { ...pire, complements: [...autres.map((a) => a.message), ...remarques], manquants };
   }
-  return manquants.length > 0 ? { niveau: 'non_verifie', message: nonVerifie, manquants } : { niveau: 'ok', message: ok };
+  return manquants.length > 0
+    ? { niveau: 'non_verifie', message: nonVerifie, complements: remarques, manquants }
+    : { niveau: 'ok', message: ok, complements: remarques, manquants };
 }
