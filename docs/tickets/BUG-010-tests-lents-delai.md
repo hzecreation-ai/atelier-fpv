@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du 041-4, hors de son périmètre.
 - Gravité : faible pour le pilote (aucun effet dans l'appli), gênante pour l'équipe : une CI rouge sans vraie erreur.
-- Statut : en revue
+- Statut : revue + QA verte (2026-12-25)
 
 ## Constat
 Lancée seule, la suite complète échoue parfois sur « Exceeded timeout of 5000 ms », jamais au même endroit :
@@ -80,3 +80,43 @@ D'autres agents pouvaient compiler en même temps. 3 853 tests sur 3 853 à chaq
 - Aucun calcul de `src` n'est lent pour le pilote : moins de 0,1 ms par temps de vol. `lireLignes` est relu à chaque `pieceDuRole` et pèse environ 40 % de ces tests ; rien à corriger pour l'appli.
 - « chaque champ » et `fiches-catalogue` gardent leur délai de 60 s, sans être des tirages : le retirer remettrait un risque de rouge quand le catalogue grandit.
 - Rien de visible dans l'appli : pas d'essai sur appareil.
+
+## Revue + QA (2026-12-25)
+**Verdict : vert.** Aucun point bloquant ni important. Seuls `tests/` et `docs/` changent ; `develop` (BUG-009) fusionné sans conflit.
+
+### Les trois réductions
+30 modifications du code de production, une à la fois, passées sur l’ancienne et la nouvelle version des trois tests, puis code restauré. Celles vues par aucun des deux ne viennent pas de ce ticket ; je n’ai pas cherché si d’autres tests les voient.
+
+| Fichier | Vues par les deux | Vues par aucun | Perdues par la nouvelle version |
+|---|---|---|---|
+| `horloge-dereglee` (13) | 10 | 2 | 1 : parc coupé à 200 batteries |
+| `revue-robustesse` (10) | 7 | 3 | 0 |
+| `structure-abimee` (7) | 6 | 1 | 0 |
+
+- Pause : délai, écart et pause les plus longs sont identiques avec le nombre d'ouvertures réduit, avec 16 et avec 30.
+- `structure-abimee` : la fiche disait les exceptions sur un build intact couvertes ailleurs. C'est vrai pour le temps de vol, **faux pour le prix et le poids avec deux batteries** : les tests de `tests/domaine` et `src/domaine` ne voient pas une exception dans ce cas.
+
+### Boucles où `expect` n'est appelé qu'en cas d'écart
+- Elles échouent bien : 9 modifications détectées, au moins une dans chacun de ces fichiers : `compatibilite-regles`, `courant-moteur-po`, `robustesse-revue`, `temps-vol-revue`, `doublons-revue`, `charge` et `charge-robustesse`. Seule la marge ESC ramenée de 20 à 10 % échappe à `robustesse-revue`, comme avant ce ticket : ses courants tirés n’ont aucun rapport entre 1,1 et 1,2. `compatibilite-regles` et `courant-moteur-po` voient déjà 19 %.
+- Boucle vidée : 14 cas sur 17 détectés. Passaient en silence : `charge.test` (suites de 5 actions), `revue-robustesse` (8 actions, et « chaque champ »).
+
+### Mineur, corrigé dans la passe (tests seulement, deux commits)
+1. Compteur de fin dans les trois boucles ci-dessus : vidées, elles échouent maintenant.
+2. Prix et poids du build intact de nouveau calculés dans `structure-abimee`.
+3. Nouveau test dans `depots.test.ts` : un parc de 600 batteries est listé en entier (moins de 0,1 s).
+
+Les trois pertes sont de nouveau détectées (vérifié par modification du code).
+
+### Passes complètes, de suite
+82 suites, 3 859 tests, 0 échec et 0 dépassement à chaque passe.
+
+| Passe | 1 | 2 | 3 | 4 | 5 (pendant l'export) |
+|---|---|---|---|---|---|
+| Durée (s) | 23,5 | 23,9 | 23,4 | 23,9 | 38,3 |
+| 150 bases (s, délai 60 s) | 11,1 | 11,5 | 11,3 | 11,8 | 17,1 |
+
+Types et lint sans erreur, expo-doctor 20/20, export Android et iPhone réussi.
+
+### Non vérifié
+- Durées sur la CI : mesures faites sur le poste seulement.
+- Appareil : sans objet, rien de visible ne change.

@@ -57,6 +57,7 @@ Un fichier qui lance l'appli appelle `prechargerAppli()` : le premier lancement 
 Tests longs (BUG-010) :
 - Un premier chargement (appli, sql.js, premier rendu) se fait dans un `beforeAll` avec son propre délai. Importer `tests/baseSqlJs.ts` suffit pour sql.js.
 - Dans une boucle de milliers de tours, comparer directement et n'appeler `expect` qu'en cas d'écart ; n'appeler que le calcul vérifié.
+- Une telle boucle se termine par un compteur vérifié : vide, elle passerait sinon en silence.
 - Un délai de plus de 5 s est réservé aux tirages au hasard asynchrones, avec la raison en commentaire. Parcours complets qui l'ont encore : « chaque champ » de `revue-robustesse` et `fiches-catalogue`, dont la durée suit les données.
 - Un test **synchrone** ne dépasse jamais le délai de Jest, même en 15 s, mais il ralentit les autres.
 

@@ -185,7 +185,7 @@ it('6 000 builds au hasard : rendre une pièce illisible ne donne jamais un « o
     if (chiffres.some((c) => c !== undefined) || !prixTotal(sansPiece).incomplet) expect([...chiffres, prixTotal(sansPiece).incomplet]).toEqual([undefined, undefined, undefined, true]);
     const poussee = pousseeMaxDuBuild(sansPiece).valeur;
     if (poussee !== undefined) expect(poussee).toBe(pousseeMaxDuBuild(build).valeur);
-    // Build intact, parfois à deux batteries : pas d'exception non plus (cas vu nulle part ailleurs).
+    // Build intact, parfois à deux batteries : pas d'exception non plus (vu par aucun autre test du domaine).
     poidsTotal(build);
     prixTotal(build);
   }
