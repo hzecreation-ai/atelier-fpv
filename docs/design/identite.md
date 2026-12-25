@@ -233,10 +233,11 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 - **Proposition** : plein écran sans onglets ; numéro et état ; compteur ; « +1 cycle » de 104 ; « -1 » et « Marquer chargée » ; puis les champs facultatifs. Bouton de mode en haut à droite.
 - **Après l'appui** : compteur à 43, vibration courte, « Cycle 43 noté — Annuler » pendant 6 s. Un deuxième appui dans la seconde est ignoré.
 - **États** :
-  - Gonflée : bannière rouge en tête (badge plein, `bat.scan.gonflee.resume`, lien vers le texte complet `bat.etat.gonflee.alerte`) ; le bouton devient secondaire, 56, « +1 cycle quand même » ; « Marquer chargée » et les champs facultatifs disparaissent (Q-PO-1).
-  - Retirée : même structure en gris, avec `bat.scan.retiree.resume`.
+  - Gonflée : bannière rouge en tête (badge plein, `bat.scan.gonflee.resume`, lien vers le texte complet `bat.etat.gonflee.alerte`) ; le bouton devient secondaire, 56, « Noter un vol déjà fait », avec sa ligne d'aide `bat.fiche.vol_deja_fait.aide_gonflee` ; « Marquer chargée », « Mise en stockage » et les champs facultatifs disparaissent (Q-PO-1, recommandation à valider par le porteur).
+  - Retirée : même structure en gris, avec `bat.scan.retiree.resume` et `bat.fiche.vol_deja_fait.aide_retiree`.
   - Chargement : la fiche s'ouvre avec ses données locales ; pas d'indicateur.
-  - Erreur d'enregistrement : le compteur revient à sa valeur, `commun.erreur_enregistrement`.
+  - Erreur d'enregistrement : le compteur revient à sa valeur, `bat.fiche.erreur_cycle`.
+  - Tension au repos supérieure à 4,5 V par élément : champ en erreur, `bat.fiche.tension_repos.erreur` ; le cycle, lui, reste noté.
   - QR inconnu : `bat.scan.inconnu`, « Rescanner » et « Créer une batterie ».
   - Caméra refusée : `bat.scan.camera_refusee` et bouton vers les réglages du téléphone.
   - Valeurs longues : nom sur 2 lignes en 32 ; nom de quad coupé par « … » ; compteur à 4 chiffres sur une ligne.
@@ -274,9 +275,9 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 
 ---
 
-## 8. Nouveaux textes à faire relire par le `product-owner`
+## 8. Nouveaux textes, relus par le `product-owner` le 2026-12-25
 
-Les textes déjà validés de `docs/besoins.md` (§6.6, §7 bis, H3) sont repris tels quels et ne figurent pas ici.
+Les textes liés aux batteries restent à relire par un pilote expérimenté avant la publication publique. Les textes déjà validés de `docs/besoins.md` (§6.6, §7 bis, H3) sont repris tels quels et ne figurent pas ici.
 
 | Clé | Où | Texte proposé |
 |---|---|---|
@@ -294,11 +295,11 @@ Les textes déjà validés de `docs/besoins.md` (§6.6, §7 bis, H3) sont repris
 | `cal.etiquette.freestyle` | pastille / jauge | Freestyle |
 | `cal.etiquette.tres_nerveux` | pastille / jauge | Très nerveux (freestyle musclé / course) |
 | `cal.resultat.estimation` | début de ligne source | Estimation · {source} |
-| `cal.rapport.source_fiche` | source | poussée max ≈ 4 × {poussee} g, fiche du fabricant |
+| `cal.poussee.*` | source du rapport | textes du moteur de calcul (ticket 002), qui distinguent mesure exacte, approchée et saisie |
 | `cal.poids.titre` | carte | Poids total |
 | `cal.poids.detail` | carte | avec batterie · {g} g sans |
 | `cal.prix.titre` | carte | Prix total |
-| `cal.prix.incomplet` | carte | Prix incomplet : {n} pièce sans prix / {n} pièces sans prix |
+| `cal.prix.sans_prix` | carte | Prix incomplet : {n} pièce sans prix / {n} pièces sans prix |
 | `cal.temps.titre` | carte | Temps de vol |
 | `cal.temps.fourchette` | carte | {min} à {max} |
 | `cal.temps.source` | carte | Estimation · batterie {s}S {mah} mAh |
@@ -317,8 +318,8 @@ Les textes déjà validés de `docs/besoins.md` (§6.6, §7 bis, H3) sont repris
 | `cal.sujet.kv` | sujet d'alerte | KV des moteurs ({kv} KV) |
 | `cal.sujet.camera` | sujet d'alerte | Taille de caméra |
 | `cal.camera.non_verifie` | message | Donnée manquante : taille de caméra acceptée par le châssis. Contrôle non vérifié. |
-| `cal.alertes.pas_bloquant` | sous la liste | Une alerte n'empêche jamais d'enregistrer ton build. |
-| `cal.vide` | build vide | Ajoute au moins un châssis, des moteurs, des hélices et une batterie pour voir les résultats. |
+| `cal.alertes.pas_bloquant` | sous la liste | Une alerte n'empêche jamais d'enregistrer ton build, mais vérifie-la avant d'acheter ou de voler. |
+| `cal.vide` | build vide | Ajoute au moins un châssis, des moteurs, des hélices, un ESC (seul ou intégré au FC) et une batterie pour voir les résultats. |
 | `cal.bouton.valider_quad` | bouton | Valider en quad |
 | `cal.lien.origine` | lien | D'où viennent ces chiffres ? |
 | `commun.donnee_manquante` | partout | Donnée manquante |
@@ -333,25 +334,35 @@ Les textes déjà validés de `docs/besoins.md` (§6.6, §7 bis, H3) sont repris
 | `bat.fiche.moins_un` | bouton | -1 |
 | `bat.fiche.moins_un.a11y` | lecteur d'écran | Retirer un cycle pour corriger une erreur |
 | `bat.fiche.cycle_note` | confirmation | Cycle {n} noté |
+| `bat.fiche.erreur_cycle` | confirmation, échec | Le cycle n'a pas été noté. Réessaie. |
 | `bat.fiche.facultatif` | section | Facultatif |
 | `bat.fiche.quad` | champ | Quad utilisé |
 | `bat.fiche.duree` | champ | Durée du vol |
 | `bat.fiche.tension_repos` | champ | Tension au repos |
 | `bat.fiche.tension_repos.unite` | unité | V par élément |
-| `bat.scan.gonflee.resume` | bannière fiche gonflée | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. |
+| `bat.fiche.tension_repos.aide` | sous le champ | Tension d'un seul élément, quelques minutes après le vol. Si ton testeur affiche chaque élément, note le plus bas. S'il affiche le total, divise par le nombre d'éléments. |
+| `bat.fiche.tension_repos.erreur` | sous le champ, au-dessus de 4,5 V | Valeur trop haute pour un seul élément. Entre par exemple 3,7 et non la tension de toute la batterie. |
+| `bat.scan.gonflee.resume` | bannière fiche gonflée | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Ne la perce pas, ne l'écrase pas et éloigne-la de tout ce qui peut s'enflammer. |
 | `bat.scan.gonflee.lien` | lien bannière | Que faire de cette batterie ? |
-| `bat.scan.retiree.resume` | bannière fiche retirée | Tu as retiré cette batterie : elle n'est plus proposée dans tes choix. |
-| `bat.fiche.cycle_quand_meme` | bouton (gonflée / retirée) | +1 cycle quand même |
+| `bat.scan.retiree.resume` | bannière fiche retirée | Tu as retiré cette batterie : ne vole plus avec. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
+| `bat.fiche.vol_deja_fait` | bouton (gonflée / retirée) | Noter un vol déjà fait |
+| `bat.fiche.vol_deja_fait.aide_gonflee` | sous le bouton | Seulement pour un vol fait avant de voir qu'elle était gonflée. |
+| `bat.fiche.vol_deja_fait.aide_retiree` | sous le bouton | Seulement pour un vol fait avant de la retirer. |
 | `bat.scan.inconnu` | QR inconnu | Ce QR code ne correspond à aucune batterie de ton atelier. |
 | `bat.scan.rescanner` | bouton | Rescanner |
 | `bat.scan.creer` | bouton | Créer une batterie |
 | `bat.scan.camera_refusee` | caméra refusée | Pour scanner tes batteries, l'appli a besoin de la caméra. Tu peux l'autoriser dans les réglages du téléphone. |
 | `bat.scan.ouvrir_reglages` | bouton | Ouvrir les réglages |
 
-Questions pour le PO (métier) :
-- Q-PO-1 : sur une batterie gonflée ou retirée, garde-t-on un « +1 cycle quand même » discret (proposé : oui, le vol a pu avoir lieu avant de constater le gonflement) ?
-- Q-PO-2 : tension au repos saisie **par élément** (proposé, cohérent avec `bat.tension.basse`) ou tension totale du pack ?
-- Q-PO-3 : préfixe des clés : `bat.` (fiche des besoins) ou `batteries.` (exemple de l'architecture §11) ? Proposé : `bat.` et `cal.`.
+### Réponses du PO (2026-12-25)
+
+- **Q-PO-1**, « +1 cycle » sur une batterie gonflée ou retirée. **Recommandation du PO, en attente de la validation du porteur avec la planche** : garder le bouton, discret, car le gonflement peut n'être constaté qu'après le vol et le compteur doit rester vrai. Mais changer son texte : « +1 cycle quand même » peut se lire comme une permission de voler. Proposé : « Noter un vol déjà fait », avec une ligne d'aide. L'action est la même (+1 cycle, « -1 » pour annuler) et l'état de la batterie ne change pas.
+- **Q-PO-2**, tension au repos : **par élément**. C'est l'unité des repères des fabricants et du stockage (3,8 V), et le modèle de données la prévoit déjà (`tension_repos_mv_par_element`). Une saisie au-dessus de **4,5 V** est refusée avec un message [P] : un élément n'atteint pas cette tension, même en LiHV, et c'est presque toujours la tension totale. L'appli ne convertit jamais toute seule. Seuil à reporter dans `docs/sources.md` au ticket 026.
+- **Q-PO-3**, préfixes : **`bat.`** pour les batteries et **`cal.`** pour le calculateur, comme dans `docs/besoins.md` §6.6, §7 bis et H3. Un seul bloc `bat` et un seul bloc `cal` dans `fr.json` ; le bloc `calcul` du ticket 002 est renommé `cal`. Les étiquettes `cal.etiquette.*` sont communes au moteur et à l'écran. L'exemple `batteries.fiche.bouton_cycle` de l'architecture §11 est à corriger en `bat.fiche.bouton_cycle`.
+
+Corrections de la relecture : `cal.prix.incomplet` devient `cal.prix.sans_prix` (la clé existe déjà dans le moteur, avec un autre sens) ; `cal.rapport.source_fiche` est supprimée (elle citait la fiche du fabricant même pour une valeur approchée ou saisie) ; `cal.vide` cite aussi l'ESC, sans lequel le poids n'est pas calculé ; l'échec d'un « +1 cycle » a son propre message.
+
+À reporter dans la planche `identite-a.html` : les bannières « gonflée » (composants et maquette §8) et le bouton « Noter un vol déjà fait » avec sa ligne d'aide.
 
 ---
 
