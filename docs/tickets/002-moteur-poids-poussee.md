@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-2, CAL-3 (partie calcul). Dépend de : 001.
 - Branche : `feature/002-moteur-poids-poussee`
-- Statut : **à corriger** (revue du 2026-12-25 : R1 et R2)
+- Statut : **revue + QA verte** (2026-12-25)
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -202,3 +202,17 @@ Aucun secret ni mention d'IA dans le diff et les commits.
 - **À relire par le PO** : `cal.manquant.quantite` = « quantité ».
 - Non repris dans `Piece` : `source.urls_complementaires` et `source.remarque`, sans usage dans le moteur.
 - Résultats, `develop` (005) compris : types et lint 0 erreur, **15 suites, 289 tests verts**, couverture de `src/domaine` 100 % ; `expo-doctor` 19/20 (connu). Construction non relancée.
+
+## Contre-vérification QA (2026-12-25)
+
+**Verdict : vert.** R1 et R2 sont corrigés (commit 5d14d19) ; ce verdict remplace le « rouge » ci-dessus. Passe limitée aux changements depuis ce verdict. Critères 2, 3 et 4 : [x].
+
+- **R1** : quantité absente, `null`, `NaN`, infinie, −1, 0, 1,5 ou en chaîne (« 2 ») → poids « manquante », pièce nommée, prix de la ligne inconnu, pas d'étiquette. Pour la batterie, seul le poids en vol manque.
+- **Moteurs et hélices** : les mêmes quantités absurdes ne changent rien (530,5 g, 364 €, 12,441) ; aucun chiffre faux.
+- **R2** : diamètre, pas ou pales absents, `null`, négatifs, infinis ou en chaîne, `points` ou `helice` absents → tableau ignoré, sans exception ; les autres tableaux restent utilisés.
+- **Catalogue** : les 10 pièces sont assignables à `Piece`, et chaque champ de `caracteristiques` est connu.
+- **Contre-épreuves** : 5 sur le calcul (quantité non contrôlée, entier non exigé, × 4 lu dans la quantité, dimensions non contrôlées, `points` supposé présent) et 2 sur les types (`autres_entraxes_moteur_mm`, `retiree` retirés) : 7 échecs sur 7. Code restauré, `git diff` vide.
+- **Résultats** : types et lint 0 erreur, **15 suites, 311 tests verts** (22 ajoutés ici), couverture de `src/domaine` 100 %.
+
+Reste ouvert, non bloquant : relecture par le PO de `cal.manquant.quantite` (« quantité »).
+Non vérifié : CI (pas de dépôt distant), appareil (aucun écran), construction et `expo-doctor` non relancés dans cette passe.
