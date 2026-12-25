@@ -261,7 +261,7 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 **SAV-2 (M)** — Je veux **importer** ce fichier, afin de retrouver mes données.
 - Avant d'écraser des données existantes, l'appli demande confirmation.
 - Un fichier illisible ou d'une autre appli est refusé avec un message clair, sans rien effacer.
-- Si le fichier est lisible mais que certaines données sont abîmées, l'appli propose d'importer le reste : elle dit d'abord ce qui manquera, et n'écrit rien sans confirmation. Aucune donnée abîmée n'est devinée ; une batterie dont l'état est inconnu n'est pas importée (PO, 2026-12-25) [P].
+- Si le fichier est lisible mais que certaines données sont abîmées, l'appli propose d'importer le reste : elle dit d'abord ce qui manquera, et n'écrit rien sans confirmation. Aucune donnée abîmée n'est devinée ; une batterie dont l'état est inconnu, ou présente deux fois avec des états différents, n'est pas importée (PO, 2026-12-25) [P].
 
 **SAV-3 (S)** — Je veux un rappel de sauvegarde (ex. tous les mois), afin de ne pas oublier.
 

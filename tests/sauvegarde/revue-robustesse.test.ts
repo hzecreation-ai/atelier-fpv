@@ -142,6 +142,11 @@ async function vider(base: BaseSql) {
   return contenu;
 }
 
+/** Comme `toEqual`, en bien plus rapide quand tout est égal : la comparaison détaillée ne sert qu'à montrer un écart. */
+function verifierEgal(obtenu: unknown, attendu: unknown) {
+  if (JSON.stringify(obtenu) !== JSON.stringify(attendu)) expect(obtenu).toEqual(attendu);
+}
+
 function lireValide(contenu: string) {
   const analyse = analyserSauvegarde(contenu);
   if (!analyse.valide) throw new Error(analyse.refus);
@@ -176,8 +181,8 @@ describe('aller-retour de bases au hasard', () => {
       const cible = await creerDepotsDeTest();
       await remplirAuHasard(cible.base, h); // données d'avant, à remplacer
       await importerSauvegarde(cible.depots, analyse, { cheminsPhotos: chemins, maintenant: MAINTENANT });
-      expect(await vider(cible.base)).toEqual(avant);
-      expect(await vider(source.base)).toEqual(avant);
+      verifierEgal(await vider(cible.base), avant);
+      verifierEgal(await vider(source.base), avant);
       expect(await cible.depots.reglages.lire('derniere_sauvegarde')).toBe(EXPORTE_LE);
       expect(await cible.base.lire('PRAGMA foreign_key_check')).toEqual([]);
 
@@ -196,7 +201,7 @@ describe('aller-retour de bases au hasard', () => {
             return planifierRappels({ batteries: lignes, maintenant: new Date(horloge), joursAvantRappel: jours === null ? null : Number(jours), fuseau: UTC });
           }),
         );
-        expect(r2).toEqual(r1);
+        verifierEgal(r2, r1);
         vues.rappels += r1.length;
         vues.gonflees += r1.filter((r) => r.type === 'gonflee').length;
       };
@@ -211,7 +216,7 @@ describe('aller-retour de bases au hasard', () => {
         ]);
         await agir(a);
         await agir(b);
-        expect(await vider(cible.base)).toEqual(await vider(source.base));
+        verifierEgal(await vider(cible.base), await vider(source.base));
         await comparerRappels();
       }
       vues.photos += photos.size;
@@ -235,12 +240,13 @@ const VALEURS: unknown[] = [
  * être notée, tout ce qui est noté doit être une différence, et aucun lien n'est orphelin.
  */
 function controlerPertes(fichier: FichierBrut) {
-  const { sauvegarde, trouves } = lireValide(JSON.stringify(fichier));
+  const analyse = lireValide(JSON.stringify(fichier));
+  const { sauvegarde, trouves } = analyse;
   const gardees = sauvegarde.donnees as unknown as Record<NomTable, LigneBrute[]>;
   const attendus: string[] = [];
   for (const table of NOMS_TABLES) {
     const ecartees = trouves.filter((m) => m.table === table && m.effet === 'ligne_ecartee').length;
-    expect([table, fichier.donnees[table].length - gardees[table].length]).toEqual([table, ecartees]);
+    verifierEgal([table, fichier.donnees[table].length - gardees[table].length], [table, ecartees]);
     // Les lignes gardées le sont dans le même ordre : on avance dans les deux listes à la fois.
     let i = 0;
     const cle = (l: LigneBrute) => JSON.stringify(table === 'batteriesQuads' ? [l.batterie_id, l.quad_id] : (l.id ?? l.cle));
@@ -248,11 +254,11 @@ function controlerPertes(fichier: FichierBrut) {
       while (cle(fichier.donnees[table][i]!) !== cle(gardee)) i += 1;
       const brute = fichier.donnees[table][i]!;
       i += 1;
-      expect(Object.keys(gardee).sort()).toEqual(Object.keys(TABLES_PILOTE[table].colonnes).sort());
+      verifierEgal(Object.keys(gardee).sort(), Object.keys(TABLES_PILOTE[table].colonnes).sort());
       for (const [champ, valeur] of Object.entries(gardee)) {
         if (JSON.stringify(valeur) === JSON.stringify(brute[champ])) continue;
         // Vidé, jamais remplacé par une autre valeur.
-        expect([champ, valeur]).toEqual([champ, champ === 'caracteristiques' ? {} : null]);
+        verifierEgal([champ, valeur], [champ, champ === 'caracteristiques' ? {} : null]);
         attendus.push(`${table} ${cle(gardee)} ${champ === 'photo_chemin' && typeof brute[champ] === 'string' ? 'photo' : champ}`);
       }
       if (table === 'batteries') expect(gardee.etat).toBe(brute.etat);
@@ -265,8 +271,10 @@ function controlerPertes(fichier: FichierBrut) {
   if (attendus.some((x) => / photo(_chemin)?$/.test(x))) expect(vides.some((x) => / photo(_chemin)?$/.test(x))).toBe(true);
 
   const ids = (table: NomTable) => new Set(gardees[table].map((l) => l.id));
-  const lien = (table: NomTable, champ: string, cible: NomTable) =>
-    gardees[table].forEach((l) => expect(l[champ] === null || ids(cible).has(l[champ])).toBe(true));
+  const lien = (table: NomTable, champ: string, cible: NomTable) => {
+    const cibles = ids(cible);
+    expect(gardees[table].filter((l) => l[champ] !== null && !cibles.has(l[champ]))).toEqual([]);
+  };
   lien('buildPieces', 'build_id', 'builds');
   lien('quads', 'build_origine_id', 'builds');
   for (const t of ['quadPieces', 'quadHistorique', 'cycles', 'batteriesQuads'] as const) lien(t, 'quad_id', 'quads');
@@ -274,7 +282,7 @@ function controlerPertes(fichier: FichierBrut) {
   for (const t of ['buildPieces', 'quadPieces'] as const) {
     for (const l of gardees[t]) if (l.ref_type === 'perso') expect(ids('piecesPerso').has(l.ref_id)).toBe(true);
   }
-  return lireValide(JSON.stringify(fichier));
+  return analyse;
 }
 
 describe('fichier abîmé : rien de perdu sans être noté, et la base accepte toujours le reste', () => {
@@ -283,17 +291,40 @@ describe('fichier abîmé : rien de perdu sans être noté, et la base accepte t
     // Une contrainte de la base refusée ici bloquerait tout l'import.
     await importerSauvegarde(cible.depots, analyse, { cheminsPhotos, maintenant: MAINTENANT });
     expect(await cible.base.lire('PRAGMA foreign_key_check')).toEqual([]);
+    // Relu en SQL direct : une ligne perdue ou changée à l'écriture, sans erreur, se verrait ici.
+    const enBase = await vider(cible.base);
+    const donnees = analyse.sauvegarde.donnees as unknown as Record<NomTable, LigneBrute[]>;
+    for (const table of NOMS_TABLES) {
+      const { nom, colonnes } = TABLES_PILOTE[table];
+      const attendues = donnees[table]
+        .filter((l) => table !== 'reglages' || l.cle !== 'derniere_sauvegarde')
+        .map((l) =>
+          Object.fromEntries(
+            Object.entries<string>(colonnes).map(([colonne, codage]) => {
+              if (colonne === 'photo_chemin') return [colonne, cheminsPhotos.get(String(l.id)) ?? null];
+              return [colonne, codage === 'json' && l[colonne] !== null ? JSON.stringify(l[colonne]) : l[colonne]];
+            }),
+          ),
+        );
+      verifierEgal(enBase[nom], attendues);
+    }
   };
 
   it.each(NOMS_TABLES)('%s : chaque champ de chaque ligne, avec 24 valeurs', async (table) => {
     const cible = await creerDepotsDeTest();
+    // Beaucoup de valeurs abîmées donnent exactement les mêmes données à écrire : une seule écriture suffit.
+    const dejaImportees = new Set<string>();
     for (const [i, ligne] of copier().donnees[table].entries()) {
       for (const champ of Object.keys(ligne)) {
         for (const valeur of VALEURS) {
           const fichier = copier();
           if (valeur === ABSENT) Reflect.deleteProperty(fichier.donnees[table][i]!, champ);
           else fichier.donnees[table][i]![champ] = valeur;
-          await importer(cible, controlerPertes(fichier));
+          const analyse = controlerPertes(fichier);
+          const aEcrire = JSON.stringify([analyse.sauvegarde.donnees, Object.keys(analyse.sauvegarde.photos), analyse.trouves.length > 0]);
+          if (dejaImportees.has(aEcrire)) continue;
+          dejaImportees.add(aEcrire);
+          await importer(cible, analyse);
         }
       }
     }
@@ -479,9 +510,9 @@ describe('valeurs figées de la version 1', () => {
   });
 });
 
-/** Remarques de la revue du 011 : `it.failing` passera au rouge une fois la correction faite ; remettre alors `it`. */
+/** Remarques I1 et M1 de la revue du 011, corrigées par BUG-004 ; tous les cas : `doublons-batteries.test.ts`. */
 describe('remarques de la revue', () => {
-  it.failing.each([
+  it.each([
     ['bonne', 'gonflee'], ['Gonflée', 'bonne'],
   ])('I1 : même batterie deux fois, « %s » puis « %s » : elle ne doit jamais être gardée « bonne »', (premier, second) => {
     const fichier = copier();
@@ -491,7 +522,7 @@ describe('remarques de la revue', () => {
     expect(sauvegarde.donnees.batteries.filter((b) => b.id === 'id-16' && b.etat === 'bonne')).toEqual([]);
   });
 
-  it.failing('M1 : un quad d’identifiant « __proto__ » ne doit pas empêcher les sauvegardes suivantes', async () => {
+  it('M1 : un quad d’identifiant « __proto__ » ne doit pas empêcher les sauvegardes suivantes', async () => {
     const fichier = copier();
     fichier.donnees.quads[1]!.id = '__proto__';
     const { depots } = await creerDepotsDeTest();
