@@ -108,6 +108,12 @@ export const HAUTEURS = {
   cycle: 112,
 } as const;
 
+/** Case à cocher ; toute sa ligne est tactile. */
+export const CASE = { cote: 28, rayon: 8, contour: 2 } as const;
+
+/** Derrière une question posée par-dessus l'écran, dans les deux thèmes. */
+export const VOILE = 'rgba(0, 0, 0, 0.6)';
+
 export const ICONES = { texte: 20, barre: 24, bloc: 40 } as const;
 
 /** À partir de cet agrandissement du texte, les valeurs passent sous leur libellé et les segments s'empilent. */
