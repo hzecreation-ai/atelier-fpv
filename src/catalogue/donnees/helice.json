@@ -695,7 +695,7 @@
       },
       "source": {
         "type": "fabricant",
-        "url": "https://www.gfprops.com/products/gemfan-1608-3-gemfan-1609-4.html",
+        "url": "https://www.gfprops.com/products/gemfan-1609-4.html",
         "remarque": "Diamètre converti de 40 mm (1,57 pouce). Pas contradictoire (0,8 chez Gemfan, 0,9 en boutique) : non rempli.",
         "verifie_le": "2026-12-25"
       }
@@ -845,8 +845,8 @@
         "pales": 3
       },
       "source": {
-        "type": "boutique",
-        "url": "https://webleedfpv.com/products/hq-ultralight-whoop-prop-1-2x0-9x3-31mm-2cw-2ccw-pc-1mm-shaft",
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-12x09x331mm-2cw2ccw-pc-1mm-shaft-p0439.html",
         "verifie_le": "2026-12-25"
       }
     },
@@ -863,8 +863,8 @@
         "pales": 2
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/hq-ultralight-whoop-prop-1-2x1-2-31mm-bi-blade-micro-whoop-prop-1mm-shaft-grey-2cw-2ccw",
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-12x1231mm-2cw2ccw-pc-1mm-shaft-p0454.html",
         "verifie_le": "2026-12-25"
       }
     },
@@ -881,8 +881,8 @@
         "pales": 2
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/hq-ultralight-whoop-prop-40mmx2-1-6x1-2-pc-1mm-shaft-2cw-2ccw-choose-color",
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-16x12-40mm-2cw2ccw-pc-p0402.html",
         "verifie_le": "2026-12-25"
       }
     },
@@ -899,8 +899,8 @@
         "pales": 3
       },
       "source": {
-        "type": "boutique",
-        "url": "https://webleedfpv.com/products/hqprop-ultralight-whoop-props-40mm-1-6x0-9x3-1mm-shaft",
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-16x09x340mm-2cw2ccw-poly-carbonate-1mm-shaft-p0564.html",
         "verifie_le": "2026-12-25"
       }
     },
@@ -936,8 +936,8 @@
         "pales": 3
       },
       "source": {
-        "type": "boutique",
-        "url": "https://webleedfpv.com/products/hqprop-ultralight-whoop-props-45mm-1-8x1-1x3-4-pack",
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-18x11x345mm-2cw2ccw-poly-carbonate-p0565.html",
         "verifie_le": "2026-12-25"
       }
     }

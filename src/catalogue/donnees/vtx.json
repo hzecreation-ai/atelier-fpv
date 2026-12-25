@@ -377,8 +377,8 @@
         "tension_max_v": 5
       },
       "source": {
-        "type": "boutique",
-        "url": "https://webleedfpv.com/products/happymodel-ovx300-5-8g-40ch-300mw-vtx-openvtx",
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2021/07/27/happymodel-ovx300-ovx303-5-8g-40ch-300mw-vtx-openvtx/",
         "remarque": "Poids sans antenne.",
         "verifie_le": "2026-12-25"
       }
@@ -389,15 +389,15 @@
       "nom": "OVX306",
       "marque": "Happymodel",
       "classes": ["65mm", "75mm"],
-      "poids_g": 2,
+      "poids_g": 1.5,
       "caracteristiques": {
         "tension_min_v": 5,
         "tension_max_v": 5,
         "entraxe_mm": [25.5, 25.5]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/happymodel-ovx306-openvtx-5-8ghz-40ch-400mw-vtx-for-brushed-or-brushless-whoop",
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/02/25/happymodel-ovx306-openvtx-5-8g-48ch-400mw-vtx-replacement-of-whoop_vtx/",
         "remarque": "Poids sans antenne.",
         "verifie_le": "2026-12-25"
       }
@@ -484,8 +484,8 @@
         "entraxe_mm": [25.5, 25.5]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/geprc-rad-whoop-5-8ghz-vtx",
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-rad-whoop-5-8g-vtx/",
         "remarque": "Poids sans câbles. Entraxe annoncé de 25,5 à 26,5 mm.",
         "verifie_le": "2026-12-25"
       }

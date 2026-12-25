@@ -503,7 +503,8 @@
       "source": {
         "type": "boutique",
         "url": "https://webleedfpv.com/products/betafpv-x-webleedfpv-air65-champion-edition-frame",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "urls_complementaires": ["https://rotorvillage.ca/betafpv-air65-champion-whoop-frame-grey/"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids de l’édition weBLEEDfpv ; Rotorvillage annonce 2,20 g pour l’Air65 Champion (Air65 II), sans dire si c’est la même version.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -711,8 +712,8 @@
         "helice_max_po": 1.57
       },
       "source": {
-        "type": "boutique",
-        "url": "https://webleedfpv.com/products/mobula7-v4-75mm-frame",
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2022/01/18/75mm-v4-whoop-frame-for-moblite7-and-mobula7/",
         "remarque": "Hélice convertie de 40 mm.",
         "verifie_le": "2026-12-25"
       }

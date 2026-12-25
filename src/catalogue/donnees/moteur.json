@@ -1139,6 +1139,7 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/betafpv-0702-ii-brushless-motor-set-30000kv-4-pcs",
+        "urls_complementaires": ["https://1dronas.lt/en/produktas/betafpv-0702se-ii-brushless-motors-4-vnt/"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec connecteur. Courant maximal non annoncé : non rempli (5,15 A au plus fort de l’essai). La ligne du tableau dit « 0702SE II 30000KV » sous le titre « 0702 II 30000KV ».",
         "verifie_le": "2026-12-25"
       }
@@ -1308,6 +1309,7 @@
       "caracteristiques": {
         "taille": "0702",
         "kv": 23000,
+        "entraxe_mm": [6.6, 6.6],
         "courant_max_a": 3.8,
         "s_max": 1,
         "poussee": [
@@ -1333,7 +1335,8 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/vci-0702-pro-db-brushless-motor-set-23000kv-4-pcs",
-        "remarque": "Poids avec câble. Entraxe non publié.",
+        "urls_complementaires": ["https://www.rotorama.com/product/vci-0702-pro-db-23000kv-4ks"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1347,6 +1350,7 @@
       "caracteristiques": {
         "taille": "0702",
         "kv": 27000,
+        "entraxe_mm": [6.6, 6.6],
         "courant_max_a": 5.1,
         "s_max": 1,
         "poussee": [
@@ -1372,7 +1376,8 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/vci-0702-pro-db-brushless-motor-set-27000kv-4-pcs",
-        "remarque": "Poids avec câble. Entraxe non publié.",
+        "urls_complementaires": ["https://www.rotorama.com/product/vci-0702-pro-db-27000kv-4ks"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1386,6 +1391,7 @@
       "caracteristiques": {
         "taille": "0702",
         "kv": 30000,
+        "entraxe_mm": [6.6, 6.6],
         "courant_max_a": 5.9,
         "s_max": 1,
         "poussee": [
@@ -1411,7 +1417,8 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/vci-0702-pro-db-brushless-motor-set-30000kv-4-pcs",
-        "remarque": "Poids avec câble. Entraxe non publié.",
+        "urls_complementaires": ["https://www.rotorama.com/product/vci-0702-pro-db-30000kv-4ks"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Rotorvillage annonce 3,8 A et 1,47 g : ce sont les valeurs du 23000KV.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1459,8 +1466,8 @@
         ]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/rcinpower-gts-v3-0802-22000kv-brushless-fpv-drone-motor-choose-color",
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/59.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
         "verifie_le": "2026-12-25"
       }
@@ -1509,8 +1516,8 @@
         ]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/rcinpower-gts-v3-0802-25000kv-brushless-fpv-drone-motor-choose-color",
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/59.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
         "verifie_le": "2026-12-25"
       }
@@ -1559,8 +1566,8 @@
         ]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/rcinpower-gts-v3-0802-27000kv-brushless-fpv-drone-motor-choose-color",
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/59.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
         "verifie_le": "2026-12-25"
       }
@@ -1601,9 +1608,9 @@
         ]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/rcinpower-gts-v3-1002-14000kv-fpv-drone-motor-choose-color",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. La page écrit « 1S » dans son texte, sa fiche « 1~2S » avec des essais à 7,4 V.",
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/55.html",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. La fiche du fabricant dit « 1~2S », avec des essais à 7,4 V ; Pyrodrone écrit « 1S ».",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1642,8 +1649,8 @@
         ]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/rcinpower-gts-v3-1002-19000kv-fpv-drone-motor-choose-color",
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/55.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
         "verifie_le": "2026-12-25"
       }
@@ -1683,8 +1690,8 @@
         ]
       },
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/rcinpower-gts-v3-1002-22000kv-fpv-drone-motor-choose-color",
+        "type": "fabricant",
+        "url": "https://www.rcinpower.com/G-SERIES/55.html",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
         "verifie_le": "2026-12-25"
       }
@@ -1736,6 +1743,7 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/rcinpower-gts-v3-1003-10000kv-brushless-fpv-drone-motor-teal-blue-pink-1",
+        "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
         "verifie_le": "2026-12-25"
       }
@@ -1786,6 +1794,7 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-18000kv-brushless-fpv-drone-motor-teal-blue-pink",
+        "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
         "verifie_le": "2026-12-25"
       }
@@ -1836,6 +1845,7 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-22000kv-brushless-fpv-drone-motor-teal-blue-pink",
+        "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
         "verifie_le": "2026-12-25"
       }
@@ -1871,6 +1881,7 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/t-motor-m0703-19000kv-tinywhoop-brushless-motor",
+        "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m0703-19000kv"],
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes.",
         "verifie_le": "2026-12-25"
       }
@@ -1886,7 +1897,6 @@
         "taille": "0802",
         "kv": 22000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 4.4,
         "s_max": 1,
         "poussee": [
           {
@@ -1933,7 +1943,8 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/t-motor-m0802-0802-25000kv-fpv-drone-motor-blue",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes. s_max déduit de la tension annoncée (4,2 V). Essai avec Gemfan 1220-4 écarté : rendement publié incohérent.",
+        "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m0802-ii-22000kv", "https://www.hobbyrc.co.uk/t-motor-m0802ii-22000kv-whoop-motor"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Tableau marqué « 22000KV », identique chez Rotorama sous le nom M0802II, malgré l’adresse « 25000kv ». Courant maximal contradictoire (4,4 A chez Pyrodrone, 5,39 A chez HobbyRC) : non rempli. s_max déduit de la tension annoncée (4,2 V). Essai avec Gemfan 1220-4 écarté : rendement publié incohérent.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1992,7 +2003,8 @@
       "source": {
         "type": "boutique",
         "url": "https://newbeedrone.com/products/t-motor-m1002-18000kv-motor",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes. Hélice d’essai « GF40MM-2 » : Gemfan 1610-2. D’autres pages T-Motor donnent des chiffres différents pour ce moteur.",
+        "urls_complementaires": ["https://www.rotorama.com/product/t-motor-m1002-18000kv", "https://www.kiwiquads.co.nz/product/t-motor-m1002-18000kv-brushless-motor-for-75mm-tinywhoop"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec câble. Courant maximal annoncé pour 10 secondes. Hélice d’essai « GF40MM-2 » : Gemfan 1610-2. Les autres chiffres publiés pour le M1002 concernent les 19000KV et 22000KV.",
         "verifie_le": "2026-12-25"
       }
     },
