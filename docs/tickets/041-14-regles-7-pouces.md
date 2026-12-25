@@ -69,6 +69,32 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 - Test modifié : le KV essayé sous la plage est la moitié du bas, et non le bas − 1 000, négatif en 7 pouces.
 - Résultats : types, lint, expo-doctor (20/20), export verts ; 94 suites, 4 511 tests réussis. Six contre-épreuves, toutes détectées puis annulées.
 
+### Revue + QA de la partie a (2026-12-25)
+**Verdict : vert pour tout sauf le repère KV. Fusion non validée** : le PO revoit les seuils 1 300 / 1 600 après la remarque du porteur (des 7 pouces longue distance en 1 500 KV existent et sont bien choisis). Complément à relire. Ces deux seuils ne sont pas comptés comme défaut.
+
+**Autres tailles inchangées** (ma propre comparaison, code de `develop` contre code du lot)
+- Catalogue : 87 moteurs × 126 hélices × 3 choix de batterie, soit 394 632 résultats (temps dans les 3 styles, 8 contrôles, poussée/poids), 0 écart.
+- Diamètres de 0,5 à 10 pouces au centième, 1S à 8S et 12S : seul le contrôle KV change, en 6S seulement, de 6,8 à 7,2 pouces.
+- Entre 5,21 et 6,799 pouces, au millième : toujours « non vérifié ». De même à 6,7999 et 7,2001.
+- Seuils actuels bien appliqués à 6,8, 7 et 7,2 : 1 300 « ok », 1 300,5 à 1 600 orange, 1 600,5 rouge. À refaire avec les nouvelles valeurs.
+
+**Bornes**
+- Rien n'est devenu plus strict. Seules les valeurs prévues ne sont plus signalées.
+- Restent signalés, au catalogue comme au formulaire : poids en kg, capacité en Ah ou à 130 000 mAh, 0,5C et 1 000C, 196 KV, batterie, moteur ou VTX en 12S, ESC en 13S.
+- 10 tests ajoutés dans `saisie.test.ts` : le formulaire avertit au-delà des nouvelles bornes, sans jamais bloquer.
+
+**Test modifié** : justifié. « Bas − 1 000 » donne − 20 KV en 7 pouces, une valeur impossible. La moitié du bas reste sous la plage pour chaque ligne et vérifie la même règle.
+
+**Documents** : `besoins.md`, `sources.md`, `catalogue.md` et le code disent la même chose. La fiche est intacte après la fusion : seuls le statut, les cases et la réalisation de la partie a diffèrent du texte du PO. La ligne du repère, en double dans `sources.md`, est retirée ; celle qui reste est déjà dans `develop`.
+
+**Mineur, accepté par la règle** : un zéro de trop sur une petite batterie (1 300 → 13 000 mAh) ou un poids de 1 950 g au lieu de 195 g n'est plus signalé. C'est le prix d'une borne unique pour toutes les batteries.
+
+**Contre-épreuves** : 10 sur 10 détectées (bornes trop larges, 12S étendu ou oublié, diamètres et S du repère), puis annulées.
+
+**Vérifications** : 94 suites et 4 521 tests réussis, aucun échec ; types, lint, expo-doctor (20/20) et export Android et iPhone verts.
+
+**Non vérifié sur appareil** : l'avertissement du formulaire.
+
 ---
 
 ## 041-14b — Type de batterie dans les calculs
