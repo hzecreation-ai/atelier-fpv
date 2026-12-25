@@ -5,6 +5,7 @@ import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
 import { PHOTO } from '../jeux/atelier';
+import { donneesV1Converties } from '../jeux/sauvegardeV1';
 
 import reference from './reference-v1.json';
 
@@ -15,7 +16,7 @@ type Fichier = Omit<typeof reference, 'donnees' | 'photos'> & {
 const copier = () => structuredClone(reference) as unknown as Fichier;
 
 /** B a un historique (2 cycles, 1 événement, 2 mesures, 1 quad) ; TEMOIN est une autre batterie, sans doublon. */
-const [B, TEMOIN] = copier().donnees.batteries;
+const [B, TEMOIN] = donneesV1Converties(copier().donnees).batteries;
 const CODE_2 = 'HJKLMNP2';
 const CODE_3 = 'HJKLMNP3';
 const MAINTENANT = '2026-12-26T08:00:00.000Z';
@@ -207,7 +208,7 @@ describe('identifiants réservés de JavaScript', () => {
     const relu = JSON.parse(contenu) as Fichier;
     const { reglages, ...autres } = relu.donnees;
     const { reglages: avant, ...attendus } = fichier.donnees;
-    expect(autres).toEqual(attendus);
+    expect(autres).toEqual(donneesV1Converties(attendus));
     expect(reglages.slice(0, -1)).toEqual(avant);
     expect(relu.photos[id]).toBe(PHOTO);
   });

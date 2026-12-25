@@ -13,8 +13,10 @@ import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 
 import { creerDepotsDeTest, creerMoteurSqlJs } from '../baseSqlJs';
 import { PHOTO, remplirAtelier } from '../jeux/atelier';
+import { donneesV1Converties } from '../jeux/sauvegardeV1';
 
-import reference from './reference-v1.json';
+import reference1 from './reference-v1.json';
+import reference from './reference-v2.json';
 
 const T0 = Date.UTC(2026, 11, 20, 8);
 const HEURE_MS = 3_600_000;
@@ -81,14 +83,14 @@ async function remplirAuHasard(base: BaseSql, h: Hasard) {
   for (const build of builds) {
     await ecrire('build', {
       id: build, nom: h.parmi(['', ...TEXTES]), notes: h.ou(texte()), style_vol: h.ou(h.parmi(['calme', 'freestyle', 'course'])),
-      poussee_saisie_g: h.ou(reel()), cree_le: date(), modifie_le: date(),
+      poussee_saisie_g: h.ou(reel()), poussee_saisie_pour: h.ou(texte()), cree_le: date(), modifie_le: date(),
     });
   }
   const quads = liste(3, id);
   for (const quad of quads) {
     await ecrire('quad', {
       id: quad, nom: h.parmi(['', ...TEXTES]), photo_chemin: h.ou(`photos/${quad}.jpg`), build_origine_id: h.ou(h.parmi(builds)),
-      date_construction: h.ou(h.parmi(['2024-02-29', date()])), poids_pese_g: h.ou(reel()), notes: h.ou(texte()),
+      date_construction: h.ou(h.parmi(['2024-02-29', date()])), poids_pese_g: h.ou(reel()), poids_pese_le: h.ou(date()), notes: h.ou(texte()),
       style_vol: h.ou('calme'), cree_le: date(), modifie_le: date(), archive: h.entier(2),
     });
   }
@@ -109,7 +111,7 @@ async function remplirAuHasard(base: BaseSql, h: Hasard) {
   for (const [i, batterie] of batteries.entries()) {
     await ecrire('batterie', {
       id: batterie, code: `CDEFGH${'ABCDEFGH'[h.entier(8)]}${'JKLMNPQR'[i]}`, numero: texte(), nom: h.ou(texte()), s: nombre(1, 8), capacite_mah: nombre(1, 9000),
-      c: h.ou(reel()), marque: h.ou(texte()), date_achat: h.ou('2026-11-02'), prix_centimes: h.ou(h.entier(1e6)), poids_g: h.ou(reel()),
+      c: h.ou(reel()), chimie: h.ou(h.parmi(['lipo', 'lihv', 'li_ion'])), marque: h.ou(texte()), date_achat: h.ou('2026-11-02'), prix_centimes: h.ou(h.entier(1e6)), poids_g: h.ou(reel()),
       etat: h.parmi(['bonne', 'bonne', 'a_surveiller', 'gonflee', 'retiree']), chargee_depuis: h.ou(date()), cree_le: date(), modifie_le: date(),
     });
     for (const quad of quads) if (h.reel() < 0.5) await ecrire('batterie_quad', { batterie_id: batterie, quad_id: quad });
@@ -408,8 +410,9 @@ describe('tout ou rien : panne à chaque étape', () => {
       importerSauvegarde(depots, analyse, { cheminsPhotos: new Map([['id-9', 'autre.jpg']]), maintenant: MAINTENANT });
 
     const lignes = NOMS_TABLES.reduce((n, t) => n + reference.donnees[t].length, 0);
-    // Ouverture, 12 effacements, une insertion par ligne plus `derniere_sauvegarde`, validation.
-    const attendues = 1 + 12 + lignes + 1 + 1;
+    expect(reference.donnees.reglages.map((r) => r.cle)).toContain('derniere_sauvegarde');
+    // Ouverture, 12 effacements, une insertion par ligne (`derniere_sauvegarde` est remplacée), validation.
+    const attendues = 1 + 12 + lignes + 1;
     for (let n = 1; n <= attendues; n += 1) {
       preparerPanne(n);
       await expect(importer()).rejects.toThrow('panne');
@@ -456,7 +459,7 @@ describe('fichiers hostiles', () => {
     expect(analyse.trouves).toEqual([{ table: 'batteries', id: 'id-16', nom: 'B-001', champ: '?', effet: 'champ_vide' }]);
     const { base, depots } = await creerDepotsDeTest();
     await importerSauvegarde(depots, analyse, { cheminsPhotos: new Map([['id-9', 'p']]), maintenant: MAINTENANT });
-    expect((await vider(base)).batterie).toHaveLength(2);
+    expect((await vider(base)).batterie).toHaveLength(reference.donnees.batteries.length);
   });
 
   it('photo de 40 millions de caractères, abîmée à la fin : quad gardé sans photo', () => {
@@ -502,7 +505,7 @@ describe('valeurs figées de la version 1', () => {
   };
 
   it('catégories et caractéristiques, rôles, styles, états, événements', () => {
-    const fichier = copier();
+    const fichier = structuredClone(reference1) as unknown as FichierBrut;
     const { donnees: d } = fichier;
     Object.entries(CARACTERISTIQUES).forEach(([categorie, caracteristiques], i) => {
       d.piecesPerso.push({ ...d.piecesPerso[0]!, id: `p-${i}`, categorie, caracteristiques });
@@ -520,7 +523,7 @@ describe('valeurs figées de la version 1', () => {
     });
     const { sauvegarde, trouves } = lireValide(JSON.stringify(fichier));
     expect(trouves).toEqual([]);
-    expect(sauvegarde.donnees).toEqual(d);
+    expect(sauvegarde.donnees).toEqual(donneesV1Converties(d));
   });
 });
 
