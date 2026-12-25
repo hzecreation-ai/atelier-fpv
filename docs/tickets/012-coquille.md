@@ -3,7 +3,7 @@
 - Taille : M — Écran : **oui, premier écran avec design**
 - US : aucune (socle). Dépend de : 001, D1 (validée par le porteur le 2026-12-25).
 - Branche : `feature/012-coquille`
-- Statut : **en revue** (2026-12-25) — **Non vérifié sur appareil**, non vérifié sur iPhone
+- Statut : **revue + QA verte** (2026-12-25) — **Non vérifié sur appareil**, non vérifié sur iPhone
 
 ## But
 Ouvrir l'appli sur ses quatre onglets, avec l'identité visuelle validée et le choix nuit / terrain, pour que les écrans suivants n'aient plus qu'à poser leur contenu.
@@ -188,3 +188,41 @@ Repris mot pour mot de `identite.md` §8, car la démonstration en a besoin : `c
 - Icônes d'onglets Builds (`tune-variant`), Atelier (`quadcopter`) et Plus (`dots-horizontal`) choisies d'après les dessins de la planche.
 - La démonstration a son bouton de mode, pour l'essai au soleil, et trois boutons forts : elle montre les composants et ne suit pas la règle « un seul bouton principal ».
 - Une adresse inconnue ouvre la page d'erreur du routeur, en anglais. Aucun lien de l'appli n'y mène ; à traiter avec les liens externes, s'il y en a un jour.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun bloquant. Mineur 1 à corriger de préférence avant de montrer les captures au porteur. **Non vérifié sur appareil**, non vérifié sur iPhone.
+
+### Résultats
+- Types, lint, expo-doctor (20/20), export Android + iOS : verts. Tests : 60 suites, 2 072 réussis, 6 sautés, aucun échec.
+- Les 16 critères « vérifiés par des tests » sont remplis. Ceux du S25 restent tous à faire.
+- **Rendu vu dans un navigateur** (copie jetable avec `react-native-web`, Edge, 412 et 320 de large, hors dépôt) : quatre onglets et démonstration dans les deux thèmes. Dans cette copie, le stockage est remplacé par celui du navigateur et la police agrandie est simulée : cela ne remplace pas le téléphone.
+
+### Points contrôlés
+- **Thème** : lu de façon synchrone avant le premier rendu ; absent, inconnu (« bleu ») ou en panne : nuit. Gardé après relance, constaté aussi dans le navigateur. Saisie « 14,8 » gardée après un changement de thème.
+- **Démonstration inaccessible en version livrée** : export web sans mode développement, ouvert à l'adresse `/demonstration` : l'appli va sur « Plus », seul onglet, sans la ligne « Écran de démonstration ». Dans le code livré, la garde vaut `false`. Le code de l'écran reste dans le paquet, sans accès possible ; il part au 026.
+- **Zones tactiles mesurées** (412 et 320) : onglets 68, bouton de mode 48, lignes et boutons 56, segments 48, « +1 cycle » 112, « Fermer » 55 × 48. Aucun texte coupé à 320 en police normale ni × 1,3.
+- **Icône** : 1024, sans transparence ; dessin conforme au logo. Premier plan Android et version à une couleur : fichiers présents, mesure du cercle non refaite.
+
+### Écarts déclarés
+| Écart | Avis |
+|---|---|
+| `expo-asset` | justifié : utilisé par `expo-font` ; version prévue par le SDK 58 |
+| `expo-navigation-bar` | justifié : seul moyen de garder les icônes du bas lisibles quand le téléphone est réglé à l'inverse ; version prévue par le SDK 58. Effet réel dans Expo Go à constater sur le S25 |
+| Textes ajoutés pour la démonstration | justifiés : repris mot pour mot de `identite.md` §8, comparés par un test |
+| Liste fermée de 8 textes dans `textes-batteries.test.ts` | justifiée : clés exactes, les 26 textes de sécurité restent comparés (contre-épreuve faite). 7 des 8 sont comparés ailleurs mot pour mot, la 8e (`chargee_depuis`, deux formes) aussi |
+
+### Mineur (non bloquant)
+1. **Titre 7 plus haut sur Builds, Atelier et Plus que sur Batteries** (12 contre 19 du haut) : il saute quand on change d'onglet. Dans `Ecran.tsx`, la barre a `flexWrap: 'wrap'`, donc `alignItems` ne centre que dans la ligne, pas dans la hauteur minimale. Le moteur de mise en page de React Native a la même règle : le défaut est attendu sur le téléphone. Correction : `alignContent: 'center'` dans le style `barre`.
+2. **Champ numérique, petit écran et police × 2** : l'unité « V par élément » prend la place, il reste 25 de large pour la saisie et « 3,75 » est coupé (47 nécessaires). Correct à 412 × 2 et à 320 × 1,3. Faire passer l'unité sous le champ en police agrandie, au plus tard avec le premier vrai champ.
+3. « Fermer » est un lien cyan ; la planche montre une croix et le mot en `texte`. À reprendre au premier écran qui s'en sert (026).
+4. Lune avec étoiles et quad à corps plein, au lieu des dessins plus simples de la planche : noms prévus par `identite.md` §4 pour la lune, au porteur de dire si cela le gêne.
+5. À 320 et police × 2, « démonstration » est coupé en fin de mot dans « Plus » : ligne de développement seulement.
+
+### Contre-épreuves
+Quatorze défauts introduits puis annulés : démonstration ouverte, terrain par défaut, premier rendu en nuit puis lecture, contraste, hauteurs 56 et 112, icône lue, couleur en dur, texte de l'écran, texte de sécurité, onglets cachés, panne de lecture, panne d'écriture. Treize détectés.
+- **Panne de lecture non détectée** : le test simulait une seule panne, et React refait le rendu, qui réussissait. Test corrigé dans cette passe (panne à chaque lecture) ; il échoue maintenant si la protection est retirée.
+
+### Non vérifié
+- Toute la liste « À regarder sur le S25 » : barres du téléphone, éclair au démarrage, police au maximum (réduction du mot des onglets, absente du navigateur), clavier, TalkBack, mode avion, niveaux de gris, soleil et gants.
+- Icône et écran de lancement sur une version installée ; iPhone.

@@ -46,6 +46,12 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 
 Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 
+Panne pendant un rendu : la simuler à **chaque** appel (`mockImplementation`), jamais une seule fois. React refait un rendu qui échoue, et le test réussirait sans protection.
+
+Voir le rendu sans téléphone : dans une copie jetable hors du dépôt, ajouter `react-native-web` et `@expo/metro-runtime`, mettre `asyncRoutes: false`, remplacer `expo-sqlite/kv-store`, puis `npx expo export --platform web --dev`. Sans `--dev`, on voit la version diffusée. La taille de police du téléphone et la réduction du mot des onglets n'y existent pas. Prendre un profil Edge neuf à chaque lancement, sinon les couleurs peuvent être assombries.
+
+Verdict de la revue du 2026-12-25 : **vert**, non vérifié sur appareil (fiche 012).
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
