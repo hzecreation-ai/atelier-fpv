@@ -287,6 +287,13 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO ; ces dernières, sans essai à leurs dimensions : jamais « exacte » |
 
+### Hélices de vol 3D (ticket 048)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/helices-vol-3d.test.ts` | poussée selon le profil de l'hélice et de l'essai, et le texte qui l'explique ; temps au repli ; contrôles 4 et 8 : jamais « ok » sans essai 3D, alertes gardées, ordre des refus ; les quatre pièces du catalogue, avec chaque moteur en 4S et 6S |
+| `tests/ui/helices-vol-3d.test.tsx` | vraie appli : case cochée, décochée, retrouvée après fermeture, puis après export et import ; pièce du catalogue corrigée puis rétablie ; zone tactile |
+| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/pieces/correction.test.ts`, `tests/i18n/` | complétés : `false` refusé au catalogue ; aller-retour du formulaire ; case décochée gardée dans une correction ; textes mot pour mot |
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|

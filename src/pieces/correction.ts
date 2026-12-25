@@ -39,6 +39,9 @@ export const CHAMPS_LIES: readonly (readonly string[])[] = [
 
 const NON_CORRIGEABLES: readonly string[] = ['roles_integres', 'poussee'];
 
+/** Seule case à cocher corrigeable : vraie ou absente dans une pièce, `false` dans une correction qui la décoche. */
+const CASE = 'profil_3d';
+
 const groupeDe = (champ: string) => CHAMPS_LIES.find((groupe) => groupe.includes(champ)) ?? [champ];
 
 /**
@@ -65,7 +68,11 @@ function caracteristiquesChangees(origine: PieceCatalogue, saisies: Record<strin
   const catalogue: Record<string, unknown> = origine.caracteristiques;
   const remplies = Object.fromEntries(
     Object.entries(saisies).filter(
-      ([champ, valeur]) => valeur !== null && valeur !== undefined && !NON_CORRIGEABLES.includes(champ),
+      ([champ, valeur]) =>
+        valeur !== null &&
+        valeur !== undefined &&
+        !NON_CORRIGEABLES.includes(champ) &&
+        !(champ === CASE && valeur === false && catalogue[CASE] === undefined),
     ),
   );
   const champs = [...new Set(Object.keys(remplies).flatMap(groupeDe))].filter((champ) =>
@@ -109,7 +116,8 @@ export function appliquerCorrection(origine: PieceCatalogue, correction: Valeurs
     return { piece, champsCorriges, caracteristiquesRefusees: false };
   }
   const gardees = Object.entries(origine.caracteristiques).filter(([champ]) => !champs.includes(champ));
-  const fusion = { ...Object.fromEntries(gardees), ...valeurs };
+  const fusion: Record<string, unknown> = { ...Object.fromEntries(gardees), ...valeurs };
+  if (fusion[CASE] === false) delete fusion[CASE];
   if (!caracteristiquesValables(origine.categorie, fusion)) {
     return { piece, champsCorriges, caracteristiquesRefusees: true };
   }

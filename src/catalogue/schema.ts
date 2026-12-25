@@ -58,6 +58,9 @@ function rolesIntegres<const R extends readonly string[]>(roles: R) {
 /** Tailles de quad (décisions D10 et D21), dans l'ordre du filtre du catalogue. */
 export const classeQuad = z.enum(['5po', '3.5po', '3po', '2.5po', '2po', '65mm', '75mm']);
 
+/** Hélice de vol 3D : `true`, ou champ absent si elle est classique (ticket 048). Jamais déduit par l'appli. */
+const profil_3d = z.literal(true).optional();
+
 const pointPoussee = z.strictObject({
   gaz_pct: z.number().positive().max(100),
   /** Poussée d'UN moteur. */
@@ -71,6 +74,7 @@ const tableauPoussee = z.strictObject({
     diametre_po: nombrePositif,
     pas_po: nombrePositif,
     pales: z.number().int().min(2),
+    profil_3d,
   }),
   s: nombreElements,
   tension_v: nombrePositif.optional(),
@@ -114,6 +118,7 @@ export const schemasCaracteristiques = {
     diametre_po: nombrePositif.optional(),
     pas_po: nombrePositif.optional(),
     pales: z.number().int().min(2).optional(),
+    profil_3d,
   }),
   esc: z
     .strictObject({

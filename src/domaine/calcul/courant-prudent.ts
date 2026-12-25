@@ -1,15 +1,18 @@
 import { type BuildResolu, pieceDuRole } from '../modele/build';
-import type { DimensionsHelice } from '../modele/piece';
+import type { DimensionsHelice, ProfilHelice } from '../modele/piece';
 import { COURANT_PRUDENT } from '../parametres';
 
 import { DIMENSIONS_HELICE, lireMesures, lireS, lireTableaux, plusFort } from './courant-max';
 import { estPositif, sansBruit } from './nombres';
+import { estVol3d, memeProfil } from './profil-helice';
 
 export interface CourantPrudent {
   /** Courant d'UN moteur à accepter aussi avant de dire « ok » ; infini si l'essai le plus fort est incomparable. */
   courant_a: number;
   /** Dimensions de l'hélice du build qu'il faudrait connaître ; si la liste n'est pas vide, rien n'est calculé. */
   dimensionsManquantes: readonly (keyof DimensionsHelice)[];
+  /** Hélice de vol 3D, aucun essai 3D retenu : rien n'est calculé, et une dimension de plus n'y changerait rien. */
+  sansEssai3d?: true;
 }
 
 /** L'essai égale ou dépasse l'hélice du build sur les trois dimensions. */
@@ -40,21 +43,25 @@ function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice
 /**
  * Courant prudent quand celui du moteur vient de sa fiche (PO, BUG-007) : l'hélice du build demande
  * peut-être plus que celles des essais. Il ne sert qu'à refuser un « ok », jamais à alerter ni à afficher.
- * 1. Essais retenus : au S du build ou plus, avec un courant lisible.
+ * 1. Essais retenus : au S du build ou plus, avec un courant lisible et une hélice de même profil. Hélice de
+ *    vol 3D sans essai retenu : jamais de « ok » (ticket 048).
  * 2. Un même essai égale ou dépasse l'hélice en diamètre, en pas et en pales : la fiche suffit.
  * 3. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent.
- * 4. Aucun essai retenu, donc aucun essai utilisable (`courantMaxMoteur` refuse déjà les autres cas) : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale.
+ * 4. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà les autres cas) : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale.
  */
 export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrudent {
-  const helice: Partial<DimensionsHelice> = pieceDuRole(build, 'helice')?.caracteristiques ?? {};
+  const helice: Partial<DimensionsHelice> & ProfilHelice = pieceDuRole(build, 'helice')?.caracteristiques ?? {};
   const s = lireS(pieceDuRole(build, 'batterie')?.caracteristiques?.s) ?? 0;
   const essais = lireTableaux(pieceDuRole(build, 'moteur')?.caracteristiques?.poussee).flatMap((tableau) => {
     const [sEssai, courant_a] = [lireS(tableau?.s), plusFort(lireMesures(tableau))];
-    return sEssai !== undefined && sEssai >= s && courant_a > 0
+    return sEssai !== undefined && sEssai >= s && courant_a > 0 && memeProfil(tableau.helice, helice)
       ? [{ helice: tableau.helice ?? {}, courant_a: (courant_a * s) / sEssai }]
       : [];
   });
 
+  if (estVol3d(helice) && essais.length === 0) {
+    return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes: [], sansEssai3d: true };
+  }
   const utiles = essais.length > 0 ? DIMENSIONS_HELICE : (['pales'] as const);
   const dimensionsManquantes = utiles.filter((dimension) => !estPositif(helice[dimension]));
   if (dimensionsManquantes.length > 0) {

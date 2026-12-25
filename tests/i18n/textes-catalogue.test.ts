@@ -2,7 +2,7 @@
  * @jest-environment node
  *
  * Textes du catalogue (013) et de « Mes pièces » (014) : mot pour mot ceux de `docs/design/maquettes-013-015.md`,
- * §5.1 et §5.2.
+ * §5.1 et §5.2, et de la fiche 048 pour la case « Hélice de vol 3D ».
  */
 import fr from '@/i18n/fr.json';
 
@@ -48,7 +48,10 @@ it('bloc « cat » de fr.json = tableau du PO, moins ce qui arrive plus tard', (
   const { reserve, ...textes } = fr.cat; // réserves : textes-reserves.test.ts
   expect(reserve).toBeDefined();
   const livres = livrer(textes, 'cat');
-  const attendus = textesDeLaMaquette('5.1', '5.2');
+  const fiche048 = readFileSync('docs/tickets/048-helices-vol-3d.md', 'utf8').matchAll(/^\| `(cat\.[\w.]+)` \| (.*) \|\r?$/gm);
+  const ajouts = [...fiche048].map(([, cle, texte]) => [cle, texte]);
+  expect(ajouts).toHaveLength(2);
+  const attendus = { ...textesDeLaMaquette('5.1', '5.2'), ...Object.fromEntries(ajouts) } as Record<string, string>;
   for (const cle of PAS_ENCORE) {
     expect(attendus).toHaveProperty([cle]);
     delete attendus[cle];

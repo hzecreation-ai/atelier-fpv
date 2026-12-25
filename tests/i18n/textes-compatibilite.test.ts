@@ -50,6 +50,7 @@ const BUILDS = {
   helicePlusGourmande: buildCompatible({ helice: { pales: 4 }, moteur: { courant_max_a: 40 }, esc: { courant_continu_a: 50 }, batterie: { c: 130 } }),
   sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
+  helice3d: buildCompatible({ helice: { profil_3d: true } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
@@ -161,6 +162,13 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     for (const dimension of ['diametre_po', 'pas_po', 'pales'] as const) {
       expect(fr.cal.donnee[dimension]).toBe(fr.cal.manquant[dimension]);
     }
+  });
+
+  it('les 4 textes du ticket 048 sont repris mot pour mot', () => {
+    const fiche = readFileSync(`${process.cwd()}/docs/tickets/048-helices-vol-3d.md`, 'utf8');
+    const textes = [...fiche.matchAll(/^\| `((?:cal|cat)\.[\w.]+)` \| (.*) \|\r?$/gm)].map(([, cle, texte]) => [cle, texte]);
+    expect(textes).toHaveLength(4);
+    expect(textes.map(([cle]) => [cle, i18n.t(cle as never)])).toEqual(textes);
   });
 
   // Textes « gardés sans changement » par le PO : ceux du premier tableau, sauf les 12 réécrits.

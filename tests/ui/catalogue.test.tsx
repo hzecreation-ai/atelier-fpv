@@ -169,7 +169,7 @@ describe('catégorie', () => {
       // Une autre catégorie suffit : la liste des tailles est la même partout.
       fichierFictif([pieceMinimale('chassis', { classes: ['2po'] })]),
     );
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await appuyer('Quad : toutes tailles');
     const choix = () => screen.getAllByRole('radio').map((c) => c.props.accessibilityLabel.replace(/\u00A0/g, ' '));
     expect(choix()).toEqual(['Toutes tailles', '3 pouces', '2,5 pouces', '2 pouces']);
@@ -182,13 +182,13 @@ describe('catégorie', () => {
   it('taille gardée qui n’a plus de pièce : encore dans la liste, cochée', async () => {
     mockStockage.set(CLE_TAILLE, '2po');
     utiliser(FICHIER);
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await appuyer('Quad : 2 pouces');
     expect(screen.getByRole('radio', { name: '2 pouces' })).toBeChecked();
   });
 
   it('catalogue livré : aucune taille de 2 à 3 pouces tant qu’aucune pièce ne l’a', async () => {
-    await ouvrir('/catalogue/moteur');
+    await ouvrirEcran('/catalogue/moteur');
     await appuyer('Quad : toutes tailles');
     const livrees = new Set(reel.pieces.filter((piece) => !piece.retiree).flatMap((piece) => piece.classes));
     expect(screen.getAllByRole('radio')).toHaveLength(1 + livrees.size);
