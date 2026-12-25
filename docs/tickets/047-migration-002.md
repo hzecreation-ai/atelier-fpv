@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-3, QUAD-1, BAT-1, SAV-1, SAV-2
 - Dépend de : 009, 011. **À passer avant 046, 048 et 024.**
 - Branche : `feature/047-migration-002`
-- Statut : **en revue** (2026-12-25)
+- Statut : **revue + QA verte** (2026-12-25), essai sur téléphone à faire avant la fusion
 
 ## But
 Trois tickets à venir ont besoin d'une nouvelle colonne. Une seule migration et un seul nouveau format de sauvegarde, livrés avant eux, évitent trois versions de suite. **Données seules** : rien ne change pour le pilote.
@@ -50,3 +50,36 @@ Contexte de la poussée et avis (046) ; annuler, corriger, peser (048 et 049) ; 
 - La fiche 015 dit encore « le 046 y ajoute une colonne » : c'est maintenant le 047. Non modifiée, le 015 y travaille.
 - BAT-1 dans `docs/besoins.md` ne cite pas encore le type de batterie : au PO.
 - **Non vérifié sur appareil** : à faire, une base déjà remplie avec la version précédente doit s'ouvrir après la mise à jour.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucune perte ni valeur changée trouvée. Reste l'essai sur le téléphone, à faire avant la fusion (voir « Non vérifié »).
+
+### Vérifié
+| Risque | Résultat |
+|---|---|
+| Base v1 remplie dans toutes les tables | Sur fichier : chaque valeur, son type, le rang des lignes, les index et les contraintes sont gardés ; les trois colonnes valent `NULL`. Avec valeurs limites : textes vides, très petit et très grand nombre, date illisible, ligne effacée |
+| Base et fichier écrits par le **code de `develop`** | Base ouverte et mise à jour sans écart. L'import du fichier v1 donne les mêmes données que la base mise à jour |
+| Migration interrompue | Panne avant chacune des 4 commandes, et après chacune des 3 colonnes : version 1 intacte, puis mise à jour réussie |
+| Base déjà en v2, base plus récente | v2 : aucune commande exécutée. Plus récente : refusée, rien ne change |
+| Ancien code | Refuse le fichier v2 avec `sauvegarde.refus.version_recente`, et une base v2 sans y toucher |
+| Fichiers figés | `reference-v1.json` et `sql/001.ts` identiques à `develop` |
+| Valeur abîmée | Champ vidé et signalé, ligne gardée, pour les trois colonnes ; une valeur en trop dans un fichier v1 est contrôlée, pas masquée |
+| Type de batterie | Jamais deviné : une batterie nommée « LiHV 6S » reste sans type. Aucun code ne lit `NULL` comme une valeur |
+| Duplication d'un build | La méthode est dans la branche du 015 : essayée avec ce schéma, elle copie `poussee_saisie_pour`, rempli ou vide, et modifier la copie ne change pas l'original |
+
+### Bloquant, important
+Aucun.
+
+### Mineur
+1. Cette fiche cite le 048 pour la pesée (dépendance et tableau), mais la branche 048 traite des hélices et la pesée est au 049. Le découpage, lui, ne cite que 046 et 024 : y ajouter le 049.
+2. `quads.modifier` peut changer le poids sans la date. Sans effet aujourd'hui, aucun écran ne pèse ; le 049 réserve déjà ces deux champs à la pesée.
+
+### Tests
+- Ajouté : `tests/donnees/migration-002-revue.test.ts`, 6 tests sur un vrai fichier. Les essais avec l'ancien code et avec le dépôt du 015 ne sont pas gardés.
+- **Contre-épreuves** : 14 modifications (type par défaut ou deviné, contrainte retirée, date inventée, poids arrondi, base ou fichier plus récent accepté, version écrite hors de la transaction, conversion fausse, format trop souple ou trop strict, colonne oubliée), 14 détectées, code restauré. Parmi les fichiers lancés (migrations, contraintes, dépôts, aller-retour, fichiers abîmés), trois ne sont vues que par le nouveau test : type deviné d'après le nom, poids arrondi, version hors transaction.
+- Types et lint sans erreur, **92 suites, 4 358 tests verts**, aucun délai dépassé, `expo-doctor` 20/20, export Android et iOS réussi, en parallèle.
+
+### Non vérifié
+- **Appareil** : ouvrir la nouvelle version sur une base déjà remplie par la précédente. Le SQLite d'expo-sqlite (3.53.3) n'a pas été exécuté ; essais faits avec sql.js et le SQLite de Node (3.54.1).
+- CI non exécutée.

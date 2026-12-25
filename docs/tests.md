@@ -97,6 +97,7 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/donnees/ouverture.test.ts` | adaptateur expo-sqlite avec un **faux** module natif (branché sur sql.js) : réglages, ouverture unique, nouvel essai après échec |
 | `tests/donnees/contraintes.test.ts` | chaque contrainte des migrations 001 et 002 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
 | `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise (001 et 002), processus tué pendant une transaction |
+| `tests/donnees/migration-002-revue.test.ts` | revue du 047, sur un vrai fichier : base de version 1 avec valeurs limites (valeurs, types, rangs, index et contraintes gardés), panne à chaque commande et après chaque colonne, base déjà à jour ou plus récente, même sauvegarde par mise à jour ou par import |
 
 ### Pièces du pilote et corrections (ticket 042)
 Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du nombre de pièces livrées.
