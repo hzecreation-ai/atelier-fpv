@@ -9,7 +9,7 @@ import { tempsVol } from '@/domaine/calcul/temps-vol';
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 import type { StyleVol } from '@/domaine/parametres';
 
-import { helice, moteur, tableau } from '../jeux/builds';
+import { buildAio, helice, moteur, tableau } from '../jeux/builds';
 
 const IDS_5_POUCES = [
   'chassis-tbs-source-one-v6-5po', 'moteur-iflight-xing2-2207-1855kv', 'helice-gemfan-hurricane-51433-3',
@@ -68,5 +68,47 @@ describe('temps de vol de quads réalistes', () => {
       expect(temps.qualite).toBe('approchee');
       expect(temps.valeur).toBeCloseTo(minutes[style], 3);
     }
+  });
+});
+
+/** Même build, moteur sans tableau de poussée. */
+function sansTableau(build: BuildResolu): BuildResolu {
+  return {
+    ...build,
+    lignes: build.lignes.map((l) => (l.role === 'moteur' ? { ...l, piece: { ...l.piece, caracteristiques: {} } } : l)),
+  };
+}
+
+function verifier(build: BuildResolu, style: StyleVol, valeur: number, basse: number, haute: number) {
+  const temps = tempsVol(build, style);
+  expect(temps.valeur).toBeCloseTo(valeur, 4);
+  expect(temps.fourchette_min?.basse).toBeCloseTo(basse, 4);
+  expect(temps.fourchette_min?.haute).toBeCloseTo(haute, 4);
+}
+
+// Les exemples du PO sur le build de test (530,5 g) sont dans src/domaine/calcul/temps-vol.test.ts.
+describe('exemples du PO (ticket 003, réponse 5)', () => {
+  it.each<[string, BuildResolu, StyleVol, number, number, number]>([
+    ['5 pouces du catalogue', CINQ_POUCES, 'calme', 10.3548, 7.7661, 13.4612],
+    ['5 pouces du catalogue', CINQ_POUCES, 'freestyle', 6.2129, 4.6597, 8.0767],
+    ['5 pouces du catalogue', CINQ_POUCES, 'course', 4.1419, 3.1064, 5.3845],
+    ['3,5 pouces sans tableau', sansTableau(TROIS_POUCES_ET_DEMI), 'freestyle', 4.3193, 2.1597, 6.479],
+    ['whoop sans tableau', sansTableau(WHOOP), 'freestyle', 3.6334, 1.8167, 5.4501],
+  ])('%s, %s', (_nom, build, style, valeur, basse, haute) => {
+    verifier(build, style, valeur, basse, haute);
+  });
+});
+
+describe('carte tout-en-un (ADR 0011)', () => {
+  // 512,4 g ÷ 4 = 128,1 g ; 9 A × 128,1 ÷ 600 = 1,9215 A ; 1,04 ÷ (1,9215 × 8) × 60 ; − 25 % / + 30 %
+  it.each<[string, object | undefined]>([
+    ['rôles intégrés déclarés', undefined],
+    ['rôles intégrés non déclarés', {}],
+  ])('%s : poids compté une fois, temps de vol calculé', (_cas, caracteristiques) => {
+    const build = buildAio(caracteristiques);
+    expect(tempsVol(build, 'freestyle').manquants).toEqual([]);
+    verifier(build, 'freestyle', 4.05933, 3.0445, 5.27713);
+    // Repli : 23,088 Wh ÷ (500 W/kg × 0,5124 kg) × 60 ; ± 50 %
+    verifier(sansTableau(build), 'freestyle', 5.40703, 2.70351, 8.11054);
   });
 });

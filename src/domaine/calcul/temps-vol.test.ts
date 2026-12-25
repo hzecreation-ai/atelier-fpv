@@ -1,4 +1,4 @@
-import { buildAvecPiece, buildComplet, buildSans, moteur, tableau } from '../../../tests/jeux/builds';
+import { buildAvecPiece, buildComplet, buildSans, helice, moteur, tableau } from '../../../tests/jeux/builds';
 import type { BuildResolu } from '../modele/build';
 import type { StyleVol } from '../parametres';
 
@@ -21,34 +21,40 @@ function verifier(temps: ReturnType<typeof tempsVol>, valeur: number, basse: num
 }
 
 describe('tempsVol avec un tableau de poussée', () => {
-  // 1,3 × 0,8 = 1,04 Ah ; 3 A × 4 = 12 A en vol stationnaire ; fourchette ± 15 %.
+  // 1,3 × 0,8 = 1,04 Ah ; 3 A × 4 = 12 A en vol stationnaire ; sous le tableau : − 25 % / + 30 %.
   it.each<[StyleVol, number, number, number]>([
-    ['calme', 4.33333, 3.68333, 4.98333], // 1,04 ÷ 14,4 × 60
-    ['freestyle', 2.6, 2.21, 2.99], // 1,04 ÷ 24 × 60
-    ['course', 1.73333, 1.47333, 1.99333], // 1,04 ÷ 36 × 60
+    ['calme', 4.33333, 3.25, 5.63333], // 1,04 ÷ 14,4 × 60
+    ['freestyle', 2.6, 1.95, 3.38], // 1,04 ÷ 24 × 60
+    ['course', 1.73333, 1.3, 2.25333], // 1,04 ÷ 36 × 60
   ])('%s', (style, valeur, basse, haute) => {
     const temps = tempsVol(TROIS_AMPERES, style);
     expect(temps).toMatchObject({ qualite: 'approchee', manquants: [], explication: { cle: 'cal.temps_vol.tableau' } });
     verifier(temps, valeur, basse, haute);
   });
 
-  it('garde la qualité « exacte » du courant', () => {
-    const mesures = [{ gaz_pct: 10, poussee_g: 100, courant_a: 2 }, ...points];
-    expect(tempsVol(buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: mesures }])), 'calme').qualite).toBe('exacte');
+  // 2 + 32,625 ÷ 100 × (5 − 2) = 2,97875 A ; 1,04 ÷ (2,97875 × 8) × 60 ; − 25 % / + 15 %.
+  it.each([
+    ['tableau exact', 3.6, 'exacte'],
+    ['tableau approché : la marge suit la lecture, pas la qualité', 4, 'approchee'],
+  ] as const)('entre deux mesures, %s', (_cas, pas_po, qualite) => {
+    const mesures = [[10, 100, 2], [20, 200, 5], [100, 1650, 40]].map(([gaz_pct, poussee_g, courant_a]) => ({ gaz_pct, poussee_g, courant_a }));
+    const temps = tempsVol(buildAvecPiece('moteur', moteur([{ ...tableau(5.1, pas_po, 3, 6, 1650), points: mesures }])), 'freestyle');
+    expect(temps.qualite).toBe(qualite);
+    verifier(temps, 2.6185, 1.9639, 3.0113);
   });
 
   it('applique le facteur de correction (VOL-3)', () => {
-    verifier(tempsVol(TROIS_AMPERES, 'freestyle', 1.5), 3.9, 3.315, 4.485);
-    verifier(tempsVol(SANS_TABLEAU, 'calme', 0.5), 7.68021, 3.8401, 11.52031);
+    verifier(tempsVol(TROIS_AMPERES, 'freestyle', 1.5), 3.9, 2.925, 5.07);
+    verifier(tempsVol(SANS_TABLEAU, 'calme', 0.5), 4.3521, 2.17605, 6.52815);
   });
 });
 
 describe('tempsVol sans tableau : repli par puissance moyenne', () => {
-  // 1,04 Ah × 6 × 3,7 V = 23,088 Wh ; 170 W/kg × 0,5305 kg = 90,185 W en vol calme ; ± 50 %.
+  // 1,04 Ah × 6 × 3,7 V = 23,088 Wh ; 250 W/kg × 0,5305 kg = 132,625 W en vol stationnaire ; ± 50 %.
   it.each<[StyleVol, number, number, number]>([
-    ['calme', 15.36042, 7.68021, 23.04064], // 23,088 ÷ 90,185 × 60
-    ['freestyle', 9.21625, 4.60813, 13.82438], // × 1,2 ÷ 2
-    ['course', 6.14417, 3.07208, 9.21625], // × 1,2 ÷ 3
+    ['calme', 8.7042, 4.3521, 13.0564], // 23,088 ÷ (132,625 × 1,2) × 60
+    ['freestyle', 5.2225, 2.6113, 7.8338], // × 2
+    ['course', 3.4817, 1.7408, 5.2225], // × 3
   ])('%s', (style, valeur, basse, haute) => {
     const temps = tempsVol(SANS_TABLEAU, style);
     expect(temps).toMatchObject({
@@ -57,6 +63,17 @@ describe('tempsVol sans tableau : repli par puissance moyenne', () => {
       explication: { cle: 'cal.temps_vol.repli' },
     });
     verifier(temps, valeur, basse, haute);
+  });
+
+  it.each([
+    [5.1, 500], [4, 500], [3.9, 600], [1.22, 600], [undefined, 600], [NaN, 600], [-5, 600],
+  ])('hélice de %s pouces, freestyle : %s W/kg', (diametre_po, puissance_w_kg) => {
+    const { lignes } = SANS_TABLEAU;
+    const build = { ...SANS_TABLEAU, lignes: lignes.map((l) => (l.role === 'helice' ? { ...l, piece: helice(diametre_po, 3.6, 3) } : l)) };
+    const temps = tempsVol(build, 'freestyle');
+    expect(temps.explication.parametres).toMatchObject({ puissance_w_kg });
+    // 23,088 Wh ÷ (0,5305 kg × puissance) × 60
+    expect(temps.valeur).toBeCloseTo(2611.2535 / puissance_w_kg, 4);
   });
 
   it('poussée saisie sans tableau : repli, car elle ne donne pas le courant', () => {
@@ -97,10 +114,23 @@ describe('tempsVol : pas de chiffre', () => {
     expect(temps.manquants).toEqual([{ role: 'batterie', donnee: 's', nom: 'Lipo 6S' }]);
   });
 
-  it.each([undefined, null, NaN, 0, -1, 1.5, 2, '1'])('quantité de batteries « %s » : citée une fois', (quantite) => {
+  it.each([undefined, null, NaN, 0, -1, 1.5, '1'])('quantité de batteries « %s » : citée une fois', (quantite) => {
     const temps = tempsVol(avecBatterie({}, quantite), 'calme');
     sansChiffre(temps);
     expect(temps.manquants).toEqual([{ role: 'batterie', donnee: 'quantite', nom: 'Lipo 6S' }]);
+  });
+
+  it('plusieurs batteries : texte dédié, rien à citer', () => {
+    const temps = tempsVol(avecBatterie({}, 2), 'calme');
+    sansChiffre(temps);
+    expect(temps).toMatchObject({ manquants: [], explication: { cle: 'cal.temps_vol.plusieurs_batteries' } });
+  });
+
+  it('plusieurs batteries et une autre donnée manquante : elle seule est citée', () => {
+    const temps = tempsVol(avecBatterie({ capacite_mah: undefined }, 2), 'calme');
+    sansChiffre(temps);
+    expect(temps.explication.cle).toBe('cal.temps_vol.manquant');
+    expect(temps.manquants).toEqual([{ role: 'batterie', donnee: 'capacite_mah', nom: 'Lipo 6S' }]);
   });
 
   it('batterie absente : citée une fois', () => {

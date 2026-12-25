@@ -2,9 +2,10 @@ import {
   CAPACITE_UTILISABLE,
   ECART_MAX_HELICE,
   FACTEURS_STYLE_VOL,
+  GRANDE_HELICE_DES_PO,
   MARGE_TEMPS_VOL,
   NOMBRE_MOTEURS,
-  PUISSANCE_VOL_CALME_W_PAR_KG,
+  PUISSANCE_STATIONNAIRE_W_PAR_KG,
   SEUILS_POUSSEE_POIDS,
   TENSION_NOMINALE_ELEMENT_V,
 } from './parametres';
@@ -32,9 +33,14 @@ describe('parametres', () => {
     expect(SEUILS_POUSSEE_POIDS).toEqual({ juste_des: 2, tranquille_des: 3, freestyle_des: 5, freestyle_jusqua: 8 });
   });
 
-  it('garde les valeurs du temps de vol à confirmer par le PO (ticket 003)', () => {
-    expect(MARGE_TEMPS_VOL).toEqual({ tableau: 0.15, repli: 0.5 });
-    expect(PUISSANCE_VOL_CALME_W_PAR_KG).toBe(170);
+  it('garde les valeurs du temps de vol fixées par le PO (besoins §7)', () => {
+    expect(MARGE_TEMPS_VOL).toEqual({
+      dans_tableau: { bas: 0.25, haut: 0.15 },
+      sous_tableau: { bas: 0.25, haut: 0.3 },
+      repli: { bas: 0.5, haut: 0.5 },
+    });
+    expect(PUISSANCE_STATIONNAIRE_W_PAR_KG).toEqual({ grande_helice: 250, petite_helice: 300 });
+    expect(GRANDE_HELICE_DES_PO).toBe(4);
     expect(TENSION_NOMINALE_ELEMENT_V).toBe(3.7);
   });
 

@@ -25,20 +25,28 @@ export const FACTEURS_STYLE_VOL: Readonly<Record<StyleVol, number>> = {
 };
 
 /**
- * Demi-largeur de la fourchette du temps de vol, en part de la valeur centrale [P], à confirmer
- * par le PO (ticket 003). `tableau` : ±15 %, l'ordre de grandeur annoncé par eCalc (besoins §7) ;
- * `repli` : ±50 %, l'écart maximal cité au même endroit, faute de mesure du moteur.
+ * Fourchette du temps de vol, en part de la valeur centrale (besoins §7, « Règles du temps de vol »,
+ * PO 2026-12-25) [P]. Choisie d'après la façon dont le courant est obtenu, pas d'après la qualité :
+ * - `dans_tableau` : entre deux mesures du tableau de poussée ;
+ * - `sous_tableau` : sous la première mesure, où le calcul est le plus souvent prudent ;
+ * - `repli` : aucun tableau utilisable.
+ * Le bas est large : la vidéo et le FC ne sont pas comptés, et le banc est souvent optimiste.
  */
-export const MARGE_TEMPS_VOL = { tableau: 0.15, repli: 0.5 } as const;
+export const MARGE_TEMPS_VOL = {
+  dans_tableau: { bas: 0.25, haut: 0.15 },
+  sous_tableau: { bas: 0.25, haut: 0.3 },
+  repli: { bas: 0.5, haut: 0.5 },
+} as const;
 
 /**
- * Repli sans tableau de poussée : puissance électrique moyenne par kilo en vol CALME (besoins §7,
- * formule 4 ; repère d'Omni Calculator) [P], à confirmer par le PO. Le facteur « calme » y est
- * déjà compris : les autres styles se calculent par rapport à lui.
+ * Repli sans tableau de poussée : puissance électrique par kilo en vol STATIONNAIRE (besoins §7,
+ * « Règles du temps de vol », PO 2026-12-25) [P] ; le facteur de style s'applique ensuite.
+ * `grande_helice` dès `GRANDE_HELICE_DES_PO` compris ; `petite_helice` en dessous, ou diamètre inconnu.
  */
-export const PUISSANCE_VOL_CALME_W_PAR_KG = 170;
+export const PUISSANCE_STATIONNAIRE_W_PAR_KG = { grande_helice: 250, petite_helice: 300 } as const;
+export const GRANDE_HELICE_DES_PO = 4;
 
-/** Tension nominale d'un élément lipo, pour convertir les mAh en énergie dans le repli [P], à confirmer par le PO. */
+/** Tension nominale d'un élément, pour le repli (besoins §7) [P] ; gardée aussi pour les LiHV, par prudence. */
 export const TENSION_NOMINALE_ELEMENT_V = 3.7;
 
 /** Nombre de moteurs, et donc d'hélices, d'un quad (besoins CAL-2 et §7, formules 1 et 2). */

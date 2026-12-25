@@ -14,6 +14,8 @@ import { pousseeMax, pousseeMaxDuBuild, tableauRetenu } from './poussee';
  */
 export interface CourantStationnaire extends Estimation {
   alerte?: 'ne_vole_pas';
+  /** Façon dont la valeur a été lue ; présente en même temps que `valeur`. Fixe la marge du temps de vol. */
+  lecture?: 'dans_tableau' | 'sous_tableau';
 }
 
 /** Deux mesures au moins : avec une seule, rien ne dit comment le courant varie. */
@@ -23,8 +25,9 @@ const MESURES_MINIMALES = 2;
  * Courant lu dans le tableau de poussée au point « poids total ÷ 4 » (besoins §7, formule 4),
  * par interpolation linéaire. Le tableau est celui de `pousseeMax`.
  *
- * - Sous la première mesure : droite entre (0 g, 0 A) et cette mesure, « approchee ». La vraie
- *   courbe est creusée : le courant est plutôt surestimé, et le temps de vol sous-estimé.
+ * - Sous la première mesure : droite entre (0 g, 0 A) et cette mesure, « approchee ». D'après les
+ *   tableaux comparés par le PO (ticket 003), le courant est nettement surestimé sur un moteur de
+ *   5 pouces, et juste à ± 11 % environ sur un whoop, où il peut donc être un peu trop faible.
  * - Poussée maximale (saisie comprise) sous le poids : alerte « ne_vole_pas », pas de valeur.
  * - Mesure abîmée : ignorée, « approchee ». Mesures incohérentes ou insuffisantes : « manquante ».
  */
@@ -76,6 +79,7 @@ export function courantStationnaire(build: BuildResolu): CourantStationnaire {
     valeur,
     qualite: sousTableau || abime ? 'approchee' : pousseeTableau.qualite,
     manquants: pousseeTableau.manquants,
+    lecture: sousTableau ? 'sous_tableau' : 'dans_tableau',
     explication: {
       cle: sousTableau ? 'cal.courant.sous_tableau' : 'cal.courant.interpole',
       parametres: {
