@@ -256,7 +256,7 @@ it('sauvegarde puis import : mêmes pièces, mêmes totaux, sans manque', async 
   expect([await depots.quads.listerPieces(quadId), await totaux(quadId)]).toEqual(avant);
 });
 
-it('chaque pièce du catalogue livré se copie, et donne le même poids que dans le build', async () => {
+it('cinq pièces livrées par catégorie : mêmes totaux que dans le build', async () => {
   const livre = chargerCatalogue();
   const buildId = await creerBuild([]);
   let copiees = 0;
