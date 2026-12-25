@@ -40,6 +40,8 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D20 | Lien **« Voir la source »** gardé sur la fiche d'une pièce, même quand la page est une boutique : il prouve le chiffre. Jamais de prix, de mot « acheter » ni de lien affilié (précise le §3). | 2026-12-25 |
 | D21 | Nouvelles tailles du catalogue : **2 à 3 pouces d'abord, puis 7 pouces**. | 2026-12-25 |
 | D22 | Pages que l'équipe ne peut pas lire : le porteur les ouvre lui-même, **20 au plus par lot**, en commençant par les 6 pages de temps de vol, **avant la publication publique**. | 2026-12-25 |
+| D23 | Résultats d’un build : **écran à part**, avec un résumé (poussée/poids et poids) sous la liste des pièces, qui suit chaque changement. | 2026-12-25 |
+| D24 | Comparaison de deux builds : **côte à côte, sans désigner de gagnant**, car les fourchettes se recouvrent souvent. | 2026-12-25 |
 
 ## 3. Principes produit
 

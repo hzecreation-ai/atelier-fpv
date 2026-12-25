@@ -1,6 +1,6 @@
 # 016 — Résultats du build
 
-> **En attente du porteur** : maquette, et choix R1 (écran à part ou onglets). Fiche écrite avec la recommandation : écran à part et résumé sous la liste des pièces.
+> **Validé par le porteur le 2026-12-25** : maquette, résultats sur un écran à part et résumé sous la liste des pièces (D23).
 
 - Taille : M — Écran : oui — US : CAL-2, CAL-3, CAL-4 (parent P1)
 - Dépend de : 015, **046** (contexte d'une poussée saisie), 002, 003, 038, 040. À passer avant 017 et 018.

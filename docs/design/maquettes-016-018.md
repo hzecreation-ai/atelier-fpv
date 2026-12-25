@@ -1,6 +1,6 @@
 # Maquettes 016 à 018 : résultats, alertes, comparaison
 
-État : **à valider par le porteur** (§7). Textes relus et questions tranchées par le PO le 2026-12-25 (§6.3 et §8).
+État : **validée par le porteur le 2026-12-25**, choix R1 et R2 recommandés compris (§7, D23 et D24). Textes relus et questions tranchées par le PO le 2026-12-25 (§6.3 et §8).
 Planche : `docs/design/maquettes-016-018.html`. Style et composants : `docs/design/identite.md`. Suite des maquettes `maquettes-013-015.md`.
 
 Les pièces, poids et mesures de la planche viennent de `src/catalogue/donnees` (version 2026.12.12). Les résultats sont calculés avec les règles de `src/domaine`, rejoués avec le moteur le 2026-12-25 (§8). Sont inventés : les noms de builds, les divers, les prix et les poussées saisies.

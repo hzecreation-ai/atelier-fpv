@@ -1,6 +1,6 @@
 # 017 — Alertes de compatibilité dans le build
 
-> **En attente du porteur** : maquette. Le choix R1 du 016 (écran à part ou onglets) décide où se place cette section.
+> **Validé par le porteur le 2026-12-25** : maquette ; la section vit dans l’écran des résultats du 016 (D23).
 
 - Taille : M — Écran : oui — US : CAL-5 (parent P1)
 - Dépend de : 016 (l'écran qui l'accueille), 004, 045.

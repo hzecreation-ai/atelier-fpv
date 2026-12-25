@@ -1,6 +1,6 @@
 # 018 — Comparer deux builds
 
-> **En attente du porteur** : maquette, et choix R2 (sans gagnant, ou meilleure valeur mise en avant). Fiche écrite avec la recommandation : sans gagnant.
+> **Validé par le porteur le 2026-12-25** : maquette, comparaison sans gagnant (D24).
 
 - Taille : S — Écran : oui — US : CAL-6 (parent P1)
 - Dépend de : 016. De préférence après 017 ; avant lui, la bande « Compatibilité » est absente et s'ajoute au 017.
