@@ -118,7 +118,7 @@ it.each(Array.from({ length: 30 }, (_, i) => i + 1))('60 gestes au hasard sur tr
       await depots.quads.corrigerPiece(cible.id, { poids_g: rang, prix_centimes: hasard(2) ? rang : null });
       const instantane = JSON.parse(cible.instantane as string) as Record<string, unknown>;
       const [relue] = await base.lire<Brute>('SELECT * FROM quad_piece WHERE id = ?', [cible.id]);
-      const { prix_centimes: _prix, ...reste } = { ...instantane, poids_g: rang };
+      const { prix_centimes: _prix, ...reste }: Record<string, unknown> = { ...instantane, poids_g: rang };
       expect(JSON.parse(relue.instantane as string)).toMatchObject(reste);
       modele.pieces = modele.pieces.map((p) => (p.id === cible.id ? { ...p, instantane: relue.instantane } : p));
     } else if (attentes.length > 0) {

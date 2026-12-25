@@ -30,7 +30,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 |---|---|---|
 | P1 — Calculateur de build | 015, 047, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
 | P2 — Atelier (fiches quad) | 020a, 020, 049, 021, 022 | 023 « rendre visible l'atelier » |
-| P3 — Batteries | 024, 025, 026, 027, 028, 029 | 030 « rendre visible les batteries » |
+| P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029 | 030 « rendre visible les batteries » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
 Une fonction en cours est **visible dans Expo Go** (pour tes essais) mais **cachée dans une version diffusée** jusqu'à son ticket « rendre visible » (ADR 0010).
@@ -150,7 +150,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : CAL-1. Dépend de : 009, 012, 013, 042 ; de préférence après 014 (« Ajouter ma pièce » pendant le choix). Fiche : `docs/tickets/015-composer-build.md`.
 
 **046 — Poussée saisie : savoir quand elle est à vérifier** (S) — Écran : non
-- But : retenir pour quel moteur, quelle hélice et quel S la poussée a été saisie.
+- But : retenir pour quel moteur, quelle hélice et quel S la poussée a été saisie (migration et format v2 : 047).
 - US : CAL-3. Dépend de : 015, 047. **À passer avant 016. Parallèle avec 020.** Fiche : `docs/tickets/046-poussee-saisie-a-verifier.md`.
 
 **047 — Migration 002 et format de sauvegarde v2** (S) — Écran : non
@@ -180,65 +180,77 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **020 — Valider un build en quad ; liste et fiche quad** (M) — Écran : oui
 - But : copie avec instantanés des pièces, liste, fiche (pièces, poids, prix, date, notes).
-- US : CAL-7, QUAD-1. Dépend de : 015, 020a. **Parallèle avec 016–018.**
+- US : CAL-7, QUAD-1. Dépend de : 020a, 015 ; 017 pour « Voir les alertes ». **Parallèle avec 016–018.** Fiche : `docs/tickets/020-valider-build-en-quad.md`.
 - Ni poussée/poids ni temps de vol sur la fiche quad (PO, 2026-12-25) : QUAD-1 ne les demande pas, et ces estimations servent avant de construire. Le build d'origine les garde. À revoir en V2 avec les vols réels (VOL-3).
 
 **021 — Poids pesé et photo du quad** (S) — Écran : oui
-- US : QUAD-2, QUAD-1 (photo). Dépend de : 020.
+- US : QUAD-2, QUAD-1 (photo). Dépend de : 020, 047, 049. Fiche : `docs/tickets/021-poids-pese-photo.md`.
 
 **049 — Quad : annuler, corriger, pièce illisible, côté données** (S) — Écran : non
+- But : annuler un changement avec sa ligne d’historique, corriger une pièce montée, traiter une pièce illisible, dire si une pesée est dépassée.
 - US : QUAD-2, QUAD-3. Dépend de : 009, 020a, 047 (pesée). **À passer avant 021 et 022.** Fiche : `docs/tickets/049-depots-quads.md`.
 
 **022 — Remplacer une pièce + historique** (M) — Écran : oui
-- US : QUAD-3. Dépend de : 020. **Parallèle avec 021.**
+- US : QUAD-3. Dépend de : 020, 049. **Parallèle avec 021.** Fiche : `docs/tickets/022-remplacer-piece-historique.md`.
 
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
 
 ### Étapes 6 à 8 — Batteries (parent P3)
 
-**024 — Mes batteries : enregistrer, série, états, tri** (M) — Écran : oui
+Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a, sans écran, avance à part.
+
+**024 — Mes batteries : enregistrer, série, états, tri** (plus de M, en deux sous-tickets) — Écran : oui
+- **024a** (M) : liste, tri, ajout d'une batterie ou d'une série, type de batterie facultatif.
+- **024b** (M) : fiche, choix de l'état, modifier, supprimer. Dépend de 024a.
 - Aide au choix de l'état : `glossaire.batterie_gonflee` (besoins §6.6).
-- US : BAT-1, BAT-4, BAT-7. Dépend de : 012, 009, 010. **Parallèle avec toute l'étape 4 et 5.**
+- US : BAT-1, BAT-4, BAT-7. Dépend de : 012, 009, 010, 035, 037, 047 (type de batterie). **Parallèle avec toute l'étape 4 et 5.** Fiche : `docs/tickets/024-mes-batteries.md`.
 
 **025 — Planche A4 de QR codes (PDF)** (M) — Écran : oui (écran + mise en page du PDF)
 - But : choix des batteries, planche 15 mm avec numéros, partage/impression ; essai d'impression réel par le porteur.
-- US : BAT-2. Dépend de : 024.
+- Livre la liste à cocher, réutilisée par le 027c.
+- US : BAT-2. Dépend de : 024. Fiche : `docs/tickets/025-planche-qr.md`.
 
 **026 — Scanner et « +1 cycle »** (M) — Écran : oui
 - But : bouton Scanner dans l'onglet Batteries, caméra, fiche ouverte, +1 / -1, saisie facultative (quad, durée, tension) ; objectif < 5 s.
-- US : BAT-3. Dépend de : 024, 035. **Parallèle avec 025.**
+- Le bouton de charge de la fiche arrive au 027b.
+- US : BAT-3. Dépend de : 024, 035, 037. **Parallèle avec 025.** Fiche : `docs/tickets/026-scanner-cycle.md`.
 
-**027 — Chargée / stockage et rappel de stockage** (M) — Écran : oui
+**027 — Chargée / stockage et rappel de stockage** (trois sous-tickets) — Écran : oui
+- **027a** (S, sans écran) : planification des rappels. Dépend de 010, 035, 037.
+- **027b** (M) : bouton de charge dans la fiche, autorisation, réglage du délai. Dépend de 024 et 027a.
+- **027c** (S) : écran ouvert par la notification et marquage de plusieurs batteries d'un coup. Dépend de 025 et 027b.
 - But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (de 1 à 7, 2 par défaut).
 - Aide du réglage : `glossaire.tension_stockage` (besoins §6.6).
-- US : BAT-5. Dépend de : 024, 010, 035. **Parallèle avec 025, 026.**
+- US : BAT-5. **027b en parallèle avec 025 et 026.** Fiche : `docs/tickets/027-stockage-rappel.md`.
 - Limite relevée au 037 : si l'heure du téléphone est corrigée sans rouvrir l'appli, les notifications restent planifiées à la mauvaise date jusqu'à la prochaine ouverture. À écrire dans la fiche, et à replanifier à chaque ouverture. Afficher aussi les batteries à l'état illisible, qui n'ont plus de rappel.
 
 **028 — Résistance interne** (S) — Écran : oui
-- US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.**
+- US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.** Fiche : `docs/tickets/028-resistance-interne.md`.
 
 **029 — Batteries d'un quad** (S) — Écran : oui
-- US : QUAD-4. Dépend de : 024, 020.
+- US : QUAD-4. Dépend de : 024, 020, 004 ; de préférence après 022. Fiche : `docs/tickets/029-batteries-quad.md`.
 
 **030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
 
 ### Étape 9 — Sauvegarde
 
-**031 — Exporter et importer mes données** (M) — Écran : oui
-- But : écran Sauvegarde (onglet Plus), partage du fichier, choix du fichier, confirmation, messages d'erreur clairs.
+**031 — Exporter et importer mes données** (L, fiche parent) — Écran : oui
+- But : écran Sauvegarde (onglet Plus), partage du fichier, choix du fichier, confirmation qui nomme ce qui sera perdu, bilan, messages d'erreur clairs.
+- Sous-tickets : **031a** écrire et lire le fichier (S, sans écran) ; **031b** comparer le téléphone et le fichier, garder l'état de batterie le plus prudent (S, sans écran, en parallèle de 031a) ; **031c** écran Sauvegarde et export (S, après 031a) ; **031d** import (M, après 031b et 031c). Le format passe en version 2 avec le 047 : le fusionner avant 031d.
 - Après un import réussi, effacer tous les brouillons de pièce : leurs pièces peuvent ne plus exister. Les préférences du téléphone restent (ADR 0013). À écrire dans la fiche.
 - Pièce d'un build écartée à l'import (PO, 2026-12-25) : le build ne le dira plus ensuite, et ses contrôles peuvent lire l'ESC de la carte. Remplacer `sauvegarde.manque.pieces_build` par « Build {nom} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce. », et montrer la liste des manques **aussi après** l'import.
 - Consignes et textes exacts : fiche 011, section « Pour le ticket 031 ».
 - US : SAV-1, SAV-2. Dépend de : 011, 012, BUG-004. **Parallèle avec les étapes 4 à 8.**
 
 **032 — Rappel de sauvegarde mensuel** (S) — Écran : oui (réglage)
+- But : réglage dans l'écran Sauvegarde, notification locale, repère « À faire » ou « À refaire » dans l'onglet Plus.
 - US : SAV-3. Dépend de : 031, 027.
 
 ### Étape 10 — Finitions
 
 **033 — Finitions du MVP** (M) — Écran : oui
 - But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
-- Dépend de : 019, 023, 030, 031, 032.
+- Dépend de : 019, 023, 030, 031, 032, BUG-001 (contrôle sur le premier build).
 
 Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** (044) ; **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
 
@@ -254,9 +266,9 @@ Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** 
 | C bis | 004, 008 | 034 |
 | D | 012, 042, 043 | D1 validée (pour 012) ; 007 et 008 fusionnés (pour 043) |
 | En continu | lots du 041 | 043 ; à côté de toutes les vagues suivantes, sans les bloquer |
-| E | 013, 024, 031 | 012 + leurs dépendances ; 043 (pour 013) |
-| F | 014, 015, 025, 026, 027, 028, 040 | 013 et 042 (pour 014, 015), 024 (pour 025–028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |
-| G | 046, 020 | 015 ; 047 (pour 046), lançable dès maintenant |
+| E | 013, 024a, 031a, 031b, puis 031c et 031d | 012 + leurs dépendances ; 043 (pour 013) ; 047 (pour 024a) |
+| F | 014, 015, 040, 024b, puis 025, 026, 027b et 028, puis 027c | 013 et 042 (pour 014, 015), 024b (pour 025 à 028), 035 (pour 026, 027), 008 et 038 (pour 040, lançable plus tôt) |
+| G | 046, 020 | 015, 047 ; 049 et BUG-013 (pour 020) |
 | G bis | 016 | 046, 040 |
 | H | 017, 018, 021, 022, 029, 032 | selon dépendances ; 016 (pour 017 et 018), 045 (pour 017) ; 018 de préférence après 017 |
 | I | 019, 023, 030 puis 033 | fin de chaque parent |
