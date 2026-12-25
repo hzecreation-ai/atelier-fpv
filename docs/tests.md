@@ -289,6 +289,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
 
+### Whoops de 65 et 75 mm (ticket 041-10)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés |
+
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
 |---|---|
