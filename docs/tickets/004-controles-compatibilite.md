@@ -93,6 +93,83 @@ Dire au pilote, avant l'achat, quelles pièces de son build risquent de ne pas a
 | `cal.plage.*` | `s` {{min}}S à {{max}}S ; `s_seule` {{valeur}}S seulement ; `s_min` à partir de {{min}}S ; `s_max` jusqu'à {{max}}S ; `v` {{min, number}} à {{max, number}} V ; `v_seule` {{valeur, number}} V seulement ; `v_min` à partir de {{min, number}} V ; `v_max` jusqu'à {{max, number}} V |
 | `cal.donnee.*` | `piece` pièce non choisie ; `taille_helice` taille d'hélice acceptée ; `diametre_po` diamètre de l'hélice ; `entraxe_moteur_mm` entraxe des trous moteur ; `entraxes_pile_mm` entraxe de la pile FC/ESC ; `entraxe_mm` entraxe des trous de fixation ; `courant_continu_a` courant continu de l'ESC ; `courant_max_a` courant maximal du moteur ; `s` nombre d'éléments (S) ; `plage_s` nombre d'éléments accepté (S) ; `kv` KV ; `format` taille de la caméra ; `formats_camera` taille de caméra acceptée ; `capacite_mah` capacité (mAh) ; `c` C |
 
+### Réponses du PO (2026-12-25)
+
+Elles remplacent les questions, le tableau des textes et les règles ci-dessus quand ils diffèrent. Règles et textes nouveaux aussi dans `docs/besoins.md` (CAL-5). Seuils et niveaux : choix du projet [P], sauf mention [F].
+
+**1. Entraxes : tolérance de 0,5 mm sur chaque dimension, limite comprise.**
+- **FC et ESC (contrôle 3)** : jusqu'à 0,5 mm d'écart → ok. « 30 × 30 » est l'écriture courante de 30,5 × 30,5. Les entraxes courants de cartes sont 30,5, 25,5 et 20 mm [F] : aucun risque de les confondre.
+- **Moteur (contrôle 2)** : égalité → ok ; écart de 0,5 mm au plus → **orange** `cal.entraxe_moteur.proche`, pas ok, car sur les petits moteurs quelques dixièmes comptent ; au-delà → rouge.
+- **Moteur 16 × 19 sur un châssis qui annonce 16 × 16 et 19 × 19** : orange `cal.entraxe_moteur.proche`, pas rouge. Chaque dimension existe sur le châssis, le montage est probable sans être annoncé. Règle : chaque dimension du moteur est celle d'un entraxe carré du châssis.
+
+**2. VTX : il sort du calcul du niveau.** CAL-5 ne parle que du FC et de l'ESC, et un VTX se fixe souvent ailleurs. Sans entraxe publié : rien, pas de « non vérifié ». Entraxe publié et différent (plus de 0,5 mm) : `cal.entraxe_pile.vtx_different` en complément, sans changer le niveau. `NIVEAUX_COMPATIBILITE.entraxe_vtx` disparaît.
+
+**3. Volts : 3,5 / 3,7 / 4,2 V par élément et niveaux confirmés.** 3,7 V est la tension nominale [F]. Beaucoup de fiches écrivent une plage en tension nominale : un rouge dès la pleine charge serait souvent faux. **LiHV** (4,35 V par élément une fois pleine [F]) : le type de batterie étant inconnu, le niveau ne change pas, mais si 4,2 × S tient dans la plage et 4,35 × S la dépasse, ajouter le complément `cal.elements.lihv`.
+
+**4. VTX hors plage : orange**, que la plage soit en S ou en volts, trop haut comme trop bas. En 6S, il est souvent alimenté par une sortie régulée du FC [F] : un rouge serait souvent faux. Textes dédiés `cal.elements.vtx_trop` et `cal.elements.vtx_pas_assez`, qui disent le risque en branchement direct. `cal.elements.vtx_regule` ne sert plus qu'en complément de `cal.elements.limite`. Un VTX intégré au FC suit la plage de la carte, donc rouge.
+
+**5. S minimum non publié.**
+- **Moteur** : ok si le maximum est respecté. Un moteur n'a pas de minimum de fonctionnement : cette donnée ne manque pas.
+- **Moteur, batterie sous le minimum publié** : **orange** `cal.elements.moteur_pas_assez` et non rouge. Rien ne casse, il pousse moins.
+- **ESC, FC, VTX** : reste « non vérifié » ; sous leur minimum, ils peuvent ne pas démarrer.
+- Maximum inconnu : reste « non vérifié » pour toutes les pièces, sauf si le minimum est égal au S de la batterie.
+
+**6. Contrôle 8 : orange seulement, confirmé.** Le plein gaz des quatre moteurs ne dure pas, et un build Li-ion longue distance serait rouge à tort. À l'inverse, le C annoncé est souvent exagéré [F] : le texte ok le dit.
+
+**7. Hélice proche : non.** Le courant change fortement avec le diamètre ; une hélice à 4 % près peut consommer toute la marge de 20 %. Rien sur la fiche → « non vérifié ». Rien à changer.
+
+**8. FC et ESC d'entraxes différents : orange** `cal.entraxe_pile.cartes_differentes`, même si le châssis accepte les deux ou n'annonce rien. Deux cartes aux trous différents ne s'empilent pas sans adaptateur. Seulement si le FC et l'ESC sont deux cartes séparées, d'entraxes connus, à plus de 0,5 mm d'écart, et si aucune n'est déjà rouge.
+
+#### Exemples à reprendre en tests
+| # | Cas | Attendu |
+|---|---|---|
+| 3 | FC et ESC 30 × 30, châssis 30,5 × 30,5 | ok |
+| 3 | FC et ESC 25,5 × 25,5, châssis 26 × 26 | ok (limite) |
+| 3 | FC et ESC 25,5 × 25,5, châssis 26,1 × 26,1 | rouge |
+| 3 | FC et ESC 20 × 20, châssis 30,5 × 30,5 | rouge |
+| 3 | FC 20 × 20, ESC 30,5 × 30,5, châssis acceptant les deux | orange `cartes_differentes` |
+| 3 | FC 20 × 20, ESC 30,5 × 30,5, châssis 30,5 seulement | rouge pour le FC, sans `cartes_differentes` |
+| 3 | FC 20 × 20, ESC 30,5 × 30,5, châssis sans entraxe | orange `cartes_differentes`, donnée du châssis dans `manquants` |
+| 3 | FC et ESC 30,5, VTX sans entraxe | ok, rien dans `manquants` |
+| 3 | FC et ESC 30,5, VTX 25,5, châssis 30,5 | ok, complément `vtx_different` |
+| 2 | moteur 16 × 16, châssis 16 × 16 | ok |
+| 2 | moteur 16 × 16, châssis 16,5 × 16,5 | orange `proche` |
+| 2 | moteur 16 × 16, châssis 16,6 × 16,6 | rouge |
+| 2 | moteur 16 × 19, châssis 16 × 16 et 19 × 19 | orange `proche` |
+| 2 | moteur 16 × 19, châssis 16 × 16 seulement | rouge |
+| 5 | 6S, ESC 6 à 25,2 V | ok, complément `lihv` (26,1 V) |
+| 5 | 6S, ESC 6 à 26,1 V | ok, sans complément |
+| 5 | 6S, ESC 6 à 24 V | orange `limite` (25,2 V) |
+| 5 | 6S, ESC 6 à 22 V | rouge (22,2 V) |
+| 5 | 6S, VTX 7 à 13 V | orange `vtx_trop` |
+| 5 | 6S, VTX 2S à 4S | orange `vtx_trop` |
+| 5 | 1S, VTX 7 à 26 V | orange `vtx_pas_assez` |
+| 5 | 4S, moteur « max 6S » sans minimum, autres pièces 3S à 6S | ok |
+| 5 | 4S, moteur 6S seulement, autres pièces 3S à 6S | orange `moteur_pas_assez` |
+| 5 | 6S, moteur 3S à 4S | rouge |
+| 5 | 4S, ESC « max 6S » sans minimum | non vérifié |
+| 8 | 3000 mAh × 10C = 30 A, 4 × 35 A = 140 A | orange |
+
+#### 9. Textes exacts
+**Gardés sans changement** : tous ceux du tableau « Textes à relire par le PO » qui ne figurent pas ci-dessous.
+
+| Clé | | Texte exact |
+|---|---|---|
+| `cal.entraxe_moteur.proche` | nouveau | Les trous de tes moteurs ({{moteur}}) sont proches de ceux annoncés pour ce châssis ({{chassis}}), mais pas identiques. Tu risques de ne pas pouvoir les visser : vérifie les deux fiches. |
+| `cal.entraxe_pile.ok` | corrigé | Les trous du FC et de l'ESC correspondent à ce que le châssis annonce. |
+| `cal.entraxe_pile.cartes_differentes` | nouveau | Ton FC ({{fc}}) et ton ESC ({{esc}}) n'ont pas le même entraxe. Ils risquent de ne pas s'empiler sans adaptateur. Vérifie que le châssis a une place pour chacun. |
+| `cal.entraxe_pile.vtx_different` | corrigé | Les trous du VTX « {{piece}} » ({{entraxe}}) ne correspondent pas aux fixations annoncées pour ce châssis ({{chassis}}). Il se fixe peut-être ailleurs : vérifie qu'il a sa place. |
+| `cal.entraxe_pile.non_verifie` | corrigé | Donnée manquante : entraxe du FC, de l'ESC ou des fixations du châssis. Contrôle non vérifié. |
+| `cal.elements.limite` | corrigé | Pleine ou en fin de vol, ta batterie {{s}}S sort un peu de ce que « {{piece}} » accepte ({{plage}}). Cette pièce risque de s'abîmer ou de s'éteindre. Vérifie sur la fiche du fabricant qu'elle est prévue pour une batterie {{s}}S. |
+| `cal.elements.vtx_trop` | nouveau | Ta batterie {{s}}S dépasse ce que le VTX « {{piece}} » accepte ({{plage}}). Branché directement sur la batterie, il risque de casser. Alimente-le par une sortie régulée du FC dont la tension lui convient, ou choisis un autre VTX. |
+| `cal.elements.vtx_pas_assez` | nouveau | Ta batterie {{s}}S est en dessous de ce que le VTX « {{piece}} » accepte ({{plage}}). Branché directement sur la batterie, il risque de ne pas démarrer ou de s'éteindre en vol. Vérifie comment l'alimenter, ou choisis un autre VTX. |
+| `cal.elements.moteur_pas_assez` | nouveau | Ta batterie {{s}}S est en dessous de ce qui est annoncé pour « {{piece}} » ({{plage}}). Tes moteurs tourneront moins vite et pousseront moins. Vérifie le rapport poussée/poids, ou choisis une batterie avec plus d'éléments. |
+| `cal.elements.lihv` | nouveau, complément | Si ta batterie est une LiHV chargée à 4,35 V par élément, elle dépasse un peu ce que « {{piece}} » accepte ({{plage}}). Vérifie sur la fiche du fabricant que cette pièce est prévue pour une LiHV. |
+| `cal.decharge.ok` | corrigé | Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). Le C annoncé est souvent optimiste : garde de la marge. |
+| `cal.donnee.c` | corrigé | taux de décharge (C) |
+
+Pour le 017, titres qui manquent au design D1 §8 : `cal.sujet.helice` « Taille des hélices » ; `cal.sujet.entraxe_moteur` « Fixation des moteurs » ; `cal.sujet.entraxe_pile` « Fixation du FC et de l'ESC » ; `cal.sujet.elements` « Tension de la batterie » ; `cal.sujet.decharge` « Courant de la batterie ». Un complément sur un contrôle ok doit rester visible sans déplier la ligne des contrôles OK.
+
 ### Comment tester
 `npx jest src/domaine/compatibilite src/domaine/calcul/courant-max tests/domaine/compatibilite-catalogue tests/i18n`
 

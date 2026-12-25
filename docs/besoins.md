@@ -173,6 +173,27 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 
 Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `docs/design/identite.md` §8.
 
+**Contrôles 2, 3, 5 et 8, précisions** (PO, 2026-12-25) [P]. Textes exacts et exemples : `docs/tickets/004-controles-compatibilite.md`.
+
+| Contrôle | Cas | Résultat |
+|---|---|---|
+| 2, moteur / châssis | entraxe annoncé par le châssis | OK |
+| | écart de 0,5 mm au plus par dimension, ou moteur 16 × 19 sur un châssis 16 × 16 et 19 × 19 | orange |
+| | autre | rouge |
+| 3, FC et ESC / châssis | écart de 0,5 mm au plus par dimension (« 30 × 30 » = 30,5 × 30,5) | OK |
+| | au-delà | rouge |
+| | FC et ESC séparés, d'entraxes différents entre eux | orange |
+| | VTX | n'entre pas dans le niveau ; simple remarque si son entraxe diffère |
+| 5, ESC, FC, moteur | batterie au-dessus du maximum | rouge |
+| 5, ESC, FC | batterie sous le minimum | rouge |
+| 5, moteur | batterie sous le minimum | orange (moins de poussée) |
+| 5, VTX séparé | hors plage | orange (souvent alimenté par une sortie régulée du FC) |
+| 5, plage en volts | tension nominale (3,7 V par élément) dans la plage, mais pas la pleine charge (4,2 V) ou la fin de vol (3,5 V) | orange |
+| 5, plage en volts | seule une LiHV pleine (4,35 V) dépasse | OK avec une remarque |
+| 5, minimum non publié | moteur | sans effet : seul le maximum compte |
+| | ESC, FC, VTX | non vérifié, sauf si le maximum est égal au S de la batterie |
+| 8, batterie / moteurs | capacité × C inférieure | orange, jamais rouge |
+
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 
 **CAL-7 (M)** — Je veux **valider un build** pour qu'il devienne une fiche quad dans mon atelier.

@@ -44,6 +44,8 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 - Unmanned Tech, choisir une caméra FPV (mêmes largeurs, standard 26-28 mm ; consulté le 2026-12-25) : https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-choose-the-right-fpv-camera-for-your-build
 - SpeedyBee Mario 5, fiche boutique (châssis « 5 pouces » : hélice de 5,1 pouces au maximum, caméras 19 et 20 mm ; consulté le 2026-12-25) : https://myfpvstore.com/quadcopter-frames/speedybee-mario-5-frame
 - MIT, cours de propulsion, performance des hélices (poussée = coefficient × densité de l'air × vitesse de rotation² × diamètre⁴ ; le coefficient dépend du dessin de l'hélice ; consulté le 2026-12-25) : https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node86.html
+- Oscar Liang, choisir un contrôleur de vol (entraxes 30,5, 25,5 et 20 mm ; sorties régulées 9 V ou 12 V souvent utilisées pour les VTX numériques ; consulté le 2026-12-25) : https://oscarliang.com/flight-controller
+- Oscar Liang, guide des lipo (tension nominale 3,7 V par élément ; LiHV chargée à 4,35 V ; C souvent exagéré par les fabricants ; consulté le 2026-12-25) : https://oscarliang.com/lipo-battery-guide
 
 ## Sécurité des batteries
 - iFlight, guide charge / stockage / sécurité des lipo (stockage ≈ 3,7–3,85 V par élément ; ne pas descendre sous ≈ 3,5 V en charge, ≈ 3,7 V au repos ; batterie gonflée : ne plus l'utiliser, ne pas percer ni écraser, pas à la poubelle) : https://help.iflight-rc.eu/fpv-lipo-battery-charging-storage-and-safety-guide-790766
@@ -77,6 +79,9 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 | Contrôle hélice / châssis (CAL-5 n° 1) | maximum annoncé : orange jusqu'à + 3 %, rouge au-delà ; taille conseillée : non vérifié jusqu'à + 3 %, orange jusqu'à + 10 %, rouge au-delà | [P] | choix du projet ; châssis « 5 pouces » acceptant 5,1 : SpeedyBee Mario 5 | 004, 005 (CAL-5) | non |
 | Largeurs de caméra (CAL-5 n° 7) | nano 14, micro 19, « 20 mm », mini 21, standard 28 mm | [F] | Oscar Liang, Unmanned Tech | 004, 005 (CAL-5) | non |
 | Contrôle caméra / châssis | plus étroite : orange (adaptateur) ; plus large de 1 mm au plus : orange ; au-delà : rouge | [P] | choix du projet ; adaptateur : Oscar Liang | 004 (CAL-5) | non |
-| Entraxes moteur et pile (CAL-5 n° 2 et 3) | égalité stricte (tolérance 0 mm) ; rouge ; VTX : orange | [P] | choix du projet, à confirmer par le PO | 004 (CAL-5) | non |
-| S hors plage (CAL-5 n° 5) | rouge ; plage en volts : 3,5 / 3,7 / 4,2 V par élément (fin de vol / nominale / pleine) ; rouge si la nominale sort de la plage, orange si seule la pleine charge ou la fin de vol en sort | [P] | choix du projet, à confirmer par le PO ; 3,5 V : iFlight | 004 (CAL-5) | non |
-| Décharge de la batterie (CAL-5 n° 8) | capacité × C sous 4 × courant max moteur : orange | [P] | niveau proposé par l'architecture §5, à confirmer par le PO | 004 (CAL-5) | non |
+| Entraxe FC et ESC (CAL-5 n° 3) | tolérance 0,5 mm par dimension ; au-delà rouge ; FC et ESC différents entre eux : orange ; VTX hors du niveau | [P] | choix du projet ; entraxes courants 30,5 / 25,5 / 20 mm : Oscar Liang, contrôleur de vol [F] | 004 (CAL-5) | non |
+| Entraxe moteur (CAL-5 n° 2) | égalité : ok ; jusqu'à 0,5 mm, ou 16 × 19 sur châssis 16 × 16 et 19 × 19 : orange ; au-delà : rouge | [P] | choix du projet | 004 (CAL-5) | non |
+| S hors plage (CAL-5 n° 5) | ESC et FC : rouge ; moteur : rouge au-dessus, orange en dessous ; VTX séparé : orange | [P] | choix du projet ; sortie régulée pour les VTX numériques : Oscar Liang, contrôleur de vol [F] | 004 (CAL-5) | non |
+| Plage en volts (CAL-5 n° 5) | 3,5 / 3,7 / 4,2 V par élément (fin de vol / nominale / pleine) ; rouge si la nominale sort de la plage, orange si seule la pleine charge ou la fin de vol en sort | [P] | choix du projet ; 3,5 V : iFlight ; 3,7 V : Oscar Liang, guide lipo | 004 (CAL-5) | non |
+| LiHV pleine | 4,35 V par élément ; simple remarque, niveau inchangé | [F] valeur, [P] niveau | Oscar Liang, guide lipo | 004 (CAL-5) | non |
+| Décharge de la batterie (CAL-5 n° 8) | capacité × C sous 4 × courant max moteur : orange, jamais rouge | [P] | choix du projet ; C souvent exagéré : Oscar Liang, guide lipo [F] | 004 (CAL-5) | non |
