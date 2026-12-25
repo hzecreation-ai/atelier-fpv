@@ -137,8 +137,11 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   it('les 3 textes de la réponse à la revue sont repris mot pour mot', () => {
     const revue = fiche.slice(fiche.indexOf('### Réponses du PO à la revue'));
     const nouveaux = [...revue.matchAll(/^\| `cal\.(\w+)\.(\w+)` \| (.*) \|\r?$/gm)];
-    expect(nouveaux).toHaveLength(3);
-    for (const [, bloc, nom, texte] of nouveaux) {
+    expect(nouveaux).toHaveLength(4);
+    // `esc.source_partielle` a été réécrit ensuite, plus bas dans la fiche : le dernier texte compte.
+    const derniers = new Map(nouveaux.map(([, bloc, nom, texte]) => [`${bloc}.${nom}`, [bloc, nom, texte]]));
+    expect(derniers.size).toBe(3);
+    for (const [bloc, nom, texte] of derniers.values()) {
       expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
     }
   });

@@ -88,7 +88,7 @@ function comparerEsc(build: BuildResolu): Verdict {
   }
   const moteur_a = courant.courant_a;
   const niveau = esc_a < moteur_a ? 'rouge' : esc_a < sansBruit(moteur_a * (1 + MARGE_ESC)) ? 'orange' : 'ok';
-  if (niveau === 'ok' && courant.source === 'tableau_partiel') {
+  if (niveau === 'ok' && !courant.okPossible) {
     return courantInsuffisant(build, 'cal.esc.non_verifie');
   }
   return {
@@ -319,7 +319,7 @@ function comparerDecharge(build: BuildResolu): Verdict {
   const batterie_a = sansBruit((capacite_mah / 1000) * c);
   const moteurs_a = sansBruit(NOMBRE_MOTEURS * courant.courant_a);
   const suffisante = batterie_a >= moteurs_a;
-  if (suffisante && courant.source === 'tableau_partiel') {
+  if (suffisante && !courant.okPossible) {
     return courantInsuffisant(build, 'cal.decharge.non_verifie');
   }
   return {

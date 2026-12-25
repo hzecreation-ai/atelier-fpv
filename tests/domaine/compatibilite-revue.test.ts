@@ -96,11 +96,11 @@ describe('builds calculés à la main', () => {
       helice: 'rouge rouge_max', // + 45,7 %
       entraxe_moteur: 'rouge different',
       entraxe_pile: 'rouge different different vtx_different', // FC et ESC, puis la remarque du VTX
-      esc: 'rouge rouge source_fiche', // 30 < 45 A
+      esc: 'rouge rouge source_partielle', // 30 < 45 A ; fiche d'un moteur 4S montée en 6S : un minimum
       elements: 'rouge trop trop trop vtx_trop', // ESC, FC et moteur, puis VTX : 22,2 V > 17 V
       kv: 'rouge rouge', // 2 750 > 2 600
       camera: 'rouge trop_large', // 28 − 19 = 9 mm
-      decharge: 'orange insuffisante source_fiche', // 30 A < 180 A
+      decharge: 'orange insuffisante source_partielle', // 30 A < 180 A
     });
   });
 });
