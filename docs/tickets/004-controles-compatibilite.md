@@ -270,7 +270,7 @@ Choix du projet [P], repris dans `docs/besoins.md` (CAL-5 et H3).
 - Alerte gardée : ajouter `cal.batteries.alerte` en complément, une fois par contrôle.
 - Aucune batterie choisie : inchangé, pièce manquante.
 
-**I1. Tableau de la même hélice et du même S, sans plein gaz lisible : d'accord, avec une limite.**
+**I1. Tableau de la même hélice et du même S, sans plein gaz lisible : d'accord, avec une limite.** *(Remplacée le même jour par la règle générale du courant moteur, dans « Corrections après revue ».)*
 - Plein gaz (100 %) lisible : inchangé, le tableau l'emporte sur la fiche.
 - Sinon, courant = le plus élevé entre la fiche et les mesures lisibles de ce tableau.
 - **Si une mesure dépasse la fiche, ou si la fiche ne dit rien**, cette mesure n'est qu'un minimum : le vrai plein gaz est plus haut. Elle peut donner une alerte, **jamais un ok** ; à la place d'un ok : « non vérifié », texte habituel du contrôle, `courant_max_a` dans `manquants`.
@@ -336,6 +336,63 @@ Lectures du développeur et remarques M1 et M2 : acceptées telles quelles. M2 e
 | Deux lignes pour le même rôle (hors batterie) | Le moteur lit la première seulement. Impossible en base : index unique `idx_build_piece_role` et `idx_quad_piece_role`. |
 | Quantité des autres lignes | Sans effet : moteurs et hélices valent toujours 4 (CAL-2) ; une seconde pièce identique ne change ni sa plage, ni son entraxe, ni le courant par moteur. |
 | Alimentation de la caméra (volts) | Non lue, choix déjà noté : CAL-5 n° 5 et son texte ok ne citent pas la caméra. |
+
+### Réponse du PO : règle générale du courant moteur (2026-12-25)
+
+Choix du projet [P]. **Remplace la réponse I1** et la réponse 7 pour les contrôles 4 et 8. Principe : une alerte peut s'appuyer sur un minimum, un ok jamais.
+
+« Mesure » = courant lisible d'un tableau du moteur, à n'importe quel pourcentage de gaz. « Même hélice » = diamètre, pas et pales identiques.
+
+1. **Valeur de départ**
+   - **Tableau exact** : même hélice, même S, 100 % de gaz lisible → la plus forte de ces valeurs. ok possible.
+   - Sinon, **fiche** : le plus élevé entre `courant_max_a` et les mesures faites avec une **autre** hélice, au même S ou moins. Chiffre approché, ok possible, `cal.esc.source_fiche`. Une fiche dépassée par ses propres essais n'est pas un maximum.
+   - Ni l'un ni l'autre : pas de valeur de départ. Une autre hélice seule ne suffit pas, comme avant.
+2. **La fiche ne couvre pas le S du build** : S du build supérieur au `s_max` du moteur ; ou `s_max` inconnu et tous les tableaux du moteur faits avec moins de S. La valeur de la fiche n'est alors qu'un **minimum**.
+3. **Mesure plus forte dans des conditions moins exigeantes** : même hélice, même S ou moins. La plus forte remplace la valeur de départ et n'est qu'un **minimum** si elle dépasse le tableau exact, si elle **atteint ou dépasse** la fiche, ou s'il n'y a pas de valeur de départ.
+4. **Minimum** : rouge et orange possibles, jamais ok. À la place d'un ok : non vérifié, `courant_max_a` dans `manquants`. Même règle au contrôle 8.
+5. **S du build ou d'un tableau absent ou illisible** : ses mesures ne prouvent aucune alerte, mais si l'une dépasse la valeur retenue, ok devient non vérifié.
+
+**Hélice plus petite : non, elle ne compte pas comme moins exigeante.** Le pas annoncé ne suffit pas à classer les hélices : sur l'AF2207.5 1960KV du catalogue (ticket 006), la 5,1 × 4 consomme 38,59 A et la 5,1 × 3,6 consomme 42,81 A. Une autre hélice sert seulement à relever une fiche trop basse (point 1).
+
+**Tableau avec plus de S : d'accord, il ne prouve rien.** Une hélice plus grande au même S non plus, sauf pour relever la fiche.
+
+**Texte corrigé**, valable pour tout minimum :
+
+| Clé | Texte exact |
+|---|---|
+| `cal.esc.source_partielle` | Ce courant moteur est un minimum : les chiffres publiés sont mesurés avec moins de gaz ou moins d'éléments que ton build, ou se contredisent. Le vrai maximum est sans doute plus élevé. |
+
+**Les trois lectures du développeur sont confirmées** : deux tableaux de la même hélice (la mesure la plus forte l'emporte, comme minimum) ; mesure comptée même si son pourcentage de gaz est illisible ; aucun complément quand la quantité de batteries rend le contrôle non vérifié.
+
+#### Contrôle sur le catalogue (moteurs du ticket 006)
+Les 20 moteurs avec tableau ont tous un point à 100 %, le plus élevé du tableau : avec l'hélice et le S de l'essai, **rien ne change**.
+
+| Moteur, build | Courant retenu | ESC 55 A |
+|---|---|---|
+| XING2 2207 1855KV, 6S, 5,1 × 3,6 | 35,08 A, tableau exact | ok (42,1 A), inchangé |
+| XING-E Pro 2207 1800KV, 6S, 5,1 × 3,6 (essai fait en 5,1 × 3,1) | 35,22 A, fiche | ok (42,3 A), inchangé |
+| SPEEDX2 2207E 1960KV, 6S, sans tableau | 44,57 A, fiche | ok (53,5 A), inchangé |
+| C246 2406 2050KV, 6S, 5,1 × 4 (fiche « environ 45 A », 46,57 A mesurés en 5,1 × 3,6) | 46,57 A, fiche relevée | orange (55,9 A) au lieu de ok ; ok avec 60 A |
+| XING2 2207 2755KV, prévu pour 4S, monté en 6S | 40,35 A, minimum | non vérifié au lieu d'un **faux ok** |
+
+#### Exemples à reprendre en tests
+Même hélice que le build et contrôle 4, sauf mention.
+
+| Cas | Attendu |
+|---|---|
+| 6S ; 80 A en 4S ; fiche 30 A ; ESC 60 A / 90 A / 100 A | rouge / orange / non vérifié |
+| 6S ; tableau 6S 80 A à 90 % et 30 A à 100 % ; ESC 60 A / 100 A | rouge / non vérifié |
+| 6S ; tableau 6S 50 A à 100 % ; tableau 4S 40 A ; ESC 60 A | ok, tableau exact |
+| 6S ; tableau 6S 50 A à 100 % ; tableau 4S 70 A ; ESC 60 A / 90 A | rouge / non vérifié |
+| 6S ; 50 A à 90 % ; fiche 50 A ; ESC 65 A | non vérifié (la fiche est seulement atteinte) |
+| 6S ; 50 A à 90 % ; fiche 60 A ; ESC 75 A | ok, `source_fiche` |
+| 4S ; 80 A en 6S ; fiche 30 A ; ESC 40 A | ok, `source_fiche` |
+| 6S ; autre hélice, 80 A en 6S ; fiche 30 A ; ESC 60 A / 100 A | rouge / ok, `source_fiche` |
+| 6S ; autre hélice, 80 A en 6S ; sans fiche | non vérifié |
+| 6S ; moteur `s_max` 4, fiche 40 A, sans tableau ; ESC 35 A / 45 A / 60 A | rouge / orange / non vérifié |
+| 6S ; `s_max` inconnu, autre hélice en 4S seulement (30 A), fiche 40 A ; ESC 60 A | non vérifié |
+| S du tableau illisible, 80 A ; fiche 30 A ; ESC 60 A | non vérifié |
+| Contrôle 8, 6S ; 80 A en 4S ; fiche 30 A ; batterie 300 A / 400 A | orange (320 A) / non vérifié |
 
 ### Résultats (Windows)
 - `npm run verifier` : passe entièrement. Types et lint 0 erreur, **47 suites, 1483 tests verts**, 7 désactivés (BUG-003 et BUG-005, hors de ce ticket), `expo-doctor` 20/20.
