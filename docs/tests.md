@@ -106,6 +106,12 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 | `tests/pieces/pieces.test.ts` | une seule ligne par correction, effacement, doublons, saisie refusée, panne au milieu ; listes, recherche, pièces retirées ou abîmées ; builds qui suivent, instantané figé, renvoi vers une correction, pièce introuvable jamais « ok » ; aller-retour de sauvegarde |
 | `tests/pieces/pieces-revue.test.ts` | revue : valeurs absurdes sur les pièces réelles, pièce introuvable dans chacun des 9 rôles, panne à chaque écriture, dates égales avant et après une sauvegarde |
 
+### Du build au quad (ticket 020a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/quads/quads.test.ts` | copie entière, corrections comprises, puis figée ; mêmes totaux que le build ; carte tout-en-un comptée une fois ; pièce introuvable dans chacun des 9 rôles : liste complète, aucun quad ; copies abîmées ; export puis import |
+| `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde d'un quad abîmé (`it.failing` du BUG-013) |
+
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
 
@@ -148,6 +154,15 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 |---|---|
 | `tests/domaine/temps-vol-helices.test.ts` | exemples du PO, vols publiés dans la fourchette, limite de 2 pouces, repli égal au haut du tableau, diamètre illisible, donnée manquante gardée quand le haut est élargi, blocages des whoops, textes mot pour mot ; sur chaque tableau du catalogue et dans les trois styles, minutes jamais croissantes avec le poids et sans saut là où le repli prend le dessus |
 | `tests/domaine/catalogue-builds.test.ts` | fourchette des témoins 5 pouces : BlackBird V4 et XING-E Pro inchangés, haut de l'AF2207.5 élargi |
+
+### Règles 2 à 3 pouces (lot 041-11)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/regles-2-3-pouces.test.ts` | 270 résultats des autres tailles identiques à ceux d'avant le lot ; fourchette et note de 2 à 3 pouces, et leurs limites ; repères KV en 4S, « non vérifié » ailleurs |
+| `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles |
+| `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
+| `tests/ui/mes-pieces.test.tsx` | complété : une pièce ajoutée, sans taille, reste visible en 2,5 pouces et ne fait proposer aucune taille de plus |
+| `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
 
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |

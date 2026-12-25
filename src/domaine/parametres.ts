@@ -53,6 +53,17 @@ export const GRANDE_HELICE_DES_PO = 4;
  */
 export const HELICE_WHOOP_SOUS_PO = 2;
 
+/**
+ * Hélices de 2 à 3 pouces (`des` compris, `sous` exclu) : aucun vol publié ne vérifie nos calculs, et
+ * l'appli ne sait pas si l'hélice est sous conduit. Le bas de la fourchette descend donc plus bas ; la
+ * valeur centrale et le haut ne montent pas (ticket 041-11) [P]. Parts de la valeur centrale :
+ * - `tableau` : dans les tailles voisines, le tableau le plus optimiste donne un temps 1,7 fois trop long
+ *   par rapport au repli (ticket 040) ;
+ * - `repli` : soit 750 W/kg au pire ; la mesure de banc la plus gourmande en 3 à 4 pouces en donne 530 [F].
+ */
+export const HELICE_SANS_VOL_PUBLIE_PO = { des: 2, sous: 3.3 } as const;
+export const MARGE_BASSE_SANS_VOL_PUBLIE = { tableau: 0.5, repli: 0.6 } as const;
+
 /** Tension nominale d'un élément, pour le repli (besoins §7) [P] ; gardée aussi pour les LiHV, par prudence. */
 export const TENSION_NOMINALE_ELEMENT_V = 3.7;
 
@@ -210,6 +221,10 @@ export const REPERES_KV: readonly {
       { s: 3, kv_min: 8000, kv_max: 11000, kv_rouge: 13800 },
     ],
   },
+  // Dès 1,9 pouce : l'hélice de 1,8 pouce est celle d'un whoop.
+  { unite: 'po', diametre_min: 1.9, diametre_max: 2.2, reperes: [{ s: 4, kv_min: 5000, kv_max: 6000, kv_rouge: 7500 }] },
+  // Plage publiée pour un cinewhoop.
+  { unite: 'po', diametre_min: 2.3, diametre_max: 2.7, reperes: [{ s: 4, kv_min: 4500, kv_max: 5000, kv_rouge: 6300 }] },
   {
     unite: 'po', diametre_min: 2.8, diametre_max: 3.2,
     reperes: [

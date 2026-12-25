@@ -13,6 +13,23 @@ const VIDE = Object.fromEntries(
 const verifierMoteurs = (...moteurs: object[]) =>
   verifierCatalogue({ ...VIDE, moteur: fichierFictif(moteurs) }, AUJOURDHUI);
 
+// Valeurs inventées, aux deux bouts de ce que porte un quad de 2 à 3 pouces.
+it('bornes de plausibilité : les pièces de 2 à 3 pouces passent', () => {
+  const pieces = {
+    chassis: [{ poids_g: 15, caracteristiques: { helice_max_po: 2, entraxe_moteur_mm: [9, 9], entraxes_pile_mm: [[20, 20], [25.5, 25.5]] } }, { poids_g: 110, caracteristiques: { helice_max_po: 3 } }],
+    moteur: [{ poids_g: 4, caracteristiques: { kv: 12000, courant_max_a: 6, s_min: 2, s_max: 3 } }, { poids_g: 16, caracteristiques: { kv: 2500, courant_max_a: 28, s_min: 4, s_max: 6 } }],
+    helice: [{ poids_g: 0.5, caracteristiques: { diametre_po: 2, pas_po: 1.5, pales: 3 } }, { poids_g: 1.8, caracteristiques: { diametre_po: 3, pas_po: 3, pales: 5 } }],
+    batterie: [{ poids_g: 22, caracteristiques: { s: 2, capacite_mah: 300, c: 45 } }, { poids_g: 130, caracteristiques: { s: 6, capacite_mah: 850, c: 120 } }],
+  };
+  const fichiers = Object.fromEntries(
+    Object.entries(pieces).map(([categorie, liste]) => [
+      categorie,
+      fichierFictif(liste.map((modifs, i) => pieceMinimale(categorie as keyof typeof pieces, { id: `${categorie}-${i}`, classes: ['2po', '2.5po', '3po'], ...modifs }))),
+    ]),
+  );
+  expect(verifierCatalogue({ ...VIDE, ...fichiers }, AUJOURDHUI)).toEqual([]);
+});
+
 describe('catalogue livré avec l’appli', () => {
   it('ne contient aucun problème', () => {
     // Fuseau en avance sur UTC : on tolère la date du lendemain UTC.
