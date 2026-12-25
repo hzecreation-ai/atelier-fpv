@@ -52,6 +52,7 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   poussee_g: [0.1, 4000],
   courant_a: [0.05, 90],
   entraxe_mm: [5, 40],
+  autres_entraxes_mm: [5, 40],
   entraxe_moteur_mm: [5, 40],
   autres_entraxes_moteur_mm: [5, 40],
   entraxes_pile_mm: [14, 40],
@@ -113,7 +114,13 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
   format_ambigu: { categories: ['camera', 'vtx'], condition: sans('format') },
   support_19: { categories: ['camera'] },
   alimentation: { categories: ['camera', 'vtx'] },
-  autre_entraxe: { categories: ['moteur', 'esc', 'fc', 'vtx'], condition: avec('entraxe_mm') },
+  autre_entraxe: {
+    categories: ['moteur', 'esc', 'fc', 'vtx'],
+    condition: [
+      'demande entraxe_mm, sans autres_entraxes_mm',
+      (c) => c.entraxe_mm !== undefined && c.autres_entraxes_mm === undefined,
+    ],
+  },
   courant_esc_ambigu: {
     categories: ['esc', 'fc'],
     condition: [
@@ -154,13 +161,22 @@ function problemesReserves({ categorie, caracteristiques, source: { reserves = [
   return [...problemes, ...contraires.map((paire) => `réserves contraires : ${paire.join(' et ')}`)];
 }
 
+/** Moteurs et cartes : `autres_entraxes_mm` complète `entraxe_mm`, sans le répéter (16 × 19 = 19 × 16). */
+function problemesEntraxes(piece: PieceCatalogue): string[] {
+  if (!('autres_entraxes_mm' in piece.caracteristiques)) return [];
+  const { entraxe_mm, autres_entraxes_mm = [] } = piece.caracteristiques;
+  if (entraxe_mm === undefined) return ['autres_entraxes_mm demande entraxe_mm'];
+  const cles = [entraxe_mm, ...autres_entraxes_mm].map((e) => [...e].sort((a, b) => a - b).join(' x '));
+  return cles.filter((cle, i) => cles.indexOf(cle) < i).map((cle) => `autres_entraxes_mm : ${cle} en double`);
+}
+
 function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   const problemes = valeursImplausibles(piece.caracteristiques, '');
   const poids = bornesPoids(piece);
   if (horsBornes(piece.poids_g, poids)) {
     problemes.push(`poids_g = ${piece.poids_g} hors de [${poids.join(' ; ')}]`);
   }
-  problemes.push(...problemesReserves(piece));
+  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece));
   if (piece.source.verifie_le > aujourdhui) {
     problemes.push(`verifie_le = ${piece.source.verifie_le} est dans le futur`);
   }

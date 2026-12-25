@@ -53,6 +53,10 @@ const enumerer = (valeurs: readonly string[]) => valeurs.map(insecable).join(', 
 const entraxes = (t: TFunction, liste: readonly Entraxe_mm[]) =>
   enumerer(liste.map(([largeur_mm, longueur_mm]) => t('cal.entraxe', { largeur_mm, longueur_mm })));
 
+/** Le premier entraxe annoncé, puis les autres, sur une seule ligne. */
+const tousEntraxes = (t: TFunction, premier?: Entraxe_mm, autres: readonly Entraxe_mm[] = []) =>
+  entraxes(t, [...(premier ? [premier] : []), ...autres]);
+
 const formats = (t: TFunction, liste: readonly FormatCamera[]) =>
   enumerer(liste.map((format) => t(`cal.format_camera.${format}`)));
 
@@ -66,7 +70,7 @@ function plage(t: TFunction, unite: 's' | 'v', min?: number, max?: number): stri
 
 const lirePlageS: Lecture = (c, t) => plage(t, 's', c.s_min, c.s_max);
 const lireTension: Lecture = (c, t) => siConnu(plage(t, 'v', c.tension_min_v, c.tension_max_v), insecable);
-const lireEntraxe: Lecture = (c, t) => entraxes(t, c.entraxe_mm ? [c.entraxe_mm] : []);
+const lireEntraxe: Lecture = (c, t) => tousEntraxes(t, c.entraxe_mm, c.autres_entraxes_mm);
 const lireFormat: Lecture = (c, t) => formats(t, c.format ? [c.format] : []);
 const lireCourantContinu: Lecture = (c) => siConnu(c.courant_continu_a, (a) => formaterUnite(a, 'A'));
 
@@ -88,8 +92,7 @@ export const CARACTERISTIQUES: Readonly<Record<CategoriePiece, readonly Caracter
     },
     {
       libelle: 'cat.champ.entraxe_moteur_mm',
-      lire: (c, t) =>
-        entraxes(t, [...(c.entraxe_moteur_mm ? [c.entraxe_moteur_mm] : []), ...(c.autres_entraxes_moteur_mm ?? [])]),
+      lire: (c, t) => tousEntraxes(t, c.entraxe_moteur_mm, c.autres_entraxes_moteur_mm),
     },
     { libelle: 'cat.champ.entraxes_pile_mm', lire: (c, t) => entraxes(t, c.entraxes_pile_mm ?? []) },
     { libelle: 'cat.champ.formats_camera', lire: (c, t) => formats(t, c.formats_camera ?? []) },

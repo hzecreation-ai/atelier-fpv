@@ -665,6 +665,7 @@
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
+        "autres_entraxes_mm": [[26.5, 26.5]],
         "roles_integres": ["esc"],
         "courant_continu_a": 45
       },
@@ -672,7 +673,6 @@
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/flycolor-raptor-aio-45a-f7-hd",
         "remarque": "Second entraxe annoncé : 26,5 mm.",
-        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1202,13 +1202,13 @@
       "caracteristiques": {
         "s_min": 4,
         "s_max": 8,
-        "entraxe_mm": [20, 20]
+        "entraxe_mm": [20, 20],
+        "autres_entraxes_mm": [[30.5, 30.5]]
       },
       "source": {
         "type": "fabricant",
         "url": "https://sequremall.com/products/sequre-h743-v2-e70-g1-stack-4-8s-fpv",
         "remarque": "Page de la pile avec l'ESC E70 G1 ; un poids par carte. Deux entraxes : 20 x 20 et 30,5 x 30,5 mm.",
-        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1222,13 +1222,13 @@
       "caracteristiques": {
         "s_min": 4,
         "s_max": 8,
-        "entraxe_mm": [20, 20]
+        "entraxe_mm": [20, 20],
+        "autres_entraxes_mm": [[30.5, 30.5]]
       },
       "source": {
         "type": "fabricant",
         "url": "https://sequremall.com/products/stack-fc-mpu6000-70a-128k-esc-for-racing-fpv",
         "remarque": "Page de la pile avec l'ESC E70 G1 ; un poids par carte. Deux entraxes : 20 x 20 et 30,5 x 30,5 mm.",
-        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },

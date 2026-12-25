@@ -917,13 +917,13 @@
         "courant_continu_a": 60,
         "s_min": 3,
         "s_max": 6,
-        "entraxe_mm": [30.5, 30.5]
+        "entraxe_mm": [30.5, 30.5],
+        "autres_entraxes_mm": [[20, 20]]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.team-blacksheep.com/product/lucid-4in1",
         "remarque": "Fixation 39,5 x 16 mm sur la carte ; 30,5 et 20 mm avec les supports fournis. La page ne dit pas si le poids compte ces supports.",
-        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -938,13 +938,13 @@
         "courant_continu_a": 60,
         "s_min": 3,
         "s_max": 8,
-        "entraxe_mm": [30.5, 30.5]
+        "entraxe_mm": [30.5, 30.5],
+        "autres_entraxes_mm": [[20, 20]]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.team-blacksheep.com/product/lucid-8s4in1",
         "remarque": "Fixation 39,5 x 16 mm sur la carte ; 30,5 et 20 mm avec les supports fournis. La page ne dit pas si le poids compte ces supports.",
-        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1410,13 +1410,14 @@
       "caracteristiques": {
         "s_min": 2,
         "s_max": 6,
-        "entraxe_mm": [30.5, 30.5]
+        "entraxe_mm": [30.5, 30.5],
+        "autres_entraxes_mm": [[20, 20]]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.hakrc.com/BLS-55A-4IN1-ESC.html",
         "remarque": "Courant absent : la fiche dit « Maximum continuous working current: 55A », le titre du descriptif « BLS 50A 4IN1 ESC ». Deux entraxes annoncés : 20 x 20 et 30,5 x 30,5 mm.",
-        "reserves": ["courant_esc_ambigu", "autre_entraxe"],
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     }

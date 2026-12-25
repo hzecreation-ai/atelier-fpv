@@ -185,13 +185,14 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 
 | Contrôle | Cas | Résultat |
 |---|---|---|
-| 2, moteur / châssis | entraxe annoncé par le châssis | OK |
+| 2, moteur / châssis | un des entraxes du moteur est annoncé par le châssis | OK |
 | | écart de 0,5 mm au plus par dimension, ou moteur 16 × 19 sur un châssis 16 × 16 et 19 × 19 | orange |
 | | autre | rouge |
 | 3, FC et ESC / châssis | écart de 0,5 mm au plus par dimension (« 30 × 30 » = 30,5 × 30,5) | OK |
 | | au-delà | rouge |
-| | FC et ESC séparés, d'entraxes différents entre eux | orange |
-| | VTX | n'entre pas dans le niveau ; simple remarque si son entraxe diffère |
+| | carte à plusieurs entraxes (045) | OK si un seul convient au châssis ; rouge si aucun |
+| | FC et ESC séparés, sans entraxe commun accepté par le châssis | orange |
+| | VTX | n'entre pas dans le niveau ; simple remarque si aucun de ses entraxes ne convient |
 | 5, ESC, FC, moteur | batterie au-dessus du maximum | rouge |
 | 5, ESC, FC | batterie sous le minimum | rouge |
 | 5, moteur | batterie sous le minimum | orange (moins de poussée) |
@@ -327,11 +328,11 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
 **Données par pièce**
 - Toutes : poids (g), prix (facultatif).
 - Châssis : taille d'hélice maximale (pouces), entraxe moteur, entraxe pile FC/ESC, taille de caméra acceptée.
-- Moteur : taille (ex. 2207), KV, entraxe de fixation, courant maximal, plage de S, **tableau de poussée** (poussée et courant selon hélice et tension, tiré des fiches des fabricants).
+- Moteur : taille (ex. 2207), KV, entraxe de fixation (un ou plusieurs), courant maximal, plage de S, **tableau de poussée** (poussée et courant selon hélice et tension, tiré des fiches des fabricants).
 - Hélice : diamètre, pas, nombre de pales.
-- ESC : courant continu maximal, plage de S, entraxe.
+- ESC : courant continu maximal, plage de S, entraxe (un ou plusieurs).
 - Batterie : S, capacité (mAh), C, poids.
-- FC, VTX, caméra : plage de tension, entraxe ou format.
+- FC, VTX, caméra : plage de tension, entraxe (un ou plusieurs) ou format.
 
 **Formules (version simple, expliquée dans l'appli)**
 1. *Poids total* = somme des poids (+ divers).

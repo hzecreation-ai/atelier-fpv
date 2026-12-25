@@ -240,6 +240,7 @@ describe('verifierCatalogue', () => {
     ['chassis', 'entraxes_pile_mm', [[3.05, 3.05]]],
     ['moteur', 'kv', 1.855],
     ['moteur', 'entraxe_mm', [1.6, 1.6]],
+    ['moteur', 'autres_entraxes_mm', [[1.9, 1.9]]],
     ['moteur', 'courant_max_a', 35080],
     ['moteur', 's_min', 24],
     ['moteur', 's_max', 24],
@@ -298,6 +299,20 @@ describe('verifierCatalogue', () => {
   });
 });
 
+describe('autres entraxes (ticket 045)', () => {
+  const verifier = (categorie: string, caracteristiques: object) =>
+    verifierCatalogue({ ...VIDE, [categorie]: fichierFictif([pieceMinimale(categorie, { caracteristiques })]) }, AUJOURDHUI);
+
+  it.each(['moteur', 'esc', 'fc', 'vtx'])('%s : acceptés, refusés sans le premier ou en double', (categorie) => {
+    const entraxe_mm = [16, 19];
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [[16, 16], [19, 19]] })).toEqual([]);
+    expect(verifier(categorie, { autres_entraxes_mm: [[16, 16]] })).toEqual([expect.stringContaining('demande entraxe_mm')]);
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [[19, 16]] })).toEqual([expect.stringContaining('16 x 19 en double')]);
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [[20, 20], [20, 20]] })).toEqual([expect.stringContaining('en double')]);
+    expect(verifier(categorie, { entraxe_mm, autres_entraxes_mm: [] })).toHaveLength(1);
+  });
+});
+
 describe('réserves (ADR 0005)', () => {
   const verifier = (categorie: string, reserves: string[], caracteristiques: object = {}) => {
     const source = { type: 'mesure_porteur', verifie_le: '2026-12-01', reserves };
@@ -347,6 +362,7 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['format_ambigu'], { format: 'nano' }, "demande l'absence de format"],
     ['helice', ['pas_contradictoire'], {}, 'demande pas_po'],
     ['vtx', ['autre_entraxe'], {}, 'demande entraxe_mm'],
+    ['vtx', ['autre_entraxe'], { entraxe_mm: [20, 20], autres_entraxes_mm: [[25, 25]] }, 'sans autres_entraxes_mm'],
     ['vtx', ['courant_esc_ambigu'], {}, 'impossible pour la catégorie vtx'],
     ['esc', ['courant_esc_ambigu'], { courant_continu_a: 50 }, 'demande un ESC, seul ou intégré, sans courant_continu_a'],
     ['fc', ['courant_esc_ambigu'], { roles_integres: ['vtx'] }, 'demande un ESC, seul ou intégré, sans courant_continu_a'],

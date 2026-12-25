@@ -34,6 +34,7 @@ export const CHAMPS_LIES: readonly (readonly string[])[] = [
   ['s_min', 's_max'],
   ['tension_min_v', 'tension_max_v'],
   ['entraxe_moteur_mm', 'autres_entraxes_moteur_mm'],
+  ['entraxe_mm', 'autres_entraxes_mm'],
 ];
 
 const NON_CORRIGEABLES: readonly string[] = ['roles_integres', 'poussee'];
