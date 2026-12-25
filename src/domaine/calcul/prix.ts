@@ -40,7 +40,7 @@ export function prixTotal(build: BuildResolu): PrixTotal {
     return {
       qualite: 'manquante',
       manquants,
-      explication: { cle: 'calcul.prix.manquant', parametres: {} },
+      explication: { cle: 'cal.prix.manquant', parametres: {} },
       incomplet,
       diversNonComptes,
     };
@@ -50,7 +50,7 @@ export function prixTotal(build: BuildResolu): PrixTotal {
     qualite: incomplet ? 'approchee' : 'exacte',
     manquants,
     explication: {
-      cle: incomplet ? 'calcul.prix.incomplet' : 'calcul.prix.complet',
+      cle: incomplet ? 'cal.prix.incomplet' : 'cal.prix.complet',
       parametres: { nombre: NOMBRE_MOTEURS },
     },
     incomplet,

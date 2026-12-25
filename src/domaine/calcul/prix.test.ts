@@ -19,7 +19,7 @@ describe('prixTotal', () => {
       qualite: 'approchee',
       incomplet: true,
       manquants: [{ role: 'moteur', donnee: 'prix_centimes', nom: 'Moteur 2207' }],
-      explication: { cle: 'calcul.prix.incomplet' },
+      explication: { cle: 'cal.prix.incomplet' },
     });
   });
 

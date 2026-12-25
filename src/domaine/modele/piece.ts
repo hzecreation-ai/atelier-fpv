@@ -12,7 +12,8 @@ export type Entraxe_mm = readonly [number, number];
 /** Classe de quad du catalogue (ex. « 5po »). */
 export type ClasseQuad = string;
 
-export type FormatCamera = 'nano' | 'micro' | 'standard';
+/** Formats de caméra, du plus étroit au plus large (besoins CAL-5, contrôle 7). */
+export type FormatCamera = 'nano' | 'micro' | '20mm' | 'mini' | 'standard';
 
 /** Plage de nombre d'éléments (S) acceptée, bornes comprises. */
 export interface PlageS {
@@ -43,7 +44,10 @@ export interface TableauPoussee {
 }
 
 export interface CaracteristiquesChassis {
+  /** Diamètre maximal annoncé par le fabricant ; prioritaire sur la taille conseillée (CAL-5, contrôle 1). */
   helice_max_po?: number;
+  /** Taille conseillée ou nominale (« 5 pouces »), qui n'est pas un maximum. */
+  helice_conseillee_po?: number;
   entraxe_moteur_mm?: Entraxe_mm;
   /** Un châssis accepte souvent plusieurs entraxes de pile (ex. 20 × 20 et 30,5 × 30,5). */
   entraxes_pile_mm?: readonly Entraxe_mm[];

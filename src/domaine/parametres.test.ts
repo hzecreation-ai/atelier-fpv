@@ -1,4 +1,4 @@
-import { CAPACITE_UTILISABLE, FACTEURS_STYLE_VOL, NOMBRE_MOTEURS, SEUILS_POUSSEE_POIDS } from './parametres';
+import { CAPACITE_UTILISABLE, ECART_MAX_HELICE, FACTEURS_STYLE_VOL, NOMBRE_MOTEURS, SEUILS_POUSSEE_POIDS } from './parametres';
 
 describe('parametres', () => {
   it('garde une capacité utilisable de 80 % (besoins §7)', () => {
@@ -21,5 +21,9 @@ describe('parametres', () => {
   it('compte 4 moteurs et garde les seuils poussée/poids 2, 3, 5 et 8 (décision A5)', () => {
     expect(NOMBRE_MOTEURS).toBe(4);
     expect(SEUILS_POUSSEE_POIDS).toEqual({ juste_des: 2, tranquille_des: 3, freestyle_des: 5, freestyle_jusqua: 8 });
+  });
+
+  it('limite la poussée approchée à 4 % de diamètre et 15 % de pas (besoins §7)', () => {
+    expect(ECART_MAX_HELICE).toEqual({ diametre_po: 0.04, pas_po: 0.15 });
   });
 });

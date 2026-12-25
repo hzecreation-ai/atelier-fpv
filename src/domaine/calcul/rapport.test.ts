@@ -42,7 +42,7 @@ describe('rapportPousseePoids', () => {
     expect(rapport.valeur).toBeCloseTo(12.441, 3); // 6 600 ÷ 530,5
     expect(rapport).toMatchObject({
       qualite: 'exacte',
-      explication: { cle: 'calcul.rapport.explication', parametres: { poussee_g: 6600, poids_g: 530.5 } },
+      explication: { cle: 'cal.rapport.explication', parametres: { poussee_g: 6600, poids_g: 530.5 } },
     });
   });
 

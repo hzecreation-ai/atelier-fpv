@@ -6,7 +6,7 @@ import { sansBruit } from './nombres';
 import { poidsTotal } from './poids';
 import { pousseeMaxDuBuild } from './poussee';
 
-/** Étiquettes du rapport poussée/poids ; texte affiché : `calcul.etiquette.<étiquette>`. */
+/** Étiquettes du rapport poussée/poids ; texte affiché : `cal.etiquette.<étiquette>`. */
 export type EtiquettePousseePoids = 'insuffisant' | 'juste' | 'tranquille' | 'freestyle' | 'tres_nerveux';
 
 export interface RapportPousseePoids extends Estimation {
@@ -44,7 +44,7 @@ export function rapportPousseePoids(build: BuildResolu): RapportPousseePoids {
         manquants.push(m);
       }
     }
-    return { qualite: 'manquante', manquants, explication: { cle: 'calcul.rapport.manquant', parametres: {} } };
+    return { qualite: 'manquante', manquants, explication: { cle: 'cal.rapport.manquant', parametres: {} } };
   }
 
   const valeur = sansBruit(poussee.valeur / poids.valeur);
@@ -54,7 +54,7 @@ export function rapportPousseePoids(build: BuildResolu): RapportPousseePoids {
     qualite: poussee.qualite,
     manquants: poussee.manquants,
     explication: {
-      cle: 'calcul.rapport.explication',
+      cle: 'cal.rapport.explication',
       parametres: { poussee_g: poussee.valeur, poids_g: poids.valeur },
     },
     etiquette,

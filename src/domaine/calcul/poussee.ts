@@ -1,18 +1,21 @@
 import { pieceDuRole, type BuildResolu } from '../modele/build';
 import type { DonneeManquante, Estimation } from '../modele/estimation';
 import type { CaracteristiquesHelice, DimensionsHelice, PieceHelice, PieceMoteur } from '../modele/piece';
-import { NOMBRE_MOTEURS } from '../parametres';
+import { ECART_MAX_HELICE, NOMBRE_MOTEURS } from '../parametres';
 
 import { estPositif, sansBruit } from './nombres';
 
-/** Critères de proximité d'une hélice, du plus au moins important (architecture §5). */
-const CRITERES_HELICE = ['diametre_po', 'pas_po', 'pales'] as const satisfies readonly (keyof DimensionsHelice)[];
+/** Dimensions nécessaires pour reconnaître exactement une hélice. */
+const DIMENSIONS_HELICE = ['diametre_po', 'pas_po', 'pales'] as const satisfies readonly (keyof DimensionsHelice)[];
+
+/** Critères de proximité, du plus au moins important ; les pales doivent être identiques. */
+const CRITERES_PROXIMITE = ['diametre_po', 'pas_po'] as const;
 
 /** Combinaison utilisable d'un tableau de poussée : poussée d'UN moteur à plein gaz. */
 interface Candidat {
   helice: DimensionsHelice;
   poussee_g: number;
-  /** Écart avec l'hélice du build pour chaque critère, dans l'ordre de `CRITERES_HELICE`. */
+  /** Écart relatif avec l'hélice du build, dans l'ordre de `CRITERES_PROXIMITE`. */
   ecarts: readonly number[];
 }
 
@@ -20,8 +23,9 @@ interface Candidat {
  * Poussée maximale totale en grammes (besoins §7, formule 2), par ordre de priorité :
  * 1. valeur saisie par le pilote (pour UN moteur) : « saisie » ;
  * 2. tableau du moteur pour cette hélice et ce nombre d'éléments : « exacte » ;
- * 3. même nombre d'éléments, hélice la plus proche (diamètre, puis pas, puis pales) : « approchee » ;
- * 4. sinon « manquante ». On ne passe jamais d'un nombre d'éléments à un autre.
+ * 3. même nombre d'éléments et de pales, hélice la plus proche (diamètre, puis pas) dans les
+ *    limites de `ECART_MAX_HELICE` : « approchee » ;
+ * 4. sinon « manquante ».
  *
  * À égalité parfaite, la poussée la plus faible est retenue, par prudence.
  */
@@ -37,7 +41,7 @@ export function pousseeMax(
       qualite: 'saisie',
       manquants: [],
       explication: {
-        cle: 'calcul.poussee.saisie',
+        cle: 'cal.poussee.saisie',
         parametres: { nombre: NOMBRE_MOTEURS, poussee_g: pousseeSaisie_g },
       },
     };
@@ -66,14 +70,14 @@ export function pousseeMax(
   }
 
   // Pas ou nombre de pales inconnu : l'hélice ne peut pas être reconnue exactement.
-  const dimensionsInconnues = CRITERES_HELICE.filter((critere) => !estPositif(voulue[critere]));
+  const dimensionsInconnues = DIMENSIONS_HELICE.filter((critere) => !estPositif(voulue[critere]));
   const exacte = dimensionsInconnues.length === 0 && choisi.ecarts.every((ecart) => ecart === 0);
   return {
     valeur: sansBruit(NOMBRE_MOTEURS * choisi.poussee_g),
     qualite: exacte ? 'exacte' : 'approchee',
     manquants: dimensionsInconnues.map((donnee) => ({ role: 'helice', donnee, nom: helice.nom })),
     explication: {
-      cle: exacte ? 'calcul.poussee.exacte' : 'calcul.poussee.approchee',
+      cle: exacte ? 'cal.poussee.exacte' : 'cal.poussee.approchee',
       parametres: { nombre: NOMBRE_MOTEURS, poussee_g: choisi.poussee_g, s, ...choisi.helice },
     },
   };
@@ -89,17 +93,26 @@ export function pousseeMaxDuBuild(build: BuildResolu): Estimation {
   );
 }
 
-/** Tableaux du moteur pour ce nombre d'éléments ; ceux sans mesure à 100 % de gaz sont écartés. */
+/**
+ * Tableaux utilisables du moteur : même nombre d'éléments, mesure à 100 % de gaz, hélice dans
+ * les limites. Une dimension inconnue de l'hélice du build n'est pas vérifiable : elle n'écarte rien.
+ */
 function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: number): Candidat[] {
   return (moteur.caracteristiques.poussee ?? []).flatMap((tableau) => {
     const poussee_g = tableau.points.find((p) => p.gaz_pct === 100)?.poussee_g;
     if (tableau.s !== s || !estPositif(poussee_g)) {
       return [];
     }
-    const ecarts = CRITERES_HELICE.map((critere) => {
+    if (estPositif(voulue.pales) && tableau.helice.pales !== voulue.pales) {
+      return [];
+    }
+    const ecarts = CRITERES_PROXIMITE.map((critere) => {
       const valeur = voulue[critere];
-      return estPositif(valeur) ? sansBruit(Math.abs(tableau.helice[critere] - valeur)) : 0;
+      return estPositif(valeur) ? sansBruit(Math.abs(tableau.helice[critere] - valeur) / valeur) : 0;
     });
+    if (CRITERES_PROXIMITE.some((critere, i) => ecarts[i] > ECART_MAX_HELICE[critere])) {
+      return [];
+    }
     return [{ helice: tableau.helice, poussee_g, ecarts }];
   });
 }
@@ -110,5 +123,5 @@ function comparer(a: Candidat, b: Candidat): number {
 }
 
 function pousseeManquante(manquants: readonly DonneeManquante[]): Estimation {
-  return { qualite: 'manquante', manquants, explication: { cle: 'calcul.poussee.manquante', parametres: {} } };
+  return { qualite: 'manquante', manquants, explication: { cle: 'cal.poussee.manquante', parametres: {} } };
 }

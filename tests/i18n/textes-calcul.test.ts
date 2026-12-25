@@ -15,7 +15,7 @@ import { buildAvecPiece, buildComplet, moteur, tableau } from '../jeux/builds';
 const traduire = ({ cle, parametres }: Explication) => String(i18n.t(cle as never, parametres as never));
 
 const vide = buildComplet({ lignes: [] });
-const approche = buildAvecPiece('moteur', moteur([tableau(5, 4.3, 3, 6, 1500)]));
+const approche = buildAvecPiece('moteur', moteur([tableau(5, 4.1, 3, 6, 1500)]));
 
 const estimations: [string, Estimation][] = [
   ['poids avec batterie', poidsTotal(buildComplet()).avecBatterie],
@@ -38,18 +38,18 @@ describe('textes du calcul', () => {
     const texte = traduire(explication);
     expect(texte).not.toMatch(/\{\{|undefined|NaN/);
     for (const { role, donnee } of manquants) {
-      expect(i18n.exists(`calcul.role.${role}`)).toBe(true);
-      expect(i18n.exists(`calcul.manquant.${donnee}`)).toBe(true);
+      expect(i18n.exists(`cal.role.${role}`)).toBe(true);
+      expect(i18n.exists(`cal.manquant.${donnee}`)).toBe(true);
     }
   });
 
   it('écrit les nombres à la française et cite l’hélice du tableau', () => {
     const texte = traduire(pousseeMaxDuBuild(approche).explication).replace(/\s/g, ' ');
     expect(texte).toContain('4 × 1 500 g');
-    expect(texte).toContain('(5 × 4,3 pouces, 3 pales)');
+    expect(texte).toContain('(5 × 4,1 pouces, 3 pales)');
   });
 
   it.each(['insuffisant', 'juste', 'tranquille', 'freestyle', 'tres_nerveux'])('étiquette « %s »', (etiquette) => {
-    expect(i18n.exists(`calcul.etiquette.${etiquette}`)).toBe(true);
+    expect(i18n.exists(`cal.etiquette.${etiquette}`)).toBe(true);
   });
 });

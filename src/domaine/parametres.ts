@@ -38,3 +38,14 @@ export const SEUILS_POUSSEE_POIDS = {
   freestyle_des: 5,
   freestyle_jusqua: 8,
 } as const;
+
+/**
+ * Écart maximal entre l'hélice du build et celle d'un tableau de poussée pour une valeur
+ * « approchée », en part de la dimension de l'hélice du build, limite comprise (besoins §7,
+ * « Limites de la poussée approchée », PO 2026-12-25 ; choix du projet [P]).
+ * Le nombre d'éléments et le nombre de pales, eux, doivent être identiques.
+ */
+export const ECART_MAX_HELICE = {
+  diametre_po: 0.04,
+  pas_po: 0.15,
+} as const;

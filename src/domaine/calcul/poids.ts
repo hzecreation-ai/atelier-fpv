@@ -44,9 +44,9 @@ export function poidsTotal(build: BuildResolu): PoidsTotal {
     avecBatterie: additionner(
       build.lignes,
       [...manquantsSansBatterie, ...piecesAbsentes(['batterie'])],
-      'calcul.poids.avec_batterie',
+      'cal.poids.avec_batterie',
     ),
-    sansBatterie: additionner(lignesSansBatterie, manquantsSansBatterie, 'calcul.poids.sans_batterie'),
+    sansBatterie: additionner(lignesSansBatterie, manquantsSansBatterie, 'cal.poids.sans_batterie'),
     rolesNonComptes: ROLES_FACULTATIFS.filter(
       (role) => !roles.has(role) && !manquantsSansBatterie.some((m) => m.role === role),
     ),
@@ -70,7 +70,7 @@ function additionner(
     }
   }
   if (manquants.length > 0) {
-    return { qualite: 'manquante', manquants, explication: { cle: 'calcul.poids.manquant', parametres: {} } };
+    return { qualite: 'manquante', manquants, explication: { cle: 'cal.poids.manquant', parametres: {} } };
   }
   return {
     valeur: sansBruit(total_g),

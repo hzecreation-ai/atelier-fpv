@@ -15,21 +15,21 @@ Poser les types du domaine (pièces, build résolu, estimation) et les première
 1. Types par catégorie de pièce et build « résolu », avec les noms de champs de l'architecture §4 et §6 ; type `Estimation` de §5.
 2. `poidsTotal` : moteurs × 4, hélices × 4, divers compris ; avec et sans batterie. Un poids manquant donne « manquante », sans chiffre, et la pièce est nommée.
 3. `prixTotal` : somme des prix connus ; un prix manquant donne `incomplet`.
-4. `pousseeMax` : exacte, approchée (même S ; diamètre, puis pas, puis pales), saisie prioritaire, manquante.
+4. `pousseeMax` : exacte, approchée (même S, mêmes pales, dans les limites de diamètre et de pas du PO), saisie prioritaire, manquante.
 5. `rapportPousseePoids` avec étiquette et seuils A5 ; bornes exactes définies et testées.
 6. Seuils dans `parametres.ts`, avec leur origine.
 7. Tests en tableaux calculés à la main : nominal, donnée manquante, limite exacte ; couverture de `src/domaine` ≥ 95 % des lignes.
 8. Lint : `src/domaine` refuse aussi `react-i18next` et `require('react-native')`, en erreur ; test complété.
-9. Textes dans `fr.json`, sous le seul bloc `calcul` ; aucun texte en dur dans le moteur.
+9. Textes dans `fr.json`, sous le seul bloc `cal` ; aucun texte en dur dans le moteur.
 
 ## Réalisation (2026-12-25)
 
 ### Fichiers
 - `src/domaine/modele/` : `piece.ts`, `build.ts` (dont `pieceDuRole`), `estimation.ts`.
 - `src/domaine/calcul/` : `poids.ts`, `prix.ts`, `poussee.ts` (`pousseeMax`, `pousseeMaxDuBuild`), `rapport.ts`, `nombres.ts`, et leurs tests.
-- `src/domaine/parametres.ts` : `NOMBRE_MOTEURS`, `SEUILS_POUSSEE_POIDS`.
+- `src/domaine/parametres.ts` : `NOMBRE_MOTEURS`, `SEUILS_POUSSEE_POIDS`, `ECART_MAX_HELICE`.
 - `eslint.config.js`, `tests/outillage/regle-domaine-pur.test.ts` : règle resserrée. Tout `require()` et tout `import()` dynamique est refusé dans `src/domaine`, pas seulement ceux de React Native.
-- `src/i18n/fr.json` : bloc `calcul`. `tests/i18n/textes-calcul.test.ts` : chaque clé rendue par le moteur existe et s'affiche sans trou.
+- `src/i18n/fr.json` : bloc `cal`. `tests/i18n/textes-calcul.test.ts` : chaque clé rendue par le moteur existe et s'affiche sans trou.
 - `tests/jeux/builds.ts` : build d'exemple partagé.
 - `docs/sources.md` : ligne « étiquettes poussée/poids » mise à jour (elle datait d'avant A5).
 
@@ -40,7 +40,7 @@ Poser les types du domaine (pièces, build résolu, estimation) et les première
 - **Prix** : aucun prix connu → pas de valeur (pas de « 0 € »). Les divers n'ont pas de prix dans le modèle de données : non comptés, leur nombre est dans `diversNonComptes`.
 - **Poussée** : jamais d'un nombre d'éléments à un autre ; un tableau sans mesure à 100 % de gaz est ignoré ; à égalité de proximité, la poussée la plus faible ; pas ou pales inconnus → au mieux « approchée ».
 
-### Questions pour le PO
+### Questions pour le PO (répondues ci-dessous)
 1. `poussee_saisie_g` : poussée d'**un** moteur (retenu, car c'est ce que donne une fiche de fabricant) ou des quatre ? Une confusion fausse le résultat d'un facteur 4.
 2. « La plus proche » n'a pas de limite d'écart dans l'architecture : un tableau en 5 pouces sert donc aussi pour une hélice de 3 pouces, avec un résultat très faux même marqué « approchée ». Proposition : fixer un écart de diamètre maximal, au-delà duquel la poussée est « manquante ».
 3. Relire les textes du bloc `calcul` de `fr.json`, écrits par le développeur (sauf les étiquettes, reprises de CAL-3).
@@ -116,15 +116,22 @@ Conséquences sur les tests actuels : dans « combinaison absente », les tablea
 - Les étiquettes prennent une majuscule : ce sont des libellés de pastille, identiques à ceux du design (D1 §8).
 - Pour 016 : ne pas afficher `cal.qualite.approchee` à côté d'un prix incomplet ; `cal.prix.incomplet` suffit.
 
+### Réponses du PO appliquées (2026-12-25)
+- Poussée saisie : un seul moteur, inchangé dans le calcul ; les 4 textes de saisie sont dans `fr.json`, pour l'écran 016.
+- Poussée approchée : limites dans `ECART_MAX_HELICE` ; les 17 exemples du PO sont en tests, et les trois cas de « combinaison absente » sont réécrits.
+- Textes : bloc renommé `cal`, 18 corrections recopiées telles quelles.
+- `piece.ts` : `helice_conseillee_po` au châssis, formats de caméra `20mm` et `mini`. Les contrôles restent au ticket 004.
+
 ### Comment tester
 `npx jest src/domaine tests/i18n tests/outillage`
 
 ### Résultats (2026-12-25, Windows)
-- Types : 0 erreur. Lint : 0 erreur. Tests : **10 suites, 114 tests, tous verts**.
+- Types : 0 erreur. Lint : 0 erreur. Tests : **10 suites, 133 tests, tous verts**.
 - Couverture de `src/domaine` : 100 % des lignes et des branches.
-- `npx expo export` Android + iOS : OK, `dist-verif` supprimé.
+- `npx expo export` Android + iOS : OK sur la première version (b982797), non relancé après les réponses du PO ; `dist-verif` supprimé.
 - **`npm run verifier` échoue sur sa dernière étape, `expo-doctor` : 19/20.** Expo a publié des correctifs depuis le ticket 001 (expo 58.1.5, expo-linking, expo-router, expo-splash-screen, jest-expo). Ce ticket ne touche pas à `package.json`, identique à `develop`. À corriger à part par `npx expo install --fix`.
 - CI non exécutée ; non vérifié sur appareil (aucun écran dans ce ticket).
 
 ### Points d'attention pour la revue
 - Les champs de `caracteristiques` de l'architecture ne sont donnés que pour le moteur et l'hélice. Ceux du châssis, de l'ESC, du FC, de la batterie, de la caméra et du VTX sont nommés ici : à aligner avec le schéma du ticket 005, écrit en parallèle.
+- `docs/architecture.md` §5 décrit encore l'ancienne règle de « la plus proche » (sans limites, pales en dernier critère) : à mettre à jour par l'architecte.
