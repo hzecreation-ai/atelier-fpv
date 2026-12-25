@@ -1,4 +1,4 @@
-# BUG-012 — Quad à la copie abîmée : poids présenté comme complet après une sauvegarde
+# BUG-013 — Quad à la copie abîmée : poids présenté comme complet après une sauvegarde
 
 - Trouvé le 2026-12-25 pendant la revue du 020a. Défaut du format de sauvegarde (011), pas du 020a.
 - Gravité : important, rare. Il faut une copie déjà abîmée en base ; l'appli n'en écrit pas.
@@ -12,7 +12,7 @@ La perte est dite à l'export et à l'import (`ligne_ecartee`, avec le nom du qu
 ## Reproduire
 Quad avec un ESC de 12 g à part et une carte qui intègre un ESC. Abîmer la copie de l'ESC, exporter, importer : 279 g « exact », au lieu de 291 g ou d'un poids manquant.
 
-Tests : `tests/quads/quads-revue.test.ts`, `it.failing` « BUG-012 ». Cas touchés : JSON coupé, liste, poids négatif, poids en texte, nom en nombre.
+Tests : `tests/quads/quads-revue.test.ts`, `it.failing` « BUG-013 ». Cas touchés : JSON coupé, liste, poids négatif, poids en texte, nom en nombre.
 
 ## Attendu
 - [ ] Après l'import, le quad ne donne pas de poids complet tant que la pièce perdue n'est pas remplacée ou retirée par le pilote.

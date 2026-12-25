@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-7, QUAD-1 (parent P2)
 - Dépend de : 009, 034, 042. **À passer avant 020.** Parallèle avec 014 à 018.
 - Branche : `feature/020a-build-vers-quad`
-- Statut : **en revue** (2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte ; BUG-013 à corriger avant l'écran du 020
 
 ## But
 Copier les pièces d'un build pour créer un quad, puis retrouver le poids et le prix du quad à partir de ces copies. L'écran vient au 020.
@@ -49,7 +49,7 @@ Aucune méthode ne manque aux dépôts. Aucune bibliothèque, aucun texte, aucun
 ## Revue + QA (2026-12-25)
 **Verdict : vert**, sur 332fcd7 réuni avec `develop` (014, 045 et hélices). Aucun défaut dans le code du ticket. Pas d'écran, donc rien à essayer sur l'appareil.
 
-Types, lint, expo-doctor (20/20) et export verts ; 91 suites, 4 305 tests réussis, lancés en trois parts sur un poste chargé. Ajouté : `tests/quads/quads-revue.test.ts`, dont 5 `it.failing` pour le BUG-012.
+Types, lint, expo-doctor (20/20) et export verts ; 91 suites, 4 305 tests réussis, lancés en trois parts sur un poste chargé. Ajouté : `tests/quads/quads-revue.test.ts`, dont 5 `it.failing` pour le BUG-013.
 
 | Critère | Vérifié en plus |
 |---|---|
@@ -62,7 +62,7 @@ Types, lint, expo-doctor (20/20) et export verts ; 91 suites, 4 305 tests réuss
 
 | N° | Classe | Remarque |
 |---|---|---|
-| 1 | important, rare, **hors périmètre** | Copie abîmée puis sauvegarde et import : la ligne est écartée, et le poids se dit exact si une carte intègre ce rôle. Perte signalée à l'export et à l'import. Voir [BUG-012](BUG-012-quad-abime-apres-import.md), à corriger avant l'écran du 020. |
+| 1 | important, rare, **hors périmètre** | Copie abîmée puis sauvegarde et import : la ligne est écartée, et le poids se dit exact si une carte intègre ce rôle. Perte signalée à l'export et à l'import. Voir [BUG-013](BUG-013-quad-abime-apres-import.md), à corriger avant l'écran du 020. |
 | 2 | mineur, corrigé | Le test « chaque pièce du catalogue livré » n'en prenait que 5 par catégorie : renommé, et complété par le test de revue. |
 
 **Contre-épreuves** (17, code restauré) : 15 détectées. Les deux autres ne sont pas des trous :

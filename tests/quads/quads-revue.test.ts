@@ -179,8 +179,8 @@ describe('sauvegarde puis import d’un quad à la copie abîmée', () => {
     expect(await importer(nom)).toMatchObject({ manques: perte, notes: perte });
   });
 
-  // BUG-012 : la carte intègre un ESC, et plus rien ne dit que le quad en avait un à part. À passer en `it` une fois corrigé.
-  it.failing.each(ECARTEES)('BUG-012, %s : le poids ne se dit pas complet', async (nom) => {
+  // BUG-013 : la carte intègre un ESC, et plus rien ne dit que le quad en avait un à part. À passer en `it` une fois corrigé.
+  it.failing.each(ECARTEES)('BUG-013, %s : le poids ne se dit pas complet', async (nom) => {
     expect((await importer(nom)).poids.valeur).toBeUndefined();
   });
 });
