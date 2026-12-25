@@ -216,7 +216,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### ESC et cartes de vol vendues en pile (lot 041-1)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; deux courants douteux en `it.failing`, à remettre en `it` après correction |
+| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC sans courant prouvé, donc « non vérifié » ; réserves de second entraxe et de coque |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

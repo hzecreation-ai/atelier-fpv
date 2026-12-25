@@ -52,8 +52,17 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Tableau de poussée** : valeurs pour **un** moteur, points rangés par gaz croissants, avec le point à 100 % s'il est publié. Diamètre, pas et pales de l'hélice d'essai sont obligatoires : si l'un d'eux n'est publié nulle part, ne pas saisir le tableau. Un nom d'hélice sans marque (« 5140 ») ne prouve rien. Rapprochement avec une réserve (version, variante) : la noter dans `source.remarque`, avec le code `helice_rapprochee`.
 - **Exception « 51466 »** (PO, 2026-12-25, ticket 039) [P] : ce code sans marque, avec ou sans « V2 », est accepté comme la Gemfan 51466-3 (5,1 x 3,6, 3 pales), **seulement si** la page du moteur ne cite pas une autre marque pour cette hélice. Remarque : « Hélice notée « 51466 » sans marque, rapprochée de la Gemfan 51466-3. », avec le code `helice_rapprochee`. Aucun autre code n'est concerné : « 5140 », « 51366 » et « BB4943.5 » restent refusés.
 - **Mesures répétées** : un fabricant recopie parfois le tableau d'un moteur sur la page d'un autre. Comparer avec ses autres moteurs ; ne pas saisir le tableau qui ne suit pas sa propre fiche ou sa propre courbe.
-- **ESC** : courant **continu par moteur**, jamais la pointe (« burst »).
-- **Carte tout-en-un (AIO)** : une seule pièce, dans `fc.json`, avec `roles_integres` : `esc`, `vtx`, `recepteur`, seulement ceux que la carte contient vraiment (ADR 0011). `courant_continu_a` est le courant continu **par moteur** de l'ESC intégré. Ne jamais créer en plus une pièce `esc`, `vtx` ou `recepteur` pour la même carte.
+- **ESC** : courant **continu par moteur**, jamais la pointe (« burst », « peak »).
+  - **« Continu » doit être écrit** (« continuous », « continue », « constant »). « Rated », « rate », « typical » ou « current » seuls ne suffisent pas.
+  - **« Par moteur » non écrit** : accepté pour un ESC 4-en-1 vendu seul ou en pile, car c'est l'usage [P], sauf dans les cas ci-dessous.
+  - **Laisser le courant absent** si :
+    - la page donne deux courants continus différents pour la même version, titre compris ;
+    - elle cite un total (« total », « 4 en tout ») ou un autre chiffre par sortie ;
+    - le courant continu est limité dans le temps (« for 10 seconds ») ;
+    - « par moteur » n'est pas écrit et le chiffre sort de 30 à 80 A, ou dépasse 8 A par gramme de carte.
+  - Ne jamais diviser un total par quatre soi-même.
+  - Courant absent pour l'une de ces raisons : code `courant_esc_ambigu`, et texte de la page cité dans la remarque.
+- **Carte tout-en-un (AIO)** : une seule pièce, dans `fc.json`, avec `roles_integres` : `esc`, `vtx`, `recepteur`, seulement ceux que la carte contient vraiment (ADR 0011). `courant_continu_a` est le courant continu **par moteur** de l'ESC intégré. « Par moteur » doit être écrit sur la page ; sinon, courant absent et code `courant_esc_ambigu`. Ne jamais créer en plus une pièce `esc`, `vtx` ou `recepteur` pour la même carte.
 - **Caméra + VTX vendus ensemble** avec un seul poids : une seule pièce, dans `vtx.json`, avec `roles_integres: ["camera"]` et le `format` de la caméra s'il est publié.
 - **Pile FC + ESC** : poids publié par carte → deux pièces (`fc` et `esc`), chacune avec son poids. Seul le poids du lot est publié → une pièce `fc` avec `roles_integres: ["esc"]`. Ne jamais répartir le poids à l'estime.
 - `s_min`, `s_max` et `entraxe_mm` valent pour toute la carte : ne pas les répéter par rôle intégré. Aucun rôle intégré : ne pas mettre `roles_integres` (liste vide refusée).
@@ -93,7 +102,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `support_19` | caméra | – |
 | `alimentation` | caméra, VTX | – |
 | `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent |
-| `courant_esc_ambigu` | FC avec `esc` intégré | `courant_continu_a` absent |
+| `courant_esc_ambigu` | ESC, FC avec `esc` intégré | `courant_continu_a` absent |
 | `decharge_max` | batterie | `c` absent |
 | `vtx_walksnail` | caméra | – |
 | `montage_croix` | châssis | – |

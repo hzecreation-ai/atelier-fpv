@@ -609,6 +609,7 @@
         "type": "fabricant",
         "url": "https://www.hglrc.com/products/hglrc-60a-4in1-6s-8-bit-v2-esc-for-fpv-racing-drone",
         "remarque": "Caractéristiques lues sur l'image de la page. Courant absent : « Rate Current per motor 65A », pointe 80 A, sans dire s'il est continu.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -648,6 +649,7 @@
         "type": "fabricant",
         "url": "https://www.hglrc.com/products/hglrc-h743-8s-mini-v1-fc",
         "remarque": "Page commune avec la carte de vol H743 8S Mini V1 ; un poids par carte. Courant absent : « Rate Current per motor 60A », sans dire s'il est continu.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -707,7 +709,7 @@
         "type": "fabricant",
         "url": "https://rushfpv.net/products/blade-60a-extreme-128k-3-6s-blheli_32-4-in-1-esc-30-30",
         "remarque": "Courant absent : « Rated Current: 60A », pointe 80 A, sans dire s'il est continu. Coque aluminium des deux côtés, qui aide à dissiper la chaleur. Entraxe « 30X30 » du titre.",
-        "reserves": ["poids_avec_dissipateur"],
+        "reserves": ["courant_esc_ambigu", "poids_avec_dissipateur"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -726,7 +728,7 @@
         "type": "fabricant",
         "url": "https://rushfpv.net/products/rush-blade-50a-sport-f4",
         "remarque": "Lu sur la notice en image. Courant absent : « CURRENT 50A », ni continu ni par moteur. Coque aluminium des deux côtés. Entraxe non publié pour l'ESC.",
-        "reserves": ["poids_avec_dissipateur"],
+        "reserves": ["courant_esc_ambigu", "poids_avec_dissipateur"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1043,6 +1045,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.lumenier.com/products/lumenier-razor-led-f4-55a-2-6s-am32-4-in-1-esc-30x30",
+        "remarque": "Pointe annoncée identique : 55 A.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1413,7 +1416,7 @@
         "type": "fabricant",
         "url": "https://www.hakrc.com/BLS-55A-4IN1-ESC.html",
         "remarque": "Courant absent : la fiche dit « Maximum continuous working current: 55A », le titre du descriptif « BLS 50A 4IN1 ESC ». Deux entraxes annoncés : 20 x 20 et 30,5 x 30,5 mm.",
-        "reserves": ["autre_entraxe"],
+        "reserves": ["courant_esc_ambigu", "autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     }

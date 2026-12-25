@@ -80,7 +80,7 @@ type Caracteristiques = Readonly<Record<string, unknown>>;
 type RegleReserve = {
   categories: readonly CategoriePiece[];
   /** Condition sur les valeurs dont parle le texte. */
-  condition?: readonly [texte: string, verifie: (c: Caracteristiques) => boolean];
+  condition?: readonly [texte: string, verifie: (c: Caracteristiques, categorie: CategoriePiece) => boolean];
 };
 
 const avec = (champ: string) => [`demande ${champ}`, (c: Caracteristiques) => c[champ] !== undefined] as const;
@@ -115,11 +115,12 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
   alimentation: { categories: ['camera', 'vtx'] },
   autre_entraxe: { categories: ['moteur', 'esc', 'fc', 'vtx'], condition: avec('entraxe_mm') },
   courant_esc_ambigu: {
-    categories: ['fc'],
+    categories: ['esc', 'fc'],
     condition: [
-      'demande un ESC intégré sans courant_continu_a',
-      (c) =>
-        Array.isArray(c.roles_integres) && c.roles_integres.includes('esc') && c.courant_continu_a === undefined,
+      'demande un ESC, seul ou intégré, sans courant_continu_a',
+      (c, categorie) =>
+        c.courant_continu_a === undefined &&
+        (categorie === 'esc' || (Array.isArray(c.roles_integres) && c.roles_integres.includes('esc'))),
     ],
   },
   decharge_max: { categories: ['batterie'], condition: sans('c') },
@@ -147,7 +148,7 @@ function problemesReserves({ categorie, caracteristiques, source: { reserves = [
   const problemes = reserves.flatMap((code) => {
     const { categories, condition } = RESERVES[code];
     if (!categories.includes(categorie)) return [`réserve ${code} : impossible pour la catégorie ${categorie}`];
-    return condition && !condition[1](caracteristiques) ? [`réserve ${code} : ${condition[0]}`] : [];
+    return condition && !condition[1](caracteristiques, categorie) ? [`réserve ${code} : ${condition[0]}`] : [];
   });
   const contraires = RESERVES_CONTRAIRES.filter((paire) => paire.every((code) => reserves.includes(code)));
   return [...problemes, ...contraires.map((paire) => `réserves contraires : ${paire.join(' et ')}`)];

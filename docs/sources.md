@@ -100,6 +100,7 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 |---|---|---|---|---|---|
 | Contrôle ESC (CAL-5 n° 4, H3) : grandeur comparée côté ESC | courant **continu** (pas le burst) | [F] | Oscar Liang, choisir un ESC | à créer (CAL-5) | non |
 | Contrôle ESC : marge | rouge sous 100 % du courant max moteur, orange de 100 à 120 %, OK à 120 % et plus | [P] | usage courant ; aucune source ne chiffre la marge | à créer (CAL-5) | non |
+| Courant d'un ESC 4-en-1 annoncé continu sans précision | lu par moteur, de 30 à 80 A et jusqu'à 8 A/g | [P] | usage courant ; comparé aux ESC du catalogue dont la page écrit « par moteur » (de 40 à 70 A, au plus 7,7 A/g) | 041-1 | non |
 | Capacité utilisable (section 7, H4) | 80 % (lipo, LiHV, Li-ion) | [P] | cohérent avec iFlight (atterrir ≈ 3,5 V en charge / 3,7 V au repos) ; Li-ion : Oscar Liang | 003 (CAL-4) | non |
 | Plages KV par taille d'hélice et S (section 7 bis) | voir tableau 7 bis | [F] | Oscar Liang, tableau hélice / moteur / KV / S | à créer (CAL-5) | non |
 | Seuils d'alerte KV | orange au-dessus du haut de la plage ; rouge au-dessus de + 25 % | [P] | choix du projet | à créer (CAL-5) | non |
