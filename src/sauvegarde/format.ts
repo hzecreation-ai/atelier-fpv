@@ -62,6 +62,14 @@ const instantane = z.looseObject({
   caracteristiques: z.record(texte, z.unknown()).nullish(),
 });
 
+/**
+ * Caractéristiques d'une correction (ADR 0012) : chaque champ est contrôlé, pas les règles entre champs.
+ * Elle n'a que les champs corrigés, ex. `courant_continu_a` sans le `roles_integres` de la carte.
+ */
+const SCHEMAS_CORRECTION = Object.fromEntries(
+  CATEGORIES.map((categorie) => [categorie, z.strictObject(schemasCaracteristiques[categorie].shape)]),
+);
+
 type LigneAReference = { role: string; ref_type: string | null; ref_id: string | null };
 const referenceComplete = (l: LigneAReference) => (l.ref_type === null) === (l.ref_id === null);
 /** Seul un « divers » peut être saisi librement, sans pièce derrière. */
@@ -84,9 +92,13 @@ export const SCHEMAS_LIGNES = {
       modifie_le: instant,
       archive: booleen,
     })
-    .refine((p) => schemasCaracteristiques[p.categorie].safeParse(p.caracteristiques).success, {
-      path: ['caracteristiques'],
-    })
+    .refine(
+      (p) => {
+        const schemas = p.id_catalogue_origine === null ? schemasCaracteristiques : SCHEMAS_CORRECTION;
+        return schemas[p.categorie].safeParse(p.caracteristiques).success;
+      },
+      { path: ['caracteristiques'] },
+    )
     .refine((p) => p.poids_g !== null || p.id_catalogue_origine !== null, { path: ['poids_g'] }),
   builds: z.strictObject({
     id,

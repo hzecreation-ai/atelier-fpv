@@ -276,7 +276,7 @@ Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
 
 ## Réponse du PO sur « Discontinued » (2026-12-25) [P]
 **Texte adouci, code gardé sur les 17 pièces.** Toutes les cartes, tous les ESC et toutes les piles SpeedyBee ouverts ont ce mot : il peut vouloir dire « plus vendu sur ce site ». L'ancien texte pouvait faire écarter à tort une carte courante.
-- `piece_arretee` : « Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu dois l'acheter, vérifie d'abord qu'elle se trouve encore. » Il remplace l'ancien texte, et la phrase « Le texte affiché reste exact » de la troisième passe ne vaut plus.
+- `piece_arretee` : « Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu dois l'acheter, vérifie d'abord qu'elle se trouve encore. » Il remplace l'ancien texte, et la phrase « Le texte affiché reste exact » de la troisième passe ne vaut plus. **Remplacé le 2026-12-25 (D20)**, voir la fiche 039 : « Si tu ne l'as pas déjà, vérifie d'abord qu'elle se trouve encore. »
 - Code non retiré : la mention existe, et le pilote qui ouvre la source la verra. Remarques et totaux inchangés (177 pièces, 30 codes).
 - **Remplaçantes SpeedyBee : plus de priorité au 041**, rien ne prouve que ces pièces ne se vendent plus. Fiche 041 corrigée.
 - [x] Texte reporté mot pour mot dans `fr.json`.
