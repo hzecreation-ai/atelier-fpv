@@ -60,6 +60,7 @@ describe('pièce refusée', () => {
     ['fabricant sans url', { source: { type: 'fabricant', verifie_le: '2026-12-01' } }, 'source.url'],
     ['url sans https', { source: { type: 'fabricant', url: 'http://exemple.test', verifie_le: '2026-12-01' } }, 'source.url'],
     ['type de source interdit', { source: { type: 'ecalc', url: URL, verifie_le: '2026-12-01' } }, 'source.type'],
+    ['remarque de source vide', { source: { type: 'fabricant', url: URL, verifie_le: '2026-12-01', remarque: ' ' } }, 'source.remarque'],
   ])('refuse : %s', (_cas, changements, champ) => {
     expect(champsRefuses(moteurFictif(changements))).toEqual([champ]);
   });
