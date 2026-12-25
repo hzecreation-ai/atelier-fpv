@@ -95,5 +95,11 @@ export const HEURE_LIMITE_RAPPEL_STOCKAGE = 21;
 /** Une date de charge plus loin dans le futur n'est pas fiable [P] : la batterie est rappelée sans attendre. */
 export const HEURES_FUTUR_TOLEREES = 24;
 
+/**
+ * Plus longue durée de charge citée dans un texte, en jours du calendrier, limite comprise [P]
+ * (BAT-5, BUG-005) : au-delà, l'heure du téléphone était sans doute fausse à la charge.
+ */
+export const JOURS_CHARGE_AFFICHES_MAX = 60;
+
 /** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
 export const CHIFFRES_NUMERO_BATTERIE = 2;
