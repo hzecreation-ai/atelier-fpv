@@ -54,6 +54,12 @@ Verdict de la revue et de la contre-vérification du 2026-12-25 : **vert**, non 
 
 Un fichier qui lance l'appli appelle `prechargerAppli()` : le premier lancement charge tous les modules et a son propre délai (30 s). Chaque test garde 5 s. S'il ouvre d'autres écrans, il donne leurs adresses : `prechargerAppli('/plus/catalogue')`.
 
+Tests longs (BUG-010) :
+- Un premier chargement (appli, sql.js, premier rendu) se fait dans un `beforeAll` avec son propre délai. Importer `tests/baseSqlJs.ts` suffit pour sql.js.
+- Dans une boucle de milliers de tours, comparer directement et n'appeler `expect` qu'en cas d'écart ; n'appeler que le calcul vérifié.
+- Un délai de plus de 5 s est réservé aux tirages au hasard asynchrones, avec la raison en commentaire. Parcours complets qui l'ont encore : « chaque champ » de `revue-robustesse` et `fiches-catalogue`, dont la durée suit les données.
+- Un test **synchrone** ne dépasse jamais le délai de Jest, même en 15 s, mais il ralentit les autres.
+
 ### Catalogue, écrans (ticket 013)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -166,7 +172,7 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 |---|---|
 | `src/domaine/batteries/charge.test.ts` | complété : `dateNouvelleAction` (même milliseconde, action future, cycle annulé, autre batterie, date illisible) |
 | `src/domaine/batteries/rappels.test.ts` | complété : date illisible ou à plus de 24 h dans le futur, limite de 24 h, texte sans durée, gonflée, retirée, ouverture quotidienne |
-| `tests/donnees/charge.test.ts` | complété : toutes les suites de 5 actions avec une horloge figée ou qui recule |
+| `tests/donnees/charge.test.ts` | complété : toutes les suites de 5 actions avec une horloge figée ou qui recule (un test par première action) |
 | `tests/donnees/charge-robustesse.test.ts` | complété : 4 cas de `BUG-002` réactivés, critères du ticket de la base au rappel, aucune date réécrite |
 | `tests/donnees/horloge-dereglee.test.ts` | tests de la revue : 600 suites d'actions et de sauts d'heure (graine fixe), appli ouverte chaque jour ou une seule fois, rappel en moins de (réglage + 2) jours ; pause acceptée par le PO mesurée pour 1, 2 et 7 jours ; test de BUG-005 réactivé |
 | `tests/outillage/textes-batteries.test.ts`, `src/i18n/batteries.test.ts` | complétés : les deux textes sans date, mot pour mot et assemblés |
