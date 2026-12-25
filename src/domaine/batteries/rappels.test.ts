@@ -1,11 +1,12 @@
 import type { EtatBatterie } from '../modele/batterie';
 import {
+  HEURE_LIMITE_RAPPEL_STOCKAGE,
   HEURE_RAPPEL_STOCKAGE,
   JOURS_AVANT_RAPPEL_STOCKAGE,
   JOURS_RAPPELS_PLANIFIES,
 } from '../parametres';
 import { fuseauDuTelephone, MS_PAR_JOUR, type Fuseau } from './fuseau';
-import { joursAvantRappelValides, planifierRappelsStockage, type BatterieARappeler } from './rappels';
+import { joursAvantRappelValides, planifierRappels, type BatterieARappeler } from './rappels';
 
 /** Fuseau nommé, pour tester les changements d'heure quel que soit le réglage de la machine. */
 function fuseauNomme(timeZone: string): Fuseau {
@@ -57,7 +58,7 @@ function planifier(
   joursAvantRappel: number | null = null,
   fuseau = PARIS,
 ) {
-  return planifierRappelsStockage({
+  return planifierRappels({
     batteries,
     maintenant: new Date(maintenant),
     joursAvantRappel,
@@ -66,18 +67,19 @@ function planifier(
 }
 
 describe('paramètres des rappels', () => {
-  it('2 jours par défaut (D12), 7 jours planifiés au plus, créneau de 18 h', () => {
+  it('2 jours par défaut (D12), 7 jours planifiés au plus, créneau de 18 h à 21 h', () => {
     expect(JOURS_AVANT_RAPPEL_STOCKAGE).toBe(2);
     expect(JOURS_RAPPELS_PLANIFIES).toBe(7);
     expect(HEURE_RAPPEL_STOCKAGE).toBe(18);
+    expect(HEURE_LIMITE_RAPPEL_STOCKAGE).toBe(21);
   });
 
   it.each([
     [null, 2],
     [1, 1],
-    [30, 30],
+    [7, 7],
     [0, 2],
-    [31, 2],
+    [8, 2],
     [-1, 2],
     [1.5, 2],
     [NaN, 2],
@@ -86,7 +88,7 @@ describe('paramètres des rappels', () => {
   });
 });
 
-describe('planifierRappelsStockage : cas nominal', () => {
+describe('planifierRappels : cas nominal', () => {
   it('prévoit 7 rappels quotidiens à 18 h à partir de X jours', () => {
     const rappels = planifier([batterie('a', '2026-12-21T09:00:00Z')], '2026-12-21T09:00:00Z');
     expect(rappels.map((r) => [r.moment, r.valeurs.jours])).toEqual([
@@ -128,7 +130,7 @@ describe('planifierRappelsStockage : cas nominal', () => {
   it.each([
     [1, '2026-12-22T17:00:00.000Z', 1],
     [3, '2026-12-24T17:00:00.000Z', 3],
-    [30, '2027-01-20T17:00:00.000Z', 30],
+    [7, '2026-12-28T17:00:00.000Z', 7],
   ])('délai réglé à %s jour(s) : premier rappel le %s', (delai, moment, jours) => {
     const rappels = planifier([batterie('a', '2026-12-21T09:00:00Z')], '2026-12-21T09:00:00Z', delai);
     expect(rappels[0]).toMatchObject({ moment, valeurs: { jours } });
@@ -136,14 +138,13 @@ describe('planifierRappelsStockage : cas nominal', () => {
   });
 });
 
-describe('planifierRappelsStockage : batteries concernées', () => {
+describe('planifierRappels : batteries concernées', () => {
   it.each<[string, BatterieARappeler[], string[]]>([
     ['aucune batterie', [], []],
     ['non chargée', [batterie('a', null)], []],
     ['retirée', [batterie('a', '2026-12-21T09:00:00Z', 'retiree')], []],
     ['date illisible', [batterie('a', 'hier')], []],
     ['à surveiller', [batterie('a', '2026-12-21T09:00:00Z', 'a_surveiller')], ['a']],
-    ['gonflée : rappel gardé', [batterie('a', '2026-12-21T09:00:00Z', 'gonflee')], ['a']],
     [
       'mélange',
       [
@@ -160,11 +161,65 @@ describe('planifierRappelsStockage : batteries concernées', () => {
   });
 });
 
-describe('planifierRappelsStockage : heure du rappel et échéance passée', () => {
+describe('planifierRappels : batterie gonflée', () => {
+  const LUNDI = '2026-12-21T09:00:00Z';
+
+  it('gonflée seule : 7 rappels dédiés, aucun rappel de stockage', () => {
+    const rappels = planifier([batterie('g', LUNDI, 'gonflee')], LUNDI);
+    expect(rappels.map((r) => r.type)).toEqual(Array(7).fill('gonflee'));
+    expect(rappels[0]).toMatchObject({
+      moment: '2026-12-23T17:00:00.000Z',
+      cleTitre: 'bat.gonflee.notif.titre',
+      cleCorps: 'bat.gonflee.notif.une',
+      batterieIds: ['g'],
+    });
+  });
+
+  it('une bonne et deux gonflées : deux notifications séparées, chacune avec son nombre', () => {
+    const rappels = planifier(
+      [batterie('a', LUNDI), batterie('g', LUNDI, 'gonflee'), batterie('h', LUNDI, 'gonflee')],
+      LUNDI,
+    );
+    expect(rappels).toHaveLength(14);
+    expect(rappels.slice(0, 2)).toMatchObject([
+      { type: 'stockage', cleCorps: 'bat.stockage.notif.une', valeurs: { n: 1 }, batterieIds: ['a'] },
+      { type: 'gonflee', cleCorps: 'bat.gonflee.notif.plusieurs', valeurs: { n: 2 }, batterieIds: ['g', 'h'] },
+    ]);
+  });
+
+  it('rend les deux types mêlés dans l’ordre des moments', () => {
+    const rappels = planifier(
+      [batterie('a', '2026-12-23T09:00:00Z'), batterie('g', LUNDI, 'gonflee')],
+      '2026-12-23T10:00:00Z',
+    );
+    const moments = rappels.map((r) => r.moment);
+    expect(moments).toEqual([...moments].sort());
+    expect(rappels[0]?.type).toBe('gonflee');
+  });
+});
+
+describe('planifierRappels : textes au singulier', () => {
+  it.each([
+    [1, 'bat.stockage.notif.une_un_jour', 'bat.stockage.notif.une'],
+    [2, 'bat.stockage.notif.plusieurs_un_jour', 'bat.stockage.notif.plusieurs'],
+  ])('%s batterie(s), délai de 1 jour', (n, premier, relance) => {
+    const batteries = Array.from({ length: n }, (_, i) => batterie(`${i}`, '2026-12-21T09:00:00Z'));
+    const rappels = planifier(batteries, '2026-12-21T09:00:00Z', 1);
+    expect(rappels.slice(0, 2).map((r) => [r.valeurs.jours, r.cleCorps])).toEqual([
+      [1, premier],
+      [2, relance],
+    ]);
+  });
+});
+
+describe('planifierRappels : heure du rappel et échéance passée', () => {
   // Heure de Paris en hiver = UTC + 1 ; le créneau de 18 h est à 17:00 UTC.
   it.each([
     ['chargée à 18 h pile : 18 h', '2026-12-21T17:00:00Z', '2026-12-21T18:00:00Z', '2026-12-23T17:00:00.000Z', 2],
     ['chargée à 20 h 30 : pas avant 20 h 30', '2026-12-21T19:30:00Z', '2026-12-21T20:00:00Z', '2026-12-23T19:30:00.000Z', 2],
+    ['chargée à 21 h pile : 21 h', '2026-12-21T20:00:00Z', '2026-12-21T20:00:00Z', '2026-12-23T20:00:00.000Z', 2],
+    ['chargée juste après 21 h : un jour de plus, à 18 h', '2026-12-21T20:00:01Z', '2026-12-21T21:00:00Z', '2026-12-24T17:00:00.000Z', 3],
+    ['chargée lundi 23 h 50 : jeudi 18 h', '2026-12-21T22:50:00Z', '2026-12-21T23:00:00Z', '2026-12-24T17:00:00.000Z', 3],
     ['chargée à 0 h 30, jour local et non UTC', '2026-12-20T23:30:00Z', '2026-12-21T08:00:00Z', '2026-12-23T17:00:00.000Z', 2],
     ['échue, juste avant 18 h : aujourd’hui', '2026-12-10T09:00:00Z', '2026-12-21T16:59:59.999Z', '2026-12-21T17:00:00.000Z', 11],
     ['échue, 18 h pile : demain', '2026-12-10T09:00:00Z', '2026-12-21T17:00:00Z', '2026-12-22T17:00:00.000Z', 12],
@@ -187,7 +242,7 @@ describe('planifierRappelsStockage : heure du rappel et échéance passée', () 
   });
 });
 
-describe('planifierRappelsStockage : fuseau et changement d’heure', () => {
+describe('planifierRappels : fuseau et changement d’heure', () => {
   it.each([
     // Passage à l'heure d'été le 28 mars 2027, à l'heure d'hiver le 31 octobre 2027 (Paris).
     ['heure d’été, créneau de 18 h', '2027-03-26T09:00:00Z', ['2027-03-28T16:00:00.000Z', '2027-03-29T16:00:00.000Z']],

@@ -1,4 +1,6 @@
 import { badgeEtat } from '@/domaine/batteries/etats';
+import { verifierNumero } from '@/domaine/batteries/numeros';
+import { planifierRappels } from '@/domaine/batteries/rappels';
 import { ETATS_BATTERIE } from '@/domaine/modele/batterie';
 
 import { i18n } from './index';
@@ -22,6 +24,32 @@ describe('textes des batteries (besoins §6.6)', () => {
   it('a un texte pour chaque badge', () => {
     const badges = ETATS_BATTERIE.map(badgeEtat).filter((cle) => cle !== null);
     expect(badges.map((cle) => i18n.t(cle))).toEqual(['Gonflée : ne plus utiliser', 'Retirée']);
+  });
+
+  it('insère le numéro en double et le numéro libre', () => {
+    const alerte = verifierNumero('B-01', [{ id: 'a', numero: 'B-01', etat: 'bonne' }]);
+    expect(alerte && i18n.t(alerte.cle, alerte.valeurs)).toBe(
+      'Tu as déjà une batterie B-01. Avec deux numéros identiques, tu risques de les confondre. Numéro libre : B-02.',
+    );
+  });
+
+  it.each([
+    ['bonne', 1, /^1 batterie chargée depuis 1 jour :/],
+    ['bonne', 2, /^2 batteries chargées depuis 1 jour :/],
+    ['gonflee', 1, /^1 batterie gonflée est encore notée chargée\./],
+    ['gonflee', 2, /^2 batteries gonflées sont encore notées chargées\./],
+  ] as const)('texte du rappel : %s × %s', (etat, n, texte) => {
+    const [rappel] = planifierRappels({
+      batteries: Array.from({ length: n }, (_, i) => ({
+        id: `${i}`,
+        etat,
+        chargee_depuis: '2026-12-21T12:00:00Z',
+      })),
+      maintenant: new Date('2026-12-21T12:00:00Z'),
+      joursAvantRappel: 1,
+      fuseau: { versLocal: (ms) => ({ jour: Math.floor(ms / 864e5), heure_ms: ms % 864e5 }), versInstant: (l) => l.jour * 864e5 + l.heure_ms },
+    });
+    expect(rappel && i18n.t(rappel.cleCorps, rappel.valeurs)).toMatch(texte);
   });
 
   it('insère le nombre de batteries et de jours', () => {

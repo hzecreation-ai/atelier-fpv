@@ -45,3 +45,12 @@ export interface Cycle {
   /** 1 = cycle annulé par « -1 » : il reste enregistré mais n'est plus compté. */
   annule: 0 | 1;
 }
+
+/** Ligne de l'historique d'une batterie (table `evenement_batterie`, BAT-4 et BAT-5). */
+export interface EvenementBatterie {
+  id: string;
+  batterie_id: string;
+  date: string;
+  type: 'etat' | 'chargee' | 'stockage';
+  valeur: string | null;
+}

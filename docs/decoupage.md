@@ -130,6 +130,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 ### Étapes 6 à 8 — Batteries (parent P3)
 
 **024 — Mes batteries : enregistrer, série, états, tri** (M) — Écran : oui
+- Aide au choix de l'état : `glossaire.batterie_gonflee` (besoins §6.6).
 - US : BAT-1, BAT-4, BAT-7. Dépend de : 012, 009, 010. **Parallèle avec toute l'étape 4 et 5.**
 
 **025 — Planche A4 de QR codes (PDF)** (M) — Écran : oui (écran + mise en page du PDF)
@@ -141,7 +142,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : BAT-3. Dépend de : 024. **Parallèle avec 025.**
 
 **027 — Chargée / stockage et rappel de stockage** (M) — Écran : oui
-- But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (2 par défaut).
+- But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (de 1 à 7, 2 par défaut).
+- Aide du réglage : `glossaire.tension_stockage` (besoins §6.6).
 - US : BAT-5. Dépend de : 024, 010. **Parallèle avec 025, 026.**
 
 **028 — Résistance interne** (S) — Écran : oui
