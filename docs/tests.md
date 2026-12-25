@@ -29,6 +29,7 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/fonctions.test.ts` | fonctions visibles en développement, cachées en version diffusée tant que leur ticket « rendre visible » n'est pas fusionné |
 | `src/i18n/langue.test.ts` | choix de la langue du téléphone, repli sur le français |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
+| `tests/outillage/sauvegarde-systeme.test.ts` | BUG-001 : sauvegarde automatique d'Android coupée dans la configuration et le manifeste calculés par Expo |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
 
 ### Coquille de l'appli (ticket 012)
@@ -72,18 +73,30 @@ Tests longs (BUG-010) :
 
 `tests/jeux/catalogue.ts` fabrique les 1 500 pièces d'essai. Aucun de ces tests ne dépend du nombre de pièces livrées.
 
+### « Mes pièces » (ticket 014)
+`tests/ui/donnees-appli.ts` met une vraie base sql.js sous un test d'écran (`nouvelleBase()`), et simule sa panne (`mettreEnPanne()`). `ouvrirEcran(adresse)` attend les données de l'écran.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/mes-pieces.test.tsx` | dans la vraie appli : ajout depuis une recherche, erreurs, carte tout-en-un, double appui, échec d'enregistrement ; liste, pièce abîmée, base illisible ; modifier, retirer, « Annuler » 6 s ; corriger, rétablir, correction à vérifier, builds qui suivent ; abandon et brouillon ; version diffusée |
+| `tests/ui/mes-pieces-limites.test.tsx` | revue : chaque pièce livrée rouverte puis enregistrée sans rien corriger ; bornes, prix seul, borne vidée ; appuis répétés ; pannes ; brouillon repris après une mise à jour du catalogue ; enregistrement lent ou en échec ; entraxes multiples, jusqu’au contrôle de la pile. Le `it.failing` est le défaut 6 de la revue, à passer en `it` une fois corrigé |
+| `src/ui/pieces/saisie.test.ts` | formulaire sans écran : chaque champ de chaque schéma se saisit, messages, bornes, aller-retour d'une pièce, champ vidé d'une correction, tableau de poussée gardé |
+| `tests/pieces/ajout.test.ts` | ajout, modification, retrait, refus sans écriture ; nombre de builds qui utilisent une pièce ; sauvegarde puis restauration |
+| `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
+| `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/donnees/base.test.ts` | transactions (retour arrière au milieu, transactions imbriquées), écritures concurrentes, opération après la fin, transaction bloquée annulée après 10 s d'inactivité, long import non coupé, écriture tardive ou en cours au moment de l’annulation |
-| `tests/donnees/migrations.test.ts` | base vide → toutes les tables, colonnes conformes à `src/donnees/tables.ts`, migration rejouée sans effet, échec au milieu, base plus récente refusée |
+| `tests/donnees/migrations.test.ts` | base vide → toutes les tables, colonnes conformes à `src/donnees/tables.ts`, migration rejouée sans effet, échec au milieu, base plus récente refusée ; base de version 1 remplie, passée en version 2 sans perte |
 | `tests/donnees/depots.test.ts` | chaque dépôt, contraintes, archivage ou suppression, « +1 / -1 », opérations multi-lignes annulées en entier, valeurs hostiles (SQL dans les champs), JSON abîmé écarté et signalé |
 | `tests/donnees/quads-changements.test.ts` | pièces d'un quad (049) : annuler chaque geste à l'identique, refus s'il n'est plus le dernier, panne à chaque écriture ; pièce illisible remplacée ou retirée, puis sauvegardée ; « Corriger ici » et ses refus |
 | `tests/donnees/ouverture.test.ts` | adaptateur expo-sqlite avec un **faux** module natif (branché sur sql.js) : réglages, ouverture unique, nouvel essai après échec |
-| `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
-| `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
+| `tests/donnees/contraintes.test.ts` | chaque contrainte des migrations 001 et 002 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
+| `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise (001 et 002), processus tué pendant une transaction |
 
 ### Pièces du pilote et corrections (ticket 042)
 Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du nombre de pièces livrées.
@@ -110,6 +123,8 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/doublons-batteries.test.ts` | BUG-004 : batteries en double (identifiant, code, de proche en proche) dans tous les ordres, historique écarté, manques comptés ; identifiants `__proto__`, `constructor`… |
 | `tests/sauvegarde/doublons-revue.test.ts` | revue de BUG-004 : 4 000 fichiers de doublons au hasard comparés à une règle écrite à part, codes presque identiques, `__proto__` dans chaque identifiant et chaque renvoi |
 | `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
+| `tests/sauvegarde/reference-v2.json` | sauvegarde figée de version 2 (ticket 047), même règle |
+| `tests/jeux/sauvegardeV1.ts` | résultat attendu de l'import d'un fichier v1, écrit sans le code de conversion |
 | `tests/sauvegarde/revue-robustesse.test.ts` | tests de la revue : 150 bases au hasard remplies en SQL direct (aller-retour, puis mêmes actions et mêmes rappels des deux côtés), chaque champ de chaque ligne avec 24 valeurs abîmées, 500 fichiers à plusieurs défauts (base relue après chaque import), panne à chaque étape de l'import, fichiers hostiles, valeurs figées de la version 1 (catégories, caractéristiques, rôles, styles, états) : **ne jamais en retirer** ; remarques I1 et M1 de la revue, corrigées par BUG-004 |
 
 Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans plusieurs fuseaux, avec la méthode ci-dessous (ticket 035) et les arguments `tests/sauvegarde -t "nom du fichier"`.
@@ -227,7 +242,7 @@ Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces p
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `src/catalogue/schema.test.ts` | codes connus acceptés ; liste vide, doublon et code inconnu refusés |
-| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 15 batteries Tattu à ± 20 g, et aucune autre |
+| `src/catalogue/verification.test.ts` | un texte par code et un code par texte ; code qui ne convient pas à la pièce et codes contraires refusés ; les 32 batteries Tattu à ± 20 g, et aucune autre ; marges de 10, 15 et 20 g : permises pour une batterie ou un châssis, une seule par pièce, posées quand la remarque les dit |
 | `src/catalogue/verification.test.ts` (041-2) | aucun nom en double dans une catégorie, à la casse et à la ponctuation près ; récepteurs et caméras : une remarque sur l'antenne, le câble ou le récepteur seul a son code |
 | `src/catalogue/chargeur.test.ts` | la TAKER F405 20A sort au filtre 75 mm, pas au filtre 3,5 pouces |
 | `tests/i18n/textes-reserves.test.ts` | textes identiques, mot pour mot, au §8 de `docs/design/maquettes-013-015.md` |
@@ -261,6 +276,16 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-vtx.test.ts` | chaque VTX du catalogue dans un build 6S : alerte, « non vérifié » ou ok comparés à une règle réécrite à part ; unité avec caméra sans format publié : jamais « ok » ; caméra et VTX comptés une seule fois ; O4 Wide Pro ok en 2S et 3S seulement. Ne dépend pas du nombre de pièces |
+
+### Batteries 4S et 6S (ticket 041-7)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
+
+### Hélices 5 et 3,5 pouces (ticket 041-6)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO ; ces dernières, sans essai à leurs dimensions : jamais « exacte » |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

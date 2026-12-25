@@ -3,12 +3,14 @@ import type { NomTable } from '@/donnees/depots/sauvegarde';
 import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 
 import { compterLignes, creerDepotsDeTest } from '../baseSqlJs';
+import { donneesV1Converties } from '../jeux/sauvegardeV1';
 
 import reference from './reference-v1.json';
+import reference2 from './reference-v2.json';
 
 type Fichier = typeof reference;
 type Donnees = Fichier['donnees'];
-const D = reference.donnees;
+const D = donneesV1Converties(reference.donnees);
 const QUAD = D.quads[0].id;
 const [B1, B2] = D.batteries.map((b) => b.id);
 const TABLES = Object.keys(D) as NomTable[];
@@ -106,6 +108,31 @@ describe('batteries', () => {
   it('numéro illisible : batterie écartée, sans nom', () => {
     const { trouves } = analyserApres((d) => Object.assign(d.batteries[0], { numero: '' }));
     expect(trouves[0]).toMatchObject({ id: B1, nom: null, champ: 'numero' });
+  });
+});
+
+describe('colonnes de la version 2 (ticket 047)', () => {
+  const analyserV2 = (table: 'builds' | 'quads' | 'batteries', champ: string, valeur: unknown) => {
+    const fichier = structuredClone(reference2);
+    if (valeur === undefined) Reflect.deleteProperty(fichier.donnees[table][0], champ);
+    else Object.assign(fichier.donnees[table][0], { [champ]: valeur });
+    const analyse = analyserSauvegarde(JSON.stringify(fichier));
+    if (!analyse.valide) throw new Error(analyse.refus);
+    return analyse;
+  };
+
+  it.each<['builds' | 'quads' | 'batteries', string, unknown]>([
+    ['batteries', 'chimie', 'nimh'], ['batteries', 'chimie', 'LiPo'], ['batteries', 'chimie', ''], ['batteries', 'chimie', undefined],
+    ['quads', 'poids_pese_le', 'hier'], ['quads', 'poids_pese_le', '2026-12-21'], ['quads', 'poids_pese_le', undefined],
+    ['builds', 'poussee_saisie_pour', 6], ['builds', 'poussee_saisie_pour', undefined],
+  ])('%s.%s = %j : vidé et signalé, le reste de la ligne et du fichier est gardé', (table, champ, valeur) => {
+    const { trouves, sauvegarde } = analyserV2(table, champ, valeur);
+    const [ligne] = reference2.donnees[table];
+    const nom = 'numero' in ligne ? ligne.numero : ligne.nom;
+    expect(trouves).toEqual([{ table, id: ligne.id, nom, champ, effet: 'champ_vide' }]);
+    const attendu = structuredClone(reference2.donnees);
+    Object.assign(attendu[table][0], { [champ]: null });
+    expect(sauvegarde.donnees).toEqual(attendu);
   });
 });
 

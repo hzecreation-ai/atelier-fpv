@@ -11,6 +11,11 @@ export const ETATS_BATTERIE = ['bonne', 'a_surveiller', 'gonflee', 'retiree'] as
 
 export type EtatBatterie = (typeof ETATS_BATTERIE)[number];
 
+/** Type de batterie, donné par le pilote et jamais deviné. Aucune règle ne le lit pour l'instant. */
+export const CHIMIES_BATTERIE = ['lipo', 'lihv', 'li_ion'] as const;
+
+export type ChimieBatterie = (typeof CHIMIES_BATTERIE)[number];
+
 export interface Batterie {
   id: string;
   /** Identifiant court du QR code : ne change jamais, même si la batterie est renumérotée. */
@@ -23,6 +28,8 @@ export interface Batterie {
   capacite_mah: number;
   /** Courant de décharge maximal annoncé, en multiple de la capacité. */
   c: number | null;
+  /** `null` : le pilote ne sait pas ; à ne pas lire comme « lipo ». */
+  chimie: ChimieBatterie | null;
   marque: string | null;
   date_achat: string | null;
   prix_centimes: number | null;

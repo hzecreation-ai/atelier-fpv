@@ -12,6 +12,7 @@ import { compterLignes, creerDepotsDeTest } from '../baseSqlJs';
 import { CHEMIN_PHOTO, PHOTO, remplirAtelier } from '../jeux/atelier';
 
 import reference from './reference-v1.json';
+import reference2 from './reference-v2.json';
 
 type Atelier = Awaited<ReturnType<typeof creerDepotsDeTest>>;
 
@@ -392,6 +393,38 @@ describe('évolution du format', () => {
     const cible = await creerDepotsDeTest();
     await importerSauvegarde(cible.depots, analyse, { cheminsPhotos, maintenant: MAINTENANT });
     expect(await compterLignes(cible.base, 'batterie')).toBe(2);
-    expect(await cible.depots.batteries.trouverParCode('ABCDEFG2')).toMatchObject({ numero: 'B-001' });
+    expect(await cible.depots.batteries.trouverParCode('ABCDEFG2')).toMatchObject({ numero: 'B-001', chimie: null });
+    expect(await cible.depots.builds.lire('id-3')).toMatchObject({ poussee_saisie_g: 1500.5, poussee_saisie_pour: null });
+    expect(await cible.depots.quads.lire('id-9')).toMatchObject({ poids_pese_g: 612.3, poids_pese_le: null });
+  });
+
+  /** Ne jamais régénérer ce fichier non plus : un échec demande une version 3. */
+  it('une sauvegarde de version 2 s’importe, et son nouvel export est identique', async () => {
+    const analyse = lireValide(JSON.stringify(reference2));
+    expect(analyse).toMatchObject({ dejaNotes: [], trouves: [] });
+    const cible = await creerDepotsDeTest();
+    await importerSauvegarde(cible.depots, analyse, { cheminsPhotos: new Map([['id-9', CHEMIN_PHOTO]]), maintenant: MAINTENANT });
+    expect((await cible.depots.batteries.lister()).lignes.map((b) => b.chimie)).toEqual(['li_ion', null, 'lipo', 'lihv']);
+    const { contenu } = await exporterSauvegarde(cible.depots, {
+      ...OPTIONS, versionCatalogue: reference2.versionCatalogue, photos: new Map([['id-9', PHOTO]]),
+    });
+    // L'ordre des lignes compte, celui des champs non.
+    expect(JSON.parse(contenu)).toEqual(reference2);
+  });
+
+  it('version 1 → 2 : ce qui n’a pas la forme attendue n’est pas masqué par la conversion', () => {
+    const analyser = (modifier: (donnees: Record<string, unknown>) => unknown) => {
+      const fichier = structuredClone(reference) as unknown as { donnees: Record<string, unknown> };
+      modifier(fichier.donnees);
+      return analyserSauvegarde(JSON.stringify(fichier));
+    };
+    for (const table of ['builds', 'quads', 'batteries']) {
+      expect(analyser((d) => Object.assign(d, { [table]: { 0: {} } }))).toEqual({ valide: false, refus: 'sauvegarde.refus.illisible' });
+      expect(analyser((d) => Reflect.deleteProperty(d, table))).toEqual({ valide: false, refus: 'sauvegarde.refus.illisible' });
+    }
+    // Colonne que la version 1 n'avait pas : une valeur abîmée reste signalée.
+    expect(analyser((d) => Object.assign((d.batteries as object[])[0], { chimie: 'nimh' }))).toMatchObject({
+      valide: true, trouves: [{ table: 'batteries', champ: 'chimie', effet: 'champ_vide' }],
+    });
   });
 });

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import {
+  CASE,
   ESPACES,
   FILET,
   HAUTEURS,
@@ -81,6 +82,28 @@ export function LigneChoix({ libelle, filet, choisie, onPress }: PropsLigneChoix
   );
 }
 
+interface PropsLigneCase extends PropsCommunes {
+  cochee: boolean;
+  onChange: (cochee: boolean) => void;
+}
+
+/** Case à cocher en pleine largeur : plusieurs choix possibles. */
+export function LigneCase({ libelle, filet, cochee, onChange }: PropsLigneCase) {
+  const styles = useStyles(STYLES);
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityLabel={libelle}
+      accessibilityState={{ checked: cochee }}
+      onPress={() => onChange(!cochee)}
+      style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
+    >
+      <Texte style={styles.libelle}>{libelle}</Texte>
+      <View style={[styles.case, cochee && styles.caseCochee]}>{cochee && <Icone nom="check" couleur="fond" />}</View>
+    </Pressable>
+  );
+}
+
 const STYLES = stylesParApparence(({ couleurs }) =>
   StyleSheet.create({
     ligne: {
@@ -106,5 +129,15 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     valeurEmpilee: { textAlign: 'left' },
     // Place réservée : le texte ne bouge pas quand la coche change de ligne.
     coche: { width: ICONES.barre },
+    case: {
+      width: CASE.cote,
+      height: CASE.cote,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: CASE.contour,
+      borderColor: couleurs.bordure,
+      borderRadius: CASE.rayon,
+    },
+    caseCochee: { backgroundColor: couleurs.texte, borderColor: couleurs.texte },
   }),
 );
