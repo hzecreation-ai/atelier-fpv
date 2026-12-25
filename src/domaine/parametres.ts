@@ -24,3 +24,17 @@ export const FACTEURS_STYLE_VOL: Readonly<Record<StyleVol, number>> = {
   freestyle: 2,
   course: 3,
 };
+
+// --- Batteries (ticket 010) ---
+
+/** Rappel de stockage : jours après le marquage « chargée », réglable (D12). */
+export const JOURS_AVANT_RAPPEL_STOCKAGE = 2;
+
+/** Plus long délai accepté pour ce réglage [P] : au-delà, la valeur est considérée comme abîmée. */
+export const JOURS_AVANT_RAPPEL_STOCKAGE_MAX = 30;
+
+/** Nombre maximal de jours de rappel planifiés d'avance (architecture §9). */
+export const JOURS_RAPPELS_PLANIFIES = 7;
+
+/** Heure locale du rappel quotidien de stockage [P], de 0 à 23. */
+export const HEURE_RAPPEL_STOCKAGE = 18;
