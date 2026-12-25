@@ -5,10 +5,11 @@
  */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import { poidsTotal } from '@/domaine/calcul/poids';
-import { pousseeMaxDuBuild } from '@/domaine/calcul/poussee';
+import { pousseeMax, pousseeMaxDuBuild } from '@/domaine/calcul/poussee';
 import { controlerKv } from '@/domaine/compatibilite/electrique';
 import { controlerHelice } from '@/domaine/compatibilite/mecanique';
 import type { BuildResolu } from '@/domaine/modele/build';
+import type { PieceDe } from '@/domaine/modele/piece';
 
 import { buildCompatible } from '../jeux/compatibilite';
 
@@ -122,3 +123,15 @@ describe('Gemfan de 5,3 pouces', () => {
     expect([p5236.qualite, p5236.manquants.map((m) => m.donnee)]).toEqual(['approchee', ['pales']]);
   });
 });
+
+// Hélices sans essai à leurs dimensions : jamais « exacte », quel que soit le moteur du catalogue.
+it.each(['helice-gemfan-freestyle-5226', 'helice-gemfan-hurricane-5236', 'helice-gemfan-493d', 'helice-hqprop-3d-5x3-5x3'])(
+  '%s : poussée jamais exacte',
+  (id) => {
+    const helice = pieceDuCatalogue(id) as PieceDe<'helice'>;
+    const moteurs = chargerCatalogue().pieces.flatMap((p) => (p.categorie === 'moteur' ? [p as PieceDe<'moteur'>] : []));
+    const exactes = moteurs.filter((m) => [1, 2, 3, 4, 6].some((s) => pousseeMax(m, helice, s).qualite === 'exacte'));
+    expect(moteurs.length).toBeGreaterThan(0);
+    expect(exactes.map((m) => m.id)).toEqual([]);
+  },
+);

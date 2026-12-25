@@ -762,15 +762,16 @@
       "nom": "Hurricane 3525-3",
       "marque": "Gemfan",
       "classes": ["3.5po"],
-      "poids_g": 1.75,
+      "poids_g": 1.8,
       "caracteristiques": {
         "diametre_po": 3.5,
         "pas_po": 2.5,
         "pales": 3
       },
       "source": {
-        "type": "boutique",
-        "url": "https://www.team-blacksheep.com/product/gf-hurricane-3525-3-pc-durable-1-5mm-and-m5-adapter-clear-gray",
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan3525-3.html",
+        "remarque": "Diamètre publié en millimètres (89,5 mm), converti en 3,5 pouces.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -1545,6 +1546,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://hqprop.com/hq-durable-prop-5x4x3v1s-2cw2ccw-poly-carbonate-p0078.html",
+        "remarque": "Poids et moyeu identiques à ceux de la 5x4.5x3 V3 : copie possible chez le fabricant.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2048,25 +2050,6 @@
       }
     },
     {
-      "id": "helice-gemfan-513d-3",
-      "categorie": "helice",
-      "nom": "513D-3",
-      "marque": "Gemfan",
-      "classes": ["5po"],
-      "poids_g": 4.4,
-      "caracteristiques": {
-        "diametre_po": 5.1,
-        "pas_po": 3.5,
-        "pales": 3
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://www.gfprops.com/products/gemfan-513d3.html",
-        "remarque": "Nombre de pales d'après le nom. Diamètre publié : 129 mm.",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
       "id": "helice-gemfan-493d",
       "categorie": "helice",
       "nom": "493D (vol 3D)",
@@ -2292,25 +2275,6 @@
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/d35-ducted-pc-3-blade-15mm-4-pairsbag.html",
         "remarque": "Diamètre publié : 88,9 mm.",
-        "verifie_le": "2026-12-25"
-      }
-    },
-    {
-      "id": "helice-gemfan-353d",
-      "categorie": "helice",
-      "nom": "353D (vol 3D)",
-      "marque": "Gemfan",
-      "classes": ["3.5po"],
-      "poids_g": 2.4,
-      "caracteristiques": {
-        "diametre_po": 3.5,
-        "pas_po": 2.5,
-        "pales": 3
-      },
-      "source": {
-        "type": "fabricant",
-        "url": "https://www.gfprops.com/products/gemfan353dprops.html",
-        "remarque": "Nombre de pales d'après la photo. Diamètre publié : 88,9 mm.",
         "verifie_le": "2026-12-25"
       }
     },
