@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 043. Ticket parent : 041.
 - Branche : `feature/041-3-chassis`
-- Statut : **en revue** (2026-12-25), corrections de la revue faites, à contrôler
+- Statut : **revue + QA verte** (2026-12-25), caméra du SmolYeet35 à rétablir avant la fusion
 - Réalisé en local ; CI non exécutée.
 
 ## But
@@ -227,3 +227,20 @@ Textes cités d'après les copies de la première lecture ; aucune page rouverte
 - **Comptes** : toujours 68 pièces et 30 complètes (le Rekon35 V2 le devient, le SmolYeet35 ne l'est plus).
 - **Autres pièces sans hélice** : textes recherchés de nouveau, aucune autre taille oubliée.
 - Manta 5 SE et SE V2, liste du porteur et façon de lire les pages : écrits plus haut.
+
+## Contre-vérification (2026-12-25)
+
+**Verdict : vert, avec une donnée à rétablir avant la fusion** (caméra du SmolYeet35, ci-dessous). Pas de nouvelle revue nécessaire pour cette ligne : les tests du catalogue suffisent.
+
+- **Données changées** : les 11 pièces sont conformes à mes relevés et aux textes des pages. Aucune autre donnée du lot n'a bougé.
+- **SmolYeet35, tranché : remettre `"formats_camera": ["micro", "20mm"]`.** Le point 3 de la revue était faux : mon extrait de la page était coupé avant « Camera width: 19mm, 20mm ». La largeur est publiée, par Rotor Village, qui est aussi la marque du châssis (RVS), et elle concorde avec la description (« Micro size or DJI HD FPV Camera »). `docs/catalogue.md` donne alors `micro` pour 19 mm et `20mm` pour 20 mm. Le risque de faux « ok » est faible ; un champ vide perdrait l'alerte pour une caméra nano, qui demande un adaptateur. Le SmoothStyle reste vide : sa page ne donne aucune largeur.
+  - À reprendre en même temps : la remarque de la pièce (« champ non saisi »), le tableau des données absentes (caméra : 25, sans le SmolYeet35) et le nombre de pièces complètes (31).
+- **Même défaut ailleurs** : champs hélice, moteur et caméra cherchés de nouveau dans le texte entier des pages des pièces incomplètes. Aucun autre oubli.
+- **SmoothStyle** : nouvel identifiant dans les données et le test ; l'ancien ne reste que dans le texte de la revue.
+- **Liste du porteur** : 20 pièces réelles, sans doublon, chacune avec une adresse ou l'accueil du site.
+- **Lecture des pages** : 14 pages d'aos-rc.com demandées malgré le refus de la première. La fiche le dit, et rien n'en a été tiré. Pour les lots suivants : s'arrêter au premier refus.
+
+### Tests
+Types, lint, export Android et iOS (dossier supprimé) et `expo-doctor` (20/20) réussis. Suite complète : deux passages avec un échec, le délai de 5 s du premier test de `tests/ui/appli.test.tsx` (BUG-010), pendant l'export puis une fois sans lui. Ce fichier rejoué seul trois fois : 19 tests verts à chaque fois. Dernier passage complet : **75 suites, 3574 tests verts**. Le lot ne touche aucun écran.
+
+CI non exécutée.
