@@ -133,3 +133,9 @@ Aucun.
 
 ### Non vérifié
 Appareil (aucun écran dans ce ticket). CI non exécutée. Exactitude des bancs d'essai du fabricant. Pages AF2306-X, AF2207.5-X et Bando, écartées, non rouvertes.
+
+### AE2306.5 V2 1960KV, sans tableau : réponse du PO (2026-12-25) [P]
+**Règle du BUG-007 gardée, aucun texte nouveau.** Avec une hélice 5,1 × 4 × 3 et un ESC de 55 A, « ok » reste affiché.
+- L'ESC reste au-dessus du courant prudent (49,5 A) ; seule manque la marge de 20 %. Ce courant prudent est lui-même une estimation haute, et `cal.esc.source_fiche` prévient déjà « chiffre approché ».
+- Pas d'exception pour un seul moteur, pas de tableau saisi pour contourner.
+- **Limite acceptée**, à relire par le pilote expérimenté avant la publication publique : sans essai, un pas ou un diamètre plus grand n'est pas détecté. Si les lots du 041 apportent d'autres moteurs dont la fiche nomme l'hélice sans tableau utilisable, le signaler au PO.
