@@ -89,3 +89,68 @@ Classe ajoutée à trois batteries du 006 : CNHL Ultra Black 6S 1050, CNHL Black
 - Le test bloquant annoncé pour `courant_max_a` n'est pas encore sur cette branche ; la règle a été contrôlée par script sur les 25 moteurs ajoutés.
 
 Non vérifié sur appareil : aucun écran dans ce ticket.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucune valeur saisie ne diffère de sa source. Deux remarques importantes et des mineures, sur des textes de `source.remarque` et de cette fiche. **Quatre pièces, dont un tableau, n'ont pas pu être relues.** Données non modifiées par la revue.
+
+### Relu à la source
+- **19 tableaux sur 20**, point par point : aucun écart. Non relu : SpeedyBee 1507 3600KV.
+- **107 pièces ajoutées sur 111** : aucun écart. **Les 22 GEPRC ont été relues sur la page brute**, qui répond de nouveau.
+- Pièces du 006 : seul `classes` change, sur les trois batteries annoncées ; ordre conservé.
+- Doublons : aucun nom en double ; les adresses partagées sont des variantes (KV, S, ampérage, Pro ou non).
+
+### Bloquant
+Aucun.
+
+### Important
+1. **SPEEDX2 2105.5 2450 et 2650KV** : 31,7 et 34,9 A sont relevés à 16 V (4S) avec une hélice de 6 pouces, selon le tableau en image de GEPRC, alors que la page écrit « (5S) ». L'appli s'en sert pourtant en 6S (`s_max` 6). Aucun essai 6S n'est publié en 3,5 pouces ; en 76 mm à 24 V, le plus fort atteint 25,9 A. Valeurs conformes à la règle : écrire ces conditions en remarque.
+2. **« Essais non publiés en texte » (5 moteurs GEPRC)** : à préciser, les tableaux existent en image. Trois moteurs ont des essais avec « GF D90*3 », hélice du catalogue : 1804 2450KV, 1804 3450KV et 2105.5 3450KV. Les saisir porterait à 17 les moteurs avec tableau. À décider ; relire l'image en pleine taille avant toute saisie.
+
+### Mineur
+1. « Les tableaux Emax sont […] sans puissance publiée » : faux, elle est publiée et égale tension × courant.
+2. C155 : la fiche publie aussi « Max current 18,63 A » avec la T3.5*2.5*3. Champ absent : choix prudent, à garder.
+3. C206 2750KV : le texte de la page (22 g avec câbles, « about 21.5A », 2500KV) contredit l'image retenue (23,5 g, 34,74 A). À noter.
+4. C206 V1 2100KV : tolérance de ± 5 g sur l'image, ± 0,5 g dans le texte. À noter.
+5. Borg Micro : la page publie « Input voltage: 5V DC » pour la caméra. Remarque à préciser.
+6. À noter aussi : poids à ± 5 g (AOS 3.5 V5.1, CT35, DoMain3.6), Manta pesé avec ses TPU, pile de 30,5 mm « Not recommended » sur le Bee35, ESC SpeedyBee 35A mini « Discontinued ».
+7. TAKER F405 20A : GEPRC la destine aux 1,6 à 2,2 pouces. Classe `3.5po` à confirmer par le PO.
+8. Hors ticket : BUG-008, ESC jugé « ok » pour les E3 1404 4800 et 6000KV en 4S.
+
+### Points demandés
+- **Courant maximal** : jamais sous les essais saisis (test et contre-épreuve). Essai Emax non saisi (T76 quadripale, 3700KV) : 14,24 A pour 14,2 annoncés, simple arrondi.
+- **ESC** : les courants des ESC et des AIO relus sont continus.
+- **AIO et caméra + VTX** : une seule pièce, rôles intégrés présents, comptée une fois dans les builds.
+- **Hélices rapprochées** : acceptées. « DT90-3 » et « DT90-4 » : la page du C206 V1 nomme « GF D90-3P », « HQ T90-4P » et « HQ D90MM×3 ». « D90-3B » : la page conseille Gemfan ou HQ D90-3. « Nazgul 3535 » : mêmes dimensions que la HQ T3.5x3.5x3.
+- **Batteries Tattu à ± 20 g : la réserve n'est pas visible par le pilote.** Elle est dans `source.remarque` des 11 packs, qu'aucun code n'affiche et que les besoins ne prévoient pas d'afficher. Sur le pack 4S 650 (82 g), c'est 9 % du poids du premier build. **À trancher par le PO avant le 013** (fiche pièce). Au 006, le 6S 1300 V6 est aussi à ± 20 g sans remarque ; les six autres sont à ± 5 g.
+
+### Trois builds calculés à la main (freestyle)
+| Build | Poids | Poussée/poids | Temps de vol | Contrôles |
+|---|---|---|---|---|
+| AOS 3.5, E3 1404 3700KV, T3.5x2.5x3, 4S 650 | 229,4 g | 7,3 | 4,3 min | 8 ok |
+| Manta 3.6, C224 2750KV, 3630-3, 6S 1050, O4 Pro | 459,0 g | 11,3 | 3,9 min | 8 ok |
+| CL35 V3, C206 V1 1960KV, D90-3, AIO 45A, 6S 850, O4 Pro | 412,8 g | 8,4 | 3,4 min | 7 ok, batterie orange (68 A pour 79,6 A) |
+
+L'appli donne les mêmes valeurs. Les trois courants sont lus sous le premier point du tableau, donc « approchés ». Visserie, câbles et impressions 3D non comptés.
+
+### Critères d'acceptation
+| # | Résultat |
+|---|---|
+| 1 | OK : châssis (12) et ESC (8) sous 15, expliqué plus haut |
+| 2 | OK pour les 107 pièces relues ; remarques à compléter (important 1 et 2, mineurs) |
+| 3 | OK pour 19 tableaux sur 20 ; correspondance des hélices testée |
+| 4 | OK ; conditions à écrire (important 1) |
+| 5 | OK |
+| 6 | OK |
+| 7 | OK, voir « Tests » |
+
+### Tests
+- Types et lint sans erreur ; **55 suites, 2015 tests verts**, 6 désactivés ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
+- Ajouté : `tests/domaine/catalogue-builds-3-5-pouces.test.ts` (6 tests, dont un `it.failing` pour BUG-008).
+- **Contre-épreuves**, 4 sur 4 détectées puis annulées : poussée 420 → 240 g ; courant maximal du C206 V1 1960KV 19,9 → 19,8 A ; pas de la T3.5x3.5x3 3,5 → 3,4 ; poids de l'AIO 9,2 → 92 g.
+
+### Non vérifié : à relire dans un navigateur
+- **SpeedyBee (4)** : moteur 1507 3600KV avec son tableau, châssis Master3X, AIO F405 V2 35A et 40A. Leurs fiches sont des images sur un hébergeur dont le `robots.txt` interdit toute lecture automatique : non lues. Le développeur les a lues ; dire comment.
+- **FlyFish RC, du 006 (4)** : Volador II VX5 O4, Volador II VD5 O4, FIFTY5 O4 Pro, Tony 5 O3 (`robots.txt`).
+- Les 28 pièces déjà listées dans la fiche 006.
+- Appareil : aucun écran. CI : pas de dépôt distant. Thème, police, petit écran : sans objet.
