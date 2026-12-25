@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005.
 - Branche : `feature/006-catalogue-5-pouces`
-- Statut : **revue + QA rouge** (2026-12-25), une correction demandée
+- Statut : **en revue** (2026-12-25), corrections de la QA faites, seconde passe à faire
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -23,7 +23,7 @@ Remplir le catalogue embarqué avec des pièces courantes pour un quad 5 pouces 
 | Catégorie | Pièces 5 pouces | Complètes pour les contrôles | Données absentes |
 |---|---|---|---|
 | Châssis | 22 | 13 | hélice (7), caméra (8), entraxe moteur (1 : Master 5 V2) |
-| Moteurs | 25 | 18 | tableau (5), KV (1), courant maximal (1), entraxe (1 : Velox V3) |
+| Moteurs | 25 | 17 | tableau (5), KV (1), courant maximal (2 : C246 1850 et 2050KV), entraxe (1 : Velox V3) |
 | Hélices | 25 | 25 | – |
 | ESC | 24 | 23 | entraxe (TAKER E55_96K) |
 | FC | 22 | 17 | plage S (4 BLITZ), `s_max` (H743 Pro : « 4-8S LiPo /12S ») |
@@ -51,6 +51,7 @@ Remplir le catalogue embarqué avec des pièces courantes pour un quad 5 pouces 
 - Entraxe « Ø16 » (cercle de 4 trous) saisi `[16, 16]` ; pile « 30 x 30 » saisie `[30.5, 30.5]`.
 - VTX à deux entraxes : le schéma n'en accepte qu'un, le second est dans la remarque.
 - RadioMaster, BETAFPV, Caddx, RunCam et Rush : valeurs lues en boutique (Pyrodrone).
+- Un moteur dont l'essai dépasse le courant annoncé fait maintenant échouer le test du catalogue : `courant_max_a` est alors à laisser absent (vaut aussi pour les tickets 007 et 008).
 - HDZero Nano V3 : alimentée en 3,3 V, noté en remarque.
 
 ### Pièces laissées de côté
@@ -163,3 +164,20 @@ Poids et rapports plausibles. **Le troisième temps est trop court** pour un vra
 - **31 pièces** : les boutiques Shopify (Pyrodrone, CNHL, Rotor Riot, Lumenier, Diatone) ont répondu 403 « Verifying your connection », encore au second essai. Protection non contournée ; à relire à la main dans un navigateur. Le poids du Crossfire Nano (0,5 g) est confirmé sur le site de TBS.
 - Dimensions de la 51466-3 V2, dont dépendent 5 tableaux (BlackBird x2, AF2406, AF2207.5 x2) : lues par le développeur chez Pyrodrone, non relues. La page Gemfan de la V2 ne les donne pas.
 - Appareil (aucun écran) et CI (pas de dépôt distant).
+
+## Corrections après la revue (2026-12-25)
+- **Bloquant** : `courant_max_a` retiré du C246 2050KV, remarque et tableau « Contenu » à jour. Les 23 autres courants maximaux sont propres au modèle et au KV, aucun n'est inférieur à son essai ; un test le vérifie désormais.
+- **Mineurs 1 à 5** : remarques complétées, aucune autre valeur changée.
+- **51466-3 V2 : confirmée** par [TBS](https://team-blacksheep.com/products/product:3843) (131,8 mm, pas 3,6, 4,2 g) et [RaceDayQuads](https://www.racedayquads.com/products/gemfan-hurricane-mck-51466-3-v2-tri-blade-5-1-prop-4-pack-choose-color) (5,1 pouces, pas 3,6, 4,2 g). Les photos Gemfan montrent trois pales. Réserves : la [page Gemfan](https://www.gfprops.com/products/gemfan-51466-mck-v2-racing-props.html) ne publie aucune cote, et [Rotorvillage](https://rotorvillage.ca/gemfan-51466-hurricane-mck-v2-tri-blade-prop-2cw-2ccw) annonce un pas de 4,6. Le pas de 3,6 est retenu : trois boutiques, et celui que Gemfan publie pour la V1.
+- **Relues chez le fabricant** : poids et tension du Unify Pro32 HV (sa plage en S reste lue en boutique), poids du Crossfire Nano RX (source passée à `fabricant`).
+
+### Source lue une seule fois, à relire dans un navigateur (28 pièces)
+- Châssis : Master 5 V2, CL2, Skyliner MK3, Roma L5.
+- Moteur : Velox V3 2207 1750KV (la page produit de T-Motor renvoie vers une liste).
+- Batteries : les 12 CNHL.
+- Caméras : Racer 3, Ratel Pro, Ant.
+- VTX : Tank Solo, Max Solo.
+- Récepteurs : RadioMaster RP2, RP4TD, XR1, XR2, XR3 ; BETAFPV ELRS Nano.
+
+### Vérifications
+`npm run verifier` passe entièrement : types et lint sans erreur, 40 suites, 1 163 tests verts et 6 désactivés, `expo-doctor` 20/20. Le nouveau test échoue bien si un courant annoncé est abaissé sous l’essai (contre-épreuve annulée).
