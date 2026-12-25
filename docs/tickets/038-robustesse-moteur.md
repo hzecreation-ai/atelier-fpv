@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-2 à CAL-5
 - Dépend de : 003, 004. **À passer avant 016.**
 - Branche : `feature/038-robustesse-moteur`
-- Statut : **en revue** (corrections après la revue + QA rouge du 2026-12-25)
+- Statut : **revue + QA verte** (contre-vérification du 2026-12-25)
 
 ## But
 Qu'aucune donnée abîmée ne fasse planter le moteur ni ne donne un chiffre absurde.
@@ -264,3 +264,22 @@ Règles 6 et 7 reportées dans `docs/besoins.md`.
 - Couverture de `src/domaine` : 100 % des lignes ; `calcul` et `compatibilite` 99,64 % des branches.
 - Contre-épreuves : 8 modifications du code, 8 détectées. Code restauré.
 - Non vérifié : CI, appareil (aucun écran), `expo export` non relancé.
+
+## Contre-vérification (2026-12-25)
+
+**Verdict : vert.** B1, I1, I2, M1, M2 et M4 sont corrigés. Limité à ce qui a changé depuis `ed459cf`. Commit relu : `da110ea`. Code de production non modifié.
+
+- **B1** : `esc`, `vtx`, `recepteur` (carte) et `camera` (VTX), avec 6 formes de pièce illisible ou introuvable. Ce que l'hôte intègre ne change plus rien : mêmes 8 contrôles et même poids que s'il n'intégrait pas le rôle. Les contrôles qui lisent cette pièce sont « non vérifié », le poids est « manquante ».
+- **I1, règle 6** : aucune remontée du temps de vol avec le poids, sur 4 000 tableaux abîmés au hasard (graine fixe, environ 60 000 calculs, les 5 lectures atteintes) et sur les 49 tableaux des 50 moteurs du catalogue, avec et sans poussée saisie.
+- **Règle 7** : aucun « ok » perdu dans le catalogue. 50 moteurs × 43 hélices × 6 valeurs de S : 9 130 courants permettent un « ok », les mêmes avant et après. Le schéma du catalogue exige le S de chaque essai, la règle ne concerne donc que les pièces du pilote.
+- **Limite déclarée (ligne sans rôle) : confirmée, non bloquante.** L'import, BUG-004 compris, écarte et signale 13 formes de ligne sans rôle lisible, pour les builds et les quads ; la base refuse un rôle nul ou inconnu. Une référence inconnue du catalogue est gardée avec son rôle : c'est le cas B1.
+- **Contre-épreuves** : 15 modifications du code sur les nouvelles règles, 15 détectées. Une première version de la dernière (décimales de M4) passait, car elle laissait les deux nombres distincts ; refaite pour les confondre, elle est détectée. Code restauré.
+- Types et lint : 0 erreur. **61 suites, 2674 tests verts**, dont l'`it.failing` attendu de BUG-008. Couverture de `src/domaine` : 100 % des lignes. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+- Tests ajoutés : `tests/domaine/robustesse-contre-verification.test.ts`.
+
+### À retenir pour la suite (hors de ce ticket)
+- Aucun code ne transforme encore les lignes de la base en build « résolu ». Celui qui le fera doit **garder la ligne** quand la pièce est introuvable, avec une pièce vide. S'il la retirait, B1 reviendrait.
+- Quand l'import écarte une ligne d'ESC abîmée (quantité 0, par exemple), le build n'a plus cet ESC et les contrôles lisent celui de la carte. Le pilote en est prévenu à l'import, pas dans le build.
+
+### Non vérifié
+- CI (pas de dépôt distant). Non vérifié sur appareil : aucun écran.
