@@ -139,6 +139,13 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 
 Aucun test ne remplace la relecture à la source : une valeur plausible mais fausse passe.
 
+### Données 3,5 pouces (ticket 007)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-builds-3-5-pouces.test.ts` | trois quads du catalogue livré (4S, 6S, 6S avec AIO) : poids, rapport, courant et temps de vol calculés à la main, niveaux des 8 contrôles ; `it.failing` = BUG-008 |
+
+Les règles communes (`src/catalogue/verification.test.ts`) couvrent aussi ces pièces : hélice de chaque tableau, rendement, courant maximal jamais sous l'essai.
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|

@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.2",
+  "versionCatalogue": "2026.12.3",
   "pieces": [
     {
       "id": "esc-speedybee-bls-55a-30x30",
@@ -458,6 +458,45 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/argus-eco-60a-esc-4-6s",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "esc-speedybee-blheli-s-35a-mini-4-en-1",
+      "categorie": "esc",
+      "nom": "BLHeli_S 35A Mini 4-en-1",
+      "marque": "SpeedyBee",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "courant_continu_a": 35,
+        "s_min": 3,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "esc-axisflying-argus-mini-55a-4-en-1",
+      "categorie": "esc",
+      "nom": "Argus Mini 55A 4-en-1",
+      "marque": "Axisflying",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 11,
+      "caracteristiques": {
+        "courant_continu_a": 55,
+        "s_min": 2,
+        "s_max": 6,
+        "entraxe_mm": [20, 20]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/argus-pro-mini-40-55a-esc-4-6s",
+        "remarque": "Plage S de l’ESC ; la pile vendue avec la carte de vol Argus Mini F7 est annoncée en 4-6S.",
         "verifie_le": "2026-12-25"
       }
     }
