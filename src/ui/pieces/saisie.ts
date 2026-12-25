@@ -38,7 +38,7 @@ export const ROLES_INTEGRABLES: Readonly<Partial<Record<CategoriePiece, readonly
  * Au-delà, ce n'est plus une pièce de drone : la valeur est refusée, avec son propre texte.
  * En dessous, elle s'afficherait « 0 ».
  */
-const LIMITES = { min: 0.001, max: 1_000_000 } as const;
+export const LIMITES = { min: 0.001, max: 1_000_000 } as const;
 
 type Valeurs = Record<string, unknown>;
 type CleErreur = ParseKeys &
@@ -49,22 +49,22 @@ type CleErreur = ParseKeys &
     | 'perso.entraxe.incomplet'
     | 'perso.valeur.hors_limites'
   );
-interface Lecture<V> {
+export interface Lecture<V> {
   /** Absente si le champ est vide ou en erreur. */
   valeur?: V;
   erreur?: CleErreur;
 }
 
-const vide = (texte = '') => texte.trim() === '';
+export const vide = (texte = '') => texte.trim() === '';
 
-function lireMesure(texte: string, invalide: CleErreur): Lecture<number> {
+export function lireMesure(texte: string, invalide: CleErreur): Lecture<number> {
   if (vide(texte)) return {};
   const valeur = lireNombre(texte);
   if (valeur === null || !(valeur > 0)) return { erreur: invalide };
   return valeur < LIMITES.min || valeur > LIMITES.max ? { erreur: 'perso.valeur.hors_limites' } : { valeur };
 }
 
-function lirePrix(texte: string): Lecture<number> {
+export function lirePrix(texte: string): Lecture<number> {
   if (vide(texte)) return {};
   const euros = lireNombre(texte);
   if (euros === null) return { erreur: 'perso.prix.invalide' };

@@ -1,4 +1,4 @@
-import type { ParseKeys } from 'i18next';
+import type { ParseKeys, TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -47,11 +47,22 @@ export function MentionEtat({ etat }: { etat: Etat }) {
   return <Mention {...presentation} texte={t(cle)} />;
 }
 
-/** « Chargée depuis 3 jours » : jours du calendrier, 1 ou plus. */
-export function MentionChargee({ jours }: { jours: number }) {
+/** État inconnu d'une batterie : jamais présentée comme bonne. */
+export function MentionIllisible() {
   const { t } = useTranslation();
-  const texte = t('bat.liste.chargee_depuis', { count: jours, jours });
-  return <Mention icone="lightning-bolt" couleur="texte" texte={texte} />;
+  return <Mention icone="help-circle-outline" couleur="gris" texte={t('bat.illisible.titre')} />;
+}
+
+/** `jours` : jours du calendrier, 0 pour aujourd'hui ; `null` si la date de charge n'est pas fiable. */
+export function texteChargee(t: TFunction, jours: number | null): string {
+  if (jours === null) return t('bat.liste.chargee_sans_date');
+  return jours === 0 ? t('bat.liste.chargee_aujourdhui') : t('bat.liste.chargee_depuis', { count: jours, jours });
+}
+
+/** « Chargée depuis 3 jours », « Chargée aujourd'hui » ou « Chargée, date à vérifier ». */
+export function MentionChargee({ jours }: { jours: number | null }) {
+  const { t } = useTranslation();
+  return <Mention icone="lightning-bolt" couleur="texte" texte={texteChargee(t, jours)} />;
 }
 
 const STYLES = stylesParApparence(({ couleurs }) =>

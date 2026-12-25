@@ -246,11 +246,55 @@
     "liste": {
       "titre": "Batteries",
       "vide": "Ajoute ta première batterie pour suivre ses cycles et son état.",
+      "erreur": "Impossible d'afficher tes batteries. Réessaie.",
+      "tri": {
+        "etat": "Tri : état",
+        "cycles": "Tri : cycles",
+        "achat": "Tri : date d'achat"
+      },
+      "cycles_one": "cycle",
+      "cycles_other": "cycles",
+      "ligne.a11y_one": "Batterie {{numero}}, {{etat}}, {{charge}}, {{n}} cycle",
+      "ligne.a11y_other": "Batterie {{numero}}, {{etat}}, {{charge}}, {{n}} cycles",
+      "chargee_aujourdhui": "Chargée aujourd'hui",
+      "chargee_sans_date": "Chargée, date à vérifier",
       "chargee_depuis_one": "Chargée depuis {{jours}} jour",
       "chargee_depuis_other": "Chargée depuis {{jours}} jours",
       "masquees": {
         "info": "Les batteries gonflées ou retirées ne sont plus proposées."
       }
+    },
+    "illisible": {
+      "titre": "État illisible",
+      "texte": "L'appli ne sait plus si cette batterie est bonne ou gonflée. Regarde-la avant de t'en servir, puis choisis son état. En attendant, elle n'a aucun rappel."
+    },
+    "ajout": {
+      "titre": "Ajouter des batteries",
+      "nombre": "Nombre de batteries",
+      "moins.a11y": "Une batterie de moins",
+      "plus.a11y": "Une batterie de plus",
+      "numero": "Numéro",
+      "prefixe": "Début du numéro",
+      "apercu": "Numéros créés : {{premier}} à {{dernier}}",
+      "numero_manquant": "Donne un numéro à cette batterie.",
+      "entier_invalide": "Entre un nombre entier plus grand que 0.",
+      "achat": "Date d'achat",
+      "achat_futur": "Choisis la date d'aujourd'hui ou une date passée.",
+      "nom_serie": "Le nom ne sera pas repris : il serait le même pour toute la série.",
+      "prix": "Prix d'une seule batterie",
+      "poids": "Poids d'une seule batterie",
+      "enregistrer_one": "Enregistrer la batterie",
+      "enregistrer_other": "Enregistrer les {{n}} batteries",
+      "faite": "Batterie {{numero}} ajoutée",
+      "serie_faite": "{{n}} batteries ajoutées"
+    },
+    "chimie": {
+      "libelle": "Type de batterie",
+      "lipo": "Lipo",
+      "lihv": "LiHV",
+      "li_ion": "Li-ion",
+      "inconnu": "Je ne sais pas",
+      "aide": "Il est écrit sur l'étiquette ou sur la fiche du fabricant. Dans le doute, laisse « Je ne sais pas »."
     },
     "stockage": {
       "notif": {

@@ -62,7 +62,9 @@ describe('mention d’état', () => {
   it.each([
     [1, 'Chargée depuis 1 jour'],
     [3, 'Chargée depuis 3 jours'],
-  ])('chargée depuis %i jour(s)', async (jours, texte) => {
+    [0, "Chargée aujourd'hui"],
+    [null, 'Chargée, date à vérifier'],
+  ])('chargée depuis %s jour(s)', async (jours, texte) => {
     await afficher(<MentionChargee jours={jours} />);
     expect(screen.getByText(texte)).toBeTruthy();
     expect(icones()).toHaveLength(1);

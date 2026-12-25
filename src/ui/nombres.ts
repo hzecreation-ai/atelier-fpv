@@ -43,3 +43,11 @@ export function lireNombre(saisie: string): number | null {
 /** « 25 décembre 2026 », d'après une date AAAA-MM-JJ : le jour écrit, quel que soit le fuseau. */
 export const formaterDate = (jour: string) =>
   insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour)));
+
+/** Jour du calendrier du téléphone, en AAAA-MM-JJ, et l'inverse. */
+export const ecrireJour = (date: Date) =>
+  [String(date.getFullYear()).padStart(4, '0'), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+export function lireJour(jour: string): Date {
+  const [annee, mois, numero] = jour.split('-').map(Number);
+  return new Date(annee, mois - 1, numero);
+}
