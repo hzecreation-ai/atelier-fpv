@@ -127,6 +127,9 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/etats-prudents.test.ts` | 031b : les 16 cas d'état par identifiant et par code de QR, deux batteries pour une, état illisible, gonflée dans le fichier, gonflée ou illisible disparue, historique, date de sauvegarde effacée, import répété, changement de dernière minute, panne à chaque étape, base illisible |
 | `tests/sauvegarde/comparaison.test.ts` | 031b : pertes nommées, cycles, chaque champ modifié un par un, photo, téléphone vide, aucune perte ou base illisible |
 | `tests/sauvegarde/comparaison-revue.test.ts` | revue du 031b : 1 200 imports au hasard comparés à la base avant et après (états, pertes, date), doublons contradictoires, retirée puis « Bonne », panne à chaque étape avec un état gardé |
+| `tests/sauvegarde/fichiers.test.ts` | ticket 031a, faux téléphone en mémoire : export préparé, partagé une ou plusieurs fois ou abandonné, puis relu et importé, limite en octets, délai avant effacement, pannes, choix annulé ou refusé, restes d'un arrêt brutal, une seule opération à la fois |
+| `tests/sauvegarde/fichiers-expo.test.ts` | ticket 031a : adaptateur Expo sur le système de fichiers simulé d'`expo-file-system` ; partage et choix de fichier simulés |
+| `tests/sauvegarde/fichiers-revue.test.ts` | revue du 031a, logique et adaptateur ensemble : aller-retour de toutes les tables avec photo et accents, fichiers voisins intacts, limite à l'octet près, disque plein, double appui, délai avec les minuteurs de Jest, copie de l'iPhone |
 
 `tests/jeux/sauvegardes.ts` fabrique un fichier et un téléphone à partir de la sauvegarde de référence.
 
@@ -220,6 +223,17 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
 
+### Planification des rappels (ticket 027a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/rappels/replanification.test.ts` | de la base (sql.js) à un faux téléphone : textes, réglage, stockage, autorisation, état illisible, heure corrigée, appels simultanés, échecs |
+| `tests/rappels/telephone.test.ts` | adaptateur expo-notifications ; canal Android créé avant toute planification, coupé seul ; replanification au lancement et au retour au premier plan, sans demander l'autorisation |
+| `tests/rappels/expo-go.test.ts` | charger expo-notifications dans Expo Go sur Android (simulé) ne lève aucune erreur |
+| `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
+| `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
+
+Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
+
 ### Catalogue (ticket 005)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -293,6 +307,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
+
+### Moteurs 5 pouces (ticket 041-8)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-5-pouces.test.ts` | poids et sommes de chaque tableau de poussée ; moteurs sans tableau : poussée manquante, temps de vol par le repli ; courant maximal refusé (sous l'essai, recopié, à confirmer) : absent, ESC et batterie « non vérifiés » ; un calcul complet et un calcul sur deux points |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |

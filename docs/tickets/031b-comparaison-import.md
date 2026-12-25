@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : SAV-2 (parent 031)
 - Dépend de : 011, BUG-004. En parallèle de 031a et du 047 : ne pas toucher à `fichiers.ts`, ni au format, ni aux migrations.
 - Branche : `feature/031b-comparaison-import`
-- Statut : **revue + QA verte** (2026-12-25), non vérifié sur appareil
+- Statut : **terminé** (2026-12-25), revue + QA verte — **Non vérifié sur appareil**
 
 ## But
 Une vieille sauvegarde ne doit pas remettre « Bonne » une batterie notée gonflée depuis, et le pilote doit pouvoir lire ce qu'il va perdre. Ce ticket fait le calcul et l'écriture ; 031d fait l'écran.
