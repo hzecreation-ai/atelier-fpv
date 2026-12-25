@@ -3,7 +3,7 @@
 > **En attente du porteur** : la maquette et le choix M3 ne sont pas encore validés (M2 joue aussi sur les valeurs affichées). Fiche écrite sur les propositions par défaut ; ce qui changerait sinon est isolé plus bas. Ne pas commencer les écrans avant.
 
 - Taille : M — Écran : oui — US : CAL-1 (parent P1)
-- Dépend de : 009, 012, 013. « Ajouter ma pièce » demande le **014** : à passer après lui de préférence ; sinon ce lien n'est pas affiché et arrive avec le 014.
+- Dépend de : 009, 012, 013 et 042 (données des corrections). « Ajouter ma pièce » demande le **014** : à passer après lui de préférence ; sinon ce lien n'est pas affiché et arrive avec le 014.
 - Statut : à faire
 
 ## But
@@ -71,6 +71,15 @@ Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste
 |---|---|
 | M3 : demander le nom d'abord | Un écran de nom avant la composition ; les règles et les critères du nom provisoire et du build effacé disparaissent |
 | M2 : seulement les prochains builds | Un ancien build affiche les valeurs du catalogue (voir 014) |
+
+## Technique (architecte, 2026-12-25)
+- **Pièces** : listes, recherche et build résolu viennent de `src/pieces` (ADR 0012). Aucun écran n'applique une correction lui-même.
+- **Référence posée** : identifiant du catalogue pour une pièce du catalogue, corrigée ou non ; `perso` seulement pour une pièce ajoutée.
+- **Pièce introuvable ou illisible** : le build résolu la signale par rôle au lieu d'échouer.
+- **Liste des builds** : lire les pièces de tous les builds en une requête (méthode à ajouter au dépôt), pas une par build ; « à choisir » utilise `rolesCouverts` du 034.
+- **Dupliquer** : méthode du dépôt, dans une seule transaction.
+- **Annuler** : reposer l'ancienne référence, ou les mêmes nom, poids et quantité pour un divers. Pas de suppression différée : chaque geste est déjà écrit.
+- **Build laissé vide** : effacé en quittant l'écran s'il a été créé pendant cette visite, sans pièce ni nom changé. Après un arrêt brutal, la liste efface à son ouverture ceux qui n'ont aucune ligne et dont `modifie_le` égale `cree_le`, donc jamais touchés.
 
 ## Hors périmètre
 Résultats (016), alertes (017), comparaison (018), « Valider en quad » (020), notes du build, partage.

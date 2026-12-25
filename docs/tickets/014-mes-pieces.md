@@ -1,9 +1,9 @@
 # 014 — Mes pièces : ajouter et corriger
 
-> **En attente du porteur** : la maquette et le choix M2 ne sont pas encore validés. Fiche écrite sur la proposition par défaut ; ce qui changerait sinon est isolé plus bas. **En attente de l'architecte** : trois points, en fin de fiche.
+> **En attente du porteur** : la maquette et le choix M2 ne sont pas encore validés. Fiche écrite sur la proposition par défaut ; ce qui changerait sinon est isolé plus bas. Points de l'architecte réglés le 2026-12-25 (section « Technique »).
 
 - Taille : M — Écran : oui — US : CAT-2, CAT-3
-- Dépend de : 013.
+- Dépend de : 013 et 042 (données des corrections).
 - Statut : à faire
 
 ## But
@@ -19,6 +19,13 @@ Références : `docs/design/maquettes-013-015.md` §1, §3 et §5.2 ; planche, p
 5. Fiches d'une pièce ajoutée et d'une pièce corrigée : décrites au §2 de la maquette, non dessinées. Captures à valider par le porteur.
 
 ## Règles
+
+### Pièce introuvable : ajout immédiat (D17)
+- « Aucune pièce trouvée » : « Ajouter cette pièce » ouvre le formulaire en **un appui**, nom repris tel que tapé. Depuis une catégorie ou le choix d'une pièce de build, la catégorie est remplie aussi et le curseur est dans le poids. Depuis l'accueil, la catégorie reste à choisir.
+- Des résultats, mais pas la bonne pièce : `cat.liste.ajouter`, en fin de liste, fait la même chose dès qu'un texte est cherché.
+- Après l'enregistrement : la fiche de la nouvelle pièce s'ouvre ; depuis un build, la pièce est choisie aussitôt.
+- Un brouillon d'ajout existe déjà : il s'ouvre d'abord, avec `perso.brouillon`. S'il est abandonné, le formulaire repart avec le nom cherché.
+- La même pièce entre plus tard au catalogue : les deux restent, l'appli ne fusionne rien.
 
 ### Saisie
 - **Obligatoires** : catégorie, nom, poids. Rien d'autre ne bloque l'enregistrement.
@@ -47,6 +54,8 @@ Ceux du §5.2 de la maquette et les libellés `cat.champ.*`, mot pour mot.
 
 ### Vérifiés par des tests
 - [ ] Une pièce s'enregistre avec les 3 champs obligatoires seuls, dans chacune des 9 catégories, puis s'affiche avec « Ma pièce ».
+- [ ] Recherche sans résultat dans Moteurs : un appui ouvre le formulaire avec le texte tapé comme nom et la catégorie Moteurs ; entrer le poids suffit pour enregistrer. Depuis l'accueil : seul le nom est repris.
+- [ ] Recherche avec résultats : `cat.liste.ajouter` est en fin de liste et reprend le texte tapé.
 - [ ] Chaque champ obligatoire vide montre son message ; l'écran remonte au premier champ en erreur.
 - [ ] Poids « 4,6 » et « 4.6 » : 4,6 g. Poids 0, -1 ou « abc » : `perso.poids.invalide`. Prix 0 : accepté ; prix -1 : `perso.prix.invalide`.
 - [ ] De 6S à 4S : `perso.plage.inversee`. Moteur de 325 g : avertissement, enregistrement possible.
@@ -75,12 +84,17 @@ Ceux du §5.2 de la maquette et les libellés `cat.champ.*`, mot pour mot.
 ## Si le porteur choisit autrement
 | Choix | Ce qui change |
 |---|---|
-| M2 : seulement les prochains builds | Un ancien build garde les valeurs du catalogue. `perso.corriger.effet` devient « Tes builds déjà faits et tes fiches quad ne changent pas. » ; critère des deux builds inversé ; la même pièce peut alors avoir deux poids selon le build, à montrer dans la fiche. Décision de l'architecte à revoir |
+| M2 : seulement les prochains builds | Un ancien build garde les valeurs du catalogue. `perso.corriger.effet` devient « Tes builds déjà faits et tes fiches quad ne changent pas. » ; critère des deux builds inversé ; la même pièce peut alors avoir deux poids selon le build, à montrer dans la fiche. Coût : ADR 0012, le 042 passe de S à M, avec des ajouts ici, au 015 et au 018 |
 
-## Pour l'architecte, avant de commencer
-1. **Où la correction s'applique** : à la lecture, ou en changeant la référence des builds. Avis du PO : à la lecture, plus simple à annuler.
-2. **Ne garder que les valeurs changées** : `piece_perso` contient aujourd'hui une copie complète. À concilier avec la table, `listerCorrections` (qui permet plusieurs copies) et le format de sauvegarde.
-3. **Brouillon** : où l'enregistrer, et avec quel coût. Il n'a pas à entrer dans la sauvegarde.
+## Technique (architecte, 2026-12-25)
+1. **Où la correction s'applique** : à la lecture (ADR 0012), selon l'avis du PO et le choix M2 par défaut. Les builds gardent l'identifiant du catalogue ; les quads gardent leur instantané.
+2. **Valeurs changées seulement** : même table, une donnée absente veut dire « non corrigée ». **Ni migration, ni nouvelle version de sauvegarde** ; `reference-v1.json` ne change pas.
+3. **Ticket 042, sans écran, avant celui-ci** : fusion pure, enregistrement et effacement d'une correction, module `src/pieces` (listes, recherche, fiche, build résolu), assouplissement de `format.ts`. Le 015 s'en sert aussi. Ce ticket-ci garde les écrans, le formulaire et le brouillon.
+4. **Brouillon** : stockage clé-valeur, une clé par formulaire (ADR 0013). Taille S, compris dans ce ticket.
+5. **Plages et entraxes** : `s_min` et `s_max` se corrigent et se rétablissent ensemble, comme les deux tensions et comme les entraxes moteur d'un châssis. Une seule ligne à l'écran, un seul « Rétablir ».
+6. **Champ vidé dans une correction** : il est rétabli, une valeur du catalogue ne peut pas être effacée. Exception : une seule borne d'une plage peut être laissée vide.
+7. **Valeur peu plausible** : exposer les bornes de `verification.ts` par une fonction (catégorie, champ, valeur), sans les recopier.
+8. **Pièce ajoutée** : ligne complète, contrôlée par `schemasCaracteristiques`. « Retirer » archive toujours, pour que « Annuler » la remette telle quelle.
 
 ## Hors périmètre
 Saisie d'un tableau de poussée, photo d'une pièce, stock de pièces de rechange (V2), correction d'une pièce déjà montée sur un quad (022).

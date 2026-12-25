@@ -86,14 +86,16 @@ Priorités : **M** = indispensable, **S** = souhaitable, **C** = si le temps le 
 
 ### 6.1 Catalogue de pièces (CAT)
 
-**CAT-1 (M)** — En tant que pilote, je veux choisir mes pièces dans un catalogue de pièces courantes, afin de ne pas tout saisir moi-même.
+**CAT-1 (M)** — En tant que pilote, je veux choisir mes pièces dans un catalogue le plus complet possible, afin de ne pas tout saisir moi-même (D17).
 - Le catalogue contient au moins les catégories : châssis, moteurs, hélices, ESC (ou pile FC+ESC), FC, batteries, caméras, VTX, récepteurs.
 - Chaque pièce affiche nom, marque, poids, et ses caractéristiques utiles au calcul (voir section 7).
-- Une recherche par texte retrouve une pièce en tapant une partie de son nom.
-- Le catalogue fonctionne sans réseau.
+- Les pièces sont regroupées par catégorie. Une recherche par texte retrouve une pièce en tapant une partie de son nom.
+- Le catalogue fonctionne sans réseau, et reste fluide avec environ 1 500 pièces.
+- Une pièce entre au catalogue avec au moins un nom, une marque, une catégorie et un poids publié, avec sa source. Une donnée utile non publiée s'affiche « donnée manquante ». Lots prévus : `docs/tickets/041-elargir-catalogue.md`.
 
 **CAT-2 (M)** — En tant que pilote, je veux ajouter ma propre pièce, afin d'utiliser une pièce absente du catalogue.
 - Seuls le nom, la catégorie et le poids sont obligatoires ; les autres champs sont facultatifs.
+- Quand la recherche ne trouve pas la pièce, un seul appui ouvre l'ajout, avec le nom déjà tapé (D17).
 - Une pièce ajoutée est réutilisable dans tous les builds et marquée « ma pièce ».
 - Si un champ nécessaire à un calcul manque, le calcul indique clairement « donnée manquante : … » au lieu d'un chiffre faux.
 
@@ -411,7 +413,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | Priorité | Contenu |
 |---|---|
 | **Must (MVP)** | CAT-1, CAT-2, CAL-1 à CAL-5, CAL-7, QUAD-1, QUAD-2, BAT-1 à BAT-5, SAV-1, SAV-2 |
-| **Should (MVP si possible)** | CAT-3, CAL-6, QUAD-3, QUAD-4, BAT-6, BAT-7, SAV-3 |
+| **Should (MVP si possible)** | CAT-3, CAL-6, QUAD-3, QUAD-4, BAT-6, BAT-7, SAV-3 ; élargissement du catalogue (D17), par lots qui ne bloquent aucun écran |
 | **Version suivante (V2)** | VOL-1 heures de vol par quad ; VOL-2 journal des crashs (date, pièces cassées, coût) ; VOL-3 temps de vol réel vs estimé, recalage de l'estimation ; QUAD-5 réglages notés par quad (versions, profils, notes) ; liste de pièces de rechange en stock |
 | **Plus tard (à étudier)** | Partage de builds entre pilotes ; liens vers les boutiques (piste de rentabilité) ; anglais ; mise à jour du catalogue en ligne |
 | **Won't (hors périmètre)** | Voir « Ce que le produit ne fait pas » |
@@ -437,8 +439,9 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 
 ## 11. Risques
 
-- **Qualité du catalogue** : les tableaux de poussée sont difficiles à réunir et varient selon les sources ; un chiffre faux décrédibilise l'appli. → Catalogue petit mais vérifié, source notée pour chaque pièce, saisie manuelle toujours possible.
-- **Droits sur les données** : recopier la base d'un concurrent (eCalc) est interdit. → Ne reprendre que des données publiées par les fabricants.
+- **Qualité du catalogue** : les tableaux de poussée sont difficiles à réunir et varient selon les sources ; un chiffre faux décrédibilise l'appli. → Catalogue large (D17) mais vérifié : source notée pour chaque pièce, donnée non publiée laissée manquante, saisie manuelle toujours possible. La quantité ne passe jamais avant la source.
+- **Catalogue qui vieillit** : plus il est grand, plus il y a de fiches à tenir à jour. → Date de consultation affichée ; pièce arrêtée gardée tant qu'elle reste courante.
+- **Droits sur les données** : recopier la base d'un concurrent (eCalc) est interdit. → Reprendre d'abord les données publiées par les fabricants ; à défaut, la page d'une boutique, pièce par pièce, sans aspirer son catalogue. Un site qui refuse la lecture automatique n'est pas contourné.
 - **Estimations jugées fausses** : → fourchettes, mention « estimation », explication de la formule, recalage V2.
 - **Sécurité batteries** : un rappel manqué ou un mauvais conseil peut mener à une batterie abîmée. → Messages prudents, pas de promesse ; renvoyer aux consignes du fabricant ; relecture par un pilote expérimenté.
 - **Perte de données** (pas de compte) : → export simple + rappel de sauvegarde.
@@ -454,7 +457,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
   - niveaux : courant continu ESC **inférieur** au courant maximal moteur → rouge « bloquant probable » ; entre 100 % et 120 % du courant maximal moteur → orange « à vérifier » (le plein gaz ne dure que quelques secondes en vol, beaucoup de builds volent ainsi) ; 120 % ou plus → OK ;
   - textes exacts : `cal.esc.rouge` « Le courant continu de l'ESC ({esc} A) est inférieur au courant maximal du moteur ({moteur} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants. » ; `cal.esc.orange` « Le courant continu de l'ESC ({esc} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({moteur} A). Ça peut passer, mais l'ESC risque de chauffer en vol très agressif. » ; `cal.esc.source_fiche` « Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché. ».
 - H4 : capacité utilisable de 80 % — **vérifiée par le PO le 2026-12-18, valeur retenue : 80 %** [P] pour lipo et LiHV, y compris whoops 1S ; cohérente avec l'usage d'atterrir vers 3,5 V par élément en charge, 3,7 V au repos [F]. Li-ion (long range, hors catalogue de départ) : 80 % conservé par prudence, car leur capacité annoncée baisse sous fort courant même si on les décharge plus bas (vers 3,0 – 2,8 V par élément) [F] ; à revoir en V2 avec les temps de vol réels (VOL-3).
-- H5 : contenu du catalogue de départ centré sur le 5 pouces freestyle (Q4).
+- H5 : contenu du catalogue de départ centré sur le 5 pouces freestyle (Q4). Remplacée par D10, puis D17.
 
 ## 13. Questions ouvertes pour le porteur
 

@@ -11,6 +11,8 @@ Sans compte (D4), le fichier d'export est la seule protection contre la perte de
 - Import : lecture et tri complets avant écriture, migration des anciennes versions de format par fonctions pures, refus des versions plus récentes, confirmation, remplacement en une seule transaction.
 - Import partiel (PO, 2026-12-25) : un fichier illisible dans son ensemble est refusé ; si seules quelques données sont abîmées, le reste est importable. L'appli montre ce qui manquera avant la confirmation et ne devine rien. Une batterie dont l'état est inconnu est écartée.
 - Pas de fusion dans le MVP.
+- **Pas d'empreinte du contenu** (2026-12-25, remarque M2 de la revue du 011). Elle signalerait une valeur changée mais plausible, ou une ligne effacée. Mais un fichier coupé est déjà refusé, une valeur abîmée ou un lien cassé déjà notés ; il reste surtout la retouche volontaire. L'appli pourrait seulement dire « ce fichier a changé », sans dire où, à un pilote qui n'a souvent que lui. L'ajouter plus tard coûte une version 2 du format et une conversion simple : à revoir si un vrai fichier abîmé passe inaperçu, ou lors d'une version 2 faite pour une autre raison.
+- Une correction (ADR 0012) est contrôlée sans les règles entre champs : simple assouplissement, toujours en version 1.
 
 ## Conséquences
 - Les identifiants (donc les QR codes collés) survivent à un changement de téléphone.

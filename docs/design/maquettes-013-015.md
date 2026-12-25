@@ -1,6 +1,6 @@
 # Maquettes 013 à 015 : catalogue, mes pièces, builds
 
-État : **à valider par le porteur** (§6). Textes relus et corrigés par le `product-owner` le 2026-12-25 (§5).
+État : **à valider par le porteur** (§6), sauf M1, confirmé le 2026-12-25. Textes relus et corrigés par le `product-owner` le 2026-12-25 (§5).
 Planche : `docs/design/maquettes-013-015.html`. Style et composants : `docs/design/identite.md`. Fiches : `docs/tickets/013-catalogue.md`, `014-mes-pieces.md`, `015-composer-build.md`.
 
 Les poids, noms et comptes de la planche viennent de `src/catalogue/donnees` (version 2026.12.2). Sont inventés : « AIO whoop 5A », « Châssis imprimé 3,5 pouces », les divers, les valeurs corrigées et les noms de builds.
@@ -21,7 +21,7 @@ Les poids, noms et comptes de la planche viennent de `src/catalogue/donnees` (ve
 
 ## 2. Catalogue (013)
 
-**Problème** : retrouver une pièce parmi environ 200 sans connaître tous les termes.
+**Problème** : retrouver une pièce parmi environ 450 au départ et jusqu'à 1 500 (D17), sans connaître tous les termes.
 
 - **Accueil** : recherche dans tout le catalogue, « Mes pièces », puis les 9 catégories avec leur nombre. Dès la première lettre, les résultats remplacent les catégories, groupés par catégorie.
 - **Catégorie** : recherche sur le nom ou la marque, sans accents ni casse, chaque mot compte (`rechercher` du ticket 005). Tri par nom. Filtre **taille du quad** (`classes`) : toutes, 5 pouces, 3,5 pouces, whoop 65 mm, whoop 75 mm. Au premier lancement : toutes tailles ; ensuite, dernier choix gardé.
@@ -31,7 +31,8 @@ Les poids, noms et comptes de la planche viennent de `src/catalogue/donnees` (ve
 
 | État | Affichage |
 |---|---|
-| Aucun résultat | Message ; « Ajouter cette pièce » (nom et catégorie déjà remplis) ; « Chercher dans toutes les tailles » seulement si un filtre est actif |
+| Aucun résultat | Message ; « Ajouter cette pièce » en un appui (nom repris ; catégorie aussi, sauf depuis l'accueil) ; « Chercher dans toutes les tailles » seulement si un filtre est actif |
+| Résultats, mais pas la bonne pièce (non dessiné) | `cat.liste.ajouter` en fin de liste, même effet |
 | Rien pour cette taille, sans texte cherché | `cat.vide.texte_taille`, mêmes actions |
 | Donnée manquante | Icône et « Donnée manquante » sur sa ligne, avec la conséquence si elle bloque un calcul. Seulement pour les données utiles à un calcul ou à un contrôle |
 | Source de type boutique ou mesure | « Page d'une boutique » ou « Mesurée par l'équipe » à la place de « Fiche du fabricant » |
@@ -125,6 +126,7 @@ Préfixes : `cat.` catalogue, `perso.` mes pièces, `build.` composition d'un bu
 | `cat.vide.texte_taille` | Le catalogue n'a rien ici pour cette taille de quad. Cherche dans toutes les tailles, ou ajoute ta propre pièce. |
 | `cat.vide.ajouter` | Ajouter cette pièce |
 | `cat.vide.toutes_tailles` | Chercher dans toutes les tailles |
+| `cat.liste.ajouter` | Ta pièce n'est pas là ? Ajoute-la. |
 | `cat.erreur` | Impossible d'afficher le catalogue. Réessaie. |
 | `cat.poids.unite` / `.moteur` / `.helice` | Poids / Poids d'un seul moteur / Poids d'une seule hélice |
 | `cat.fiche.poussee` | Tableau de poussée |
@@ -266,22 +268,21 @@ Les clés en `.*` ont une entrée par rôle, pour que les articles et les accord
 
 | # | Sujet | Proposition par défaut | Autre option |
 |---|---|---|---|
-| M1 | Entrée du catalogue | **Recherche et liste des catégories** : lisible, rien à faire défiler de côté | Toutes les pièces d'emblée, avec une rangée de filtres |
+| M1 | Entrée du catalogue (**confirmé**, D17) | **Recherche et liste des catégories** : lisible, rien à faire défiler de côté | Toutes les pièces d'emblée, avec une rangée de filtres |
 | M2 | Portée d'une correction | **Tous les builds qui utilisent la pièce**, jamais les fiches quad (« sa valeur passe avant celle du catalogue », besoins §3) | Seulement les prochains builds |
 | M3 | Création d'un build | **Tout de suite, avec un nom provisoire** | Demander le nom d'abord |
 | M4 | Lien vers la page source (ajouté par le PO) | **Garder le lien**, nommé « Voir la source » : il prouve le chiffre. Jamais de prix, de mot « acheter » ni de lien affilié. À trancher car certaines pages sont des boutiques, et les besoins (§3) excluent les liens d'achat | Afficher seulement le nom du site, sans lien |
 
 ## 7. Pour l'équipe
 
-- **M2, côté données** : un build renvoie à l'identifiant du catalogue. Il faut décider où la correction est appliquée (à la lecture, ou en changeant la référence des builds) : `architecte`, avant le ticket 014.
-- **Seules les valeurs corrigées l'emportent** (PO) [P] : si une nouvelle version du catalogue change une autre valeur de la pièce, le pilote la reçoit. Une copie complète figerait tout : `architecte`, même décision.
-- **Saisie en cours retrouvée après fermeture** (§3) : exigée par les besoins (§8). Demande un brouillon enregistré, à chiffrer par l'`architecte`.
-- **Résultats de recherche** : `rechercher` ne lit que le catalogue ; il faut y joindre les pièces du pilote.
+- **Corrections** (ADR 0012, ticket 042) : seules les valeurs changées sont enregistrées, et appliquées à la lecture. Une mise à jour du catalogue atteint donc les autres valeurs [P]. La portée, M2, **attend le porteur**.
+- **Saisie en cours retrouvée après fermeture** (§3) : brouillon dans le stockage clé-valeur (ADR 0013), fait dans le 014.
+- **Listes et recherche** avec les pièces du pilote : module `src/pieces`, ticket 042.
 - **Non vérifié** : rendu de la planche à 320, 360 et 412 px, essai sur appareil, police agrandie.
 
 ## 8. Réserves affichées au pilote (décision du PO, 2026-12-25) [P]
 
-**Règle** : `source.remarque` reste une note pour l'équipe et n'est **jamais affichée**. Le pilote voit un texte court et fixe, choisi par un code dans un champ séparé (`source.reserves`, liste facultative ; nom et forme à confirmer par l'`architecte`).
+**Règle** : `source.remarque` reste une note pour l'équipe et n'est **jamais affichée**. Le pilote voit un texte court et fixe, choisi par un code dans un champ séparé (`source.reserves`, liste facultative : ADR 0005, ticket 043).
 
 Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une valeur, elles se répètent beaucoup, et un texte libre dans les données ne pourrait pas être traduit.
 
