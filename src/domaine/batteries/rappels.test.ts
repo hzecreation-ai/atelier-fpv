@@ -378,3 +378,14 @@ describe('planifierRappels : limites de date et de fuseau (revue + QA)', () => {
     }
   });
 });
+
+describe('planifierRappels : état inconnu (sécurité, ticket 035)', () => {
+  it.each(['Gonflée', 'GONFLEE', '', 'neuve', null])('%j : aucun rappel, ni compté avec les autres', (etat) => {
+    const inconnue = batterie('x', '2026-12-21T09:00:00Z', etat as EtatBatterie);
+    expect(planifier([inconnue], '2026-12-21T09:00:00Z')).toEqual([]);
+
+    const saine = batterie('a', '2026-12-21T09:00:00Z');
+    const rappels = planifier([inconnue, saine], '2026-12-21T09:00:00Z');
+    expect(rappels).toEqual(planifier([saine], '2026-12-21T09:00:00Z'));
+  });
+});
