@@ -8,7 +8,7 @@ Trois données appartiennent au téléphone, pas à l'atelier : l'apparence (012
 ## Décision
 - **`expo-sqlite/kv-store`** : déjà installé avec `expo-sqlite`, inclus dans Expo Go, lecture synchrone (vérifié le 2026-12-25 sur docs.expo.dev). Il utilise son propre fichier, hors de nos tables : ni migration, ni sauvegarde. C'est le choix déjà fait par le 012.
 - **Préférences** : `apparence`, `catalogue.taille`. Valeur absente, inconnue ou illisible : valeur par défaut.
-- **Brouillon** : une clé par formulaire, `brouillon.piece.ajout` ou `brouillon.piece.<id>` (pièce modifiée, ou pièce du catalogue corrigée).
+- **Brouillon** : une clé par formulaire, `brouillon.piece.ajout` ou `brouillon.piece.<id>` (pièce modifiée, ou pièce du catalogue corrigée). Avec la saisie, il garde les valeurs de départ (`depart`, ajouté au 014, facultatif à la lecture) : après une mise à jour du catalogue, seul ce que le pilote avait changé est repris.
   - Contenu : JSON avec un numéro de version et les champs **tels que tapés** (texte brut), pour rendre aussi une saisie incomplète ou fausse.
   - Écrit 300 ms après la dernière frappe, et aussitôt quand l'appli passe en arrière-plan. Un arrêt brutal perd donc au plus 300 ms.
   - Effacé après un enregistrement **réussi** ou un abandon confirmé.
