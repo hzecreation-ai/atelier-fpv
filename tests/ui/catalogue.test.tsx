@@ -142,8 +142,7 @@ describe('catégorie', () => {
       'Toutes tailles', // majuscule dans la liste ouverte seulement
       '5 pouces',
       '3,5 pouces',
-      'Whoop 65 mm',
-      'Whoop 75 mm',
+      'Whoop 75 mm', // 65 mm, 2, 2,5 et 3 pouces : aucune pièce ici, donc pas proposés
     ]);
     await fireEvent.press(screen.getByRole('radio', { name: '5 pouces' }));
     expect(rangs()).toHaveLength(2);
@@ -158,6 +157,42 @@ describe('catégorie', () => {
     await ouvrirEcran('/catalogue/moteur');
     expect(screen.getByRole('button', { name: 'Quad : 3,5 pouces' })).toBeTruthy();
     expect(rangs()).toHaveLength(1);
+  });
+
+  it('petit écran : les tailles qui ont une pièce, dans l’ordre ; une pièce retirée ne compte pas', async () => {
+    Dimensions.set({ window: { width: 320, height: 568, scale: 2, fontScale: 1 } });
+    utiliser(
+      fichierFictif([
+        moteurFictif({ id: 'm-1', nom: 'Hélios 1404', classes: ['3po', '2.5po'] }),
+        moteurFictif({ id: 'm-2', nom: 'Hélios 0702', classes: ['65mm'], retiree: true }),
+      ]),
+      // Une autre catégorie suffit : la liste des tailles est la même partout.
+      fichierFictif([pieceMinimale('chassis', { classes: ['2po'] })]),
+    );
+    await ouvrir('/catalogue/moteur');
+    await appuyer('Quad : toutes tailles');
+    const choix = () => screen.getAllByRole('radio').map((c) => c.props.accessibilityLabel.replace(/\u00A0/g, ' '));
+    expect(choix()).toEqual(['Toutes tailles', '3 pouces', '2,5 pouces', '2 pouces']);
+    await fireEvent.press(screen.getByRole('radio', { name: '2,5 pouces' }));
+    expect(screen.getByRole('button', { name: 'Quad : 2,5 pouces' })).toBeTruthy();
+    expect(rangs()).toHaveLength(1);
+    expect(mockStockage.get(CLE_TAILLE)).toBe('2.5po');
+  });
+
+  it('taille gardée qui n’a plus de pièce : encore dans la liste, cochée', async () => {
+    mockStockage.set(CLE_TAILLE, '2po');
+    utiliser(FICHIER);
+    await ouvrir('/catalogue/moteur');
+    await appuyer('Quad : 2 pouces');
+    expect(screen.getByRole('radio', { name: '2 pouces' })).toBeChecked();
+  });
+
+  it('catalogue livré : aucune taille de 2 à 3 pouces tant qu’aucune pièce ne l’a', async () => {
+    await ouvrir('/catalogue/moteur');
+    await appuyer('Quad : toutes tailles');
+    const livrees = new Set(reel.pieces.filter((piece) => !piece.retiree).flatMap((piece) => piece.classes));
+    expect(screen.getAllByRole('radio')).toHaveLength(1 + livrees.size);
+    expect(screen.queryAllByRole('radio', { name: '2 pouces' })).toHaveLength(livrees.has('2po') ? 1 : 0);
   });
 
   it.each(['12po', ''])('taille enregistrée inconnue (« %s ») : toutes tailles', async (valeur) => {
