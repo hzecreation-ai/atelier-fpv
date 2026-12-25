@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 006, 008 et 043, fusionnés.
 - Branche : `feature/041-6-helices`
-- Statut : **en revue** (2026-12-25) : QA verte sur bf5d418, changements faits depuis à contrôler
+- Statut : **revue + QA verte** (2026-12-25), changements contrôlés
 
 ## But
 Ajouter environ 60 hélices 5 et 3,5 pouces, avec poids, diamètre, pas et nombre de pales quand ils sont publiés. Règles et critères : fiche 041.
@@ -235,3 +235,29 @@ Chaque hélice essayée avec les 66 moteurs à tableau de poussée et avec tous 
 - Le poids réel des hélices, dont la 5x4x3 V1S, et la page de la Floppy Proppy 5135-3.
 - Essai sur appareil (aucun écran dans ce ticket) et CI.
 - Laissés au PO, non comptés comme défauts : « 5in » et 129,7 mm, les 5,3 pouces, la mention du poids.
+
+## Contrôle QA des changements (2026-12-25)
+
+**Verdict : vert.** Contrôle limité à ce qui a changé entre bf5d418 et c6818b9, sur les copies des pages ; aucun site ouvert.
+
+- **Réponses du PO** : les règles du diamètre et du poids sont mot pour mot dans `docs/catalogue.md`, seule la mention « (PO, 2026-12-25, 041-6) [P] » est ajoutée. Quatre diamètres à 5,1, remarques conformes. Trois lignes [P] dans `docs/sources.md`. La ligne [P] sur le vol 3D reste à écrire avec le 048.
+- **5226 et 5236** : poids, pas et millimètres conformes à leur page. 5226 : trois pales et gravure « 5226R » vues sur la photo. 5236 sans nombre de pales : justifié, les photos de sa page montrent des hélices de même forme que la 5226.
+- **Vol 3D** : les quatre pièces sont absentes des données, et aucun fichier de `src` ou `tests` ne cite leur identifiant.
+- **Hurricane 3525-3** : 1,8 g et 89,5 mm sur la page Gemfan.
+- **Autres pièces** : comparées par script, aucune autre ne change, sauf la remarque de la 5x4x3 V1S (M1). Par rapport à `develop` : 58 ajouts, 126 au total, 53 complètes, une seule pièce existante modifiée (3525-3).
+
+### Effet sur les calculs, avant et après
+Toutes les hélices essayées avec tous les moteurs (1S à 6S) et tous les châssis du catalogue. Seules les pièces ci-dessous changent.
+
+| Pièce | Poussée « exacte » nouvelle | Châssis « ok » nouveau |
+|---|---|---|
+| 51366 V3, Fury 5128.0, Hurricane Max 51377 | aucune ; « approchée » dans 3 cas | taille de 5,1 pouces ou plus seulement |
+| Fury 5131.0 | 3 cas : XING-E Pro 2207 1800KV en 6S, 2450 et 2750KV en 4S, essais en 5,1 x 3,1 x 3 ; voulu par le PO | aucun ; 21 « ok » trop optimistes retirés |
+| 5226 | aucune, toujours « manquante » | maximum de 5,3 ou 5,5 pouces seulement |
+| 5236 | aucune ; « approchée » au mieux | idem |
+
+### Tests
+- Types, lint, export Android et iOS (dossier supprimé), `expo-doctor` 20/20 : réussis. Suite complète : **83 suites, 3 955 tests verts**, aucun délai dépassé.
+- **Contre-épreuve** : 51377 remise à 5 pouces, 5226 à 5,1, trois pales données à la 5236. Les tests du lot échouent ; données rétablies, `git diff` vide.
+
+Points I1, M1 et M2 de la première passe : levés. Non vérifié : pages en ligne, CI. Appareil : sans objet, aucun écran.
