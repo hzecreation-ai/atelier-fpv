@@ -46,6 +46,7 @@
     },
     "manquant": {
       "piece": "pièce non choisie",
+      "quantite": "quantité",
       "poids_g": "poids",
       "prix_centimes": "prix",
       "poussee": "tableau de poussée pour cette hélice et cette tension",

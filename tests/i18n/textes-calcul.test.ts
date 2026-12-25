@@ -21,6 +21,7 @@ const estimations: [string, Estimation][] = [
   ['poids avec batterie', poidsTotal(buildComplet()).avecBatterie],
   ['poids sans batterie', poidsTotal(buildComplet()).sansBatterie],
   ['poids manquant', poidsTotal(vide).avecBatterie],
+  ['quantité manquante', prixTotal({ ...vide, lignes: [{ role: 'vtx', quantite: 0, piece: { id: 'v', categorie: 'vtx', nom: 'VTX', caracteristiques: {} } }] })],
   ['prix complet', prixTotal(buildComplet())],
   ['prix incomplet', prixTotal(buildAvecPiece('vtx', { prix_centimes: undefined }))],
   ['prix manquant', prixTotal(vide)],

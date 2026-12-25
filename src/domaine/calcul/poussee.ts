@@ -95,12 +95,17 @@ export function pousseeMaxDuBuild(build: BuildResolu): Estimation {
 
 /**
  * Tableaux utilisables du moteur : même nombre d'éléments, mesure à 100 % de gaz, hélice dans
- * les limites. Une dimension inconnue de l'hélice du build n'est pas vérifiable : elle n'écarte rien.
+ * les limites. Un tableau abîmé (sans points, dimension d'hélice absente ou invalide) est ignoré.
+ * Une dimension inconnue de l'hélice du build n'est pas vérifiable : elle n'écarte rien.
  */
 function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: number): Candidat[] {
   return (moteur.caracteristiques.poussee ?? []).flatMap((tableau) => {
-    const poussee_g = tableau.points.find((p) => p.gaz_pct === 100)?.poussee_g;
+    // Les types excluent un tableau abîmé, pas les données du pilote (base, import).
+    const poussee_g = tableau.points?.find((p) => p.gaz_pct === 100)?.poussee_g;
     if (tableau.s !== s || !estPositif(poussee_g)) {
+      return [];
+    }
+    if (DIMENSIONS_HELICE.some((dimension) => !estPositif(tableau.helice?.[dimension]))) {
       return [];
     }
     if (estPositif(voulue.pales) && tableau.helice.pales !== voulue.pales) {

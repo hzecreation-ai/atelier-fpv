@@ -193,3 +193,12 @@ Aucun secret ni mention d'IA dans le diff et les commits.
 ### Non vérifié
 - CI non exécutée (pas de dépôt distant).
 - Non vérifié sur appareil : aucun écran dans ce ticket.
+
+## Corrections après revue (2026-12-25)
+- **R1** : une quantité qui n'est pas un entier positif rend le poids « manquante » (donnée `quantite`, pièce nommée) et le prix de la ligne inconnu. Moteurs et hélices ne sont pas concernés : toujours × 4, leur quantité n'est pas lue.
+- **R2** : un tableau de poussée sans `points`, sans `helice`, ou dont le diamètre, le pas ou les pales sont absents ou non positifs est ignoré ; les autres tableaux du moteur restent utilisés.
+- Les `it.failing` de la revue sont devenus des `it` ; cas ajoutés : 1,5, quantité du VTX, pales absentes, pas nul, tableau abîmé à côté d'un tableau valable.
+- `piece.ts` : `autres_entraxes_moteur_mm`, `tension_min_v`, `tension_max_v` (caméra et VTX), `entraxe_mm` du VTX, `retiree`. `tests/domaine/catalogue-assignable.test.ts` charge le vrai catalogue ; un champ de pièce ou de `caracteristiques` inconnu de `Piece` fait échouer `npm run typecheck` (contre-épreuve faite).
+- **À relire par le PO** : `cal.manquant.quantite` = « quantité ».
+- Non repris dans `Piece` : `source.urls_complementaires` et `source.remarque`, sans usage dans le moteur.
+- Résultats, `develop` (005) compris : types et lint 0 erreur, **15 suites, 289 tests verts**, couverture de `src/domaine` 100 % ; `expo-doctor` 19/20 (connu). Construction non relancée.

@@ -21,9 +21,15 @@ export interface PoidsTotal {
   rolesNonComptes: readonly CategoriePiece[];
 }
 
-/** Nombre d'unités d'une ligne : toujours 4 moteurs et 4 hélices (CAL-2), sinon sa quantité. */
-export function nombreUnites(ligne: LigneBuild): number {
-  return ligne.role === 'moteur' || ligne.role === 'helice' ? NOMBRE_MOTEURS : ligne.quantite;
+/**
+ * Nombre d'unités d'une ligne : toujours 4 moteurs et 4 hélices (CAL-2), sinon sa quantité.
+ * `undefined` si la quantité n'est pas un entier positif (donnée abîmée) : elle est alors manquante.
+ */
+export function nombreUnites(ligne: LigneBuild): number | undefined {
+  if (ligne.role === 'moteur' || ligne.role === 'helice') {
+    return NOMBRE_MOTEURS;
+  }
+  return Number.isInteger(ligne.quantite) && ligne.quantite > 0 ? ligne.quantite : undefined;
 }
 
 /** Poids total en grammes, avec et sans batterie (besoins §7, formule 1). */
@@ -63,10 +69,16 @@ function additionner(
   for (const ligne of lignes) {
     const divers = ligne.role === 'divers';
     const poids_g = divers ? ligne.poids_divers_g : ligne.piece.poids_g;
-    if (estPositif(poids_g)) {
-      total_g += poids_g * nombreUnites(ligne);
-    } else {
-      manquants.push({ role: ligne.role, donnee: 'poids_g', nom: divers ? ligne.libelle_divers : ligne.piece.nom });
+    const nom = divers ? ligne.libelle_divers : ligne.piece.nom;
+    const unites = nombreUnites(ligne);
+    if (!estPositif(poids_g)) {
+      manquants.push({ role: ligne.role, donnee: 'poids_g', nom });
+    }
+    if (unites === undefined) {
+      manquants.push({ role: ligne.role, donnee: 'quantite', nom });
+    }
+    if (estPositif(poids_g) && unites !== undefined) {
+      total_g += poids_g * unites;
     }
   }
   if (manquants.length > 0) {

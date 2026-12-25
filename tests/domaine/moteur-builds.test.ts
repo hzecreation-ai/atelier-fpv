@@ -93,23 +93,43 @@ describe('limites d’écart d’hélice, des deux côtés, au centième de pouc
 });
 
 /**
- * Défauts relevés en revue le 2026-12-25 (ticket 002, R1 et R2). `it.failing` : ces tests
- * deviennent rouges dès que le code est corrigé ; remplacer alors `it.failing` par `it`.
+ * Défauts relevés en revue le 2026-12-25 et corrigés (ticket 002, R1 et R2).
  */
 describe('données absurdes : jamais un chiffre faux', () => {
-  it.failing.each([undefined, null, NaN, -1, 0])('R1 : quantité « %s » → poids et rapport manquants', (quantite) => {
+  it.each([undefined, null, NaN, -1, 0, 1.5])('R1 : quantité « %s » → poids et rapport manquants', (quantite) => {
     const build = buildComplet();
     const lignes = build.lignes.map((l) => (l.role === 'divers' ? { ...l, quantite: quantite as number } : l));
     expect(poidsTotal({ ...build, lignes }).avecBatterie.valeur).toBeUndefined();
     expect(rapportPousseePoids({ ...build, lignes }).etiquette).toBeUndefined();
   });
 
-  it.failing.each<[string, object]>([
+  it.each([undefined, NaN, -1, 0, 1.5])('R1 : quantité « %s » du VTX → pièce nommée, prix de la ligne inconnu', (quantite) => {
+    const build = buildComplet();
+    const abime = { ...build, lignes: build.lignes.map((l) => (l.role === 'vtx' ? { ...l, quantite: quantite as number } : l)) };
+    const manquants = [{ role: 'vtx', donnee: 'quantite', nom: 'VTX' }];
+    expect(poidsTotal(abime).avecBatterie).toMatchObject({ qualite: 'manquante', manquants });
+    // 36 400 − 3 500 (VTX)
+    expect(prixTotal(abime)).toMatchObject({ valeur: 32900, incomplet: true, manquants });
+  });
+
+  it.each<[string, object]>([
     ['diamètre absent', { pas_po: 3.6, pales: 3 }],
     ['pas absent', { diametre_po: 5.1, pales: 3 }],
     ['pas illisible', { diametre_po: 5.1, pas_po: NaN, pales: 3 }],
+    ['pas nul', { diametre_po: 5.1, pas_po: 0, pales: 3 }],
+    ['pales absentes', { diametre_po: 5.1, pas_po: 3.6 }],
   ])('R2 : hélice du tableau, %s → tableau ignoré', (_cas, dimensions) => {
     const abime = { ...tableau(5.1, 3.6, 3, 6, 1650), helice: dimensions } as TableauPoussee;
-    expect(pousseeMax(moteur([abime]), helice(5.1, 3.6, 3), 6).valeur).toBeUndefined();
+    // Hélice du build complète, puis pas et pales inconnus : les limites ne protègent plus.
+    for (const duBuild of [helice(5.1, 3.6, 3), helice(5.1)]) {
+      expect(pousseeMax(moteur([abime]), duBuild, 6)).toMatchObject({ qualite: 'manquante', manquants: [{ donnee: 'poussee' }] });
+      // Un tableau abîmé n'empêche pas d'utiliser les autres.
+      expect(pousseeMax(moteur([abime, tableau(5.1, 3.6, 3, 6, 1650)]), duBuild, 6).valeur).toBe(6600);
+    }
+  });
+
+  it.each(['points', 'helice'])('R2 : tableau sans « %s » → ignoré, sans exception', (champ) => {
+    const abime = { ...tableau(5.1, 3.6, 3, 6, 1650), [champ]: undefined } as TableauPoussee;
+    expect(pousseeMax(moteur([abime]), helice(5.1, 3.6, 3), 6).qualite).toBe('manquante');
   });
 });

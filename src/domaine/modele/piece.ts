@@ -21,6 +21,12 @@ export interface PlageS {
   s_max?: number;
 }
 
+/** Plage de tension d'alimentation, quand le fabricant l'annonce en volts. */
+export interface PlageTension {
+  tension_min_v?: number;
+  tension_max_v?: number;
+}
+
 /** Dimensions d'une hélice, telles qu'écrites dans un tableau de poussée. */
 export interface DimensionsHelice {
   diametre_po: number;
@@ -49,6 +55,8 @@ export interface CaracteristiquesChassis {
   /** Taille conseillée ou nominale (« 5 pouces »), qui n'est pas un maximum. */
   helice_conseillee_po?: number;
   entraxe_moteur_mm?: Entraxe_mm;
+  /** Autres entraxes de moteur aussi acceptés, ex. 19 × 19 en plus de 16 × 16. */
+  autres_entraxes_moteur_mm?: readonly Entraxe_mm[];
   /** Un châssis accepte souvent plusieurs entraxes de pile (ex. 20 × 20 et 30,5 × 30,5). */
   entraxes_pile_mm?: readonly Entraxe_mm[];
   formats_camera?: readonly FormatCamera[];
@@ -81,11 +89,13 @@ export interface CaracteristiquesBatterie {
   c?: number;
 }
 
-export interface CaracteristiquesCamera extends PlageS {
+export interface CaracteristiquesCamera extends PlageS, PlageTension {
   format?: FormatCamera;
 }
 
-export type CaracteristiquesVtx = PlageS;
+export interface CaracteristiquesVtx extends PlageS, PlageTension {
+  entraxe_mm?: Entraxe_mm;
+}
 
 export type CaracteristiquesRecepteur = Record<string, never>;
 
@@ -122,6 +132,8 @@ export interface PieceDe<C extends CategoriePiece> {
   prix_centimes?: number;
   caracteristiques: CaracteristiquesParCategorie[C];
   source?: SourcePiece;
+  /** Pièce retirée du choix, gardée car des builds peuvent y renvoyer. */
+  retiree?: boolean;
 }
 
 export type PieceMoteur = PieceDe<'moteur'>;

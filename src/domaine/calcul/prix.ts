@@ -5,7 +5,7 @@ import { NOMBRE_MOTEURS } from '../parametres';
 import { nombreUnites } from './poids';
 
 export interface PrixTotal extends Estimation {
-  /** Vrai si le prix d'au moins une pièce choisie est inconnu : `valeur` est alors un minimum. */
+  /** Vrai si le prix ou la quantité d'au moins une pièce choisie est inconnu : `valeur` est alors un minimum. */
   incomplet: boolean;
   /** Nombre de lignes « divers », qui n'ont pas de prix et ne sont donc jamais comptées. */
   diversNonComptes: number;
@@ -27,11 +27,17 @@ export function prixTotal(build: BuildResolu): PrixTotal {
       continue;
     }
     const { prix_centimes, nom } = ligne.piece;
-    if (typeof prix_centimes === 'number' && Number.isFinite(prix_centimes) && prix_centimes >= 0) {
-      total_centimes += prix_centimes * nombreUnites(ligne);
-      prixConnus += 1;
-    } else {
+    const prixConnu = typeof prix_centimes === 'number' && Number.isFinite(prix_centimes) && prix_centimes >= 0;
+    const unites = nombreUnites(ligne);
+    if (!prixConnu) {
       manquants.push({ role: ligne.role, donnee: 'prix_centimes', nom });
+    }
+    if (unites === undefined) {
+      manquants.push({ role: ligne.role, donnee: 'quantite', nom });
+    }
+    if (prixConnu && unites !== undefined) {
+      total_centimes += prix_centimes * unites;
+      prixConnus += 1;
     }
   }
 
