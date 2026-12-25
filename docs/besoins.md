@@ -34,6 +34,7 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D14 | QR codes : **planche A4** (codes d'environ 15 mm, numéro lisible) ; étiquettes plus tard. | 2026-12-18 |
 | D15 | Prix : **en euros, saisis par le pilote**. | 2026-12-18 |
 | D16 | Poussée : **fiches des fabricants**, plus les sources du porteur s'il en donne. | 2026-12-18 |
+| D17 | Catalogue **le plus complet possible**, pièces regroupées par catégorie (complète D3 et D10, qui fixaient un petit catalogue de départ). Une pièce absente s'**ajoute à la main**. La règle de qualité ne change pas : source notée pour chaque pièce, donnée non publiée laissée manquante. | 2026-12-25 |
 
 ## 3. Principes produit
 
