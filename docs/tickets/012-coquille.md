@@ -3,7 +3,7 @@
 - Taille : M — Écran : **oui, premier écran avec design**
 - US : aucune (socle). Dépend de : 001, D1 (validée par le porteur le 2026-12-25).
 - Branche : `feature/012-coquille`
-- Statut : **revue + QA verte** (2026-12-25), corrections de la revue faites, à valider par le porteur — **Non vérifié sur appareil**, non vérifié sur iPhone
+- Statut : **revue + QA verte** (2026-12-25), corrections contre-vérifiées, à valider par le porteur — **Non vérifié sur appareil**, non vérifié sur iPhone
 
 ## But
 Ouvrir l'appli sur ses quatre onglets, avec l'identité visuelle validée et le choix nuit / terrain, pour que les écrans suivants n'aient plus qu'à poser leur contenu.
@@ -200,7 +200,7 @@ Repris mot pour mot de `identite.md` §8, car la démonstration en a besoin : `c
 
 ### Points contrôlés
 - **Thème** : lu de façon synchrone avant le premier rendu ; absent, inconnu (« bleu ») ou en panne : nuit. Gardé après relance, constaté aussi dans le navigateur. Saisie « 14,8 » gardée après un changement de thème.
-- **Démonstration inaccessible en version livrée** : export web sans mode développement, ouvert à l'adresse `/demonstration` : l'appli va sur « Plus », seul onglet, sans la ligne « Écran de démonstration ». Dans le code livré, la garde vaut `false`. Le code de l'écran reste dans le paquet, sans accès possible ; il part au 026.
+- **Démonstration inaccessible en version livrée** : dans le code livré, la garde vaut `false`, et la ligne « Écran de démonstration » disparaît de « Plus ». Le code de l'écran reste dans le paquet, sans accès possible ; il part au 026. *Corrigé à la contre-vérification : l'adresse `/demonstration` ne mène pas à « Plus » sur le téléphone, voir la remarque 6.*
 - **Zones tactiles mesurées** (412 et 320) : onglets 68, bouton de mode 48, lignes et boutons 56, segments 48, « +1 cycle » 112, « Fermer » 55 × 48. Aucun texte coupé à 320 en police normale ni × 1,3.
 - **Icône** : 1024, sans transparence ; dessin conforme au logo. Premier plan Android et version à une couleur : fichiers présents, mesure du cercle non refaite.
 
@@ -235,3 +235,19 @@ Treize défauts introduits puis annulés : démonstration ouverte, terrain par d
 - Bibliothèque ajoutée par `npx expo install` : `react-native-svg`, incluse dans Expo Go, pour ces deux dessins.
 - Mineur 5 laissé tel quel : ligne de développement seulement.
 - Types, lint, expo-doctor (20/20), export Android + iOS verts ; tests : 63 suites, 2 259 réussis, 6 sautés, aucun échec. **Rendu des corrections non vu**, ni dans un navigateur ni sur téléphone.
+
+## Contre-vérification (2026-12-25)
+
+**Verdict : vert.** Les mineurs 1 à 4 sont levés. Une remarque mineure nouvelle (6). **Non vérifié sur appareil**, non vérifié sur iPhone.
+
+- Types, lint, expo-doctor (20/20) verts. Suite complète : 63 suites, aucun échec ; le test ajouté ici (`it.failing`) est rejoué avec elle.
+- `react-native-svg` : 15.16.0, exactement la version prévue par le SDK 58 ; utilisée pour deux dessins fixes. Affichage dans Expo Go à constater sur le S25.
+- **Rendu vu dans un navigateur**, même méthode que la première passe :
+  - titre à 19 du haut sur les quatre onglets ;
+  - unité sous le champ en police agrandie : « 3,75 » entier à 320 de large et police × 2 (248 disponibles) ;
+  - croix et mot « Fermer » en `texte`, lune sans étoiles, icône Atelier et batterie gonflée conformes à la planche. La lune est un croissant droit, celui de la planche est incliné : sans conséquence ;
+  - à 320 et police × 2, le bouton de mode passe sous « Fermer », rien n'est coupé.
+- Contre-épreuves : `alignContent` retiré, unité laissée dans la boîte ; les deux sont détectées.
+
+### Remarque 6, mineure (non bloquante)
+Version diffusée ouverte par l'adresse de la démonstration (`atelierfpv://demonstration`) : **écran vide, sans onglet**, au lieu de « Plus ». Le défaut existait à la première passe, qui l'a manqué : l'export web découpait alors les routes, ce que le téléphone ne fait pas, et le test vérifiait seulement que la démonstration était absente. Aucun lien de l'appli n'y mène et l'écran part au 026. À corriger avant de cacher un autre écran de la même façon. Test reproducteur : `it.failing` dans `tests/ui/appli.test.tsx`.
