@@ -1,4 +1,4 @@
-import { CAPACITE_UTILISABLE, FACTEURS_STYLE_VOL } from './parametres';
+import { CAPACITE_UTILISABLE, FACTEURS_STYLE_VOL, NOMBRE_MOTEURS, SEUILS_POUSSEE_POIDS } from './parametres';
 
 describe('parametres', () => {
   it('garde une capacité utilisable de 80 % (besoins §7)', () => {
@@ -16,5 +16,10 @@ describe('parametres', () => {
   it('classe les styles du plus calme au plus nerveux', () => {
     expect(FACTEURS_STYLE_VOL.calme).toBeLessThan(FACTEURS_STYLE_VOL.freestyle);
     expect(FACTEURS_STYLE_VOL.freestyle).toBeLessThan(FACTEURS_STYLE_VOL.course);
+  });
+
+  it('compte 4 moteurs et garde les seuils poussée/poids 2, 3, 5 et 8 (décision A5)', () => {
+    expect(NOMBRE_MOTEURS).toBe(4);
+    expect(SEUILS_POUSSEE_POIDS).toEqual({ juste_des: 2, tranquille_des: 3, freestyle_des: 5, freestyle_jusqua: 8 });
   });
 });

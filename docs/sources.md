@@ -63,4 +63,4 @@ Les prix et fonctions viennent des pages des boutiques d'applis et des sites ; i
 | Délai du rappel de stockage | 2 jours, réglable (D12) | [P] | décision du porteur | à créer (BAT-5) | non |
 | Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | à créer (BAT-4) | non |
 | Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | à créer (CAL-4) | non |
-| Étiquettes poussée/poids (CAL-3) | < 3 juste ; 3–5 tranquille ; 5–8 freestyle ; > 8 course (D11, conservés) | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | à créer (CAL-3) | non |
+| Étiquettes poussée/poids (CAL-3) | < 2 insuffisant (orange) ; 2–3 juste ; 3–5 tranquille / cinéma ; 5–8 freestyle ; > 8 très nerveux (A5) ; bornes : 2 → juste, 3 → tranquille, 5 et 8 → freestyle | [P] | décision du porteur ; aucune source ne fixe de seuils universels (Unmanned Tech) | 002 (CAL-3) | non |

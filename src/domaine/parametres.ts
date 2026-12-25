@@ -5,8 +5,7 @@
  * ajuste là, le développeur les recopie ici avec leur origine en commentaire.
  * Ce fichier est pur : aucun import de React, React Native ou Expo (règle de lint).
  *
- * Version initiale (ticket 001) : seules quelques valeurs de départ ; le ticket 002
- * complète la liste (marge ESC, seuils d'étiquettes, repères KV, etc.).
+ * Chaque ticket du moteur y ajoute les valeurs dont il a besoin.
  */
 
 /** Part de la capacité de la batterie réellement utilisée en vol (besoins §7, formule 4 : ≈ 80 %). */
@@ -24,3 +23,18 @@ export const FACTEURS_STYLE_VOL: Readonly<Record<StyleVol, number>> = {
   freestyle: 2,
   course: 3,
 };
+
+/** Nombre de moteurs, et donc d'hélices, d'un quad (besoins CAL-2 et §7, formules 1 et 2). */
+export const NOMBRE_MOTEURS = 4;
+
+/**
+ * Seuils des étiquettes du rapport poussée/poids (besoins CAL-3 ; décision A5 du 2026-12-18 ;
+ * choix du projet [P], hypothèse H2). « des » = borne comprise dans l'étiquette nommée ;
+ * au-delà strict de `freestyle_jusqua` : « très nerveux ». Sous `juste_des` : « insuffisant ».
+ */
+export const SEUILS_POUSSEE_POIDS = {
+  juste_des: 2,
+  tranquille_des: 3,
+  freestyle_des: 5,
+  freestyle_jusqua: 8,
+} as const;

@@ -2,5 +2,65 @@
   "accueil": {
     "titre": "Atelier FPV",
     "provisoire": "Page provisoire : l'appli est en construction."
+  },
+  "calcul": {
+    "poids": {
+      "avec_batterie": "Somme des poids des pièces (moteurs × {{nombre}}, hélices × {{nombre}}) et des divers, batterie comprise.",
+      "sans_batterie": "Somme des poids des pièces (moteurs × {{nombre}}, hélices × {{nombre}}) et des divers, sans la batterie.",
+      "manquant": "Poids total non calculé : il manque des données.",
+      "non_comptes": "Non comptés dans le poids, car aucune pièce n'est choisie :"
+    },
+    "prix": {
+      "complet": "Somme des prix des pièces (moteurs × {{nombre}}, hélices × {{nombre}}).",
+      "incomplet": "Prix incomplet : somme des prix connus seulement (moteurs × {{nombre}}, hélices × {{nombre}}).",
+      "manquant": "Aucun prix connu pour ce build.",
+      "divers_non_comptes": "Les divers n'ont pas de prix : ils ne sont pas comptés."
+    },
+    "poussee": {
+      "exacte": "{{nombre}} × {{poussee_g, number}} g : poussée à plein gaz du tableau du moteur, avec cette hélice en {{s}}S.",
+      "approchee": "{{nombre}} × {{poussee_g, number}} g : valeur approchée. Hélice exacte non trouvée dans le tableau du moteur en {{s}}S, on prend la plus proche ({{diametre_po, number}} × {{pas_po, number}} pouces, {{pales}} pales).",
+      "saisie": "{{nombre}} × {{poussee_g, number}} g : poussée par moteur que tu as saisie.",
+      "manquante": "Poussée inconnue pour cette combinaison moteur, hélice et batterie. Tu peux saisir la poussée à plein gaz d'un moteur, lue sur la fiche du fabricant."
+    },
+    "rapport": {
+      "explication": "Poussée maximale ({{poussee_g, number}} g) ÷ poids total avec batterie ({{poids_g, number}} g).",
+      "manquant": "Rapport poussée/poids non calculé : il manque des données."
+    },
+    "etiquette": {
+      "insuffisant": "insuffisant",
+      "juste": "juste",
+      "tranquille": "tranquille / cinéma",
+      "freestyle": "freestyle",
+      "tres_nerveux": "très nerveux (freestyle musclé / course)"
+    },
+    "qualite": {
+      "exacte": "estimation",
+      "approchee": "estimation approchée",
+      "saisie": "d'après ta saisie",
+      "tres_approximative": "très approximatif",
+      "manquante": "donnée manquante"
+    },
+    "manquant": {
+      "piece": "pièce non choisie",
+      "poids_g": "poids",
+      "prix_centimes": "prix",
+      "poussee": "tableau de poussée pour cette tension",
+      "diametre_po": "diamètre de l'hélice",
+      "pas_po": "pas de l'hélice",
+      "pales": "nombre de pales",
+      "s": "nombre d'éléments (S)"
+    },
+    "role": {
+      "chassis": "châssis",
+      "moteur": "moteurs",
+      "helice": "hélices",
+      "esc": "ESC",
+      "fc": "FC",
+      "batterie": "batterie",
+      "camera": "caméra",
+      "vtx": "VTX",
+      "recepteur": "récepteur",
+      "divers": "divers"
+    }
   }
 }
