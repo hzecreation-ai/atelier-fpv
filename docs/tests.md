@@ -82,9 +82,9 @@ Durée de `revue-robustesse` : environ 40 s. Nom du fichier : à rejouer dans pl
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/robustesse-moteur.test.ts` | exemples du PO : quad au-delà du tableau, résultat non calculable, contrôles 4 et 8 sans le S de la batterie ou avec une hélice incomplète, repli sur quatre vols de whoops |
-| `tests/domaine/structure-abimee.test.ts` | pièce, `caracteristiques`, tableaux et mesures remplacés par 10 formes de JSON abîmé, pour chaque rôle : aucune exception, même résultat que si la donnée était absente |
-| `tests/domaine/robustesse-revue.test.ts` | revue : chaque champ de deux builds remplacé par 13 valeurs abîmées (ni exception, ni chiffre infini, ni trou dans un texte) ; 20 000 tirages (graine fixe) : un « ok » du contrôle 4 a toujours le S de la batterie et 20 % de marge sur tout essai qui pourrait le contredire ; 3 textes du PO mot pour mot ; 4 `it.failing` (B1, I1, I2), à passer en `it` après correction |
+| `tests/domaine/robustesse-moteur.test.ts` | exemples du PO : quad au-delà du tableau, résultat non calculable, contrôles 4 et 8 sans le S de la batterie ou avec une hélice incomplète, courant inconnu dans le haut du tableau, essai au S illisible, repli sur quatre vols de whoops |
+| `tests/domaine/structure-abimee.test.ts` | pièce, `caracteristiques`, tableaux et mesures remplacés par 10 formes de JSON abîmé, pour chaque rôle : aucune exception, même résultat que si la donnée était absente ; lignes illisibles, nom de pièce illisible ; 6 000 builds au hasard (graine fixe, quelques secondes) : une pièce illisible ne donne jamais un « ok » ni un chiffre de plus |
+| `tests/domaine/robustesse-revue.test.ts` | revue : chaque champ de deux builds remplacé par 13 valeurs abîmées (ni exception, ni chiffre infini, ni trou dans un texte) ; 20 000 tirages (graine fixe) : un « ok » du contrôle 4 a toujours le S de la batterie et 20 % de marge sur tout essai qui pourrait le contredire ; 4 textes du PO mot pour mot ; défauts B1, I1 et I2, corrigés |
 
 ### Règles batteries (ticket 010)
 | Fichier | Ce qui est vérifié |

@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-2 à CAL-5
 - Dépend de : 003, 004. **À passer avant 016.**
 - Branche : `feature/038-robustesse-moteur`
-- Statut : **à corriger** (revue + QA rouge du 2026-12-25)
+- Statut : **en revue** (corrections après la revue + QA rouge du 2026-12-25)
 
 ## But
 Qu'aucune donnée abîmée ne fasse planter le moteur ni ne donne un chiffre absurde.
@@ -200,3 +200,67 @@ Tableau : 600 g à 9 A, 1 200 g à 25 A, 1 650 g au courant illisible. Freestyle
 ### Non vérifié
 - CI (pas de dépôt distant). Non vérifié sur appareil : aucun écran.
 - Vols publiés cités par le PO (règle 5) : sources non rouvertes.
+
+## Réponses du PO à la revue (2026-12-25)
+
+### Règle 6 (I1) : courant inconnu dans le haut du tableau [P]
+Proposition de la QA **acceptée**.
+- **Mesure complète** : poussée et courant lisibles.
+- **Condition** : au moins deux mesures complètes et cohérentes, et poids total ÷ 4 **strictement** au-dessus de la plus forte mesure complète, sans dépasser la plus forte poussée lisible. À égalité avec la mesure complète, le calcul par le tableau reste.
+- **Résultat** : `manquante`, sans valeur ni fourchette, avec `cal.temps_vol.courant_inconnu`. Jamais de repli, avec ou sans poussée saisie.
+- **`manquants`** : `courant_a` du moteur. Ici, contrairement à la règle 1, une donnée manque vraiment.
+- **Ordre** : `ne_vole_pas`, puis `au_dela_tableau` (règle 1), puis `courant_inconnu`.
+- **Inchangé** : le repli reste sans tableau utilisable, avec moins de deux mesures complètes ou un tableau incohérent. Une mesure illisible entre deux mesures complètes est ignorée, comme avant.
+- **Pourquoi** : le tableau donne déjà 25 A à une poussée plus faible. Le repli, qui l'ignore, annonce un vol plus long : c'est le mauvais côté pour la batterie.
+
+`cal.temps_vol.courant_inconnu` : « Temps de vol non calculé : ton quad demande {{poussee_g, number(maximumFractionDigits: 0)}} g de poussée par moteur rien que pour tenir en l'air, et le tableau du moteur ne donne plus le courant au-delà de {{dernier_g, number(maximumFractionDigits: 0)}} g. Vérifie le poids de tes pièces. »
+
+`poussee_g` = poids total ÷ 4 ; `dernier_g` = poussée de la plus forte mesure **complète**. S'ils s'affichent pareil une fois arrondis : une décimale, comme pour la règle 1.
+
+Exemples, avec le tableau de la QA (600 g à 9 A, 1 200 g à 25 A, 1 650 g au courant illisible), 1 300 mAh, freestyle :
+
+| Poids total | Poussée saisie | Attendu |
+|---|---|---|
+| 4 000 g | non | tableau, 0,397 min |
+| 4 800 g | non | tableau, 0,312 min (égalité) |
+| 4 801 g | non | `courant_inconnu`, « 1 200,3 g » et « 1 200 g » |
+| 4 810 g | non, ou 3 000 g | `courant_inconnu` (avant : 0,576 min) |
+| 6 600 g | non, ou 3 000 g | `courant_inconnu`, 1 650 g et 1 200 g (avant : 0,420 min) |
+| 6 610 g | non | `ne_vole_pas` |
+| 6 610 g | 3 000 g | `au_dela_tableau` |
+| 4 810 g, courant à 1 200 g illisible aussi | non | repli, inchangé : une seule mesure complète |
+
+### Règle 7 (M2) : essai au S illisible qui atteint la fiche [P]
+**Oui, il interdit « ok »**, sauf s'il est fait avec une autre hélice. On retient le cas le plus défavorable : un essai fait au S du build, ou moins.
+- **Même hélice, ou hélice impossible à comparer** : ok devient non vérifié si l'essai **atteint ou dépasse** la fiche (déjà relevée par les essais d'une autre hélice), comme à la règle 4.
+- **Autre hélice** : seulement s'il la **dépasse**, comme avant. À égalité, même un S connu laisserait ok.
+- **Tableau exact** : inchangé, seulement s'il le **dépasse**.
+- L'essai ne crée toujours aucune alerte. Donnée citée : `courant_max_a` du moteur ; textes inchangés.
+
+| Build 6S, contrôle 4, essai au S illisible | Attendu |
+|---|---|
+| fiche 45 A ; essai 45 A, même hélice ; ESC 60 A | non vérifié (avant : ok) |
+| le même, ESC 50 A | orange, inchangé |
+| fiche 45 A ; essai 44 A, même hélice ; ESC 60 A | ok, `source_fiche` |
+| fiche 45 A ; essai 45 A, autre hélice ; ESC 60 A | ok, `source_fiche` |
+| tableau exact 45 A ; essai 45 A, même hélice ; ESC 60 A | ok |
+
+Règles 6 et 7 reportées dans `docs/besoins.md`.
+
+## Corrections après revue (2026-12-25)
+- **B1** (`modele/build.ts`) : dès qu'une ligne existe pour un rôle, `pieceQuiAssure` ne lit que sa pièce, jamais l'hôte. `rolesCouverts` ne compte pas un rôle dont la propre ligne est illisible.
+- **I2** : `lireLignes` écarte les lignes illisibles (`null`, rôle inconnu, liste abîmée) et le signale. Contrôles inchangés, poids « manquante », prix incomplet. Le rôle étant inconnu, la donnée citée est « divers : poids » ou « divers : prix ».
+- **I1, règle 6** (`courant.ts`) : `lecture: 'courant_inconnu'`, `courant_a` cité, jamais de repli. Texte copié de la fiche par script.
+- **M2, règle 7** (`courant-max.ts`) : appliquée. `compatibilite-regles.test.ts` adapté de la même façon.
+- **M1** : sans nom lisible, les messages nomment le rôle (« ESC »).
+- **M4** : autant de décimales qu'il en faut pour distinguer les deux poussées ; une seule dans le cas général.
+- M3 inchangé : c'est la règle du 004.
+- **Exemples du PO** : ceux des règles 6 et 7 tombent tous juste.
+- **Tirage** : 6 000 builds, graine fixe, avec cartes tout-en-un, unités caméra + VTX et seconde batterie. Pièce ou caractéristiques illisibles : jamais un « ok » de plus. Pièce illisible : ni poids, ni rapport, ni temps de vol, et prix incomplet. Une alerte peut devenir « non vérifié », quand la pièce en cause n'est plus lisible.
+- **Limite** : une ligne entièrement illisible n'a plus de rôle. Si c'était un ESC posé à part, les contrôles lisent celui de la carte, comme s'il n'y en avait pas ; seuls le poids et le prix le signalent. Ni la base ni l'import ne rendent de telles lignes (tableau de la revue).
+
+### Résultats (Windows)
+- `npm run verifier` : passe entièrement. Types et lint 0 erreur, **57 suites, 2468 tests verts**, `expo-doctor` 20/20. Plus aucun `it.failing` dans ce ticket.
+- Couverture de `src/domaine` : 100 % des lignes ; `calcul` et `compatibilite` 99,64 % des branches.
+- Contre-épreuves : 8 modifications du code, 8 détectées. Code restauré.
+- Non vérifié : CI, appareil (aucun écran), `expo export` non relancé.

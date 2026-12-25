@@ -111,7 +111,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **016 — Résultats du build** (M) — Écran : oui
 - But : poids, prix, poussée/poids, temps de vol en fourchette, style de vol, « d'où vient ce chiffre ? », saisie d'une poussée si absente.
 - US : CAL-2, CAL-3, CAL-4. Dépend de : 015, 002, 003, 038.
-- Temps de vol : `cal.temps_vol.securite` affiché **en permanence** sous le résultat. Tester `alerte` avant `qualite`. Quand `manquants` est vide sans valeur (`ne_vole_pas`, `au_dela_tableau`, `non_calculable`, plusieurs batteries, style), afficher le texte seul, sans « donnée manquante » ni « Il manque : ».
+- Temps de vol : `cal.temps_vol.securite` affiché **en permanence** sous le résultat. Tester `alerte` avant `qualite`. Quand `manquants` est vide sans valeur (`ne_vole_pas`, `au_dela_tableau`, `non_calculable`, plusieurs batteries, style), afficher le texte seul, sans « donnée manquante » ni « Il manque : ». `courant_inconnu`, lui, cite le courant du moteur.
 
 **017 — Alertes de compatibilité dans le build** (M) — Écran : oui
 - US : CAL-5. Dépend de : 015, 004. **Parallèle avec 016.**
