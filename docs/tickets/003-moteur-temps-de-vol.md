@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAL-4 (partie calcul). Dépend de : 002. Parallèle avec 034.
 - Branche : `feature/003-moteur-temps-de-vol`
-- Statut : **revue + QA verte** (2026-12-25), à fusionner
+- Statut : **terminé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -165,7 +165,7 @@ Résultats, `develop` (009, 034, 036) compris : `npm run verifier` **entièremen
 - **M2, important pour 016 : saut au-delà du tableau.** Si la poussée saisie dépasse celle du tableau et que le quad est plus lourd que la poussée du tableau, le repli prend le relais et le temps **augmente** avec le poids. Build d'exemple, saisie de 3 000 g, freestyle : 0,21 min à 6 100 g, puis 0,41 min à 6 700 g. C'est la règle écrite (« point au-delà des mesures lisibles → repli »), et le résultat est annoncé « très approximative ». Cas rare. Question au PO : préférer « manquante » ici ?
 - **M3, mineur : point à 0 % de gaz (0 g, 0 A)** : compté comme mesure abîmée, il fait passer un tableau exact à « approchée ». Prudent, et le schéma du catalogue le refuse ; à savoir pour la saisie d'une pièce (014).
 - **M4, mineur : `docs/decoupage.md`, fiche 016** ne reprend pas les deux consignes d'écran de cette fiche (`cal.temps_vol.securite` affiché en permanence, `alerte` testée avant `qualite`). Elles sont claires ici ; à recopier dans la fiche 016 à sa création.
-- **Hors périmètre** : `BUG-002`, une structure de pièce abîmée lève une exception (déjà vrai au 002).
+- **Hors périmètre** : `BUG-003`, une structure de pièce abîmée lève une exception (déjà vrai au 002).
 
 ### Sauts entre cas de calcul
 - Première mesure du tableau : valeur continue, mais le haut de la fourchette passe de + 30 % à + 15 %.
@@ -201,7 +201,7 @@ Réponses du PO : marges, puissances 250 / 300, limite de 4,0 pouces, plusieurs 
 Le moteur donne les mêmes valeurs à 4 décimales.
 
 ### Tests et contre-épreuves
-- Types et lint : 0 erreur. **36 suites, 866 tests verts, 6 désactivés** (BUG-002) ; 41 tests ajoutés, dont 3 `it.failing` (M1). `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
+- Types et lint : 0 erreur. **36 suites, 866 tests verts, 6 désactivés** (BUG-003) ; 41 tests ajoutés, dont 3 `it.failing` (M1). `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé.
 - 5 000 builds tirés au hasard (graine fixe, quelques secondes) : fourchette et styles ordonnés, effet du poids et de la capacité dans le bon sens, sans poussée saisie (voir M2).
 - Changement sur le 002 : ses tests, non modifiés, sont verts ; plein gaz en double, la plus faible poussée dans les deux ordres.
 - **20 modifications, une par une : 19 échecs attendus.** La 20e, un texte de sécurité adouci, passait : le test ne vérifiait qu'un morceau de phrase. Test corrigé (mot pour mot), et la contre-épreuve échoue maintenant. Code restauré, aucune différence dans `src/`.

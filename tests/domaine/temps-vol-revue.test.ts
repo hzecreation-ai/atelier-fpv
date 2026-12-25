@@ -179,7 +179,7 @@ describe('données absurdes : jamais un chiffre faux', () => {
   });
 });
 
-// BUG-002 : structure abîmée (et non valeur abîmée) ; déjà vrai pour la poussée du ticket 002.
+// BUG-003 : structure abîmée (et non valeur abîmée) ; déjà vrai pour la poussée du ticket 002.
 it.skip.each<[string, BuildResolu]>([
   ['caracteristiques de la batterie à null', buildAvecPiece('batterie', { caracteristiques: null })],
   ['caracteristiques du moteur à null', buildAvecPiece('moteur', { caracteristiques: null })],
@@ -187,7 +187,7 @@ it.skip.each<[string, BuildResolu]>([
   ['tableau de poussée à null', modifier(buildComplet(), 'moteur', {}, { poussee: [null] })],
   ['points qui ne sont pas une liste', modifier(buildComplet(), 'moteur', {}, { poussee: [{ ...tableau(5.1, 3.6, 3, 6, 1650), points: 'abc' }] })],
   ['mesure à null', modifier(buildComplet(), 'moteur', {}, { poussee: [{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [null] }] })],
-])('BUG-002, %s : pas d’exception', (_cas, build) => {
+])('BUG-003, %s : pas d’exception', (_cas, build) => {
   expect(() => pousseeMaxDuBuild(build)).not.toThrow();
   expect(() => tempsVol(build, 'freestyle')).not.toThrow();
 });

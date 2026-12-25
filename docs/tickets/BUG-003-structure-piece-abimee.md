@@ -1,4 +1,4 @@
-# BUG-002 — Une pièce à la structure abîmée fait planter le calcul
+# BUG-003 — Une pièce à la structure abîmée fait planter le calcul
 
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 003, par un test. Déjà présent dans le ticket 002 (`poussee.ts`).
 - Gravité : mineure aujourd'hui (aucun écran ni import) ; à régler **avant l'import et l'écran 016**.
@@ -19,4 +19,4 @@ Aucune exception : pièce ou tableau illisible = donnée manquante, donc « manq
 1. Contrôler la forme des pièces avec `zod` à la lecture de la base et à l'import (recommandé : un seul endroit, le moteur garde ses types).
 2. Protéger chaque lecture dans `poussee.ts`, `courant.ts` et `temps-vol.ts`.
 
-Test reproducteur désactivé : `tests/domaine/temps-vol-revue.test.ts`, « BUG-002 » (6 cas, tous en échec une fois activés).
+Test reproducteur désactivé : `tests/domaine/temps-vol-revue.test.ts`, « BUG-003 » (6 cas, tous en échec une fois activés).
