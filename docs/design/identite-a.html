@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier FPV : identité « Nuit d'atelier »</title>
+<style>
+/* ---------- Jetons (docs/design/identite.md, §3) ---------- */
+.nuit{--fond:#121417;--surface:#1D2026;--surface2:#262A31;--trait:#2E333B;--texte:#F2F3F5;--texte2:#A9AFB8;--bordure:#6B717C;
+  --accent:#4CC3FF;--accent-appui:#8AD8FF;--sur-accent:#121417;
+  --rouge:#FF7A70;--rouge-fond:#3A1C1C;--orange:#FFB547;--orange-fond:#3A2A12;--gris:#A9AFB8;--gris-fond:#2A2E35;--vert:#5FD68A;--vert-fond:#15301F;
+  --sur-plein:#121417;--contour:0px}
+.terrain{--fond:#F2F5F7;--surface:#FFFFFF;--surface2:#DFE5EA;--trait:#C3CBD3;--texte:#0B0E12;--texte2:#3A424C;--bordure:#5C6672;
+  --accent:#00558A;--accent-appui:#003F68;--sur-accent:#FFFFFF;
+  --rouge:#A81C14;--rouge-fond:#FDE7E4;--orange:#8A4200;--orange-fond:#FFEDD6;--gris:#3A424C;--gris-fond:#E3E7EB;--vert:#14602B;--vert-fond:#DFF3E5;
+  --sur-plein:#FFFFFF;--contour:2px}
+
+/* ---------- Page ---------- */
+*{box-sizing:border-box}
+:root{--police:"Barlow","Bahnschrift","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--mono:"JetBrains Mono","Cascadia Mono",Consolas,"Roboto Mono",ui-monospace,monospace}
+body{margin:0;background:#8E979F;color:#0B0E12;font-family:var(--police);font-size:17px;line-height:1.41;font-weight:500}
+.page{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;line-height:1.25;margin:40px 0 4px}
+p{margin:6px 0}
+.note{margin:0 0 12px;max-width:75ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cell{background:var(--fond);color:var(--texte);border-radius:4px;padding:16px;min-width:0}
+.mode{font-size:14px;font-weight:700;color:var(--texte2);margin:0 0 12px}
+.choix{background:#fff;border-radius:4px;padding:8px 20px}
+.choix li{margin:10px 0}
+
+/* ---------- Texte ---------- */
+.t2{color:var(--texte2)}
+.petit{font-size:14px;line-height:1.43;margin:0}
+.num{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums}
+.heros{font-size:44px;line-height:48px}
+.chiffre{font-size:24px;line-height:30px}
+.lbl{font-size:14px;line-height:18px;font-weight:700;color:var(--texte2);text-transform:uppercase;letter-spacing:1px;margin:0 0 4px}
+.titre{font-size:24px;line-height:30px;font-weight:700;margin:0}
+.sec{font-size:19px;line-height:24px;font-weight:700;text-transform:uppercase;letter-spacing:1.3px;margin:8px 0 0}
+
+/* ---------- Composants ---------- */
+svg{flex:none}
+.ic{width:20px;height:20px}
+.ic-l{width:24px;height:24px}
+.pile{display:flex;flex-direction:column;gap:12px}
+.rangee{display:flex;flex-wrap:wrap;gap:8px}
+.carte{background:var(--surface);border:1px solid var(--trait);border-radius:4px;padding:14px;min-width:0}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.verdict{background:var(--accent);color:var(--sur-accent);border-radius:2px;padding:5px 12px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.9px}
+.chip,.badge{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px 4px 8px;border-radius:2px;font-weight:700;border:var(--contour) solid var(--x)}
+.chip{font-size:14px;color:var(--x);background:var(--x-fond)}
+.badge{font-size:15px;line-height:20px;text-transform:uppercase;letter-spacing:.9px;color:var(--x);background:var(--x-fond)}
+.badge.plein{background:var(--x);color:var(--sur-plein)}
+.x-rouge{--x:var(--rouge);--x-fond:var(--rouge-fond)}
+.x-orange{--x:var(--orange);--x-fond:var(--orange-fond)}
+.x-gris{--x:var(--gris);--x-fond:var(--gris-fond)}
+.x-vert{--x:var(--vert);--x-fond:var(--vert-fond)}
+.alerte{background:var(--x-fond);border:var(--contour) solid var(--x);border-left:6px solid var(--x);border-radius:4px;padding:12px 14px}
+.alerte .tete{display:flex;gap:8px;align-items:center;color:var(--x);font-size:15px;line-height:20px;font-weight:700;text-transform:uppercase;letter-spacing:.9px}
+.alerte .sujet{font-size:17px;line-height:22px;font-weight:700;margin:6px 0 4px}
+.alerte p{font-size:16px;line-height:23px;margin:0}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;border-radius:4px;border:2px solid transparent;padding:4px 16px;font-size:16px;line-height:22px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.prim{background:var(--accent);color:var(--sur-accent)}
+.prim.appui{background:var(--accent-appui)}
+.second{border-color:var(--bordure);color:var(--texte)}
+.inactif{background:var(--surface2);color:var(--texte2)}
+.cycle{min-height:104px;background:var(--accent);color:var(--sur-accent);font-family:var(--mono);font-size:34px;line-height:40px;letter-spacing:0}
+.lien{display:flex;align-items:center;min-height:48px;color:var(--accent);text-decoration:underline;font-weight:700}
+.lien.centre{justify-content:center}
+.duo{display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.champ{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:4px 14px;border:2px solid var(--bordure);border-radius:4px;background:var(--surface)}
+.champ .num{font-size:20px;line-height:26px}
+.champ.actif{border-color:var(--accent)}
+.champ.err{border-color:var(--rouge)}
+.err-txt{display:flex;align-items:center;gap:6px;color:var(--rouge);font-size:14px;font-weight:700;margin-top:6px}
+.seg{display:flex;gap:4px;background:var(--surface2);border-radius:4px;padding:4px;margin-top:12px}
+.seg span{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:2px;font-size:15px;font-weight:700}
+.seg .on{background:var(--accent);color:var(--sur-accent)}
+.snack{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:0 4px 0 16px;border-radius:4px;background:var(--texte);color:var(--fond);font-weight:700}
+.snack span+span{min-width:96px;min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:underline}
+.ok-ligne{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:0 14px;background:var(--surface);border:1px solid var(--trait);border-radius:4px;font-weight:700}
+.ok-ligne .g{display:flex;align-items:center;gap:8px;color:var(--vert)}
+.ok-ligne .v{color:var(--accent);text-decoration:underline}
+.bascule{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;border:2px solid var(--bordure);border-radius:4px;font-size:15px;font-weight:700}
+.jauge{display:flex;gap:3px;margin-top:14px;position:relative}
+.jauge i{flex:1;height:10px;background:var(--surface2)}
+.jauge .ins{background:var(--orange)}
+.jauge .on{background:var(--accent)}
+.jauge b{position:absolute;top:-6px;left:76%;width:4px;height:22px;margin-left:-2px;background:var(--texte)}
+.jauge-l{display:flex;font-size:13px;line-height:16px;color:var(--texte2);margin:6px 0 8px}
+.jauge-l span{flex:1 1 0;min-width:0;text-align:center}
+.jauge-l .on{color:var(--texte);font-weight:700}
+
+/* ---------- Téléphone ---------- */
+.phone{width:376px;max-width:100%;margin:0 auto;border:8px solid #050505;border-radius:28px;background:var(--fond);overflow:hidden}
+.terrain .phone{border-color:#2B3138}
+.sb{display:flex;justify-content:space-between;padding:8px 20px 2px;font-size:12px;color:var(--texte2)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:56px;padding:4px 16px 4px 8px}
+.retour{display:flex;align-items:center;gap:4px;min-height:48px;padding-right:6px;color:var(--accent);font-weight:700}
+.qr{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--texte2)}
+.scr{padding:4px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;background:var(--surface);border-top:1px solid var(--trait)}
+.tabs span{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--texte2)}
+.tabs .on{color:var(--accent);font-weight:700;box-shadow:inset 0 3px 0 var(--accent)}
+.bat{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.bat .id{font-size:40px;line-height:44px}
+.compteur{text-align:center}
+.compteur .num{font-size:72px;line-height:76px}
+
+/* ---------- Nuancier et logo ---------- */
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw div{border:1px solid var(--bordure);border-radius:4px;padding:10px;font-size:14px;line-height:1.4;min-width:0}
+.sw b{display:block;font-size:15px}
+.logos{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mot{font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:3.6px}
+
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){
+  .page{padding:16px 8px 48px}
+  .cell{padding:12px}
+  .cell.maq{padding:12px 0}
+  .cell.maq .mode{padding:0 12px}
+  .phone{border-width:4px;border-radius:16px}
+}
+@media (max-width:350px){.grid2,.duo{grid-template-columns:1fr}.qr{display:none}.jauge-l span:not(.on){visibility:hidden}}
+</style>
+</head>
+<body>
+
+<!-- Icônes : dessins originaux, remplacés dans l'appli par leur équivalent de @expo/vector-icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bloquant" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 1.5h8L22.5 8v8L16 22.5H8L1.5 16V8z M10.8 6h2.4v8.5h-2.4z M10.8 16.3h2.4v2.4h-2.4z"/></symbol>
+  <symbol id="verifier" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.8L23 21.5H1z M10.8 8.5h2.4v6.5h-2.4z M10.8 16.6h2.4v2.4h-2.4z"/></symbol>
+  <symbol id="nonverif" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.5c-.8.4-1.3 1-1.3 1.8v.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="oeil" viewBox="0 0 24 24"><path d="M1.8 12S5.6 5.2 12 5.2 22.2 12 22.2 12 18.4 18.8 12 18.8 1.8 12 1.8 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+  <symbol id="retiree" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5.5 5.5l13 13" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="bonne" viewBox="0 0 24 24"><path d="M9 1.8h6v2.4H9z" fill="currentColor"/><rect x="6" y="4.2" width="12" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.8 13.2l2.3 2.3 4.2-4.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="gonflee" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9 1.5h6v2.5H9z M7 4.5h10c2.6 4 2.6 13.5 0 18H7c-2.6-4.5-2.6-14 0-18z M10.8 8h2.4v7h-2.4z M10.8 16.8h2.4v2.4h-2.4z"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h4v4H7zM13 7h4v4h-4zM7 13h4v4H7zM14 14h3v3h-3z" fill="currentColor"/></symbol>
+  <symbol id="retour" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="bas" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4M4.6 4.6l2.8 2.8M16.6 16.6l2.8 2.8M4.6 19.4l2.8-2.8M16.6 7.4l2.8-2.8" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="lune" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z" fill="currentColor"/></symbol>
+  <symbol id="t-bat" viewBox="0 0 24 24"><path d="M9 2h6v2H9z" fill="currentColor"/><rect x="6" y="4" width="12" height="18" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 7.5l-3.5 6h3l-1 5 3.5-6.5h-3z" fill="currentColor"/></symbol>
+  <symbol id="t-build" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h11M18 6h3M3 12h5M12 12h9M3 18h13M20 18h1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></g></symbol>
+  <symbol id="t-atelier" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l8 8M16 8l-8 8"/><circle cx="6" cy="6" r="3.2"/><circle cx="18" cy="6" r="3.2"/><circle cx="6" cy="18" r="3.2"/><circle cx="18" cy="18" r="3.2"/></g><path d="M10 10h4v4h-4z" fill="currentColor"/></symbol>
+  <symbol id="t-plus" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol>
+  <!-- Logo : tracé fin avec repères de cote, puis version icône à trait épais -->
+  <symbol id="logo" viewBox="0 0 96 96"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M30 30L43 43M53 53L66 66M66 30L53 43M43 53L30 66"/><circle cx="30" cy="30" r="12"/><circle cx="66" cy="30" r="12"/><circle cx="30" cy="66" r="12"/><circle cx="66" cy="66" r="12"/><path d="M42 42h12v12H42z"/></g><path d="M48 5v8M48 83v8M5 48h8M83 48h8" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="logo-icone" viewBox="0 0 96 96"><g fill="none" stroke="currentColor" stroke-width="6"><path d="M31 31l34 34M65 31L31 65"/><circle cx="31" cy="31" r="10"/><circle cx="65" cy="31" r="10"/><circle cx="31" cy="65" r="10"/><circle cx="65" cy="65" r="10"/></g><path d="M40 40h16v16H40z" fill="currentColor"/></symbol>
+</svg>
+
+<main class="page">
+<h1>Atelier FPV : identité « Nuit d'atelier »</h1>
+<p class="note">Direction A, choisie le 18 décembre 2026 : sombre par défaut, mode clair « terrain » en option pour le plein soleil. Il reste cinq choix à valider, listés en bas de page.</p>
+<p class="note">Si Barlow et JetBrains Mono ne sont pas installées sur cet appareil, la planche affiche des polices proches.</p>
+
+<!-- 1 -->
+<h2>1. Logo provisoire</h2>
+<p class="note">Un quad vu de dessus, tracé comme un plan. À gauche le tracé fin avec ses repères de cote ; à droite la version à trait épais pour l'icône de l'appli, montrée en 72 et en 40 pixels.</p>
+<div class="cols">
+  <section class="cell nuit"><p class="mode">Nuit (défaut)</p>
+    <div class="logos">
+      <svg width="104" height="104" style="color:var(--accent)" role="img" aria-label="Logo, tracé fin"><use href="#logo"/></svg>
+      <span class="mot">Atelier FPV</span>
+    </div>
+    <div class="logos" style="margin-top:12px">
+      <svg width="72" height="72" style="background:#121417;color:#4CC3FF;border:1px solid var(--bordure);border-radius:4px" role="img" aria-label="Icône de l'appli"><use href="#logo-icone"/></svg>
+      <svg width="40" height="40" style="background:#121417;color:#4CC3FF;border:1px solid var(--bordure);border-radius:4px" role="img" aria-label="Icône de l'appli, petite taille"><use href="#logo-icone"/></svg>
+      <svg width="40" height="40" style="color:var(--texte)" role="img" aria-label="Logo d'une seule couleur, pour les notifications"><use href="#logo-icone"/></svg>
+    </div>
+  </section>
+  <section class="cell terrain"><p class="mode">Terrain (clair)</p>
+    <div class="logos">
+      <svg width="104" height="104" style="color:var(--accent)" role="img" aria-label="Logo, tracé fin"><use href="#logo"/></svg>
+      <span class="mot">Atelier FPV</span>
+    </div>
+    <div class="logos" style="margin-top:12px">
+      <svg width="72" height="72" style="background:#121417;color:#4CC3FF;border-radius:4px" role="img" aria-label="Icône de l'appli"><use href="#logo-icone"/></svg>
+      <svg width="40" height="40" style="background:#121417;color:#4CC3FF;border-radius:4px" role="img" aria-label="Icône de l'appli, petite taille"><use href="#logo-icone"/></svg>
+      <p class="petit t2" style="flex:1;min-width:140px">L'icône de l'appli ne change pas avec le mode.</p>
+    </div>
+  </section>
+</div>
+
+<!-- 2 -->
+<h2>2. Couleurs et contrastes</h2>
+<p class="note">Le cyan veut dire « tu peux appuyer » ou « sélectionné », jamais un état. Repères WCAG : 4,5:1 pour AA, 7:1 pour AAA, 3:1 pour un contour.</p>
+<div class="cols">
+  <section class="cell nuit"><p class="mode">Nuit (défaut)</p>
+    <div class="sw">
+      <div style="background:var(--fond)"><b>Fond</b>#121417<br>texte 16,6:1</div>
+      <div style="background:var(--surface)"><b>Carte</b>#1D2026<br>texte 14,7:1</div>
+      <div style="background:var(--surface);color:var(--texte2)"><b>Texte secondaire</b>#A9AFB8<br>7,4:1 sur carte</div>
+      <div style="background:var(--surface);border:2px solid var(--bordure)"><b>Bordure</b>#6B717C<br>3,3:1 sur carte</div>
+      <div style="background:var(--accent);color:var(--sur-accent)"><b>Accent cyan</b>#4CC3FF<br>texte foncé 9,3:1</div>
+      <div style="background:var(--accent-appui);color:var(--sur-accent)"><b>Accent, appui</b>#8AD8FF<br>texte foncé 11,7:1</div>
+      <div style="background:var(--rouge-fond);color:var(--rouge)"><b>Bloquant probable</b>#FF7A70<br>6,1:1 sur #3A1C1C</div>
+      <div style="background:var(--orange-fond);color:var(--orange)"><b>À vérifier</b>#FFB547<br>7,9:1 sur #3A2A12</div>
+      <div style="background:var(--gris-fond);color:var(--gris)"><b>Non vérifié</b>#A9AFB8<br>6,2:1 sur #2A2E35</div>
+      <div style="background:var(--vert-fond);color:var(--vert)"><b>OK</b>#5FD68A<br>7,8:1 sur #15301F</div>
+    </div>
+  </section>
+  <section class="cell terrain"><p class="mode">Terrain (clair)</p>
+    <div class="sw">
+      <div style="background:var(--fond)"><b>Fond</b>#F2F5F7<br>texte 17,7:1</div>
+      <div style="background:var(--surface)"><b>Carte</b>#FFFFFF<br>texte 19,3:1</div>
+      <div style="background:var(--surface);color:var(--texte2)"><b>Texte secondaire</b>#3A424C<br>10,2:1 sur carte</div>
+      <div style="background:var(--surface);border:2px solid var(--bordure)"><b>Bordure</b>#5C6672<br>5,8:1 sur carte</div>
+      <div style="background:var(--accent);color:var(--sur-accent)"><b>Accent cyan foncé</b>#00558A<br>texte blanc 7,9:1</div>
+      <div style="background:var(--accent-appui);color:var(--sur-accent)"><b>Accent, appui</b>#003F68<br>texte blanc 11,0:1</div>
+      <div style="background:var(--rouge-fond);color:var(--rouge)"><b>Bloquant probable</b>#A81C14<br>6,2:1 sur #FDE7E4</div>
+      <div style="background:var(--orange-fond);color:var(--orange)"><b>À vérifier</b>#8A4200<br>6,4:1 sur #FFEDD6</div>
+      <div style="background:var(--gris-fond);color:var(--gris)"><b>Non vérifié</b>#3A424C<br>8,2:1 sur #E3E7EB</div>
+      <div style="background:var(--vert-fond);color:var(--vert)"><b>OK</b>#14602B<br>6,6:1 sur #DFF3E5</div>
+    </div>
+  </section>
+</div>
+
+<!-- 3 -->
+<h2>3. Typographie</h2>
+<p class="note">Barlow pour le texte, JetBrains Mono pour tous les chiffres et les numéros de batterie. Capitales réservées aux légendes, boutons et badges, jamais aux phrases.</p>
+<div class="cols">
+  <section class="cell nuit"><p class="mode">Nuit (défaut)</p>
+    <p class="lbl">Poussée / poids</p>
+    <div class="num heros">7,4:1</div>
+    <div class="num chiffre">3 min 10 à 4 min 20</div>
+    <p class="titre" style="margin-top:12px">Freestyle 5 pouces 6S</p>
+    <p>Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec.</p>
+    <p class="num">0O 1lI 5S 8B · 1 900 KV · 30,5 × 30,5 mm</p>
+    <p class="petit t2">Dernier cycle : hier, 16:20</p>
+  </section>
+  <section class="cell terrain"><p class="mode">Terrain (clair)</p>
+    <p class="lbl">Poussée / poids</p>
+    <div class="num heros">7,4:1</div>
+    <div class="num chiffre">3 min 10 à 4 min 20</div>
+    <p class="titre" style="margin-top:12px">Freestyle 5 pouces 6S</p>
+    <p>Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec.</p>
+    <p class="num">0O 1lI 5S 8B · 1 900 KV · 30,5 × 30,5 mm</p>
+    <p class="petit t2">Dernier cycle : hier, 16:20</p>
+  </section>
+</div>
+
+<!-- 4 -->
+<h2>4. Boutons et champs</h2>
+<p class="note">Dans l'ordre : bouton principal, le même pendant l'appui, secondaire, désactivé, lien, puis un champ au repos, sélectionné et en erreur, et la confirmation. Hauteur 56 dp, zone tactile de 48 dp au minimum.</p>
+<div class="cols">
+  <section class="cell nuit"><p class="mode">Nuit (défaut)</p><div class="pile">
+    <div class="btn prim">Valider en quad</div>
+    <div class="btn prim appui">Valider en quad</div>
+    <div class="btn second">Marquer chargée</div>
+    <div class="btn inactif">Valider en quad</div>
+    <div class="lien">D'où viennent ces chiffres ?</div>
+    <div><p class="lbl">Poids pesé</p><div class="champ"><span class="num">648</span><span class="t2">g</span></div></div>
+    <div><p class="lbl">Durée du vol</p><div class="champ actif"><span class="num">4</span><span class="t2">min</span></div></div>
+    <div><p class="lbl">Tension au repos</p><div class="champ err"><span class="num">38</span><span class="t2">V par élément</span></div><div class="err-txt"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>Message d'erreur sous le champ</div></div>
+    <div class="snack"><span>Cycle 43 noté</span><span>Annuler</span></div>
+  </div></section>
+  <section class="cell terrain"><p class="mode">Terrain (clair)</p><div class="pile">
+    <div class="btn prim">Valider en quad</div>
+    <div class="btn prim appui">Valider en quad</div>
+    <div class="btn second">Marquer chargée</div>
+    <div class="btn inactif">Valider en quad</div>
+    <div class="lien">D'où viennent ces chiffres ?</div>
+    <div><p class="lbl">Poids pesé</p><div class="champ"><span class="num">648</span><span class="t2">g</span></div></div>
+    <div><p class="lbl">Durée du vol</p><div class="champ actif"><span class="num">4</span><span class="t2">min</span></div></div>
+    <div><p class="lbl">Tension au repos</p><div class="champ err"><span class="num">38</span><span class="t2">V par élément</span></div><div class="err-txt"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>Message d'erreur sous le champ</div></div>
+    <div class="snack"><span>Cycle 43 noté</span><span>Annuler</span></div>
+  </div></section>
+</div>
+
+<!-- 5 -->
+<h2>5. Alertes et états de batterie</h2>
+<p class="note">Chaque état a sa couleur, sa forme d'icône et son mot. Gonflée et retirée sont en pastille pleine. En mode terrain, un contour remplace le fond pâle que le soleil efface.</p>
+<div class="cols">
+  <section class="cell nuit"><p class="mode">Nuit (défaut)</p>
+    <p class="lbl">Contrôles</p>
+    <div class="rangee">
+      <span class="chip x-rouge"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>Bloquant probable</span>
+      <span class="chip x-orange"><svg class="ic" aria-hidden="true"><use href="#verifier"/></svg>À vérifier</span>
+      <span class="chip x-gris"><svg class="ic" aria-hidden="true"><use href="#nonverif"/></svg>Non vérifié</span>
+      <span class="chip x-vert"><svg class="ic" aria-hidden="true"><use href="#ok"/></svg>OK</span>
+    </div>
+    <p class="lbl" style="margin-top:20px">Batteries</p>
+    <div class="rangee">
+      <span class="badge x-vert"><svg class="ic" aria-hidden="true"><use href="#bonne"/></svg>Bonne</span>
+      <span class="badge x-orange"><svg class="ic" aria-hidden="true"><use href="#oeil"/></svg>À surveiller</span>
+      <span class="badge plein x-rouge"><svg class="ic" aria-hidden="true"><use href="#gonflee"/></svg>Gonflée : ne plus utiliser</span>
+      <span class="badge plein x-gris"><svg class="ic" aria-hidden="true"><use href="#retiree"/></svg>Retirée</span>
+    </div>
+  </section>
+  <section class="cell terrain"><p class="mode">Terrain (clair)</p>
+    <p class="lbl">Contrôles</p>
+    <div class="rangee">
+      <span class="chip x-rouge"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>Bloquant probable</span>
+      <span class="chip x-orange"><svg class="ic" aria-hidden="true"><use href="#verifier"/></svg>À vérifier</span>
+      <span class="chip x-gris"><svg class="ic" aria-hidden="true"><use href="#nonverif"/></svg>Non vérifié</span>
+      <span class="chip x-vert"><svg class="ic" aria-hidden="true"><use href="#ok"/></svg>OK</span>
+    </div>
+    <p class="lbl" style="margin-top:20px">Batteries</p>
+    <div class="rangee">
+      <span class="badge x-vert"><svg class="ic" aria-hidden="true"><use href="#bonne"/></svg>Bonne</span>
+      <span class="badge x-orange"><svg class="ic" aria-hidden="true"><use href="#oeil"/></svg>À surveiller</span>
+      <span class="badge plein x-rouge"><svg class="ic" aria-hidden="true"><use href="#gonflee"/></svg>Gonflée : ne plus utiliser</span>
+      <span class="badge plein x-gris"><svg class="ic" aria-hidden="true"><use href="#retiree"/></svg>Retirée</span>
+    </div>
+  </section>
+</div>
+
+<!-- 6 -->
+<h2>6. Maquette : résultats du calculateur</h2>
+<p class="note">Un 5 pouces 6S avec un ESC trop juste et des moteurs au KV élevé. Chiffres d'exemple.</p>
+<div class="cols">
+  <section class="cell maq nuit"><p class="mode">Nuit (défaut)</p>
+  <div class="phone">
+    <div class="sb"><span>21:05</span><span>64 %</span></div>
+    <div class="bar"><span class="retour"><svg class="ic-l" aria-hidden="true"><use href="#retour"/></svg>Builds</span></div>
+    <div class="scr">
+      <p class="titre">Freestyle 5 pouces 6S</p>
+      <div class="rangee">
+        <span class="chip x-rouge"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>1 bloquant probable</span>
+        <span class="chip x-orange"><svg class="ic" aria-hidden="true"><use href="#verifier"/></svg>1 à vérifier</span>
+        <span class="chip x-gris"><svg class="ic" aria-hidden="true"><use href="#nonverif"/></svg>1 non vérifié</span>
+      </div>
+      <div class="carte">
+        <p class="lbl">Poussée / poids</p>
+        <div class="ligne"><span class="num heros">7,4:1</span><span class="verdict">Freestyle</span></div>
+        <div class="jauge" aria-hidden="true"><i class="ins"></i><i></i><i></i><i class="on"></i><i></i><b></b></div>
+        <div class="jauge-l"><span>Insuffisant</span><span>Juste</span><span>Tranquille</span><span class="on">Freestyle</span><span>Très nerveux</span></div>
+        <p class="petit t2">Estimation · poussée max ≈ 4 × 1 250 g, fiche du fabricant</p>
+      </div>
+      <div class="grid2">
+        <div class="carte"><p class="lbl">Poids total</p><div class="num chiffre">672 g</div><p class="petit t2">avec batterie · 474 g sans</p></div>
+        <div class="carte"><p class="lbl">Prix total</p><div class="num chiffre">412 €</div><p class="petit t2">Prix incomplet : 2 pièces sans prix</p></div>
+      </div>
+      <div class="carte"><p class="lbl">Temps de vol</p><div class="num chiffre">3 min 10 à 4 min 20</div><p class="petit t2">Estimation · batterie 6S 1100 mAh</p>
+        <div class="seg"><span>Calme</span><span class="on">Freestyle</span><span>Course</span></div></div>
+      <p class="sec">Compatibilité</p>
+      <div class="alerte x-rouge"><div class="tete"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>Bloquant probable</div><div class="sujet">ESC et moteurs</div><p>Le courant continu de l'ESC (35 A) est inférieur au courant maximal du moteur (42 A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants.</p></div>
+      <div class="alerte x-orange"><div class="tete"><svg class="ic" aria-hidden="true"><use href="#verifier"/></svg>À vérifier</div><div class="sujet">KV des moteurs (2 400 KV)</div><p>KV élevé pour des hélices de 5 pouces en 6S : le repère courant est 1700–2100 KV. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension.</p></div>
+      <div class="alerte x-gris"><div class="tete"><svg class="ic" aria-hidden="true"><use href="#nonverif"/></svg>Non vérifié</div><div class="sujet">Taille de caméra</div><p>Donnée manquante : taille de caméra acceptée par le châssis. Contrôle non vérifié.</p></div>
+      <div class="ok-ligne"><span class="g"><svg class="ic" aria-hidden="true"><use href="#ok"/></svg>5 contrôles OK</span><span class="v">Voir</span></div>
+      <p class="petit t2">Une alerte n'empêche jamais d'enregistrer ton build.</p>
+      <div class="btn prim">Valider en quad</div>
+      <div class="lien centre">D'où viennent ces chiffres ?</div>
+    </div>
+    <div class="tabs"><span><svg class="ic-l" aria-hidden="true"><use href="#t-bat"/></svg>Batteries</span><span class="on"><svg class="ic-l" aria-hidden="true"><use href="#t-build"/></svg>Builds</span><span><svg class="ic-l" aria-hidden="true"><use href="#t-atelier"/></svg>Atelier</span><span><svg class="ic-l" aria-hidden="true"><use href="#t-plus"/></svg>Plus</span></div>
+  </div></section>
+
+  <section class="cell maq terrain"><p class="mode">Terrain (clair)</p>
+  <div class="phone">
+    <div class="sb"><span>14:32</span><span>87 %</span></div>
+    <div class="bar"><span class="retour"><svg class="ic-l" aria-hidden="true"><use href="#retour"/></svg>Builds</span></div>
+    <div class="scr">
+      <p class="titre">Freestyle 5 pouces 6S</p>
+      <div class="rangee">
+        <span class="chip x-rouge"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>1 bloquant probable</span>
+        <span class="chip x-orange"><svg class="ic" aria-hidden="true"><use href="#verifier"/></svg>1 à vérifier</span>
+        <span class="chip x-gris"><svg class="ic" aria-hidden="true"><use href="#nonverif"/></svg>1 non vérifié</span>
+      </div>
+      <div class="carte">
+        <p class="lbl">Poussée / poids</p>
+        <div class="ligne"><span class="num heros">7,4:1</span><span class="verdict">Freestyle</span></div>
+        <div class="jauge" aria-hidden="true"><i class="ins"></i><i></i><i></i><i class="on"></i><i></i><b></b></div>
+        <div class="jauge-l"><span>Insuffisant</span><span>Juste</span><span>Tranquille</span><span class="on">Freestyle</span><span>Très nerveux</span></div>
+        <p class="petit t2">Estimation · poussée max ≈ 4 × 1 250 g, fiche du fabricant</p>
+      </div>
+      <div class="grid2">
+        <div class="carte"><p class="lbl">Poids total</p><div class="num chiffre">672 g</div><p class="petit t2">avec batterie · 474 g sans</p></div>
+        <div class="carte"><p class="lbl">Prix total</p><div class="num chiffre">412 €</div><p class="petit t2">Prix incomplet : 2 pièces sans prix</p></div>
+      </div>
+      <div class="carte"><p class="lbl">Temps de vol</p><div class="num chiffre">3 min 10 à 4 min 20</div><p class="petit t2">Estimation · batterie 6S 1100 mAh</p>
+        <div class="seg"><span>Calme</span><span class="on">Freestyle</span><span>Course</span></div></div>
+      <p class="sec">Compatibilité</p>
+      <div class="alerte x-rouge"><div class="tete"><svg class="ic" aria-hidden="true"><use href="#bloquant"/></svg>Bloquant probable</div><div class="sujet">ESC et moteurs</div><p>Le courant continu de l'ESC (35 A) est inférieur au courant maximal du moteur (42 A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants.</p></div>
+      <div class="alerte x-orange"><div class="tete"><svg class="ic" aria-hidden="true"><use href="#verifier"/></svg>À vérifier</div><div class="sujet">KV des moteurs (2 400 KV)</div><p>KV élevé pour des hélices de 5 pouces en 6S : le repère courant est 1700–2100 KV. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension.</p></div>
+      <div class="alerte x-gris"><div class="tete"><svg class="ic" aria-hidden="true"><use href="#nonverif"/></svg>Non vérifié</div><div class="sujet">Taille de caméra</div><p>Donnée manquante : taille de caméra acceptée par le châssis. Contrôle non vérifié.</p></div>
+      <div class="ok-ligne"><span class="g"><svg class="ic" aria-hidden="true"><use href="#ok"/></svg>5 contrôles OK</span><span class="v">Voir</span></div>
+      <p class="petit t2">Une alerte n'empêche jamais d'enregistrer ton build.</p>
+      <div class="btn prim">Valider en quad</div>
+      <div class="lien centre">D'où viennent ces chiffres ?</div>
+    </div>
+    <div class="tabs"><span><svg class="ic-l" aria-hidden="true"><use href="#t-bat"/></svg>Batteries</span><span class="on"><svg class="ic-l" aria-hidden="true"><use href="#t-build"/></svg>Builds</span><span><svg class="ic-l" aria-hidden="true"><use href="#t-atelier"/></svg>Atelier</span><span><svg class="ic-l" aria-hidden="true"><use href="#t-plus"/></svg>Plus</span></div>
+  </div></section>
+</div>
+
+<!-- 7 -->
+<h2>7. Maquette : batterie scannée, « +1 cycle »</h2>
+<p class="note">Le bouton « Terrain » ou « Nuit », en haut à droite, change de mode en un appui.</p>
+<div class="cols">
+  <section class="cell maq nuit"><p class="mode">Nuit (défaut)</p>
+  <div class="phone">
+    <div class="sb"><span>14:47</span><span>81 %</span></div>
+    <div class="bar"><span class="retour"><svg class="ic-l" aria-hidden="true"><use href="#fermer"/></svg>Fermer</span><span class="qr"><svg class="ic" aria-hidden="true"><use href="#qr"/></svg>QR scanné</span><span class="bascule"><svg class="ic" aria-hidden="true"><use href="#soleil"/></svg>Terrain</span></div>
+    <div class="scr">
+      <div class="bat"><div><div class="num id">B-07</div><p class="t2" style="margin:4px 0 0">6S · 1100 mAh · 100C</p></div><span class="badge x-vert"><svg class="ic" aria-hidden="true"><use href="#bonne"/></svg>Bonne</span></div>
+      <div class="carte compteur"><p class="lbl">Cycles</p><div class="num">42</div><p class="petit t2">Dernier cycle : hier, 16:20</p></div>
+      <div class="btn cycle">+1 cycle</div>
+      <div class="duo"><div class="btn second">-1</div><div class="btn second">Marquer chargée</div></div>
+      <p class="sec">Facultatif</p>
+      <div><p class="lbl">Quad utilisé</p><div class="champ"><b>Le noir 5 pouces</b><svg class="ic-l" aria-hidden="true"><use href="#bas"/></svg></div></div>
+      <div><p class="lbl">Durée du vol</p><div class="champ"><span></span><span class="t2">min</span></div></div>
+      <div><p class="lbl">Tension au repos</p><div class="champ"><span></span><span class="t2">V par élément</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="cell maq terrain"><p class="mode">Terrain (clair)</p>
+  <div class="phone">
+    <div class="sb"><span>14:47</span><span>81 %</span></div>
+    <div class="bar"><span class="retour"><svg class="ic-l" aria-hidden="true"><use href="#fermer"/></svg>Fermer</span><span class="qr"><svg class="ic" aria-hidden="true"><use href="#qr"/></svg>QR scanné</span><span class="bascule"><svg class="ic" aria-hidden="true"><use href="#lune"/></svg>Nuit</span></div>
+    <div class="scr">
+      <div class="bat"><div><div class="num id">B-07</div><p class="t2" style="margin:4px 0 0">6S · 1100 mAh · 100C</p></div><span class="badge x-vert"><svg class="ic" aria-hidden="true"><use href="#bonne"/></svg>Bonne</span></div>
+      <div class="carte compteur"><p class="lbl">Cycles</p><div class="num">42</div><p class="petit t2">Dernier cycle : hier, 16:20</p></div>
+      <div class="btn cycle">+1 cycle</div>
+      <div class="duo"><div class="btn second">-1</div><div class="btn second">Marquer chargée</div></div>
+      <p class="sec">Facultatif</p>
+      <div><p class="lbl">Quad utilisé</p><div class="champ"><b>Le noir 5 pouces</b><svg class="ic-l" aria-hidden="true"><use href="#bas"/></svg></div></div>
+      <div><p class="lbl">Durée du vol</p><div class="champ"><span></span><span class="t2">min</span></div></div>
+      <div><p class="lbl">Tension au repos</p><div class="champ"><span></span><span class="t2">V par élément</span></div></div>
+    </div>
+  </div></section>
+</div>
+
+<h2>8. Même écran, batterie gonflée</h2>
+<p class="note">L'alerte passe en premier. « +1 cycle » devient un bouton secondaire, et « Marquer chargée » disparaît.</p>
+<div class="cols">
+  <section class="cell maq nuit"><p class="mode">Nuit (défaut)</p>
+  <div class="phone">
+    <div class="sb"><span>19:12</span><span>58 %</span></div>
+    <div class="bar"><span class="retour"><svg class="ic-l" aria-hidden="true"><use href="#fermer"/></svg>Fermer</span><span class="qr"><svg class="ic" aria-hidden="true"><use href="#qr"/></svg>QR scanné</span><span class="bascule"><svg class="ic" aria-hidden="true"><use href="#soleil"/></svg>Terrain</span></div>
+    <div class="scr">
+      <div><div class="num" style="font-size:40px;line-height:44px">B-12</div><p class="t2" style="margin:4px 0 0">6S · 1300 mAh · 120C</p></div>
+      <div class="alerte x-rouge"><span class="badge plein x-rouge"><svg class="ic" aria-hidden="true"><use href="#gonflee"/></svg>Gonflée : ne plus utiliser</span><p style="margin-top:10px">Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec.</p><div class="lien" style="color:var(--texte)">Que faire de cette batterie ?</div></div>
+      <div class="carte compteur"><p class="lbl">Cycles</p><div class="num">118</div><p class="petit t2">Dernier cycle : 2 nov. 2026</p></div>
+      <div class="btn second">+1 cycle quand même</div>
+      <div class="btn second">-1</div>
+    </div>
+  </div></section>
+
+  <section class="cell maq terrain"><p class="mode">Terrain (clair)</p>
+  <div class="phone">
+    <div class="sb"><span>15:20</span><span>72 %</span></div>
+    <div class="bar"><span class="retour"><svg class="ic-l" aria-hidden="true"><use href="#fermer"/></svg>Fermer</span><span class="qr"><svg class="ic" aria-hidden="true"><use href="#qr"/></svg>QR scanné</span><span class="bascule"><svg class="ic" aria-hidden="true"><use href="#lune"/></svg>Nuit</span></div>
+    <div class="scr">
+      <div><div class="num" style="font-size:40px;line-height:44px">B-12</div><p class="t2" style="margin:4px 0 0">6S · 1300 mAh · 120C</p></div>
+      <div class="alerte x-rouge"><span class="badge plein x-rouge"><svg class="ic" aria-hidden="true"><use href="#gonflee"/></svg>Gonflée : ne plus utiliser</span><p style="margin-top:10px">Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec.</p><div class="lien" style="color:var(--texte)">Que faire de cette batterie ?</div></div>
+      <div class="carte compteur"><p class="lbl">Cycles</p><div class="num">118</div><p class="petit t2">Dernier cycle : 2 nov. 2026</p></div>
+      <div class="btn second">+1 cycle quand même</div>
+      <div class="btn second">-1</div>
+    </div>
+  </div></section>
+</div>
+
+<!-- 9 -->
+<h2>9. À valider</h2>
+<p class="note">« OK pour tout » suffit si les propositions te vont.</p>
+<div class="choix"><ul>
+  <li><b>DV2 bis, accès au mode terrain</b> : bouton en haut de Batteries, du scanner et de la fiche batterie, plus un réglage dans « Plus ». Autre option : le réglage seul.</li>
+  <li><b>DV3, accent</b> : cyan #4CC3FF en sombre, #00558A en clair.</li>
+  <li><b>DV4, police</b> : Barlow et JetBrains Mono. Autre option : la police du téléphone.</li>
+  <li><b>DV5, logo provisoire</b> : quad tracé comme un plan, avec une version à trait épais pour l'icône. Autre option : le tracé fin partout.</li>
+  <li><b>DV6, bouton « +1 cycle »</b> : pleine largeur, 104 dp, sous le compteur. Autre option : ancré en bas de l'écran.</li>
+</ul></div>
+</main>
+</body>
+</html>
