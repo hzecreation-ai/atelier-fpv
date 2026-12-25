@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 043. Ticket parent : 041.
 - Branche : `feature/041-3-chassis`
-- Statut : **revue + QA verte** (2026-12-25), caméra du SmolYeet35 à rétablir avant la fusion
+- Statut : **terminé** (2026-12-25), revue + QA verte
 - Réalisé en local ; CI non exécutée.
 
 ## But
@@ -38,7 +38,7 @@ En trois fois : 58, puis neuf au poids publié d'abord laissés de côté (D17),
 | Une pièce chacune | DeepSpace Raven5, KD Drones KD5, ImpulseRC Echo, Vanover Vannystyle, Armattan Beaver, FlightOne Skinny Kid, OdysseyAerials Hades, TransTEC Freedom HD, BQE Bandolero, SmoothStyle, Ground Control Sky Yacht, PIRAT Shorty | Diatone Roma F35, BETAFPV Pavo35, DLQFPV Asbo XL, Happymodel Crux35, RVS SmolYeet35 V2 |
 | **Total** | **55** | **13** |
 
-**30 pièces sur 68 sont complètes** (hélice, entraxe moteur, pile, caméra). Les autres ont un poids sûr et des champs absents.
+**31 pièces sur 68 sont complètes** (hélice, entraxe moteur, pile, caméra). Les autres ont un poids sûr et des champs absents.
 
 ### Sources
 19 pièces viennent d'une page du fabricant, 49 d'une boutique :
@@ -53,7 +53,7 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 | Hélice (17) | les 4 Mach R5, les 2 Evoque F5 V2, Source V, Foxeer Aura Lite, Mega 5, Mega 3.5 et Foxwhoop, Echo, Beaver, Grinderino, Footy, Caesar, Freedom HD |
 | Entraxe moteur (17) | Source One V5.1, Source Two, Source V, les 2 SniperX, Mark4, FS225, Echo, Remix V2, Vannystyle, Crux35, Footy, Caesar, Bandolero, Sky Yacht, Shorty, GEPRC Racer (contradictoire) |
 | Entraxe de pile (4) | Mark4, Echo, CineON C35, Pavo35 (seuls les entraxes VTX sont publiés) |
-| Caméra (26) | AOS 5R, les 4 Mach R5, les 2 Evoque F5 V2, Source One V5.1, Source V, PodRacer, les 2 SniperX, Mark4, KD5, Echo, Remix V2, Vannystyle, CineON C35, Grinderino, Footy, Hades, Freedom HD, Bandolero, SmoothStyle, Shorty, SmolYeet35 |
+| Caméra (25) | AOS 5R, les 4 Mach R5, les 2 Evoque F5 V2, Source One V5.1, Source V, PodRacer, les 2 SniperX, Mark4, KD5, Echo, Remix V2, Vannystyle, CineON C35, Grinderino, Footy, Hades, Freedom HD, Bandolero, SmoothStyle, Shorty |
 
 ### Points d'attention pour la revue
 - **Valeurs lues sur des images** (Axisflying) : Bando 5, Manta 5 SE, SE DC, Pro DC, Pro Squashed X et Rex 5 SE. Relues deux fois ; l'image est dans `urls_complementaires`.
@@ -148,7 +148,7 @@ Le Seeker 5 DC n'a pas de poids sur la page indiquée : regarder ses images. See
 `npm ci`, `npx jest src/catalogue`, puis `npm run verifier`.
 
 ### Résultats
-Après `git merge develop` (catalogue `2026.12.7`) : types et lint sans erreur ; **75 suites, 3574 tests verts** ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
+Après `git merge develop` (catalogue `2026.12.8`) : types et lint sans erreur ; **79 suites, 3682 tests verts** ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. Thème, police, petit écran : sans objet.
 
@@ -213,7 +213,7 @@ Textes cités d'après les copies de la première lecture ; aucune page rouverte
 |---|---|---|
 | `chassis-sniperx-light-5` | hélice conseillée 5,1 | « fits 5.1 inch props » |
 | `chassis-hglrc-rekon35-v2` | hélice conseillée 3,5 | « Unterstützung von 3,5-Zoll-Propellern » |
-| `chassis-rvs-smolyeet35-v2` | caméra retirée, voir plus bas | « Camera: Micro size or DJI HD FPV Camera (Adapter needed for nano) » |
+| `chassis-rvs-smolyeet35-v2` | caméra retirée, puis rétablie : voir plus bas | « Camera: Micro size or DJI HD FPV Camera (Adapter needed for nano) » |
 | `chassis-msmoothfpv-smoothstyle-5` | marque et identifiant ; le test suit | « Brand », « MsmoothFPV » |
 | `chassis-foxeer-foxwhoop-35` | réserve `poids_avec_tpu` | « Gross Weight 127g(Including all parts) » ; « O3 Cam TPU Mount – 1 », « Antenna/Receiver TPU Mount – 1 », « O3 Air Unit TPU Mount – 1 » |
 | `chassis-impulserc-echo-5` | réserve `poids_sans_tpu` | « Weight: 121g (carbon + hardware) » |
@@ -223,8 +223,8 @@ Textes cités d'après les copies de la première lecture ; aucune page rouverte
 | `chassis-tbs-source-two-v0-1-5` | hélice conseillée 5, comme le PodRacer | « Props: HQ V1S 5x4.5x3 » |
 | `chassis-tbs-source-podracer-5` | origine de l'hélice écrite en remarque | « Props: 5" - HQ Durable Prop T5 » |
 
-- **SmolYeet35, à confirmer par la revue** : la même page porte aussi, en bas de fiche, « Camera width: 19mm, 20mm ». Le `20mm` était donc publié par la boutique, pas déduit. Champ retiré comme demandé, par prudence : c'est un classement de la boutique, absent de la description. À rétablir si la revue juge ce classement suffisant.
-- **Comptes** : toujours 68 pièces et 30 complètes (le Rekon35 V2 le devient, le SmolYeet35 ne l'est plus).
+- **SmolYeet35** (caméra **rétablie** après la contre-vérification) : la même page porte aussi, en bas de fiche, « Camera width: 19mm, 20mm ». Le `20mm` était donc publié par la boutique, pas déduit. Champ retiré comme demandé, par prudence : c'est un classement de la boutique, absent de la description. La contre-vérification l'a jugé suffisant : `["micro", "20mm"]` est remis.
+- **Comptes** : 68 pièces, dont 31 complètes (le Rekon35 V2 le devient).
 - **Autres pièces sans hélice** : textes recherchés de nouveau, aucune autre taille oubliée.
 - Manta 5 SE et SE V2, liste du porteur et façon de lire les pages : écrits plus haut.
 

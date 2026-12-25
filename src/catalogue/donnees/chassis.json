@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.7",
+  "versionCatalogue": "2026.12.8",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -2013,12 +2013,13 @@
         "helice_max_po": 3.5,
         "entraxe_moteur_mm": [9, 9],
         "autres_entraxes_moteur_mm": [[12, 12]],
-        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]]
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
       },
       "source": {
         "type": "boutique",
         "url": "https://rotorvillage.ca/rvs-smolyeet35-v2-frame-kit/",
-        "remarque": "Pesé avec toutes ses pièces en TPU et la visserie. Hélice annoncée de 3 à 3,5 pouces. Caméra « Micro size or DJI HD FPV Camera », nano avec un adaptateur : champ non saisi. La boutique classe la pièce en « Camera width: 19mm, 20mm ».",
+        "remarque": "Pesé avec toutes ses pièces en TPU et la visserie. Hélice annoncée de 3 à 3,5 pouces. Caméra : « Micro size or DJI HD FPV Camera » dans le texte, « Camera width: 19mm, 20mm » en bas de page ; nano avec un adaptateur.",
         "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
