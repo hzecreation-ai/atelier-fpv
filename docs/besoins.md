@@ -230,10 +230,12 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 **SAV-1 (M)** — En tant que pilote, je veux **exporter toutes mes données dans un fichier**, afin de ne rien perdre si je change de téléphone.
 - Un seul fichier contient pièces ajoutées, builds, quads, batteries et historiques.
 - Je choisis où l'envoyer (fichiers du téléphone, mail à moi-même, cloud personnel) via le partage du téléphone.
+- Si une donnée ou une photo ne peut pas y entrer, la sauvegarde est créée quand même, l'appli dit ce qui manque et le fichier le note (PO, 2026-12-25) [P].
 
 **SAV-2 (M)** — Je veux **importer** ce fichier, afin de retrouver mes données.
 - Avant d'écraser des données existantes, l'appli demande confirmation.
-- Un fichier abîmé ou d'une autre appli est refusé avec un message clair, sans rien effacer.
+- Un fichier illisible ou d'une autre appli est refusé avec un message clair, sans rien effacer.
+- Si le fichier est lisible mais que certaines données sont abîmées, l'appli propose d'importer le reste : elle dit d'abord ce qui manquera, et n'écrit rien sans confirmation. Aucune donnée abîmée n'est devinée ; une batterie dont l'état est inconnu n'est pas importée (PO, 2026-12-25) [P].
 
 **SAV-3 (S)** — Je veux un rappel de sauvegarde (ex. tous les mois), afin de ne pas oublier.
 
