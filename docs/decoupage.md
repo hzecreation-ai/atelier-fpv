@@ -30,7 +30,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 |---|---|---|
 | P1 — Calculateur de build | 015, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
 | P2 — Atelier (fiches quad) | 020a, 020, 021, 022 | 023 « rendre visible l'atelier » |
-| P3 — Batteries | 024, 025, 026, 027, 028, 029 | 030 « rendre visible les batteries » |
+| P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029 | 030 « rendre visible les batteries » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
 Une fonction en cours est **visible dans Expo Go** (pour tes essais) mais **cachée dans une version diffusée** jusqu'à son ticket « rendre visible » (ADR 0010).
@@ -189,26 +189,35 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 ### Étapes 6 à 8 — Batteries (parent P3)
 
-**024 — Mes batteries : enregistrer, série, états, tri** (M) — Écran : oui
+Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a, sans écran, avance à part.
+
+**024 — Mes batteries : enregistrer, série, états, tri** (plus de M, en deux sous-tickets) — Écran : oui
+- **024a** (M) : liste, tri, ajout d'une batterie ou d'une série, type de batterie facultatif.
+- **024b** (M) : fiche, choix de l'état, modifier, supprimer. Dépend de 024a.
 - Aide au choix de l'état : `glossaire.batterie_gonflee` (besoins §6.6).
-- US : BAT-1, BAT-4, BAT-7. Dépend de : 012, 009, 010. **Parallèle avec toute l'étape 4 et 5.**
+- US : BAT-1, BAT-4, BAT-7. Dépend de : 012, 009, 010, 035, 037, 047 (type de batterie). **Parallèle avec toute l'étape 4 et 5.** Fiche : `docs/tickets/024-mes-batteries.md`.
 
 **025 — Planche A4 de QR codes (PDF)** (M) — Écran : oui (écran + mise en page du PDF)
 - But : choix des batteries, planche 15 mm avec numéros, partage/impression ; essai d'impression réel par le porteur.
-- US : BAT-2. Dépend de : 024.
+- Livre la liste à cocher, réutilisée par le 027c.
+- US : BAT-2. Dépend de : 024. Fiche : `docs/tickets/025-planche-qr.md`.
 
 **026 — Scanner et « +1 cycle »** (M) — Écran : oui
 - But : bouton Scanner dans l'onglet Batteries, caméra, fiche ouverte, +1 / -1, saisie facultative (quad, durée, tension) ; objectif < 5 s.
-- US : BAT-3. Dépend de : 024, 035. **Parallèle avec 025.**
+- Le bouton de charge de la fiche arrive au 027b.
+- US : BAT-3. Dépend de : 024, 035, 037. **Parallèle avec 025.** Fiche : `docs/tickets/026-scanner-cycle.md`.
 
-**027 — Chargée / stockage et rappel de stockage** (M) — Écran : oui
+**027 — Chargée / stockage et rappel de stockage** (trois sous-tickets) — Écran : oui
+- **027a** (S, sans écran) : planification des rappels. Dépend de 010, 035, 037.
+- **027b** (M) : bouton de charge dans la fiche, autorisation, réglage du délai. Dépend de 024 et 027a.
+- **027c** (S) : écran ouvert par la notification et marquage de plusieurs batteries d'un coup. Dépend de 025 et 027b.
 - But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (de 1 à 7, 2 par défaut).
 - Aide du réglage : `glossaire.tension_stockage` (besoins §6.6).
-- US : BAT-5. Dépend de : 024, 010, 035. **Parallèle avec 025, 026.**
+- US : BAT-5. **027b en parallèle avec 025 et 026.** Fiche : `docs/tickets/027-stockage-rappel.md`.
 - Limite relevée au 037 : si l'heure du téléphone est corrigée sans rouvrir l'appli, les notifications restent planifiées à la mauvaise date jusqu'à la prochaine ouverture. À écrire dans la fiche, et à replanifier à chaque ouverture. Afficher aussi les batteries à l'état illisible, qui n'ont plus de rappel.
 
 **028 — Résistance interne** (S) — Écran : oui
-- US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.**
+- US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.** Fiche : `docs/tickets/028-resistance-interne.md`.
 
 **029 — Batteries d'un quad** (S) — Écran : oui
 - US : QUAD-4. Dépend de : 024, 020.

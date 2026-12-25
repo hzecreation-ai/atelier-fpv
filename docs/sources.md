@@ -91,6 +91,8 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 - HobbyKing, lipo gonflée : quand la retirer : https://hobbyking.com/jp_jp/blog/swollen-puffy-lipo-when-to-retire
 - HobbyKing, consignes de sécurité batteries (LiHV, LiFePO4 : tension de stockage du fabricant) : https://hobbyking.com/battery-safety-guidelines
 - Oscar Liang, Li-ion en long range (décharge jusqu'à ≈ 3,0–2,8 V par élément ; stockage ≈ 3,8 V ; C bien plus faible que les lipo) : https://oscarliang.com/li-ion-battery-long-range/
+- CNHL (fabricant de batteries), résistance interne (mesurer au même niveau de charge, de préférence pleine, et batterie revenue à température ambiante ; une batterie chaude donne une valeur plus basse ; ne parle pas du choix du chargeur ; consulté le 2026-12-25) : https://chinahobbyline.com/blogs/news/lipo-internal-resistance-explained
+- SkyRC, notice de l'appareil de mesure i-Meter, copie hébergée par un tiers (résistance plus basse près de la pleine charge, mauvaise près de 0 °C ; consulté le 2026-12-25) : https://www.manualsdir.com/manuals/741851/skyrc-multimeter.html?page=9
 
 ## Registre des règles métier
 
@@ -120,6 +122,13 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | 010, 024 (BAT-4) | non |
 | Import d'une sauvegarde : même batterie, états différents | l'état le plus prudent est gardé (Bonne, puis À surveiller, puis Gonflée ou Retirée) et annoncé avant et après ; entre Gonflée et Retirée, celui du fichier | [P] | choix du projet, d'après la règle « ne plus recharger » (iFlight, HobbyKing) | 031 (SAV-2) | non |
 | Rappel de sauvegarde | actif au départ ; 30 jours après la dernière sauvegarde notée, sinon après la première donnée ; vers 18 h, sans relance entre deux | [P] | choix du projet ; « tous les mois » : besoins, SAV-3 | 032 (SAV-3) | non |
+| Quitter « Gonflée », ou quitter « Retirée » ou un état illisible après avoir été gonflée | confirmation ; « une batterie qui a gonflé reste abîmée » | [P] | choix prudent, d'après « ne plus l'utiliser » (iFlight, HobbyKing) | 024 (BAT-4) | non |
+| Batterie à l'état illisible | ni cycle, ni charge, ni stockage, ni mesure, ni QR code avant le choix de l'état ; toujours signalée | [P] | choix du projet : elle est peut-être gonflée | 024 à 028 | non |
+| Ajout en série | 1 à 20 batteries | [P] | choix du projet | 024 (BAT-1) | non |
+| Tension au repos saisie | refusée au-dessus de 4,5 V par élément | [P] | au-dessus d'une LiHV pleine (4,35 V) : presque toujours la tension totale | 026 (BAT-3) | non |
+| Étiquettes découpées avant la pose | consigne dans l'appli et sur la planche | [P] | choix prudent, d'après « ne pas percer » (iFlight) | 025 (BAT-2) | non |
+| Comparer des résistances internes | même niveau de charge, batterie à température ambiante [F] ; même chargeur [P] ; aucun seuil ni jugement [P] | [F] et [P] | CNHL, SkyRC | 028 (BAT-6) | non |
+| Résistance interne d'une gonflée ou d'une retirée | aucune nouvelle mesure | [P] | choix du projet, d'après « ne plus recharger » (iFlight, HobbyKing) | 028 (BAT-6) | non |
 | Facteurs de style de vol (section 7) | calme 1,2 ; freestyle 2 ; course 3 (D11, conservés) | [P] | décision du porteur, à caler avec ses vols | 003 (CAL-4) | non |
 | Fourchette du temps de vol | tableau : − 25 / + 15 % ; sous la première mesure : − 25 / + 30 % ; repli : ± 50 % | [P] | choix du projet ; ± 15 % et 50 % : ordres de grandeur annoncés par eCalc ; bas élargi car vidéo et FC ne sont pas comptés et le banc est optimiste (Unmanned Tech) | 003 (CAL-4) | non |
 | Courant sous la première mesure du tableau | droite depuis (0 g, 0 A) | [P] | choix prudent, comparé aux tableaux T-Motor P2207 V3 et M1002 | 003 (CAL-4) | non |
