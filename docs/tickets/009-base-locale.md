@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : socle de CAT-2, CAL-1, QUAD-*, BAT-*. Dépend de : 001.
 - Branche : `feature/009-base-locale`
-- Statut : **en revue**
+- Statut : **terminé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
