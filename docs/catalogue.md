@@ -21,7 +21,7 @@ Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire
 |---|---|
 | `id` | `categorie-marque-modele`, minuscules, chiffres et tirets. **Ne change jamais** : les builds y renvoient. |
 | `nom`, `marque` | Nom sans la marque (la recherche porte sur les deux). |
-| `classes` | `5po`, `3.5po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. |
+| `classes` | `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, comme les repères KV. |
 | `poids_g` | Obligatoire, pour **une** unité (un moteur, une hélice). Poids non publié : la pièce n'entre pas au catalogue. |
 | `retiree` | `true` pour ne plus proposer une pièce. On ne supprime jamais une pièce livrée. |
 
