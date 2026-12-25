@@ -139,5 +139,16 @@
     "avertissement": {
       "general": "Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
     }
+  },
+  "sauvegarde": {
+    "refus": {
+      "trop_gros": "Ce fichier est trop gros pour que l'appli puisse le lire. Tes données n'ont pas changé.",
+      "illisible": "Ce fichier est abîmé ou incomplet : l'appli ne peut pas le lire. Si tu as une autre copie de ta sauvegarde, essaie-la. Tes données n'ont pas changé.",
+      "autre_appli": "Ce fichier n'est pas une sauvegarde d'Atelier FPV. Choisis un fichier dont le nom contient « atelierfpv ». Tes données n'ont pas changé.",
+      "version_recente": "Cette sauvegarde vient d'une version plus récente de l'appli. Mets l'appli à jour, puis réessaie. Tes données n'ont pas changé."
+    },
+    "export": {
+      "trop_gros": "Sauvegarde impossible : tes données dépassent la taille maximale du fichier. Rien n'a été effacé."
+    }
   }
 }
