@@ -257,7 +257,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/XING-E-Pro-2306-4S-6S-FPV-Motor-pro1565",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2306-1700KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "KV non saisi : la page dit 1700KV dans les options et 1750KV dans les caractéristiques. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
+        "remarque": "KV non saisi : la page dit 1700KV dans les options et 1750KV dans les caractéristiques. Hélice d'essai « GEMFAN 51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -294,7 +294,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/XING-E-Pro-2306-4S-6S-FPV-Motor-pro1565",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2306-2450KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 4 déduit de « Input Volts 16.8V ». tension_v : tension relevée au point 100 %.",
+        "remarque": "Hélice d'essai « GEMFAN 51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 4 déduit de « Input Volts 16.8V ». tension_v : tension relevée au point 100 %.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -331,7 +331,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/xing-e-pro-2207-2-6s-fpv-nextgen-motor-pro874",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2207-1800.png"],
-        "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 6 déduit de l'essai à 24 V et du nom « 2-6S ».",
+        "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 6 déduit de « Input Volts 24V » et du nom « 2-6S ».",
         "verifie_le": "2026-12-25"
       }
     },
@@ -368,7 +368,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/xing-e-pro-2207-2-6s-fpv-nextgen-motor-pro874",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2207-2450KV.png"],
-        "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 4 déduit de l'essai à 16 V.",
+        "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 4 déduit de « Input Volts 16V » ; la page s'appelle « 2-6S », 4 est le choix prudent. À 100 %, le rapport imprime 570,9 W alors que 36,68 A x 16 V font 587 W : incohérence du fabricant, courant imprimé conservé.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -405,7 +405,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/xing-e-pro-2207-2-6s-fpv-nextgen-motor-pro874",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING-E-Pro-2207-2750KV.png"],
-        "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 4 déduit de l'essai à 16 V.",
+        "remarque": "Hélice d'essai notée « 5.1x3.1x3 », sans marque : dimensions reprises telles quelles. s_max 4 déduit de « Input Volts 16V » ; la page s'appelle « 2-6S », 4 est le choix prudent.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -442,7 +442,7 @@
         "type": "fabricant",
         "url": "https://shop.iflight.com/XING2-2506-FPV-Long-Range-Motor-Black-Pro1748",
         "urls_complementaires": ["https://shop.iflight.com/image/catalog/TEST%20REPORT/XING2-2506-1850KV.png", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
+        "remarque": "Hélice d'essai « GEMFAN 51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. s_max 6 déduit de « Input Volts 25.2V ». tension_v : tension relevée au point 100 %.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -786,7 +786,6 @@
         "taille": "2406",
         "kv": 2050,
         "entraxe_mm": [16, 16],
-        "courant_max_a": 45,
         "s_max": 6,
         "poussee": [
           {
@@ -825,7 +824,7 @@
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/axisflying-fpv-brushless-motor-c246-2406-for-5-6-of-freestyle-sbang-cinematic-shooting-drone",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2605/28/photo/c251fe7ae3b14d62e8c405ea3b599355.png", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Entraxe d'après « 4*M3 (Φ16mm) », s_max d'après la batterie annoncée 6S. « HQ J37 » : HQProp Juicy J37 4.9x3.7x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. Courant maximal annoncé « environ 45 A » pour la gamme. tension_v : tension relevée au point 100 %.",
+        "remarque": "Entraxe d'après « 4*M3 (Φ16mm) », s_max d'après la batterie annoncée 6S. « HQ J37 » : HQProp Juicy J37 4.9x3.7x3. Hélice d'essai « GF51466 » rapprochée de la Gemfan Hurricane MCK 51466-3 ; la V2 a les mêmes dimensions en boutique. Courant maximal non saisi : publié pour la gamme (« environ 45 A »), pas pour ce KV, dont l'essai atteint 46,57 A. tension_v : tension relevée au point 100 %.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -904,7 +903,7 @@
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/c227-5-inch-c2207-1960kv-brushless-motor",
         "urls_complementaires": ["https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/08/photo/C22705.jpg"],
-        "remarque": "Caractéristiques lues sur l'image de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Hélice d'essai notée « 5*5 » tripale, sans marque : dimensions reprises telles quelles. tension_v : tension relevée au point 100 %.",
+        "remarque": "Caractéristiques lues sur l'image de la fiche : entraxe d'après le cercle Ø16 à 4 trous M3. Plage S : la fiche et l'image disent « 4-6S », le titre de la page « 6-8S » ; fiche retenue. Hélice d'essai notée « 5*5 » tripale, sans marque : dimensions reprises telles quelles. tension_v : tension relevée au point 100 %.",
         "verifie_le": "2026-12-25"
       }
     },

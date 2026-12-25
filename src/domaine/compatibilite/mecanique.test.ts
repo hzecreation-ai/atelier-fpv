@@ -1,0 +1,265 @@
+import { buildCompatible, NOMBRES_ILLISIBLES } from '../../../tests/jeux/compatibilite';
+
+import { controlerCamera, controlerEntraxeMoteur, controlerEntraxePile, controlerHelice } from './mecanique';
+
+const formats = (...noms: string[]) => noms.map((nom) => ({ cle: `cal.format_camera.${nom}`, parametres: {} }));
+const entraxe = (largeur_mm: number, longueur_mm: number) => ({ cle: 'cal.entraxe', parametres: { largeur_mm, longueur_mm } });
+
+/** Entraxes qui ne sont pas une donnée. */
+const ENTRAXES_ILLISIBLES: [string, unknown][] = [
+  ['absent', undefined],
+  ['null', null],
+  ['un seul côté', [16]],
+  ['trois côtés', [16, 16, 16]],
+  ['NaN', [16, Number.NaN]],
+  ['négatif', [-16, -16]],
+  ['en texte', '16x16'],
+  ['textes', ['16', '16']],
+  ['nombre seul', 16],
+];
+
+describe('contrôle 1 : hélice et châssis', () => {
+  const controler = (helice_max_po: unknown, helice_conseillee_po: unknown, diametre_po: unknown) =>
+    controlerHelice(buildCompatible({ chassis: { helice_max_po, helice_conseillee_po }, helice: { diametre_po } }));
+
+  // Exemples du PO (ticket 005), puis limites exactes des deux côtés.
+  it.each([
+    [5.1, undefined, 5.1, 'ok', 'ok'],
+    [5.1, undefined, 5.2, 'orange', 'orange_max'],
+    [5, undefined, 5.1, 'orange', 'orange_max'],
+    [5.1, undefined, 5.5, 'rouge', 'rouge_max'],
+    [1.22, undefined, 1.26, 'rouge', 'rouge_max'],
+    [undefined, 5, 5, 'ok', 'ok'],
+    [undefined, 5, 5.1, 'non_verifie', 'non_verifie_conseillee'],
+    [undefined, 5, 5.15, 'non_verifie', 'non_verifie_conseillee'],
+    [undefined, 5, 5.5, 'orange', 'orange_conseillee'],
+    [undefined, 5, 6, 'rouge', 'rouge_conseillee'],
+    [undefined, 3.5, 3.6, 'non_verifie', 'non_verifie_conseillee'],
+    [undefined, 3.5, 4, 'rouge', 'rouge_conseillee'],
+    [5.1, 5, 5.1, 'ok', 'ok'],
+    [undefined, undefined, 5.1, 'non_verifie', 'non_verifie'],
+    [5.1, undefined, 3, 'ok', 'ok'],
+    [5, undefined, 5.01, 'orange', 'orange_max'],
+    [5, undefined, 5.15, 'orange', 'orange_max'],
+    [5, undefined, 5.151, 'rouge', 'rouge_max'],
+    [undefined, 5, 5.01, 'non_verifie', 'non_verifie_conseillee'],
+    [undefined, 5, 5.151, 'orange', 'orange_conseillee'],
+    [undefined, 5, 5.501, 'rouge', 'rouge_conseillee'],
+  ])('max %s, conseillée %s, hélice %s : %s (%s)', (max, conseillee, helice, niveau, cle) => {
+    const verdict = controler(max, conseillee, helice);
+    expect(verdict).toMatchObject({ niveau, message: { cle: `cal.helice.${cle}` } });
+    if (cle !== 'non_verifie') {
+      expect(verdict.message.parametres).toEqual({ helice, chassis: max ?? conseillee });
+    }
+  });
+
+  it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {
+    expect(controler(5.1, 5, valeur)).toMatchObject({
+      niveau: 'non_verifie', message: { cle: 'cal.helice.non_verifie' }, manquants: [{ role: 'helice', donnee: 'diametre_po' }],
+    });
+    expect(controler(valeur, undefined, 5.1)).toMatchObject({ niveau: 'non_verifie', manquants: [{ role: 'chassis', donnee: 'taille_helice' }] });
+    expect(controler(undefined, valeur, 5.1).niveau).toBe('non_verifie');
+  });
+
+  it('maximum illisible : la taille conseillée ne le remplace pas ; maximum absent ou null : si', () => {
+    expect(controler(Number.NaN, 5, 5)).toMatchObject({ niveau: 'non_verifie', message: { cle: 'cal.helice.non_verifie' } });
+    expect(controler(null, 5, 5).niveau).toBe('ok');
+  });
+
+  it('pièces absentes : non vérifié', () => {
+    expect(controlerHelice(buildCompatible({ chassis: null, helice: null })).manquants).toEqual([
+      { role: 'chassis', donnee: 'piece' }, { role: 'helice', donnee: 'piece' },
+    ]);
+  });
+});
+
+describe('contrôle 2 : entraxe du moteur', () => {
+  const controler = (chassis: object, moteur: unknown) =>
+    controlerEntraxeMoteur(buildCompatible({ chassis, moteur: { entraxe_mm: moteur } }));
+
+  it.each([
+    ['même entraxe', [16, 16], undefined, [16, 16], 'ok'],
+    ['autre entraxe accepté', [16, 16], [[19, 19]], [19, 19], 'ok'],
+    ['côtés inversés', [16, 19], undefined, [19, 16], 'ok'],
+    ['différent', [16, 16], undefined, [19, 19], 'rouge'],
+    ['différent de tous', [16, 16], [[19, 19]], [12, 12], 'rouge'],
+    ['un seul côté différent', [16, 16], undefined, [16, 19], 'rouge'],
+    // Tolérance de 0,5 mm par dimension, limite comprise.
+    ['0,5 mm de plus', [16, 16], undefined, [16.5, 16.5], 'orange'],
+    ['0,5 mm de moins', [16, 16], undefined, [15.5, 15.5], 'orange'],
+    // En virgule flottante, 16,1 − 15,6 vaut un peu plus que 0,5.
+    ['limite avec décimales', [15.6, 15.6], undefined, [16.1, 16.1], 'orange'],
+    ['0,51 mm de plus', [16, 16], undefined, [16.51, 16.51], 'rouge'],
+    ['0,51 mm de moins', [16, 16], undefined, [15.49, 15.49], 'rouge'],
+    ['une seule dimension hors tolérance', [16, 16], undefined, [16, 16.6], 'rouge'],
+    ['proche d’un autre entraxe', [16, 16], [[19, 19]], [19.3, 19.3], 'orange'],
+    // Dimensions prises sur des entraxes carrés du châssis, exactement.
+    ['16 × 19 sur 16 et 19 carrés', [16, 16], [[19, 19]], [19, 16], 'orange'],
+    ['16 × 19 sur 16 et 19,1 carrés', [16, 16], [[19.1, 19.1]], [16, 19], 'rouge'],
+    ['12 × 16 sur 16 × 19 et 12 carré', [16, 19], [[12, 12]], [12, 16], 'rouge'],
+  ])('%s : %s + %s, moteur %s → %s', (_cas, entraxe_moteur_mm, autres_entraxes_moteur_mm, moteur, niveau) => {
+    expect(controler({ entraxe_moteur_mm, autres_entraxes_moteur_mm }, moteur).niveau).toBe(niveau);
+  });
+
+  it('cite les entraxes du moteur et du châssis', () => {
+    expect(controler({ autres_entraxes_moteur_mm: [[19, 19]] }, [12, 12]).message).toEqual({
+      cle: 'cal.entraxe_moteur.different', parametres: {},
+      textes: { moteur: [entraxe(12, 12)], chassis: [entraxe(16, 16), entraxe(19, 19)] },
+    });
+  });
+
+  it.each(ENTRAXES_ILLISIBLES)('entraxe %s : non vérifié', (_cas, valeur) => {
+    expect(controler({}, valeur)).toMatchObject({ niveau: 'non_verifie', manquants: [{ role: 'moteur', donnee: 'entraxe_mm' }] });
+    expect(controler({ entraxe_moteur_mm: valeur }, [16, 16])).toMatchObject({
+      niveau: 'non_verifie', manquants: [{ role: 'chassis', donnee: 'entraxe_moteur_mm' }],
+    });
+  });
+
+  it('liste du châssis en partie illisible : ok si un entraxe lisible convient, sinon non vérifié', () => {
+    const chassis = { autres_entraxes_moteur_mm: [[19, Number.NaN]] };
+    expect(controler(chassis, [16, 16]).niveau).toBe('ok');
+    expect(controler(chassis, [19, 19]).niveau).toBe('non_verifie');
+    expect(controler({ autres_entraxes_moteur_mm: '19x19' }, [19, 19]).niveau).toBe('non_verifie');
+    expect(controler({ autres_entraxes_moteur_mm: null }, [19, 19]).niveau).toBe('rouge');
+    expect(controler({ entraxe_moteur_mm: undefined, autres_entraxes_moteur_mm: [[19, 19]] }, [16, 16]).niveau).toBe('non_verifie');
+  });
+
+  it('pièces absentes : non vérifié', () => {
+    expect(controlerEntraxeMoteur(buildCompatible({ chassis: null, moteur: null }))).toMatchObject({
+      niveau: 'non_verifie', manquants: [{ role: 'chassis', donnee: 'piece' }, { role: 'moteur', donnee: 'piece' }],
+    });
+  });
+});
+
+describe('contrôle 3 : entraxe de la pile', () => {
+  const PILE = 'cal.entraxe_pile';
+
+  it.each([
+    ['tout correspond', {}, 'ok', 'ok'],
+    ['ESC différent', { esc: { entraxe_mm: [25.5, 25.5] } }, 'rouge', 'different'],
+    ['FC différent', { fc: { entraxe_mm: [25.5, 25.5] } }, 'rouge', 'different'],
+    ['FC 0,5 mm plus grand', { fc: { entraxe_mm: [31, 31] } }, 'ok', 'ok'],
+    ['FC 0,5 mm plus petit', { fc: { entraxe_mm: [30, 30] } }, 'ok', 'ok'],
+    ['FC 0,51 mm plus grand', { fc: { entraxe_mm: [31.01, 31.01] } }, 'rouge', 'different'],
+    ['FC 0,51 mm plus petit', { fc: { entraxe_mm: [29.99, 29.99] } }, 'rouge', 'different'],
+    // Chacune à 0,5 mm du châssis, mais à 1 mm l'une de l'autre.
+    ['FC 31, ESC 30', { fc: { entraxe_mm: [31, 31] }, esc: { entraxe_mm: [30, 30] } }, 'orange', 'cartes_differentes'],
+    ['FC 20, ESC 30,5', { fc: { entraxe_mm: [20, 20] } }, 'orange', 'cartes_differentes'],
+    ['pas de VTX', { vtx: null }, 'ok', 'ok'],
+    ['ESC absent', { esc: null }, 'non_verifie', 'non_verifie'],
+    ['ESC intégré au FC', { esc: null, fc: { roles_integres: ['esc'] } }, 'ok', 'ok'],
+    ['AIO différente', { esc: null, vtx: null, fc: { entraxe_mm: [25.5, 25.5], roles_integres: ['esc', 'vtx'] } }, 'rouge', 'different'],
+  ])('%s', (_cas, modifs, niveau, cle) => {
+    expect(controlerEntraxePile(buildCompatible(modifs))).toMatchObject({ niveau, message: { cle: `${PILE}.${cle}` } });
+  });
+
+  it.each(ENTRAXES_ILLISIBLES)('VTX, entraxe %s : ni remarque ni donnée manquante', (_cas, entraxe_mm) => {
+    expect(controlerEntraxePile(buildCompatible({ vtx: { entraxe_mm } }))).toMatchObject({ niveau: 'ok', complements: [], manquants: [] });
+  });
+
+  it('VTX différent : remarque au-delà de 0,5 mm, quel que soit le niveau, jamais si le châssis est mal connu', () => {
+    const cles = (modifs: Parameters<typeof buildCompatible>[0]) => {
+      const { niveau, complements } = controlerEntraxePile(buildCompatible(modifs));
+      return [niveau, ...(complements ?? []).map((c) => c.cle)];
+    };
+    const vtx = { entraxe_mm: [25.5, 25.5] };
+    expect(cles({ vtx })).toEqual(['ok', `${PILE}.vtx_different`]);
+    expect(cles({ vtx: { entraxe_mm: [20.5, 20.5] } })).toEqual(['ok']);
+    expect(cles({ vtx, fc: { entraxe_mm: undefined } })).toEqual(['non_verifie', `${PILE}.vtx_different`]);
+    expect(cles({ vtx, fc: { entraxe_mm: [20, 20] } })).toEqual(['orange', `${PILE}.vtx_different`]);
+    expect(cles({ vtx, chassis: { entraxes_pile_mm: undefined } })).toEqual(['non_verifie']);
+  });
+
+  it('cartes différentes : cite les deux entraxes ; rien si l’une est inconnue ou intégrée', () => {
+    const fc = { entraxe_mm: [20, 20] };
+    expect(controlerEntraxePile(buildCompatible({ fc })).message).toEqual({
+      cle: `${PILE}.cartes_differentes`, parametres: {}, textes: { fc: [entraxe(20, 20)], esc: [entraxe(30.5, 30.5)] },
+    });
+    expect(controlerEntraxePile(buildCompatible({ fc, esc: { entraxe_mm: undefined } })).niveau).toBe('non_verifie');
+    expect(controlerEntraxePile(buildCompatible({ esc: null, fc: { ...fc, roles_integres: ['esc'] } })).niveau).toBe('ok');
+  });
+
+  it('plusieurs pièces en cause : la plus grave d’abord, les autres en complément, manquants gardés', () => {
+    const verdict = controlerEntraxePile(
+      buildCompatible({ esc: { entraxe_mm: [25.5, 25.5] }, fc: { entraxe_mm: undefined }, vtx: { entraxe_mm: [16, 16] } }),
+    );
+    expect(verdict).toMatchObject({
+      niveau: 'rouge',
+      message: { cle: `${PILE}.different`, parametres: { piece: 'ESC' }, textes: { entraxe: [entraxe(25.5, 25.5)], chassis: [entraxe(20, 20), entraxe(30.5, 30.5)] } },
+      complements: [{ cle: `${PILE}.vtx_different` }],
+      manquants: [{ role: 'fc', donnee: 'entraxe_mm', nom: 'FC' }],
+    });
+  });
+
+  it.each(ENTRAXES_ILLISIBLES)('entraxe %s : non vérifié', (_cas, valeur) => {
+    for (const role of ['fc', 'esc'] as const) {
+      expect(controlerEntraxePile(buildCompatible({ [role]: { entraxe_mm: valeur } }))).toMatchObject({
+        niveau: 'non_verifie', manquants: [{ role, donnee: 'entraxe_mm' }],
+      });
+    }
+    for (const entraxes_pile_mm of [valeur, [valeur], []]) {
+      expect(controlerEntraxePile(buildCompatible({ chassis: { entraxes_pile_mm } }))).toMatchObject({
+        niveau: 'non_verifie', manquants: [{ role: 'chassis', donnee: 'entraxes_pile_mm' }],
+      });
+    }
+  });
+
+  it('liste du châssis en partie illisible : pas d’alerte inventée', () => {
+    const entraxes_pile_mm = [[30.5, 30.5], null];
+    const autres = { entraxe_mm: [25.5, 25.5] };
+    expect(controlerEntraxePile(buildCompatible({ chassis: { entraxes_pile_mm }, fc: autres, esc: autres })).niveau).toBe('non_verifie');
+    expect(controlerEntraxePile(buildCompatible({ chassis: { entraxes_pile_mm }, vtx: autres }))).toMatchObject({ niveau: 'ok', complements: [] });
+  });
+});
+
+describe('contrôle 7 : caméra et châssis', () => {
+  // Exemples du PO (ticket 005).
+  it.each([
+    [['micro'], 'micro', 'ok', 'ok'],
+    [['mini'], 'micro', 'orange', 'adaptateur'],
+    [['micro'], 'nano', 'orange', 'adaptateur'],
+    [['micro'], '20mm', 'orange', 'serree'],
+    [['micro', '20mm'], 'mini', 'orange', 'serree'],
+    [['micro'], 'mini', 'rouge', 'trop_large'],
+    [['micro'], 'standard', 'rouge', 'trop_large'],
+    [['nano'], 'micro', 'rouge', 'trop_large'],
+    [['nano', 'standard'], 'micro', 'orange', 'adaptateur'],
+    [undefined, 'micro', 'non_verifie', 'non_verifie'],
+  ])('châssis %s, caméra %s : %s', (formats_camera, format, niveau, cle) => {
+    const verdict = controlerCamera(buildCompatible({ chassis: { formats_camera }, camera: { format } }));
+    expect(verdict).toMatchObject({ niveau, message: { cle: `cal.camera.${cle}` } });
+    if (formats_camera) {
+      expect(verdict.message.textes).toEqual({ camera: formats(format), chassis: formats(...formats_camera) });
+    }
+  });
+
+  it.each([undefined, null, '', 'Micro', 'toString', 19, ['micro']])('format de caméra %j : non vérifié', (format) => {
+    expect(controlerCamera(buildCompatible({ camera: { format } }))).toMatchObject({
+      niveau: 'non_verifie', message: { cle: 'cal.camera.non_verifie_camera' }, manquants: [{ role: 'camera', donnee: 'format' }],
+    });
+  });
+
+  it.each([[[]], [null], ['micro'], [['toString']], [['nano', 'inconnu']]])('formats du châssis %j : non vérifié', (formats_camera) => {
+    expect(controlerCamera(buildCompatible({ chassis: { formats_camera } }))).toMatchObject({
+      niveau: 'non_verifie', message: { cle: 'cal.camera.non_verifie' }, manquants: [{ role: 'chassis', donnee: 'formats_camera' }],
+    });
+  });
+
+  it('liste en partie illisible mais format trouvé : ok', () => {
+    expect(controlerCamera(buildCompatible({ chassis: { formats_camera: ['micro', 'inconnu'] } })).niveau).toBe('ok');
+  });
+
+  it('ni caméra ni châssis : les deux messages', () => {
+    expect(controlerCamera(buildCompatible({ camera: null, chassis: null }))).toMatchObject({
+      message: { cle: 'cal.camera.non_verifie_camera' }, complements: [{ cle: 'cal.camera.non_verifie' }],
+      manquants: [{ role: 'camera', donnee: 'piece' }, { role: 'chassis', donnee: 'piece' }],
+    });
+  });
+
+  it('caméra intégrée au VTX : son format compte ; une caméra posée à part l’emporte', () => {
+    const vtx = { roles_integres: ['camera'], format: 'standard' };
+    expect(controlerCamera(buildCompatible({ camera: null, vtx })).niveau).toBe('rouge');
+    expect(controlerCamera(buildCompatible({ vtx })).niveau).toBe('ok');
+    expect(controlerCamera(buildCompatible({ camera: { format: undefined }, vtx })).niveau).toBe('non_verifie');
+  });
+});

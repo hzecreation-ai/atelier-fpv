@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Atelier FPV, logo provisoire, direction A">
+  <rect width="96" height="96" rx="10" fill="#121417"/>
+  <g fill="none" stroke="#4CC3FF" stroke-width="3">
+    <path d="M30 30L66 66M66 30L30 66"/>
+    <circle cx="30" cy="30" r="12"/>
+    <circle cx="66" cy="30" r="12"/>
+    <circle cx="30" cy="66" r="12"/>
+    <circle cx="66" cy="66" r="12"/>
+    <rect x="42" y="42" width="12" height="12" fill="#121417"/>
+  </g>
+  <path d="M48 5v8M48 83v8M5 48h8M83 48h8" stroke="#4CC3FF" stroke-width="2"/>
+</svg>

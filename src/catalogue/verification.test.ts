@@ -36,6 +36,32 @@ describe('catalogue livré avec l’appli', () => {
     expect(orphelins).toEqual([]);
   });
 
+  // Attrape une virgule décalée ou deux colonnes inversées ; les essais lus vont de 1,1 à 4,4 g/W.
+  it('a, à chaque mesure de poussée, un rendement plausible (1 à 6 g/W)', () => {
+    const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
+    const mesures = pieces.flatMap((p) =>
+      p.categorie === 'moteur'
+        ? (p.caracteristiques.poussee ?? []).flatMap(({ s, tension_v = 4 * s, points }) =>
+            points.map((m) => ({ id: p.id, gaz_pct: m.gaz_pct, g_par_w: m.poussee_g / (m.courant_a * tension_v) })),
+          )
+        : [],
+    );
+    expect(mesures.length).toBeGreaterThan(0);
+    expect(mesures.filter(({ g_par_w }) => g_par_w < 1 || g_par_w > 6)).toEqual([]);
+  });
+
+  // Un ESC choisi sur ce courant serait jugé suffisant à tort : ne pas saisir le courant de la fiche.
+  it('n’annonce jamais un courant maximal inférieur à l’essai du même moteur', () => {
+    const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
+    const sousEstimes = pieces.flatMap((p) => {
+      if (p.categorie !== 'moteur' || p.caracteristiques.courant_max_a === undefined) return [];
+      const { courant_max_a, poussee = [] } = p.caracteristiques;
+      const essai_a = Math.max(0, ...poussee.flatMap(({ points }) => points.map((m) => m.courant_a)));
+      return essai_a > courant_max_a ? [`${p.id} : essai à ${essai_a} A, annoncé ${courant_max_a} A`] : [];
+    });
+    expect(sousEstimes).toEqual([]);
+  });
+
   it('affiche les points à relire, sans échouer', () => {
     const avertissements = avertissementsCatalogue(FICHIERS_CATALOGUE);
     if (avertissements.length > 0) console.warn(`Catalogue, à relire :\n${avertissements.join('\n')}`);

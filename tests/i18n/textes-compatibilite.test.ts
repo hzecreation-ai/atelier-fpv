@@ -1,0 +1,167 @@
+/**
+ * @jest-environment node
+ *
+ * Textes des contrôles de compatibilité : ceux du product-owner sont repris mot pour mot de
+ * `docs/besoins.md`, et chaque message rendu par le moteur s'affiche sans trou.
+ */
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import { i18n } from '@/i18n';
+import fr from '@/i18n/fr.json';
+import { traduireMessage } from '@/i18n/messages';
+
+import { buildComplet, tableau } from '../jeux/builds';
+import { avecBatteries, buildCompatible } from '../jeux/compatibilite';
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
+
+/** Espaces insécables des nombres ramenées à des espaces simples. */
+const lisible = (texte: string) => texte.replace(/\s/g, ' ');
+
+const BUILDS = {
+  compatible: buildCompatible(),
+  vide: buildComplet({ lignes: [] }),
+  sansCaracteristiques: buildComplet(),
+  rouge: buildCompatible({
+    helice: { diametre_po: 5.5 },
+    moteur: { entraxe_mm: [12, 12], s_max: 4, kv: 3000 },
+    fc: { entraxe_mm: [25.5, 25.5], s_min: 8, s_max: undefined },
+    vtx: { entraxe_mm: [16, 16], s_min: 4, s_max: 4 },
+    esc: { courant_continu_a: 30, s_min: undefined, s_max: 4 },
+    camera: { format: 'standard' },
+    batterie: { s: 6, c: 45 },
+  }),
+  orange: buildCompatible({
+    helice: { diametre_po: 5.2 },
+    moteur: { kv: 2200, poussee: undefined },
+    esc: { courant_continu_a: 50 },
+    vtx: { s_min: undefined, s_max: undefined, tension_min_v: 7, tension_max_v: 25 },
+    camera: { format: 'mini' },
+  }),
+  proches: buildCompatible({
+    fc: { entraxe_mm: [20, 20] },
+    moteur: { entraxe_mm: [16.5, 16.5], s_min: 7, s_max: 8 },
+    esc: { s_max: undefined, tension_max_v: 25.2 },
+  }),
+  plusieursBatteries: avecBatteries(2, { esc: { courant_continu_a: 30 } }),
+  mesurePartielle: buildCompatible({
+    moteur: { poussee: [tableau(5.1, 3.6, 3, 6, null)], courant_max_a: undefined }, esc: { courant_continu_a: 8 },
+  }),
+  conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
+  conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
+  conseilleeNonVerifiee: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 5 }, batterie: { s: 5 } }),
+  whoop: buildCompatible({
+    helice: { diametre_po: 1.22 },
+    batterie: { s: 1 },
+    vtx: { s_min: undefined, s_max: undefined, tension_min_v: 5, tension_max_v: 5 },
+    esc: { s_min: undefined, s_max: undefined, tension_min_v: 7 },
+    fc: { s_min: undefined, s_max: undefined, tension_max_v: 3 },
+  }),
+};
+
+const resultats = Object.values(BUILDS).flatMap((build) => controlerCompatibilite(build));
+const messages = resultats.flatMap((r) => [r.message, ...r.complements]);
+const textesDe = (nom: keyof typeof BUILDS) =>
+  controlerCompatibilite(BUILDS[nom]).flatMap((r) => [r.message, ...r.complements]).map((m) => lisible(traduireMessage(i18n.t, m)));
+
+/** Blocs de `cal` propres aux contrôles : un par contrôle, et un commun à ceux de la batterie. */
+const BLOCS = ['batteries', 'helice', 'entraxe_moteur', 'entraxe_pile', 'esc', 'elements', 'kv', 'camera', 'decharge'] as const;
+const clesMessages = BLOCS.flatMap((bloc) => Object.keys(fr.cal[bloc]).map((cle) => `cal.${bloc}.${cle}`));
+
+describe('messages des contrôles', () => {
+  it('les builds d’essai couvrent toutes les clés de message, sans clé inconnue ni inutilisée', () => {
+    expect([...new Set(messages.map((m) => m.cle))].sort()).toEqual([...clesMessages].sort());
+  });
+
+  it('tous les messages s’affichent sans trou', () => {
+    for (const message of messages) {
+      for (const { cle } of [message, ...Object.values(message.textes ?? {}).flat()]) {
+        expect([cle, i18n.exists(cle)]).toEqual([cle, true]);
+      }
+      expect(traduireMessage(i18n.t, message)).not.toMatch(/\{\{|undefined|NaN|\[object|cal\./);
+    }
+  });
+
+  it('chaque donnée manquante a son nom', () => {
+    for (const { role, donnee } of resultats.flatMap((r) => r.manquants)) {
+      expect([role, i18n.exists(`cal.role.${role}`)]).toEqual([role, true]);
+      expect([donnee, i18n.exists(`cal.donnee.${donnee}`)]).toEqual([donnee, true]);
+    }
+  });
+
+  it('écrit les nombres à la française et assemble les listes', () => {
+    expect(textesDe('orange')).toEqual(expect.arrayContaining([
+      'Tes hélices (5,2 pouces) dépassent un peu le maximum annoncé pour ce châssis (5,1 pouces). Vérifie qu\'elles ne touchent ni le châssis ni les autres hélices.',
+      'Caméra mini (21 mm) un peu plus large que ce que prévoit le châssis (micro (19 mm), 20 mm). Elle peut ne pas entrer : vérifie la largeur acceptée sur la fiche du châssis.',
+      'Pleine ou en fin de vol, ta batterie 6S sort un peu de ce que « VTX » accepte (7 à 25 V). Cette pièce risque de s\'abîmer ou de s\'éteindre. Vérifie sur la fiche du fabricant qu\'elle est prévue pour une batterie 6S.',
+    ]));
+    expect(textesDe('orange').find((t) => t.startsWith('KV élevé'))).toContain('hélices de 5,2 pouces en 6S : le repère courant est 1 700–2 100 KV.');
+    expect(textesDe('rouge').find((t) => t.startsWith('Les trous de « FC »'))).toContain('(25,5 × 25,5 mm)');
+  });
+
+  it('aucune promesse ni point d’exclamation dans les textes ajoutés', () => {
+    for (const texte of BLOCS.flatMap((bloc) => Object.values(fr.cal[bloc]))) {
+      expect(texte).not.toMatch(/sans risque|garanti|\bsûre?s?\b|!/i);
+    }
+  });
+});
+
+describe('textes du product-owner (docs/besoins.md)', () => {
+  const besoins = readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8');
+  const tableaux = [...besoins.matchAll(/^\| `(cal\.(?:helice|camera|kv)\.\w+)` \| ([^|]*) \|\r?$/gm)];
+  const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
+  const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
+
+  it('les 16 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(16);
+  });
+
+  it.each(textes)('%s : repris mot pour mot', (cle, texte) => {
+    const [, bloc, nom] = cle.split('.');
+    const affiche = (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom];
+    expect(affiche.replace(/\{\{(\w+)(?:, number)?\}\}/g, '{$1}')).toBe(texte);
+  });
+
+  // Réponses du PO du 2026-12-25 : la fiche du ticket porte les textes exacts.
+  const fiche = readFileSync(`${process.cwd()}/docs/tickets/004-controles-compatibilite.md`, 'utf8');
+  const reponses = [...fiche.slice(fiche.indexOf('#### 9. Textes exacts')).matchAll(/^\| `(cal\.[\w.]+)` \| [^|]* \| (.*?) \|\r?$/gm)];
+
+  it('les 12 textes de la fiche sont repris mot pour mot', () => {
+    expect(reponses).toHaveLength(12);
+    for (const [, cle, texte] of reponses) {
+      const [, bloc, nom] = cle.split('.');
+      expect([cle, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([cle, texte]);
+    }
+  });
+
+  it('les 3 textes de la réponse à la revue sont repris mot pour mot', () => {
+    const revue = fiche.slice(fiche.indexOf('### Réponses du PO à la revue'));
+    const nouveaux = [...revue.matchAll(/^\| `cal\.(\w+)\.(\w+)` \| (.*) \|\r?$/gm)];
+    expect(nouveaux).toHaveLength(4);
+    // `esc.source_partielle` a été réécrit ensuite, plus bas dans la fiche : le dernier texte compte.
+    const derniers = new Map(nouveaux.map(([, bloc, nom, texte]) => [`${bloc}.${nom}`, [bloc, nom, texte]]));
+    expect(derniers.size).toBe(3);
+    for (const [bloc, nom, texte] of derniers.values()) {
+      expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
+    }
+  });
+
+  // Textes « gardés sans changement » par le PO : ceux du premier tableau, sauf les 12 réécrits.
+  it('les textes gardés par le PO sont repris mot pour mot, y compris ceux des plages et des données', () => {
+    const lire = (cle: string) => cle.split('.').reduce<unknown>((bloc, nom) => (bloc as Record<string, unknown>)[nom], fr);
+    const tableau = fiche.slice(fiche.indexOf('### Textes à relire par le PO'), fiche.indexOf('### Réponses du PO (2026-12-25)'));
+    const reecrits = reponses.map(([, cle]) => cle);
+    const gardes = [...tableau.matchAll(/^\| `(cal\.[\w.]+)(\.\*)?` \| (.*?) \|\r?$/gm)].flatMap(([, cle, groupe, texte]) =>
+      groupe ? texte.split(' ; ').map((t) => [`${cle}.${t.split('`')[1]}`, t.split('` ')[1]]) : [[cle, texte]],
+    ).filter(([cle]) => !reecrits.includes(cle));
+    expect(gardes).toHaveLength(42);
+    for (const [cle, texte] of gardes) {
+      expect([cle, lire(cle)]).toEqual([cle, texte]);
+    }
+  });
+
+  it('formats de caméra', () => {
+    expect(Object.values(fr.cal.format_camera).join(' / ')).toBe('nano (14 mm) / micro (19 mm) / 20 mm / mini (21 mm) / standard (28 mm)');
+    expect(besoins).toContain(`| ${Object.values(fr.cal.format_camera).join(' / ')} |`);
+  });
+});

@@ -454,7 +454,8 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw",
-        "remarque": "La boutique écrit « 131.8mm (5.1\"~) » : pouces publiés repris. La page Gemfan ne donne pas de caractéristiques.",
+        "urls_complementaires": ["https://team-blacksheep.com/products/product:3843", "https://www.racedayquads.com/products/gemfan-hurricane-mck-51466-3-v2-tri-blade-5-1-prop-4-pack-choose-color"],
+        "remarque": "La boutique écrit « 131.8mm (5.1\"~) » : pouces publiés repris. La page Gemfan ne donne pas de caractéristiques. TBS (131,8 mm, pas 3,6, 4,2 g) et RaceDayQuads (5,1, pas 3,6, 4,2 g) confirment ; Rotorvillage annonce un pas de 4,6, écarté.",
         "verifie_le": "2026-12-25"
       }
     },

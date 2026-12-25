@@ -7,6 +7,7 @@ import { depotPiecesPerso } from './piecesPerso';
 import { depotQuads } from './quads';
 import { depotReglages } from './reglages';
 import { depotResistancesInternes } from './resistancesInternes';
+import { depotSauvegarde } from './sauvegarde';
 
 export type { Contexte } from './contexte';
 
@@ -20,6 +21,7 @@ function assembler(contexte: Contexte) {
     batteriesQuads: depotBatteriesQuads(contexte),
     resistancesInternes: depotResistancesInternes(contexte),
     reglages: depotReglages(contexte),
+    sauvegarde: depotSauvegarde(contexte),
   };
 }
 

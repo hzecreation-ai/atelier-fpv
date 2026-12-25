@@ -143,7 +143,9 @@ describe('planifierRappels : batteries concernées', () => {
     ['aucune batterie', [], []],
     ['non chargée', [batterie('a', null)], []],
     ['retirée', [batterie('a', '2026-12-21T09:00:00Z', 'retiree')], []],
-    ['date illisible', [batterie('a', 'hier')], []],
+    ['date illisible', [batterie('a', 'hier')], ['a']],
+    ['date illisible, retirée', [batterie('a', 'hier', 'retiree')], []],
+    ['date très future, retirée', [batterie('a', '2030-01-01T09:00:00Z', 'retiree')], []],
     ['à surveiller', [batterie('a', '2026-12-21T09:00:00Z', 'a_surveiller')], ['a']],
     [
       'mélange',
@@ -224,7 +226,8 @@ describe('planifierRappels : heure du rappel et échéance passée', () => {
     ['échue, juste avant 18 h : aujourd’hui', '2026-12-10T09:00:00Z', '2026-12-21T16:59:59.999Z', '2026-12-21T17:00:00.000Z', 11],
     ['échue, 18 h pile : demain', '2026-12-10T09:00:00Z', '2026-12-21T17:00:00Z', '2026-12-22T17:00:00.000Z', 12],
     ['échue, après 18 h : demain', '2026-12-10T09:00:00Z', '2026-12-21T21:00:00Z', '2026-12-22T17:00:00.000Z', 12],
-    ['chargée « dans le futur » (horloge corrigée)', '2026-12-25T09:00:00Z', '2026-12-21T09:00:00Z', '2026-12-27T17:00:00.000Z', 2],
+    ['chargée 10 min dans le futur : calcul normal, rien avant l’échéance', '2026-12-21T09:10:00Z', '2026-12-21T09:00:00Z', '2026-12-23T17:00:00.000Z', 2],
+    ['chargée 24 h pile dans le futur : calcul normal', '2026-12-22T09:00:00Z', '2026-12-21T09:00:00Z', '2026-12-24T17:00:00.000Z', 2],
   ])('%s', (_cas, chargee, maintenant, moment, jours) => {
     const rappels = planifier([batterie('a', chargee)], maintenant);
     expect(rappels[0]).toMatchObject({ moment, valeurs: { jours } });
@@ -239,6 +242,140 @@ describe('planifierRappels : heure du rappel et échéance passée', () => {
     );
     expect(rappels[0]).toMatchObject({ moment: '2026-12-23T19:30:00.000Z', batterieIds: ['a', 'b'] });
     expect(rappels[1]?.moment).toBe('2026-12-24T17:00:00.000Z');
+  });
+});
+
+describe('planifierRappels : date de charge non fiable (ticket 037)', () => {
+  const MAINTENANT = '2026-12-21T09:00:00Z';
+
+  it.each([
+    ['illisible', 'hier'],
+    ['vide', ''],
+    ['24 h et 1 ms dans le futur', '2026-12-22T09:00:00.001Z'],
+    ['en 2030', '2030-01-01T09:00:00Z'],
+  ])('%s : rappel le jour même à 18 h, puis chaque jour, sans durée', (_cas, chargee) => {
+    const rappels = planifier([batterie('a', chargee)], MAINTENANT);
+    expect(rappels.map((r) => r.moment)).toEqual(
+      Array.from({ length: 7 }, (_, i) => `2026-12-${21 + i}T17:00:00.000Z`),
+    );
+    for (const rappel of rappels) {
+      expect(rappel).toMatchObject({
+        type: 'stockage',
+        cleCorps: 'bat.stockage.notif.une_sans_date',
+        valeurs: { n: 1, jours: null },
+      });
+    }
+  });
+
+  it.each([
+    ['2026-12-21T16:59:59.999Z', '2026-12-21T17:00:00.000Z'],
+    ['2026-12-21T17:00:00Z', '2026-12-22T17:00:00.000Z'],
+    ['2026-12-21T22:00:00Z', '2026-12-22T17:00:00.000Z'],
+  ])('ouverture à %s : premier rappel à %s', (maintenant, moment) => {
+    expect(planifier([batterie('a', 'hier')], maintenant, 7)[0]?.moment).toBe(moment);
+  });
+
+  it('appli ouverte chaque jour jusqu’à ce que la date redevienne plausible : au plus 4 jours entre deux rappels', () => {
+    const HEURE = 3_600_000;
+    const debut = Date.parse(MAINTENANT);
+    let ecartMax = 0;
+    for (let avance_h = 0; avance_h <= 96; avance_h += 1) {
+      const chargee = new Date(debut + avance_h * HEURE).toISOString();
+      let dernier = 0;
+      for (let jour = 0; jour < 12; jour += 1) {
+        // Rappel émis seulement s'il tombe avant l'ouverture suivante, qui replanifie tout.
+        const ouverture = debut + jour * MS_PAR_JOUR;
+        const [premier] = planifier([batterie('a', chargee)], new Date(ouverture).toISOString());
+        if (Date.parse(premier!.moment) < ouverture + MS_PAR_JOUR) {
+          ecartMax = Math.max(ecartMax, jour - dernier);
+          dernier = jour;
+        }
+      }
+      expect(dernier).toBe(11);
+    }
+    expect(ecartMax).toBe(4);
+  });
+
+  it('mêlée à une batterie bien datée : texte sans durée dès le premier rappel commun', () => {
+    const rappels = planifier([batterie('a', '2026-12-21T19:30:00Z'), batterie('x', 'hier')], '2026-12-21T19:45:00Z');
+    expect(rappels.slice(0, 3)).toMatchObject([
+      { moment: '2026-12-22T17:00:00.000Z', cleCorps: 'bat.stockage.notif.une_sans_date', batterieIds: ['x'] },
+      {
+        moment: '2026-12-23T19:30:00.000Z',
+        cleCorps: 'bat.stockage.notif.plusieurs_sans_date',
+        valeurs: { n: 2, jours: null },
+        batterieIds: ['a', 'x'],
+      },
+      { moment: '2026-12-24T17:00:00.000Z', cleCorps: 'bat.stockage.notif.plusieurs_sans_date' },
+    ]);
+  });
+
+  it('gonflée : même échéance, avec ses textes actuels et sans toucher au rappel de stockage', () => {
+    const rappels = planifier([batterie('g', '2030-01-01T09:00:00Z', 'gonflee'), batterie('a', MAINTENANT)], MAINTENANT);
+    expect(rappels[0]).toMatchObject({
+      type: 'gonflee',
+      moment: '2026-12-21T17:00:00.000Z',
+      cleCorps: 'bat.gonflee.notif.une',
+    });
+    expect(rappels.find((r) => r.type === 'stockage')).toMatchObject({
+      moment: '2026-12-23T17:00:00.000Z',
+      cleCorps: 'bat.stockage.notif.une',
+      valeurs: { n: 1, jours: 2 },
+    });
+  });
+});
+
+describe('planifierRappels : durée trop longue pour être crédible (BUG-005)', () => {
+  const MAINTENANT = '2026-12-21T09:00:00Z';
+  const RAPPEL = '2026-12-21T17:00:00.000Z';
+
+  it.each([
+    ['60 jours', '2026-10-22T09:00:00Z', 'bat.stockage.notif.une', 60],
+    ['61 jours', '2026-10-21T09:00:00Z', 'bat.stockage.notif.une_sans_date', null],
+    ['2 546 jours', '2020-01-01T09:00:00Z', 'bat.stockage.notif.une_sans_date', null],
+  ])('%s : rappel le jour même, « %s » → %s', (_cas, chargee, cleCorps, jours) => {
+    const rappels = planifier([batterie('a', chargee)], MAINTENANT);
+    expect(rappels).toHaveLength(7);
+    expect(rappels[0]).toMatchObject({ moment: RAPPEL, cleCorps, valeurs: { n: 1, jours } });
+  });
+
+  it('une batterie à 3 jours avec une à 2 546 jours : pluriel sans durée', () => {
+    const rappels = planifier(
+      [batterie('a', '2026-12-18T09:00:00Z'), batterie('b', '2020-01-01T09:00:00Z')],
+      MAINTENANT,
+    );
+    expect(rappels[0]).toMatchObject({
+      moment: RAPPEL,
+      cleCorps: 'bat.stockage.notif.plusieurs_sans_date',
+      valeurs: { n: 2, jours: null },
+      batterieIds: ['a', 'b'],
+    });
+  });
+
+  it('la durée disparaît dans la suite des relances dès le 61e jour, sans décaler les rappels', () => {
+    const rappels = planifier([batterie('a', '2026-10-23T09:00:00Z')], MAINTENANT);
+    expect(rappels.map((r) => r.valeurs.jours)).toEqual([59, 60, null, null, null, null, null]);
+    expect(rappels.map((r) => r.moment)).toEqual(
+      Array.from({ length: 7 }, (_, i) => `2026-12-${21 + i}T17:00:00.000Z`),
+    );
+  });
+
+  // Jours du calendrier, et non tranches de 24 h : il manque ou il reste une heure entre les deux dates.
+  it.each([
+    ['heure d’été, 60 jours', '2027-01-28T17:00:00Z', '2027-03-29T09:00:00Z', '2027-03-29T16:00:00.000Z', 60],
+    ['heure d’été, 61 jours', '2027-01-28T17:00:00Z', '2027-03-30T09:00:00Z', '2027-03-30T16:00:00.000Z', null],
+    ['heure d’hiver, 60 jours', '2027-09-01T16:00:00Z', '2027-10-31T09:00:00Z', '2027-10-31T17:00:00.000Z', 60],
+    ['heure d’hiver, 61 jours', '2027-09-01T16:00:00Z', '2027-11-01T09:00:00Z', '2027-11-01T17:00:00.000Z', null],
+  ])('changement d’heure : %s', (_cas, chargee, maintenant, moment, jours) => {
+    expect(planifier([batterie('a', chargee)], maintenant)[0]).toMatchObject({ moment, valeurs: { jours } });
+  });
+
+  it.each([
+    [1, 'bat.gonflee.notif.une'],
+    [2, 'bat.gonflee.notif.plusieurs'],
+  ])('%s gonflée(s) : textes et échéance inchangés', (n, cleCorps) => {
+    const gonflees = Array.from({ length: n }, (_, i) => batterie(`${i}`, '2020-01-01T09:00:00Z', 'gonflee'));
+    expect(planifier(gonflees, MAINTENANT)[0]).toMatchObject({ type: 'gonflee', moment: RAPPEL, cleCorps });
   });
 });
 

@@ -17,7 +17,7 @@ describe('textes des batteries (besoins §6.6)', () => {
 
   it('trouve les textes dont la clé prolonge celle d’un libellé', () => {
     expect(i18n.t('bat.etat.gonflee.badge')).toBe('Gonflée : ne plus utiliser');
-    expect(i18n.t('bat.etat.a_surveiller.aide')).toMatch(/^Par exemple : léger gonflement/);
+    expect(i18n.t('bat.etat.a_surveiller.aide')).toMatch(/^Par exemple : chauffe inhabituelle.*Si elle gonfle, même un peu, choisis « Gonflée »\.$/);
     expect(i18n.t('bat.etat.gonflee.alerte')).toMatch(/jamais à la poubelle\.$/);
   });
 
@@ -50,6 +50,21 @@ describe('textes des batteries (besoins §6.6)', () => {
       fuseau: { versLocal: (ms) => ({ jour: Math.floor(ms / 864e5), heure_ms: ms % 864e5 }), versInstant: (l) => l.jour * 864e5 + l.heure_ms },
     });
     expect(rappel && i18n.t(rappel.cleCorps, rappel.valeurs)).toMatch(texte);
+  });
+
+  it.each([
+    [1, 'illisible', /^1 batterie est notée chargée : pense à la mettre en stockage/],
+    [3, '2030-01-01T12:00:00Z', /^3 batteries sont notées chargées : pense à les mettre en stockage/],
+  ])('texte du rappel sans date fiable : %s × %s', (n, chargee_depuis, texte) => {
+    const [rappel] = planifierRappels({
+      batteries: Array.from({ length: n }, (_, i) => ({ id: `${i}`, etat: 'bonne' as const, chargee_depuis })),
+      maintenant: new Date('2026-12-21T12:00:00Z'),
+      joursAvantRappel: null,
+      fuseau: { versLocal: (ms) => ({ jour: Math.floor(ms / 864e5), heure_ms: ms % 864e5 }), versInstant: (l) => l.jour * 864e5 + l.heure_ms },
+    });
+    const message = rappel && i18n.t(rappel.cleCorps, rappel.valeurs);
+    expect(message).toMatch(texte);
+    expect(message).not.toMatch(/\{\{|null|jour/);
   });
 
   it('insère le nombre de batteries et de jours', () => {

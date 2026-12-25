@@ -114,6 +114,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **017 — Alertes de compatibilité dans le build** (M) — Écran : oui
 - US : CAL-5. Dépend de : 015, 004. **Parallèle avec 016.**
+- Une remarque (`complements`) sur un contrôle ok reste visible **sans déplier** la ligne des contrôles OK. Titres `cal.sujet.*` manquants au design : fiche 004, réponses du PO.
 
 **018 — Comparer deux builds** (S) — Écran : oui
 - US : CAL-6. Dépend de : 016.
@@ -153,6 +154,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : marquage au scan ou à la main, notifications locales replanifiées, réglage du nombre de jours (de 1 à 7, 2 par défaut).
 - Aide du réglage : `glossaire.tension_stockage` (besoins §6.6).
 - US : BAT-5. Dépend de : 024, 010, 035. **Parallèle avec 025, 026.**
+- Limite relevée au 037 : si l'heure du téléphone est corrigée sans rouvrir l'appli, les notifications restent planifiées à la mauvaise date jusqu'à la prochaine ouverture. À écrire dans la fiche, et à replanifier à chaque ouverture. Afficher aussi les batteries à l'état illisible, qui n'ont plus de rappel.
 
 **028 — Résistance interne** (S) — Écran : oui
 - US : BAT-6. Dépend de : 024. **Parallèle avec 025–027.**

@@ -44,6 +44,19 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
 | `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
 
+### Format de sauvegarde (ticket 011)
+Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/sauvegarde/aller-retour.test.ts` | base → fichier → base vide identique, ordre des lignes, marque « chargée » et événements, remplacement complet, erreur au milieu sans effet, base abîmée : manques notés et relus à l'identique, réglage `derniere_sauvegarde`, nom à l'heure locale, photos au-delà de la limite, toutes les tables et colonnes dans le format |
+| `tests/sauvegarde/fichiers-hostiles.test.ts` | refus total : fichiers tronqués, trop gros, étrangers, clés en double, piégés (`__proto__`, imbrication, nombre infini), versions, enveloppe |
+| `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder |
+| `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
+| `tests/sauvegarde/revue-robustesse.test.ts` | tests de la revue : 150 bases au hasard remplies en SQL direct (aller-retour, puis mêmes actions et mêmes rappels des deux côtés), chaque champ de chaque ligne avec 24 valeurs abîmées, 500 fichiers à plusieurs défauts, panne à chaque étape de l'import, fichiers hostiles, valeurs figées de la version 1 (catégories, caractéristiques, rôles, styles, états) : **ne jamais en retirer** ; `it.failing` = remarques I1 et M1 de la revue |
+
+Durée de `revue-robustesse` : environ 40 s. Nom du fichier : à rejouer dans plusieurs fuseaux, avec la méthode ci-dessous (ticket 035) et les arguments `tests/sauvegarde -t "nom du fichier"`.
+
 ### Moteur : poids, prix, poussée, rapport (ticket 002)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -85,8 +98,26 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/donnees/charge.test.ts` | cas du PO en base (sql.js), toutes les suites de 4 actions, dates égales ou passées, échec au milieu sans trace, état inconnu écarté et signalé |
-| `tests/donnees/charge-robustesse.test.ts` | 300 suites d'actions au hasard (graine fixe) comparées à un modèle à part, panne à chaque étape, aucune opération sur la base globale, 200 parcs de la base au rappel de stockage ; 4 cas désactivés pour `BUG-002` (date dans le futur) |
+| `tests/donnees/charge-robustesse.test.ts` | 300 suites d'actions au hasard (graine fixe) comparées à un modèle à part, panne à chaque étape, aucune opération sur la base globale, 200 parcs de la base au rappel de stockage |
 | `src/domaine/batteries/rappels.test.ts` | complété : aucun rappel pour un état inconnu |
+
+### Horloge du téléphone déréglée (ticket 037, BUG-002)
+Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/charge.test.ts` | complété : `dateNouvelleAction` (même milliseconde, action future, cycle annulé, autre batterie, date illisible) |
+| `src/domaine/batteries/rappels.test.ts` | complété : date illisible ou à plus de 24 h dans le futur, limite de 24 h, texte sans durée, gonflée, retirée, ouverture quotidienne |
+| `tests/donnees/charge.test.ts` | complété : toutes les suites de 5 actions avec une horloge figée ou qui recule |
+| `tests/donnees/charge-robustesse.test.ts` | complété : 4 cas de `BUG-002` réactivés, critères du ticket de la base au rappel, aucune date réécrite |
+| `tests/donnees/horloge-dereglee.test.ts` | tests de la revue : 600 suites d'actions et de sauts d'heure (graine fixe), appli ouverte chaque jour ou une seule fois, rappel en moins de (réglage + 2) jours ; pause acceptée par le PO mesurée pour 1, 2 et 7 jours ; test de BUG-005 réactivé |
+| `tests/outillage/textes-batteries.test.ts`, `src/i18n/batteries.test.ts` | complétés : les deux textes sans date, mot pour mot et assemblés |
+
+### Durée fausse dans le rappel de stockage (BUG-005)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/rappels.test.ts` | complété : 60, 61 et 2 546 jours, mélange de 3 et 2 546 jours, passage du 60e au 61e jour dans les relances, changements d'heure d'été et d'hiver, gonflées inchangées |
+| `tests/donnees/horloge-dereglee.test.ts` | test reproducteur réactivé |
 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
@@ -98,6 +129,14 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `src/catalogue/schema.test.ts` | pièce minimale acceptée dans les neuf catégories ; pièces mal formées refusées |
 | `src/catalogue/chargeur.test.ts` | recherche sans accents ni casse, filtres, pièces retirées, présence de chaque catégorie |
 
+### Données 5 pouces (ticket 006)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | complété : chaque tableau de poussée a une hélice de mêmes dimensions ; rendement de chaque mesure entre 1 et 6 g/W |
+| `tests/domaine/catalogue-builds.test.ts` | trois quads du catalogue livré (6S, 6S lourd, 4S) : poids, rapport, courant et temps de vol calculés à la main |
+
+Aucun test ne remplace la relecture à la source : une valeur plausible mais fausse passe.
+
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -105,3 +144,19 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `src/domaine/calcul/poids.test.ts`, `prix.test.ts` | complétés : carte comptée une fois, rôle intégré jamais signalé, rôle aussi posé à part compté |
 | `src/catalogue/schema.test.ts`, `verification.test.ts` | complétés : `roles_integres`, `courant_continu_a` et `format` acceptés ou refusés ; poids d'un `fc` jusqu'à 100 g |
 | `tests/domaine/cartes-tout-en-un.test.ts` | whoop avec AIO, AIO avec unité caméra + VTX, AIO avec ESC séparé, calculés à la main ; rôles intégrés absurdes ; types lus par les contrôles 4 et 7 ; pièces du schéma assignables à `Piece` |
+
+### Contrôles de compatibilité (ticket 004, CAL-5)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/compatibilite-exemples-po.test.ts` | les 26 exemples du PO pour les contrôles 2, 3, 5 et 8, puis ceux de sa réponse à la revue (plusieurs batteries, tableau sans plein gaz) |
+| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles |
+| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre |
+| `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
+| `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée ou prévue pour moins de S), minimum, S illisible ; tableaux abîmés |
+| `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |
+| `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
+| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés) ; chaque message et chaque donnée manquante s'affiche sans trou |
+| `tests/domaine/compatibilite-revue.test.ts` | revue : 3,5 pouces, whoop tout-en-un (et ses variantes) et build volontairement mauvais, calculés à la main ; chaque champ abîmé un par un (jamais « ok », jamais d'alerte inventée ni masquée) ; 0,501 mm refusé ; B1 et I1 corrigés, leurs tests réactivés |
+| `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur ; échoue si un cas prévu n'est pas atteint |
+
+Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.
