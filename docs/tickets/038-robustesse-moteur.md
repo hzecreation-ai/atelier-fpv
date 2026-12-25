@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-2 à CAL-5
 - Dépend de : 003, 004. **À passer avant 016.**
 - Branche : `feature/038-robustesse-moteur`
-- Statut : **revue + QA verte** (contre-vérification du 2026-12-25)
+- Statut : **terminé** (2026-12-25), revue + QA verte
 
 ## But
 Qu'aucune donnée abîmée ne fasse planter le moteur ni ne donne un chiffre absurde.
