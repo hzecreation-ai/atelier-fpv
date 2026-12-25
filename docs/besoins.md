@@ -173,6 +173,31 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 
 Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `docs/design/identite.md` §8.
 
+**Contrôles 2, 3, 5 et 8, précisions** (PO, 2026-12-25) [P]. Textes exacts et exemples : `docs/tickets/004-controles-compatibilite.md`.
+
+| Contrôle | Cas | Résultat |
+|---|---|---|
+| 2, moteur / châssis | entraxe annoncé par le châssis | OK |
+| | écart de 0,5 mm au plus par dimension, ou moteur 16 × 19 sur un châssis 16 × 16 et 19 × 19 | orange |
+| | autre | rouge |
+| 3, FC et ESC / châssis | écart de 0,5 mm au plus par dimension (« 30 × 30 » = 30,5 × 30,5) | OK |
+| | au-delà | rouge |
+| | FC et ESC séparés, d'entraxes différents entre eux | orange |
+| | VTX | n'entre pas dans le niveau ; simple remarque si son entraxe diffère |
+| 5, ESC, FC, moteur | batterie au-dessus du maximum | rouge |
+| 5, ESC, FC | batterie sous le minimum | rouge |
+| 5, moteur | batterie sous le minimum | orange (moins de poussée) |
+| 5, VTX séparé | hors plage | orange (souvent alimenté par une sortie régulée du FC) |
+| 5, plage en volts | tension nominale (3,7 V par élément) dans la plage, mais pas la pleine charge (4,2 V) ou la fin de vol (3,5 V) | orange |
+| 5, plage en volts | seule une LiHV pleine (4,35 V) dépasse | OK avec une remarque |
+| 5, minimum non publié | moteur | sans effet : seul le maximum compte |
+| | ESC, FC, VTX | non vérifié, sauf si le maximum est égal au S de la batterie |
+| 8, batterie / moteurs | capacité × C inférieure | orange, jamais rouge |
+| 4, 5 et 6, quantité de batteries différente de 1 | alerte déjà vraie avec une seule batterie (courant, tension trop haute, KV) | gardée |
+| | tout le reste, y compris une tension trop basse | non vérifié : série ou parallèle, l'appli ne le sait pas |
+| 8, quantité de batteries différente de 1 | tous | non vérifié |
+| 4 et 8, courant moteur connu seulement comme un minimum | fiche prévue pour moins de S que le build, ou mesure plus forte faite avec la même hélice et au plus le même S | alerte possible, jamais un OK |
+
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 
 **CAL-7 (M)** — Je veux **valider un build** pour qu'il devienne une fiche quad dans mon atelier.
@@ -231,10 +256,12 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 **SAV-1 (M)** — En tant que pilote, je veux **exporter toutes mes données dans un fichier**, afin de ne rien perdre si je change de téléphone.
 - Un seul fichier contient pièces ajoutées, builds, quads, batteries et historiques.
 - Je choisis où l'envoyer (fichiers du téléphone, mail à moi-même, cloud personnel) via le partage du téléphone.
+- Si une donnée ou une photo ne peut pas y entrer, la sauvegarde est créée quand même, l'appli dit ce qui manque et le fichier le note (PO, 2026-12-25) [P].
 
 **SAV-2 (M)** — Je veux **importer** ce fichier, afin de retrouver mes données.
 - Avant d'écraser des données existantes, l'appli demande confirmation.
-- Un fichier abîmé ou d'une autre appli est refusé avec un message clair, sans rien effacer.
+- Un fichier illisible ou d'une autre appli est refusé avec un message clair, sans rien effacer.
+- Si le fichier est lisible mais que certaines données sont abîmées, l'appli propose d'importer le reste : elle dit d'abord ce qui manquera, et n'écrit rien sans confirmation. Aucune donnée abîmée n'est devinée ; une batterie dont l'état est inconnu n'est pas importée (PO, 2026-12-25) [P].
 
 **SAV-3 (S)** — Je veux un rappel de sauvegarde (ex. tous les mois), afin de ne pas oublier.
 
@@ -248,7 +275,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.etat.a_surveiller` | libellé d'état | À surveiller |
 | `bat.etat.gonflee` | libellé d'état | Gonflée |
 | `bat.etat.retiree` | libellé d'état | Retirée |
-| `bat.etat.a_surveiller.aide` | aide sous le choix « À surveiller » | Par exemple : léger gonflement, chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. |
+| `bat.etat.a_surveiller.aide` | aide sous le choix « À surveiller » | Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». |
 | `bat.etat.gonflee.badge` | badge sur la fiche et dans la liste | Gonflée : ne plus utiliser |
 | `bat.etat.gonflee.alerte` | message affiché quand on choisit « Gonflée » | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
 | `bat.etat.retiree.badge` | badge sur la fiche et dans la liste | Retirée |
@@ -275,7 +302,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 
 Proposition à valider par le porteur (hors critères actuels de BAT-3, donc **non obligatoire au MVP**) : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». »
 
-Autre proposition à valider par le porteur (PO, 2026-12-25) : `bat.etat.a_surveiller.aide` cite « léger gonflement » et dit d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Texte proposé : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». » Le texte du tableau reste en vigueur jusqu'à sa réponse.
+Validé par le porteur le 2026-12-25 (proposition du PO) : `bat.etat.a_surveiller.aide` citait « léger gonflement » et disait d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Nouveau texte, reporté dans le tableau : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». »
 
 ## 7. Le calcul : données nécessaires, formules et limites
 
@@ -422,7 +449,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 - H2 : seuils d'étiquettes poussée/poids et facteurs de style de vol (Q5).
 - H3 : marge ESC de 20 % au-dessus du courant maximal moteur — **vérifiée par le PO le 2026-12-18, valeur retenue : 20 %** [P], avec ces précisions :
   - côté ESC, on compare toujours le **courant continu** (jamais le courant de pointe « burst », tenu seulement quelques secondes) [F] ;
-  - côté moteur, « courant maximal » = courant à plein gaz lu dans le tableau de poussée du fabricant **avec l'hélice et la tension du build** ; à défaut, le courant maximal (ou de pointe) annoncé sur la fiche du moteur, et le message le précise ;
+  - côté moteur, « courant maximal » = courant à plein gaz lu dans le tableau de poussée du fabricant **avec l'hélice et la tension du build** ; à défaut, le courant maximal (ou de pointe) annoncé sur la fiche du moteur, et le message le précise. La fiche est relevée si un essai du moteur avec une autre hélice, au même S ou moins, la dépasse. Une mesure plus forte faite avec la même hélice, au même S ou moins, remplace la valeur retenue, mais n'est qu'un minimum : alerte possible, jamais OK (PO, 2026-12-25, règle complète dans le ticket 004) ;
   - niveaux : courant continu ESC **inférieur** au courant maximal moteur → rouge « bloquant probable » ; entre 100 % et 120 % du courant maximal moteur → orange « à vérifier » (le plein gaz ne dure que quelques secondes en vol, beaucoup de builds volent ainsi) ; 120 % ou plus → OK ;
   - textes exacts : `cal.esc.rouge` « Le courant continu de l'ESC ({esc} A) est inférieur au courant maximal du moteur ({moteur} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants. » ; `cal.esc.orange` « Le courant continu de l'ESC ({esc} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({moteur} A). Ça peut passer, mais l'ESC risque de chauffer en vol très agressif. » ; `cal.esc.source_fiche` « Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché. ».
 - H4 : capacité utilisable de 80 % — **vérifiée par le PO le 2026-12-18, valeur retenue : 80 %** [P] pour lipo et LiHV, y compris whoops 1S ; cohérente avec l'usage d'atterrir vers 3,5 V par élément en charge, 3,7 V au repos [F]. Li-ion (long range, hors catalogue de départ) : 80 % conservé par prudence, car leur capacité annoncée baisse sous fort courant même si on les décharge plus bas (vers 3,0 – 2,8 V par élément) [F] ; à revoir en V2 avec les temps de vol réels (VOL-3).

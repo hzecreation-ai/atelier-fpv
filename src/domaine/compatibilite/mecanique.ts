@@ -1,0 +1,243 @@
+/** Contrôles 1, 2, 3 et 7 de CAL-5 : ce qui doit tenir ou se visser sur le châssis. */
+import { estPositif, sansBruit } from '../calcul/nombres';
+import { type BuildResolu, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
+import type { Explication } from '../modele/estimation';
+import type { Entraxe_mm, FormatCamera } from '../modele/piece';
+import {
+  DEPASSEMENT_CAMERA_ORANGE_MM,
+  ECART_HELICE_CHASSIS,
+  LARGEURS_CAMERA_MM,
+  NIVEAUX_COMPATIBILITE,
+  TOLERANCE_ENTRAXE_MM,
+} from '../parametres';
+
+import {
+  caracteristiquesDe,
+  type DonneeControle,
+  estAbsente,
+  manquant,
+  message,
+  type MessageControle,
+  type NiveauAlerte,
+  resumer,
+  type Verdict,
+} from './resultat';
+
+/** Contrôle 1 : hélices plus grandes que ce que le châssis accepte. */
+export function controlerHelice(build: BuildResolu): Verdict {
+  const chassis = pieceDuRole(build, 'chassis');
+  const helice = pieceDuRole(build, 'helice');
+  const { helice_max_po, helice_conseillee_po } = caracteristiquesDe(chassis);
+  const { diametre_po } = caracteristiquesDe(helice);
+  // Un maximum présent mais illisible n'est pas remplacé par la taille conseillée, moins stricte.
+  const surMaximum = !estAbsente(helice_max_po);
+  const taille_po = surMaximum ? helice_max_po : helice_conseillee_po;
+
+  if (!estPositif(diametre_po) || !estPositif(taille_po)) {
+    return {
+      niveau: 'non_verifie',
+      message: message('cal.helice.non_verifie'),
+      manquants: [
+        ...(estPositif(taille_po) ? [] : [manquant('chassis', chassis, 'taille_helice')]),
+        ...(estPositif(diametre_po) ? [] : [manquant('helice', helice, 'diametre_po')]),
+      ],
+    };
+  }
+
+  const ecart = sansBruit((diametre_po - taille_po) / taille_po);
+  const rendre = (niveau: Verdict['niveau'], cle: string): Verdict => ({
+    niveau,
+    message: message(cle, { helice: diametre_po, chassis: taille_po }),
+  });
+  if (ecart <= 0) {
+    return rendre('ok', 'cal.helice.ok');
+  }
+  if (surMaximum) {
+    return ecart <= ECART_HELICE_CHASSIS.max_orange_jusqua
+      ? rendre('orange', 'cal.helice.orange_max')
+      : rendre('rouge', 'cal.helice.rouge_max');
+  }
+  if (ecart <= ECART_HELICE_CHASSIS.conseillee_non_verifie_jusqua) {
+    return rendre('non_verifie', 'cal.helice.non_verifie_conseillee');
+  }
+  return ecart <= ECART_HELICE_CHASSIS.conseillee_orange_jusqua
+    ? rendre('orange', 'cal.helice.orange_conseillee')
+    : rendre('rouge', 'cal.helice.rouge_conseillee');
+}
+
+function estEntraxe(valeur: unknown): valeur is Entraxe_mm {
+  return Array.isArray(valeur) && valeur.length === 2 && valeur.every(estPositif);
+}
+
+/** Plus grand écart entre deux perçages ; 16 × 19 et 19 × 16 désignent le même. */
+function ecartEntraxes_mm(a: Entraxe_mm, b: Entraxe_mm): number {
+  const [a1, a2] = [...a].sort((x, y) => x - y);
+  const [b1, b2] = [...b].sort((x, y) => x - y);
+  return sansBruit(Math.max(Math.abs(a1 - b1), Math.abs(a2 - b2)));
+}
+
+const sontProches = (a: Entraxe_mm, b: Entraxe_mm) => ecartEntraxes_mm(a, b) <= TOLERANCE_ENTRAXE_MM;
+
+/**
+ * Moteur 16 × 19 sur un châssis 16 × 16 et 19 × 19 : chaque dimension existe sur le châssis, le
+ * montage est probable sans être annoncé.
+ */
+function dimensionsPresentes(moteur: Entraxe_mm, chassis: readonly Entraxe_mm[]): boolean {
+  return moteur.every((dimension) => chassis.some((e) => ecartEntraxes_mm(e, [dimension, dimension]) === 0));
+}
+
+const texteEntraxe = ([largeur_mm, longueur_mm]: Entraxe_mm): Explication => ({
+  cle: 'cal.entraxe',
+  parametres: { largeur_mm, longueur_mm },
+});
+
+/**
+ * Cherche une valeur dans une liste du châssis. « inconnu » : liste absente ou vide, ou valeur non
+ * trouvée alors qu'une partie de la liste est illisible (la bonne valeur s'y trouve peut-être).
+ */
+function chercher<T>(
+  liste: unknown,
+  estValide: (valeur: unknown) => valeur is T,
+  convient: (valeur: T) => boolean,
+): { resultat: 'trouve' | 'absent' | 'inconnu'; valides: readonly T[] } {
+  const valeurs: readonly unknown[] = Array.isArray(liste) ? liste : [];
+  const valides = valeurs.filter(estValide);
+  if (valides.some(convient)) {
+    return { resultat: 'trouve', valides };
+  }
+  return { resultat: valides.length > 0 && valides.length === valeurs.length ? 'absent' : 'inconnu', valides };
+}
+
+/** Contrôle 2 : entraxe des trous du moteur et des bras du châssis. */
+export function controlerEntraxeMoteur(build: BuildResolu): Verdict {
+  const chassis = pieceDuRole(build, 'chassis');
+  const moteur = pieceDuRole(build, 'moteur');
+  const { entraxe_moteur_mm, autres_entraxes_moteur_mm } = caracteristiquesDe(chassis);
+  const { entraxe_mm } = caracteristiquesDe(moteur);
+
+  // Une valeur illisible reste dans la liste : elle empêche de conclure à une incompatibilité.
+  const autres: unknown = autres_entraxes_moteur_mm ?? [];
+  const acceptes = [entraxe_moteur_mm, ...(Array.isArray(autres) ? autres : [autres])];
+  const { resultat, valides } = chercher(acceptes, estEntraxe, (e) => estEntraxe(entraxe_mm) && ecartEntraxes_mm(e, entraxe_mm) === 0);
+
+  if (!estEntraxe(entraxe_mm) || resultat === 'inconnu') {
+    return {
+      niveau: 'non_verifie',
+      message: message('cal.entraxe_moteur.non_verifie'),
+      manquants: [
+        ...(valides.length === acceptes.length ? [] : [manquant('chassis', chassis, 'entraxe_moteur_mm')]),
+        ...(estEntraxe(entraxe_mm) ? [] : [manquant('moteur', moteur, 'entraxe_mm')]),
+      ],
+    };
+  }
+  const textes = { moteur: [texteEntraxe(entraxe_mm)], chassis: valides.map(texteEntraxe) };
+  if (resultat === 'trouve') {
+    return { niveau: 'ok', message: message('cal.entraxe_moteur.ok', {}, { moteur: textes.moteur }) };
+  }
+  return valides.some((e) => sontProches(e, entraxe_mm)) || dimensionsPresentes(entraxe_mm, valides)
+    ? { niveau: NIVEAUX_COMPATIBILITE.entraxe_moteur_proche, message: message('cal.entraxe_moteur.proche', {}, textes) }
+    : { niveau: NIVEAUX_COMPATIBILITE.entraxe_moteur, message: message('cal.entraxe_moteur.different', {}, textes) };
+}
+
+/**
+ * Contrôle 3 : entraxe du FC et de l'ESC. Porte sur les pièces physiques (ADR 0011) : un rôle
+ * intégré est déjà contrôlé avec sa carte. Un VTX se fixe souvent ailleurs : s'il diffère, simple
+ * remarque, et son entraxe n'est jamais réclamé.
+ */
+export function controlerEntraxePile(build: BuildResolu): Verdict {
+  const chassis = pieceDuRole(build, 'chassis');
+  const { entraxes_pile_mm } = caracteristiquesDe(chassis);
+  const couverts = rolesCouverts(build);
+  const alertes: { niveau: NiveauAlerte; message: MessageControle }[] = [];
+  const manquants: DonneeControle[] = [];
+  const comparer = (entraxe: Entraxe_mm) => chercher(entraxes_pile_mm, estEntraxe, (e) => sontProches(e, entraxe));
+  const different = (cle: string, nom: string, entraxe: Entraxe_mm, valides: readonly Entraxe_mm[]) =>
+    message(cle, { piece: nom }, { entraxe: [texteEntraxe(entraxe)], chassis: valides.map(texteEntraxe) });
+  let chassisInconnu = chercher(entraxes_pile_mm, estEntraxe, () => false).valides.length === 0;
+
+  const [fc_mm, esc_mm] = (['fc', 'esc'] as const).map((role): Entraxe_mm | undefined => {
+    const piece = pieceDuRole(build, role);
+    const entraxe = piece?.caracteristiques?.entraxe_mm;
+    if (!piece || !estEntraxe(entraxe)) {
+      if (piece || !couverts.has(role)) {
+        manquants.push(manquant(role, piece, 'entraxe_mm'));
+      }
+      return undefined;
+    }
+    const { resultat, valides } = comparer(entraxe);
+    chassisInconnu ||= resultat === 'inconnu';
+    if (resultat === 'absent') {
+      alertes.push({
+        niveau: NIVEAUX_COMPATIBILITE.entraxe_pile,
+        message: different('cal.entraxe_pile.different', piece.nom, entraxe, valides),
+      });
+    }
+    return entraxe;
+  });
+  // Deux cartes séparées aux trous différents ne s'empilent pas, même si le châssis accepte les deux.
+  if (alertes.length === 0 && fc_mm && esc_mm && !sontProches(fc_mm, esc_mm)) {
+    alertes.push({
+      niveau: NIVEAUX_COMPATIBILITE.cartes_differentes,
+      message: message('cal.entraxe_pile.cartes_differentes', {}, { fc: [texteEntraxe(fc_mm)], esc: [texteEntraxe(esc_mm)] }),
+    });
+  }
+  if (chassisInconnu) {
+    manquants.unshift(manquant('chassis', chassis, 'entraxes_pile_mm'));
+  }
+
+  const vtx = pieceDuRole(build, 'vtx');
+  const vtx_mm = vtx?.caracteristiques?.entraxe_mm;
+  const remarques: MessageControle[] = [];
+  if (vtx && estEntraxe(vtx_mm)) {
+    const { resultat, valides } = comparer(vtx_mm);
+    if (resultat === 'absent') {
+      remarques.push(different('cal.entraxe_pile.vtx_different', vtx.nom, vtx_mm, valides));
+    }
+  }
+  return resumer(alertes, manquants, message('cal.entraxe_pile.non_verifie'), message('cal.entraxe_pile.ok'), remarques);
+}
+
+function estFormat(valeur: unknown): valeur is FormatCamera {
+  return typeof valeur === 'string' && Object.keys(LARGEURS_CAMERA_MM).includes(valeur);
+}
+
+const texteFormat = (format: FormatCamera): Explication => ({ cle: `cal.format_camera.${format}`, parametres: {} });
+
+/** Contrôle 7 : taille de la caméra, posée à part ou intégrée au VTX. */
+export function controlerCamera(build: BuildResolu): Verdict {
+  const chassis = pieceDuRole(build, 'chassis');
+  const camera = pieceQuiAssure(build, 'camera');
+  const format = camera?.caracteristiques?.format;
+  const { resultat, valides } = chercher(caracteristiquesDe(chassis).formats_camera, estFormat, (f) => f === format);
+  const sansChassis = resultat === 'inconnu';
+
+  if (!estFormat(format) || sansChassis) {
+    const messages = [
+      ...(estFormat(format) ? [] : [message('cal.camera.non_verifie_camera')]),
+      ...(sansChassis ? [message('cal.camera.non_verifie')] : []),
+    ];
+    return {
+      niveau: 'non_verifie',
+      message: messages[0],
+      complements: messages.slice(1),
+      manquants: [
+        ...(estFormat(format) ? [] : [manquant('camera', camera, 'format')]),
+        ...(sansChassis ? [manquant('chassis', chassis, 'formats_camera')] : []),
+      ],
+    };
+  }
+  const rendre = (niveau: Verdict['niveau'], cle: string): Verdict => ({
+    niveau,
+    message: message(cle, {}, { camera: [texteFormat(format)], chassis: valides.map(texteFormat) }),
+  });
+  if (resultat === 'trouve') {
+    return rendre('ok', 'cal.camera.ok');
+  }
+  const depassement_mm = LARGEURS_CAMERA_MM[format] - Math.max(...valides.map((f) => LARGEURS_CAMERA_MM[f]));
+  if (depassement_mm < 0) {
+    return rendre('orange', 'cal.camera.adaptateur');
+  }
+  return depassement_mm <= DEPASSEMENT_CAMERA_ORANGE_MM
+    ? rendre('orange', 'cal.camera.serree')
+    : rendre('rouge', 'cal.camera.trop_large');
+}
