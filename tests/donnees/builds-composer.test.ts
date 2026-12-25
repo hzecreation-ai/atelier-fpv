@@ -1,6 +1,7 @@
 /** Dépôt des builds : ce que l'écran « Composer un build » (015) lui demande de plus. */
 import type { BaseSql } from '@/donnees/base';
 import type { Depots } from '@/donnees/depots';
+import { TABLES } from '@/donnees/tables';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
 
@@ -19,7 +20,9 @@ describe('dupliquer', () => {
     const original = await depots.builds.creer({ nom: 'A', notes: 'n', style_vol: 'course', poussee_saisie_g: 1500 });
     await depots.builds.poserPiece(original.id, esc('e'));
     await depots.builds.poserPiece(original.id, SANGLE);
-    const avant = await depots.builds.lire(original.id);
+    const avant = (await depots.builds.lire(original.id))!;
+    // Une colonne ajoutée plus tard doit être remplie ici : sinon, rien ne prouverait qu'elle est copiée.
+    for (const colonne of Object.keys(TABLES.build.colonnes)) expect(avant).toHaveProperty(colonne, expect.anything());
     const lignes = await depots.builds.listerPieces(original.id);
 
     const copie = await depots.builds.dupliquer(original.id, 'A (copie)');

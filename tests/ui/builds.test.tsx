@@ -1,11 +1,12 @@
 /** « Composer un build » (ticket 015), dans la vraie appli et sur une vraie base. */
+import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
-import { BackHandler, Dimensions } from 'react-native';
+import { Dimensions } from 'react-native';
 
 import * as chargeur from '@/catalogue/chargeur';
 import { fichierFictif, moteurFictif, pieceMinimale } from '@/catalogue/pieces-de-test';
 import { CATEGORIES } from '@/catalogue/schema';
-import type { LigneBuildPiece, Role } from '@/donnees/types';
+import type { Role } from '@/donnees/types';
 import fr from '@/i18n/fr.json';
 import { ajouterPiece, corrigerPiece, retirerPieceAjoutee } from '@/pieces';
 
@@ -67,6 +68,8 @@ async function ouvrirDepuisListe(nom: string) {
   await titre(nom);
   await bouton(textes.menu.a11y);
 }
+/** Ce que font le bouton et le geste retour du téléphone. */
+const retourTelephone = () => act(async () => router.back());
 /** Dates du téléphone, sans arrêter les minuteries. */
 const nousSommesLe = (date: Date) =>
   jest.useFakeTimers({
@@ -168,12 +171,15 @@ describe('nouveau build', () => {
     expect((await builds()).map(({ nom }) => nom).sort()).toEqual(['Build du 25 déc.', 'Build du 25 déc. (2)']);
   });
 
-  it('quitté sans rien toucher : effacé, par le bouton comme par le retour du téléphone', async () => {
+  it.each([
+    ['le bouton', () => appuyer(cal.liste.titre)],
+    ['le retour du téléphone', retourTelephone],
+  ])('quitté sans rien toucher par %s : effacé', async (_, quitter) => {
     await ouvrirEcran('/builds');
     await appuyer(textes.nouveau);
     await choisirRole('chassis');
     expect(await builds()).toHaveLength(1);
-    await appuyer(cal.liste.titre);
+    await quitter();
     expect(await screen.findByText(cal.liste.vide)).toBeTruthy();
     expect(await builds()).toEqual([]);
   });
@@ -669,17 +675,28 @@ it('retour du téléphone depuis le choix : le build, inchangé', async () => {
   await ouvrir(id);
   await appuyer(/^ESC, Quatuor/);
   await titre(textes.choix.titre.esc);
-  await act(async () => void (BackHandler as unknown as { mockPressBack?: () => void }).mockPressBack?.());
-  await appuyer(commun.annuler).catch(() => {}); // sans retour simulé, le bouton fait le même chemin
+  await retourTelephone();
   expect(await bouton(/^ESC, Quatuor/)).toBeTruthy();
   expect(await lignesDe(id)).toEqual(['esc esc-1']);
 });
 
+it('police agrandie : « Retirer… » suit la liste au lieu de la recouvrir, et marche', async () => {
+  Dimensions.set({ window: { width: 320, height: 640, scale: 2, fontScale: 2 } });
+  const id = await creer('A', ['esc', 'esc-1']);
+  await ouvrir(id);
+  await appuyer(/^ESC, Quatuor/);
+  await bouton(/^Quatuor bis, /);
+  const libelles = screen.getAllByRole('button').map((b) => b.props.accessibilityLabel as string);
+  expect(libelles.at(-1)).toBe(textes.choix.retirer.esc);
+  await appuyer(textes.choix.retirer.esc);
+  await choisirRole('esc');
+  expect(await lignesDe(id)).toEqual([]);
+});
+
 it.each([320, 412])('zones tactiles d’au moins 48, à %i de large et police × 2', async (width) => {
   Dimensions.set({ window: { width, height: 700, scale: 2, fontScale: 2 } });
-  const lignes: LigneBuildPiece[] = [];
   const id = await creer('A', ['fc', 'aio'], ['recepteur', 'recepteur-1']);
-  lignes.push(await divers(id));
+  await divers(id);
   await ouvrir(id);
   for (const element of screen.getAllByRole('button')) {
     const { minHeight = 0, height = 0 } = styleDe(element) as { minHeight?: number; height?: number };
