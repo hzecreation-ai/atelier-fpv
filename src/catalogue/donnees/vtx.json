@@ -323,6 +323,8 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/tbs-unify-pro32-hv-mmcx",
+        "urls_complementaires": ["https://www.team-blacksheep.com/product/unifypro32-hv"],
+        "remarque": "Poids et tension confirmés par TBS ; plage en S lue en boutique.",
         "verifie_le": "2026-12-25"
       }
     },

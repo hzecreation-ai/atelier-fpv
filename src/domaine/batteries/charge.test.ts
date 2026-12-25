@@ -1,5 +1,5 @@
 import type { Cycle, EvenementBatterie } from '../modele/batterie';
-import { chargeeDepuis } from './charge';
+import { chargeeDepuis, dateNouvelleAction } from './charge';
 import { annulerDernierCycle } from './cycles';
 
 const heure = (h: number) => `2026-12-21T${String(h).padStart(2, '0')}:00:00.000Z`;
@@ -35,6 +35,26 @@ function rejouer(actions: ('chargee' | 'stockage' | '+1' | '-1')[]): string | nu
   });
   return chargeeDepuis(evenements, cycles, 'b1');
 }
+
+describe('dateNouvelleAction', () => {
+  const MAINTENANT = heure(12);
+  const APRES_15H = '2026-12-21T15:00:00.001Z';
+
+  it.each<[string, EvenementBatterie[], Cycle[], string]>([
+    ['aucune action', [], [], MAINTENANT],
+    ['actions passées', [evenement('chargee', heure(8))], [cycle(heure(9))], MAINTENANT],
+    ['même milliseconde', [evenement('chargee', MAINTENANT)], [], '2026-12-21T12:00:00.001Z'],
+    ['marquage plus tardif', [evenement('stockage', heure(15))], [cycle(heure(14))], APRES_15H],
+    ['cycle plus tardif, liste en désordre', [], [cycle(heure(15)), cycle(heure(13))], APRES_15H],
+    ['cycle annulé : ne compte pas', [], [cycle(heure(15), 1)], MAINTENANT],
+    ['changement d’état : ne compte pas', [evenement('etat', heure(15))], [], MAINTENANT],
+    ['autre batterie', [evenement('chargee', heure(15), 'b2')], [cycle(heure(15), 0, 'b2')], MAINTENANT],
+    ['date illisible ignorée', [evenement('chargee', 'hier')], [cycle('')], MAINTENANT],
+    ['autre fuseau : instants comparés', [evenement('chargee', '2026-12-21T13:30:00+02:00')], [], MAINTENANT],
+  ])('%s', (_cas, evenements, cycles, attendu) => {
+    expect(dateNouvelleAction(evenements, cycles, 'b1', MAINTENANT)).toBe(attendu);
+  });
+});
 
 describe('chargeeDepuis', () => {
   it.each<[Parameters<typeof rejouer>[0], string | null]>([

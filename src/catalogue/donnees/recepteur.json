@@ -185,9 +185,10 @@
       "poids_g": 0.5,
       "caracteristiques": {},
       "source": {
-        "type": "boutique",
-        "url": "https://pyrodrone.com/products/tbs-crossfire-nano-rx",
-        "remarque": "Poids du récepteur seul.",
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/crossfire-nano-rx",
+        "urls_complementaires": ["https://pyrodrone.com/products/tbs-crossfire-nano-rx"],
+        "remarque": "Poids du récepteur seul, d'après la boutique.",
         "verifie_le": "2026-12-25"
       }
     },

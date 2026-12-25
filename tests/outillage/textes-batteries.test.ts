@@ -23,6 +23,6 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   const tableau = [...section.matchAll(/^\| `(bat\.[^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(
     ([, cle, texte]) => [cle, texte.replace(/\{(\w+)\}/g, '{{$1}}')],
   );
-  expect(tableau).toHaveLength(24);
+  expect(tableau).toHaveLength(26);
   expect(Object.fromEntries(aplatir(fr.bat, 'bat'))).toEqual(Object.fromEntries(tableau));
 });
