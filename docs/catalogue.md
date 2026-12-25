@@ -54,4 +54,4 @@ Pas de prix : il est saisi par le pilote (D15).
 ## Ce que le test refuse
 Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, tableau de poussée hors de la plage S du moteur, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
 
-Avertissement **non bloquant**, affiché par le test : un essai de poussée dépasse `courant_max_a` de plus de 10 %. Relire la source ; si le fabricant publie bien ces chiffres, les garder.
+Avertissement **non bloquant**, affiché par `npx jest src/catalogue/verification.test.ts` (à lancer seul : selon le terminal, la suite complète masque la sortie des tests réussis) : un essai de poussée dépasse `courant_max_a` de plus de 10 %. Relire la source ; si le fabricant publie bien ces chiffres, les garder.

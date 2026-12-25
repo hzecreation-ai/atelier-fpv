@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 001. Débloque : 006, 007, 008.
 - Branche : `feature/005-format-catalogue`
-- Statut : **corrections demandées** (revue + QA du 2026-12-25)
+- Statut : **revue + QA verte** (contre-vérification du 2026-12-25)
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -144,11 +144,11 @@ Une micro dans un châssis mini : oui, en général avec un adaptateur ou des ca
 
 ## Revue + QA (2026-12-25)
 
-**Verdict : rouge.** Une seule correction bloquante, sur les données du moteur XING2 ; le code est bon. Passe faite sur `qa/005-format-catalogue`, commit 36675f3 inclus (ADR 0011 et ticket 034 non jugés).
+**Verdict de la première passe : rouge**, levé par la contre-vérification ci-dessous. Une seule correction bloquante, sur les données du moteur XING2 ; le code est bon. Passe faite sur `qa/005-format-catalogue`, commit 36675f3 inclus (ADR 0011 et ticket 034 non jugés).
 
 ### Corrections demandées
 1. **Bloquant — tableau de poussée « 5140 » du XING2 : à retirer**, avec l'URL complémentaire de la page Nazgul. Les six points sont bien ceux du rapport iFlight, mais celui-ci n'écrit que « 5140 » : ni marque, ni pas, ni pales. La page Nazgul F5 publie bien 5,1 pouces, pas 3,5, 3 pales, mais « 5140 » n'y figure que dans l'adresse, et rien ne dit que c'est l'hélice de l'essai. Règle de `docs/catalogue.md` : pas ou pales non prouvés, pas de tableau.
-2. **Important — « Gemfan ne publie pas le pas » de la 51466 est inexact.** https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html (« Gemfan Hurricane 51466-3 ») annonce : pas 3,6 pouces, diamètre 129,5 mm (5,1 pouces) ; 3 pales d'après le nom et la photo. Corriger la fiche, et de préférence saisir le tableau « GF51466 » à la place du « 5140 », avec cette page en URL complémentaire (24 V, 6S) :
+2. **Important — « Gemfan ne publie pas le pas » de la 51466 est inexact.** https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html (« Gemfan Hurricane 51466-3 ») annonce : pas 3,6 pouces, diamètre 129,5 mm (soit 5,1 pouces par conversion en QA, non écrit sur la page) ; 3 pales d'après le nom et la photo. Corriger la fiche, et de préférence saisir le tableau « GF51466 » à la place du « 5140 », avec cette page en URL complémentaire (24 V, 6S) :
 
 | Gaz % | 50 | 60 | 70 | 80 | 90 | 100 |
 |---|---|---|---|---|---|---|
@@ -200,3 +200,15 @@ Les classes sont notre classement, pas une donnée de source.
 
 ### Non vérifié
 - Exécution sur appareil (catalogue pas encore branché à un écran) et CI (pas de dépôt distant).
+
+### Contre-vérification du commit 2c42058 (2026-12-25)
+
+**Verdict : vert.** Les deux corrections demandées sont faites.
+
+- **XING2** : tableau « 5140 » et adresse Nazgul absents des données. Les six points « GF51466 » (poussée et courant) sont identiques à l'image du rapport iFlight ; hélice 5,1 x 3,6 x 3 ; réserve V2 et `s_max` déduit notés dans `source.remarque`.
+- **Diamètre de la 51466** : la page Gemfan n'écrit que « Prop Dia:129.5mm ». Le « 5,1 pouces » de la première passe était une conversion de la QA (129,5 / 25,4 = 5,098), pas une citation ; phrase corrigée ci-dessus. La valeur 5,1 suit la règle de `docs/catalogue.md`.
+- **`source.remarque`** : champ retiré du schéma, 5 tests échouent. Une remarque vide acceptée par erreur n'était pas détectée : test ajouté, il échoue bien.
+- **Plage S** : règle retirée, 2 tests échouent ; `s_max` 4 sur le vrai XING2, le test du catalogue échoue.
+- **Avertissement à 110 %** : coupé, ou tolérance mise à 0, 1 test échoue à chaque fois ; `courant_max_a` 30 sur le vrai XING2, l'avertissement s'affiche sans bloquer. Selon le terminal, la suite complète le masque : la notice indique maintenant de lancer ce fichier seul.
+- Toutes les cassures sont annulées. Types et lint sans erreur, **8 suites, 152 tests verts** (151 + 1 ajouté). Type toujours assignable au `Piece` du 002 (b2f64b3).
+- Non vérifié : appareil (aucun écran) et CI (pas de dépôt distant).
