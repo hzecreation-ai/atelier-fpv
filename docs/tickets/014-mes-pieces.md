@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAT-2, CAT-3
 - Dépend de : 013 et 042 (données des corrections).
-- Statut : à faire
+- Statut : en revue (2026-12-25) — **Non vérifié sur appareil**
 
 ## But
 Ajouter une pièce absente du catalogue en moins d'une minute, et faire passer ses propres valeurs (poids pesé, prix payé) avant celles du catalogue.
@@ -59,28 +59,28 @@ Ceux du §5.2 de la maquette et les libellés `cat.champ.*`, mot pour mot.
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
-- [ ] Une pièce s'enregistre avec les 3 champs obligatoires seuls, dans chacune des 9 catégories, puis s'affiche avec « Ma pièce ».
-- [ ] Recherche sans résultat dans Moteurs : un appui ouvre le formulaire avec le texte tapé comme nom et la catégorie Moteurs ; entrer le poids suffit pour enregistrer. Depuis l'accueil : seul le nom est repris.
-- [ ] Recherche avec résultats : `cat.liste.ajouter` est en fin de liste et reprend le texte tapé.
-- [ ] Chaque champ obligatoire vide montre son message ; l'écran remonte au premier champ en erreur.
-- [ ] Poids « 4,6 » et « 4.6 » : 4,6 g. Poids 0, -1 ou « abc » : `perso.poids.invalide`. Prix 0 : accepté ; prix -1 : `perso.prix.invalide`.
-- [ ] De 6S à 4S : `perso.plage.inversee`. Moteur de 325 g : avertissement, enregistrement possible.
-- [ ] Moteur et hélice : le libellé dit « un seul moteur » ou « une seule hélice », pour le poids et le prix.
-- [ ] AIO avec ESC, VTX et récepteur cochés : le moteur de calcul la compte une fois et ces trois rôles sont assurés. ESC coché sans courant : contrôle 4 « non vérifié », jamais « ok ».
-- [ ] Une pièce ajoutée s'affiche quel que soit le filtre de taille, et la recherche la trouve.
-- [ ] XING2 2306 corrigé à 33,1 g : une seule ligne dans la liste, avec « Corrigée par toi » ; la fiche montre 33,1 g et « Catalogue : 32,5 g ».
-- [ ] Deux builds utilisent ce moteur : leur poids suit la correction. Un quad déjà validé ne change pas.
-- [ ] Le catalogue change une valeur non corrigée : la pièce corrigée la reçoit ; le poids corrigé reste.
-- [ ] Correction aux caractéristiques refusées : mention « Correction à vérifier », textes dans la fiche et le formulaire ; une pièce dont **seules** les caractéristiques étaient corrigées reste dans « Mes pièces ».
-- [ ] Rétablir la dernière valeur, sans prix : la correction disparaît et les builds restent intacts.
-- [ ] Une valeur manquante complétée s'enregistre, avec « Rétablir » pour la vider.
-- [ ] Pièce retirée mais utilisée : absente des listes, présente dans le build. « Annuler » la remet.
-- [ ] « Annuler » avec des saisies demande confirmation ; sans saisie, il ferme.
-- [ ] Appli arrêtée en pleine saisie : le formulaire retrouve la saisie, avec `perso.brouillon`. Après enregistrement ou abandon, plus de brouillon.
-- [ ] Échec d'enregistrement : message, saisies toujours là.
-- [ ] Une pièce abîmée en base n'empêche pas d'afficher les autres ; `perso.illisible` donne leur nombre.
-- [ ] Sauvegarde puis restauration : pièces ajoutées et corrections identiques.
-- [ ] Aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Une pièce s'enregistre avec les 3 champs obligatoires seuls, dans chacune des 9 catégories, puis s'affiche avec « Ma pièce ».
+- [x] Recherche sans résultat dans Moteurs : un appui ouvre le formulaire avec le texte tapé comme nom et la catégorie Moteurs ; entrer le poids suffit pour enregistrer. Depuis l'accueil : seul le nom est repris.
+- [x] Recherche avec résultats : `cat.liste.ajouter` est en fin de liste et reprend le texte tapé.
+- [x] Chaque champ obligatoire vide montre son message ; l'écran remonte au premier champ en erreur.
+- [x] Poids « 4,6 » et « 4.6 » : 4,6 g. Poids 0, -1 ou « abc » : `perso.poids.invalide`. Prix 0 : accepté ; prix -1 : `perso.prix.invalide`.
+- [x] De 6S à 4S : `perso.plage.inversee`. Moteur de 325 g : avertissement, enregistrement possible.
+- [x] Moteur et hélice : le libellé dit « un seul moteur » ou « une seule hélice », pour le poids et le prix.
+- [x] AIO avec ESC, VTX et récepteur cochés : le moteur de calcul la compte une fois et ces trois rôles sont assurés. ESC coché sans courant : contrôle 4 « non vérifié », jamais « ok ».
+- [x] Une pièce ajoutée s'affiche quel que soit le filtre de taille, et la recherche la trouve.
+- [x] XING2 2306 corrigé à 33,1 g : une seule ligne dans la liste, avec « Corrigée par toi » ; la fiche montre 33,1 g et « Catalogue : 32,5 g ».
+- [x] Deux builds utilisent ce moteur : leur poids suit la correction. Un quad déjà validé ne change pas.
+- [x] Le catalogue change une valeur non corrigée : la pièce corrigée la reçoit ; le poids corrigé reste.
+- [x] Correction aux caractéristiques refusées : mention « Correction à vérifier », textes dans la fiche et le formulaire ; une pièce dont **seules** les caractéristiques étaient corrigées reste dans « Mes pièces ».
+- [x] Rétablir la dernière valeur, sans prix : la correction disparaît et les builds restent intacts.
+- [x] Une valeur manquante complétée s'enregistre, avec « Rétablir » pour la vider.
+- [x] Pièce retirée mais utilisée : absente des listes, présente dans le build. « Annuler » la remet.
+- [x] « Annuler » avec des saisies demande confirmation ; sans saisie, il ferme.
+- [x] Appli arrêtée en pleine saisie : le formulaire retrouve la saisie, avec `perso.brouillon`. Après enregistrement ou abandon, plus de brouillon.
+- [x] Échec d'enregistrement : message, saisies toujours là.
+- [x] Une pièce abîmée en base n'empêche pas d'afficher les autres ; `perso.illisible` donne leur nombre.
+- [x] Sauvegarde puis restauration : pièces ajoutées et corrections identiques.
+- [x] Aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Ajouter une AIO avec ses 3 cases en moins d'une minute.
@@ -100,3 +100,39 @@ Ceux du §5.2 de la maquette et les libellés `cat.champ.*`, mot pour mot.
 
 ## Hors périmètre
 Saisie d'un tableau de poussée, photo d'une pièce, stock de pièces de rechange (V2), correction d'une pièce déjà montée sur un quad (022).
+
+## Réalisation (2026-12-25)
+
+### Ce qui est fait
+- « Mes pièces » en tête du catalogue ; pièces du pilote et corrections dans les listes, la recherche, les comptes et les fiches.
+- Un seul formulaire pour ajouter, modifier et corriger (`src/ui/pieces/Formulaire.tsx`), dans `app/catalogue/ajouter.tsx` et `app/catalogue/modifier/[id].tsx`. La logique est à part, sans écran : `src/ui/pieces/saisie.ts`.
+- Les pièces sont partagées par tous les écrans (`usePieces`), relues à chaque ouverture d'écran et après chaque écriture. Le 015 s'en sert tel quel.
+- Une correction transmet toujours toutes les valeurs voulues, une plage avec ses deux bornes.
+- Brouillon : `brouillon.piece.ajout` et `brouillon.piece.<id>` (`src/ui/brouillon.ts`), écrits 300 ms après la dernière frappe et au passage en arrière-plan.
+- Bornes peu plausibles : `estPeuPlausible(catégorie, champ, valeur, rôles)` dans `verification.ts`. `CHAMPS_PAR_CATEGORIE`, vide, attend les bornes propres à une catégorie (12S).
+- Nombre de builds d'une pièce : `builds.compterAvecPiece`.
+- **Pour le 045** : `ListeEntraxes` sait déjà gérer plusieurs entraxes (châssis). Pour moteur, ESC, FC et VTX, une ligne à changer : `CHAMPS_ENTRAXE = ['entraxe_mm', 'autres_entraxes_mm']` dans `src/ui/catalogue/caracteristiques.ts`, puis retirer `autres_entraxes_mm` des exceptions du premier test de `saisie.test.ts`.
+- Aucune bibliothèque ajoutée.
+
+### À valider par le PO
+| Sujet | Choix fait |
+|---|---|
+| 4 libellés absents du §5.2 | « Minimum », « Maximum », « Largeur », « Longueur » (`perso.champ.*`) |
+| Catégorie d'une pièce déjà dans un build | elle ne se change plus : le build perdrait sa pièce |
+| Valeur démesurée (hors de 0,001 à 1 000 000) | refusée, avec le texte `perso.valeur.douteuse` ; la saisie reste |
+| Taille d'un moteur mal écrite, nombre non entier, hélice à 1 pale | `perso.valeur.invalide`, peu précis |
+| Donnée absente du catalogue puis complétée | « Catalogue : Donnée manquante » |
+| Pièce modifiée et utilisée dans des builds | `perso.corriger.effet` s'affiche aussi |
+| Base illisible | le catalogue reste visible, avec `perso.erreur` ; corriger ou modifier est impossible, pour ne pas écraser une correction |
+| Prix à plus de deux décimales | arrondi au centime |
+
+### Rendu
+Vu dans un navigateur, en nuit et en terrain, à 412, 360 et 320, et avec police × 2 à 412 et 320. Captures remises à part, dont les deux fiches non dessinées, **à valider par le porteur**.
+
+### Reste à vérifier
+- **Non vérifié sur appareil** : clavier à virgule, champ et bouton visibles clavier ouvert, bouton retour d'Android, appli tuée en pleine saisie, moins d'une minute pour une carte tout-en-un. Non vérifié sur iPhone.
+- iPhone : le glissement de retour est coupé sur le formulaire, pour ne pas perdre une saisie sans question.
+- Lecteur d'écran : essayé seulement par les tests.
+
+### Comment tester
+« Plus » → « Catalogue » → « Mes pièces », ou chercher un nom absent. Tests : voir `docs/tests.md`, « Mes pièces ».

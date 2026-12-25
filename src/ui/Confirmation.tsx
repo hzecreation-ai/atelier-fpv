@@ -12,6 +12,9 @@ const DUREE_MS = 6000;
 /** Un geste ouvre souvent un autre écran juste après : ce changement-là ne ferme pas la confirmation. */
 const DELAI_NAVIGATION_MS = 1000;
 
+/** Place d'un bouton d'une ligne et de ses marges, gardée même sans bouton fixe. */
+const PIED_MIN = ESPACES.esp3 + HAUTEURS.commande + ESPACES.esp4;
+
 type Annulation = () => Promise<void>;
 interface Message {
   texte: string;
@@ -24,10 +27,16 @@ const Contexte = createContext<(texte: string, annuler: Annulation) => void>(() 
 /** `confirmer(texte, annuler)` : dit ce qui vient d'être fait, avec « Annuler » pendant 6 s (identite.md §3.5). */
 export const useConfirmation = () => use(Contexte);
 
+const ContextePied = createContext<(hauteur: number) => void>(() => {});
+
+/** Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. */
+export const useDeclarerPied = () => use(ContextePied);
+
 /** À placer autour de la navigation : la confirmation survit au changement d'écran. */
 export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [message, setMessage] = useState<Message | null>(null);
+  const [hauteurPied, setHauteurPied] = useState(0);
   const confirmer = useCallback((texte: string, annuler: Annulation) => {
     setMessage({ texte, annuler, ouvertLe: Date.now() });
   }, []);
@@ -44,9 +53,15 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   return (
     <Contexte value={confirmer}>
       <View style={styles.tout}>
-        {children}
+        <ContextePied value={setHauteurPied}>{children}</ContextePied>
         {message && (
-          <Bandeau key={message.ouvertLe} message={message} onAnnuler={annuler} onFermer={() => setMessage(null)} />
+          <Bandeau
+            key={message.ouvertLe}
+            message={message}
+            hauteurPied={hauteurPied}
+            onAnnuler={annuler}
+            onFermer={() => setMessage(null)}
+          />
         )}
       </View>
     </Contexte>
@@ -55,11 +70,12 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
 
 interface PropsBandeau {
   message: Message;
+  hauteurPied: number;
   onAnnuler: (operation: Annulation) => void;
   onFermer: () => void;
 }
 
-function Bandeau({ message: { texte, annuler, ouvertLe }, onAnnuler, onFermer }: PropsBandeau) {
+function Bandeau({ message: { texte, annuler, ouvertLe }, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { t } = useTranslation();
   const bandeau = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
@@ -98,7 +114,7 @@ function Bandeau({ message: { texte, annuler, ouvertLe }, onAnnuler, onFermer }:
       style={[
         bandeau.bande,
         // Au-dessus des onglets, ou du bouton fixe en bas d'un écran plein.
-        { bottom: bottom + ESPACES.esp3 + (avecOnglets ? HAUTEURS.onglets : HAUTEURS.commande + ESPACES.esp4) },
+        { bottom: bottom + (avecOnglets ? HAUTEURS.onglets + ESPACES.esp3 : Math.max(PIED_MIN, hauteurPied)) },
       ]}
     >
       <Texte fort couleur="fond" accessibilityLiveRegion="polite" style={bandeau.texte}>

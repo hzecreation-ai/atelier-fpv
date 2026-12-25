@@ -1,9 +1,10 @@
-import type { ComponentRef, ReactNode, Ref } from 'react';
+import { useEffect, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { ECART_SECTIONS, ESPACES, HAUTEURS, MARGE_ECRAN, stylesParApparence, useStyles } from '@/ui/theme';
 
+import { useDeclarerPied } from '../Confirmation';
 import { Texte } from './Texte';
 
 interface Props {
@@ -52,9 +53,20 @@ export function Ecran({ titre, retour, action, sansOnglets = false, liste = fals
             {children}
           </ScrollView>
         )}
-        {pied !== undefined && <View style={styles.pied}>{pied}</View>}
+        {pied !== undefined && <Pied>{pied}</Pied>}
       </KeyboardAvoidingView>
     </SafeAreaView>
+  );
+}
+
+function Pied({ children }: { children: ReactNode }) {
+  const styles = useStyles(STYLES);
+  const declarer = useDeclarerPied();
+  useEffect(() => () => declarer(0), [declarer]);
+  return (
+    <View style={styles.pied} onLayout={({ nativeEvent }) => declarer(nativeEvent.layout.height)}>
+      {children}
+    </View>
   );
 }
 

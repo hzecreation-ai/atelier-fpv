@@ -325,6 +325,20 @@ describe('modifier et retirer', () => {
     expect(await mesPieces()).toEqual([]);
   });
 
+  it('la confirmation se pose au-dessus d’un bouton fixe de deux lignes', async () => {
+    const id = await ajouterMoteur('Abeille');
+    await ajouterMoteur('Bourdon');
+    await ouvrirEcran('/catalogue/mes-pieces');
+    await appuyer(/^Abeille/);
+    await appuyer(perso.retirer);
+    const texte = await screen.findByText(perso.retiree);
+    const bas = () => styleDe(texte.parent!).bottom;
+    expect(bas()).toBe(84);
+    await fireEvent(await bouton(perso.ajouter), 'layout', { nativeEvent: { layout: { height: 140 } } });
+    expect(bas()).toBe(140);
+    expect((await mesPieces()).some((piece) => piece.id === id)).toBe(false);
+  });
+
   it('avec un lecteur d’écran, « Annuler » reste', async () => {
     jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(true);
     const id = await ajouterMoteur('Abeille');
