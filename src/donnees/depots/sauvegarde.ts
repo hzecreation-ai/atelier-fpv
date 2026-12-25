@@ -1,0 +1,84 @@
+import type { ValeurSql } from '../base';
+import { inserer, TABLES, type Table } from '../tables';
+import type { Contexte } from './contexte';
+
+/**
+ * Tables sous leur nom dans le fichier de sauvegarde (architecture §7), parents avant enfants :
+ * l'ordre sert à l'insertion, l'ordre inverse à l'effacement.
+ */
+export const TABLES_PILOTE = {
+  piecesPerso: TABLES.piecePerso,
+  builds: TABLES.build,
+  buildPieces: TABLES.buildPiece,
+  quads: TABLES.quad,
+  quadPieces: TABLES.quadPiece,
+  quadHistorique: TABLES.quadHistorique,
+  batteries: TABLES.batterie,
+  cycles: TABLES.cycle,
+  batteriesQuads: TABLES.batterieQuad,
+  resistancesInternes: TABLES.resistanceInterne,
+  evenementsBatteries: TABLES.evenementBatterie,
+  reglages: TABLES.reglage,
+} as const;
+
+export type NomTable = keyof typeof TABLES_PILOTE;
+export const NOMS_TABLES = Object.keys(TABLES_PILOTE) as NomTable[];
+
+type LigneDe<T> = T extends Table<infer L> ? L : never;
+/** Toutes les données du pilote ; dans chaque table, l'ordre des lignes est celui de la base. */
+export type DonneesPilote = { [N in NomTable]: LigneDe<(typeof TABLES_PILOTE)[N]>[] };
+
+/** Ligne non validée : une colonne JSON abîmée vaut `undefined`, les autres colonnes restent lisibles. */
+export type LigneBrute = Record<string, unknown>;
+
+/**
+ * Lecture et remplacement de toute la base, pour l'export et l'import (SAV-1, SAV-2).
+ *
+ * Travaille directement sur les tables, sans passer par les autres dépôts : l'ordre d'enregistrement
+ * (`rowid`, qui départage cycles et marquages de même date) est gardé quel que soit l'ordre de leurs
+ * listes, et rien n'est recalculé (`chargee_depuis`, `modifie_le`…).
+ */
+export function depotSauvegarde({ base }: Contexte) {
+  return {
+    /** Photo cohérente de toutes les tables : aucune écriture ne s'intercale. */
+    lireTout: (): Promise<Record<NomTable, LigneBrute[]>> =>
+      base.transaction(async (tx) => {
+        const tout = {} as Record<NomTable, LigneBrute[]>;
+        for (const nom of NOMS_TABLES) {
+          const table: Table<unknown> = TABLES_PILOTE[nom];
+          const lignes = await tx.lire<Record<string, ValeurSql>>(`SELECT * FROM ${table.nom} ORDER BY rowid`);
+          tout[nom] = lignes.map((ligne) => decoderSansEchec(table, ligne));
+        }
+        return tout;
+      }),
+    /**
+     * Efface tout puis insère `donnees`, tout ou rien. Les données doivent déjà être validées ;
+     * les contraintes de la base restent le dernier rempart.
+     */
+    remplacerTout: (donnees: DonneesPilote): Promise<void> =>
+      base.transaction(async (tx) => {
+        for (const nom of [...NOMS_TABLES].reverse()) {
+          await tx.executer(`DELETE FROM ${TABLES_PILOTE[nom].nom}`);
+        }
+        for (const nom of NOMS_TABLES) {
+          const table = TABLES_PILOTE[nom] as Table<LigneBrute>;
+          // Insérées dans l'ordre du fichier : les listes de pièces suivent `rowid`.
+          for (const ligne of donnees[nom]) await inserer(tx, table, { ...ligne });
+        }
+      }),
+  };
+}
+
+function decoderSansEchec(table: Table<unknown>, ligne: Record<string, ValeurSql>): LigneBrute {
+  return Object.fromEntries(
+    Object.entries<string>(table.colonnes).map(([colonne, codage]) => {
+      const valeur = ligne[colonne];
+      if (codage !== 'json' || valeur === null) return [colonne, valeur];
+      try {
+        return [colonne, JSON.parse(String(valeur))];
+      } catch {
+        return [colonne, undefined];
+      }
+    }),
+  );
+}

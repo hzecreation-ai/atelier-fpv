@@ -214,7 +214,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 
 ## 7. Export / import — ADR 0006
 
-- Un seul fichier **JSON** : `atelier-fpv-AAAA-MM-JJ.atelierfpv.json`.
+- Un seul fichier **JSON** : `atelier-fpv-AAAA-MM-JJ-HHMM.atelierfpv.json`, à l'heure du téléphone.
 - Contenu :
 
 ```json
@@ -226,17 +226,21 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
   "exporteLe": "2026-12-18T20:15:00Z",
   "donnees": { "piecesPerso": [], "builds": [], "buildPieces": [], "quads": [], "quadPieces": [], "quadHistorique": [],
                "batteries": [], "cycles": [], "batteriesQuads": [], "resistancesInternes": [], "evenementsBatteries": [], "reglages": [] },
-  "photos": { "<id du quad>": "<image JPEG réduite en base64>" }
+  "photos": { "<id du quad>": "<image JPEG réduite en base64>" },
+  "manques": [{ "table": "batteries", "id": "…", "nom": "B-07", "champ": "etat", "effet": "ligne_ecartee" }]
 }
 ```
+
+- `manques` (obligatoire, vide si tout y est) : ce qui n'a pas pu entrer dans la sauvegarde. `effet` : `champ_vide` ou `ligne_ecartee`.
+- Taille : 50 millions de caractères au plus. Les données passent d'abord, puis les photos tant qu'elles tiennent ; les autres sont dans `manques`.
 
 - Photos incluses en version réduite (≈ 800 px, ≈ 100 Ko chacune) pour que **le fichier soit vraiment complet** (question au porteur, section 13).
 - Export : écriture dans le cache, puis **feuille de partage du téléphone** (`expo-sharing`).
 - Import : choix du fichier (`expo-document-picker`), puis :
-  1. lecture et **validation complète** (zod) **avant** toute écriture ; `format` inconnu ou fichier abîmé → message clair, rien n'est touché ;
+  1. lecture et **tri complets** (zod) **avant** toute écriture ; autre appli ou fichier illisible dans son ensemble → refus avec un message clair, rien n'est touché. Quelques données abîmées → **import partiel** : champ facultatif vidé, sinon ligne écartée avec celles qui en dépendent, rien de deviné (ticket 011) ;
   2. `versionFormat` plus ancien → convertie par des fonctions de migration pures ; plus récent → refus (« mets l'appli à jour ») ;
-  3. confirmation (« Remplacer tes données actuelles : X quads, Y batteries ? ») ;
-  4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant.
+  3. liste de ce qui manquera, puis confirmation (« Remplacer tes données actuelles : X quads, Y batteries ? ») ;
+  4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant. `derniere_sauvegarde` prend la date du fichier, ou est effacée s'il est incomplet.
 - MVP : import = **remplacement complet** (pas de fusion). Les identifiants étant conservés, les QR codes déjà collés restent valables après un changement de téléphone.
 - Tests : aller-retour export → import → données identiques ; fichiers abîmés ; ancienne version de format.
 
