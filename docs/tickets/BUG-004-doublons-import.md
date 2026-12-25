@@ -4,7 +4,7 @@
 - Gravité : **importante (sécurité batterie)**, mais rare : il faut un fichier modifié à la main, mal fusionné ou piégé. Rien n'appelle encore l'import.
 - Taille : S — Écran : non — US : SAV-2. Dépend de : 011. **À passer avant le 031.**
 - Branche : `fix/BUG-004-doublons-import`
-- Statut : **en revue**
+- Statut : **revue + QA verte** (2026-12-25), à fusionner
 
 ## Constats
 1. **Batterie en double (I1).** Même batterie deux fois, « bonne » puis « gonflée » : la première ligne est gardée, donc l'appli la montre « Bonne ». De même, un état illisible suivi d'un doublon « bonne » donne « Bonne ». Le pilote pourrait recharger une batterie gonflée.
@@ -76,3 +76,48 @@ Le nom noté pour l'historique d'une batterie en double est celui de la premièr
 
 ## Non vérifié
 Non vérifié sur appareil : l'import n'est pas encore branché (031).
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun point bloquant. Relu : `fix/BUG-004-doublons-import` (0acd905), passe faite sur `qa/BUG-004-doublons-import`. Code de production non modifié.
+
+### Commandes (Windows)
+- Types et lint : 0 erreur. `expo-doctor` : 20/20. Export Android et iOS : réussi, dossier supprimé.
+- Tests : **56 suites, 1 960 tests verts**, 6 sautés (aucun dans `tests/sauvegarde`) ; 34 ajoutés dans `tests/sauvegarde/doublons-revue.test.ts`. 100 % des lignes de `src/sauvegarde`.
+
+### Critères
+1. [x] **Doublons** : tous les cas du tableau, plus 4 000 fichiers au hasard comparés à une règle écrite à part (chaînes, identifiants et codes illisibles, capacités illisibles). En cas de conflit, tout le groupe est écarté et noté une fois par ligne ; une ligne gardée a toujours l'état qu'elle avait dans le fichier.
+2. [x] **Codes presque identiques** (minuscules, espace avant ou après, retour à la ligne, caractère invisible, « А » cyrillique) : code non valable, la ligne « gonflee » est toujours écartée et nommée, jamais gardée « bonne » (voir m2).
+3. [x] Aucun lien orphelin, chaque ligne perdue comptée. `reference-v1.json` non modifié.
+4. [x] **`__proto__`** refusé dans les 24 colonnes d'identifiant ou de renvoi des 12 tables, et absent des manques.
+5. [x] Les 3 `it.failing` sont devenus des `it`.
+
+### Raccourci de la suite de robustesse : validé
+La clé contient tout ce que l'import lit et qui change d'un cas à l'autre : données, photos, présence d'un manque. Sept défauts mis dans l'écriture en base ou dans son accord avec le schéma, chacun essayé avec et sans raccourci :
+
+| Défaut | Avec | Sans | Toute la sauvegarde |
+|---|---|---|---|
+| réglages jamais effacés | détecté | détecté | détecté |
+| cycles jamais effacés | détecté | détecté | détecté |
+| une valeur précise refusée | détecté | détecté | détecté |
+| schéma plus large que la base | détecté | détecté | détecté |
+| batterie perdue sans erreur | détecté | détecté | détecté |
+| réécriture identique refusée | 1 échec | 12 échecs | détecté |
+| mesure perdue sans erreur | **non détecté** | **non détecté** | **non détecté** |
+
+- Seul le défaut lié à une réécriture identique est moins visible avec le raccourci ; d'autres tests le voient.
+- Le dernier défaut ne vient pas du raccourci : la suite, écrite pendant la revue du 011, ne relisait pas la base. **Corrigé dans cette passe** : elle est relue en SQL direct après chaque import, et le défaut est maintenant détecté dans les trois cas.
+- Limite : si l'import lit un jour autre chose (le détail des manques, par exemple), l'ajouter à la clé.
+
+### Contre-épreuves de la règle
+**10 sur 10 détectées**, code restauré : règle retirée, lien par code, lien par identifiant, proche en proche, états illisibles identiques, conflit non noté, comparaison partielle, identifiant illisible relié, première ligne gardée, `__proto__` admis.
+
+### Remarques
+**Bloquant**, **important** : aucune.
+
+**Mineur** :
+- **m1 — chaîne sans conflit.** A et B ont le même identifiant, B et C le même code, tous « bonne » : A **et C** sont gardées, car B est écartée avant d'être comparée à C. La fiche dit « la première est gardée, les autres écartées ». Sans danger (états identiques) et rien n'est perdu : préciser la fiche suffit. Comportement figé par un test.
+- **m2 — code presque identique et identifiant différent.** Selon la règle, les deux lignes ne sont pas reliées : la « bonne » reste, la « gonflee » est écartée et signalée. Le pilote est prévenu. Au PO de dire si cela suffit.
+
+### Non vérifié
+- **Non vérifié sur appareil** (import pas encore branché, 031). CI non exécutée. Thème, police, petit écran : sans objet.
