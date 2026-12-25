@@ -99,6 +99,7 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
   courant_gamme: { categories: ['moteur'], condition: sans('courant_max_a') },
   courant_bref: { categories: ['moteur'], condition: avec('courant_max_a') },
   courant_autre_essai: { categories: ['moteur'], condition: avec('courant_max_a') },
+  socle_a_verifier: { categories: ['moteur'] },
   pile_30_deconseillee: {
     categories: ['chassis'],
     condition: [
