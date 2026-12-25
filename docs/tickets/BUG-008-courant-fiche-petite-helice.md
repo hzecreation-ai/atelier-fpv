@@ -55,7 +55,7 @@ Effet sur les whoops du 008 : aucun, voir « Réalisation ».
 
 ## Réalisation (2026-12-25)
 - `src/domaine/calcul/courant-max.ts`, `ficheCouvre` : règle du PO, lue par les contrôles 4 et 8. Aucun texte, aucun seuil ajouté.
-- `tests/domaine/catalogue-builds-3-5-pouces.test.ts` : `it.failing` remis en test normal, tous les exemples du tableau ajoutés avec les vraies pièces.
+- `tests/domaine/catalogue-builds-3-5-pouces.test.ts` : `it.failing` remis en test normal, tous les exemples du tableau ajoutés avec les moteurs et hélices du catalogue (ESC et batterie aux valeurs de l'exemple).
 - `src/domaine/calcul/courant-max.test.ts` : 10 cas ajoutés. Deux cas anciens changés à cause de la règle : « s_max 6, essais en 4S seulement » devient un minimum ; « autre hélice plus forte, à moins de S » reçoit un essai en 6S pour continuer à tester la fiche relevée.
 - `tests/domaine/courant-moteur-po.test.ts` : cas sans le catalogue ajouté. Dans le tirage « données complètes », un moteur sans tableau exact a maintenant un essai au S du build ou plus, ou aucun essai.
 - `tests/domaine/compatibilite-regles.test.ts` : règle réécrite à part, 40 000 builds sans écart.
