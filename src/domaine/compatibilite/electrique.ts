@@ -1,5 +1,6 @@
 /** Contrôles 4, 5, 6 et 8 de CAL-5 : courants, nombre d'éléments et KV. */
 import { courantMaxMoteur, type CourantMaxMoteur } from '../calcul/courant-max';
+import { courantPrudent } from '../calcul/courant-prudent';
 import { estPositif, sansBruit } from '../calcul/nombres';
 import { nombreUnites } from '../calcul/poids';
 import { type BuildResolu, lireLignes, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
@@ -76,6 +77,35 @@ function courantInsuffisant(build: BuildResolu, cle: string): Verdict {
     : { niveau: 'non_verifie', message: message('cal.esc.non_verifie_s'), manquants: [manquant('batterie', batterie, 's')] };
 }
 
+/**
+ * Refus d'un « ok » fondé sur la fiche du moteur quand l'hélice du build est peut-être plus gourmande
+ * que celles des essais (PO, BUG-007) ; `undefined` si rien ne s'y oppose. À n'appeler que si le contrôle
+ * dirait « ok ». `convient` : la pièce supporte-t-elle ce courant, pour un moteur ?
+ * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication.
+ */
+function refusHelice(
+  build: BuildResolu,
+  courant: CourantMaxMoteur,
+  convient: (moteur_a: number) => boolean,
+  refus: MessageControle,
+): Verdict | undefined {
+  if (courant.source !== 'fiche' || aPlusieursBatteries(build)) {
+    return undefined;
+  }
+  const { courant_a, dimensionsManquantes } = courantPrudent(build, courant.courant_a);
+  if (dimensionsManquantes.length > 0) {
+    const helice = pieceDuRole(build, 'helice');
+    // Sans hélice, c'est la pièce qui manque : une seule ligne, pas une par dimension.
+    const donnees = helice ? dimensionsManquantes : dimensionsManquantes.slice(0, 1);
+    return {
+      niveau: 'non_verifie',
+      message: message('cal.helice.non_comparable'),
+      manquants: donnees.map((donnee) => manquant('helice', helice, donnee)),
+    };
+  }
+  return convient(courant_a) ? undefined : { niveau: 'non_verifie', message: refus };
+}
+
 function comparerEsc(build: BuildResolu): Verdict {
   const esc = pieceQuiAssure(build, 'esc');
   const esc_a = esc?.caracteristiques?.courant_continu_a;
@@ -92,11 +122,14 @@ function comparerEsc(build: BuildResolu): Verdict {
     };
   }
   const moteur_a = courant.courant_a;
-  const niveau = esc_a < moteur_a ? 'rouge' : esc_a < sansBruit(moteur_a * (1 + MARGE_ESC)) ? 'orange' : 'ok';
+  const avecMarge = (courant_a: number) => esc_a >= sansBruit(courant_a * (1 + MARGE_ESC));
+  const niveau = esc_a < moteur_a ? 'rouge' : avecMarge(moteur_a) ? 'ok' : 'orange';
   if (niveau === 'ok' && !courant.okPossible) {
     return courantInsuffisant(build, 'cal.esc.non_verifie');
   }
-  return {
+  const refus = message('cal.esc.non_verifie_helice', { esc: esc_a, moteur: moteur_a });
+  const refuse = niveau === 'ok' ? refusHelice(build, courant, avecMarge, refus) : undefined;
+  return refuse ?? {
     niveau,
     message: message(`cal.esc.${niveau}`, { esc: esc_a, moteur: moteur_a }),
     complements: sourceCourant(courant),
@@ -324,11 +357,14 @@ function comparerDecharge(build: BuildResolu): Verdict {
   }
   const batterie_a = sansBruit((capacite_mah / 1000) * c);
   const moteurs_a = sansBruit(NOMBRE_MOTEURS * courant.courant_a);
-  const suffisante = batterie_a >= moteurs_a;
+  const convient = (moteur_a: number) => batterie_a >= sansBruit(NOMBRE_MOTEURS * moteur_a);
+  const suffisante = convient(courant.courant_a);
   if (suffisante && !courant.okPossible) {
     return courantInsuffisant(build, 'cal.decharge.non_verifie');
   }
-  return {
+  const refus = message('cal.decharge.non_verifie_helice', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS });
+  const refuse = suffisante ? refusHelice(build, courant, convient, refus) : undefined;
+  return refuse ?? {
     niveau: suffisante ? 'ok' : NIVEAUX_COMPATIBILITE.decharge,
     message: message(suffisante ? 'cal.decharge.ok' : 'cal.decharge.insuffisante', {
       batterie_a, moteurs_a, capacite_mah, c, nombre: NOMBRE_MOTEURS,

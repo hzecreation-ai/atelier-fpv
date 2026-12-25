@@ -128,6 +128,22 @@ export const TOLERANCE_ENTRAXE_MM = 0.5;
 export const MARGE_ESC = 0.2;
 
 /**
+ * Contrôles 4 et 8 : courant prudent d'une hélice peut-être plus gourmande que celles des essais (PO,
+ * 2026-12-25, BUG-007) [P]. Il sert seulement à refuser un « ok ». Comparé aux essais du catalogue ;
+ * aucune source ne publie ces coefficients.
+ */
+export const COURANT_PRUDENT = {
+  /** Par pale de plus que l'essai. */
+  facteur_par_pale: 1.2,
+  exposant_diametre: 3,
+  /** Sous ce diamètre, le pas publié compte peu : son effet est plafonné. */
+  petite_helice_sous_po: 2,
+  facteur_pas_max_petite_helice: 1.25,
+  /** Moteur sans aucun essai : sa fiche est supposée valoir jusqu'à ce nombre de pales. */
+  pales_sans_essai: 3,
+} as const;
+
+/**
  * Contrôle 5 : tension d'UN élément, pour comparer S à une plage annoncée en volts, avec
  * `TENSION_NOMINALE_ELEMENT_V` (PO, 2026-12-25) [P]. Fin de vol : ≈ 3,5 V en charge (H4).
  * Pleine charge : 4,2 V pour une lipo, 4,35 V pour une LiHV [F], qui ne donne qu'une remarque

@@ -47,6 +47,8 @@ const BUILDS = {
   mesurePartielle: buildCompatible({
     moteur: { poussee: [tableau(5.1, 3.6, 3, 6, null)], courant_max_a: undefined }, esc: { courant_continu_a: 8 },
   }),
+  helicePlusGourmande: buildCompatible({ helice: { pales: 4 }, moteur: { courant_max_a: 40 }, esc: { courant_continu_a: 50 }, batterie: { c: 130 } }),
+  helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
@@ -102,7 +104,8 @@ describe('messages des contrôles', () => {
 
   it('aucune promesse ni point d’exclamation dans les textes ajoutés', () => {
     for (const texte of BLOCS.flatMap((bloc) => Object.values(fr.cal[bloc]))) {
-      expect(texte).not.toMatch(/sans risque|garanti|\bsûre?s?\b|!/i);
+      // « n'est pas sûre » (PO, BUG-007) prévient : seule l'affirmation est interdite.
+      expect(texte.replace("n'est pas sûre", '')).not.toMatch(/sans risque|garanti|\bsûre?s?\b|!/i);
     }
   });
 });
@@ -144,6 +147,18 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     expect(derniers.size).toBe(3);
     for (const [bloc, nom, texte] of derniers.values()) {
       expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
+    }
+  });
+
+  it('les 3 textes du BUG-007 sont repris mot pour mot, et chaque dimension de l’hélice a son nom', () => {
+    const bug = readFileSync(`${process.cwd()}/docs/tickets/BUG-007-helice-plus-gourmande.md`, 'utf8');
+    const nouveaux = [...bug.matchAll(/^\| `cal\.(\w+)\.(\w+)` \| (.*) \|\r?$/gm)];
+    expect(nouveaux).toHaveLength(3);
+    for (const [, bloc, nom, texte] of nouveaux) {
+      expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
+    }
+    for (const dimension of ['diametre_po', 'pas_po', 'pales'] as const) {
+      expect(fr.cal.donnee[dimension]).toBe(fr.cal.manquant[dimension]);
     }
   });
 

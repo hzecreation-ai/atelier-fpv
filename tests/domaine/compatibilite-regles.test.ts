@@ -1,8 +1,8 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
  * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7)
- * et du BUG-008, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est en entiers : centièmes
- * d'ampère, de volt et de pouce. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
+ * et des BUG-008 et BUG-007, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
+ * en centièmes d'ampère, de volt et de pouce, en entiers sauf le courant prudent. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import type { BuildResolu } from '@/domaine/modele/build';
@@ -23,7 +23,7 @@ const centieme = (valeur: number | undefined) => (valeur === undefined ? undefin
 type Niveau = 'rouge' | 'orange' | 'non_verifie' | 'ok';
 /** `a` ou `s` absent : illisible. */
 /** Hélice de l'essai : la même, un autre pas, le pas effacé, ou un autre diamètre avec le pas effacé. */
-type HeliceEssai = 'meme' | 'autre_pas' | 'sans_pas' | 'autre_diametre_sans_pas';
+type HeliceEssai = 'moins_de_pales' | 'plus_petite' | 'plus_grande' | 'meme' | 'autre_pas' | 'sans_pas' | 'autre_diametre_sans_pas';
 interface Essai { s?: number; helice: HeliceEssai; points: { gaz: number; a?: number }[] }
 interface Plage { sMin?: number; sMax?: number; vMin?: number; vMax?: number }
 interface Tirage {
@@ -34,7 +34,7 @@ interface Tirage {
 
 function tirer(): Tirage {
   const essai = (): Essai => ({
-    s: un([undefined, 3, 4, 4, 6, 6, 6, 8]), helice: un<HeliceEssai>(['meme', 'meme', 'meme', 'autre_pas', 'autre_pas', 'sans_pas', 'autre_diametre_sans_pas']),
+    s: un([undefined, 3, 4, 4, 6, 6, 6, 8]), helice: un<HeliceEssai>(['meme', 'meme', 'meme', 'autre_pas', 'autre_pas', 'moins_de_pales', 'plus_petite', 'plus_grande', 'sans_pas', 'autre_diametre_sans_pas']),
     points: Array.from({ length: un([0, 1, 2, 2]) }, () => ({ gaz: un([50, 90, 100, 100]), a: un([undefined, 2500, 3000, 3500, 4000, 5000, 8000]) })),
   });
   const plage = (): Plage => {
@@ -47,9 +47,18 @@ function tirer(): Tirage {
     s: un([undefined, 3, 4, 4, 6, 6, 6]), quantite: un<unknown>([1, 1, 1, 1, 2, 0, 1.5, Number.NaN, null]), secondeLigne: hasard() < 0.1,
     mah: un([850, 1300, 1600]), c: un([75, 100, 130, 200]), esc_a: un([3000, 3500, 3599, 3600, 4200, 4800, 5000, 6000, 9599, 9600]),
     fiche_a: un([undefined, 3000, 3500, 4000, 5000]), essais: Array.from({ length: un([0, 1, 2, 3]) }, essai),
-    helice: un([510, 350, 400]), pasConnu: hasard() < 0.9, kv: un([1855, 2101, 2601, 2701, 3401, 4001]),
+    helice: un([510, 350, 400, 150]), pasConnu: hasard() < 0.9, kv: un([1855, 2101, 2601, 2701, 3401, 4001]),
     plages: { esc: plage(), fc: plage(), vtx: plage(), moteur: plage() },
   };
+}
+
+/** Dimensions de l'hélice d'un essai ; celle du build est toujours « meme », au pas près. */
+function dimensions(t: Tirage, helice: HeliceEssai): { diametre: number; pas?: number; pales: number } {
+  const hel = { diametre: t.helice, pas: 360, pales: 3 };
+  return {
+    meme: hel, autre_pas: { ...hel, pas: 240 }, moins_de_pales: { ...hel, pales: 2 }, plus_petite: { ...hel, diametre: t.helice - 20 },
+    plus_grande: { diametre: t.helice + 10, pas: 400, pales: 4 }, sans_pas: { ...hel, pas: undefined }, autre_diametre_sans_pas: { ...hel, diametre: 700, pas: undefined },
+  }[helice];
 }
 
 function versBuild(t: Tirage): BuildResolu {
@@ -59,9 +68,7 @@ function versBuild(t: Tirage): BuildResolu {
   const plage = ({ sMin, sMax, vMin, vMax }: Plage) => ({ s_min: sMin, s_max: sMax, tension_min_v: centieme(vMin), tension_max_v: centieme(vMax) });
   const hel = { diametre_po: t.helice / 100, pas_po: 3.6, pales: 3 };
   const poussee = t.essais.map((e) => ({
-    helice: {
-      meme: hel, autre_pas: { ...hel, pas_po: 3.1 }, sans_pas: { ...hel, pas_po: undefined }, autre_diametre_sans_pas: { ...hel, diametre_po: 7, pas_po: undefined },
-    }[e.helice], s: e.s,
+    helice: { diametre_po: dimensions(t, e.helice).diametre / 100, pas_po: centieme(dimensions(t, e.helice).pas), pales: dimensions(t, e.helice).pales }, s: e.s,
     points: e.points.map(({ gaz, a }) => ({ gaz_pct: gaz, poussee_g: 900, courant_a: a === undefined ? Number.NaN : a / 100 })),
   }));
   const batterie = { s: t.s, capacite_mah: t.mah, c: t.c };
@@ -76,7 +83,7 @@ function versBuild(t: Tirage): BuildResolu {
 
 /** Même hélice, autre hélice, ou impossible à savoir (ticket 038, règle 4). */
 function comparer(t: Tirage, { helice }: Essai): 'meme' | 'autre' | 'inconnue' {
-  if (helice === 'autre_diametre_sans_pas') return 'autre';
+  if (['autre_diametre_sans_pas', 'moins_de_pales', 'plus_petite', 'plus_grande'].includes(helice)) return 'autre';
   if (!t.pasConnu || helice === 'sans_pas') return 'inconnue';
   return helice === 'meme' ? 'meme' : 'autre';
 }
@@ -118,12 +125,31 @@ function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | '
   const { sMax } = t.plages.moteur;
   // BUG-008 : essais avec cette hélice ou une hélice incomparable, sinon tous ; le plus haut S décide.
   const sLePlusHaut = (essais: Essai[]) => Math.max(0, ...essais.map((e) => e.s ?? 0));
-  const sEssaye = sLePlusHaut(t.essais.filter((e) => comparer(t, e) !== 'autre')) || sLePlusHaut(t.essais);
+  // BUG-007 : un essai sans courant lisible ne compte pas.
+  const mesures = t.essais.filter((e) => e.points.some((p) => p.a));
+  const sEssaye = sLePlusHaut(mesures.filter((e) => comparer(t, e) !== 'autre')) || sLePlusHaut(mesures);
   const tropDeS = t.s !== undefined && ((sMax !== undefined && t.s > sMax) || (sEssaye > 0 && sEssaye < t.s));
   if (mesure >= fiche || tropDeS) {
     return { a: Math.max(mesure, fiche), source: 'partielle', sur: false };
   }
   return { a: fiche, source: 'fiche', sur: t.s !== undefined && !atteinte && douteuse <= fiche };
+}
+
+/** Courant à accepter en plus de la fiche (BUG-007), ou « incomparable » si le pas de l'hélice manque. */
+function prudentAttendu(t: Tirage, fiche: number): number | 'incomparable' {
+  const retenus = t.essais.flatMap((e) => {
+    const a = Math.max(0, ...e.points.map((p) => p.a ?? 0));
+    return e.s && t.s && e.s >= t.s && a ? [{ ...dimensions(t, e.helice), a: (a * t.s) / e.s }] : [];
+  });
+  if (!retenus.length) return fiche; // 3 pales : la fiche suffit
+  if (!t.pasConnu) return 'incomparable';
+  if (retenus.some((e) => e.diametre >= t.helice && (e.pas ?? 0) >= 360 && e.pales >= 3)) return fiche;
+  const plusFort = Math.max(...retenus.map((e) => e.a));
+  return Math.max(fiche, ...retenus.filter((e) => plusFort - e.a < 1e-3).map((e) => {
+    if (!e.pas) return Infinity;
+    const pas = t.helice < 200 ? Math.min(1.25, 360 / e.pas) : 360 / e.pas;
+    return e.a * (e.pales === 2 ? 1.2 : 1) * Math.max(1, (t.helice / e.diametre) ** 3) * Math.max(1, pas);
+  }));
 }
 
 /** Niveau de chaque borne de chaque pièce ; `seule` faux : une tension trop basse ne prouve rien. */
@@ -143,7 +169,7 @@ function elementsAttendus({ s, plages }: Tirage, seule: boolean): Niveau {
   return (['rouge', 'orange', 'non_verifie', 'ok'] as const).find((n) => avis.includes(n)) ?? 'ok';
 }
 
-const REPERES: Record<string, [orange: number, rouge: number]> = { '510-4': [2700, 3400], '510-6': [2100, 2600], '350-4': [4000, 5000], '350-6': [3000, 3800] };
+const REPERES: Record<string, [orange: number, rouge: number]> = { '510-4': [2700, 3400], '510-6': [2100, 2600], '350-4': [4000, 5000], '350-6': [3000, 3800], '150-3': [11000, 13800] };
 
 /** Niveau, puis source du courant et rappel « plusieurs batteries » quand ils sont dus. */
 function attendu(t: Tirage): Record<string, string> {
@@ -154,18 +180,28 @@ function attendu(t: Tirage): Record<string, string> {
     if (!seule) return alerte ? [niveau, source, 'alerte'].filter(Boolean).join(' ') : 'non_verifie';
     return [niveau, ...(source && niveau !== 'non_verifie' ? [source] : [])].join(' ');
   };
-  const selonCourant = (niveau: Niveau) => (courant ? rendre(niveau === 'ok' && !courant.sur ? 'non_verifie' : niveau, courant.source === 'tableau' ? undefined : courant.source) : 'non_verifie');
+  const selonCourant = (juger: (a: number) => Niveau) => {
+    if (!courant) return 'non_verifie';
+    const niveau = juger(courant.a);
+    if (niveau !== 'ok') return rendre(niveau, courant.source === 'tableau' ? undefined : courant.source);
+    if (!courant.sur || !seule) return 'non_verifie';
+    if (courant.source === 'tableau') return 'ok';
+    const prudent = prudentAttendu(t, courant.a);
+    if (prudent === 'incomparable') return 'non_verifie incomparable';
+    return juger(prudent - 1e-3) === 'ok' ? 'ok fiche' : 'non_verifie helice';
+  };
   const repere = REPERES[`${t.helice}-${t.s}`];
-  const a = courant?.a ?? 0;
   return {
-    esc: selonCourant(t.esc_a < a ? 'rouge' : 10 * t.esc_a < 12 * a ? 'orange' : 'ok'),
+    esc: selonCourant((a) => (t.esc_a < a ? 'rouge' : 10 * t.esc_a < 12 * a ? 'orange' : 'ok')),
     elements: rendre(elementsAttendus(t, seule)),
     kv: rendre(!repere ? 'non_verifie' : t.kv > repere[1] ? 'rouge' : t.kv > repere[0] ? 'orange' : 'ok'),
-    decharge: seule ? selonCourant((t.mah * t.c) / 10 >= 4 * a ? 'ok' : 'orange') : 'non_verifie',
+    decharge: seule ? selonCourant((a) => ((t.mah * t.c) / 10 >= 4 * a ? 'ok' : 'orange')) : 'non_verifie',
   };
 }
 
-const RAPPELS: Record<string, string> = { 'cal.esc.source_fiche': 'fiche', 'cal.esc.source_partielle': 'partielle', 'cal.batteries.alerte': 'alerte' };
+const RAPPELS: Record<string, string> = {
+  'cal.esc.non_verifie_helice': 'helice', 'cal.decharge.non_verifie_helice': 'helice', 'cal.helice.non_comparable': 'incomparable',
+  'cal.esc.source_fiche': 'fiche', 'cal.esc.source_partielle': 'partielle', 'cal.batteries.alerte': 'alerte' };
 
 it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règles de la fiche`, () => {
   const vus = new Map<string, number>();
@@ -173,7 +209,7 @@ it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règl
     const tirage = tirer();
     const obtenu = Object.fromEntries(
       controlerCompatibilite(versBuild(tirage)).filter((r) => ['esc', 'elements', 'kv', 'decharge'].includes(r.controle)).map((r) => [
-        r.controle, [r.niveau, ...r.complements.flatMap((c) => RAPPELS[c.cle] ?? [])].join(' '),
+        r.controle, [r.niveau, ...[r.message, ...r.complements].flatMap((c) => RAPPELS[c.cle] ?? [])].join(' '),
       ]),
     );
     const voulu = attendu(tirage);
@@ -184,7 +220,7 @@ it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règl
   }
   // Le tirage doit atteindre tous les cas, sinon l'accord ne prouve rien.
   const manquantes = ['rouge', 'orange'].flatMap((n) => ['', ' fiche', ' partielle', ' alerte', ' fiche alerte', ' partielle alerte'].map((c) => `esc ${n}${c}`))
-    .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'decharge orange partielle', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv rouge alerte', 'kv orange alerte')
+    .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'esc non_verifie helice', 'esc non_verifie incomparable', 'decharge non_verifie helice', 'decharge non_verifie incomparable', 'decharge orange partielle', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv rouge alerte', 'kv orange alerte')
     .filter((cas) => (vus.get(cas) ?? 0) < 50);
   expect(manquantes).toEqual([]);
 });

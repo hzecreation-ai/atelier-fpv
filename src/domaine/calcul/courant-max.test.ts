@@ -63,6 +63,9 @@ describe('courantMaxMoteur', () => {
     ['s_max inconnu, un essai en 6S', [essai(4, AUTRE, [100, 30]), essai(6, AUTRE, [100, 40])], { s_max: undefined }, fiche(45)],
     ['s_max inconnu, un essai au S illisible en plus', [essai(4, AUTRE, [100, 30]), essai(null, AUTRE, [100, 40])], { s_max: undefined }, minimum(45)],
     ['s_max 4, mais tableau exact', [essai(6, HELICE, [100, 38])], { s_max: 4 }, tableau(38)],
+    // Essai sans aucun courant lisible : laissé de côté (BUG-007).
+    ['essai en 6S sans mesure, autre hélice en 4S', [essai(6, HELICE), essai(4, AUTRE, [100, 30])], {}, minimum(45)],
+    ['essai en 4S sans mesure, seul', [essai(4, HELICE, [100, Number.NaN])], {}, fiche(45)],
     // 3. Mesure plus forte dans des conditions moins exigeantes.
     ['au-dessus de la fiche', [essai(6, HELICE, [80, 40], [90, 50])], {}, minimum(50)],
     ['égale à la fiche', [essai(6, HELICE, [90, 45])], {}, minimum(45)],

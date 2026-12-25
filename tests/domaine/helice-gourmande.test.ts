@@ -1,0 +1,166 @@
+/**
+ * Hélice peut-être plus gourmande que celles des essais du moteur (PO, 2026-12-25, BUG-007) : exemples du
+ * PO avec les moteurs et hélices du catalogue, puis cas limites de la règle.
+ */
+import { chargerCatalogue } from '@/catalogue/chargeur';
+import { courantPrudent } from '@/domaine/calcul/courant-prudent';
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import type { BuildResolu } from '@/domaine/modele/build';
+
+import { avecBatteries, buildCompatible } from '../jeux/compatibilite';
+
+type Dimensions = { diametre_po?: number; pas_po?: number; pales?: number };
+
+function piece(id: string) {
+  const trouvee = chargerCatalogue().pieceParId(id);
+  if (!trouvee) throw new Error(`Pièce absente du catalogue : ${id}`);
+  return trouvee;
+}
+
+/** Moteur du catalogue ; hélice du catalogue ou, si aucune n'a ces dimensions, inventée. */
+function build(moteur: string, helice: string | Dimensions, s: number, { esc_a = 35, c = 75 } = {}): BuildResolu {
+  const inventee = (categorie: string, caracteristiques: object) => ({ id: categorie, categorie, nom: categorie, caracteristiques });
+  const lignes = [
+    { role: 'moteur', quantite: 4, piece: piece(`moteur-${moteur}`) },
+    { role: 'helice', quantite: 4, piece: typeof helice === 'string' ? piece(`helice-${helice}`) : inventee('helice', helice) },
+    { role: 'esc', quantite: 1, piece: inventee('esc', { courant_continu_a: esc_a }) },
+    { role: 'batterie', quantite: 1, piece: inventee('batterie', { s, capacite_mah: 1000, c }) },
+  ];
+  return { id: 'essai', nom: 'essai', lignes } as unknown as BuildResolu;
+}
+
+function controler(nom: 'esc' | 'decharge', b: BuildResolu) {
+  const resultat = controlerCompatibilite(b).find((r) => r.controle === nom);
+  if (!resultat) throw new Error(`Contrôle absent : ${nom}`);
+  return resultat;
+}
+
+const DT90_4_PALES = 'hqprop-dt90mmx4';
+const C224 = 'axisflying-c224-1900kv';
+const SPEEDYBEE = 'speedybee-2006-1950kv';
+
+describe('exemples du PO', () => {
+  it.each<[moteur: string, s: number, helice: string | Dimensions, fiche_a: number, prudent_a: number, des_a: number, refuse_a: number | null, ok_a: number]>([
+    [C224, 6, DT90_4_PALES, 16.1, 19.32, 23.18, 20, 35],
+    ['iflight-xing2-2207-1855kv', 6, 'gemfan-hurricane-51455-4', 35.08, 45.14, 54.16, 50, 55],
+    ['axisflying-af2207-5-1960kv', 6, 'gemfan-hurricane-51499-3', 42.81, 49.95, 59.93, 55, 60],
+    ['axisflying-af2207-5-1960kv', 6, 'hqprop-racing-r37-5-1x3-7x3', 42.81, 42.81, 51.37, null, 55],
+    ['axisflying-c227-2207-1960kv', 6, 'gemfan-hurricane-mck-51466-3', 42.74, 45.36, 54.43, 52, 55],
+    ['axisflying-c224-2750kv', 5, DT90_4_PALES, 34, 34, 40.8, null, 45],
+    ['betafpv-0702-champion-2026-36000kv', 1, 'gemfan-1219-3', 7.17, 8.96, 10.76, 10, 12],
+    [SPEEDYBEE, 6, 'hqprop-dt90mmx3', 21.63, 21.63, 25.96, null, 35],
+    [SPEEDYBEE, 6, DT90_4_PALES, 21.63, 25.96, 31.15, 30, 35],
+    [SPEEDYBEE, 6, 'hqprop-duct-89mmx8', 21.63, 53.82, 64.59, 55, 65],
+  ])('contrôle 4 : %s, %iS, %s', (moteur, s, helice, fiche_a, prudent_a, des_a, refuse_a, ok_a) => {
+    const { courant_a } = courantPrudent(build(moteur, helice, s), fiche_a);
+    // Le PO arrondit au centième.
+    expect(Math.abs(courant_a - prudent_a)).toBeLessThan(0.0051);
+    expect(Math.abs(courant_a * 1.2 - des_a)).toBeLessThan(0.0051);
+    expect(controler('esc', build(moteur, helice, s, { esc_a: ok_a }))).toMatchObject({
+      niveau: 'ok', message: { cle: 'cal.esc.ok', parametres: { esc: ok_a, moteur: fiche_a } }, complements: [{ cle: 'cal.esc.source_fiche' }],
+    });
+    if (refuse_a !== null) {
+      expect(controler('esc', build(moteur, helice, s, { esc_a: refuse_a }))).toEqual({
+        controle: 'esc', niveau: 'non_verifie', message: { cle: 'cal.esc.non_verifie_helice', parametres: { esc: refuse_a, moteur: fiche_a } }, complements: [], manquants: [],
+      });
+    }
+  });
+
+  it('contrôle 8 : C224 1900KV, 6S, 4 pales', () => {
+    const decharge = (c: number) => controler('decharge', build(C224, DT90_4_PALES, 6, { c }));
+    expect(decharge(75)).toEqual({
+      controle: 'decharge', niveau: 'non_verifie', complements: [], manquants: [],
+      message: { cle: 'cal.decharge.non_verifie_helice', parametres: { batterie_a: 75, moteurs_a: 64.4, nombre: 4 } },
+    });
+    expect(decharge(80)).toMatchObject({ niveau: 'ok', message: { parametres: { moteurs_a: 64.4 } } });
+    expect(decharge(60)).toMatchObject({ niveau: 'orange', message: { cle: 'cal.decharge.insuffisante' }, complements: [{ cle: 'cal.esc.source_fiche' }] });
+  });
+
+  it('Gemfan 1609-4, pas inconnu, moteur avec essai : le pas est demandé aux contrôles 4 et 8', () => {
+    const b = build('betafpv-0802-champion-2026-28000kv', 'gemfan-1609-4', 1, { esc_a: 40 });
+    for (const nom of ['esc', 'decharge'] as const) {
+      expect(controler(nom, b)).toMatchObject({
+        niveau: 'non_verifie', message: { cle: 'cal.helice.non_comparable', parametres: {} }, manquants: [{ role: 'helice', donnee: 'pas_po', nom: '1609-4' }],
+      });
+    }
+  });
+});
+
+describe('courant prudent', () => {
+  const HELICE = { diametre_po: 5, pas_po: 4, pales: 3 };
+  const essai = (s: unknown, helice: object | null, ...courants: unknown[]) => ({ s, helice, points: courants.map((courant_a) => ({ gaz_pct: 100, poussee_g: 900, courant_a })) });
+  const prudent = (poussee: unknown, helice: object | null = HELICE, fiche_a = 10) =>
+    courantPrudent(buildCompatible({ moteur: { poussee }, helice }), fiche_a);
+  const courant = (...args: Parameters<typeof prudent>) => prudent(...args).courant_a;
+
+  it.each<[string, unknown, number]>([
+    ['même hélice', [essai(6, HELICE, 40)], 10],
+    ['plus grande des trois côtés', [essai(6, { diametre_po: 5.1, pas_po: 4.5, pales: 4 }, 40)], 10],
+    ['une pale de moins', [essai(6, { ...HELICE, pales: 2 }, 40)], 48],
+    ['pas plus petit', [essai(6, { ...HELICE, pas_po: 2 }, 40)], 80],
+    ['diamètre plus petit', [essai(6, { ...HELICE, diametre_po: 4 }, 40)], 78.125],
+    ['une dimension plus grande ne compense pas', [essai(6, { diametre_po: 6, pas_po: 2, pales: 3 }, 40)], 80],
+    ['jamais sous la fiche', [essai(6, { ...HELICE, pales: 2 }, 5)], 10],
+    ['couverte à moitié par deux essais', [essai(6, { ...HELICE, pales: 2 }, 40), essai(6, { ...HELICE, diametre_po: 4 }, 30)], 48],
+    ['essai en 8S ramené à 6S', [essai(8, { ...HELICE, pales: 2 }, 40)], 36],
+    ['le plus fort une fois ramené au S', [essai(8, { ...HELICE, pales: 2 }, 40), essai(6, { ...HELICE, pas_po: 2 }, 35)], 70],
+    ['égalité : le résultat le plus élevé', [essai(6, { ...HELICE, pales: 2 }, 30), essai(8, { ...HELICE, pas_po: 2 }, 40)], 60],
+    ['mesure la plus forte de l’essai', [essai(6, { ...HELICE, pales: 2 }, 20, 40, Number.NaN)], 48],
+    ['essai à moins de S : laissé de côté', [essai(4, { ...HELICE, pales: 2 }, 40)], 10],
+    ['essai au S illisible : laissé de côté', [essai('6', { ...HELICE, pales: 2 }, 40)], 10],
+    ['essai sans courant lisible : ne couvre rien', [essai(6, HELICE), essai(6, { ...HELICE, pales: 2 }, 40)], 48],
+    ['essai le plus fort sans pas', [essai(6, { diametre_po: 5, pales: 3 }, 40), essai(6, { ...HELICE, pales: 2 }, 30)], Infinity],
+    ['essai sans pas, mais pas le plus fort', [essai(6, { diametre_po: 5, pales: 3 }, 30), essai(6, { ...HELICE, pales: 2 }, 40)], 48],
+    ['essai sans hélice', [essai(6, null, 40)], Infinity],
+    ['aucun essai, 3 pales', undefined, 10],
+    ['essais abîmés', [null, 'essai'], 10],
+  ])('%s', (_cas, poussee, attendu) => {
+    expect(courant(poussee)).toBeCloseTo(attendu, 6);
+    expect(prudent(poussee).dimensionsManquantes).toEqual([]);
+  });
+
+  it('effet du pas plafonné à + 25 % sous 2 pouces seulement', () => {
+    const deuxFoisLePas = (diametre_po: number) => courant([essai(6, { diametre_po, pas_po: 2, pales: 3 }, 40)], { diametre_po, pas_po: 4, pales: 3 });
+    expect(deuxFoisLePas(1.99)).toBeCloseTo(50, 6);
+    expect(deuxFoisLePas(2)).toBeCloseTo(80, 6);
+    expect(courant([essai(6, { diametre_po: 1.5, pas_po: 2, pales: 3 }, 40)], { diametre_po: 1.5, pas_po: 2.2, pales: 3 })).toBeCloseTo(44, 6);
+  });
+
+  it('dimensions de l’hélice inconnues : les trois avec un essai, les pales seulement sans essai', () => {
+    const essais = [essai(6, HELICE, 40)];
+    expect(prudent(essais, { diametre_po: undefined, pas_po: Number.NaN, pales: 0 }).dimensionsManquantes).toEqual(['diametre_po', 'pas_po', 'pales']);
+    expect(prudent(essais, { ...HELICE, pas_po: undefined }).dimensionsManquantes).toEqual(['pas_po']);
+    expect(prudent(undefined, { diametre_po: undefined, pas_po: undefined, pales: 3 })).toEqual({ courant_a: 10, dimensionsManquantes: [] });
+    expect(prudent(undefined, { ...HELICE, pales: undefined }).dimensionsManquantes).toEqual(['pales']);
+    expect(prudent(undefined, { ...HELICE, pales: 2 }).courant_a).toBe(10);
+  });
+});
+
+describe('ce qui ne change pas', () => {
+  it('ESC et batterie exactement à la limite : ok, malgré les décimales du S', () => {
+    // 40 A en 6S : 26,67 A en 4S, × 1,5 pour le pas = 40 A.
+    const poussee = [{ s: 6, helice: { diametre_po: 3.5, pas_po: 2.4, pales: 3 }, points: [{ gaz_pct: 100, poussee_g: 900, courant_a: 40 }] }];
+    const limite = (esc_a: number, c: number) => buildCompatible({
+      moteur: { poussee, courant_max_a: 30 }, helice: { diametre_po: 3.5 }, esc: { courant_continu_a: esc_a }, batterie: { s: 4, capacite_mah: 1000, c },
+    });
+    expect([controler('esc', limite(48, 160)).niveau, controler('decharge', limite(48, 160)).niveau]).toEqual(['ok', 'ok']);
+    expect([controler('esc', limite(47.99, 159.9)).niveau, controler('decharge', limite(47.99, 159.9)).niveau]).toEqual(['non_verifie', 'non_verifie']);
+  });
+
+  it('sans hélice : la pièce est citée une seule fois', () => {
+    expect(controler('esc', buildCompatible({ helice: null }))).toMatchObject({
+      niveau: 'non_verifie', message: { cle: 'cal.helice.non_comparable' }, manquants: [{ role: 'helice', donnee: 'piece' }],
+    });
+  });
+
+  it('tableau exact, alerte, S inconnu et plusieurs batteries passent avant', () => {
+    expect(controler('esc', buildCompatible())).toMatchObject({ niveau: 'ok', complements: [] });
+    const gourmande = { helice: { pales: 8 } };
+    expect(controler('esc', buildCompatible({ ...gourmande, esc: { courant_continu_a: 50 } }))).toMatchObject({ niveau: 'orange' });
+    expect(controler('esc', buildCompatible({ ...gourmande, esc: { courant_continu_a: 40 } }))).toMatchObject({ niveau: 'rouge' });
+    expect(controler('esc', buildCompatible({ ...gourmande, batterie: { s: undefined } }))).toMatchObject({ message: { cle: 'cal.esc.non_verifie_s' } });
+    for (const nom of ['esc', 'decharge'] as const) {
+      expect(controler(nom, avecBatteries(2, { helice: { pas_po: undefined } }))).toMatchObject({ message: { cle: 'cal.batteries.non_verifie' }, manquants: [] });
+    }
+  });
+});
