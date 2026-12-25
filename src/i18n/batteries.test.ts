@@ -17,7 +17,7 @@ describe('textes des batteries (besoins §6.6)', () => {
 
   it('trouve les textes dont la clé prolonge celle d’un libellé', () => {
     expect(i18n.t('bat.etat.gonflee.badge')).toBe('Gonflée : ne plus utiliser');
-    expect(i18n.t('bat.etat.a_surveiller.aide')).toMatch(/^Par exemple : léger gonflement/);
+    expect(i18n.t('bat.etat.a_surveiller.aide')).toMatch(/^Par exemple : chauffe inhabituelle.*Si elle gonfle, même un peu, choisis « Gonflée »\.$/);
     expect(i18n.t('bat.etat.gonflee.alerte')).toMatch(/jamais à la poubelle\.$/);
   });
 

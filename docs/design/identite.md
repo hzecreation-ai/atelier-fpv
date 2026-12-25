@@ -4,7 +4,7 @@ Référence : **direction A « Nuit d'atelier »**, sombre par défaut, avec un 
 
 Consigne du porteur, 2026-12-25 : **« Je veux que l'interface graphique soit moderne. Moderne et épuré. »** Elle a conduit à la version 2, décrite ici.
 
-État : direction, thème et consigne décidés ; **le reste attend le porteur** (§10). Le ticket 012 « Coquille de l'appli » démarre après cette validation.
+État : **identité visuelle validée par le porteur le 2026-12-25** (« Ok pour tout », sur la planche v2). Le ticket 012 « Coquille de l'appli » peut démarrer ; chaque écran garde sa maquette à valider avant son ticket.
 
 - Planche de référence, à ouvrir dans un navigateur : `docs/design/identite-a-v2.html` (un seul fichier, sans connexion).
 - Logo provisoire : `docs/design/logo-a-v2.svg`.
@@ -49,7 +49,7 @@ Une direction B « Plein terrain » a été présentée le 2026-12-18 et **non r
 
 La version 1 de la direction A (angles nets, capitales espacées, cartes cernées, Barlow et JetBrains Mono, alertes en aplats) est remplacée par la version 2 à la suite de la consigne du 2026-12-25. Elle reste dans `identite-a.html` pour comparer.
 
-### 2.4 Basculer en mode terrain (DV2 bis, proposition)
+### 2.4 Basculer en mode terrain (DV2 bis, validé le 2026-12-25)
 - **Accès rapide** : bouton icône + mot dans la barre du haut, là où on se trouve dehors : onglet Batteries, scanner, fiche batterie. En sombre : soleil + « Terrain ». En clair : lune + « Nuit ». Zone tactile de 48 de haut au moins, un seul appui, sans confirmation.
 - **Réglage** : Plus > Réglages > Apparence, avec les deux mêmes choix, pour le retrouver à froid.
 - Le changement est immédiat, ne ferme pas l'écran et ne perd aucune saisie.
@@ -404,7 +404,7 @@ Relecture du PO : les 9 textes sont gardés, deux sont ajoutés pour ne jamais a
 
 ### Réponses du PO (2026-12-25)
 
-- **Q-PO-1**, « +1 cycle » sur une batterie gonflée ou retirée. **Recommandation du PO, en attente de la validation du porteur avec la planche** : garder le bouton, discret, car le gonflement peut n'être constaté qu'après le vol et le compteur doit rester vrai. Mais changer son texte : « +1 cycle quand même » peut se lire comme une permission de voler. Proposé : « Noter un vol déjà fait », avec une ligne d'aide. L'action est la même (+1 cycle, « -1 » pour annuler) et l'état de la batterie ne change pas.
+- **Q-PO-1**, « +1 cycle » sur une batterie gonflée ou retirée. **Recommandation du PO, validée par le porteur le 2026-12-25** : garder le bouton, discret, car le gonflement peut n'être constaté qu'après le vol et le compteur doit rester vrai. Mais changer son texte : « +1 cycle quand même » peut se lire comme une permission de voler. Proposé : « Noter un vol déjà fait », avec une ligne d'aide. L'action est la même (+1 cycle, « -1 » pour annuler) et l'état de la batterie ne change pas.
 - **Q-PO-2**, tension au repos : **par élément**. C'est l'unité des repères des fabricants et du stockage (3,8 V), et le modèle de données la prévoit déjà (`tension_repos_mv_par_element`). Une saisie au-dessus de **4,5 V** est refusée avec un message [P] : un élément n'atteint pas cette tension, même en LiHV, et c'est presque toujours la tension totale. L'appli ne convertit jamais toute seule. Seuil à reporter dans `docs/sources.md` au ticket 026.
 - **Q-PO-3**, préfixes : **`bat.`** pour les batteries et **`cal.`** pour le calculateur, comme dans `docs/besoins.md` §6.6, §7 bis et H3. Un seul bloc `bat` et un seul bloc `cal` dans `fr.json` ; le bloc `calcul` du ticket 002 est renommé `cal`. Les étiquettes `cal.etiquette.*` sont communes au moteur et à l'écran. L'exemple `batteries.fiche.bouton_cycle` de l'architecture §11 est à corriger en `bat.fiche.bouton_cycle`.
 
@@ -436,7 +436,9 @@ Reporté dans la planche `identite-a.html` le 2026-12-25 : les bannières « gon
 | DV2 | Thème au démarrage | **Sombre (direction A) par défaut, avec un mode clair « terrain » en option**, activable par le pilote pour le plein soleil. | 2026-12-18 |
 | DV7 | Style | **« Je veux que l'interface graphique soit moderne. Moderne et épuré. »** Prime sur les principes de la version 1. | 2026-12-25 |
 
-### À trancher
+### Validé le 2026-12-25 (« Ok pour tout »)
+
+La colonne « Proposition par défaut » est la décision retenue ; l'autre option est écartée.
 
 | # | Sujet | Proposition par défaut | Autre option |
 |---|---|---|---|

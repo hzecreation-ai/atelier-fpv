@@ -250,7 +250,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.etat.a_surveiller` | libellé d'état | À surveiller |
 | `bat.etat.gonflee` | libellé d'état | Gonflée |
 | `bat.etat.retiree` | libellé d'état | Retirée |
-| `bat.etat.a_surveiller.aide` | aide sous le choix « À surveiller » | Par exemple : léger gonflement, chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. |
+| `bat.etat.a_surveiller.aide` | aide sous le choix « À surveiller » | Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». |
 | `bat.etat.gonflee.badge` | badge sur la fiche et dans la liste | Gonflée : ne plus utiliser |
 | `bat.etat.gonflee.alerte` | message affiché quand on choisit « Gonflée » | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
 | `bat.etat.retiree.badge` | badge sur la fiche et dans la liste | Retirée |
@@ -277,7 +277,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 
 Proposition à valider par le porteur (hors critères actuels de BAT-3, donc **non obligatoire au MVP**) : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». »
 
-Autre proposition à valider par le porteur (PO, 2026-12-25) : `bat.etat.a_surveiller.aide` cite « léger gonflement » et dit d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Texte proposé : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». » Le texte du tableau reste en vigueur jusqu'à sa réponse.
+Validé par le porteur le 2026-12-25 (proposition du PO) : `bat.etat.a_surveiller.aide` citait « léger gonflement » et disait d'observer la batterie « à chaque charge », alors que `bat.etat.gonflee.alerte` interdit de recharger une batterie gonflée. Nouveau texte, reporté dans le tableau : « Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ». »
 
 ## 7. Le calcul : données nécessaires, formules et limites
 
