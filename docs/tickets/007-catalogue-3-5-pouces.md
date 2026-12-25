@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005, 034.
 - Branche : `feature/007-catalogue-3-5-pouces`
-- Statut : **en revue**
+- Statut : **terminé** (2026-12-25), revue + QA verte ; remarques à préciser dans le 043, essais GEPRC restants dans le 041, BUG-008 ouvert
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
