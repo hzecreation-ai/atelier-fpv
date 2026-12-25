@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 043. Ticket parent : 041.
 - Branche : `feature/041-3-chassis`
-- Statut : **à corriger** (2026-12-25), revue + QA rouge
+- Statut : **en revue** (2026-12-25), corrections de la revue faites, à contrôler
 - Réalisé en local ; CI non exécutée.
 
 ## But
@@ -50,10 +50,10 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 ### Données absentes
 | Champ | Châssis |
 |---|---|
-| Hélice (21) | les 4 Mach R5, les 2 Evoque F5 V2, Source Two, Source V, SniperX Light, Foxeer Aura Lite, Mega 5, Mega 3.5 et Foxwhoop, Echo, Beaver, Rekon35 V2, Pavo35, Grinderino, Footy, Caesar, Freedom HD |
+| Hélice (17) | les 4 Mach R5, les 2 Evoque F5 V2, Source V, Foxeer Aura Lite, Mega 5, Mega 3.5 et Foxwhoop, Echo, Beaver, Grinderino, Footy, Caesar, Freedom HD |
 | Entraxe moteur (17) | Source One V5.1, Source Two, Source V, les 2 SniperX, Mark4, FS225, Echo, Remix V2, Vannystyle, Crux35, Footy, Caesar, Bandolero, Sky Yacht, Shorty, GEPRC Racer (contradictoire) |
 | Entraxe de pile (4) | Mark4, Echo, CineON C35, Pavo35 (seuls les entraxes VTX sont publiés) |
-| Caméra (25) | AOS 5R, les 4 Mach R5, les 2 Evoque F5 V2, Source One V5.1, Source V, PodRacer, les 2 SniperX, Mark4, KD5, Echo, Remix V2, Vannystyle, CineON C35, Grinderino, Footy, Hades, Freedom HD, Bandolero, SmoothStyle, Shorty |
+| Caméra (26) | AOS 5R, les 4 Mach R5, les 2 Evoque F5 V2, Source One V5.1, Source V, PodRacer, les 2 SniperX, Mark4, KD5, Echo, Remix V2, Vannystyle, CineON C35, Grinderino, Footy, Hades, Freedom HD, Bandolero, SmoothStyle, Shorty, SmolYeet35 |
 
 ### Points d'attention pour la revue
 - **Valeurs lues sur des images** (Axisflying) : Bando 5, Manta 5 SE, SE DC, Pro DC, Pro Squashed X et Rex 5 SE. Relues deux fois ; l'image est dans `urls_complementaires`.
@@ -64,6 +64,7 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 - **Mach R5 Sport** : la Lite est annoncée plus lourde (128 g) que la Canopy (107 g). Conforme à la page.
 - **MK5D Pro O3** : 197 g, comme le MK5 O4 Pro DC déjà présent. Gardé : autre version, autre fiche.
 - **Neuf châssis du second envoi** : pages rouvertes et relues en entier avant la saisie ; les neuf tiennent.
+- **Manta 5 SE et Manta 5 SE V2 Squashed X** : mêmes chiffres, mais deux produits du fabricant, avec deux références : A01020004 (« MANTA5 SE FRAME », « Squashed X / O3 ») et A01020002 (« MANTA 5 SE V2 Frame »). Un pilote peut avoir l'un ou l'autre : gardés tous les deux. Pour les Volador O3, aucune page lue ne donne de référence qui les distingue des O4 : écartés.
 - **SmoothStyle** : la page accepte « nano, micro & DJI O3 », sans largeur pour la DJI. Caméra non saisie : une liste partielle ferait signaler à tort la caméra DJI.
 - **GEPRC Racer** : la page annonce des trous moteur de 16 x 16 mm dans le texte et de 19 x 19 mm dans la liste. Contradictoire, donc champ absent ; les autres valeurs sont claires.
 - **Hades** : « 5 inch / 5.1 inch » saisi en hélice maximale 5,1, comme une plage.
@@ -81,10 +82,19 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 | Five33 Lightswitch V2, Switchback Pro, Little Flipper ; Fractal X Bow ; ImpulseRC Apex et ApexDC ; Diatone Roma F5 V2 ; DeepSpace Seeker 5 et Seeker35 ; ItsFPV ERA 5 et 3.5 ; iFlight Chimera5 et AOS Cine35 EVO ; DarwinFPV Darwin240 ; Holybro Kopis2 ; Pirat Punch ; Lumenier QAV-R 2 ; Toko TK1 | poids non publié sur la page lue |
 | Five33 Lightswitch V2 Ultra | « < 50 g » seulement |
 | iFlight Nazgul XL5 V1.1 | sans doute le XL5 ECO déjà présent (même poids sans TPU, 233 g) |
-| FlyFish RC Volador II VX5 O3, VD5 O3, Tony 5 O4 Pro | mêmes chiffres que les versions déjà présentes |
+| FlyFish RC Volador II VX5 O3, VD5 O3, Tony 5 O4 Pro | mêmes chiffres que les versions déjà présentes, sans référence qui les distingue |
+| iFlight AOS 5 EVO, AOS UL5 EVO et UL5 V5, et les autres modèles lus seulement sur aos-rc.com | vérification anti-robot sur le site |
 | iFlight AOS HS5 | châssis de vitesse, écarté au 006 |
 
-**Sites non lus** : refus ou erreur (aos-rc.com, geprc.com, Unmanned Tech, Flyingtech, HGLRC, Diatone, Holybro, Lumenier, flyfive33, GetFPV, StudioSport et d'autres) ; `robots.txt` contraire (drone-fpv-racer.com, hyperlite.fr, flyfishrc.com). Aucun contournement.
+**Sites non lus** : refus ou erreur (aos-rc.com, geprc.com, Unmanned Tech, Flyingtech, HGLRC, Diatone, Holybro, Lumenier, flyfive33, GetFPV, StudioSport et d'autres) ; `robots.txt` contraire (drone-fpv-racer.com, hyperlite.fr, flyfishrc.com).
+
+### Comment les pages ont été lues
+- **Outil** : `curl`, sans navigateur, lancé seul ou par un script Python. Pas de cache, de proxy ni de résumé de moteur de recherche.
+- **User-Agent** : `Mozilla/5.0 (compatible; catalog-check)` pour toutes les pages, images et plans de site. Il ne nomme ni le projet ni un robot d'IA. Quelques `robots.txt` ont été relus avec le User-Agent par défaut de `curl`.
+- **Refus suivis d'un nouvel essai** :
+  - **aos-rc.com** : 14 pages demandées à la suite, avec le même client. Toutes ont répondu 403 avec une page de vérification. Il fallait s'arrêter à la première. Rien n'en a été tiré.
+  - **geprc.com** : erreur 520 du serveur, pas un refus déclaré. Le plan de site a été demandé trois fois avec le même client, et le `robots.txt` une fois avec le User-Agent par défaut de `curl`. Aucune page produit demandée, rien n'en a été tiré.
+- **Autres refus** : 403 dès le `robots.txt`, et aucune page demandée ensuite. Pour quelques sites, le `robots.txt` a été demandé avec et sans « www ».
 
 ### Réserves : à voir par le PO
 Tranché le 2026-12-25, voir « Réponses du PO » en fin de fiche.
@@ -103,37 +113,42 @@ Aucun texte inventé. Deux besoins sans code pour un châssis :
 - **Manta 5** : TBS annonce 133 g pour les versions Squashed X, True X et Dead Cat. Ce poids est peut-être sans TPU ; aucune page lue ne le dit.
 - **Master 5 V2** : deux boutiques se contredisent sur le TPU. La fiche du fabricant n'a pas été trouvée.
 
-### À lire par le porteur dans un navigateur (20 au plus)
-Chercher surtout le poids.
-1. Axisflying Manta 5 (pièce existante, 133 ou 175 g) et Manta 5 DC
-2. Five33 Switchback Pro
-3. Five33 Lightswitch V2
-4. Five33 Little Flipper (3,5 pouces)
-5. ImpulseRC Apex
-6. ImpulseRC ApexDC
-7. ImpulseRC Echo : hélice et entraxes
-8. Diatone Roma F5 V2
-9. DeepSpace Seeker 5
-10. DeepSpace Seeker35
-11. ItsFPV ERA 5
-12. ItsFPV ERA 3.5
-13. HGLRC MY5
-14. iFlight AOS 5 EVO
-15. iFlight AOS UL5
-16. Lumenier QAV-R 2
-17. GEPRC Mark4 5" : entraxes
-18. SpeedyBee Master 5 V2 : poids avec ou sans TPU
-19. FlyFish RC Volador II VX5 et VD5 (O3 et O4)
-20. FlyFish RC FIFTY5 et Tony 5
+### À lire par le porteur dans un navigateur : 20 pièces
+Les plus courantes d'abord, selon l'équipe. **« Accueil »** : l'adresse de la fiche n'est pas connue, car le site refuse la lecture automatique ou n'a pas répondu ; chercher la pièce par son nom.
+
+| # | Pièce | À relever | Adresse |
+|---|---|---|---|
+| 1 | Five33 Switchback Pro | poids, hélice | Accueil : <https://flyfive33.com/> |
+| 2 | ImpulseRC Apex 5" | poids, hélice, entraxes | Accueil : <https://www.impulserc.com/> |
+| 3 | ImpulseRC ApexDC 5" | poids, hélice, entraxes | Accueil : <https://www.impulserc.com/> |
+| 4 | ImpulseRC Echo 5" (au catalogue) | hélice, entraxes moteur et pile, caméra | Accueil : <https://www.impulserc.com/> |
+| 5 | Axisflying Manta 5 Squashed X (au catalogue, BUG-009) | poids, avec ou sans impressions | <https://www.axisflying.com/products/manta5-5inch-fpv-freestyle-1> |
+| 6 | SpeedyBee Master 5 V2 (au catalogue, BUG-009) | poids, avec ou sans TPU | <https://www.lumenier.com/products/speedybee-master-5-v2-frame-kit> |
+| 7 | GEPRC Mark4 5" (au catalogue) | entraxes moteur et pile, caméra | Accueil : <https://geprc.com/> |
+| 8 | Five33 Lightswitch V2 | poids, hélice | Accueil : <https://flyfive33.com/> |
+| 9 | Diatone Roma F5 V2 | poids | Accueil : <https://www.diatone.us/> |
+| 10 | iFlight AOS 5 EVO | poids, hélice, entraxes, caméra | <https://www.aos-rc.com/designs/aos-5-evo> |
+| 11 | iFlight AOS UL5 V5 | poids, hélice, entraxes, caméra | <https://www.aos-rc.com/designs/aos-ul5-v5> |
+| 12 | FlyFish RC Volador II VX5 O4 (au catalogue) | poids, hélice, entraxes, caméra | <https://www.flyfishrc.com/en/product/Volador-II-VX5-O4-FPV-Freestyle-T700-Frame-Kit> |
+| 13 | FlyFish RC Volador II VD5 O4 (au catalogue) | poids, hélice, entraxes, caméra | <https://www.flyfishrc.com/en/product/Volador-II-VD5-O4-Deadcat-FPV-T700-Frame-Kit> |
+| 14 | FlyFish RC FIFTY5 O4 Pro (au catalogue) | poids, hélice, entraxes, caméra | <https://www.flyfishrc.com/en/product/FIFTY5-O4-Pro-Freestyle-FPV-Frame-Kit> |
+| 15 | FlyFish RC Tony 5 O3 (au catalogue) | poids, hélice, entraxes, caméra | <https://www.flyfishrc.com/en/product/Tony5-Sub250-FPV-Freestyle-Frame> |
+| 16 | Five33 Little Flipper (3,5 pouces) | poids, entraxes | Accueil : <https://flyfive33.com/> |
+| 17 | HGLRC MY5 | poids, empattement (225 ou 244 mm) | Accueil : <https://www.hglrc.com/> |
+| 18 | Axisflying Manta 5 DC | poids, avec ou sans impressions | <https://www.axisflying.com/products/manta5-5inch-fpv-freestyle> |
+| 19 | Lumenier QAV-R 2 (5 pouces) | poids | Accueil : <https://www.lumenier.com/> |
+| 20 | DeepSpace Seeker 5 DC | poids | <https://www.fpv24.com/de/deepspace/deepspace-seeker-5-dc-fpv-frame-kit> |
+
+Le Seeker 5 DC n'a pas de poids sur la page indiquée : regarder ses images. Seeker35, ERA 5, ERA 3.5 et les autres pièces sans poids restent dans les pièces laissées de côté.
 
 ### Fichiers
-`src/catalogue/donnees/chassis.json` (ajouts seuls) et cette fiche. Aucun code modifié, aucun test ajouté : les tests du catalogue couvrent déjà les nouvelles pièces.
+`src/catalogue/donnees/chassis.json` (ajouts seuls) et cette fiche. Aucun code modifié. Test ajouté par la QA : `tests/domaine/chassis-041-3.test.ts`.
 
 ### Comment tester
 `npm ci`, `npx jest src/catalogue`, puis `npm run verifier`.
 
 ### Résultats
-Après `git merge develop` (catalogue `2026.12.6`) : types et lint sans erreur ; **74 suites, 3486 tests verts** ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
+Après `git merge develop` (catalogue `2026.12.7`) : types et lint sans erreur ; **75 suites, 3574 tests verts** ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. Thème, police, petit écran : sans objet.
 
@@ -190,3 +205,25 @@ Aucun.
 - Photo de balance du Manta 5 Pro DC (217,7 g) et 168 g de la version Standard du MK5D : cités en remarque seulement.
 - Autres pièces laissées de côté : leur adresse n'est pas dans la fiche.
 - CI non exécutée. Appareil : sans objet, aucun écran.
+
+## Suites de la revue (2026-12-25)
+Textes cités d'après les copies de la première lecture ; aucune page rouverte.
+
+| Pièce | Changement | Texte exact de la page |
+|---|---|---|
+| `chassis-sniperx-light-5` | hélice conseillée 5,1 | « fits 5.1 inch props » |
+| `chassis-hglrc-rekon35-v2` | hélice conseillée 3,5 | « Unterstützung von 3,5-Zoll-Propellern » |
+| `chassis-rvs-smolyeet35-v2` | caméra retirée, voir plus bas | « Camera: Micro size or DJI HD FPV Camera (Adapter needed for nano) » |
+| `chassis-msmoothfpv-smoothstyle-5` | marque et identifiant ; le test suit | « Brand », « MsmoothFPV » |
+| `chassis-foxeer-foxwhoop-35` | réserve `poids_avec_tpu` | « Gross Weight 127g(Including all parts) » ; « O3 Cam TPU Mount – 1 », « Antenna/Receiver TPU Mount – 1 », « O3 Air Unit TPU Mount – 1 » |
+| `chassis-impulserc-echo-5` | réserve `poids_sans_tpu` | « Weight: 121g (carbon + hardware) » |
+| `chassis-armattan-beaver-5` | entraxe moteur 16 x 19 ajouté | « The arms support 16x16mm, 16x19mm, and 19x19mm motor mount patterns » |
+| `chassis-geprc-mark4-5` | remarque seulement, pile toujours absente | « with 30.5x30.5mm and 20x20mm mounting holes for flight controllers and ESCs » |
+| `chassis-betafpv-pavo35` | hélice conseillée 3,5 | « maintaining the compact efficiency of 3.5-inch props » |
+| `chassis-tbs-source-two-v0-1-5` | hélice conseillée 5, comme le PodRacer | « Props: HQ V1S 5x4.5x3 » |
+| `chassis-tbs-source-podracer-5` | origine de l'hélice écrite en remarque | « Props: 5" - HQ Durable Prop T5 » |
+
+- **SmolYeet35, à confirmer par la revue** : la même page porte aussi, en bas de fiche, « Camera width: 19mm, 20mm ». Le `20mm` était donc publié par la boutique, pas déduit. Champ retiré comme demandé, par prudence : c'est un classement de la boutique, absent de la description. À rétablir si la revue juge ce classement suffisant.
+- **Comptes** : toujours 68 pièces et 30 complètes (le Rekon35 V2 le devient, le SmolYeet35 ne l'est plus).
+- **Autres pièces sans hélice** : textes recherchés de nouveau, aucune autre taille oubliée.
+- Manta 5 SE et SE V2, liste du porteur et façon de lire les pages : écrits plus haut.

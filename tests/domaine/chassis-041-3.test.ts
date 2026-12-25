@@ -47,7 +47,7 @@ it.each<[string, string, Pieces, string[]]>([
   ['hélice et caméra non publiées', 'chassis-iflight-mach-r5-ultra', COURSE, ['non_verifie', 'ok', 'ok', 'non_verifie']],
   ['entraxe moteur contradictoire, « 5 pouces » sans maximum', 'chassis-geprc-racer', COURSE, ['non_verifie', 'non_verifie', 'ok', 'ok']],
   ['entraxe moteur non publié', 'chassis-speedybee-fs225', FREESTYLE, ['non_verifie', 'non_verifie', 'ok', 'orange']],
-  ['caméra non claire', 'chassis-smoothstyle-smoothstyle-5', FREESTYLE, ['ok', 'ok', 'ok', 'non_verifie']],
+  ['caméra non claire', 'chassis-msmoothfpv-smoothstyle-5', FREESTYLE, ['ok', 'ok', 'ok', 'non_verifie']],
   ['5 pouces au plus', 'chassis-oddityrc-toothpick-5', COURSE, ['orange', 'ok', 'ok', 'ok']],
   ['3,5 pouces, pile et caméra non publiées', 'chassis-axisflying-cineon-c35-o3', PETIT, ['ok', 'ok', 'non_verifie', 'non_verifie']],
   ['3,5 pouces', 'chassis-flyfish-rc-volador-vx3-5-o4', PETIT, ['ok', 'ok', 'ok', 'ok']],
