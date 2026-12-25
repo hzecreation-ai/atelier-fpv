@@ -141,3 +141,26 @@ Défaut trouvé sur les captures et corrigé : en police × 2 à 320, « Pièce 
 
 ### Comment tester
 « Plus » → « Catalogue » → « Mes pièces », ou chercher un nom absent. Tests : voir `docs/tests.md`, « Mes pièces ».
+
+## Revue + QA (2026-12-25)
+
+### Première passe, sur 86bce5c
+Types, lint, expo-doctor (20/20) et export Android + iOS verts ; 86 suites, 4 020 tests réussis, dont 13 ajoutés (`tests/ui/mes-pieces-limites.test.tsx`).
+
+Aucun défaut bloquant. Chaque critère coché est couvert par un test ou une capture.
+
+| N° | Classe | Défaut | Reproduction |
+|---|---|---|---|
+| 1 | mineur | `Formulaire.tsx` : `enCours` repasse à faux juste après `suite()`, avant que l'écran ait changé. Un appui dans cet intervalle ajoute une pièce en double. Intervalle très court : une fois le nouvel écran dessiné, le bouton n'existe plus. Remède : ne le remettre à faux qu'après un échec. | test `it.failing`, appuis répétés sans laisser l'écran se dessiner |
+| 2 | mineur | `app/catalogue/piece/[id].tsx` : « Retirer de mes pièces » n'a pas de garde. Deux appuis pendant l'écriture font deux retours : on arrive au catalogue, plus à « Mes pièces ». Rien n'est perdu, « Annuler » marche. | test `it.failing` |
+| 3 | important, rare | Le brouillon d'une correction garde toutes les valeurs. Si une mise à jour de l'appli change le catalogue avant la reprise, les anciennes valeurs non touchées sont enregistrées comme des corrections du pilote. Exemple : poids tapé à 33 g, KV du catalogue passé de 1755 à 1800 ; enregistrer fige 1755. Remède possible : garder dans le brouillon les valeurs de départ, et ne reprendre que celles qui en diffèrent. | test `it.failing` |
+| 4 | mineur | Catalogue illisible : le formulaire d'ajout n'affiche que « Réessayer », sans « Annuler ». Le glissement de retour y est coupé : pas de sortie sur iPhone. | test `it.failing` |
+| 5 | mineur | Police × 2 à 412 : « Annuler » de la confirmation « Pièce retirée » touche le bord droit du bandeau. | capture 26 |
+
+Vérifié en plus : les pièces du catalogue livré se rouvrent et s'enregistrent toutes sans créer de correction ; deux bornes, une seule, prix 0 seul, tout corrigé : identique après réouverture ; borne vidée qui reste vide ; échec d'une correction ; « Annuler » un retrait avec une base en panne.
+
+Captures regardées : les 28 vues à 360 (nuit et terrain), et en terrain à 320, 412 × 2 et 320 × 2. Pas de texte coupé hors remarque 5.
+
+**045** : côté écran, c'est bien une ligne (`CHAMPS_ENTRAXE`) et l'exception du test à retirer. Elle ne compile qu'une fois le champ ajouté au schéma, au modèle, aux bornes et à `CHAMPS_LIES`, comme prévu dans sa fiche. Essayé avec ces ajouts, puis annulé : types et 543 tests verts.
+
+Contre-épreuves (13, code restauré) : 12 font échouer un test. Champ vide lu 0, plage inversée, borne qui perd sa place, prix 0 oublié, garde du double appui, échec muet, retour Android, brouillon non effacé, arrière-plan, catégorie déverrouillée, base illisible, « Annuler » sans effet. La 13e, tableau de poussée non transmis à une correction, ne change rien : `correction.ts` ignore déjà ce champ.
