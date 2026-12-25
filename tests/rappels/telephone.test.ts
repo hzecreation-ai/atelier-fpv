@@ -86,14 +86,12 @@ describe('canal Android', () => {
     const creer = jest.mocked(Notifications.setNotificationChannelAsync);
     expect(creer.mock.calls).toEqual([[CANAL_RAPPELS, { name: 'Rappels batteries', importance: 6 }]]);
 
-    permission({ granted: true });
-    await replanifierRappels();
     const planifier = jest.mocked(Notifications.scheduleNotificationAsync);
     expect(planifier).toHaveBeenCalledTimes(7);
-    expect(creer.mock.invocationCallOrder[1]).toBeLessThan(planifier.mock.invocationCallOrder[0]);
+    expect(creer.mock.invocationCallOrder[0]).toBeLessThan(planifier.mock.invocationCallOrder[0]);
   });
 
-  it('coupé après coup : les rappels en place sont annulés et l’appelant le sait', async () => {
+  it('coupé après coup : un rappel devenu inutile est annulé et l’appelant le sait', async () => {
     const { depots } = await creerDepotsDeTest();
     jest.mocked(ouvrirDonnees).mockResolvedValue(depots);
     canal(2);
@@ -105,7 +103,7 @@ describe('canal Android', () => {
     expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('rappel-batterie:x');
   });
 
-  it('coupé seul puis rétabli : les sept rappels reviennent, les autres notifications restent (QA)', async () => {
+  it('coupé seul puis rétabli : les sept rappels sont toujours là, les autres notifications aussi', async () => {
     const enAttente = new Set(['rappel-sauvegarde:x']);
     jest
       .mocked(Notifications.getAllScheduledNotificationsAsync)
@@ -127,8 +125,20 @@ describe('canal Android', () => {
       await replanifierRappels();
       tailles.push(enAttente.size);
     }
-    expect(tailles).toEqual([8, 1, 8]);
+    expect(tailles).toEqual([8, 8, 8]);
     expect(enAttente.has('rappel-sauvegarde:x')).toBe(true);
+  });
+
+  it('création du canal refusée : erreur rendue, les rappels en place restent (027a, M2)', async () => {
+    const { depots } = await creerDepotsDeTest();
+    jest.mocked(ouvrirDonnees).mockResolvedValue(depots);
+    jest.mocked(Notifications.setNotificationChannelAsync).mockRejectedValue(new Error('canal refusé'));
+    permission({ granted: true });
+    jest
+      .mocked(Notifications.getAllScheduledNotificationsAsync)
+      .mockResolvedValue([{ identifier: 'rappel-batterie:x' }] as Notifications.NotificationRequest[]);
+    await expect(replanifierRappels()).rejects.toThrow('canal refusé');
+    expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalled();
   });
 
   it('iPhone : aucun canal', async () => {

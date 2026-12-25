@@ -15,7 +15,7 @@ const AUTRE = 'rappel-sauvegarde:2026-02';
 /** Téléphone simulé : chaque opération rend la main, pour laisser deux appels se croiser. */
 function creerFauxTelephone() {
   const enAttente = new Map<string, NotificationAPlanifier | null>([[AUTRE, null]]);
-  const etat = { autorise: true, doublons: 0, lectures: 0 };
+  const etat = { autorise: true, lectures: 0, annulations: 0 };
   const pause = () => new Promise<void>((suite) => setImmediate(suite));
   const planificateur: Planificateur = {
     async estAutorise() {
@@ -29,11 +29,11 @@ function creerFauxTelephone() {
     },
     async annuler(id) {
       await pause();
+      etat.annulations++;
       enAttente.delete(id);
     },
     async planifier(notification) {
       await pause();
-      if (enAttente.has(notification.id)) etat.doublons++;
       enAttente.set(notification.id, notification);
     },
   };
@@ -81,8 +81,8 @@ describe('replanification des rappels', () => {
     await chargee();
     await depots.batteries.changerEtat(await chargee(), 'gonflee');
     expect((await replanifier()).planifies).toBe(14);
+    expect(telephone.rappels()).toHaveLength(14);
     expect(new Set(telephone.rappels().map(({ titre }) => titre)).size).toBe(2);
-    expect(telephone.etat.doublons).toBe(0);
   });
 
   it.each([
@@ -107,7 +107,7 @@ describe('replanification des rappels', () => {
     expect([...telephone.enAttente.keys()]).toEqual([AUTRE]);
   });
 
-  it('ouvertures répétées : ni doublon ni rappel repoussé', async () => {
+  it('ouvertures répétées : ni doublon, ni rappel repoussé, ni annulation', async () => {
     const { telephone, horloge, replanifier, chargee } = await preparer();
     await chargee();
     await replanifier();
@@ -115,7 +115,7 @@ describe('replanification des rappels', () => {
     horloge.maintenant = new Date('2026-01-02T09:00:00Z');
     await replanifier();
     expect(telephone.rappels()).toEqual(avant);
-    expect(telephone.etat.doublons).toBe(0);
+    expect(telephone.etat.annulations).toBe(0);
   });
 
   it('heure du téléphone corrigée : l’ouverture suivante remplace les rappels mal datés (037)', async () => {
@@ -130,15 +130,47 @@ describe('replanification des rappels', () => {
     expect(telephone.rappels()).toHaveLength(7);
   });
 
-  it('sans autorisation : aucun rappel, aucune erreur, et l’appelant le sait', async () => {
+  it('sans autorisation : rappels justes gardés, aucune erreur, et l’appelant le sait', async () => {
     const { telephone, replanifier, chargee } = await preparer();
     await chargee();
     await replanifier();
+    const avant = telephone.rappels();
     telephone.etat.autorise = false;
+    expect(await replanifier()).toEqual({ autorise: false, planifies: 7, illisibles: [] });
+    expect(telephone.rappels()).toEqual(avant);
+    expect(telephone.etat.annulations).toBe(0);
+  });
+
+  it('sans autorisation, les rappels suivent la base : nouvelle charge, puis mise en stockage', async () => {
+    const { depots, telephone, replanifier, chargee } = await preparer();
+    telephone.etat.autorise = false;
+    const id = await chargee();
+    await replanifier();
+    expect(telephone.rappels()).toHaveLength(7);
+    await depots.batteries.marquerEnStockage(id);
     expect(await replanifier()).toEqual({ autorise: false, planifies: 0, illisibles: [] });
     expect([...telephone.enAttente.keys()]).toEqual([AUTRE]);
-    telephone.etat.autorise = true;
-    expect((await replanifier()).planifies).toBe(7);
+  });
+
+  it('planification refusée faute d’autorisation : aucune erreur, seuls les rappels acceptés sont comptés', async () => {
+    const { telephone, replanifier, chargee } = await preparer();
+    await chargee();
+    telephone.etat.autorise = false;
+    const planifier = jest.spyOn(telephone.planificateur, 'planifier').mockRejectedValueOnce(new Error('refus'));
+    expect(await replanifier()).toEqual({ autorise: false, planifies: 6, illisibles: [] });
+    planifier.mockRejectedValue(new Error('refus'));
+    expect((await replanifier()).planifies).toBe(0);
+  });
+
+  it('sans autorisation, une annulation refusée reste une erreur : un rappel périmé est encore là', async () => {
+    const { depots, telephone, replanifier, chargee } = await preparer();
+    const id = await chargee();
+    await replanifier();
+    await depots.batteries.marquerEnStockage(id);
+    telephone.etat.autorise = false;
+    jest.spyOn(telephone.planificateur, 'annuler').mockRejectedValueOnce(new Error('refus'));
+    await expect(replanifier()).rejects.toThrow('refus');
+    expect(telephone.rappels()).toHaveLength(1);
   });
 
   it('batterie à l’état illisible : rendue à l’appelant, avec ou sans autorisation', async () => {
@@ -161,7 +193,7 @@ describe('appels simultanés', () => {
     await chargee();
     await Promise.all(Array.from({ length: 5 }, () => replanifier()));
     expect(telephone.rappels()).toHaveLength(7);
-    expect(telephone.etat).toMatchObject({ doublons: 0, lectures: 1 });
+    expect(telephone.etat).toMatchObject({ annulations: 0, lectures: 1 });
   });
 
   it('un changement fait pendant une replanification est pris en compte', async () => {
@@ -202,12 +234,14 @@ describe('échecs', () => {
     expect(telephone.rappels()).toHaveLength(6);
   });
 
-  it('une annulation refusée n’empêche pas de planifier', async () => {
-    const { telephone, replanifier, chargee } = await preparer();
+  it('une annulation refusée n’empêche ni les autres ni de planifier', async () => {
+    const { depots, telephone, replanifier, chargee } = await preparer();
     await chargee();
     await replanifier();
+    // Délai de 2 à 4 jours : les rappels des 3 et 4 janvier deviennent inutiles.
+    await depots.reglages.ecrire('jours_rappel_stockage', '4');
     jest.spyOn(telephone.planificateur, 'annuler').mockRejectedValueOnce(new Error('refus'));
     await expect(replanifier()).rejects.toThrow('refus');
-    expect(telephone.rappels()).toHaveLength(7);
+    expect(jours(telephone.rappels()).sort()).toEqual([3, 5, 6, 7, 8, 9, 10, 11].map((j) => `2026-01-${String(j).padStart(2, '0')}T18`));
   });
 });

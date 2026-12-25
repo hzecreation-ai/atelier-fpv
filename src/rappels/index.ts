@@ -13,7 +13,8 @@ export type { ResultatReplanification } from './replanification';
  * À appeler après chaque changement qui touche les rappels : « chargée », « stockage », « +1 », « -1 »,
  * état, suppression, nombre de jours, import, autorisation accordée. Toujours **après** la fin de
  * `enTransaction`, jamais dedans : la lecture de la base y attendrait la transaction elle-même.
- * Ne demande jamais l'autorisation ; échoue si la base ou le téléphone refuse.
+ * Ne demande jamais l'autorisation ; échoue si la base ou le téléphone refuse, ou ne répond pas
+ * (jusqu'à 30 s par réponse) : aucun bouton ne doit attendre la fin.
  */
 export const replanifierRappels = creerReplanification({
   ouvrirDonnees,
