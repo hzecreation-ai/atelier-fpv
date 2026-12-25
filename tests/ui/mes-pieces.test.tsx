@@ -315,6 +315,19 @@ describe('liste', () => {
     await chercher('zzz');
     expect(screen.getByText(cat.vide.texte_filtre)).toBeTruthy();
   });
+
+  it('une pièce ajoutée n’a pas de taille : elle n’en fait proposer aucune de plus, et reste visible en 2,5 pouces', async () => {
+    await ajouterMoteur('Abeille');
+    mockStockage.set('catalogue.taille', '2.5po');
+    await ouvrirEcran('/catalogue/moteur');
+    expect(await bouton(/^Abeille/)).toBeTruthy();
+    await appuyer(/^Quad/);
+    const tailles = () => screen.getAllByRole('radio').map((choix) => choix.props.accessibilityLabel.replace(/\u00A0/g, ' '));
+    const classes = new Set(catalogue.pieces.flatMap((piece) => piece.classes));
+    expect(tailles()).toHaveLength(classes.size + 2); // « Toutes tailles » et le choix en cours
+    expect(tailles()).toContain('2,5 pouces');
+    expect(tailles()).not.toContain('3 pouces');
+  });
 });
 
 describe('modifier et retirer', () => {
