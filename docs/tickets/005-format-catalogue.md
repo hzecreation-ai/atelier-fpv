@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 001. Débloque : 006, 007, 008.
 - Branche : `feature/005-format-catalogue`
-- Statut : **revue + QA verte** (contre-vérification du 2026-12-25)
+- Statut : **terminé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
