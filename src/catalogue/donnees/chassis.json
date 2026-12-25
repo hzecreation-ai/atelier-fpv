@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.10",
+  "versionCatalogue": "2026.12.11",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -339,7 +339,7 @@
       "nom": "Manta 5",
       "marque": "Axisflying",
       "classes": ["5po"],
-      "poids_g": 133,
+      "poids_g": 175,
       "caracteristiques": {
         "helice_max_po": 5.1,
         "entraxe_moteur_mm": [16, 16],
@@ -349,6 +349,12 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/manta5-5inch-fpv-freestyle-1",
+        "urls_complementaires": [
+          "https://www.axisflying.com/products/manta5-5inch-fpv-freestyle-squashed-x",
+          "https://ueeshop.ly200-cdn.com/u_file/UPBG/UPBG828/2604/11/photo/-01-153532870d.jpg"
+        ],
+        "remarque": "Poids contradictoire sur la page : 133 g dans le texte, 175 ± 5 g sur l'image de la même version (True X). 175 g retenu : même poids annoncé pour la Squashed X, pesée 173,5 g avec ses pièces imprimées. Pièces imprimées comprises : déduit de la Squashed X.",
+        "reserves": ["poids_avec_tpu", "poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -361,13 +367,15 @@
       "poids_g": 140,
       "caracteristiques": {
         "helice_max_po": 5.1,
+        "entraxe_moteur_mm": [16, 16],
         "entraxes_pile_mm": [[20, 20], [30.5, 30.5]]
       },
       "source": {
         "type": "boutique",
         "url": "https://www.lumenier.com/products/speedybee-master-5-v2-frame-kit",
-        "remarque": "Poids annoncé « environ 140 g », hors pièces imprimées en 3D.",
-        "reserves": ["poids_approche", "poids_sans_tpu"],
+        "urls_complementaires": ["https://www.myfpvstore.com/quadcopter-frames/speedybee-master-5-v2-frame/", "https://www.hobbyrc.co.uk/speedybee-master-5-frame"],
+        "remarque": "Environ 140 g dans trois boutiques, page du fabricant introuvable. Contenu contradictoire : « including non-3D printed parts » chez Lumenier, « including hardware & TPU » chez MyFPVStore, sans précision chez HobbyRC. Entraxe moteur d'après MyFPVStore.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
