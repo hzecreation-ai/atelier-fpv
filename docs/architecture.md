@@ -241,7 +241,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 - Taille : 50 millions de caractères au plus. Les données passent d'abord, puis les photos tant qu'elles tiennent ; les autres sont dans `manques`.
 
 - Photos incluses en version réduite (≈ 800 px, ≈ 100 Ko chacune) pour que **le fichier soit vraiment complet** (question au porteur, section 13).
-- Export : écriture dans le cache, puis **feuille de partage du téléphone** (`expo-sharing`).
+- Export : écriture dans le cache, puis **feuille de partage du téléphone** (`expo-sharing`). Deux étapes : préparer le fichier, montrer ce qui y manque, puis partager. Le fichier partagé est gardé une heure, le temps que l'appli choisie finisse de le lire, puis effacé ; après un arrêt brutal, il l'est à la prochaine utilisation (ticket 031a).
 - Import : choix du fichier (`expo-document-picker`), puis :
   1. lecture et **tri complets** (zod) **avant** toute écriture ; autre appli ou fichier illisible dans son ensemble → refus avec un message clair, rien n'est touché. Quelques données abîmées → **import partiel** : champ facultatif vidé, sinon ligne écartée avec celles qui en dépendent, rien de deviné (ticket 011) ;
   2. `versionFormat` plus ancien → convertie par des fonctions de migration pures ; plus récent → refus (« mets l'appli à jour ») ;
