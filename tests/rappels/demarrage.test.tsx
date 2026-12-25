@@ -15,12 +15,16 @@ jest.mock('@/rappels', () => ({
   suivreOuvertures: jest.fn(jest.requireActual<typeof import('@/rappels')>('@/rappels').suivreOuvertures),
 }));
 
+/** Fait enfin répondre la base muette, pour ne laisser aucun délai en cours après le test. */
+let repondre = () => {};
+
 prechargerAppli();
+afterEach(() => repondre());
 beforeEach(() => jest.clearAllMocks());
 
 it.each([
   ['est illisible', () => Promise.reject(new Error('base illisible'))],
-  ['ne répond jamais', () => new Promise<never>(() => {})],
+  ['ne répond jamais', () => new Promise<never>((_, rejeter) => (repondre = () => rejeter(new Error('trop tard'))))],
 ])('base qui %s : le suivi est lancé une fois et l’appli s’affiche', async (_, reponse) => {
   jest.mocked(ouvrirDonnees).mockImplementation(reponse);
   await lancerAppli();

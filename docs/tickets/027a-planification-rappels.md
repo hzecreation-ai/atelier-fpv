@@ -10,8 +10,8 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 
 ## Règles
 1. Quoi planifier, quand et avec quel texte : `planifierRappels` (domaine) et `fr.json`, rien n'est réécrit ici.
-2. À chaque ouverture et après chaque changement : lire les batteries et le réglage, annuler nos rappels, les replanifier. Les autres notifications de l'appli ne sont jamais touchées.
-3. L'autorisation est lue, **jamais demandée**. Sans elle : aucun rappel, aucune erreur, et l'appelant le sait.
+2. À chaque ouverture et après chaque changement : lire les batteries et le réglage, annuler nos rappels devenus inutiles, replanifier les autres par-dessus. Un rappel encore juste n'est jamais annulé. Les autres notifications de l'appli ne sont jamais touchées.
+3. L'autorisation est lue, **jamais demandée**. Sans elle, les rappels restent planifiés et tenus à jour ; le téléphone ne les affiche pas. L'appelant reçoit `autorise: false`. (PO, 2026-12-25)
 4. Deux replanifications en même temps ne doublent ni ne perdent aucun rappel.
 5. Une batterie à l'état illisible n'a pas de rappel : elle est rendue à l'appelant.
 6. Au démarrage, rien n'est affiché, même en cas d'échec.
@@ -24,11 +24,15 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 - [x] Réglage absent ou invalide : 2 jours.
 - [x] Ouvertures répétées : ni doublon, ni rappel repoussé.
 - [x] Heure du téléphone corrigée : rappels redatés à l'ouverture suivante.
-- [x] Sans autorisation : rien de planifié, pas d'erreur, `autorise: false`.
-- [x] Canal nommé par le PO, créé même sans autorisation ; coupé seul : `autorise: false`, rappels annulés.
+- [x] Autorisation ou canal coupé : `autorise: false`, aucune erreur, rappels en place gardés s'ils sont justes.
+- [x] Batterie mise en stockage pendant la coupure : ses rappels disparaissent.
+- [x] Planification refusée faute d'autorisation : aucune erreur rendue.
+- [x] Canal nommé par le PO, créé même sans autorisation.
 - [x] Appels simultanés, et changement pendant une replanification : état final juste.
 - [x] État illisible rendu dans `illisibles`.
-- [x] Base illisible : les rappels en place sont gardés.
+- [x] Base illisible, ou création du canal refusée : les rappels en place sont gardés.
+- [x] Appli fermée en plein travail : aucun rappel encore juste n'est perdu.
+- [x] Base ou téléphone sans réponse : abandon après 30 s, la replanification suivante fonctionne.
 - [ ] Essai sur le Galaxy S25 (liste plus bas).
 
 ## Réalisation (2026-12-25)
@@ -51,8 +55,12 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 ### Choix
 - **« Ouverture »** comprend le retour au premier plan : Android garde l'appli en mémoire des jours entiers.
 - **Appels simultanés** : une replanification à la fois. Un appel fait pendant qu'une autre tourne en attend une nouvelle, qui relit la base ; les suivants la partagent.
+- **Identifiant** : type et moment du rappel. Android et iPhone remplacent la notification de même identifiant.
+- **Ordre** : les rappels inutiles partent d'abord. Une batterie devenue gonflée ne garde donc pas de rappel de stockage si l'appli est fermée entre-temps.
+- **Sans réponse après 30 s** : tout s'arrête et l'appelant reçoit `ErreurSansReponse`. Une lecture tardive est ignorée. Une écriture tardive, qui pourrait défaire la replanification suivante, en relance une.
+- **Création du canal refusée** : erreur rendue et rappels en place gardés. Rien de nouveau n'est planifié : sans le canal, on ne sait pas dire au pilote s'il est coupé.
 - **Échec d'une opération** : les autres continuent, puis la première erreur est rendue à l'appelant.
-- **Sans autorisation**, les rappels déjà en place sont annulés : ils pourraient être périmés le jour où elle est rendue.
+- **Sans autorisation**, un refus de planifier n'est pas une erreur ; un refus d'annuler en reste une, car un rappel périmé est encore là.
 - **Importance du canal : haute**, celle du canal de secours utilisé jusque-là (bandeau et son). Une fois le canal créé, seul le pilote peut la changer.
 - `app.json` inchangé : le module de configuration ne sert qu'à un build hors Expo Go.
 
@@ -61,12 +69,14 @@ Que le téléphone prévienne le pilote quand une batterie reste chargée, même
 
 ### Pour le 027 et les autres écrans
 - Appeler `replanifierRappels()` après « chargée », « stockage », « +1 », « -1 », changement d'état, suppression, réglage, import, et juste après l'autorisation accordée. **Après** `enTransaction`, jamais dedans.
+- Aucun bouton ne doit attendre la fin de `replanifierRappels()` : elle peut durer 30 s ou plus si le téléphone ne répond pas.
 - Afficher `illisibles`, et prévenir le pilote si `autorise` vaut `false`.
 - **Demande d'autorisation (Android 13 et plus)** : elle ne s'affiche que si un canal existe. Il est créé dès l'ouverture de l'appli ; appeler quand même `replanifierRappels()` avant de la demander, au cas où l'ouverture aurait échoué.
 - `autorise: false` ne dit pas si c'est l'appli ou le canal qui est coupé : dans le second cas, redemander l'autorisation ne sert à rien, il faut « Ouvrir les réglages ».
 
-### Limite connue (037)
-Heure du téléphone corrigée sans rouvrir l'appli : les rappels gardent leur mauvaise date jusqu'à la prochaine ouverture.
+### Limite connue
+- Heure du téléphone corrigée sans rouvrir l'appli : les rappels gardent leur mauvaise date jusqu'à la prochaine ouverture (037).
+- Rappel en retard : si Android tarde à l'afficher et que l'appli est ouverte entre-temps, il est annulé et le suivant arrive le lendemain (M1, accepté par le PO). À revoir si l'essai montre un retard habituel de plus de 15 minutes [P].
 
 ### Pour la livraison
 Build hors Expo Go : régler le module de configuration (icône Android ; `enableRemoteNotifications: false` pour ne pas demander le « push » sur iPhone).
@@ -84,14 +94,18 @@ Tant que le 027 n'existe pas, l'appli n'a ni bouton « chargée » ni demande d'
 5. Même essai appli fermée (retirée des applis récentes), en mode avion, puis après un redémarrage du téléphone.
 6. Même essai avec l'appli ouverte à l'écran à 18 h : le rappel s'affiche.
 7. Mettre la batterie en stockage : plus aucun rappel le lendemain.
-8. Refuser les notifications dans Android : pas d'erreur. Les autoriser et revenir dans l'appli : les rappels reprennent.
+8. Refuser les notifications dans Android : pas d'erreur. Les autoriser **sans rouvrir l'appli** avant 18 h : le rappel arrive. Pendant la coupure, rien ne s'affiche.
 9. Remettre l'heure automatique et rouvrir l'appli : les rappels suivent la bonne date.
-10. Réglages du téléphone, notifications de l'appli : le canal s'appelle « Rappels batteries ». Le couper seul, revenir dans l'appli : « Rappels coupés » apparaît, aucun rappel n'arrive. Le rouvrir : les rappels reprennent. À essayer sur une version installable si Expo Go ne le permet pas.
+10. Réglages du téléphone, notifications de l'appli : le canal s'appelle « Rappels batteries ». Le couper seul, revenir dans l'appli : « Rappels coupés » apparaît, aucun rappel n'arrive. Le rétablir **sans rouvrir l'appli** avant 18 h : le rappel arrive. Si le téléphone perd quand même ces rappels, l'écrire dans « Limite connue ». À essayer sur une version installable si Expo Go ne le permet pas.
 11. Laisser le téléphone en veille une nuit et un jour, économie d'énergie active : le rappel de 18 h arrive.
+12. Ouvrir l'appli et la fermer aussitôt, dix fois : le rappel de 18 h arrive (B1).
+13. Changer de fuseau, appli en arrière-plan, puis revenir : rappel à 18 h du nouveau fuseau.
 
 ## Revue + QA (2026-12-25)
 
 **Verdict : rouge, pour un seul point (B1).** Le reste est bon : canal, file d'attente, fuseau, transactions, démarrage. Relu : 9be0d93 et 02541d3, réunis avec `develop` (4e48243) sur `qa/027a-rappels`. Conflit d'imports dans `app/_layout.tsx` : les deux côtés gardés. Code de production non modifié.
+
+_Suite donnée le 2026-12-25 : B1, I1 et I2 corrigés, M1 accepté par le PO, M2 couvert par un test. À relire par la QA._
 
 ### Bloquant
 **B1 — Tout est annulé avant d'être replanifié : un arrêt entre les deux perd des rappels justes.** `replanification.ts` annule tous nos rappels un par un, puis les recrée, à **chaque** ouverture, même si rien n'a changé. Mesuré avec une batterie déjà rappelée 7 fois :

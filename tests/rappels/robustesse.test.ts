@@ -2,7 +2,7 @@
 import { MS_PAR_HEURE, MS_PAR_JOUR, type Fuseau } from '@/domaine/batteries/fuseau';
 import { planifierRappels } from '@/domaine/batteries/rappels';
 import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificateur';
-import { creerReplanification, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
+import { creerReplanification, DELAI_REPONSE_MS, ErreurSansReponse, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
 
@@ -58,9 +58,12 @@ async function preparer(decalage_h: (ms: number) => number = () => 0) {
 const laisserFinir = () => new Promise((suite) => setTimeout(suite, 20));
 
 describe('arrêt ou refus au milieu', () => {
+  // Le délai maximal d'une écriture sans réponse ne doit pas survivre au test.
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
   // Rien n'a changé dans la base : l'appli est seulement ouverte, puis fermée aussitôt.
-  // Bloquant B1 du 027a : tout est annulé avant d'être replanifié. À réactiver avec la correction.
-  it.skip.each(Array.from({ length: 15 }, (_, k) => k))(
+  it.each(Array.from({ length: 15 }, (_, k) => k))(
     'appli tuée après %i écritures sur le téléphone : les sept rappels déjà justes restent en place (027a, B1)',
     async (permises) => {
       const { depots, reglages, replanifier, creer, poses } = await preparer();
@@ -70,12 +73,12 @@ describe('arrêt ou refus au milieu', () => {
       let faites = 0;
       reglages.agir = () => (faites++ < permises ? Promise.resolve() : new Promise(() => {}));
       void replanifier();
-      await laisserFinir();
+      await jest.advanceTimersByTimeAsync(20);
       expect(poses()).toHaveLength(7);
     },
   );
 
-  it.skip('téléphone qui refuse toute nouvelle planification : les rappels déjà justes restent en place (027a, B1)', async () => {
+  it('téléphone qui refuse toute nouvelle planification : les rappels déjà justes restent en place (027a, B1)', async () => {
     const { depots, attente, reglages, replanifier, creer, poses } = await preparer();
     await depots.batteries.marquerChargee((await creer()).id);
     await replanifier();
@@ -165,4 +168,107 @@ it('lancée pendant une transaction sans être attendue : lit la base une fois l
   });
   expect((await rappels)?.planifies).toBe(7);
   expect(poses()).toHaveLength(7);
+});
+
+describe('réponse qui ne vient pas (027a, I1)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+  const depasserLeDelai = () => jest.advanceTimersByTimeAsync(DELAI_REPONSE_MS);
+
+  it('base muette : erreur après le délai, rappels en place gardés, appels suivants servis', async () => {
+    const { depots, replanifier, creer, poses } = await preparer();
+    await depots.batteries.marquerChargee((await creer()).id);
+    await replanifier();
+    jest.spyOn(depots.batteries, 'lister').mockReturnValueOnce(new Promise(() => {}));
+    const muette = expect(replanifier()).rejects.toThrow(ErreurSansReponse);
+    await depasserLeDelai();
+    await muette;
+    expect(poses()).toHaveLength(7);
+    expect((await replanifier()).planifies).toBe(7);
+  });
+
+  it('base qui répond après le délai : sa réponse périmée n’écrit rien', async () => {
+    const { depots, replanifier, creer, poses } = await preparer();
+    const { id } = await creer();
+    await depots.batteries.marquerChargee(id);
+    const perimee = await depots.batteries.lister();
+    let repondre = () => {};
+    jest
+      .spyOn(depots.batteries, 'lister')
+      .mockReturnValueOnce(new Promise((rendre) => (repondre = () => rendre(perimee))));
+    const muette = expect(replanifier()).rejects.toThrow(ErreurSansReponse);
+    await depasserLeDelai();
+    await muette;
+    await depots.batteries.marquerEnStockage(id);
+    await replanifier();
+    repondre();
+    await jest.advanceTimersByTimeAsync(0);
+    expect(poses()).toEqual([]);
+  });
+
+  /** Bloque la prochaine écriture sur le téléphone, jusqu'à l'appel de la fonction rendue. */
+  function bloquerUneEcriture(reglages: { agir: () => Promise<void> }) {
+    let liberer = () => {};
+    reglages.agir = () => {
+      reglages.agir = async () => {};
+      return new Promise((rendre) => (liberer = rendre));
+    };
+    return () => liberer();
+  }
+
+  it('planification qui aboutit en retard : le rappel périmé est retiré', async () => {
+    const { depots, reglages, replanifier, creer, poses } = await preparer();
+    const { id } = await creer();
+    await depots.batteries.marquerChargee(id);
+    const liberer = bloquerUneEcriture(reglages);
+    const muette = expect(replanifier()).rejects.toThrow(ErreurSansReponse);
+    await depasserLeDelai();
+    await muette;
+    await depots.batteries.marquerEnStockage(id);
+    await replanifier();
+    liberer();
+    await jest.advanceTimersByTimeAsync(100);
+    expect(poses()).toEqual([]);
+  });
+
+  it('annulation qui aboutit en retard : le rappel redevenu juste est remis', async () => {
+    const { depots, reglages, replanifier, creer, poses } = await preparer();
+    await depots.batteries.marquerChargee((await creer()).id);
+    await replanifier();
+    await depots.reglages.ecrire('jours_rappel_stockage', '3');
+    const liberer = bloquerUneEcriture(reglages);
+    const muette = expect(replanifier()).rejects.toThrow(ErreurSansReponse);
+    await depasserLeDelai();
+    await muette;
+    await depots.reglages.ecrire('jours_rappel_stockage', '2');
+    await replanifier();
+    liberer();
+    await jest.advanceTimersByTimeAsync(100);
+    expect(poses()).toHaveLength(7);
+    expect(poses().map(({ moment }) => moment.toISOString().slice(0, 10))).toContain('2026-01-03');
+  });
+
+  it('téléphone muet pour toute écriture : abandon à la première, sans attendre chaque rappel', async () => {
+    const { depots, reglages, replanifier, creer } = await preparer();
+    await depots.batteries.marquerChargee((await creer()).id);
+    const ecrire = jest.fn(() => new Promise<void>(() => {}));
+    reglages.agir = ecrire;
+    const muette = expect(replanifier()).rejects.toThrow(ErreurSansReponse);
+    await depasserLeDelai();
+    await muette;
+    expect(ecrire).toHaveBeenCalledTimes(1);
+  });
+
+  it('écriture en retard sans autre replanification entre-temps : rien n’est relancé', async () => {
+    const { depots, reglages, replanifier, creer } = await preparer();
+    await depots.batteries.marquerChargee((await creer()).id);
+    const liberer = bloquerUneEcriture(reglages);
+    const muette = expect(replanifier()).rejects.toThrow(ErreurSansReponse);
+    await depasserLeDelai();
+    await muette;
+    const lectures = jest.spyOn(depots.batteries, 'lister');
+    liberer();
+    await jest.advanceTimersByTimeAsync(100);
+    expect(lectures).not.toHaveBeenCalled();
+  });
 });
