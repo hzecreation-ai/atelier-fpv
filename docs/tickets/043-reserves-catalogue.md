@@ -140,9 +140,20 @@ Même courant, même S, même entraxe, 7,2 et 7 g : seule la pile d'origine les 
 - **ESC écarté à l'import** : rien de plus dans le build au MVP. La ligne ESC affiche « Intégré à « … » », et les contrôles lisent bien cet ESC-là : l'écran et le contrôle disent la même chose. Garder une trace durable demanderait une migration, pour un fichier abîmé ou modifié à la main. C'est donc l'import qui doit être clair : texte et consigne ajoutés au 031 dans `docs/decoupage.md`.
 
 ### À vérifier avant la QA
-- [ ] Les six codes sont sur les pièces citées, et sur aucune autre.
-- [ ] Un test de refus pour chaque contrôle ci-dessus.
-- [ ] Les deux noms d'ESC sont changés, pas leurs identifiants.
-- [ ] Le nombre de pièces avec une réserve est recompté (147 avant ; 159 attendues).
+- [x] Les six codes sont sur les pièces citées, et sur aucune autre.
+- [x] Un test de refus pour chaque contrôle ci-dessus.
+- [x] Les deux noms d'ESC sont changés, pas leurs identifiants.
+- [x] Le nombre de pièces avec une réserve est recompté (147 avant ; 159 attendues).
 
 **Idée pour après le MVP** : aucun contrôle ne vérifie que la caméra et le VTX numériques sont du même système (DJI, Walksnail, HDZero).
+
+## Seconde passe, après les réponses du PO (2026-12-25)
+- Six codes ajoutés avec leurs textes, leurs contrôles et leurs tests de refus : 29 codes, tous utilisés. `poids_approche` a son nouveau texte. Textes de `fr.json` extraits du §8. `piece_arretee` vaut pour toute catégorie : pas de cas refusé.
+- **159 pièces avec réserve, comme attendu.** 19 poses : 12 pièces n'avaient aucun code, 7 en avaient déjà un (F405 40A, X12, Hummingbird, BeeBrain HD G4, SP8, Avatar Nano V3, Bee35).
+- Les deux ESC 35A Mini ont leur nouveau nom, identifiants inchangés.
+- Comparé à `develop` par script : hors remarques, réserves, ces deux noms et `versionCatalogue` (`2026.12.5`), rien ne change, ni valeur ni ordre.
+- Types et lint sans erreur, **61 suites, 2 865 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+
+À noter : les cartes de vol F405 Mini et F7 Mini viennent des mêmes pages « Discontinued » que ces deux ESC. Le PO ne les cite pas : elles n'ont pas `piece_arretee`.
+
+Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.

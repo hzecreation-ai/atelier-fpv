@@ -88,6 +88,12 @@ Pas de prix : il est saisi par le pilote (D15).
 | `support_19` | caméra | – |
 | `alimentation` | caméra, VTX | – |
 | `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent |
+| `courant_esc_ambigu` | FC avec `esc` intégré | `courant_continu_a` absent |
+| `decharge_max` | batterie | `c` absent |
+| `vtx_walksnail` | caméra | – |
+| `montage_croix` | châssis | – |
+| `piece_arretee` | toutes | – |
+| `poids_sans_nacelle` | châssis | – |
 | `poids_approche` | toutes | – |
 | `poids_sans_antenne` ou `poids_avec_antenne` | FC, VTX, récepteur | jamais les deux |
 | `poids_sans_cable` | moteur, ESC, FC, caméra, VTX, récepteur | – |
