@@ -3,7 +3,7 @@
 - Taille : S — Écran : non
 - US : BAT-2, BAT-3, BAT-4, BAT-5 (partie logique). Dépend de : 001. Parallèle avec 002 à 009.
 - Branche : `feature/010-regles-batteries`
-- Statut : **revue + QA verte (2026-12-25)**
+- Statut : **terminé** (revue + QA verte le 2026-12-25), fusionné dans `develop` en local ; CI à venir avec le dépôt distant
 - Démarré en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But

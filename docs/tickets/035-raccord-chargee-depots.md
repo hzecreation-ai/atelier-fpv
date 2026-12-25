@@ -14,3 +14,5 @@ Que la base applique la règle du PO (réponse 9 du ticket 010) : « +1 cycle »
 - [ ] Échec au milieu de l'opération : ni cycle ni marque modifiés.
 - [ ] Aucun changement de la migration 001.
 - [ ] Tests d'intégration avec sql.js reprenant les cas du PO.
+- [ ] **Sécurité** : un état de batterie inconnu (donnée importée, base abîmée) n'entre jamais dans un rappel de stockage : `planifierRappels` ne retient que `estProposable(etat)`, et la lecture en base refuse ou signale l'état inconnu. Test dédié (revue du 010, point 1).
+- [ ] ADR 0008 : préciser que les 7 jours se comptent à partir du premier rappel.
