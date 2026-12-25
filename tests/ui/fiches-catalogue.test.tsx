@@ -11,6 +11,7 @@ import { i18n } from '@/i18n';
 import fr from '@/i18n/fr.json';
 import { lignesFiche } from '@/ui/catalogue/caracteristiques';
 import { FichePiece } from '@/ui/catalogue/FichePiece';
+import { insecable } from '@/ui/nombres';
 import { ThemeAtelier } from '@/ui/theme';
 
 jest.mock('expo-sqlite/kv-store', () => ({
@@ -24,9 +25,6 @@ const lignes = (categorie: string, caracteristiques: object = {}) => {
   return lignesFiche(catalogue.pieces[0], i18n.t).map(({ libelle, valeur }) => [libelle, valeur ?? MANQUE]);
 };
 
-/** Une énumération ne se coupe qu'après une virgule. */
-const insecable = (texte: string) => texte.replace(/(?<!,) /g, '\u00A0');
-
 /** Tous les textes affichés. */
 function textes(noeud: unknown): string[] {
   if (typeof noeud === 'string') return [noeud];
@@ -39,7 +37,7 @@ const NOM_DE_CHAMP = new RegExp(`(?:${[...champs, 'tension_v', 'gaz_pct'].filter
 
 async function verifier(piece: PieceCatalogue) {
   const rendu = await render(<FichePiece piece={piece} />, { wrapper: ThemeAtelier });
-  const lus = textes(screen.toJSON());
+  const lus = textes(screen.toJSON()).map((texte) => texte.replace(/\u00A0/g, ' '));
   const tout = lus.join('\n');
   expect(lus.filter((texte) => texte.trim() === '' || /^(0|ok|-)$/i.test(texte.trim()))).toEqual([]);
   expect(tout).not.toMatch(/undefined|null|NaN|\{\{/);
@@ -82,7 +80,7 @@ describe('données absentes', () => {
 
 describe('valeurs', () => {
   it('châssis : une taille d’hélice suffit ; tous les entraxes et formats', () => {
-    expect(lignes('chassis', { helice_max_po: 5.1 })[0]).toEqual(['Hélice maximale annoncée', '5,1 pouces']);
+    expect(lignes('chassis', { helice_max_po: 5.1 })[0]).toEqual(['Hélice maximale annoncée', insecable('5,1 pouces')]);
     expect(lignes('chassis', { helice_max_po: 5.1 })[1][0]).toBe('Entraxe des trous moteur');
     expect(
       lignes('chassis', {
@@ -97,8 +95,8 @@ describe('valeurs', () => {
         formats_camera: ['micro', '20mm'],
       }),
     ).toEqual([
-      ['Hélice maximale annoncée', '5,1 pouces'],
-      ["Taille d'hélice annoncée", '5 pouces'],
+      ['Hélice maximale annoncée', insecable('5,1 pouces')],
+      ["Taille d'hélice annoncée", insecable('5 pouces')],
       ['Entraxe des trous moteur', insecable('16 × 16 mm, 19 × 19 mm')],
       ['Entraxe de la pile FC/ESC', insecable('20 × 20 mm, 30,5 × 30,5 mm')],
       ['Tailles de caméra acceptées', insecable('micro (19 mm), 20 mm')],
@@ -111,7 +109,7 @@ describe('valeurs', () => {
       ['Entraxe de fixation', MANQUE],
     ]);
     expect(lignes('vtx', { tension_min_v: 7, tension_max_v: 26.4, roles_integres: ['camera'] })).toEqual([
-      ['Alimentation', '7 à 26,4 V'],
+      ['Alimentation', insecable('7 à 26,4 V')],
       ['Entraxe de fixation', MANQUE],
       ['Taille de la caméra', MANQUE],
     ]);
@@ -123,7 +121,7 @@ describe('valeurs', () => {
       '1\u202F300\u00A0mAh',
       '160C',
     ]);
-    expect(lignes('camera', { tension_min_v: 5 })[1]).toEqual(['Alimentation', 'à partir de 5 V']);
+    expect(lignes('camera', { tension_min_v: 5 })[1]).toEqual(['Alimentation', insecable('à partir de 5 V')]);
     expect(lignes('fc', { s_min: 1, s_max: 1, roles_integres: ['esc'] })).toEqual([
       ['Batteries acceptées', '1S seulement'],
       ['Entraxe de fixation', MANQUE],

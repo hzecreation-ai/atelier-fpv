@@ -52,7 +52,7 @@ Voir le rendu sans téléphone : dans une copie jetable hors du dépôt, ajouter
 
 Verdict de la revue et de la contre-vérification du 2026-12-25 : **vert**, non vérifié sur appareil (fiche 012). La remarque 6 de la revue est corrigée au 013, son test est normal.
 
-Un fichier qui lance l'appli appelle `prechargerAppli()` : le premier lancement charge tous les modules et a son propre délai (30 s). Chaque test garde 5 s.
+Un fichier qui lance l'appli appelle `prechargerAppli()` : le premier lancement charge tous les modules et a son propre délai (30 s). Chaque test garde 5 s. S'il ouvre d'autres écrans, il donne leurs adresses : `prechargerAppli('/plus/catalogue')`.
 
 ### Catalogue, écrans (ticket 013)
 | Fichier | Ce qui est vérifié |

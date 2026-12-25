@@ -9,7 +9,7 @@ import { Icone } from '../composants/Icone';
 import { Lien } from '../composants/Lien';
 import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
-import { formaterDate, formaterUnite } from '../nombres';
+import { formaterDate, formaterUnite, insecable } from '../nombres';
 import { lignesFiche, texteIntegre } from './caracteristiques';
 import { LIBELLE_TAILLE } from './taille';
 
@@ -35,7 +35,7 @@ export function FichePiece({ piece }: { piece: PieceCatalogue }) {
           {piece.nom}
         </Texte>
         <Texte couleur="texte2">
-          {[piece.marque, t(`cat.type.${categorie}`), ...piece.classes.map((classe) => t(LIBELLE_TAILLE[classe]))]
+          {[piece.marque, t(`cat.type.${categorie}`), ...piece.classes.map((classe) => insecable(t(LIBELLE_TAILLE[classe])))]
             .filter((mot) => mot !== undefined)
             .join(' · ')}
         </Texte>
@@ -72,7 +72,7 @@ export function FichePiece({ piece }: { piece: PieceCatalogue }) {
         <Texte>{t(TEXTE_SOURCE[source.type], { date: formaterDate(source.verifie_le) })}</Texte>
         {source.reserves?.map((code) => (
           <Texte key={code} variante="petit" couleur="texte2">
-            {t(`cat.reserve.${code}`)}
+            {insecable(t(`cat.reserve.${code}`))}
           </Texte>
         ))}
         {source.url !== undefined && <LienSource url={source.url} />}

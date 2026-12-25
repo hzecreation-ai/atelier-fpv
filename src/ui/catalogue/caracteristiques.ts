@@ -20,7 +20,7 @@ import type {
   RoleIntegrableVtx,
 } from '@/domaine/modele/piece';
 
-import { formaterNombre, formaterUnite, INSECABLE } from '../nombres';
+import { formaterNombre, formaterUnite, insecable } from '../nombres';
 
 /** Tous les champs, toutes catégories réunies : un même nom a le même sens partout. */
 type Champs = Partial<
@@ -45,11 +45,10 @@ export interface Caracteristique {
 const siConnu = <V,>(valeur: V | undefined, ecrire: (valeur: V) => string) =>
   valeur === undefined ? undefined : ecrire(valeur);
 
-const pouces = (t: TFunction, valeur?: number) => siConnu(valeur, (taille) => t('cal.taille_helice.po', { taille }));
+const pouces = (t: TFunction, valeur?: number) => siConnu(valeur, (taille) => insecable(t('cal.taille_helice.po', { taille })));
 
-/** Plusieurs valeurs : la ligne ne peut se couper qu'entre deux valeurs, jamais avant une unité. */
-const enumerer = (valeurs: readonly string[]): string | undefined =>
-  valeurs.length > 1 ? valeurs.map((valeur) => valeur.replace(/ /g, INSECABLE)).join(', ') : valeurs[0];
+/** La ligne ne se coupe qu'entre deux valeurs, jamais avant une unité. */
+const enumerer = (valeurs: readonly string[]) => valeurs.map(insecable).join(', ') || undefined;
 
 const entraxes = (t: TFunction, liste: readonly Entraxe_mm[]) =>
   enumerer(liste.map(([largeur_mm, longueur_mm]) => t('cal.entraxe', { largeur_mm, longueur_mm })));
@@ -66,7 +65,7 @@ function plage(t: TFunction, unite: 's' | 'v', min?: number, max?: number): stri
 }
 
 const lirePlageS: Lecture = (c, t) => plage(t, 's', c.s_min, c.s_max);
-const lireTension: Lecture = (c, t) => plage(t, 'v', c.tension_min_v, c.tension_max_v);
+const lireTension: Lecture = (c, t) => siConnu(plage(t, 'v', c.tension_min_v, c.tension_max_v), insecable);
 const lireEntraxe: Lecture = (c, t) => entraxes(t, c.entraxe_mm ? [c.entraxe_mm] : []);
 const lireFormat: Lecture = (c, t) => formats(t, c.format ? [c.format] : []);
 const lireCourantContinu: Lecture = (c) => siConnu(c.courant_continu_a, (a) => formaterUnite(a, 'A'));

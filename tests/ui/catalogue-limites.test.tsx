@@ -35,7 +35,7 @@ const appuyer = async (nom: string | RegExp) => fireEvent.press(await screen.fin
 const chercher = async (texte: string) => fireEvent.changeText(screen.getByLabelText(fr.cat.recherche), texte);
 const pieces = () => screen.queryAllByRole('button', { name: /, 30 grammes$/ });
 
-prechargerAppli();
+prechargerAppli('/plus/catalogue', '/catalogue/moteur', XING);
 beforeEach(() => {
   mockStockage.clear();
   Dimensions.set({ window: { width: 412, height: 915, scale: 2, fontScale: 1 } });

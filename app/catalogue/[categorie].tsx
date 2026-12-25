@@ -16,6 +16,7 @@ import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { ChampRecherche } from '@/ui/composants/ChampRecherche';
 import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { Texte } from '@/ui/composants/Texte';
+import { insecable } from '@/ui/nombres';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -57,14 +58,14 @@ function Contenu({ catalogue, categorie }: { catalogue: Catalogue; categorie: Ca
       renderItem={({ item, index }) => <RangPiece piece={item} filet={index > 0} />}
       ListHeaderComponent={
         <View style={styles.entete}>
-          <Texte variante="titre" accessibilityRole="header">
+          <Texte variante="titre" accessibilityRole="header" style={styles.titre}>
             {t(`cat.categorie.${categorie}`)}
           </Texte>
           <ChampRecherche libelle={t('cat.recherche')} valeur={recherche} onChangeValeur={setRecherche} />
           <FiltreTaille taille={taille} onChangeTaille={changerTaille}>
             {pieces.length > 0 && (
               <Texte variante="petit" couleur="texte2" accessibilityLiveRegion="polite">
-                {t('cat.nombre', { count: pieces.length })}
+                {insecable(t('cat.nombre', { count: pieces.length }))}
               </Texte>
             )}
           </FiltreTaille>
@@ -80,4 +81,8 @@ function Contenu({ catalogue, categorie }: { catalogue: Catalogue; categorie: Ca
   );
 }
 
-const styles = StyleSheet.create({ entete: { gap: ESPACES.esp3, paddingBottom: ESPACES.esp1 } });
+const styles = StyleSheet.create({
+  entete: { gap: ESPACES.esp3, paddingBottom: ESPACES.esp1 },
+  // 16 entre le titre et le champ, comme à l'accueil : le champ ne bouge pas d'un écran à l'autre.
+  titre: { marginBottom: ESPACES.esp4 - ESPACES.esp3 },
+});

@@ -152,3 +152,19 @@ Douze modifications, toutes annulées. Dix cassaient le code et sont détectées
 ### Non vérifié
 - Tout le S25 : mode avion, durées avec 1 500 pièces, fluidité, police au maximum (le texte du champ de recherche ne suit pas la police simulée dans le navigateur), clavier, TalkBack, ouverture réelle du navigateur.
 - iPhone.
+
+## Réponses du PO (2026-12-25) [P]
+1. **`cat.poids.a11y`** : validé, au singulier et au pluriel (« 0,16 gramme », « 33,1 grammes »). À ajouter au tableau §5.1 de la maquette.
+2. **Une seule ligne « Donnée manquante »** pour les deux tailles d'hélice, ou pour S et volts d'un VTX : validé. Deux lignes feraient croire à deux manques.
+3. **Autres entraxes moteur sur la même ligne** : validé.
+4. **Liste des tailles** : **majuscule en début de ligne** dans la liste ouverte (« Toutes tailles », « Whoop 65 mm »), minuscules gardées ailleurs. La majuscule est mise à l'affichage : pas de nouvelle clé, `cat.taille.*` inchangé.
+
+## Finitions avant fusion (2026-12-25)
+- **Recherche** (mineur 1) : dans `normaliser` (`src/catalogue/chargeur.ts`), une virgule entre deux chiffres vaut un point, une autre virgule sépare deux mots, guillemets et apostrophes courbes valent les droits. Vaut pour le texte cherché et les noms ; `src/pieces` en profite sans copie (testé). Limite : « 2306,1750 », sans espace, se lit comme un nombre décimal.
+- **Réponses du PO** appliquées : majuscule dans la liste ouverte, `cat.poids.a11y` au §5.1 (le test des textes le compare maintenant au tableau).
+- **Mineurs 2 à 5** : 16 entre titre et champ ; marge de rang de 10 (`MARGE_RANG`), zones toujours ≥ 48 ; lien limité à la largeur de l'écran ; espaces insécables après un nombre (`insecable`), posés à l'affichage, `fr.json` inchangé. À 320 et police × 2, la parenthèse fermante de « (webleedfpv.com) » passe seule à la ligne.
+- **Test « Plus » → « Catalogue »** : **cause de l'échec non établie**, échec non reproduit, même avec trois processus de calcul par cœur.
+  - Écarté : une attente trop courte. `renderRouter` utilise une horloge simulée, et les 30 tests du fichier passent avec un délai d'attente de 0. Seule la limite de 5 s par test dépend du poste.
+  - Trouvé : ce test, premier à ouvrir le catalogue, payait le chargement des composants de liste et de champ (jusqu'à 1,2 s, contre environ 0,1 s ensuite). `prechargerAppli(...adresses)` ouvre maintenant ces écrans avant les tests : environ 0,1 s dès le premier. C'est une piste plausible, pas une preuve. Aucun délai allongé. Si l'échec revient, garder le message complet.
+- Captures refaites dans le navigateur : aucun débordement sur les écrans du catalogue, aucune zone sous 48. **Non vérifié sur appareil**, ni sur iPhone.
+- Vérifications après fusion de `develop` (042 compris) : types, lint, expo-doctor (20/20), export Android + iOS verts ; 78 suites, 3 526 tests réussis, aucun échec.

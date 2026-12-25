@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { ESPACES, FILET, HAUTEURS, POLICE_AGRANDIE, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
+import { ESPACES, FILET, HAUTEURS, MARGE_RANG, POLICE_AGRANDIE, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
 interface Props {
   /** Ce que lit le lecteur d'écran : le rang se lit d'un bloc. */
@@ -48,7 +48,7 @@ const STYLES = stylesParApparence(({ couleurs }) =>
   StyleSheet.create({
     rang: {
       minHeight: HAUTEURS.commande,
-      paddingVertical: ESPACES.esp3,
+      paddingVertical: MARGE_RANG,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',

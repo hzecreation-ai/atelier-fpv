@@ -2,7 +2,10 @@
 import { i18n } from '@/i18n';
 
 /** Espace insécable : l'unité ne passe jamais seule à la ligne. */
-export const INSECABLE = '\u00A0';
+const INSECABLE = '\u00A0';
+
+/** Même texte, sans coupure possible après un nombre : « 5 pouces », « 16 × 16 mm », « 25 décembre ». */
+export const insecable = (texte: string) => texte.replace(/([\d×]) (?=[\p{L}\d×])/gu, `$1${INSECABLE}`);
 
 const formater = (valeur: number, options?: Intl.NumberFormatOptions) =>
   new Intl.NumberFormat(i18n.language, options).format(valeur);
@@ -31,4 +34,4 @@ export function lireNombre(saisie: string): number | null {
 
 /** « 25 décembre 2026 », d'après une date AAAA-MM-JJ : le jour écrit, quel que soit le fuseau. */
 export const formaterDate = (jour: string) =>
-  new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour));
+  insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour)));

@@ -19,8 +19,6 @@ const PAS_ENCORE = [
   'cat.fiche.corriger',
   'cat.fiche.voir.a11y',
 ];
-/** Lecture d'un poids à voix haute : « 33,1 grammes » (maquette §1), sans clé dans le tableau. */
-const HORS_TABLEAU = ['cat.poids.a11y_one', 'cat.poids.a11y_other'];
 
 const CATEGORIES = ['chassis', 'moteur', 'helice', 'esc', 'fc', 'batterie', 'camera', 'vtx', 'recepteur'];
 
@@ -31,7 +29,8 @@ function textesDeLaMaquette(): Record<string, string> {
   const paires = [...section.matchAll(/^\| (`.*?) \| (.*) \|\r?$/gm)].flatMap(([, cles, texte]) => {
     const textes = texte.split(' / ');
     if (cles.includes('cat.type.*')) return CATEGORIES.map((nom, i) => [`cat.type.${nom}`, textes[i]]);
-    if (cles === '`cat.nombre`') return [['cat.nombre_one', textes[0]], ['cat.nombre_other', textes[1]]];
+    const pluriel = /^`(cat\.nombre|cat\.poids\.a11y)`/.exec(cles)?.[1];
+    if (pluriel) return [[`${pluriel}_one`, textes[0]], [`${pluriel}_other`, textes[1]]];
     const noms = [...cles.matchAll(/`([^`]+)`/g)].map(([, nom]) => nom);
     const base = noms[0].slice(0, noms[0].lastIndexOf('.'));
     return noms.map((nom, i) => {
@@ -51,7 +50,6 @@ it('bloc « cat » de fr.json = tableau du PO, moins ce qui arrive plus tard', (
   const { reserve, ...textes } = fr.cat; // réserves : textes-reserves.test.ts
   expect(reserve).toBeDefined();
   const livres = aplatir(textes, 'cat')
-    .filter(([cle]) => !HORS_TABLEAU.includes(cle))
     .map(([cle, texte]) => [cle, texte.replace('{{count, number}}', '{n}').replace(/\{\{(\w+)\}\}/g, '{$1}')]);
   const attendus = textesDeLaMaquette();
   for (const cle of PAS_ENCORE) {

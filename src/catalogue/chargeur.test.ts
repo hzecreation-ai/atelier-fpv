@@ -17,6 +17,14 @@ describe('normaliser', () => {
     ['Écureuil', 'ecureuil'],
     ['  HÉLICE   Tripale ', 'helice tripale'],
     ['ça', 'ca'],
+    ['2306,5', '2306.5'],
+    ['5,1x3,6', '5.1x3.6'],
+    ['1,2,3', '1.2.3'],
+    ['xing, 2306', 'xing 2306'],
+    ['xing,2306,', 'xing 2306'],
+    [',', ''],
+    ['5” d’essai', '5" d\'essai'],
+    ['“a” ‘b’', '"a" \'b\''],
   ])('%s → %s', (texte, attendu) => {
     expect(normaliser(texte)).toBe(attendu);
   });
@@ -33,6 +41,25 @@ describe('rechercher', () => {
     ['texte vide', ' ', ['moteur-fictif', 'helice-minimal']],
   ])('%s', (_cas, texte, attendu) => {
     expect(ids(texte)).toEqual(attendu);
+  });
+
+  it.each([
+    ['2306,5', ['m-5']],
+    ['2306.5', ['m-5']],
+    ['ambre, 2306', ['m-5']],
+    ['ambre 5,1”', ['m-5']],
+    ['ambre 5.1"', ['m-5']],
+    ["l'eclair", ['m-6']],
+    ['l’éclair 5,1', ['m-6']],
+  ])('virgule décimale et guillemets courbes : « %s »', (texte, attendu) => {
+    // Les noms aussi peuvent porter une virgule ou un signe courbe.
+    const noms = creerCatalogue([
+      fichierFictif([
+        moteurFictif({ id: 'm-5', nom: 'Ambre 2306.5 5.1"' }),
+        moteurFictif({ id: 'm-6', nom: 'L’Éclair 5,1”' }),
+      ]),
+    ]);
+    expect(noms.rechercher(texte).map((p) => p.id)).toEqual(attendu);
   });
 
   it('filtre par catégorie et par classe', () => {

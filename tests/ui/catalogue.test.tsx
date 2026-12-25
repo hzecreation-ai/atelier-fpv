@@ -39,7 +39,7 @@ const rangs = () =>
     .map((bouton) => bouton.props.accessibilityLabel as string)
     .filter((nom) => nom.includes(', '));
 
-prechargerAppli();
+prechargerAppli('/plus/catalogue', '/catalogue/moteur', `/catalogue/piece/${XING}`);
 beforeEach(() => {
   mockStockage.clear();
   // Taille de police normale ; Jest simule sinon une police × 2.
@@ -139,6 +139,13 @@ describe('catégorie', () => {
     utiliser(FICHIER);
     const premiere = await ouvrir('/catalogue/moteur');
     await appuyer('Quad : toutes tailles');
+    expect(screen.getAllByRole('radio').map((choix) => choix.props.accessibilityLabel.replace(/\u00A0/g, ' '))).toEqual([
+      'Toutes tailles', // majuscule dans la liste ouverte seulement
+      '5 pouces',
+      '3,5 pouces',
+      'Whoop 65 mm',
+      'Whoop 75 mm',
+    ]);
     await fireEvent.press(screen.getByRole('radio', { name: '5 pouces' }));
     expect(rangs()).toHaveLength(2);
     expect(screen.queryByRole('radio')).toBeNull(); // la liste des tailles se referme
@@ -167,7 +174,7 @@ describe('catégorie', () => {
     });
     await ouvrir('/catalogue/moteur');
     await appuyer('Quad : toutes tailles');
-    await fireEvent.press(screen.getByRole('radio', { name: 'whoop 75 mm' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Whoop 75 mm' }));
     expect(rangs()).toHaveLength(1);
   });
 
