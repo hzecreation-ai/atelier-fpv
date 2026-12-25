@@ -139,7 +139,7 @@ Pyrodrone, weBLEEDfpv, NewBeeDrone, Sub250 et BETAFPV répondent 403 « Verifyin
 |---|---|---|
 | Châssis | 6/18 | Meteor65, Meteor65 Air, Meteor65 Pro, Air65 Champion, Crown 65, Cockroach V3 PP et PC, Cockroach75 Extreme-Durable, Meteor75 V2, Meteor75 Pro, Meteor75 Pro II, Whoopfly16 |
 | Moteurs | 17/27 | **avec leurs 20 tableaux** : BETAFPV 0702 II (1), VCI 23000, 27000 et 30000KV (3), RCinPower 1003 x3 (9), T-Motor M0703 (1), M0802 V2 (3), M1002 (3) |
-| Hélices | 22/25 | 1219S-3 (pas seulement ; 31 mm, 3 pales et 0,18 g confirmés), M12199, HQProp 40mm x3 |
+| Hélices | 22/25 | 1219S-3 (reste à lire : le pas ; 31 mm, 3 pales et 0,18 g confirmés), M12199, HQProp 40mm x3 |
 | FC | 8/14 | X12, BeeBrain BLV5 et HD G4, Matrix 1S 4IN1, F4 AIO FrSky, SP8 |
 | Batteries | 11/20 | LAVA 300 ; GNB PH2.0 300, 380, 450, 550 ; GNB 2S 350 ; Nitro Nectar Gold 250 ; Dogcom 330 ; Sub250 530 |
 | Caméras | 5/15 | Nano 2, Atom-W, HDZero Lux, Ant Lite FPVCycle, BeeEye, BeeEye V2, Air Camera x2, BLEEDeye, MiniWING |
