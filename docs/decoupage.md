@@ -114,6 +114,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 **017 — Alertes de compatibilité dans le build** (M) — Écran : oui
 - US : CAL-5. Dépend de : 015, 004. **Parallèle avec 016.**
+- Une remarque (`complements`) sur un contrôle ok reste visible **sans déplier** la ligne des contrôles OK. Titres `cal.sujet.*` manquants au design : fiche 004, réponses du PO.
 
 **018 — Comparer deux builds** (S) — Écran : oui
 - US : CAL-6. Dépend de : 016.

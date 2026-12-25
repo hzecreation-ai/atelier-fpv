@@ -34,10 +34,10 @@ Dire au pilote, avant l'achat, quelles pièces de son build risquent de ne pas a
 |---|---|---|---|---|
 | 1 | Hélice / châssis, maximum annoncé | > + 3 % | jusqu'à + 3 % | ≤ maximum |
 | 1 | Hélice / châssis, taille conseillée | > + 10 % | > + 3 % et jusqu'à + 10 % (jusqu'à + 3 % : non vérifié) | ≤ taille conseillée |
-| 2 | Entraxe moteur | différent de tous ceux du châssis | – | égal à l'un d'eux |
-| 3 | Entraxe FC, ESC, VTX | FC ou ESC différent | VTX différent | tous égaux à un entraxe du châssis |
+| 2 | Entraxe moteur | à plus de 0,5 mm de tous ceux du châssis | à 0,5 mm au plus, ou 16 × 19 sur 16 et 19 carrés | égal à l'un d'eux |
+| 3 | Entraxe FC et ESC (VTX : simple remarque) | à plus de 0,5 mm de tous ceux du châssis | FC et ESC à plus de 0,5 mm l'un de l'autre | à 0,5 mm au plus d'un entraxe du châssis |
 | 4 | Courant continu ESC / moteur | < 100 % | de 100 % à moins de 120 % | ≥ 120 % |
-| 5 | S / ESC, FC, VTX, moteur | hors plage annoncée en S ; en volts, tension nominale (3,7 V) hors plage | en volts, seule la pleine charge (4,2 V) ou la fin de vol (3,5 V) sort | dans la plage |
+| 5 | S / ESC, FC, VTX, moteur | hors plage annoncée en S ; en volts, tension nominale (3,7 V) hors plage | VTX séparé hors plage ; moteur sous son minimum ; en volts, seule la pleine charge (4,2 V) ou la fin de vol (3,5 V) sort | dans la plage (remarque si seule une LiHV pleine, 4,35 V, dépasse) |
 | 6 | KV | > haut de la plage + 25 % (valeurs du §7 bis) | > haut de la plage | ≤ haut de la plage |
 | 7 | Caméra / châssis | plus large de plus de 1 mm | plus étroite, ou plus large de 1 mm au plus | format accepté |
 | 8 | Capacité × C / 4 × courant moteur | – | inférieure | égale ou supérieure |
@@ -170,16 +170,31 @@ Elles remplacent les questions, le tableau des textes et les règles ci-dessus q
 
 Pour le 017, titres qui manquent au design D1 §8 : `cal.sujet.helice` « Taille des hélices » ; `cal.sujet.entraxe_moteur` « Fixation des moteurs » ; `cal.sujet.entraxe_pile` « Fixation du FC et de l'ESC » ; `cal.sujet.elements` « Tension de la batterie » ; `cal.sujet.decharge` « Courant de la batterie ». Un complément sur un contrôle ok doit rester visible sans déplier la ligne des contrôles OK.
 
-### Comment tester
-`npx jest src/domaine/compatibilite src/domaine/calcul/courant-max tests/domaine/compatibilite-catalogue tests/i18n`
+### Réponses du PO appliquées (2026-12-25)
+- Règles 1 à 8 dans `mecanique.ts`, `electrique.ts` et `parametres.ts` ; tableau « Règles appliquées » mis à jour. Les 26 exemples tombent juste, sans ajustement.
+- Les 12 textes sont recopiés par script depuis cette fiche, et un test les y compare.
+- Une seule tension nominale, `TENSION_NOMINALE_ELEMENT_V` (003) ; les autres tensions sont dans `TENSIONS_ELEMENT_V`.
+- Lectures retenues là où la réponse ne dit rien :
+  - la remarque LiHV ne s'affiche pas si la pièce annonce un maximum en S, car le S l'emporte sur les volts ;
+  - 16 × 19 sur 16 × 16 et 19 × 19 : chaque dimension doit être **exactement** celle d'un entraxe carré, sans tolérance ;
+  - liste d'entraxes du châssis en partie illisible : un moteur « proche » reste non vérifié ; un VTX n'a pas de remarque ;
+  - S minimum d'un moteur illisible (`NaN`, négatif), et non absent : non vérifié.
 
-### Résultats (2026-12-25, Windows)
+### Comment tester
+`npx jest src/domaine/compatibilite src/domaine/calcul/courant-max tests/domaine/compatibilite tests/i18n`
+
+### Résultats après les réponses du PO (2026-12-25, Windows)
+- `npm run verifier` : passe entièrement. Types et lint 0 erreur, **45 suites, 1301 tests verts**, 10 désactivés (BUG-002 et BUG-003, hors de ce ticket), expo-doctor 20/20.
+- Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,59 % des branches.
+- Contre-épreuves : 12 modifications du code. 10 détectées ; le retrait de `sansBruit` a demandé un cas de test en plus (15,6 et 16,1 mm) et est détecté depuis ; une tolérance portée à 0,505 mm ne l'est pas, les tests s'arrêtant au centième (0,51 mm refusé). Code restauré.
+- **Non vérifié sur appareil** (aucun écran) ; CI non exécutée ; `expo export` non lancé.
+
+### Résultats de la première version (2026-12-25, Windows)
 - `npm run verifier` : passe entièrement. Types et lint 0 erreur, **38 suites, 1051 tests verts**, expo-doctor 20/20.
 - Couverture de `src/domaine` : 100 % des lignes ; `compatibilite` 99,09 % des branches.
 - Contre-épreuves : 25 modifications du code, une par une. 24 détectées ; la dernière (seuil de 3 % porté à 3,1 %) a fait resserrer un cas de test, et est détectée depuis. Code restauré.
 
 ### Points d'attention pour la revue
-- Le ticket 003 ajoute aussi une tension nominale de 3,7 V à `parametres.ts` : à réunir avec `TENSIONS_ELEMENT_LIPO_V` après la fusion des deux.
 - Le ticket 003 modifie les types de données manquantes : ce ticket a les siens (`DonneeControle`, textes `cal.donnee.*`) pour éviter le conflit.
 - Titres des contrôles et niveaux (`cal.sujet.*`, `cal.niveau.*`, design D1 §8) : à ajouter par le 017, avec l'écran.
 - Conditions de vérification : aucun écran, donc thème, police et petit écran sans objet ; hors ligne : aucun accès réseau. **Non vérifié sur appareil.** Construction (`expo export`) non lancée.

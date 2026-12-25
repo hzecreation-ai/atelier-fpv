@@ -109,11 +109,12 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 ### Contrôles de compatibilité (ticket 004, CAL-5)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés, listes du châssis en partie illisibles |
-| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension, tableau KV complet et bornes de diamètre |
+| `tests/domaine/compatibilite-exemples-po.test.ts` | les 26 exemples du PO pour les contrôles 2, 3, 5 et 8, compléments et données manquantes compris |
+| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles |
+| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre |
 | `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
 | `src/domaine/calcul/courant-max.test.ts` | courant du tableau (même hélice, même S), sinon de la fiche ; tableaux abîmés |
 | `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
-| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` ; chaque message et chaque donnée manquante s'affiche sans trou |
+| `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 ; chaque message et chaque donnée manquante s'affiche sans trou |
 
-Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié ».
+Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.
