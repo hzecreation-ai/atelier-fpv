@@ -112,7 +112,9 @@
         "une": "1 batterie chargée depuis {{jours}} jours : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
         "plusieurs": "{{n}} batteries chargées depuis {{jours}} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
         "une_un_jour": "1 batterie chargée depuis 1 jour : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
-        "plusieurs_un_jour": "{{n}} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant)."
+        "plusieurs_un_jour": "{{n}} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "une_sans_date": "1 batterie est notée chargée : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs_sans_date": "{{n}} batteries sont notées chargées : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant)."
       },
       "reglage": {
         "aide": "Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai."
