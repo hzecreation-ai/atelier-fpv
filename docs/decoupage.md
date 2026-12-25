@@ -29,7 +29,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 | Parent | Sous-tickets | Dernier sous-ticket |
 |---|---|---|
 | P1 — Calculateur de build | 015, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
-| P2 — Atelier (fiches quad) | 020, 021, 022 | 023 « rendre visible l'atelier » |
+| P2 — Atelier (fiches quad) | 020a, 020, 021, 022 | 023 « rendre visible l'atelier » |
 | P3 — Batteries | 024, 025, 026, 027, 028, 029 | 030 « rendre visible les batteries » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
@@ -170,9 +170,13 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 
 ### Étape 5 — Atelier (parent P2)
 
+**020a — Passer un build en quad, côté données** (S) — Écran : non
+- But : copie des pièces, ou liste de celles à régler ; relecture d'un quad pour son poids et son prix.
+- US : CAL-7, QUAD-1. Dépend de : 009, 034, 042. **À passer avant 020.** Fiche : `docs/tickets/020a-build-vers-quad.md`.
+
 **020 — Valider un build en quad ; liste et fiche quad** (M) — Écran : oui
 - But : copie avec instantanés des pièces, liste, fiche (pièces, poids, prix, date, notes).
-- US : CAL-7, QUAD-1. Dépend de : 015. **Parallèle avec 016–018.**
+- US : CAL-7, QUAD-1. Dépend de : 015, 020a. **Parallèle avec 016–018.**
 - Ni poussée/poids ni temps de vol sur la fiche quad (PO, 2026-12-25) : QUAD-1 ne les demande pas, et ces estimations servent avant de construire. Le build d'origine les garde. À revoir en V2 avec les vols réels (VOL-3).
 
 **021 — Poids pesé et photo du quad** (S) — Écran : oui
