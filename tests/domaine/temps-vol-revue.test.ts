@@ -222,6 +222,12 @@ describe('bon sens sur 5 000 builds tirés au hasard (graine fixe)', () => {
 
   const minutes = (build: BuildResolu, style: StyleVol = 'freestyle') => tempsVol(build, style);
 
+  /** `expect` seulement en cas d'écart : 80 000 comparaisons, la moitié du temps du test (BUG-010). `NaN` échoue. */
+  function auMoins(plus: number | undefined, moins: number | undefined, strict = false) {
+    const [a, b] = [plus ?? NaN, moins ?? NaN];
+    if (!(strict ? a > b : a >= b)) expect(`${a} ${strict ? '>' : '>='} ${b}`).toBe('vrai');
+  }
+
   it('fourchette ordonnée, styles ordonnés, effet du poids et de la capacité', () => {
     const vus = { dans_tableau: 0, sous_tableau: 0, repli: 0, ne_vole_pas: 0, au_dela_tableau: 0, courant_inconnu: 0 };
     for (let i = 0; i < 5000; i++) {
@@ -239,24 +245,24 @@ describe('bon sens sur 5 000 builds tirés au hasard (graine fixe)', () => {
       const leger = minutes(modifier(build, 'chassis', { poids_g: chassis_g * entre(0.3, 1) }));
       if (temps[1].valeur === undefined) {
         const pousseeMax_g = pousseeMaxDuBuild(build).valeur ?? Infinity;
-        expect(pousseeMax_g).toBeLessThan(poidsTotal(build).avecBatterie.valeur ?? 0);
+        auMoins(poidsTotal(build).avecBatterie.valeur ?? 0, pousseeMax_g, true);
         continue;
       }
-      for (const { valeur = NaN, fourchette_min } of temps) {
-        expect(fourchette_min?.basse).toBeLessThan(valeur);
-        expect(fourchette_min?.haute).toBeGreaterThan(valeur);
-        expect(fourchette_min?.basse).toBeGreaterThan(0);
+      for (const { valeur, fourchette_min } of temps) {
+        auMoins(valeur, fourchette_min?.basse, true);
+        auMoins(fourchette_min?.haute, valeur, true);
+        auMoins(fourchette_min?.basse, 0, true);
       }
       const [calme, freestyle, course] = temps.map((t) => t.valeur ?? NaN);
-      expect(calme).toBeGreaterThan(freestyle);
-      expect(freestyle).toBeGreaterThan(course);
+      auMoins(calme, freestyle, true);
+      auMoins(freestyle, course, true);
 
       const plusGrosse = minutes(modifier(build, 'batterie', {}, { capacite_mah: capacite_mah * entre(1, 3) }));
-      expect(plusGrosse.valeur).toBeGreaterThanOrEqual(freestyle);
+      auMoins(plusGrosse.valeur, freestyle);
       // Plus léger : jamais moins de temps, ni au centre ni dans la fourchette.
-      expect(leger.valeur).toBeGreaterThanOrEqual(freestyle);
-      expect(leger.fourchette_min?.basse).toBeGreaterThanOrEqual(temps[1].fourchette_min?.basse ?? NaN);
-      expect(leger.fourchette_min?.haute).toBeGreaterThanOrEqual(temps[1].fourchette_min?.haute ?? NaN);
+      auMoins(leger.valeur, freestyle);
+      auMoins(leger.fourchette_min?.basse, temps[1].fourchette_min?.basse);
+      auMoins(leger.fourchette_min?.haute, temps[1].fourchette_min?.haute);
     }
     // Sans cela, le tirage pourrait ne passer que par un seul cas de calcul.
     // Sans poussée saisie, le quad ne vole pas : jamais « au-delà du tableau » ; tous les courants sont lisibles.

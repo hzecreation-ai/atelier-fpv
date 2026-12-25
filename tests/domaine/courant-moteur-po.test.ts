@@ -3,6 +3,7 @@
  * tirages au hasard (graine fixe) sur ses deux conséquences pour le contrôle 4.
  */
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import { controlerEsc } from '@/domaine/compatibilite/electrique';
 import type { Controle } from '@/domaine/compatibilite/resultat';
 
 import { buildCompatible } from '../jeux/compatibilite';
@@ -24,11 +25,13 @@ const essai = (s: number | undefined, helice: Helice, ...points: [gaz_pct: numbe
   s, helice, points: points.map(([gaz_pct, courant_a]) => ({ gaz_pct, poussee_g: 900, courant_a })),
 });
 
-function controler(controle: Controle, { s, poussee, courant_max_a, s_max, esc_a = 60, batterie_a = 300 }: Cas) {
-  const build = buildCompatible({
+const buildDuCas = ({ s, poussee, courant_max_a, s_max, esc_a = 60, batterie_a = 300 }: Cas) =>
+  buildCompatible({
     moteur: { poussee, courant_max_a, s_max }, helice: HELICE, esc: { courant_continu_a: esc_a }, batterie: { s, capacite_mah: 1000, c: batterie_a },
   });
-  const resultat = controlerCompatibilite(build).find((r) => r.controle === controle);
+
+function controler(controle: Controle, cas: Cas) {
+  const resultat = controlerCompatibilite(buildDuCas(cas)).find((r) => r.controle === controle);
   if (!resultat) {
     throw new Error(`Contrôle absent : ${controle}`);
   }
@@ -81,6 +84,7 @@ describe('exemples du PO', () => {
   });
 });
 
+// Contrôle 4 seul, sans les 7 autres dont le résultat était jeté : trois fois plus rapide (BUG-010).
 describe('tirages au hasard, graine fixe', () => {
   const TIRAGES = 20000;
 
@@ -109,7 +113,7 @@ describe('tirages au hasard, graine fixe', () => {
       );
       const cas: Cas = { s, poussee, courant_max_a: chance(0.3) ? undefined : entier(10, 80), s_max: chance(0.3) ? undefined : entier(3, 8), esc_a: entier(10, 120) };
       const mesures = poussee.filter((t) => t.helice === HELICE && t.s !== undefined && t.s <= s).flatMap((t) => t.points.map((p) => p.courant_a)).filter((a) => a > 0);
-      const { niveau, message } = controler('esc', cas);
+      const { niveau, message } = controlerEsc(buildDuCas(cas));
       const plusForte = Math.max(0, ...mesures);
       if (niveau === 'ok') {
         ok++;
@@ -148,7 +152,7 @@ describe('tirages au hasard, graine fixe', () => {
       ];
       // Sans tableau exact, la fiche est nécessaire ; cohérente, elle dépasse tous les essais à moins de S.
       const courant_max_a = exact && chance(0.5) ? undefined : plein_a + entier(0, 5);
-      const { niveau } = controler('esc', { s, s_max, poussee, courant_max_a, esc_a: entier(10, 120) });
+      const { niveau } = controlerEsc(buildDuCas({ s, s_max, poussee, courant_max_a, esc_a: entier(10, 120) }));
       niveaux[niveau]++;
       if (niveau === 'non_verifie') {
         throw new Error(`Non vérifié à tort, tirage ${i} : ${JSON.stringify({ s, s_max, poussee, courant_max_a })}`);

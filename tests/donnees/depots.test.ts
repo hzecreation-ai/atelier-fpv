@@ -285,6 +285,12 @@ describe('batteries', () => {
     expect((await depots.batteries.lister()).lignes.map((b) => b.code)).toEqual(['AAAAAAAA', 'BBBBBBBB']);
   });
 
+  it('liste un parc de 600 batteries en entier', async () => {
+    const codes = Array.from({ length: 600 }, (_, i) => `T${String(i).padStart(7, '0')}`);
+    await depots.batteries.creerSerie(codes.map((code) => batterie(code)));
+    expect((await depots.batteries.lister()).lignes.map((b) => b.code)).toEqual(codes);
+  });
+
   it('change l’état et la charge en notant chaque événement', async () => {
     const { id } = await depots.batteries.creer(batterie('AAAAAAAA'));
     await depots.batteries.marquerChargee(id, '2026-01-01T08:00:00.000Z');

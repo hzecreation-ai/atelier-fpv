@@ -4,10 +4,12 @@
  * et des BUG-008 et BUG-007, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
  * en centièmes d'ampère, de volt et de pouce, en entiers sauf le courant prudent. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
-import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from '@/domaine/compatibilite/electrique';
 import type { BuildResolu } from '@/domaine/modele/build';
 
 const TIRAGES = 40000;
+/** Les 4 contrôles comparés, appelés seuls : le résultat des 4 autres était jeté (BUG-010). */
+const COMPARES = Object.entries({ esc: controlerEsc, elements: controlerElements, kv: controlerKv, decharge: controlerDecharge });
 
 /** Générateur mulberry32. */
 let graine = 20261225;
@@ -207,10 +209,12 @@ it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règl
   const vus = new Map<string, number>();
   for (let n = 0; n < TIRAGES; n++) {
     const tirage = tirer();
+    const build = versBuild(tirage);
     const obtenu = Object.fromEntries(
-      controlerCompatibilite(versBuild(tirage)).filter((r) => ['esc', 'elements', 'kv', 'decharge'].includes(r.controle)).map((r) => [
-        r.controle, [r.niveau, ...[r.message, ...r.complements].flatMap((c) => RAPPELS[c.cle] ?? [])].join(' '),
-      ]),
+      COMPARES.map(([controle, controler]) => {
+        const { niveau, message, complements = [] } = controler(build);
+        return [controle, [niveau, ...[message, ...complements].flatMap((c) => RAPPELS[c.cle] ?? [])].join(' ')];
+      }),
     );
     const voulu = attendu(tirage);
     if (Object.keys(voulu).some((controle) => voulu[controle] !== obtenu[controle])) {

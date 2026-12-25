@@ -4,6 +4,15 @@ import { creerBaseSql, type BaseSql, type MoteurSql, type ValeurSql } from '@/do
 import { creerDepots, type Contexte } from '@/donnees/depots';
 import { appliquerMigrations } from '@/donnees/migrations';
 
+/**
+ * Chargement de sql.js, fait une fois par fichier et hors des tests, avec son propre délai (BUG-010) :
+ * le premier test qui ouvrait une base le payait, jusqu'à dépasser ses 5 s sur un poste très chargé.
+ * Importer ce module suffit ; il ne sert qu'aux tests.
+ */
+beforeAll(async () => {
+  await initSqlJs();
+}, 30_000);
+
 /** Moteur sql.js (SQLite compilé en JavaScript), en mémoire. */
 export async function creerMoteurSqlJs(): Promise<MoteurSql> {
   const SQL = await initSqlJs();

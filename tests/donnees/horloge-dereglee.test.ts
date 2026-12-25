@@ -60,9 +60,12 @@ const enBonEtat = (depuis: number): BatterieARappeler => ({ id: 'a', etat: 'bonn
 describe('délai avant le rappel, au hasard', () => {
   it('600 suites d’actions et de sauts d’heure : rappel en moins de (réglage + 2) jours, « -1 » exact, rien de réécrit', async () => {
     const hasard = creerHasard(37);
-    const { base, contexte } = await creerDepotsDeTest();
     let horloge = LUNDI;
-    const depots = creerDepots({ ...contexte, maintenant: () => iso(horloge) });
+    const ouvrir = async () => {
+      const { base, contexte } = await creerDepotsDeTest();
+      return { base, depots: creerDepots({ ...contexte, maintenant: () => iso(horloge) }) };
+    };
+    let { base, depots } = await ouvrir();
     const historique = async (id: string) => ({
       cycles: await base.lire<{ id: string; date: string }>(
         'SELECT id, date FROM cycle WHERE batterie_id = ? ORDER BY rowid', [id]),
@@ -77,6 +80,8 @@ describe('délai avant le rappel, au hasard', () => {
     let nonFiables = 0;
 
     for (let n = 0; n < 600; n += 1) {
+      // Base neuve toutes les 50 suites : `lister` relit tout le parc, et 600 batteries ne prouvent rien de plus (BUG-010).
+      if (n > 0 && n % 50 === 0) ({ base, depots } = await ouvrir());
       horloge = LUNDI + hasard.entre(0, JOUR_MS);
       const code = `T${String(n).padStart(7, '0')}`;
       const { id } = await depots.batteries.creer({ code, numero: code, s: 6, capacite_mah: 1100 });
@@ -93,8 +98,11 @@ describe('délai avant le rappel, au hasard', () => {
         if (action === 'chargee') expect(await marque()).not.toBeNull();
         if (action === 'stockage' || action === '+1') expect(await marque()).toBeNull();
         const apres = await historique(id);
-        expect(apres.cycles.slice(0, avant.cycles.length)).toEqual(avant.cycles);
-        expect(apres.evenements.slice(0, avant.evenements.length)).toEqual(avant.evenements);
+        for (const table of ['cycles', 'evenements'] as const) {
+          const debut = apres[table].slice(0, avant[table].length);
+          // Textes et `null` seulement : JSON compare aussi bien que `toEqual`, bien plus vite.
+          if (JSON.stringify(debut) !== JSON.stringify(avant[table])) expect(debut).toEqual(avant[table]);
+        }
       }
 
       // « +1 » puis « -1 », avec des sauts d'heure entre les deux.
@@ -131,6 +139,7 @@ describe('délai avant le rappel, au hasard', () => {
     // Le tirage passe bien par des dates non fiables et par des dates normales.
     expect(nonFiables).toBeGreaterThan(100);
     expect(nonFiables).toBeLessThan(500);
+    // Délai long : tirage au hasard, environ 3 s seul, plus du double sur un poste chargé.
   }, 60_000);
 });
 
@@ -139,9 +148,12 @@ describe('limite acceptée par le PO : pause quand une date fausse repasse sous 
     let delaiMax = 0;
     let ecartMax = 0;
     let pauseMax = 0;
+    // Date de nouveau plausible au plus tard au 4e jour, puis rappel en moins de (réglage + 2) jours, deux fois :
+    // les ouvertures suivantes ne font que répéter le même rythme (BUG-010).
+    const jours = Math.min(16, 4 + 2 * (reglage + 2));
     for (let heure = 0; heure < 24; heure += 1) {
       const debut = LUNDI + heure * HEURE_MS + MINUTE_MS;
-      const ouvertures = Array.from({ length: 16 }, (_, j) => debut + j * JOUR_MS);
+      const ouvertures = Array.from({ length: jours }, (_, j) => debut + j * JOUR_MS);
       for (let avance = 0; avance <= 4 * JOUR_MS; avance += 30 * MINUTE_MS) {
         const moments = emis(enBonEtat(debut + avance), ouvertures, reglage);
         delaiMax = Math.max(delaiMax, moments[0]! - debut);
