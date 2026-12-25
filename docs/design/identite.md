@@ -2,11 +2,13 @@
 
 Référence : **direction A « Nuit d'atelier »**, sombre par défaut, avec un mode clair **« terrain »** en option (décisions DV1 et DV2 du porteur, 2026-12-18).
 
-État : direction et thème décidés ; **DV2 bis et DV3 à DV6 en attente du porteur** (§10). Le ticket 012 « Coquille de l'appli » démarre après cette validation.
+Consigne du porteur, 2026-12-25 : **« Je veux que l'interface graphique soit moderne. Moderne et épuré. »** Elle a conduit à la version 2, décrite ici.
 
-- Planche de référence, à ouvrir dans un navigateur : `docs/design/identite-a.html` (un seul fichier, sans connexion).
-- Logo provisoire : `docs/design/logo-a-nuit-atelier.svg`.
-- Historique, à ne pas utiliser pour coder : `docs/design/identite.html` et `docs/design/logo-b-plein-terrain.svg` (voir §2.3).
+État : direction, thème et consigne décidés ; **le reste attend le porteur** (§10). Le ticket 012 « Coquille de l'appli » démarre après cette validation.
+
+- Planche de référence, à ouvrir dans un navigateur : `docs/design/identite-a-v2.html` (un seul fichier, sans connexion).
+- Logo provisoire : `docs/design/logo-a-v2.svg`.
+- Historique, à ne pas utiliser pour coder : `identite-a.html` et `logo-a-nuit-atelier.svg` (version 1), `identite.html` et `logo-b-plein-terrain.svg` (direction B). Voir §2.3.
 
 ---
 
@@ -25,23 +27,27 @@ Contenus omniprésents : **chiffres** (g, A, V, KV, mAh, « 7,4:1 », « 3 min 1
 ## 2. La direction A « Nuit d'atelier »
 
 ### 2.1 Principes
-Un plan coté, un instrument de mesure.
-- **Angles nets** : rayon 4 partout, 2 pour les petites pastilles. Aucune forme en gélule.
-- **Petits titres en capitales espacées**, comme les légendes d'un plan.
-- **Chiffres en police à chasse fixe**, plus gros que tout le reste.
-- **Un seul accent, le cyan** : il veut dire « tu peux appuyer » ou « c'est ta sélection », jamais un état.
-- **Traits plutôt qu'ombres** pour séparer.
+Un instrument de mesure moderne : un grand chiffre, une action, du vide autour.
+- **Un seul élément fort par écran** : le rapport poussée/poids, le compteur et son bouton, ou l'alerte « Gonflée ». Tout le reste est au même niveau, plus calme.
+- **Regrouper plutôt qu'encadrer** : les informations secondaires partagent une même surface ou une simple liste. Pas de carte par donnée.
+- **Séparer par le ton et l'espace.** Un filet fin seulement entre les lignes d'une liste. Contours réservés aux champs, et aux commandes en mode terrain.
+- **Casse normale partout**, deux graisses seulement.
+- **Accent cyan rare** : action principale, lien, onglet actif, plage de la graduation. Jamais un état.
+- **La couleur d'état porte sur l'icône et le mot**, pas sur le fond. Seule exception : « Gonflée », en aplat rouge.
+- **Signature de l'atelier : la graduation**, fine comme celle d'un réglet, sous le rapport poussée/poids. Une seule par écran, jamais en décor.
+- Pas de dégradé, de verre dépoli, de lueur ni d'ombre.
 
 Identité originale : aucune couleur, aucun texte ni mise en page repris d'un produit cité dans `docs/besoins.md` §10.
 
 ### 2.2 Le mode clair « terrain »
-Même dessin tiré sur papier blanc : mêmes formes, polices, icônes et positions, même teinte d'accent, foncée pour rester lisible. Trois écarts, tous dus au soleil :
+Mêmes formes, police, icônes et positions, même teinte d'accent, foncée pour rester lisible. Deux écarts, dus au soleil :
 1. Texte presque noir sur blanc, et texte secondaire plus foncé, pour garder de la marge malgré les reflets.
-2. Bordures plus foncées (au moins 5:1, contre 3:1 en sombre).
-3. Alertes et pastilles d'état cernées d'un **contour de 2** dans la couleur d'état : au soleil, les fonds pâles disparaissent.
+2. **Contour de 2** (`bordure`, au moins 5:1) sur les boutons secondaires, le bouton de mode et les champs : au soleil, une différence de ton entre deux gris clairs disparaît.
 
 ### 2.3 Historique
 Une direction B « Plein terrain » a été présentée le 2026-12-18 et **non retenue**. Ses couleurs, polices et formes ne sont pas une référence ; elles ne subsistent que dans la planche comparative `identite.html`.
+
+La version 1 de la direction A (angles nets, capitales espacées, cartes cernées, Barlow et JetBrains Mono, alertes en aplats) est remplacée par la version 2 à la suite de la consigne du 2026-12-25. Elle reste dans `identite-a.html` pour comparer.
 
 ### 2.4 Basculer en mode terrain (DV2 bis, proposition)
 - **Accès rapide** : bouton icône + mot dans la barre du haut, là où on se trouve dehors : onglet Batteries, scanner, fiche batterie. En sombre : soleil + « Terrain ». En clair : lune + « Nuit ». Zone tactile de 48 de haut au moins, un seul appui, sans confirmation.
@@ -62,26 +68,24 @@ Noms prêts à reprendre dans `src/ui/theme` (ticket 012). Tailles en **dp**.
 | Jeton | Sombre (défaut) | Clair « terrain » | Usage |
 |---|---|---|---|
 | `fond` | `#121417` | `#F2F5F7` | Fond des écrans |
-| `surface` | `#1D2026` | `#FFFFFF` | Cartes, champs, barre d'onglets |
-| `surface2` | `#262A31` | `#DFE5EA` | Contrôle segmenté, jauge vide, bouton désactivé |
-| `trait` | `#2E333B` | `#C3CBD3` | Séparateurs décoratifs, jamais seul repère |
+| `surface` | `#1D2026` | `#FFFFFF` | Groupes, champs, barre d'onglets ; bouton secondaire en clair |
+| `surface2` | `#262A31` | `#DFE5EA` | Bouton secondaire en sombre, contrôle segmenté, bouton désactivé |
+| `trait` | `#2E333B` | `#C3CBD3` | Filet entre deux lignes d'une liste, jamais seul repère |
 | `texte` | `#F2F3F5` | `#0B0E12` | Texte principal |
 | `texte2` | `#A9AFB8` | `#3A424C` | Texte secondaire, libellés |
-| `bordure` | `#6B717C` | `#5C6672` | Contour des champs et boutons secondaires |
-| `accent` | `#4CC3FF` | `#00558A` | Bouton principal, « +1 cycle », onglet actif, sélection, liens |
+| `bordure` | `#6B717C` | `#5C6672` | Contour des champs, contour des commandes en clair, traits de la graduation |
+| `accent` | `#4CC3FF` | `#00558A` | Bouton principal, « +1 cycle », onglet actif, liens, plage de la graduation |
 | `accentAppui` | `#8AD8FF` | `#003F68` | Bouton principal pendant l'appui |
 | `surAccent` | `#121417` | `#FFFFFF` | Texte posé sur `accent` et `accentAppui` |
-| `rouge` | `#FF7A70` | `#A81C14` | Bloquant probable |
-| `rougeFond` | `#3A1C1C` | `#FDE7E4` | Fond d'alerte rouge |
+| `rouge` | `#FF7A70` | `#A81C14` | Bloquant probable, erreur ; fond du bloc et du badge « Gonflée » |
 | `orange` | `#FFB547` | `#8A4200` | À vérifier ; batterie à surveiller ; « insuffisant » |
-| `orangeFond` | `#3A2A12` | `#FFEDD6` | Fond d'alerte orange |
-| `gris` | `#A9AFB8` | `#3A424C` | Non vérifié, donnée manquante |
-| `grisFond` | `#2A2E35` | `#E3E7EB` | Fond d'alerte grise |
+| `gris` | `#A9AFB8` | `#3A424C` | Non vérifié, donnée manquante ; fond du badge « Retirée » |
 | `vert` | `#5FD68A` | `#14602B` | OK ; batterie bonne |
-| `vertFond` | `#15301F` | `#DFF3E5` | Fond d'état vert |
-| `pleinRouge` / `surPleinRouge` | `#FF7A70` / `#121417` | `#A81C14` / `#FFFFFF` | Badge « Gonflée : ne plus utiliser » |
-| `pleinGris` / `surPleinGris` | `#A9AFB8` / `#121417` | `#3A424C` / `#FFFFFF` | Badge « Retirée » |
-| `contourEtat` (épaisseur) | 0 | 2 | Contour des alertes et pastilles, dans la couleur d'état |
+| `surPlein` | `#121417` | `#FFFFFF` | Texte et icône posés sur un fond `rouge` ou `gris` |
+| `contourCommande` (épaisseur) | 0 | 2 | Bouton secondaire, bouton de mode |
+| `contourChamp` (épaisseur) | 1 | 2 | Champ au repos |
+
+Les fonds d'alerte teintés de la version 1 sont supprimés.
 
 ### 3.2 Contrastes (formule WCAG 2.x)
 
@@ -92,7 +96,7 @@ Calculés à la main sur les codes ci-dessus, arrondis au dixième. **À recontr
 | `texte` sur `fond` | 16,6:1 | 17,7:1 | AAA |
 | `texte` sur `surface` | 14,7:1 | 19,3:1 | AAA |
 | `texte` sur `surface2` | 13,0:1 | 15,2:1 | AAA |
-| `texte` sur un fond d'alerte (le plus faible des quatre) | 12,3:1 | 15,6:1 | AAA |
+| `fond` sur `texte` (segment actif, confirmation) | 16,6:1 | 17,7:1 | AAA |
 | `texte2` sur `fond` | 8,4:1 | 9,3:1 | AAA |
 | `texte2` sur `surface` | 7,4:1 | 10,2:1 | AAA |
 | `texte2` sur `surface2` | 6,5:1 | 8,0:1 | AA / AAA |
@@ -100,91 +104,87 @@ Calculés à la main sur les codes ci-dessus, arrondis au dixième. **À recontr
 | `surAccent` sur `accentAppui` | 11,7:1 | 11,0:1 | AAA |
 | `accent` (lien) sur `fond` | 9,3:1 | 7,2:1 | AAA |
 | `accent` (lien) sur `surface` | 8,2:1 | 7,9:1 | AAA |
+| `rouge` sur `fond` | 7,3:1 | 6,8:1 | AAA / AA |
 | `rouge` sur `surface` | 6,4:1 | 7,4:1 | AA / AAA |
-| `rouge` sur `rougeFond` | 6,1:1 | 6,2:1 | AA |
+| `orange` sur `fond` | 10,5:1 | 6,7:1 | AAA / AA |
 | `orange` sur `surface` | 9,3:1 | 7,3:1 | AAA |
-| `orange` sur `orangeFond` | 7,9:1 | 6,4:1 | AAA / AA |
-| `gris` sur `grisFond` | 6,2:1 | 8,2:1 | AA / AAA |
+| `vert` sur `fond` | 10,1:1 | 7,0:1 | AAA |
 | `vert` sur `surface` | 8,9:1 | 7,7:1 | AAA |
-| `vert` sur `vertFond` | 7,8:1 | 6,6:1 | AAA / AA |
-| `surPleinRouge` sur `pleinRouge` | 7,3:1 | 7,4:1 | AAA |
-| `surPleinGris` sur `pleinGris` | 8,4:1 | 10,2:1 | AAA |
+| `surPlein` sur `rouge` | 7,3:1 | 7,4:1 | AAA |
+| `surPlein` sur `gris` | 8,4:1 | 10,2:1 | AAA |
 | `bordure` sur `fond` (3:1 exigé) | 3,8:1 | 5,3:1 | conforme |
 | `bordure` sur `surface` (3:1 exigé) | 3,3:1 | 5,8:1 | conforme |
 
 Règles :
-- Le **texte courant** est toujours en `texte` ou `texte2`. Les couleurs d'état servent au titre court, à l'icône, à la barre latérale et au contour ; le message d'une alerte reste en `texte`.
+- Le **texte courant** est toujours en `texte` ou `texte2`. Les couleurs d'état servent à l'icône et au mot d'état ; le message d'une alerte reste en `texte`. Dans le bloc « Gonflée », tout est en `surPlein` (AAA).
 - L'`accent` ne signale jamais un état, et aucune couleur d'état ne sert à un bouton. Le cyan est la seule teinte bleue de l'appli : rouge, orange, gris et vert restent réservés aux états.
 - En clair, `rouge` et `orange` ont presque la même luminosité : en niveaux de gris, seuls l'icône et le mot les distinguent. Ils sont donc obligatoires.
 
 ### 3.3 Typographie
 
-**Barlow** pour le texte, **JetBrains Mono** pour les chiffres (DV4).
+**Figtree** partout, texte et chiffres (DV4) : sans empattement, ronde et nette, lisible en petit comme en très grand. Une seule famille suffit, car elle a des chiffres à largeur fixe.
 
-| Jeton | Taille / interligne | Police (nom d'export) | Casse |
-|---|---|---|---|
-| `chiffreCompteur` | 72 / 76 | `JetBrainsMono_700Bold` | — |
-| `chiffreHeros` | 44 / 48 | `JetBrainsMono_700Bold` | — |
-| `idBatterie` | 40 / 44 | `JetBrainsMono_700Bold` | telle que saisie |
-| `boutonCycle` | 34 / 40 | `JetBrainsMono_700Bold` | capitales |
-| `chiffre` | 24 / 30 | `JetBrainsMono_700Bold` | — |
-| `chiffreChamp` | 20 / 26 | `JetBrainsMono_700Bold` | — |
-| `titreEcran` | 24 / 30 | `Barlow_700Bold` | normale |
-| `titreSection` | 19 / 24 | `Barlow_700Bold` | capitales, espacement 1,3 |
-| `sujetAlerte` | 17 / 22 | `Barlow_700Bold` | normale |
-| `corps` | 17 / 24 | `Barlow_500Medium` | normale |
-| `messageAlerte` | 16 / 23 | `Barlow_500Medium` | normale |
-| `bouton` | 16 / 22 | `Barlow_700Bold` | capitales, espacement 1 |
-| `niveauAlerte`, `badge` | 15 / 20 | `Barlow_700Bold` | capitales, espacement 0,9 |
-| `libelle` | 14 / 18 | `Barlow_700Bold`, couleur `texte2` | capitales, espacement 1 |
-| `petit` | 14 / 20 | `Barlow_500Medium` | normale, **taille minimale** |
-| `onglet`, `etiquetteJauge` | 13 / 16 | `Barlow_500Medium` (actif : `Barlow_700Bold`) | normale, seules exceptions sous 14 |
+| Jeton | Taille / interligne | Graisse |
+|---|---|---|
+| `compteur` | 112 / 112, espacement -3 | SemiBold |
+| `rapport` | 80 / 84, espacement -2 (68 / 72 sous 346 de large) | SemiBold |
+| `boutonCycle` | 34 / 40 | SemiBold |
+| `titre` (écran, numéro de batterie, « Gonflée ») | 28 / 34 | SemiBold |
+| `valeur` | 22 / 28 | SemiBold |
+| `titreSection` | 20 / 26 | SemiBold |
+| `corps` | 17 / 24 | Medium ; SemiBold pour un sujet, un état ou un bouton |
+| `petit` | 15 / 21 | Medium, **taille minimale** |
+| `onglet`, `graduation` | 13 / 16 | Medium (actif : SemiBold), seules exceptions |
 
-- **Trois fichiers de police** à embarquer : `Barlow_500Medium`, `Barlow_700Bold`, `JetBrainsMono_700Bold`. Barlow est fine : le texte courant est en Medium, pas en Regular.
-- Paquets `@expo-google-fonts/barlow` et `@expo-google-fonts/jetbrains-mono` : existence, licence (MIT pour le paquet, SIL OFL 1.1 pour la police) et noms d'export vérifiés le 2026-12-25 (version 0.4.1). Installation via `npx expo install`, avec `expo-font`.
+- **Deux fichiers de police** à embarquer : `Figtree_500Medium` et `Figtree_600SemiBold`. Pas de Regular (trop fin au soleil), pas de Bold.
+- Paquet `@expo-google-fonts/figtree` : existence, licence (MIT pour le paquet, SIL OFL 1.1 pour la police) et noms d'export vérifiés le 2026-12-25 (version 0.4.1). Installation via `npx expo install`, avec `expo-font`.
 - Choisir la police par `fontFamily` (nom d'export), sans `fontWeight` : une police par graisse.
-- **Capitales par style** (`textTransform`), jamais dans `fr.json`. Jamais sur une phrase, un nom saisi par le pilote ni un texte contenant une unité (« mAh » en capitales devient faux).
+- Tous les nombres : `fontVariant: ['tabular-nums']`. La fonction `tnum` est dans les sources de Figtree, et React Native la transmet sur Android (vérifié dans les deux codes sources le 2026-12-25).
+- **Aucun texte en capitales** par style ; les sigles (ESC, KV) et les unités gardent leur écriture.
 - Nombres : virgule décimale, espace fine insécable pour les milliers (« 1 250 g »), formatés par `Intl` (architecture §11).
-- Barlow distingue mal « I » et « l » : numéros de batterie, valeurs et références chiffrées sont toujours en JetBrains Mono.
-- Police agrandie du téléphone respectée partout. Seuls `chiffreCompteur`, `chiffreHeros`, `idBatterie` et `boutonCycle` sont plafonnés à `maxFontSizeMultiplier: 1.3`.
+- Police agrandie du téléphone respectée partout. Seuls `compteur`, `rapport` et `boutonCycle` sont plafonnés à `maxFontSizeMultiplier: 1.3`.
 
 ### 3.4 Espacements, rayons, tailles
 
 | Jeton | Valeur |
 |---|---|
 | Espacements `esp1` à `esp8` | 4, 8, 12, 16, 20, 24, 32, 48 |
-| Marge latérale des écrans | 16 |
-| Écart entre cartes | 12 |
-| Rayon `standard` (cartes, boutons, champs, alertes, « +1 cycle ») | 4 |
-| Rayon `petit` (pastilles, badges, segments) | 2 |
+| Marge latérale des écrans | 20 |
+| Écart entre deux sections | 28 à 32 |
+| Rayon `grand` (« +1 cycle ») | 32 |
+| Rayon `groupe` (groupe, bloc « Gonflée ») | 24 |
+| Rayon `scanner` (bouton « Scanner ») | 20 |
+| Rayon `commande` (bouton, champ, contrôle segmenté, confirmation) | 16 |
+| Rayon `petit` (segment, badge plein) | 12 |
 | Zone tactile minimale | **48 × 48**, 8 au moins entre deux zones |
-| Hauteur minimale bouton / champ | **56** |
-| Hauteur minimale « +1 cycle » | **104**, pleine largeur |
-| Hauteur barre d'onglets | 64 (+ zone système) |
-| Trait haut de l'onglet actif | 3, `accent` |
-| Contour champ / bouton secondaire | 2 |
-| Barre latérale d'alerte | 6, couleur d'état |
-| Icônes | 20 dans le texte, 24 dans les onglets et barres |
+| Hauteur minimale bouton / champ / ligne | **56** |
+| Hauteur minimale « Scanner » | **64** |
+| Hauteur minimale « +1 cycle » | **112**, pleine largeur |
+| Hauteur barre d'onglets | 68 (+ zone système) |
+| Icônes | 20 dans le texte, 24 dans les alertes, onglets et barres, 40 dans le bloc « Gonflée » |
 | Ombres | aucune |
 | Animations | 150 ms au plus ; aucune si le téléphone demande de les réduire |
 | Retour tactile | vibration courte sur « +1 cycle », « -1 » et enregistrement (`expo-haptics`, à ajouter au ticket concerné) |
 
 ### 3.5 Composants de base (ticket 012)
 
-- **Bouton principal** : fond `accent`, texte `surAccent`, 56, rayon 4. Appui : `accentAppui`.
-- **Bouton secondaire** : fond transparent, contour 2 `bordure`, texte `texte`. Appui : fond `surface2`.
-- **Bouton désactivé** : fond `surface2`, texte `texte2`, et une ligne `petit` qui dit pourquoi. Jamais de simple transparence.
-- **Lien** : `accent` souligné, casse normale, zone tactile 48.
-- **Bouton « +1 cycle »** : fond `accent`, 104, pleine largeur, rayon 4, `boutonCycle`, juste sous le compteur (DV6).
-- **Champ numérique** : libellé au-dessus, 56, contour 2 `bordure`, valeur en `chiffreChamp`, unité `texte2` à droite, clavier numérique avec virgule. Sélectionné : contour 2 `accent`. Erreur : contour 2 `rouge` + icône + message sous le champ.
-- **Carte « estimation »** : `surface`, contour 1 `trait`, `libelle`, puis `chiffre` ou `chiffreHeros`, puis une ligne `petit` commençant par « Estimation · » et donnant la source.
-- **Pastille de résumé** : `xFond`, icône + mot en couleur d'état, 34 de haut, zone tactile étendue à 48 ; un appui défile jusqu'à l'alerte.
-- **Carte d'alerte** : `xFond`, barre latérale 6, ligne de tête (icône + niveau), sujet, message en `texte`. Contour 2 en clair.
-- **Badge de batterie** : voir §4.
-- **Contrôle segmenté** : fond `surface2`, segments de 48, segment actif en `accent` / `surAccent`.
+- **Bouton principal** : fond `accent`, texte `surAccent`, 56. Un seul par écran. Appui : `accentAppui`.
+- **Bouton secondaire** : fond `surface2` sans contour en sombre ; `surface` + contour 2 `bordure` en clair. Appui : fond `trait`.
+- **Bouton désactivé** : fond `surface2` sans contour, texte `texte2`, et une ligne `petit` qui dit pourquoi. Jamais de simple transparence.
+- **Lien** : `accent`, SemiBold, zone tactile 48, seul sur sa ligne ou au bout d'une ligne. Souligné s'il est dans une phrase.
+- **Bouton « +1 cycle »** : fond `accent`, 112, pleine largeur, `boutonCycle`, juste sous le compteur (DV6).
+- **Bouton « Scanner »** : bouton principal de 64, fixe au-dessus des onglets.
+- **Ligne facultative** : libellé à gauche, valeur ou « Ajouter » à droite, 56, toute la ligne est tactile. L'appui ouvre le champ sur place.
+- **Champ numérique** : libellé au-dessus, 56, `surface`, contour `bordure`, valeur en `valeur`, unité `texte2` à droite, clavier numérique avec virgule. En saisie : contour 2 `accent`. Erreur : contour 2 `rouge` + icône + message sous le champ.
+- **Groupe** : `surface`, rayon 24, marge intérieure 20, sans contour. Réunit plusieurs résultats. Tout résultat calculé garde le mot « estimation ».
+- **Rappel d'alerte** : une ligne icône + mot sous le nom du build, pour le niveau **le plus grave** seulement, et seulement s'il est rouge ou orange. Un appui défile jusqu'aux alertes.
+- **Alerte dépliable** : sur le fond de l'écran, sans carte. Icône 24 et niveau en couleur d'état, sujet en SemiBold, première phrase visible, suite au dépliage. **Les alertes rouges sont ouvertes d'office.** Le texte validé est coupé après sa première phrase, jamais reformulé : deux clés, `….court` et `….detail`, dont l'enchaînement redonne le texte exact. Lecteur d'écran : état « déplié / replié » annoncé.
+- **Bloc « Gonflée »** : fond `rouge`, tout en `surPlein`, icône 40, titre, texte, ligne tactile de 56. Seul grand aplat rouge de l'appli.
+- **État de batterie** : voir §4.
+- **Contrôle segmenté** : fond `surface2`, segments de 48, segment actif en `texte` sur lequel le mot est en `fond`. Pas d'accent.
 - **Confirmation (snackbar)** : fond `texte`, texte `fond`, « Annuler » souligné (zone 48 × 96), 6 s. Avec un lecteur d'écran actif, elle reste jusqu'à l'action suivante.
-- **Bouton de mode** : icône + mot, contour 2 `bordure`, 48 (§2.4).
-- **Jauge poussée/poids** : 5 segments égaux ; « insuffisant » en `orange`, segment actif en `accent`, repère vertical `texte` à la valeur, étiquette active en gras. La valeur et le mot sont toujours écrits à côté.
+- **Bouton de mode** : icône + mot, 48, même style que le bouton secondaire (§2.4).
+- **Graduation poussée/poids** : de 0 à 12, un trait par demi-point en `bordure`, traits hauts aux seuils 2, 3, 5 et 8 avec leur nombre ; plage atteinte en `accent`, repère `texte` à la valeur. Au-delà de 12, le repère reste au bout. La valeur et l'étiquette sont toujours écrites au-dessus ; le lecteur d'écran ignore la graduation.
 
 ---
 
@@ -198,13 +198,14 @@ Icônes : `@expo/vector-icons`, jeu **MaterialCommunityIcons**. Noms indicatifs,
 | Contrôle à vérifier | orange | triangle plein avec « ! » | `alert` | `cal.niveau.orange` |
 | Contrôle non vérifié / donnée manquante | gris | cercle avec « ? » | `help-circle-outline` | `cal.niveau.non_verifie` |
 | Contrôle OK | vert | cercle avec coche | `check-circle-outline` | `cal.niveau.ok` |
-| Batterie bonne | vert, pastille claire | batterie avec coche | `battery-check` | `bat.etat.bonne` |
-| Batterie à surveiller | orange, pastille claire | œil | `eye-outline` | `bat.etat.a_surveiller` |
+| Batterie bonne | vert, sans fond | batterie avec coche | `battery-check` | `bat.etat.bonne` |
+| Batterie à surveiller | orange, sans fond | œil | `eye-outline` | `bat.etat.a_surveiller` |
+| Batterie chargée | `texte`, sans fond | éclair | `lightning-bolt` | `bat.liste.chargee_depuis` |
 | Batterie gonflée | **rouge plein** | batterie déformée avec « ! » | `battery-alert-variant` ou `alert-octagon` | `bat.etat.gonflee.badge` |
 | Batterie retirée | **gris plein** | cercle barré | `cancel` | `bat.etat.retiree.badge` |
 | Mode terrain / nuit | `texte` | soleil / lune | `white-balance-sunny` / `weather-night` | `apparence.terrain` / `apparence.nuit` |
 
-- Gonflée et retirée sont en **pastille pleine**, les autres en pastille claire : on les distingue aussi en noir et blanc.
+- Gonflée et retirée ont un **fond plein** (badge dans la liste, bloc en tête de fiche), les autres états n'ont pas de fond : on les distingue aussi en noir et blanc.
 - Une donnée manquante n'est jamais verte ni « OK ».
 - Lecteur d'écran : « État : Gonflée, ne plus utiliser » ; l'icône seule est décorative.
 
@@ -216,34 +217,46 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 
 ### 5.1 Résultats du calculateur de build
 - **Problème** : savoir en un coup d'œil si le build tient la route, sans croire à des chiffres faux.
-- **Proposition** : résumé des alertes ; carte « Poussée / poids » avec jauge et mot ; poids et prix ; temps de vol en fourchette et style de vol ; « Compatibilité » triée rouge, orange, gris, avec les OK repliés ; « Valider en quad » et « D'où viennent ces chiffres ? ».
+- **Proposition** : nom du build et rappel de l'alerte la plus grave ; rapport poussée/poids en très grand, sans carte, avec son étiquette, « estimation » et la graduation ; un seul groupe pour temps de vol, style, poids et prix ; « Compatibilité » triée rouge, orange, gris, en lignes dépliables, avec les OK résumés ; « Valider en quad » et « D'où viennent ces chiffres ? », qui ouvre les explications complètes du moteur.
 - **États** :
-  - Vide : « Donnée manquante » en gris dans les cartes, message `cal.vide`, pas de jauge.
+  - Vide : « Donnée manquante » avec son icône à la place de chaque valeur, message `cal.vide`, pas de graduation.
   - Données partielles : « Donnée manquante : … » à la place du chiffre ; jamais 0 ni « OK ».
   - Chargement : calcul instantané, aucun indicateur.
   - Erreur d'enregistrement : `commun.erreur_enregistrement`, les saisies restent.
-  - Valeurs longues : nom du build sur 2 lignes puis « … » ; la fourchette passe à la ligne ; poids et prix s'empilent dès qu'une valeur dépasse 8 caractères.
+  - Valeurs longues : nom du build sur 2 lignes puis « … » ; la fourchette passe à la ligne ; une valeur trop longue passe sous son libellé.
   - Hors ligne : identique.
-- **Clair « terrain »** : mêmes positions ; alertes et pastilles cernées.
-- **Police agrandie (≥ 130 %)** : poids et prix s'empilent, les pastilles passent à la ligne, les étiquettes de jauge inactives disparaissent (l'active reste).
-- **Petit écran (320 à 360)** : même ordre ; à moins de 350, poids et prix s'empilent et seule l'étiquette de jauge active reste.
+- **Clair « terrain »** : mêmes positions.
+- **Police agrandie (≥ 130 %)** : les valeurs passent sous leur libellé, le contrôle segmenté s'empile.
+- **Petit écran (320 à 345)** : même ordre ; rapport en 68, marge intérieure du groupe à 16.
 
 ### 5.2 Batterie scannée, « +1 cycle »
 - **Problème** : noter un cycle en moins de 5 s, dehors, avec des gants, sans erreur.
-- **Proposition** : plein écran sans onglets ; numéro et état ; compteur ; « +1 cycle » de 104 ; « -1 » et « Marquer chargée » ; puis les champs facultatifs. Bouton de mode en haut à droite.
+- **Proposition** : plein écran sans onglets ; numéro et état ; compteur en très grand, sans carte ; « +1 cycle » de 112 ; « -1 » et « Marquer chargée » ; puis les lignes facultatives. Bouton de mode en haut à droite. La mention « QR scanné » est supprimée : l'ouverture de la fiche suffit.
 - **Après l'appui** : compteur à 43, vibration courte, « Cycle 43 noté — Annuler » pendant 6 s. Un deuxième appui dans la seconde est ignoré.
 - **États** :
-  - Gonflée : bannière rouge en tête (badge plein, `bat.scan.gonflee.resume`, lien vers le texte complet `bat.etat.gonflee.alerte`) ; le bouton devient secondaire, 56, « Noter un vol déjà fait », avec sa ligne d'aide `bat.fiche.vol_deja_fait.aide_gonflee` ; « Marquer chargée », « Mise en stockage » et les champs facultatifs disparaissent (Q-PO-1, recommandation à valider par le porteur).
+  - Gonflée : bloc rouge en tête, avant le numéro (`bat.etat.gonflee.badge` en titre, `bat.scan.gonflee.resume`, lien vers le texte complet `bat.etat.gonflee.alerte`) ; compteur réduit à la taille `titre` ; le bouton devient secondaire, 56, « Noter un vol déjà fait », avec sa ligne d'aide `bat.fiche.vol_deja_fait.aide_gonflee` ; « Marquer chargée », « Mise en stockage » et les champs facultatifs disparaissent (Q-PO-1, recommandation à valider par le porteur).
   - Retirée : même structure en gris, avec `bat.scan.retiree.resume` et `bat.fiche.vol_deja_fait.aide_retiree`.
   - Chargement : la fiche s'ouvre avec ses données locales ; pas d'indicateur.
   - Erreur d'enregistrement : le compteur revient à sa valeur, `bat.fiche.erreur_cycle`.
   - Tension au repos supérieure à 4,5 V par élément : champ en erreur, `bat.fiche.tension_repos.erreur` ; le cycle, lui, reste noté.
   - QR inconnu : `bat.scan.inconnu`, « Rescanner » et « Créer une batterie ».
   - Caméra refusée : `bat.scan.camera_refusee` et bouton vers les réglages du téléphone.
-  - Valeurs longues : nom sur 2 lignes en 32 ; nom de quad coupé par « … » ; compteur à 4 chiffres sur une ligne.
+  - Valeurs longues : nom sur 2 lignes, l'état passe dessous ; nom de quad coupé par « … » ; compteur à 4 chiffres sur une ligne.
   - Hors ligne : identique.
-- **Clair « terrain »** : mêmes positions ; bouton cyan foncé, texte blanc.
-- **Police agrandie et petit écran** : la pastille « QR scanné » disparaît avant le bouton de mode ; « -1 » et « Marquer chargée » s'empilent ; l'écran défile, « +1 cycle » reste visible sans défiler.
+- **Clair « terrain »** : mêmes positions ; bouton cyan foncé, texte blanc ; commandes secondaires cernées.
+- **Police agrandie et petit écran** : « -1 » et « Marquer chargée » s'empilent ; l'écran défile, « +1 cycle » reste visible sans défiler.
+
+### 5.3 Liste des batteries
+- **Problème** : ouvrir le scanner tout de suite, et repérer d'un coup d'œil une batterie à ne plus utiliser.
+- **Proposition** : une liste simple, sans cartes. À gauche numéro, caractéristiques et état ; à droite les cycles. « Scanner » fixe en bas. Tri par état au départ : gonflée, à surveiller, bonne, retirée ; à état égal, le plus de cycles d'abord. `bat.avertissement.general` en fin de liste.
+- **États** :
+  - Vide : `bat.liste.vide` et « Ajouter » en bouton principal ; « Scanner » reste, en secondaire.
+  - Chargement : données locales ; aucun indicateur sous 300 ms, puis lignes grises sans animation.
+  - Erreur de lecture : `bat.liste.erreur` et « Réessayer ».
+  - Valeurs longues : nom sur 2 lignes puis « … » ; les cycles restent alignés à droite.
+  - Hors ligne : identique.
+- **Clair « terrain »** : mêmes positions ; bouton de mode cerné.
+- **Police agrandie et petit écran** : le badge « Gonflée : ne plus utiliser » passe sur 2 lignes, jamais coupé ; les cycles passent sous l'état à partir de 150 %.
 
 ---
 
@@ -254,22 +267,24 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 3. Les icônes de la barre d'état du téléphone restent lisibles dans les deux modes.
 4. Toutes les couleurs viennent des jetons de §3.1 ; aucun code couleur en dur dans les écrans.
 5. Les contrastes de §3.2 sont recontrôlés avec un outil, dans les deux modes.
-6. Zones tactiles ≥ 48 × 48 ; boutons standard ≥ 56 ; « +1 cycle » ≥ 104 de haut.
+6. Zones tactiles ≥ 48 × 48 ; boutons standard ≥ 56 ; « +1 cycle » ≥ 112 de haut.
 7. Chaque état de §4 a son icône **et** son mot, et reste identifiable sur une capture en niveaux de gris.
-8. Nombres en JetBrains Mono, au format français (`7,4:1`, `1 250 g`).
+8. Nombres au format français (`7,4:1`, `1 250 g`), à largeur fixe : passer de 41 à 42 ne décale rien, sur Android comme sur iPhone.
 9. Police du téléphone au maximum : aucun texte coupé sans « … », aucun chevauchement (S25 Ultra).
 10. Animations réduites sur le téléphone : aucune animation jouée.
 11. Les polices s'affichent en mode avion.
 12. Au soleil sur le S25 Ultra, en mode terrain et avec des gants fins, le porteur lit le compteur et appuie sur la bonne zone. Au ticket 012, l'essai porte sur un écran de démonstration ; il est refait sur la vraie fiche au ticket 026.
+13. Aucun texte mis en capitales par style ; au plus un bouton principal par écran ; aucun grand aplat rouge hors du bloc « Gonflée ».
+14. Une alerte rouge s'ouvre dépliée ; une fois toute alerte dépliée, on lit mot pour mot le texte de `docs/besoins.md`.
 
 ---
 
 ## 7. Ton et rédaction
 
 - **Tutoiement**, phrases courtes, mots simples ; les termes du milieu (KV, ESC, 6S) restent tels quels, expliqués dans le glossaire.
-- Sérieux et passionné, **pas « gamer criard »** : pas de point d'exclamation dans les alertes, pas d'emoji. Les capitales sont un style de légende (§3.3), jamais une façon d'insister.
+- Sérieux et passionné, **pas « gamer criard »** : pas de point d'exclamation dans les alertes, pas d'emoji. Pas de mots en capitales.
 - Toujours dire **pourquoi** et **quoi faire** : « Risque de… Choisis… / Vérifie… ».
-- Chiffres honnêtes : « Estimation · » devant tout résultat calculé, fourchettes plutôt que valeur unique, source en une ligne.
+- Chiffres honnêtes : le mot « estimation » à côté de tout résultat calculé (« estimation approchée » si le moteur le dit), fourchettes plutôt que valeur unique, source complète sous « D'où viennent ces chiffres ? ».
 - Sécurité batteries : textes exacts de `docs/besoins.md` §6.6, aucune promesse (« sûr », « sans risque », « garanti » interdits), renvoi au fabricant.
 - Les boutons disent l'action : « Valider en quad », « Marquer chargée », jamais « OK » seul.
 
@@ -326,7 +341,6 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `commun.erreur_enregistrement` | confirmation | Enregistrement impossible. Tes saisies sont toujours là : réessaie. |
 | `commun.annuler` | action | Annuler |
 | `commun.fermer` | barre du haut | Fermer |
-| `bat.scan.badge` | barre du haut | QR scanné |
 | `bat.fiche.cycles` | compteur | Cycles |
 | `bat.fiche.dernier_cycle` | sous le compteur | Dernier cycle : {date} |
 | `bat.fiche.bouton_cycle` | gros bouton | +1 cycle |
@@ -354,6 +368,22 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.scan.camera_refusee` | caméra refusée | Pour scanner tes batteries, l'appli a besoin de la caméra. Tu peux l'autoriser dans les réglages du téléphone. |
 | `bat.scan.ouvrir_reglages` | bouton | Ouvrir les réglages |
 
+### Textes ajoutés par la version 2, à relire par le PO
+
+| Clé | Où | Texte proposé |
+|---|---|---|
+| `commun.ajouter` | ligne facultative, liste | Ajouter |
+| `commun.reessayer` | bouton après une erreur | Réessayer |
+| `bat.liste.titre` | titre de l'écran | Batteries |
+| `bat.liste.scanner` | bouton fixe | Scanner |
+| `bat.liste.tri.etat` | tri actif | Tri : état |
+| `bat.liste.cycles` | sous le nombre | cycle / cycles |
+| `bat.liste.chargee_depuis` | ligne d'une batterie | Chargée depuis {jours} jour / Chargée depuis {jours} jours |
+| `bat.liste.vide` | liste vide | Ajoute ta première batterie pour suivre ses cycles et son état. |
+| `bat.liste.erreur` | erreur de lecture | Impossible d'afficher tes batteries. Réessaie. |
+
+`bat.scan.badge` (« QR scanné ») est supprimée. Les textes d'alerte validés sont coupés en deux clés, `.court` et `.detail`, sans changer un mot (§3.5) : découpage à confirmer par le PO et le `tech-lead`.
+
 ### Réponses du PO (2026-12-25)
 
 - **Q-PO-1**, « +1 cycle » sur une batterie gonflée ou retirée. **Recommandation du PO, en attente de la validation du porteur avec la planche** : garder le bouton, discret, car le gonflement peut n'être constaté qu'après le vol et le compteur doit rester vrai. Mais changer son texte : « +1 cycle quand même » peut se lire comme une permission de voler. Proposé : « Noter un vol déjà fait », avec une ligne d'aide. L'action est la même (+1 cycle, « -1 » pour annuler) et l'état de la batterie ne change pas.
@@ -369,26 +399,36 @@ Reporté dans la planche `identite-a.html` le 2026-12-25 : les bannières « gon
 ## 9. Règles d'accessibilité retenues
 
 - Contraste : **AA minimum partout, AAA pour le texte principal** ; 3:1 pour contours et icônes.
-- Zones tactiles **≥ 48**, 56 pour les boutons, 104 pour « +1 cycle » ; au moins 8 entre deux zones.
+- Zones tactiles **≥ 48**, 56 pour les boutons, 112 pour « +1 cycle » ; au moins 8 entre deux zones.
 - **Jamais la couleur seule** : icône de forme différente + mot.
 - Police agrandie respectée (plafond 1,3 seulement pour les très gros chiffres).
 - Lecteur d'écran (TalkBack / VoiceOver) : libellés explicites sur les boutons et les chiffres (« Poussée sur poids : 7,4 pour 1, freestyle, estimation »).
 - Animations courtes, supprimées si le téléphone le demande.
-- Aucune information portée uniquement par la jauge.
+- Aucune information portée uniquement par la graduation.
 
 ---
 
 ## 10. Décisions du porteur (datées)
 
-| # | Sujet | Proposition par défaut | Décision | Date |
-|---|---|---|---|---|
-| DV1 | Direction visuelle | B « Plein terrain » | **A « Nuit d'atelier »** (choix du porteur, contre la recommandation B). À faire : décliner les jetons de la direction A (et une variante claire lisible au soleil pour le terrain) ; DV2 à DV6 à reproposer pour A. | 2026-12-18 |
-| DV2 | Thème au démarrage | Comme le téléphone, + choix Clair / Sombre dans « Plus » | **Sombre (direction A) par défaut, avec un mode clair « terrain » en option**, activable par le pilote pour le plein soleil. | 2026-12-18 |
-| DV2 bis | Accès au mode terrain | Bouton « Terrain » dans la barre du haut (Batteries, scanner, fiche batterie) **et** réglage dans « Plus » ; choix gardé (§2.4). Autre option : réglage seul. | en attente | — |
-| DV3 | Couleur d'accent | **Cyan** `#4CC3FF` en sombre, même teinte foncée `#00558A` en clair | en attente | — |
-| DV4 | Police | **Barlow** (texte) + **JetBrains Mono** (chiffres). Autre option : police du téléphone, plus neutre. | en attente | — |
-| DV5 | Logo provisoire | **Quad tracé comme un plan** (`logo-a-nuit-atelier.svg`), avec une version à trait épais et sans repères de cote pour l'icône de l'appli (planche §1). Autre option : le tracé fin partout, moins lisible en petit. | en attente | — |
-| DV6 | Bouton « +1 cycle » | **Pleine largeur, 104, angles nets, juste sous le compteur**. Autre option : ancré en bas de l'écran, plus près du pouce mais loin du compteur. | en attente | — |
+### Décidé
+
+| # | Sujet | Décision | Date |
+|---|---|---|---|
+| DV1 | Direction visuelle | **A « Nuit d'atelier »** (choix du porteur, contre la recommandation B). | 2026-12-18 |
+| DV2 | Thème au démarrage | **Sombre (direction A) par défaut, avec un mode clair « terrain » en option**, activable par le pilote pour le plein soleil. | 2026-12-18 |
+| DV7 | Style | **« Je veux que l'interface graphique soit moderne. Moderne et épuré. »** Prime sur les principes de la version 1. | 2026-12-25 |
+
+### À trancher
+
+| # | Sujet | Proposition par défaut | Autre option |
+|---|---|---|---|
+| DV8 | Rendu de la consigne DV7 | **Planche v2** (`identite-a-v2.html`) | Dire ce qui plaît et ce qui gêne, pour une nouvelle passe |
+| DV2 bis | Accès au mode terrain | **Bouton « Terrain » en haut** (Batteries, scanner, fiche batterie) **et** réglage dans « Plus » ; choix gardé (§2.4) | Réglage seul |
+| DV3 | Couleur d'accent | **Cyan** `#4CC3FF` en sombre, `#00558A` en clair, d'usage rare | — |
+| DV4 | Police | **Figtree** partout | Police du téléphone, plus neutre |
+| DV5 | Logo provisoire | **Quad réduit à l'essentiel, une hélice en couleur** (`logo-a-v2.svg`) | Le nom seul |
+| DV6 | Bouton « +1 cycle » | **Pleine largeur, 112, juste sous le compteur** | Ancré en bas de l'écran, plus près du pouce mais loin du compteur |
+| Q-PO-1 | Batterie gonflée ou retirée | Garder un bouton discret **« Noter un vol déjà fait »** (recommandation du PO, §8) | Aucun bouton : le compteur peut devenir faux |
 
 ---
 
@@ -396,10 +436,11 @@ Reporté dans la planche `identite-a.html` le 2026-12-25 : les bannières « gon
 
 - Lisibilité réelle au soleil et avec des gants : aucun essai sur appareil.
 - Contrastes calculés à la main, à recontrôler avec un outil (critère 5).
-- Présence de l'espace fine insécable (U+202F) dans JetBrains Mono ; à défaut, le téléphone la prend dans une autre police.
+- Figtree : chiffres à largeur fixe à constater sur l'appareil (seuls les codes sources ont été lus) ; présence de l'espace fine insécable (U+202F) dans la police, à défaut le téléphone la prend dans une autre.
+- Figtree distingue mal « I » et « l » : sans effet sur les numéros proposés par l'appli (« B-07 »), possible sur un nom saisi par le pilote.
 - Noms d'icônes MaterialCommunityIcons.
-- Icône Android : le système peut la rogner en cercle. Le dessin doit être réduit pour tenir dans la zone centrale protégée ; export à faire une fois DV5 validé.
+- Icône Android : le dessin est réduit à 72 % pour limiter le rognage en cercle ; à vérifier à l'export, une fois DV5 validé.
 
-## Relecture de la planche (2026-12-25)
+## Relecture de la planche version 1 (2026-12-25)
 - `identite-a.html` vérifiée à l'affichage en 1280 px et en 360 px de large.
-- À corriger à la maquette du calculateur : à 360 px, les libellés « Tranquille » et « Freestyle » de la jauge poussée/poids se touchent (afficher seulement le libellé actif, ou une échelle plus courte).
+- Libellés de la jauge qui se touchaient à 360 px : réglé en version 2, la graduation ne porte plus que des nombres.
