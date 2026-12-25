@@ -62,6 +62,11 @@ async function verifier(piece: PieceCatalogue) {
   await rendu.unmount();
 }
 
+// Le premier rendu charge les composants (environ 1 s) : il est fait hors des tests (BUG-010).
+beforeAll(async () => {
+  await verifier(chargerCatalogue().pieces[0]);
+}, 30_000);
+
 // Délai large : un rendu par pièce, et le catalogue grandit (jusqu'à 1 500 pièces).
 it.each(CATEGORIES)('%s : chaque pièce du catalogue', async (categorie) => {
   for (const piece of chargerCatalogue().pieces.filter((p) => p.categorie === categorie)) {

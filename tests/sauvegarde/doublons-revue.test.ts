@@ -15,10 +15,15 @@ function analyser(fichier: Fichier) {
   const donnees = analyse.sauvegarde.donnees as unknown as Record<NomTable, LigneBrute[]>;
   for (const table of NOMS_TABLES) {
     const notees = analyse.trouves.filter((m) => m.table === table && m.effet === 'ligne_ecartee').length;
-    expect([table, fichier.donnees[table].length - donnees[table].length]).toEqual([table, notees]);
+    // `expect` seulement en cas d'écart : appelé des dizaines de milliers de fois, il prenait la moitié du temps.
+    const ecartees = fichier.donnees[table].length - donnees[table].length;
+    if (ecartees !== notees) expect([table, ecartees]).toEqual([table, notees]);
   }
   const batteries = new Set(donnees.batteries.map((b) => b.id));
-  for (const table of ENFANTS) expect(donnees[table].filter((l) => !batteries.has(l.batterie_id))).toEqual([]);
+  for (const table of ENFANTS) {
+    const orphelines = donnees[table].filter((l) => !batteries.has(l.batterie_id));
+    if (orphelines.length > 0) expect(orphelines).toEqual([]);
+  }
   return { donnees, trouves: analyse.trouves };
 }
 
@@ -64,17 +69,18 @@ it('4 000 fichiers au hasard : conflit = tout le groupe écarté et noté ; sans
     for (const ligne of lignes) {
       const g = groupe(lignes, ligne);
       if (g.length > 2) vus.chaines += 1;
-      expect(notes(ligne)).toHaveLength(gardee(ligne) ? 0 : 1);
-      if (gardee(ligne)) expect(gardee(ligne)!.etat).toBe(ligne.etat);
+      const [obtenue, notees] = [gardee(ligne), notes(ligne)];
+      if (notees.length !== (obtenue ? 0 : 1)) expect(notees).toHaveLength(obtenue ? 0 : 1);
+      if (obtenue && obtenue.etat !== ligne.etat) expect(obtenue.etat).toBe(ligne.etat);
       const conflit = g.length > 1 && g.some((l) => l.etat !== ligne.etat || !ETATS.includes(l.etat as string));
       const valables = g.filter((l) => idValable(l) && codeValable(l) && l.capacite_mah === 1100 && ETATS.includes(l.etat as string));
       if (conflit) {
         vus.conflits += 1;
-        expect(gardee(ligne)).toBeUndefined();
-        expect(notes(ligne)[0]!.champ).toBe('etat');
+        if (obtenue !== undefined) expect(obtenue).toBeUndefined();
+        if (notees[0]!.champ !== 'etat') expect(notees[0]!.champ).toBe('etat');
       } else {
         vus.sansConflit += 1;
-        expect(valables.length === 0 || g.some(gardee)).toBe(true);
+        if (valables.length > 0 && !g.some(gardee)) expect(g).toContain('une ligne gardée');
       }
     }
   }

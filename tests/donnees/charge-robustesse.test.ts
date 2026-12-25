@@ -124,7 +124,10 @@ describe('suites d’actions au hasard, comparées au modèle', () => {
         }
         for (const { id: b, modele: m } of parc) {
           const enBase = { marque: (await depots.batteries.lire(b))!.chargee_depuis, cycles: await depots.cycles.compter(b) };
-          expect({ journal, ...enBase }).toEqual({ journal, marque: m.chargeeDepuis, cycles: m.nombre });
+          // `expect` seulement en cas d'écart : 15 000 comparaisons (BUG-010).
+          if (enBase.marque !== m.chargeeDepuis || enBase.cycles !== m.nombre) {
+            expect({ journal, ...enBase }).toEqual({ journal, marque: m.chargeeDepuis, cycles: m.nombre });
+          }
           if (enBase.marque) chargees += 1;
           else nonChargees += 1;
         }
@@ -133,6 +136,7 @@ describe('suites d’actions au hasard, comparées au modèle', () => {
     // Le tirage passe bien par les deux cas.
     expect(Math.min(chargees, nonChargees)).toBeGreaterThan(2_000);
     expect(await base.lire('PRAGMA foreign_key_check')).toEqual([]);
+    // Délai long : tirage au hasard, environ 3,5 s seul, plus du double sur un poste chargé.
   }, 60_000);
 });
 
