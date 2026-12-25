@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - US : CAT-1 (partie données) ; D10, D16. Dépend de : 005.
 - Branche : `feature/006-catalogue-5-pouces`
-- Statut : **en revue** (2026-12-25), corrections de la QA faites, seconde passe à faire
+- Statut : **revue + QA verte** (2026-12-25, contre-vérification) ; 28 pièces à relire dans un navigateur
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -92,7 +92,7 @@ Non vérifié sur appareil : aucun écran dans ce ticket.
 
 ## Revue + QA (2026-12-25)
 
-**Verdict : rouge.** Une seule correction bloquante, d'une ligne. Les 29 tableaux de poussée sont exacts.
+**Verdict de la première passe : rouge**, levé par la contre-vérification en fin de fiche. Une seule correction bloquante, d'une ligne. Les 29 tableaux de poussée sont exacts.
 
 ### Relu à la source
 - **29 tableaux sur 29** (204 points), sur les images des fabricants téléchargées à nouveau : gaz, courant, poussée, tension à 100 %, pales. **Aucun écart.** Tension × courant = puissance publiée à moins de 2 %, sauf un point (mineur 1).
@@ -181,3 +181,23 @@ Poids et rapports plausibles. **Le troisième temps est trop court** pour un vra
 
 ### Vérifications
 `npm run verifier` passe entièrement : types et lint sans erreur, 40 suites, 1 163 tests verts et 6 désactivés, `expo-doctor` 20/20. Le nouveau test échoue bien si un courant annoncé est abaissé sous l’essai (contre-épreuve annulée).
+
+## Contre-vérification QA (2026-12-25)
+
+**Verdict : vert.**
+
+- **Données** (comparaison pièce par pièce de 4208f36 et fabe01c) : seule valeur technique changée, `courant_max_a` du C246 2050KV, retiré. Le reste ne touche que `source` (remarques, adresses, source du Crossfire Nano). Ordre des pièces et version inchangés.
+- **Nouveau test** : `courant_max_a` du BlackBird 1960KV abaissé de 42,08 à 42,07 A, seul ce test échoue ; annulé.
+- **Unify Pro32 HV** : 8,7 g et 6–25 V relus chez TBS.
+- **Vérifications** : types et lint sans erreur, 40 suites, 1 163 tests verts et 6 désactivés, `expo-doctor` 20/20, construction Android et iOS réussie.
+
+### Pas de la 51466-3 V2 : garder 3,6, avec la réserve
+- TBS relu : 131,8 mm, pas 3,6, 4,2 g. Rotorvillage relu : mêmes cotes, mais pas de 4,6. RaceDayQuads et GetFPV bloquent la lecture automatique (403), non contourné : RaceDayQuads n'est lu que par le développeur, et le 4,6 de GetFPV **n'est pas confirmé**, donc pas cité dans la réserve.
+- Effet mesuré sur les 5 tableaux si le vrai pas était 4,6 :
+  - **V2 choisie : aucun**, la poussée est la même, car l'hélice et le tableau portent le même pas.
+  - **51466-3 V1** : affichée « exacte » à tort. Avec 4,6, elle passerait à « manquante » (BlackBird x2, écart de 28 % pour une limite de 15 %) ou à un autre tableau « approché » : − 2 à − 3 % (AF2406, AF2207.5 1860KV), − 25 % (AF2207.5 1960KV, tableau J40).
+  - **Autres tripales de pas 3,5 à 4** : même effet, mais déjà affichées « approchée ».
+- Le risque se limite donc à une hélice voisine, pas à celle de l'essai. 3,6 est aussi le pas publié par Gemfan pour la V1.
+
+### Non vérifié
+Les 28 pièces listées plus haut, à relire dans un navigateur ; appareil (aucun écran) ; CI (pas de dépôt distant).
