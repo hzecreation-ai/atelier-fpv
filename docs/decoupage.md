@@ -239,7 +239,8 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - Après un import réussi, effacer tous les brouillons de pièce : leurs pièces peuvent ne plus exister. Les préférences du téléphone restent (ADR 0013). À écrire dans la fiche.
 - Pièce d'un build écartée à l'import (PO, 2026-12-25) : le build ne le dira plus ensuite, et ses contrôles peuvent lire l'ESC de la carte. Remplacer `sauvegarde.manque.pieces_build` par « Build {nom} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce. », et montrer la liste des manques **aussi après** l'import.
 - Consignes et textes exacts : fiche 011, section « Pour le ticket 031 ».
-- US : SAV-1, SAV-2. Dépend de : 011, 012, BUG-004. **Parallèle avec les étapes 4 à 8.**
+- Partie sans écran faite à part : 031a (`docs/tickets/031a-fichiers-sauvegarde.md`), avec ses consignes pour l'écran.
+- US : SAV-1, SAV-2. Dépend de : 011, 012, BUG-004, 031a. **Parallèle avec les étapes 4 à 8.**
 
 **032 — Rappel de sauvegarde mensuel** (S) — Écran : oui (réglage)
 - But : réglage dans l'écran Sauvegarde, notification locale, repère « À faire » ou « À refaire » dans l'onglet Plus.

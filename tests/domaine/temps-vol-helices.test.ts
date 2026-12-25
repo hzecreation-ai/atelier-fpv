@@ -38,7 +38,15 @@ function essai(id: string, diametre_po: number, pas_po: number): TableauPoussee 
 }
 const T0702 = essai('moteur-betafpv-0702-ii-30000kv', 1.2, 1.9);
 const J40 = essai('moteur-axisflying-af2207-5-1960kv', 5.1, 4);
-const XING2 = essai('moteur-iflight-xing2-2207-black-2050kv', 5.1, 3.6);
+// Mesures publiées pour le XING2 2207 Black 2050KV, retirées du catalogue (041-8) : elles servent ici d'exemple de calcul.
+const XING2: TableauPoussee = {
+  helice: { diametre_po: 5.1, pas_po: 3.6, pales: 3 }, s: 6, tension_v: 23.51,
+  points: [
+    { gaz_pct: 50, poussee_g: 977, courant_a: 9.96 }, { gaz_pct: 60, poussee_g: 1338, courant_a: 17.02 },
+    { gaz_pct: 70, poussee_g: 1481, courant_a: 24.86 }, { gaz_pct: 80, poussee_g: 1783, courant_a: 34.58 },
+    { gaz_pct: 90, poussee_g: 1928, courant_a: 41.28 }, { gaz_pct: 100, poussee_g: 2108, courant_a: 49.48 },
+  ],
+};
 
 const arrondi = (n: number | undefined) => Math.round((n ?? NaN) * 100) / 100;
 const chiffres = ({ valeur, fourchette_min }: ReturnType<typeof tempsVol>) => [valeur, fourchette_min?.basse, fourchette_min?.haute].map(arrondi);
