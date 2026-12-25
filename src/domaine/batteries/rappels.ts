@@ -11,6 +11,7 @@ import {
   HEURES_FUTUR_TOLEREES,
   JOURS_AVANT_RAPPEL_STOCKAGE,
   JOURS_AVANT_RAPPEL_STOCKAGE_MAX,
+  JOURS_CHARGE_AFFICHES_MAX,
   JOURS_RAPPELS_PLANIFIES,
 } from '../parametres';
 import { estProposable } from './etats';
@@ -42,7 +43,8 @@ export interface RappelBatteries {
   /**
    * Valeurs à insérer dans le texte. `jours` est la durée de la batterie chargée le plus
    * récemment : la phrase reste ainsi vraie pour toutes les batteries du groupe. `null` si l'une
-   * d'elles n'a pas de date de charge fiable : le texte ne cite alors aucune durée.
+   * d'elles n'a pas de date de charge fiable, ou est chargée depuis plus de 60 jours (BUG-005) :
+   * le texte ne cite alors aucune durée.
    */
   valeurs: { n: number; jours: number | null };
   batterieIds: string[];
@@ -146,8 +148,11 @@ function planifierType(
     if (moment_ms <= maintenant_ms) continue;
 
     const n = echues.length;
-    const joursCharge = echues.map((e) => e.jourCharge).filter((j) => j !== null);
-    const jours = joursCharge.length < n ? null : jour - Math.max(...joursCharge);
+    // Différence de jours du calendrier : un changement d'heure ne la fausse pas.
+    const durees = echues
+      .flatMap((e) => (e.jourCharge === null ? [] : [jour - e.jourCharge]))
+      .filter((duree) => duree <= JOURS_CHARGE_AFFICHES_MAX);
+    const jours = durees.length < n ? null : Math.min(...durees);
     rappels.push({
       type,
       moment: new Date(moment_ms).toISOString(),

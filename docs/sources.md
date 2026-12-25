@@ -80,6 +80,7 @@ Tableaux de banc du fabricant, « pour référence » selon lui.
 | Délai du rappel de stockage | 2 jours par défaut (D12), réglable de 1 à 7 jours | [P] | décision du porteur (défaut) ; bornes : choix du projet | 010, 027 (BAT-5) | non |
 | Heure du rappel de stockage | 18 h locale ; heure de l'échéance entre 18 h et 21 h ; après 21 h, lendemain 18 h | [P] | choix du projet | 010, 027 (BAT-5) | non |
 | Date de charge non fiable (horloge déréglée) | illisible ou à plus de 24 h dans le futur : rappel au prochain créneau de 18 h, puis chaque jour | [P] | choix du projet | 037, 027 (BAT-5) | non |
+| Durée de charge la plus longue affichée | 60 jours du calendrier ; dès 61 jours, texte sans durée, rappel inchangé | [P] | choix du projet | BUG-005, 024, 027 (BAT-5) | non |
 | Batterie gonflée encore marquée « chargée » | pas de rappel de stockage ; rappel dédié jusqu'à « Retirée » | [P] | choix du projet, d'après la règle « ne plus recharger » (iFlight, HobbyKing) | 010, 027 (BAT-5) | non |
 | « +1 cycle » et marque « chargée » | « +1 » la retire, « -1 » la remet avec sa date d'origine | [P] | choix du projet (cycle compté au retour du vol, D13) | 010, 026 (BAT-3) | non |
 | Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |

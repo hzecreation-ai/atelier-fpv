@@ -243,7 +243,8 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
   - délai réglable de **1 à 7 jours** : au-delà, le rappel ne protège plus une lipo laissée pleine ;
   - rappel à **18 h**, heure du téléphone, ou à l'heure exacte de l'échéance si elle tombe entre 18 h et 21 h ; échéance après 21 h : rappel le lendemain à 18 h (pas de notification la nuit) ;
   - batterie **gonflée** et marquée « chargée » : jamais comptée dans le rappel de stockage, qui inciterait à la remettre sur le chargeur. Elle a son propre rappel (`bat.gonflee.notif.*`), aux mêmes échéances et avec la même relance, jusqu'à ce qu'elle passe en « Retirée » ;
-  - batterie **retirée** : aucun rappel.
+  - batterie **retirée** : aucun rappel ;
+  - durée citée dans le rappel de stockage : **60 jours au plus**, comptés en jours du calendrier. Dès 61 jours, l'heure du téléphone était sans doute fausse à la charge : si une seule batterie du rappel est dans ce cas, textes sans durée (`bat.stockage.notif.*_sans_date`). Le moment du rappel ne change pas (BUG-005). Même seuil dans la liste des batteries (ticket 024), avec « Chargée, date à vérifier ».
 
 **BAT-6 (S)** — Je veux noter la **résistance interne** lue sur mon chargeur, afin de voir l'usure progresser.
 - Un petit historique (date, valeur) par batterie.

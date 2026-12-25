@@ -192,8 +192,8 @@ describe('limite acceptée par le PO : pause quand une date fausse repasse sous 
   );
 });
 
-// Règle à choisir par le PO : au-delà de 60 jours, texte sans durée. Aujourd'hui : « depuis 2546 jours ».
-it.skip('BUG-005 : charge datée de 2020 par une horloge en retard, texte sans durée', () => {
+// Règle du PO (2026-12-25) : au-delà de 60 jours, texte sans durée. Avant : « depuis 2546 jours ».
+it('BUG-005 : charge datée de 2020 par une horloge en retard, texte sans durée', () => {
   const [premier] = planifier(enBonEtat(Date.UTC(2020, 0, 1, 10)), LUNDI + 10 * HEURE_MS, 2);
   expect(premier).toMatchObject({ moment: iso(LUNDI + 18 * HEURE_MS), cleCorps: 'bat.stockage.notif.une_sans_date' });
 });

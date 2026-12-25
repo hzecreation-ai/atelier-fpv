@@ -325,6 +325,60 @@ describe('planifierRappels : date de charge non fiable (ticket 037)', () => {
   });
 });
 
+describe('planifierRappels : durée trop longue pour être crédible (BUG-005)', () => {
+  const MAINTENANT = '2026-12-21T09:00:00Z';
+  const RAPPEL = '2026-12-21T17:00:00.000Z';
+
+  it.each([
+    ['60 jours', '2026-10-22T09:00:00Z', 'bat.stockage.notif.une', 60],
+    ['61 jours', '2026-10-21T09:00:00Z', 'bat.stockage.notif.une_sans_date', null],
+    ['2 546 jours', '2020-01-01T09:00:00Z', 'bat.stockage.notif.une_sans_date', null],
+  ])('%s : rappel le jour même, « %s » → %s', (_cas, chargee, cleCorps, jours) => {
+    const rappels = planifier([batterie('a', chargee)], MAINTENANT);
+    expect(rappels).toHaveLength(7);
+    expect(rappels[0]).toMatchObject({ moment: RAPPEL, cleCorps, valeurs: { n: 1, jours } });
+  });
+
+  it('une batterie à 3 jours avec une à 2 546 jours : pluriel sans durée', () => {
+    const rappels = planifier(
+      [batterie('a', '2026-12-18T09:00:00Z'), batterie('b', '2020-01-01T09:00:00Z')],
+      MAINTENANT,
+    );
+    expect(rappels[0]).toMatchObject({
+      moment: RAPPEL,
+      cleCorps: 'bat.stockage.notif.plusieurs_sans_date',
+      valeurs: { n: 2, jours: null },
+      batterieIds: ['a', 'b'],
+    });
+  });
+
+  it('la durée disparaît dans la suite des relances dès le 61e jour, sans décaler les rappels', () => {
+    const rappels = planifier([batterie('a', '2026-10-23T09:00:00Z')], MAINTENANT);
+    expect(rappels.map((r) => r.valeurs.jours)).toEqual([59, 60, null, null, null, null, null]);
+    expect(rappels.map((r) => r.moment)).toEqual(
+      Array.from({ length: 7 }, (_, i) => `2026-12-${21 + i}T17:00:00.000Z`),
+    );
+  });
+
+  // Jours du calendrier, et non tranches de 24 h : il manque ou il reste une heure entre les deux dates.
+  it.each([
+    ['heure d’été, 60 jours', '2027-01-28T17:00:00Z', '2027-03-29T09:00:00Z', '2027-03-29T16:00:00.000Z', 60],
+    ['heure d’été, 61 jours', '2027-01-28T17:00:00Z', '2027-03-30T09:00:00Z', '2027-03-30T16:00:00.000Z', null],
+    ['heure d’hiver, 60 jours', '2027-09-01T16:00:00Z', '2027-10-31T09:00:00Z', '2027-10-31T17:00:00.000Z', 60],
+    ['heure d’hiver, 61 jours', '2027-09-01T16:00:00Z', '2027-11-01T09:00:00Z', '2027-11-01T17:00:00.000Z', null],
+  ])('changement d’heure : %s', (_cas, chargee, maintenant, moment, jours) => {
+    expect(planifier([batterie('a', chargee)], maintenant)[0]).toMatchObject({ moment, valeurs: { jours } });
+  });
+
+  it.each([
+    [1, 'bat.gonflee.notif.une'],
+    [2, 'bat.gonflee.notif.plusieurs'],
+  ])('%s gonflée(s) : textes et échéance inchangés', (n, cleCorps) => {
+    const gonflees = Array.from({ length: n }, (_, i) => batterie(`${i}`, '2020-01-01T09:00:00Z', 'gonflee'));
+    expect(planifier(gonflees, MAINTENANT)[0]).toMatchObject({ type: 'gonflee', moment: RAPPEL, cleCorps });
+  });
+});
+
 describe('planifierRappels : fuseau et changement d’heure', () => {
   it.each([
     // Passage à l'heure d'été le 28 mars 2027, à l'heure d'hiver le 31 octobre 2027 (Paris).
