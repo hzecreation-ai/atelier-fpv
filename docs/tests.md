@@ -29,6 +29,7 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/fonctions.test.ts` | fonctions visibles en développement, cachées en version diffusée tant que leur ticket « rendre visible » n'est pas fusionné |
 | `src/i18n/langue.test.ts` | choix de la langue du téléphone, repli sur le français |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
+| `tests/outillage/sauvegarde-systeme.test.ts` | BUG-001 : sauvegarde automatique d'Android coupée dans la configuration et le manifeste calculés par Expo |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
 
 ### Coquille de l'appli (ticket 012)
