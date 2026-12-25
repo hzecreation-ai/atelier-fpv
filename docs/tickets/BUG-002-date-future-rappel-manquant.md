@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du ticket 035, reproduit en test (sql.js), non essayé sur appareil.
 - Gravité : importante (sécurité), peu fréquent. **À régler avant 026 et 027.**
-- Statut : **corrigé par 037** (en revue, 2026-12-25).
+- Statut : **corrigé par 037** (revue + QA verte le 2026-12-25).
 
 ## Constat
 L'heure du téléphone est avancée (réglage manuel), une action est notée, puis l'heure est corrigée. Les actions suivantes, datées avant, sont masquées jusqu'à la date future :

@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : BAT-3, BAT-5
 - Dépend de : 010 et 035. **À passer avant 026 et 027.**
 - Branche : `feature/037-horloge-dereglee`
-- Statut : **en revue**
+- Statut : **revue + QA verte** (2026-12-25), à fusionner
 - Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
 ## But
@@ -62,3 +62,64 @@ Utilisés dès qu'une batterie du rappel n'a pas de date fiable.
 
 ### Non vérifié
 - **Non vérifié sur appareil** : changement réel de l'heure du téléphone, adaptateur expo-sqlite réel. Export Android et iOS non lancé. Thème, police, petit écran : sans objet (aucun écran).
+
+## Décision du PO (2026-12-25) : limite connue et acceptée
+La règle codée est gardée, avec le seuil de 24 h [P].
+
+« Quand une date de charge fausse repasse sous 24 h dans le futur, les rappels s'arrêtent jusqu'à l'échéance normale, puis reprennent chaque jour. » Pause de moins de 4 jours avec le réglage à 2 jours, de moins de 9 jours avec 7.
+
+Raison : le pilote a déjà été prévenu au moins une fois, et traiter toute date future comme échue donnerait de fausses alertes avec une horloge légèrement en avance.
+
+Mesures et nuance sur cette raison : voir la revue ci-dessous.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Aucun point bloquant. Relu : 844cfed (`develop` à jour), passe faite sur `qa/037-horloge-dereglee`. Code de production non modifié.
+
+### Commandes (Windows)
+- Types et lint : 0 erreur. `expo-doctor` : 20/20. Export Android et iOS : réussi, dossier supprimé.
+- Tests : **39 suites, 956 tests verts, 7 désactivés** ; 948 verts avant la passe, 8 ajoutés, 1 désactivé ajouté (BUG-005).
+- Couverture : 100 % des lignes et des branches de `src/domaine/batteries` et de `depots/charge.ts`, `cycles.ts`, `batteries.ts`.
+
+### Critères d'acceptation
+1. [x] Charge en 2027 puis heure corrigée, « stockage », « +1 », « -1 », stockage de 2027 puis charge, horloge en retard : `charge-robustesse.test.ts` et `charge.test.ts`, de la base au rappel.
+2. [x] Ouverture quotidienne : rappel non repoussé (30 jours simulés).
+3. [x] Migration 001, `package.json` et `package-lock.json` absents du diff. Rien hors périmètre.
+4. [x] Textes : `fr.json` identique aux besoins (test mot pour mot) ; singulier, pluriel, et mélange avec et sans date fiable.
+5. [x] Gonflée : mêmes échéances, ses propres textes. Retirée ou état inconnu : aucun rappel.
+
+### Propriété principale : délai borné
+600 suites tirées au hasard (graine fixe, environ 5 s) : actions, sauts d'heure de 1 ms à 5 ans dans les deux sens, 5 fuseaux, réglages 1, 2 et 7. Après la dernière correction de l'heure **et l'ouverture de l'appli**, le rappel part toujours en moins de (réglage + 2) jours. Dans le même tirage, « -1 » rend la date d'origine exacte et aucune date passée n'est réécrite.
+
+| Réglage | Plus long délai trouvé au hasard (chaque jour et une seule ouverture : même valeur) | Plus longue pause (toutes les avances de 0 à 4 jours) | Plus grand écart entre deux notifications |
+|---|---|---|---|
+| 1 jour | 63 h 21 | 68 h 59 | 72 h, soit 2 jours sans rappel |
+| 2 jours | 80 h 19 | 92 h 59 | 96 h, soit 3 jours sans rappel |
+| 7 jours | 207 h 55 | 212 h 59 | 216 h, soit 8 jours sans rappel |
+
+- **Pause** : comptée depuis l'ouverture qui arrête les rappels. Elle respecte les bornes du PO. D'une notification à la suivante, l'écart atteint 4 et 9 jours **pile**.
+- **Nuance sur la raison du PO** : « déjà prévenu au moins une fois » n'est pas toujours vrai. Heure corrigée lundi à 18 h 01, date de charge mardi à 22 h, appli rouverte mardi à 10 h : le premier rappel n'arrive que vendredi à 18 h, soit 95 h 59 après la correction. La borne de 4 jours tient (test ajouté).
+- **Risque réel** : faible avec 1 ou 2 jours, au plus un jour de plus qu'une échéance normale tombant après 21 h. Avec 7 jours, le retard vient surtout du réglage choisi.
+
+### Attendus modifiés
+- **035, même milliseconde (2 cas)** : justifié. La règle du PO dit que la dernière action l'emporte ; l'ancien attendu laissait chargée une batterie qui venait de voler.
+- **BUG-002 (3 cas)** : justifié. Le rappel arrive plus tôt (21 décembre au lieu du 23), aucune protection n'est perdue.
+- **Date 4 jours dans le futur (`rappels.test.ts`)** : cas remplacé par « 24 h pile » ; les dates plus lointaines sont couvertes par le bloc « date de charge non fiable ».
+
+### Contre-épreuves
+**15 sur 15 détectées**, une par une, puis code restauré (`git diff` vide) : tolérance retirée, mise à 0 ou à 48 h, limite incluse, date illisible sans rappel, date ramenée à maintenant, « +1 » et marquages à l'heure du téléphone, sans « + 1 ms », cycles ou marquages ignorés, retirée rappelée, gonflée dans le stockage, durée citée dans un mélange, texte modifié.
+
+### Remarques
+**Bloquant** : aucune.
+
+**Important, non bloquant** :
+- **027 — heure corrigée sans rouvrir l'appli : aucun délai garanti.** Charge notée avec un téléphone en 2030 : les notifications sont planifiées pour janvier 2030. Une fois l'heure corrigée, rien ne part avant la prochaine ouverture. Les fonctions de ce ticket n'y peuvent rien : à écrire comme limite connue dans le 027, et à essayer sur l'appareil.
+- **Question au PO — batterie durablement marquée par une date lointaine.** Après une action en 2030, chaque nouvelle charge est datée de 2030 : elle est rappelée **le jour même à 18 h**, à chaque fois, jusqu'en 2030 (vérifié en 2026, 2027 et 2028). C'est la règle à la lettre, et le côté prudent, mais le pilote risque de ne plus lire ces rappels. Proposition : garder la règle, et traiter ce cas à part s'il se présente.
+
+**Mineur** :
+- **BUG-005** (existait avant) : horloge en retard à la charge, le rappel dit « chargée depuis 2546 jours ».
+
+### Non vérifié
+- **Non vérifié sur appareil** : changement réel de l'heure du téléphone, notifications réelles (027), adaptateur expo-sqlite réel. CI non exécutée (pas de dépôt distant).
+- Changement d'heure été/hiver combiné à une date fausse : non testé ; un écart d'une heure est possible sur les durées ci-dessus.
+- Thème, police, petit écran : sans objet (aucun écran).
