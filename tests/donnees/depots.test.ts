@@ -440,3 +440,22 @@ describe('types stricts', () => {
     await expect(depots.piecesPerso.creer({ ...MOTEUR, poids_g })).rejects.toThrow(/cannot store TEXT/);
   });
 });
+
+describe('valeurs hostiles', () => {
+  it('range et cherche du SQL comme un simple texte', async () => {
+    const texte = "x'); DROP TABLE batterie; -- \" ? é 🔋";
+    await depots.batteries.creer({ ...batterie('AAAAAAAA', texte), nom: texte });
+    expect(await depots.batteries.lister()).toMatchObject([{ numero: texte, nom: texte }]);
+    const piece = await depots.piecesPerso.creer({ ...MOTEUR, nom: texte, caracteristiques: { note: texte } });
+    expect(await depots.piecesPerso.lire(piece.id)).toEqual(piece);
+
+    const toujoursVrai = "x' OR '1'='1";
+    expect(await depots.batteries.trouverParCode(toujoursVrai)).toBeNull();
+    expect(await depots.batteries.lire(toujoursVrai)).toBeNull();
+    expect(await depots.piecesPerso.lister(toujoursVrai)).toEqual([]);
+    expect(await depots.piecesPerso.listerCorrections(toujoursVrai)).toEqual([]);
+    await depots.builds.supprimer(toujoursVrai);
+    await depots.resistancesInternes.supprimer(toujoursVrai);
+    expect(await compterLignes(base, 'batterie')).toBe(1);
+  });
+});
