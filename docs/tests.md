@@ -77,6 +77,15 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
 | `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
 
+### Pièces du pilote et corrections (ticket 042)
+Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du nombre de pièces livrées.
+
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/pieces/correction.test.ts` | fusion pure : valeurs changées seulement, champs liés, champs non corrigeables, caractéristiques refusées, valeur égale au catalogue, borne vidée |
+| `tests/pieces/pieces.test.ts` | une seule ligne par correction, effacement, doublons, saisie refusée, panne au milieu ; listes, recherche, pièces retirées ou abîmées ; builds qui suivent, instantané figé, renvoi vers une correction, pièce introuvable jamais « ok » ; aller-retour de sauvegarde |
+| `tests/pieces/pieces-revue.test.ts` | revue : valeurs absurdes sur les pièces réelles, pièce introuvable dans chacun des 9 rôles, panne à chaque écriture, dates égales avant et après une sauvegarde |
+
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
 

@@ -47,6 +47,12 @@ Références : `docs/design/maquettes-013-015.md` §1, §3 et §5.2 ; planche, p
 - La pièce quitte les listes et la recherche. Les builds et les quads qui l'utilisent la gardent, avec ses valeurs.
 - « Annuler » pendant 6 s la remet telle quelle.
 
+### Correction ignorée : réponse du PO (2026-12-25) [P]
+Quand `caracteristiquesRefusees` est vrai (042), l'appli reprend les caractéristiques du catalogue et garde le poids et le prix du pilote. Il doit le savoir : s'il avait corrigé le courant d'un ESC, les contrôles utilisent celui du catalogue.
+- `perso.mention.a_verifier` remplace « Corrigée par toi » dans les listes, « Mes pièces », les lignes d'un build et la fiche.
+- `perso.correction_ignoree` : dans la fiche, sous la mention, avant les caractéristiques. `perso.correction_ignoree.aide` : en haut du formulaire, sous `perso.corriger.aide`.
+- Pas de confirmation de plus à l'enregistrement. Quitter sans enregistrer n'efface rien. La mention disparaît après un enregistrement ou un rétablissement.
+
 ## Textes
 Ceux du §5.2 de la maquette et les libellés `cat.champ.*`, mot pour mot.
 
@@ -65,6 +71,7 @@ Ceux du §5.2 de la maquette et les libellés `cat.champ.*`, mot pour mot.
 - [ ] XING2 2306 corrigé à 33,1 g : une seule ligne dans la liste, avec « Corrigée par toi » ; la fiche montre 33,1 g et « Catalogue : 32,5 g ».
 - [ ] Deux builds utilisent ce moteur : leur poids suit la correction. Un quad déjà validé ne change pas.
 - [ ] Le catalogue change une valeur non corrigée : la pièce corrigée la reçoit ; le poids corrigé reste.
+- [ ] Correction aux caractéristiques refusées : mention « Correction à vérifier », textes dans la fiche et le formulaire ; une pièce dont **seules** les caractéristiques étaient corrigées reste dans « Mes pièces ».
 - [ ] Rétablir la dernière valeur, sans prix : la correction disparaît et les builds restent intacts.
 - [ ] Une valeur manquante complétée s'enregistre, avec « Rétablir » pour la vider.
 - [ ] Pièce retirée mais utilisée : absente des listes, présente dans le build. « Annuler » la remet.

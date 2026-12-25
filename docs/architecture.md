@@ -135,7 +135,7 @@ Le **catalogue embarqué** n'est pas dans la base : il est lu depuis les fichier
 | `reglage` | cle, valeur | jours de rappel (2 par défaut), dernière sauvegarde, rappel de sauvegarde |
 
 Points de conception :
-- **« Ma valeur passe avant celle du catalogue »** (principe 3) : corriger une pièce du catalogue crée une `piece_perso` avec `id_catalogue_origine`, une seule par pièce, qui ne contient **que les valeurs changées**. Elle est appliquée **à la lecture**, donc à tous les builds (portée M2, à confirmer par le porteur) ; un build renvoie toujours à l'identifiant du catalogue. L'écran montre la valeur d'origine lue dans le catalogue (ADR 0012).
+- **« Ma valeur passe avant celle du catalogue »** (principe 3) : corriger une pièce du catalogue crée une `piece_perso` avec `id_catalogue_origine`, une seule par pièce, qui ne contient **que les valeurs changées**. Elle est appliquée **à la lecture**, donc à tous les builds (portée M2, validée par le porteur le 2026-12-25, D18) ; un build renvoie toujours à l'identifiant du catalogue. L'écran montre la valeur d'origine lue dans le catalogue (ADR 0012).
 - **Instantanés dans les quads** : une fiche quad garde la copie exacte des pièces posées, corrections comprises ; ni une mise à jour du catalogue ni une correction ne modifie un quad déjà construit.
 - **Cycles** : comptés par `COUNT` des cycles non annulés ; « -1 » marque le dernier cycle comme annulé (rien n'est effacé).
 - **Cartes tout-en-un** (ADR 0011) : une pièce physique = une seule ligne, dans son rôle hôte (`fc` ou `vtx`). Les autres rôles assurés sont dans `roles_integres`, dans le JSON `caracteristiques` (et donc dans `instantane`) : aucune table ni migration en plus.
