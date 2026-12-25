@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 043. Branche : `feature/041-7-batteries`
-- Statut : **en revue** (2026-12-25)
+- Statut : **revue + QA verte** (2026-12-25)
 
 ## But
 Ajouter les batteries 4S et 6S courantes pour les quads de 5 et 3,5 pouces, avec poids, capacité et taux de décharge **continu**. Règles et critères : fiche 041.
@@ -313,3 +313,48 @@ Au premier rendu, deux passages rouges avant un vert (83 suites, 3 974 tests) :
 - Le poids calculé ne change pas : la réserve informe, elle n'élargit aucun chiffre.
 
 Porteur : rien à trancher.
+
+## Revue + QA (2026-12-25)
+
+**Verdict : vert.** Les 109 batteries sont conformes à leur page, et aucun taux maximal n'est pris pour un taux continu. Trois remarques mineures. Travail relu : commits 7417e40 à a48868d. Ni code ni données modifiés par la QA ; aucun site ouvert, relecture sur les copies de pages du développeur.
+
+### Relecture des données
+- **109 pièces sur 109** comparées à leur page par un script écrit à part : S, capacité, poids et taux C sans écart. Aucune pièce existante modifiée. Comptes de la fiche exacts.
+- **Taux C** : 85 taux saisis, tous relus dans leur contexte.
+  - Aucun ne reprend la valeur que la page donne comme pointe ou maximum. Quand les deux sont publiées, c'est la plus basse qui est saisie.
+  - Là où la page ne dit ni « continu » ni « maximum » (TBS, la plupart des Zeee et des GNB, BosLipo, Auline, BETAFPV, Flywoo, TheFPV 4S 650, Pizza 2200, plusieurs Tattu), elle ne présente jamais le chiffre comme un maximum. Même traitement que les pièces déjà au catalogue : le sens « continu » reste une lecture du projet, pas une preuve.
+  - Un indice pour la GNB 4S LiHV 850 : phaserfpv.com.au écrit « 120C » sans précision, fpv24.com « 120C kontinuierlich, 240C » en pointe.
+  - GEPRC 6S LiHV 1550 : « Max cont. discharge: 60C » ; SLS XTRON : « Dauerentladestrom: max. 40C ». Ce sont bien des taux continus.
+  - Les 24 pièces sans taux donnent « non vérifié » au contrôle 8.
+- **Tailles** : toutes relues sans les menus des boutiques. Les deux retraits et les trois ajouts du 69c30f8 sont justifiés par les pages, comme le retrait de la TheFPV 4S 850. Beaucoup de pages n'annoncent aucune taille : le classement du projet s'applique alors, il est écrit dans la fiche.
+- **Doublons** : aucun. Les Tattu V6 LE sont une édition anniversaire avec sa propre référence. Les Dogcom 1350 UCELL (232 g) et 1350 (218 g) sont deux produits. Les CNHL 4S 850 en XT30 et XT60 ont chacune leur page.
+- **40 pièces de boutique** : comprises dans la relecture, sans écart.
+
+### Accès aux sites
+`journal.txt` comparé aux `robots.txt` par script : **aucun écart**. Au moins 10 s entre deux demandes sur genstattu.com, au moins 3 s ailleurs, à la seconde près du journal. Aucune adresse interdite demandée, aux règles générales comme à celles des robots d'IA. premium-modellbau.de (5 s) : seul le `robots.txt` a été lu. ovonicshop.com : aucune page.
+
+### Lenteur
+Le catalogue n'explique pas les 66 s. Mesures alternées sur le même poste, seul `batterie.json` changeant (version à 111 batteries) :
+
+| | 709 pièces (avant) | 820 pièces (lot) |
+|---|---|---|
+| `appli.test.tsx`, trois passages | 73, 20 et 18 s | 26, 14 et 31 s |
+| Chargement du catalogue, médiane de 14 | 50, 54 et 61 ms | 74, 69 et 64 ms |
+
+L'écart entre deux passages identiques dépasse de loin celui entre les versions : c'est la charge du poste. Le chargement coûte environ 10 à 15 ms de plus, sous Node ; à remesurer sur téléphone si le catalogue grossit encore beaucoup.
+
+### Mineur
+- **M1.** Le test « LiHV dans le nom » ne couvre ni GEPRC ni Tattu. Retirer « LiHV » du nom de la GEPRC 6S LiHV 1550 ne fait échouer aucun test. Le nom actuel est juste.
+- **M2.** CNHL MiniStar 4S 850 150C XT30 et Lightning 4S LiHV 750 : les seules tailles citées sont 2,5 pouces, et 2,5 à 3 pouces. Le choix de les garder en 3,5 pouces est écrit et défendable (« compact freestyle »), mais moins strict que pour la TheFPV 4S 850. Au PO de dire s'il le garde.
+- **M3.** `docs/tickets/043-reserves-catalogue.md` cite encore l'ancien texte de `poids_a_10g`. Historique, sans effet sur l'appli.
+
+### Tests
+- Types, lint et export Android et iOS réussis sur a48868d. Suite complète, `--maxWorkers=6` : **83 suites, 3 982 tests verts**, aucun délai dépassé.
+- `expo-doctor` : un premier passage a échoué (exp.host injoignable), 20/20 relancé seul.
+- **Contre-épreuves**, annulées ensuite, `git diff` vide. Quatrième test du développeur : LiHV retiré d'une GNB, puis ajouté à une CNHL ; il échoue les deux fois. Taux maximal saisi pour une GEPRC Storm, capacité fausse d'une GNB, marge de ± 10 g au lieu de 15 pour une Zeee : un test échoue à chaque fois.
+- Aucun test ajouté.
+
+### Non vérifié
+- Les pages en ligne, les photos et les notices : seules les copies de texte ont été relues.
+- Le poids réel, et s'il comprend câbles et prise (une seule page le dit).
+- Essai sur appareil : les trois textes de marge changent sur les fiches de pièces, et n'y ont pas été vus. CI non exécutée.
