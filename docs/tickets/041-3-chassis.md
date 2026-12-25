@@ -18,14 +18,14 @@ Ajouter environ 50 châssis 5 et 3,5 pouces au catalogue embarqué. La source pa
 
 ## Réalisation (2026-12-25)
 
-### Contenu : 67 châssis ajoutés
-En deux fois : 58, puis neuf au poids publié d'abord laissés de côté (D17). Le fichier passe de 52 à 119 châssis : 76 en 5 pouces, 25 en 3,5 pouces, 18 whoops.
+### Contenu : 68 châssis ajoutés
+En trois fois : 58, puis neuf au poids publié d'abord laissés de côté (D17), puis le GEPRC Racer. Le fichier passe de 52 à 120 châssis : 77 en 5 pouces, 25 en 3,5 pouces, 18 whoops.
 
 | Marque | 5 pouces | 3,5 pouces |
 |---|---|---|
 | Axisflying | 10 : Bando 5, Manta 5 SE, SE DC, SE V2 (Squashed X, DC), Pro (DC, Squashed X), Rex 5 SE, Vertex 5 (DC, Squashed X) | CineON C35 O3 |
 | iFlight | 8 : AOS 5R V5.1, AOS 5 V5, Mach R5 Sport (Canopy, Lite), Ultra, Ultra Trainer, Nazgul Evoque F5 V2 (Squashed X, DeadCat) | AOS 3.5 V5 |
-| GEPRC | 4 : MK5D Pro O3, MK5X Pro O3, Mark5 HD Pro, Mark4 5" | – |
+| GEPRC | 5 : MK5D Pro O3, MK5X Pro O3, Mark5 HD Pro, Mark4 5", Racer | – |
 | TBS | 4 : Source One V5.1, Source Two V0.1, Source V, Source PodRacer | – |
 | SpeedyBee | 3 : Mario 5 DC, Mario 5 XH, FS225 | – |
 | OddityRC | 3 : Toothpick 5", Echo5 DC, Echo5 X | – |
@@ -36,12 +36,12 @@ En deux fois : 58, puis neuf au poids publié d'abord laissés de côté (D17). 
 | Ummagawd | Remix V2 | Grinderino 3.5" |
 | SniperX | Light 5" | MX HDZero 3.5" |
 | Une pièce chacune | DeepSpace Raven5, KD Drones KD5, ImpulseRC Echo, Vanover Vannystyle, Armattan Beaver, FlightOne Skinny Kid, OdysseyAerials Hades, TransTEC Freedom HD, BQE Bandolero, SmoothStyle, Ground Control Sky Yacht, PIRAT Shorty | Diatone Roma F35, BETAFPV Pavo35, DLQFPV Asbo XL, Happymodel Crux35, RVS SmolYeet35 V2 |
-| **Total** | **54** | **13** |
+| **Total** | **55** | **13** |
 
-**30 pièces sur 67 sont complètes** (hélice, entraxe moteur, pile, caméra). Les autres ont un poids sûr et des champs absents.
+**30 pièces sur 68 sont complètes** (hélice, entraxe moteur, pile, caméra). Les autres ont un poids sûr et des champs absents.
 
 ### Sources
-19 pièces viennent d'une page du fabricant, 48 d'une boutique :
+19 pièces viennent d'une page du fabricant, 49 d'une boutique :
 - fabricants : shop.iflight.com, axisflying.com, team-blacksheep.com (châssis TBS) ;
 - boutiques : myfpvstore.com, hobbyrc.co.uk, fpv24.com, rotorama.com, rotorvillage.ca, team-blacksheep.com (autres marques).
 
@@ -51,13 +51,13 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 | Champ | Châssis |
 |---|---|
 | Hélice (21) | les 4 Mach R5, les 2 Evoque F5 V2, Source Two, Source V, SniperX Light, Foxeer Aura Lite, Mega 5, Mega 3.5 et Foxwhoop, Echo, Beaver, Rekon35 V2, Pavo35, Grinderino, Footy, Caesar, Freedom HD |
-| Entraxe moteur (16) | Source One V5.1, Source Two, Source V, les 2 SniperX, Mark4, FS225, Echo, Remix V2, Vannystyle, Crux35, Footy, Caesar, Bandolero, Sky Yacht, Shorty |
+| Entraxe moteur (17) | Source One V5.1, Source Two, Source V, les 2 SniperX, Mark4, FS225, Echo, Remix V2, Vannystyle, Crux35, Footy, Caesar, Bandolero, Sky Yacht, Shorty, GEPRC Racer (contradictoire) |
 | Entraxe de pile (4) | Mark4, Echo, CineON C35, Pavo35 (seuls les entraxes VTX sont publiés) |
 | Caméra (25) | AOS 5R, les 4 Mach R5, les 2 Evoque F5 V2, Source One V5.1, Source V, PodRacer, les 2 SniperX, Mark4, KD5, Echo, Remix V2, Vannystyle, CineON C35, Grinderino, Footy, Hades, Freedom HD, Bandolero, SmoothStyle, Shorty |
 
 ### Points d'attention pour la revue
 - **Valeurs lues sur des images** (Axisflying) : Bando 5, Manta 5 SE, SE DC, Pro DC, Pro Squashed X et Rex 5 SE. Relues deux fois ; l'image est dans `urls_complementaires`.
-- **Contrôle par script** : pour les 61 autres, poids, hélice et entraxes sont présents dans le texte de la page citée. Ce contrôle ne prouve pas que le chiffre décrit le bon champ : les entraxes figurent aussi dans certains menus de boutique. Le rattachement a été fait à la lecture.
+- **Contrôle par script** : pour les 62 autres, poids, hélice et entraxes sont présents dans le texte de la page citée. Ce contrôle ne prouve pas que le chiffre décrit le bon champ : les entraxes figurent aussi dans certains menus de boutique. Le rattachement a été fait à la lecture.
 - **« 5.1 inch » sans « max »** (Bando 5, Rex 5 SE, Vertex 5, Hunter 5) : saisi en hélice conseillée.
 - **Evoque F5 V2** : une boutique annonce une pile de 30,5 mm ; iFlight confirme 20 mm sur sa page. 20 mm retenu.
 - **Manta 5 Pro DC** : 212 g ± 5 g annoncés, 217,7 g sur la photo de balance, environ 219 g dans une boutique.
@@ -65,6 +65,7 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 - **MK5D Pro O3** : 197 g, comme le MK5 O4 Pro DC déjà présent. Gardé : autre version, autre fiche.
 - **Neuf châssis du second envoi** : pages rouvertes et relues en entier avant la saisie ; les neuf tiennent.
 - **SmoothStyle** : la page accepte « nano, micro & DJI O3 », sans largeur pour la DJI. Caméra non saisie : une liste partielle ferait signaler à tort la caméra DJI.
+- **GEPRC Racer** : la page annonce des trous moteur de 16 x 16 mm dans le texte et de 19 x 19 mm dans la liste. Contradictoire, donc champ absent ; les autres valeurs sont claires.
 - **Hades** : « 5 inch / 5.1 inch » saisi en hélice maximale 5,1, comme une plage.
 - **Pile des Foxeer Mega** : seule la fixation centrale est saisie.
 - **Poids myfpvstore** : le « Weight » en livres est celui du colis ; jamais utilisé.
@@ -82,11 +83,12 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 | iFlight Nazgul XL5 V1.1 | sans doute le XL5 ECO déjà présent (même poids sans TPU, 233 g) |
 | FlyFish RC Volador II VX5 O3, VD5 O3, Tony 5 O4 Pro | mêmes chiffres que les versions déjà présentes |
 | iFlight AOS HS5 | châssis de vitesse, écarté au 006 |
-| GEPRC Racer | entraxe moteur contradictoire (16 ou 19 mm). Poids clair (78 ± 2 g) : peut entrer sans entraxe, à décider |
 
 **Sites non lus** : refus ou erreur (aos-rc.com, geprc.com, Unmanned Tech, Flyingtech, HGLRC, Diatone, Holybro, Lumenier, flyfive33, GetFPV, StudioSport et d'autres) ; `robots.txt` contraire (drone-fpv-racer.com, hyperlite.fr, flyfishrc.com). Aucun contournement.
 
 ### Réserves : à voir par le PO
+Tranché le 2026-12-25, voir « Réponses du PO » en fin de fiche.
+
 Aucun texte inventé. Deux besoins sans code pour un châssis :
 1. **Caméra non claire** (Remix V2, Bandolero, SmoothStyle) : `format_ambigu` n'est permis que pour une caméra ou un VTX.
 2. **Poids sans support de caméra d'action** (KD5) : seulement en remarque.
@@ -131,6 +133,13 @@ Chercher surtout le poids.
 `npm ci`, `npx jest src/catalogue`, puis `npm run verifier`.
 
 ### Résultats
-Après `git merge develop` (catalogue `2026.12.6`) : types et lint sans erreur ; **74 suites, 3485 tests verts** ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
+Après `git merge develop` (catalogue `2026.12.6`) : types et lint sans erreur ; **74 suites, 3486 tests verts** ; `expo-doctor` 20/20 ; export Android et iOS réussi, dossier supprimé.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. Thème, police, petit écran : sans objet.
+
+## Réponses du PO (2026-12-25) [P]
+1. **Remix V2, caméra non claire** : **pas de code**. « Donnée manquante » le dit, et le contrôle 7 reste « non vérifié ». `format_ambigu` n'est pas étendu aux châssis.
+2. **KD5, sans support de caméra d'action** : **pas de code**. Ce support est facultatif ; le pilote qui le monte l'ajoute dans « Divers ».
+3. **Manta 5, 133 g ou 175 g** : traité au BUG-009. D'abord vérifier que les deux chiffres décrivent la même version. Si oui et que rien ne tranche, la pièce passe en `retiree` ; elle n'est pas corrigée au hasard.
+
+La réponse 1 vaut de la même façon pour le **Bandolero** et le **SmoothStyle** : pas de code, caméra en « donnée manquante », contrôle 7 « non vérifié ».

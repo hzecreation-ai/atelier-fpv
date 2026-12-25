@@ -1495,6 +1495,25 @@
       }
     },
     {
+      "id": "chassis-geprc-racer",
+      "categorie": "chassis",
+      "nom": "Racer",
+      "marque": "GEPRC",
+      "classes": ["5po"],
+      "poids_g": 78,
+      "caracteristiques": {
+        "helice_conseillee_po": 5,
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5], [30.5, 30.5]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.fpv24.com/de/geprc/geprc-racer-fpv-frame-5-zoll-schwarz-rot",
+        "remarque": "Poids annoncé à ± 2 g. Entraxe moteur contradictoire sur la page (16 x 16 mm dans le texte, 19 x 19 mm dans la liste) : non saisi.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
       "id": "chassis-iflight-aos-3-5-v5-1",
       "categorie": "chassis",
       "nom": "AOS 3.5 V5.1",
