@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-25 pendant la revue + QA du BUG-008, non essayé sur appareil.
 - Gravité : moyenne. L'écran dit déjà « chiffre approché » (`cal.esc.source_fiche`), mais l'avis rassure à tort.
 - Branche : `fix/BUG-007-helice-plus-gourmande` (contient le BUG-008).
-- Statut : **ouvert, règle tranchée par le PO (2026-12-25), à coder**. Étape 1 faite (mesures), aucun code de production modifié.
+- Statut : **en revue** (2026-12-25), règle du PO codée.
 
 ## Problème
 C224 1900KV en 6S, HQProp DT90MMX4 (4 pales), ESC 20 A → « ok ». La fiche, 16,1 A, est exactement l'essai publié en **3** pales. Avec 4 pales, l'estimation est de 18,5 A, soit 22,2 A avec la marge de 20 %.
@@ -173,8 +173,61 @@ Autres cas : Gemfan 1609-4 (pas inconnu) sur un moteur avec essai → `non_compa
 Les 2 051 builds valent pour la règle D d'origine. Recompter avec cette décision, en séparant les moteurs sans essai, et refaire le contrôle des 54 paires. **Revenir vers le PO** si les moteurs avec essai perdent plus de 2 500 « ok » (5 %), ou si une paire est sous-estimée de plus de 5 %.
 
 ### Critères d'acceptation
-- [ ] Règle codée pour les contrôles 4 et 8, coefficients dans `parametres.ts`.
-- [ ] Exemples du point 4 en tests ; trois textes ajoutés mot pour mot.
-- [ ] Aucun rouge ni orange créé, retiré ou modifié ; un tableau exact donne le même avis qu'avant.
-- [ ] Mesures du point 5 notées ici.
-- [ ] `npm run verifier` passe.
+- [x] Règle codée pour les contrôles 4 et 8, coefficients dans `parametres.ts`.
+- [x] Exemples du point 4 en tests ; trois textes ajoutés mot pour mot.
+- [x] Aucun rouge ni orange créé, retiré ou modifié ; un tableau exact donne le même avis qu'avant.
+- [x] Mesures du point 5 notées ici.
+- [x] `npm run verifier` passe (ses étapes lancées séparément, voir « Vérifications »).
+
+## Réalisation (2026-12-25)
+- `src/domaine/calcul/courant-prudent.ts` (nouveau) : la règle. Coefficients dans `COURANT_PRUDENT` (`parametres.ts`).
+- `src/domaine/compatibilite/electrique.ts`, `refusHelice` : appelé par les contrôles 4 et 8, seulement quand ils diraient « ok » sur la fiche.
+- `src/domaine/calcul/courant-max.ts` : un essai sans courant lisible ne compte plus pour savoir si la fiche couvre le S.
+- `fr.json` : les trois textes, mot pour mot. `cal.donnee` n'avait ni le pas ni le nombre de pales : ajoutés avec les libellés de `cal.manquant` (« pas de l'hélice », « nombre de pales »), car cette fiche n'en fixe pas.
+- Tests : `tests/domaine/helice-gourmande.test.ts` (nouveau), tous les exemples du PO et les cas limites. `compatibilite-regles.test.ts` : règle réécrite à part, 40 000 builds sans écart. Il a trouvé un arrondi trop précoce, corrigé : un ESC exactement à la limite était refusé.
+
+**Les exemples du PO tombent tous juste**, au centième près.
+
+### Tests existants adaptés
+- `robustesse-moteur.test.ts` : deux exemples du 038 disaient « ok » avec un essai au pas inconnu (fiche 30 A, ESC 60 A ; fiche 60 A, ESC 75 A). La décision du BUG-007, plus récente, donne « non vérifié ».
+- `textes-compatibilite.test.ts` : le test qui interdit « sûre » accepte « n'est pas sûre », présent dans le texte du PO.
+
+### « Ok » perdus, version finale
+Même méthode qu'à l'étape 1, avec les vrais contrôles, avant et après.
+
+| Contrôle 4 | « ok » sur la fiche | Perdus | Moteurs touchés |
+|---|---|---|---|
+| 5 pouces, avec essai | 20 672 | 1 356 | 18 |
+| 3,5 pouces, avec essai | 8 095 | 508 | 11 |
+| 65 mm, avec essai | 615 | 89 | 5 |
+| 75 mm, avec essai | 395 | 94 | 9 |
+| **Moteurs avec essai** | **29 777** | **2 047 (7 %)** | 43 |
+| 5 pouces, sans essai | 9 150 | 126 | 4 |
+| 3,5 pouces, sans essai | 10 795 | 1 368 | 11 |
+| **Moteurs sans essai** | **19 945** | **1 494 (7 %)** | 15 |
+
+- Limite du PO : 2 500 pour les moteurs avec essai. **Respectée.** Le « 5 % » de la décision se rapporte aux 49 722 « ok » de départ, moteurs sans essai compris : 2 047 en font 4 %.
+- Moteurs sans essai : seules les hélices de plus de 3 pales perdent leur « ok ».
+- Contrôle 8 (moteur + hélice + batterie) : 1 089 « ok » perdus sur 8 155 avec essai, 161 sur 3 527 sans essai.
+- Moteur + hélice + S sans plus aucun ESC « ok » au catalogue : 53 avec essai, 63 sans essai.
+
+**54 paires d'essais** : une seule sous-estimée, de 2,2 % (AF2207.5 1860KV, de 5,1 × 3,5 à 5,1 × 3,6). Limite : 5 %. L'écart de 11 % de l'AF2207.5 1960KV reste la limite acceptée : son hélice la plus gourmande a un pas plus petit, donc elle n'entre pas dans ces paires.
+
+### Aucune alerte changée
+Ancien et nouveau code comparés sur les 8 contrôles :
+- catalogue, avec les vrais ESC et batteries puis des valeurs inventées, S inconnu et plusieurs batteries compris : 3 174 280 résultats. Seule différence : « ok » → « non vérifié », aux contrôles 4 et 8.
+- 200 000 builds au hasard aux données abîmées : aucun rouge ni orange créé ou retiré.
+
+Quand un essai n'a **aucun courant lisible**, le laisser de côté (point 1 de la règle) a deux autres effets, hors catalogue :
+- « non vérifié » peut devenir « ok », si c'était le seul essai et qu'il était à moins de S ;
+- sous une alerte de même niveau, le complément peut passer de `source_fiche` à `source_partielle`, ou l'inverse.
+
+### Contre-épreuves
+20 altérations (S, ramené au S, hélice couverte, égalités, plafond du pas, dimensions inconnues, coefficients, fiche sans essai, plusieurs batteries, chacun des deux contrôles, essai sans mesure) : 20 détectées. Code restauré.
+
+### Vérifications
+Types et lint : 0 erreur. **62 suites, 2881 tests verts**. `expo-doctor` 20/20. `expo export` Android + iOS : OK, `dist-verif` supprimé. Couverture de `src/domaine` : 100 % des lignes.
+
+### Pour la revue
+- **Build sans hélice** : ESC et batterie passent de « ok » à « non vérifié » avec `cal.helice.non_comparable`, et `manquants` cite la pièce. Le texte dit « une dimension de ton hélice manque », alors qu'aucune hélice n'est choisie. Le PO n'a pas prévu ce cas : un texte à part serait plus juste.
+- **Non vérifié sur appareil** : aucun écran n'affiche encore ces contrôles.
