@@ -154,7 +154,7 @@ Même courant, même S, même entraxe, 7,2 et 7 g : seule la pile d'origine les 
 - Comparé à `develop` par script : hors remarques, réserves, ces deux noms et `versionCatalogue` (`2026.12.5`), rien ne change, ni valeur ni ordre.
 - Types et lint sans erreur, **61 suites, 2 865 tests verts**, `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
 
-À noter : les cartes de vol F405 Mini et F7 Mini viennent des mêmes pages « Discontinued » que ces deux ESC. Le PO ne les cite pas : elles n'ont pas `piece_arretee`.
+À noter : les cartes de vol F405 Mini et F7 Mini viennent des mêmes pages « Discontinued » que ces deux ESC. Le PO ne les citait pas ; il a ensuite répondu oui pour `piece_arretee` (réponses après la QA, en fin de fiche).
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
 
@@ -206,3 +206,53 @@ Types et lint sans erreur, **62 suites, 2 866 tests verts**, `expo-doctor` 20/20
 - Pages qui refusent la lecture automatique ou dont le `robots.txt` n'est pas lisible (Pyrodrone, weBLEEDfpv, NewBeeDrone, Sub250, HDZero, CNHL, Lumenier, Rotor Riot, Diatone) : des réserves peuvent y manquer aussi. Leurs pièces ne sont jugées que sur la remarque.
 - Texte écrit dans une image : relu seulement pour le C224.
 - Appareil : aucun écran dans ce ticket. CI non exécutée.
+
+## Réponses du PO après la QA (2026-12-25) [P]
+Décidé d'après ce que la QA a lu ; aucune page rouverte. Aucune valeur technique ne change.
+
+### 1. Poses à faire
+Chaque pièce reçoit aussi sa remarque.
+
+| Code | Pièces | Remarque à écrire ou à ajouter |
+|---|---|---|
+| `poids_a_10g` (**nouveau**, châssis seulement) | Evoque F5 V3, MK5 O4 Pro DC, MK5 O4 Pro Wide X | Poids annoncé à ± 10 g. |
+| `piece_arretee` | les 9 pièces SpeedyBee de la QA, plus `fc-speedybee-f405-mini` et `fc-speedybee-f7-mini` | page d'une pièce seule : Annoncée « Discontinued » sur la page. Page d'une pile (F405 V4, BLS 55A, F405 V5, OX32 55A, F405 Mini, F7 Mini) : Pile annoncée « Discontinued » sur la page. |
+| `s_contradictoire` | C224 3500KV | L'image annonce « 4-6S » pour les 2300 et 3500KV. |
+| `poids_sans_antenne` | SpeedyBee TX Ultra | Poids sans antenne. |
+| `poids_sans_antenne` | GEPRC MATEN 3W PRO V2 et 5W PRO | Poids « VTX only ». |
+| `poids_sans_cable` | Foxeer Micro Razer | Poids sans câble. |
+| `poids_recepteur_seul` | GEPRC ELRS Nano | Poids du récepteur seul. |
+| `poids_approche` | DJI O4 Air Unit, Gemfan 1610-2 | Poids « Approx. » sur la page. |
+| `pas_contradictoire` | Gemfan 1811-3 | déjà écrite |
+
+### 2. Textes (maquettes §8)
+- **`poids_a_10g`** : « Poids annoncé à ± 10 g par le fabricant. Pèse ton châssis si tu peux. »
+- **`pas_contradictoire`**, texte changé pour valoir aussi quand le nom contredit la page : « Pas de l'hélice à vérifier : une autre valeur est aussi annoncée. »
+
+### 3. Les trois questions
+- **MATEN « VTX only »** : `poids_sans_antenne` convient. Le VTX seul est pesé sans antenne, et c'est ce que le pilote doit ajouter.
+- **Gemfan 1811-3** : le pas publié, 1,8, est gardé, avec `pas_contradictoire`.
+- **Reaper AIO V4** : **pas de code**. La carte entière est limitée par sa partie la plus faible, 4S ; le titre le dit aussi. `s_contradictoire` ferait croire que le 6S est possible.
+
+### 4. Totaux attendus
+**177 pièces avec réserve** (159 + 18) et **30 codes**. 23 poses : 18 pièces n'avaient aucun code, 5 en avaient déjà un (F7 V3 BL32 50A, C224 3500KV, O4 Air Unit, les deux MATEN).
+
+| Code | Avant | Attendu |
+|---|---|---|
+| `piece_arretee` | 6 | 17 |
+| `poids_sans_antenne` | 17 | 20 |
+| `poids_sans_cable` | 17 | 18 |
+| `poids_approche` | 16 | 18 |
+| `poids_recepteur_seul` | 9 | 10 |
+| `s_contradictoire` | 4 | 5 |
+| `poids_a_10g` | 0 | 3 |
+| `pas_contradictoire` | 1 | 2 |
+
+Les autres codes ne bougent pas. Par fichier : moteur 47, batterie 30, vtx 21, fc 20, camera 19, recepteur 17, chassis 12, esc 8, helice 3.
+
+### 5. À vérifier avant de repasser en QA
+- [ ] Poses, remarques et totaux ci-dessus.
+- [ ] `poids_a_10g` refusé hors châssis, avec son test ; ajouté à `docs/catalogue.md`, ainsi qu'au paragraphe « Marge de poids ».
+- [ ] `docs/catalogue.md` dit de chercher les réserves **sur la page source**, même sans remarque.
+
+Remplaçantes des pièces SpeedyBee arrêtées : ajoutées au 041 (lots 041-1 et 041-5).
