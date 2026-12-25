@@ -120,16 +120,58 @@ Priorités : **M** = indispensable, **S** = souhaitable, **C** = si le temps le 
 
 **CAL-5 (M)** — Je veux être **averti des incompatibilités**, afin d'éviter d'acheter des pièces qui ne vont pas ensemble.
 Contrôles minimum (chacun avec un message en français simple et la raison) :
-1. Hélices plus grandes que ce que le châssis accepte.
+1. Hélices plus grandes que ce que le châssis accepte (règle exacte ci-dessous).
 2. Entraxe des trous moteur différent de celui des bras du châssis.
 3. Entraxe de la pile FC/ESC différent de celui du châssis.
 4. Courant maximal de l'ESC inférieur au courant maximal du moteur + 20 % de marge.
 5. Nombre d'éléments de la batterie (S) hors de la plage acceptée par l'ESC, le FC, le VTX ou le moteur.
 6. KV trop élevé pour la tension et la taille d'hélice (risque de surchauffe), selon le tableau de repères de la section « 7 bis. Repères KV » (ex. 5 pouces : environ 1700–2100 KV en 6S, 2300–2700 KV en 4S). Sans repère pour la combinaison : « non vérifié ».
-7. Taille de caméra (nano / micro / standard) non prévue par le châssis.
+7. Taille de caméra (nano / micro / 20 mm / mini / standard) non prévue par le châssis (règle exacte ci-dessous).
 8. Décharge maximale de la batterie (capacité × C) inférieure au courant maximal total estimé.
 - Chaque alerte a un niveau : « bloquant probable » (rouge) ou « à vérifier » (orange). Aucune n'empêche d'enregistrer (principe 4).
 - Si une donnée manque pour un contrôle, le contrôle est marqué « non vérifié » (et pas « OK »).
+
+**Contrôle 1, hélice et châssis** (PO, 2026-12-25). Deux données différentes : le **maximum annoncé** par le fabricant (`helice_max_po`) et la **taille conseillée** ou nominale (« 5" », `helice_conseillee_po`). Des châssis vendus comme « 5 pouces » annoncent un maximum de 5,1 pouces [F] ; les seuils sont des choix du projet [P]. Écart = (hélice − taille du châssis) ÷ taille du châssis, limites comprises.
+
+| Donnée du châssis | Écart | Résultat |
+|---|---|---|
+| Maximum annoncé (prioritaire) | 0 % ou moins | OK |
+| | jusqu'à 3 % | orange `cal.helice.orange_max` |
+| | plus de 3 % | rouge `cal.helice.rouge_max` |
+| Taille conseillée seulement | 0 % ou moins | OK |
+| | jusqu'à 3 % | non vérifié `cal.helice.non_verifie_conseillee` |
+| | jusqu'à 10 % | orange `cal.helice.orange_conseillee` |
+| | plus de 10 % | rouge `cal.helice.rouge_conseillee` |
+| Aucune, ou diamètre d'hélice inconnu | – | non vérifié `cal.helice.non_verifie` |
+
+| Clé | Texte exact |
+|---|---|
+| `cal.helice.orange_max` | Tes hélices ({helice} pouces) dépassent un peu le maximum annoncé pour ce châssis ({chassis} pouces). Vérifie qu'elles ne touchent ni le châssis ni les autres hélices. |
+| `cal.helice.rouge_max` | Tes hélices ({helice} pouces) sont plus grandes que le maximum annoncé pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.non_verifie_conseillee` | Le fabricant du châssis annonce une taille de {chassis} pouces, sans maximum précis, et tes hélices mesurent {helice} pouces. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié. |
+| `cal.helice.orange_conseillee` | Tes hélices ({helice} pouces) sont plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Vérifie auprès du fabricant qu'elles passent. |
+| `cal.helice.rouge_conseillee` | Tes hélices ({helice} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.non_verifie` | Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié. |
+
+**Contrôle 7, caméra et châssis** (PO, 2026-12-25). Largeur = distance entre les trous de fixation des deux côtés. Largeurs nominales [F] : nano 14 mm, micro 19 mm, « 20 mm » (DJI O4 Pro), mini 21 mm, standard 28 mm. Une caméra plus étroite se monte avec un adaptateur [F]. Seuils et niveaux [P]. On compare les largeurs nominales des formats :
+
+| Cas | Résultat |
+|---|---|
+| Format dans la liste acceptée par le châssis | OK |
+| Sinon, plus étroite que le plus grand format accepté | orange `cal.camera.adaptateur` |
+| Sinon, plus large de 1 mm au plus | orange `cal.camera.serree` |
+| Sinon, plus large de plus de 1 mm | rouge `cal.camera.trop_large` |
+| Format de la caméra ou formats du châssis inconnus | non vérifié |
+
+| Clé | Texte exact |
+|---|---|
+| `cal.camera.adaptateur` | Caméra {camera} plus étroite que ce que prévoit le châssis ({chassis}). Il faudra sans doute un adaptateur ou des cales : vérifie qu'il en existe pour ce châssis. |
+| `cal.camera.serree` | Caméra {camera} un peu plus large que ce que prévoit le châssis ({chassis}). Elle peut ne pas entrer : vérifie la largeur acceptée sur la fiche du châssis. |
+| `cal.camera.trop_large` | Caméra {camera} trop large pour ce châssis ({chassis}). Choisis une caméra plus étroite ou un autre châssis. |
+| `cal.camera.non_verifie_camera` | Donnée manquante : taille de la caméra. Contrôle non vérifié. |
+| `cal.format_camera.nano` / `.micro` / `.20mm` / `.mini` / `.standard` | nano (14 mm) / micro (19 mm) / 20 mm / mini (21 mm) / standard (28 mm) |
+
+Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `docs/design/identite.md` §8.
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 
@@ -247,7 +289,7 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
 
 **Formules (version simple, expliquée dans l'appli)**
 1. *Poids total* = somme des poids (+ divers).
-2. *Poussée maximale* = 4 × poussée d'un moteur avec cette hélice et cette tension (lue dans le tableau de poussée ; si la combinaison exacte manque, valeur la plus proche signalée comme « approchée »).
+2. *Poussée maximale* = 4 × poussée d'un moteur avec cette hélice et cette tension (lue dans le tableau de poussée ; si la combinaison exacte manque, valeur la plus proche signalée comme « approchée », dans les limites ci-dessous). La valeur saisie par le pilote passe avant le tableau : c'est la poussée d'**un seul** moteur.
 3. *Rapport poussée/poids* = poussée maximale ÷ poids total.
 4. *Temps de vol* (minutes) = capacité utilisable (Ah) ÷ courant moyen (A) × 60, avec :
    - capacité utilisable ≈ 80 % de la capacité (on ne vide pas une lipo) ;
@@ -255,6 +297,21 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
    - Si aucun tableau de poussée n'est connu : repli grossier par puissance moyenne par kilo (ex. 170 W/kg pour du vol calme), affiché comme « très approximatif ».
 5. *Vitesse moteur à vide* ≈ KV × tension (sert au contrôle « KV trop élevé »).
 6. *Courant maximal total* ≈ 4 × courant maximal moteur (sert aux contrôles ESC et batterie).
+
+**Limites de la poussée approchée** (PO, 2026-12-25) [P]
+
+Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces conditions sont remplies ; sinon la poussée est « manquante » et l'appli propose de la saisir.
+
+| Grandeur | Écart maximal (limite comprise) | Exemple accepté | Exemple refusé |
+|---|---|---|---|
+| Nombre d'éléments (S) | aucun | 6S pour 6S | 4S pour 6S |
+| Diamètre | 4 % du diamètre de l'hélice du build | 5,0 pour 5,1 pouces ; 32 pour 31 mm | 3 pour 3,5 pouces ; 35 pour 31 mm |
+| Pas | 15 % du pas de l'hélice du build | 4,1 pour 3,6 pouces | 4,3 pour 3,6 pouces |
+| Nombre de pales | aucun | 3 pour 3 | 2 pour 3 |
+
+- Écarts en pourcentage, et non en pouces, pour valoir aussi bien sur un whoop que sur un 5 pouces. Diamètres en mm convertis en pouces, arrondis à deux décimales (31 mm = 1,22 ; 40 mm = 1,57).
+- Pourquoi si peu sur le diamètre : à vitesse de rotation égale, la poussée varie comme le diamètre puissance 4, avec un coefficient qui dépend du dessin de l'hélice [F] (cours du MIT, voir `docs/sources.md`). 4 % de diamètre représentent donc déjà environ 17 % de poussée. Les seuils eux-mêmes sont un choix du projet [P].
+- Pas ou nombre de pales inconnu pour l'hélice du build : la condition n'est pas vérifiable, le résultat est « approchée » au mieux et la donnée manquante est citée. Diamètre inconnu : poussée « manquante ».
 
 **Limites à afficher** : vent, température, âge de la batterie, style de pilotage et poids réel changent beaucoup le résultat. Le temps de vol réel (version suivante, VOL-3) servira à recaler l'estimation pour chaque quad.
 

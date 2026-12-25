@@ -44,6 +44,19 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
 | `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
 
+### Moteur : poids, prix, poussée, rapport (ticket 002)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/calcul/poids.test.ts` | poids avec et sans batterie, 4 moteurs et 4 hélices, poids ou pièce manquants |
+| `src/domaine/calcul/prix.test.ts` | somme en centimes, prix incomplet, aucun prix connu |
+| `src/domaine/calcul/poussee.test.ts` | exacte, approchée (17 exemples du PO), saisie, manquante |
+| `src/domaine/calcul/rapport.test.ts` | rapport, étiquettes et bornes 2, 3, 5, 8 |
+| `src/domaine/parametres.test.ts` | seuils poussée/poids et écarts d'hélice |
+| `tests/domaine/moteur-builds.test.ts` | builds 3,5 pouces et whoop calculés à la main, limites de 4 % et 15 % des deux côtés, données absurdes (R1, R2) |
+| `tests/domaine/catalogue-assignable.test.ts` | pièces du vrai catalogue assignables à `Piece`, sans champ inconnu (contrôle par `npm run typecheck`), et comptées dans un build |
+| `tests/i18n/textes-calcul.test.ts` | chaque clé rendue par le moteur existe et s'affiche sans trou |
+| `tests/outillage/regle-domaine-pur.test.ts` | complété : `react-i18next`, `require()` et `import()` refusés dans `src/domaine` |
+
 ### Règles batteries (ticket 010)
 | Fichier | Ce qui est vérifié |
 |---|---|
