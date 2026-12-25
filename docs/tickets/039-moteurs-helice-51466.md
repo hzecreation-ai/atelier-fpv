@@ -82,3 +82,7 @@ Types et lint sans erreur ; 70 suites, 3 273 tests verts ; `expo-doctor` 20/20 ;
 - [x] Code posé sur les deux AF2406-X seulement ; un test le vérifie.
 
 Vérifications : types et lint sans erreur, 70 suites, 3 276 tests verts, `expo-doctor` 20/20, construction Android et iOS réussie. Premier passage, lancé en même temps que la construction : un test de `tests/ui/appli.test.tsx` a dépassé son délai de 5 s ; vert rejoué seul, puis dans la suite complète.
+
+### Complément du PO (2026-12-25) [P]
+- **Socle de l'AF2406-X : confirmé.** Réserve, code et poids de 35,1 g gardés, le poids du socle étant bien publié (2,1 g). L'écart possible, 8,4 g par quad, reste sous notre seuil de 10 g : c'est le montage qui justifie la réserve. Ne pas ajouter 2,1 g à 35,1 g, le socle y est peut-être déjà compté.
+- **Mot « acheter » (D20)** : `cat.reserve.piece_arretee` devient « Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu ne l'as pas déjà, vérifie d'abord qu'elle se trouve encore. » C'était le seul texte de l'appli concerné ; `cal.prix.*` vise le prix saisi par le pilote et ne change pas.
