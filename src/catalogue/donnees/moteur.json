@@ -1116,7 +1116,6 @@
         "taille": "0702",
         "kv": 30000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 5.15,
         "s_max": 1,
         "poussee": [
           {
@@ -1141,7 +1140,7 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/betafpv-0702-ii-brushless-motor-set-30000kv-4-pcs",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec connecteur. Courant maximal relevé au tableau. La ligne du tableau dit « 0702SE II 30000KV » sous le titre « 0702 II 30000KV ».",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Poids avec connecteur. Courant maximal non annoncé : non rempli (5,15 A au plus fort de l’essai). La ligne du tableau dit « 0702SE II 30000KV » sous le titre « 0702 II 30000KV ».",
         "verifie_le": "2026-12-25"
       }
     },
