@@ -113,7 +113,6 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Plages KV par taille d'hélice et S (section 7 bis) | voir tableau 7 bis | [F] | Oscar Liang, tableau hélice / moteur / KV / S | à créer (CAL-5) | non |
 | Seuils d'alerte KV | orange au-dessus du haut de la plage ; rouge au-dessus de + 25 % | [P] | choix du projet | à créer (CAL-5) | non |
 | Repères KV en 2 et 2,5 pouces, 4S | 2 pouces : 5 000 à 6 000, rouge au-dessus de 7 500 ; 2,5 pouces : 4 500 à 5 000, rouge au-dessus de 6 300 | [F] plages, [P] seuils, diamètres et application du 2,5 pouces sans conduit | Oscar Liang, même tableau (à relire par une personne) ; la plage de 2,5 pouces est donnée pour un cinewhoop | 041-11 (CAL-5) | non |
-| Repère KV, hélice de 7 pouces en 6S | 980 à 1 300 KV ; orange au-dessus de 1 300, rouge au-dessus de 1 600 | [F] plage, à relire par une personne ; [P] seuils | Oscar Liang, tableau hélice / moteur / KV / S ; aucune fiche de fabricant lue pour la confirmer | 041-14a (CAL-5) | non |
 | Tension de stockage affichée | ≈ 3,8 V par élément (lipo), sinon valeur du fabricant | [F] | iFlight, Grepow, HobbyKing | à créer (BAT-5) | non |
 | Délai du rappel de stockage | 2 jours par défaut (D12), réglable de 1 à 7 jours | [P] | décision du porteur (défaut) ; bornes : choix du projet | 010, 027 (BAT-5) | non |
 | Heure du rappel de stockage | 18 h locale ; heure de l'échéance entre 18 h et 21 h ; après 21 h, lendemain 18 h | [P] | choix du projet | 010, 027 (BAT-5) | non |
