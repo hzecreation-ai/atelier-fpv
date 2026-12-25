@@ -14,6 +14,314 @@
         "url": "https://geprc.com/product/geprc-elrs-nano-receiver/",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "recepteur-geprc-elrs-nano-2-4g-pa100",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano 2.4G PA100",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-nano-2-4g-pa100-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-nano-915m-v3",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano 915M V3",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.9,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-nano-915m-v3-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-nano-915m-pa500",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano 915M PA500",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.9,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-nano-915m-pa500-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-nano-dual-2-4g-true-diversity",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano DUAL 2.4G True Diversity",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.1,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-nano-dual-2-4g-c3-true-diversity-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-nano-915m-2-4g-dual-band",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano 915M/2.4G Dual-Band",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.95,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-nano-915m-2-4g-dual-band-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-915m-2-4g-c3-gemini-xrossband",
+      "categorie": "recepteur",
+      "nom": "ELRS 915M/2.4G C3 Gemini Xrossband",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.6,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-915m-2-4g-c3-gemini-xrossband-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-geprc-elrs-dual-915m-diversity",
+      "categorie": "recepteur",
+      "nom": "ELRS DUAL 915M Diversity",
+      "marque": "GEPRC",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-elrs-dual-915m-diversity-receiver/",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-iflight-elrs-nano",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/ExpressLRS-ELRS-Nano-Receiver-Pro2098",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-iflight-elrs-500mw",
+      "categorie": "recepteur",
+      "nom": "ELRS 500mW",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.8,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/ExpressLRS-ELRS-500mW-Receiver-Pro2164",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-iflight-elrs-diversity-2-4g-250mw",
+      "categorie": "recepteur",
+      "nom": "ELRS Diversity 2.4G 250mW",
+      "marque": "iFlight",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 3.3,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/ExpressLRS-ELRS-Diversity-Receiver-Pro2159",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-elrs-es4",
+      "categorie": "recepteur",
+      "nom": "ELRS ES4",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.76,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/elrs-es4-receiver",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-tbs-crossfire-nano-rx",
+      "categorie": "recepteur",
+      "nom": "Crossfire Nano RX",
+      "marque": "TBS",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/tbs-crossfire-nano-rx",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-foxeer-elrs-2-4g-lna",
+      "categorie": "recepteur",
+      "nom": "ELRS 2.4G LNA",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-elrs-2-4g-receiver-lna-g-464",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-foxeer-elrs-lite-2-4g",
+      "categorie": "recepteur",
+      "nom": "ELRS Lite 2.4G",
+      "marque": "Foxeer",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.foxeer.com/foxeer-elrs-lite-2-4g-receiver-g-463",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-rp2",
+      "categorie": "recepteur",
+      "nom": "RP2",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.55,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/radiomaster-rp2-elrs-2-4ghz-nano-receiver-w-ceramic-antenna",
+        "remarque": "Poids avec antenne intégrée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-rp4td",
+      "categorie": "recepteur",
+      "nom": "RP4TD",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.4,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/radiomaster-rp4td-elrs-2-4ghz-diversity-receiver",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-xr1",
+      "categorie": "recepteur",
+      "nom": "XR1",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/radiomasterxr1-nano-multi-frequency-expresslrs-receiver-choose-antenna-1",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-xr2",
+      "categorie": "recepteur",
+      "nom": "XR2",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.8,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/radiomaster-xr2-nano-2-4ghz-expresslrs-receiver-w-ceramic-antenna",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-radiomaster-xr3",
+      "categorie": "recepteur",
+      "nom": "XR3",
+      "marque": "RadioMaster",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.3,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/radiomasterxr3-nano-multi-frequency-antenna-diversity-expresslrs-receiver-choose-antenna",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-betafpv-elrs-nano-2-4g",
+      "categorie": "recepteur",
+      "nom": "ELRS Nano 2.4G",
+      "marque": "BETAFPV",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 0.7,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-elrs-nano-receiver-2-4ghz",
+        "remarque": "Poids du récepteur seul.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "recepteur-happymodel-es900-dual-rx",
+      "categorie": "recepteur",
+      "nom": "ES900 Dual RX",
+      "marque": "HappyModel",
+      "classes": ["5po", "3.5po"],
+      "poids_g": 1.5,
+      "caracteristiques": {},
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.happymodel.cn/index.php/2023/07/29/es900-dual-rx-elrs-diversity-receiver-915mhz-868mhz-long-range-receiver/",
+        "remarque": "Poids sans antenne.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }
