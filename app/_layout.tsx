@@ -64,6 +64,7 @@ function Navigation() {
           {/* Le glissement de retour de l'iPhone fermerait le formulaire sans demander. */}
           <Stack.Screen name="catalogue/ajouter" options={{ gestureEnabled: false }} />
           <Stack.Screen name="catalogue/modifier/[id]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="build/[id]" />
         </Stack.Protected>
         <Stack.Protected guard={__DEV__} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="demonstration" />

@@ -78,7 +78,7 @@ Ceux du §5.3 de la maquette, mot pour mot, plus `cal.liste.titre` et `cal.liste
 - **Référence posée** : identifiant du catalogue pour une pièce du catalogue, corrigée ou non ; `perso` seulement pour une pièce ajoutée.
 - **Pièce introuvable ou illisible** : le build résolu (042) la signale par rôle au lieu d'échouer, et **garde sa ligne** avec une pièce vide. L'écran ne la retire pas et n'affiche pas « Intégré à… » à sa place, même si une carte couvre ce rôle : sinon le faux « ok » B1 du 038 revient.
 - **Liste des builds** : lire les pièces de tous les builds en une requête (méthode à ajouter au dépôt), pas une par build ; « à choisir » utilise `rolesCouverts` du 034.
-- **Dupliquer** : méthode du dépôt, dans une seule transaction. Copier la ligne entière, sauf identifiant, nom et dates : le 046 y ajoute une colonne.
+- **Dupliquer** : méthode du dépôt, dans une seule transaction. Copier la ligne entière, sauf identifiant, nom et dates : le 047 y ajoute une colonne.
 - **Annuler** : reposer l'ancienne référence, ou les mêmes nom, poids et quantité pour un divers. Pas de suppression différée : chaque geste est déjà écrit.
 - **Build laissé vide** : effacé en quittant l'écran s'il a été créé pendant cette visite, sans pièce ni nom changé. Après un arrêt brutal, la liste efface à son ouverture ceux qui n'ont aucune ligne et dont `modifie_le` égale `cree_le`, donc jamais touchés.
 
