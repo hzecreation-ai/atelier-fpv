@@ -597,7 +597,7 @@
       "categorie": "recepteur",
       "nom": "SuperX Mono ELRS",
       "marque": "BETAFPV",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 0.82,
       "caracteristiques": {},
       "source": {

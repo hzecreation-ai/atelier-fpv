@@ -1710,7 +1710,7 @@
       "categorie": "chassis",
       "nom": "Master3X, tête injectée",
       "marque": "SpeedyBee",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "3po"],
       "poids_g": 93,
       "caracteristiques": {
         "helice_max_po": 3.6,
@@ -2015,7 +2015,7 @@
       "categorie": "chassis",
       "nom": "SmolYeet35 V2",
       "marque": "RVS",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "3po"],
       "poids_g": 51,
       "caracteristiques": {
         "helice_max_po": 3.5,

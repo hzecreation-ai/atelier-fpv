@@ -53,7 +53,10 @@ it('a, pour chaque batterie, une énergie plausible pour son poids : 95 à 185 W
 it('écrit LiHV ou HV dans le nom des seules batteries du lot vendues comme telles', () => {
   const lot = BATTERIES.filter((p) => ['BETAFPV', 'BosLipo', 'CNHL', 'Flywoo', 'GNB', 'Zeee', 'TheFPV', 'SLS', 'SMC'].includes(String(p.marque)));
   expect(lot.filter((p) => /HV/.test(p.nom)).map((p) => p.id).sort()).toEqual([
+    'batterie-betafpv-lava-4s-lihv-550-75c',
     'batterie-cnhl-lightning-4s-lihv-750-120c',
+    'batterie-cnhl-ministar-4s-lihv-450-70c',
+    'batterie-cnhl-ministar-4s-lihv-550-150c',
     'batterie-cnhl-ministar-4s-lihv-550-70c',
     'batterie-flywoo-explorer-4s-hv-900-80c',
     'batterie-gnb-4s-lihv-650-120c',

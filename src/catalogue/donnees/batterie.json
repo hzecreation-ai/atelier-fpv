@@ -518,7 +518,7 @@
       "categorie": "batterie",
       "nom": "R-Line 4S 750 mAh 95C",
       "marque": "Tattu",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "3po"],
       "poids_g": 84,
       "caracteristiques": {
         "s": 4,
@@ -678,7 +678,7 @@
       "categorie": "batterie",
       "nom": "R-Line V5 6S 1050 mAh 150C",
       "marque": "Tattu",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "3po"],
       "poids_g": 186,
       "caracteristiques": {
         "s": 6,
@@ -735,7 +735,7 @@
       "categorie": "batterie",
       "nom": "4S LiHV 720 mAh 100C",
       "marque": "GEPRC",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "2po", "2.5po", "3po"],
       "poids_g": 72,
       "caracteristiques": {
         "s": 4,
@@ -791,7 +791,7 @@
       "categorie": "batterie",
       "nom": "4S LiHV 1100 mAh 110C",
       "marque": "GEPRC",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "3po"],
       "poids_g": 120,
       "caracteristiques": {
         "s": 4,
@@ -809,7 +809,7 @@
       "categorie": "batterie",
       "nom": "6S LiHV 1100 mAh 60C",
       "marque": "GEPRC",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "3po"],
       "poids_g": 136.6,
       "caracteristiques": {
         "s": 6,
@@ -1314,7 +1314,7 @@
       "categorie": "batterie",
       "nom": "R-Line V5 6S 850 mAh 150C",
       "marque": "Tattu",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 145,
       "caracteristiques": {
         "s": 6,
@@ -1594,7 +1594,7 @@
       "categorie": "batterie",
       "nom": "6S LiHV 1550 mAh 60C",
       "marque": "GEPRC",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 193,
       "caracteristiques": {
         "s": 6,
@@ -2028,7 +2028,7 @@
       "categorie": "batterie",
       "nom": "Black 4S 1100 mAh 100C",
       "marque": "CNHL",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "2.5po"],
       "poids_g": 146,
       "caracteristiques": {
         "s": 4,
@@ -2088,7 +2088,7 @@
       "categorie": "batterie",
       "nom": "Black V2 4S 1100 mAh 130C",
       "marque": "CNHL",
-      "classes": ["3.5po"],
+      "classes": ["3.5po", "2.5po"],
       "poids_g": 140,
       "caracteristiques": {
         "s": 4,
@@ -3035,7 +3035,7 @@
       "categorie": "batterie",
       "nom": "4S 850 mAh 75C",
       "marque": "BETAFPV",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 101.94,
       "caracteristiques": {
         "s": 4,
@@ -3266,7 +3266,7 @@
       "categorie": "batterie",
       "nom": "P7 6S 650 mAh 95C",
       "marque": "BosLipo",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 106,
       "caracteristiques": {
         "s": 6,
@@ -4253,7 +4253,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-650mah-2s-95c-7-6v-hv-lipo-battery-long-pack-with-xt30-plug/",
         "urls_complementaires": ["https://genstattu.com/2-3-inch-quad-batteries/"],
-        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids. Aucune taille annoncée ; classée comme la Tattu R-Line 2S HV 550 mAh (PO, 041-12).",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -4274,7 +4274,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-750mah-2s-95c-7-6v-hv-lipo-battery-xt30-plug-fpv-classic/",
         "urls_complementaires": ["https://genstattu.com/2-3-inch-quad-batteries/"],
-        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids. Aucune taille annoncée ; classée comme la Tattu R-Line 2S HV 550 mAh (PO, 041-12).",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -4282,7 +4282,7 @@
     {
       "id": "batterie-tattu-4s-hv-450-95c",
       "categorie": "batterie",
-      "nom": "4S LiHV 450 mAh 95C",
+      "nom": "4S HV 450 mAh 95C long",
       "marque": "Tattu",
       "classes": ["2po", "2.5po", "3po"],
       "poids_g": 49,
@@ -4295,7 +4295,7 @@
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-450mah-4s-95c-15-2v-hv-lipo-battery-pack-with-xt30-plug-long-size/",
         "urls_complementaires": ["https://genstattu.com/2-3-inch-quad-batteries/"],
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Aucune taille annoncée ; classée comme la GEPRC 4S LiHV 530 mAh (PO, 041-12).",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -4317,6 +4317,259 @@
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-battery-850mah-4s-14-8v-120c",
         "remarque": "Poids annoncé à ± 10 g.",
         "reserves": ["poids_a_10g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-450-150c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 450 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 50,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 450,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-ministar-450mah-4s-150c-lipo-xt30",
+        "remarque": "Poids approximatif annoncé par le fabricant. Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-450-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 450 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 62,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 450,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-450mah-14-8v-4s-70c-lipo-battery-with-xt30-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant. Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-lihv-450-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S LiHV 450 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 59,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 450,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/3-packs-cnhl-lihv-ministar-450mah-v-4s-70c-lipo-battery-with-xt30u",
+        "remarque": "Poids approximatif annoncé par le fabricant. Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-lihv-550-150c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S LiHV 550 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 58,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 550,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/3-packs-cnhl-ministar-hv-550mah-4s-150c-xt30",
+        "remarque": "Poids approximatif annoncé par le fabricant. Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-4s-450-75c",
+      "categorie": "batterie",
+      "nom": "4S 450 mAh 75C",
+      "marque": "Tattu",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 55,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 450,
+        "c": 75
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-450mah-14-8v-75c-4s1p-lipo-battery-pack-with-xt30-plug.html",
+        "remarque": "Poids net annoncé à ± 20 g. Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-4s-450-75c-long",
+      "categorie": "batterie",
+      "nom": "4S 450 mAh 75C long",
+      "marque": "Tattu",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 58,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 450,
+        "c": 75
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/ta-75c-450-4s1p-l-xt30.html",
+        "remarque": "Poids net annoncé à ± 20 g. Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tbs-graphene-4s-380-80c",
+      "categorie": "batterie",
+      "nom": "Graphene 4S 380 mAh 80C",
+      "marque": "TBS",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 42,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 380,
+        "c": 80
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.team-blacksheep.com/product/tbs-380-4s",
+        "remarque": "Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-4s-lihv-550-75c",
+      "categorie": "batterie",
+      "nom": "LAVA 4S LiHV 550 mAh 75C",
+      "marque": "BETAFPV",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 56.5,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 550,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/lava-4s-550mah-75c-battery-2pcs",
+        "remarque": "Aucune taille annoncée ; classée comme la CNHL MiniStar 4S LiHV 550 mAh 70C (PO, 041-12).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-4s-750-95c",
+      "categorie": "batterie",
+      "nom": "4S 750 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 81.74,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 750,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/betafpv-750mah-4s-95c-lipo-battery-2pcs",
+        "remarque": "Aucune taille annoncée ; classée comme la CNHL Lightning 4S LiHV 750 mAh (PO, 041-12).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-bt3-0-2s-lihv-550-75c",
+      "categorie": "batterie",
+      "nom": "LAVA BT3.0 2S LiHV 550 mAh 75C",
+      "marque": "BETAFPV",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 29,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 550,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/betafpv-bt3-0-550mah-2s-battery-pack-of-2",
+        "remarque": "Aucune taille annoncée ; classée comme les Tattu 2S 550 et 650 mAh (PO, 041-12).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-hv-2s-550-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar HV 2S 550 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 35,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 550,
+        "c": 70
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/3x-cnhl-ministar-hv-550mah-7-6v-2s-70c-lipo-battery-xt30",
+        "remarque": "Poids avec câble et prise. Aucune taille annoncée ; classée comme les Tattu 2S 550 et 650 mAh (PO, 041-12).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-auline-2s-500-80c",
+      "categorie": "batterie",
+      "nom": "2S 500 mAh 80C",
+      "marque": "Auline",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 35.3,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 500,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/auline-500mah-2s-7-4v-80c-xt30-lipo-battery-2-pack",
+        "remarque": "Aucune taille annoncée ; classée comme les Tattu 2S 550 et 650 mAh (PO, 041-12).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-flywoo-explorer-2s-hv-550-80c",
+      "categorie": "batterie",
+      "nom": "Explorer 2S HV 550 mAh 80C",
+      "marque": "Flywoo",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 26.5,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 550,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/2pc-explorer-550mah-hv-2s-80c-lipo-battery-for-micro-quad-xt30",
+        "remarque": "Aucune taille annoncée ; classée comme les Tattu 2S 550 et 650 mAh (PO, 041-12).",
         "verifie_le": "2026-12-25"
       }
     }
