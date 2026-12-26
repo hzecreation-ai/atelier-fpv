@@ -26,3 +26,32 @@ Les lignes d'une même liste ou d'un même groupe se touchent aussi : c'est voul
 ## Critères
 - [ ] Chaque paire du tableau a 8 au moins, à 320 police × 2 et à 412.
 - [ ] Test `BUG-034` de `tests/ui/accessibilite.test.tsx` passé de `it.failing` à `it`.
+
+## Décision du designer (2026-12-26)
+
+**8 partout, d'accord.** La mise en page tient : le contenu descend de 4 à 8 par endroit, rien ne change de ligne.
+
+| Fichier, style | Changement |
+|---|---|
+| `app/build/[id]/valider.tsx`, `liens` | ajouter `rowGap: ESPACES.esp2` |
+| `src/ui/composants/ChampDate.tsx`, « Effacer la date » | l'entourer d'une vue avec `marginVertical: ESPACES.esp2` : 8 avec la date au-dessus, 8 avec la ligne suivante |
+| `src/ui/batteries/OutilsListe.tsx`, `outils` | ajouter `rowGap: ESPACES.esp2`, pour le cas où « Ajouter » passe sous « Tri » |
+| `app/(onglets)/batteries.tsx`, `tete` | ajouter `paddingBottom: ESPACES.esp2`, avant la première batterie |
+| `src/ui/batteries/ListeACocher.tsx`, « Tout choisir » | l'entourer d'une vue avec `marginBottom: ESPACES.esp2` |
+| `src/ui/catalogue/FiltreTaille.tsx`, `outils` | `rowGap` de `esp1` à `esp2` |
+| `src/ui/builds/ListeChoix.tsx`, `entete` | `paddingBottom` de `esp1` à `esp2` |
+| `app/catalogue/[categorie].tsx`, `entete` | `paddingBottom` de `esp1` à `esp2` : même en-tête que « Choisir une pièce », les deux restent identiques |
+
+`ChampDate` sert à plusieurs formulaires : l'écart y change partout, c'est voulu.
+
+### Barre « Tri » et « Ajouter » de Batteries
+Mesures prises sur les captures :
+- **412, police normale** : les deux mots sont aux deux bords, loin l'un de l'autre. Seule la liste descend de 8.
+- **320, police × 2** : « Tri : état » (147 environ) + 12 + « Ajouter » (115 environ) = 274 sur 280 disponibles. Ils tiennent sur une ligne, de peu. L'écart horizontal reste à `esp3`.
+- « Tri : cycles » et « Tri : date d'achat » sont plus longs : à 320 et police × 2, « Ajouter » peut passer dessous, à gauche. C'est accepté, et le `rowGap` donne alors les 8 demandés.
+- Tri ouvert : le groupe reste à 12 sous la barre, puis 8 de plus avant la première batterie.
+
+### Critères ajoutés
+- [ ] Batteries à 320, police × 2, avec chacun des trois tris : 8 au moins entre « Tri » et « Ajouter », et aucun mot coupé.
+- [ ] Batteries à 412 et 320, sous les actions du haut : 8 au moins entre la dernière zone de la barre du haut et « Tri ».
+- [ ] Lignes d'une même liste : toujours collées, séparées par leur filet.

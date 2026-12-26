@@ -27,3 +27,62 @@ Pendant 6 s. **Avec un lecteur d'écran, jusqu'à l'action suivante** : quelqu'u
 - [ ] À 360 et 412 en police normale, rien ne change.
 
 Pas de test reproducteur : Jest ne calcule pas la mise en page. À vérifier par capture.
+
+## Décision du designer (2026-12-26)
+
+**La piste 1 seule ne suffit pas.** Mesures prises sur la capture (320 × 640, police × 2, sans les zones système) :
+
+| Élément | Haut | Bas |
+|---|---|---|
+| « +1 cycle », une fois le cycle noté | 383 | 495 |
+| Bouton fixe « Scanner la suivante », marges comprises | 500 | 640 |
+| Bandeau actuel (311 de haut), s'il était posé à 8 du bas | 321 | 632 |
+
+Il couvrirait encore tout « +1 cycle ». Il faut donc **les deux pistes** : bandeau en bas **et** texte affiché plus court. Aucun nouveau texte affiché : les versions courtes existent déjà.
+
+### 1. Place
+- Nouvelle option de `confirmer` : `surPied: true`. Elle n'agit que si `fontScale >= POLICE_AGRANDIE` (1,3), le même seuil que l'empilement des boutons.
+- Effet : `bottom` = zone système du bas + `ESPACES.esp2`, par-dessus le bouton fixe.
+- Elle ne vaut que sur l'écran d'où part la confirmation (`adresse === adresseDepart`). Après un changement d'écran, la place habituelle s'applique : au-dessus des onglets ou du bouton fixe.
+- À passer par **toutes** les confirmations de la fiche batterie : `useCycles.ts` et `BoutonCharge.tsx`.
+
+### 2. Texte affiché
+Nouvelle option `court` : affiché à la place de `texte` à partir de la même taille de police. Le texte complet reste celui de `accessibilityLabel` et de l'annonce.
+
+| Texte complet, lu | `court`, affiché en police agrandie |
+|---|---|
+| `bat.fiche.cycle_note_plus_chargee` | `bat.fiche.cycle_note` : « Cycle 5 noté » |
+| `bat.fiche.cycle_retire_chargee` | `bat.fiche.cycle_retire` : « Cycle retiré » |
+
+Rien n'est perdu : la ligne « Chargée » et le bouton « Marquer chargée » de la fiche montrent déjà le changement.
+
+**Exception voulue** : `cycle_note_refus` et `cycle_note_refus_plus_chargee` restent entiers, car ils annoncent une valeur perdue qui n'est écrite nulle part ailleurs. Dans ce cas rare, le bandeau monte et peut couvrir « +1 cycle » pendant 6 s. Les messages d'échec (`erreur_cycle`, `erreur_retrait`) restent entiers aussi ; ils prennent environ trois lignes et peuvent mordre sur le bas de « +1 cycle ».
+
+Hauteur attendue de « Cycle 5 noté » avec « Annuler » dessous : 120 environ, donc de 512 à 632. « +1 cycle » reste entièrement libre.
+
+### 3. « Annuler »
+- Toujours en bas à droite du bandeau, zone 48 × 96, sans effet la première seconde : inchangé.
+- Il tombe alors dans la zone du bouton fixe. Le nouvel emplacement de « +1 cycle » n'y est jamais, sans défilement.
+- La seule position ne garantit pas tout : au **premier** cycle, le bouton fixe n'existe pas encore, et la ligne « Chargée » qui disparaît fait remonter « +1 cycle ». Le doigt peut donc être encore près du bas. C'est la seconde sans effet qui protège ce cas : ne pas la raccourcir.
+- C'est aussi pourquoi `surPied` est réservé à la fiche batterie. Ailleurs, un bouton fixe peut lui-même déclencher la confirmation, et « Annuler » viendrait sous le doigt.
+
+### 4. Autres écrans
+Rien ne change : au-dessus des onglets ou du bouton fixe, texte entier. Aucun n'a un geste répété comme « +1 cycle », et le bandeau part au bout de 6 s.
+
+### 5. Lecteur d'écran, sur tous les écrans
+Le bandeau reste jusqu'à l'action suivante. Il faut donc pouvoir le fermer, sinon il cache « Scanner la suivante » sans fin.
+- Lecteur actif seulement : le texte du bandeau devient un bouton (`accessibilityRole="button"`), qui ferme la confirmation comme la fin des 6 s (`onFermer`). Pas d'arrêt de plus : le texte en était déjà un. « Annuler » reste un bouton séparé.
+- Zone du texte : 48 de haut au moins.
+- Indice lu (`accessibilityHint`), nouvelle clé à faire relire par le `product-owner` : `commun.confirmation.fermer.a11y` = « Ferme ce message ».
+- Sans lecteur d'écran, le texte n'est pas un bouton.
+
+### Critères ajoutés
+- [ ] 320 × 640, police × 2, batterie chargée puis « +1 cycle » : « Cycle 5 noté » et « Annuler » sont affichés, le compteur et « +1 cycle » sont entièrement visibles. Même résultat avec « Cycle 128 noté ».
+- [ ] Même essai à police × 1,3 et × 1,5, puis avec « -1 » sur un cycle qui avait déchargé la batterie.
+- [ ] Le texte complet est lu et annoncé, même quand le texte court est affiché.
+- [ ] Valeur refusée au cycle d'avant : le message entier est affiché.
+- [ ] TalkBack : un double appui sur le texte ferme le bandeau et rend « Scanner la suivante » visible.
+- [ ] Quitter la fiche pendant la confirmation : elle reprend sa place habituelle sur l'écran suivant.
+- [ ] Police inférieure à × 1,3 : place et texte inchangés.
+
+Non vérifié sur appareil : les zones système du S25 Ultra réduisent la hauteur utile.

@@ -13,3 +13,24 @@
 ## Critères
 - [ ] TalkBack dit de quel réglage il s'agit en entrant dans chaque groupe, sans arrêt en plus sur le groupe.
 - [ ] Tests `BUG-036` de `tests/ui/accessibilite.test.tsx` passés de `it.failing` à `it`.
+
+## Décision du designer (2026-12-26), point 4
+
+Règle : le nom lu **commence par le texte affiché**, mot pour mot, puis précise si besoin. Textes à faire relire par le `product-owner`, puis à proposer au porteur.
+
+| Clé | Affiché | Lu aujourd'hui | Lu, proposé |
+|---|---|---|---|
+| `build.comparer.voir.a11y` | Voir ce build | Voir les résultats de {{nom}} | Voir ce build : {{nom}} |
+| `bat.fiche.moins_un.a11y` | -1 | Retirer un cycle pour corriger une erreur | -1, retirer un cycle pour corriger une erreur |
+
+**Même défaut trouvé sur le bouton principal**, absent du constat. « +1 cycle » se nomme « Ajouter un cycle. Batterie… ». Proposition, à corriger en même temps :
+
+| Clé | Affiché | Lu, proposé |
+|---|---|---|
+| `bat.fiche.bouton_cycle.a11y_one` | +1 cycle | +1 cycle. Batterie {{nom}}, {{n}} cycle. |
+| `bat.fiche.bouton_cycle.a11y_other` | +1 cycle | +1 cycle. Batterie {{nom}}, {{n}} cycles. |
+
+### Critères ajoutés
+- [ ] Le nom lu de ces trois boutons commence par leur texte affiché (test sur les clés de `fr.json`).
+- [ ] TalkBack dit « moins un » et « plus un cycle » de façon compréhensible. S'il saute le signe « - », le noter ici avant la fusion : la suite de la phrase dit quand même « retirer un cycle ».
+- [ ] Voice Access (Android) : « appuie sur Voir ce build » et « appuie sur plus un cycle » essayés sur le S25 Ultra, résultat noté ici.
