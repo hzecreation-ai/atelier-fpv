@@ -145,7 +145,8 @@ Règles :
 - Tous les nombres : `fontVariant: ['tabular-nums']`. La fonction `tnum` est dans les sources de Figtree, et React Native la transmet sur Android (vérifié dans les deux codes sources le 2026-12-25).
 - **Aucun texte en capitales** par style ; les sigles (ESC, KV) et les unités gardent leur écriture.
 - Nombres : virgule décimale, espace fine insécable pour les milliers (« 1 250 g »), formatés par `Intl` (architecture §11).
-- Police agrandie du téléphone respectée partout. Seuls `compteur`, `rapport` et `boutonCycle` sont plafonnés à `maxFontSizeMultiplier: 1.3`.
+- Police agrandie du téléphone respectée partout, sauf pour ce qui est déjà grand. `compteur`, `rapport` et `boutonCycle` sont plafonnés à × 1,3. Les titres aussi, pour ne pas couper un mot sur un petit écran (BUG-035, 2026-12-26) : `titre` au plus grand de 1,3 et 0,65 × l'agrandissement du téléphone, `titreSection` au plus grand de 1,75 et 0,875 × cet agrandissement. L'ordre `titre` > `titreSection` > `corps` est ainsi gardé à toutes les tailles. `valeur`, `corps` et `petit` n'ont pas de plafond.
+- Un numéro de batterie de 10 signes au plus ne se coupe pas : un signe invisible (U+2060) entoure son trait d'union, **à l'affichage seulement** (BUG-035). Figtree n'a pas le trait d'union insécable U+2011.
 
 ### 3.4 Espacements, rayons, tailles
 
@@ -159,7 +160,7 @@ Règles :
 | Rayon `scanner` (bouton « Scanner ») | 20 |
 | Rayon `commande` (bouton, champ, contrôle segmenté, confirmation) | 16 |
 | Rayon `petit` (segment, badge plein) | 12 |
-| Zone tactile minimale | **48 × 48**, 8 au moins entre deux zones |
+| Zone tactile minimale | **48 × 48**, 8 au moins entre deux zones ; les lignes d'une même liste ou d'un même groupe se touchent, séparées par un filet |
 | Hauteur minimale bouton / champ / ligne | **56** |
 | Hauteur minimale « Scanner » | **64** |
 | Hauteur minimale « +1 cycle » | **112**, pleine largeur |
@@ -187,7 +188,7 @@ Règles :
 - **Bloc « Gonflée »** : fond `rouge`, tout en `surPlein`, icône 40, titre, texte, ligne tactile de 56. Seul grand aplat rouge de l'appli.
 - **État de batterie** : voir §4.
 - **Contrôle segmenté** : fond `surface2`, segments de 48, segment actif en `texte` sur lequel le mot est en `fond`. Pas d'accent.
-- **Confirmation (snackbar)** : fond `texte`, texte `fond`, « Annuler » souligné (zone 48 × 96), sans effet pendant la première seconde (051), 6 s. Avec un lecteur d'écran actif, elle reste jusqu'à l'action suivante.
+- **Confirmation (snackbar)** : fond `texte`, texte `fond`, « Annuler » souligné (zone 48 × 96), sans effet pendant la première seconde (051), 6 s. Posée au-dessus des onglets ou du bouton fixe. Sur la fiche batterie, à partir de la police × 1,3, elle se pose **sur** le bouton fixe avec un texte court, pour laisser « +1 cycle » libre ; le texte complet reste lu (BUG-033, 2026-12-26). Avec un lecteur d'écran actif, elle reste jusqu'à l'action suivante, et un appui sur son texte la ferme.
 - **Bouton de mode** : icône + mot, 48, même style que le bouton secondaire (§2.4).
 - **Graduation poussée/poids** : de 0 à 12, un trait par demi-point en `bordure`, traits hauts aux seuils 2, 3, 5 et 8 avec leur nombre ; plage atteinte en `accent`, repère `texte` à la valeur. Au-delà de 12, le repère reste au bout. La valeur et l'étiquette sont toujours écrites au-dessus ; le lecteur d'écran ignore la graduation.
 
@@ -344,13 +345,15 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `commun.donnee_manquante` | partout | Donnée manquante |
 | `commun.erreur_enregistrement` | confirmation | Enregistrement impossible. Tes saisies sont toujours là : réessaie. |
 | `commun.annuler` | action | Annuler |
+| `commun.confirmation.fermer.a11y` | lecteur d'écran, précision sur le texte de la confirmation (chef de projet, 2026-12-26) | Ferme ce message |
 | `commun.fermer` | barre du haut | Fermer |
 | `bat.fiche.cycles` | compteur | Cycles |
 | `bat.fiche.dernier_cycle` | sous le compteur | Dernier cycle : {date} |
 | `bat.fiche.bouton_cycle` | gros bouton | +1 cycle |
-| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran ; singulier (PO, 2026-12-26) | Ajouter un cycle. Batterie {nom}, {n} cycle. / Ajouter un cycle. Batterie {nom}, {n} cycles. |
+| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran ; singulier (PO, 2026-12-26) ; texte affiché d'abord (chef de projet, 2026-12-26) | +1 cycle. Batterie {nom}, {n} cycle. / +1 cycle. Batterie {nom}, {n} cycles. |
 | `bat.fiche.moins_un` | bouton | -1 |
-| `bat.fiche.moins_un.a11y` | lecteur d'écran | Retirer un cycle pour corriger une erreur |
+| `bat.fiche.moins_un.a11y` | lecteur d'écran (chef de projet, 2026-12-26) | -1, retirer un cycle pour corriger une erreur |
+| `build.comparer.voir.a11y` | lecteur d'écran (chef de projet, 2026-12-26) | Voir ce build : {nom} |
 | `bat.fiche.cycle_note` | confirmation | Cycle {n} noté |
 | `bat.fiche.erreur_cycle` | confirmation, échec | Le cycle n'a pas été noté. Réessaie. |
 | `bat.fiche.facultatif` | section | Facultatif |
@@ -423,7 +426,8 @@ Reporté dans la planche `identite-a.html` le 2026-12-25 : les bannières « gon
 - Contraste : **AA minimum partout, AAA pour le texte principal** ; 3:1 pour contours et icônes.
 - Zones tactiles **≥ 48**, 56 pour les boutons, 112 pour « +1 cycle » ; au moins 8 entre deux zones.
 - **Jamais la couleur seule** : icône de forme différente + mot.
-- Police agrandie respectée (plafond 1,3 seulement pour les très gros chiffres).
+- Police agrandie respectée ; plafonds pour les très gros chiffres et les titres seulement (§3.3).
+- Le nom lu d'un bouton **commence par le texte affiché**, puis précise si besoin : « Voir ce build : Vapor-D5 ». La commande vocale en dépend (BUG-036, 2026-12-26).
 - Lecteur d'écran (TalkBack / VoiceOver) : libellés explicites sur les boutons et les chiffres (« Poussée sur poids : 7,4 pour 1, freestyle, estimation »).
 - Animations courtes, supprimées si le téléphone le demande.
 - Aucune information portée uniquement par la graduation.

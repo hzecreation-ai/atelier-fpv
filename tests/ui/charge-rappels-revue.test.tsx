@@ -75,7 +75,7 @@ jest.mock('expo-notifications', () => ({
 const { bat } = fr;
 const { stockage, rappel } = bat;
 const JOUR_MS = 24 * 3_600_000;
-const PLUS = /^Ajouter un cycle/;
+const PLUS = /^\+1 cycle/;
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 let ecouteurs: ((etat: AppStateStatus) => void)[];
 let creees = 0;
@@ -226,7 +226,7 @@ describe('bouton de charge, base et écriture', () => {
 describe('« +1 cycle » et « -1 », écriture lente (BUG-028)', () => {
   it.each([
     [PLUS, 'ajouter', 3],
-    [/^Retirer un cycle/, 'annulerDernier', 1],
+    [/^-1, retirer/, 'annulerDernier', 1],
   ] as const)('%s : un second appui juste après la confirmation ne compte pas', async (nom, ecriture, attendu) => {
     mockTelephone.granted = true;
     const id = await creer();

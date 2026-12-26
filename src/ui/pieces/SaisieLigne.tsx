@@ -116,7 +116,7 @@ export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart,
       return (
         <View style={styles.bloc}>
           <Texte>{libelle}</Texte>
-          <View accessibilityRole={saisie.plusieurs ? undefined : 'radiogroup'}>
+          <View {...(!saisie.plusieurs && { accessibilityRole: 'radiogroup', accessibilityLabel: libelle })}>
             {saisie.options.map(({ valeur, libelle: cle }, index) => {
               const commun = { libelle: enDebutDeLigne(t(cle)), filet: index > 0 };
               const choisi = valeurs.includes(valeur);

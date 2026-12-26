@@ -50,6 +50,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 
 Les textes affichés ont des espaces insécables, `fr.json` non (BUG-012). Pour comparer mot pour mot `i18n.t(…)` ou un `accessibilityLabel`, passer par `enEspacesSimples` (`tests/jeux/textes.ts`) ; `getByText` et `getByRole` acceptent les deux.
 
+Un numéro de batterie affiché contient un signe invisible, U+2060 (BUG-035). `tests/preparer.ts` le retire du texte affiché, donc de `getByText`, et `enEspacesSimples` aussi : chercher « B-07 » normalement. Il ne le retire pas de ce qui est lu ou saisi : un `getByLabelText('B-07')` qui échoue peut montrer une vraie fuite. L'audit signale ce signe dans un texte lu, une saisie ou un texte à copier.
+
 Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 
 Panne pendant un rendu : la simuler à **chaque** appel (`mockImplementation`), jamais une seule fois. React refait un rendu qui échoue, et le test réussirait sans protection.
@@ -537,6 +539,8 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/ui/delai-annuler.test.tsx` | 051 : pour chaque geste qui a un « Annuler », appui ignoré avant une seconde sans fermer la confirmation, tout revient après ; 6 s inchangées ; heure du téléphone reculée. Les autres tests passent la seconde par `passerDelaiAnnuler` (`lancer-appli.tsx`) |
 | `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 |
 | `tests/ui/confirmation-pied.test.tsx` | BUG-025 : la confirmation au-dessus du bouton fixe de l'écran visible, au retour d'un autre et après plusieurs allers-retours ; place par défaut sans bouton ; BUG-026 : bouton qui suit la liste en police agrandie |
+| `tests/ui/confirmation-police.test.tsx` | BUG-033 : police agrandie, la confirmation de la fiche batterie se pose sur le bouton fixe avec un texte court, texte entier lu ; « Annuler » inchangé ; échecs et valeur refusée entiers ; fermée au toucher avec un lecteur d'écran |
+| `tests/ui/confirmation-police-revue.test.tsx` | revue de BUG-033 : « Annuler » vise le cycle du message ; écriture lente, autre fiche, liste ouverte pendant le message, scanner, police changée appli ouverte ; reproducteur de BUG-037 (`it.failing`) |
 | `tests/ui/confirmation-revue.test.tsx` | revue du 051 et de BUG-025 : place de la confirmation sur chaque écran à bouton fixe et dans les onglets ; « Annuler » avec deux messages qui se suivent, l'heure du téléphone changée, un lecteur d'écran |
 | `tests/ui/police-agrandie-revue.test.tsx` | revue de BUG-026 et BUG-027 : place de la confirmation quand la police change appli ouverte, build vide ou introuvable ; hauteur, écart et chevron des lignes tactiles de Plus, de la fiche batterie et de la démonstration |
 
@@ -558,6 +562,19 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
 | `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |
+
+### Accessibilité de tous les écrans (ticket 033)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/accessibilite.test.tsx` | chaque écran de `app/` et ses états utiles, vraie appli, en nuit police × 1 et en terrain police × 2 : contrastes, zones de 48, noms, rôles et états, icônes muettes, titre, texte tronqué lu en entier, couleur jamais seule, groupes de choix nommés (BUG-036), écart de BUG-034 |
+| `tests/i18n/textes-lus.test.ts` | BUG-036 : le nom lu de « +1 cycle », « -1 » et « Voir ce build » commence par le texte affiché |
+| `tests/ui/numero-insecable.test.tsx`, `src/ui/textes.test.ts` | BUG-035 : numéro insécable à l'écran ; ordinaire dans ce qui est lu, tapé, enregistré, exporté et imprimé ; loupe absente d'un petit écran en police agrandie |
+| `tests/ui/numero-insecable-revue.test.tsx` | revue de BUG-035 : aucun signe invisible dans la base, le brouillon ni l'annonce d'un échec après modification |
+| `src/ui/theme/agrandissement.test.ts` | BUG-035 : plafond des titres, ordre des tailles de × 1 à × 3,5 |
+| `tests/ui/audit-accessibilite.ts` | les règles elles-mêmes, `auditer(racine, apparence)`, utilisables dans un autre test |
+| `tests/jeux/ecrans.ts`, `atelier-complet.ts` | registre des écrans et téléphone rempli |
+
+**Nouvel écran** : ajouter sa ligne dans `tests/jeux/ecrans.ts`, avec ses états vide, rempli, erreur et alerte. Sans elle, le premier test échoue. Jest ne calcule pas la mise en page : écarts, chevauchements et mots coupés se regardent sur captures, à 412 et à 320 police × 2.
 
 ### À propos (ticket 033a)
 | Fichier | Ce qui est vérifié |

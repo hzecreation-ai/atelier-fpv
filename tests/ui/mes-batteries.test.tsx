@@ -72,7 +72,7 @@ const ajouterCycles = async (batterie_id: string, nombre: number) => {
     await donnees.base.executer('INSERT INTO cycle (id, batterie_id, date) VALUES (?, ?, ?)', [`${batterie_id}-${i}`, batterie_id, '2026-01-01T00:00:00.000Z']);
   }
 };
-const lignes = () => screen.getAllByLabelText(/^Batterie /).map((ligne) => enEspacesSimples(ligne.props.accessibilityLabel as string));
+const lignes = () => screen.getAllByLabelText(/^Batterie [^,]+,/).map((ligne) => enEspacesSimples(ligne.props.accessibilityLabel as string));
 const numeros = () => lignes().map((ligne) => /^Batterie ([^,]+),/.exec(ligne)![1]);
 /** L'enregistrement est fini : la confirmation est là. */
 const confirmee = () => screen.findByText(/ajoutées?$/);

@@ -275,5 +275,5 @@ const styles = StyleSheet.create({
   entete: { gap: ESPACES.esp2 },
   champs: { gap: ESPACES.esp3 },
   bloc: { gap: ESPACES.esp2 },
-  liens: { flexDirection: 'row', flexWrap: 'wrap', columnGap: ESPACES.esp6 },
+  liens: { flexDirection: 'row', flexWrap: 'wrap', columnGap: ESPACES.esp6, rowGap: ESPACES.esp2 },
 });

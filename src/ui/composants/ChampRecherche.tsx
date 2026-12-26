@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 
 import {
   CONTOUR_CHAMP_FORT,
   ESPACES,
   HAUTEURS,
+  LARGEUR_PETIT_ECRAN,
+  POLICE_AGRANDIE,
   RAYONS,
   stylesParApparence,
   TYPOGRAPHIE,
@@ -26,10 +28,13 @@ export function ChampRecherche({ libelle, valeur, onChangeValeur }: Props) {
   const { t } = useTranslation();
   const styles = useStyles(STYLES);
   const { apparence, couleurs } = useThemeAtelier();
+  const { width, fontScale } = useWindowDimensions();
+  // Décorative : elle laisse sa place au texte d'invite, qui serait coupé (BUG-035).
+  const loupe = fontScale < POLICE_AGRANDIE || width >= LARGEUR_PETIT_ECRAN;
   const [actif, setActif] = useState(false);
   return (
     <View style={[styles.boite, actif && styles.actif]}>
-      <Icone nom="magnify" couleur="texte2" />
+      {loupe && <Icone nom="magnify" couleur="texte2" />}
       <TextInput
         accessibilityLabel={libelle}
         placeholder={libelle}

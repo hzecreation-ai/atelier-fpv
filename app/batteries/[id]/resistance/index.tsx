@@ -25,6 +25,7 @@ import { Rang } from '@/ui/composants/Rang';
 import { Texte } from '@/ui/composants/Texte';
 import { useConfirmation } from '@/ui/Confirmation';
 import { formaterDateAnnee, formaterDateDuTelephone, formaterNombre, formaterUnite } from '@/ui/nombres';
+import { numeroInsecable } from '@/ui/textes';
 import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -44,7 +45,7 @@ export default function ResistanceInterne() {
   return (
     <Ecran
       sansOnglets
-      retour={<BoutonNavigation icone="chevron-left" texte={batterie?.numero ?? t('bat.liste.titre')} onPress={retourner} />}
+      retour={<BoutonNavigation icone="chevron-left" texte={batterie ? numeroInsecable(batterie.numero) : t('bat.liste.titre')} onPress={retourner} />}
       pied={
         batterie && estProposable(batterie.etat) && typeof mesures.etat === 'object' ? (
           <Bouton texte={t('bat.ri.ajouter')} onPress={() => router.navigate(lienAjouterMesure(id))} />

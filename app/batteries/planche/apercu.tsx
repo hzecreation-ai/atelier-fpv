@@ -17,6 +17,7 @@ import { Ecran } from '@/ui/composants/Ecran';
 import { Lien } from '@/ui/composants/Lien';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
+import { numeroInsecable } from '@/ui/textes';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -35,7 +36,7 @@ export default function ApercuDeLaPlanche() {
       retour={<BoutonNavigation icone="chevron-left" texte={t('bat.planche.titre')} onPress={retourner} />}
     >
       {etat === 'erreur' && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
-      {batteries?.length === 0 && <Texte>{t('bat.planche.vide')}</Texte>}
+      {batteries?.length === 0 && <Texte accessibilityRole="header">{t('bat.planche.vide')}</Texte>}
       {batteries && batteries.length > 0 && <Planche batteries={batteries} />}
     </Ecran>
   );
@@ -54,7 +55,7 @@ function Planche({ batteries }: { batteries: readonly Etiquette[] }) {
         {`${t('bat.planche.resume', compter(nombre))} · ${pages}`}
       </Texte>
       <ApercuPlanche nombre={nombre} />
-      {doubles.length > 0 && <MessageChamp avertissement texte={t('bat.planche.identiques', { etiquettes: doubles.join(', ') })} />}
+      {doubles.length > 0 && <MessageChamp avertissement texte={t('bat.planche.identiques', { etiquettes: doubles.map(numeroInsecable).join(', ') })} />}
       <View style={styles.consignes}>
         <Texte>{t('bat.planche.consigne')}</Texte>
         <Texte>{t('bat.planche.decoupe')}</Texte>

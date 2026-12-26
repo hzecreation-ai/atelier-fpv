@@ -23,7 +23,7 @@ jest.mock('expo-camera', () => ({
 }));
 
 const { quad: textes, build, bat, commun } = fr;
-const PLUS = /^Ajouter un cycle/;
+const PLUS = /^\+1 cycle/;
 const NOTE = /^Cycle 1 noté/;
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 const bouton = (name: string | RegExp) => screen.findByRole('button', { name });

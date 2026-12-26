@@ -9,6 +9,7 @@ import { CONTENU_ECRAN } from '../composants/Ecran';
 import { Lien } from '../composants/Lien';
 import { LigneCase } from '../composants/Ligne';
 import { Texte } from '../composants/Texte';
+import { numeroInsecable } from '../textes';
 import { compter, ecrireCaracteristiques, lireCaracteristiques } from './caracteristiques';
 
 interface Props {
@@ -48,7 +49,7 @@ export function ListeACocher({ titre, batteries, cochees, onChange, aide, detail
       renderItem={({ item, index }) => (
         <LigneCase
           filet={index > 0}
-          libelle={item.numero}
+          libelle={numeroInsecable(item.numero)}
           detail={detail ? detail(item) : ecrireCaracteristiques(item)}
           lecture={`${t('bat.liste.ligne.a11y', { numero: item.numero })}, ${detail ? detail(item) : lireCaracteristiques(t, item)}`}
           cochee={cochees.has(item.id)}
@@ -62,11 +63,13 @@ export function ListeACocher({ titre, batteries, cochees, onChange, aide, detail
           </Texte>
           {aide !== undefined && batteries.length > 0 && <Texte style={styles.aide}>{aide}</Texte>}
           {batteries.length > 0 ? (
-            <Lien
-              bouton
-              texte={t(toutes ? 'bat.lot.rien' : 'bat.lot.tout')}
-              onPress={() => onChange(new Set(toutes ? [] : batteries.map(({ id }) => id)))}
-            />
+            <View style={styles.tout}>
+              <Lien
+                bouton
+                texte={t(toutes ? 'bat.lot.rien' : 'bat.lot.tout')}
+                onPress={() => onChange(new Set(toutes ? [] : batteries.map(({ id }) => id)))}
+              />
+            </View>
           ) : (
             <Texte style={styles.vide}>{vide}</Texte>
           )}
@@ -93,6 +96,7 @@ export function ListeACocher({ titre, batteries, cochees, onChange, aide, detail
 
 const styles = StyleSheet.create({
   aide: { marginTop: ESPACES.esp2 },
+  tout: { marginBottom: ESPACES.esp2 },
   vide: { marginTop: ESPACES.esp4 },
   notes: { marginTop: ESPACES.esp4, gap: ESPACES.esp2 },
 });

@@ -42,7 +42,7 @@ export function OutilsListe({ tri, onChangeTri, onAjouter }: Props) {
       </View>
       {ouvert && (
         <Groupe>
-          <View accessibilityRole="radiogroup">
+          <View accessibilityRole="radiogroup" accessibilityLabel={texte}>
             {TRIS_BATTERIES.map((choix, index) => (
               <LigneChoix
                 key={choix}
@@ -71,6 +71,7 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       columnGap: ESPACES.esp3,
+      rowGap: ESPACES.esp2,
     },
     tri: {
       minHeight: HAUTEURS.zoneTactile,

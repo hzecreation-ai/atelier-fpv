@@ -105,7 +105,7 @@ describe('fiche', () => {
     await ouvrirFiche();
     expect(numeros()).toEqual(['B-01']);
     for (const mot of Object.values(cal.niveau)) expect(visible(mot)).toBe(false);
-    expect(lectures().filter((l) => /^B-01/.test(l))).toEqual([]);
+    expect(lectures().filter((l) => /^B-01./.test(l))).toEqual([]);
     expect(visible(/compatible|acceptent/i)).toBe(false);
     expect(screen.getAllByText(bat.etat.bonne)).toHaveLength(1);
     expect(visible(ici.controle)).toBe(true);

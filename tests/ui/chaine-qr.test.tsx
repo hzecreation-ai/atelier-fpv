@@ -97,7 +97,7 @@ it('quatre batteries, dont deux au même numéro : chaque étiquette ouvre la si
   expect(contenus.map((contenu) => contenu.slice(-8)).sort()).toEqual([...codes].sort());
   for (const contenu of contenus) {
     const rendu = await scanner(contenu);
-    expect(await screen.findByRole('button', { name: /^Ajouter un cycle/ })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /^\+1 cycle/ })).toBeTruthy();
     expect(screen.getAllByText(/^nom \d$/).map(({ props }) => props.children)).toEqual([noms.get(contenu.slice(-8))]);
     await rendu.unmount();
   }

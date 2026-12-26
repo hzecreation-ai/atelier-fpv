@@ -2,6 +2,7 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { ESPACES, HAUTEURS, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
+import { sansLiant } from '../textes';
 import { Icone, type NomIcone } from './Icone';
 import { Texte } from './Texte';
 
@@ -19,7 +20,7 @@ export function BoutonNavigation({ icone, texte, onPress, iconeSeule = false }: 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={texte}
+      accessibilityLabel={sansLiant(texte)}
       onPress={onPress}
       style={({ pressed }) => [styles.bouton, icone === 'chevron-left' && styles.retour, pressed && styles.appui]}
     >

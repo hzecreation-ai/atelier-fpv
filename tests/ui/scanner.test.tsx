@@ -241,8 +241,8 @@ describe('lecteur d’écran, à l’ouverture par scan', () => {
     await donnees.depots.batteries.marquerChargee(id, new Date().toISOString());
     const { dits, vises } = await ouvrirParScan();
     expect(dits).toEqual(["Batterie B-03, Bonne, Chargée aujourd'hui, 0 cycle"]);
-    expect(vises.map((props) => props.accessibilityLabel)).toEqual(['Ajouter un cycle. Batterie B-03, 0 cycle.']);
-    await appuyer(/^Ajouter un cycle/);
+    expect(vises.map((props) => props.accessibilityLabel)).toEqual(['+1 cycle. Batterie B-03, 0 cycle.']);
+    await appuyer(/^\+1 cycle/);
     await screen.findByText(/^Cycle 1 noté/);
     await act(async () => void jest.advanceTimersByTime(1000));
     expect(AccessibilityInfo.sendAccessibilityEvent).toHaveBeenCalledTimes(1);

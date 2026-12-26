@@ -70,7 +70,7 @@ jest.mock('expo-notifications', () => ({
 const { bat, commun } = fr;
 const { stockage, rappel } = bat;
 const JOUR_MS = 24 * 3_600_000;
-const PLUS = /^Ajouter un cycle/;
+const PLUS = /^\+1 cycle/;
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 let ecouteurs: ((etat: AppStateStatus) => void)[];
 let creees = 0;
@@ -387,7 +387,7 @@ describe('écartée, rappels non mis à jour : dit dans la page', () => {
     await ouvrirEcran(`/batteries/${await creer(etat, ilYA(1))}`);
     await laisserFaire();
     expect(visible(rappel.erreur_ecartee)).toBe(false);
-    for (const geste of [bat.fiche.vol_deja_fait, /^Retirer un cycle/]) {
+    for (const geste of [bat.fiche.vol_deja_fait, /^-1, retirer/]) {
       mockTelephone.enPanne = true;
       await appuyer(geste);
       expect(await screen.findByText(rappel.erreur_ecartee)).toBeTruthy();

@@ -44,7 +44,7 @@ export function FiltreTaille({ taille, onChangeTaille, children }: Props) {
       </View>
       {ouvert && (
         <Groupe>
-          <View accessibilityRole="radiogroup">
+          <View accessibilityRole="radiogroup" accessibilityLabel={texte}>
             {taillesProposees(taille).map((choix, index) => (
               <LigneChoix
                 key={choix}
@@ -73,7 +73,7 @@ const STYLES = stylesParApparence(({ couleurs, fondCommande, contourCommande }) 
       alignItems: 'center',
       justifyContent: 'space-between',
       columnGap: ESPACES.esp3,
-      rowGap: ESPACES.esp1,
+      rowGap: ESPACES.esp2,
     },
     bouton: {
       minHeight: HAUTEURS.zoneTactile,

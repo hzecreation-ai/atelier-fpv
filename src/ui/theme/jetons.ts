@@ -82,13 +82,24 @@ export const TYPOGRAPHIE = {
 } as const;
 export type VarianteTexte = keyof typeof TYPOGRAPHIE;
 
-/** Agrandissement maximal des très gros chiffres ; tous les autres textes suivent le téléphone. */
-export const AGRANDISSEMENT_MAX: Partial<Record<VarianteTexte, number>> = {
-  compteur: 1.3,
-  rapport: 1.3,
-  rapportPetitEcran: 1.3,
-  boutonCycle: 1.3,
+/**
+ * Agrandissement maximal de ce qui est déjà grand : très gros chiffres et titres (BUG-035). Pour les titres, la part
+ * liée à `fontScale` garde `titre` > `titreSection` > `corps` à toutes les tailles. Absent : le texte suit le téléphone.
+ */
+const AGRANDISSEMENTS: Partial<Record<VarianteTexte, { max: number; part?: number }>> = {
+  compteur: { max: 1.3 },
+  rapport: { max: 1.3 },
+  rapportPetitEcran: { max: 1.3 },
+  boutonCycle: { max: 1.3 },
+  titre: { max: 1.3, part: 0.65 },
+  titreSection: { max: 1.75, part: 0.875 },
 };
+
+/** @param fontScale agrandissement demandé par le téléphone */
+export function agrandissementMax(variante: VarianteTexte, fontScale: number): number | undefined {
+  const plafond = AGRANDISSEMENTS[variante];
+  return plafond && Math.max(plafond.max, (plafond.part ?? 0) * fontScale);
+}
 
 export const ESPACES = { esp1: 4, esp2: 8, esp3: 12, esp4: 16, esp5: 20, esp6: 24, esp7: 32, esp8: 48 } as const;
 export const MARGE_ECRAN = 20;

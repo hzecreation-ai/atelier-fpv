@@ -7,6 +7,7 @@ import { Bouton } from '../composants/Bouton';
 import { Fenetre, Question } from '../composants/Dialogue';
 import { ActionsMenu, BoutonMenu } from '../composants/Menu';
 import { Texte } from '../composants/Texte';
+import { numeroInsecable } from '../textes';
 import { couperQuestion } from './question';
 
 interface Props {
@@ -18,8 +19,9 @@ interface Props {
 }
 
 /** Bouton « … » de la fiche. Menu, question et refus se suivent dans la même fenêtre. */
-export function MenuBatterie({ batterie: { numero, etat }, onModifier, onSupprimer, onRetirer }: Props) {
+export function MenuBatterie({ batterie: { numero: numeroSaisi, etat }, onModifier, onSupprimer, onRetirer }: Props) {
   const { t } = useTranslation();
+  const numero = numeroInsecable(numeroSaisi);
   const [ouvert, setOuvert] = useState<'menu' | 'question' | 'refus'>();
   const fermer = () => setOuvert(undefined);
   const puis = (action: () => void) => () => {

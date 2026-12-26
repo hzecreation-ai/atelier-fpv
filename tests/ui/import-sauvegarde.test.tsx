@@ -12,6 +12,7 @@ import * as autorisation from '@/rappels/autorisation';
 import * as rappelSauvegarde from '@/rappels/sauvegarde';
 import type { FichiersTelephone } from '@/sauvegarde/fichiers';
 import { fichiersExpo } from '@/sauvegarde/fichiersExpo';
+import { sansLiant } from '@/ui/textes';
 
 import type { Donnees } from '../jeux/sauvegardes';
 import { retirerBatterie, vider } from '../jeux/sauvegardes';
@@ -868,5 +869,5 @@ describe('notifications au bilan', () => {
 
 /** Texte d'un élément, avec celui des textes qu'il contient. */
 function textePlein(element: ReturnType<typeof screen.getByText>): string {
-  return element.children.map((enfant) => (typeof enfant === 'string' ? enfant : textePlein(enfant))).join('');
+  return element.children.map((enfant) => (typeof enfant === 'string' ? sansLiant(enfant) : textePlein(enfant))).join('');
 }

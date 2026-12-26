@@ -1,6 +1,7 @@
 import type { ParseKeys } from 'i18next';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import { ESPACES } from '@/ui/theme';
 
@@ -22,14 +23,21 @@ interface Props {
       | 'quad.erreur'
     );
   onReessayer: () => void;
+  /** Pas annoncée : elle couperait une consigne de sécurité en train d'être dite. */
+  muette?: boolean;
 }
 
-/** Rien à montrer : le dire, et proposer de recommencer. */
-export function ErreurLecture({ cle, onReessayer }: Props) {
+/** Rien à montrer : le dire, à l'écran et au lecteur d'écran, et proposer de recommencer. */
+export function ErreurLecture({ cle, onReessayer, muette = false }: Props) {
   const { t } = useTranslation();
+  const texte = t(cle);
+  // Elle remplace l'écran après le chargement : sans annonce, rien ne dirait que la lecture a échoué (BUG-036).
+  useEffect(() => {
+    if (!muette) AccessibilityInfo.announceForAccessibilityWithOptions(texte, { queue: true });
+  }, [texte, muette]);
   return (
     <View style={styles.bloc}>
-      <EtatVide icone="alert-circle-outline" texte={t(cle)} />
+      <EtatVide icone="alert-circle-outline" texte={texte} />
       <Bouton texte={t('commun.reessayer')} onPress={onReessayer} />
     </View>
   );

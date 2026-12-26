@@ -13,6 +13,7 @@ import { texteManqueControle } from '../builds/compatibilite';
 import { ETATS, MentionEtat } from '../composants/MentionEtat';
 import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
+import { numeroInsecable } from '../textes';
 
 export type Associee = BatterieDuQuad<BatterieAvecCycles, BatterieIllisible>;
 export const cleAssociee = (ligne: Associee) => ('illisible' in ligne ? ligne.illisible : ligne.batterie).id;
@@ -39,7 +40,7 @@ export function LigneBatterieQuad({ ligne, maintenant, filet }: Props) {
         lecture={`${t('bat.liste.ligne.a11y', { numero })}, ${t(ETATS.controle_orange.cle)}. ${texte}`}
         gauche={
           <View style={styles.textes}>
-            <Texte variante="valeur">{numero}</Texte>
+            <Texte variante="valeur">{numeroInsecable(numero)}</Texte>
             <MentionEtat etat="controle_orange" />
             <Texte variante="petit">{texte}</Texte>
           </View>

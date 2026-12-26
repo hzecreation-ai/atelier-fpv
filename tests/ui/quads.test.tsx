@@ -383,7 +383,8 @@ describe('fiche', () => {
     await poser(id, 'esc', VAPOR.esc!);
     await donnees.depots.builds.supprimer(id);
     await ouvrirFiche(quad.id);
-    expect(lectures()).toEqual(avant.filter((l) => l !== commun.annuler));
+    // Sans la confirmation, encore affichée la première fois.
+    expect(lectures()).toEqual(avant.filter((l) => l !== commun.annuler && l !== 'Fiche quad créée'));
     expect(lu()).toContain('494,2 g');
     expect(lu()).toContain('697,2 g');
   });

@@ -16,6 +16,7 @@ import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { useConfirmation } from '@/ui/Confirmation';
+import { numeroInsecable } from '@/ui/textes';
 import { useRetour } from '@/ui/useRetour';
 
 /**
@@ -76,7 +77,7 @@ function Ajout({ batteries, etiquette, onFin, onSerie }: Props) {
         const creees = await ajouterBatteries(await ouvrirDonnees(), modele, numeros, etiquette);
         return () => {
           if (creees.length > 1) return onSerie(creees.map(({ id }) => id));
-          confirmer(t('bat.ajout.faite', { numero: creees[0].numero }));
+          confirmer(t('bat.ajout.faite', { numero: numeroInsecable(creees[0].numero) }));
           onFin();
         };
       }}

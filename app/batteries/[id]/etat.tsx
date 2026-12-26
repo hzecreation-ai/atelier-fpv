@@ -23,6 +23,7 @@ import { ETATS, MentionChargee, MentionIllisible } from '@/ui/composants/Mention
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { useEchecEnPlace } from '@/ui/rappels/useEchecEnPlace';
+import { numeroInsecable, sansLiant } from '@/ui/textes';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -57,12 +58,12 @@ export default function EtatDeBatterie() {
       retour={
         <BoutonNavigation
           icone="chevron-left"
-          texte={depuisFiche && trouvee ? trouvee.numero : t('bat.liste.titre')}
+          texte={depuisFiche && trouvee ? numeroInsecable(trouvee.numero) : t('bat.liste.titre')}
           onPress={retourner}
         />
       }
     >
-      {enErreur && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
+      {enErreur && <ErreurLecture muette cle="bat.liste.erreur" onReessayer={recharger} />}
       {trouvee && lues && (
         <Contenu
           batterie={trouvee}
@@ -92,12 +93,13 @@ interface Props {
   recharger: () => Promise<void>;
 }
 
-function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, echoue, onTenter, defilement, ecrire, recharger }: Props) {
+function Contenu({ batterie: { id, numero: numeroSaisi, chargee_depuis }, etat, maintenant, echoue, onTenter, defilement, ecrire, recharger }: Props) {
   const { t } = useTranslation();
   const [question, setQuestion] = useState<{ cle: CleConfirmationEtat; choisi: EtatBatterie }>();
   const charge = dureeDeCharge(chargee_depuis, maintenant, fuseauDuTelephone);
   const echecRappels = useEchecEnPlace('page', [etat]);
 
+  const numero = numeroInsecable(numeroSaisi);
   const { height } = useWindowDimensions();
   const message = useRef<ComponentRef<typeof View>>(null);
   /** Places du groupe dans l'écran, et de la ligne en échec dans le groupe. */
@@ -120,7 +122,7 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
       try {
         await operation();
       } catch (erreur) {
-        AccessibilityInfo.announceForAccessibility(texteEchec(choisi));
+        AccessibilityInfo.announceForAccessibility(sansLiant(texteEchec(choisi)));
         throw erreur;
       }
     });
@@ -152,7 +154,7 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
           <Texte>{t('bat.illisible.texte')}</Texte>
         </View>
       )}
-      <View accessibilityRole="radiogroup" onLayout={({ nativeEvent }) => void (places.current.groupe = nativeEvent.layout.y)}>
+      <View accessibilityRole="radiogroup" accessibilityLabel={t('bat.etat.titre')} onLayout={({ nativeEvent }) => void (places.current.groupe = nativeEvent.layout.y)}>
         {ETATS_BATTERIE.map((choix, index) => (
           <View
             key={choix}

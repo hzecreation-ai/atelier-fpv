@@ -20,6 +20,7 @@ import { lienQuad, LISTE_QUADS } from '@/ui/quads/navigation';
 import { associerBatterie, enleverBatterie, lireBatteriesDuQuad, remettreBatterie } from '@/ui/quads/quads';
 import { AucuneBatterie, nombreBatteries } from '@/ui/quads/SectionBatteries';
 import { useLecture } from '@/ui/quads/useLecture';
+import { numeroInsecable } from '@/ui/textes';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -155,7 +156,7 @@ export default function ChoisirBatteries() {
           renderItem={({ item, index }) => (
             <LigneCase
               filet={index > 0}
-              libelle={item.numero}
+              libelle={numeroInsecable(item.numero)}
               detail={item.detail}
               mention={<MentionEtat etat={item.etat} />}
               lecture={`${t('bat.liste.ligne.a11y', { numero: item.numero })}, ${t(ETATS[item.etat].cle)}, ${item.lu}`}
