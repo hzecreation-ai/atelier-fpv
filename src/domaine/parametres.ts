@@ -136,6 +136,13 @@ export const ECART_HELICE_CHASSIS = {
 } as const;
 
 /**
+ * Contrôle 1, whoops : à partir de ce dépassement réel, une hélice et un châssis lus à la même taille vendue se
+ * comparent à leur taille réelle (BUG-019) [P]. L'arrondi des pouces n'explique pas un tel écart (0,76 mm au plus
+ * au catalogue).
+ */
+export const DEPASSEMENT_REEL_WHOOP_MM = 1;
+
+/**
  * Contrôles 2 et 3 : écart toléré entre deux entraxes, par dimension, limite comprise (PO,
  * 2026-12-25) [P] : « 30 × 30 » est l'écriture courante de 30,5 × 30,5. Pour le FC et l'ESC,
  * c'est ok ; pour un moteur, « à vérifier », car quelques dixièmes comptent.
@@ -267,6 +274,7 @@ export const TOLERANCE_TAILLE_WHOOP_MM = 0.8;
 
 /**
  * Moteurs trop petits pour un « ok » du contrôle KV (BUG-018) [P] : diamètre du stator, soit les deux premiers
- * chiffres de la taille (« 0702 »), et hélices concernées, bornes comprises.
+ * chiffres de la taille (« 0702 »), et hélices concernées, bornes comprises. Avec ces hélices, un moteur sans
+ * taille lisible n'a pas de « ok » non plus (BUG-019).
  */
 export const PETIT_MOTEUR_KV = { stators_mm: [6, 7], helice_min_mm: 36, helice_max_mm: 40 } as const;
