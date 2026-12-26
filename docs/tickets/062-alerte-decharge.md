@@ -2,7 +2,7 @@
 
 - Taille : S (062a) + S (062b) — Écran : oui — Priorité : avant de donner l'appli à d'autres pilotes
 - US : CAL-5, QUAD-1. Dépend de : 004, 017, 020 (faits).
-- Statut : **en revue** (2026-12-26). **Non vérifié sur appareil.** Seuil [P], à relire par le pilote expérimenté avant la publication.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
