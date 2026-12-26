@@ -9,7 +9,7 @@ Appliquer la relecture des textes faite par le PO pour le 033 : ce qui est oblig
 
 ## Écarts avec la relecture
 - **« Terrain » et « Nuit » sont gardés** (porteur, 2026-12-26) : les six textes du §2 qui les concernent ne changent pas.
-- **`quad.batteries.deja_aide` (056) et `sauvegarde.rappel.notif.aucune` (032)** n'existent pas encore dans `develop` : à corriger à la fusion de ces deux tickets.
+- **`quad.batteries.deja_aide`** : corrigé avec le 056, présent dans `develop`. **`sauvegarde.rappel.notif.aucune`** : corrigé dans la branche du 032, arrive avec sa fusion.
 - **Glossaire** (§4.1) : ticket 058.
 
 ## Relecture du PO (2026-12-26), mot pour mot
@@ -117,3 +117,26 @@ Résultats : tests ciblés, 58 suites, 2 096 tests verts ; types et lint sans er
 - `bat.scan.inconnu.aide` reste caché tant que la sauvegarde l'est.
 - `bat.ri.vide` est [P], à relire par un pilote expérimenté avant la publication.
 - À montrer au porteur : « Marquer en stockage », la charge sans date et l'avertissement du bas de liste, déjà validés et changés ici.
+
+## Revue + QA (2026-12-26)
+**Rouge : un seul texte à corriger (remarque 1).** Le reste est vert.
+
+**Vérifié**
+- **§6.6** : `fr.json` et `besoins.md` identiques (test). Les trois textes changés n'enlèvent aucune consigne ; la charge sans date en gagne une.
+- **D37** : les 25 textes qui contiennent « stockage » relus un par un. Un seul oubli, remarque 1.
+- **`cal.esc.orange`** : rien n'a changé dans `src/domaine`, donc ni le niveau ni le calcul. Le conseil est juste : l'ESC tient au moins le courant maximal du moteur, mais avec moins de 20 % de marge ; c'est le plein gaz prolongé qui le chauffe.
+- **« Scanner »** : liste vide, remplie puis vidée par un import fait dans l'onglet Plus, en police × 1, × 1,29, × 1,3 et × 2 ; relecture en panne puis réparée. Les états et la première lecture sont couverts par les tests du développeur.
+- **Fiche d'une batterie chargée** (412, 360 et 320, police jusqu'à × 2) : les trois boutons gardent au moins 56 de haut, bien plus de 48 de large, et 12 entre eux ; « -1 » fait encore 119 de large à 320. « Marquer en stockage » et « -1 » font chacun leur geste, sans toucher à l'autre.
+- **Captures** « après », 12 écrans, deux largeurs, deux thèmes, et les largeurs limites : aucun nouveau texte coupé, boutons entiers.
+- Suite complète, 231 fichiers et 8 853 tests réussis, dont 1 `it.failing` (remarque 1) ; types, lint, expo-doctor (20/20), export Android et iOS.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Important | `sauvegarde.manque.historique_batterie` dit « Vérifie sa tension, puis marque-la chargée ou en stockage » sans parler du gonflement, contraire à D37. Il s'affiche aussi pour une batterie notée gonflée, qu'on ne peut pas marquer. Proposition, à valider par le PO : « … Regarde si elle a gonflé et vérifie sa tension. Si elle n'est pas gonflée, marque-la chargée ou en stockage. » Test `it.failing` prêt. |
+| 2 | Mineur | Scan inconnu à 320 en police × 2 : « Rescanner » est hors de l'écran. On comprend qu'il faut défiler, car la phrase est coupée en plein milieu (« dans Plus, puis… »), et « Fermer » reste en haut. Plus tard, le fixer en bas comme « Ajouter » serait plus sûr. Ne bloque pas. |
+
+**Contre-épreuves** (code cassé, test en échec, code restauré) : « Scanner » caché en erreur ; toujours là ; deux « Ajouter » en police agrandie ; boutons collés ; bouton de charge plus étroit que « -1 » ; gonflement retiré de la charge sans date ; texte du §6.6 changé dans `fr.json` seul.
+
+**Tests** : `tests/ui/textes-premiere-version-revue.test.tsx`. Tout nouveau texte qui parle de stockage sans parler du gonflement y échoue, sauf s'il est ajouté à la liste des textes sans conseil.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra, dont les appuis au doigt sur les trois boutons.
