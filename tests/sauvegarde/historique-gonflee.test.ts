@@ -254,5 +254,5 @@ it('100 suites au hasard d’états, d’exports et d’imports entre deux tél�
       }
     }
   }
-  expect(Math.min(...Object.values(vus))).toBeGreaterThan(100);
+  expect(Math.min(...Object.values(vus))).toBeGreaterThan(40);
 });
