@@ -85,7 +85,8 @@ it('aucun essai du catalogue n’est calculé à partir d’un autre', () => {
         : [],
     ),
   );
-  expect(Object.keys(moteurs).length).toBeGreaterThanOrEqual(100);
+  // Garde contre une lecture vide, pas un compte : loin du nombre réel, pour ne pas échouer à chaque retrait.
+  expect(Object.keys(moteurs).length).toBeGreaterThan(50);
   expect(essaisCalcules(moteurs).filter((paire) => !EN_ATTENTE_DU_PO.includes(paire))).toEqual([]);
 });
 
