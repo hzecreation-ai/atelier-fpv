@@ -545,4 +545,5 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/photos/photos.test.ts`, `jpeg.test.ts`, `tests/ui/quads-photo.test.tsx` | copie sans métadonnées, retrait et « Annuler », nettoyage, autorisations, pannes |
 | `tests/ui/quads-pesee-remplacement.test.tsx` | avec le 022 : chaque changement de pièce et son « Annuler », ordre de la fiche, suppression, sauvegarde |
 | `tests/photos/photos-revue.test.ts` | revue : import en panne à chaque écriture, appli tuée, téléphone plein, fichiers hostiles, 20 photos, gestes au hasard, métadonnées |
+| `tests/ui/photos-rappels-revue.test.tsx` | revue, avec le 027b : « Annuler » en échec répété, import pendant le bandeau, photos et rappels ensemble |
 | `tests/quads/pesee-revue.test.ts` | revue : écart et avertissement recalculés à part, « À vérifier » comparé à un modèle, export et import |

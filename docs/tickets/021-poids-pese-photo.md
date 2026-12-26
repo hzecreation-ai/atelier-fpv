@@ -179,3 +179,20 @@ Suite complète à relancer par la QA.
 Avant les réponses du PO : 360, 412, et police × 2 à 412 et 320, un seul thème le plus souvent. Après : 412 en nuit. Rien de coupé, hors les onglets et les noms longs, déjà ainsi. Le panneau défile à 320 en police × 2.
 
 **Non vérifié sur appareil** : tous les critères du Galaxy S25 Ultra ci-dessus, TalkBack, iPhone.
+
+## Revue + QA, dernier contrôle avant fusion (2026-12-26)
+
+**Verdict : vert**, sur 415b31a (remarques 1 et 2 corrigées, réunie avec le 027b). Aucun défaut nouveau dans ce ticket. Code de l'appli non modifié par la revue.
+
+**Résultats** : suite complète en six parts, 209 suites, 8 346 tests. Un test du 027b a d'abord échoué, comme sur develop : corrigé (voir plus bas), et sa part rejouée en entier, verte. Types, lint sans cache, expo-doctor (20/20) et export Android + iOS verts.
+
+- **« Annuler » en échec** : quatre échecs de suite, puis réussi ; fichier et bouton restent à chaque fois, et le délai repart. Délai passé ou appli fermée : fichier effacé. Autre photo choisie ou quad supprimé : refusé, seul le bon fichier reste.
+- **Import pendant le bandeau**, après un échec : avec une photo dans le fichier, celle-ci reste ; sans photo, « Annuler » remet l'ancienne. Sans réponse, aucun orphelin après le délai.
+- **Segment JFIF réécrit** : ouvert avec le décodeur de Windows, avec et sans miniature. Mêmes dimensions, même densité, aucun pixel différent.
+- **Conflit de `import-sauvegarde.test.tsx`** : aucun test perdu. Le seul nom disparu est celui que ce ticket avait déjà remplacé par deux tests de photo.
+- **Photos et rappels après un import** : la photo du fichier est là, le rappel de la batterie chargée est planifié et l'ancien est parti. Import raté : photo et rappels d'avant.
+- **Contre-épreuves** : 4 sur 4 détectées (« Annuler » reproposé, fichier gardé, longueur du segment, rappels refaits).
+
+**Test du 027b corrigé, commit séparé** : « gestes au hasard » de `tests/ui/charge-rappels-revue.test.tsx` échouait selon l'heure de lancement. L'appli est juste : les rappels couvrent 7 jours, et une batterie chargée bien après la première n'y est comptée qu'à la mise à jour suivante. Le test l'exigeait trop tôt. Vérifié pour 24 heures de départ.
+
+**Non vérifié sur appareil** : tous les critères du Galaxy S25 Ultra, TalkBack, iPhone.
