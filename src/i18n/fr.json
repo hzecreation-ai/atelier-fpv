@@ -1104,6 +1104,31 @@
     "titre": "Plus",
     "demo": "Écran de démonstration"
   },
+  "apropos": {
+    "titre": "À propos",
+    "version": "Version {{version}}",
+    "estimations": {
+      "titre": "Des estimations",
+      "texte": "Les poids, la poussée et les temps de vol sont des estimations, calculées à partir des données des pièces. Le vent, la température, l'âge de la batterie et ton pilotage changent beaucoup le temps de vol. Les contrôles de compatibilité t'aident à choisir : ils ne voient pas tout et ne remplacent pas les fiches des fabricants.",
+      "securite": "Ne te fie pas au temps de vol estimé pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant."
+    },
+    "batteries": {
+      "titre": "Batteries",
+      "rappels": "Les rappels de l'appli t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
+    },
+    "catalogue": {
+      "titre": "Sources du catalogue",
+      "texte": "Chaque pièce a sa source, avec la date où elle a été consultée : ouvre sa fiche pour la voir. Un chiffre non publié reste « Donnée manquante ».",
+      "nombres": "{{n, number}} pièces : {{fabricant, number}} d'après la fiche du fabricant, {{boutique, number}} d'après la page d'une boutique. Catalogue {{version}}.",
+      "mesurees_one": "{{count, number}} pièce mesurée par l'équipe d'Atelier FPV.",
+      "mesurees_other": "{{count, number}} pièces mesurées par l'équipe d'Atelier FPV.",
+      "voir": "Voir le catalogue"
+    },
+    "donnees": {
+      "titre": "Tes données",
+      "texte": "Elles restent sur ce téléphone, sans compte. Rien n'en part sans que tu le décides."
+    }
+  },
   "reglages": {
     "titre": "Réglages",
     "apparence": {

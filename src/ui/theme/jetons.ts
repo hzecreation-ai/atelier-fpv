@@ -144,6 +144,9 @@ export const COURBE = {
 /** Derrière une question posée par-dessus l'écran, dans les deux thèmes. */
 export const VOILE = 'rgba(0, 0, 0, 0.6)';
 
+/** Icône de l'appli dans « À propos » : même arrondi que `docs/design/logo-a-v2.svg`, dans les deux thèmes. */
+export const LOGO = { cote: 64, rayon: 16 } as const;
+
 export const ICONES = { texte: 20, barre: 24, bloc: 40 } as const;
 
 /** À partir de cet agrandissement du texte, les valeurs passent sous leur libellé et les segments s'empilent. */
