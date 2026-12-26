@@ -38,6 +38,7 @@ const TEXTES_D_ECRAN = [
   'bat.liste.tri.cycles',
   'bat.liste.tri.etat',
   'bat.liste.vide',
+  'bat.rappel.canal',
 ];
 /** Formulaire d'ajout : aucun de ses textes ne parle de sécurité. */
 const BLOCS_D_ECRAN = /^bat\.(ajout|chimie)\./;

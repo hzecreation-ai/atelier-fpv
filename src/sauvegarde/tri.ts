@@ -33,7 +33,7 @@ function identifier(table: NomTable, ligne: LigneBrute): string | null {
   return estIdManque(id) ? id : null;
 }
 
-function nomPropre(table: NomTable, ligne: LigneBrute): string | null {
+export function nomPropre(table: NomTable, ligne: LigneBrute): string | null {
   const nom = table === 'batteries' ? ligne.numero : ligne.nom;
   if (typeof nom !== 'string' || nom.trim() === '') return null;
   // Compté en caractères entiers, pour ne pas couper un émoji en deux.

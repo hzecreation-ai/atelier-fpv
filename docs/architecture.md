@@ -241,12 +241,12 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 - Taille : 50 millions de caractères au plus. Les données passent d'abord, puis les photos tant qu'elles tiennent ; les autres sont dans `manques`.
 
 - Photos incluses en version réduite (≈ 800 px, ≈ 100 Ko chacune) pour que **le fichier soit vraiment complet** (question au porteur, section 13).
-- Export : écriture dans le cache, puis **feuille de partage du téléphone** (`expo-sharing`).
+- Export : écriture dans le cache, puis **feuille de partage du téléphone** (`expo-sharing`). Deux étapes : préparer le fichier, montrer ce qui y manque, puis partager. Le fichier partagé est gardé une heure, le temps que l'appli choisie finisse de le lire, puis effacé ; après un arrêt brutal, il l'est à la prochaine utilisation (ticket 031a).
 - Import : choix du fichier (`expo-document-picker`), puis :
   1. lecture et **tri complets** (zod) **avant** toute écriture ; autre appli ou fichier illisible dans son ensemble → refus avec un message clair, rien n'est touché. Quelques données abîmées → **import partiel** : champ facultatif vidé, sinon ligne écartée avec celles qui en dépendent, rien de deviné (ticket 011) ;
   2. `versionFormat` plus ancien → convertie par des fonctions de migration pures ; plus récent → refus (« mets l'appli à jour ») ;
   3. confirmation : ce qui manque dans le fichier, les nombres des deux côtés, les états de batterie différents, puis ce qui sera perdu, avec les noms (ticket 031) ;
-  4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant. Même batterie des deux côtés (identifiant ou code de QR) : l'état le plus prudent est gardé, relu et écrit dans cette transaction (ticket 031b). `derniere_sauvegarde` prend la date du fichier, ou est effacée s'il est incomplet.
+  4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant. `derniere_sauvegarde` prend la date du fichier, ou est effacée s'il est incomplet ou si un état du téléphone est gardé. L'état de chaque batterie est le plus prudent du téléphone et du fichier, relu dans cette transaction (ticket 031b).
 - MVP : import = **remplacement complet** (pas de fusion). Les identifiants étant conservés, les QR codes déjà collés restent valables après un changement de téléphone.
 - Tests : aller-retour export → import → données identiques ; fichiers abîmés ; ancienne version de format.
 
@@ -267,10 +267,11 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 
 - Module `expo-notifications`, **notifications locales uniquement** (pas de push, pas de serveur ; inclus dans Expo Go — vérifié le 2026-12-18).
 - Règle pure (`src/domaine/batteries`) : échéance = `chargee_depuis` + X jours (X = réglage de 1 à 7, 2 par défaut), à la même heure locale. Rappel à 18 h, ou à l'heure de l'échéance si elle tombe entre 18 h et 21 h ; après 21 h, le lendemain à 18 h.
-- À chaque changement (batterie marquée chargée / en stockage, réglage modifié, import) et à **chaque ouverture de l'appli** : on **annule nos rappels et on les replanifie**. Une notification par jour, qui regroupe les batteries échues (une autre, à part, pour les batteries gonflées), puis une relance quotidienne tant qu'elles restent chargées. Textes exacts : besoins §6.6.
+- À chaque changement (batterie marquée chargée / en stockage, réglage modifié, import) et à **chaque ouverture de l'appli** : on **replanifie nos rappels** : ceux devenus inutiles sont annulés, les autres sont remplacés sur place, jamais annulés d'abord (fermer l'appli en plein travail ne fait perdre aucun rappel juste). Une notification par jour, qui regroupe les batteries échues (une autre, à part, pour les batteries gonflées), puis une relance quotidienne tant qu'elles restent chargées. Textes exacts : besoins §6.6.
 - Au plus **7 jours de rappels, comptés à partir du premier rappel** et non d'aujourd'hui : avec un délai de 7 jours, le dernier peut tomber environ deux semaines après la charge. On reste loin de la limite de l'iPhone (64 notifications en attente).
 - **Horloge déréglée** : une date de charge illisible ou à plus de 24 h dans le futur n'est pas fiable. La batterie est traitée comme échue : rappel au prochain créneau de 18 h, puis chaque jour, avec un texte sans durée. La date n'est jamais ramenée à « maintenant » et aucune date passée n'est réécrite ; une action faite maintenant est datée au moins 1 ms après la dernière action de la batterie.
 - Limite : si l'heure du téléphone est corrigée sans rouvrir l'appli, les rappels déjà planifiés gardent leur mauvaise date jusqu'à la prochaine ouverture.
+- Autorisation ou canal coupé : mêmes rappels planifiés, que le téléphone n'affiche pas ; l'écran dit « Rappels coupés ».
 - Permission demandée **au premier marquage « chargée »**, pas au lancement. Android 13+ : permission notifications ; pas besoin d'alarme exacte (un retard de quelques minutes est acceptable).
 - Même mécanisme pour le rappel de sauvegarde mensuel (SAV-3, ticket 032) : 30 jours après la dernière sauvegarde notée, vers 18 h, sans relance entre deux ; réglage dans l'écran Sauvegarde.
 - Texte prudent, sans promesse (risque sécurité batteries de la fiche).
