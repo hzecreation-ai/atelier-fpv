@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 041-8, fusionné.
 - Branche : `feature/041-9-moteurs-35-whoops`
-- Statut : **revue + QA verte** (2026-12-26)
+- Statut : **terminé** (2026-12-26), revue + QA verte — **Non vérifié sur appareil**
 
 ## But
 Ajouter des moteurs 3,5 pouces et whoops récents et courants, avec leur tableau de poussée quand il porte sur une hélice du catalogue. Règles et critères : fiche 041. Les moteurs 11xx à 13xx attendent le 041-13, sauf si leur page annonce un whoop de 75 mm ou du 3,5 pouces.
