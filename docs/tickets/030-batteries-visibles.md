@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : BAT-1 à BAT-7, QUAD-4
 - Dépend de : 023, 025, 026, 027, 028, 029.
 - Branche : `feature/019-calculateur-visible`, commune aux 019, 023 et 030 (une seule QA)
-- Statut : **en revue** (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **revue + QA verte**, à fusionner (2026-12-26). **Non vérifié sur appareil.**
 
 ## But
 Dans une version diffusée, le pilote enregistre ses batteries, les retrouve en les scannant, compte leurs cycles, et reçoit un rappel quand l'une reste chargée.
@@ -41,3 +41,12 @@ Chaque écran a ses essais dans sa fiche, « Vérifiés sur le Galaxy S25 Ultra 
 Contre-épreuve : onze défauts introduits un par un. Huit sont détectés par ces fichiers, deux par d'autres : `scanner.test.tsx` (aide du QR code inconnu) et `charge-rappels.test.tsx` (« Rappel de stockage » absent de Plus). Le dernier, le quad non enregistré dès son choix, n'a pas d'effet visible dans ce parcours : il l'est de toute façon en quittant la fiche.
 
 Suite complète non lancée (QA).
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Passe commune aux 019, 023 et 030 : détail et remarques dans la fiche 019.
+
+Pour les batteries :
+- **Consignes de sécurité** (`docs/besoins.md` §6.6, 42 textes) : 29 lus à l'écran ou dans une notification, en version diffusée. Les 13 autres ne s'affichent qu'après une panne, une saisie ou selon le nombre de batteries. Aucun ne dépend d'un interrupteur, et ils ont leurs propres tests.
+- **Rappels** : aucun tant qu'aucune batterie n'est chargée. L'explication vient avant la demande du téléphone, posée une seule fois.
+
+**Non vérifié** : essai sur appareil, dont une vraie notification touchée, appli fermée.

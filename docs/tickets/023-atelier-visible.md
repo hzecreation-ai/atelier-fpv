@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : QUAD-1, QUAD-2, QUAD-3
 - Dépend de : 019, 020, 021, 022.
 - Branche : `feature/019-calculateur-visible`, commune aux 019, 023 et 030 (une seule QA)
-- Statut : **en revue** (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **revue + QA verte**, à fusionner (2026-12-26). **Non vérifié sur appareil.**
 
 ## But
 Dans une version diffusée, le pilote valide un build en quad, puis tient sa fiche à jour : pièces, poids pesé, photo, notes, historique.
@@ -38,3 +38,10 @@ Chaque écran a ses essais dans sa fiche, « Vérifiés sur le Galaxy S25 Ultra 
 Contre-épreuve : dix défauts introduits un par un, neuf détectés par ces fichiers (photo ou note non enregistrée, « Annuler » ou suppression sans effet, interrupteurs, textes). Le dixième, un seul moteur noté au lieu de quatre, l'est par les tests du 022.
 
 Suite complète non lancée (QA).
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Passe commune aux 019, 023 et 030 : détail et remarques dans la fiche 019.
+
+Pour l'atelier : quad validé depuis les résultats, le retour de sa fiche mène à l'atelier et non au build ; batterie associée, puis retour à la fiche ; quad présent après la relance. La photo n'est jamais demandée au lancement.
+
+**Non vérifié** : essai sur appareil.

@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : CAL-1 à CAL-6, CAT-1, CAT-2
 - Dépend de : 015, 016, 017, 018, 045.
 - Branche : `feature/019-calculateur-visible`
-- Statut : **en revue** (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **revue + QA verte**, à fusionner (2026-12-26). **Non vérifié sur appareil.**
 
 ## But
 Dans une version diffusée, le pilote compose un build, lit ses résultats et ses alertes, et compare deux builds. Rien ne mène aux fonctions encore cachées (atelier, batteries, sauvegarde), et rien ne les promet.
@@ -81,3 +81,31 @@ Ces variantes ne servent plus une fois toutes les fonctions visibles : à retire
 Contre-épreuve : seize défauts introduits un par un, quatorze détectés par ce fichier. Les deux autres : l'aide du scanner, déjà contrôlée par `scanner.test.tsx` ; la garde de `sauvegarde/importer`, sans effet visible, car l'écran renvoie de lui-même tant qu'aucun fichier n'est choisi.
 
 Suite complète non lancée (QA).
+
+## Revue + QA (2026-12-26)
+Une seule passe pour les 019, 023 et 030, sur la tête de la branche, `develop` réuni (BUG-022).
+
+**Verdict : vert pour les trois.** Aucun défaut bloquant ni important.
+
+**Vérifié**
+- **Version diffusée** : `__DEV__` faux et vrais interrupteurs. Dans le code d'un export Android de production, `__DEV__` vaut `false`, calculateur, atelier et batteries sont à `true`, sauvegarde à `false`, et l'écran de démonstration est fermé.
+- **Sauvegarde introuvable** : ni onglet, ni ligne, ni texte. Ses deux adresses mènent à Plus, au lancement comme appli ouverte. Un rappel qui porterait son nom ouvre l'appli normalement.
+- **Test des adresses** : trois faux écrans jamais déclarés (à la racine, sous un quad, dans `sauvegarde`) sont trouvés seuls et le font échouer. Un faux texte dans « Plus » aussi. Un faux texte dans le glossaire passait : point 1.
+- **Premier lancement**, base vide : aucune demande de caméra, de photos ni de notifications, aucun rappel prévu. L'appli relit ses rappels au lancement, sans rien demander.
+- **Parcours d'une traite** : build de neuf pièces, quad, batterie associée, première charge, relance. Aucune impasse, chaque retour testé mène au bon écran.
+- Suite complète : 228 suites, 8 774 tests verts. Types, lint, expo-doctor (20/20) et construction verts.
+
+**Ajouté** : `tests/ui/version-diffusee-revue.test.tsx`, 7 tests.
+
+**Contre-épreuves** (code remis ensuite) : dix défauts, neuf détectés par ce fichier. Le dixième, la garde de `sauvegarde/importer` retirée, n'a pas d'effet visible : l'écran renvoie de lui-même à Plus.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur, corrigé | Les parties `glossaire`, `onglets` et `apparence` de `fr.json` n'étaient pas contrôlées. Un test lit maintenant tout le fichier, sauf la partie de la sauvegarde. |
+| 2 | Mineur, corrigé | Douze avertissements de lint dans trois tests : onze imports ou variables inutiles et un import par défaut. |
+| 3 | Mineur, au chef de projet | `npm run lint`, donc la CI, ne lit pas le dossier `tests` : ces avertissements n'apparaissent qu'avec `npx eslint .`. Proposition : `expo lint app src tests` dans `package.json`. |
+| 4 | Mineur, au PO | Mots qu'un débutant ne comprendrait pas, jamais expliqués dans l'appli : FC, ESC, VTX, KV, « S », « C », « cycle », « Résistance interne ». Le bouton « Terrain » ne dit pas à l'écran qu'il change l'affichage. |
+| 5 | Mineur, au PO | Bas de la liste des batteries : « Ces rappels t'aident… », alors qu'aucun rappel n'est affiché au-dessus. |
+| 6 | Mineur, au PO | Liste des batteries vide : « Scanner » est proposé, et demande la caméra, avant qu'une étiquette existe. |
+
+**Non vérifié** : essais sur appareil des trois fiches ; version installable, donc les vraies demandes du téléphone et le temps du premier lancement ; iPhone.
