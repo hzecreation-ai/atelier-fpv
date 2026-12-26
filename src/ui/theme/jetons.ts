@@ -98,6 +98,9 @@ export const MARGE_RANG = 10;
 
 export const RAYONS = { grand: 32, groupe: 24, scanner: 20, commande: 16, petit: 12 } as const;
 
+/** Photo d'un quad en tête de sa fiche, rognée au centre. */
+export const FORMAT_PHOTO = 16 / 9;
+
 export const HAUTEURS = {
   /** Zone tactile minimale : bouton de mode, segment, lien. */
   zoneTactile: 48,

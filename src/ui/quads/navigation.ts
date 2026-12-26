@@ -4,6 +4,7 @@ import type { CategoriePiece } from '@/catalogue/schema';
 export const LISTE_QUADS = '/atelier';
 
 export const lienQuad = (id: string) => ({ pathname: '/quad/[id]', params: { id } }) as const;
+export const lienPesee = (id: string) => ({ pathname: '/quad/[id]/pesee', params: { id } }) as const;
 /** Pièce montée ; `piece` : sa ligne dans la fiche. */
 export const lienMontee = (id: string, piece: string) => ({ pathname: '/quad/[id]/piece/[piece]', params: { id, piece } }) as const;
 /** « Corriger le poids ou le prix ici ». */

@@ -4,11 +4,11 @@
 
 - Taille : M — Écran : oui
 - Dépend de : 019, 023, 030, 031, 032. BUG-001 avant toute version diffusée.
-- Statut : **033a en revue** (2026-12-26), points 2 à 4 **à faire**.
+- Statut : **033a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; points 2 à 4 **à faire**.
 
 | Partie | Contenu | Dépend de | Statut |
 |---|---|---|---|
-| **033a** | point 1, écran « À propos » | 013 | en revue |
+| **033a** | point 1, écran « À propos » | 013 | terminé |
 | **033** (reste) | points 2 à 4, relecture, accessibilité et parcours complet | 019, 023, 030, 031, 032, BUG-001 | à faire |
 
 ## But
@@ -139,3 +139,8 @@ Aucun.
 
 ### Non vérifié
 Appareil Android, TalkBack, iPhone, CI (pas de dépôt distant). Captures faites par le développeur, non refaites.
+
+### Suites données (2026-12-26)
+- **I1** : corrigé. Texte retenu : « Un chiffre non publié reste « Donnée manquante » ; s'il est déduit, la fiche le dit. »
+- **M1** : laissé, le cas n'existe que dans une version diffusée sans le calculateur. À revoir au 019.
+- **M2** : à vérifier à la source avant de remplir la déclaration de sécurité des données du Play Store, et avant toute publication.

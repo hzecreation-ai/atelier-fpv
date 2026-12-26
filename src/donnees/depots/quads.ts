@@ -197,6 +197,9 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
     lire: (id: string) => lireParId(base, TABLES.quad, id),
     lister: ({ archives = false } = {}) =>
       lireLignes(base, TABLES.quad, 'WHERE archive = ? ORDER BY nom COLLATE NOCASE, id', [archives ? 1 : 0]),
+    /** Toutes les photos notées, quads archivés ou illisibles compris : les autres fichiers sont à effacer. */
+    listerPhotos: () =>
+      base.lire<{ id: string; photo_chemin: string }>('SELECT id, photo_chemin FROM quad WHERE photo_chemin IS NOT NULL'),
     modifier: (id: string, changements: ChangementsQuad) =>
       modifierLigne(base, TABLES.quad, id, { ...changements, modifie_le: maintenant() }),
     archiver: (id: string) => changerArchive(id, 1),
