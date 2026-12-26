@@ -6,6 +6,8 @@
 import fr from '@/i18n/fr.json';
 import { i18n } from '@/i18n';
 
+import { enEspacesSimples } from '../jeux/textes';
+
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
 
@@ -48,7 +50,7 @@ it('durées et pièces sans prix', () => {
   const [un, plusieurs] = textesDuPo()['cal.prix.sans_prix'].replace(/\{n\}/g, '{count}').split(' / ');
   expect(sansFormat(sans_prix_one)).toBe(un);
   expect(sansFormat(sans_prix_other)).toBe(`Prix incomplet : ${plusieurs}`);
-  expect(i18n.t('cal.prix.sans_prix', { count: 1 })).toBe('Prix incomplet : 1 pièce sans prix');
+  expect(enEspacesSimples(i18n.t('cal.prix.sans_prix', { count: 1 }))).toBe('Prix incomplet : 1 pièce sans prix');
 });
 
 it('« deux calculs » : aucun temps cité', () => {

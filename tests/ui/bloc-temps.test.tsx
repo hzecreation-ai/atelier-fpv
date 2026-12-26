@@ -9,6 +9,7 @@ import { afficherTemps } from '@/ui/builds/resultats';
 import { ThemeAtelier } from '@/ui/theme';
 
 import { buildAvecPiece, buildComplet, moteur, tableau } from '../jeux/builds';
+import { enEspacesSimples } from '../jeux/textes';
 
 const { temps_vol, manquant, temps: libelles } = fr.cal;
 const afficher = (temps: TempsVol) =>
@@ -49,7 +50,7 @@ it('courant_inconnu : le texte, puis la donnée citée, sans « Donnée manquant
 
 it('un temps affiché : la sécurité dessous', async () => {
   await afficher(tempsVol(buildComplet(), 'calme'));
-  expect(screen.getAllByText(/./).at(-1)!.props.children).toBe(temps_vol.securite);
+  expect(enEspacesSimples(String(screen.getAllByText(/./).at(-1)!.props.children))).toBe(temps_vol.securite);
 });
 
 it('nom de pièce avec des nombres : il peut passer à la ligne', async () => {

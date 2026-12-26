@@ -15,7 +15,7 @@ const pret = (build: BuildResolu, suite: Partial<BuildPret> = {}): BuildPret => 
   pousseeAVerifier: false,
   ...suite,
 });
-const citer = (p: BuildPret) => calculerResultats(p).manques.map((m) => texteManque(t, m));
+const citer = (p: BuildPret) => calculerResultats(p).manques.map((m) => simple(texteManque(t, m)));
 const temps = (basse: number, haute: number): TempsVol => ({
   valeur: (basse + haute) / 2, qualite: 'approchee', manquants: [], fourchette_min: { basse, haute },
   explication: { cle: 'cal.temps_vol.tableau', parametres: {} },
