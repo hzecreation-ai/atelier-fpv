@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-5 (parent P1)
 - Dépend de : 016 (l'écran qui l'accueille), 004, 045.
-- Statut : en revue (défaut de la QA corrigé, 2026-12-26)
+- Statut : revue + QA verte (2026-12-26) ; reste l'essai sur le Galaxy et l'accord du porteur
 
 ## But
 Voir ce qui ne va pas ensemble et comprendre le risque, sans être bloqué ni rassuré à tort.
@@ -156,3 +156,22 @@ Critères du PO :
 Mot coupé à 320, police × 2 : accepté par le PO, à regarder sur le Galaxy.
 
 Résultat : 152 suites, 6 554 tests réussis ; types, lint et export Android + iOS verts. Contre-épreuve : remarque tue, complément sans valeur montré, critère trop strict ; chacun fait échouer au moins un test, puis code rétabli.
+
+## Relecture de la correction (2026-12-26)
+
+**Verdict : vert.** Relu : `aa5c412...fdb9e0d`. Les dix critères du PO sont tenus. Aucun code modifié par la QA.
+
+| Contrôle | Résultat |
+|---|---|
+| Tests | 152 suites, 6 555 tests verts, dont 1 ajouté |
+| Types, lint, export Android + iOS | verts |
+
+- **Rien d'autre n'est tu** : 400 builds de vraies pièces au hasard, dont 200 à moitié vides, comparés au moteur à l'écran ; puis 60 000 builds sur la seule préparation, les 512 combinaisons de rôles comprises. Seul `cal.camera.non_verifie` est caché.
+- **Lecteur d'écran** : chaque remarque lue une fois, titre puis texte, ligne grise repliée ou dépliée.
+- **Comptes et rappel** inchangés.
+- **Règle de la valeur à insérer** : seulement pour les contrôles en attente ; `cal.esc.source_fiche`, sans valeur, reste montré sous les OK.
+- **Contre-épreuves** : remarque retirée, remarque doublée, règle étendue aux OK ; trois échecs attendus, code rétabli.
+- **Tirage corrigé** : celui de la première passe se répétait et ne donnait que peu de formes de builds. Rejoué avec un meilleur tirage (173 formes sur 200 builds), sans nouveau défaut.
+- **Planches** : toutes regardées, nuit et terrain. Seul le mot coupé à 320 en police × 2, déjà accepté.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra, TalkBack, niveaux de gris.

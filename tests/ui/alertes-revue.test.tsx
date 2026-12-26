@@ -32,20 +32,23 @@ const VERT = JETONS.nuit.couleurs.vert;
 
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 let graine = 17;
+/** Mulberry32 : un simple produit se répète vite et ne tire que quelques formes de build. */
 const hasard = (n: number) => {
-  graine = Math.imul(graine, 48271) >>> 0;
-  return (graine >>> 8) % n;
+  graine = (graine + 0x6d2b79f5) | 0;
+  let x = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+  x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+  return Math.floor((((x ^ (x >>> 14)) >>> 0) / 2 ** 32) * n);
 };
 const { pieces } = chargerCatalogue();
 
-/** Build aux pièces tirées au hasard : certaines absentes, introuvables, ou en plusieurs exemplaires. */
-async function tirer(): Promise<string> {
+/** Build aux pièces tirées au hasard : `absentes` rôles sur 24 vides en moyenne, d'autres introuvables, ou en plusieurs exemplaires. */
+async function tirer(absentes = 1): Promise<string> {
   const { id } = await donnees.depots.builds.creer({ nom: 'Essai', style_vol: 'freestyle' });
   for (const role of CATEGORIES) {
     const sort = hasard(24);
-    if (sort === 0) continue;
+    if (sort < absentes) continue;
     const choix = pieces.filter(({ categorie }) => categorie === role);
-    const ref_id = sort === 1 ? 'disparue' : choix[hasard(choix.length)].id;
+    const ref_id = sort === 23 ? 'disparue' : choix[hasard(choix.length)].id;
     const quantite = role === 'batterie' && hasard(10) === 0 ? 2 : 1;
     await donnees.depots.builds.poserPiece(id, { role: role as Role, ref_type: 'catalogue', ref_id, quantite });
   }
@@ -122,6 +125,11 @@ async function verifier(pret: BuildPret) {
       if (!phrases(texte(complement)).every((phrase) => deplie.join('\n').includes(phrase))) perdus.push(`${niveau} ${complement.cle}`);
     }
   }
+
+  // Une remarque est écrite et lue une seule fois, sous-ligne dépliée comprise.
+  const remarques = lectures().filter((l) => l.startsWith('Remarque : '));
+  expect(new Set(remarques).size).toBe(remarques.length);
+  expect(deplie.filter((l) => l.startsWith('Remarque : '))).toHaveLength(remarques.length);
   await screen.unmount();
   return resultats;
 }
@@ -140,6 +148,22 @@ it('200 builds tirés au hasard : chaque résultat du moteur une fois, risque vi
   // Le tirage doit avoir montré chaque niveau de presque tous les contrôles, sinon il ne prouve rien.
   expect(vus.size).toBeGreaterThanOrEqual(24);
   // Seul tu : le complément qui répète « châssis : pièce non choisie ».
+  expect(perdus.filter((perdu) => perdu !== 'non_verifie cal.camera.non_verifie')).toEqual([]);
+}, 180_000);
+
+it('200 builds à moitié vides : rien n’est tu, sauf la caméra qui répète la pièce à choisir', async () => {
+  perdus.length = 0;
+  let remarques = 0;
+  const formes = new Set<string>();
+  for (let i = 0; i < 200; i += 1) {
+    const pret = (await lireBuildPret(donnees.depots, await tirer(12)))!;
+    await verifier(pret);
+    formes.add(pret.lignes.map(({ ligne }) => ligne.role).join());
+    const { enAttente } = preparerCompatibilite(pret);
+    remarques += enAttente.flatMap(({ complements }) => complements).filter(({ cle }) => cle !== 'cal.camera.non_verifie').length;
+  }
+  expect(formes.size).toBeGreaterThan(100); // tirage varié
+  expect(remarques).toBeGreaterThan(0);
   expect(perdus.filter((perdu) => perdu !== 'non_verifie cal.camera.non_verifie')).toEqual([]);
 }, 180_000);
 
