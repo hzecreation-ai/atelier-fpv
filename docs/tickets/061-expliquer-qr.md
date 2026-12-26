@@ -100,3 +100,8 @@ Lire les codes des fabricants ; imprimer depuis la fiche ; visite guidée au pre
 ## Ajout du chef de projet (2026-12-26)
 Le porteur, une batterie déjà enregistrée, a demandé : « et le code qr de la batterie ajouté, va être généré comment ? ». L'écran après l'ajout ne suffit donc pas : après « Plus tard », ou pour une batterie ancienne, le seul accès reste le menu « … » de la liste.
 - [ ] Depuis la fiche d'une batterie, un accès au QR code de cette batterie, dans le menu « … » de la fiche, sans rien ajouter à l'écran. Il ouvre la liste à imprimer avec cette seule batterie cochée. Absent pour une batterie gonflée, retirée ou à l'état illisible, comme au 025.
+
+## Choix retenus après la maquette (chef de projet, 2026-12-26)
+- « Imprimer son QR code » dans le menu de la fiche : retenu.
+- L'écran après une série prend la même disposition que celui d'une seule batterie, avec les mêmes textes qu'aujourd'hui. Cela remplace « Série de deux ou plus : rien ne change », pour la disposition seulement.
+- Planche envoyée au porteur ; à confirmer sur l'appareil.
