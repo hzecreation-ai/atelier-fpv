@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.15",
+  "versionCatalogue": "2026.12.17",
   "pieces": [
     {
       "id": "batterie-tattu-r-line-v6-6s-1300-160c-st",
@@ -3377,6 +3377,728 @@
         "url": "https://www.fpv24.com/de/sls-lipo-akku/sls-lipo-akku-xtron-1550mah-4s1p-148v-40c80c",
         "remarque": "Poids approximatif annoncé par la boutique, câbles et prise compris.",
         "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-1s-220-45c",
+      "categorie": "batterie",
+      "nom": "1S 220 mAh 45C",
+      "marque": "Tattu",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 5.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 220,
+        "c": 45
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-220mah-1s-45c-3-7v-lipo-battery-molex-plug-fpv-classic-5pcs/",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-1s-450-75c",
+      "categorie": "batterie",
+      "nom": "1S 450 mAh 75C",
+      "marque": "Tattu",
+      "classes": ["75mm"],
+      "poids_g": 12,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 450,
+        "c": 75
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-450mah-3.8v-high-voltage-75c-1s1p-lipo-battery-pack-with-bt-2.0-plug-5pcs/",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-1s-550-75c",
+      "categorie": "batterie",
+      "nom": "1S 550 mAh 75C",
+      "marque": "Tattu",
+      "classes": ["75mm"],
+      "poids_g": 15,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 550,
+        "c": 75
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-1s-550mah-75c-3-8v-hv-lipo-battery-pack-with-bt-2-0-plug-5pcs/",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-2s-550-95c",
+      "categorie": "batterie",
+      "nom": "R-Line 2S 550 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["75mm", "3po"],
+      "poids_g": 33,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 550,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-550mah-2s-7-4v-long-lipo-battery-xt30-plug-r-line-1-0/",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-r-line-2s-hv-550-95c",
+      "categorie": "batterie",
+      "nom": "R-Line 2S HV 550 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["75mm", "3po"],
+      "poids_g": 32,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 550,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-550mah-2s-7-6v-hv-lipo-battery-long-pack-with-xt30-plug/",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-2s-hv-300-75c",
+      "categorie": "batterie",
+      "nom": "2S HV 300 mAh 75C",
+      "marque": "Tattu",
+      "classes": ["75mm"],
+      "poids_g": 16,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 300,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/tattu-300mah-7-6v-75c-2s1p-lipo-battery-pack-with-jst-phr-plug",
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-1s-ph2-0-270-75c",
+      "categorie": "batterie",
+      "nom": "1S PH2.0 270 mAh 75C",
+      "marque": "Tattu",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 6.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 270,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/tattu-270mah-3-8v-75c-1s1p-hv-5x-lipobattery-pack-with-jst-phr-2-0-plug-65x-75x-whoop-lipo",
+        "remarque": "Marge publiée : ± 10 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-1s-bt2-0-270-95c",
+      "categorie": "batterie",
+      "nom": "1S BT2.0 270 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["65mm"],
+      "poids_g": 7,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 270,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/5pc-tattu-270mah-1s-95c-3-8v-hv-lipo-battery-with-bt2-0-plug",
+        "remarque": "Poids approximatif.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-1s-300-75c",
+      "categorie": "batterie",
+      "nom": "1S 300 mAh 75C",
+      "marque": "Dogcom",
+      "classes": ["65mm"],
+      "poids_g": 7.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1s-300mah-75c-hv-bt2-0-lipo-battery",
+        "remarque": "Poids approximatif.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-1s-320-75c",
+      "categorie": "batterie",
+      "nom": "1S 320 mAh 75C",
+      "marque": "Dogcom",
+      "classes": ["65mm"],
+      "poids_g": 8.1,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 320,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1s-320mah-75c-hv-bt2-0-lipo-battery",
+        "remarque": "Poids approximatif.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-1s-450-120c",
+      "categorie": "batterie",
+      "nom": "1S 450 mAh 120C",
+      "marque": "Dogcom",
+      "classes": ["75mm"],
+      "poids_g": 13.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 450,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1s-450mah-120c-hv-bt2-0-lipo-battery",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-dogcom-1s-550-150c",
+      "categorie": "batterie",
+      "nom": "1S 550 mAh 150C",
+      "marque": "Dogcom",
+      "classes": ["75mm"],
+      "poids_g": 14.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 550,
+        "c": 150
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/dogcom-1s-550mah-150c-bt2-0-lipo-battery",
+        "remarque": "Poids approximatif.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-1s-350-75c",
+      "categorie": "batterie",
+      "nom": "Pizza 1S 350 mAh 75C",
+      "marque": "CNHL",
+      "classes": ["65mm"],
+      "poids_g": 8,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 350,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/cnhl-pizza-series-350mah-3-8v-1s-75c-lipo-battery-with-bt2-0-5pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-1s-450-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 1S 450 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["75mm"],
+      "poids_g": 15,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 450,
+        "c": 70
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/4x-cnhl-ministar-hv-450mah-3-8v-1s-70c-lipo-battery",
+        "remarque": "Poids avec câble et prise.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-hv-2s-450-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar HV 2S 450 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["75mm"],
+      "poids_g": 32,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 450,
+        "c": 70
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/3x-cnhl-ministar-hv-450mah-7-6v-2s-70c-lipo-battery-xt30",
+        "remarque": "Poids avec câble et prise.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-auline-1s-500-80c",
+      "categorie": "batterie",
+      "nom": "1S 500 mAh 80C",
+      "marque": "Auline",
+      "classes": ["75mm"],
+      "poids_g": 14.3,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 500,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/auline-500mah-1s-3-8v-hv-80c-ph2-0-lipo-battery-pack-of-4",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-auline-2s-hv-450-80c",
+      "categorie": "batterie",
+      "nom": "2S HV 450 mAh 80C",
+      "marque": "Auline",
+      "classes": ["75mm"],
+      "poids_g": 28,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 450,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/auline-450mah-2s-7-6v-hv-80c-xt30-lipo-battery-2-pack",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-1s-550-75c",
+      "categorie": "batterie",
+      "nom": "LAVA 1S 550 mAh 75C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 14,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 550,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/lava-1s-550mah-75c-battery-4pcs",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-bt2-0-1s-300-30c",
+      "categorie": "batterie",
+      "nom": "BT2.0 1S 300 mAh 30C",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 7.59,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 30
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/betafpv-bt2-0-300mah-1s-30c-battery-pack-of-8",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-bt2-0-1s-550-40c",
+      "categorie": "batterie",
+      "nom": "BT2.0 1S 550 mAh 40C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 13.99,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 550,
+        "c": 40
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/betafpv-bt2-0-550mah-1s-30c-battery-pack-of-4",
+        "remarque": "L’adresse de la page dit 30C, sa fiche 40C/80C.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-2s-300-45c",
+      "categorie": "batterie",
+      "nom": "2S 300 mAh 45C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 18.4,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 300,
+        "c": 45
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/betafpv-300mah-2s-45c-lipo-battery-2pcs",
+        "remarque": "Poids annoncé à ± 2 g environ.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-2s-lihv-450-75c",
+      "categorie": "batterie",
+      "nom": "LAVA 2S LiHV 450 mAh 75C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 26.1,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 450,
+        "c": 75
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/betafpv-450mah-2s-45c-lipo-battery-2pcs",
+        "remarque": "L’adresse de la page dit 45C, son titre et sa fiche 75C.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-ii-2s-lihv-580-95c",
+      "categorie": "batterie",
+      "nom": "LAVA II 2S LiHV 580 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 29.2,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 580,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/lava-2s-550mah-75c-battery-2pcs",
+        "remarque": "L’adresse de la page est celle de l’ancienne LAVA 550 ; titre et fiche sont ceux de la LAVA II 580.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-betafpv-lava-ii-2s-lihv-680-95c",
+      "categorie": "batterie",
+      "nom": "LAVA II 2S LiHV 680 mAh 95C",
+      "marque": "BETAFPV",
+      "classes": ["75mm"],
+      "poids_g": 33.5,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 680,
+        "c": 95
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/lava-2s-450mah-75c-battery-2pcs",
+        "remarque": "L’adresse de la page est celle de l’ancienne LAVA 450 ; titre et fiche sont ceux de la LAVA II 680.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-sub250-1s-380-90c",
+      "categorie": "batterie",
+      "nom": "1S 380 mAh 90C",
+      "marque": "Sub250",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 9.7,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 380,
+        "c": 90
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/sub250-gnb-1s-380mah-90c-6-pack",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-1s-300-30c",
+      "categorie": "batterie",
+      "nom": "1S 300 mAh 30C",
+      "marque": "TheFPV",
+      "classes": ["65mm"],
+      "poids_g": 7.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 30
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-300mah-1s-hv-4-35v-micro-battery",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-1s-450-80c",
+      "categorie": "batterie",
+      "nom": "1S 450 mAh 80C",
+      "marque": "TheFPV",
+      "classes": ["75mm"],
+      "poids_g": 13,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 450,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-450mah-1s-hv-4-35v-micro-battery",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-2s-hv-ph2-0-350-70c",
+      "categorie": "batterie",
+      "nom": "2S HV PH2.0 350 mAh 70C",
+      "marque": "TheFPV",
+      "classes": ["75mm"],
+      "poids_g": 16,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 350,
+        "c": 70
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-350mah-2s-70c-hv-4-35v-micro-battery-ph2-0",
+        "remarque": "Poids annoncé à ± 5 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-2s-lihv-380-90c",
+      "categorie": "batterie",
+      "nom": "2S LiHV 380 mAh 90C",
+      "marque": "TheFPV",
+      "classes": ["75mm"],
+      "poids_g": 22,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 380,
+        "c": 90
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-380mah-2s-90c-hv-4-35v-micro-battery-xt30",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-flywoo-explorer-1s-450-80c",
+      "categorie": "batterie",
+      "nom": "Explorer 1S 450 mAh 80C",
+      "marque": "Flywoo",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 12,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 450,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/flywoo-explorer-450mah-1s-80c-4pc-battery",
+        "remarque": "Poids approximatif.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-flywoo-explorer-1s-v2-750-80c",
+      "categorie": "batterie",
+      "nom": "Explorer 1S V2 750 mAh 80C",
+      "marque": "Flywoo",
+      "classes": ["75mm"],
+      "poids_g": 17,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 750,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/4pcs-explorer-1s-750mah-hv-v2-a30-plug",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-newbeedrone-nitro-nectar-gold-1s-300-40c",
+      "categorie": "batterie",
+      "nom": "Nitro Nectar Gold 1S 300 mAh 40C",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 9.19,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 40
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/4-pack-newbeedrone-nitro-nectar-gold-300mah-1s-hv-lipo-battery-with-gnb27",
+        "remarque": "Poids annoncé à ± 1 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-happymodel-1s-300-30c",
+      "categorie": "batterie",
+      "nom": "1S 300 mAh 30C",
+      "marque": "Happymodel",
+      "classes": ["65mm"],
+      "poids_g": 6.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 30
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/300mah-1s-hv-30c-lipo-battery-for-moblite6-and-mobula-6",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-a30-1s-660-90c",
+      "categorie": "batterie",
+      "nom": "A30 1S 660 mAh 90C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 15.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 660,
+        "c": 90
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-1s-660mah-90c-3-8v-hv-li-po-battery-for-whoop-micro-a30-cabled",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-a30-1s-720-100c",
+      "categorie": "batterie",
+      "nom": "A30 1S 720 mAh 100C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 18.5,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 720,
+        "c": 100
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-1s-720mah-100c-3-8v-hv-li-po-battery-a30-cable",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-hv-2s-380-90c",
+      "categorie": "batterie",
+      "nom": "HV 2S 380 mAh 90C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 22,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 380,
+        "c": 90
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gaoneng-gnb-380mah-2s-7-6v-hv-90c-lipo-battery-xt30",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-hv-2s-450-80c",
+      "categorie": "batterie",
+      "nom": "HV 2S 450 mAh 80C",
+      "marque": "GNB",
+      "classes": ["75mm"],
+      "poids_g": 28,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 450,
+        "c": 80
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/gnb-2s-450mah-hv-80c-xt30-lipo-battery",
+        "remarque": "Poids annoncé à ± 1 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-pyrodrone-hyperjuice-1s-300-60c",
+      "categorie": "batterie",
+      "nom": "Hyperjuice 1S 300 mAh 60C",
+      "marque": "Pyrodrone",
+      "classes": ["65mm"],
+      "poids_g": 8,
+      "caracteristiques": {
+        "s": 1,
+        "capacite_mah": 300,
+        "c": 60
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/pyrodrone-hyperjuice-300mah-3-8v-1s-60c-hv-a30-cabled",
+        "remarque": "Poids annoncé à ± 0,5 g.",
         "verifie_le": "2026-12-25"
       }
     }
