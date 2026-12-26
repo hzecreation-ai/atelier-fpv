@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a à corriger** (revue + QA rouge, 2026-12-26), **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
+- Statut : **054a en revue** (auteurs manquants ajoutés après la QA rouge, 2026-12-26), **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -94,7 +94,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
 
-- **Relevé** : 70 paquets et 2 polices, 58 textes différents. 69 paquets MIT, dont `zod` aussi sous Apache 2.0, et 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
+- **Relevé** : 70 paquets et 2 polices, 64 textes différents. 69 paquets MIT, dont `zod` aussi sous Apache 2.0, et 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
 - **Taille ajoutée à l'export** : 73 Ko par plateforme (Android 5 008 776 → 5 081 388 octets, iOS 5 004 236 → 5 076 696), écrans compris, avant l'ajout des auteurs cités en commentaire (18 Ko de plus).
 - **Script** `scripts/licences.mjs`, compléments `scripts/licences-complements.json`, résultat `src/licences/licences.json`. CI : étape « Licences » après la construction.
 - **Écrans** `app/(onglets)/plus/licences/index.tsx` et `[cle].tsx` ; paragraphes recomposés par `src/licences/paragraphes.ts`.
@@ -122,23 +122,93 @@ L'export retire les commentaires, mais la licence demande de garder la mention. 
 | `@expo/metro-runtime` | the Deno authors |
 | `@react-native-community/datetimepicker` | Facebook |
 | `@react-native/js-polyfills`, `expo-file-system` | Joyent and other Node contributors |
+| `expo-modules-core` | Robert Kieffer (`uuid`) |
 | `expo-notifications` | James Ide |
+| `expo-router` | Meta Platforms (React), Satyajit Sahoo (`use-latest-callback`) |
 | `qrcode` | Ryan Day (2011), Kazuhiko Arase |
 | `react-native` | Toru Nagashima, Gaëtan Renaudeau, Diego Perini, Sebastian Mayr |
 | `react-native-screens` | Th3rd Wave (code repris de `react-native-safe-area-context`) |
-| `react-native-svg` | Rich Harris |
+| `react-native-svg` | Rich Harris, gskinner.com (EaselJS), Meta Platforms, David Majda (PEG.js), The Peggy AUTHORS |
 | `stacktrace-parser` | Onur Can Cakmak, Andrey Tarantsov (TraceKit) |
 | `zod` | Fabian Hiller (valibot), Jaen (Apache 2.0) |
 
 **Écartés, absents de l'export** : `@babel/runtime` `regenerator`, `ExceptionsManager` de `@expo/metro-runtime`, `css` de `react-native-svg`, `sha1` d'`expo-modules-core`, `aria-hidden` et `dom` de `@radix-ui/utils`.
 
-**Limite** : un « repris de » sans auteur ni licence n'est pas détecté. À chercher à la main à chaque montée de version d'Expo. Quatre extraits trouvés ainsi, tranchés par l'architecte le 2026-12-26 :
+**Limites**
+- Un « repris de » sans auteur ni licence n'est pas détecté. À chercher à la main à chaque montée de version d'Expo : voir la recherche complète plus bas.
+- Un code repris **sans aucun commentaire** ne peut être reconnu que par quelqu'un qui connaît l'original. Aucune recherche ne garantit qu'il n'en reste pas.
+- Un paquet dont **seul un fichier JSON** serait embarqué n'apparaîtrait ni dans les cartes, ni dans le relevé, sans erreur. Aucun cas aujourd'hui (QA). À vérifier à la main quand un paquet de données est ajouté.
+
+Quatre extraits trouvés ainsi, tranchés par l'architecte le 2026-12-26 :
 - `expo-sqlite` `hooks.js`, fonction `use` : **affiché**. Elle vient de la documentation de React, sous CC BY 4.0. Licence admise pour ce seul extrait, refusée partout ailleurs ; le paquet reste étiqueté MIT. Le texte affiché est écrit par nous, sans ligne de copyright.
 - `expo-sqlite` `queryUtils.js` : rien à ajouter. Réécriture par une autre méthode, sans copie visible ; Bun ne donne pas de ligne de copyright pour lui-même.
 - `react-native` `BlobManager.js` (`uuidv4`) : rien à ajouter. 5 lignes dictées par le format UUID v4.
-- `zod` `regexes.js` : rien à ajouter. Une dizaine de lignes dictées par le format RFC 3339.
+- `zod` `regexes.js`, `datetime` (l. 97) : rien à ajouter. Une dizaine de lignes dictées par le format RFC 3339.
 
 Limites de cette décision : les pages Stack Overflow n'ont pas pu être lues, et « trop court pour être protégé » est une appréciation juridique, pas un fait.
+
+### Recherche manuelle complète (2026-12-26, après la QA)
+Faite sur les 1 651 fichiers de paquets embarqués, d'après les cartes des deux plateformes, commentaires seulement. Quatre passes :
+1. les mots demandés (« based on », « adapted », « ported », « inspired by », « taken from », « borrowed », « derived ») : 71 commentaires différents, tous listés ici ;
+2. des mots plus larges (« copy », « fork », « original », « from », « author », « polyfill », « source », « see https »…) : 490 autres. 346 lus un par un, 144 écartés par motif : texte de licence MIT, en-tête de Meta, renvois vers la documentation de React Native ;
+3. toutes les adresses citées, et les phrases coupées sur deux lignes ;
+4. les fichiers dont le nom évoque une copie (`fork`, `vendor`, `uuid`, `utils`…). Ceux qui ressemblent à une bibliothèque connue ont été ouverts et comparés. Tous les fichiers de `react-native` et `@react-native` portent la mention de Meta.
+
+**Sept fichiers ajoutés.** La QA en avait trouvé un ; les six autres avaient échappé à tout le monde. Mentions lues à la source.
+
+| Fichier | Vient de | Trouvé par |
+|---|---|---|
+| `react-native-svg` `Matrix2D.ts` | EaselJS, MIT | passe 1 |
+| `react-native-svg` `SvgTouchableMixin.ts` (« port of ») | `Touchable.js` de React Native, MIT | passe 1 |
+| `react-native-svg` `extract/transform.js` | code recopié par le générateur PEG.js 0.10.0, MIT | passe 3 |
+| `react-native-svg` `extract/transformToRn.js` | code recopié par le générateur Peggy 4.0.3, MIT | passe 3 |
+| `expo-modules-core` `uuid/lib/bytesToUuid.js` | `uuid` 3.4.0, MIT ; code identique, aucune mention dans le fichier | passe 4 |
+| `expo-router` `useSyncExternalStoreWithSelector.js` | React, MIT ; même code, aucune mention | passe 4 |
+| `expo-router` `useLatestCallback.js` | `use-latest-callback`, MIT ; même code, aucune mention | passe 4 |
+
+**Passe 1, déjà affichés** : `stacktrace-parser` (TraceKit) ; `react-native` `AbortController`, `AbortSignal` ; `react-native-screens` `SafeAreaView`, `SafeAreaViewNativeComponent` ; `react-native-svg` `xml.tsx` ; `zod` `schemas.js:512` (valibot), `visit.js:1` (Jaen) ; `dijkstrajs` (Dijkstar).
+
+**Passe 1, vraies références écartées**
+
+| Fichier | Raison |
+|---|---|
+| `react-native` `BlobManager.js:24` ; `zod` `regexes.js:97` | Tranchés par l'architecte, voir plus haut. |
+| `zod` `regexes.js:60`, nom d'hôte | Une expression d'une ligne, dictée par la forme d'un nom d'hôte ; celle d'origine est restée en commentaire, une autre est utilisée. **À confirmer par l'architecte.** |
+| `react-native` `AnimatedImplementation.js:660` (Rebound, Origami) | Idée d'animation citée ; fichier de Meta, mention déjà affichée. |
+| `react-native` `StyleSheet.js:187` (CSS) | Idée, pas de code. |
+| `expo` `ImportMetaRegistry.js:5` | Une proposition de norme ; trois lignes propres à Expo. |
+| `expo-asset` `AssetSources.js:24` | Même logique que React Native, réécrite ; `pickScale` y est appelé, pas copié. |
+| `expo-linking` `Schemes.js:51` | Repris d'un autre paquet d'Expo : même auteur, déjà affiché. |
+| `expo-router` `TabBarIcon.js:39` | Tailles d'icônes d'Apple : des mesures. |
+| `expo-sqlite` `SQLiteTaggedQuery.js:6` (Bun) | Forme d'appel imitée, pas de code. |
+
+**Passe 1, sens courant** (« selon », « déduit de », « adapté à », nom de fonction) : aucune reprise de code.
+- `react-native` : `ReactNativeFeatureFlags.js:308`, `:388` ; `EventTarget.js:223`, `:409` ; `processTransform.js:17` ; `Performance.js:99` ; `IntersectionObserverEntry.js:31` ; `AnimatedImplementation.js:650` ; `SpringAnimation.js:307` (dérivée mathématique) ; `KeyboardAvoidingView.js:67` ; `StatusBar.js:28` ; `AppState.js:134` ; `BaseViewConfig.android.js:450`.
+- `@react-native` : `normalize-colors/index.js:49` ; `ListMetricsAggregator.js:170` ; `ViewabilityHelper.js:71`, `:106`.
+- `expo-router` : `extendRouter.js:54` ; `TabRouter.js:277` ; `useLinkBuilder.js:121` ; `useReconcileTabHistory.js:35` ; `BaseNavigationContainer.js:244`.
+- Autres paquets d'Expo : `@expo/cli` `require.js:436` ; `@expo/devtools` `DevToolsPluginClientFactory.js:6` ; `expo-linking` `Schemes.js:126` ; `expo-sqlite` `Storage.js:33`, `SQLiteDatabase.js:88`, `paramUtils.js:44`, `SQLiteTaggedQuery.js:44`, `:111` ; `expo-font` `Font.types.js:9`, `:34` ; `expo-crypto` `Crypto.js:80`, `:125` ; `expo-file-system` `File.js:93`, `path.js:184` ; `expo-image-picker` `ImagePicker.types.ts:533` ; `expo-application` `Application.js:142` ; `expo-notifications` `NotificationsEmitter.js:108` ; `expo-navigation-bar` `NavigationBar.js:54`.
+- `zod` : `core.js:38` ; `util.js:138`, `:753`, `:788`, `:800` ; `schemas.js:317` ; `classic/schemas.js:201`.
+- `react-native-screens` `ScreenStackItem.tsx:281`, `FormSheet.tsx:65` ; `react-native-safe-area-context` `SafeAreaContext.tsx:240` ; `qrcode` `mode.js:45` ; `@react-native-community/datetimepicker` `datepicker.android.js:28`, `timepicker.android.js:28`.
+
+**Passes 2 à 4, déjà affichés** : `@expo/cli` `require.js` (Metro) ; `expo` `DOMException.js`, `installGlobal.js`, `FormData.js`, `streams.js` ; `@react-native/js-polyfills` `console.js` ; `react-native` `URL.js`, `URLSearchParams.js`, `bezier.js` ; `@expo/metro-runtime` `Location.native.js` ; `expo-notifications` `backoff.js` ; `expo-sqlite` `hooks.js` ; `qrcode` ; `abort-controller` et `event-target-shim` (leur propre auteur) ; `@expo/vector-icons` `vendor` (Joel Arvidsson) ; `expo-router` `fork` et `react-navigation` (React Navigation).
+
+**Passes 2 à 4, écartés**
+
+| Fichier | Raison |
+|---|---|
+| `expo-sqlite` `queryUtils.js:12` (Bun) | Tranché par l'architecte, voir plus haut. |
+| `react-native` `DOMRect.js`, `DOMRectReadOnly.js` | Exception déjà décrite : commentaires de MDN, retirés de l'export. |
+| `react-native` `ReactNativeResponder.js:31` (React) | Même auteur, Meta, déjà affiché. |
+| `zod` `regexes.js` : courriel (l. 35, et « emailregex.com »), émojis (43), base64 (57), téléphone (65) | Une expression d'une ligne chacune, dictée par le format reconnu. **À confirmer par l'architecte.** |
+| `html-parse-stringify`, liste de `void-elements` | Quatorze noms de balises fixés par la norme HTML. **À confirmer par l'architecte.** |
+| `expo-router` `escapeStringRegexp.js` | Même ligne de code que `escape-string-regexp` (Sindre Sorhus), une seule. **À confirmer par l'architecte.** |
+| `expo-router` `url.js:58` (Chromium) | Liste de noms de protocoles : des faits. |
+| `expo` `FetchResponse.js:284` (Chromium) | Comportement suivi, sept lignes propres à Expo. |
+| `expo-router` `isRenderingComponent.js:75` (React), `fast-refresh.js:32` (Metro) | Adresses qui expliquent le comportement de React et de Metro, sans copie. |
+| `react-native` `Easing.js` (easings.net, cubic-bezier.com), `SpringAnimation.js`, `Button.js:323` ; `qrcode` `galois-field.js:9` ; `base64-js` | Courbe, formule, couleur ou définition citée. |
+| `expo-sqlite` `Storage.js:372` | Dit seulement qu'il remplace `AsyncStorage`. |
+| Fonctions d'aide `_interop_require_wildcard`, dans `expo-router` | Ajoutées par le compilateur d'Expo dans chaque fichier, sans mention. **À confirmer par l'architecte.** |
+| Tous les autres | Texte d'une licence déjà affichée, documentation, norme (WHATWG, W3C, RFC, MDN), page de suivi de bogue, ou « copier », « origine », « version » au sens courant. |
 
 **Texte changé** (décision du chef de projet, 2026-12-26) : `licences.origine` devient « Texte en anglais, non traduit. » au lieu de « Texte d'origine, en anglais. », inexact pour l'extrait d'`expo-sqlite`, écrit par nous.
 
@@ -186,6 +256,9 @@ Limites de cette décision : les pages Stack Overflow n'ont pas pu être lues, e
 **Corrigé dans la passe** : `licences.origine`, voir plus haut.
 
 **Non vérifié** : appareil, TalkBack, mode avion, vraie machine Linux et étape de CI.
+
+### Suites données par le développeur (2026-12-26)
+Remarques 1, 2 et 3 traitées. Six autres fichiers repris ont été trouvés et affichés : voir « Recherche manuelle complète ». `licences.json` : 70 paquets, 2 polices, 64 textes. À revoir : ces six ajouts, et les cas « à confirmer par l'architecte ».
 
 ## Hors périmètre
 Ce que ML Kit envoie, déclaration du Play Store, politique de confidentialité, essai sans autorisation Internet : ticket 059. Parties natives iPhone : premier build iOS.

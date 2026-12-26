@@ -55,6 +55,14 @@ describe('licences.json', () => {
     ['stacktrace-parser', 'MIT', 'Onur Can Cakmak'],
     ['expo-sqlite', 'MIT', 'https://creativecommons.org/licenses/by/4.0/legalcode'],
     ['dijkstrajs', 'MIT', 'Wyatt Baldwin'],
+    // Code repris sans que le fichier nomme son auteur : mention lue à la source.
+    ['react-native-svg', 'MIT', 'Copyright (c) 2010 gskinner.com, inc.'],
+    ['react-native-svg', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
+    ['react-native-svg', 'MIT', 'Copyright (c) 2010-2016 David Majda'],
+    ['react-native-svg', 'MIT', 'Copyright (c) 2010-2024 The Peggy AUTHORS'],
+    ['expo-modules-core', 'MIT', 'Copyright (c) 2010-2016 Robert Kieffer and other contributors'],
+    ['expo-router', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
+    ['expo-router', 'MIT', 'Copyright (c) 2023 Satyajit Sahoo'],
   ])('%s : %s, « %s »', (nom, licence, extrait) => {
     expect(nommerLicences(entree(nom))).toBe(licence);
     expect(texte(nom)).toContain(extrait);
@@ -112,6 +120,11 @@ describe('paragraphes', () => {
   it('seuil : 60 caractères réunis, 59 non', () => {
     expect(recomposer(`${'a'.repeat(60)}\nb`)).toEqual([`${'a'.repeat(60)} b`]);
     expect(recomposer(`   ${'a'.repeat(59)}   \nb`)).toEqual([`${'a'.repeat(59)}\nb`]);
+  });
+
+  it('attribution de React dans expo-sqlite : une ligne, un paragraphe', () => {
+    const attribution = textesDe(entree('expo-sqlite')).find((t) => t.includes('creativecommons.org'))!;
+    expect(recomposer(attribution).map((p) => p.split(/[ :]/)[0])).toEqual(['The', 'Source', 'Licensed', 'https']);
   });
 
   it('deux mentions de copyright réelles restent sur deux lignes', () => {
