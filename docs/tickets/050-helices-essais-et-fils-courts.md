@@ -3,7 +3,7 @@
 - Taille : S — Écran : non (un texte de réserve en plus sur la fiche pièce) — US : CAT-1 (D17, D21).
 - Dépend de : 041-6, 041-8, 041-9, 041-13, 048, fusionnés.
 - Branche : `feature/050-helices-moteurs`
-- Statut : **revue + QA verte** (2026-12-26), GTS V3 en attente du PO
+- Statut : **terminé** (2026-12-26), revue + QA verte ; sept moteurs GTS V3 en attente du PO. — **Non vérifié sur appareil**
 
 ## But
 Saisir les essais de poussée laissés de côté faute d'hélice, et ajouter les moteurs dont le poids est publié avec des fils courts, avec une réserve qui le dit au pilote.
