@@ -280,8 +280,16 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 
 **055 — Remarque : hélice petite pour ce moteur** (S) — Écran : oui (une remarque) — **Priorité basse, après la première version**
 - US : CAL-5. Dépend de : BUG-022, BUG-023. Fiche : `docs/tickets/055-helice-petite.md`.
-**054 — Afficher les licences des bibliothèques** (S) — Écran : oui — **avant toute publication**
-- Dépend de : 033a, premier build. Fiche : `docs/tickets/054-licences.md`.
+
+**054 — Afficher les licences des bibliothèques** (M) — Écran : oui — **avant toute distribution, même à quelques pilotes**
+- **054a** : script, vérification en CI, écran « Licences ». Dépend de : 033a, maquette.
+- **054b** : parties natives Android. Dépend de : 054a, premier build Android.
+- Fiche : `docs/tickets/054-licences.md`.
+
+**059 — Dire ce que ML Kit envoie** — Écran : oui (« À propos ») — **avant toute distribution, même à quelques pilotes**
+- **059a** (S) : textes de « Tes données », Android seulement. Dépend de : 033a, maquette. Touche « À propos » comme le 054a : à faire l'un après l'autre.
+- **059b** (M) : essai sans autorisation Internet, contrôle de Firebase, formulaire du Play Store, politique de confidentialité. Dépend de : 059a, premier build Android.
+- Fiche : `docs/tickets/059-ml-kit.md`.
 
 Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** (044) ; **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
 
@@ -303,3 +311,5 @@ Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** 
 | G bis | 016 | 046, 040 |
 | H | 017, 018, 021, 022, 029, 032 | selon dépendances ; 016 (pour 017 et 018), 045 (pour 017) ; 018 de préférence après 017 |
 | I | 019, 023, 030 puis 033 | fin de chaque parent |
+| J | 054a puis 059a | maquettes |
+| K | 054b, 059b | premier build Android ; à finir avant toute distribution |

@@ -28,7 +28,7 @@ Un défaut trouvé aux points 2 à 4 est corrigé ici s'il tient en quelques lig
 - **Avertissements visibles en entier**, sans dépliage : `apropos.estimations.securite`, `apropos.batteries.rappels` et `glossaire.batterie_gonflee`.
 - **Nombres calculés** depuis le catalogue embarqué, par type de source. Les pièces mesurées par l'équipe ont leur phrase, seulement s'il y en a. Catalogue illisible : texte général, sans nombre.
 - **Aucun mot « acheter », aucun prix, aucun lien de boutique** dans « À propos » (D20).
-- **`apropos.donnees.texte`** n'est vrai que si BUG-001 est corrigé, sur Android et sur iPhone. Sinon la phrase est retirée de toute version diffusée.
+- **`apropos.donnees.texte`** (texte remplacé au 059) n'est vrai que si BUG-001 est corrigé, sur Android et sur iPhone. Sinon la phrase est retirée de toute version diffusée.
 - **Licences** des bibliothèques et de la police : l'architecte dit ce qui doit être affiché ; s'il faut un écran, il passe par une maquette et un ticket à part, avant la publication.
 
 ## Textes
@@ -120,7 +120,7 @@ Aucun.
 | Lien vers une source | ouvert par un appui, dans le navigateur ; seule l'adresse de la page est transmise |
 | Sauvegarde, planche de QR | partage ou impression lancés par le pilote |
 | Notifications | locales ; aucune fonction « push » appelée |
-| Autre envoi | aucun appel réseau dans `app/` ni `src/` |
+| Autre envoi | aucun appel réseau dans `app/` ni `src/`. Une bibliothèque envoie, elle, des mesures techniques sur Android : ML Kit (059) |
 | iPhone | section absente, vérifié |
 
 ### Vérifié
@@ -143,4 +143,5 @@ Appareil Android, TalkBack, iPhone, CI (pas de dépôt distant). Captures faites
 ### Suites données (2026-12-26)
 - **I1** : corrigé. Texte retenu : « Un chiffre non publié reste « Donnée manquante » ; s'il est déduit, la fiche le dit. »
 - **M1** : laissé, le cas n'existe que dans une version diffusée sans le calculateur. Clos au 019 : le calculateur est visible.
-- **M2** : à vérifier à la source avant de remplir la déclaration de sécurité des données du Play Store, et avant toute publication.
+- **M2** : vérifié à la source par l'architecte. ML Kit envoie bien des mesures à Google sur Android, avec un identifiant d'installation, sans l'image ni le contenu du code. La phrase « Rien n'en part sans que tu le décides » pouvait tromper : remplacée au **059**, avant toute distribution.
+- **Licences** : écran, liste automatique et relevé natif au **054**, avant toute distribution.

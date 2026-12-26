@@ -118,7 +118,7 @@ Les deux défauts importants ont leur test dans `tests/ui/scanner-revue.test.tsx
 - QR vide, très long, tronqué, avec espace ou retour à la ligne, adresse de l'appli : refusés, aucun lien suivi, le scanner continue.
 - « Fermer » pendant la lecture : la fiche ne s'ouvre pas après coup.
 - Sorties de la fiche : vider le champ suffit, avec une valeur refusée comme avec une base en panne. Le bouton de retour reste sur iPhone.
-- Configuration native calculée : caméra seule, ni `RECORD_AUDIO` ni `NSMicrophoneUsageDescription`. Aucune photo ni vidéo prise par le code, aucun envoi.
+- Configuration native calculée : caméra seule, ni `RECORD_AUDIO` ni `NSMicrophoneUsageDescription`. Aucune photo ni vidéo prise par le code, aucun envoi par le code de l'appli. Sur Android, ML Kit envoie des mesures techniques à Google (précisé le 2026-12-26, ticket 059).
 - Autorisation refusée puis accordée dans les réglages (caméra simulée).
 - « Aujourd'hui » et « hier » justes autour de minuit et aux deux changements d'heure de 2026, fuseau de Paris (essai ponctuel).
 - `lister()` : l'index sert aux dates ; 5 ms pour 100 batteries et 30 000 cycles sur PC.

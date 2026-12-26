@@ -14,6 +14,9 @@
     "test:couverture": "jest --coverage",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint app src tests",
+    "licences": "expo export --platform android --platform ios --output-dir dist-verif --source-maps external --dump-assetmap && node scripts/licences.mjs ecrire",
+    "licences:verifier": "node scripts/licences.mjs verifier",
+    "licences:publication": "node scripts/licences.mjs publication",
     "doctor": "npx --yes expo-doctor",
     "verifier": "npm run typecheck && npm run lint && npm test && npm run doctor"
   },

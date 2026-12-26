@@ -9,6 +9,7 @@ import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { Role } from '@/donnees/types';
 import { VISIBLE_EN_VERSION_DIFFUSEE, type Fonction } from '@/fonctions';
 import fr from '@/i18n/fr.json';
+import { cleLicence, GROUPES_LICENCES } from '@/licences';
 import { ajouterPiece } from '@/pieces';
 import { validerBuild } from '@/quads/validation';
 
@@ -98,7 +99,7 @@ const EXPLIQUES = ['Cycle', fr.glossaire.cycle_sans_batterie];
 const promessesDe = (cachees: Fonction[]) =>
   cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte) && !EXPLIQUES.includes(texte)).map((texte) => `${fonction} : ${texte}`));
 
-/** Fonction dont dépend une adresse ; aucune pour Plus, « Glossaire » et « À propos ». Les batteries d'un quad arrivent après l'atelier. */
+/** Fonction dont dépend une adresse ; aucune pour Plus, « Glossaire », « À propos » et les licences. Les batteries d'un quad arrivent après l'atelier. */
 function fonctionDe(adresse: string): Fonction | 'demonstration' | undefined {
   if (/^\/demonstration/.test(adresse)) return 'demonstration';
   if (/^\/quad\/[^/]+\/batteries/.test(adresse)) return 'batteries';
@@ -123,6 +124,7 @@ function adresses(): string[] {
         .replace('[role]', role)
         .replace('[sens]', 'stocker')
         .replace('[categorie]', 'moteur')
+        .replace('[cle]', encodeURIComponent(cleLicence(GROUPES_LICENCES[0].data[0])))
         .replace('[autre]', ids.autre)
         .replace('[voir]', PIECES.camera!)
         .replace('[piece]', chemin.startsWith('/quad') ? ids.montee : PIECES.camera!);
@@ -273,6 +275,9 @@ describe('textes d’une partie visible qui parlent d’une autre fonction : tou
     const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages, glossaire: fr.glossaire };
     expect(quiParlentDe(partage, ['atelier', 'batteries', 'sauvegarde'])).toEqual([
     'apropos.batteries.rappels', // caché sans les batteries
+    // Android, texte exact du PO (059a) : cite la sauvegarde même cachée. Elle doit être visible avant toute diffusion réelle.
+    'apropos.donnees.texte',
+    'apropos.donnees.mlkit', // toujours dit : ML Kit est embarqué même sans les batteries
     'build.supprimer.question', // variante sans quad
     'glossaire.cycle', // variante sans batterie
     'glossaire.cycle_sans_batterie', // explique le mot, sans citer d'écran
