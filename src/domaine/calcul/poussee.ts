@@ -4,6 +4,7 @@ import type { CaracteristiquesHelice, DimensionsHelice, PieceHelice, PieceMoteur
 import { ECART_MAX_HELICE, NOMBRE_MOTEURS } from '../parametres';
 
 import { estPositif, sansBruit } from './nombres';
+import { estVol3d, memeProfil } from './profil-helice';
 
 /** Dimensions nécessaires pour reconnaître exactement une hélice. */
 const DIMENSIONS_HELICE = ['diametre_po', 'pas_po', 'pales'] as const satisfies readonly (keyof DimensionsHelice)[];
@@ -28,6 +29,7 @@ export interface Candidat {
  * 3. même nombre d'éléments et de pales, hélice la plus proche (diamètre, puis pas) dans les
  *    limites de `ECART_MAX_HELICE` : « approchee » ;
  * 4. sinon « manquante ».
+ * Un essai fait avec une hélice d'un autre profil (vol 3D ou classique) n'est jamais utilisé (ticket 048).
  *
  * À égalité parfaite, la poussée la plus faible est retenue, par prudence.
  */
@@ -68,19 +70,25 @@ export function pousseeMax(
   const voulue = helice.caracteristiques;
   const choisi = tableauRetenu(moteur, helice, s);
   if (!choisi) {
-    return pousseeManquante([{ role: 'moteur', donnee: 'poussee', nom: moteur.nom }]);
+    // Sans la règle du profil, un essai aurait servi : le texte dit pourquoi il ne sert pas.
+    const ecarteParProfil = estVol3d(voulue) && candidats(moteur, voulue, s, { toutProfil: true }).length > 0;
+    return pousseeManquante(
+      [{ role: 'moteur', donnee: 'poussee', nom: moteur.nom }],
+      ecarteParProfil ? 'cal.poussee.manquante_3d' : 'cal.poussee.manquante',
+    );
   }
 
   // Pas ou nombre de pales inconnu : l'hélice ne peut pas être reconnue exactement.
   const dimensionsInconnues = DIMENSIONS_HELICE.filter((critere) => !estPositif(voulue[critere]));
   const exacte = dimensionsInconnues.length === 0 && choisi.ecarts.every((ecart) => ecart === 0);
+  const { diametre_po, pas_po, pales } = choisi.helice;
   return {
     valeur: sansBruit(NOMBRE_MOTEURS * choisi.poussee_g),
     qualite: exacte ? 'exacte' : 'approchee',
     manquants: dimensionsInconnues.map((donnee) => ({ role: 'helice', donnee, nom: helice.nom })),
     explication: {
       cle: exacte ? 'cal.poussee.exacte' : 'cal.poussee.approchee',
-      parametres: { nombre: NOMBRE_MOTEURS, poussee_g: choisi.poussee_g, s, ...choisi.helice },
+      parametres: { nombre: NOMBRE_MOTEURS, poussee_g: choisi.poussee_g, s, diametre_po, pas_po, pales },
     },
   };
 }
@@ -104,11 +112,16 @@ export function pousseeMaxDuBuild(build: BuildResolu): Estimation {
 }
 
 /**
- * Tableaux utilisables du moteur : même nombre d'éléments, mesure à 100 % de gaz, hélice dans
- * les limites. Un tableau abîmé (sans points, dimension d'hélice absente ou invalide) est ignoré.
+ * Tableaux utilisables du moteur : même nombre d'éléments, mesure à 100 % de gaz, hélice de même
+ * profil (sauf `toutProfil`) et dans les limites. Un tableau abîmé (sans points, dimension d'hélice absente ou invalide) est ignoré.
  * Une dimension inconnue de l'hélice du build n'est pas vérifiable : elle n'écarte rien.
  */
-function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: number): Candidat[] {
+function candidats(
+  moteur: PieceMoteur,
+  voulue: CaracteristiquesHelice,
+  s: number,
+  { toutProfil = false } = {},
+): Candidat[] {
   // Les types excluent une structure abîmée, pas les données du pilote (base, import).
   const { poussee } = moteur.caracteristiques;
   const tableaux: readonly TableauPoussee[] = Array.isArray(poussee) ? poussee : [];
@@ -121,6 +134,9 @@ function candidats(moteur: PieceMoteur, voulue: CaracteristiquesHelice, s: numbe
     // Plein gaz mesuré deux fois : la poussée la plus faible, quel que soit l'ordre des points.
     const poussee_g = Math.min(...pleinGaz);
     if (DIMENSIONS_HELICE.some((dimension) => !estPositif(tableau.helice?.[dimension]))) {
+      return [];
+    }
+    if (!toutProfil && !memeProfil(tableau.helice, voulue)) {
       return [];
     }
     if (estPositif(voulue.pales) && tableau.helice.pales !== voulue.pales) {
@@ -142,6 +158,6 @@ function comparer(a: Candidat, b: Candidat): number {
   return critere === -1 ? a.poussee_g - b.poussee_g : a.ecarts[critere] - b.ecarts[critere];
 }
 
-function pousseeManquante(manquants: readonly DonneeManquante[]): Estimation {
-  return { qualite: 'manquante', manquants, explication: { cle: 'cal.poussee.manquante', parametres: {} } };
+function pousseeManquante(manquants: readonly DonneeManquante[], cle = 'cal.poussee.manquante'): Estimation {
+  return { qualite: 'manquante', manquants, explication: { cle, parametres: {} } };
 }

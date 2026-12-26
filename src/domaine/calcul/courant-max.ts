@@ -1,7 +1,8 @@
 import { type BuildResolu, pieceDuRole } from '../modele/build';
-import type { DimensionsHelice, PointPoussee, TableauPoussee } from '../modele/piece';
+import type { DimensionsHelice, PointPoussee, ProfilHelice, TableauPoussee } from '../modele/piece';
 
 import { estPositif, sansBruit } from './nombres';
+import { memeProfil } from './profil-helice';
 
 export const DIMENSIONS_HELICE: readonly (keyof DimensionsHelice)[] = ['diametre_po', 'pas_po', 'pales'];
 
@@ -20,8 +21,9 @@ export interface CourantMaxMoteur {
 /** Essai d'un moteur, relu : `s` absent s'il est illisible. */
 interface Essai {
   s?: number;
-  /** « inconnue » : une dimension manque d'un côté, et aucune des autres ne diffère. */
+  /** « autre » aussi si le profil diffère. « inconnue » : une dimension manque d'un côté, et aucune des autres ne diffère. */
   helice: 'meme' | 'autre' | 'inconnue';
+  memeProfil: boolean;
   /** Courants lisibles, à n'importe quel pourcentage de gaz. */
   mesures_a: readonly number[];
   /** Courants à 100 % de gaz ; vide si l'un d'eux est illisible, car il est peut-être le plus fort. */
@@ -34,8 +36,13 @@ export const plusFort = (valeurs: readonly number[]): number => Math.max(0, ...v
 export const lireS = (s: unknown): number | undefined =>
   typeof s === 'number' && Number.isInteger(s) && s > 0 ? s : undefined;
 
-/** Compare l'hélice du build et celle de l'essai (PO, ticket 038, règle 4). */
-function comparerHelices(voulue: Partial<DimensionsHelice> | undefined, essai: Partial<DimensionsHelice> | undefined): Essai['helice'] {
+type HeliceLue = Partial<DimensionsHelice> & ProfilHelice;
+
+/** Compare l'hélice du build et celle de l'essai (PO, ticket 038, règle 4 ; profil : ticket 048, règle 5). */
+function comparerHelices(voulue: HeliceLue | undefined, essai: HeliceLue | undefined): Essai['helice'] {
+  if (!memeProfil(voulue, essai)) {
+    return 'autre';
+  }
   const avis = DIMENSIONS_HELICE.map((dimension) => {
     const [a, b] = [voulue?.[dimension], essai?.[dimension]];
     if (!estPositif(a) || !estPositif(b)) {
@@ -58,12 +65,13 @@ export const lireMesures = (tableau: TableauPoussee): readonly number[] =>
 export const lireTableaux = (poussee: unknown): readonly TableauPoussee[] =>
   Array.isArray(poussee) ? (poussee as TableauPoussee[]) : [];
 
-function lireEssai(tableau: TableauPoussee, helice: Partial<DimensionsHelice> | undefined): Essai {
+function lireEssai(tableau: TableauPoussee, helice: HeliceLue | undefined): Essai {
   const points = lirePoints(tableau);
   const pleinGaz_a = points.filter((p) => p?.gaz_pct === 100).map((p) => p.courant_a);
   return {
     s: lireS(tableau?.s),
     helice: comparerHelices(helice, tableau?.helice),
+    memeProfil: memeProfil(helice, tableau?.helice),
     mesures_a: lireMesures(tableau),
     pleinGaz_a: pleinGaz_a.every(estPositif) ? pleinGaz_a : [],
   };
@@ -133,7 +141,8 @@ export function courantMaxMoteur(build: BuildResolu): CourantMaxMoteur | undefin
  * La fiche vaut-elle pour le S du build ? Non s'il dépasse le `s_max` du moteur, ou si tous les essais
  * à considérer ont moins d'éléments : son chiffre peut alors valoir pour une hélice plus petite
  * (PO, BUG-008). À considérer : les essais avec l'hélice du build, ou impossible à comparer ; à défaut,
- * tous ceux du moteur. Un essai au S illisible est laissé de côté ; sans aucun essai, la fiche vaut.
+ * tous ceux du moteur. Un essai d'un autre profil (vol 3D ou classique, ticket 048) ne prouve rien pour
+ * cette hélice : il est laissé de côté, comme un essai au S illisible ; sans aucun essai, la fiche vaut.
  */
 function ficheCouvre(s: number | undefined, sMax: number | undefined, essais: readonly Essai[]): boolean {
   if (s === undefined) {
@@ -142,7 +151,7 @@ function ficheCouvre(s: number | undefined, sMax: number | undefined, essais: re
   if (sMax !== undefined && s > sMax) {
     return false;
   }
-  const lisibles = essais.flatMap((e) => (e.s === undefined ? [] : [{ s: e.s, helice: e.helice }]));
+  const lisibles = essais.flatMap((e) => (e.s === undefined || !e.memeProfil ? [] : [{ s: e.s, helice: e.helice }]));
   const proches = lisibles.filter((e) => e.helice !== 'autre');
   const aConsiderer = proches.length > 0 ? proches : lisibles;
   return aConsiderer.length === 0 || aConsiderer.some((e) => e.s >= s);

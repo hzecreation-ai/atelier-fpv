@@ -1,20 +1,18 @@
-import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 
 import type { CategoriePiece } from '@/catalogue/schema';
 import type { BuildPret, PiecePrete } from '@/pieces';
 
 import { useEcriture, useGestesBuild } from './useBuild';
+import { useFermer } from './useFermer';
 
 /** Choisir ou retirer la pièce d'un rôle, puis revenir au build, avec « Annuler » s'il y en avait une. */
 export function useChoix(pret: BuildPret, role: CategoriePiece) {
-  const router = useRouter();
+  const fermer = useFermer();
   const { echec, ecrire } = useEcriture();
   const { poser, retirer, direRemplacee, direRetiree } = useGestesBuild();
   const actuelle = pret.lignes.find(({ ligne }) => ligne.role === role);
 
-  // Tous les écrans de choix sont au-dessus du build, un ou deux niveaux plus haut.
-  const fermer = useCallback(() => router.dismissAll(), [router]);
   const choisir = useCallback(
     ({ piece, reference }: PiecePrete) => {
       if (piece.id === actuelle?.prete?.piece.id) return fermer();

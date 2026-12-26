@@ -166,7 +166,23 @@ describe('catalogue livré avec l’appli', () => {
     expect(reservees).toHaveLength(32);
     expect(reservees.every((p) => p.categorie === 'batterie' && p.marque === 'Tattu')).toBe(true);
     // Une remarque « ± 20 g » ajoutée plus tard sans son code doit être vue.
-    expect(pieces.filter((p) => p.source.remarque?.includes('± 20 g'))).toEqual(reservees);
+    // Seule exception : la marge démesurée, vérifiée par le test suivant.
+    const annoncees = pieces.filter(({ source: { remarque } }) => remarque?.includes('± 20 g') && !remarque.includes('plus de la moitié du poids'));
+    expect(annoncees).toEqual(reservees);
+  });
+
+  // Règle du PO (041-10) : « à 20 g près » sur une batterie de 6 g n'aide pas le pilote.
+  it('remplace le code de marge par « poids_approche » quand la marge dépasse la moitié du poids', () => {
+    const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
+    const demesurees = pieces.filter((p) => {
+      const marge_g = Number(/± (\d+) g/.exec(p.source.remarque ?? '')?.[1] ?? 0);
+      return marge_g >= 10 && marge_g > p.poids_g / 2;
+    });
+    expect(demesurees).toHaveLength(7);
+    for (const { id, source } of demesurees) {
+      expect([id, source.reserves]).toEqual([id, ['poids_approche']]);
+      expect(source.remarque).toContain('plus de la moitié du poids');
+    }
   });
 
   it.each([10, 15])('pose « poids_a_%ig » sur les pièces dont la remarque dit cette marge, et sur aucune autre', (marge) => {
@@ -436,6 +452,36 @@ describe('avertissementsCatalogue', () => {
     expect(avertissementsCatalogue(fichiers)).toHaveLength(nombre);
     // Jamais bloquant.
     expect(verifierCatalogue(fichiers, AUJOURDHUI)).toEqual([]);
+  });
+});
+
+describe('bornes du 7 pouces longue distance (041-14a)', () => {
+  it.each<[...Parameters<typeof estPeuPlausible>]>([
+    ['batterie', 'poids_g', 2000], ['batterie', 'capacite_mah', 16000], ['batterie', 'c', 1], ['moteur', 'kv', 500],
+    ['esc', 's_min', 12], ['esc', 's_max', 12], ['fc', 's_min', 12], ['fc', 's_max', 12],
+    ['batterie', 's', 8],
+    ...(['moteur', 'vtx', 'camera'] as const).flatMap((c): ['moteur' | 'vtx' | 'camera', string, number][] => [[c, 's_min', 8], [c, 's_max', 8]]),
+  ])('%s, %s : %s accepté, juste au-delà refusé', (categorie, champ, limite) => {
+    const audela = { c: 0.9, kv: 499 }[champ] ?? Number(limite) + 1;
+    expect([limite, audela].map((valeur) => estPeuPlausible(categorie, champ, valeur))).toEqual([false, true]);
+  });
+
+  // Le contrôle du catalogue lit les mêmes bornes que le formulaire.
+  it('catalogue : ESC et FC en 12S acceptés, en 13S refusés', () => {
+    const problemes = (s_max: number) =>
+      verifierCatalogue(
+        {
+          ...VIDE,
+          esc: fichierFictif([pieceMinimale('esc', { caracteristiques: { s_max } })]),
+          fc: fichierFictif([pieceMinimale('fc', { caracteristiques: { s_max } })]),
+        },
+        AUJOURDHUI,
+      );
+    expect(problemes(12)).toEqual([]);
+    expect(problemes(13)).toEqual([
+      expect.stringContaining('s_max = 13 hors de [1 ; 12]'),
+      expect.stringContaining('s_max = 13 hors de [1 ; 12]'),
+    ]);
   });
 });
 

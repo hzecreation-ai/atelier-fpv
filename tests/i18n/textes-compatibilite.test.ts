@@ -10,6 +10,7 @@ import fr from '@/i18n/fr.json';
 import { traduireMessage } from '@/i18n/messages';
 
 import { buildComplet, tableau } from '../jeux/builds';
+import { enEspacesSimples } from '../jeux/textes';
 import { avecBatteries, buildCompatible } from '../jeux/compatibilite';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -50,6 +51,7 @@ const BUILDS = {
   helicePlusGourmande: buildCompatible({ helice: { pales: 4 }, moteur: { courant_max_a: 40 }, esc: { courant_continu_a: 50 }, batterie: { c: 130 } }),
   sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
+  helice3d: buildCompatible({ helice: { profil_3d: true } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
@@ -61,6 +63,13 @@ const BUILDS = {
     esc: { s_min: undefined, s_max: undefined, tension_min_v: 7 },
     fc: { s_min: undefined, s_max: undefined, tension_max_v: 3 },
   }),
+  // Messages KV du BUG-018, dans l'ordre du ticket.
+  kv35: buildCompatible({ helice: { diametre_po: 1.4 }, batterie: { s: 1 }, moteur: { kv: 25000 } }),
+  kv45: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 21000 } }),
+  kv45Orange: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 27000 } }),
+  kv45Rouge: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 36000 } }),
+  kv35En2S: buildCompatible({ helice: { diametre_po: 1.4 }, batterie: { s: 2 }, moteur: { kv: 27000 } }),
+  kvPetitMoteur: buildCompatible({ helice: { diametre_po: 1.6 }, batterie: { s: 1 }, moteur: { kv: 23000, taille: '0702' } }),
 };
 
 const resultats = Object.values(BUILDS).flatMap((build) => controlerCompatibilite(build));
@@ -103,6 +112,24 @@ describe('messages des contrôles', () => {
     expect(textesDe('rouge').find((t) => t.startsWith('Les trous de « FC »'))).toContain('(25,5 × 25,5 mm)');
   });
 
+  it('KV des whoops (BUG-018) : seuls les repères publiés, 31 et 40 mm, sont annoncés', () => {
+    const debuts = (['kv35', 'kv45', 'kv45Orange', 'kv45Rouge', 'kvPetitMoteur'] as const).map((nom) =>
+      textesDe(nom).filter((t) => t.includes('KV') && t.includes(' mm')).map((t) => t.slice(0, t.indexOf(' KV)') + 4)),
+    );
+    expect(debuts.slice(0, 4)).toEqual([
+      ['Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de 40 mm en 1S (20 000–25 000 KV)'],
+      ['Pas de repère KV pour des hélices de 45 mm en 1S. Ton KV ne dépasse pas celui des hélices de 40 mm (20 000–25 000 KV)'],
+      ['KV élevé pour des hélices de 45 mm en 1S : il dépasse déjà le repère courant des hélices de 40 mm, plus petites (20 000–25 000 KV)'],
+      ['KV très élevé pour des hélices de 45 mm en 1S : il dépasse largement le repère courant des hélices de 40 mm, plus petites (20 000–25 000 KV)'],
+    ]);
+    expect(textesDe('kv35En2S').find((t) => t.startsWith('KV très élevé pour du 2S.'))).toContain(
+      'Il n\'y a pas de repère publié pour des hélices de 35 mm en 2S, mais ton KV dépasse de plus de 25 % celui des hélices de 40 mm (12 000–14 000 KV).',
+    );
+    expect(textesDe('kvPetitMoteur')).toContain(
+      "Ton KV ne dépasse pas le repère courant pour des hélices de 40 mm en 1S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié.",
+    );
+  });
+
   it('aucune promesse ni point d’exclamation dans les textes ajoutés', () => {
     for (const texte of BLOCS.flatMap((bloc) => Object.values(fr.cal[bloc]))) {
       // « n'est pas sûre » (PO, BUG-007) prévient : seule l'affirmation est interdite.
@@ -117,8 +144,8 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
   const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
 
-  it('les 16 textes fixés sont tous trouvés', () => {
-    expect(textes).toHaveLength(16);
+  it('les 23 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(23);
   });
 
   it.each(textes)('%s : repris mot pour mot', (cle, texte) => {
@@ -163,15 +190,23 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     }
   });
 
+  it('les 4 textes du ticket 048 sont repris mot pour mot', () => {
+    const fiche = readFileSync(`${process.cwd()}/docs/tickets/048-helices-vol-3d.md`, 'utf8');
+    const textes = [...fiche.matchAll(/^\| `((?:cal|cat)\.[\w.]+)` \| (.*) \|\r?$/gm)].map(([, cle, texte]) => [cle, texte]);
+    expect(textes).toHaveLength(4);
+    expect(textes.map(([cle]) => [cle, enEspacesSimples(i18n.t(cle as never))])).toEqual(textes);
+  });
+
   // Textes « gardés sans changement » par le PO : ceux du premier tableau, sauf les 12 réécrits.
   it('les textes gardés par le PO sont repris mot pour mot, y compris ceux des plages et des données', () => {
     const lire = (cle: string) => cle.split('.').reduce<unknown>((bloc, nom) => (bloc as Record<string, unknown>)[nom], fr);
     const tableau = fiche.slice(fiche.indexOf('### Textes à relire par le PO'), fiche.indexOf('### Réponses du PO (2026-12-25)'));
-    const reecrits = reponses.map(([, cle]) => cle);
+    // `cal.helice.ok` a été réécrit ensuite (BUG-017) : `docs/besoins.md` fait foi.
+    const reecrits = [...reponses.map(([, cle]) => cle), 'cal.helice.ok'];
     const gardes = [...tableau.matchAll(/^\| `(cal\.[\w.]+)(\.\*)?` \| (.*?) \|\r?$/gm)].flatMap(([, cle, groupe, texte]) =>
       groupe ? texte.split(' ; ').map((t) => [`${cle}.${t.split('`')[1]}`, t.split('` ')[1]]) : [[cle, texte]],
     ).filter(([cle]) => !reecrits.includes(cle));
-    expect(gardes).toHaveLength(42);
+    expect(gardes).toHaveLength(41);
     for (const [cle, texte] of gardes) {
       expect([cle, lire(cle)]).toEqual([cle, texte]);
     }

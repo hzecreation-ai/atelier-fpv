@@ -8,6 +8,36 @@ const lue = (piece: object): PieceCatalogue => creerCatalogue([fichierFictif([pi
 const moteur = (changements: object = {}, caracteristiques: object = {}) => lue(moteurFictif(changements, caracteristiques));
 const chassis = (caracteristiques: object) => lue(pieceMinimale('chassis', { caracteristiques }));
 
+describe('hélice de vol 3D (ticket 048)', () => {
+  const helice = (caracteristiques: object) => lue(pieceMinimale('helice', { caracteristiques }));
+  const vol3d = helice({ diametre_po: 5, profil_3d: true });
+  const classique = helice({ diametre_po: 5 });
+
+  it('case décochée : gardée dans la correction, et la pièce redevient classique', () => {
+    const { caracteristiques } = extraireCorrection(vol3d, { caracteristiques: { diametre_po: 5, profil_3d: false } });
+    expect(caracteristiques).toEqual({ profil_3d: false });
+    const fusion = appliquerCorrection(vol3d, { caracteristiques });
+    expect(fusion).toMatchObject({ champsCorriges: ['profil_3d'], caracteristiquesRefusees: false });
+    expect(fusion.piece.caracteristiques).toEqual({ diametre_po: 5 });
+  });
+
+  it('case cochée : la pièce passe en vol 3D', () => {
+    const { caracteristiques } = extraireCorrection(classique, { caracteristiques: { profil_3d: true } });
+    expect(appliquerCorrection(classique, { caracteristiques }).piece.caracteristiques).toEqual({ diametre_po: 5, profil_3d: true });
+  });
+
+  it('comme le catalogue, y compris après sa mise à jour : aucune correction', () => {
+    expect(extraireCorrection(vol3d, { caracteristiques: { profil_3d: true } }).caracteristiques).toEqual({});
+    expect(extraireCorrection(classique, { caracteristiques: { profil_3d: false } }).caracteristiques).toEqual({});
+    expect(appliquerCorrection(classique, { caracteristiques: { profil_3d: false } }).champsCorriges).toEqual([]);
+  });
+
+  it('toute autre valeur fausse reste refusée', () => {
+    expect(appliquerCorrection(vol3d, { caracteristiques: { diametre_po: false } }).caracteristiquesRefusees).toBe(true);
+    expect(appliquerCorrection(vol3d, { caracteristiques: { profil_3d: 'non' } }).caracteristiquesRefusees).toBe(true);
+  });
+});
+
 describe('appliquerCorrection', () => {
   it('XING2 2306 1755KV pesé à 33,1 g : seul le poids change, l’origine reste intacte', () => {
     const xing = chargerCatalogue().pieces.find(({ nom }) => /XING2 2306 1755KV/i.test(nom))!;

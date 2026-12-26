@@ -13,9 +13,10 @@ import { FACTEURS_STYLE_VOL } from '@/domaine/parametres';
 import { i18n } from '@/i18n';
 
 import { buildAvecPiece, buildComplet, moteur, tableau } from '../jeux/builds';
+import { enEspacesSimples } from '../jeux/textes';
 
 // Clé connue seulement à l'exécution : le typage strict des clés ne s'applique pas ici.
-const traduire = ({ cle, parametres }: Explication) => String(i18n.t(cle as never, parametres as never));
+const traduire = ({ cle, parametres }: Explication) => enEspacesSimples(String(i18n.t(cle as never, parametres as never)));
 
 const vide = buildComplet({ lignes: [] });
 const approche = buildAvecPiece('moteur', moteur([tableau(5, 4.1, 3, 6, 1500)]));
@@ -31,6 +32,7 @@ const courantInconnu = (poids_g: number) => {
   const piece = moteur([{ ...tableau(5.1, 3.6, 3, 6, null), points }]);
   return buildComplet({ lignes: lignes.map((l) => (l.role === 'moteur' ? { ...l, piece } : l)) });
 };
+const vol3d = buildAvecPiece('helice', { caracteristiques: { diametre_po: 5.1, pas_po: 3.6, pales: 3, profil_3d: true } });
 const tropLourd = buildComplet({ poussee_saisie_g: 100 });
 const dansLeTableau = buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 10, poussee_g: 100, courant_a: 2 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] }]));
 
@@ -46,6 +48,7 @@ const estimations: [string, Estimation][] = [
   ['poussée approchée', pousseeMaxDuBuild(approche)],
   ['poussée saisie', pousseeMaxDuBuild(buildComplet({ poussee_saisie_g: 1500 }))],
   ['poussée manquante', pousseeMaxDuBuild(vide)],
+  ['poussée manquante, vol 3D', pousseeMaxDuBuild(vol3d)],
   ['rapport', rapportPousseePoids(buildComplet())],
   ['rapport manquant', rapportPousseePoids(vide)],
   ['courant lu entre deux mesures', courantStationnaire(dansLeTableau)],
@@ -77,27 +80,27 @@ describe('textes du calcul', () => {
   });
 
   it('écrit les nombres à la française et cite l’hélice du tableau', () => {
-    const texte = traduire(pousseeMaxDuBuild(approche).explication).replace(/\s/g, ' ');
+    const texte = traduire(pousseeMaxDuBuild(approche).explication);
     expect(texte).toContain('4 × 1 500 g');
     expect(texte).toContain('(5 × 4,1 pouces, 3 pales)');
   });
 
   it('au-delà du tableau : une décimale seulement si les deux poussées s’affichent pareil', () => {
-    const texte = (poids_g: number) => traduire(tempsVol(auDela(poids_g), 'freestyle').explication).replace(/\s/g, ' ');
+    const texte = (poids_g: number) => traduire(tempsVol(auDela(poids_g), 'freestyle').explication);
     expect(texte(6700)).toContain('demande 1 675 g de poussée par moteur rien que pour tenir en l\'air, plus que la plus forte mesure du tableau du moteur (1 650 g)');
     expect(texte(6601)).toContain('demande 1 650,3 g'); // 1 650,25 g
     expect(texte(6600.08)).toContain('demande 1 650,02 g'); // une décimale ne suffirait pas
   });
 
   it('courant inconnu : une décimale si les deux poussées s’affichent pareil', () => {
-    const texte = (poids_g: number) => traduire(tempsVol(courantInconnu(poids_g), 'freestyle').explication).replace(/\s/g, ' ');
+    const texte = (poids_g: number) => traduire(tempsVol(courantInconnu(poids_g), 'freestyle').explication);
     expect(texte(4801)).toMatch(/demande 1 200,3 g .* au-delà de 1 200 g\./);
     expect(texte(6600)).toMatch(/demande 1 650 g .* au-delà de 1 200 g\./);
   });
 
   // Texte de sécurité fixé par le PO (ticket 003, réponse 4) : mot pour mot.
   it('a le rappel de sécurité affiché sous le temps de vol', () => {
-    expect(i18n.t('cal.temps_vol.securite')).toBe(
+    expect(enEspacesSimples(i18n.t('cal.temps_vol.securite'))).toBe(
       'Ne te fie pas à ce temps pour atterrir : surveille la tension de ta batterie en vol et suis les consignes de son fabricant.',
     );
   });

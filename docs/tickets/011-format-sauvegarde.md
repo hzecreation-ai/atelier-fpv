@@ -110,7 +110,7 @@ Oui. Champ `manques` obligatoire à la racine, liste vide si tout y est. Il remp
 
 ### 4. Réglages
 - Remplacés aussi : confirmé pour `jours_rappel_stockage` et `rappel_sauvegarde`.
-- **Corrigé pour `derniere_sauvegarde`** : la valeur du fichier est celle de la sauvegarde d'avant, donc fausse. Après l'import, elle vaut la date `exporteLe` du fichier, ou l'heure de l'import si `exporteLe` est dans le futur. S'il y a le moindre manque, déjà noté ou trouvé, elle est **effacée** : le pilote doit refaire une sauvegarde.
+- **Corrigé pour `derniere_sauvegarde`** : la valeur du fichier est celle de la sauvegarde d'avant, donc fausse. Après l'import, elle vaut la date `exporteLe` du fichier, ou l'heure de l'import si `exporteLe` est dans le futur. S'il y a le moindre manque, déjà noté ou trouvé, elle est **effacée** : le pilote doit refaire une sauvegarde. Effacée aussi si l'import a gardé l'état d'une batterie de ce téléphone (PO, 2026-12-25, ticket 031b) : le fichier ne le contient pas.
 
 ### 5. Taille
 - 50 millions de caractères : confirmé, à vérifier sur appareil au 031.
@@ -132,7 +132,7 @@ Date et heure **du téléphone** : `atelier-fpv-2026-12-25-2115.atelierfpv.json`
 | Sauvegarde vide mais valable | acceptée, aucun manque |
 | Export incomplet puis import | les mêmes manques, « déjà notés » |
 | `exporteLe` dans le futur | `derniere_sauvegarde` = heure de l'import |
-| Import avec un manque | `derniere_sauvegarde` effacée |
+| Import avec un manque, ou avec un état gardé (031b) | `derniere_sauvegarde` effacée |
 | Photos au-delà de la limite | fichier produit avec toutes les données, photos restantes dans `manques` |
 | Export le 26 à 0 h 30, heure de Paris | nom daté du 26 |
 
@@ -143,7 +143,7 @@ Date et heure **du téléphone** : `atelier-fpv-2026-12-25-2115.atelierfpv.json`
 - Une photo que le téléphone n'arrive pas à ranger (`null` dans `cheminsPhotos`) n'est pas un manque du fichier : à dire à part.
 - Ne pas filtrer les fichiers sur leur extension : un partage peut les renommer.
 - Conseiller d'exporter avant d'importer si le téléphone contient déjà des données (architecture, risques).
-- Afficher les manques, après l'export comme avant la confirmation de l'import. Au-delà de 10 lignes, les 10 premières puis `sauvegarde.manque.autres`. Une ligne par quad ou batterie, pas une par cycle. Les batteries d'abord.
+- Afficher les manques, après l'export comme avant la confirmation de l'import. Nombre de lignes et ordre : `docs/design/maquettes-031-033.md` §5, qui fait foi (PO, 2026-12-26).
 - Replanifier les rappels de stockage après un import.
 
 Textes exacts (PO, 2026-12-25) :
@@ -175,7 +175,7 @@ Textes exacts (PO, 2026-12-25) :
 
 Choix de la ligne pour une batterie :
 - ligne écartée, et son identifiant est absent des batteries gardées → `batterie` ; présent → `batterie_double` ;
-- une seule ligne par batterie, la première qui s'applique : `batterie`, `historique_batterie`, `charge`, `batterie_double`, `mesure_batterie`, `champ`.
+- ordre et nombre de lignes : règle remplacée le 2026-12-26, voir `docs/design/maquettes-031-033.md` §5.
 
 ## Non vérifié
 - **Non vérifié sur appareil** : `expo-sqlite` réel, durée et mémoire d'un gros fichier sur téléphone ; à essayer avec le 031.

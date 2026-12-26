@@ -17,6 +17,7 @@ import { traduireMessage } from '@/i18n/messages';
 
 import { buildAvecPiece, moteur } from '../jeux/builds';
 import { buildCompatible } from '../jeux/compatibilite';
+import { enEspacesSimples } from '../jeux/textes';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
@@ -106,7 +107,7 @@ it('les 4 textes du PO sont repris mot pour mot de la fiche', () => {
   const textes = [...fiche.matchAll(/^`(cal\.\w+\.\w+)` : « (.*) »\r?$/gm)].map(([, cle, texte]) => [cle, texte]);
   expect(textes.map(([cle]) => cle)).toEqual(['cal.temps_vol.au_dela_tableau', 'cal.temps_vol.non_calculable', 'cal.esc.non_verifie_s', 'cal.temps_vol.courant_inconnu']);
   for (const [cle, texte] of textes) {
-    expect([cle, i18n.getResource('fr', 'translation', cle)]).toEqual([cle, texte]);
+    expect([cle, enEspacesSimples(String(i18n.getResource('fr', 'translation', cle)))]).toEqual([cle, texte]);
   }
 });
 

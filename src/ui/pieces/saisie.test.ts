@@ -7,7 +7,9 @@ import {
   changerCategorie,
   changerLigne,
   changerRole,
+  COCHEE,
   controler,
+  lireLigne,
   pieceAjoutee,
   reprendreSaisie,
   SAISIE_VIDE,
@@ -91,6 +93,25 @@ describe('poids et prix', () => {
   });
 });
 
+// Bornes élargies au 041-14a : une faute d'unité ou un zéro de trop reste signalé, sans jamais bloquer.
+it.each<[CategoriePiece, string, string[], string[]]>([
+  ['esc', 'plage_s', ['4', '12'], ['4', '13']],
+  ['fc', 'plage_s', ['4', '12'], ['4', '36']],
+  ['moteur', 'plage_s', ['4', '8'], ['4', '12']],
+  ['moteur', 'kv', ['500'], ['196']],
+  ['batterie', 'capacite_mah', ['16000'], ['130000']],
+  ['batterie', 'capacite_mah', ['8000'], ['1,3']],
+  ['batterie', 'c', ['1'], ['0,5']],
+])('%s, %s : « %s » sans avertissement, « %s » avec', (categorie, cle, normale, absurde) => {
+  const caracteristique = CARACTERISTIQUES[categorie].find(({ libelle }) => libelle === `cat.champ.${cle}`)!;
+  const lues = [normale, absurde].map((textes) => lireLigne(saisir(categorie, ligne(cle, ...textes)), caracteristique));
+  expect(lues.map(({ erreur, douteuse }) => [erreur, douteuse])).toEqual([[undefined, false], [undefined, true]]);
+});
+
+it.each([['2000', false], ['2001', true], ['0,2', true]])('batterie de « %s » g : avertissement %s', (poids, attendu) => {
+  expect(controler(saisir('batterie', { poids }))).toMatchObject({ erreurs: [], poidsDouteux: attendu });
+});
+
 describe('caractéristiques', () => {
   it.each<[CategoriePiece, string, string[], unknown]>([
     ['moteur', 'kv', ['1 755'], { kv: 1755 }],
@@ -157,6 +178,8 @@ describe('relire une pièce', () => {
     ['fc', { roles_integres: ['esc', 'vtx'], courant_continu_a: 45, s_min: 3 }],
     ['vtx', { roles_integres: ['camera'], format: 'nano', tension_min_v: 7 }],
     ['batterie', { s: 6, capacite_mah: 1300, c: 150 }],
+    ['helice', { diametre_po: 5, pas_po: 3.5, pales: 3, profil_3d: true }],
+    ['helice', { diametre_po: 5 }],
   ])('%s : les mêmes valeurs après un aller-retour', (categorie, caracteristiques) => {
     const saisie = saisieDe({ piece: duCatalogue(categorie, caracteristiques) });
     expect(pieceAjoutee(saisie, controler(saisie)).caracteristiques).toEqual(caracteristiques);
@@ -192,6 +215,34 @@ describe('correction', () => {
     const { controle, valeurs } = corriger(moteur, { poids: '', ...ligne('plage_s', '4', '') });
     expect(controle.erreurs).toEqual([]);
     expect(valeurs).toEqual({ poids_g: null, prix_centimes: null, caracteristiques: { s_min: 4, kv: 1900 } });
+  });
+});
+
+describe('case « Hélice de vol 3D » (ticket 048)', () => {
+  const CASE = 'cat.champ.profil_3d';
+  const vol3d = duCatalogue('helice', { diametre_po: 5, profil_3d: true });
+  const classique = duCatalogue('helice', { diametre_po: 5 });
+  const valeurs = (piece: PieceCatalogue, textes: string[]) =>
+    valeursCorrigees(controler(changerLigne(saisieDe({ piece }), CASE, textes), piece), telle(piece)).caracteristiques;
+
+  it('cochée puis décochée : la même saisie qu’au départ', () => {
+    const depart = saisieDe({ piece: classique });
+    const cochee = changerLigne(depart, CASE, [COCHEE]);
+    expect(pieceAjoutee(cochee, controler(cochee)).caracteristiques).toEqual({ diametre_po: 5, profil_3d: true });
+    expect(changerLigne(cochee, CASE, [])).toEqual(depart);
+  });
+
+  it('pièce du catalogue : décocher corrige, cocher aussi ; sans changement, rien', () => {
+    expect(valeurs(vol3d, [])).toEqual({ diametre_po: 5, profil_3d: false });
+    expect(valeurs(vol3d, [COCHEE])).toEqual({ diametre_po: 5, profil_3d: true });
+    expect(valeurs(classique, [COCHEE])).toEqual({ diametre_po: 5, profil_3d: true });
+    expect(valeurs(classique, [])).toEqual({ diametre_po: 5 });
+  });
+
+  it('brouillon d’une case décochée, repris après une mise à jour du catalogue : reste décochée', () => {
+    const depart = saisieDe({ piece: vol3d });
+    const saisie = changerLigne(depart, CASE, []);
+    expect(reprendreSaisie({ saisie, depart }, depart).lignes).toEqual(saisie.lignes);
   });
 });
 
