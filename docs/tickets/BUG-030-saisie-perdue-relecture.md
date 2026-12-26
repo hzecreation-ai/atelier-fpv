@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 en revue du 029 (point 1).
 - Gravité : mineure. Rare : il faut une panne de la base au retour dans l'appli.
-- Statut : en revue.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Reproduire
 Fiche d'un quad, « Renommer », taper un nom, passer à une autre appli, revenir alors que la base ne répond pas.

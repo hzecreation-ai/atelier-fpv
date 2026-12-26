@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : oui — US : QUAD-4
 - Dépend de : 029.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Depuis le 029, une gonflée, une retirée ou un état illisible n'est plus dans « Choisir les batteries » : on ne peut donc plus l'enlever d'un quad.
