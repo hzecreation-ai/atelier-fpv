@@ -1,7 +1,7 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, BackHandler, StyleSheet, View } from 'react-native';
+import { AppState, StyleSheet, View } from 'react-native';
 
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
@@ -15,6 +15,7 @@ import { lireQuad, modifierQuad } from '@/ui/quads/quads';
 import { useDepart } from '@/ui/quads/useLecture';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
+import { useRetourTelephone } from '@/ui/useRetourTelephone';
 
 const DELAI_MS = 300;
 
@@ -90,13 +91,7 @@ function Editeur({ id, depart, retourner }: { id: string; depart: string; retour
     enSortie.current = false;
     setQuestion(true);
   };
-  useEffect(() => {
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      void quitter();
-      return true;
-    });
-    return () => ecoute.remove();
-  });
+  useRetourTelephone(() => void quitter());
 
   return (
     <Ecran

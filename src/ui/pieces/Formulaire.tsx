@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, BackHandler, type ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, type ScrollView, StyleSheet, View } from 'react-native';
 
 import type { PiecePrete, Pieces } from '@/pieces';
 import { ESPACES, MARGE_ECRAN } from '@/ui/theme';
@@ -18,6 +18,7 @@ import { MessageChamp } from '../composants/MessageChamp';
 import { RangFerme } from '../composants/RangFerme';
 import { Texte } from '../composants/Texte';
 import { ecrireSaisie, formaterPrix, formaterUnite, insecable } from '../nombres';
+import { useRetourTelephone } from '../useRetourTelephone';
 import { ChoixCategorie } from './ChoixCategorie';
 import { libellePoids, libellePrix, parUnite } from './libelles';
 import {
@@ -85,13 +86,7 @@ export function Formulaire(props: Props) {
     if (modifiee) setQuestion(true);
     else onAbandon();
   };
-  useEffect(() => {
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      annuler();
-      return true;
-    });
-    return () => ecoute.remove();
-  });
+  useRetourTelephone(annuler);
 
   const enregistrer = async () => {
     if (enCours.current) return;

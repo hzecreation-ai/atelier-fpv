@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, BackHandler, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import type { Preparation } from '@/sauvegarde/fichiers';
 
@@ -10,6 +10,7 @@ import { Lien } from '../composants/Lien';
 import { MentionEtat } from '../composants/MentionEtat';
 import { MessageChamp } from '../composants/MessageChamp';
 import { Texte } from '../composants/Texte';
+import { useRetourTelephone } from '../useRetourTelephone';
 import { ListeManques } from './ListeManques';
 import { Page, stylesPage } from './Page';
 import type { Etape, useExport } from './useExport';
@@ -25,13 +26,9 @@ export function useAnnonceExport({ etape, quitter }: Pick<ReturnType<typeof useE
       arrivee: 'sauvegarde.export.arrivee_titre',
     } as const;
     AccessibilityInfo.announceForAccessibility(t(titres[etape.nom]));
-    if (etape.nom === 'preparation') return; // le bouton du téléphone quitte l'écran
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      quitter();
-      return true;
-    });
-    return () => ecoute.remove();
-  }, [etape.nom, quitter, t]);
+  }, [etape.nom, t]);
+  // Pendant la préparation, il quitte l'écran.
+  useRetourTelephone(etape.nom === 'preparation' ? undefined : quitter);
 }
 
 interface Props extends Pick<ReturnType<typeof useExport>, 'partager' | 'noter' | 'quitter'> {

@@ -1,3 +1,4 @@
+import { useIsFocused } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -15,9 +16,13 @@ interface PropsQuestion {
   confirmer: { texte: string; onPress: () => void };
 }
 
-/** Boîte posée par-dessus l'écran assombri ; elle défile si elle est plus haute que lui. `onFermer` : bouton retour du téléphone. */
+/**
+ * Boîte posée par-dessus l'écran assombri ; elle défile si elle est plus haute que lui. `onFermer` : bouton retour du téléphone.
+ * Cachée tant qu'un autre écran, ouvert par une notification, est posé sur le sien : elle le couvrirait.
+ */
 export function Fenetre({ onFermer, children }: { onFermer: () => void; children: ReactNode }) {
   const styles = useStyles(STYLES);
+  if (!useIsFocused()) return null;
   return (
     <Modal transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={onFermer}>
       <ScrollView style={styles.voile} contentContainerStyle={styles.centre}>
