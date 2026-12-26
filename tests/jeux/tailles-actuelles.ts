@@ -10,7 +10,7 @@ import type { BuildResolu } from '@/domaine/modele/build';
 const DIAMETRES_PO = [1.2, 1.38, 1.57, 1.77, 1.8, 1.89, 3.3, 3.5, 3.6, 4, 4.8, 5, 5.1, 5.2, undefined];
 const KV = [1950, 3500, 5500, 14000, 26000];
 
-/** Quad de poids réaliste pour son S ; mesures à 0,6, 1,6 et 4 fois le vol stationnaire, à 3 g/W ou 1,5 g/W. */
+/** Quad de poids réaliste pour son S ; taille de moteur connue, sans quoi une 40 mm n'a pas de « ok » KV (BUG-019) ; mesures à 0,6, 1,6 et 4 fois le vol stationnaire, à 3 g/W ou 1,5 g/W. */
 export function quadTaille(diametre_po: number | undefined, s: number, g_par_w?: number, kv = 1950): BuildResolu {
   const poids_g = { 1: 30, 2: 60, 3: 180, 4: 250, 6: 650 }[s] ?? 300;
   const points = [0.6, 1.6, 4].map((k, i) => {
@@ -24,7 +24,7 @@ export function quadTaille(diametre_po: number | undefined, s: number, g_par_w?:
     lignes: [
       { role: 'chassis', quantite: 1, piece: { id: 'c', categorie: 'chassis', nom: 'Châssis', poids_g: poids_g - 9, caracteristiques: {} } },
       { role: 'fc', quantite: 1, piece: { id: 'f', categorie: 'fc', nom: 'AIO', poids_g: 0.5, caracteristiques: { roles_integres: ['esc', 'vtx', 'recepteur'] } } },
-      { role: 'moteur', quantite: 4, piece: { id: 'm', categorie: 'moteur', nom: 'Moteur', poids_g: 1, caracteristiques: { kv, poussee } } },
+      { role: 'moteur', quantite: 4, piece: { id: 'm', categorie: 'moteur', nom: 'Moteur', poids_g: 1, caracteristiques: { taille: '0802', kv, poussee } } },
       { role: 'helice', quantite: 4, piece: { id: 'h', categorie: 'helice', nom: 'Hélice', poids_g: 1, caracteristiques: dimensions } },
       { role: 'batterie', quantite: 1, piece: { id: 'b', categorie: 'batterie', nom: 'Lipo', poids_g: 0.5, caracteristiques: { s, capacite_mah: 1000 } } },
     ],

@@ -301,13 +301,20 @@ export function controlerKv(build: BuildResolu): Verdict {
   return selonBatteries(build, comparerKv(build));
 }
 
-/** Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm. Taille du moteur absente ou illisible : `false` (PO, BUG-018). */
-function estTropPetit(taille: unknown, diametre_mm: number): boolean {
+/**
+ * Raison de refuser le « ok » du KV à cause du moteur, avec une hélice de 36 à 40 mm : moteur 06xx ou 07xx (PO,
+ * BUG-018), ou taille absente ou illisible, jamais devinée d'après le nom (PO, BUG-019).
+ */
+function refuserMoteur(taille: unknown, diametre_mm: number): 'petit_moteur' | 'taille_moteur' | undefined {
   const { stators_mm, helice_min_mm, helice_max_mm } = PETIT_MOTEUR_KV;
-  const stator = typeof taille === 'string' ? /^(\d\d)\d\d/.exec(taille)?.[1] : undefined;
-  return (
-    diametre_mm >= helice_min_mm && diametre_mm <= helice_max_mm && stators_mm.some((stator_mm) => stator_mm === Number(stator))
-  );
+  if (diametre_mm < helice_min_mm || diametre_mm > helice_max_mm) {
+    return undefined;
+  }
+  const stator = typeof taille === 'string' ? /^(\d\d)\d\d(\.\d+)?$/.exec(taille)?.[1] : undefined;
+  if (stator === undefined) {
+    return 'taille_moteur';
+  }
+  return stators_mm.some((stator_mm) => stator_mm === Number(stator)) ? 'petit_moteur' : undefined;
 }
 
 function comparerKv(build: BuildResolu): Verdict {
@@ -368,9 +375,12 @@ function comparerKv(build: BuildResolu): Verdict {
       ? rendre('ok', 'ok_plus_grande', repereAuDessus, plusGrande?.taille_publiee_mm)
       : rendre('non_verifie', 'non_verifie_plus_petite', repere, publiee_mm);
   }
-  return niveau === 'ok' && estTropPetit(moteur?.caracteristiques.taille, diametre_mm)
-    ? rendre('non_verifie', 'non_verifie_petit_moteur', repere)
-    : rendre(niveau, niveau, repere);
+  const refus = niveau === 'ok' ? refuserMoteur(caracteristiquesDe(moteur).taille, diametre_mm) : undefined;
+  if (!refus) {
+    return rendre(niveau, niveau, repere);
+  }
+  const verdict = rendre('non_verifie', `non_verifie_${refus}`, repere);
+  return refus === 'taille_moteur' ? { ...verdict, manquants: [manquant('moteur', moteur, 'taille')] } : verdict;
 }
 
 /** Contrôle 8 : courant que la batterie annonce (capacité × C) et courant maximal des moteurs. */

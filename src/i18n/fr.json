@@ -214,6 +214,7 @@
       "orange_plus_petite": "KV élevé pour des hélices de {{taille}} en {{s}}S : il dépasse déjà le repère courant des hélices de {{voisine}}, plus petites ({{min, number}}–{{max, number}} KV). Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension et cette taille d'hélice.",
       "rouge_plus_petite": "KV très élevé pour des hélices de {{taille}} en {{s}}S : il dépasse largement le repère courant des hélices de {{voisine}}, plus petites ({{min, number}}–{{max, number}} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche.",
       "non_verifie_petit_moteur": "Ton KV ne dépasse pas le repère courant pour des hélices de {{taille}} en {{s}}S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié.",
+      "non_verifie_taille_moteur": "Ton KV ne dépasse pas le repère courant pour des hélices de {{taille}} en {{s}}S, mais la taille de ton moteur manque. Un moteur trop petit peut surchauffer avec ces hélices. Regarde sur sa fiche s'il est prévu pour cette taille. Contrôle non vérifié.",
       "orange_sans_repere": "KV très élevé pour du {{s}}S. Il n'y a pas de repère publié pour des hélices de {{taille}} en {{s}}S, mais ton KV dépasse de plus de 25 % celui des hélices de {{voisine}} ({{min, number}}–{{max, number}} KV). Des hélices plus petites ne suffisent sans doute pas à compenser. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour du {{s}}S.",
       "donnee_manquante": "Donnée manquante : KV du moteur, diamètre de l'hélice ou nombre d'éléments de la batterie. Contrôle non vérifié."
     },
@@ -267,6 +268,7 @@
       "s": "nombre d'éléments (S)",
       "plage_s": "nombre d'éléments accepté (S)",
       "kv": "KV",
+      "taille": "taille du moteur (ex. 0802)",
       "format": "taille de la caméra",
       "formats_camera": "taille de caméra acceptée",
       "capacite_mah": "capacité (mAh)",

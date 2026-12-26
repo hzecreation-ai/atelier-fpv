@@ -76,7 +76,8 @@ function versBuild(t: Tirage): BuildResolu {
   const batterie = { s: t.s, capacite_mah: t.mah, c: t.c };
   const lignes = [
     piece('esc', { ...plage(t.plages.esc), courant_continu_a: t.esc_a / 100 }), piece('fc', plage(t.plages.fc)), piece('vtx', plage(t.plages.vtx)),
-    piece('moteur', { ...plage(t.plages.moteur), kv: t.kv, courant_max_a: centieme(t.fiche_a), poussee }),
+    // Taille connue : son absence est testée au BUG-019.
+    piece('moteur', { ...plage(t.plages.moteur), taille: '2207', kv: t.kv, courant_max_a: centieme(t.fiche_a), poussee }),
     piece('helice', t.pasConnu ? hel : { ...hel, pas_po: undefined }), piece('batterie', batterie, t.quantite),
     ...(t.secondeLigne ? [piece('batterie', batterie)] : []),
   ];
