@@ -305,3 +305,5 @@ Ce relevé n'est pas un avis juridique.
 14. Pictogrammers : https://pictogrammers.com/docs/general/license/
 
 **Décision du chef de projet (2026-12-26)** : `_interop_require_wildcard` est affiché aussi, comme PEG.js et Peggy. Ajout dans un commit à part, juste après la fusion du 054a : **fait** (2026-12-26), avec celles d'esbuild, de Babel et de TypeScript, voir « Recherche manuelle complète ». `licences.json` : 68 textes. **À relire par la QA.**
+
+**Relecture des fonctions de compilateurs (chef de projet, 2026-12-26)** : mentions de SWC, esbuild, Babel et tslib comparées à leur source officielle, conformes.
