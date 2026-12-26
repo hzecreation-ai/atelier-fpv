@@ -298,7 +298,9 @@ describe('état illisible', () => {
     const id = await creer();
     await forcer(id, 'etat', 'neuve');
     await ouvrirEcran(`/batteries/${id}${suite}`);
-    expect(await screen.findByText(bat.illisible.texte)).toBeTruthy();
+    // La liste montre aussi la consigne : c'est le titre qui dit que le choix est ouvert.
+    expect(await screen.findByRole('header', { name: 'État de B-03' })).toBeTruthy();
+    expect(screen.getByText(bat.illisible.texte)).toBeTruthy();
     expect(screen.queryByRole('button', { name: bat.fiche['menu.a11y'] })).toBeNull();
   });
 
@@ -548,6 +550,16 @@ describe('revue : appuis rapides, pannes et brouillon', () => {
     });
     expect(await screen.findByText(bat['supprimer.refusee'])).toBeTruthy();
     expect(await lire(id)).not.toBeNull();
+  });
+
+  it('question plus haute que l’écran : la fenêtre défile', async () => {
+    await ouvrirEtat(await creer(['gonflee']));
+    await choisir('bonne');
+    let parent = (await screen.findByRole('header', { name: QUITTER })).parent;
+    const types: unknown[] = [];
+    for (; parent && parent.type !== 'Modal'; parent = parent.parent) types.push(parent.type);
+    expect(parent?.type).toBe('Modal');
+    expect(types).toContain('RCTScrollView');
   });
 
   it('deux batteries : chacune son brouillon', async () => {
