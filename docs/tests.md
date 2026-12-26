@@ -601,7 +601,7 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/outillage/licences.test.ts` | `scripts/licences.mjs` lancé sur un petit projet d'essai (`tests/jeux/licences.ts`) : résultat, même fichier sous Windows et Linux, un essai par cas d'échec, dont les auteurs et licences cités en commentaire, contrôle avant publication |
 | `src/licences/licences.test.ts` | fichier livré : chaque entrée complète, mentions attendues, rien du développement ; paragraphes : mots d'origine exacts pour tous les textes |
 | `tests/ui/licences.test.tsx` | vraie appli : depuis « À propos » et retour, double appui, un rang par entrée, chaque texte affiché mot pour mot, zones tactiles, textes de la fiche |
-| `tests/outillage/licences-android.test.ts` | 054b : relevé des parties natives sur un projet d'essai (`tests/jeux/releve-android.ts`) : résultat, un essai par cas d'échec, refus de `licences:publication` ; deux `it.failing`, défauts 1 et 2 de la revue |
+| `tests/outillage/licences-android.test.ts` | 054b : relevé des parties natives sur un projet d'essai (`tests/jeux/releve-android.ts`) : résultat, un essai par cas d'échec, refus de `licences:publication` ; concordance de l'arbre et de l'APK, licence propre à chaque module |
 | `tests/outillage/premier-build-revue.test.ts` | 054b : liste exacte des autorisations retirées, aucune fonction qui en a besoin dans notre code, aucun verrou d'éveil dans la partie Android d'`expo-notifications` |
 
 La conformité de `licences.json` au vrai export se vérifie avec `npm run licences:verifier`, en CI après la construction. Celle de `licences-android.json` demande un APK : `npm run licences:android` (`docs/premier-build-android.md`, §6), puis `git diff` ; ce contrôle n'est pas en CI.

@@ -72,11 +72,11 @@ export const trouverLicence = (cle: string) =>
 export const nommerLicences = ({ licences }: EntreeLicence, conditionsGoogle: string) =>
   licences.map((id) => (id === GOOGLE ? conditionsGoogle : (NOMS[id] ?? id))).join(', ');
 
-export function textesDe({ textes }: EntreeLicence): string[] {
+export function textesDe({ textes }: EntreeLicence): { titre?: string; contenu: string }[] {
   const android = lireAndroid();
   return textes.map((texte) => {
     const { titre, id } = typeof texte === 'string' ? { id: texte } : texte;
     const contenu = TEXTES[id] ?? android?.textes[id].map((rang) => android.paragraphes[rang]).join('\n\n');
-    return titre === undefined ? contenu : `${titre}\n\n${contenu}`;
+    return { ...(titre !== undefined && { titre }), contenu };
   });
 }
