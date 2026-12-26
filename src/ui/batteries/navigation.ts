@@ -13,6 +13,8 @@ export const lienApercu = (cochees: Iterable<string>) => ({ pathname: '/batterie
 /** Marquer plusieurs batteries d'un coup. */
 export const lienLot = (sens: SensLot) => ({ pathname: '/batteries/marquer/[sens]', params: { sens } }) as const;
 
+/** Adresse de la fiche à l'écran, telle que la donne `usePathname`. */
+export const adresseFiche = (id: string) => `/batteries/${id}`;
 export const lienBatterie = (id: string) => ({ pathname: '/batteries/[id]', params: { id } }) as const;
 /** Ouverte par le scanner : la fiche s'annonce au lecteur d'écran. */
 export const lienBatterieScannee = (id: string) => ({ pathname: '/batteries/[id]', params: { id, scan: '1' } }) as const;

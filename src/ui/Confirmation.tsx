@@ -1,11 +1,11 @@
 import { useFocusEffect, usePathname, useSegments } from 'expo-router';
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
-import { ESPACES, HAUTEURS, MARGE_ECRAN, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
+import { ESPACES, HAUTEURS, MARGE_ECRAN, POLICE_AGRANDIE, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
 import { Texte } from './composants/Texte';
 
@@ -24,6 +24,13 @@ interface Options {
   resteEnQuittant?: boolean;
   /** Une fois la confirmation disparue, avec ou sans appui sur « Annuler ». */
   onDisparue?: () => void;
+  /**
+   * Adresse d'un écran où elle se pose **sur** le bouton fixe en police agrandie, pour laisser libre ce qui est
+   * au-dessus (BUG-033). Seulement si ce bouton fixe n'ouvre jamais de confirmation : « Annuler » y vient.
+   */
+  surPied?: string;
+  /** Affiché à la place du texte en police agrandie. Le texte entier reste lu et annoncé. */
+  court?: string;
 }
 interface Message extends Options {
   texte: string;
@@ -177,6 +184,8 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { bottom } = useSafeAreaInsets();
   const avecOnglets = useSegments()[0] === '(onglets)';
   const adresse = usePathname();
+  const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
+  const [lecteur, setLecteur] = useState(false);
   const adresseDepart = useRef(adresse);
   /** Message déjà annulé : un second appui peut arriver avant que le bandeau disparaisse. */
   const annule = useRef<Message>(undefined);
@@ -193,8 +202,9 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
       if (actif) minuterie = setTimeout(() => fermer.current(), DUREE_MS);
     };
     AccessibilityInfo.isScreenReaderEnabled().then((lu) => {
-      if (!lu) compter();
-      else AccessibilityInfo.announceForAccessibility(texte);
+      if (!lu) return compter();
+      if (actif) setLecteur(true);
+      AccessibilityInfo.announceForAccessibility(texte);
     }, compter);
     return () => {
       actif = false;
@@ -208,16 +218,25 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
     if (Date.now() - ouvertLe > (resteEnQuittant ? DUREE_MS : DELAI_NAVIGATION_MS)) fermer.current();
   }, [adresse, ouvertLe, resteEnQuittant]);
 
+  const surPied = agrandie && message.surPied === adresse;
+  // Au-dessus des onglets, ou du bouton fixe en bas d'un écran plein.
+  const dessous = avecOnglets ? HAUTEURS.onglets + ESPACES.esp3 : Math.max(PIED_MIN, hauteurPied);
   return (
-    <View
-      style={[
-        bandeau.bande,
-        // Au-dessus des onglets, ou du bouton fixe en bas d'un écran plein.
-        { bottom: bottom + (avecOnglets ? HAUTEURS.onglets + ESPACES.esp3 : Math.max(PIED_MIN, hauteurPied)) },
-      ]}
-    >
-      <Texte fort couleur="fond" accessibilityLiveRegion="polite" style={bandeau.texte}>
-        {texte}
+    <View style={[bandeau.bande, { bottom: bottom + (surPied ? ESPACES.esp2 : dessous) }]}>
+      <Texte
+        fort
+        couleur="fond"
+        accessibilityLiveRegion="polite"
+        accessibilityLabel={texte}
+        // Avec un lecteur d'écran, il ne part pas seul : il cacherait le bouton fixe sans fin.
+        {...(lecteur && {
+          accessibilityRole: 'button',
+          accessibilityHint: t('commun.confirmation.fermer.a11y'),
+          onPress: onFermer,
+        })}
+        style={[bandeau.texte, lecteur && bandeau.texteBouton]}
+      >
+        {agrandie && message.court !== undefined ? message.court : texte}
       </Texte>
       {annuler && (
         <Pressable
@@ -263,6 +282,8 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     },
     // Avec la marge de la bande, autant à droite qu'à gauche.
     texte: { flexShrink: 1, marginRight: ESPACES.esp3, paddingVertical: ESPACES.esp2 },
+    /** 48 de haut sur une ligne. */
+    texteBouton: { paddingVertical: ESPACES.esp3 },
     annuler: {
       minWidth: HAUTEURS.zoneTactile * 2,
       // À droite, même seul sur sa ligne ; le mot agrandi ne touche pas le bord.

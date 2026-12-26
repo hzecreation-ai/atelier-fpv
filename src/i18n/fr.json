@@ -14,7 +14,12 @@
     "reessayer": "Réessayer",
     "donnee_manquante": "Donnée manquante",
     "erreur_enregistrement": "Enregistrement impossible. Tes saisies sont toujours là : réessaie.",
-    "ouvrir_reglages": "Ouvrir les réglages"
+    "ouvrir_reglages": "Ouvrir les réglages",
+    "confirmation": {
+      "fermer": {
+        "a11y": "Ferme ce message"
+      }
+    }
   },
   "cal": {
     "vide": "Ajoute au moins un châssis, des moteurs, des hélices, un ESC (seul ou intégré au FC) et une batterie pour voir les résultats.",

@@ -16,6 +16,7 @@ import { PanneauRappels } from '../rappels/PanneauRappels';
 import { suivreRappels } from '../rappels/suivre';
 import { useDemanderRappels } from '../rappels/useAutorisation';
 import { chargerDelai } from '../rappels/useDelaiRappel';
+import { adresseFiche } from './navigation';
 
 interface Props {
   /** Bonne ou à surveiller. */
@@ -29,6 +30,7 @@ interface Props {
 export function BoutonCharge({ batterie, ecrire, recharger }: Props) {
   const { t } = useTranslation();
   const confirmer = useConfirmation();
+  const place = { surPied: adresseFiche(batterie.id) };
   const demander = useDemanderRappels();
   /** Délai cité par le panneau, tant qu'il est ouvert. */
   const [jours, setJours] = useState<number>();
@@ -65,14 +67,14 @@ export function BoutonCharge({ batterie, ecrire, recharger }: Props) {
       try {
         notee = await noterCharge(await ouvrirDonnees(), batterie);
       } catch {
-        confirmer(t(batterie.chargee_depuis === null ? 'bat.charge.erreur' : 'bat.stockage.erreur'));
+        confirmer(t(batterie.chargee_depuis === null ? 'bat.charge.erreur' : 'bat.stockage.erreur'), undefined, place);
         return;
       }
       await recharger();
       // Depuis le changement du bouton, pas depuis l'appui : l'écriture a pu durer.
       dernier.current = Date.now();
       if (notee === null) return;
-      if (!(await ecartee().catch(() => false))) confirmer(t(notee === 'chargee' ? 'bat.charge.notee' : 'bat.stockage.note'));
+      if (!(await ecartee().catch(() => false))) confirmer(t(notee === 'chargee' ? 'bat.charge.notee' : 'bat.stockage.note'), undefined, place);
       suivreRappels();
       // Autorisation ou délai illisibles : la charge est notée, et le panneau attendra la prochaine.
       if (notee === 'chargee') void proposerRappels().catch(() => {});

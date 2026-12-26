@@ -11,6 +11,7 @@ import { useConfirmation } from '../Confirmation';
 import { vibrer } from '../vibrer';
 import { suivreRappels } from './enregistrerEtat';
 import type { PoigneeFacultatives } from './LignesFacultatives';
+import { adresseFiche } from './navigation';
 
 export interface CycleOuvert {
   id: string;
@@ -19,15 +20,18 @@ export interface CycleOuvert {
 }
 
 interface Options {
+  batterieId: string;
   ecrire: (operation: () => Promise<void>) => Promise<void>;
   recharger: () => Promise<void>;
   facultatives: RefObject<PoigneeFacultatives | null>;
 }
 
 /** « +1 cycle », « -1 » et « Annuler » de la fiche. Un échec n'écrit rien : le compteur garde sa valeur. */
-export function useCycles({ ecrire, recharger, facultatives }: Options) {
+export function useCycles({ batterieId, ecrire, recharger, facultatives }: Options) {
   const { t } = useTranslation();
   const confirmer = useConfirmation();
+  /** Police agrandie : « +1 cycle » reste libre sous le doigt. */
+  const place = { surPied: adresseFiche(batterieId) };
   /** Cycle noté depuis l'ouverture de la fiche : ses lignes facultatives sont affichées. */
   const [note, setNote] = useState<CycleOuvert>();
   const derniers = useRef({ ajout: -Infinity, retrait: -Infinity });
@@ -44,17 +48,18 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
         // Depuis la confirmation, pas depuis l'appui : l'écriture a pu durer (BUG-028).
         if ((await operation()) !== false) derniers.current[geste] = Date.now();
       } catch {
-        confirmer(echec);
+        confirmer(echec, undefined, place);
       }
     });
   };
 
-  const retirer = async (batterieId: string, cycleId?: string) => {
+  const retirer = async (cycleId?: string) => {
     const rechargee = await retirerCycle(await ouvrirDonnees(), batterieId, cycleId);
     suivreRappels();
     setNote((avant) => (cycleId === undefined || avant?.id === cycleId ? undefined : avant));
     await recharger();
-    confirmer(t(rechargee ? 'bat.fiche.cycle_retire_chargee' : 'bat.fiche.cycle_retire'));
+    const court = t('bat.fiche.cycle_retire');
+    confirmer(rechargee ? t('bat.fiche.cycle_retire_chargee') : court, undefined, { ...place, court });
   };
 
   const ajouter = (batterie: BatterieAvecCycles) =>
@@ -73,17 +78,20 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
         const quads = await depots.quads.lister().catch(() => []);
         await recharger();
         setNote({ id: cycle.id, n: cycle.n, quads });
-        const texte =
-          issue === 'refusee' && note
-            ? t(cycle.dechargee ? 'bat.fiche.cycle_note_refus_plus_chargee' : 'bat.fiche.cycle_note_refus', { n: cycle.n, precedent: note.n })
-            : t(cycle.dechargee ? 'bat.fiche.cycle_note_plus_chargee' : 'bat.fiche.cycle_note', { n: cycle.n });
-        confirmer(texte, async () => {
+        const annuler = async () => {
           try {
-            await retirer(batterie.id, cycle.id);
+            await retirer(cycle.id);
           } catch {
-            confirmer(t('bat.fiche.erreur_retrait'));
+            confirmer(t('bat.fiche.erreur_retrait'), undefined, place);
           }
-        });
+        };
+        if (issue === 'refusee' && note) {
+          // Valeur perdue, dite nulle part ailleurs : jamais raccourci.
+          const cle = cycle.dechargee ? 'bat.fiche.cycle_note_refus_plus_chargee' : 'bat.fiche.cycle_note_refus';
+          return confirmer(t(cle, { n: cycle.n, precedent: note.n }), annuler, place);
+        }
+        const court = t('bat.fiche.cycle_note', { n: cycle.n });
+        confirmer(cycle.dechargee ? t('bat.fiche.cycle_note_plus_chargee', { n: cycle.n }) : court, annuler, { ...place, court });
       },
       t('bat.fiche.erreur_cycle'),
     );
@@ -91,6 +99,6 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
   return {
     note,
     ajouter,
-    retirer: (batterieId: string) => unAppui('retrait', () => retirer(batterieId), t('bat.fiche.erreur_retrait')),
+    retirer: () => unAppui('retrait', () => retirer(), t('bat.fiche.erreur_retrait')),
   };
 }

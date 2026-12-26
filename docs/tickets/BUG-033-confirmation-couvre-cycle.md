@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033.
 - Gravité : **moyenne**. Rien n'est perdu, mais le geste principal est caché juste après son usage.
-- Statut : à faire, après essai sur le Galaxy S25 Ultra.
+- Statut : en revue (2026-12-26). Non vérifié sur appareil.
 
 ## Reproduire
 Navigateur, 320 × 640, police × 2, nuit ou terrain. Fiche d'une batterie chargée, « +1 cycle ».
@@ -22,9 +22,9 @@ Pendant 6 s. **Avec un lecteur d'écran, jusqu'à l'action suivante** : quelqu'u
 2. Texte plus court en police agrandie. Demande un nouveau texte.
 
 ## Critères
-- [ ] À 320 × 640 et police × 2, le compteur et « +1 cycle » restent visibles et utilisables pendant la confirmation.
-- [ ] « Annuler » garde sa zone de 48 × 96 et reste sans effet la première seconde.
-- [ ] À 360 et 412 en police normale, rien ne change.
+- [x] À 320 × 640 et police × 2, le compteur et « +1 cycle » restent visibles et utilisables pendant la confirmation.
+- [x] « Annuler » garde sa zone de 48 × 96 et reste sans effet la première seconde.
+- [x] À 360 et 412 en police normale, rien ne change.
 
 Pas de test reproducteur : Jest ne calcule pas la mise en page. À vérifier par capture.
 
@@ -77,12 +77,33 @@ Le bandeau reste jusqu'à l'action suivante. Il faut donc pouvoir le fermer, sin
 - Sans lecteur d'écran, le texte n'est pas un bouton.
 
 ### Critères ajoutés
-- [ ] 320 × 640, police × 2, batterie chargée puis « +1 cycle » : « Cycle 5 noté » et « Annuler » sont affichés, le compteur et « +1 cycle » sont entièrement visibles. Même résultat avec « Cycle 128 noté ».
-- [ ] Même essai à police × 1,3 et × 1,5, puis avec « -1 » sur un cycle qui avait déchargé la batterie.
-- [ ] Le texte complet est lu et annoncé, même quand le texte court est affiché.
-- [ ] Valeur refusée au cycle d'avant : le message entier est affiché.
+- [x] 320 × 640, police × 2, batterie chargée puis « +1 cycle » : « Cycle 5 noté » et « Annuler » sont affichés, le compteur et « +1 cycle » sont entièrement visibles. Même résultat avec « Cycle 128 noté ».
+- [x] Même essai à police × 1,3 et × 1,5, puis avec « -1 » sur un cycle qui avait déchargé la batterie.
+- [x] Le texte complet est lu et annoncé, même quand le texte court est affiché.
+- [x] Valeur refusée au cycle d'avant : le message entier est affiché.
 - [ ] TalkBack : un double appui sur le texte ferme le bandeau et rend « Scanner la suivante » visible.
-- [ ] Quitter la fiche pendant la confirmation : elle reprend sa place habituelle sur l'écran suivant.
-- [ ] Police inférieure à × 1,3 : place et texte inchangés.
+- [x] Quitter la fiche pendant la confirmation : elle reprend sa place habituelle sur l'écran suivant.
+- [x] Police inférieure à × 1,3 : place et texte inchangés.
 
 Non vérifié sur appareil : les zones système du S25 Ultra réduisent la hauteur utile.
+
+## Réalisation (2026-12-26)
+**Fait**, selon la décision du designer : options `surPied` et `court` de `confirmer`, utilisées par « +1 cycle », « -1 », « Annuler », « Marquer chargée » et « Marquer en stockage », échecs compris. Avec un lecteur d'écran, sur tous les écrans, toucher le texte ferme le message.
+
+**Écart avec la décision** : `surPied` contient l'adresse de la fiche, au lieu de `true`. Une écriture lente peut finir après que le pilote a quitté la fiche : avec `true`, le message couvrirait alors le bouton fixe de l'écran suivant.
+
+**Mesuré dans un navigateur** (« +1 cycle », cycle noté, puis haut du message)
+
+| Écran | « +1 cycle » | Message |
+|---|---|---|
+| 320 × 640, police × 2, « Cycle 5 noté » ou « Cycle 128 noté » | 383 à 495 | à partir de 512 |
+| 360 × 740, police × 1,3 et × 1,5 | finit à 440 et 455 | sous « Marquer chargée » |
+| 412 × 915, police normale | inchangé | inchangé |
+
+**Accepté par le designer** : après une valeur refusée, le message entier couvre « +1 cycle » à 320 en police × 2, pendant 6 s.
+
+**Tests** : `tests/ui/confirmation-police.test.tsx`, 10 tests. Contre-épreuve : quatre défauts remis dans le code, tous détectés.
+
+**Pour la revue** : `src/ui/Confirmation.tsx`, `src/ui/batteries/useCycles.ts`, `BoutonCharge.tsx`.
+
+**À essayer sur le téléphone** : police au maximum, batterie chargée, « +1 cycle » puis « Annuler ». Avec TalkBack, double appui sur le texte du message : il se ferme.

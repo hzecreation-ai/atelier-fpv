@@ -50,7 +50,7 @@ export default function FicheBatterie() {
   const [tentee, setTentee] = useState<'suppression' | 'retrait'>();
   const facultatives = useRef<PoigneeFacultatives>(null);
   const defilement = useRef<ComponentRef<typeof ScrollView>>(null);
-  const { note, ajouter, retirer: retirerCycle } = useCycles({ ecrire, recharger, facultatives });
+  const { note, ajouter, retirer: retirerCycle } = useCycles({ batterieId: id, ecrire, recharger, facultatives });
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const proposable = batterie?.etat === 'bonne' || batterie?.etat === 'a_surveiller';
   /** Cycle dont la saisie est close : la batterie a été écartée depuis. */
@@ -191,7 +191,7 @@ export default function FicheBatterie() {
           // Cycle retiré, ou autre vol noté : elle ne le concerne plus.
           perte={perte?.cycleId === note?.id ? perte?.texte : undefined}
           onAjouterCycle={() => ajouter(batterie)}
-          onRetirerCycle={() => retirerCycle(id)}
+          onRetirerCycle={retirerCycle}
           onOuvrirEtat={() => quitter(() => router.navigate(lienEtat(id)), true)}
           onOuvrirResistance={() => quitter(() => router.navigate(lienResistance(id)))}
           onModifier={() => quitter(() => router.navigate(lienModifierBatterie(id)))}

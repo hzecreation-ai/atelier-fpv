@@ -345,6 +345,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `commun.donnee_manquante` | partout | Donnée manquante |
 | `commun.erreur_enregistrement` | confirmation | Enregistrement impossible. Tes saisies sont toujours là : réessaie. |
 | `commun.annuler` | action | Annuler |
+| `commun.confirmation.fermer.a11y` | lecteur d'écran, précision sur le texte de la confirmation (chef de projet, 2026-12-26) | Ferme ce message |
 | `commun.fermer` | barre du haut | Fermer |
 | `bat.fiche.cycles` | compteur | Cycles |
 | `bat.fiche.dernier_cycle` | sous le compteur | Dernier cycle : {date} |
