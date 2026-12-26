@@ -58,6 +58,7 @@ const TEXTES_D_ECRAN = [
   'bat.fiche.tension_repos.erreur',
   'bat.fiche.tension_repos.unite',
   'bat.fiche.valeur_refusee_perdue',
+  'bat.fiche.valeurs_non_enregistrees',
   'bat.fiche.vol_deja_fait',
   'bat.fiche.vol_deja_fait.aide_gonflee',
   'bat.fiche.vol_deja_fait.aide_retiree',

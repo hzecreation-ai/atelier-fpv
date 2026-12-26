@@ -32,7 +32,6 @@ import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
-import { useConfirmation } from '@/ui/Confirmation';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -61,9 +60,11 @@ export default function FicheBatterie() {
     facultatives.current = poignee;
     if (poignee) derniereSaisie.current = poignee;
   }, []);
-  // Devenue « Gonflée » ou « Retirée », d'ici ou de l'écran « État » : dit ce que le cycle a perdu.
-  const confirmer = useConfirmation();
+  // Devenue « Gonflée » ou « Retirée », d'ici ou de l'écran « État » : la page dit ce que le cycle a perdu. Pas de
+  // bandeau, il cacherait la consigne de sécurité.
+  const [perte, setPerte] = useState<{ cycleId: string; texte: string }>();
   const ecartee = batterie !== undefined && !proposable;
+  if (perte && proposable) setPerte(undefined);
   useEffect(() => {
     if (!ecartee) return;
     const saisie = derniereSaisie.current;
@@ -72,10 +73,11 @@ export default function FicheBatterie() {
     if (!note || !saisie) return;
     void saisie.enregistrer().then((issue) => {
       setClose(note.id);
-      if (issue === 'refusee') confirmer(t('bat.fiche.valeur_refusee_perdue', { n: note.n }));
-      else if (issue === 'echec') confirmer(t('commun.erreur_enregistrement'));
+      if (issue === 'fait') return;
+      const cle = issue === 'refusee' ? 'bat.fiche.valeur_refusee_perdue' : 'bat.fiche.valeurs_non_enregistrees';
+      setPerte({ cycleId: note.id, texte: t(cle, { n: note.n }) });
     });
-  }, [note, ecartee, confirmer, t]);
+  }, [note, ecartee, t]);
   // Le bloc de sécurité vient d'apparaître en tête : une fiche défilée jusqu'à la saisie le laisserait hors de l'écran.
   useEffect(() => {
     if (ecartee) defilement.current?.scrollTo({ y: 0, animated: false });
@@ -182,6 +184,8 @@ export default function FicheBatterie() {
         <Contenu
           batterie={batterie}
           maintenant={lues.lueLe}
+          // Cycle retiré, ou autre vol noté : elle ne le concerne plus.
+          perte={perte?.cycleId === note?.id ? perte?.texte : undefined}
           onAjouterCycle={() => ajouter(batterie)}
           onRetirerCycle={() => retirerCycle(id)}
           onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)), true)}
@@ -206,6 +210,8 @@ export default function FicheBatterie() {
 interface PropsContenu {
   batterie: BatterieAvecCycles;
   maintenant: Date;
+  /** Valeurs du dernier cycle non enregistrées, quand la batterie a été écartée. */
+  perte?: string;
   onAjouterCycle: () => void;
   onRetirerCycle: () => void;
   onOuvrirEtat: () => void;
@@ -216,7 +222,7 @@ interface PropsContenu {
   children: ReactNode;
 }
 
-function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrirEtat, onModifier, boutonCharge, children }: PropsContenu) {
+function Contenu({ batterie, maintenant, perte, onAjouterCycle, onRetirerCycle, onOuvrirEtat, onModifier, boutonCharge, children }: PropsContenu) {
   const { t } = useTranslation();
   const cible = useAnnonceScan(batterie, maintenant);
   const { width, fontScale } = useWindowDimensions();
@@ -249,6 +255,7 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
         </BlocEtat>
       )}
       {etat === 'retiree' && <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.retiree.resume')} />}
+      {perte !== undefined && <Texte>{perte}</Texte>}
       <View style={styles.entete}>
         <View style={[styles.identite, agrandie && styles.empile]}>
           <View style={!agrandie && styles.noms}>

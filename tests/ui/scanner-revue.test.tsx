@@ -343,6 +343,112 @@ describe('sorties de la fiche', () => {
   });
 });
 
+describe('« État » avec une valeur refusée (BUG-024)', () => {
+  /** Cycle 1, quelle que soit l'espace avant les deux-points. */
+  const enTexte = (modele: string) => new RegExp(`^${modele.replace('{{n}}', '1').replace(/\s/g, '\\s')}$`);
+  const PERDUE = enTexte(fiche.valeur_refusee_perdue);
+  const NON_ENREGISTREES = enTexte(fiche.valeurs_non_enregistrees);
+  const TENSION = new RegExp(`^${fiche.tension_repos}, (?!${commun.ajouter})`);
+  const ETAT = new RegExp(`^${bat.etat.titre}, `);
+  /** Cycle 1, durée « 0 » refusée et tension 3,8 valable. */
+  const saisir = async () => {
+    const id = await creer();
+    await ouvrirEcran(`/batteries/${id}`);
+    await appuyer(PLUS);
+    await screen.findByText(/^Cycle 1 noté/);
+    passer(1500);
+    await appuyer(`${fiche.duree}, ${commun.ajouter}`);
+    await fireEvent.changeText(screen.getByLabelText(MINUTES), '0');
+    await appuyer(`${fiche.tension_repos}, ${commun.ajouter}`);
+    await fireEvent.changeText(screen.getByLabelText(TENSION), '3,8');
+    return id;
+  };
+  const gonfler = async () => fireEvent.press(await screen.findByRole('radio', { name: bat.etat.gonflee }));
+  const revenir = async () => {
+    await laisserFaire();
+    passer(1500);
+    await appuyer('B-03');
+    await screen.findByText(bat.scan.gonflee.resume);
+    await laisserFaire();
+  };
+
+  it('base fermée : « État » s’ouvre ; base revenue, « Gonflée » est notée et la tension écrite au retour', async () => {
+    const id = await saisir();
+    mettreEnPanne();
+    await appuyer(ETAT);
+    await screen.findByText(bat.liste.erreur);
+    mettreEnPanne(false);
+    await appuyer(commun.reessayer);
+    await gonfler();
+    await revenir();
+    expect(screen.getByText(PERDUE)).toBeTruthy();
+    expect((await donnees.depots.batteries.lister()).lignes[0]).toMatchObject({ etat: 'gonflee', nombre_cycles: 1 });
+    expect((await donnees.depots.cycles.lister(id))[0]).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
+  });
+
+  it('« État » touché deux fois : un seul écran ; la perte se lit à chaque retour, une seule fois', async () => {
+    const id = await saisir();
+    await doubler(ETAT);
+    await gonfler();
+    await revenir();
+    expect(screen.getByText(PERDUE)).toBeTruthy();
+    passer(1500);
+    await appuyer(ETAT);
+    await screen.findByRole('radio', { name: bat.etat.gonflee });
+    await revenir();
+    expect(screen.getAllByText(PERDUE)).toHaveLength(1);
+    expect(await cycles(id)).toBe(1);
+  });
+
+  it('redevenue bonne, puis de nouveau gonflée : la perte du premier passage ne revient pas', async () => {
+    const id = await saisir();
+    await appuyer(ETAT);
+    await gonfler();
+    await revenir();
+    expect(screen.getByText(PERDUE)).toBeTruthy();
+    const relire = () =>
+      act(async () => jest.mocked(AppState.addEventListener).mock.calls.forEach(([, ecouter]) => ecouter('active')));
+    await donnees.depots.batteries.changerEtat(id, 'bonne', 'bat.etat.quitter_gonflee');
+    await relire();
+    await bouton(PLUS);
+    passer(1500);
+    await appuyer(ETAT);
+    await gonfler();
+    await revenir();
+    expect(screen.queryByText(PERDUE)).toBeNull();
+  });
+
+  it('écriture encore en panne au retour : le dit avec le cycle ; jamais « Tes saisies sont toujours là »', async () => {
+    await saisir();
+    jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));
+    await appuyer(ETAT);
+    await gonfler();
+    await revenir();
+    expect(screen.queryByLabelText(TENSION)).toBeNull();
+    expect(screen.getByText(NON_ENREGISTREES)).toBeTruthy();
+    expect(screen.queryByText(commun.erreur_enregistrement)).toBeNull();
+    expect(screen.queryByText(PERDUE)).toBeNull();
+    passer(1500);
+    await appuyer(ETAT);
+    await screen.findByRole('radio', { name: bat.etat.gonflee });
+    await revenir();
+    expect(screen.getAllByText(NON_ENREGISTREES)).toHaveLength(1);
+  });
+
+  it('panne à l’ouverture, écriture réussie au retour, rien de refusé : aucun texte', async () => {
+    const id = await saisir();
+    await fireEvent.changeText(screen.getByLabelText(MINUTES), '4');
+    const completer = jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));
+    await appuyer(ETAT);
+    await gonfler();
+    completer.mockRestore();
+    await revenir();
+    expect(screen.queryByText(PERDUE)).toBeNull();
+    expect(screen.queryByText(NON_ENREGISTREES)).toBeNull();
+    expect((await donnees.depots.cycles.lister(id))[0]).toMatchObject({ duree_vol_s: 240, tension_repos_mv_par_element: 3800 });
+  });
+});
+
 it('liste de 100 batteries et 30 000 cycles : dates lues par l’index', async () => {
   await donnees.base.executerScript(`
     WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 99)
