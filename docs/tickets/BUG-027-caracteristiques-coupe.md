@@ -27,3 +27,21 @@ Mot trop long pour la largeur laissée par le chevron et les marges dans `src/ui
 - Avec les deux corrections (BUG-026 et BUG-027) : 192 suites, 7 848 tests verts ; types et lint verts.
 
 **Pour la revue** : il ne reste que quelques points de marge à 320 et police × 2. Sur un écran plus étroit, ou avec une police plus grande, le mot peut encore se couper.
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Les trois critères sont tenus. Passe commune avec BUG-026, qui porte les chiffres de la suite complète.
+
+**Vérifié**
+- Captures refaites dans un navigateur, en nuit et en terrain : fiche batterie et page de démonstration, à 412 et 360 en police normale, à 320 en police × 1,3 et × 2. « Caractéristiques » tient sur une ligne, chevron visible.
+- Page de démonstration, que le développeur n'avait pas capturée : rien de coupé ni de couvert.
+- Valeur longue (quatre lignes, ajoutée dans une copie jetable) : elle passe à la ligne entre les mots, sans toucher le chevron. « Caractéristiques » en gras, plus large, tient aussi à 320 et police × 2.
+- Plus, fiche batterie et démonstration, en police × 1, × 1,3 et × 2 : hauteur d'au moins 48, un seul chevron, écart de 12 gardé en police normale (`tests/ui/police-agrandie-revue.test.tsx`).
+- `LigneChoix` et `LigneCase` : pas touchées par le diff.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur | Déjà noté par le développeur : peu de marge à 320 et police × 2. Le mot peut encore se couper sur un écran plus étroit ou avec une police plus grande. Accepté. |
+
+**Contre-épreuves** (code remis ensuite) : écart gardé en police agrandie, écart retiré partout, hauteur minimale à 40, chevron retiré, texte qui ne cède plus la place au chevron. Un test au moins échoue à chaque fois.
+
+**Non vérifié** : essai sur appareil. Le rendu du texte y diffère un peu de celui du navigateur ; avec si peu de marge, c'est le point à regarder.

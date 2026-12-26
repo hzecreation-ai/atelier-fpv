@@ -33,3 +33,22 @@ Même remède que pour la validation (`app/build/[id]/valider.tsx`) : mesurer le
 - Avec les deux corrections (BUG-026 et BUG-027) : 192 suites, 7 848 tests verts ; types et lint verts.
 
 **Pour la revue** : comme pour la validation, la place vaut pour le bas de la liste. Plus haut dans la liste, la confirmation se pose au même endroit, avec un vide dessous.
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Les trois critères sont tenus. Passe commune avec BUG-027.
+
+**Vérifié**
+- Suite complète : 193 suites, 7 863 tests verts, dont 15 ajoutés dans `tests/ui/police-agrandie-revue.test.tsx`. Types, lint, expo-doctor (20/20) et construction verts.
+- Police normale : les captures avant et après du développeur, à 360 et 412, sont identiques à l'octet près.
+- Police changée pendant que l'appli est ouverte, dans les deux sens, build devant ou derrière un autre écran : aucune ancienne hauteur ne reste.
+- Hauteur retirée derrière un autre écran, rendue au retour, à × 1,3 et × 2. Juste sous le seuil (× 1,29), seul le pied fixe est mesuré.
+- Build vide, donc sans résumé : le bouton reste là, et sa hauteur est donnée. Build introuvable : retour à la liste, confirmation au-dessus des onglets.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur | Lu dans le code, pas reproduit. En police agrandie, si un enregistrement échoue pendant qu'une confirmation est affichée, le message d'échec prend un pied fixe sous la liste. La place est alors la plus grande des deux hauteurs, pas leur somme : le bouton peut être couvert quelques secondes. Cas rare, rien à corriger ici. |
+| 2 | Mineur | Déjà noté par le développeur : la place ne vaut que pour le bas de la liste. Accepté, comme pour la validation. |
+
+**Contre-épreuves** (code remis ensuite) : bouton jamais mesuré, marge du bas oubliée, mesure faite aussi en police normale, hauteur gardée derrière un autre écran, hauteur non rendue au retour, hauteur donnée depuis l'écran de derrière. Un test au moins échoue à chaque fois.
+
+**Non vérifié** : essai sur appareil. Jest ne calcule pas la disposition : les hauteurs y sont simulées, la position réelle vient des captures du développeur dans un navigateur.
