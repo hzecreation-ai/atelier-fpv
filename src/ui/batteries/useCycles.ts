@@ -33,8 +33,8 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
   const derniers = useRef({ ajout: -Infinity, retrait: -Infinity });
 
   /**
-   * Une seule écriture à la fois, puis une seconde sans effet. Un échec, ou `false` si rien n'est noté, permet de
-   * réessayer aussitôt.
+   * Une seule écriture à la fois, puis une seconde sans effet. Un échec, ou `false` si la saisie du cycle d'avant
+   * n'est pas écrite, permet de réessayer aussitôt.
    */
   const unAppui = (geste: 'ajout' | 'retrait', operation: () => Promise<void | false>, echec: string) => {
     // Valeur absolue : l'heure du téléphone a pu reculer.
