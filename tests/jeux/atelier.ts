@@ -43,13 +43,14 @@ export async function remplirAtelier(depots: Depots) {
   await depots.builds.poserPiece(build.id, { role: 'chassis', ref_type: 'catalogue', ref_id: 'cha-exemple', quantite: 1 });
 
   const quad = await depots.quads.creer(
-    { nom: 'Hibou', photo_chemin: CHEMIN_PHOTO, build_origine_id: build.id, date_construction: '2026-12-20', poids_pese_g: 612.3, poids_pese_le: '2026-12-21T09:30:00.000Z' },
+    { nom: 'Hibou', photo_chemin: CHEMIN_PHOTO, build_origine_id: build.id, date_construction: '2026-12-20' },
     [
       { role: 'moteur', ref_type: 'perso', ref_id: moteur.id, quantite: 4, instantane: { ...moteur } },
       { role: 'divers', quantite: 1, instantane: { libelle_divers: 'Sangle' } },
       { role: 'chassis', ref_type: 'catalogue', ref_id: 'cha-exemple', quantite: 1, instantane: { nom: 'Châssis', poids_g: 120 } },
     ],
   );
+  await depots.quads.peser(quad.id, 612.3);
   const [posee] = (await depots.quads.listerPieces(quad.id)).lignes;
   await depots.quads.remplacerPiece(
     posee.id,
