@@ -396,7 +396,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Moteurs 2 à 3 pouces (ticket 041-13)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` | tailles, poids, courant, entraxe et S de chaque moteur ; données volontairement absentes et contrôles « non vérifiés » ; essais calculés du F2203.5 3550KV refusés ; classe 2 pouces ajoutée à cinq moteurs ; « /3″ » de GEPRC lu comme 3 secondes ; aucun essai du catalogue copié d'un autre à un facteur près |
+| `tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` | tailles, poids, courant, entraxe et S de chaque moteur ; données volontairement absentes et contrôles « non vérifiés » ; essais calculés du F2203.5 3550KV refusés ; classe 2 pouces ajoutée à cinq moteurs ; « /3″ » de GEPRC lu comme 3 secondes |
 | `tests/ui/catalogue.test.tsx` | filtre 3, 2,5 et 2 pouces sur le vrai catalogue : libellés, compte, moteur présent et moteur absent |
 
 ### Tailles de moteurs déjà présents (ticket 041-17)
@@ -404,6 +404,12 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
 | `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries annoncées pour 3 à 5 pouces : filtre, résultats identiques à ceux d'avant |
+
+### Hélices des essais et fils courts (ticket 050)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-helices-fil-court-050.test.ts` | T5143S et ses 17 essais ; rapport et courant calculés à la main ; essai le plus faible retenu entre hélices de mêmes dimensions ; six moteurs pesés avec des fils courts : valeurs, réserve, données volontairement absentes ; Wasp Major V2 sans essai ni courant ; aucun moteur avec deux tensions calculées l'une d'après l'autre ; Datura en 5 pouces 4S : KV rouge ; texte exact de la réserve, poids total |
+| `tests/domaine/essais-calcules.test.ts` | aucun essai calculé à partir d'un autre : un seul rapport en poussée et en courant, arrondi compris, entre tableaux, entre deux moteurs (tableaux courts réunis) ou entre deux tensions ; éprouvé sur les cas refusés (F2203.5 3550KV, Wasp Major, Supernova et Vanover) |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |

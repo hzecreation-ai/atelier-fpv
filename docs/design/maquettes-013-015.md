@@ -338,6 +338,7 @@ Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une
 | `poids_approche` | Poids approximatif, d'après la page source. |
 | `poids_sans_antenne` / `poids_avec_antenne` | Poids sans antenne. / Poids avec antenne. |
 | `poids_sans_cable` | Poids sans câble. |
+| `poids_fil_court` (moteur) | Poids publié avec des fils courts. Avec des fils plus longs, chaque moteur pèsera un peu plus. |
 | `poids_recepteur_seul` | Poids du récepteur seul. |
 | `poids_avec_tpu` / `poids_sans_tpu` | Poids avec les pièces en TPU. / Poids sans les pièces en TPU ou imprimées. |
 | `poids_avec_dissipateur` | Poids avec dissipateur. |

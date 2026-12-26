@@ -82,6 +82,7 @@ it('AE2306.5 V2 1960KV, sans tableau : poussée manquante, temps de vol par le r
   expect(tempsVol(build, 'freestyle')).toMatchObject({ explication: { cle: 'cal.temps_vol.repli' } });
 });
 
+// Trois courants arrondis à 0,1 A peuvent tomber juste par hasard sur 8 ou 9 points : il en faut aussi la moitié, du plus court des deux (ticket 050).
 it('aucun essai ne répète les mesures d’un autre moteur', () => {
   const moteurs = chargerCatalogue().rechercher('', { categorie: 'moteur' }) as readonly PieceMoteur[];
   const essais = moteurs.flatMap((m) =>
@@ -89,7 +90,7 @@ it('aucun essai ne répète les mesures d’un autre moteur', () => {
   );
   expect(essais.length).toBeGreaterThan(9);
   const repetes = essais.flatMap((a, i) =>
-    essais.slice(i + 1).filter((b) => b.id !== a.id && a.points.filter((p) => b.points.includes(p)).length >= 3).map((b) => [a.id, b.id]),
+    essais.slice(i + 1).filter((b) => b.id !== a.id && a.points.filter((p) => b.points.includes(p)).length >= Math.max(3, Math.min(a.points.length, b.points.length) / 2)).map((b) => [a.id, b.id]),
   );
   expect(repetes).toEqual([]);
 });
