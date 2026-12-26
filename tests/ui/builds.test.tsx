@@ -10,6 +10,7 @@ import type { Role } from '@/donnees/types';
 import fr from '@/i18n/fr.json';
 import { ajouterPiece, corrigerPiece, retirerPieceAjoutee } from '@/pieces';
 
+import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
@@ -106,7 +107,7 @@ describe('liste', () => {
     await donnees.depots.builds.modifier(quatre, { notes: 'x' });
     await ouvrirEcran('/builds');
     await bouton(/^Complet/);
-    const rangs = screen.getAllByRole('button').map((b) => b.props.accessibilityLabel as string).slice(0, 3);
+    const rangs = screen.getAllByRole('button').map((b) => enEspacesSimples(b.props.accessibilityLabel)).slice(0, 3);
     expect(rangs[0]).toMatch(/^Quatre, Modifié le .*, À choisir : batterie, caméra, VTX, récepteur$/);
     expect(rangs[1]).toMatch(/^Complet, .*, Toutes les pièces sont choisies$/);
     expect(rangs[2]).toMatch(/^Cinq, .*, À choisir : 5.pièces$/);
@@ -264,7 +265,7 @@ describe('nom et menu', () => {
   it('dupliquer ouvre la copie ; la modifier ne change pas l’original', async () => {
     const id = await creer('Whoop', ['fc', 'aio'], ['esc', 'esc-1']);
     await divers(id);
-    await donnees.depots.builds.modifier(id, { style_vol: 'course', poussee_saisie_g: 1500 });
+    await donnees.depots.builds.modifier(id, { style_vol: 'course', poussee_saisie_g: 1500, poussee_saisie_pour: '-|-|-' });
     await ouvrirDepuisListe('Whoop');
     await appuyer(textes.menu.a11y);
     await appuyer(textes.menu.dupliquer);
@@ -274,7 +275,7 @@ describe('nom et menu', () => {
     await bouton('ESC, Quatuor bis, 7 grammes');
 
     const copie = (await builds()).find(({ nom }) => nom === 'Whoop (copie)')!;
-    expect(copie).toMatchObject({ style_vol: 'course', poussee_saisie_g: 1500 });
+    expect(copie).toMatchObject({ style_vol: 'course', poussee_saisie_g: 1500, poussee_saisie_pour: '-|-|-' });
     expect((await lignesDe(copie.id)).sort()).toEqual(['divers Sangle', 'esc esc-2', 'fc aio']);
     expect(await lignesDe(id)).toEqual(['fc aio', 'esc esc-1', 'divers Sangle']);
     // Le retour mène à la liste, pas à l'original.

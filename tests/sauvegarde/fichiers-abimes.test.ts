@@ -300,3 +300,27 @@ it('ce qui reste s’importe vraiment, même avec une ligne abîmée dans chaque
   expect(await compterLignes(base, 'cycle')).toBe(0);
   expect(await base.lire('PRAGMA foreign_key_check')).toEqual([]);
 });
+
+describe('hélice de vol 3D dans une sauvegarde de version 1 (ticket 048)', () => {
+  /** Pièce de référence changée en hélice : ajoutée par le pilote, ou correction d'une pièce du catalogue. */
+  const importee = (categorie: string, origine: string | null, caracteristiques: object) => {
+    const { trouves, donnees } = analyserApres((d) => {
+      d.buildPieces = d.buildPieces.filter(({ ref_type }) => ref_type !== 'perso');
+      Object.assign(d.piecesPerso[0], { categorie, id_catalogue_origine: origine, caracteristiques });
+    });
+    return [donnees.piecesPerso[0].caracteristiques, resume(trouves)];
+  };
+  const VIDE = [{}, ['piecesPerso.caracteristiques champ_vide']];
+
+  it('case cochée : gardée, dans une hélice ajoutée comme dans une correction', () => {
+    expect(importee('helice', null, { profil_3d: true })).toEqual([{ profil_3d: true }, []]);
+    expect(importee('helice', 'helice-gemfan-d90s-5', { profil_3d: true })).toEqual([{ profil_3d: true }, []]);
+  });
+
+  it('case décochée : gardée dans la correction d’une hélice, refusée partout ailleurs', () => {
+    expect(importee('helice', 'helice-gemfan-353d', { profil_3d: false })).toEqual([{ profil_3d: false }, []]);
+    expect(importee('helice', null, { profil_3d: false })).toEqual(VIDE);
+    expect(importee('batterie', 'batterie-x', { profil_3d: false })).toEqual(VIDE);
+    expect(importee('helice', 'helice-gemfan-353d', { profil_3d: 'non' })).toEqual(VIDE);
+  });
+});

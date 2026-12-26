@@ -12,6 +12,9 @@ export default function NavigationPlus() {
       <Stack.Protected guard={estVisible('calculateur')} redirectTo="index">
         <Stack.Screen name="catalogue" />
       </Stack.Protected>
+      <Stack.Protected guard={estVisible('sauvegarde')} redirectTo="index">
+        <Stack.Screen name="sauvegarde" />
+      </Stack.Protected>
     </Stack>
   );
 }

@@ -10,8 +10,10 @@ import { HELICE_SANS_VOL_PUBLIE_PO, MARGE_BASSE_SANS_VOL_PUBLIE, MARGE_TEMPS_VOL
 import { i18n } from '@/i18n';
 
 import { quadTaille, resultatsTaillesActuelles } from '../jeux/tailles-actuelles';
+import { enEspacesSimples } from '../jeux/textes';
 import avant from './reference-avant-041-11.json';
 
+// Seules lignes changées depuis (règles du PO) : KV de 1,8 pouce, lu 45 mm (BUG-016) ; KV de 1,2, 1,38, 1,77 et 1,8 pouce (BUG-018).
 it('whoops, 3,5 pouces, 5 pouces et diamètre inconnu : mêmes résultats qu’avant ce lot', () => {
   expect(avant).toHaveLength(270);
   expect(resultatsTaillesActuelles()).toEqual(avant);
@@ -74,7 +76,7 @@ describe('temps de vol de 2 à 3 pouces : aucun vol publié', () => {
   });
 
   it('texte du PO, mot pour mot', () => {
-    expect(i18n.t('cal.temps_vol.note_2_3_pouces')).toBe(
+    expect(enEspacesSimples(i18n.t('cal.temps_vol.note_2_3_pouces'))).toBe(
       "L'appli n'a pu comparer ce calcul à aucun vol réel avec des hélices de 2 à 3 pouces. La fourchette est donc volontairement large vers le bas.",
     );
   });

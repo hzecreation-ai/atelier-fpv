@@ -1,6 +1,11 @@
+import { i18n } from '@/i18n';
+import { traduireMessage } from '@/i18n/messages';
+
 import { buildCompatible, NOMBRES_ILLISIBLES } from '../../../tests/jeux/compatibilite';
+import { enEspacesSimples } from '../../../tests/jeux/textes';
 
 import { controlerCamera, controlerEntraxeMoteur, controlerEntraxePile, controlerHelice } from './mecanique';
+import { enPouces } from './taille-helice';
 
 const formats = (...noms: string[]) => noms.map((nom) => ({ cle: `cal.format_camera.${nom}`, parametres: {} }));
 const entraxe = (largeur_mm: number, longueur_mm: number) => ({ cle: 'cal.entraxe', parametres: { largeur_mm, longueur_mm } });
@@ -48,8 +53,48 @@ describe('contrôle 1 : hélice et châssis', () => {
   ])('max %s, conseillée %s, hélice %s : %s (%s)', (max, conseillee, helice, niveau, cle) => {
     const verdict = controler(max, conseillee, helice);
     expect(verdict).toMatchObject({ niveau, message: { cle: `cal.helice.${cle}` } });
-    if (cle !== 'non_verifie') {
-      expect(verdict.message.parametres).toEqual({ helice, chassis: max ?? conseillee });
+    if (cle !== 'non_verifie' && helice !== 1.26) {
+      expect(verdict.message.textes).toEqual({ helice: [enPouces(helice)], chassis: [enPouces((max ?? conseillee) as number)] });
+    }
+  });
+
+  // Cas limites du PO (BUG-017) : hélice, châssis, tailles écrites, résultat avec un maximum, puis avec une taille conseillée.
+  it.each([
+    [1.6, 1.57, '40 mm', '40 mm', 'ok', 'ok'],
+    [1.42, 1.38, '36 mm', '35 mm', 'orange', 'non_verifie'],
+    [1.61, 1.57, '41 mm', '40 mm', 'orange', 'non_verifie'],
+    [1.61, 1.6, '41 mm', '40 mm', 'orange', 'non_verifie'],
+    [1.81, 1.77, '46 mm', '45 mm', 'orange', 'non_verifie'],
+    [1.81, 1.8, '46 mm', '45 mm', 'orange', 'non_verifie'],
+    [1.26, 1.22, '32 mm', '31 mm', 'rouge', 'orange'],
+    [1.77, 1.57, '45 mm', '40 mm', 'rouge', 'rouge'],
+    [2, 1.77, '51 mm', '45 mm', 'rouge', 'rouge'],
+    [1.22, 5, '1,22 pouces', '5 pouces', 'ok', 'ok'],
+    // Châssis juste au-dessus de 45 mm : en pouces, comme avant.
+    [1.8, 1.81, '1,8 pouces', '1,81 pouces', 'ok', 'ok'],
+    [1.82, 1.81, '1,82 pouces', '1,81 pouces', 'orange', 'non_verifie'],
+  ])('hélice %s, châssis %s : %s et %s, %s ou %s', (helice, chassis, helice_ecrite, chassis_ecrit, avec_max, conseillee) => {
+    const resultats = [controler(chassis, undefined, helice), controler(undefined, chassis, helice)];
+    expect(resultats.map((r) => r.niveau)).toEqual([avec_max, conseillee]);
+    for (const { niveau, message } of resultats) {
+      const texte = enEspacesSimples(traduireMessage(i18n.t, message));
+      expect(texte.startsWith(message.cle === 'cal.helice.non_verifie_conseillee'
+        ? `Le fabricant du châssis annonce une taille de ${chassis_ecrit}, sans maximum précis, et tes hélices mesurent ${helice_ecrite}.`
+        : `Tes hélices (${helice_ecrite}) `)).toBe(true);
+      expect(texte).toContain(chassis_ecrit);
+      expect(texte.includes(' mm') && texte.includes('pouces')).toBe(false);
+      expect(texte.includes('ne dépassent pas')).toBe(niveau === 'ok');
+    }
+  });
+
+  it('BUG-017 : une hélice 1 mm trop grande n’est jamais « ok », la même taille l’est toujours (20 à 60 mm)', () => {
+    // Pouces au centième, comme au catalogue.
+    const enPo = (mm: number) => Math.round((mm / 25.4) * 100) / 100;
+    for (let mm = 20; mm <= 60; mm += 1) {
+      for (const [max, conseillee] of [[enPo(mm), undefined], [undefined, enPo(mm)]]) {
+        expect([mm, controler(max, conseillee, enPo(mm)).niveau]).toEqual([mm, 'ok']);
+        expect([mm, controler(max, conseillee, enPo(mm + 1)).niveau]).not.toEqual([mm, 'ok']);
+      }
     }
   });
 

@@ -1,7 +1,7 @@
-import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { Redirect, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { BackHandler, StyleSheet, View } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { LigneBuildPiece } from '@/donnees/types';
@@ -9,9 +9,11 @@ import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { lienBuild } from '@/ui/builds/navigation';
 import { poidsDivers } from '@/ui/builds/roles';
 import { useBuild, useEcriture, useGestesBuild } from '@/ui/builds/useBuild';
+import { useFermer } from '@/ui/builds/useFermer';
 import { Bouton } from '@/ui/composants/Bouton';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Champ } from '@/ui/composants/Champ';
+import { Dialogue } from '@/ui/composants/Dialogue';
 import { Ecran } from '@/ui/composants/Ecran';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
@@ -27,44 +29,58 @@ export default function Divers() {
   const { t } = useTranslation();
   const { id, ligne: idLigne } = useLocalSearchParams<{ id: string; ligne?: string }>();
   const retourner = useRetour(lienBuild(id));
-  const retour = <BoutonNavigation icone="close" texte={t('commun.annuler')} onPress={retourner} />;
   return (
-    <EcranBuild retour={retour}>
+    <EcranBuild retour={<BoutonNavigation icone="close" texte={t('commun.annuler')} onPress={retourner} />}>
       {({ pret }) => {
         const ligne = pret.lignes.find((l) => l.ligne.id === idLigne)?.ligne;
         // Gardé à l'écran pendant son retrait : seul un lien périmé n'a jamais eu de ligne.
-        return <Contenu retour={retour} attendue={idLigne !== undefined} ligne={ligne} />;
+        return <Contenu retourner={retourner} attendue={idLigne !== undefined} ligne={ligne} />;
       }}
     </EcranBuild>
   );
 }
 
 interface Props {
-  retour: ReactNode;
+  retourner: () => void;
   attendue: boolean;
   ligne?: LigneBuildPiece;
 }
 
-function Contenu({ retour, attendue, ligne: actuelle }: Props) {
+function Contenu({ retourner, attendue, ligne: actuelle }: Props) {
   const { t } = useTranslation();
-  const router = useRouter();
+  const fermer = useFermer();
   const { id, relire } = useBuild();
-  const { echec, ecrire } = useEcriture();
+  const { echec, enCours, ecrire } = useEcriture();
   const { retirer, direRetiree } = useGestesBuild();
   const [ligne] = useState(actuelle);
-  const [nom, setNom] = useState(ligne?.libelle_divers ?? '');
-  const [poids, setPoids] = useState(() => {
+  const [depart] = useState(() => {
     const connu = ligne && poidsDivers(ligne);
-    return connu === undefined ? '' : ecrireSaisie(connu);
+    return { nom: ligne?.libelle_divers ?? '', poids: connu === undefined ? '' : ecrireSaisie(connu) };
   });
+  const [nom, setNom] = useState(depart.nom);
+  const [poids, setPoids] = useState(depart.poids);
   const [tentative, setTentative] = useState(false);
+  const [question, setQuestion] = useState(false);
+
+  // Même règle que le formulaire d'une pièce, avec la croix comme avec le bouton retour d'Android.
+  const annuler = () => {
+    if (enCours()) return; // l'enregistrement va fermer l'écran
+    if (nom !== depart.nom || poids !== depart.poids) setQuestion(true);
+    else retourner();
+  };
+  useEffect(() => {
+    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
+      annuler();
+      return true;
+    });
+    return () => ecoute.remove();
+  });
   if (attendue && !ligne) return <Redirect href={lienBuild(id)} />;
 
   const nomManquant = nom.trim() === '';
   // Mêmes règles et mêmes messages que le poids d'une pièce.
   const controle = controler({ ...SAISIE_VIDE, poids });
   const erreurPoids = controle.erreurs.find(({ champ }) => champ === 'poids')?.texte;
-  const fermer = () => router.dismissAll();
 
   const enregistrer = () => {
     setTentative(true);
@@ -88,7 +104,10 @@ function Contenu({ retour, attendue, ligne: actuelle }: Props) {
     );
 
   return (
-    <Ecran sansOnglets retour={retour}>
+    <Ecran
+      sansOnglets
+      retour={<BoutonNavigation icone="close" texte={t('commun.annuler')} onPress={annuler} />}
+    >
       <View style={styles.champs}>
         <Texte variante="titre" accessibilityRole="header">
           {t(ligne ? 'build.divers.modifier' : 'build.divers.ajouter')}
@@ -114,6 +133,19 @@ function Contenu({ retour, attendue, ligne: actuelle }: Props) {
         {ligne && <Bouton variante="secondaire" texte={t('build.divers.retirer')} onPress={() => enlever(ligne)} />}
         {echec && <MessageChamp texte={t('commun.erreur_enregistrement')} />}
       </View>
+      {question && (
+        <Dialogue
+          question={t('perso.abandon')}
+          renoncer={{ texte: t('perso.abandon.non'), onPress: () => setQuestion(false) }}
+          confirmer={{
+            texte: t('perso.abandon.oui'),
+            onPress: () => {
+              setQuestion(false);
+              retourner();
+            },
+          }}
+        />
+      )}
     </Ecran>
   );
 }

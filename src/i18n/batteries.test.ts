@@ -3,7 +3,11 @@ import { verifierNumero } from '@/domaine/batteries/numeros';
 import { planifierRappels } from '@/domaine/batteries/rappels';
 import { ETATS_BATTERIE } from '@/domaine/modele/batterie';
 
+import { enEspacesSimples } from '../../tests/jeux/textes';
 import { i18n } from './index';
+
+/** Texte affiché, comparé mot pour mot : les insécables ont leur test (`insecables.test.ts`). */
+const lire = ((...args: Parameters<typeof i18n.t>) => enEspacesSimples(String(i18n.t(...args)))) as typeof i18n.t;
 
 describe('textes des batteries (besoins §6.6)', () => {
   it.each([
@@ -12,23 +16,23 @@ describe('textes des batteries (besoins §6.6)', () => {
     ['gonflee', 'Gonflée'],
     ['retiree', 'Retirée'],
   ] as const)('libellé de l’état %s', (etat, texte) => {
-    expect(i18n.t(`bat.etat.${etat}`)).toBe(texte);
+    expect(lire(`bat.etat.${etat}`)).toBe(texte);
   });
 
   it('trouve les textes dont la clé prolonge celle d’un libellé', () => {
-    expect(i18n.t('bat.etat.gonflee.badge')).toBe('Gonflée : ne plus utiliser');
-    expect(i18n.t('bat.etat.a_surveiller.aide')).toMatch(/^Par exemple : chauffe inhabituelle.*Si elle gonfle, même un peu, choisis « Gonflée »\.$/);
-    expect(i18n.t('bat.etat.gonflee.alerte')).toMatch(/jamais à la poubelle\.$/);
+    expect(lire('bat.etat.gonflee.badge')).toBe('Gonflée : ne plus utiliser');
+    expect(lire('bat.etat.a_surveiller.aide')).toMatch(/^Par exemple : chauffe inhabituelle.*Si elle gonfle, même un peu, choisis « Gonflée »\.$/);
+    expect(lire('bat.etat.gonflee.alerte')).toMatch(/jamais à la poubelle\.$/);
   });
 
   it('a un texte pour chaque badge', () => {
     const badges = ETATS_BATTERIE.map(badgeEtat).filter((cle) => cle !== null);
-    expect(badges.map((cle) => i18n.t(cle))).toEqual(['Gonflée : ne plus utiliser', 'Retirée']);
+    expect(badges.map((cle) => lire(cle))).toEqual(['Gonflée : ne plus utiliser', 'Retirée']);
   });
 
   it('insère le numéro en double et le numéro libre', () => {
     const alerte = verifierNumero('B-01', [{ id: 'a', numero: 'B-01', etat: 'bonne' }]);
-    expect(alerte && i18n.t(alerte.cle, alerte.valeurs)).toBe(
+    expect(alerte && lire(alerte.cle, alerte.valeurs)).toBe(
       'Tu as déjà une batterie B-01. Avec deux numéros identiques, tu risques de les confondre. Numéro libre : B-02.',
     );
   });
@@ -49,7 +53,7 @@ describe('textes des batteries (besoins §6.6)', () => {
       joursAvantRappel: 1,
       fuseau: { versLocal: (ms) => ({ jour: Math.floor(ms / 864e5), heure_ms: ms % 864e5 }), versInstant: (l) => l.jour * 864e5 + l.heure_ms },
     });
-    expect(rappel && i18n.t(rappel.cleCorps, rappel.valeurs)).toMatch(texte);
+    expect(rappel && lire(rappel.cleCorps, rappel.valeurs)).toMatch(texte);
   });
 
   it.each([
@@ -62,16 +66,16 @@ describe('textes des batteries (besoins §6.6)', () => {
       joursAvantRappel: null,
       fuseau: { versLocal: (ms) => ({ jour: Math.floor(ms / 864e5), heure_ms: ms % 864e5 }), versInstant: (l) => l.jour * 864e5 + l.heure_ms },
     });
-    const message = rappel && i18n.t(rappel.cleCorps, rappel.valeurs);
+    const message = rappel && lire(rappel.cleCorps, rappel.valeurs);
     expect(message).toMatch(texte);
     expect(message).not.toMatch(/\{\{|null|jour/);
   });
 
   it('insère le nombre de batteries et de jours', () => {
-    expect(i18n.t('bat.stockage.notif.une', { jours: 2 })).toMatch(
+    expect(lire('bat.stockage.notif.une', { jours: 2 })).toMatch(
       /^1 batterie chargée depuis 2 jours : pense à la mettre en stockage/,
     );
-    expect(i18n.t('bat.stockage.notif.plusieurs', { n: 4, jours: 3 })).toMatch(
+    expect(lire('bat.stockage.notif.plusieurs', { n: 4, jours: 3 })).toMatch(
       /^4 batteries chargées depuis 3 jours : pense à les mettre en stockage/,
     );
   });
@@ -85,7 +89,7 @@ describe('textes des batteries (besoins §6.6)', () => {
       const rappels = planifierRappels({ batteries, maintenant: new Date('2026-12-23T12:00:00Z'), joursAvantRappel: 1, fuseau: utc });
       expect(rappels.length > 0).toBe(batteries.some((b) => b.etat !== 'retiree'));
       for (const rappel of rappels) {
-        const texte = `${i18n.t(rappel.cleTitre)} ${i18n.t(rappel.cleCorps, rappel.valeurs)}`;
+        const texte = `${lire(rappel.cleTitre)} ${lire(rappel.cleCorps, rappel.valeurs)}`;
         const etatsCites = rappel.batterieIds.map((id) => etats.get(id));
         expect(etatsCites).not.toContain('retiree');
         if (/stockage/i.test(texte)) expect(etatsCites).not.toContain('gonflee');
