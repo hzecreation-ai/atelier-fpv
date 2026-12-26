@@ -128,6 +128,49 @@ describe('« +1 cycle »', () => {
     expect((await lire(id)).nombre_cycles).toBe(2);
   });
 
+  it.each([
+    [PLUS, 'ajouter', [3, 4]],
+    [MOINS, 'annulerDernier', [1, 0]],
+  ] as const)('écriture de 1,2 s, %s : ignoré jusqu’à une seconde après la confirmation, puis compté (BUG-028)', async (nom, ecriture, [un, deux]) => {
+    const id = await creer();
+    await ajouterCycles(id, 2);
+    await ouvrir(id);
+    const { cycles } = donnees.depots;
+    const vraie = cycles[ecriture] as (batterieId: string) => Promise<unknown>;
+    jest.spyOn(cycles, ecriture).mockImplementation((async (batterieId: string) => {
+      passer(1200);
+      return vraie(batterieId);
+    }) as never);
+    await appuyer(nom);
+    await laisserEcrire();
+    passer(999);
+    await appuyer(nom);
+    await laisserEcrire();
+    expect((await lire(id)).nombre_cycles).toBe(un);
+    passer(1);
+    await appuyer(nom);
+    await laisserEcrire();
+    expect((await lire(id)).nombre_cycles).toBe(deux);
+  });
+
+  it.each([
+    [PLUS, 'ajouter', fiche.erreur_cycle, 3],
+    [MOINS, 'annulerDernier', fiche.erreur_retrait, 1],
+  ] as const)('écriture lente en échec, %s : un nouvel essai marche aussitôt', async (nom, ecriture, erreur, attendu) => {
+    const id = await creer();
+    await ajouterCycles(id, 2);
+    await ouvrir(id);
+    jest.spyOn(donnees.depots.cycles, ecriture).mockImplementationOnce(async () => {
+      passer(1200);
+      throw new Error('panne');
+    });
+    await appuyer(nom);
+    await screen.findByText(erreur);
+    await appuyer(nom);
+    await laisserEcrire();
+    expect((await lire(id)).nombre_cycles).toBe(attendu);
+  });
+
   it('double appui à l’endroit d’« Annuler » : le cycle et la confirmation restent ; après une seconde, « Annuler » marche', async () => {
     const id = await creer();
     await ouvrir(id);

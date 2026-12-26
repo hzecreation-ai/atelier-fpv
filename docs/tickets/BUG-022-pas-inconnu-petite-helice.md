@@ -38,7 +38,7 @@ Exemple : 0802 Champion 28000KV en 1S, 9 A sur la fiche. Courant prudent 9 × 1,
 ### Avant et après
 Ancien et nouveau code côte à côte, catalogue 2026.12.24.
 - **Courant prudent**, 229 moteurs × 151 hélices × 4 S (1, 2, 4, 6) : seule la Gemfan 1609-4 change.
-- **Verdicts**, 46 hélices de moins de 2 pouces × 229 moteurs × 100 cartes (ESC et FC avec ESC) ou 236 batteries. Tout ce qui change était `non_comparable` : aucune alerte ajoutée ni perdue, aucun « ok » perdu.
+- **Verdicts**, 46 hélices de moins de 2 pouces × 229 moteurs × 100 cartes (ESC et FC avec ESC) ou 236 batteries, en 1S, 2S, 4S et 6S. Tout ce qui change était `non_comparable` : aucune alerte ajoutée ni perdue, aucun « ok » perdu.
 
 | Contrôle | « ok » nouveaux | restent « non vérifié », `non_verifie_helice` |
 |---|---|---|
@@ -78,3 +78,32 @@ Six erreurs mises exprès, six échecs, annulées : plafond oublié ; 2 pouces i
 Comment tester : 0802 Champion 28000KV, Gemfan 1609-4, 1S : ESC de 16,1 A « Non vérifié », de 16,2 A « OK ».
 
 Résultats : tests ciblés 55 suites, 3 702 tests verts ; types et lint sans erreur. Suite complète laissée à la QA. **Non vérifié sur appareil.**
+
+## Revue + QA (2026-12-26)
+**Verdict : vert pour le code et pour la Gemfan 1609-4. La justification physique du plafond n'est pas validée pour un pas fort** (point 1, au PO). La fusion n'ajoute pas ce doute : la règle du BUG-007 l'a déjà avec un pas connu.
+
+**Vérifié**
+- Suite complète, `develop` réuni : 202 suites, 8 215 tests verts, dont 5 ajoutés dans `tests/domaine/pas-inconnu-revue.test.ts`. Types, lint, expo-doctor (20/20) et construction verts.
+- Ancien et nouveau code comparés, 229 moteurs × 151 hélices, de 1S à 6S : seule la 1609-4 change.
+- **« Ok » recalculés à part** : 12 665 à l'ESC en 1S, 2S, 4S et 6S, comme annoncé ; 17 876 avec 3S et 5S. 2 012 à la décharge. Aucun sous le courant prudent : marge la plus faible 1,20 à l'ESC, 1,00 à la décharge.
+- **Même réponse que la jumelle** 1636-4 (mêmes diamètre et pales, pas de 3,5) sur les 17 876 « ok » de l'ESC.
+- Pas connu jamais plus sévère : vrai pour toutes les hélices de moins de 2 pouces du catalogue, une fois leur pas effacé. Une exception hors catalogue, point 3.
+- 2 pouces et plus, vol 3D, diamètre ou pales inconnus : inchangés.
+
+**Le plafond × 1,25 tient-il ?**
+- **Pour la 1609-4, oui.** Son pas n'est pas vraiment inconnu : le catalogue note 0,8 (fabricant) ou 0,9 (boutique). C'est moins que le pas de la plupart des essais, où l'effet réel serait donc nul. Reste un petit doute avec les essais de pas 0,6 ou 0,7 : un courant proportionnel au pas donnerait jusqu'à × 1,5.
+- **Pour une hélice saisie par le pilote, au pas de 3,5 : pas prouvé.** Le « 0 % de 0,8 à 3,5 » vient d'un seul moteur, le RCinPower 1003 10000KV, gardé avec un doute (BUG-021). Le T-Motor M1002 va dans le même sens (+ 19 % de 1,57x1x2 à 1,57x3,5x3, une pale de plus comprise). Mais en 3,5 pouces, le T-Motor F1408 3950KV prend + 44 % de 2 à 3 de pas.
+- **Si l'effet réel était de × 1,5** : les ESC « ok » tiendraient encore, sans marge ; 821 des 2 012 « ok » de décharge seraient faux. À × 2 : 9 411 des 17 876 « ok » de l'ESC et 1 488 de décharge.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Important, au PO | Plafond peu prouvé pour un pas fort, surtout à la décharge, sans marge. Il vaut aussi pour toute hélice de moins de 2 pouces au pas connu : à traiter avec le BUG-007, et à montrer au pilote expérimenté avant la publication. Ne bloque pas ce ticket. |
+| 2 | Mineur, au PO | 70 moteurs trop gros pour 1,57 pouce. Leur « ok » à l'ESC est juste : une si petite hélice les charge moins que celles de leurs essais. Mais aucun contrôle ne dit qu'elle est trop petite, et le KV peut être « ok » aussi (XING2 2207 1855KV de 1S à 3S). Déjà vrai avec la 1636-4. Un contrôle « hélice trop petite » serait une nouvelle règle. |
+| 3 | Mineur | Moteur essayé avec les mêmes diamètre et pales à moins de S que le build : le pas exact peut donner « non vérifié » (BUG-008) là où le pas inconnu donne « ok ». Aucun moteur du catalogue, et le pilote ne saisit pas d'essai. Un test échouera si un tel moteur arrive. |
+| 4 | Mineur | La fiche ne disait pas que 3S et 5S n'étaient pas comptés, et `sources.md` ne disait pas sur quoi repose le plafond. Corrigés pendant la revue, en commit séparé. |
+
+**Contre-épreuves** (code remis ensuite), un test au moins échoue à chaque fois : règle retirée, pas inconnu compté petit, plafond à 1,1, plafond oublié pour un pas connu, pales ignorées, diamètre au carré, marge de l'ESC à 10 %, trois moteurs au lieu de quatre, 2 pouces inclus, vol 3D inclus.
+
+**Reste** : montrer les nouveaux « ok » au PO (critère 4).
+
+**Non vérifié** : essai sur appareil ; aucun courant mesuré avec une 1609-4.
