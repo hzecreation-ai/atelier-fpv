@@ -2,7 +2,7 @@
 
 - Taille : 059a S, 059b M — Écran : oui (« À propos ») — Priorité : **à finir avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a et maquette (059a) ; premier build Android (059b).
-- Statut : **059a revue + QA verte** (2026-12-26), **Non vérifié sur appareil** ; 059b à faire. Suite du point M2 du 033a et de l'avis de l'architecte du 2026-12-26.
+- Statut : **059a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **059b à faire** au premier build Android. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|

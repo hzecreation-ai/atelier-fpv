@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a revue + QA verte** (seconde passe, 2026-12-26), un point à trancher avant distribution, **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b à faire** au premier build Android. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -289,3 +289,5 @@ Ce relevé n'est pas un avis juridique.
 12. React Navigation : https://raw.githubusercontent.com/react-navigation/react-navigation/main/packages/core/LICENSE
 13. Police d'icônes : https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/LICENSE
 14. Pictogrammers : https://pictogrammers.com/docs/general/license/
+
+**Décision du chef de projet (2026-12-26)** : `_interop_require_wildcard` est affiché aussi, comme PEG.js et Peggy. Ajout dans un commit à part, juste après la fusion du 054a.
