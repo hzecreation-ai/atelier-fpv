@@ -9,9 +9,9 @@ import { Icone } from '../composants/Icone';
 import { ETATS } from '../composants/MentionEtat';
 import { Texte } from '../composants/Texte';
 import {
-  decouperMessage,
   reunirRemarques,
   texteManqueControle,
+  textesControle,
   texteSujet,
   type Compatibilite,
   type ControleAffiche,
@@ -88,10 +88,10 @@ export function BlocCompatibilite({ compatibilite, refTitre, onLayout }: Props) 
 /** Une alerte ou un contrôle non vérifié : constat et risque visibles, conseil et données absentes au dépliage. */
 function RangControle({ ligne, kv }: { ligne: ControleAffiche; kv?: number }) {
   const { t } = useTranslation();
-  const { controle, niveau, message, complements, manquants } = ligne;
-  const { court, detail } = decouperMessage(t, message);
+  const { controle, niveau, manquants } = ligne;
+  const { visibles, conseil } = textesControle(t, ligne);
   const caches = [
-    ...(detail === undefined ? [] : [detail]),
+    ...(conseil === undefined ? [] : [conseil]),
     ...new Set(manquants.map((manque) => texteManqueControle(t, manque))),
   ];
   return (
@@ -99,8 +99,7 @@ function RangControle({ ligne, kv }: { ligne: ControleAffiche; kv?: number }) {
       niveau={niveau}
       mot={t(ETATS[`controle_${niveau}`].cle)}
       sujet={texteSujet(t, controle, kv)}
-      // Deux pièces du même nom peuvent donner deux fois le même texte.
-      textes={[...new Set([court, ...complements.map((complement) => traduireMessage(t, complement))])]}
+      textes={visibles}
       ouvertAuDepart={niveau === 'rouge'}
     >
       {caches.length > 0 && <Detail textes={caches} />}

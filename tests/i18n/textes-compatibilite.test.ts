@@ -178,7 +178,7 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
   it('le risque d’une alerte n’est jamais seulement au dépliage', () => {
     for (const { niveau, message } of resultats) {
       if (niveau === 'ok') continue;
-      expect([message.cle, replie(message.cle)]).toEqual([message.cle, expect.not.stringMatching(/risque|surchauff|chauffer|gonfler|casser|toucher/i)]);
+      expect([message.cle, replie(message.cle)]).toEqual([message.cle, expect.not.stringMatching(/risque|surchauff|chauffer|gonfler|casser|toucher|ne pas entrer|ne peut pas dire/i)]);
     }
   });
 
@@ -192,7 +192,9 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
     ['cal.kv.non_verifie_petit_moteur', /très petit pour cette taille\.$/, /^Regarde sur sa fiche/],
     ['cal.kv.non_verifie_taille_moteur', /peut surchauffer avec ces hélices\.$/, /^Regarde sur sa fiche/],
     ['cal.kv.ok_plus_grande', /forcent moins sur le moteur\.$/, /^$/],
-    ['cal.helice.non_comparable_3d', /faite pour le vol 3D\.$/, /^L'appli ne peut pas dire/],
+    ['cal.helice.non_comparable_3d', /servi à mesurer ton moteur\.$/, /^$/],
+    ['cal.helice.non_comparable', /servi à mesurer ton moteur\.$/, /^Cherche cette dimension/],
+    ['cal.camera.serree', /Elle peut ne pas entrer : vérifie .*châssis\.$/, /^$/],
     ['cal.helice.non_verifie_conseillee', /vérifie qu'elles ne touchent rien\.$/, /^Contrôle non vérifié\.$/],
     ['cal.decharge.insuffisante', /suis les consignes du fabricant\.$/, /^$/],
   ])('%s', (cle, fin, debut) => {

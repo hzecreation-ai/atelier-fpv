@@ -333,7 +333,6 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `cal.resume.orange` | pastille | {n} à vérifier |
 | `cal.resume.non_verifie` | pastille | {n} non vérifié / {n} non vérifiés |
 | `cal.resume.ok` | ligne repliée | {n} contrôle OK / {n} contrôles OK |
-| `cal.resume.voir` | lien | Voir |
 | `cal.sujet.esc` | sujet d'alerte | ESC et moteurs |
 | `cal.sujet.kv` | sujet d'alerte | KV des moteurs ({kv} KV) |
 | `cal.sujet.camera` | sujet d'alerte | Taille de caméra |
@@ -398,9 +397,9 @@ Relecture du PO : les 9 textes sont gardés, deux sont ajoutés pour ne jamais a
 | Clé | `.court`, toujours visible | `.detail`, au dépliage |
 |---|---|---|
 | `cal.esc.rouge`, `cal.kv.rouge`, `cal.kv.orange`, `cal.helice.rouge_max`, `cal.helice.rouge_conseillee` | deux premières phrases (constat, risque) | dernière phrase |
-| `cal.esc.orange`, `cal.helice.orange_max` | texte entier | aucun |
-| `cal.helice.orange_conseillee`, `cal.camera.adaptateur`, `cal.camera.serree`, `cal.camera.trop_large` | première phrase | le reste |
-| Textes « non vérifié » de plusieurs phrases, sauf `cal.helice.non_verifie_conseillee` (`maquettes-016-018.md` §4) | première phrase | le reste |
+| `cal.esc.orange`, `cal.helice.orange_max`, `cal.camera.serree` (PO, 2026-12-26 : risque et conseil dans la même phrase) | texte entier | aucun |
+| `cal.helice.orange_conseillee`, `cal.camera.adaptateur`, `cal.camera.trop_large` | première phrase | le reste |
+| Textes « non vérifié » de plusieurs phrases, sauf ceux cités dans `maquettes-016-018.md` §4 | première phrase | le reste |
 | Toute alerte à venir | jusqu'au risque compris | le reste |
 
 **Batteries : aucun texte `bat.*` n'est coupé ni replié.** `bat.scan.gonflee.resume` et `bat.scan.retiree.resume` restent visibles en entier ; ils contiennent les interdictions (ne plus recharger, ne plus voler, ne pas percer ni écraser). Le lien « Que faire de cette batterie ? » ouvre le texte complet, sans dépliage, avec le rangement et la mise au rebut. Ce même texte s'affiche en entier quand le pilote choisit « Gonflée ».

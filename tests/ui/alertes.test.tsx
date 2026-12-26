@@ -82,7 +82,7 @@ describe('Vapor-D5, build de la maquette', () => {
       `Le courant continu de l'ESC (35 A) est inférieur au courant maximal du moteur (35,08 A). ${RISQUE}`, CONSEIL,
       'À vérifier', "Fixation du FC et de l'ESC",
       "Ton FC (30,5 × 30,5 mm) et ton ESC (20 × 20 mm) n'ont pas le même entraxe. Ils risquent de ne pas s'empiler sans adaptateur.",
-      'À vérifier', 'Taille de caméra', expect.stringMatching(/^Caméra mini \(21 mm\) un peu plus large/),
+      'À vérifier', 'Taille de caméra', expect.stringMatching(/^Caméra mini \(21 mm\) un peu plus large.*Elle peut ne pas entrer : vérifie la largeur/),
       'Non vérifié', 'Taille des hélices', expect.stringMatching(/vérifie qu'elles ne touchent rien\.$/),
       '4 contrôles OK', cal.alertes.pas_bloquant,
     ]);
@@ -97,9 +97,10 @@ describe('Vapor-D5, build de la maquette', () => {
     expect(rang('Bloquant probable')).toBeCollapsed();
     expect(section()).not.toContain(CONSEIL);
     expect(section()).toContain(RISQUE);
-    expect(rang('À vérifier, Taille de caméra')).toBeCollapsed();
-    await fireEvent.press(rang('À vérifier, Taille de caméra'));
-    expect(section()).toContain('Elle peut ne pas entrer : vérifie la largeur acceptée sur la fiche du châssis.');
+    expect(screen.queryByRole('button', { name: /Taille de caméra/ })).toBeNull(); // rien à déplier
+    expect(rang("À vérifier, Fixation du FC et de l'ESC")).toBeCollapsed();
+    await fireEvent.press(rang("À vérifier, Fixation du FC et de l'ESC"));
+    expect(section()).toContain('Vérifie que le châssis a une place pour chacun.');
     await fireEvent.press(rang('4 contrôles OK'));
     expect(section()).toContain('KV des moteurs (1 855 KV)\nLe KV de tes moteurs ne dépasse pas');
   });
@@ -132,6 +133,20 @@ describe('Vapor-D5, build de la maquette', () => {
 });
 
 describe('non vérifié n’est jamais OK', () => {
+  /** Couleurs du mot et de l'icône d'une ligne. */
+  const couleurs = (ligne: ReturnType<typeof rang>) => new Set(JSON.stringify(ligne.toJSON()).match(/"color":"#\w+"/g));
+
+  it('ni vert ni « OK » : ligne propre, ligne groupée, rappel', async () => {
+    const { helice: _h, batterie: _b, ...reste } = FREESTYLE_6S;
+    await ouvrirResultats(await creer({ ...reste, camera: 'disparue' }));
+    const vert = [...couleurs(rang('2 contrôles OK'))].filter((couleur) => !couleurs(rang('5 contrôles non vérifiés')).has(couleur));
+    expect(vert).toHaveLength(1);
+    for (const debut of ['5 contrôles non vérifiés', 'Non vérifié, Taille de caméra', '1 non vérifié']) {
+      expect(couleurs(rang(debut)).has(vert[0])).toBe(false);
+      expect(rang(debut).props.accessibilityLabel).not.toContain('OK');
+    }
+  });
+
   it('sans hélice ni batterie : une ligne grise, ce qui manque au dépliage, aucun rappel', async () => {
     const { helice: _h, batterie: _b, ...reste } = FREESTYLE_6S;
     const id = await creer(reste);
@@ -201,6 +216,8 @@ it('carte à deux entraxes : les deux sont cités ; deux pièces du même nom : 
   await poser(id, 'fc', await maPiece('fc', { entraxe_mm: [20, 20], autres_entraxes_mm: [[25.5, 25.5]], s_min: 1, s_max: 2 }), 'perso');
   await ouvrirResultats(id);
   expect(section()).toContain('(20 × 20 mm, 25,5 × 25,5 mm)');
+  expect(section().match(/Choisis une carte ou un châssis/g)).toHaveLength(1);
+  expect(enEspacesSimples(rang("Bloquant probable, Fixation du FC et de l'ESC").props.accessibilityLabel)).not.toContain('Choisis');
   const tension = lignes().filter((texte) => texte.startsWith('Ta batterie 6S dépasse'));
   expect(new Set(tension).size).toBe(tension.length);
 });
@@ -248,7 +265,7 @@ it('sept rouges ou plus : toutes ouvertes, et le build se modifie, se renomme, s
 it.each([1, 2])('lignes d’au moins 56 de haut, rappel d’au moins 48 (police × %i)', async (fontScale) => {
   Dimensions.set({ window: { width: 320, height: 640, scale: 2, fontScale } });
   await ouvrirResultats(await creer(VAPOR));
-  for (const debut of ['Bloquant probable, ESC', 'À vérifier, Taille', 'Non vérifié, Taille', '4 contrôles OK']) {
+  for (const debut of ['Bloquant probable, ESC', "À vérifier, Fixation", 'Non vérifié, Taille', '4 contrôles OK']) {
     expect(Number(styleDe(rang(debut)).minHeight)).toBeGreaterThanOrEqual(56);
   }
   expect(Number(styleDe(rang('1 bloquant probable')).minHeight)).toBeGreaterThanOrEqual(48);

@@ -73,8 +73,8 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.helice.non_verifie_conseillee': 2, // « vérifie qu'elles ne touchent rien » reste visible
   'cal.helice.non_verifie': 1,
   'cal.helice.a_choisir': 1,
-  'cal.helice.non_comparable': 1,
-  'cal.helice.non_comparable_3d': 1,
+  'cal.helice.non_comparable': 2, // la seconde dit la raison du doute, pas un conseil
+  'cal.helice.non_comparable_3d': ENTIER,
   'cal.entraxe_moteur.ok': ENTIER,
   'cal.entraxe_moteur.proche': ENTIER,
   'cal.entraxe_moteur.different': 2,
@@ -118,7 +118,7 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.kv.donnee_manquante': 1,
   'cal.camera.ok': ENTIER,
   'cal.camera.adaptateur': 1,
-  'cal.camera.serree': 1,
+  'cal.camera.serree': ENTIER, // risque et conseil dans la même phrase
   'cal.camera.trop_large': 1,
   'cal.camera.non_verifie': 1,
   'cal.camera.non_verifie_camera': 1,
@@ -152,6 +152,20 @@ export function decouperMessage(t: TFunction, message: MessageControle): { court
   return coupure
     ? { court: remettre(texte.slice(0, coupure.index)), detail: remettre(texte.slice(coupure.index + coupure[0].length)) }
     : { court: remettre(texte) };
+}
+
+/**
+ * Textes visibles d'une ligne, et conseil au dépliage. Un complément reste entier : son conseil parle d'une autre
+ * pièce. Seul un conseil identique à celui de l'alerte n'est pas répété (PO, 2026-12-26).
+ */
+export function textesControle(t: TFunction, { message, complements }: ControleAffiche): { visibles: readonly string[]; conseil?: string } {
+  const { court, detail: conseil } = decouperMessage(t, message);
+  const suite = complements.map((complement) => {
+    const { court: constat, detail } = decouperMessage(t, complement);
+    return detail !== undefined && detail === conseil ? constat : traduireMessage(t, complement);
+  });
+  // Deux pièces du même nom peuvent donner deux fois le même texte.
+  return { visibles: [...new Set([court, ...suite])], conseil };
 }
 
 /** « ESC et moteurs », « KV des moteurs (1 855 KV) ». */

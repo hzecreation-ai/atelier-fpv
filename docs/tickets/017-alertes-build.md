@@ -80,14 +80,25 @@ Nouvelles règles ou nouveaux seuils (004, 045), contrôle du système vidéo (a
 ### Comment tester
 `npm run verifier`, puis dans l'appli : châssis Vapor-D5, moteurs XING2 2207 1855KV, ESC BLS 35A Mini V2, caméra Mini Toothless 3 (rouge, deux orange, un non vérifié) ; changer l'ESC et revenir aux résultats.
 
-Résultat : 148 suites, 6 381 tests réussis ; types, lint, expo-doctor (20/20) et export Android + iOS verts. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débordement. Pas de contre-épreuve faite.
+Résultat, réponses du PO et 024b compris : 151 suites, 6 541 tests réussis ; types, lint, expo-doctor (20/20) et export Android + iOS verts. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débordement.
 
-### Questions au PO
-1. **Textes sans découpage prévu** : huit clés, proposition dans `maquettes-016-018.md` §4. Deux gardent deux phrases au lieu d'une (`non_verifie_plus_petite`, `non_verifie_taille_moteur`) : la seconde porte le risque.
-2. **`cal.camera.serree`** : « Elle peut ne pas entrer » est au dépliage, selon le tableau validé. Proposition : le laisser visible, comme les autres risques.
-3. **Complément d'une alerte** : affiché entier, selon la règle. S'il vient du même texte que l'alerte, son conseil se lit deux fois une fois dépliée. Proposition : replier aussi le conseil du complément.
-4. **Pièce introuvable** : elle a été choisie, donc le contrôle garde sa ligne et compte dans le rappel gris. Proposition : garder.
-5. **`cal.resume.voir`** (« Voir », `identite.md`) : absent de la maquette, pas ajouté. Proposition : le retirer.
+Contre-épreuve : neuf défauts introduits un par un dans le code, chacun fait échouer au moins un test, puis code rétabli. Non vérifié compté parmi les OK, ligne ou rappel non vérifié en vert, ligne groupée dite « OK », texte inconnu coupé, texte sans découpage prévu, `cal.decharge.insuffisante` repliée, conseil différent replié, conseil identique répété.
+
+### Réponses du PO (2026-12-26)
+
+| Sujet | Décision |
+|---|---|
+| Huit textes sans découpage prévu | sept acceptés tels que proposés ; `cal.helice.non_comparable_3d` entier, et `cal.helice.non_comparable` à deux phrases : la seconde dit la raison du doute |
+| `cal.camera.serree` | texte entier visible. **À montrer au porteur avec les captures** |
+| Conseil d'un complément | replié seulement s'il est identique à celui de l'alerte ; sinon le complément reste entier. **À montrer au porteur avec les captures** |
+| Pièce introuvable | accepté : ligne propre, comptée dans le rappel gris |
+| `cal.resume.voir` | retiré d'`identite.md` |
+| ESC 35 A, moteur 35,08 A | rouge gardé, aucun seuil changé ; cas ajouté aux questions au pilote expérimenté (`sources.md`) |
+
+Critères ajoutés par le PO, vérifiés par des tests :
+- [x] FC et ESC hors entraxe : deux constats et deux risques visibles, un seul conseil, au dépliage.
+- [x] ESC et VTX au-dessus de leur maximum : le conseil du VTX se lit sans appui, sous son constat.
+- [x] Le lecteur d'écran lit la même partie visible.
 
 ### Points d'attention pour la revue
 - `attendDesPieces` : sans manque cité, le contrôle garde sa ligne.

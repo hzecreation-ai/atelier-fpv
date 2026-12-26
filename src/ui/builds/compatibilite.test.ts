@@ -6,7 +6,7 @@ import { i18n } from '@/i18n';
 import { buildComplet } from '../../../tests/jeux/builds';
 import { avecBatteries, buildCompatible } from '../../../tests/jeux/compatibilite';
 import { enEspacesSimples } from '../../../tests/jeux/textes';
-import { preparerCompatibilite, reunirRemarques, texteManqueControle, texteSujet, type ControleAffiche } from './compatibilite';
+import { preparerCompatibilite, reunirRemarques, texteManqueControle, textesControle, texteSujet, type ControleAffiche } from './compatibilite';
 
 const { t } = i18n;
 const preparer = (build: BuildResolu, ...introuvables: Role[]) => preparerCompatibilite({ build, introuvables });
@@ -74,6 +74,26 @@ describe('rappel : le plus grave seulement', () => {
   ])('%s', (niveau, build) => {
     const { rappel, lignes } = preparer(build);
     expect(rappel).toEqual({ niveau, nombre: lignes.filter((l) => l.niveau === niveau).length });
+  });
+});
+
+describe('conseil d’un complément', () => {
+  const lire = (build: BuildResolu, controle: string) => {
+    const { visibles, conseil } = textesControle(t, preparer(build).lignes.find((l) => l.controle === controle)!);
+    return { visibles: visibles.map(enEspacesSimples), conseil: enEspacesSimples(conseil ?? '') };
+  };
+
+  it('FC et ESC hors entraxe : deux constats, deux risques, un seul conseil, au dépliage', () => {
+    const { visibles, conseil } = lire(buildCompatible({ chassis: { entraxes_pile_mm: [[16, 16]] } }), 'entraxe_pile');
+    expect(visibles.filter((texte) => /^Les trous de .* Tu risques de ne pas pouvoir la visser\.$/.test(texte))).toHaveLength(2);
+    expect(visibles.join(' ')).not.toContain('Choisis');
+    expect(conseil).toMatch(/^Choisis une carte ou un châssis/);
+  });
+
+  it('ESC et VTX au-dessus de leur maximum : le conseil du VTX reste visible, sous son constat', () => {
+    const { visibles, conseil } = lire(buildCompatible({ esc: { s_max: 4 }, vtx: { s_min: 2, s_max: 4 } }), 'elements');
+    expect(visibles.find((texte) => texte.includes('VTX'))).toMatch(/Alimente-le par une sortie régulée/);
+    expect(conseil).toMatch(/^Choisis une batterie/);
   });
 });
 
