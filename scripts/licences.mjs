@@ -16,6 +16,10 @@ const PLATEFORMES = ['android', 'ios'];
 const COMPLEMENTS = 'scripts/licences-complements.json';
 const RESULTAT = 'src/licences/licences.json';
 const ACCEPTEES = ['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', '0BSD', 'Apache-2.0', 'OFL-1.1'];
+/** CC BY 4.0, pour ce seul extrait de documentation (décision de l'architecte, 2026-12-26) : refusée partout ailleurs. */
+const EXTRAIT_CC_BY = { paquet: 'expo-sqlite', fichier: 'build/hooks.js', adresse: 'https://creativecommons.org/licenses/by/4.0/legalcode' };
+const estExtraitCcBy = ({ paquet, fichiers, texte }) =>
+  paquet === EXTRAIT_CC_BY.paquet && fichiers?.join() === EXTRAIT_CC_BY.fichier && texte?.includes(EXTRAIT_CC_BY.adresse);
 const POLICE = /\.(ttf|otf|ttc|woff2?|eot)$/i;
 const FICHIER_LICENCE = /^(licen[sc]e|copying|notice)/i;
 const NOTICE = /^notice/i;
@@ -322,7 +326,7 @@ function produire() {
     for (const chemin of lues) {
       ajouter(chemin, readFileSync(`${paquet.racine}/${chemin}`, 'utf8'), NOTICE.test(posix.basename(chemin)) || completes.has(chemin));
     }
-    for (const complement of ajouts.filter((c) => !remplace(c))) ajouter('son complément', texteDuComplement(complement));
+    for (const complement of ajouts.filter((c) => !remplace(c))) ajouter('son complément', texteDuComplement(complement), estExtraitCcBy(complement));
 
     if (contenus.length === 0) {
       signaler(`paquet sans licence : ${nom}`);
