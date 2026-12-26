@@ -140,7 +140,7 @@ Points de conception :
 - **Instantanés dans les quads** : une fiche quad garde la copie exacte des pièces posées, corrections comprises ; ni une mise à jour du catalogue ni une correction ne modifie un quad déjà construit.
 - **Cycles** : comptés par `COUNT` des cycles non annulés ; « -1 » marque le dernier cycle comme annulé (rien n'est effacé).
 - **Cartes tout-en-un** (ADR 0011) : une pièce physique = une seule ligne, dans son rôle hôte (`fc` ou `vtx`). Les autres rôles assurés sont dans `roles_integres`, dans le JSON `caracteristiques` (et donc dans `instantane`) : aucune table ni migration en plus.
-- Suppression : les quads et pièces perso sont **archivés** (pas effacés) quand d'autres données y renvoient.
+- Suppression : une pièce perso est **archivée** (pas effacée) quand un build ou un quad y renvoie. Un quad est **effacé pour de bon**, avec ses pièces, son historique et ses liens avec les batteries (D28) ; ses cycles restent, avec `quad_id` vide.
 
 ### Préparer la V2 sans la construire
 - **Heures de vol (VOL-1)** : `cycle` a déjà `quad_id` et `duree_vol_s` ; les heures de vol se déduiront des cycles.

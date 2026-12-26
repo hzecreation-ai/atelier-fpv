@@ -42,7 +42,7 @@ const lu = () => lignes().join('\n');
 const section = () =>
   lignes()
     .slice(lignes().lastIndexOf(cal.alertes.titre) + 1)
-    .filter((texte) => texte !== textes.comparer)
+    .filter((texte) => texte !== textes.comparer && texte !== cal.bouton.valider_quad)
     .join('\n');
 /** Ligne dont la lecture commence ainsi. */
 function rang(debut: string) {

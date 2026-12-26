@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : CAL-6 (parent P1)
 - Dépend de : 016. De préférence après 017 ; avant lui, la bande « Compatibilité » est absente et s'ajoute au 017.
-- Statut : revue + QA verte (2026-12-26) ; reste l'essai sur le Galaxy et l'accord du porteur
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## But
 Choisir entre deux builds en les lisant côte à côte, sur un écran étroit.
