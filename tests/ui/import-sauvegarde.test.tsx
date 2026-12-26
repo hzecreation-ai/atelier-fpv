@@ -7,7 +7,7 @@ import type { EtatBatterie } from '@/domaine/modele/batterie';
 import { TABLES_PILOTE } from '@/donnees/depots/sauvegarde';
 import fr from '@/i18n/fr.json';
 import { adressePhoto } from '@/photos';
-import { replanifierRappels } from '@/rappels';
+import { noterImport, replanifierRappels } from '@/rappels';
 import * as autorisation from '@/rappels/autorisation';
 import type { FichiersTelephone } from '@/sauvegarde/fichiers';
 import { fichiersExpo } from '@/sauvegarde/fichiersExpo';
@@ -37,6 +37,7 @@ jest.mock('expo-crypto', () => ({ randomUUID: () => 'nouvelle' }));
 let mockAJour = true;
 jest.mock('@/rappels', () => ({
   suivreOuvertures: () => () => {},
+  noterImport: jest.fn(),
   replanifierRappels: jest.fn(),
   rappelsAJour: () => mockAJour,
   suivreMisesAJour: () => () => {},
@@ -119,6 +120,7 @@ async function telephoneRempli(...sql: string[]) {
   await screen.unmount();
   await donnees.base.executerScript(['PRAGMA ignore_check_constraints = ON', ...sql, 'PRAGMA ignore_check_constraints = OFF'].join(';'));
   jest.mocked(replanifierRappels).mockClear();
+  jest.mocked(noterImport).mockClear();
 }
 const mettreEtat = (etat: string) => `UPDATE batterie SET etat = '${etat}' WHERE id = '${B.id}'`;
 const etatEnBase = async () => (await contenuBase()).batteries.find(({ id }) => id === B.id)?.etat;
@@ -130,6 +132,7 @@ beforeEach(async () => {
   mockStockage.clear();
   mockDisque.clear();
   mockAJour = true;
+  jest.mocked(noterImport).mockReset();
   jest.mocked(replanifierRappels).mockReset().mockResolvedValue({ autorise: true, planifies: 0, illisibles: [] });
   permission.lireAutorisation.mockReset().mockResolvedValue('accordee');
   permission.demanderAutorisation.mockReset();
@@ -550,6 +553,34 @@ describe('états de batterie', () => {
   });
 });
 
+describe('anciens rappels (052)', () => {
+  it.each<[string, string[], (d: Donnees) => void, EtatBatterie]>([
+    ['gonflée ici, bonne dans le fichier', [mettreEtat('gonflee')], avecEtat('bonne'), 'gonflee'],
+    ['retirée ici, à surveiller dans le fichier', [mettreEtat('retiree')], avecEtat('a_surveiller'), 'retiree'],
+    ['bonne ici, gonflée dans le fichier', [mettreEtat('bonne')], avecEtat('gonflee'), 'gonflee'],
+    ['bonne ici, retirée dans le fichier', [mettreEtat('bonne')], avecEtat('retiree'), 'retiree'],
+    ['bonne des deux côtés', [mettreEtat('bonne')], avecEtat('bonne'), 'bonne'],
+    ['même QR, autre identifiant ici, gonflée', [`UPDATE batterie SET etat = 'gonflee' WHERE id = '${B.id}'`], avecEtat('bonne', (d) => {
+      const [{ id }] = d.batteries;
+      const autre = JSON.parse(JSON.stringify(d).replaceAll(`"${id}"`, '"id-autre"')) as Donnees;
+      Object.assign(d, autre);
+    }), 'gonflee'],
+  ])('%s : l’état en base après l’import est noté, juste avant de refaire les rappels', async (_, sql, fichier, etat) => {
+    await telephoneRempli(...sql);
+    choisira(fichier);
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect(noterImport).toHaveBeenCalledTimes(1);
+    const notees = jest.mocked(noterImport).mock.calls[0][0].map(({ id, etat: note }) => ({ id, etat: note }));
+    const enBase = (await contenuBase()).batteries.map(({ id, etat: ici }) => ({ id, etat: ici }));
+    expect(notees).toHaveLength(enBase.length);
+    expect(notees).toEqual(expect.arrayContaining(enBase));
+    expect(notees[0].etat).toBe(etat);
+    expect(jest.mocked(noterImport).mock.invocationCallOrder[0]).toBeLessThan(jest.mocked(replanifierRappels).mock.invocationCallOrder[0]);
+  });
+});
+
 describe('manques du fichier', () => {
   const lignesDeManque = () => screen.getAllByText(/^(Quad|Batterie|Build|Pièce) .*[.]$/).map((e) => enEspacesSimples(textePlein(e)));
 
@@ -653,6 +684,7 @@ describe('import', () => {
     expect(await contenuBase()).toEqual(avant);
     expect([mockStockage.has(BROUILLON), mockStockage.has('brouillon.batterie.id-16')]).toEqual([true, true]);
     expect(replanifierRappels).not.toHaveBeenCalled();
+    expect(noterImport).not.toHaveBeenCalled();
     await donnees.base.executerScript('DROP TRIGGER panne');
     const choix = telephone.choisir.mock.calls.length;
     await appuyer(commun.reessayer);

@@ -28,7 +28,7 @@ async function preparer(decalage_h: (ms: number) => number = () => 0) {
   const reglages = { maintenant: new Date('2026-01-01T13:00:00Z'), decalage_h, agir: async () => {} };
   const planificateur: Planificateur = {
     estAutorise: async () => true,
-    lister: async () => [...attente.keys()],
+    lister: async () => [...attente].map(([id, n]) => ({ id, batteries: n?.batteries ?? null })),
     async annuler(id) {
       await reglages.agir();
       attente.delete(id);

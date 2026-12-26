@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import { fuseauDuTelephone } from '@/domaine/batteries/fuseau';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 
+import { creerEcartees } from './ecartees';
 import { planificateurExpo } from './planificateurExpo';
 import { creerReplanification } from './replanification';
 
@@ -20,6 +21,15 @@ export function suivreMisesAJour(ecoute: () => void): () => void {
   ecoutes.add(ecoute);
   return () => void ecoutes.delete(ecoute);
 }
+
+const ecartees = creerEcartees();
+
+/**
+ * Nouvel état d'une batterie, ou toutes les batteries après un import. À appeler dès que la base est écrite, juste avant
+ * `replanifierRappels` et sans rien attendre entre les deux : ses anciens rappels sont corrigés même si la base ne se
+ * lit plus (ticket 052).
+ */
+export const { noterEtat, noterImport } = ecartees;
 
 /**
  * À appeler après chaque changement qui touche les rappels : « chargée », « stockage », « +1 », « -1 »,
@@ -39,6 +49,7 @@ export const replanifierRappels = creerReplanification(
     aJour = reussie;
     ecoutes.forEach((ecoute) => ecoute());
   },
+  ecartees,
 );
 
 /**

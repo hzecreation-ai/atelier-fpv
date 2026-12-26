@@ -19,6 +19,8 @@
 
 Recommandation : piste 1, conforme aux besoins validés.
 
+**À la correction pour l'iPhone** (033a, 2026-12-26) : afficher aussi la section « Tes données » d'« À propos » sur iPhone. Elle n'y est pas tant que ce bug est ouvert (`app/(onglets)/plus/a-propos.tsx`).
+
 ## Réalisation (2026-12-25)
 
 ### Android : corrigé dans la configuration

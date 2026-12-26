@@ -33,7 +33,7 @@ async function preparer() {
     ouvrirDonnees: async () => depots,
     planificateur: {
       estAutorise: async () => true,
-      lister: async () => [...poses.keys()],
+      lister: async () => [...poses.values()].map(({ id, batteries }) => ({ id, batteries })),
       annuler: async (id) => void poses.delete(id),
       planifier: async (rappel) => void poses.set(rappel.id, rappel),
     },

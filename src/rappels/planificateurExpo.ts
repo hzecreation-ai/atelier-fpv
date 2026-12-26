@@ -31,6 +31,13 @@ async function canalCoupe(): Promise<boolean> {
   return canal?.importance === AndroidImportance.NONE;
 }
 
+/** Liste gardée dans la notification ; `null` si le téléphone rend autre chose que ce qui y a été mis. */
+function lireBatteries(data: Record<string, unknown> | null | undefined): string[] | null {
+  const liste = data?.batteries;
+  if (!Array.isArray(liste) || liste.length === 0) return null;
+  return liste.every((id) => typeof id === 'string' && id !== '') ? liste : null;
+}
+
 /** Adaptateur expo-notifications : notifications locales seulement (ADR 0008), aucune fonction « push ». */
 export const planificateurExpo: Planificateur = {
   async estAutorise() {
@@ -39,12 +46,16 @@ export const planificateurExpo: Planificateur = {
     if (coupe) return false;
     return granted || ios?.status === IosAuthorizationStatus.PROVISIONAL;
   },
-  lister: async () => (await getAllScheduledNotificationsAsync()).map(({ identifier }) => identifier),
+  lister: async () =>
+    (await getAllScheduledNotificationsAsync()).map(({ identifier, content }) => ({
+      id: identifier,
+      batteries: lireBatteries(content?.data),
+    })),
   annuler: (id) => cancelScheduledNotificationAsync(id),
-  async planifier({ id, titre, corps, moment }) {
+  async planifier({ id, titre, corps, moment, batteries }) {
     await scheduleNotificationAsync({
       identifier: id,
-      content: { title: titre, body: corps },
+      content: { title: titre, body: corps, data: { batteries: [...batteries] } },
       trigger: { type: SchedulableTriggerInputTypes.DATE, date: moment, channelId: CANAL_RAPPELS },
     });
   },
