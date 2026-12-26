@@ -4,7 +4,7 @@
 
 - Taille : L, donc fiche parent et quatre sous-tickets — Écran : oui — US : SAV-1, SAV-2
 - Dépend de : 011, 012, BUG-004. Le format passe en version 2 avec le 047 : fusionner le 047 avant 031d, ou rejouer ses tests ensuite.
-- Statut : 031a et 031b terminés ; 031c terminé, revue + QA verte (`031c-ecran-sauvegarde.md`) ; 031d en revue (`031d-ecran-import.md`)
+- Statut : 031a et 031b terminés ; 031c terminé, revue + QA verte (`031c-ecran-sauvegarde.md`) ; 031d : revue + QA verte, à essayer sur appareil (`031d-ecran-import.md`)
 
 ## But
 Mettre ses données à l'abri dans un fichier, et les retrouver, sans perdre une donnée ni oublier une batterie dangereuse par surprise.
@@ -109,6 +109,13 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - [ ] Un QR déjà collé ouvre la bonne batterie après l'import (si le 026 est passé).
 - [ ] Un gros fichier avec photos : durée notée, l'appli ne se ferme pas.
 - [ ] Police au maximum et 320 de large : aucun texte coupé, et « Importer cette sauvegarde ? » ne se coupe pas au milieu d'un mot. Captures nuit et terrain jointes pour le porteur.
+
+## Rendre l'écran visible (PO, 2026-12-26)
+Le 031d est complet, mais l'écran reste caché en version diffusée. `sauvegarde` passe à `true` dans `fonctions.ts` quand :
+- [ ] les essais 1 à 8 de la fiche 031d sont faits sur le S25, et leurs résultats notés ;
+- [ ] le porteur a donné son accord.
+
+Au plus tard avec la première fonction rendue visible qui enregistre des données (019, 023 ou 030) : un pilote ne doit pas saisir ses données sans pouvoir les sauvegarder.
 
 ## Hors périmètre
 Fusionner deux téléphones, choisir quoi importer, mot de passe sur le fichier, envoi automatique, synchronisation, historique des sauvegardes, rappel mensuel (032).

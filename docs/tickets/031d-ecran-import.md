@@ -3,7 +3,7 @@
 - Taille : M — Écran : oui — US : SAV-2
 - Dépend de : 031b, 031c. Réuni avec 047, 049, BUG-013 et BUG-014. Suite : 032 (rappel), 021 (photos).
 - Branche : `feature/031d-importer`
-- Statut : **en revue** (2026-12-26) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-26) — **Non vérifié sur appareil**
 
 Règles et critères : fiche parent `031-exporter-importer.md`, qui fait foi. Maquette : `docs/design/maquettes-031-033.md` §4, §5 et §7.3. Fusion prudente : `031b-comparaison-import.md`, inchangée.
 
@@ -47,9 +47,9 @@ Accepté par le PO le 2026-12-26 :
 |---|---|---|
 | `sauvegarde.manque.pieces_quad` | liste des manques, export et import | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. Ouvre sa fiche et vérifie chaque pièce. |
 
-**À relire par le PO** : visibles sur la planche validée, mais sans clé ni texte au §7.3.
+Acceptés tels quels par le PO le 2026-12-26 : visibles sur la planche validée, mais sans clé ni texte au §7.3.
 
-| Clé | Où | Texte proposé |
+| Clé | Où | Texte exact |
 |---|---|---|
 | `sauvegarde.apres.compte.batteries` | bilan, sous le titre | {n} batterie / {n} batteries |
 | `sauvegarde.apres.compte.cycles` | à la suite | {n} cycle / {n} cycles |
@@ -83,3 +83,28 @@ Pour tester : `npx jest tests/ui/import-sauvegarde tests/sauvegarde tests/rappel
 6. Bilan avec une batterie chargée : « Autoriser les notifications » ouvre la demande du téléphone. Refuser deux fois : « Ouvrir les réglages ».
 7. Un gros fichier : durée, et l'appli ne se ferme pas.
 8. Police au maximum, nuit et terrain.
+
+## Réponses du PO (2026-12-26)
+1. **Textes `sauvegarde.apres.compte.*` et `sauvegarde.compte.origine`** : acceptés tels quels.
+2. **Base illisible, « Importer » seul** : accepté. `sauvegarde.perte.inconnue` est complété : il demande d'abord de fermer l'appli, de la rouvrir et de réessayer. Texte exact au §7.3 de la maquette, repris dans `fr.json`.
+3. **Seule une saisie de pièce serait perdue** : accepté, sans bouton de sauvegarde.
+4. **Écran caché jusqu'à l'essai** : accepté. Conditions dans la fiche 031, « Rendre l'écran visible ».
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Aucun point bloquant ni important. Reste l'essai sur appareil, avant la PR.
+
+- **Suite complète**, avec `develop` à jour : 137 suites, 6 017 tests verts ; types, lint, export Android et iPhone sans erreur.
+- **Rien n'est écrit avant « Importer »** : le remplacement a un seul appel, derrière le bouton.
+- **Échec ou page fermée en plein import** : une seule transaction. En panne au milieu, base et brouillons sont identiques à avant.
+- **Batterie gonflée ici** : elle le reste, même si elle le devient après la confirmation. L'état est relu dans la transaction.
+- **Pertes** : toutes annoncées. L'annonce des cycles perdus n'était testée nulle part à l'écran : test ajouté.
+- **Fichiers abîmés, vides, d'une version future ou trop gros** : refusés ou triés, base inchangée.
+- **Format 2** : chimie, pièces de la poussée, pesée et quads arrivent tels quels en base, depuis l'écran (test ajouté).
+- **031c** : comportement inchangé, ses tests passent sans modification.
+- **Espaces insécables** : deux tests comparaient un texte exact. Seules les espaces différaient, ils passent par `enEspacesSimples`. Le code ne coupe aucun texte traduit sur une espace simple.
+- **Conseil du nouveau texte** : il tient d'après le code. La connexion à la base n'est gardée qu'en mémoire : rouvrir l'appli en crée une neuve, et chaque choix de fichier relit la base. Non essayé sur une vraie base abîmée.
+- **Contre-épreuves** : 9 sur 9 détectées, dont une après l'ajout du test des cycles.
+
+Corrigé en revue (mineur) : une batterie numérotée « B » mettait en gras le « B » de « Batterie » au lieu de « Batterie B » (`TexteNomme.tsx`, une ligne, avec son test).
+
+Non vérifié : les huit essais sur le Galaxy S25 Ultra, dont l'appli fermée de force pendant l'import et un gros fichier. Le titre coupé à 320 en police × 2 reste le défaut connu décrit plus haut.
