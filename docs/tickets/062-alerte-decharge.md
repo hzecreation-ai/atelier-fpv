@@ -139,3 +139,8 @@ Rien n'en a été repris.
 1. T-Motor, guide des moteurs : https://www.ligpower.com/blog/multirotor-motor-buyer-guide.html
 2. Tattu, C annoncé et essais : https://www.tattuworld.com/resources/fpv-battery-c-rating-why-higher-isn-t-always-better.html
 3. DIY Drones, article d'un auteur : https://diydrones.com/profiles/blogs/how-to-match-fpv-motors-escs-and-batteries
+
+## Décision du chef de projet (2026-12-26)
+Relevé des quads vendus tout montés, demandé par le porteur : `062-quads-du-commerce.md`. Aucun quad 5 pouces lu ne publie le C de sa batterie conseillée. Avec 120C supposé, 6 montages sur 13 alertent à la plus petite capacité conseillée, 2 à la plus grande ; le palier ramène 6 à 3. Le relevé ne prouve ni que la règle est fausse, ni que le seuil est juste.
+- **062a retenu**, seuil de 80 % [P], à faire valider par un pilote expérimenté avant la publication.
+- **062b retenu** : la phrase seule, sans maquette à part ; captures à la livraison.
