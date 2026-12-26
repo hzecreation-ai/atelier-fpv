@@ -404,7 +404,7 @@ describe('écartée, rappels non mis à jour : dit dans la page', () => {
     }
   });
 
-  it('gonflée, puis retour à la liste avant l’échec : pas de bandeau, la fiche le dit à sa réouverture', async () => {
+  it('gonflée, puis retour à la liste avant l’échec : la liste le dit, sans bandeau, puis la fiche', async () => {
     await ouvrirEcran(`/batteries/${await creer(undefined, ilYA(1))}`);
     await laisserFaire();
     const notifications = jest.requireMock<{ getAllScheduledNotificationsAsync: () => Promise<unknown> }>('expo-notifications');
@@ -418,10 +418,103 @@ describe('écartée, rappels non mis à jour : dit dans la page', () => {
     await laisserFaire();
     await act(async () => echouer(new Error('téléphone')));
     lent.mockRestore();
+    expect(await screen.findByText(rappel.erreur_liste)).toBeTruthy();
     await laisserFaire();
     expect(visible(rappel.erreur)).toBe(false);
     await fireEvent.press(await screen.findByLabelText(/B-07, /));
     expect(await screen.findByText(rappel.erreur_ecartee)).toBeTruthy();
+  });
+
+  it.each(['gonflee', 'retiree'] as const)('échec connu à l’ouverture de la liste, %s : premier avis ; part au retour réussi', async (etat) => {
+    mockTelephone.enPanne = true;
+    mockTelephone.canAskAgain = false;
+    mockTelephone.granted = false;
+    await donnees.depots.reglages.ecrire('jours_rappel_stockage', 'abc');
+    await creer(undefined, ilYA(1));
+    await creer(etat);
+    await ouvrirEcran('/batteries');
+    await screen.findByText(rappel.erreur_liste);
+    await screen.findByText(rappel.refuse);
+    const rangs = [rappel.erreur_liste, rappel['reglage.illisible'].replace('{{jours}}', '2'), rappel.refuse].map(rangDe);
+    expect(rangs[0]).toBeGreaterThan(0);
+    expect(rangs).toEqual([...rangs].sort((a, b) => a - b));
+    expect(visible(rappel.erreur)).toBe(false);
+    mockTelephone.enPanne = false;
+    await revenirDansLAppli();
+    await waitFor(() => expect(visible(rappel.erreur_liste)).toBe(false));
+  });
+
+  /** De la liste à la fiche : la liste reste montée dessous. */
+  const ouvrirDepuisListe = async (numero: RegExp) => {
+    await ouvrirEcran('/batteries');
+    await laisserFaire();
+    await fireEvent.press(await screen.findByLabelText(numero));
+    await bouton(bat.fiche['menu.a11y']);
+  };
+  const autre = (numero: string, etat?: EtatBatterie) =>
+    creer(etat, ilYA(1)).then(async (id) => {
+      await donnees.base.executer('UPDATE batterie SET numero = ? WHERE id = ?', [numero, id]);
+      return id;
+    });
+
+  it('échec d’un appui dans la liste elle-même : la ligne, sans bandeau', async () => {
+    mockTelephone.granted = false;
+    await creer('gonflee', ilYA(1));
+    await ouvrirEcran('/batteries');
+    await bouton(rappel['demande.oui']);
+    await laisserFaire();
+    expect(visible(rappel.erreur_liste)).toBe(false);
+    mockTelephone.enPanne = true;
+    await appuyer(rappel['demande.oui']);
+    expect(await screen.findByText(rappel.erreur_liste)).toBeTruthy();
+    await laisserFaire();
+    expect(visible(rappel.erreur)).toBe(false);
+  });
+
+  it('aucune gonflée ni retirée : pas de ligne, le bandeau', async () => {
+    await creer(undefined, ilYA(1));
+    await ouvrirDepuisListe(/B-07, /);
+    mockTelephone.enPanne = true;
+    await appuyer(/^État, /);
+    await choisirEtat('a_surveiller');
+    expect(await screen.findByText(rappel.erreur)).toBeTruthy();
+    await appuyer('B-07');
+    await appuyer(bat.liste.titre);
+    await laisserFaire();
+    expect(visible(rappel.erreur_liste)).toBe(false);
+    expect(visible(rappel.erreur)).toBe(true);
+  });
+
+  it('fiche d’une bonne, gonflée ailleurs dans la liste : le bandeau, puis la ligne à sa place au retour', async () => {
+    await autre('B-03', 'gonflee');
+    await creer(undefined, ilYA(1));
+    await ouvrirDepuisListe(/B-07, /);
+    mockTelephone.enPanne = true;
+    await appuyer(stockage.marquee_stockage);
+    await screen.findByText(stockage.note);
+    await laisserFaire();
+    await act(async () => jest.advanceTimersByTime(6100));
+    expect(await screen.findByText(rappel.erreur)).toBeTruthy();
+    await appuyer(bat.liste.titre);
+    expect(await screen.findByText(rappel.erreur_liste)).toBeTruthy();
+    await laisserFaire();
+    expect(visible(rappel.erreur)).toBe(false);
+  });
+
+  it.each([true, false])('gonflée supprimée depuis la liste ; il en reste une, %s : la ligne, sinon le bandeau', async (reste) => {
+    if (reste) await autre('B-03', 'gonflee');
+    await autre('B-09');
+    await creer('gonflee');
+    await ouvrirDepuisListe(/B-07, /);
+    mockTelephone.enPanne = true;
+    await appuyer(bat.fiche['menu.a11y']);
+    await appuyer(bat.supprimer);
+    const oui = await screen.findAllByRole('button', { name: bat.supprimer });
+    await fireEvent.press(oui.at(-1)!);
+    expect(await screen.findByText(reste ? rappel.erreur_liste : rappel.erreur)).toBeTruthy();
+    await laisserFaire();
+    expect(visible(rappel.erreur_liste)).toBe(reste);
+    expect(visible(rappel.erreur)).toBe(!reste);
   });
 
   it('gonflée supprimée, rappels en échec : la fiche se ferme, le bandeau le dit dans la liste', async () => {

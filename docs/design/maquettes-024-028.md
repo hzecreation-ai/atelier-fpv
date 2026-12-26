@@ -211,6 +211,7 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 | Charge ou stockage non noté | `bat.charge.erreur` ou `bat.stockage.erreur` ; la mention ne change pas, nouvel essai aussitôt |
 | Rappels non mis à jour | `bat.rappel.erreur`, après la confirmation en cours ; rien n'est défait |
 | Rappels non mis à jour, **gonflée ou retirée** | Pas de bandeau : `bat.rappel.erreur_ecartee` dans la page, juste sous la consigne, dans la fiche et dans « État ». Reste tant que la dernière mise à jour a échoué. Avant la ligne « valeur refusée » du 026 (PO, 2026-12-26) |
+| Même échec, **liste** contenant une gonflée ou une retirée | `bat.rappel.erreur_liste`, premier avis en tête, sans bandeau tant que la liste est au premier plan. Aucune gonflée ni retirée : le bandeau (PO, 2026-12-26) |
 | Autorisation illisible | `bat.rappel.inconnu` et « Ouvrir les réglages », là où « Rappels coupés » s'afficherait. Lecture en cours : rien |
 | Question du téléphone en échec | `bat.rappel.demande.erreur` |
 | Erreur pendant un lot | `commun.erreur_enregistrement`, les cases restent cochées |
@@ -407,6 +408,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.rappel.inconnu` | liste, réglage, autorisation illisible (PO) | Rappels non vérifiés : l'appli n'arrive pas à savoir si les notifications sont autorisées. |
 | `bat.rappel.erreur` | rappels non mis à jour (PO) | Les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture. |
 | `bat.rappel.erreur_ecartee` | même échec, gonflée ou retirée, dans la page (PO) | Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas celle-ci sur le chargeur. L'appli réessaiera à sa prochaine ouverture. |
+| `bat.rappel.erreur_liste` | même échec, liste avec une gonflée ou une retirée (PO) | Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas sur le chargeur une batterie gonflée ou retirée. L'appli réessaiera à sa prochaine ouverture. |
 | `bat.rappel.reglage.illisible` | réglage, liste (PO) | Ton délai de rappel n'a pas pu être relu. En attendant, l'appli compte {jours} jours : choisis-le à nouveau. |
 | `bat.rappel.reglage.erreur` | réglage, à la place du compteur, avec « Réessayer » (PO) | Impossible de lire ton délai de rappel. Réessaie. |
 | `bat.rappel.reglage.erreur_ecriture` | réglage, sous le compteur (PO) | Ton délai n'a pas été enregistré. Réessaie. |

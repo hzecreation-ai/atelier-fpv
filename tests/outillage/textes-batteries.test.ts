@@ -193,7 +193,7 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   const tableau = [...section.matchAll(/^\| `(bat\.[^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(
     ([, cle, texte]) => [cle, texte.replace(/\{(\w+)\}/g, '{{$1}}')],
   );
-  expect(tableau).toHaveLength(39);
+  expect(tableau).toHaveLength(40);
   const textes = aplatir(fr.bat, 'bat').filter(([cle]) => !TEXTES_D_ECRAN.includes(cle) && !BLOCS_D_ECRAN.test(cle));
   expect(Object.fromEntries(textes)).toEqual(Object.fromEntries(tableau));
 });

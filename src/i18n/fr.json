@@ -506,6 +506,7 @@
       "refuse": "Rappels coupés : les notifications de l'appli ne sont pas autorisées.",
       "erreur": "Les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture.",
       "erreur_ecartee": "Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas celle-ci sur le chargeur. L'appli réessaiera à sa prochaine ouverture.",
+      "erreur_liste": "Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas sur le chargeur une batterie gonflée ou retirée. L'appli réessaiera à sa prochaine ouverture.",
       "demande.erreur": "L'autorisation n'a pas pu être demandée. Réessaie depuis la liste de tes batteries.",
       "inconnu": "Rappels non vérifiés : l'appli n'arrive pas à savoir si les notifications sont autorisées.",
       "reglage": "Rappel de stockage",
