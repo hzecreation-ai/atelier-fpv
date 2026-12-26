@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26 pendant la revue + QA du 050 (point I1).
 - Gravité : moyenne : un « ok » de l'ESC reposait sur un chiffre douteux. N'empêche jamais d'enregistrer.
 - Branche : `fix/BUG-021-essais-gts-v3`
-- Statut : **en revue** (2026-12-26), seconde décision du PO appliquée. **Non vérifié sur appareil.**
+- Statut : **revue + QA verte** (2026-12-26), seconde décision du PO appliquée. **Non vérifié sur appareil.**
 
 ## Constat
 Huit moteurs RCinPower GTS V3 ont des essais proportionnels d'un KV à l'autre, à l'arrondi près. Ce n'est pas une preuve, mais ce fabricant a déjà publié des valeurs calculées (Wasp, Supernova, Vanover). Leur courant maximal est lui-même une ligne de ces essais.
@@ -38,7 +38,7 @@ Huit moteurs, 151 hélices, 60 cartes différentes (sur 100) de 1S à 6S, 236 ba
 - **Nouveaux « ok » : 0.** Seuls l'ESC et la décharge changent, toujours vers « non vérifié ».
 - **Poussée calculable avec une hélice de moins de 2 pouces : 17 moteurs de whoop sur 49**, contre 25 avant.
 
-« Ok » perdus (ESC : couples carte et S ; décharge : batteries et couples carte et S) :
+« Ok » perdus (pour les deux contrôles : couples carte et S, plus batteries) :
 
 | Moteur | ESC, moins de 2 po | ESC, 2 po et plus | Décharge |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Huit moteurs, 151 hélices, 60 cartes différentes (sur 100) de 1S à 6S, 236 ba
 
 ## Réalisation
 - `src/catalogue/donnees/moteur.json` : les huit moteurs. `versionCatalogue` et `reference-v1.json` inchangés.
-- `tests/domaine/essais-calcules.test.ts` : liste d'attente vidée ; non-retour des essais, courants et réserves ; ESC et décharge « non vérifié » avec toutes les hélices, toutes les batteries et toutes les cartes différentes du catalogue. Le seuil de garde du premier test passe de « plus de 100 » à « 100 ou plus » moteurs avec essais : il en reste 100.
+- `tests/domaine/essais-calcules.test.ts` : liste d'attente vidée ; non-retour des essais, courants et réserves ; ESC et décharge « non vérifié » avec toutes les hélices, toutes les batteries et toutes les cartes différentes du catalogue. Le seuil de garde du premier test passe de « plus de 100 » à « plus de 50 » moteurs avec essais (il en reste 100) : il protège d'une lecture vide, il ne compte pas.
 - `tests/ui/moteurs-sans-essai.test.tsx` (QA) : 1002 19000KV ajouté ; courant du pilote gardé, vérifié sur les huit.
 - `docs/sources.md` : règle [P] ; le repère des 45 mm s'appuie sur le 1003 10000KV seul (+ 23 % de courant de 40 à 45 mm).
 - Notes dans les fiches 050 et 041-10, `docs/tests.md`, fiches BUG-022 et BUG-023 créées.
@@ -140,6 +140,39 @@ Anciennes données remises : 17 tests en échec, sur les sept moteurs. Courant d
 
 ### Tests
 140 suites, 6 155 tests verts ; types, lint, export Android et iPhone sans erreur. Fait sur develop 1524052 : le 041-14b (type de batterie dans les calculs), fusionné depuis, n'est pas compris. À réunir et à relancer avec la correction.
+
+### Non vérifié
+Essai sur appareil ; pages en ligne ; CI.
+
+## Revue + QA de la seconde version (2026-12-26)
+**Verdict : VERT.** Rien de bloquant ni d'important. B1, I1 et I2 de la première revue sont réglés. Relu sur 196d0d9, develop 93ebfc1 compris.
+
+### Vérifié
+- **Huit moteurs changent, 221 identiques**, ordre et en-tête aussi. Pour les huit : essais, courant maximal, `courant_bref` et `helice_rapprochee` absents, `autre_entraxe` des 1003 gardé, texte du PO exact. Aucun fichier de `src` changé hors `moteur.json` ; `versionCatalogue` et `reference-v1.json` inchangés.
+- **Calcul refait à part** : huit moteurs, 151 hélices sans limite de taille, 100 cartes en 1S, 2S, 4S et 6S, 236 batteries, soit 768 288 montages. Le catalogue n'a pas de batterie 3S ni 5S.
+
+| Contrôle | « ok » | Rouge ou orange | « Non vérifié » qui cite le courant du moteur |
+|---|---|---|---|
+| ESC | 0 | 0 | tous |
+| Décharge | 0 | 0 | tous |
+
+- **Aucun nouvel « ok »**, pour aucun contrôle. Ailleurs, rien ne peut changer : mêmes données et même calcul.
+- Poussée et rapport manquants, sans chiffre ; temps de vol identiques dans les trois styles, toutes tailles d'hélice.
+- **Test du build enregistré** : renforcé, pas affaibli. Huit moteurs au lieu de sept, et courant du pilote gardé pour les huit au lieu d'un.
+- **Sources** : règle [P] conforme. Les deux lignes disparues étaient des doublons, retirés par le 041-14b.
+
+### Corrigé pendant la passe
+- **Seuil de garde à 100** : pas justifié. Il en reste exactement 100, donc le prochain retrait aurait cassé un test sans rapport. Il sert seulement à refuser une lecture vide : passé à « plus de 50 », avec un commentaire.
+- Légende du tableau des « ok » perdus : la colonne ESC compte aussi les batteries.
+
+### Comptes du BUG-023
+« Ok » ESC perdus et moteurs touchés : exacts pour les six tailles. Perdus sans alerte KV : exacts aussi. Décharge vérifiée en 75 mm et 2 pouces : exacte. Les « ok » **gardés** laissent de côté deux hélices sans diamètre (Gemfan D90S et SBANG 4934-3) : 20 754 au lieu de 19 888 en 75 mm avec elles. **À ajouter aux points à trancher du BUG-023 : que faire quand le diamètre de l'hélice manque ?** La règle proposée leur laisserait l'« ok ».
+
+### Contre-épreuves
+Anciennes données remises : 17 échecs. Courant du seul 1002 19000KV remis : 2 échecs. Annulées.
+
+### Tests
+141 suites, 6 210 tests verts ; types, lint, export Android et iPhone sans erreur.
 
 ### Non vérifié
 Essai sur appareil ; pages en ligne ; CI.
