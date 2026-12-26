@@ -34,7 +34,7 @@ export default function ChoisirPlanche() {
         proposees.length > 0 ? (
           <Bouton
             texte={t('bat.planche.continuer')}
-            onPress={() => router.push(lienApercu(cochees))}
+            onPress={() => router.navigate(lienApercu(cochees))}
             raisonDesactive={cochees.size === 0 ? t('bat.planche.aucune') : undefined}
           />
         ) : undefined

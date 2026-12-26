@@ -48,7 +48,7 @@ function Contenu({ id, role, actuelle, pieces, retour }: Props) {
   const router = useRouter();
   const montee = actuelle?.id;
   const { echec, monter } = useMonter(id, role, montee);
-  const voir = useCallback((prete: PiecePrete) => router.push(lienVoir(id, prete.piece.id, montee)), [router, id, montee]);
+  const voir = useCallback((prete: PiecePrete) => router.navigate(lienVoir(id, prete.piece.id, montee)), [router, id, montee]);
   return (
     <ListeChoix
       retour={retour}
@@ -59,7 +59,7 @@ function Contenu({ id, role, actuelle, pieces, retour }: Props) {
       actuelle={actuelle?.reference && { ref_id: actuelle.reference.ref_id, mention: t('quad.remplacer.actuelle') }}
       onChoisir={monter}
       onVoir={voir}
-      onAjouter={(recherche) => router.push(lienAjouterAuQuad(id, role, recherche))}
+      onAjouter={(recherche) => router.navigate(lienAjouterAuQuad(id, role, recherche))}
       echec={echec}
     />
   );

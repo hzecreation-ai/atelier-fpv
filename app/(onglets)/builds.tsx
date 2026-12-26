@@ -88,7 +88,7 @@ function Liste({ builds, pieces }: { builds: readonly BuildAvecLignes[]; pieces:
           <Rang
             filet={index > 0}
             lecture={[build.nom, modifie, texteAChoisir(pret, t)].join(', ')}
-            onPress={() => router.push(lienBuild(build.id))}
+            onPress={() => router.navigate(lienBuild(build.id))}
             gauche={
               <>
                 <Texte fort numberOfLines={2}>

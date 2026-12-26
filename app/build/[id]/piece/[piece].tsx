@@ -65,7 +65,7 @@ function Contenu({ pret, prete, retour }: BuildOuvert & { prete: PiecePrete; ret
           <Bouton
             variante="secondaire"
             texte={t(catalogue ? 'cat.fiche.corriger' : 'perso.modifier')}
-            onPress={() => router.push(lienModifier(piece.id))}
+            onPress={() => router.navigate(lienModifier(piece.id))}
           />
         )}
       </FichePiece>

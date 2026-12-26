@@ -59,7 +59,7 @@ function Contenu({ id, prete, montee, retour }: { id: string; prete: PiecePrete;
           <Bouton
             variante="secondaire"
             texte={t(catalogue ? 'cat.fiche.corriger' : 'perso.modifier')}
-            onPress={() => router.push(lienModifier(piece.id))}
+            onPress={() => router.navigate(lienModifier(piece.id))}
           />
         )}
       </FichePiece>

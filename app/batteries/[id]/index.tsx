@@ -157,7 +157,7 @@ export default function FicheBatterie() {
             <BoutonMode />
             <MenuBatterie
               batterie={batterie}
-              onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
+              onModifier={() => quitter(() => router.navigate(lienModifierBatterie(id)))}
               onSupprimer={supprimer}
               onRetirer={retirer}
             />
@@ -192,9 +192,9 @@ export default function FicheBatterie() {
           perte={perte?.cycleId === note?.id ? perte?.texte : undefined}
           onAjouterCycle={() => ajouter(batterie)}
           onRetirerCycle={() => retirerCycle(id)}
-          onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)), true)}
-          onOuvrirResistance={() => quitter(() => router.push(lienResistance(id)))}
-          onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
+          onOuvrirEtat={() => quitter(() => router.navigate(lienEtat(id)), true)}
+          onOuvrirResistance={() => quitter(() => router.navigate(lienResistance(id)))}
+          onModifier={() => quitter(() => router.navigate(lienModifierBatterie(id)))}
           boutonCharge={<BoutonCharge batterie={batterie} ecrire={ecrire} recharger={recharger} />}
         >
           {enSaisie && (
