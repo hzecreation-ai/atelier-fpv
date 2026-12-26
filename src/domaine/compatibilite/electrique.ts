@@ -17,6 +17,7 @@ import {
   type RepereKv,
   REPERES_KV,
   TENSION_PLEINE_LIHV_V,
+  TENSION_TROP_HAUTE_V,
 } from '../parametres';
 
 import {
@@ -213,7 +214,7 @@ function comparerPlage(
       return plageS[autre] === s || (cote === 'min' && minFacultatif) ? 'ok' : 'inconnu';
     }
     const plage = textePlage('v', plageV);
-    if (depasse(volts(nominale), borneV)) {
+    if (depasse(volts(cote === 'min' ? nominale : TENSION_TROP_HAUTE_V), borneV)) {
       return { cas, plage };
     }
     return depasse(volts(cote === 'min' ? fin_de_vol_plage : pleine), borneV) ? { cas: 'limite', plage } : 'ok';

@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **à corriger** (2026-12-26, revue + QA rouge : I1) ; c à faire
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **en revue** (2026-12-26, I1 corrigé) ; c à faire
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -110,12 +110,14 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 ### Valeurs par élément
 | Valeur | Li-ion | Lipo, LiHV ou absent | Statut |
 |---|---|---|---|
-| Nominale (repli, contrôle 5) | **3,6 V** | 3,7 V | [F] pour la cellule lue ; [P] pour toutes les Li-ion |
+| Nominale (repli ; contrôle 5, côté **minimum**) | **3,6 V** | 3,7 V | [F] pour la cellule lue ; [P] pour toutes les Li-ion |
+| Seuil du rouge (contrôle 5, côté **maximum**) | **3,7 V** | 3,7 V | [P], précisé par le PO le 2026-12-26 (I1) |
 | Pleine (contrôle 5) | **4,2 V** | 4,2 V | idem |
 | Fin de vol (contrôle 5 seulement) | **3,0 V** | 3,5 V | [P] |
 | Part de capacité utilisable | **80 %** | 80 % | [P], inchangée (H4) |
 
 - **Source** : Molicel, « Cell Specifications of INR-21700-P45B », version 0.2, pages 3, 8 et 9 : https://www.kronium.cz/uploads/p45b-datasheet.pdf. « Nominal voltage 3.6V », « End of charge voltage 4.20 ± 0.05V », « Avoid discharge to voltage less than 2.5V ». Une seule cellule lue.
+- Côté maximum, 3,7 V est un seuil de sévérité commun, pas la tension nominale d'une Li-ion : pleine, elle atteint 4,2 V comme une lipo et ne doit pas être jugée moins sévèrement.
 - 3,0 V garde une marge au-dessus de ces 2,5 V. **Cette valeur n'est jamais affichée ni présentée comme une tension d'atterrissage** ; le nom de la constante dit qu'elle sert à la plage des pièces.
 - Un tableau par type dans `parametres.ts`, lu par une seule fonction.
 
@@ -201,6 +203,14 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 **Résultats** : 138 suites, 6 120 tests réussis, 4 désactivés (I1), aucun échec ; types, lint, expo-doctor (20/20), export Android et iOS verts. `reference-v1.json` non modifié.
 
 **Non vérifié sur appareil** : rien de visible dans ce lot.
+
+### Correction de I1 (2026-12-26)
+Règle confirmée par le PO. M1 accepté, rien de changé.
+- [x] ESC, FC ou moteur avec un maximum en volts : même niveau en Li-ion qu'en lipo ; 7S sur 25,2 V, 6S sur 22 V, 3S sur 11 V : rouge. VTX : même niveau qu'en lipo (orange).
+- [x] 6S sur 25,2 V : « ok » pour les deux ; sur 24 V : orange pour les deux.
+- [x] Côté minimum et temps de vol inchangés ; les quatre tests désactivés sont activés.
+- Code : constante `TENSION_TROP_HAUTE_V`, lue seulement du côté maximum. Aucun texte ne change.
+- Vérifications, avec le catalogue 2026.12.22 : 5 358 804 résultats sans type, identiques à ceux du code de `develop` ; 140 suites, 6 198 tests réussis, aucun désactivé pour I1 ; types, lint, export Android et iOS verts. Contre-épreuve : sans la correction, les tests de l'ESC, du FC et du moteur échouent (celui du VTX non, orange dans les deux cas).
 
 ---
 

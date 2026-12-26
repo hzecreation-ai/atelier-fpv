@@ -8,6 +8,7 @@ import {
   PUISSANCE_STATIONNAIRE_W_PAR_KG,
   SEUILS_POUSSEE_POIDS,
   TENSION_PLEINE_LIHV_V,
+  TENSION_TROP_HAUTE_V,
   TENSIONS_ELEMENT_V,
 } from './parametres';
 
@@ -48,6 +49,7 @@ describe('parametres', () => {
     const lipo = { nominale: 3.7, pleine: 4.2, fin_de_vol_plage: 3.5 };
     expect(TENSIONS_ELEMENT_V).toEqual({ lipo, lihv: lipo, li_ion: { nominale: 3.6, pleine: 4.2, fin_de_vol_plage: 3 } });
     expect(TENSION_PLEINE_LIHV_V).toBe(4.35);
+    expect(TENSION_TROP_HAUTE_V).toBe(3.7);
   });
 
   it('limite la poussée approchée à 4 % de diamètre et 15 % de pas (besoins §7)', () => {

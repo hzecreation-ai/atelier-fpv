@@ -214,7 +214,7 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | 5, ESC, FC | batterie sous le minimum | rouge |
 | 5, moteur | batterie sous le minimum | orange (moins de poussée) |
 | 5, VTX séparé | hors plage | orange (souvent alimenté par une sortie régulée du FC) |
-| 5, plage en volts | tension nominale (3,7 V par élément ; Li-ion 3,6 V) dans la plage, mais pas la pleine charge (4,2 V) ou la fin de vol (3,5 V ; Li-ion 3,0 V [P], 041-14b) | orange |
+| 5, plage en volts | tension nominale (3,7 V par élément ; Li-ion 3,6 V côté minimum, 3,7 V côté maximum [P]) dans la plage, mais pas la pleine charge (4,2 V) ou la fin de vol (3,5 V ; Li-ion 3,0 V [P], 041-14b) | orange |
 | 5, plage en volts | seule une LiHV pleine (4,35 V) dépasse, batterie LiHV ou de type inconnu | OK avec une remarque |
 | 5, minimum non publié | moteur | sans effet : seul le maximum compte |
 | | ESC, FC, VTX | non vérifié, sauf si le maximum est égal au S de la batterie |
@@ -407,7 +407,7 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 - **Quad plus lourd que la plus forte mesure du tableau** (poids ÷ 4), alors qu'une poussée saisie suffirait : temps de vol non calculé, `cal.temps_vol.au_dela_tableau`, jamais de repli [P] (ticket 038).
 - **Courant inconnu dans le haut du tableau** : dès que le tableau a deux mesures complètes (poussée et courant) et cohérentes, le repli ne sert plus. Si poids ÷ 4 dépasse la plus forte mesure complète sans dépasser la plus forte poussée lisible : temps de vol non calculé, `cal.temps_vol.courant_inconnu` [P] (ticket 038, règle 6).
 - **Résultat nul, infini ou absurde** malgré des données lisibles : non calculé, `cal.temps_vol.non_calculable` [P] (ticket 038).
-- **Tension** : 3,7 V par élément (tension nominale d'une lipo). Gardée aussi pour les LiHV, par prudence. Li-ion : 3,6 V (041-14b).
+- **Tension** : 3,7 V par élément (tension nominale d'une lipo). Gardée aussi pour les LiHV, par prudence. Li-ion : 3,6 V (041-14b). Ces 3,6 V servent au repli et au minimum du contrôle 5 ; côté maximum, le seuil du rouge est de 3,7 V pour tous les types, car une Li-ion pleine atteint 4,2 V comme une lipo.
 - **Type de batterie** [P] (ticket 041-14b) : `chimie`, facultatif sur la pièce batterie, donné par le fabricant ou le pilote. Absent ou inconnu : « je ne sais pas », calculs d'une lipo et remarque LiHV gardée ; jamais déduit du nom, de la capacité ou du C. Pour une Li-ion :
   - poussée et temps lus dans un tableau : mêmes chiffres, au mieux « approchée » (donc aussi poussée/poids), avec `cal.poussee.note_li_ion` et `cal.temps_vol.note_li_ion` après l'explication. Les essais sont faits à une tension que la Li-ion ne tient pas à fort courant. Poussée saisie et repli : sans note ;
   - contrôle 8 : même seuil et même orange, texte `cal.decharge.insuffisante_li_ion` ;

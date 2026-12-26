@@ -63,7 +63,7 @@ describe('contrôle 5 : plage annoncée en volts, 6S', () => {
     expect(vtx(18.01, 27, 'li_ion')[0]).toBe('orange');
   });
 
-  it('tension nominale : 21,6 V en Li-ion, 22,2 V sinon', () => {
+  it('tension nominale, côté minimum : 21,6 V en Li-ion, 22,2 V sinon', () => {
     expect(vtx(22, 27, 'lipo')[1]).toBe('cal.elements.limite');
     expect(vtx(22, 27, 'li_ion')[1]).toBe('cal.elements.vtx_pas_assez');
   });
@@ -97,11 +97,16 @@ describe('contrôle 5 : plage annoncée en volts, 6S', () => {
       expect([niveau(6, 25.2, 'li_ion'), niveau(6, 25.1, 'li_ion')]).toEqual(['ok', 'orange']);
     });
 
-    // Revue du 041-14b, remarque I1 : à activer avec la correction.
-    it.skip('trop de tension : même niveau qu’une lipo, car pleine à la même tension', () => {
+    // Revue du 041-14b, remarque I1 : un VTX séparé reste orange, les autres sont rouges.
+    it('trop de tension : même niveau qu’une lipo, car pleine à la même tension', () => {
       for (const [s, max] of [[7, 25.2], [6, 22], [3, 11]]) {
+        expect([s, max, niveau(6, max, 'li_ion', s)]).toEqual([s, max, role === 'vtx' ? 'orange' : 'rouge']);
         expect([s, max, niveau(6, max, 'li_ion', s)]).toEqual([s, max, niveau(6, max, 'lipo', s)]);
       }
+      for (let max = 15; max <= 30; max += 0.1) {
+        expect([max, niveau(6, max, 'li_ion')]).toEqual([max, niveau(6, max, 'lipo')]);
+      }
+      expect([niveau(6, 24, 'li_ion'), niveau(6, 24, 'lipo')]).toEqual(['orange', 'orange']);
     });
   });
 

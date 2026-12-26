@@ -67,7 +67,7 @@ export const MARGE_BASSE_SANS_VOL_PUBLIE = { tableau: 0.5, repli: 0.6 } as const
 
 /**
  * Tensions d'UN élément selon le type de batterie, lues par `tensionsElement` seulement (ticket 041-14b).
- * - `nominale` : repli du temps de vol et contrôle 5. 3,7 V gardés aussi pour une LiHV, par prudence [P].
+ * - `nominale` : repli du temps de vol et contrôle 5, côté minimum seulement. 3,7 V gardés aussi pour une LiHV, par prudence [P].
  * - `pleine` : contrôle 5. Pour une LiHV pleine, voir `TENSION_PLEINE_LIHV_V`.
  * - `fin_de_vol_plage` : contrôle 5 seulement, pour comparer S à une plage annoncée en volts [P]. Ce n'est pas
  *   une tension d'atterrissage : ne jamais l'afficher.
@@ -79,6 +79,12 @@ export const TENSIONS_ELEMENT_V = {
   lihv: TENSIONS_LIPO_V,
   li_ion: { nominale: 3.6, pleine: 4.2, fin_de_vol_plage: 3 },
 } as const satisfies Record<ChimieBatterie, object>;
+
+/**
+ * Contrôle 5, côté maximum : au-delà, « trop de tension » et non « limite » [P]. Seuil de sévérité commun à tous les
+ * types, pas la tension nominale d'une Li-ion : pleine, elle atteint 4,2 V par élément comme une lipo.
+ */
+export const TENSION_TROP_HAUTE_V = 3.7;
 
 /** Contrôle 5 : LiHV pleine [F]. Ne donne qu'une remarque, sans changer le niveau [P]. */
 export const TENSION_PLEINE_LIHV_V = 4.35;
