@@ -111,6 +111,8 @@ beforeEach(async () => {
   Object.assign(mockTelephone, { granted: false, canAskAgain: true, canalCoupe: false, accepte: true, demandes: 0, enPanne: false });
   Object.assign(mockTelephone, { refuseAnnuler: false, autorisationIllisible: false });
   mockTelephone.prevues.clear();
+  // Heure fixe : une batterie chargée après 21 h est rappelée un jour plus tard (027), et les durées attendues changent.
+  jest.setSystemTime(new Date(2026, 11, 26, 15));
   donnees = await nouvelleBase({ vraieHeure: true });
   ecouteurs = [];
   jest.spyOn(AppState, 'addEventListener').mockImplementation(((_: string, ecouter: (etat: AppStateStatus) => void) => {
