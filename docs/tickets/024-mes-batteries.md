@@ -4,7 +4,7 @@
 
 - Taille : **plus de M**, à faire en deux sous-tickets — Écran : oui — US : BAT-1, BAT-4, BAT-7 (parent P3)
 - Dépend de : 009, 010, 012, 035, 037, **047** (colonne `batterie.chimie`). À passer avant 025 à 028.
-- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b en revue
+- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b, revue et QA **rouges** (BUG-020, i1), à reprendre
 
 | Sous-ticket | Contenu | Taille |
 |---|---|---|
@@ -204,3 +204,34 @@ Vu dans un navigateur, en nuit et en terrain, à 412, 360 et 320, et en police �
 
 ### Non vérifié sur appareil
 Rien n'a été essayé sur le S25 Ultra ni sur iPhone. À regarder : consigne lue par TalkBack après le choix, fenêtre qui défile en police maximale, bouton retour du téléphone depuis chaque écran, appli fermée de force pendant « Modifier ».
+
+## Revue + QA du 024b (2026-12-26)
+
+**Verdict : rouge.** Les écrans sont conformes et chaque critère du 024b est rempli. Mais après un import, une batterie qui a été gonflée peut redevenir « Bonne » sans la question. Code relu : c9e9601, réuni avec 016, 024a et 031d (3e7dd84), sur `qa/024b-fiche-batterie`. Code de production non modifié.
+
+### Bloquant
+- **b1 : l'import efface la trace « Gonflée »**, voir `BUG-020-import-oublie-gonflee.md`. Le défaut est dans l'import (031b), mais il annule la protection ajoutée ici.
+
+### Important
+- **i1 : les brouillons de batterie ne sont pas effacés avec la batterie, ni à l'import.** `effacerBrouillonsDePiece` ne vise que `brouillon.piece.`, alors que l'ADR 0013 demande de tous les effacer. Une sauvegarde qui ramène la batterie ramène aussi l'ancienne saisie ; `perso.brouillon` le dit, et rien n'est enregistré sans le pilote. À faire : effacer `brouillon.batterie.<id>` après une suppression réussie, et tout `brouillon.` après un import réussi. Deux tests prêts en `it.failing`. **Question au PO** : avant l'import, `sauvegarde.perte.brouillon` n'annonce que « Ta saisie de pièce en cours ».
+
+### Mineur
+- **m1 : la question se décide d'après l'état affiché** (`choisir`, `etat.tsx`), pas d'après la base. Un écart ne peut durer que quelques millisecondes, si l'appli revient au premier plan pendant l'écriture ; non reproduit. Lire l'état avec l'historique fermerait la porte.
+
+### Vérifié
+- **Gonflée vers « Bonne » ou « À surveiller »** : question depuis Gonflée, Retirée et état illisible. Appuis rapides : un seul changement, aucun sans réponse.
+- **Textes de sécurité** : identiques au §6.6 et à `identite.md` §8, jamais coupés sur les planches, police × 2 à 320 comprise. Les questions sont en deux blocs, titre et suite, sans mot perdu.
+- **Pannes** : à l'ouverture de la base ou au milieu de l'écriture, l'état affiché reste celui de la base, sans événement ni rappel.
+- **Suppression** : refusée avec un cycle, même annulé, ou une mesure ; double appui compris.
+- **Code du QR** : inchangé après « Modifier », que le dépôt empêche aussi de changer.
+- **Rappels** : refaits après un état et une suppression. Pas après « Modifier », et c'est juste : ils ne dépendent que de l'état et de la charge, absents de ce formulaire.
+- **Brouillon** : un par batterie ; seul ce qui a été touché est repris.
+- **Composants partagés** : `Menu` est le code de `MenuBuild` déplacé ; `Ligne` et `Lien` ne changent que si la nouvelle option est donnée ; aucune fenêtre qui défile ne contient de champ. Tests du 016, du 031d et des builds verts.
+- **Contre-épreuves** : 19 modifications du code, 17 détectées d'abord. Deux tests renforcés (adresse d'une batterie illisible, fenêtre qui défile), puis 19 sur 19. Code restauré.
+- **Tests ajoutés** : 7 sur la fiche, 1 sur l'import, 6 sur l'historique après import ; 6 d'entre eux sont en `it.failing`, pour b1 et i1.
+- **Résultats, branche réunie** : 149 suites, 6 390 tests réussis (`--maxWorkers=2`) ; types, lint sans cache, expo-doctor (20/20) et export Android + iOS verts.
+
+### Non vérifié
+- Appareil : rien sur le S25 Ultra ni sur iPhone. Liste au paragraphe « Non vérifié sur appareil » du 024b.
+- Rendu du 016 et du 031d après la réunion : tests seulement, pas de nouvelles captures.
+- Question ouverte chez le PO, non comptée : le texte d'échec parle de « saisies » sur le choix de l'état.
