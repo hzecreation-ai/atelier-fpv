@@ -2372,7 +2372,8 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 750,
-        "c": 120
+        "c": 120,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -3980,7 +3981,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 680,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4566,7 +4568,8 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 550,
-        "c": 150
+        "c": 150,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",

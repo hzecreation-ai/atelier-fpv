@@ -22,14 +22,14 @@ Tension par élément = tension du pack écrite sur la page ÷ nombre d'élémen
 Aucun site contacté : copies de pages des tickets 041-7, 041-10 et 041-12.
 
 ## Résultat
-| Type | Première version | Après la réponse du PO |
+| Type | Première version | Après les deux réponses du PO |
 |---|---|---|
 | Lipo | 130 | **128** |
-| LiHV | 33 | **56** |
+| LiHV | 33 | **59** |
 | Li-ion | 0 | 0 |
-| Sans type | 73 | **52** |
+| Sans type | 73 | **49** |
 
-Les 52 sans type : 32 pages sans copie, 12 pages muettes, 2 pages qui annoncent HV et 3,7 V, 3 retirées et 3 à trancher.
+Les 49 sans type : 32 pages sans copie, 12 pages muettes, 2 pages qui annoncent HV et 3,7 V, et 3 retirées.
 
 `reference-v1.json` inchangé ; dans les données, seul `chimie` est ajouté. `versionCatalogue` passe à 2026.12.23 par la fusion du BUG-023, pas par ce ticket.
 
@@ -42,7 +42,7 @@ Le mot « lipo » seul ne sépare pas les deux types ; la tension par élément 
 - **Tattu 2S HV 300** : `lihv`, car 7,6 V ÷ 2 = 3,8 V par élément.
 - **BETAFPV 4S 750 et 850, CNHL MiniStar 4S 850 70C XT60** : `lipo`, car 14,8 V ÷ 4 = 3,7 V.
 
-Les 163 types ont été relus un par un avec cette règle : 157 gardés, 6 retirés.
+Les 163 types ont été relus un par un avec cette règle : 157 gardés, 6 retirés, dont 3 rendus ensuite par la seconde réponse du PO.
 
 ### Retirées (3)
 | Batterie | Avant | Raison | Texte |
@@ -51,14 +51,14 @@ Les 163 types ont été relus un par un avec cette règle : 157 gardés, 6 retir
 | TheFPV The Battery V3 4S 1500 mAh | lipo | « LiPo », mais aucune tension ni ligne « Type » (14,8 V n'est que dans le menu) | « Here we have our premier foray into the full-sized LiPo space. » |
 | TheFPV The Battery V3 6S 1100 mAh | lipo | « LiPo », mais aucune tension ni ligne « Type » (22,2 V n'est que dans le menu) | « Here we have our premier foray into the full-sized LiPo space. » |
 
-### À trancher par le PO (3)
-La page dit clairement LiHV et donne 4,35 V comme tension pleine, mais elle cite aussi 4,2 V pour cette batterie, comme charge possible et non comme tension pleine. Sans type en attendant. **Proposition** : `lihv`, car 4,2 V n'y est pas la tension pleine (règle 3).
+### LiHV que la page permet aussi de charger à 4,2 V (3)
+Réponse du PO (2026-12-26) : **`lihv`**. Charger une LiHV à 4,2 V, c'est ne pas la remplir. 4,2 V n'est une preuve contre `lihv` que donné comme tension pleine ou maximale, ou sans explication. Toutes les tensions écrites dans les trois copies ont été relues pendant la revue : 4,35 V y est le seul maximum, et 3,7 V n'y est jamais dit de cette batterie.
 
-| Batterie | Avant | Raison | Texte |
-|---|---|---|---|
-| CNHL Lightning 4S LiHV 750 mAh 120C | lihv | LiHV, et charge possible à 4,2 V | « This is a 4S LiHV battery with a maximum full-charge voltage of 17.4V (4.35V per cell). » ; « The battery may also be balance-charged to the standard 4S LiPo limit of 16.8V (4.20V per cell) . » |
-| BETAFPV LAVA II 2S LiHV 680 mAh 95C | lihv | LiHV, et charge possible à 4,2 V | « Voltage: 7.6V LiHV (Spicier than standard LiPo). » ; « If you charge it to 4.2V, you’re wasting its potential. » |
-| CNHL MiniStar 4S LiHV 550 mAh 150C | lihv | LiHV, et charge possible à 4,2 V | « A full LiHV charge reaches 17.40V , compared with 16.80V for standard 4S LiPo. » ; « This pack may also be balance-charged to the standard LiPo limit of 4.20V per cell, or 16.80V total . » |
+| Batterie | Preuve LiHV | Ce que dit le 4,2 V |
+|---|---|---|
+| CNHL Lightning 4S LiHV 750 mAh 120C | « This is a 4S LiHV battery with a maximum full-charge voltage of 17.4V (4.35V per cell). » | « The battery may also be balance-charged to the standard 4S LiPo limit of 16.8V (4.20V per cell) . » |
+| CNHL MiniStar 4S LiHV 550 mAh 150C | « Each battery is a 4S LiHV pack with a maximum charge voltage of 17.40V (4.35V per cell). » | « This provides less usable energy than a full LiHV charge » |
+| BETAFPV LAVA II 2S LiHV 680 mAh 95C | « Voltage: 7.6V LiHV (Spicier than standard LiPo). », soit 3,8 V par élément | « If you charge it to 4.2V, you’re wasting its potential. » |
 
 ## Pages à lire, avec l'accord du porteur : 44
 Pas urgent : « sans type » est sans risque (PO).
@@ -279,7 +279,7 @@ Chaque citation porte la preuve : tension du pack ou de l'élément, « HV » ou
 | BETAFPV 4S 750 mAh 95C | « BetaFPV 750mAh 4S 95C Lipo Battery (2PCS) » ; « This battery has a 4S(14.8V) high voltage and 95C high discharge rate » |
 | Auline 2S 500 mAh 80C | « AuLine 500mAh 2S 7.4V 80C XT30 Lipo Battery (2 Pack) » |
 
-### LiHV (56)
+### LiHV (59)
 | Batterie | Texte de la page |
 |---|---|
 | Tattu 4S HV 650 mAh 95C long | « Tattu 650mAh 4S 95C 15.2V(HV) Long Lipo Battery / XT30 Plug / FPV Classic » |
@@ -338,3 +338,6 @@ Chaque citation porte la preuve : tension du pack ou de l'élément, « HV » ou
 | BETAFPV LAVA BT3.0 2S LiHV 550 mAh 75C | « 7.6V (2S LiHV, topping out at a spicy 8.7V) » |
 | CNHL MiniStar HV 2S 550 mAh 70C | « 3x CNHL MiniStar HV 550mAh 7.6V 2S 70C Lipo Battery XT30 » |
 | Flywoo Explorer 2S HV 550 mAh 80C | « 2x Explorer 550mAh HV 2S 80C Lipo Battery for Micro Quad XT30 » ; « 2S1P / 8.7V » |
+| CNHL Lightning 4S LiHV 750 mAh 120C | « This is a 4S LiHV battery with a maximum full-charge voltage of 17.4V (4.35V per cell). » |
+| CNHL MiniStar 4S LiHV 550 mAh 150C | « Each battery is a 4S LiHV pack with a maximum charge voltage of 17.40V (4.35V per cell). » |
+| BETAFPV LAVA II 2S LiHV 680 mAh 95C | « Voltage: 7.6V LiHV (Spicier than standard LiPo). » |

@@ -26,7 +26,8 @@ const LIHV = `
   gnb-hv-2s-380-90c gnb-hv-2s-450-80c pyrodrone-hyperjuice-1s-300-60c cnhl-ministar-4s-lihv-550-70c
   geprc-4s-lihv-530-90c geprc-4s-lihv-660-90c gnb-4s-lihv-720-100c tattu-2s-hv-650-95c tattu-2s-hv-750-95c
   tattu-4s-hv-450-95c cnhl-ministar-4s-lihv-450-70c betafpv-lava-4s-lihv-550-75c betafpv-lava-bt3-0-2s-lihv-550-75c
-  cnhl-ministar-hv-2s-550-70c flywoo-explorer-2s-hv-550-80c
+  cnhl-ministar-hv-2s-550-70c flywoo-explorer-2s-hv-550-80c cnhl-lightning-4s-lihv-750-120c
+  cnhl-ministar-4s-lihv-550-150c betafpv-lava-ii-2s-lihv-680-95c
 `;
 /** Page absente, muette, qui se contredit, ou sans tension pour confirmer. */
 const SANS_TYPE = `
@@ -39,10 +40,10 @@ const SANS_TYPE = `
   gnb-a30-1s-300-60c gnb-ph2-0-1s-300-80c gnb-ph2-0-1s-380-90c gnb-ph2-0-1s-450-80c gnb-a30-1s-530-90c
   gnb-ph2-0-1s-550-100c newbeedrone-nitro-nectar-gold-1s-250-40c newbeedrone-nitro-nectar-nx69-1s-300-80c
   newbeedrone-nitro-nectar-nx69-1s-550-80c dogcom-bt2-0-1s-330-95c sub250-a30-1s-530-90c gnb-hv-2s-350-70c
-  tbs-graphene-6s-500-90c tbs-graphene-4s-1500-75c tbs-graphene-6s-1300-75c cnhl-lightning-4s-lihv-750-120c
+  tbs-graphene-6s-500-90c tbs-graphene-4s-1500-75c tbs-graphene-6s-1300-75c
   dogcom-ucell-4s-850-150c dogcom-ucell-6s-650-150c dogcom-ucell-6s-1300-150c dogcom-ucell-6s-1350-150c
   dogcom-ucell-6s-1550-150c thefpv-the-battery-v3-4s-1500 thefpv-the-battery-v3-6s-1100 tattu-1s-220-45c
-  dogcom-1s-450-120c betafpv-lava-ii-2s-lihv-680-95c cnhl-ministar-4s-lihv-550-150c tbs-graphene-4s-380-80c
+  dogcom-1s-450-120c tbs-graphene-4s-380-80c
 `;
 const ids = (liste: string) => liste.trim().split(/\s+/).map((id) => `batterie-${id}`).sort();
 
@@ -51,11 +52,11 @@ const batteries = pieces.flatMap((p) => (p.categorie === 'batterie' ? [p] : []))
 const parType = (chimie?: string) => batteries.filter((b) => b.caracteristiques.chimie === chimie).map((b) => b.id).sort();
 
 describe('types du catalogue', () => {
-  it('128 lipo, 56 LiHV, aucune Li-ion, 52 sans type', () => {
+  it('128 lipo, 59 LiHV, aucune Li-ion, 49 sans type', () => {
     expect(batteries).toHaveLength(236);
     expect(parType('lihv')).toEqual(ids(LIHV));
     expect(parType()).toEqual(ids(SANS_TYPE));
-    expect([parType('lipo').length, parType('lihv').length, parType('li_ion').length, parType().length]).toEqual([128, 56, 0, 52]);
+    expect([parType('lipo').length, parType('lihv').length, parType('li_ion').length, parType().length]).toEqual([128, 59, 0, 49]);
   });
 });
 
@@ -70,7 +71,7 @@ describe('avant / après, avec chaque pièce alimentée du catalogue', () => {
 
   it('lipo : seule la remarque LiHV disparaît ; LiHV : rien ne change ; aucun nouvel « ok »', () => {
     let retirees = 0;
-    // Les contrôles ne lisent que le S, la capacité et le C : un pack de chaque suffit.
+    // Les contrôles ne lisent que le type, le S, la capacité et le C : un pack de chaque suffit.
     const packs = new Map(batteries.filter((b) => b.caracteristiques.chimie).map((b) => [JSON.stringify(b.caracteristiques), b]));
     for (const batterie of packs.values()) {
       const sansType = { ...batterie, caracteristiques: { ...batterie.caracteristiques, chimie: undefined } };
