@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 par le développeur du 027b, à la lecture du code ; confirmé par un test en revue. Antérieur au 027b (026).
 - Gravité : mineure. Rare : il faut une écriture de plus d'une seconde. « Annuler » ou « -1 » corrige, mais le pilote peut ne pas voir le cycle en trop.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Reproduire
 Fiche d'une batterie, « +1 cycle », écriture qui dure plus d'une seconde, puis second appui dès que « Cycle noté » s'affiche.
