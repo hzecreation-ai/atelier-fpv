@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { importerPhotos } from '@/photos';
 import { noterImport, replanifierRappels } from '@/rappels';
+import { replanifierRappelSauvegarde } from '@/rappels/sauvegarde';
 import type { EtatsCompares } from '@/sauvegarde/etats';
 import { importerSauvegarde } from '@/sauvegarde/import';
 
@@ -50,6 +51,7 @@ async function remplacer(fichier: FichierLu): Promise<Bilan> {
     noterImport(batteries);
     // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.
     void replanifierRappels().catch(() => {});
+    void replanifierRappelSauvegarde().catch(() => {});
     return importees;
   });
   // Après la réussite seulement, et même si la page a été fermée entre-temps.

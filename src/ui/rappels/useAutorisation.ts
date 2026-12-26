@@ -3,35 +3,39 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
-import { type Autorisation, demanderAutorisation, lireAutorisation } from '@/rappels/autorisation';
+import { type Autorisation, demanderAutorisation, lireAutorisation, type SorteRappel } from '@/rappels/autorisation';
+import { replanifierRappelSauvegarde } from '@/rappels/sauvegarde';
 
 import { useSignaler } from '../Confirmation';
-import { suivreRappels } from './suivre';
+import { suivreRappels, suivreRappelSauvegarde } from './suivre';
 
 /** `inconnue` : le téléphone n'a pas pu le dire. */
 export type AutorisationLue = Autorisation | 'inconnue';
 
-async function lireOuInconnue(): Promise<AutorisationLue> {
+async function lireOuInconnue(sorte?: SorteRappel): Promise<AutorisationLue> {
   try {
-    return await lireAutorisation();
+    return await lireAutorisation(sorte);
   } catch {
     return 'inconnue';
   }
 }
 
 /** Affiche la question du téléphone, puis remet les rappels à jour. `null` : la question n'a pas pu être posée. */
-export function useDemanderRappels() {
+export function useDemanderRappels(sorte?: SorteRappel) {
   const { t } = useTranslation();
   const signaler = useSignaler();
   return async (): Promise<AutorisationLue | null> => {
     try {
       await demanderAutorisation();
     } catch {
-      signaler(t('bat.rappel.demande.erreur'));
+      signaler(t(sorte === 'sauvegarde' ? 'sauvegarde.rappel.demande_erreur' : 'bat.rappel.demande.erreur'));
       return null;
     }
     suivreRappels();
-    return lireOuInconnue();
+    // Ailleurs que sur son écran, un échec du rappel de sauvegarde n'est pas dit : les avis parlent des batteries.
+    if (sorte === 'sauvegarde') suivreRappelSauvegarde();
+    else void replanifierRappelSauvegarde().catch(() => {});
+    return lireOuInconnue(sorte);
   };
 }
 
@@ -39,8 +43,8 @@ export function useDemanderRappels() {
  * Autorisation des notifications, relue au retour sur l'écran et dans l'appli : elle se change aussi dans les
  * réglages du téléphone. `null` : pas encore lue.
  */
-export function useAutorisation() {
-  const demanderRappels = useDemanderRappels();
+export function useAutorisation(sorte?: SorteRappel) {
+  const demanderRappels = useDemanderRappels(sorte);
   const [autorisation, setAutorisation] = useState<AutorisationLue | null>(null);
   const derniere = useRef(0);
 
@@ -50,7 +54,7 @@ export function useAutorisation() {
     // Une lecture plus récente est partie entre-temps : elle seule compte.
     if (lue !== null && numero === derniere.current) setAutorisation(lue);
   }, []);
-  const lire = useCallback(() => void suivre(lireOuInconnue()), [suivre]);
+  const lire = useCallback(() => void suivre(lireOuInconnue(sorte)), [suivre, sorte]);
   useFocusEffect(lire);
   useEffect(() => {
     const ecoute = AppState.addEventListener('change', (etat) => {

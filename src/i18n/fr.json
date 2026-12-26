@@ -1212,6 +1212,25 @@
   },
   "sauvegarde": {
     "titre": "Sauvegarde",
+    "ligne": {
+      "a_faire": "À faire",
+      "a_refaire": "À refaire"
+    },
+    "rappel": {
+      "titre": "Rappel de sauvegarde",
+      "mensuel": "Tous les mois",
+      "jamais": "Jamais",
+      "prochain": "Prochain rappel vers le {{date}}.",
+      "a_autoriser": "Pour recevoir ce rappel, autorise les notifications.",
+      "autoriser": "Autoriser les notifications",
+      "demande_erreur": "L'autorisation n'a pas pu être demandée. Réessaie.",
+      "refuse": "Les notifications sont bloquées : tu ne recevras pas ce rappel. Quand il sera temps, l'onglet Plus te le dira.",
+      "notif": {
+        "titre": "Pense à ta sauvegarde",
+        "depuis": "Ta dernière sauvegarde date du {{date}}. Fais-en une nouvelle pour garder ce que tu as noté depuis.",
+        "aucune": "Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs : tu pourrais perdre ou casser ton téléphone."
+      }
+    },
     "derniere": "Dernière sauvegarde : {{date}}",
     "derniere_a_verifier": "Dernière sauvegarde : {{date}}, date à vérifier",
     "aucune": "Aucune sauvegarde notée sur ce téléphone.",
@@ -1356,9 +1375,6 @@
         "pieces_one": "{{count, number}} pièce",
         "pieces_other": "{{count, number}} pièces"
       }
-    },
-    "rappel": {
-      "autoriser": "Autoriser les notifications"
     }
   }
 }

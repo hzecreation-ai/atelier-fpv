@@ -57,6 +57,10 @@ export function formaterHeureDuTelephone(instant: string): string {
   return `${date.getHours()}${INSECABLE}h${INSECABLE}${String(date.getMinutes()).padStart(2, '0')}`;
 }
 
+/** « 2 janvier », « 1er mai » : un jour proche, à l'heure du téléphone. */
+export const formaterJourMois = (date: Date) =>
+  insecable(new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'long' }).format(date).replace(/^1(?=\s)/, '1er'));
+
 /** « 3 déc. », avec l'année si ce n'est pas celle en cours. */
 export function formaterDateCourte(instant: string): string {
   const date = new Date(instant);

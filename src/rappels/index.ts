@@ -1,9 +1,8 @@
 /** Rappels « batteries restées chargées » planifiés sur le téléphone (BAT-5, architecture §9, ADR 0008). */
-import { AppState } from 'react-native';
-
 import { fuseauDuTelephone } from '@/domaine/batteries/fuseau';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 
+import { aChaqueOuverture } from './chaqueOuverture';
 import { creerEcartees } from './ecartees';
 import { planificateurExpo } from './planificateurExpo';
 import { creerReplanification } from './replanification';
@@ -52,17 +51,5 @@ export const replanifierRappels = creerReplanification(
   ecartees,
 );
 
-/**
- * Replanifie maintenant, puis à chaque retour au premier plan : Android garde l'appli ouverte des
- * jours entiers, et l'heure du téléphone a pu être corrigée entre-temps (ticket 037).
- * Rend la fonction qui arrête ce suivi.
- */
-export function suivreOuvertures(): () => void {
-  // Échec sans message, rien n'étant affiché ici : la prochaine ouverture réessaie.
-  const replanifier = () => void replanifierRappels().catch(() => {});
-  replanifier();
-  const abonnement = AppState.addEventListener('change', (etat) => {
-    if (etat === 'active') replanifier();
-  });
-  return () => abonnement.remove();
-}
+/** Au lancement et à chaque retour dans l'appli. Rend la fonction qui arrête ce suivi. */
+export const suivreOuvertures = (): (() => void) => aChaqueOuverture(replanifierRappels);

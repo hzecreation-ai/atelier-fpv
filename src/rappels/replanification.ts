@@ -4,54 +4,14 @@ import type { Depots } from '@/donnees/depots';
 import type { LigneIllisible } from '@/donnees/tables';
 import { i18n } from '@/i18n';
 
+import { attendre, estMuet, unParUn } from './attente';
 import { creerEcartees, type Ecartees } from './ecartees';
 import type { NotificationAPlanifier, NotificationEnPlace, Planificateur } from './planificateur';
 
+export { DELAI_REPONSE_MS, ErreurSansReponse } from './attente';
+
 /** Distingue ces rappels des autres notifications de l'appli (rappel de sauvegarde, ticket 032). */
 export const PREFIXE_RAPPEL_BATTERIE = 'rappel-batterie:';
-
-/**
- * Attente maximale de chaque réponse de la base ou du téléphone. Plus longue que la limite d'une
- * transaction bloquée (`DELAI_INACTIVITE_MS`), pour laisser la base se débloquer d'elle-même.
- */
-export const DELAI_REPONSE_MS = 30_000;
-
-type Source = 'base' | 'telephone';
-
-export class ErreurSansReponse extends Error {
-  constructor(readonly source: Source) {
-    super(`Rappels abandonnés : aucune réponse ${source === 'base' ? 'de la base' : 'du téléphone'} après ${DELAI_REPONSE_MS / 1000} s.`);
-    this.name = 'ErreurSansReponse';
-  }
-}
-
-/** Le téléphone ne répond plus : chaque opération suivante attendrait aussi le délai entier. */
-const estMuet = (erreur: unknown) => erreur instanceof ErreurSansReponse && erreur.source === 'telephone';
-
-/**
- * Échoue avec `ErreurSansReponse` après le délai. `siAbandonnee` est alors appelé ; la fonction qu'il rend l'est à son
- * tour si l'opération finit ensuite.
- */
-function attendre<T>(operation: Promise<T>, source: Source, siAbandonnee?: () => () => void): Promise<T> {
-  return new Promise((resoudre, rejeter) => {
-    let siEnRetard: (() => void) | undefined;
-    let abandonnee = false;
-    const minuterie = setTimeout(() => {
-      abandonnee = true;
-      siEnRetard = siAbandonnee?.();
-      rejeter(new ErreurSansReponse(source));
-    }, DELAI_REPONSE_MS);
-    const finir = (rendre: () => void) => {
-      clearTimeout(minuterie);
-      if (abandonnee) siEnRetard?.();
-      else rendre();
-    };
-    operation.then(
-      (valeur) => finir(() => resoudre(valeur)),
-      (erreur: unknown) => finir(() => rejeter(erreur)),
-    );
-  });
-}
 
 export interface ResultatReplanification {
   /** `false` : les rappels sont tenus à jour, mais le téléphone ne les affiche pas ; l'écran doit le dire. `null` : non vérifié. */
@@ -204,39 +164,13 @@ async function replanifier(
 }
 
 /**
- * Rend la fonction qui remet les rappels en accord avec la base. Une seule replanification à la
- * fois : deux en même temps pourraient laisser un rappel périmé ou en effacer un neuf. Un appel fait
- * pendant une replanification en attend une nouvelle, qui relira la base ; les appels suivants la partagent.
- *
- * Une écriture abandonnée faute de réponse peut encore aboutir, et défaire ce que la replanification
- * suivante a fait : dans ce cas, une nouvelle est lancée pour remettre les rappels en ordre.
+ * Rend la fonction qui remet les rappels en accord avec la base, une à la fois (`unParUn`).
  *
  * `ecartees` : batteries que les anciens rappels de stockage ne doivent plus compter.
- * `siFinie` reçoit l'issue de chacune, même de celles que personne n'attend, avant l'appelant.
  */
-export function creerReplanification(
+export const creerReplanification = (
   dependances: Dependances,
-  siFinie: (reussie: boolean) => void = () => {},
+  siFinie?: (reussie: boolean) => void,
   ecartees: Ecartees = creerEcartees(),
-): () => Promise<ResultatReplanification> {
-  let enCours: Promise<unknown> = Promise.resolve();
-  let enAttente: Promise<ResultatReplanification> | null = null;
-  let derniere = 0;
-
-  function lancer(): Promise<ResultatReplanification> {
-    enAttente ??= enCours.then(() => {
-      enAttente = null;
-      const numero = ++derniere;
-      const resultat = replanifier(dependances, ecartees, () => {
-        if (derniere > numero) void lancer().catch(() => {});
-      });
-      enCours = resultat.then(
-        () => siFinie(true),
-        () => siFinie(false),
-      );
-      return resultat;
-    });
-    return enAttente;
-  }
-  return lancer;
-}
+): (() => Promise<ResultatReplanification>) =>
+  unParUn((siEcritureEnRetard) => replanifier(dependances, ecartees, siEcritureEnRetard), siFinie);

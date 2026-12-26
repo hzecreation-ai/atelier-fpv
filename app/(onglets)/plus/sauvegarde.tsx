@@ -8,6 +8,7 @@ import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { useConfirmation } from '@/ui/Confirmation';
 import { formaterDateDuTelephone } from '@/ui/nombres';
+import { BlocRappel } from '@/ui/sauvegarde/BlocRappel';
 import { deposerFichier } from '@/ui/sauvegarde/fichierChoisi';
 import { Page, stylesPage } from '@/ui/sauvegarde/Page';
 import { PagesExport, useAnnonceExport } from '@/ui/sauvegarde/PagesExport';
@@ -16,7 +17,7 @@ import { useChoixFichier } from '@/ui/sauvegarde/useChoixFichier';
 import { useDerniereSauvegarde, type EtatSauvegarde } from '@/ui/sauvegarde/useDerniereSauvegarde';
 import { useExport, type Etape } from '@/ui/sauvegarde/useExport';
 
-/** Sauvegarder ses données dans un fichier (031c), ou en importer un (031d). Le rappel (032) viendra entre les deux. */
+/** Sauvegarder ses données dans un fichier (031c), ou en importer un (031d). Entre les deux, le rappel mensuel (032). */
 export default function Sauvegarde() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -41,6 +42,7 @@ export default function Sauvegarde() {
       {etat !== undefined && (
         <>
           <Export etat={etat} etape={etape} onSauvegarder={() => void preparer()} />
+          {etat !== 'erreur' && <BlocRappel etat={etat} recharger={recharger} />}
           <Import principal={etat !== 'erreur' && etat.vide} />
         </>
       )}

@@ -95,6 +95,8 @@ const laisserFaire = () =>
     for (let n = 0; n < 200; n += 1) await Promise.resolve();
   });
 const revenirDansLAppli = () => act(async () => ecouteurs.forEach((ecouter) => ecouter('active')));
+/** Sans le rappel de sauvegarde (032), planifié à part. */
+const desBatteries = () => [...mockTelephone.prevues.values()].filter(({ identifier }) => identifier.startsWith('rappel-batterie:'));
 /** De la plus proche à la plus lointaine : l'identifiant finit par le moment. */
 const prevues = (type: 'stockage' | 'gonflee') =>
   [...mockTelephone.prevues.values()]
@@ -224,7 +226,7 @@ describe('bouton de charge', () => {
     muet.mockRestore();
     await act(async () => jest.advanceTimersByTime(31_000));
     await laisserFaire();
-    expect(mockTelephone.prevues.size).toBe(0);
+    expect(desBatteries().length).toBe(0);
   });
 
   it('rappels en échec : la charge reste, et l’échec est dit après la confirmation', async () => {
@@ -273,7 +275,7 @@ describe('bouton de charge', () => {
     await ouvrirEcran(`/batteries/${id}`);
     await waitFor(() => expect(prevues('stockage')).toHaveLength(7));
     await appuyer(PLUS);
-    await waitFor(() => expect(mockTelephone.prevues.size).toBe(0));
+    await waitFor(() => expect(desBatteries().length).toBe(0));
     passer(1500);
     await appuyer(commun.annuler);
     await waitFor(() => expect(prevues('stockage')).toHaveLength(7));
@@ -296,7 +298,7 @@ describe('bouton de charge', () => {
     expect((await donnees.depots.batteries.lire(id))!.etat).toBe(etat);
     expect(new Set(prevues('stockage').map(({ body }) => body))).toEqual(new Set([stockage.notif.une_sans_date]));
     expect(prevues('stockage')).toHaveLength(7);
-    expect([...mockTelephone.prevues.values()].map(({ content }) => (content as { data?: unknown }).data)).toEqual(
+    expect(desBatteries().map(({ content }) => (content as { data?: unknown }).data)).toEqual(
       Array.from({ length: 7 }, () => ({ batteries: [autre] })),
     );
   });
@@ -308,14 +310,14 @@ describe('bouton de charge', () => {
     await appuyer(bat.supprimer);
     const oui = await screen.findAllByRole('button', { name: bat.supprimer });
     await fireEvent.press(oui.at(-1)!);
-    await waitFor(() => expect(mockTelephone.prevues.size).toBe(0));
+    await waitFor(() => expect(desBatteries().length).toBe(0));
   });
 
   it('bonne et gonflée chargées le même jour : deux notifications, textes exacts', async () => {
     await creer('gonflee', ilYA(0));
     await ouvrirEcran(`/batteries/${await creer()}`);
     await appuyer(stockage.marquer);
-    await waitFor(() => expect(mockTelephone.prevues.size).toBe(14));
+    await waitFor(() => expect(desBatteries().length).toBe(14));
     expect(prevues('stockage')[0]).toEqual({ title: stockage.notif.titre, body: stockage.notif.une.replace('{{jours}}', '2') });
     expect(prevues('gonflee')[0]).toEqual({ title: bat.gonflee.notif.titre, body: bat.gonflee.notif.une });
   });
