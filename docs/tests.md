@@ -159,9 +159,12 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/fichiers-expo.test.ts` | ticket 031a : adaptateur Expo sur le système de fichiers simulé d'`expo-file-system` ; partage et choix de fichier simulés |
 | `tests/sauvegarde/fichiers-revue.test.ts` | revue du 031a, logique et adaptateur ensemble : aller-retour de toutes les tables avec photo et accents, fichiers voisins intacts, limite à l'octet près, disque plein, double appui, délai avec les minuteurs de Jest, copie de l'iPhone |
 | `tests/sauvegarde/manques.test.ts` | ticket 031c : une ligne par sorte de perte et par élément, texte choisi et ordre des manques ; copie de pièce abîmée (BUG-013) |
-| `tests/i18n/textes-sauvegarde.test.ts` | ticket 031c : textes de l'écran Sauvegarde, mot pour mot |
+| `tests/i18n/textes-sauvegarde.test.ts` | tickets 031c et 031d : textes de l'export et de l'import, mot pour mot |
 | `tests/ui/sauvegarde.test.tsx` | ticket 031c, faux téléphone : date notée seulement après « Oui », manques avant le partage, double appui, départ pendant la préparation, échecs, nettoyage au démarrage, version diffusée |
 | `tests/ui/sauvegarde-revue.test.tsx` | revue du 031c : départ pendant un partage encore ouvert, réponse tardive, écran rouvert pendant la préparation, liste des manques quittée, doubles appuis, défilement remis en haut |
+| `tests/ui/import-sauvegarde.test.tsx` | ticket 031d, vraie base et faux téléphone : refus, confirmation, pertes nommées, états de batterie avant et après, mêmes manques, échec sans effet, page fermée pendant l'import, noms piégés, base illisible, notifications |
+| `tests/sauvegarde/comptes.test.ts` | ticket 031d : nombres du tableau et du bilan, fichier vide |
+| `tests/rappels/autorisation.test.ts` | ticket 031d : notifications accordées, à demander ou bloquées |
 
 `tests/jeux/sauvegardes.ts` fabrique un fichier et un téléphone à partir de la sauvegarde de référence.
 

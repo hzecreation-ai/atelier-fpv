@@ -263,7 +263,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.import.etat_autre` | même bloc (PO) | Batterie {nom} : « {ici} » ici, mais « {etat} » dans le fichier. Elle restera « {ici} » après l'import. |
 | `sauvegarde.import.etat_illisible` | même bloc (PO, ajout) | Batterie {nom} : l'appli n'arrive pas à lire son état ici. Après l'import, elle sera notée « {etat} », comme dans le fichier. Vérifie-la avant de la recharger. |
 | `sauvegarde.import.etat_gonflee_fichier` | même bloc (PO, ajout) | Batterie {nom} : gonflée dans le fichier. Elle sera notée « Gonflée » après l'import. Ne la recharge pas. |
-| `sauvegarde.perte.batterie_gonflee` | pertes | Batterie {nom}, gonflée, avec son historique. L'appli ne la connaîtra plus : ne la recharge pas. |
+| `sauvegarde.perte.batterie_gonflee` | pertes (PO, corrigé) | Batterie {nom}, gonflée, avec son historique. L'appli ne la connaîtra plus : ne la recharge pas et ne vole plus avec. |
 | `sauvegarde.perte.batterie_illisible` | pertes, après les gonflées (PO, ajout) | Batterie {nom}, avec son historique. L'appli n'arrive pas à lire son état : vérifie-la avant de la recharger. |
 | `sauvegarde.perte.batteries` | pertes | Batterie {noms}, avec son historique / Batteries {noms}, avec leur historique |
 | `sauvegarde.perte.quads` | pertes | Quad {noms}, avec ses pièces et son historique / Quads {noms}, avec leurs pièces et leur historique |
@@ -274,7 +274,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.perte.autres` | pertes (PO) | D'autres changements faits sur ce téléphone |
 | `sauvegarde.perte.rien` | à la place de la liste | Rien : tout ce qui est sur ce téléphone est aussi dans le fichier. |
 | `sauvegarde.perte.telephone_vide` | à la place de la liste | Rien : ce téléphone ne contient pas encore de données. |
-| `sauvegarde.perte.inconnue` | à la place de la liste (PO) | L'appli n'arrive pas à lire les données de ce téléphone. Elle ne peut dire ni ce que tu vas perdre, ni quelles batteries étaient notées gonflées ici. Après l'import, vérifie chaque batterie avant de la recharger. |
+| `sauvegarde.perte.inconnue` | à la place de la liste (PO) | L'appli n'arrive pas à lire les données de ce téléphone. Avant d'importer, ferme complètement l'appli, rouvre-la et réessaie. Si ça recommence, tu peux importer, mais l'appli ne peut dire ni ce que tu vas perdre, ni quelles batteries étaient notées gonflées ici. Après l'import, vérifie chaque batterie avant de la recharger. |
 | `sauvegarde.import.sauver_avant` | bouton | Sauvegarder d'abord ce téléphone |
 | `sauvegarde.import.deja_sauve` | au-dessus du bouton (PO) | Tu viens de sauvegarder ce téléphone. Garde ce fichier : c'est lui qu'il faudra importer si tu veux retrouver ces données. |
 | `sauvegarde.import.deja_sauve_incomplet` | à la place, si cette sauvegarde a des manques (PO, ajout) | Tu viens de sauvegarder ce téléphone, mais cette sauvegarde est incomplète : ce qui y manque sera perdu. Garde quand même ce fichier. |
@@ -292,7 +292,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.apres.etat_gonflee` | bilan (PO) | Batterie {nom} : laissée « Gonflée », alors que le fichier la dit « {etat} ». Ne la recharge pas. |
 | `sauvegarde.apres.etat_autre` | bilan (PO) | Batterie {nom} : laissée « {avant} », alors que le fichier la dit « {etat} ». Vérifie que c'est toujours juste. |
 | `sauvegarde.apres.etat_illisible` | bilan (PO, ajout) | Batterie {nom} : notée « {etat} », comme dans le fichier, car l'appli n'arrivait pas à lire son état d'avant. Vérifie-la avant de la recharger. |
-| `sauvegarde.apres.batterie_gonflee` | bilan (PO, ajout) | Batterie {nom} : elle était gonflée et n'est pas dans le fichier. L'appli ne la connaît plus : ne la recharge pas. |
+| `sauvegarde.apres.batterie_gonflee` | bilan (PO, corrigé) | Batterie {nom} : elle était gonflée et n'est pas dans le fichier. L'appli ne la connaît plus. Mets-la à part, ne la recharge pas et ne vole plus avec. Si une autre sauvegarde la fait revenir, choisis de nouveau « Gonflée ». |
 | `sauvegarde.apres.etat_gonflee_fichier` | bilan (PO, ajout) | Batterie {nom} : notée « Gonflée », comme dans le fichier. Ne la recharge pas. |
 | `sauvegarde.apres.batterie_illisible` | bilan (PO, ajout) | Batterie {nom} : elle n'est pas dans le fichier, et l'appli n'arrivait pas à lire son état. Vérifie-la avant de la recharger. |
 | `sauvegarde.apres.refaire` | bilan, après les états gardés (PO, ajout) | Fais une nouvelle sauvegarde : celle que tu viens d'importer ne contient pas les états gardés. |

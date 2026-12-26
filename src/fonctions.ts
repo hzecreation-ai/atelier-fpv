@@ -3,7 +3,7 @@
  *
  * Une fonction découpée en plusieurs tickets reste visible en mode développement
  * (Expo Go, pour les essais du porteur) mais cachée dans une version diffusée,
- * jusqu'à la fusion de son ticket « rendre visible » (019, 023, 030, 031d), qui passe
+ * jusqu'à la fusion de son ticket « rendre visible » (019, 023, 030), qui passe
  * sa valeur à `true` ci-dessous.
  */
 
@@ -14,7 +14,7 @@ export const VISIBLE_EN_VERSION_DIFFUSEE: Readonly<Record<Fonction, boolean>> = 
   calculateur: false, // rendue visible par le ticket 019
   atelier: false, // rendue visible par le ticket 023
   batteries: false, // rendue visible par le ticket 030
-  sauvegarde: false, // rendue visible par le ticket 031d
+  sauvegarde: false, // complète depuis le 031d ; à rendre visible après l'essai sur appareil, avec l'accord du porteur
 };
 
 /**

@@ -22,6 +22,14 @@ function tenter<T>(operation: () => T): T | undefined {
 
 const effacer = (cle: string) => tenter(() => Storage.removeItemSync(cle));
 
+/** Début de la clé de toute saisie de pièce, ajout ou modification. */
+const PREFIXE_PIECE = 'brouillon.piece.';
+const clesPieces = () => (tenter(() => Storage.getAllKeysSync()) ?? []).filter((cle) => cle.startsWith(PREFIXE_PIECE));
+
+export const aBrouillonDePiece = () => clesPieces().length > 0;
+/** Après un import : la saisie peut porter sur une pièce qui n'existe plus. */
+export const effacerBrouillonsDePiece = () => clesPieces().forEach(effacer);
+
 export interface Brouillon<S> {
   saisie: S;
   /** Ce que montrait le formulaire avant toute saisie ; absent des brouillons écrits avant cet ajout. */
