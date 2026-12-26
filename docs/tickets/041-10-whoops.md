@@ -12,7 +12,7 @@ Compléter les châssis, hélices et batteries (1S et 2S) des whoops de 65 et 75
 
 - **Batteries** : 25 en 1S, 13 en 2S.
 - **Sources** : 23 pages de fabricant, 42 de boutique.
-- **Réserves** : `poids_a_10g` 1, `poids_a_20g` 6, `poids_approche` 6.
+- **Réserves** : `poids_approche` 13.
 - **Châssis, moins que prévu** : beaucoup de pages de châssis whoop ne publient aucun poids (voir « Pièces laissées de côté »).
 
 ### Choix de saisie
@@ -104,7 +104,7 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | [iFlight Alpha A75](https://pyrodrone.com/products/iflight-alpha-a75-hd-digital-analog-whoop-frame) | 75mm | 11,3 g | `helice_conseillee_po` 1.6 ; `entraxes_pile_mm` [[25.5, 25.5]] ; `formats_camera` ['nano'] | « Weight: 11.3g (without battery) » ; « FC pattern: 25.5*25.5mm » ; « FPV cam spacing: 14mm » ; « 1.6inch whoop frames » |
 
 ### Points d'attention pour la revue
-- **Marge de ± 20 g sur des batteries de 5,5 à 33 g** (six Tattu) et de ± 10 g sur une de 6,5 g : la page l'écrit ainsi, la règle pose donc `poids_a_20g` ou `poids_a_10g`. L'avertissement paraît démesuré sur un whoop. Question au PO.
+- **Marge plus grande que la moitié du poids** : six Tattu à ± 20 g (5,5 à 33 g) et une à ± 10 g (6,5 g) portent `poids_approche` ; la marge est dans la remarque. Règle du PO, ajoutée à `docs/catalogue.md`.
 - **BETAFPV LAVA II 2S 580 et 680** : l'adresse de la page est celle de l'ancienne LAVA 550 ou 450, mais le titre, la fiche et le poids sont ceux de la LAVA II. Même chose pour la LAVA 2S 450, dont l'adresse dit 45C.
 - **BETAFPV BT2.0 1S 550** : 30C dans l'adresse, « 40C/80C » dans la fiche. 40C saisi.
 - **Tattu R-Line 2S 550 et 550 HV** : la page cite « 3 inch Toothpick size Quad, Tiny Whoop » : classées en 75 mm et 3 pouces.
@@ -112,7 +112,7 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 - **BETAFPV Air65 Champion (2,20 g)** : la boutique la vend à côté de l'édition weBLEEDfpv (2,08 g), déjà au catalogue. La remarque de cette dernière demandait si c'était la même version : ce sont deux articles. Remarque existante non modifiée.
 - **BETAFPV Meteor65 Pro II** : empattement réel de 70 mm, rangé en 65 mm comme son nom.
 - **HQProp 0,1 g (1.2x1x2)** : exactement la borne basse de plausibilité. Bornes inchangées.
-- **Test existant modifié** : `verification.test.ts` comptait 32 batteries Tattu à ± 20 g, il en compte 38.
+- **Test existant modifié** : dans `verification.test.ts`, la recherche des Tattu porte sur « à ± 20 g » ; leur nombre reste à 32. Un test vérifie la règle des marges démesurées.
 
 ### Pièces laissées de côté
 | Pièces | Raison |
@@ -127,12 +127,14 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 | Tattu R-Line 1S 500 | annoncée pour des quads de 100 à 180 mm |
 | 2S : Tattu 650 et 750 HV, CNHL 550, Auline 500, Flywoo Explorer 550, BETAFPV BT3.0 550 | aucune mention des whoops, ou annoncées pour 2 pouces : 041-12 |
 | Dogcom 1S 300, 320 et 450 en PH2.0 | même batterie, autre prise ; pages non lues |
-| HQProp 1.6x1x3 (P0456) | sans doute la « 40mm x3 » déjà présente (mêmes diamètre, pas et pales), poids différent : 0,25 et 0,28 g |
+| HQProp 1.6x1x3 (P0456) | en attente : voir la question ouverte sur la « 40mm x3 » |
 | NewBeeDrone Azi 40 mm | 1,15 g pour les quatre, pas de poids d'une seule. Azi 31 mm : aucun poids |
 | Gemfan 45 mm deux pales | poids non publié |
 
 ### À lire par le porteur
-Rien d'indispensable. Si le porteur a l'un de ces châssis, une pesée suffirait à le faire entrer : [Fractal 65](https://webleedfpv.com/products/fractal-65-frame-kit), [Fractal 75](https://webleedfpv.com/products/fractal-75-frame-kit), [Crown 75](https://webleedfpv.com/products/the-crown-fpv-75-mm-whoop-frame), [Nimble65](https://sub250.com/products/nimble65-frame), [FlyLens 75](https://newbeedrone.com/products/flywoo-flylens-75-o3-frame-kit).
+1. **Le pas de l'hélice HQProp « 40mm x3 »** (question ouverte plus bas) : [page HQProp P0328](https://www.hqprop.com/hq-ultralight-whoop-prop-40mmx3-grey-2cw2ccw-poly-carbonate-p0328.html), sinon [page de la boutique](https://webleedfpv.com/products/hq-ultralight-whoop-prop-40mmx3-1-5mm-shafts). Lire « Pitch », « Weight » et « Propeller Diameter ».
+
+Le reste n'est pas indispensable. Si le porteur a l'un de ces châssis, une pesée suffirait à le faire entrer : [Fractal 65](https://webleedfpv.com/products/fractal-65-frame-kit), [Fractal 75](https://webleedfpv.com/products/fractal-75-frame-kit), [Crown 75](https://webleedfpv.com/products/the-crown-fpv-75-mm-whoop-frame), [Nimble65](https://sub250.com/products/nimble65-frame), [FlyLens 75](https://newbeedrone.com/products/flywoo-flylens-75-o3-frame-kit).
 
 ### Accès aux sites, le 2026-12-25
 Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu avant toute page, une adresse par commande, au moins 10 s avant chaque page, aucune image. 154 demandes, dont 12 `robots.txt`. **Aucun refus**, aucune protection rencontrée ; 7 adresses inexistantes (404).
@@ -156,7 +158,19 @@ Après mise à jour avec `develop` (041-8 et 015 compris), `npm ci` refait :
 - Contre-épreuves, annulées ensuite : poids du lot de 8 saisi pour la BT2.0 1S 300, pointe de 80C saisie pour la Nitro Nectar Gold 300. Un test échoue à chaque fois.
 - **Non vérifié sur appareil** : aucun écran modifié. Photos des pages non lues, poids réels non mesurés, CI non exécutée.
 
-### Questions au PO
-1. **Marges de ± 10 et ± 20 g sur une batterie de whoop** (cinq à trente grammes) : garder l'avertissement, vrai mais démesuré ? Proposition : le garder, car c'est ce que la page annonce.
-2. **iFlight Alpha A75** : garder avec `poids_approche`, ou la retirer tant que le contenu du poids n'est pas connu ? Proposition : la garder.
-3. **HQProp 1.6x1x3** : la compter comme la « 40mm x3 » déjà présente ? Proposition : oui, pas de doublon.
+**Après les réponses du PO** : types et lint sans erreur, `npm test -- --maxWorkers=2` : **107 suites, 4 893 tests verts**. Export et `expo-doctor` non relancés.
+
+### Réponses du PO (2026-12-25) [P], appliquées
+1. **Marge supérieure à la moitié du poids** : `poids_approche` à la place du code de marge. Sept batteries changées.
+2. **iFlight Alpha A75** : gardée avec `poids_approche`. Le PO situe le quad monté entre 52 et 70 g d'après un résumé de recherche, pages non ouvertes : pas repris dans la remarque de la pièce, un résumé de recherche n'étant pas une source.
+3. **HQProp** : le PO déduit que la « 40mm x3 » du catalogue (pas 1) est en fait la 1.6x1.1x3. Correction prévue seulement si une copie de page le prouve : **ce n'est pas le cas**, rien n'est changé.
+
+### Question ouverte : HQProp « 40mm x3 »
+Les copies de pages du 041-6 et du 041-10 ont été fouillées : aucune ne contient la page P0328 ni la fiche de la boutique. Les listes de la boutique donnent seulement le nom « 40MMX3 - 1.5MM Shafts », sans pas.
+
+| Si la page P0328 écrit | Alors |
+|---|---|
+| pas 1,1 et 0,28 g | corriger la « 40mm x3 » (nom, pas, source), retirer la 1.6x1.1x3 (P0577), ajouter la 1.6x1x3 (P0456 : pas 1, 3 pales, 0,25 g) |
+| pas 1 | garder la « 40mm x3 » et la 1.6x1.1x3 ; décider pour la 1.6x1x3 |
+
+En attendant, la « 40mm x3 » et la 1.6x1.1x3 restent toutes les deux au catalogue, avec le même poids et un pas différent.
