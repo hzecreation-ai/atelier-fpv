@@ -2,7 +2,7 @@
 
 > **Validé par le porteur le 2026-12-25** : maquette, marquage de plusieurs batteries d'un coup (D30). Concerne 027b et 027c ; le 027a n'a pas d'écran.
 
-- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; 027c **revue + QA verte** (2026-12-26), **non vérifié sur appareil**
+- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; 027c **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local, **non vérifié sur appareil**
 
 | Sous-ticket | Contenu | Taille | Écran | Dépend de |
 |---|---|---|---|---|
@@ -233,3 +233,5 @@ Corrections `9ecfeb4` et textes `7ba001f` (D37) relus, `develop` réuni. Rien de
 **Hors périmètre** : « +1 cycle » et « -1 » comptent deux fois si l'écriture dure plus d'une seconde, `docs/tickets/BUG-028-second-cycle-ecriture-lente.md`.
 
 **À essayer sur le Galaxy** : la liste plus haut, d'abord la notification reçue appli fermée, avec son texte entier une fois dépliée. Le 052 reste à faire avant de donner l'appli à quelqu'un d'autre.
+
+**Suites (2026-12-26)** : M1 corrigé, la phrase est « Aucune batterie à mettre en stockage. » M2 laissé ainsi. BUG-029 à faire plus tard, priorité basse.

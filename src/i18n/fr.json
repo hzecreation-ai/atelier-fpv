@@ -424,7 +424,7 @@
       "stockees_one": "{{n}} batterie notée en stockage",
       "stockees_other": "{{n}} batteries notées en stockage",
       "vide_charger": "Aucune batterie à marquer chargée.",
-      "vide_stockage": "Aucune batterie n'est marquée chargée.",
+      "vide_stockage": "Aucune batterie à mettre en stockage.",
       "illisibles_one": "{{n}} batterie à l'état illisible n'est pas proposée. Choisis d'abord son état.",
       "illisibles_other": "{{n}} batteries à l'état illisible ne sont pas proposées. Choisis d'abord leur état."
     },
