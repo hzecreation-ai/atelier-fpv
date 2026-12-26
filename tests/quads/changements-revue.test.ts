@@ -6,7 +6,7 @@ import { creerDepots } from '@/donnees/depots';
 import { appliquerMigrations } from '@/donnees/migrations';
 import { corrigerPiece } from '@/pieces';
 import { type Changement, corrigerDivers, demonter, monterDivers, monterNouvellePiece, monterPiece } from '@/quads/changements';
-import i18n from '@/i18n';
+import { i18n } from '@/i18n';
 import { exporterSauvegarde } from '@/sauvegarde/export';
 import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 import { preparerFiche } from '@/ui/quads/fiche';
