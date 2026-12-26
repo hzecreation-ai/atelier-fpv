@@ -38,7 +38,7 @@ Exemple : 0802 Champion 28000KV en 1S, 9 A sur la fiche. Courant prudent 9 × 1,
 ### Avant et après
 Ancien et nouveau code côte à côte, catalogue 2026.12.24.
 - **Courant prudent**, 229 moteurs × 151 hélices × 4 S (1, 2, 4, 6) : seule la Gemfan 1609-4 change.
-- **Verdicts**, 46 hélices de moins de 2 pouces × 229 moteurs × 100 cartes (ESC et FC avec ESC) ou 236 batteries. Tout ce qui change était `non_comparable` : aucune alerte ajoutée ni perdue, aucun « ok » perdu.
+- **Verdicts**, 46 hélices de moins de 2 pouces × 229 moteurs × 100 cartes (ESC et FC avec ESC) ou 236 batteries, en 1S, 2S, 4S et 6S. Tout ce qui change était `non_comparable` : aucune alerte ajoutée ni perdue, aucun « ok » perdu.
 
 | Contrôle | « ok » nouveaux | restent « non vérifié », `non_verifie_helice` |
 |---|---|---|
