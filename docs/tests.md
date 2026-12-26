@@ -85,6 +85,15 @@ Tests longs (BUG-010) :
 | `src/catalogue/verification.test.ts` | complété : valeur peu plausible par catégorie, champ et rôles |
 | `tests/i18n/textes-catalogue.test.ts` | complété : §5.2 de la maquette |
 
+### Composer un build (ticket 015)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/builds.test.tsx` | dans la vraie appli : liste, build neuf effacé ou gardé, nom, copie, suppression ; choix, remplacement, retrait et « Annuler » dans les 9 rôles ; rôles intégrés et doublons ; divers ; pièces introuvables, retirées ou non lues |
+| `tests/ui/builds-limites.test.tsx` | revue : appuis répétés, retours pendant un enregistrement, « Annuler » depuis la liste, échecs, pièce introuvable sous une carte tout-en-un. Les deux `it.failing` sont les défauts 1 et 2 de la revue, à passer en `it` une fois corrigés |
+| `tests/donnees/builds-composer.test.ts` | copie complète, effacement des seuls builds vides, « Annuler » dans la base |
+| `src/ui/builds/roles.test.ts`, `src/ui/builds/dates.test.ts` | état de chaque rôle ; dates de la liste et noms provisoires |
+| `tests/i18n/textes-builds.test.ts` | textes du §5.3 de la maquette |
+
 ### Base de données locale (ticket 009)
 Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` avec identifiants et heure prévisibles).
 
@@ -124,6 +133,14 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/doublons-revue.test.ts` | revue de BUG-004 : 4 000 fichiers de doublons au hasard comparés à une règle écrite à part, codes presque identiques, `__proto__` dans chaque identifiant et chaque renvoi |
 | `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
 | `tests/sauvegarde/revue-robustesse.test.ts` | tests de la revue : 150 bases au hasard remplies en SQL direct (aller-retour, puis mêmes actions et mêmes rappels des deux côtés), chaque champ de chaque ligne avec 24 valeurs abîmées, 500 fichiers à plusieurs défauts (base relue après chaque import), panne à chaque étape de l'import, fichiers hostiles, valeurs figées de la version 1 (catégories, caractéristiques, rôles, styles, états) : **ne jamais en retirer** ; remarques I1 et M1 de la revue, corrigées par BUG-004 |
+| `tests/sauvegarde/etats-prudents.test.ts` | 031b : les 16 cas d'état par identifiant et par code de QR, deux batteries pour une, état illisible, gonflée dans le fichier, gonflée ou illisible disparue, historique, date de sauvegarde effacée, import répété, changement de dernière minute, panne à chaque étape, base illisible |
+| `tests/sauvegarde/comparaison.test.ts` | 031b : pertes nommées, cycles, chaque champ modifié un par un, photo, téléphone vide, aucune perte ou base illisible |
+| `tests/sauvegarde/comparaison-revue.test.ts` | revue du 031b : 1 200 imports au hasard comparés à la base avant et après (états, pertes, date), doublons contradictoires, retirée puis « Bonne », panne à chaque étape avec un état gardé |
+| `tests/sauvegarde/fichiers.test.ts` | ticket 031a, faux téléphone en mémoire : export préparé, partagé une ou plusieurs fois ou abandonné, puis relu et importé, limite en octets, délai avant effacement, pannes, choix annulé ou refusé, restes d'un arrêt brutal, une seule opération à la fois |
+| `tests/sauvegarde/fichiers-expo.test.ts` | ticket 031a : adaptateur Expo sur le système de fichiers simulé d'`expo-file-system` ; partage et choix de fichier simulés |
+| `tests/sauvegarde/fichiers-revue.test.ts` | revue du 031a, logique et adaptateur ensemble : aller-retour de toutes les tables avec photo et accents, fichiers voisins intacts, limite à l'octet près, disque plein, double appui, délai avec les minuteurs de Jest, copie de l'iPhone |
+
+`tests/jeux/sauvegardes.ts` fabrique un fichier et un téléphone à partir de la sauvegarde de référence.
 
 Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans plusieurs fuseaux, avec la méthode ci-dessous (ticket 035) et les arguments `tests/sauvegarde -t "nom du fichier"`.
 
@@ -159,7 +176,7 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/regles-2-3-pouces.test.ts` | 270 résultats des autres tailles identiques à ceux d'avant le lot ; fourchette et note de 2 à 3 pouces, et leurs limites ; repères KV en 4S, « non vérifié » ailleurs |
-| `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles |
+| `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles ; fait pour trois lignes, 1,8 pouce en 1S, 2S et 3S (BUG-016), puis pour le KV de 1,2, 1,38, 1,77 et 1,8 pouce (BUG-018) |
 | `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
 | `tests/ui/mes-pieces.test.tsx` | complété : une pièce ajoutée, sans taille, reste visible en 2,5 pouces et ne fait proposer aucune taille de plus |
 | `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
@@ -221,6 +238,17 @@ Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 
 
 Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sans effet. Passer par Node :
 `node -e "process.env.TZ='America/Los_Angeles'; require('child_process').spawnSync(process.execPath, ['node_modules/jest/bin/jest.js', 'src/domaine/batteries'], { stdio: 'inherit' })"`
+
+### Planification des rappels (ticket 027a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/rappels/replanification.test.ts` | de la base (sql.js) à un faux téléphone : textes, réglage, stockage, autorisation, état illisible, heure corrigée, appels simultanés, échecs |
+| `tests/rappels/telephone.test.ts` | adaptateur expo-notifications ; canal Android créé avant toute planification, coupé seul ; replanification au lancement et au retour au premier plan, sans demander l'autorisation |
+| `tests/rappels/expo-go.test.ts` | charger expo-notifications dans Expo Go sur Android (simulé) ne lève aucune erreur |
+| `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
+| `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
+
+Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
 
 ### Catalogue (ticket 005)
 | Fichier | Ce qui est vérifié |
@@ -296,6 +324,30 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
 
+### Whoops de 65 et 75 mm (ticket 041-10)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés ; repère KV des hélices de 35 et 45 mm vendues en pouces arrondis (BUG-016), « ok » retirés à 35, 40 et 45 mm (BUG-018) ; chaque châssis « ok » avec l’hélice de sa taille, écrite des deux façons (BUG-017) ; en 2S, un moteur annoncé 1S reste signalé par le contrôle des éléments |
+| `tests/domaine/kv-whoops-revue.test.ts` | revue du BUG-016 : au centième de pouce, seuls 1,4 et 1,8 changent de ligne KV ; hélice du pilote, du formulaire au contrôle ; moteur 1S en 2S toujours rouge |
+| `tests/domaine/whoops-regles-revue.test.ts` | revue des BUG-017 et BUG-018 : règles du PO réécrites sans le code testé, comparées à chaque centième de pouce ; KV de 0,8 à 1,81 pouce en 1S à 6S, hélice et châssis de 0,8 à 2,2 pouces, unités comprises |
+| `src/catalogue/verification.test.ts` (041-10) | marge publiée supérieure à la moitié du poids : `poids_approche`, jamais le code de marge |
+
+### Moteurs 5 pouces (ticket 041-8)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-5-pouces.test.ts` | poids et sommes de chaque tableau de poussée ; moteurs sans tableau : poussée manquante, temps de vol par le repli ; courant maximal refusé (sous l'essai, recopié, à confirmer) : absent, ESC et batterie « non vérifiés » ; un calcul complet et un calcul sur deux points |
+
+### Moteurs 3,5 pouces et whoops (ticket 041-9)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-35-whoops.test.ts` | poids, S, hélice et sommes de chaque tableau de poussée ; courant, entraxe et S de ces moteurs ; KV égal à celui du nom, pour tout le catalogue ; moteurs sans tableau : valeurs publiées, données volontairement absentes (courant, entraxe, S) et contrôles « non vérifiés » ; points et fiche écartés ; un rapport en 3,5 pouces et un en whoop |
+
+### Moteurs 2 à 3 pouces (ticket 041-13)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` | tailles, poids, courant, entraxe et S de chaque moteur ; données volontairement absentes et contrôles « non vérifiés » ; essais calculés du F2203.5 3550KV refusés ; classe 2 pouces ajoutée à cinq moteurs ; « /3″ » de GEPRC lu comme 3 secondes ; aucun essai du catalogue copié d'un autre à un facteur près |
+| `tests/ui/catalogue.test.tsx` | filtre 3, 2,5 et 2 pouces sur le vrai catalogue : libellés, compte, moteur présent et moteur absent |
+
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -313,8 +365,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/compatibilite-exemples-po.test.ts` | les 26 exemples du PO pour les contrôles 2, 3, 5 et 8, puis ceux de sa réponse à la revue (plusieurs batteries, tableau sans plein gaz) |
-| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles |
-| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre |
+| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles ; whoops comparés et écrits en mm, 1 mm de trop jamais « ok » de 20 à 60 mm (BUG-017) |
+| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre ; pouces arrondis des whoops lus 31, 35, 40 ou 45 mm, à 0,8 mm au plus (BUG-016) ; pas de « ok » tiré d'une hélice plus petite, moteurs 06xx et 07xx avec 36 à 40 mm, KV très élevé en 2S et 3S avec 31 à 35 mm (BUG-018) |
 | `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
 | `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée, prévue pour moins de S ou essayée seulement à moins de S, BUG-008), minimum, S illisible ; tableaux abîmés |
 | `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle, et le cas hors catalogue du BUG-008 ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |

@@ -72,6 +72,8 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 ### Revue + QA de la partie a (2026-12-25)
 **Verdict : vert pour tout sauf le repère KV. Fusion non validée** : le PO revoit les seuils 1 300 / 1 600 après la remarque du porteur (des 7 pouces longue distance en 1 500 KV existent et sont bien choisis). Complément à relire. Ces deux seuils ne sont pas comptés comme défaut.
 
+**Levé le 2026-12-26** : le porteur a validé 1 300 / 1 600 (D36), après vérification des fiches de fabricants. La réserve ci-dessus ne bloque plus.
+
 **Autres tailles inchangées** (ma propre comparaison, code de `develop` contre code du lot)
 - Catalogue : 87 moteurs × 126 hélices × 3 choix de batterie, soit 394 632 résultats (temps dans les 3 styles, 8 contrôles, poussée/poids), 0 écart.
 - Diamètres de 0,5 à 10 pouces au centième, 1S à 8S et 12S : seul le contrôle KV change, en 6S seulement, de 6,8 à 7,2 pouces.

@@ -166,7 +166,23 @@ describe('catalogue livré avec l’appli', () => {
     expect(reservees).toHaveLength(32);
     expect(reservees.every((p) => p.categorie === 'batterie' && p.marque === 'Tattu')).toBe(true);
     // Une remarque « ± 20 g » ajoutée plus tard sans son code doit être vue.
-    expect(pieces.filter((p) => p.source.remarque?.includes('± 20 g'))).toEqual(reservees);
+    // Seule exception : la marge démesurée, vérifiée par le test suivant.
+    const annoncees = pieces.filter(({ source: { remarque } }) => remarque?.includes('± 20 g') && !remarque.includes('plus de la moitié du poids'));
+    expect(annoncees).toEqual(reservees);
+  });
+
+  // Règle du PO (041-10) : « à 20 g près » sur une batterie de 6 g n'aide pas le pilote.
+  it('remplace le code de marge par « poids_approche » quand la marge dépasse la moitié du poids', () => {
+    const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
+    const demesurees = pieces.filter((p) => {
+      const marge_g = Number(/± (\d+) g/.exec(p.source.remarque ?? '')?.[1] ?? 0);
+      return marge_g >= 10 && marge_g > p.poids_g / 2;
+    });
+    expect(demesurees).toHaveLength(7);
+    for (const { id, source } of demesurees) {
+      expect([id, source.reserves]).toEqual([id, ['poids_approche']]);
+      expect(source.remarque).toContain('plus de la moitié du poids');
+    }
   });
 
   it.each([10, 15])('pose « poids_a_%ig » sur les pièces dont la remarque dit cette marge, et sur aucune autre', (marge) => {
