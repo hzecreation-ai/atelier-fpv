@@ -61,7 +61,7 @@ function Actions({ prete, recharger, onRetiree }: PropsActions) {
   const [echec, setEchec] = useState(false);
   const enCours = useRef(false);
   const { id, retiree } = prete.piece;
-  const modifier = () => router.push(lienModifier(id));
+  const modifier = () => router.navigate(lienModifier(id));
 
   const retirer = async () => {
     if (enCours.current) return; // deux appuis feraient deux retours en arrière

@@ -25,8 +25,8 @@ export function ListeMontee({ id, pieces, onRetirer }: Props) {
   const avant = pieces.slice(0, batterie);
   const apres = pieces.slice(batterie);
   const ouvrir = (rang: RangPiece) => {
-    if (rang.etat === 'vide' || rang.etat === 'integre') return () => router.push(lienChoisirPour(id, rang.role));
-    return rang.role && (() => router.push(lienMontee(id, rang.cle)));
+    if (rang.etat === 'vide' || rang.etat === 'integre') return () => router.navigate(lienChoisirPour(id, rang.role));
+    return rang.role && (() => router.navigate(lienMontee(id, rang.cle)));
   };
   const ranger = (rangs: readonly RangPiece[], suite: boolean) =>
     rangs.map((rang, index) => (
@@ -44,7 +44,7 @@ export function ListeMontee({ id, pieces, onRetirer }: Props) {
       <RangAjouterDivers
         premier={!pieces.some(({ role }) => role === 'divers')}
         filet={!aDoublon(avant.at(-1))}
-        onPress={() => router.push(lienDiversQuad(id))}
+        onPress={() => router.navigate(lienDiversQuad(id))}
       />
       {ranger(apres, true)}
     </View>

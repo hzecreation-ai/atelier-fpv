@@ -47,7 +47,7 @@ export default function ResistanceInterne() {
       retour={<BoutonNavigation icone="chevron-left" texte={batterie?.numero ?? t('bat.liste.titre')} onPress={retourner} />}
       pied={
         batterie && estProposable(batterie.etat) && typeof mesures.etat === 'object' ? (
-          <Bouton texte={t('bat.ri.ajouter')} onPress={() => router.push(lienAjouterMesure(id))} />
+          <Bouton texte={t('bat.ri.ajouter')} onPress={() => router.navigate(lienAjouterMesure(id))} />
         ) : undefined
       }
     >

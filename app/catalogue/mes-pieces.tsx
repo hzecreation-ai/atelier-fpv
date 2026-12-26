@@ -26,7 +26,7 @@ export default function MesPieces() {
   const retourner = useRetour('/plus/catalogue');
   const { etat, recharger } = usePieces();
   const pieces = typeof etat === 'object' && etat.pilote ? etat.pieces : undefined;
-  const ajouter = <Bouton texte={t('perso.ajouter')} onPress={() => router.push(lienAjouter('mes-pieces'))} />;
+  const ajouter = <Bouton texte={t('perso.ajouter')} onPress={() => router.navigate(lienAjouter('mes-pieces'))} />;
   const remplie = pieces !== undefined && pieces.mesPieces().length > 0;
   return (
     <Ecran

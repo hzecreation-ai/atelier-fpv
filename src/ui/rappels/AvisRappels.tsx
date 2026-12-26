@@ -70,7 +70,7 @@ export function AvisRappels({ batteries, echec }: PropsAvis) {
       {typeof delai === 'object' && delai.illisible && (
         <View>
           <DelaiNonRelu />
-          <Lien bouton texte={t('bat.rappel.reglage.choisir')} onPress={() => router.push('/plus/rappel')} />
+          <Lien bouton texte={t('bat.rappel.reglage.choisir')} onPress={() => router.navigate('/plus/rappel')} />
         </View>
       )}
       {attendus && <RappelsCoupes {...rappels} />}

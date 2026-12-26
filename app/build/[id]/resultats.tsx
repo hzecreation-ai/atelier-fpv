@@ -80,9 +80,9 @@ function Contenu({ ligneBuild, pret, retour, retourner, alertes }: Props) {
   const valider = () => {
     const ouverte = navigation.getState()?.routes.some(({ name }) => name === 'valider');
     if (ouverte) router.dismissTo(lienValider(id));
-    else router.push(lienValider(id));
+    else router.navigate(lienValider(id));
   };
-  const saisir = () => router.push(lienPoussee(id));
+  const saisir = () => router.navigate(lienPoussee(id));
   const garder = () =>
     void ecrire(async () => {
       await garderPoussee(await ouvrirDonnees(), id);
@@ -134,7 +134,7 @@ function Contenu({ ligneBuild, pret, retour, retourner, alertes }: Props) {
                 <BlocPrix prix={prix} seul={piecesAChoisir} />
               </SuiteGroupe>
             </Groupe>
-            {avecChiffre && <Lien bouton texte={t('cal.lien.origine')} onPress={() => router.push(lienOrigine(id))} />}
+            {avecChiffre && <Lien bouton texte={t('cal.lien.origine')} onPress={() => router.navigate(lienOrigine(id))} />}
           </View>
           <BlocCompatibilite
             compatibilite={compatibilite}
@@ -154,7 +154,7 @@ function Contenu({ ligneBuild, pret, retour, retourner, alertes }: Props) {
                 onPress={valider}
               />
             )}
-            <Bouton variante="secondaire" texte={t('build.comparer')} onPress={() => router.push(lienChoisirCompare(id))} />
+            <Bouton variante="secondaire" texte={t('build.comparer')} onPress={() => router.navigate(lienChoisirCompare(id))} />
           </View>
         </>
       )}

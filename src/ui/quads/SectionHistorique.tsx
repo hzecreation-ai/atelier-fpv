@@ -27,7 +27,7 @@ export function SectionHistorique({ id, historique: { lecture, nombre } }: { id:
       ))}
       <ChangementsIllisibles nombre={illisibles} />
       {nombre > CHANGEMENTS_DE_LA_FICHE && (
-        <Lien bouton texte={t('quad.historique.tout', { n: formaterNombre(nombre) })} onPress={() => router.push(lienHistorique(id))} />
+        <Lien bouton texte={t('quad.historique.tout', { n: formaterNombre(nombre) })} onPress={() => router.navigate(lienHistorique(id))} />
       )}
     </View>
   );

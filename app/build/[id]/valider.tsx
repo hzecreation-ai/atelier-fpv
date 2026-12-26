@@ -200,7 +200,7 @@ function PiecesARegler({ pret, refTitre }: Pick<BuildOuvert, 'pret'> & { refTitr
               bouton
               texte={t('build.choisir')}
               lecture={t('build.choisir.a11y', { role: nomDe(role) })}
-              onPress={() => router.push(lienChoisir(id, role))}
+              onPress={() => router.navigate(lienChoisir(id, role))}
             />
             <Lien
               bouton
@@ -262,7 +262,7 @@ function ResumeValidation({ pret }: Pick<BuildOuvert, 'pret'>) {
             <Lien
               bouton
               texte={t(alerte ? 'quad.valider.voir_alertes' : 'quad.valider.voir_controles')}
-              onPress={() => router.push(lienAlertes(pret.build.id))}
+              onPress={() => router.navigate(lienAlertes(pret.build.id))}
             />
           )}
         </SuiteGroupe>

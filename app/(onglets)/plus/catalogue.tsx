@@ -39,7 +39,7 @@ function Contenu({ pieces, pilote, onReessayer }: PiecesLues & { onReessayer: ()
   const [recherche, setRecherche] = useState('');
   const cherche = recherche.trim() !== '';
   const sections = cherche ? resultatsParCategorie(pieces, recherche) : [];
-  const ajouter = () => router.push(lienAjouter('accueil', recherche));
+  const ajouter = () => router.navigate(lienAjouter('accueil', recherche));
   return (
     <SectionList
       sections={sections}
@@ -86,7 +86,7 @@ function Categories({ pieces, pilote }: Pick<PiecesLues, 'pieces' | 'pilote'>) {
             key={categorie}
             filet
             lecture={`${nom}, ${t('cat.nombre', { count: nombre })}`}
-            onPress={() => router.push({ pathname: '/catalogue/[categorie]', params: { categorie } })}
+            onPress={() => router.navigate({ pathname: '/catalogue/[categorie]', params: { categorie } })}
             gauche={<Texte>{nom}</Texte>}
             droite={<Texte couleur="texte2">{nombre}</Texte>}
           />
@@ -104,7 +104,7 @@ function MesPieces({ nombre }: { nombre?: number }) {
   return (
     <Rang
       lecture={nombre === undefined ? titre : `${titre}, ${t('cat.nombre', { count: nombre })}`}
-      onPress={() => router.push('/catalogue/mes-pieces')}
+      onPress={() => router.navigate('/catalogue/mes-pieces')}
       gauche={<Texte fort>{titre}</Texte>}
       droite={nombre === undefined ? undefined : <Texte couleur="texte2">{nombre}</Texte>}
     />

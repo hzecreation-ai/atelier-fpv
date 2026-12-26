@@ -56,7 +56,7 @@ function Contenu({ pieces, pilote, categorie, onReessayer }: PropsContenu) {
   };
   const liste = piecesDeCategorie(pieces, categorie, recherche, taille);
   const cherche = recherche.trim() !== '';
-  const ajouter = () => router.push(lienAjouter(categorie, recherche));
+  const ajouter = () => router.navigate(lienAjouter(categorie, recherche));
   return (
     <FlatList
       data={liste}
