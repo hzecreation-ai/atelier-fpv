@@ -147,6 +147,18 @@ export const HEURES_FUTUR_TOLEREES = 24;
  */
 export const JOURS_CHARGE_AFFICHES_MAX = 60;
 
+/** Rappel de sauvegarde [P] (SAV-3, ticket 032) : jours après la dernière, puis entre deux rappels. */
+export const JOURS_AVANT_RAPPEL_SAUVEGARDE = 30;
+
+/** Heure locale du rappel de sauvegarde [P], de 0 à 23. */
+export const HEURE_RAPPEL_SAUVEGARDE = 18;
+
+/**
+ * Rappels de sauvegarde planifiés d'avance : environ un an sans ouvrir l'appli. Avec ceux des batteries, 7 de stockage
+ * et 7 de gonflées, on reste loin des 64 notifications en attente de l'iPhone.
+ */
+export const RAPPELS_SAUVEGARDE_PLANIFIES = 12;
+
 /** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
 export const CHIFFRES_NUMERO_BATTERIE = 2;
 

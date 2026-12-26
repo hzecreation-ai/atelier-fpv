@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import { estVisible } from '@/fonctions';
 import { nettoyerPhotos, viderCachePhotos } from '@/photos';
 import { suivreOuvertures } from '@/rappels';
+import { suivreOuverturesSauvegarde } from '@/rappels/sauvegarde';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 import { FournisseurConfirmation } from '@/ui/Confirmation';
 import { FournisseurPieces } from '@/ui/pieces/usePieces';
@@ -63,6 +64,7 @@ function Navigation() {
     SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});
   }, [couleurs.fond]);
   useEffect(suivreOuvertures, []);
+  useEffect(suivreOuverturesSauvegarde, []);
 
   return (
     <ThemeProvider

@@ -318,6 +318,9 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
 | `tests/rappels/ecartees.test.ts` | ticket 052 : batterie écartée retirée des anciens rappels avant de lire la base ; refus ou silence à chaque étape ; écriture en retard ; arrêt après chaque opération ; rappels sans liste ; import ; 840 gestes au hasard avec pannes et arrêts |
 | `tests/rappels/ecartees-revue.test.ts` | revue du 052 : 400 suites au hasard, départ fixe, avec refus, silence, retard ou arrêt à chaque lecture et écriture, import et notifications coupées ; batterie ajoutée pendant un import, durée de la perte ; ouverture sur une base illisible |
+| `src/domaine/sauvegarde/rappel.test.ts` | ticket 032 : échéance, changements d'heure, avant et après 18 h, date absente, future ou illisible, pas de relance entre deux, « À faire » et « À refaire » |
+| `tests/rappels/sauvegarde.test.ts` | ticket 032 : de la base au téléphone simulé, à côté des rappels de batteries sans jamais y toucher ; nombre total ; refus, silence, écriture en retard |
+| `tests/ui/rappel-sauvegarde.test.tsx` | ticket 032, dans la vraie appli : réglage, autorisation, redémarrage, onglet Plus, rappel touché, version diffusée |
 
 Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
 

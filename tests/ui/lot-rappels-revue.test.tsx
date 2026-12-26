@@ -196,7 +196,8 @@ it('une du lot devient gonflée, puis « Annuler » : elle revient dans son rapp
   await appuyer('Marquer 2 batteries en stockage');
   await titre(bat.liste.titre);
   await laisserFaire();
-  expect(mockPrevues.size).toBe(0);
+  // Le rappel de sauvegarde (032) reste, lui.
+  expect([...mockPrevues.keys()].filter((id) => id.startsWith('rappel-batterie:'))).toEqual([]);
   await donnees.depots.batteries.changerEtat(a, 'gonflee');
   noterEtat(a, 'gonflee');
   passerDelaiAnnuler();

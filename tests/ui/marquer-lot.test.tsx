@@ -421,7 +421,7 @@ describe('rappel touché', () => {
   });
 
   it('autre notification, version diffusée ou téléphone sans cette fonction : l’appli s’ouvre normalement', async () => {
-    mockTelephone.derniere = { notification: { request: { identifier: 'rappel-sauvegarde:1' } } };
+    mockTelephone.derniere = { notification: { request: { identifier: 'autre:1' } } };
     await ouvrirEcran('/');
     await laisserFaire();
     expect(ecrans()).toEqual(['(onglets)']);

@@ -4,7 +4,8 @@ import { AppState, Platform, type AppStateStatus } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { replanifierRappels, suivreOuvertures } from '@/rappels';
-import { CANAL_RAPPELS, planificateurExpo } from '@/rappels/planificateurExpo';
+import { lireAutorisation } from '@/rappels/autorisation';
+import { CANAL_RAPPELS, CANAL_SAUVEGARDE, planificateurExpo, planificateurSauvegarde } from '@/rappels/planificateurExpo';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
 
@@ -73,12 +74,32 @@ it.each([
   expect(await planificateurExpo.lister()).toEqual([{ id: 'a', batteries: null }]);
 });
 
+it('rappel de sauvegarde (032) : son canal, sans donnée ajoutée', async () => {
+  const moment = new Date('2026-01-03T18:00:00Z');
+  await planificateurSauvegarde.planifier({ id: 's', titre: 'T', corps: 'C', moment });
+  expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
+    identifier: 's',
+    content: { title: 'T', body: 'C' },
+    trigger: { type: 'date', date: moment, channelId: CANAL_SAUVEGARDE },
+  });
+});
+
 describe('canal Android', () => {
   const canal = (importance: number | null) =>
     jest
       .mocked(Notifications.setNotificationChannelAsync)
       .mockResolvedValue(importance === null ? null : ({ importance } as Notifications.NotificationChannel));
   beforeEach(() => void jest.replaceProperty(Platform, 'OS', 'android'));
+
+  it('un canal par sorte de rappel : couper l’un ne coupe pas l’autre (032)', async () => {
+    permission({ granted: true, canAskAgain: true });
+    jest
+      .mocked(Notifications.setNotificationChannelAsync)
+      .mockImplementation(async (id) => ({ importance: id === CANAL_RAPPELS ? 2 : 6 }) as Notifications.NotificationChannel);
+    expect(await lireAutorisation()).toBe('bloquee');
+    expect(await lireAutorisation('sauvegarde')).toBe('accordee');
+    expect(Notifications.setNotificationChannelAsync).toHaveBeenLastCalledWith(CANAL_SAUVEGARDE, { name: 'Rappel de sauvegarde', importance: 6 });
+  });
 
   it.each([
     ['ouvert', 6, true, true],
