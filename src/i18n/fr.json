@@ -268,6 +268,9 @@
       "marquer": "Marquer chargée",
       "marquee_stockage": "Mise en stockage"
     },
+    "rappel": {
+      "canal": "Rappels batteries"
+    },
     "gonflee": {
       "notif": {
         "titre": "Batterie gonflée : ne plus utiliser",
@@ -383,7 +386,8 @@
       "source_perso": "Valeurs entrées par toi.",
       "source_ouvrir": "Voir la source ({{site}})",
       "corriger": "Corriger cette pièce",
-      "retiree": "Cette pièce n'est plus proposée dans le catalogue. Les builds qui l'utilisent la gardent."
+      "retiree": "Cette pièce n'est plus proposée dans le catalogue. Les builds qui l'utilisent la gardent.",
+      "voir.a11y": "Voir la fiche de {{nom}}"
     },
     "reserve": {
       "s_max_deduit": "Nombre d'éléments maximal déduit de l'essai ou de la batterie cités par le fabricant.",
@@ -516,6 +520,117 @@
     "retiree": "Pièce retirée",
     "correction_ignoree": "Les caractéristiques que tu as corrigées ne peuvent pas être utilisées : l'appli prend celles du catalogue. Ton poids et ton prix, si tu les as changés, sont gardés.",
     "correction_ignoree.aide": "Les caractéristiques que tu avais corrigées ne peuvent pas être utilisées : celles du catalogue sont affichées. Entre à nouveau tes valeurs si besoin. Enregistrer efface les anciennes."
+  },
+  "build": {
+    "nouveau": "Nouveau build",
+    "nom_provisoire": "Build du {{date}}",
+    "nom_provisoire_n": "Build du {{date}} ({{n}})",
+    "nom_copie": "{{nom}} (copie)",
+    "modifie_aujourdhui": "Modifié aujourd'hui à {{heure}}",
+    "modifie_hier": "Modifié hier",
+    "modifie_le": "Modifié le {{date}}",
+    "erreur": "Impossible d'afficher tes builds. Réessaie.",
+    "role": {
+      "chassis": "Châssis",
+      "moteur": "Moteurs",
+      "helice": "Hélices",
+      "fc": "FC",
+      "esc": "ESC",
+      "batterie": "Batterie",
+      "camera": "Caméra",
+      "vtx": "VTX",
+      "recepteur": "Récepteur",
+      "divers": "Divers"
+    },
+    "a_choisir": "À choisir : {{roles}}",
+    "a_choisir_nombre": "À choisir : {{n}} pièces",
+    "pieces_choisies": "Toutes les pièces sont choisies",
+    "choisir": "Choisir",
+    "choisir.a11y": "Choisir : {{role}}",
+    "choix": {
+      "titre": {
+        "chassis": "Choisir le châssis",
+        "moteur": "Choisir les moteurs",
+        "helice": "Choisir les hélices",
+        "fc": "Choisir le FC",
+        "esc": "Choisir l'ESC",
+        "batterie": "Choisir la batterie",
+        "camera": "Choisir la caméra",
+        "vtx": "Choisir le VTX",
+        "recepteur": "Choisir le récepteur"
+      },
+      "dans_ce_build": "Dans ce build",
+      "ma_piece": "Ajouter ma pièce",
+      "valider": "Choisir pour ce build",
+      "rappel_esc": "Ta carte fait FC et ESC ? Choisis-la dans « FC » : l'ESC sera compté avec.",
+      "rappel_vtx": "Ta carte FC intègre un VTX ? Choisis-la dans « FC » : il sera compté avec.",
+      "rappel_recepteur": "Ta carte FC intègre un récepteur ? Choisis-la dans « FC » : il sera compté avec.",
+      "rappel_camera": "Ton VTX est vendu avec sa caméra ? Choisis-le dans « VTX » : elle sera comptée avec.",
+      "retirer": {
+        "chassis": "Retirer le châssis de ce build",
+        "moteur": "Retirer les moteurs de ce build",
+        "helice": "Retirer les hélices de ce build",
+        "fc": "Retirer le FC de ce build",
+        "esc": "Retirer l'ESC de ce build",
+        "batterie": "Retirer la batterie de ce build",
+        "camera": "Retirer la caméra de ce build",
+        "vtx": "Retirer le VTX de ce build",
+        "recepteur": "Retirer le récepteur de ce build"
+      }
+    },
+    "integre": "Intégré à « {{piece}} »",
+    "doublon": {
+      "esc": "« {{piece}} » intègre déjà un ESC. Les deux sont à bord : les deux poids comptent.",
+      "vtx": "« {{piece}} » intègre déjà un VTX. Les deux sont à bord : les deux poids comptent.",
+      "recepteur": "« {{piece}} » intègre déjà un récepteur. Les deux sont à bord : les deux poids comptent.",
+      "camera": "« {{piece}} » intègre déjà une caméra. Les deux sont à bord : les deux poids comptent.",
+      "retirer": "Retirer « {{piece}} »"
+    },
+    "remplace": {
+      "chassis": "Châssis remplacé",
+      "moteur": "Moteurs remplacés",
+      "helice": "Hélices remplacées",
+      "fc": "FC remplacé",
+      "esc": "ESC remplacé",
+      "batterie": "Batterie remplacée",
+      "camera": "Caméra remplacée",
+      "vtx": "VTX remplacé",
+      "recepteur": "Récepteur remplacé"
+    },
+    "retire": {
+      "chassis": "Châssis retiré",
+      "moteur": "Moteurs retirés",
+      "helice": "Hélices retirées",
+      "fc": "FC retiré",
+      "esc": "ESC retiré",
+      "batterie": "Batterie retirée",
+      "camera": "Caméra retirée",
+      "vtx": "VTX retiré",
+      "recepteur": "Récepteur retiré",
+      "divers": "Divers retiré"
+    },
+    "piece": {
+      "introuvable": "Pièce introuvable. Choisis-en une autre."
+    },
+    "divers": {
+      "aide": "Vis, sangle, antenne, GoPro…",
+      "ajouter": "Ajouter un divers",
+      "modifier": "Modifier ce divers",
+      "poids": "Poids de l'ensemble",
+      "nom_manquant": "Donne-lui un nom, par exemple « Sangle ».",
+      "valider": "Ajouter au build",
+      "enregistrer": "Enregistrer",
+      "retirer": "Retirer ce divers"
+    },
+    "menu": {
+      "renommer": "Renommer",
+      "dupliquer": "Dupliquer",
+      "supprimer": "Supprimer",
+      "a11y": "Autres actions sur ce build"
+    },
+    "supprimer": {
+      "question": "Supprimer « {{nom}} » ? C'est définitif. Tes fiches quad ne changent pas."
+    }
   },
   "atelier": {
     "liste": {

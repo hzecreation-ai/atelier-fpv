@@ -10,6 +10,8 @@ export type ChangementsPieceBuild = Partial<
   Pick<LigneBuildPiece, 'quantite' | 'libelle_divers' | 'poids_divers_g'>
 >;
 
+const SANS_LIGNE = 'NOT EXISTS (SELECT 1 FROM build_piece WHERE build_id = build.id)';
+
 export function depotBuilds({ base, nouvelId, maintenant }: Contexte) {
   const toucher = (tx: BaseSql, id: string) =>
     modifierLigne(tx, TABLES.build, id, { modifie_le: maintenant() });
@@ -28,6 +30,28 @@ export function depotBuilds({ base, nouvelId, maintenant }: Contexte) {
     async supprimer(id: string): Promise<void> {
       await base.executer('DELETE FROM build WHERE id = ?', [id]);
     },
+    /** Efface un build quitté sans rien dedans et sans autre nom que `nom` ; sinon, ne fait rien. */
+    async supprimerSiVide(id: string, nom: string): Promise<void> {
+      await base.executer(`DELETE FROM build WHERE id = ? AND nom = ? AND ${SANS_LIGNE}`, [id, nom]);
+    },
+    /** Builds créés puis jamais touchés : l'appli s'est arrêtée avant que leur écran ne les efface. */
+    async supprimerJamaisTouches(): Promise<void> {
+      await base.executer(`DELETE FROM build WHERE modifie_le = cree_le AND ${SANS_LIGNE}`);
+    },
+    /** Copie le build et toutes ses lignes ; seuls changent les identifiants, le nom et les dates. */
+    dupliquer: (id: string, nom: string): Promise<LigneBuild> =>
+      base.transaction(async (tx) => {
+        const build = await exigerParId(tx, TABLES.build, id);
+        const lignes = await lireLignes(tx, TABLES.buildPiece, 'WHERE build_id = ? ORDER BY rowid', [id]);
+        const cree_le = maintenant();
+        // Une milliseconde d'écart : la copie d'un build vide n'est pas un build jamais touché.
+        const modifie_le = new Date(Date.parse(cree_le) + 1).toISOString();
+        const copie = await inserer(tx, TABLES.build, { ...build, id: nouvelId(), nom, cree_le, modifie_le });
+        for (const ligne of lignes) {
+          await inserer(tx, TABLES.buildPiece, { ...ligne, id: nouvelId(), build_id: copie.id });
+        }
+        return copie;
+      }),
 
     /** Nombre de builds qui utilisent une pièce ; un renvoi vers sa correction (fichier modifié à la main) compte aussi. */
     async compterAvecPiece(refType: RefType, refId: string): Promise<number> {
@@ -41,6 +65,8 @@ export function depotBuilds({ base, nouvelId, maintenant }: Contexte) {
 
     listerPieces: (buildId: string) =>
       lireLignes(base, TABLES.buildPiece, 'WHERE build_id = ? ORDER BY rowid', [buildId]),
+    /** Lignes de tous les builds, en une seule requête, pour leur liste. */
+    listerToutesPieces: () => lireLignes(base, TABLES.buildPiece, 'ORDER BY rowid'),
     /** Pose une pièce : remplace celle du même rôle, sauf les « divers » qui s'ajoutent. */
     poserPiece: (buildId: string, piece: NouvellePieceBuild): Promise<LigneBuildPiece> =>
       base.transaction(async (tx) => {
@@ -50,6 +76,18 @@ export function depotBuilds({ base, nouvelId, maintenant }: Contexte) {
           await tx.executer('DELETE FROM build_piece WHERE build_id = ? AND role = ?', [buildId, piece.role]);
         }
         return inserer(tx, TABLES.buildPiece, { ...piece, id: nouvelId(), build_id: buildId });
+      }),
+    /**
+     * Remet une ligne telle qu'elle était, à la place de celle qui occupe son rôle (« Annuler »). Sa référence
+     * n'est pas vérifiée : une pièce déjà introuvable doit pouvoir revenir aussi.
+     */
+    remettrePiece: (ligne: LigneBuildPiece): Promise<void> =>
+      base.transaction(async (tx) => {
+        await toucher(tx, ligne.build_id);
+        if (ligne.role !== 'divers') {
+          await tx.executer('DELETE FROM build_piece WHERE build_id = ? AND role = ?', [ligne.build_id, ligne.role]);
+        }
+        await inserer(tx, TABLES.buildPiece, ligne);
       }),
     modifierPiece: (pieceId: string, changements: ChangementsPieceBuild): Promise<void> =>
       base.transaction(async (tx) => {
