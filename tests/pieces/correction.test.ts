@@ -8,6 +8,25 @@ const lue = (piece: object): PieceCatalogue => creerCatalogue([fichierFictif([pi
 const moteur = (changements: object = {}, caracteristiques: object = {}) => lue(moteurFictif(changements, caracteristiques));
 const chassis = (caracteristiques: object) => lue(pieceMinimale('chassis', { caracteristiques }));
 
+describe('type de batterie (ticket 041-14b)', () => {
+  const batterie = (caracteristiques: object) => lue(pieceMinimale('batterie', { caracteristiques }));
+  const sansType = batterie({ s: 6 });
+  const liIon = batterie({ s: 6, chimie: 'li_ion' });
+
+  it('type corrigé : gardé et appliqué ; absent ou égal au catalogue : aucune correction', () => {
+    const { caracteristiques } = extraireCorrection(sansType, { caracteristiques: { s: 6, chimie: 'li_ion' } });
+    expect(caracteristiques).toEqual({ chimie: 'li_ion' });
+    expect(appliquerCorrection(sansType, { caracteristiques }).piece.caracteristiques).toEqual({ s: 6, chimie: 'li_ion' });
+    expect(extraireCorrection(liIon, { caracteristiques: { s: 6 } }).caracteristiques).toEqual({});
+    expect(extraireCorrection(liIon, { caracteristiques: { chimie: 'li_ion' } }).caracteristiques).toEqual({});
+  });
+
+  it('type inconnu : correction refusée, la pièce du catalogue reste', () => {
+    const fusion = appliquerCorrection(liIon, { caracteristiques: { chimie: 'nimh' } });
+    expect(fusion).toMatchObject({ piece: liIon, caracteristiquesRefusees: true });
+  });
+});
+
 describe('hélice de vol 3D (ticket 048)', () => {
   const helice = (caracteristiques: object) => lue(pieceMinimale('helice', { caracteristiques }));
   const vol3d = helice({ diametre_po: 5, profil_3d: true });

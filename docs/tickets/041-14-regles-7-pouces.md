@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **en revue** (2026-12-26) ; c à faire
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **à corriger** (2026-12-26, revue + QA rouge : I1) ; c à faire
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -171,6 +171,36 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 - Registre et source Molicel : déjà dans `docs/sources.md`.
 - Résultats : types, lint, expo-doctor (20/20), export Android et iOS verts ; 138 suites, 6 110 tests réussis. Neuf contre-épreuves, toutes détectées puis annulées.
 - **Non vérifié sur appareil** : rien de visible tant qu'aucune batterie n'a de type.
+
+### Revue + QA de la partie b (2026-12-26)
+**Verdict : rouge**, pour un seul point (I1), qui tient en une ligne. Le reste est vert.
+
+**Important**
+- **I1. Contrôle 5 : trop de tension, une Li-ion est moins sévère qu'une lipo.** Pièce dont la fiche ne donne que des volts : le rouge se décide sur la tension nominale. À 3,6 V au lieu de 3,7 V, il devient orange pour l'ESC, le FC et le moteur, alors que les deux batteries sont pleines à la même tension (4,2 V par élément).
+  - Exemple : batterie 7S, ESC annoncé jusqu'à 25,2 V. Lipo : rouge, « dépasse ce que la pièce accepte ». Li-ion : orange, « sort un peu », pour 29,4 V une fois pleine. Même chose en 6S sur 22 V et en 3S sur 11 V.
+  - Le code suit le tableau de la fiche : c'est la règle qui est à préciser. Aucune pièce du catalogue n'est touchée (essai de 1S à 8S) ; une pièce ajoutée ou corrigée par le pilote peut l'être.
+  - Proposition, à confirmer par le PO : du côté du maximum, garder 3,7 V pour tous les types ; 3,6 V ne sert qu'au minimum. Essayée puis annulée : tous les tests de `type-batterie.test.ts` passent. Un test est prêt, désactivé (« remarque I1 »), à activer avec la correction.
+
+**Mineur, à accepter**
+- **M1. Limite du 040** : 106 cas sur 8 646 où une Li-ion est « approchée » et une lipo « très approximative ». C'est, à la lettre, une qualité meilleure, mais **pas trompeur** : même valeur centrale, même bas, un haut plus court de 2,7 % au plus, et la note conseille le bas. Le temps d'une Li-ion n'est jamais plus long que celui d'une lipo. Rien à changer.
+
+**Pour le 016** : sa branche n'affiche que les notes du temps. Il faudra y ajouter celles de la poussée, sinon `cal.poussee.note_li_ion` ne sera jamais vue.
+
+**Vérifié**
+- Type absent ou inconnu (`nimh`, `null`) : ma propre comparaison, code de `develop` contre code du lot, sur un tiers des trios moteur × hélice × batterie du catalogue (une batterie par nombre d'éléments) : 1 739 400 résultats (poussée, poussée/poids, 3 styles, 8 contrôles), 0 écart.
+- Li-ion, mêmes builds : aucun « ok » nouveau, aucune alerte plus faible ; 6 qualités meilleures, le cas M1.
+- Contrôle 5 près du minimum : ESC, FC, VTX et moteur passent à l'orange juste au-dessus de 18 V en Li-ion et de 21 V en lipo (6S).
+- Notes et texte du contrôle 8 : mot pour mot, une seule fois ; poussée/poids sans note.
+- Plusieurs batteries : quantité 2, contrôles comme sans type. Deux types différents : impossible dans un build, la base n'accepte qu'une ligne par rôle ; dans le calcul seul, la première ligne compte.
+- `chimie` dans une pièce ajoutée ou une correction : connue, gardée après import ; inconnue, retirée et signalée ; absente, reste absente.
+
+**Fait pendant la passe** : 14 tests ajoutés, dont 4 désactivés pour I1 (contrôle 5 sur les 4 pièces, correction du type) ; deux lignes du 048 en double, identiques, retirées de `docs/sources.md`.
+
+**Contre-épreuves** : 12 sur 12 détectées, puis annulées.
+
+**Résultats** : 138 suites, 6 120 tests réussis, 4 désactivés (I1), aucun échec ; types, lint, expo-doctor (20/20), export Android et iOS verts. `reference-v1.json` non modifié.
+
+**Non vérifié sur appareil** : rien de visible dans ce lot.
 
 ---
 

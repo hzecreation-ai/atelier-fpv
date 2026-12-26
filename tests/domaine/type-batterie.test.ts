@@ -76,6 +76,35 @@ describe('contrôle 5 : plage annoncée en volts, 6S', () => {
     expect(vtx(18, 26, 'li_ion')).toEqual(OK);
   });
 
+  describe.each(['esc', 'fc', 'vtx', 'moteur'] as const)('%s, plage en volts seulement', (role) => {
+    const niveau = (tension_min_v: number, tension_max_v: number, chimie?: unknown, s = 6) => {
+      const build = buildCompatible({ batterie: { s }, [role]: { s_min: undefined, s_max: undefined, tension_min_v, tension_max_v } });
+      const large = ['esc', 'fc', 'vtx', 'moteur'].filter((r) => r !== role);
+      const lignes = build.lignes.map((l) =>
+        large.includes(l.role) && l.role !== 'divers'
+          ? { ...l, piece: { ...l.piece, caracteristiques: { ...l.piece?.caracteristiques, s_min: 1, s_max: 14 } } }
+          : l,
+      ) as LigneBuild[];
+      return controlerElements(avecChimie({ ...build, lignes }, chimie)).niveau;
+    };
+
+    it('près du minimum : une Li-ion descend à 18 V, une lipo à 21 V', () => {
+      expect([niveau(18, 27, 'li_ion'), niveau(18.1, 27, 'li_ion'), niveau(21, 27, 'li_ion')]).toEqual(['ok', 'orange', 'orange']);
+      expect([niveau(21, 27, 'lipo'), niveau(21.1, 27, 'lipo'), niveau(21, 27)]).toEqual(['ok', 'orange', 'ok']);
+    });
+
+    it('près du maximum : pleine à 25,2 V, comme une lipo', () => {
+      expect([niveau(6, 25.2, 'li_ion'), niveau(6, 25.1, 'li_ion')]).toEqual(['ok', 'orange']);
+    });
+
+    // Revue du 041-14b, remarque I1 : à activer avec la correction.
+    it.skip('trop de tension : même niveau qu’une lipo, car pleine à la même tension', () => {
+      for (const [s, max] of [[7, 25.2], [6, 22], [3, 11]]) {
+        expect([s, max, niveau(6, max, 'li_ion', s)]).toEqual([s, max, niveau(6, max, 'lipo', s)]);
+      }
+    });
+  });
+
   it('jamais un « ok » que le type absent ne donne pas', () => {
     for (let min = 10; min <= 30; min += 0.5) {
       for (let max = min; max <= 32; max += 0.5) {
