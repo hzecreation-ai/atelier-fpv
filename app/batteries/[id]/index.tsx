@@ -33,7 +33,7 @@ import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
-import { RappelsNonMisAJour } from '@/ui/rappels/RappelsNonMisAJour';
+import { useEchecEnPlace } from '@/ui/rappels/useEchecEnPlace';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -245,6 +245,7 @@ function Contenu({
   const { numero, nom, etat, chimie } = batterie;
   const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
   const aEcarter = etat === 'gonflee' || etat === 'retiree';
+  const echecRappels = useEchecEnPlace('page', [etat]);
   const type = chimie ? [t(`bat.chimie.${chimie}`)] : [];
   const description = (
     <>
@@ -270,7 +271,7 @@ function Contenu({
         </BlocEtat>
       )}
       {etat === 'retiree' && <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.retiree.resume')} />}
-      {aEcarter && <RappelsNonMisAJour />}
+      {echecRappels && <Texte>{t('bat.rappel.erreur_ecartee')}</Texte>}
       {perte !== undefined && <Texte>{perte}</Texte>}
       <View style={styles.entete}>
         <View style={[styles.identite, agrandie && styles.empile]}>

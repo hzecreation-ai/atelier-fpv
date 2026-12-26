@@ -1,7 +1,7 @@
 import { replanifierRappels } from '@/rappels';
 
 let dire: (() => void) | undefined;
-/** Avis « rappels non mis à jour » en place : pages d'une batterie écartée, liste au premier plan. */
+/** Avis « rappels non mis à jour » au premier plan : page d'une batterie écartée, ou liste. */
 const avisEnPlace = { page: 0, liste: 0 };
 
 /** Comment dire un échec au pilote ; `undefined` : plus rien n'est affiché. */
@@ -11,7 +11,7 @@ export const surEchecRappels = (action: (() => void) | undefined) => void (dire 
 export const direEchecRappels = () => dire?.();
 
 /** Tant que la page le dit elle-même, pas de bandeau : il cacherait la consigne de sécurité. Rend la fonction de fin. */
-export function direDansLaPage(ou: keyof typeof avisEnPlace = 'page'): () => void {
+export function direDansLaPage(ou: keyof typeof avisEnPlace): () => void {
   avisEnPlace[ou] += 1;
   return () => void (avisEnPlace[ou] -= 1);
 }

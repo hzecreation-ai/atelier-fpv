@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { noterCharge, type ChargeNotee } from '@/batteries/charge';
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { estProposable } from '@/domaine/batteries/etats';
 import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 import { lireAutorisation } from '@/rappels/autorisation';
 
@@ -31,16 +33,25 @@ export function BoutonCharge({ batterie, ecrire, recharger }: Props) {
   /** Délai cité par le panneau, tant qu'il est ouvert. */
   const [jours, setJours] = useState<number>();
   const dernier = useRef(-Infinity);
-  const present = useRef(true);
-  useEffect(() => {
-    present.current = true;
-    return () => void (present.current = false);
-  }, []);
+  /** La fiche reste montée sous « État » : le panneau se poserait dessus. */
+  const devant = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      devant.current = true;
+      return () => void (devant.current = false);
+    }, []),
+  );
+
+  /** Écartée depuis l'appui, d'un autre écran : plus rien ne doit couvrir sa consigne. */
+  const ecartee = async () => {
+    const lue = await (await ouvrirDonnees()).batteries.lire(batterie.id);
+    return lue !== null && !estProposable(lue.etat);
+  };
 
   const proposerRappels = async () => {
     if (lireDemande() === 'faite') return;
     const [autorisation, delai] = await Promise.all([lireAutorisation(), chargerDelai()]);
-    if (autorisation !== 'a_demander' || !present.current) return;
+    if (autorisation !== 'a_demander' || (await ecartee()) || !devant.current) return;
     // Noté à l'ouverture : appli fermée sur le panneau, il ne revient pas. La liste dit « Rappels coupés ».
     enregistrerDemande('faite');
     setJours(delai.jours);
@@ -50,18 +61,18 @@ export function BoutonCharge({ batterie, ecrire, recharger }: Props) {
     // Valeur absolue : l'heure du téléphone a pu reculer.
     if (Math.abs(Date.now() - dernier.current) < DELAI_DOUBLE_APPUI_MS) return;
     void ecrire(async () => {
-      dernier.current = Date.now();
       let notee: ChargeNotee | null;
       try {
         notee = await noterCharge(await ouvrirDonnees(), batterie);
       } catch {
-        dernier.current = -Infinity;
         confirmer(t(batterie.chargee_depuis === null ? 'bat.charge.erreur' : 'bat.stockage.erreur'));
         return;
       }
       await recharger();
+      // Depuis le changement du bouton, pas depuis l'appui : l'écriture a pu durer.
+      dernier.current = Date.now();
       if (notee === null) return;
-      confirmer(t(notee === 'chargee' ? 'bat.charge.notee' : 'bat.stockage.note'));
+      if (!(await ecartee().catch(() => false))) confirmer(t(notee === 'chargee' ? 'bat.charge.notee' : 'bat.stockage.note'));
       suivreRappels();
       // Autorisation ou délai illisibles : la charge est notée, et le panneau attendra la prochaine.
       if (notee === 'chargee') void proposerRappels().catch(() => {});

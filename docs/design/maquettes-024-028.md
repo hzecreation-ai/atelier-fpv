@@ -211,6 +211,7 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 | Charge ou stockage non noté | `bat.charge.erreur` ou `bat.stockage.erreur` ; la mention ne change pas, nouvel essai aussitôt |
 | Rappels non mis à jour | `bat.rappel.erreur`, après la confirmation en cours ; rien n'est défait |
 | Rappels non mis à jour, **gonflée ou retirée** | Pas de bandeau : `bat.rappel.erreur_ecartee` dans la page, juste sous la consigne, dans la fiche et dans « État ». Reste tant que la dernière mise à jour a échoué. Avant la ligne « valeur refusée » du 026 (PO, 2026-12-26) |
+| Consigne d'une **gonflée ou retirée** qui s'affiche | Tout message sans « Annuler » est retiré ; avec « Annuler », il finit ses 6 s. Le panneau des rappels ne s'ouvre pas : il attend une autre charge |
 | Même échec, **liste** contenant une gonflée ou une retirée | `bat.rappel.erreur_liste`, premier avis en tête, sans bandeau tant que la liste est au premier plan. Aucune gonflée ni retirée : le bandeau (PO, 2026-12-26) |
 | Autorisation illisible | `bat.rappel.inconnu` et « Ouvrir les réglages », là où « Rappels coupés » s'afficherait. Lecture en cours : rien |
 | Question du téléphone en échec | `bat.rappel.demande.erreur` |

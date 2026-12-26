@@ -48,9 +48,14 @@ const ContexteSignal = createContext<(texte: string) => void>(() => {});
 /** `signaler(texte)` : ce qui n'a pas marché après coup. Attend la fin de la confirmation affichée. */
 export const useSignaler = () => use(ContexteSignal);
 
-const ContexteRetrait = createContext<(texte: string) => void>(() => {});
+type Retirer = (texte?: string) => void;
+const ContexteRetrait = createContext<Retirer>(() => {});
 
-/** `retirer(texte)` : retire ce qui a été signalé, affiché ou en attente ; l'écran le dit désormais lui-même. */
+/**
+ * `retirer(texte)` : retire ce qui a été signalé, affiché ou en attente ; l'écran le dit désormais lui-même.
+ * `retirer()` : retire tout message sans « Annuler », il cacherait une consigne de sécurité. Avec « Annuler », il finit
+ * ses 6 s : le geste ne pourrait plus être défait.
+ */
 export const useRetirerSignal = () => use(ContexteRetrait);
 
 /** `hauteur` absente : ce pied n'est plus à l'écran. */
@@ -105,10 +110,11 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const retirer = useCallback((texte: string) => {
+  const retirer = useCallback<Retirer>((texte) => {
     setAffiche(({ message, attente }) => {
-      const reste: Affiche = { message, attente: attente === texte ? undefined : attente };
-      return message?.texte === texte ? suivant(reste) : reste;
+      const vise = (affiche?: string, annuler?: Annulation) => (texte === undefined ? !annuler : affiche === texte);
+      const reste: Affiche = { message, attente: vise(attente) ? undefined : attente };
+      return message && vise(message.texte, message.annuler) ? suivant(reste) : reste;
     });
   }, []);
 

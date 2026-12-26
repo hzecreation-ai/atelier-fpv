@@ -529,6 +529,113 @@ describe('écartée, rappels non mis à jour : dit dans la page', () => {
   });
 });
 
+describe('consigne d’une gonflée ou d’une retirée : aucun message ne la cache', () => {
+  beforeEach(() => void (mockTelephone.granted = true));
+  const choisirEtat = async (etat: EtatBatterie) => fireEvent.press(await screen.findByRole('radio', { name: bat.etat[etat] }));
+
+  it.each([
+    ['gonflee', stockage.marquer, bat.charge.notee],
+    ['retiree', stockage.marquer, bat.charge.notee],
+    ['gonflee', stockage.marquee_stockage, bat.stockage.note],
+    ['retiree', stockage.marquee_stockage, bat.stockage.note],
+  ] as const)('%s après « %s » : la confirmation part quand la consigne s’affiche', async (etat, geste, note) => {
+    await ouvrirEcran(`/batteries/${await creer(undefined, geste === stockage.marquer ? undefined : ilYA(1))}`);
+    await appuyer(geste);
+    await screen.findByText(note);
+    await appuyer(/^État, /);
+    await screen.findByRole('radio', { name: bat.etat[etat] });
+    expect(visible(note)).toBe(true);
+    await choisirEtat('a_surveiller');
+    await screen.findByText(bat.etat['a_surveiller.aide']);
+    expect(visible(note)).toBe(true);
+    await choisirEtat(etat);
+    await waitFor(() => expect(visible(note)).toBe(false));
+    expect(visible(etat === 'gonflee' ? bat.etat['gonflee.alerte'] : bat.scan.retiree.resume)).toBe(true);
+  });
+
+  it('échec de la charge, puis « Gonflée » : il part aussi', async () => {
+    await ouvrirEcran(`/batteries/${await creer()}`);
+    jest.spyOn(donnees.depots.batteries, 'marquerChargee').mockRejectedValue(new Error('panne'));
+    await appuyer(stockage.marquer);
+    await screen.findByText(bat.charge.erreur);
+    await appuyer(/^État, /);
+    await choisirEtat('gonflee');
+    await waitFor(() => expect(visible(bat.charge.erreur)).toBe(false));
+  });
+
+  it.each(['gonflee', 'retiree'] as const)('« Cycle noté », puis %s : il garde son « Annuler », qui répond', async (etat) => {
+    const id = await creer();
+    await ouvrirEcran(`/batteries/${id}`);
+    await appuyer(PLUS);
+    await screen.findByText('Cycle 1 noté');
+    await appuyer(/^État, /);
+    await choisirEtat(etat);
+    await laisserFaire();
+    expect(visible('Cycle 1 noté')).toBe(true);
+    passer(1000);
+    await appuyer(commun.annuler);
+    // Réponse à un appui fait devant la consigne : elle s'affiche.
+    expect(await screen.findByText(bat.fiche.cycle_retire)).toBeTruthy();
+    expect((await donnees.depots.batteries.lire(id))!.etat).toBe(etat);
+  });
+
+  it('gonflée notée ailleurs pendant que la fiche se relit : la charge n’est pas confirmée par-dessus', async () => {
+    const id = await creer();
+    await ouvrirEcran(`/batteries/${id}`);
+    await bouton(stockage.marquer);
+    const vraie = donnees.depots.batteries.lister;
+    jest.spyOn(donnees.depots.batteries, 'lister').mockImplementationOnce(async () => {
+      const lue = await vraie();
+      await donnees.depots.batteries.changerEtat(id, 'gonflee');
+      return lue;
+    });
+    await appuyer(stockage.marquer);
+    await laisserFaire();
+    expect(await chargeDe(id)).not.toBeNull();
+    expect(visible(bat.charge.notee)).toBe(false);
+  });
+
+  it('gonflée redevenue bonne, rappels remis à jour : l’ancien échec ne reste pas affiché', async () => {
+    await ouvrirEcran(`/batteries/${await creer('gonflee', ilYA(1))}`);
+    await laisserFaire();
+    mockTelephone.enPanne = true;
+    await revenirDansLAppli();
+    await screen.findByText(rappel.erreur_ecartee);
+    // Le téléphone répond après le changement de la page : l'ancien échec est redit, puis plus vrai.
+    const notifications = jest.requireMock<{ getAllScheduledNotificationsAsync: () => Promise<unknown> }>('expo-notifications');
+    let repondre = (_: unknown[]) => {};
+    const lent = jest.spyOn(notifications, 'getAllScheduledNotificationsAsync').mockReturnValue(new Promise((r) => void (repondre = r)));
+    await appuyer(/^État, /);
+    await choisirEtat('bonne');
+    await appuyer(bat.etat.changer);
+    await screen.findByText(rappel.erreur);
+    lent.mockRestore();
+    mockTelephone.enPanne = false;
+    await act(async () => repondre([]));
+    await waitFor(() => expect(visible(rappel.erreur)).toBe(false));
+    expect(visible(rappel.erreur_ecartee)).toBe(false);
+  });
+
+  it('échec connu, fiche d’une bonne ouverte ensuite : rien n’est redit', async () => {
+    mockTelephone.enPanne = true;
+    await ouvrirEcran(`/batteries/${await creer(undefined, ilYA(1))}`);
+    await bouton(stockage.marquee_stockage);
+    await laisserFaire();
+    expect(visible(rappel.erreur)).toBe(false);
+  });
+
+  it('retour à une liste qui contient une gonflée : la confirmation de la charge reste', async () => {
+    await creer('gonflee');
+    await ouvrirEcran(`/batteries/${await creer()}`);
+    await appuyer(stockage.marquer);
+    await screen.findByText(bat.charge.notee);
+    await appuyer(bat.liste.titre);
+    await screen.findAllByLabelText(/B-07, /);
+    await laisserFaire();
+    expect(visible(bat.charge.notee)).toBe(true);
+  });
+});
+
 describe('première charge', () => {
   const chargerUneBatterie = async () => {
     const id = await creer();
@@ -591,6 +698,46 @@ describe('première charge', () => {
       await ecran.unmount();
     }
     expect(mockTelephone.demandes).toBe(0);
+  });
+
+  it.each(['a_surveiller', 'gonflee'] as const)('« État » ouvert avant la réponse du téléphone, %s : le panneau attend une autre charge', async (etat) => {
+    const notifications = jest.requireMock<{ getPermissionsAsync: () => Promise<unknown> }>('expo-notifications');
+    const id = await creer();
+    await ouvrirEcran(`/batteries/${id}`);
+    await laisserFaire();
+    const reponses: ((r: unknown) => void)[] = [];
+    const lent = jest.spyOn(notifications, 'getPermissionsAsync').mockImplementation(() => new Promise((r) => void reponses.push(r)));
+    const repondre = async () => {
+      lent.mockRestore();
+      for (let n = 0; n < 4; n += 1) {
+        await act(async () => reponses.splice(0).forEach((r) => r({ granted: false, canAskAgain: true })));
+        await laisserFaire();
+      }
+    };
+    await appuyer(stockage.marquer);
+    await screen.findByText(bat.charge.notee);
+    if (etat === 'gonflee') {
+      // Fiche au premier plan, état changé ailleurs : seule la base le sait.
+      await donnees.depots.batteries.changerEtat(id, 'gonflee');
+      await repondre();
+      expect(visible(rappel['demande.titre'])).toBe(false);
+      await donnees.depots.batteries.changerEtat(id, 'bonne', 'bat.etat.quitter_gonflee');
+    } else {
+      await appuyer(/^État, /);
+      await fireEvent.press(await screen.findByRole('radio', { name: bat.etat[etat] }));
+      await repondre();
+      expect(visible(rappel['demande.titre'])).toBe(false);
+      await appuyer('B-07');
+      await laisserFaire();
+      expect(visible(rappel['demande.titre'])).toBe(false);
+    }
+    passer(1000);
+    await appuyer(stockage.marquee_stockage);
+    await screen.findByText(bat.stockage.note);
+    await laisserFaire();
+    passer(1000);
+    await appuyer(stockage.marquer);
+    expect(await screen.findByText(rappel['demande.titre'])).toBeTruthy();
   });
 
   it.each(['demande.oui', 'demande.non'] as const)('« %s » : sans effet pendant la première seconde', async (cle) => {

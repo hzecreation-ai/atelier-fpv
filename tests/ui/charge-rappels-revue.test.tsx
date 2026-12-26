@@ -162,8 +162,7 @@ describe('échec des rappels, dit une seule fois sur chaque écran', () => {
     expect(await passerDe(de, vers)).toEqual([1, 1, 1]);
   });
 
-  // I1 de la revue : échoue tant que ce n'est pas corrigé ; remettre `it.each` ensuite.
-  it.failing.each([
+  it.each([
     ['gonflee', 'bonne'],
     ['gonflee', 'a_surveiller'],
     ['retiree', 'bonne'],
@@ -174,8 +173,7 @@ describe('échec des rappels, dit une seule fois sur chaque écran', () => {
 });
 
 describe('panneau', () => {
-  // I2 de la revue, même règle.
-  it.failing.each(['a_demander', 'gonflee'])('autorisation lente, « État » ouvert entre-temps (%s) : le panneau ne se pose pas dessus', async (cas) => {
+  it.each(['a_demander', 'gonflee'])('autorisation lente, « État » ouvert entre-temps (%s) : le panneau ne se pose pas dessus', async (cas) => {
     const id = await creer();
     await ouvrirEcran(`/batteries/${id}`);
     await laisserFaire();
@@ -208,8 +206,7 @@ describe('bouton de charge, base et écriture', () => {
     expect(await marquages(id)).toEqual([]);
   });
 
-  // M1 de la revue, même règle (`it`).
-  it.failing('l’écriture dure plus d’une seconde : un appui juste après le changement du bouton n’efface pas la charge', async () => {
+  it('l’écriture dure plus d’une seconde : un appui juste après le changement du bouton n’efface pas la charge', async () => {
     mockTelephone.granted = true;
     const id = await creer();
     await ouvrirEcran(`/batteries/${id}`);

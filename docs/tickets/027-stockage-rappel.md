@@ -119,8 +119,8 @@ Règles et heures des rappels (010, 037), délai par batterie ou par type, rappe
 Comment tester : `npm test -- charge-rappels`.
 
 ### Points d'attention pour la revue
-- **Gonflée ou retirée, rappels en échec** : `RappelsNonMisAJour` suit la dernière issue, gardée par `src/rappels`. Tant qu'elle est en place, le bandeau du même échec ne s'affiche pas ; un bandeau déjà affiché ou en attente (« +1 cycle » juste avant) est retiré. Une suppression le garde : la fiche se ferme.
-- **Même échec dans la liste** : `useEchecEnListe`. Elle reste montée sous les autres écrans, donc ne remplace le bandeau qu'au premier plan. Si la dernière écartée vient d'en partir, le bandeau est redit.
+- **Gonflée ou retirée, rappels en échec** : `useEchecEnPlace` suit la dernière issue, gardée par `src/rappels`. Tant que la page est au premier plan, le bandeau du même échec ne s'affiche pas ; un bandeau déjà affiché ou en attente (« +1 cycle » juste avant) est retiré. Une suppression le garde : la fiche se ferme.
+- **Même échec dans la liste** : même fonction. Elle reste montée sous les autres écrans, donc ne remplace le bandeau qu'au premier plan. Si la dernière écartée vient d'en partir, le bandeau est redit.
 - Une nouvelle lecture de l'autorisation garde la réponse d'avant à l'écran jusqu'à la suivante. Au bilan d'import, une autorisation illisible ne dit rien, comme avant.
 - `Compteur` accepte une valeur avec son unité ; en police agrandie elle passe au-dessus des boutons. Le formulaire de batterie ne change pas.
 - L'aide « date à vérifier » passe sous les boutons en police agrandie, pour garder « +1 cycle » à l'écran.
@@ -143,7 +143,14 @@ Ligne de la liste comprise (`4b96df9`). Deux défauts importants à corriger. Ri
 - **M1** : écriture de plus d'une seconde, puis appui juste après le changement du bouton : la charge est effacée. La seconde est comptée depuis l'appui, pas depuis le changement. Piste : relever l'heure aussi après `recharger`.
 - **M2** : « Batterie notée chargée » encore affiché si le pilote ouvre « État » dans la seconde et choisit « Gonflée » : le bandeau reste au plus 6 s sur cet écran. Même règle que « Cycle noté ».
 
-I1, I2 et M1 ont leur test dans `tests/ui/charge-rappels-revue.test.tsx`, marqué `it.failing` : il échouera une fois le défaut corrigé, remettre alors `it`.
+I1, I2 et M1 ont leur test dans `tests/ui/charge-rappels-revue.test.tsx`.
+
+### Corrigé par le développeur (2026-12-26), à revoir
+- **I1** : `RappelsNonMisAJour` et `useEchecEnListe` sont réunis dans `useEchecEnPlace`, qui ne compte l'écran qu'au premier plan et redit l'échec si l'écran relu n'a plus d'écartée. `EchecRappels` retire ce bandeau dès que les rappels sont à jour.
+- **I2** : le panneau ne s'ouvre, et `rappels.demande` n'est notée, que si la fiche est au premier plan et la batterie encore bonne ou à surveiller en base. Sinon il attend une autre charge.
+- **M1** : la seconde part du changement du bouton. Pendant l'écriture, un appui est déjà ignoré.
+- **M2** : quand la consigne d'une gonflée ou d'une retirée s'affiche, dans « État » ou dans la fiche, tout message sans « Annuler » est retiré, échecs compris. **Avec « Annuler », il finit ses 6 s** : le geste ne pourrait plus être défait (règle du 026). Un message qui répond à un appui fait ensuite, « -1 » par exemple, s'affiche. Une charge notée juste avant « Gonflée » n'est pas confirmée par-dessus.
+- `it.failing` remis en `it`, sans autre changement. 21 défauts introduits, ligne de la liste comprise, tous détectés.
 
 ### Vérifié
 - **Sécurité** : 25 suites de 30 gestes au hasard (charge, stockage, quatre états, vol, « Annuler », « -1 », délai valable ou abîmé, suppression, export puis import, heure avancée). Après chaque geste, le nombre de batteries dans les rappels est celui de la base, une gonflée n'a que son rappel, une retirée aucun, et il n'y a jamais deux rappels du même type le même jour.
