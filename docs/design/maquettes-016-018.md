@@ -44,7 +44,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 4. « D'où viennent ces chiffres ? ».
 5. Compatibilité (017), puis « Comparer avec un autre build » (018). « Valider en quad » arrive avec le 020 et devient le bouton principal.
 
-Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026-12-26 ; la planche le montre encore).
+Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026-12-26).
 
 **Règles d'affichage**
 - **Rapport** : une décimale. Si l'arrondi fait changer d'étiquette, ajouter une décimale : 1,96 s'écrit « 1,96:1 », avec « Insuffisant », et non « 2,0:1 ».

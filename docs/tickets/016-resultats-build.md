@@ -117,7 +117,7 @@ Résultat, réponses du PO comprises : 120 suites, 5 157 tests réussis ; types 
 | Prix d'un build incomplet, sans aucun prix | accepté : « Donnée manquante » seul |
 | Temps de moins d'une seconde | accepté : texte `non_calculable`, jamais « 0 s » |
 | Choix du style | accepté : montré seulement avec un temps, ou s'il manque |
-| Menu « … » | supprimé de cet écran, il est sur la liste des pièces. **À signaler au porteur avec les captures** : la maquette validée le montrait, et la planche `maquettes-016-018.html` le montre encore |
+| Menu « … » | supprimé de cet écran, il est sur la liste des pièces. **À signaler au porteur avec les captures** : la maquette validée le montrait ; il est retiré de la planche `maquettes-016-018.html` |
 
 ### Points d'attention pour la revue
 - `alerte` est lue avant `qualite` : `afficherTemps` dans `resultats.ts`.
