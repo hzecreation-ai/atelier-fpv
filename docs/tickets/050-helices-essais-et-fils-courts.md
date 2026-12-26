@@ -3,7 +3,7 @@
 - Taille : S — Écran : non (un texte de réserve en plus sur la fiche pièce) — US : CAT-1 (D17, D21).
 - Dépend de : 041-6, 041-8, 041-9, 041-13, 048, fusionnés.
 - Branche : `feature/050-helices-moteurs`
-- Statut : **en revue** (2026-12-26)
+- Statut : **revue + QA verte** (2026-12-26), GTS V3 en attente du PO
 
 ## But
 Saisir les essais de poussée laissés de côté faute d'hélice, et ajouter les moteurs dont le poids est publié avec des fils courts, avec une réserve qui le dit au pilote.
@@ -189,3 +189,63 @@ Cette recherche ne voit que les tableaux saisis. Une copie dont l'original n'est
 - `versionCatalogue` et `reference-v1.json` inchangés.
 - Nouveaux tests : Wasp sans essai, courant ni réserve ; deux tensions calculées l'une d'après l'autre refusées ; remarque des deux F60PRO V-LV ; Datura en 5 pouces 4S rouge.
 - Export et expo-doctor non relancés après ces réponses. **Non vérifié sur appareil.**
+
+## Revue + QA (2026-12-26)
+**Verdict : VERT**, sur la réunion de ffa6c5c, du complément 6ee660f et des tests de la QA. Rien de bloquant. Une question reste au PO (I1). Copies seulement, aucun site contacté.
+
+### Essais ajoutés
+**143 points sur 143 conformes** : 127 comparés par un lecteur écrit à part (hélice et KV suivis dans les cellules fusionnées, colonnes lues par leur en-tête), 16 relus sur l'image du Spark. Bon KV, bonne hélice, bonne tension, aucun point oublié. Poussée et courant non inversés : tension × courant redonne la puissance imprimée à moins de 4 %, sauf un point à 1 A (arrondi).
+
+### Les deux tests assouplis
+| Test | Assouplissement justifié ? | Ce qu'il voyait |
+|---|---|---|
+| « mesures répétées » | oui : 3 courants égaux sur 9 par hasard, aucune poussée commune | seulement les tableaux recopiés tels quels. La moitié se comptait sur le premier tableau : durci, sur le plus court des deux |
+| « à un facteur près » | oui : poussées du P2207 V3 1750KV et du C206 V1 dans un rapport de 1,93, mais courants de 1,67 à 1,93 | F2203.5 3550KV seulement. Wasp, Supernova et Vanover lui échappaient, **avant comme après** : 2 points par tableau, il en fallait 4 |
+
+Le second est remplacé par `tests/domaine/essais-calcules.test.ts`. Il tient compte de l'arrondi, réunit les tableaux courts d'un moteur et compare aussi deux tensions. **Il reconnaît les quatre cas** : F2203.5 3550KV, Wasp Major 5S et 6S, Wasp 1980 et 2100KV, Supernova et Vanover.
+
+### Recherche dans tout le catalogue
+Faite avant de lire celle du développeur : 174 tableaux, 15 051 paires de tableaux, 764 paires de moteurs avec même hélice et même S, 307 à S différents, 6 paires d'essais de même moteur et même hélice. Critère : un seul rapport possible pour tous les points, en poussée **et** en courant, arrondi compris, à 0,3 % près.
+
+| Paire | Points | Rapport de poussée | Rapport de courant | Rapport des KV ou tensions |
+|---|---|---|---|---|
+| Wasp Major V2 1980KV, 5S et 6S (retiré depuis) | 2 | 1,138 à 1,144 | 1,137 à 1,149 | 1,143 |
+| GTS V3 1003, 18000 et 22000KV | 6 | 1,169 à 1,189 | 1,225 à 1,246 | 1,222 |
+| GTS V3 0802, 22000 et 25000KV | 6 | 1,126 à 1,161 | 1,168 à 1,184 | 1,136 |
+| GTS V3 0802, 22000 et 27000KV | 6 | 1,241 à 1,270 | 1,282 à 1,310 | 1,227 |
+| GTS V3 0802, 25000 et 27000KV | 6 | 1,079 à 1,118 | 1,093 à 1,127 | 1,080 |
+| GTS V3 1002, 14000KV en 2S et 22000KV en 1S | 4 | 0,803 à 0,821 | 1,550 à 1,593 | 1,571 |
+
+Aucune autre. **Même liste que celle du développeur.**
+
+**I1. GTS V3 (important, au PO).** D'accord : ce n'est pas une preuve. Mais « non concluant » est un peu doux :
+- le doute de 5 à 11 % est celui du plus petit nombre. À plein gaz, sur le 1003, il est de 1 % environ, et les trois hélices s'accordent ;
+- quatre des cinq paires de GTS comparables à S égal sont constantes en poussée et en courant. Les deux seules paires témoins de même format (GTS 1002 19000 et 22000KV, T-Motor M0802 V2 et M0803) ne le sont pas. L'échantillon est petit ;
+- c'est le fabricant du Wasp, de la Supernova et de la Vanover.
+
+À garder en attendant la lecture des fiches, comme proposé. Les quatre paires à S égal sont écrites dans une liste d'attente du nouveau test, à vider après la réponse du PO.
+
+### Passages à « ok »
+Les 21 moteurs, toutes les hélices, 3S à 6S, tous les courants d'ESC du catalogue et 6 batteries par S, avant et après. La règle du BUG-007 est réécrite à part.
+- **1 136 nouveaux « ok » pour l'ESC, 411 pour la décharge : 0 injustifié.** 76 viennent d'un essai avec cette hélice et ce S ; les autres de la fiche, confirmée par la nouvelle mesure la plus forte.
+- 762 « ok » deviennent « non vérifié », prudents.
+
+### Moteurs à fils courts
+- Les six pages écrivent bien « fils courts » ; poids, KV, entraxe et S conformes. Aucun poids avec fils complets sur leurs pages, ni sur les listes de boutiques copiées.
+- Texte de la réserve exact, testé. Affiché dans la fiche du moteur : le test de rendu passe sur chaque pièce du catalogue. Le poids total compte quatre fois le poids publié ; comme pour les autres réserves de poids, il ne la répète pas.
+
+### Complément 6ee660f
+- Wasp : tableaux, courant maximal et `courant_bref` retirés, le reste gardé. Trois autres moteurs changent, seulement leur remarque, avec les textes du PO.
+- `versionCatalogue` et `reference-v1.json` inchangés.
+
+### Contre-épreuves
+Trois sur trois en échec comme attendu, puis annulées : essais du F2203.5 3550KV remis ; Supernova et Vanover remis avec la 51466 seule ; tableau recopié sous un autre moteur.
+
+### Mineur
+- **m1.** Le test « deux tensions » du 050 fait double emploi avec le nouveau. Sans danger, laissé.
+
+### Tests
+139 suites, 6 156 tests verts ; types, lint, export Android et iPhone sans erreur. `expo-doctor` non relancé, dépendances inchangées.
+
+### Non vérifié
+Essai sur appareil ; pages en ligne ; CI. Un essai dont l'original n'est pas au catalogue reste invisible pour les tests.
