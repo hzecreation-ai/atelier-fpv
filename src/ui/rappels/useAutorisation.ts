@@ -28,7 +28,7 @@ export function useDemanderRappels(sorte?: SorteRappel) {
     try {
       await demanderAutorisation();
     } catch {
-      signaler(t('bat.rappel.demande.erreur'));
+      signaler(t(sorte === 'sauvegarde' ? 'sauvegarde.rappel.demande_erreur' : 'bat.rappel.demande.erreur'));
       return null;
     }
     suivreRappels();

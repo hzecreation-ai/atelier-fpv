@@ -216,7 +216,7 @@ export const COURANT_PRUDENT = {
   /** Par pale de plus que l'essai. */
   facteur_par_pale: 1.2,
   exposant_diametre: 3,
-  /** Sous ce diamètre, le pas publié compte peu : son effet est plafonné. */
+  /** Sous ce diamètre, le pas publié compte peu : son effet est plafonné. Un pas inconnu vaut ce plafond à l'ESC (BUG-022). */
   petite_helice_sous_po: 2,
   facteur_pas_max_petite_helice: 1.25,
   /** Moteur sans aucun essai : sa fiche est supposée valoir jusqu'à ce nombre de pales. */
@@ -373,6 +373,9 @@ export const PESEE = { batterie_min_g: 50, part_batterie: 0.5 } as const;
 
 /** Copie de la photo d'un quad (architecte, 2026-12-26) : grand côté au plus, et qualité du JPEG de 0 à 1. */
 export const PHOTO_QUAD = { cote_max_px: 1200, qualite_jpeg: 0.6 } as const;
+
+/** Batteries du quad (ticket 029, maquette §6) [P] : jusqu'à `max`, toutes dans la fiche ; au-delà, `abrege`. */
+export const BATTERIES_FICHE = { max: 6, abrege: 5 } as const;
 
 // --- Résistance interne (ticket 028, BAT-6) ---
 

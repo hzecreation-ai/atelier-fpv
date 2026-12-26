@@ -17,6 +17,8 @@ export interface CourantPrudent {
   heliceTropGrande?: true;
   /** Aucun essai retenu, et taille du moteur inconnue : le « ok » reste possible, avec une remarque. */
   moteurSansTaille?: true;
+  /** Pas de l'hélice inconnu, compté au plafond de son effet : trop peu sûr pour un contrôle sans marge (BUG-022). */
+  pasSuppose?: true;
 }
 
 /** Diamètres maximaux des tailles connues d'une pièce ; vide pour une pièce saisie par le pilote. */
@@ -51,14 +53,22 @@ const couvre = (essai: Partial<DimensionsHelice>, helice: DimensionsHelice): boo
 const facteurPales = (pales: number, reference: number): number =>
   COURANT_PRUDENT.facteur_par_pale ** Math.max(0, pales - reference);
 
+const estPetite = (diametre_po: number): boolean => diametre_po < COURANT_PRUDENT.petite_helice_sous_po;
+
+/**
+ * Petite hélice classique dont seul le pas manque (PO, BUG-022) : l'effet du pas étant plafonné, le pire cas se
+ * calcule.
+ */
+const seulPasManque = (helice: Partial<DimensionsHelice> & ProfilHelice): boolean =>
+  !estVol3d(helice) && estPositif(helice.diametre_po) && estPetite(helice.diametre_po) && estPositif(helice.pales) && !estPositif(helice.pas_po);
+
 /** De combien l'hélice du build peut dépasser le courant d'un essai ; une dimension plus petite ne retire rien. */
 function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice>): number {
   const { diametre_po, pas_po, pales } = essai;
   if (!estPositif(diametre_po) || !estPositif(pas_po) || !estPositif(pales)) {
     return Number.POSITIVE_INFINITY;
   }
-  const petite = helice.diametre_po < COURANT_PRUDENT.petite_helice_sous_po;
-  const plafondPas = petite ? COURANT_PRUDENT.facteur_pas_max_petite_helice : Number.POSITIVE_INFINITY;
+  const plafondPas = estPetite(helice.diametre_po) ? COURANT_PRUDENT.facteur_pas_max_petite_helice : Number.POSITIVE_INFINITY;
   return (
     facteurPales(helice.pales, pales) *
     Math.max(1, helice.diametre_po / diametre_po) ** COURANT_PRUDENT.exposant_diametre *
@@ -72,7 +82,8 @@ function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice
  * 1. Essais retenus : au S du build ou plus, avec un courant lisible et une hélice de même profil. Hélice de
  *    vol 3D sans essai retenu : jamais de « ok » (ticket 048).
  * 2. Un même essai égale ou dépasse l'hélice en diamètre, en pas et en pales : la fiche suffit.
- * 3. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent.
+ * 3. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent. Sous 2 pouces,
+ *    un pas inconnu compte pour le plafond de son effet, et le résultat le signale (BUG-022).
  * 4. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà
  *    les autres cas) : rien si l'hélice est plus grande que celles prévues pour le moteur (BUG-023) ; sinon la fiche
  *    suffit jusqu'à 3 pales, puis augmente à chaque pale.
@@ -90,12 +101,14 @@ export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrud
   if (estVol3d(helice) && essais.length === 0) {
     return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes: [], sansEssai3d: true };
   }
+  const pirePas = essais.length > 0 && seulPasManque(helice);
   const utiles = essais.length > 0 ? DIMENSIONS_HELICE : (['pales'] as const);
-  const dimensionsManquantes = utiles.filter((dimension) => !estPositif(helice[dimension]));
+  const dimensionsManquantes = pirePas ? [] : utiles.filter((dimension) => !estPositif(helice[dimension]));
   if (dimensionsManquantes.length > 0) {
     return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes };
   }
-  const connue = helice as DimensionsHelice;
+  // Un pas infini donne le plafond de son effet, et aucun essai ne peut couvrir l'hélice.
+  const connue = (pirePas ? { ...helice, pas_po: Number.POSITIVE_INFINITY } : helice) as DimensionsHelice;
   if (essais.length === 0) {
     const taille = comparerAuMoteur(build);
     if (taille === 'trop_grande') {
@@ -117,5 +130,5 @@ export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrud
   const maximum_a = sansBruit(plusFort(essais.map((essai) => essai.courant_a)));
   const plusForts = essais.filter((essai) => sansBruit(essai.courant_a) === maximum_a);
   const prudent_a = plusFort(plusForts.map((essai) => essai.courant_a * facteurHelice(connue, essai.helice)));
-  return { courant_a: Math.max(fiche_a, prudent_a), dimensionsManquantes };
+  return { courant_a: Math.max(fiche_a, prudent_a), dimensionsManquantes, ...(pirePas && { pasSuppose: true }) };
 }
