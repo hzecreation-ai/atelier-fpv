@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 par l'architecte, en étudiant BUG-013. Défaut du format de sauvegarde (011).
 - Gravité : important, rare. L'appli n'écrit pas ces lignes ; il faut une base ou un fichier abîmé.
-- Statut : **en revue** (2026-12-26). À fusionner après BUG-013 et le 049, avant 020.
+- Statut : **revue + QA verte** (2026-12-26). À fusionner avec le 049 et le BUG-013, avant 020.
 - Branche : `fix/BUG-014-ligne-ecartee`
 
 ## Constat
@@ -52,3 +52,30 @@ Dans les cas B, C et D, la perte est dite avant l'import et au bilan (031c, 031d
 - Un divers sans nom, poids ni prix a la même copie vide : son quad a aussi un prix incomplet. Son poids manquait déjà.
 - 022 : ne pas supposer que la pièce d'origine d'une ligne de quad existe encore.
 - **Non vérifié sur appareil** : aucun écran ne montre encore un quad ni une sauvegarde.
+
+## Revue + QA (2026-12-26)
+**Verdict : vert**, pour le 049, le BUG-013 et le BUG-014 réunis avec `develop` (041-9 et 041-10 compris). Aucun défaut bloquant ni important.
+
+Types, lint, expo-doctor (20/20) et export Android + iOS verts ; 120 suites, 5 362 tests réussis. Ajouté : `tests/quads/quads-piece-perdue.test.ts` (7 tests).
+
+| À vérifier | Résultat |
+|---|---|
+| Divers à copie vide | le prix se dit incomplet après l'import : le défaut trouvé à la revue du BUG-013 est corrigé |
+| Quad dont la pièce de « Mes pièces » est absente | remplacer, retirer, annuler, corriger, peser : comme pour toute autre pièce ; reposer la pièce absente : refusé |
+| Aller-retour suivants | quad et totaux identiques, aucun manque |
+| 031b | la pièce perdue est nommée, le quad n'est pas compté comme perte ; entre deux copies identiques, aucune perte |
+| Renvoi des builds | toujours contrôlé : ligne écartée et dite au nom du build |
+| Cas B, C et D | relus et rejoués : ligne écartée, perte notée une fois au nom du quad |
+
+**Divers réellement sans nom, poids ni prix : acceptable.** L'écran d'un build exige un nom, donc l'appli n'en crée pas aujourd'hui. Son poids manque déjà, et dire son prix inconnu est prudent.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | mineur, pour le 022 | Exiger un nom pour un divers ajouté sur la fiche, comme dans un build. |
+| 2 | mineur, pour le 022 | Divers à la copie vidée, corrigé avec un nom ou un poids mais sans prix : il redevient un divers « sans prix », et le prix du quad peut se dire complet. L'écran doit montrer ce prix comme manquant pendant la correction. |
+
+**Contre-épreuves** (7, code restauré) : toutes détectées.
+
+**Fait dans la passe** : texte du PO reporté dans la fiche 031 ; conflit de `docs/tests.md` réglé.
+
+**Non vérifié** : appareil (aucun écran concerné), CI.

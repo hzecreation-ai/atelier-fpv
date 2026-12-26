@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue du 020a. Défaut du format de sauvegarde (011), pas du 020a.
 - Gravité : important, rare. Il faut une copie déjà abîmée en base ; l'appli n'en écrit pas.
-- Statut : **en revue** (2026-12-26). À fusionner avant l'écran d'un quad (020).
+- Statut : **revue + QA verte avec le BUG-014** (2026-12-26). À fusionner avant l'écran d'un quad (020).
 - Branche : `fix/BUG-013-quad-abime`
 
 ## Constat
@@ -41,7 +41,7 @@ Suite complète avec les tests du BUG-014 : 114 suites, 5 013 tests ; types, lin
 - **Non vérifié sur appareil** : aucun écran ne montre encore un quad ni une sauvegarde.
 
 ## Revue + QA (2026-12-26)
-**Verdict : rouge une fois réuni avec le 049**, levé par la correction de `src/quads/index.ts` livrée avec le BUG-014. À ne pas fusionner sans lui.
+**Verdict : rouge une fois réuni avec le 049**, levé par la correction de `src/quads/index.ts` livrée avec le BUG-014. À ne pas fusionner sans lui. **Vert une fois réuni avec le BUG-014** : voir sa fiche.
 
 Vérifié sur 9d1f870 réuni avec le 049 : lint, expo-doctor (20/20) et export verts, types verts ; 5 122 tests réussis, 21 en échec, tous dans `quads-revue.test.ts` (remarque 1). Ajouté : `tests/quads/quads-import-abime.test.ts` (21 tests).
 
