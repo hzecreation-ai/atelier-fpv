@@ -47,9 +47,9 @@ export async function creerBaseVide(): Promise<BaseSql> {
 
 /**
  * Base migrée et dépôts, avec identifiants (`id-1`, `id-2`…) et heure prévisibles :
- * chaque lecture de l'heure avance d'une seconde.
+ * chaque lecture de l'heure avance d'une seconde. `vraieHeure` : celle du test, pour ce qui dépend du jour.
  */
-export async function creerDepotsDeTest() {
+export async function creerDepotsDeTest({ vraieHeure = false } = {}) {
   const base = await creerBaseVide();
   await appliquerMigrations(base);
   let ids = 0;
@@ -57,7 +57,7 @@ export async function creerDepotsDeTest() {
   const contexte: Contexte = {
     base,
     nouvelId: () => `id-${++ids}`,
-    maintenant: () => new Date(Date.UTC(2026, 0, 1, 12, 0, secondes++)).toISOString(),
+    maintenant: () => new Date(vraieHeure ? Date.now() : Date.UTC(2026, 0, 1, 12, 0, secondes++)).toISOString(),
   };
   return { base, contexte, depots: creerDepots(contexte) };
 }

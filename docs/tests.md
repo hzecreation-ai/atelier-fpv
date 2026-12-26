@@ -40,7 +40,7 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/appli.test.tsx` | onglets et leur ordre, onglets cachés d'une version diffusée, états vides ; choix du thème (défaut, valeur inconnue, stockage en panne, relance sans l'autre thème) ; démonstration : 41 à 42, saisie gardée, absente d'une version diffusée, même par un lien direct |
-| `tests/ui/composants.test.tsx` | hauteurs minimales, bouton désactivé et sa raison, coche, segments, champ numérique, icône **et** mot de chaque état, police agrandie, petit écran |
+| `tests/ui/composants.test.tsx` | hauteurs minimales, bouton désactivé et sa raison, coche, segments, champ numérique, icône **et** mot de chaque état, police agrandie (dont BUG-027 : écart avant le chevron), petit écran |
 | `tests/ui/contrastes.test.ts` | contrastes WCAG calculés d'après les jetons, seuils du ticket, tableau §3.2 de `identite.md` |
 | `tests/ui/apparence-sauvegarde.test.ts` | choix du thème absent de la sauvegarde, inchangé par un import |
 | `src/ui/nombres.test.ts` | virgule et point acceptés, saisies refusées, format français |
@@ -307,8 +307,11 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 |---|---|
 | `tests/rappels/replanification.test.ts` | de la base (sql.js) à un faux téléphone : textes, réglage, stockage, autorisation, état illisible, heure corrigée, appels simultanés, échecs |
 | `tests/rappels/telephone.test.ts` | adaptateur expo-notifications ; canal Android créé avant toute planification, coupé seul ; replanification au lancement et au retour au premier plan, sans demander l'autorisation |
+| `tests/ui/charge-rappels.test.tsx` | ticket 027b, dans la vraie appli : bouton de charge selon l'état, double appui, base changée ailleurs, téléphone muet ou en panne ; panneau de la première charge ; « Rappels coupés » selon la cause, retour des réglages ; délai réglé, illisible, en panne, police agrandie ; gonflée ou retirée, rappels non mis à jour dits dans la page et dans la liste ; autorisation illisible ; garde d'une seconde du panneau ; aucun message sans « Annuler » sur la consigne d'une gonflée ou d'une retirée |
+| `tests/ui/charge-rappels-revue.test.tsx` | revue du 027b : 750 gestes au hasard, export et import compris, rappels comparés à la base ; échec dit une fois sur chaque écran ; panneau jamais posé sur un autre écran ; appuis rapides et panne sur le délai. `it.failing` : BUG-028, à corriger |
 | `tests/rappels/expo-go.test.ts` | charger expo-notifications dans Expo Go sur Android (simulé) ne lève aucune erreur |
 | `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
+| `tests/rappels/heure-hiver-revue.test.ts` | revue du 027b : passage à l'heure d'hiver, téléphone avancé puis corrigé, sans doublon |
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
 
 Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
@@ -514,8 +517,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
 | `tests/ui/delai-annuler.test.tsx` | 051 : pour chaque geste qui a un « Annuler », appui ignoré avant une seconde sans fermer la confirmation, tout revient après ; 6 s inchangées ; heure du téléphone reculée. Les autres tests passent la seconde par `passerDelaiAnnuler` (`lancer-appli.tsx`) |
 | `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 |
-| `tests/ui/confirmation-pied.test.tsx` | BUG-025 : la confirmation au-dessus du bouton fixe de l'écran visible, au retour d'un autre et après plusieurs allers-retours ; place par défaut sans bouton |
+| `tests/ui/confirmation-pied.test.tsx` | BUG-025 : la confirmation au-dessus du bouton fixe de l'écran visible, au retour d'un autre et après plusieurs allers-retours ; place par défaut sans bouton ; BUG-026 : bouton qui suit la liste en police agrandie |
 | `tests/ui/confirmation-revue.test.tsx` | revue du 051 et de BUG-025 : place de la confirmation sur chaque écran à bouton fixe et dans les onglets ; « Annuler » avec deux messages qui se suivent, l'heure du téléphone changée, un lecteur d'écran |
+| `tests/ui/police-agrandie-revue.test.tsx` | revue de BUG-026 et BUG-027 : place de la confirmation quand la police change appli ouverte, build vide ou introuvable ; hauteur, écart et chevron des lignes tactiles de Plus, de la fiche batterie et de la démonstration |
 
 ### Scanner et cycles (ticket 026)
 | Fichier | Ce qui est vérifié |

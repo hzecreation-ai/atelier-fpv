@@ -136,6 +136,7 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Ajout en série | 1 à 20 batteries | [P] | choix du projet | 024 (BAT-1) | non |
 | Tension au repos saisie | refusée au-dessus de 4,5 V par élément | [P] | au-dessus d'une LiHV pleine (4,35 V) : presque toujours la tension totale | 026 (BAT-3) | non |
 | Deuxième appui rapproché | ignoré pendant 1 s sur « +1 cycle » et « -1 », et pendant la première seconde de toute confirmation sur « Annuler » | [P] | choix du projet : double appui avec des gants, « Annuler » s'ouvre parfois sous le doigt | 026 (BAT-3), 051 | non |
+| Panneau « Un rappel si elle reste chargée ? » | ses deux boutons ignorent les appuis pendant 1 s | [P] | choix du projet : il s'ouvre là où le doigt vient d'appuyer, et ne revient pas | 027 (BAT-5) | non |
 | Question au pilote expérimenté : vol noté après coup sur une gonflée encore chargée | un vol plus ancien que la charge retire la marque « chargée » et arrête le rappel ; la confirmation le dit, « Annuler » et « -1 » la remettent, le bloc rouge reste | [P] | limite connue, acceptée par le PO (2026-12-26) : une batterie peut gonfler une fois chargée | 026 (BAT-3) | non |
 | Étiquettes découpées avant la pose | consigne dans l'appli et sur la planche | [P] | choix prudent, d'après « ne pas percer » (iFlight) | 025 (BAT-2) | non |
 | Comparer des résistances internes | même niveau de charge, batterie à température ambiante [F] ; même chargeur [P] ; aucun seuil ni jugement [P] | [F] et [P] | CNHL, SkyRC | 028 (BAT-6) | non |

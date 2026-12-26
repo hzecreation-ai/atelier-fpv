@@ -1,4 +1,4 @@
-/** La confirmation se pose au-dessus du bouton fixe de l'écran visible, même au retour d'un autre (BUG-025). */
+/** La confirmation se pose au-dessus du bouton fixe de l'écran visible, même au retour d'un autre (BUG-025, BUG-026). */
 import { router } from 'expo-router';
 import { act, fireEvent, screen } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
@@ -64,6 +64,30 @@ it('build : encore juste après plusieurs allers-retours', async () => {
   await retour();
   await retirerEsc();
   expect(await bas(build.retire.esc)).toBe(140);
+});
+
+describe('police agrandie : le bouton suit la liste (BUG-026)', () => {
+  beforeEach(async () => {
+    await screen.unmount();
+    Dimensions.set({ window: { width: 320, height: 640, scale: 2, fontScale: 2 } });
+    await ouvrirEcran(`/build/${id}`);
+    // Le bouton seul, sur deux lignes ; 28 de marge en dessous.
+    await mesurer(112);
+  });
+
+  it('au retour d’un choix : au-dessus de « Voir les résultats »', async () => {
+    await retirerEsc();
+    expect(await bas(build.retire.esc)).toBe(140);
+  });
+
+  it('autre écran ouvert : la place par défaut, puis de nouveau au-dessus au retour', async () => {
+    await retirerEsc();
+    await appuyer(build.resultats);
+    await screen.findByText(cal.alertes.titre);
+    expect(await bas(build.retire.esc)).toBe(PAR_DEFAUT);
+    await retour();
+    expect(await bas(build.retire.esc)).toBe(140);
+  });
 });
 
 it('écran sans bouton fixe : la place par défaut, même si celui du dessous est mesuré à nouveau', async () => {

@@ -69,6 +69,19 @@ export function joursAvantRappelValides(reglage: number | null): number {
     : JOURS_AVANT_RAPPEL_STOCKAGE;
 }
 
+export interface DelaiRappel {
+  jours: number;
+  /** Réglé par le pilote, mais illisible ou hors limites : l'écran doit le dire. */
+  illisible: boolean;
+}
+
+/** Délai à afficher, le même que celui des rappels. `reglage` : texte en base, `null` si jamais réglé. */
+export function lireDelaiRappel(reglage: string | null): DelaiRappel {
+  const nombre = reglage === null ? null : Number(reglage);
+  const jours = joursAvantRappelValides(nombre);
+  return { jours, illisible: nombre !== null && jours !== nombre };
+}
+
 /**
  * Échéance d'une batterie : `chargee_depuis` + X jours du calendrier, à la même heure locale.
  * Après 21 h, le rappel attend le lendemain (pas de notification la nuit).

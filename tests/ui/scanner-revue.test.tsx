@@ -386,7 +386,7 @@ describe('« État » avec une valeur refusée (BUG-024)', () => {
     expect((await donnees.depots.cycles.lister(id))[0]).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
   });
 
-  it('« État » touché deux fois : un seul écran ; bandeau au premier retour, jamais au second', async () => {
+  it('« État » touché deux fois : un seul écran ; la perte se lit à chaque retour, une seule fois', async () => {
     const id = await saisir();
     await doubler(ETAT);
     await gonfler();
@@ -395,14 +395,12 @@ describe('« État » avec une valeur refusée (BUG-024)', () => {
     passer(1500);
     await appuyer(ETAT);
     await screen.findByRole('radio', { name: bat.etat.gonflee });
-    await laisserFaire();
-    expect(screen.queryByText(PERDUE)).toBeNull();
     await revenir();
-    expect(screen.queryByText(PERDUE)).toBeNull();
+    expect(screen.getAllByText(PERDUE)).toHaveLength(1);
     expect(await cycles(id)).toBe(1);
   });
 
-  it('redevenue bonne, puis de nouveau gonflée : le bandeau du premier passage ne revient pas', async () => {
+  it('redevenue bonne, puis de nouveau gonflée : la perte du premier passage ne revient pas', async () => {
     const id = await saisir();
     await appuyer(ETAT);
     await gonfler();
@@ -420,7 +418,7 @@ describe('« État » avec une valeur refusée (BUG-024)', () => {
     expect(screen.queryByText(PERDUE)).toBeNull();
   });
 
-  it('écriture encore en panne au retour : le dit avec le cycle, une fois ; jamais « Tes saisies sont toujours là »', async () => {
+  it('écriture encore en panne au retour : le dit avec le cycle ; jamais « Tes saisies sont toujours là »', async () => {
     await saisir();
     jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));
     await appuyer(ETAT);
@@ -434,10 +432,10 @@ describe('« État » avec une valeur refusée (BUG-024)', () => {
     await appuyer(ETAT);
     await screen.findByRole('radio', { name: bat.etat.gonflee });
     await revenir();
-    expect(screen.queryByText(NON_ENREGISTREES)).toBeNull();
+    expect(screen.getAllByText(NON_ENREGISTREES)).toHaveLength(1);
   });
 
-  it('panne à l’ouverture, écriture réussie au retour, rien de refusé : aucun bandeau', async () => {
+  it('panne à l’ouverture, écriture réussie au retour, rien de refusé : aucun texte', async () => {
     const id = await saisir();
     await fireEvent.changeText(screen.getByLabelText(MINUTES), '4');
     const completer = jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));

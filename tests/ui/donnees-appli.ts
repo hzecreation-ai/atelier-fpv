@@ -10,9 +10,9 @@ type Donnees = Awaited<ReturnType<typeof creerDepotsDeTest>>;
 let donnees: Donnees | undefined;
 let enPanne = false;
 
-export async function nouvelleBase(): Promise<Donnees> {
+export async function nouvelleBase(options?: Parameters<typeof creerDepotsDeTest>[0]): Promise<Donnees> {
   enPanne = false;
-  donnees = await creerDepotsDeTest();
+  donnees = await creerDepotsDeTest(options);
   return donnees;
 }
 

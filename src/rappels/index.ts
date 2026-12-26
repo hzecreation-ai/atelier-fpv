@@ -9,6 +9,18 @@ import { creerReplanification } from './replanification';
 
 export type { ResultatReplanification } from './replanification';
 
+let aJour = true;
+const ecoutes = new Set<() => void>();
+
+/** `false` : la dernière mise à jour a échoué, un ancien rappel peut encore sonner. */
+export const rappelsAJour = () => aJour;
+
+/** Appelle `ecoute` après chaque mise à jour, réussie ou non. Rend la fonction qui arrête ce suivi. */
+export function suivreMisesAJour(ecoute: () => void): () => void {
+  ecoutes.add(ecoute);
+  return () => void ecoutes.delete(ecoute);
+}
+
 /**
  * À appeler après chaque changement qui touche les rappels : « chargée », « stockage », « +1 », « -1 »,
  * état, suppression, nombre de jours, import, autorisation accordée. Toujours **après** la fin de
@@ -16,12 +28,18 @@ export type { ResultatReplanification } from './replanification';
  * Ne demande jamais l'autorisation ; échoue si la base ou le téléphone refuse, ou ne répond pas
  * (jusqu'à 30 s par réponse) : aucun bouton ne doit attendre la fin.
  */
-export const replanifierRappels = creerReplanification({
-  ouvrirDonnees,
-  planificateur: planificateurExpo,
-  maintenant: () => new Date(),
-  fuseau: fuseauDuTelephone,
-});
+export const replanifierRappels = creerReplanification(
+  {
+    ouvrirDonnees,
+    planificateur: planificateurExpo,
+    maintenant: () => new Date(),
+    fuseau: fuseauDuTelephone,
+  },
+  (reussie) => {
+    aJour = reussie;
+    ecoutes.forEach((ecoute) => ecoute());
+  },
+);
 
 /**
  * Replanifie maintenant, puis à chaque retour au premier plan : Android garde l'appli ouverte des

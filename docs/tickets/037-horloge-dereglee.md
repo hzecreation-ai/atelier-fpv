@@ -17,7 +17,7 @@ La dernière action du pilote l'emporte toujours.
 - **Batterie gonflée** : même règle, avec ses textes actuels. **Retirée** : toujours aucun rappel.
 
 ## Textes à ajouter (`docs/besoins.md` §6.6 et `fr.json`)
-Utilisés dès qu'une batterie du rappel n'a pas de date fiable.
+Utilisés dès qu'une batterie du rappel n'a pas de date fiable. Depuis le 2026-12-26, ils disent aussi « si elle n'est pas gonflée » (D37) : le texte en vigueur est au §6.6.
 - `bat.stockage.notif.une_sans_date` : « 1 batterie est notée chargée : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). »
 - `bat.stockage.notif.plusieurs_sans_date` : « {n} batteries sont notées chargées : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant). »
 
