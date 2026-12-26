@@ -239,6 +239,18 @@ export const DIAMETRE_MAX_PAR_TAILLE_PO: Readonly<Partial<Record<string, number>
   '5po': 5.3,
 };
 
+/**
+ * Contrôle 8 : palier « non vérifié » entre l'OK et l'orange (PO, 2026-12-26, ticket 062) [P]. Le courant de banc est
+ * souvent plus fort qu'en vol, et le C annoncé souvent optimiste : un petit écart ne se tranche ni dans un sens ni
+ * dans l'autre. À relire par le pilote expérimenté avant la publication.
+ */
+export const PALIER_DECHARGE = {
+  /** Part du courant des moteurs que la batterie doit annoncer, comprise ; en dessous : orange. */
+  part_min: 0.8,
+  /** Plus petite hélice admise, comprise : la marge des whoops n'est pas connue (BUG-022). */
+  helice_min_po: 2,
+} as const;
+
 /** Contrôle 7 : largeur nominale des formats de caméra, entre trous de fixation (besoins CAL-5) [F]. */
 export const LARGEURS_CAMERA_MM = { nano: 14, micro: 19, '20mm': 20, mini: 21, standard: 28 } as const;
 

@@ -161,6 +161,7 @@ function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, perime,
       </Groupe>
       <View>
         <TitreSection texte={t('quad.pieces.titre')} />
+        <Texte couleur="texte2">{t('quad.pieces.sans_controle')}</Texte>
         {illisibles > 0 && (
           <View style={styles.avis}>
             <MessageChamp avertissement texte={t('quad.pieces.illisibles', { count: illisibles })} />

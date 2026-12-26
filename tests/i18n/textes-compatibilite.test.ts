@@ -55,6 +55,7 @@ const BUILDS = {
   sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
   helice3d: buildCompatible({ helice: { profil_3d: true } }),
+  dechargeProche: buildCompatible({ batterie: { c: 110 } }),
   dechargeLiIon: buildCompatible({ batterie: { c: 45, chimie: 'li_ion' } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
@@ -202,6 +203,7 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
     ['cal.helice.non_comparable', /servi à mesurer ton moteur\.$/, /^Cherche cette dimension/],
     ['cal.camera.serree', /Elle peut ne pas entrer : vérifie .*châssis\.$/, /^$/],
     ['cal.helice.non_verifie_conseillee', /vérifie qu'elles ne touchent rien\.$/, /^Contrôle non vérifié\.$/],
+    ['cal.decharge.proche', /Si elle gonfle, ne la recharge plus\.$/, /^$/],
     ['cal.decharge.insuffisante', /suis les consignes du fabricant\.$/, /^$/],
   ])('%s', (cle, fin, debut) => {
     expect(visible(cle)).toMatch(fin);

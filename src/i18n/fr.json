@@ -239,6 +239,7 @@
     },
     "decharge": {
       "ok": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). Le C annoncé est souvent optimiste : garde de la marge.",
+      "proche": "Contrôle non vérifié : ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), un peu moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). L'écart est trop petit pour trancher : ces chiffres sont approchés, et le C annoncé est souvent optimiste. Évite les longs pleins gaz. Si ta batterie chauffe plus que d'habitude, choisis-en une avec plus de capacité ou un C plus élevé. Si elle gonfle, ne la recharge plus.",
       "insuffisante": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de chauffer, de s'user plus vite et de gonfler. Choisis une batterie avec plus de capacité ou un C plus élevé, et suis les consignes du fabricant.",
       "insuffisante_li_ion": "Ta batterie Li-ion annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de trop chauffer, de s'user plus vite et de perdre beaucoup de tension. Évite les pleins gaz, ou choisis une batterie qui accepte plus de courant, et suis les consignes du fabricant.",
       "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié.",
@@ -1090,6 +1091,7 @@
     },
     "pieces": {
       "titre": "Pièces",
+      "sans_controle": "La compatibilité n'est pas contrôlée sur cette fiche. Une alerte vue dans ton build compte toujours.",
       "illisibles_one": "{{count, number}} pièce illisible",
       "illisibles_other": "{{count, number}} pièces illisibles",
       "illisibles.aide_one": "Ses données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-la pour les retrouver.",

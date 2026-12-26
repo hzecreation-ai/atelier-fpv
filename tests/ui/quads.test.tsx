@@ -396,6 +396,24 @@ describe('fiche', () => {
     expect(lu()).not.toMatch(/Poussée|Temps de vol|:1|bloquant|vérifi|OK/);
   });
 
+  it('sous « Pièces », sans appui : la compatibilité n’est pas contrôlée, en texte secondaire (062)', async () => {
+    const verifier = () => {
+      const l = lignes();
+      expect(l[l.indexOf(textes.pieces.titre) + 1]).toBe(textes.pieces.sans_controle);
+      const { color } = styleDe(screen.getByText(textes.pieces.sans_controle));
+      expect(color).toBe(styleDe(screen.getByText(textes.date_inconnue)).color);
+    };
+    const { id } = await donnees.depots.quads.creer({ nom: 'Sans build' });
+    await ouvrirFiche(id);
+    verifier();
+    await screen.unmount();
+    const quad = await valider(await creer('A', VAPOR));
+    await donnees.depots.quads.modifier(quad.id, { date_construction: null });
+    await screen.unmount();
+    await ouvrirFiche(quad.id);
+    verifier();
+  });
+
   it('poids inconnu : « Donnée manquante » et la pièce citée, une fois ; récepteur absent : « Non compté »', async () => {
     const instantane = (nom: string, poids_g?: number) => ({ nom, ...(poids_g && { poids_g }) });
     const piece = (role: Role, nom: string, poids_g?: number) => ({ role, ref_type: 'catalogue', ref_id: nom, quantite: 1, instantane: instantane(nom, poids_g) }) as const;
@@ -420,6 +438,7 @@ describe('fiche', () => {
     await ouvrirFiche(quad.id);
     expect(screen.getByText('1 pièce illisible')).toBeTruthy();
     expect(screen.getByText(textes.pieces['illisibles.aide_one'])).toBeTruthy();
+    expect(screen.getByText(textes.pieces.sans_controle)).toBeTruthy();
     expect(lectures().filter((l) => l.endsWith(`, ${textes.piece.illisible}, Remplacer`))).toHaveLength(1);
     expect(lectures()).toContain('Moteurs, XING2 2207 1855KV, 4 × 31,6 grammes');
     expect(lectures().filter((l) => /^(Poids|Calculé|Prix)/.test(l))).toEqual([

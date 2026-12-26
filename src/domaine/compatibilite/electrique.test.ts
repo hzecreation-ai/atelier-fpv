@@ -391,7 +391,9 @@ describe('contrôle 8 : décharge de la batterie', () => {
   it.each([
     [1600, 100, 160, 'ok', 'ok'],
     [1601, 100, 160.1, 'ok', 'ok'],
-    [1599, 100, 159.9, 'orange', 'insuffisante'],
+    [1599, 100, 159.9, 'non_verifie', 'proche'], // palier du ticket 062 : tests/domaine/decharge-palier.test.ts
+    [1280, 100, 128, 'non_verifie', 'proche'],
+    [1279, 100, 127.9, 'orange', 'insuffisante'],
     [1300, 45, 58.5, 'orange', 'insuffisante'],
   ])('%s mAh × %s C : %s A, %s', (capacite_mah, c, batterie_a, niveau, cle) => {
     expect(controlerDecharge(buildCompatible({ batterie: { capacite_mah, c } }))).toEqual({
@@ -402,8 +404,8 @@ describe('contrôle 8 : décharge de la batterie', () => {
   });
 
   it('courant pris sur la fiche du moteur : 4 × 45 = 180 A, et c’est précisé', () => {
-    const verdict = controlerDecharge(buildCompatible({ moteur: { poussee: undefined } }));
-    expect(verdict).toMatchObject({ niveau: 'orange', message: { parametres: { batterie_a: 169, moteurs_a: 180 } }, complements: SOURCE_FICHE });
+    const verdict = controlerDecharge(buildCompatible({ moteur: { poussee: undefined }, batterie: { c: 100 } }));
+    expect(verdict).toMatchObject({ niveau: 'orange', message: { parametres: { batterie_a: 130, moteurs_a: 180 } }, complements: SOURCE_FICHE });
   });
 
   it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {
