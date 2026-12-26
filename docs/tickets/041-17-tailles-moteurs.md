@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-13 (fusionné) et 041-12 (la branche part de lui).
 - Branche : `feature/041-17-tailles-moteurs`
-- Statut : **revue + QA verte** (2026-12-26) — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte. — **Non vérifié sur appareil**
 
 ## But
 13 moteurs classés seulement en 3,5 pouces ont une page qui annonce aussi d'autres tailles. Les compléter, d'après la réponse 1 du PO au 041-13. Tableaux de poussée : 041-18.
