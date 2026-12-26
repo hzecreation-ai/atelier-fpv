@@ -5,12 +5,13 @@
 import { z } from 'zod';
 
 import type { ModeleBatterie } from '@/batteries/ajout';
-import type { LectureBatteries } from '@/donnees/depots/batteries';
+import type { BatterieAvecCycles, LectureBatteries } from '@/donnees/depots/batteries';
 import { debutPropose, numeroterSerie } from '@/domaine/batteries/numeros';
 import { CHIMIES_BATTERIE } from '@/domaine/modele/batterie';
 import { BATTERIES_PAR_AJOUT_MAX } from '@/domaine/parametres';
 
-import { ecrireJour, lireNombre } from '../nombres';
+import { ecrireJour, ecrirePrix, ecrireSaisie, lireNombre } from '../nombres';
+import type { Brouillon } from '../brouillon';
 import { LIMITES, lireMesure, lirePrix, vide, type Lecture } from '../pieces/saisie';
 
 /** Forme gardée dans un brouillon : la changer demande d'augmenter `VERSION` dans `brouillon.ts`. */
@@ -37,6 +38,32 @@ export function saisieDeDepart(batteries: LectureBatteries): Saisie {
   const debut = debutPropose(toutes(batteries));
   const [numero] = numeroterSerie(debut, 1, numerosDe(batteries));
   return { nombre: 1, numero, debut, s: '', capacite: '', chimie: null, nom: '', c: '', marque: '', achat: '', prix: '', poids: '' };
+}
+
+/** Valeurs d'une batterie enregistrée, telles que le pilote les taperait. */
+export function saisieDe({ numero, s, capacite_mah, chimie, nom, c, marque, date_achat, prix_centimes, poids_g }: BatterieAvecCycles): Saisie {
+  const nombre = (valeur: number | null) => (valeur === null ? '' : ecrireSaisie(valeur));
+  return {
+    nombre: 1,
+    numero,
+    debut: '',
+    s: nombre(s),
+    capacite: nombre(capacite_mah),
+    chimie,
+    nom: nom ?? '',
+    c: nombre(c),
+    marque: marque ?? '',
+    achat: date_achat ?? '',
+    prix: prix_centimes === null ? '' : ecrirePrix(prix_centimes),
+    poids: nombre(poids_g),
+  };
+}
+
+/** Brouillon d'une batterie qui a pu changer depuis (import) : seul ce que le pilote avait touché est gardé. */
+export function reprendreSaisie({ saisie, depart }: Brouillon<Saisie>, actuelle: Saisie): Saisie {
+  if (!depart) return saisie;
+  const touchees = Object.entries(saisie).filter(([champ, valeur]) => valeur !== depart[champ as keyof Saisie]);
+  return { ...actuelle, ...Object.fromEntries(touchees) };
 }
 
 /** Retirées et illisibles comprises : leur étiquette existe encore. */

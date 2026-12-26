@@ -242,6 +242,9 @@
       "ok": "OK"
     }
   },
+  "glossaire": {
+    "batterie_gonflee": "Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec."
+  },
   "bat": {
     "etat": {
       "bonne": "Bonne",
@@ -251,7 +254,13 @@
       "a_surveiller.aide": "Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ».",
       "gonflee.badge": "Gonflée : ne plus utiliser",
       "gonflee.alerte": "Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle.",
-      "retiree.badge": "Retirée"
+      "retiree.badge": "Retirée",
+      "titre": "État",
+      "titre_batterie": "État de {{numero}}",
+      "quitter_gonflee": "{{numero}} est notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur.",
+      "a_ete_gonflee": "{{numero}} a déjà été notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur.",
+      "garder_gonflee": "Garder « Gonflée »",
+      "changer": "Corriger l'état"
     },
     "liste": {
       "titre": "Batteries",
@@ -339,7 +348,28 @@
         "plusieurs": "{{n}} batteries gonflées sont encore notées chargées. Ne les remets pas sur le chargeur et ne vole plus avec. Garde-les loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-les en « Retirée »."
       }
     },
+    "modifier": "Modifier",
+    "modifier.numero_aide": "Le QR code reste valable, mais le numéro imprimé dessus ne change pas.",
+    "supprimer": "Supprimer",
+    "supprimer.question": "Supprimer la batterie {{numero}} ? C'est définitif.",
+    "supprimer.question_gonflee": "Supprimer la batterie {{numero}} ? Elle est notée gonflée : l'appli ne t'avertira plus. Fais-le seulement si tu ne l'as plus, ou pour corriger une erreur. C'est définitif.",
+    "supprimer.refusee": "Cette batterie a des cycles ou des mesures : elle ne peut pas être supprimée.",
+    "supprimer.refusee_aide": "Si tu ne t'en sers plus, passe-la en « Retirée ».",
+    "supprimer.retirer": "Passer en « Retirée »",
+    "scan": {
+      "gonflee": {
+        "resume": "Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Ne la perce pas, ne l'écrase pas et éloigne-la de tout ce qui peut s'enflammer.",
+        "lien": "Que faire de cette batterie ?"
+      },
+      "retiree": {
+        "resume": "Tu as retiré cette batterie : ne vole plus avec. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle."
+      }
+    },
     "fiche": {
+      "section": "Cette batterie",
+      "caracteristiques": "Caractéristiques",
+      "cycles": "Cycles",
+      "menu.a11y": "Autres actions sur cette batterie",
       "bouton_cycle": "+1 cycle",
       "tension_repos": "Tension au repos",
       "tension_repos.unite": "V par élément",

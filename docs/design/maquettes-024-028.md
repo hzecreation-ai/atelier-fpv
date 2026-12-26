@@ -303,6 +303,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.etat.garder_gonflee` / `.changer` | boutons (PO) ; `commun.annuler` remplace le premier pour `a_ete_gonflee` | Garder « Gonflée » / Corriger l'état |
 | `bat.fiche.section` | section | Cette batterie |
 | `bat.fiche.caracteristiques` | ligne | Caractéristiques |
+| `bat.fiche.menu.a11y` | bouton « … » de la fiche (proposé au 024b, à relire par le PO) | Autres actions sur cette batterie |
 | `bat.modifier` / `bat.supprimer` | menu | Modifier / Supprimer |
 | `bat.modifier.numero_aide` | sous le numéro changé | Le QR code reste valable, mais le numéro imprimé dessus ne change pas. |
 | `bat.supprimer.question` | confirmation | Supprimer la batterie {numero} ? C'est définitif. |

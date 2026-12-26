@@ -318,6 +318,9 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.etat.gonflee.badge` | badge sur la fiche et dans la liste | Gonflée : ne plus utiliser |
 | `bat.etat.gonflee.alerte` | message affiché quand on choisit « Gonflée » | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
 | `bat.etat.retiree.badge` | badge sur la fiche et dans la liste | Retirée |
+| `bat.etat.quitter_gonflee` | confirmation, pour quitter « Gonflée » | {numero} est notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur. |
+| `bat.etat.a_ete_gonflee` | confirmation, pour quitter « Retirée » ou un état illisible si la batterie a déjà été notée gonflée | {numero} a déjà été notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur. |
+| `bat.supprimer.question_gonflee` | confirmation, pour supprimer une batterie gonflée | Supprimer la batterie {numero} ? Elle est notée gonflée : l'appli ne t'avertira plus. Fais-le seulement si tu ne l'as plus, ou pour corriger une erreur. C'est définitif. |
 | `bat.illisible.texte` | sous « État illisible », dans la liste et sur la fiche | L'appli ne sait plus si cette batterie est bonne ou gonflée. Regarde-la avant de t'en servir, puis choisis son état. En attendant, elle n'a aucun rappel. |
 | `bat.liste.masquees.info` | note sous la liste de choix d'une batterie | Les batteries gonflées ou retirées ne sont plus proposées. |
 | `bat.stockage.notif.titre` | titre de la notification | Batteries à mettre en stockage |
@@ -342,7 +345,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 
 Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote expérimenté. Textes exacts : `docs/design/maquettes-024-028.md` §8.3. Un test compare le tableau ci-dessus à `fr.json` : **chaque ticket ajoute ses textes aux deux endroits en même temps**, et met à jour le nombre de lignes attendu par `tests/outillage/textes-batteries.test.ts`.
 - 024a : `bat.illisible.texte`, ajouté au tableau.
-- 024b : `bat.etat.quitter_gonflee`, `bat.etat.a_ete_gonflee`, `bat.supprimer.question_gonflee`.
+- 024b : `bat.etat.quitter_gonflee`, `bat.etat.a_ete_gonflee`, `bat.supprimer.question_gonflee`, ajoutés au tableau. `glossaire.batterie_gonflee` et les résumés `bat.scan.gonflee.resume` et `.retiree.resume` (`identite.md` §8) sont affichés.
 - 025 : `bat.planche.decoupe`.
 - 027 : `bat.fiche.charge_sans_date.aide`.
 - 028 : `bat.ri.aide`, `bat.ri.limite`, `bat.ri.arret_gonflee`.

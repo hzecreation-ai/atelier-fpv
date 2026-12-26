@@ -4,7 +4,7 @@
 
 - Taille : **plus de M**, à faire en deux sous-tickets — Écran : oui — US : BAT-1, BAT-4, BAT-7 (parent P3)
 - Dépend de : 009, 010, 012, 035, 037, **047** (colonne `batterie.chimie`). À passer avant 025 à 028.
-- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b à faire
+- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b en revue
 
 | Sous-ticket | Contenu | Taille |
 |---|---|---|
@@ -54,21 +54,21 @@ Références : maquette §2, §3 et §8 ; planche, partie « Mes batteries » ; 
 - [x] Liste vide, erreur de lecture : écrans de la maquette.
 
 ### 024b, vérifiés par des tests
-- [ ] Choisir « Gonflée » : le texte exact du §6.6 est affiché en entier, sans autre appui.
-- [ ] Choisir « Retirée » : `bat.scan.retiree.resume` en entier.
-- [ ] Gonflée vers « Bonne » : confirmation ; « Garder « Gonflée » » ne change rien en base.
-- [ ] Gonflée, puis « Retirée », puis « Bonne » : `bat.etat.a_ete_gonflee`. Retirée jamais gonflée, puis « Bonne » : aucune question.
-- [ ] État illisible, historique avec « Gonflée », puis « Bonne » : `bat.etat.a_ete_gonflee`.
-- [ ] Choisir un état répare une batterie illisible ; avant, ni Modifier ni Supprimer ni autre action.
-- [ ] Échec de l'enregistrement d'un état : l'ancien reste affiché, avec un message.
-- [ ] Renuméroter : `bat.modifier.numero_aide`, et le code du QR ne change pas.
-- [ ] Type modifiable depuis « Caractéristiques » ; connu, il est aussi en tête de fiche.
-- [ ] Supprimer une gonflée sans historique : `bat.supprimer.question_gonflee`. Avec des cycles : refus et « Passer en « Retirée » ». Déjà retirée : refus seul.
-- [ ] Ligne « Résistance interne » et bouton de charge absents tant que 028 et 027 ne sont pas faits.
+- [x] Choisir « Gonflée » : le texte exact du §6.6 est affiché en entier, sans autre appui.
+- [x] Choisir « Retirée » : `bat.scan.retiree.resume` en entier.
+- [x] Gonflée vers « Bonne » : confirmation ; « Garder « Gonflée » » ne change rien en base.
+- [x] Gonflée, puis « Retirée », puis « Bonne » : `bat.etat.a_ete_gonflee`. Retirée jamais gonflée, puis « Bonne » : aucune question.
+- [x] État illisible, historique avec « Gonflée », puis « Bonne » : `bat.etat.a_ete_gonflee`.
+- [x] Choisir un état répare une batterie illisible ; avant, ni Modifier ni Supprimer ni autre action.
+- [x] Échec de l'enregistrement d'un état : l'ancien reste affiché, avec un message.
+- [x] Renuméroter : `bat.modifier.numero_aide`, et le code du QR ne change pas.
+- [x] Type modifiable depuis « Caractéristiques » ; connu, il est aussi en tête de fiche.
+- [x] Supprimer une gonflée sans historique : `bat.supprimer.question_gonflee`. Avec des cycles : refus et « Passer en « Retirée » ». Déjà retirée : refus seul.
+- [x] Ligne « Résistance interne » et bouton de charge absents tant que 028 et 027 ne sont pas faits.
 
 ### Les deux
-- [ ] Lecteur d'écran : l'état est annoncé avec chaque batterie ; dans la fiche d'une gonflée, avant son numéro.
-- [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Lecteur d'écran : l'état est annoncé avec chaque batterie ; dans la fiche d'une gonflée, avant son numéro.
+- [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Série de 10 au clavier numérique, bouton visible clavier ouvert.
@@ -168,3 +168,39 @@ Aucun.
 ### Non vérifié
 - Appareil : toute la liste « Non vérifié sur appareil » ci-dessus, dont le calendrier d'Android et TalkBack. iPhone : rien.
 - Captures des compléments : pas relues dans cette passe.
+
+## Réalisation du 024b (2026-12-26)
+
+### Ce qui est fait
+- **Fiche** (`app/batteries/[id]/index.tsx`) : numéro, nom en entier, caractéristiques et type s'il est connu, état, charge, cycles, puis « Cette batterie ». Un appui sur une ligne de la liste l'ouvre. Gonflée ou retirée : bloc plein (`BlocEtat`) **avant** le numéro, compteur réduit ; « Que faire de cette batterie ? » mène au choix de l'état, où la consigne est affichée en entier.
+- **Choix de l'état** (`app/batteries/[id]/etat.tsx`) : l'appui enregistre, la consigne s'affiche dessous et est lue par le lecteur d'écran. La règle des confirmations est dans le domaine (`confirmationEtat`, `etats.ts`).
+- **État illisible** : la ligne de la liste ouvre directement le choix de l'état ; les adresses de la fiche et de « Modifier » y mènent aussi.
+- **Modifier** (`app/batteries/[id]/modifier.tsx`) : le formulaire du 024a, sans le nombre de batteries. Brouillon par batterie, `brouillon.batterie.<id>`. « Effacer la date » vient de `ChampDate`.
+- **Menu « … »** (`MenuBatterie`) : Modifier, Supprimer. Question, puis refus s'il y a un historique, dans la même fenêtre.
+- **Rappels** : `replanifierRappels` est appelé après chaque changement d'état et chaque suppression, sans attendre. Un échec n'est pas dit à l'écran avant le 027b.
+
+### Composants partagés touchés
+- `Dialogue.tsx` : la fenêtre **défile** si elle dépasse l'écran. À 320 et police × 2, les boutons d'une longue question auraient été hors d'atteinte. `Question` accepte une suite en plus petit.
+- `Menu.tsx` : sorti de `MenuBuild`, sans changement pour les builds.
+- `LigneChoix` : icône et couleur d'état ; `Lien` : version posée sur un aplat.
+
+### Choix faits, à confirmer
+1. **« Caractéristiques » et « Modifier » ouvrent le même écran**, titré « Caractéristiques » : la maquette n'a pas d'écran de lecture seule, et les textes n'ont pas de titre « Modifier la batterie ».
+2. **Le compteur de cycles est affiché dès maintenant**, sans « +1 cycle » (la fiche 026 le cite aussi). Dès 1 000 cycles il est plus petit : coupé, il donnerait un nombre faux.
+3. **Texte proposé** : `bat.fiche.menu.a11y`, « Autres actions sur cette batterie », pour le lecteur d'écran. Il manquait au §8.3.
+4. Supprimer : aucune confirmation après coup, faute de texte ; la batterie disparaît de la liste.
+
+### Question au PO : nombre d'éléments ou capacité inhabituels
+Pas codé. Proposition : **avertir sans bloquer**, sous le champ, une fois la saisie finie, dans l'ajout et dans « Modifier ». Texte et bornes existent déjà pour les pièces : `perso.valeur.douteuse` (« Cette valeur paraît inhabituelle. Vérifie l'unité et la virgule. ») hors de 1 à 8 éléments et de 150 à 16 000 mAh (`src/catalogue/verification.ts`). 1300 éléments serait signalé ; une batterie 12S aussi, sans être refusée.
+
+### Pas affiché, faute d'écran d'arrivée
+« +1 cycle », « -1 », « Noter un vol déjà fait », dernier cycle (026) ; bouton de charge (027) ; résistance interne (028).
+
+### Tests
+`tests/ui/fiche-batterie.test.tsx`, `src/domaine/batteries/etats.test.ts`, `src/ui/batteries/question.test.ts`, textes comparés mot pour mot aux documents. Résultats : 139 suites, 6 068 tests réussis (`--maxWorkers=2`) ; types, lint sans cache, expo-doctor et export Android + iOS verts.
+
+### Rendu
+Vu dans un navigateur, en nuit et en terrain, à 412, 360 et 320, et en police × 2 à 412 et 320. Planches remises à part, **à valider par le porteur**. À 320 et police × 2, « Caractéristiques » se coupe avant le « s » dans la fiche.
+
+### Non vérifié sur appareil
+Rien n'a été essayé sur le S25 Ultra ni sur iPhone. À regarder : consigne lue par TalkBack après le choix, fenêtre qui défile en police maximale, bouton retour du téléphone depuis chaque écran, appli fermée de force pendant « Modifier ».

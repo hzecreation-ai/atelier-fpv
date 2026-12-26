@@ -281,10 +281,11 @@ describe('liste', () => {
     expect(screen.getByText('6S · 1\u202f300\u00a0mAh · 160C')).toBeTruthy();
     expect(screen.getByText('6S · 1\u202f300\u00a0mAh')).toBeTruthy();
     expect(screen.getByText(nom).props.numberOfLines).toBe(2);
-    // Bouton de mode, tri et « Ajouter » : la fiche (024b), « Scanner » (026) et le menu (025, 027) ne sont pas annoncés.
-    expect(screen.getAllByRole('button').map((b) => enEspacesSimples(b.props.accessibilityLabel))).toEqual([
+    // Bouton de mode, tri, « Ajouter » et les deux lignes : « Scanner » (026) et le menu (025, 027) ne sont pas annoncés.
+    expect(screen.getAllByRole('button').slice(0, 3).map((b) => enEspacesSimples(b.props.accessibilityLabel))).toEqual([
       fr.apparence['terrain.a11y'], bat.liste.tri.etat, bat.ajout.titre,
     ]);
+    expect(screen.getAllByRole('button').slice(3)).toEqual(screen.getAllByLabelText(/^Batterie /));
     for (const b of screen.getAllByRole('button')) expect(styleDe(b).minHeight).toBeGreaterThanOrEqual(48);
   });
 
