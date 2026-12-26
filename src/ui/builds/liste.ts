@@ -45,9 +45,13 @@ export async function effacerSiVide(id: string, nom: string): Promise<void> {
 }
 
 const ecoutes = new Set<() => void>();
+const signaler = () => ecoutes.forEach((ecoute) => ecoute());
 
-/** Prévient quand « Annuler » a changé un build, d'où qu'il ait été touché. Rend de quoi arrêter. */
-export function ecouterAnnulations(ecoute: () => void): () => void {
+/**
+ * Prévient d'un changement fini alors que la liste est déjà à l'écran : « Annuler », ou un retour pendant
+ * une suppression ou une copie. Rend de quoi arrêter.
+ */
+export function ecouterBuilds(ecoute: () => void): () => void {
   ecoutes.add(ecoute);
   return () => void ecoutes.delete(ecoute);
 }
@@ -64,5 +68,17 @@ export async function remettreLigne(ligne: LigneBuildPiece): Promise<void> {
     await builds.remettrePiece(ligne);
   });
   effaces.delete(ligne.build_id);
-  for (const ecoute of ecoutes) ecoute();
+  signaler();
+}
+
+export async function supprimerBuild(id: string): Promise<void> {
+  await (await ouvrirDonnees()).builds.supprimer(id);
+  signaler();
+}
+
+/** Rend l'identifiant de la copie. */
+export async function dupliquerBuild(id: string, nom: string): Promise<string> {
+  const copie = await (await ouvrirDonnees()).builds.dupliquer(id, nom);
+  signaler();
+  return copie.id;
 }

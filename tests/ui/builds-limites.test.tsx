@@ -331,6 +331,108 @@ describe('rien de bon à la place d’un manque', () => {
   });
 });
 
+// BUG-015, 5.
+describe('autre geste pendant « Supprimer » ou « Dupliquer »', () => {
+  /** Retient l'écriture jusqu'à `finir()`. */
+  function lente(methode: 'supprimer' | 'dupliquer') {
+    const vraie = donnees.depots.builds[methode] as (...args: string[]) => Promise<never>;
+    let finir = () => {};
+    const attente = new Promise<void>((resolve) => (finir = resolve));
+    jest.spyOn(donnees.depots.builds, methode).mockImplementation(async (...args: string[]) => {
+      await attente;
+      return vraie(...args);
+    });
+    return () => act(async () => finir());
+  }
+  async function supprimer() {
+    await appuyer(textes.menu.a11y);
+    await appuyer(textes.menu.supprimer);
+    await appuyer(textes.menu.supprimer);
+  }
+  async function dupliquer() {
+    await appuyer(textes.menu.a11y);
+    await appuyer(textes.menu.dupliquer);
+  }
+  const surListe = async () => {
+    expect(await bouton(textes.nouveau)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: textes.menu.a11y })).toBeNull();
+  };
+  beforeEach(async () => {
+    await creer('A', ['esc', 'esc-1']);
+    await creer('B', ['esc', 'esc-1']);
+  });
+
+  it('retour pendant « Supprimer » : on reste sur la liste, sans le build', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('supprimer');
+    await supprimer();
+    await act(async () => router.back());
+    await bouton(/^A,/);
+    await finir();
+    await surListe();
+    expect(await bouton(/^B,/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^A,/ })).toBeNull();
+  });
+
+  it('retour, puis autre build ouvert pendant « Supprimer » : il reste ouvert', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('supprimer');
+    await supprimer();
+    await act(async () => router.back());
+    await appuyer(/^B,/);
+    await screen.findByRole('header', { name: 'B' });
+    await finir();
+    expect(await screen.findByRole('header', { name: 'B' })).toBeTruthy();
+    expect(await bouton(textes.menu.a11y)).toBeTruthy();
+  });
+
+  it('choix ouvert pendant « Supprimer » : retour à la liste, jamais au build supprimé', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('supprimer');
+    await supprimer();
+    await appuyer(/^ESC, Quatuor/);
+    await screen.findByRole('header', { name: textes.choix.titre.esc });
+    await finir();
+    await surListe();
+    expect(screen.queryByRole('button', { name: /^A,/ })).toBeNull();
+  });
+
+  it('build ouvert par un lien, puis supprimé : la liste', async () => {
+    const [{ id }] = await builds();
+    await ouvrirEcran(`/build/${id}`);
+    await supprimer();
+    await surListe();
+  });
+
+  it('retour pendant « Dupliquer » : on reste sur la liste, avec la copie', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('dupliquer');
+    await dupliquer();
+    await act(async () => router.back());
+    await bouton(/^A,/);
+    await finir();
+    await surListe();
+    expect(await bouton(/^A \(copie\),/)).toBeTruthy();
+    expect(await builds()).toHaveLength(3);
+  });
+
+  it('choix ouvert pendant « Dupliquer » : il reste ouvert, la copie est enregistrée', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('dupliquer');
+    await dupliquer();
+    await appuyer(/^ESC, Quatuor/);
+    await screen.findByRole('header', { name: textes.choix.titre.esc });
+    await finir();
+    expect(await screen.findByRole('header', { name: textes.choix.titre.esc })).toBeTruthy();
+    expect(await builds()).toHaveLength(3);
+    await appuyer(commun.annuler);
+    expect(await screen.findByRole('header', { name: 'A' })).toBeTruthy();
+    // Le menu marche encore.
+    await dupliquer();
+    expect(await screen.findByRole('header', { name: 'A (copie)' })).toBeTruthy();
+  });
+});
+
 // BUG-015, 4.
 describe('fermer un divers', () => {
   const nom = () => screen.getByLabelText(perso.champ.nom);

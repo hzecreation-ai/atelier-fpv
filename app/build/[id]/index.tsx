@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { MenuBuild } from '@/ui/builds/MenuBuild';
-import { effacerSiVide } from '@/ui/builds/liste';
+import { dupliquerBuild, effacerSiVide, supprimerBuild } from '@/ui/builds/liste';
 import { lienBuild, lienChoisir, lienDivers, LISTE_BUILDS } from '@/ui/builds/navigation';
 import { NomBuild } from '@/ui/builds/NomBuild';
 import { NoteDoublon } from '@/ui/builds/NoteDoublon';
@@ -14,6 +14,7 @@ import { RangAjouterDivers, RangDivers, RangRole } from '@/ui/builds/RangRole';
 import { estIntegrable, rolesDuBuild } from '@/ui/builds/roles';
 import { TexteAChoisir } from '@/ui/builds/TexteAChoisir';
 import { useBuild, useEcriture, useGestesBuild, type BuildOuvert } from '@/ui/builds/useBuild';
+import { useEncoreOuvert } from '@/ui/builds/useFermer';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
@@ -35,7 +36,7 @@ export default function Build() {
   return (
     <EcranBuild retour={retour}>
       {(ouvert) => (
-        <Contenu {...ouvert} saisieNom={saisieNom} setSaisieNom={setSaisieNom} retour={retour} retourner={retourner} />
+        <Contenu {...ouvert} saisieNom={saisieNom} setSaisieNom={setSaisieNom} retour={retour} />
       )}
     </EcranBuild>
   );
@@ -45,12 +46,13 @@ interface Props extends BuildOuvert {
   saisieNom?: string;
   setSaisieNom: (saisie: string | undefined) => void;
   retour: ReactNode;
-  retourner: () => void;
 }
 
-function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour, retourner }: Props) {
+function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
+  const navigation = useNavigation();
+  const encoreOuvert = useEncoreOuvert();
   const { relire } = useBuild();
   const { echec, ecrire } = useEcriture();
   const { retirer, direRetiree } = useGestesBuild();
@@ -70,15 +72,20 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour, retourner 
     let copie = '';
     void ecrire(
       async () => {
-        copie = (await (await ouvrirDonnees()).builds.dupliquer(id, t('build.nom_copie', { nom }))).id;
+        copie = await dupliquerBuild(id, t('build.nom_copie', { nom }));
       },
-      () => router.replace(lienBuild(copie)),
+      // Parti ailleurs entre-temps : la copie est dans la liste, on reste où il est allé.
+      () => navigation.isFocused() && router.replace(lienBuild(copie)),
     );
   };
   const supprimer = () =>
-    void ecrire(async () => {
-      await (await ouvrirDonnees()).builds.supprimer(id);
-    }, retourner);
+    void ecrire(
+      () => supprimerBuild(id),
+      // Même depuis un choix ouvert entre-temps : un simple retour ramènerait au build supprimé.
+      () => {
+        if (encoreOuvert()) router.dismissTo(LISTE_BUILDS);
+      },
+    );
 
   const divers = pret.lignes.filter(({ ligne }) => ligne.role === 'divers');
   const roles = rolesDuBuild(pret);
