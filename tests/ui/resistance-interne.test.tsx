@@ -89,7 +89,46 @@ describe('fiche', () => {
 
   it('sans mesure : la ligne seule', async () => {
     await ouvrirEcran(`/batteries/${await creer()}`);
-    expect(await bouton(ri.titre)).toBeTruthy();
+    expect(await bouton(/^Résistance interne$/)).toBeTruthy();
+  });
+
+  const abimer = (id: string) => donnees.base.executer("UPDATE resistance_interne SET date = 'hier' WHERE id = ?", [id]);
+
+  it.each(['2026-12-20', '2020-01-01'])('une mesure abîmée du %s, même ancienne : l’autre n’est pas donnée pour la dernière', async (jour) => {
+    const id = await creer();
+    await mesurer(id, 20.4);
+    await abimer((await mesurer(id, 30, jour)).id);
+    await ouvrirEcran(`/batteries/${id}`);
+    await appuyer(/^Résistance interne, Dernière lisible : 20,4 milliohms$/);
+    expect(await screen.findByText('1 mesure est abîmée et ne peut pas être affichée.')).toBeTruthy();
+  });
+
+  it('« Dernière lisible » : texte exact à l’écran', async () => {
+    const id = await creer();
+    await mesurer(id, 20.4);
+    await abimer((await mesurer(id, 30)).id);
+    await ouvrirEcran(`/batteries/${id}`);
+    expect(await screen.findByText('Dernière lisible : 20,4 mΩ')).toBeTruthy();
+  });
+
+  it('seulement des mesures abîmées', async () => {
+    const id = await creer();
+    await abimer((await mesurer(id, 30)).id);
+    await ouvrirEcran(`/batteries/${id}`);
+    expect(await bouton(/^Résistance interne, Mesure illisible$/)).toBeTruthy();
+    expect(screen.getByText('Mesure illisible')).toBeTruthy();
+  });
+
+  it('lecture en panne : le dit ; la valeur revient au retour sur la fiche', async () => {
+    const id = await creer();
+    await mesurer(id, 20.4);
+    const lister = jest.spyOn(donnees.depots.resistancesInternes, 'lister').mockRejectedValue(new Error('panne'));
+    await ouvrirEcran(`/batteries/${id}`);
+    await appuyer(/^Résistance interne, Lecture impossible$/);
+    await screen.findByText(ri.erreur);
+    lister.mockRestore();
+    await appuyer('B-07');
+    expect(await bouton(/^Résistance interne, 20,4 milliohms$/)).toBeTruthy();
   });
 });
 

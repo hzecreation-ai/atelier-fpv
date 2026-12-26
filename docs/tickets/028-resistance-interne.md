@@ -89,6 +89,15 @@ Critères ajoutés, vérifiés par des tests :
 - [x] Stable ou doublée : mêmes chevrons, même couleur. Chevron ignoré du lecteur d'écran.
 - [x] 3 mesures le même jour : pas de courbe. Une quatrième un autre jour, ou 3 dont 2 le même jour : courbe. Une suppression qui ne laisse qu'un jour la retire, « Annuler » la remet.
 
+### Suites de la première revue (2026-12-26)
+- **Historique empilé** : le formulaire se referme jusqu'à l'historique déjà ouvert (`dismissTo`). Ouvert par son adresse, il est remplacé par lui.
+- **Lecteur d'écran** : « mΩ » se lit « milliohms » sur la fiche, les champs, le total et le détail (`bat.ri.milliohms.a11y`, `.unite.a11y`, `.somme.a11y`).
+- **Ligne de la fiche** (PO, complément) : « Dernière lisible : 20,4 mΩ » dès qu'une mesure est abîmée, « Mesure illisible » s'il n'en reste aucune, « Lecture impossible » en panne.
+
+- [x] Un test par cas, avec le texte exact. Panne puis lecture réussie au retour sur la fiche : la valeur revient.
+- [x] Lecteur d'écran : libellé puis texte, en entier.
+- [x] 320, police × 2 : rien de coupé, chevron visible (capture web).
+
 **Limite** : le signe Ω manque dans la police Figtree sur les captures web ; il y est dessiné par une autre police. À regarder sur le téléphone.
 
 **Captures** : version web, nuit et terrain, 412, 360, 320, police × 2 à 412 et 320 ; aucun débord, zones tactiles d'au moins 48. À 320 en police × 2, « Caractéristiques » se coupe sur la fiche, comme avant ce ticket.

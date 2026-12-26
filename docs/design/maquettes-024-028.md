@@ -242,6 +242,8 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 | Lecture en panne | `bat.ri.erreur` et « Réessayer », sans bouton d'ajout |
 | Suppression en panne | `bat.ri.erreur_suppression` sous le lien, la mesure reste |
 | « Annuler » en panne | `bat.ri.erreur_remise` |
+| Ligne de la fiche, au moins une mesure abîmée, même ancienne | `bat.ri.derniere_lisible`, ou `bat.ri.ligne_illisible` s'il n'en reste aucune lisible |
+| Ligne de la fiche, lecture en panne | `bat.ri.ligne_erreur` |
 | Valeur vide, 0 ou illisible | `perso.valeur.invalide` sous le champ |
 | Mesure abîmée | `bat.ri.illisible`, les autres s'affichent |
 | Date dans le futur | `bat.ri.date_future` |
@@ -427,6 +429,9 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.ri.erreur` | lecture en panne, avec « Réessayer » (PO, 2026-12-26) | Impossible d'afficher les mesures. Réessaie. |
 | `bat.ri.erreur_suppression` | sous « Supprimer cette mesure » (PO, 2026-12-26) | La mesure n'a pas été supprimée. Réessaie. |
 | `bat.ri.erreur_remise` | bandeau, « Annuler » en échec (PO, 2026-12-26) | La mesure n'a pas pu être remise. |
+| `bat.ri.derniere_lisible` | ligne de la fiche, au moins une mesure abîmée et une lisible (PO, 2026-12-26) | Dernière lisible : {valeur} |
+| `bat.ri.ligne_illisible` | ligne de la fiche, seulement des mesures abîmées (PO, 2026-12-26) | Mesure illisible |
+| `bat.ri.ligne_erreur` | ligne de la fiche, lecture en panne (PO, 2026-12-26) | Lecture impossible |
 | `bat.ri.valeur.a11y` | lecteur d'écran | {valeur} milliohms, le {date} |
 | `bat.ri.milliohms.a11y` | lecteur d'écran, valeur sans date (fiche, détail) | {valeur} milliohms |
 | `bat.ri.unite.a11y` | lecteur d'écran, unité d'un champ | milliohms |
