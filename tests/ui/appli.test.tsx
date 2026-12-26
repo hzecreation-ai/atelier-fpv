@@ -150,7 +150,9 @@ describe('écran de démonstration', () => {
   it('absent d’une version diffusée, même par son adresse', async () => {
     jest.replaceProperty(globalThis as unknown as { __DEV__: boolean }, '__DEV__', false);
     await lancerAppli();
-    expect(onglets()).toEqual(['Plus']);
+    expect(onglets()).toEqual(['Builds', 'Plus']);
+    await appuyer('tab', 'Plus');
+    expect(await screen.findByRole('button', { name: fr.apropos.titre })).toBeTruthy();
     expect(screen.queryByRole('button', { name: fr.plus.demo })).toBeNull();
     await screen.unmount();
     await renderRouter('./app', { initialUrl: '/demonstration' });
@@ -163,7 +165,8 @@ describe('écran de démonstration', () => {
     jest.replaceProperty(globalThis as unknown as { __DEV__: boolean }, '__DEV__', false);
     await renderRouter('./app', { initialUrl: '/demonstration' });
     await act(async () => {});
-    expect(onglets()).toEqual(['Plus']);
+    expect(onglets()).toEqual(['Builds', 'Plus']);
+    expect(screen.getByRole('tab', { name: 'Plus' })).toBeSelected();
     expect(screen.getByRole('header', { name: 'Plus' })).toBeTruthy();
   });
 

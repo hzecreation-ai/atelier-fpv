@@ -558,3 +558,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/photos/photos-revue.test.ts` | revue : import en panne à chaque écriture, appli tuée, téléphone plein, fichiers hostiles, 20 photos, gestes au hasard, métadonnées |
 | `tests/ui/photos-rappels-revue.test.tsx` | revue, avec le 027b : « Annuler » en échec répété, import pendant le bandeau, photos et rappels ensemble |
 | `tests/quads/pesee-revue.test.ts` | revue : écart et avertissement recalculés à part, « À vérifier » comparé à un modèle, export et import |
+
+### Version diffusée (ticket 019)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/version-diffusee.test.tsx` | `__DEV__` faux et vrais interrupteurs, pour les quatre combinaisons à venir : toutes les adresses de `app`, onglets, rappels au lancement, textes des écrans, menus et questions ; parcours complet du calculateur. Un nouveau texte partagé qui parle d'une fonction cachée doit être ajouté à sa liste |
+| `src/fonctions.test.ts` | seul le calculateur est visible dans une version diffusée |

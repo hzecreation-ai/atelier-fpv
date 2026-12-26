@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { estVisible } from '@/fonctions';
+
 import { Fenetre, Question } from '../composants/Dialogue';
 import { ActionsMenu, BoutonMenu } from '../composants/Menu';
 
@@ -39,7 +41,7 @@ export function MenuBuild({ nom, onRenommer, onDupliquer, onComparer, onValider,
             <ActionsMenu actions={actions} onAnnuler={fermer} />
           ) : (
             <Question
-              question={t('build.supprimer.question', { nom })}
+              question={t(estVisible('atelier') ? 'build.supprimer.question' : 'build.supprimer.question_sans_quad', { nom })}
               renoncer={{ texte: t('commun.annuler'), onPress: fermer }}
               confirmer={{ texte: t('build.menu.supprimer'), onPress: puis(onSupprimer) }}
             />

@@ -61,7 +61,8 @@ function Navigation() {
     // Fond de la fenêtre, visible un instant derrière les écrans (clavier, changement d'écran).
     SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});
   }, [couleurs.fond]);
-  useEffect(suivreOuvertures, []);
+  // Batteries cachées : rien à rappeler, et le téléphone n'a pas à préparer de notifications.
+  useEffect(() => (estVisible('batteries') ? suivreOuvertures() : undefined), []);
 
   return (
     <ThemeProvider

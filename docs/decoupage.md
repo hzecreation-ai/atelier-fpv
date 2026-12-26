@@ -172,7 +172,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : CAL-6. Dépend de : 016 ; de préférence après 017 (bande « Compatibilité »). Fiche : `docs/tickets/018-comparer-builds.md`.
 
 **019 — Rendre visible le calculateur** (S) — Écran : oui
-- But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018.
+- But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018. Fiche : `docs/tickets/019-calculateur-visible.md`.
 
 ### Étape 5 — Atelier (parent P2)
 

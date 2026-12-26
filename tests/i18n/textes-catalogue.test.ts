@@ -18,7 +18,7 @@ function textesDeLaMaquette(debut: string, fin: string): Record<string, string> 
   const paires = [...section.matchAll(/^\| (`.*?) \| (.*) \|\r?$/gm)].flatMap(([, cles, texte]) => {
     const textes = texte.split(' / ');
     if (cles.includes('cat.type.*')) return CATEGORIES.map((nom, i) => [`cat.type.${nom}`, textes[i]]);
-    const pluriel = /^`(cat\.nombre|cat\.poids\.a11y|perso\.illisible|perso\.corriger\.effet)`/.exec(cles)?.[1];
+    const pluriel = /^`(cat\.nombre|cat\.poids\.a11y|perso\.illisible|perso\.corriger\.effet(?:_sans_quad)?)`/.exec(cles)?.[1];
     if (pluriel) return [[`${pluriel}_one`, textes[0]], [`${pluriel}_other`, textes[1]]];
     const noms = [...cles.matchAll(/`([^`]+)`/g)].map(([, nom]) => nom);
     const base = noms[0].slice(0, noms[0].lastIndexOf('.'));
