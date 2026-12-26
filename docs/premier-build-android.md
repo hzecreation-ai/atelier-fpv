@@ -54,6 +54,10 @@ Versions demandées : lues dans `react-native` 0.88.2 et dans le modèle d'`expo
 3. Rendre la sauvegarde visible (décision 3) et fusionner. Un oubli ici coûte un build de plus.
 4. **Dans Expo Go : Plus, Sauvegarde, exporter.** Enregistrer le fichier dans la mémoire du téléphone. Vérifier qu'il est là.
 
+> **À qui sert ce premier APK (2026-12-26)** : l'appli est destinée à tous les pilotes. Cet APK d'essai reste sur le téléphone de test, car il est signé par la clé de debug et les contrôles 054b (licences natives) et 059b (envois de ML Kit) ne sont pas faits. Une version à donner à d'autres pilotes vient après ces contrôles, signée par une clé gérée par le porteur.
+>
+> **Outils** : accord du porteur le 2026-12-26 pour les installer. JDK 17 en archive officielle, dans le dossier utilisateur, sans changer le Java du poste ; composants du SDK par `sdkmanager`.
+
 ### Étape 1 — Outils (porteur)
 1. Installer un JDK 17. Expo conseille le Microsoft Build of OpenJDK [5].
 2. Android Studio, SDK Manager, « Show Package Details » : Platform 37.0, Build-Tools 37.0.0, NDK 27.1.12297006.
