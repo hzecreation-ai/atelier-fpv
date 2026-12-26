@@ -29,6 +29,17 @@ it.each<[string, TempsVol, RegExp]>([
   expect(screen.queryAllByRole('radio')).toEqual([]);
 });
 
+it.each([
+  [799.6, 800, '799,6 g', '800 g'],
+  [799.96, 800, '799,96 g', '800 g'],
+  [700, 800, '700 g', '800 g'],
+])('poussée %d g, poids %d g : les deux masses se distinguent', async (poussee_g, poids_g, poussee, poids) => {
+  const { lignes } = buildAvecPiece('chassis', { poids_g: poids_g - 410 });
+  await afficher(tempsVol(buildComplet({ lignes, poussee_saisie_g: poussee_g / 4 }), 'calme'));
+  const texte = String(screen.getByText(/ne pourrait pas décoller/).props.children).replace(/\s/g, ' ');
+  expect(texte).toContain(`estimée (${poussee}) est inférieure au poids total avec batterie (${poids})`);
+});
+
 it('courant_inconnu : le texte, puis la donnée citée, sans « Donnée manquante »', async () => {
   await afficher(tempsVol(courantInconnu, 'calme'));
   expect(screen.getByText(/ne donne plus le courant/)).toBeTruthy();

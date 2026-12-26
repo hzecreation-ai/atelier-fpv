@@ -111,9 +111,18 @@ export function texteManque(t: TFunction, { role, donnee, nom, introuvable }: Ma
 }
 
 const DECIMALES_MAX = 6;
+/** Plus grand rapport écrit pour un quad qui ne peut pas décoller. */
+const SOUS_UN_MAX = 0.99;
 
-/** « 9,7 » ; plus de décimales si l'arrondi changeait l'étiquette (« 1,96 ») ou donnait zéro. */
+/**
+ * « 9,7 » ; plus de décimales si l'arrondi changeait l'étiquette (« 1,96 ») ou donnait zéro. Sous 1, deux
+ * décimales et jamais plus de « 0,99 » : « 1,0 » contredirait « ton quad ne pourrait pas décoller ».
+ */
 export function texteRapport(rapport: number): string {
+  if (rapport < 1) {
+    const centiemes = Math.min(Number(rapport.toFixed(2)), SOUS_UN_MAX);
+    if (centiemes > 0) return formaterDecimales(centiemes, 2);
+  }
   const etiquette = etiquettePousseePoids(rapport);
   let decimales = 1;
   while (decimales < DECIMALES_MAX) {

@@ -23,7 +23,7 @@ Références : `docs/design/maquettes-016-018.md` §2, §3, §6 et §8 ; planche
 - **Aucun calcul dans l'écran** : valeurs, qualités et textes viennent de `src/domaine`. L'écran lit `alerte` d'abord, `qualite` ensuite.
 - **Temps de vol et sécurité** : `cal.temps_vol.securite` est visible sous chaque temps affiché, sans dépliage ni délai, en couleur `texte`. Il n'est masqué que si aucun temps n'est affiché.
 - **Arrondi du temps** [P] : bas et haut aux 10 secondes **inférieures** ; sous 1 minute, à la seconde inférieure. Jamais vers le haut, sans perdre 10 secondes sur un bruit de calcul. Bornes égales : une seule valeur. La valeur centrale n'est pas affichée.
-- **Rapport** : une décimale, deux si l'arrondi change l'étiquette.
+- **Rapport** : une décimale, deux si l'arrondi change l'étiquette. **Sous 1** (PO, 2026-12-26, [P]) : deux décimales, jamais plus de « 0,99:1 ».
 - **Style de vol** : « Freestyle » écrit à la création d'un build [P], visible et modifiable ; enregistré à l'appui. Un build sans style affiche `cal.temps_vol.style_manquant`.
 - **Donnée manquante** : jamais 0 ni tiret seul. La liste de ce qui manque n'apparaît qu'une fois.
 - **Poussée saisie** : celle d'un seul moteur ; elle passe avant le tableau.
@@ -67,6 +67,8 @@ Ceux du §6 de la maquette, mot pour mot. `cal.temps_vol.tableau_incertain` chan
 - [x] Pièce introuvable : « caméra : pièce introuvable », sans deuxième phrase, une seule fois, avec « Choisir les pièces ». Dans la liste des pièces : « Pièce introuvable. Choisis-en une autre. » Rôle vide : « pièce non choisie ».
 - [x] Le groupe des trois styles se nomme « Style de vol », même sans style choisi.
 - [x] Moteur avec tableau, puis hélice que le tableau ne couvre pas : « Saisir la poussée » apparaît.
+- [x] Rapport sous 1, au résumé, aux résultats, au lecteur d'écran et aux explications : 0,94 : « 0,94:1 » ; 0,996 : « 0,99:1 » ; 1 : « 1,0:1 ». Étiquette « Insuffisant ».
+- [x] Poussée 799,6 g et poids 800 g : les deux masses du texte « ne pourrait pas décoller » sont différentes.
 - [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
@@ -118,6 +120,12 @@ Résultat, réponses du PO comprises : 120 suites, 5 157 tests réussis ; types 
 | Temps de moins d'une seconde | accepté : texte `non_calculable`, jamais « 0 s » |
 | Choix du style | accepté : montré seulement avec un temps, ou s'il manque |
 | Menu « … » | supprimé de cet écran, il est sur la liste des pièces. **À signaler au porteur avec les captures** : la maquette validée le montrait ; il est retiré de la planche `maquettes-016-018.html` |
+
+### Retouche après la QA (2026-12-26)
+- **Rapport sous 1** : règle du PO dans `texteRapport`, seul endroit où le rapport s'écrit (résumé, résultats, lecteur d'écran, titre de « D'où viennent ces chiffres ? »). `formaterRapport` est supprimé.
+- **« Ne pourrait pas décoller »** : les deux masses gagnent des décimales jusqu'à différer (`decimalesDistinctes`, `courant.ts`, partagé avec les textes du tableau). Aucun calcul changé.
+- **Limite connue** : le moteur arrondit le rapport au millionième. Une poussée inférieure au poids de moins d'un demi-millionième (0,0004 g pour 800 g) s'écrit encore « 1,0:1 ».
+- 123 suites, 5 412 tests réussis ; types et lint verts.
 
 ### Points d'attention pour la revue
 - `alerte` est lue avant `qualite` : `afficherTemps` dans `resultats.ts`.

@@ -432,9 +432,28 @@ describe('poussée saisie', () => {
     await donnees.depots.builds.modifier(id, { poussee_saisie_g: 160, poussee_saisie_pour: null });
     await ouvrirResultats(id);
     const texte = lu();
-    expect(texte).toContain(`0,9:1\n${cal.etiquette.insuffisant}`);
+    expect(texte).toContain(`0,91:1\n${cal.etiquette.insuffisant}`);
     expect(texte).toContain('La poussée maximale estimée (640 g) est inférieure au poids total avec batterie (701 g)');
     expect(texte).not.toMatch(/Il manque|Temps de vol\nDonnée manquante|Ne te fie pas/);
+  });
+
+  it.each([
+    // 700,8 g au total : 4 × la poussée saisie.
+    [174.9, '0,99', '(700 g) est inférieure au poids total avec batterie (701 g)', '1,0:1'],
+    [175.15, '0,99', '(700,6 g) est inférieure au poids total avec batterie (700,8 g)', '(701 g)'],
+    [170, '0,97', '(680 g) est inférieure au poids total avec batterie (701 g)', '1,0:1'],
+  ])('%d g par moteur, juste sous le poids : « %s:1 » partout, et deux masses différentes', async (saisie, rapport, masses, faux) => {
+    const id = await creer(MOTEURS_2306);
+    await donnees.depots.builds.modifier(id, { poussee_saisie_g: saisie, poussee_saisie_pour: null });
+    await ouvrirEcran(`/build/${id}`);
+    expect(await screen.findByLabelText(`${cal.rapport.titre}, ${rapport}:1`)).toBeTruthy();
+    await appuyer(textes.resultats);
+    expect(await screen.findByLabelText(`Poussée sur poids : ${rapport} pour 1, ${cal.etiquette.insuffisant}, ${cal.qualite.saisie}`)).toBeTruthy();
+    expect(lu()).toContain(`${rapport}:1\n${cal.etiquette.insuffisant}`);
+    expect(lu()).toContain(masses);
+    expect(lu()).not.toContain(faux);
+    await appuyer(cal.lien.origine);
+    expect(await screen.findByRole('header', { name: `${cal.rapport.titre} : ${rapport}:1` })).toBeTruthy();
   });
 
   it('moteur avec tableau : pas de saisie sans hélice, proposée si le tableau ne couvre pas l’hélice', async () => {

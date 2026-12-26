@@ -47,7 +47,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026-12-26).
 
 **Règles d'affichage**
-- **Rapport** : une décimale. Si l'arrondi fait changer d'étiquette, ajouter une décimale : 1,96 s'écrit « 1,96:1 », avec « Insuffisant », et non « 2,0:1 ».
+- **Rapport** : une décimale. Si l'arrondi fait changer d'étiquette, ajouter une décimale : 1,96 s'écrit « 1,96:1 », avec « Insuffisant », et non « 2,0:1 ». Sous 1 : deux décimales, jamais plus de « 0,99:1 » (PO, 2026-12-26).
 - **Temps** : bas **et** haut arrondis aux 10 secondes **inférieures** (sous 1 minute, à la seconde inférieure). L'appli n'annonce jamais plus que le calcul. La valeur centrale n'est pas affichée.
 - **Poids** : au dixième de gramme. Rôles vides non comptés (`rolesNonComptes`) : `cal.poids.non_comptes` et la liste, sous le poids, sans dépliage.
 - **Prix** : pas de mot de qualité. Prix incomplet : `cal.prix.sans_prix`.

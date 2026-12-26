@@ -34,9 +34,6 @@ export const ecrirePrix = (centimes: number) =>
 export const formaterDecimales = (valeur: number, decimales: number) =>
   formater(valeur, { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
 
-/** « 7,4:1 » */
-export const formaterRapport = (rapport: number, decimales = 1) => `${formaterDecimales(rapport, decimales)}:1`;
-
 /**
  * Nombre saisi par le pilote : virgule ou point comme séparateur décimal, espaces ignorées.
  * Rend `null` si le texte est vide ou n'est pas un nombre positif : jamais un chiffre deviné.

@@ -53,7 +53,11 @@ export function courantStationnaire(build: BuildResolu): CourantStationnaire {
       manquants: [],
       explication: {
         cle: 'cal.courant.ne_vole_pas',
-        parametres: { poussee_g: pousseeDisponible.valeur, poids_g: poids.valeur },
+        parametres: {
+          poussee_g: pousseeDisponible.valeur,
+          poids_g: poids.valeur,
+          ...decimalesDistinctes(pousseeDisponible.valeur, poids.valeur),
+        },
       },
       alerte: 'ne_vole_pas',
     };
@@ -127,6 +131,15 @@ function mesuresUtilisables(points: readonly PointPoussee[]): PointPoussee[] {
   return coherentes ? mesures : [];
 }
 
+/**
+ * Assez de décimales pour que deux nombres différents ne s'affichent pas pareil : une en général. i18next
+ * passe ce paramètre au format des nombres, où il remplace le « maximumFractionDigits: 0 » du texte.
+ */
+function decimalesDistinctes(a: number, b: number): { maximumFractionDigits?: number } {
+  const decimales = [0, 1, 2, 3, 4, 5, 6].find((d) => a.toFixed(d) !== b.toFixed(d)) ?? 7;
+  return decimales > 0 ? { maximumFractionDigits: decimales } : {};
+}
+
 /** Vol stationnaire hors des mesures : aucun chiffre, et un texte qui dit jusqu'où va le tableau. */
 function horsMesures(
   lecture: 'au_dela_tableau' | 'courant_inconnu',
@@ -134,13 +147,10 @@ function horsMesures(
   dernier_g: number,
   manquants: Estimation['manquants'],
 ): CourantStationnaire {
-  // Assez de décimales pour que les deux nombres ne s'affichent pas pareil : une en général. i18next
-  // passe ce paramètre au format des nombres, où il remplace le « maximumFractionDigits: 0 » du texte.
-  const decimales = [0, 1, 2, 3, 4, 5, 6].find((d) => poussee_g.toFixed(d) !== dernier_g.toFixed(d)) ?? 7;
   return {
     qualite: 'manquante',
     manquants,
-    explication: { cle: `cal.temps_vol.${lecture}`, parametres: { poussee_g, dernier_g, ...(decimales > 0 && { maximumFractionDigits: decimales }) } },
+    explication: { cle: `cal.temps_vol.${lecture}`, parametres: { poussee_g, dernier_g, ...decimalesDistinctes(poussee_g, dernier_g) } },
     lecture,
   };
 }
