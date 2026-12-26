@@ -2,7 +2,7 @@
 
 - Taille : M (S avant l'ajout de l'import et du nouvel ordre) — Écran : non — US : BAT-5 (parent P3)
 - Dépend de : 027b. **À terminer avant de donner l'appli à qui que ce soit d'autre que le porteur**, même un seul pilote, même par Expo Go. Ne bloque ni le 027b ni le 027c.
-- Statut : revue + QA verte (2026-12-26), **Non vérifié sur appareil**. Demandé par le PO le 2026-12-26, revu le même jour après la réponse de l'architecte.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil**, à faire avant toute diffusion. Demandé par le PO le 2026-12-26, revu le même jour après la réponse de l'architecte.
 
 ## But
 Un ancien rappel de stockage ne doit plus compter une batterie devenue « Gonflée » ou « Retirée », même si la mise à jour des rappels échoue : la mettre en stockage passe par le chargeur.
