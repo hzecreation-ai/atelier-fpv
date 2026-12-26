@@ -40,7 +40,7 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/appli.test.tsx` | onglets et leur ordre, onglets cachés d'une version diffusée, états vides ; choix du thème (défaut, valeur inconnue, stockage en panne, relance sans l'autre thème) ; démonstration : 41 à 42, saisie gardée, absente d'une version diffusée, même par un lien direct |
-| `tests/ui/composants.test.tsx` | hauteurs minimales, bouton désactivé et sa raison, coche, segments, champ numérique, icône **et** mot de chaque état, police agrandie, petit écran |
+| `tests/ui/composants.test.tsx` | hauteurs minimales, bouton désactivé et sa raison, coche, segments, champ numérique, icône **et** mot de chaque état, police agrandie (dont BUG-027 : écart avant le chevron), petit écran |
 | `tests/ui/contrastes.test.ts` | contrastes WCAG calculés d'après les jetons, seuils du ticket, tableau §3.2 de `identite.md` |
 | `tests/ui/apparence-sauvegarde.test.ts` | choix du thème absent de la sauvegarde, inchangé par un import |
 | `src/ui/nombres.test.ts` | virgule et point acceptés, saisies refusées, format français |

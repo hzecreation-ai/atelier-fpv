@@ -54,7 +54,7 @@ export function Ligne({ libelle, valeur, lectureValeur = valeur, filet, onPress 
       accessibilityRole="button"
       accessibilityLabel={lectureValeur === undefined ? libelle : `${libelle}, ${lectureValeur}`}
       onPress={onPress}
-      style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
+      style={({ pressed }) => [styles.ligne, empilee && styles.ligneAgrandie, filet && styles.filet, pressed && styles.appui]}
     >
       {contenu}
     </Pressable>
@@ -147,6 +147,8 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       justifyContent: 'space-between',
       gap: ESPACES.esp3,
     },
+    // Le chevron a déjà du vide autour de lui : à 320 et police × 2, « Caractéristiques » tient sur une ligne (BUG-027).
+    ligneAgrandie: { gap: 0 },
     filet: { borderTopWidth: FILET, borderTopColor: couleurs.trait },
     appui: { backgroundColor: couleurs.surface2, borderRadius: RAYONS.petit },
     textes: {
