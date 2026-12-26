@@ -233,8 +233,8 @@ describe('saisie en cours, l’appli passe derrière et revient', () => {
     expect((await champ(textes.champ.nom)).props.value).toBe('Hibou grand');
   };
   it('nom du quad : gardé', () => renommer(false));
-  // Revue du 029, point 1 : la fiche entière laisse la place à l'erreur. Remettre `it` une fois corrigé.
-  it.failing('nom du quad, relecture en panne : gardé', () => renommer(true));
+  // BUG-030.
+  it('nom du quad, relecture en panne : gardé', () => renommer(true));
 
   it('nom d’un quad à valider : gardé', async () => {
     const { id: idBuild } = await donnees.depots.builds.creer({ nom: 'B' });

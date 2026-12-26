@@ -987,6 +987,7 @@
   },
   "quad": {
     "erreur": "Impossible d'afficher tes quads. Réessaie.",
+    "pas_a_jour": "Cet écran n'est peut-être plus à jour. Réessaie.",
     "cree": "Fiche quad créée",
     "champ": {
       "nom": "Nom du quad",

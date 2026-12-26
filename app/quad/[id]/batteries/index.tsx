@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet } from 'react-native';
 
 import { quadResolu } from '@/quads';
-import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { ErreurLecture, PasAJour } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { Texte } from '@/ui/composants/Texte';
@@ -21,7 +21,7 @@ export default function BatteriesDuQuad() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const retourner = useRetour(lienQuad(id));
-  const { etat, relire } = useLecture(useCallback(() => lireBatteriesDuQuad(id), [id]));
+  const { etat, perime, relire } = useLecture(useCallback(() => lireBatteriesDuQuad(id), [id]));
   const lu = typeof etat === 'object' ? etat.lu : undefined;
   const lignes = useMemo(() => lu && preparerAssociees(quadResolu(lu.quad, lu.lecture), lu.batteries), [lu]);
   if (lu === null) return <Redirect href={LISTE_QUADS} />;
@@ -30,6 +30,7 @@ export default function BatteriesDuQuad() {
       sansOnglets
       liste={lu !== undefined}
       retour={<BoutonNavigation icone="chevron-left" texte={lu?.quad.nom ?? t('cal.nav.retour')} onPress={retourner} />}
+      pied={perime ? <PasAJour onReessayer={() => void relire()} /> : undefined}
     >
       {etat === 'erreur' && <ErreurLecture cle="quad.erreur" onReessayer={() => void relire()} />}
       {lu && lignes && (

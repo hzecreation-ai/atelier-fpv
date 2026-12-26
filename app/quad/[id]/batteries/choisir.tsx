@@ -8,7 +8,7 @@ import { batteriesAProposer } from '@/domaine/batteries/planche';
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { quadResolu } from '@/quads';
 import { compter, ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
-import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { ErreurLecture, PasAJour } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { LigneCase } from '@/ui/composants/Ligne';
@@ -46,7 +46,7 @@ export default function ChoisirBatteries() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const retourner = useRetour(lienQuad(id));
-  const { etat, relire } = useLecture(useCallback(() => lireBatteriesDuQuad(id), [id]));
+  const { etat, perime, relire } = useLecture(useCallback(() => lireBatteriesDuQuad(id), [id]));
   const [echec, setEchec] = useState(false);
   /** Plus proposables, enlevées depuis l'ouverture : elles peuvent être recochées tant que l'écran reste ouvert. */
   const [enlevees, setEnlevees] = useState<ReadonlySet<string>>(new Set());
@@ -113,7 +113,14 @@ export default function ChoisirBatteries() {
       sansOnglets
       liste={lu !== undefined}
       retour={<BoutonNavigation icone="chevron-left" texte={lu?.quad.nom ?? t('cal.nav.retour')} onPress={retourner} />}
-      pied={echec ? <MessageChamp texte={t('commun.erreur_enregistrement')} /> : undefined}
+      pied={
+        echec || perime ? (
+          <View style={styles.pied}>
+            {echec && <MessageChamp texte={t('commun.erreur_enregistrement')} />}
+            {perime && <PasAJour onReessayer={() => void relire()} />}
+          </View>
+        ) : undefined
+      }
     >
       {etat === 'erreur' && <ErreurLecture cle="quad.erreur" onReessayer={() => void relire()} />}
       {lu && (
@@ -176,5 +183,6 @@ export default function ChoisirBatteries() {
 
 const styles = StyleSheet.create({
   groupe: { marginTop: ESPACES.esp5, gap: ESPACES.esp1 },
+  pied: { gap: ESPACES.esp2 },
   notes: { marginTop: ESPACES.esp4, gap: ESPACES.esp2 },
 });

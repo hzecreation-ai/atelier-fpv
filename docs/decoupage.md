@@ -245,6 +245,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **056 — Enlever d'un quad une batterie gonflée, retirée ou à l'état illisible** (S) — Écran : oui
 - US : QUAD-4. Dépend de : 029. Fiche : `docs/tickets/056-retirer-batterie-quad.md`.
 
+**BUG-030 — Saisie perdue quand une relecture échoue au retour dans l'appli** (S) — Écran : oui (un avis)
+- Dépend de : 029. Fiche : `docs/tickets/BUG-030-saisie-perdue-relecture.md`.
+
 **030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
 
 ### Étape 9 — Sauvegarde
