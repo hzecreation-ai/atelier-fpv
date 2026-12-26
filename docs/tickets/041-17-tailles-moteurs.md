@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-13 (fusionné) et 041-12 (la branche part de lui).
 - Branche : `feature/041-17-tailles-moteurs`
-- Statut : **en revue** (2026-12-26) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-26) — **Non vérifié sur appareil**
 
 ## But
 13 moteurs classés seulement en 3,5 pouces ont une page qui annonce aussi d'autres tailles. Les compléter, d'après la réponse 1 du PO au 041-13. Tableaux de poussée : 041-18.
@@ -93,3 +93,30 @@ Le 2026-12-26 : 136 suites, 6 045 tests verts ; types, lint et export Android et
 Après la réponse du PO, le même jour : 137 suites, 6 055 tests verts ; types et lint sans erreur. Export non relancé (données et tests seulement).
 
 Avec le 041-12 corrigé et sans l’A03, le même jour : 137 suites, 6 082 tests verts ; types et lint sans erreur. Par rapport au 041-12 : 16 pièces changées, uniquement leurs classes.
+
+## Revue + QA (2026-12-26)
+**Verdict : VERT.** Rien de bloquant ni d'important. Relu sur les copies de pages, aucun site contacté.
+
+### Vérifié
+- **Données** : comparé au 041-12, 13 moteurs et 3 batteries changent, uniquement `classes`. A03 non touché, `versionCatalogue` inchangée.
+- **16 citations** relues, avec la bonne version :
+  - T-Motor : plage de la page, commune aux KV. Les essais en 3 pouces sont bien dans le tableau de chacun des sept KV, à la tension indiquée.
+  - SPEEDX2 1404 : « 3 inch – 4 inch » est dans le bloc du 3000KV, « 2 inch – 3 inch » dans celui du 4600KV. La phrase générale « 2-inch-4-inch » passe après (règle du PO).
+  - ECO II 2004 : « 3–5 in » est la ligne du 3000KV ; les trois autres sont en « 4–5 in ».
+  - Aether 1505, Tattu 1050, GEPRC 1100 : conformes.
+- **Aether 1404** : Rotorama dit « 2–4" », NewBeeDrone « 2.5 to 4-inch ». 2 pouces non ajouté, comme décidé par le PO.
+- **Aether 2006** : la page dit bien « 5" ultralights with 4S batteries ». 5 pouces retenu, nuance écrite dans la fiche.
+- **Calculs** : aucun fichier de calcul ne lit `classes`, et les tests comparent les résultats avant et après. Aucun « ok » nouveau.
+- **Filtre** : chaque pièce sort pour ses tailles et pour aucune autre.
+
+### Mineur
+- **m1.** Le titre de NewBeeDrone annonce l'Aether 2006 « 6S For FPV 3.5inch-5inch », sans limite aux ultralégers en 4S. Il confirme le 5 pouces ; le 3 pouces repose sur Rotorama seul. Rien à changer.
+
+### Contre-épreuves
+4 sur 4 en échec comme attendu, puis annulées : contrôle rendu dépendant de la taille, filtre désactivé, 2 pouces ajouté à l'Aether 1404, 5 pouces retiré à la Tattu 1050.
+
+### Tests
+137 suites, 6 082 tests verts ; types, lint, export Android et iPhone sans erreur. `expo-doctor` non relancé, dépendances inchangées.
+
+### Non vérifié
+Essai sur appareil ; pages en ligne (copies du 2026-12-25 seulement).
