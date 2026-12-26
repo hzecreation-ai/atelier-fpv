@@ -2,7 +2,7 @@
 
 - Taille : S (062a) + S (062b) — Écran : oui — Priorité : avant de donner l'appli à d'autres pilotes
 - US : CAL-5, QUAD-1. Dépend de : 004, 017, 020 (faits).
-- Statut : à faire. Seuil [P], à relire par le pilote expérimenté avant la publication.
+- Statut : **en revue** (2026-12-26). **Non vérifié sur appareil.** Seuil [P], à relire par le pilote expérimenté avant la publication.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -36,15 +36,15 @@ Ses pièces ne sont pas connues.
 ## Options chiffrées
 Nombre de moteurs 5 pouces en 6S, sur 64, qui donnent l'orange.
 
-| Batterie | Annonce | Aujourd'hui (100 %) | Sous 90 % | **Sous 80 %** | Sous 67 % |
-|---|---|---|---|---|---|
-| 1100 mAh 120C | 132 A | 58 | 47 | **33** | 9 |
-| 1300 mAh 120C | 156 A | 40 | 28 | **9** | 2 |
-| 1100 mAh 160C | 176 A | 27 | 9 | **3** | 0 |
-| 1500 mAh 120C | 180 A | 22 | 9 | **2** | 0 |
-| 1300 mAh 160C | 208 A | 5 | 2 | **0** | 0 |
+| Batterie | Annonce | Aujourd'hui (100 %) | Sous 90 % | **Sous 80 %** | Sous 67 % | Orange avec la règle retenue |
+|---|---|---|---|---|---|---|
+| 1100 mAh 120C | 132 A | 61 | 48 | **36** | 11 | **37** |
+| 1300 mAh 120C | 156 A | 41 | 28 | **11** | 2 | **12** |
+| 1100 mAh 160C | 176 A | 27 | 11 | **3** | 0 | **3** |
+| 1500 mAh 120C | 180 A | 22 | 9 | **2** | 0 | **2** |
+| 1300 mAh 160C | 208 A | 5 | 2 | **0** | 0 | **0** |
 
-Colonne « Aujourd'hui » : mesure de l'équipe. Les autres : comptées à la main dans `moteur.json`, à un ou deux moteurs près. **Le développeur les recompte par un script et corrige le tableau.**
+Recompté avec le vrai code le 2026-12-26 : 64 moteurs 5 pouces au courant connu, hélice Gemfan Hurricane MCK 51466, 6S lipo. La dernière colonne compte en plus un moteur dont le courant n'est qu'un minimum : il reste orange dès moins de 100 %. Avec une hélice de pas 3,5 (61 moteurs au courant connu) : 32, 12, 4, 2 et 1.
 
 | Option | Avis |
 |---|---|
@@ -82,15 +82,15 @@ Seuil dans `parametres.ts`. Pas de nouveau niveau ni de nouvelle couleur.
 - **Aucun texte existant ne change**, ni au §6.6 des besoins ni ailleurs. Le nouveau texte parle de gonflement : l'ajouter au tableau du §6.6 et au test qui le compare.
 
 ### Critères
-- [ ] Moteur à 40 A (160 A en tout), 6S, 5 pouces, lipo : 160 A OK ; 159 A et 128 A non vérifié, `proche` ; 127 A orange.
-- [ ] Même build en LiHV ou sans type de batterie : pareil. En Li-ion : orange à 159 A.
-- [ ] Hélice de moins de 2 pouces, ou sans diamètre : orange à 159 A. Hélice de 2 pouces : non vérifié.
-- [ ] Un test par cas du point 3 et un pour le point 4 : orange à 159 A.
-- [ ] Sur tout le catalogue : **aucun build ne passe à OK** ; les seuls changements sont orange vers non vérifié.
-- [ ] Non vérifié compté comme tel dans le résumé, la validation et la comparaison, jamais en vert.
-- [ ] Tableau des options recompté.
-- [ ] `docs/sources.md` (ligne « Décharge de la batterie ») et `docs/besoins.md` mis à jour.
-- [ ] Captures nuit et terrain, 412 et 320 police × 2.
+- [x] Moteur à 40 A (160 A en tout), 6S, 5 pouces, lipo : 160 A OK ; 159 A et 128 A non vérifié, `proche` ; 127 A orange.
+- [x] Même build en LiHV ou sans type de batterie : pareil. En Li-ion : orange à 159 A.
+- [x] Hélice de moins de 2 pouces, ou sans diamètre : orange à 159 A. Hélice de 2 pouces : non vérifié.
+- [x] Un test par cas du point 3 et un pour le point 4 : orange à 159 A.
+- [x] Sur tout le catalogue : **aucun build ne passe à OK** ; les seuls changements sont orange vers non vérifié.
+- [x] Non vérifié compté comme tel dans le résumé, la validation et la comparaison, jamais en vert.
+- [x] Tableau des options recompté.
+- [x] `docs/sources.md` (ligne « Décharge de la batterie ») et `docs/besoins.md` mis à jour.
+- [x] Captures nuit et terrain, 412 et 320 police × 2.
 
 ## 062b — Fiche du quad
 La fiche ne contrôle rien (020), et rien ne le dit. Le porteur a cru le problème réglé : **un silence se lit comme un OK**.
@@ -105,9 +105,9 @@ La fiche ne contrôle rien (020), et rien ne le dit. Le porteur a cru le problè
 - Le contrôle du nombre d'éléments des batteries du quad (029) garde son propre texte.
 
 ### Critères
-- [ ] Phrase visible sans appui sur toute fiche, avec ou sans build d'origine, pièces illisibles comprises.
-- [ ] Aucun mot « OK », aucune couleur d'état.
-- [ ] 320 en police × 2 : entière.
+- [x] Phrase visible sans appui sur toute fiche, avec ou sans build d'origine, pièces illisibles comprises.
+- [x] Aucun mot « OK », aucune couleur d'état.
+- [x] 320 en police × 2 : entière.
 
 ### Suite possible, à décider après essai
 Afficher les vrais contrôles, calculés sur les pièces **montées** : « Compatibilité : 1 à vérifier », qui ouvre la liste. Plus utile, surtout après un remplacement, et `quadResolu` donne déjà les pièces sous la bonne forme. Mais cela revient sur la décision du 020 et demande une maquette : ticket à part, taille M.
@@ -144,3 +144,39 @@ Rien n'en a été repris.
 Relevé des quads vendus tout montés, demandé par le porteur : `062-quads-du-commerce.md`. Aucun quad 5 pouces lu ne publie le C de sa batterie conseillée. Avec 120C supposé, 6 montages sur 13 alertent à la plus petite capacité conseillée, 2 à la plus grande ; le palier ramène 6 à 3. Le relevé ne prouve ni que la règle est fausse, ni que le seuil est juste.
 - **062a retenu**, seuil de 80 % [P], à faire valider par un pilote expérimenté avant la publication.
 - **062b retenu** : la phrase seule, sans maquette à part ; captures à la livraison.
+
+## Réalisation (2026-12-26)
+**Non vérifié sur appareil.**
+
+### Fait
+- **062a** : `PALIER_DECHARGE` (80 %, hélice de 2 pouces) dans `parametres.ts`, règle dans `electrique.ts`. Le palier passe par le même refus que l'OK, avec 80 % à la place de 100 %. Bornes exactes : une batterie à 128 A pour 160 A est « non vérifié », à 127,999 A orange.
+- Texte `cal.decharge.proche`, toujours entier, ajouté au tableau du §6.6 et à son test. Règle écrite dans `besoins.md` (CAL-5) et `sources.md`.
+- Résultats, résumé du build, comparaison et validation en quad lisent tous le niveau du moteur : aucun code à changer, un test vérifie leurs comptes.
+- **062b** : `quad.pieces.sans_controle` sous « Pièces », ajouté aussi à la maquette 020, que le test des textes compare.
+
+### Vérifié sur le catalogue, ancien et nouveau code côte à côte
+6 193 992 montages (229 moteurs, toutes les hélices, 184 batteries différentes) : **107 615 passent d'orange à non vérifié, aucun ne devient OK**, et rien d'autre ne change.
+
+### Relevé du commerce, repassé dans le vrai code
+Les comptes d'alertes sont confirmés à 100C, 120C et 150C (9, 6 et 3 à la plus petite capacité ; 4, 2 et 0 à la plus grande). Sous le palier : 6, 3 et 0, puis 2, 0 et 0. Écarts notés :
+- **Manta 5 SE, Squashed X, 1050 mAh 120C (0,82)** : non vérifié avec la R29, mais **orange avec la BB39**, si son pas est de 3,9 pouces (supposé : elle est absente du catalogue). Le courant prudent (point 4) l'écarte. Il resterait alors 4 alertes à 120C, et non 3.
+- **Au-dessus de 1, sans être OK** : Manta 5 Pro en 1800 mAh 100C, et Squashed X avec la BB39 en 1550 mAh 100C ou 1050 mAh 150C. Non vérifié à cause de l'hélice, comme avant.
+
+### Résultats de référence changés
+- Cinewhoop AIO du 007 : 68 A pour 79,6 A, soit 85 %. Orange avant, non vérifié maintenant.
+- `structure-abimee` : un essai de moteur illisible laisse l'orange, alors que sans essai le palier s'applique. C'est le point 3.
+- `reference-v1.json` n'est pas touché.
+
+### Comment tester
+Moteur XING2 2207 1855KV, hélice MCK 51466, batterie R-Line V3 6S 1050 mAh 120C : 126 A pour 140,32 A, « 1 non vérifié ». Puis « Valider en quad » et lire la phrase sous « Pièces ».
+
+### Vérifications
+- Types et lint verts. Suite complète en 10 parts : 9 629 tests, 9 621 verts.
+- **8 échecs, sans lien avec ce ticket** : `charge-rappels.test.tsx` (7) et `charge-rappels-revue.test.tsx` (1). Les 8 mêmes échecs sortent avec le code de `develop` à la même heure. Cause probable, non prouvée : lancés à 21 h 18, après l'heure limite de rappel (21 h), qui reporte au lendemain. À rejouer en journée.
+- Contre-épreuve : 13 défauts introduits un par un, chacun fait échouer un test.
+- Captures dans un navigateur, nuit et terrain, 412 et 320 police × 2 : fiche, fiche avec pièce illisible, résultats, build, validation. Rien de coupé ; le nom du quad défile dans son champ de saisie, comme avant.
+- Non lancés : `expo-doctor` et export Android + iOS (aucune dépendance changée).
+
+### Points d'attention pour la revue
+- **Moteur du pilote, sans taille annoncée** : sous le palier, la remarque reste celle de l'orange (`cal.esc.source_fiche`). La mise en garde sur une hélice trop grande ne sort qu'avec un OK. Choix fait d'après « les remarques restent » ; à confirmer par le PO.
+- À 320 police × 2, le nouveau texte prend plus d'un écran de haut. Il reste entier, comme demandé.
