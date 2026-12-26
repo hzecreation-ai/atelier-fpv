@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : BAT-3 (parent P3)
 - Dépend de : 024, 035, 037. En parallèle avec 025.
-- Statut : en revue
+- Statut : à corriger
 
 ## But
 Noter une batterie en moins de 5 secondes, dehors, avec des gants, sans se tromper.
@@ -99,3 +99,36 @@ Bouton de charge et de stockage dans la fiche (027), message « tension basse »
 - À 320 × 640 en police × 2, la confirmation couvre « +1 cycle » pendant 6 s au plus, et un numéro très long (« Grande batterie longue distance 01 ») le repousse sous le bord.
 - iPhone : le glissement de retour est désactivé tant que les lignes facultatives sont ouvertes.
 - `depots.batteries.lister()` rend aussi `dernier_cycle_le`. `ajouter.tsx` et `ajout.ts` peuvent croiser le 025.
+
+## Revue + QA (2026-12-26), première passe
+
+**Verdict : rouge.** Version relue : `9f6fc59`. Les cinq points déjà renvoyés par le PO (« Aucun », « +1 » non bloqué, garde sur « Annuler », numéro long, marge de la confirmation) ne sont pas repris ici. La suite complète et l'export seront faits sur la version corrigée.
+
+### À corriger
+| Niveau | Défaut | Où | Attendu |
+|---|---|---|---|
+| Important | « Scanner » touché deux fois ouvre deux scanners. Après le scan, la caméra du premier reste allumée sous la fiche, et le retour ramène au scanner au lieu de la liste | `app/(onglets)/batteries.tsx`, `app/batteries/scanner.tsx` | Un seul scanner ; caméra montée seulement quand l'écran est au premier plan (`useIsFocused`), ce qui couvre aussi tout écran posé dessus plus tard |
+| Important | Durée ou tension valable en cours de saisie, puis menu, « Supprimer », « Passer en Retirée » : elle est perdue sans message. C'est la seule sortie qui ne passe pas par l'enregistrement | `app/batteries/[id]/index.tsx`, `retirer` | Enregistrer ce qui est valable avant de changer l'état ; une valeur refusée ne doit pas empêcher de retirer la batterie |
+| Mineur, à trancher | Maquette §8.4 : à l'ouverture par scan, le lecteur d'écran annonce « Batterie B-07, bonne, chargée aujourd'hui, 42 cycles » et se place sur « +1 cycle ». Ni fait, ni signalé comme écart | `app/batteries/scanner.tsx` | Le faire, ou noter l'écart avec l'accord du PO |
+
+Les deux défauts importants ont leur test dans `tests/ui/scanner-revue.test.tsx`, marqué `.failing` : retirer la marque avec la correction.
+
+### Vérifié
+- Un geste, un cycle : double appui, écriture de plus d'une seconde, retour aussitôt, même batterie scannée deux fois, 300 gestes au hasard comparés à un modèle. Jamais sous zéro ; « Annuler » vise son cycle.
+- État relu avant « +1 » : gonflée, illisible, supprimée, aucun cycle.
+- QR vide, très long, tronqué, avec espace ou retour à la ligne, adresse de l'appli : refusés, aucun lien suivi, le scanner continue.
+- « Fermer » pendant la lecture : la fiche ne s'ouvre pas après coup.
+- Sorties de la fiche : vider le champ suffit, avec une valeur refusée comme avec une base en panne. Le bouton de retour reste sur iPhone.
+- Configuration native calculée : caméra seule, ni `RECORD_AUDIO` ni `NSMicrophoneUsageDescription`. Aucune photo ni vidéo prise par le code, aucun envoi.
+- Autorisation refusée puis accordée dans les réglages (caméra simulée).
+- « Aujourd'hui » et « hier » justes autour de minuit et aux deux changements d'heure de 2026, fuseau de Paris (essai ponctuel).
+- `lister()` : l'index sert aux dates ; 5 ms pour 100 batteries et 30 000 cycles sur PC.
+- `Bouton` et `BoutonNavigation` relus : sans les nouvelles options, seuls changent la disposition en ligne et une largeur minimale de 48. À confirmer par la suite complète.
+- 32 planches regardées : rien d'autre que les points du PO.
+- 22 tests de revue verts, dont les 2 `.failing` ; types, lint et expo-doctor (20/20) sans erreur.
+
+### Contre-épreuves
+Six règles cassées une par une, six détectées : garde après « Fermer », verrou de lecture, relecture de l'état, code allongé, une écriture à la fois, cible d'« Annuler ». Le test de l'écriture lente ne prouvait rien au premier essai ; il a été corrigé, puis rejoué.
+
+### Non vérifié
+Appareil réel : caméra, lampe, vibration, extinction de la caméra en arrière-plan (gérée par `expo-camera`, lue dans son code), TalkBack, gants, soleil. iPhone : rien.
