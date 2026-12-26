@@ -455,6 +455,36 @@ describe('avertissementsCatalogue', () => {
   });
 });
 
+describe('bornes du 7 pouces longue distance (041-14a)', () => {
+  it.each<[...Parameters<typeof estPeuPlausible>]>([
+    ['batterie', 'poids_g', 2000], ['batterie', 'capacite_mah', 16000], ['batterie', 'c', 1], ['moteur', 'kv', 500],
+    ['esc', 's_min', 12], ['esc', 's_max', 12], ['fc', 's_min', 12], ['fc', 's_max', 12],
+    ['batterie', 's', 8],
+    ...(['moteur', 'vtx', 'camera'] as const).flatMap((c): ['moteur' | 'vtx' | 'camera', string, number][] => [[c, 's_min', 8], [c, 's_max', 8]]),
+  ])('%s, %s : %s accepté, juste au-delà refusé', (categorie, champ, limite) => {
+    const audela = { c: 0.9, kv: 499 }[champ] ?? Number(limite) + 1;
+    expect([limite, audela].map((valeur) => estPeuPlausible(categorie, champ, valeur))).toEqual([false, true]);
+  });
+
+  // Le contrôle du catalogue lit les mêmes bornes que le formulaire.
+  it('catalogue : ESC et FC en 12S acceptés, en 13S refusés', () => {
+    const problemes = (s_max: number) =>
+      verifierCatalogue(
+        {
+          ...VIDE,
+          esc: fichierFictif([pieceMinimale('esc', { caracteristiques: { s_max } })]),
+          fc: fichierFictif([pieceMinimale('fc', { caracteristiques: { s_max } })]),
+        },
+        AUJOURDHUI,
+      );
+    expect(problemes(12)).toEqual([]);
+    expect(problemes(13)).toEqual([
+      expect.stringContaining('s_max = 13 hors de [1 ; 12]'),
+      expect.stringContaining('s_max = 13 hors de [1 ; 12]'),
+    ]);
+  });
+});
+
 describe('estPeuPlausible', () => {
   it.each<[...Parameters<typeof estPeuPlausible>, boolean]>([
     ['moteur', 'poids_g', 325, undefined, true],

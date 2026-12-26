@@ -102,6 +102,11 @@ describe('contrôle 5 : nombre d’éléments', () => {
     });
   });
 
+  it('ESC et FC de 4 à 12S avec une 6S : ok', () => {
+    const plage = { s_min: 4, s_max: 12 };
+    expect(controlerElements(buildCompatible({ esc: plage, fc: plage })).niveau).toBe('ok');
+  });
+
   // 6S : 21 V en fin de vol, 22,2 V nominal, 25,2 V pleine.
   it.each([
     [7, 25.2, 'ok', 'ok'],
@@ -214,11 +219,12 @@ describe('contrôle 6 : KV', () => {
     [3.5, 6, 1800, 3000, 3800],
     [5, 4, 2300, 2700, 3400],
     [5, 6, 1700, 2100, 2600],
+    [7, 6, 980, 1300, 1600],
   ];
 
   it.each(TABLEAU)('hélice %s pouces en %sS : plage %s–%s, rouge au-dessus de %s', (diametre, s, min, max, rouge) => {
     // KV sous la plage : pas d'alerte.
-    expect([min - 1000, min, max, max + 1, rouge, rouge + 1].map((kv) => controler(diametre, s, kv).niveau)).toEqual([
+    expect([min / 2, min, max, max + 1, rouge, rouge + 1].map((kv) => controler(diametre, s, kv).niveau)).toEqual([
       'ok', 'ok', 'ok', 'orange', 'orange', 'rouge',
     ]);
     expect(controler(diametre, s, max + 1).message).toMatchObject({ cle: 'cal.kv.orange', parametres: { s, min, max } });
@@ -241,6 +247,7 @@ describe('contrôle 6 : KV', () => {
     [2.79, 4, null], [2.8, 4, 3000], [3.2, 4, 3000], [3.25, 4, null],
     [3.3, 4, 2500], [3.7, 4, 2500], [3.71, 4, null],
     [4.79, 6, null], [4.8, 6, 1700], [5.2, 6, 1700], [5.21, 6, null],
+    [6.7, 6, null], [6.79, 6, null], [6.8, 6, 980], [7.2, 6, 980], [7.21, 6, null], [7.3, 6, null], [7, 4, null], [7, 5, null], [7, 8, null],
     [5, 3, null], [5, 5, null], [1.22, 2, null], [4, 4, null], [6, 6, null],
   ])('hélice %s pouces en %sS : bas de plage %s', (diametre, s, min) => {
     const { niveau, message } = controler(diametre, s, 1000);
