@@ -41,10 +41,11 @@ const telle = (catalogue: PieceCatalogue) => ({
   caracteristiquesRefusees: false,
 });
 
-it.each(CATEGORIES)('%s : chaque champ du schéma se saisit, sauf les rôles et le tableau de poussée', (categorie) => {
+it.each(CATEGORIES)('%s : chaque champ du schéma se saisit, sauf les rôles, le tableau de poussée et le type de batterie', (categorie) => {
   const saisis = CARACTERISTIQUES[categorie].flatMap(({ saisie }) => champsDeSaisie(saisie));
   const attendus = Object.keys(schemasCaracteristiques[categorie].shape).filter(
-    (champ) => !['roles_integres', 'poussee'].includes(champ),
+    // `chimie` : sa saisie arrive au ticket 041-14c.
+    (champ) => !['roles_integres', 'poussee', 'chimie'].includes(champ),
   );
   expect([...new Set(saisis)].sort()).toEqual(attendus.sort());
 });
@@ -183,6 +184,12 @@ describe('relire une pièce', () => {
   ])('%s : les mêmes valeurs après un aller-retour', (categorie, caracteristiques) => {
     const saisie = saisieDe({ piece: duCatalogue(categorie, caracteristiques) });
     expect(pieceAjoutee(saisie, controler(saisie)).caracteristiques).toEqual(caracteristiques);
+  });
+
+  it('un type de batterie, que le formulaire ne montre pas encore, est gardé', () => {
+    const prete = telle(duCatalogue('batterie', { s: 6, chimie: 'li_ion' }));
+    const saisie = saisieDe(prete);
+    expect(pieceAjoutee(saisie, controler(saisie), prete).caracteristiques).toEqual({ s: 6, chimie: 'li_ion' });
   });
 
   it('un tableau de poussée, que le formulaire ne montre pas, est gardé', () => {

@@ -2711,43 +2711,12 @@
         "taille": "0802",
         "kv": 22000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 5.8,
-        "s_max": 1,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 4 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 16, "courant_a": 1.2 },
-              { "gaz_pct": 100, "poussee_g": 38, "courant_a": 4.5 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 23, "courant_a": 1.7 },
-              { "gaz_pct": 100, "poussee_g": 42, "courant_a": 5.3 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 4 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 24, "courant_a": 1.7 },
-              { "gaz_pct": 100, "poussee_g": 45, "courant_a": 5.6 }
-            ]
-          }
-        ]
+        "s_max": 1
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/59.html",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
-        "reserves": ["courant_bref"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2762,43 +2731,12 @@
         "taille": "0802",
         "kv": 25000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 6.5,
-        "s_max": 1,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 4 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 19, "courant_a": 1.5 },
-              { "gaz_pct": 100, "poussee_g": 44, "courant_a": 5.3 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 26, "courant_a": 2 },
-              { "gaz_pct": 100, "poussee_g": 48, "courant_a": 6.2 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 4 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 28, "courant_a": 2.1 },
-              { "gaz_pct": 100, "poussee_g": 51, "courant_a": 6.5 }
-            ]
-          }
-        ]
+        "s_max": 1
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/59.html",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
-        "reserves": ["courant_bref"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2813,43 +2751,12 @@
         "taille": "0802",
         "kv": 27000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 7.2,
-        "s_max": 1,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 4 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 21, "courant_a": 1.6 },
-              { "gaz_pct": 100, "poussee_g": 48, "courant_a": 5.9 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 28, "courant_a": 2.2 },
-              { "gaz_pct": 100, "poussee_g": 53, "courant_a": 6.9 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 4 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 31, "courant_a": 2.3 },
-              { "gaz_pct": 100, "poussee_g": 56, "courant_a": 7.2 }
-            ]
-          }
-        ]
+        "s_max": 1
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/59.html",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes.",
-        "reserves": ["courant_bref"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2864,35 +2771,13 @@
         "taille": "1002",
         "kv": 14000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 9,
         "s_min": 1,
-        "s_max": 2,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 1, "pales": 2 },
-            "s": 2,
-            "tension_v": 7.4,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 39, "courant_a": 1.4 },
-              { "gaz_pct": 100, "poussee_g": 89, "courant_a": 5 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 2,
-            "tension_v": 7.4,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 40, "courant_a": 1.7 },
-              { "gaz_pct": 100, "poussee_g": 92, "courant_a": 6 }
-            ]
-          }
-        ]
+        "s_max": 2
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/55.html",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. La fiche du fabricant dit « 1~2S », avec des essais à 7,4 V ; Pyrodrone écrit « 1S ».",
-        "reserves": ["helice_rapprochee", "courant_bref"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés. La fiche du fabricant dit « 1~2S », avec des essais à 7,4 V ; Pyrodrone écrit « 1S ».",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2907,34 +2792,12 @@
         "taille": "1002",
         "kv": 19000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 11.8,
-        "s_max": 1,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 1, "pales": 2 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 28, "courant_a": 1.8 },
-              { "gaz_pct": 100, "poussee_g": 62, "courant_a": 6.6 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 27, "courant_a": 2.1 },
-              { "gaz_pct": 100, "poussee_g": 64, "courant_a": 8 }
-            ]
-          }
-        ]
+        "s_max": 1
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/55.html",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
-        "reserves": ["helice_rapprochee", "courant_bref"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -2949,34 +2812,12 @@
         "taille": "1002",
         "kv": 22000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 14,
-        "s_max": 1,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 1, "pales": 2 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 31, "courant_a": 2.2 },
-              { "gaz_pct": 100, "poussee_g": 72, "courant_a": 7.9 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 33, "courant_a": 2.7 },
-              { "gaz_pct": 100, "poussee_g": 75, "courant_a": 9.4 }
-            ]
-          }
-        ]
+        "s_max": 1
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.rcinpower.com/G-SERIES/55.html",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom.",
-        "reserves": ["helice_rapprochee", "courant_bref"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -3044,44 +2885,14 @@
         "taille": "1003",
         "kv": 18000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 14.6,
-        "s_max": 1,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 0.8, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 36, "courant_a": 2.5 },
-              { "gaz_pct": 100, "poussee_g": 87, "courant_a": 8.7 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 37, "courant_a": 2.3 },
-              { "gaz_pct": 100, "poussee_g": 87, "courant_a": 8.7 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.77, "pas_po": 1.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 47, "courant_a": 2.9 },
-              { "gaz_pct": 100, "poussee_g": 104, "courant_a": 10.8 }
-            ]
-          }
-        ]
+        "s_max": 1
       },
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-18000kv-brushless-fpv-drone-motor-teal-blue-pink",
         "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
-        "reserves": ["helice_rapprochee", "courant_bref", "autre_entraxe"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés. Aussi 2 trous M2 à 9 mm.",
+        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3096,44 +2907,14 @@
         "taille": "1003",
         "kv": 22000,
         "entraxe_mm": [6.6, 6.6],
-        "courant_max_a": 18.1,
-        "s_max": 1,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 0.8, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 43, "courant_a": 3.1 },
-              { "gaz_pct": 100, "poussee_g": 102, "courant_a": 10.8 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.57, "pas_po": 3.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 44, "courant_a": 2.8 },
-              { "gaz_pct": 100, "poussee_g": 103, "courant_a": 10.8 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 1.77, "pas_po": 1.5, "pales": 3 },
-            "s": 1,
-            "tension_v": 3.7,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 56, "courant_a": 3.6 },
-              { "gaz_pct": 100, "poussee_g": 123, "courant_a": 13.3 }
-            ]
-          }
-        ]
+        "s_max": 1
       },
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/copy-of-rcinpower-gts-v3-1003-22000kv-brushless-fpv-drone-motor-teal-blue-pink",
         "urls_complementaires": ["https://rcdrone.top/products/rcinpower-gts-v3-1003-brushless-motor"],
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Courant maximal annoncé pour 3 secondes. Hélices notées « GFxxxxR » au tableau, rapprochées des Gemfan de même nom. Aussi 2 trous M2 à 9 mm.",
-        "reserves": ["helice_rapprochee", "courant_bref", "autre_entraxe"],
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d'un KV à l'autre, à l'arrondi près, donc peut-être calculés. Aussi 2 trous M2 à 9 mm.",
+        "reserves": ["autre_entraxe"],
         "verifie_le": "2026-12-25"
       }
     },

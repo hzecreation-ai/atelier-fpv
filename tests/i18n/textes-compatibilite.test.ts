@@ -53,6 +53,7 @@ const BUILDS = {
   sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
   helice3d: buildCompatible({ helice: { profil_3d: true } }),
+  dechargeLiIon: buildCompatible({ batterie: { c: 45, chimie: 'li_ion' } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),

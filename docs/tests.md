@@ -215,6 +215,12 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `src/ui/pieces/saisie.test.ts` | complété : le formulaire avertit au-delà de ces bornes, sans bloquer |
 | `src/domaine/compatibilite/electrique.test.ts` | complété : repère 7 pouces en 6S, limites de diamètre et de KV ; ESC et FC 4-12S avec une 6S |
 
+### Type de batterie dans les calculs (041-14b)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/type-batterie.test.ts` | exemples du PO (contrôles 5 et 8, repli 7 pouces) ; contrôle 5 près du minimum et du maximum sur l'ESC, le FC, le VTX et le moteur ; trop de tension : même niveau en Li-ion qu'en lipo (remarque I1) ; notes et qualité d'une Li-ion ; type absent, inconnu ou LiHV : résultats identiques sur chaque pièce du catalogue ; lipo : seule la remarque LiHV disparaît ; jamais un « ok » de plus en Li-ion ; textes mot pour mot |
+| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/i18n/textes-compatibilite.test.ts` | complétés : types acceptés et refusés ; type gardé par le formulaire, qui ne le montre pas avant le 041-14c ; message de la Li-ion |
+
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -409,7 +415,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-helices-fil-court-050.test.ts` | T5143S et ses 17 essais ; rapport et courant calculés à la main ; essai le plus faible retenu entre hélices de mêmes dimensions ; six moteurs pesés avec des fils courts : valeurs, réserve, données volontairement absentes ; Wasp Major V2 sans essai ni courant ; aucun moteur avec deux tensions calculées l'une d'après l'autre ; Datura en 5 pouces 4S : KV rouge ; texte exact de la réserve, poids total |
-| `tests/domaine/essais-calcules.test.ts` | aucun essai calculé à partir d'un autre : un seul rapport en poussée et en courant, arrondi compris, entre tableaux, entre deux moteurs (tableaux courts réunis) ou entre deux tensions ; éprouvé sur les cas refusés (F2203.5 3550KV, Wasp Major, Supernova et Vanover) |
+| `tests/domaine/essais-calcules.test.ts` | aucun essai calculé à partir d'un autre : un seul rapport en poussée et en courant, arrondi compris, entre tableaux, entre deux moteurs (tableaux courts réunis) ou entre deux tensions ; éprouvé sur les cas refusés (F2203.5 3550KV, Wasp Major, Supernova et Vanover) ; huit GTS V3 sans essai ni courant maximal, ESC et décharge « non vérifié » avec toutes les hélices, batteries et cartes du catalogue (BUG-021) |
+| `tests/ui/moteurs-sans-essai.test.tsx` | build déjà enregistré avec l'un des huit GTS V3 : il s'ouvre, la fiche dit « Donnée manquante » pour la poussée ; courant corrigé par le pilote gardé (BUG-021) |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
