@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 en revue du 058, par lecture du code. Reproduit par des tests le 2026-12-26.
 - Gravité : mineure, il faut revenir deux fois en arrière.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Où
 `app/(onglets)/plus/index.tsx` : les lignes qui utilisent encore `router.push`. « Glossaire » a été corrigé dans le 058 avec `router.navigate`.

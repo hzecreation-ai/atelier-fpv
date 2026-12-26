@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 en revue du 052 (remarque M1).
 - Gravité : mineure, **priorité basse** : à corriger plus tard, accepté par le chef de projet. Il faut trois incidents de suite, et l'échec est rendu.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Reproduire
 1. Un import fait disparaître l'identifiant d'une batterie comptée par un rappel de stockage. L'appli est fermée avant la correction.
