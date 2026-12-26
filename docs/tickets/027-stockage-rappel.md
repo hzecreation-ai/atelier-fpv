@@ -130,3 +130,30 @@ Ajouter « si elle n'est pas gonflée » aux six textes du rappel de stockage ? 
 
 ### Limite d'Expo Go
 L'autorisation et les réglages ouverts sont ceux d'Expo Go, pas de l'appli. Le nom et l'importance du canal « Rappels batteries » se vérifient sur une version installable.
+
+## Revue + QA du 027b (2026-12-26), provisoire — **rouge**
+
+Ligne de la liste comprise (`4b96df9`). Deux défauts importants à corriger. Rien de bloquant : aucun ordre de gestes essayé n'invite à charger ou à stocker une gonflée ou une retirée. La suite complète, expo-doctor et l'export attendent la version finale. **Non vérifié sur appareil.**
+
+### Important
+- **I1, échec des rappels muet au retour à « Bonne » ou « À surveiller ».** Fiche d'une gonflée ou d'une retirée, « État », « Bonne », mise à jour des rappels en panne : rien dans « État » ni dans la fiche. La fiche restée ouverte dessous n'est pas relue : son `RappelsNonMisAJour` compte encore dans `avisEnPlace.page` et retient le bandeau. Ouverte depuis la liste, l'échec n'est dit qu'au retour à la liste ; ouverte directement (scanner), **il n'est jamais dit**, sauf s'il reste une autre écartée dans la liste. Piste : ne compter l'avis que si son écran est au premier plan, comme le fait déjà `useEchecEnListe`.
+- **I2, le panneau des rappels peut couvrir la consigne d'une gonflée.** « Marquer chargée », puis « État » et « Gonflée » avant que le téléphone ait répondu sur l'autorisation : le panneau s'ouvre par-dessus « État ». La fiche dessous est encore montée, `present` reste vrai. Rare, car la réponse est d'habitude immédiate. Piste : n'ouvrir le panneau et ne noter `rappels.demande` que si la fiche est au premier plan.
+
+### Mineur
+- **M1** : écriture de plus d'une seconde, puis appui juste après le changement du bouton : la charge est effacée. La seconde est comptée depuis l'appui, pas depuis le changement. Piste : relever l'heure aussi après `recharger`.
+- **M2** : « Batterie notée chargée » encore affiché si le pilote ouvre « État » dans la seconde et choisit « Gonflée » : le bandeau reste au plus 6 s sur cet écran. Même règle que « Cycle noté ».
+
+I1, I2 et M1 ont leur test dans `tests/ui/charge-rappels-revue.test.tsx`, marqué `it.failing` : il échouera une fois le défaut corrigé, remettre alors `it`.
+
+### Vérifié
+- **Sécurité** : 25 suites de 30 gestes au hasard (charge, stockage, quatre états, vol, « Annuler », « -1 », délai valable ou abîmé, suppression, export puis import, heure avancée). Après chaque geste, le nombre de batteries dans les rappels est celui de la base, une gonflée n'a que son rappel, une retirée aucun, et il n'y a jamais deux rappels du même type le même jour.
+- **Où l'échec est dit** : les 12 changements d'état, fiche ouverte depuis la liste ou directement, avec ou sans autre gonflée. Hors I1, un seul message sur chaque écran. Dernière gonflée supprimée : le bandeau, une fois.
+- **Charge** : un seul événement au double appui ; rien d'écrit si l'état ou la charge a changé en base.
+- **Délai** : 1 à 7, valeurs abîmées, « Garder 2 jours », appuis rapides et panne au milieu avec une batterie chargée.
+- **Panneau** : une seule fois, garde d'une seconde, refus, question en échec. Autorisation illisible, ou changée dans les réglages.
+- **Heure** : passage à l'heure d'hiver, téléphone avancé d'un mois puis corrigé (`tests/rappels/heure-hiver-revue.test.ts`).
+- **Aucun bouton n'attend la planification** : téléphone muet, la confirmation et le bouton suivant répondent.
+- **Réunion avec le 028, le 051 et BUG-025** : `Confirmation.tsx`, fiche, `ErreurLecture.tsx`, `cycles.ts` et test des textes relus, rien de perdu.
+- **Captures** regardées : écartée en nuit, réglage en terrain et liste en nuit à 320 police × 2 ; fiche et liste à 412 en terrain. La ligne est sous le bloc de sécurité dans la fiche, en premier dans la liste, rien n'est coupé.
+- **Contre-épreuves**, avant la ligne de la liste : 18 règles cassées, 17 détectées. La dernière, état changé en « À surveiller » ailleurs, a maintenant son test, qui la détecte.
+- Tests ciblés, types et lint `--no-cache` réussis.
