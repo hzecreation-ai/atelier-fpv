@@ -313,6 +313,8 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
 | `tests/rappels/heure-hiver-revue.test.ts` | revue du 027b : passage à l'heure d'hiver, téléphone avancé puis corrigé, sans doublon |
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
+| `tests/rappels/ecartees.test.ts` | ticket 052 : batterie écartée retirée des anciens rappels avant de lire la base ; refus ou silence à chaque étape ; écriture en retard ; arrêt après chaque opération ; rappels sans liste ; import ; 840 gestes au hasard avec pannes et arrêts |
+| `tests/rappels/ecartees-revue.test.ts` | revue du 052 : 400 suites au hasard, départ fixe, avec refus, silence, retard ou arrêt à chaque lecture et écriture, import et notifications coupées ; batterie ajoutée pendant un import, durée de la perte ; ouverture sur une base illisible |
 
 Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
 
@@ -402,6 +404,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` | valeurs publiées et tailles annoncées des pièces ajoutées ou reclassées ; batterie sans taille annoncée : voisine nommée ; énergie de 95 à 185 Wh/kg ; « ok » en éléments seulement avec un moteur annoncé pour ce nombre de S ; KV et décharge jamais « ok » sans hélice ; alerte avec un VTX en 5 V seulement |
+| `tests/domaine/catalogue-helices-2-3-pouces.test.ts` | 46 hélices : valeurs publiées, poids d'une seule hélice, filtre par taille ; nombre de pales pris dans le nom égal au suffixe et signalé ; s'il manquait, jamais de poussée « exacte » ni de « ok » en ESC et décharge |
+| `tests/ui/helices-2-3-pouces.test.tsx` | revue du second lot : build de 3 pouces complet, poids calculé à la main, contrôles et affichage ; « ok » en ESC et décharge comparés à la règle réécrite à part, pour tous les moteurs de 2 à 3 pouces sans essai |
 | `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries et les VTX |
 
 ### Moteurs 5 pouces (ticket 041-8)
@@ -538,6 +542,12 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
 | `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |
+
+### À propos (ticket 033a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/a-propos.test.tsx` | vraie appli : ouvert depuis Plus, textes mot pour mot et dans l'ordre, sans appui ; nom et version de l'appli ; somme écrite par source égale au total ; pièces mesurées ; catalogue illisible ; iPhone sans promesse sur les données (BUG-001) ; ni prix ni site ; zones tactiles |
+| `src/catalogue/sources.test.ts` | comptes par source, catalogue réel et d'essai, pièces retirées écartées |
 
 ### Poids pesé et photo d'un quad (ticket 021)
 | Fichier | Ce qui est vérifié |

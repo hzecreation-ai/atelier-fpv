@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.24",
+  "versionCatalogue": "2026.12.25",
   "pieces": [
     {
       "id": "helice-gemfan-hurricane-51433-3",
@@ -2790,6 +2790,880 @@
         "url": "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller",
         "remarque": "Nombre de pales : étiquette « 3 Blades » de la page, et « T5143S-3 » dans les essais T-Motor.",
         "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-t3x1-8x3",
+      "categorie": "helice",
+      "nom": "T3x1.8x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.2,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 1.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t3x18x32cw2ccw-poly-carbonate-15mm-p0256.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t3x2x3",
+      "categorie": "helice",
+      "nom": "Durable T3x2x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.2,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t3x2x3-2cw2ccw-poly-carbonate--p0365.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-3x3x3",
+      "categorie": "helice",
+      "nom": "3x3x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.55,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-3x3x3-2cw2ccw-poly-carbonate-p0087.html",
+        "remarque": "Fixation publiée : trou de 5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t3x3x3",
+      "categorie": "helice",
+      "nom": "T3x3x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.48,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t3x3x3-2cw2ccw-poly-carbonate-p0091.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t3x2-5x3",
+      "categorie": "helice",
+      "nom": "Durable T3x2.5x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.35,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t3x25x3-grey-2cw2ccw-poly-carbonate-p0221.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-t3x1-5x3",
+      "categorie": "helice",
+      "nom": "Durable T3x1.5x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.13,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 1.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t3x15x3-grey-2cw2ccw-poly-carbonate-p0241.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t3x2",
+      "categorie": "helice",
+      "nom": "T3x2",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 0.95,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 2,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t3x2-2cw2ccw-poly-carbonate-p0161.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t3x1-6x3",
+      "categorie": "helice",
+      "nom": "T3x1.6x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.3,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 1.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t3x16x3-grey-2cw2ccw-poly-carbonate-p0446.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t3x2-9x3",
+      "categorie": "helice",
+      "nom": "T3x2.9x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 2.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t3x29x3-grey-2cw2ccw-poly-carbonate-p0497.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t2-8x2-4x3",
+      "categorie": "helice",
+      "nom": "T2.8x2.4x3",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.83,
+      "caracteristiques": {
+        "diametre_po": 2.8,
+        "pas_po": 2.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t28x24x3-grey-2cw2ccw-poly-carbonate-p0463.html",
+        "remarque": "Fixation publiée : « Shaft : 1.5mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-d76mm-3",
+      "categorie": "helice",
+      "nom": "D76mm x3 Cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "diametre_po": 2.99,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-d76mmx3-for-cinewhoop-grey-2cw2ccw-poly-carbonate-p0340.html",
+        "remarque": "Diamètre publié en millimètres (76 mm), converti en 2,99 pouces. Fixation publiée : trou de 5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt76mm-3-v2",
+      "categorie": "helice",
+      "nom": "DT76mm x3 V2 Cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.65,
+      "caracteristiques": {
+        "diametre_po": 2.99,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-dt76mmx3-v2-for-cinewhoop-2cw2ccw-poly-carbonate-p0381.html",
+        "remarque": "Diamètre publié en millimètres (76 mm), converti en 2,99 pouces. Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt76mm-4",
+      "categorie": "helice",
+      "nom": "DT76mm x4 Cinewhoop",
+      "marque": "HQProp",
+      "classes": ["3po"],
+      "poids_g": 1.99,
+      "caracteristiques": {
+        "diametre_po": 2.99,
+        "pas_po": 3,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-dt76mmx4-for-cinewhoop-grey-2cw2ccw-poly-carbonate-p0376.html",
+        "remarque": "Diamètre publié en millimètres (76 mm), converti en 2,99 pouces. Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt63mm-3-v2",
+      "categorie": "helice",
+      "nom": "DT63mm x3 V2",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 1.13,
+      "caracteristiques": {
+        "diametre_po": 2.48,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t63mmx3v2-grey-2cw2ccw-poly-carbonate-p0386.html",
+        "remarque": "Diamètre publié en millimètres (63 mm), converti en 2,48 pouces. Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt63mm-4",
+      "categorie": "helice",
+      "nom": "DT63mm x4",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 1.28,
+      "caracteristiques": {
+        "diametre_po": 2.48,
+        "pas_po": 1.5,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t63mmx4-light-grey-2cw2ccw-poly-carbonate-p0385.html",
+        "remarque": "Diamètre publié en millimètres (63 mm), converti en 2,48 pouces. Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-dt63mm-5",
+      "categorie": "helice",
+      "nom": "DT63mm x5",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 1.53,
+      "caracteristiques": {
+        "diametre_po": 2.48,
+        "pas_po": 1.5,
+        "pales": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-t63mmx5-light-grey-2cw2ccw-poly-carbonate-p0384.html",
+        "remarque": "Diamètre publié en millimètres (63 mm), converti en 2,48 pouces. Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t2-5x1-9x3",
+      "categorie": "helice",
+      "nom": "T2.5x1.9x3",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 0.88,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 1.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t25x19x3-grey-2cw2ccw-poly-carbonate-p0473.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t2-5x2x3-v2s",
+      "categorie": "helice",
+      "nom": "T2.5x2x3 V2S",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 1.2,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t25x2x3v2s-2cw2ccw-poly-carbonate-p0271.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-rt2-5x2-1x3",
+      "categorie": "helice",
+      "nom": "RT2.5x2.1x3",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 1.16,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 2.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-rt25x21x3-grey-2cw2ccw-poly-carbonate-p0470.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-tr2-5x2-5x3",
+      "categorie": "helice",
+      "nom": "TR2.5x2.5x3",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 1.15,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 2.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-tr25x25x3-grey-2cw2ccw-poly-carbonate-p0422.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-2-5x1-1x3",
+      "categorie": "helice",
+      "nom": "2.5x1.1x3",
+      "marque": "HQProp",
+      "classes": ["2.5po"],
+      "poids_g": 0.6,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 1.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-25x11x3-grey-2cw2ccw-poly-carbonate-12mm-shaft-p0487.html",
+        "remarque": "Fixation publiée : « Shaft : 1.2/1.5mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t2-2x1-6x3",
+      "categorie": "helice",
+      "nom": "T2.2x1.6x3",
+      "marque": "HQProp",
+      "classes": ["2po"],
+      "poids_g": 0.67,
+      "caracteristiques": {
+        "diametre_po": 2.2,
+        "pas_po": 1.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t22x16x3-grey-2cw2ccw-poly-carbonate-p0452.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t51mm-4",
+      "categorie": "helice",
+      "nom": "T51mm x4",
+      "marque": "HQProp",
+      "classes": ["2po"],
+      "poids_g": 0.6,
+      "caracteristiques": {
+        "diametre_po": 2,
+        "pas_po": 1.5,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t51mmx4-light-grey-2cw2ccw-poly-carbonate-p0383.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-t51mm-6",
+      "categorie": "helice",
+      "nom": "T51mm x6",
+      "marque": "HQProp",
+      "classes": ["2po"],
+      "poids_g": 0.94,
+      "caracteristiques": {
+        "diametre_po": 2,
+        "pas_po": 1.5,
+        "pales": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-t51mmx6-light-grey-2cw2ccw-poly-carbonate-p0318.html",
+        "remarque": "Fixation publiée : « Shaft : 2/1.5/2 mm ».",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-2x0-8x3",
+      "categorie": "helice",
+      "nom": "Ultralight 2x0.8x3 (51 mm)",
+      "marque": "HQProp",
+      "classes": ["2po"],
+      "poids_g": 0.4,
+      "caracteristiques": {
+        "diametre_po": 2,
+        "pas_po": 0.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-ultralight-prop-2x08x3-51mm-grey2cw2ccw-pc-1mm-shaft-p0469.html",
+        "remarque": "Fixation publiée : axe de 1 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-2540-3",
+      "categorie": "helice",
+      "nom": "Flash 2540-3",
+      "marque": "Gemfan",
+      "classes": ["2.5po"],
+      "poids_g": 0.98,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 2.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-2540-3.html",
+        "remarque": "Diamètre publié en millimètres (63,5 mm), converti en 2,5 pouces. Nombre de pales d'après le nom. Fixation publiée : trois trous de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-3016-3",
+      "categorie": "helice",
+      "nom": "3016-3 Toothpick",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 1.18,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 1.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html",
+        "remarque": "Diamètre publié en millimètres (76,5 mm), converti en 3 pouces. Nombre de pales d'après le nom. Fixation publiée : trou de 2 ou 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-3018-2",
+      "categorie": "helice",
+      "nom": "3018-2 Toothpick",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 0.83,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 1.6,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-3018-2-toothpick-props.html",
+        "remarque": "Poids publié pour la paire (1,66 g), divisé par deux. Diamètre publié en millimètres (76,5 mm), converti en 3 pouces. Nombre de pales d'après le nom. Fixation publiée : trou de 2 ou 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-d76-5",
+      "categorie": "helice",
+      "nom": "D76-5 Cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 3,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 3,
+        "pales": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-d76-5-3-cinewhoop-props.html",
+        "remarque": "Diamètre publié en millimètres (76 mm), converti en 3 pouces. Nombre de pales d'après le nom. Fixation publiée : M5 et T-mount, avec adaptateur.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-3020-3",
+      "categorie": "helice",
+      "nom": "Hurricane 3020-3",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 1.3,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-hurricane-30203.html",
+        "remarque": "Diamètre publié en millimètres (76,5 mm), converti en 3 pouces. Nombre de pales d'après le nom. Fixation publiée : T-mount, 1,5 ou 2 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-windancer-3028-3",
+      "categorie": "helice",
+      "nom": "Windancer 3028-3",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 1.49,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 2.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-windancer-3028-3.html",
+        "remarque": "Diamètre publié en millimètres (77,06 mm), converti en 3 pouces. Nombre de pales d'après le nom. Fixation publiée : T-mount et M5, avec adaptateur.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-3052-3",
+      "categorie": "helice",
+      "nom": "Flash 3052-3",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 1.65,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-3052-3.html",
+        "remarque": "Diamètre publié en millimètres (76,35 mm), converti en 3 pouces. Nombre de pales d'après le nom. Fixation publiée : M5 et T-mount 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-3029-3",
+      "categorie": "helice",
+      "nom": "3029-3 Drone Soccer",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "diametre_po": 3,
+        "pas_po": 2.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan3029-3fordronesoccerf9a-b.html",
+        "remarque": "Diamètre publié en millimètres (76,2 mm), converti en 3 pouces. Nombre de pales d'après le nom. Fixation publiée : trou de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-dyh-2828-3",
+      "categorie": "helice",
+      "nom": "DYH 2828-3 Drone Soccer",
+      "marque": "Gemfan",
+      "classes": ["3po"],
+      "poids_g": 1.7,
+      "caracteristiques": {
+        "diametre_po": 2.8,
+        "pas_po": 2.8,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-2828-3-prop-for-200mm-drone-soccer.html",
+        "remarque": "Diamètre publié en millimètres (71,12 mm), converti en 2,8 pouces. Fixation publiée : T-mount 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-d63-3",
+      "categorie": "helice",
+      "nom": "D63-3 Cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["2.5po"],
+      "poids_g": 1.4,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-d63-3-2-5-cinewhoop-props.html",
+        "remarque": "Diamètre publié en millimètres (63,5 mm), converti en 2,5 pouces. Nombre de pales d'après le nom. Fixation publiée : trois trous de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-d63-5",
+      "categorie": "helice",
+      "nom": "D63-5 Cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["2.5po"],
+      "poids_g": 1.76,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 1.65,
+        "pales": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-d63-5-2-5-cinewhoop-props.html",
+        "remarque": "Diamètre publié en millimètres (63,5 mm), converti en 2,5 pouces. Nombre de pales d'après le nom. Fixation publiée : trois trous de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-d2-5-3",
+      "categorie": "helice",
+      "nom": "D2.5-3",
+      "marque": "Gemfan",
+      "classes": ["2.5po"],
+      "poids_g": 1.2,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 2.4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gan-feng-xin-kuan-luo-xuan-jiang-jiang-yed2-5-3.html",
+        "remarque": "Diamètre publié en millimètres (63,5 mm), converti en 2,5 pouces. Nombre de pales d'après le nom. Fixation publiée : T-mount 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-2520-3",
+      "categorie": "helice",
+      "nom": "Hurricane 2520-3",
+      "marque": "Gemfan",
+      "classes": ["2.5po"],
+      "poids_g": 1,
+      "caracteristiques": {
+        "diametre_po": 2.5,
+        "pas_po": 2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/hurricane2520-3.html",
+        "remarque": "Nombre de pales d'après le nom. Fixation publiée : T-mount 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-2512-3",
+      "categorie": "helice",
+      "nom": "2512-3 Toothpick",
+      "marque": "Gemfan",
+      "classes": ["2.5po"],
+      "poids_g": 0.8,
+      "caracteristiques": {
+        "diametre_po": 2.51,
+        "pas_po": 1.2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-2512-3-toothpick-props.html",
+        "remarque": "Diamètre publié en millimètres (63,76 mm), converti en 2,51 pouces. Nombre de pales d'après le nom. Fixation publiée : trou de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-2609-3",
+      "categorie": "helice",
+      "nom": "2609-3 Drone Soccer",
+      "marque": "Gemfan",
+      "classes": ["2.5po"],
+      "poids_g": 0.56,
+      "caracteristiques": {
+        "diametre_po": 2.56,
+        "pas_po": 0.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-new-prop-2609-3.html",
+        "remarque": "Diamètre publié en millimètres (65 mm), converti en 2,56 pouces. Diamètre du trou : deux listes différentes sur la page.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-2216s-3",
+      "categorie": "helice",
+      "nom": "2216S-3",
+      "marque": "Gemfan",
+      "classes": ["2po"],
+      "poids_g": 0.8,
+      "caracteristiques": {
+        "diametre_po": 2.2,
+        "pas_po": 1.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/2216s-3pcprop.html",
+        "remarque": "Diamètre publié en millimètres (55,88 mm), converti en 2,2 pouces. Fixation publiée : trou de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-2023-3",
+      "categorie": "helice",
+      "nom": "2023-3 Toothpick",
+      "marque": "Gemfan",
+      "classes": ["2po"],
+      "poids_g": 0.88,
+      "caracteristiques": {
+        "diametre_po": 2.05,
+        "pas_po": 2.3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-2023-3-toothpick-props.html",
+        "remarque": "Diamètre publié en millimètres (52,17 mm), converti en 2,05 pouces. Nombre de pales d'après le nom. Fixation publiée : trois trous, 1 ou 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-d51-2020-4",
+      "categorie": "helice",
+      "nom": "D51 2020-4 Cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["2po"],
+      "poids_g": 0.91,
+      "caracteristiques": {
+        "diametre_po": 1.98,
+        "pas_po": 2,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-d51-2020-4-cinewhoop-props.html",
+        "remarque": "Diamètre publié en millimètres (50,3 mm), converti en 1,98 pouces. Nombre de pales d'après le nom. Fixation publiée : trois trous de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-d51-5",
+      "categorie": "helice",
+      "nom": "D51-5 Cinewhoop",
+      "marque": "Gemfan",
+      "classes": ["2po"],
+      "poids_g": 0.996,
+      "caracteristiques": {
+        "diametre_po": 2.01,
+        "pas_po": 1.9,
+        "pales": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-d51-5-cinewhoop-props.html",
+        "remarque": "Diamètre publié en millimètres (51 mm), converti en 2,01 pouces. Nombre de pales d'après le nom. Fixation publiée : trois trous de 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-2009-3",
+      "categorie": "helice",
+      "nom": "Hurricane 2009-3",
+      "marque": "Gemfan",
+      "classes": ["2po"],
+      "poids_g": 0.4,
+      "caracteristiques": {
+        "diametre_po": 2,
+        "pas_po": 0.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfanhurricane2009-3.html",
+        "remarque": "Nombre de pales d'après le nom. Fixation publiée : T-mount 1,5 mm.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-2008-2",
+      "categorie": "helice",
+      "nom": "Hurricane 2008-2",
+      "marque": "Gemfan",
+      "classes": ["2po"],
+      "poids_g": 0.3,
+      "caracteristiques": {
+        "diametre_po": 2,
+        "pas_po": 0.8,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/hurricane2008-2.html",
+        "remarque": "Nombre de pales d'après le nom. Fixation publiée : T-mount 1,5 mm.",
+        "verifie_le": "2026-12-26"
       }
     }
   ]
