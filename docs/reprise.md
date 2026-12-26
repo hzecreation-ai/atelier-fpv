@@ -10,7 +10,7 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
-| `fix/BUG-038-chemins-apk` | Nom de session du poste dans l'APK | Correction après une QA rouge, contre-vérification, puis fusion |
+| `fix/BUG-038-chemins-apk` | Nom de session du poste dans l'APK | Défauts de la revue corrigés (2a99287), APK contrôlé propre sur le poste. Reste la contre-vérification de la QA, sans build, puis réunir `develop` et fusionner |
 | `fix/BUG-011-courant-esc` | Courant des ESC existants | Bloqué, voir la fiche |
 
 ## Essais sur le Galaxy S25 Ultra
@@ -32,9 +32,16 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 ## Ce qui ne marche que sur le poste du porteur
 - Essais sur le téléphone : `adb` et Expo Go demandent le téléphone branché ou sur le même Wi-Fi.
 - Build Android actuel : dossier de build local préparé (JDK 17, SDK 37, NDK 27.1). `-Pexpo.android.cmakeObjectPathMax=0` ne sert que sous Windows (chemins trop longs).
-- La CI n'a encore jamais tourné : premier passage sous Linux au premier push. Un échec peut venir de là plutôt que du code.
+- Tout build Android et tout contrôle d'un APK d'essai : les APK ne sont pas dans le dépôt.
 
 ## Règles et équipe
 - `.claude/rules/regles-porteur.md` : copie des règles globales du porteur (2026-12-27), chargée avec le `CLAUDE.md` du projet. En cas d'écart, celles de son poste font foi : recopier ici tout changement.
 - `.claude/agents/` : copie des 9 agents de l'équipe.
 - Les lignes « Poste de travail (Windows) » et les chemins `~/.claude` ne valent que sur son poste.
+
+## Dépôt et CI (2026-12-27)
+- Dépôt GitHub **public**, par choix du porteur : ne rien commiter de personnel ni de confidentiel, contrôler avant chaque push.
+- `git push` autorisé par le porteur pour ce projet. Restent interdits : push forcé, `main`, tags et publication sans son accord.
+- Commits avec l'adresse masquée de GitHub (`…@users.noreply.github.com`), sans ligne d'attribution.
+- CI : premier passage Linux sur `develop` le 2026-12-27. En lire le résultat en premier et corriger ce qui échoue. Un nouveau push annule le passage en cours.
+- Au prochain prebuild : vérifier que le réglage du BUG-038 est bien arrivé dans le projet généré, et refaire le retrait d’`INTERNET` tant qu’il n’est pas dans `app.json`.
