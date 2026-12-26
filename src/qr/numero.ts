@@ -9,13 +9,14 @@ import { PLANCHE_QR } from '@/domaine/parametres';
 const HAUTEUR_CHIFFRE = 0.71;
 /** Largeur d'un signe en gras pour une police de 1, comptée large : la page ne mesure pas, elle couperait la fin. */
 const LARGEURS: readonly [RegExp, number][] = [
+  [/\u20E3/, 1.4], // touche « 1️⃣ » : commence par un chiffre, mais large comme un emoji
   [/^[ilj.,:;'|! ]/, 0.34],
   [/^[-/()frtI1<>=+~_"*]/, 0.6],
   [/^[MWmw@%ÆæŒœ…]/, 1],
   [/^[0-9a-z]/, 0.64],
   [/^[ -~À-ÿ]/, 0.8],
 ];
-const largeurSigne = (signe: string) => LARGEURS.find(([famille]) => famille.test(signe))?.[1] ?? 1.3;
+const largeurSigne = (signe: string) => LARGEURS.find(([famille]) => famille.test(signe))?.[1] ?? 1.4;
 const largeur = (signes: readonly string[]) => signes.reduce((somme, signe) => somme + largeurSigne(signe), 0);
 
 const { etiquette, numero: COTES } = PLANCHE_QR;
@@ -29,8 +30,8 @@ const PLACE_MAX = PLACE_mm / TAILLE_MIN_mm;
 const SIGNES =
   /[\u{1F1E6}-\u{1F1FF}]{2}|\P{M}(?:[\p{M}\u200C\u{1F3FB}-\u{1F3FF}\u{E0020}-\u{E007F}]|\u200D\P{M}?)*|[^]/gu;
 
-/** Signes invisibles : sens d'écriture, largeur nulle. Ils ne distinguent pas deux étiquettes. */
-const INVISIBLES = /[\u200B\u200E\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g;
+/** Signes invisibles : césure, sens d'écriture, largeur nulle. Ils ne distinguent pas deux étiquettes. */
+const INVISIBLES = /[\u00AD\u200B\u200E\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g;
 
 /** Premiers signes qui tiennent dans `place`. */
 function prendre(signes: readonly string[], place: number): string[] {

@@ -68,3 +68,19 @@ it('textes en double : chacun une fois, même si les numéros diffèrent', () =>
   const liste = ['B-01', 'Rouge 1 longue distance', 'B-01', 'B-02', 'Rouge 2 longue distance', 'B-01 ', 'B-1'].map((numero) => ({ numero }));
   expect(textesEnDouble(liste)).toEqual(['B-01', texteImprime('Rouge 1 longue distance')]);
 });
+
+it('emojis et touches comptés à leur vraie largeur : la ligne tient sans la coupure de secours', () => {
+  expect(texteImprime(`${'1️⃣'.repeat(8)} 07`)).toMatch(/^(1️⃣)+…(1️⃣)* 07$/);
+  expect(texteImprime(`${'🔋'.repeat(6)} 01`)).toBe('🔋…🔋 01');
+});
+
+it('césure invisible : même texte imprimé, donc signalé', () => {
+  expect(textesEnDouble([{ numero: 'B-01' }, { numero: 'B\u00AD-01' }])).toEqual(['B-01']);
+});
+
+it('des numéros qui ne diffèrent qu’au milieu : signalés ; par la casse ou le dernier chiffre : non', () => {
+  const doubles = (...numeros: string[]) => textesEnDouble(numeros.map((numero) => ({ numero })));
+  expect(doubles('Tattu R-Line 01 6S 1300', 'Tattu R-Line 02 6S 1300')).toHaveLength(1);
+  expect(doubles('12345678901234567890', '12345678991234567890')).toHaveLength(1);
+  expect(doubles('B-01', 'b-01', 'B-02', '12345678901234567890', '12345678901234567891')).toEqual([]);
+});
