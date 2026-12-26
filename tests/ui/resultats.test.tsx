@@ -175,6 +175,7 @@ describe('style de vol', () => {
       await waitFor(() => expect(screen.getByRole('radio', { name: cal.style_vol[style] })).toBeChecked());
       vus.push(/Temps de vol\n(.*)\n/.exec(lu())![1]);
     }
+    expect(screen.getByLabelText(cal.style_vol.a11y).props.accessibilityRole).toBe('radiogroup');
     expect(vus).toEqual(['5 min 50 à 10 min 10', '3 min 30 à 6 min', '2 min 20 à 4 min']);
     await rouvrir(id);
     expect(screen.getByRole('radio', { name: cal.style_vol.course })).toBeChecked();
@@ -186,6 +187,7 @@ describe('style de vol', () => {
     await ouvrirResultats(id);
     expect(screen.getByText(cal.temps_vol.style_manquant)).toBeTruthy();
     expect(lu()).not.toMatch(/Il manque|Temps de vol\nDonnée manquante|Ne te fie pas/);
+    expect(screen.getByLabelText(cal.style_vol.a11y).props.accessibilityRole).toBe('radiogroup');
     expect(screen.getAllByRole('radio').some((r) => r.props.accessibilityState?.checked)).toBe(false);
     expect((await lireBuild(id)).style_vol).toBeNull();
     await fireEvent.press(screen.getByRole('radio', { name: cal.style_vol.calme }));
@@ -239,10 +241,13 @@ describe('ce qui manque', () => {
     await corrigerPiece(donnees.depots, FREESTYLE_6S.chassis!, { prix_centimes: 5000 });
     await ouvrirResultats(id);
     const texte = lu();
-    expect(texte).toContain('caméra : pièce introuvable. Choisis-en une autre.');
+    expect(texte).toContain('•\ncaméra : pièce introuvable\nChoisir les pièces');
+    expect(compter('introuvable')).toBe(1);
     expect(texte).toContain(`${cal.poids.titre}\n${commun.donnee_manquante}`);
     expect(texte).toContain('Prix incomplet : 8 pièces sans prix\n50,00 €');
     absent(SECURITE);
+    await appuyer(cal.bouton.choisir_pieces);
+    expect(await screen.findByText('Pièce introuvable. Choisis-en une autre.')).toBeTruthy();
   });
 
   it('récepteur absent : cité sous le poids, sans dépliage', async () => {
@@ -430,6 +435,18 @@ describe('poussée saisie', () => {
     expect(texte).toContain(`0,9:1\n${cal.etiquette.insuffisant}`);
     expect(texte).toContain('La poussée maximale estimée (640 g) est inférieure au poids total avec batterie (701 g)');
     expect(texte).not.toMatch(/Il manque|Temps de vol\nDonnée manquante|Ne te fie pas/);
+  });
+
+  it('moteur avec tableau : pas de saisie sans hélice, proposée si le tableau ne couvre pas l’hélice', async () => {
+    const id = await creer(sauf(FREESTYLE_6S, 'helice'));
+    await ouvrirResultats(id);
+    absent(cal.poussee.bouton_saisir);
+    const helice = await ajouterPiece(donnees.depots, {
+      categorie: 'helice', nom: 'Grande', marque: null, poids_g: 8, prix_centimes: null, caracteristiques: { diametre_po: 7, pas_po: 4, pales: 3 },
+    });
+    await poser(id, 'helice', helice, 'perso');
+    await rouvrir(id);
+    expect(await bouton(cal.poussee.bouton_saisir)).toBeTruthy();
   });
 
   it('moteur sans tableau, seul : saisie proposée et retrouvée ; moteur retiré, elle reste et se retire', async () => {

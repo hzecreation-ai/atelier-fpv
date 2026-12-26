@@ -26,6 +26,7 @@ const CLES = [
   'cal.vide', 'cal.nav.pieces', 'cal.bouton.choisir_pieces', 'cal.resume_compo.poids', 'cal.origine.section',
   'cal.rapport.titre', 'cal.rapport.a11y', 'cal.poids.titre', 'cal.poids.detail', 'cal.prix.titre', 'cal.prix.aide',
   'cal.temps.titre', 'cal.temps.fourchette', 'cal.temps.a11y', 'cal.manquant.titre', 'cal.manquant.ligne', 'cal.manquant.ligne_nom',
+  'cal.manquant.piece_introuvable', 'cal.style_vol.a11y',
   'cal.poussee.bouton_saisir', 'cal.poussee.lien_saisir', 'cal.poussee.lien_changer', 'cal.poussee.utiliser', 'cal.poussee.retirer',
   'cal.poussee.saisie_rappel', 'cal.poussee.garder', 'cal.poussee.changer', 'cal.poussee.douteuse', 'cal.temps_vol.tableau_incertain',
 ];

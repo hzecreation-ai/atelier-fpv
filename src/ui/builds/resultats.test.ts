@@ -79,7 +79,7 @@ describe('ce qui manque', () => {
     const { lignes } = buildComplet();
     const build = buildComplet({ lignes: lignes.map((l) => (l.role === 'camera' ? { ...l, piece: undefined } : l)) });
     const introuvable = pret(build, { introuvables: ['camera'] });
-    expect(citer(introuvable)).toEqual(['caméra : pièce introuvable. Choisis-en une autre.']);
+    expect(citer(introuvable)).toEqual(['caméra : pièce introuvable']);
     const { poids, prix, piecesAChoisir } = calculerResultats(introuvable);
     expect(poids.avecBatterie.valeur).toBeUndefined();
     expect(prix.incomplet).toBe(true);
