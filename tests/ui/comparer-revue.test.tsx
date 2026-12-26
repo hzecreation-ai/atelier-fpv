@@ -127,7 +127,7 @@ it('40 paires au hasard : mêmes valeurs, mots et comptes que les résultats, au
       expect(rapport).toBe(attendu.rapport.startsWith('Poussée sur') ? `${nom}, ${attendu.rapport}` : attendu.rapport.replace(', ', `, ${nom}, `));
       const avecTemps = attendu.temps.startsWith('Temps de vol');
       expect(tempsLu).toBe(avecTemps ? `${nom}, ${attendu.temps}` : `Temps de vol, ${nom}, ${attendu.temps}`);
-      expect(poids.replace(/ grammes?/, ' g')).toBe(['Poids total, avec batterie', nom, ...attendu.poids].join(', '));
+      expect(poids.replace(/ grammes?/, ' g')).toBe(['Poids total, avec batterie', nom, ...attendu.poids, ...attendu.nonComptes].join(', '));
       expect(prix.replace(/, À choisir : .*$/, '')).toBe(['Prix total', nom, ...attendu.prix].join(', '));
       expect(comptes).toBe([cal.alertes.titre, nom, ...attendu.comptes].join(', '));
       for (const ligne of attendu.nonComptes) expect(ecrit).toContain(ligne);
@@ -229,8 +229,7 @@ it('double appui sur « Pièces », « Builds » et un build proposé : une seul
   expect((await donnees.depots.builds.lire(a))!.nom).toBe('Alpha');
 });
 
-// Défaut trouvé à la revue du 018 : retirer `.failing` une fois corrigé.
-it.failing('poussée saisie pour un autre moteur : à vérifier dans les résultats, donc aussi dans la comparaison', async () => {
+it('poussée saisie pour un autre moteur : à vérifier dans les résultats, donc aussi dans la comparaison', async () => {
   const a = await creer('Alpha');
   await saisirPoussee(donnees.depots, a, 1500);
   // Le geste que propose l'écran : dupliquer, puis changer une pièce de la copie. La poussée saisie suit.

@@ -21,7 +21,7 @@ import { TexteAChoisir } from './TexteAChoisir';
 export function ResumeBuild({ pret, onVoir }: { pret: BuildPret; onVoir: () => void }) {
   const { t } = useTranslation();
   const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
-  const { rapport, poids, vide } = useMemo(() => calculerResultats(pret), [pret]);
+  const { rapport, poids, vide, aVerifier } = useMemo(() => calculerResultats(pret), [pret]);
   const { rappel } = useMemo(() => preparerCompatibilite(pret), [pret]);
   const { avecBatterie } = poids;
   // Une seule mention pour les deux : la plus prudente, celle du rapport. Il n'existe jamais sans le poids.
@@ -45,6 +45,9 @@ export function ResumeBuild({ pret, onVoir }: { pret: BuildPret; onVoir: () => v
           <Texte variante="petit" couleur="texte2">
             {t(`cal.qualite.${qualite}`)}
           </Texte>
+          {rapport.valeur !== undefined && aVerifier && (
+            <Texte variante="petit">{t('cal.poussee.saisie_a_verifier_court')}</Texte>
+          )}
         </View>
       )}
       <Bouton texte={t('build.resultats')} onPress={onVoir} />

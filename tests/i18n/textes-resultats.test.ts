@@ -32,7 +32,7 @@ const CLES = [
   'cal.poussee.bouton_saisir', 'cal.poussee.lien_saisir', 'cal.poussee.lien_changer', 'cal.poussee.utiliser', 'cal.poussee.retirer',
   'cal.alertes.titre', 'cal.alertes.pas_bloquant', 'cal.alertes.remarque', 'cal.resume.orange', 'cal.sujet.esc', 'cal.sujet.kv',
   'cal.sujet.kv_inconnu', 'cal.sujet.camera',
-  'cal.poussee.saisie_rappel', 'cal.poussee.garder', 'cal.poussee.changer', 'cal.poussee.douteuse', 'cal.temps_vol.tableau_incertain',
+  'cal.poussee.saisie_a_verifier_court', 'cal.poussee.saisie_rappel', 'cal.poussee.garder', 'cal.poussee.changer', 'cal.poussee.douteuse', 'cal.temps_vol.tableau_incertain',
 ];
 const lire = (cle: string) =>
   cle.split('.').reduce<unknown>((noeud, partie) => (noeud as Record<string, unknown>)?.[partie], fr);

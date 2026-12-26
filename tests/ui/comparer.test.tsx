@@ -7,6 +7,7 @@ import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { StyleVol } from '@/domaine/parametres';
 import type { Role } from '@/donnees/types';
 import fr from '@/i18n/fr.json';
+import { garderPoussee, saisirPoussee } from '@/pieces';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
@@ -18,7 +19,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
   default: { getItemSync: () => null, setItemSync: () => {}, removeItemSync: () => {} },
 }));
 
-const { build: textes, cal, perso, commun } = fr;
+const { build: textes, cal, cat, perso, commun } = fr;
 const SECURITE = cal.temps_vol.securite;
 type Pieces = Partial<Record<Role, string>>;
 const SIX_S: Pieces = {
@@ -30,6 +31,7 @@ const VAPOR: Pieces = {
   ...SIX_S, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-speedybee-bls-35a-mini-v2-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
 };
 const MOTEURS_2306: Pieces = { ...SIX_S, moteur: 'moteur-iflight-xing2-2306-1755kv' };
+const AUTRE_HELICE = 'helice-hqprop-ethix-p3b-peanut-butter-jelly-5-1x3x2';
 const STORM: Pieces = { ...SIX_S, batterie: 'batterie-geprc-storm2-0-6s-850' };
 const INCOMPLET: Pieces = Object.fromEntries(Object.entries(SIX_S).filter(([role]) => role !== 'helice' && role !== 'batterie'));
 
@@ -291,7 +293,10 @@ describe('ce qui manque', () => {
   it('rôle vide non compté dans le poids : dit sous ce poids', async () => {
     const { recepteur: _r, ...sansRecepteur } = SIX_S;
     await comparer(await creer('Alpha', SIX_S), await creer('Bravo', sansRecepteur));
-    expect(lignes().filter((l) => l === `${cal.poids.non_comptes} récepteur`)).toHaveLength(1);
+    const reserve = `${cal.poids.non_comptes} récepteur`;
+    expect(lignes().filter((l) => l === reserve)).toHaveLength(1);
+    expect(lectures('Bravo')[2]).toMatch(new RegExp(`^Poids total, avec batterie, Bravo, [\\d,]+ grammes, estimation[^,]*, ${reserve}$`));
+    expect(lectures('Alpha').join()).not.toContain(cal.poids.non_comptes);
   });
 
   it('build supprimé entre-temps : retour à la liste', async () => {
@@ -351,6 +356,108 @@ describe('prix : ce qui reste à choisir', () => {
     await donnerPrix(aio.id);
     await comparer(await creer('Alpha', SIX_S), await creer('Bravo', { ...sans('esc', 'chassis'), fc: aio.id }));
     expect(prixDe('Bravo')).toMatch(/À choisir : châssis$/);
+  });
+});
+
+describe('poussée saisie pour d’autres pièces', () => {
+  const RESERVE = cal.poussee.saisie_a_verifier_court;
+  const reserves = () => screen.queryAllByText(RESERVE);
+  /** La couleur du chiffre, jamais celle d'une alerte. */
+  const couleurNormale = () => expect(styleDe(reserves()[0]).color).toBe(styleDe(screen.getAllByText(/^[\d,]+:1$/)[0]).color);
+  const poser = (id: string, role: Role, ref_id: string) =>
+    donnees.depots.builds.poserPiece(id, { role, ref_type: 'catalogue', ref_id, quantite: 1 });
+  /** Alpha à 1 500 g saisis, et sa copie « Bravo » : la saisie suit. */
+  async function creerPaire() {
+    const a = await creer('Alpha', SIX_S);
+    await saisirPoussee(donnees.depots, a, 1500);
+    return [a, (await donnees.depots.builds.dupliquer(a, 'Bravo')).id] as const;
+  }
+
+  it.each([
+    ['moteur', 'moteur-t-motor-f1404-2900kv'],
+    ['helice', AUTRE_HELICE],
+    ['batterie', 'batterie-tattu-r-line-v5-4s-1300-150c'],
+  ] as const)('%s changé dans la copie : dit et lu une fois, dans sa colonne seulement', async (role, ref_id) => {
+    const [a, copie] = await creerPaire();
+    await poser(copie, role, ref_id);
+    await comparer(a, copie);
+    expect(reserves()).toHaveLength(1);
+    expect(lectures('Bravo')[0]).toMatch(new RegExp(`^Bravo, Poussée sur poids : [\\d,]+ pour 1, [^,]+, ${cal.qualite.saisie}, ${RESERVE}$`));
+    expect(lectures('Alpha')[0]).toMatch(new RegExp(`, ${cal.qualite.saisie}$`));
+    const l = lignes();
+    expect(l[l.indexOf(RESERVE) - 1]).toBe(cal.qualite.saisie);
+  });
+
+  it('autre batterie de même S : pas de réserve', async () => {
+    const [a, copie] = await creerPaire();
+    await poser(copie, 'batterie', STORM.batterie!);
+    await comparer(a, copie);
+    expect(lectures('Bravo')[0]).toMatch(new RegExp(`${cal.qualite.saisie}$`));
+    expect(reserves()).toHaveLength(0);
+  });
+
+  it('« La garder », ou l’ancienne pièce remise : plus de réserve', async () => {
+    const [a, copie] = await creerPaire();
+    const nombre = async () => {
+      await comparer(a, copie);
+      const n = reserves().length;
+      await screen.unmount();
+      return n;
+    };
+    await poser(copie, 'moteur', 'moteur-t-motor-f1404-2900kv');
+    expect(await nombre()).toBe(1);
+    await poser(copie, 'moteur', SIX_S.moteur!);
+    expect(await nombre()).toBe(0);
+    await poser(copie, 'moteur', 'moteur-t-motor-f1404-2900kv');
+    expect(await nombre()).toBe(1);
+    await garderPoussee(donnees.depots, copie);
+    expect(await nombre()).toBe(0);
+  });
+
+  it('sans rapport affiché : pas de réserve, ni dans la comparaison ni sous les pièces', async () => {
+    const [a, copie] = await creerPaire();
+    await poser(copie, 'moteur', 'disparue');
+    await poser(copie, 'chassis', 'disparue');
+    await comparer(a, copie);
+    expect(lectures('Bravo')[0]).toBe('Poussée / poids, Bravo, Donnée manquante');
+    expect(reserves()).toHaveLength(0);
+    await screen.unmount();
+    await renderRouter('./app', { initialUrl: `/build/${copie}` });
+    await screen.findByRole('button', { name: textes.resultats });
+    expect(reserves()).toHaveLength(0);
+  });
+
+  it('même style que « Non comptés… » : petit, couleur normale, sans icône', async () => {
+    const [, copie] = await creerPaire();
+    await poser(copie, 'moteur', 'moteur-t-motor-f1404-2900kv');
+    const { recepteur: _r, ...sansRecepteur } = SIX_S;
+    await comparer(copie, await creer('Charlie', sansRecepteur));
+    const nonComptes = screen.getByText(new RegExp(cal.poids.non_comptes.slice(0, 11)));
+    expect(styleDe(reserves()[0])).toEqual(styleDe(nonComptes));
+    couleurNormale();
+  });
+
+  it('résumé sous les pièces : apparaît après un changement de moteur, part avec l’ancien', async () => {
+    await creerPaire();
+    await renderRouter('./app', { initialUrl: '/builds' });
+    await appuyer(/^Alpha, /);
+    await screen.findByRole('button', { name: textes.resultats });
+    expect(reserves()).toHaveLength(0);
+    // Le vrai geste : la pièce, la recherche, un appui ; les résultats ne sont jamais ouverts.
+    const changerMoteur = async (nom: string) => {
+      await appuyer(/^Moteurs, /);
+      await titre(textes.choix.titre.moteur);
+      await fireEvent.changeText(screen.getByLabelText(cat.recherche), nom);
+      await appuyer(new RegExp(`^${nom}`));
+      await screen.findByRole('button', { name: textes.menu.a11y });
+    };
+    await changerMoteur('XING2 2306 1755KV');
+    await waitFor(() => expect(reserves()).toHaveLength(1));
+    const l = lignes();
+    expect(l[l.indexOf(RESERVE) - 1]).toBe(cal.qualite.saisie);
+    couleurNormale();
+    await changerMoteur('XING2 2207 1855KV');
+    await waitFor(() => expect(reserves()).toHaveLength(0));
   });
 });
 

@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -67,15 +68,16 @@ export function BlocPoids({ poids }: Pick<Resultats, 'poids'>) {
   );
 }
 
-/** « Non comptés dans le poids… : récepteur ». */
-export function NonComptes({ poids: { rolesNonComptes } }: Pick<Resultats, 'poids'>) {
+/** « Non comptés dans le poids… : récepteur » ; rien si tout est compté. */
+export const texteNonComptes = (t: TFunction, { rolesNonComptes }: Resultats['poids']) =>
+  rolesNonComptes.length === 0
+    ? undefined
+    : `${t('cal.poids.non_comptes')} ${rolesNonComptes.map((role) => t(`cal.role.${role}`)).join(', ')}`;
+
+export function NonComptes({ poids }: Pick<Resultats, 'poids'>) {
   const { t } = useTranslation();
-  if (rolesNonComptes.length === 0) return null;
-  return (
-    <Texte variante="petit">
-      {`${t('cal.poids.non_comptes')} ${rolesNonComptes.map((role) => t(`cal.role.${role}`)).join(', ')}`}
-    </Texte>
-  );
+  const texte = texteNonComptes(t, poids);
+  return texte === undefined ? null : <Texte variante="petit">{texte}</Texte>;
 }
 
 /** Pièces sans prix, une par rôle : quatre moteurs sont une seule pièce sans prix. */

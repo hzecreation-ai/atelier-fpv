@@ -11,7 +11,7 @@ import { ETATS } from '../composants/MentionEtat';
 import { Texte } from '../composants/Texte';
 import { formaterGrammes, formaterPrix, insecable } from '../nombres';
 import { ChoixStyle, lectureTemps } from './BlocTemps';
-import { nombreSansPrix, NonComptes } from './BlocTotal';
+import { nombreSansPrix, texteNonComptes } from './BlocTotal';
 import { estNonCalcule, styleManque, type Compare, type CompteControles } from './comparaison';
 import { DonneeManquante } from './Manques';
 import { rolesAChoisir } from './roles';
@@ -76,7 +76,7 @@ export function Bandes({ colonnes, style, onChangeStyle, onVoir }: Props) {
   return (
     <View>
       <Bande titre={t('cal.rapport.titre')} colonnes={colonnes} premiere>
-        {({ resultats: { rapport } }) => {
+        {({ resultats: { rapport, aVerifier } }) => {
           const { valeur, etiquette } = rapport;
           if (valeur === undefined || etiquette === undefined) return undefined;
           const texte = texteRapport(valeur);
@@ -86,6 +86,8 @@ export function Bandes({ colonnes, style, onChangeStyle, onVoir }: Props) {
             valeur: `${texte}:1`,
             details: [nom],
             qualite,
+            // Sans icône ni orange : d'un seul côté, la couleur se lirait comme un moins bon résultat.
+            reserve: aVerifier ? t('cal.poussee.saisie_a_verifier_court') : undefined,
             lecture: t('cal.rapport.a11y', { valeur: texte, etiquette: nom, qualite }),
           };
         }}
@@ -122,16 +124,12 @@ export function Bandes({ colonnes, style, onChangeStyle, onVoir }: Props) {
           return estNonCalcule(resultats) ? { mot: t('build.comparer.non_calcule') } : undefined;
         }}
       </Bande>
-      <Bande
-        titre={t('build.comparer.poids')}
-        colonnes={colonnes}
-        complement={({ resultats: { poids } }) => poids.avecBatterie.valeur !== undefined && <NonComptes poids={poids} />}
-      >
+      <Bande titre={t('build.comparer.poids')} colonnes={colonnes}>
         {({ resultats: { poids } }) => {
           const { valeur, qualite } = poids.avecBatterie;
           if (valeur === undefined) return undefined;
           const lu = t('cat.poids.a11y', { count: Number(valeur.toFixed(1)) });
-          return { valeur: formaterGrammes(valeur), qualite: t(`cal.qualite.${qualite}`), lu };
+          return { valeur: formaterGrammes(valeur), qualite: t(`cal.qualite.${qualite}`), reserve: texteNonComptes(t, poids), lu };
         }}
       </Bande>
       <Bande titre={t('cal.prix.titre')} colonnes={colonnes}>
@@ -175,9 +173,9 @@ type Contenu =
       valeur: string;
       details?: readonly string[];
       qualite?: string;
-      /** Sous la qualité : ce que la valeur ne compte pas. */
+      /** Sous la qualité : ce que la valeur ne compte pas, ou ce qu'il faut vérifier. Toujours lue. */
       reserve?: string;
-      /** Lu d'un bloc après le nom du build, à la place du critère et de la valeur. */
+      /** Lu d'un bloc après le nom du build, à la place du critère, de la valeur et de la qualité. */
       lecture?: string;
       /** Valeur telle qu'elle se lit : « 697,2 grammes ». */
       lu?: string;
@@ -192,12 +190,11 @@ interface PropsBande {
   avant?: ReactNode;
   apres?: ReactNode;
   sansColonnes?: boolean;
-  complement?: (colonne: Compare) => ReactNode;
   /** `undefined` : « Donnée manquante ». */
   children: (colonne: Compare) => Contenu | undefined;
 }
 
-function Bande({ titre, colonnes, premiere = false, avant, apres, sansColonnes = false, complement, children }: PropsBande) {
+function Bande({ titre, colonnes, premiere = false, avant, apres, sansColonnes = false, children }: PropsBande) {
   const parApparence = useStyles(STYLES);
   return (
     <View style={[styles.bande, premiere ? styles.premiere : parApparence.filet]}>
@@ -210,12 +207,7 @@ function Bande({ titre, colonnes, premiere = false, avant, apres, sansColonnes =
         <Duo>
           {(cote, empile) => {
             const colonne = colonnes[cote];
-            return (
-              <View style={styles.cellule}>
-                <Cellule titre={titre} nom={colonne.nom} nomVisible={empile} contenu={children(colonne)} />
-                {complement?.(colonne)}
-              </View>
-            );
+            return <Cellule titre={titre} nom={colonne.nom} nomVisible={empile} contenu={children(colonne)} />;
           }}
         </Duo>
       )}
@@ -247,7 +239,7 @@ function Cellule({ titre, nom, nomVisible, contenu }: PropsCellule) {
     visible = contenu.comptes.map((c) => <Compte key={c.niveau} niveau={c.niveau} texte={compte(c)} />);
   } else {
     const { valeur, details = [], qualite, reserve, lu } = contenu;
-    lecture = contenu.lecture === undefined ? [titre, nom, lu ?? valeur, ...details, qualite, reserve] : [nom, contenu.lecture];
+    lecture = [...(contenu.lecture === undefined ? [titre, nom, lu ?? valeur, ...details, qualite] : [nom, contenu.lecture]), reserve];
     visible = (
       <>
         <Texte variante="valeur">{valeur}</Texte>

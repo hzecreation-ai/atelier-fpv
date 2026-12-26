@@ -35,6 +35,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 **Résumé de composition** (en bas de l'écran 015)
 - Rapport poussée/poids et poids avec batterie, le mot « estimation », le bouton.
 - Tant qu'une pièce reste à choisir : la ligne « À choisir : … » de la maquette 015 reste au-dessus. Les chiffres s'ajoutent dès qu'ils existent. Une valeur absente n'est pas affichée ici : l'écran des résultats dit pourquoi.
+- Poussée saisie pour d'autres pièces : `cal.poussee.saisie_a_verifier_court` sous la mention de qualité, comme dans la comparaison (§5) ; seulement avec un rapport affiché (PO, 2026-12-26).
 - Rappel au-dessus (ticket 017) : le niveau le plus grave et son nombre. Rouge ou orange d'abord ; sinon, en gris, `cal.resume.non_verifie`, qui compte tout contrôle non vérifié hors de la ligne « en attente de pièces » (§4). Ceux de cette ligne n'y sont pas comptés : « À choisir : … » le dit déjà. Aucun rappel vert.
 
 **Écran des résultats**, de haut en bas
@@ -164,6 +165,7 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 |---|---|
 | Rôle vide non compté (PO, 2026-12-26) | « Non comptés dans le poids… : récepteur » sous le poids, comme dans les résultats |
 | Prix affiché, pièces à choisir (PO, 2026-12-26) | « À choisir : … » sous le prix, après « Prix incomplet… » s'il y est ; même texte et même règle que la liste des builds. Les résultats ne changent pas |
+| Poussée saisie pour d'autres pièces (PO, 2026-12-26) | `cal.poussee.saisie_a_verifier_court` sous « estimation d'après ta saisie », quand les résultats montrent leur avis. Petit, couleur de texte normale, sans icône ni orange : d'un seul côté, la couleur se lirait comme un moins bon résultat. Sans bouton : « Voir ce build » mène aux résultats. Même ligne dans le résumé sous les pièces, sous la mention de qualité |
 | Aucun temps des deux côtés, style connu | Choix du style masqué, comme dans les résultats |
 | Un seul build | `build.comparer.vide` et « Dupliquer ce build » : on change ensuite une pièce de la copie |
 | Un build incomplet | Proposé dans la liste ; « Donnée manquante » dans sa colonne, « Voir ce build » pour le détail |
@@ -173,7 +175,7 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 | Noms identiques ou longs | 3 lignes puis « … » |
 | Build supprimé entre-temps | Retour à la liste |
 
-**Accessibilité** : lecture par bande, puis par colonne : « Poids total, Freestyle 5 pouces 6S, 697,2 grammes, estimation ».
+**Accessibilité** : lecture par bande, puis par colonne : « Poids total, Freestyle 5 pouces 6S, 697,2 grammes, estimation ». Toute réserve sous une valeur (poussée à vérifier, « Non comptés… », « À choisir… ») se lit à la fin, dans la même lecture.
 
 **Critères d'acceptation**
 - [ ] À 360 et 320, police normale : aucune valeur coupée ni superposée.
@@ -214,6 +216,7 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 | `cal.poussee.utiliser` | bouton | Utiliser cette poussée |
 | `cal.poussee.retirer` | lien, dans la saisie | Retirer ma valeur |
 | `cal.poussee.saisie_rappel` | poussée à vérifier | Ta saisie : {poussee_g} g par moteur |
+| `cal.poussee.saisie_a_verifier_court` (ajout du PO) | comparaison et résumé de composition, poussée à vérifier | À vérifier : poussée saisie pour d'autres pièces |
 | `cal.poussee.garder` / `.changer` | boutons | La garder / La changer |
 | `cal.sujet.kv_inconnu` | KV absent ou illisible | KV des moteurs |
 | `cal.resume.en_attente` | ligne grise groupée | {n} contrôle non vérifié / {n} contrôles non vérifiés |

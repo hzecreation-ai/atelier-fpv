@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : CAL-6 (parent P1)
 - Dépend de : 016. De préférence après 017 ; avant lui, la bande « Compatibilité » est absente et s'ajoute au 017.
-- Statut : à corriger (revue + QA rouge, 2026-12-26)
+- Statut : en revue (défaut de la QA corrigé, 2026-12-26)
 
 ## But
 Choisir entre deux builds en les lisant côte à côte, sur un écran étroit.
@@ -135,3 +135,31 @@ Proposition : sous la valeur, comme « À choisir » sous le prix, une courte r�
 **Contre-épreuves** : 5, chacune suivie d'un échec, code rétabli. Contrôles en attente tus, style propre à chaque build, même build proposé, sécurité seulement avec deux temps, comparaison empilée.
 
 **Non vérifié** : essai sur le Galaxy S25 Ultra, TalkBack, défilement de la liste retrouvé après « Builds ».
+
+## Correction après la QA (2026-12-26)
+
+Décision du PO : la poussée saisie pour d'autres pièces est signalée dans la comparaison et dans le résumé sous les pièces, par `cal.poussee.saisie_a_verifier_court`. **Deux lignes de plus sur des écrans validés : à montrer au porteur.**
+
+- `BlocComparaison.tsx` : réserve sous la qualité du rapport, selon `resultats.aVerifier`. `Cellule` lit désormais toute réserve, même quand `lecture` est fourni. « Non comptés dans le poids… » devient une réserve : lu avec le nom du build et son poids.
+- `ResumeBuild.tsx` : même ligne sous la mention de qualité.
+- `BlocTotal.tsx` : `texteNonComptes`, extrait de `NonComptes`.
+
+Critères du PO :
+- [x] Autre moteur, autre hélice ou autre S dans la copie : réserve dans sa colonne seulement. Autre batterie de même S : aucune.
+- [x] « La garder », ou l'ancienne pièce remise : la réserve disparaît. Dans le résumé, le test remet l'ancienne pièce ; « La garder » y est lu de la même donnée.
+- [x] Sans rapport affiché : aucune réserve.
+- [x] Lecture : nom, rapport, étiquette, qualité, réserve, une seule fois ; « Non comptés… » une seule fois, avec le nom.
+- [x] Résumé : apparaît au retour du choix d'un moteur, sans ouvrir les résultats.
+- [x] Ni couleur ni icône.
+- [x] À 320 et 320 police × 2 : rien de coupé ni superposé, comparaison et résumé (captures web).
+- [x] Test de la QA actif, sans `.failing`.
+
+Le test au hasard de la QA attend maintenant « Non comptés… » dans la lecture du poids.
+
+158 suites, 6 804 tests réussis ; types, lint et export Android + iOS verts.
+
+Contre-épreuve : neuf défauts, huit détectés, code rétabli. Réserve non lue, absente, toujours là ou orange dans la comparaison ; « Non comptés… » absent ; réserve absente, toujours là ou orange dans le résumé. Le neuvième, le résumé sans la condition « rapport affiché », ne change rien aujourd'hui : avec une poussée saisie, le rapport ne manque que si le poids manque, et tout le bloc est alors masqué. La condition reste, par prudence.
+
+**À relire** : « Non comptés… » est 4 points plus près de la qualité qu'avant, comme « À choisir » sous le prix.
+
+**Non vérifié sur appareil**, TalkBack compris.

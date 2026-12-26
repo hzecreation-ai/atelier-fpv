@@ -60,6 +60,7 @@
       "saisie_aide": "À plein gaz, avec ton hélice et ta tension de batterie. N'entre pas le total des quatre moteurs : l'appli multiplie déjà par {{nombre}}.",
       "saisie_total": "Soit {{total_g, number}} g pour les {{nombre}} moteurs.",
       "saisie_a_verifier": "Tu as changé le moteur, l'hélice ou la tension depuis cette saisie. Vérifie que cette poussée est toujours la bonne.",
+      "saisie_a_verifier_court": "À vérifier : poussée saisie pour d'autres pièces",
       "saisie_rappel": "Ta saisie : {{poussee_g, number}} g par moteur",
       "douteuse": "Cette poussée paraît élevée pour ton build. Vérifie que c'est bien celle d'un seul moteur, et non le total des quatre.",
       "bouton_saisir": "Saisir la poussée",
