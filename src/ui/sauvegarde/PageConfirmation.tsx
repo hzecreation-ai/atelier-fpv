@@ -64,7 +64,7 @@ export function PageConfirmation({ fichier, exporter: { etape, preparer }, dejaS
           </LignesFiletees>
         </View>
       )}
-      <BlocPertes comparaison={comparaison} brouillon={fichier.brouillon} />
+      <BlocPertes comparaison={comparaison} brouillons={fichier.brouillons} />
       <View style={stylesPage.boutons}>
         {dejaSauve !== null && <DejaSauve complet={dejaSauve === 'complet'} />}
         {proposerSauvegarde && (

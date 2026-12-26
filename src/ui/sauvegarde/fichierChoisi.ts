@@ -2,6 +2,8 @@ import type { AnalyseValide, Refus } from '@/sauvegarde/import';
 import type { Comparaison } from '@/sauvegarde/comparaison';
 import type { Comptes } from '@/sauvegarde/comptes';
 
+import type { NombreBrouillons } from '../brouillon';
+
 /** Fichier lu et comparé à ce téléphone, à confirmer par le pilote. */
 export interface FichierLu {
   etat: 'lu';
@@ -14,8 +16,8 @@ export interface FichierLu {
   vide: boolean;
   /** Date de la sauvegarde après celle de ce téléphone. */
   dateFuture: boolean;
-  /** Une saisie de pièce est en cours : l'import l'efface. */
-  brouillon: boolean;
+  /** Saisies en cours : l'import les efface. */
+  brouillons: NombreBrouillons;
 }
 export type FichierChoisi = FichierLu | { etat: 'refuse'; cle: Refus | 'sauvegarde.import.lecture_impossible' };
 

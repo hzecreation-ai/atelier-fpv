@@ -5,13 +5,15 @@ import { replanifierRappels } from '@/rappels';
 import type { EtatsCompares } from '@/sauvegarde/etats';
 import { importerSauvegarde } from '@/sauvegarde/import';
 
-import { effacerBrouillonsDePiece } from '../brouillon';
+import { effacerBrouillons } from '../brouillon';
 import { deposerFichier, fichierDepose, type FichierChoisi, type FichierLu } from './fichierChoisi';
 
 export interface Bilan {
   fichier: FichierLu;
   /** `null` : états de ce téléphone illisibles, rien n'a pu être comparé. */
   etats: EtatsCompares | null;
+  /** Ce téléphone en savait plus que le fichier : sauvegarde à refaire. */
+  infosGardees: boolean;
   /** Photos du fichier que ce téléphone n'a pas gardées. */
   photosPerdues: number;
   /** Une batterie encore utilisée est marquée chargée : elle a besoin d'un rappel. */
@@ -32,19 +34,20 @@ async function remplacer(fichier: FichierLu): Promise<Bilan> {
   const { photos, donnees } = analyse.sauvegarde;
   // Photos : ticket 021. D'ici là, aucune n'est rangée sur le téléphone, et le bilan le dit.
   const cheminsPhotos = new Map(Object.keys(photos).map((quadId) => [quadId, null]));
-  const { etats } = await importerSauvegarde(await ouvrirDonnees(), analyse, {
+  const { etats, infosGardees } = await importerSauvegarde(await ouvrirDonnees(), analyse, {
     cheminsPhotos,
     maintenant: new Date().toISOString(),
     piloteAvertiBaseIllisible: comparaison.situation === 'base_illisible',
   });
   // Après la réussite seulement, et même si la page a été fermée entre-temps.
-  effacerBrouillonsDePiece();
+  effacerBrouillons();
   // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.
   void replanifierRappels().catch(() => {});
   const gardes = new Map(etats?.gardes.map(({ id, ici }) => [id, ici]));
   return {
     fichier,
     etats,
+    infosGardees,
     photosPerdues: cheminsPhotos.size,
     chargee: donnees.batteries.some(
       ({ id, etat, chargee_depuis }) => chargee_depuis !== null && (gardes.get(id) ?? etat) !== 'retiree',

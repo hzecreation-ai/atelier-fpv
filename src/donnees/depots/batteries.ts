@@ -1,4 +1,5 @@
-import type { Batterie, EtatBatterie, EvenementBatterie } from '@/domaine/modele/batterie';
+import { confirmationEtat, type CleConfirmationEtat } from '@/domaine/batteries/etats';
+import { ETATS_BATTERIE, type Batterie, type EtatBatterie, type EvenementBatterie } from '@/domaine/modele/batterie';
 
 import type { BaseSql, ValeurSql } from '../base';
 import {
@@ -30,6 +31,9 @@ export interface LectureBatteries {
   lignes: BatterieAvecCycles[];
   illisibles: BatterieIllisible[];
 }
+
+const lireEvenements = (base: BaseSql, id: string) =>
+  lireLignes(base, TABLES.evenementBatterie, 'WHERE batterie_id = ? ORDER BY date, rowid', [id]);
 
 export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
   function creerDans(tx: BaseSql, batterie: NouvelleBatterie): Promise<Batterie> {
@@ -100,8 +104,16 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
     },
     modifier: (id: string, changements: ChangementsBatterie) =>
       modifierLigne(base, TABLE, id, { ...changements, modifie_le: maintenant() }),
-    changerEtat: (id: string, etat: EtatBatterie) =>
+    /**
+     * Rend `null` si l'état est écrit. Sinon, rend la question à poser et n'écrit rien : la rappeler avec
+     * `confirmee`, la question à laquelle le pilote a dit oui. Décidé d'après la base, pas d'après l'écran.
+     */
+    changerEtat: (id: string, etat: EtatBatterie, confirmee?: CleConfirmationEtat): Promise<CleConfirmationEtat | null> =>
       base.transaction(async (tx) => {
+        const [enBase] = await tx.lire<{ etat: unknown }>('SELECT etat FROM batterie WHERE id = ?', [id]);
+        const actuel = ETATS_BATTERIE.find((connu) => connu === enBase?.etat) ?? null;
+        const question = confirmationEtat(actuel, etat, await lireEvenements(tx, id));
+        if (question !== null && question !== confirmee) return question;
         const date = maintenant();
         await modifierLigne(tx, TABLE, id, { etat, modifie_le: date });
         await inserer(tx, TABLES.evenementBatterie, {
@@ -111,6 +123,7 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
           date,
           valeur: etat,
         });
+        return null;
       }),
     /**
      * « Marquer chargée » maintenant : ne pas passer `depuis`, la batterie est alors toujours chargée.
@@ -122,8 +135,7 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
       marquer(id, 'chargee', depuis === undefined ? undefined : new Date(depuis).toISOString()),
     marquerEnStockage: (id: string) => marquer(id, 'stockage'),
     /** Du plus ancien au plus récent (ordre des fonctions du domaine). */
-    listerEvenements: (id: string) =>
-      lireLignes(base, TABLES.evenementBatterie, 'WHERE batterie_id = ? ORDER BY date, rowid', [id]),
+    listerEvenements: (id: string) => lireEvenements(base, id),
     /**
      * Supprime une batterie saisie par erreur. Si elle a des cycles (même annulés) ou des mesures,
      * rien n'est effacé (`'refusee'`) : l'écran propose alors l'état « retirée ».

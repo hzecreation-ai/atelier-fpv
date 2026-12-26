@@ -23,6 +23,7 @@ import { Ligne } from '@/ui/composants/Ligne';
 import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
+import { effacerBrouillonBatterie } from '@/ui/brouillon';
 import { formaterNombre } from '@/ui/nombres';
 import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
@@ -48,6 +49,7 @@ export default function FicheBatterie() {
       },
       () => {
         if (refusee) return false;
+        effacerBrouillonBatterie(id);
         suivreRappels();
         if (encoreOuvert()) router.dismissTo(LISTE_BATTERIES);
       },
