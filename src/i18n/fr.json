@@ -327,6 +327,30 @@
     }
   },
   "glossaire": {
+    "titre": "Glossaire",
+    "lien": "Un mot inconnu ? Voir le glossaire",
+    "section": {
+      "pieces": "Les pièces",
+      "chiffres": "Les chiffres",
+      "batteries": "Les batteries"
+    },
+    "build": "Build : la liste des pièces d'un quad, avant ou après l'avoir monté.",
+    "fc": "FC : contrôleur de vol, le cerveau du quad. Il lit tes commandes et stabilise le vol.",
+    "esc": "ESC : variateur. Il alimente les moteurs et règle leur vitesse. Il doit supporter le courant de tes moteurs et la tension de ta batterie.",
+    "vtx": "VTX : émetteur vidéo. Il envoie l'image de la caméra à tes lunettes.",
+    "pile": "Pile FC/ESC : le FC et l'ESC montés l'un sur l'autre. Rien à voir avec une batterie.",
+    "entraxe": "Entraxe : distance entre les trous de fixation, en millimètres. Il doit être le même sur la pièce et sur le châssis.",
+    "kv": "KV : vitesse du moteur à vide, en tours par minute pour chaque volt. Plus la batterie a d'éléments ou plus l'hélice est grande, plus le KV conseillé est bas.",
+    "pas": "Pas d'une hélice : distance qu'elle parcourrait en un tour, en théorie. En général, un plus grand pas demande plus de courant.",
+    "poussee_poids": "Poussée / poids : poussée maximale des moteurs divisée par le poids du quad avec sa batterie. À 2 pour 1, les moteurs peuvent soulever deux fois ce poids.",
+    "tableau_poussee": "Tableau de poussée, ou essai : poussée et courant d'un moteur mesurés sur un banc, avec une hélice et une tension précises.",
+    "s": "S : nombre d'éléments d'une batterie, branchés en série. Une lipo 6S a six éléments, soit environ 22,2 V.",
+    "mah": "mAh : capacité de la batterie. À poids égal, plus elle est grande, plus tu voles longtemps.",
+    "c": "C : taux de décharge. Le courant annoncé est la capacité multipliée par le C : 1100 mAh à 100C, soit 1,1 × 100 = 110 A. Ce chiffre est souvent optimiste.",
+    "types": "Lipo, LiHV, Li-ion : types de batterie. Ils n'ont pas les mêmes tensions : règle toujours ton chargeur sur le bon type et suis les consignes du fabricant.",
+    "cycle": "Cycle : une utilisation de la batterie, soit un vol puis une recharge. Dans l'appli, note-le au retour du vol avec « +1 cycle ».",
+    "cycle_sans_batterie": "Cycle : une utilisation de la batterie, soit un vol puis une recharge.",
+    "resistance_interne": "Résistance interne : ce qui freine le courant dans la batterie, en milliohms (mΩ). Elle monte en général quand la batterie s'use.",
     "tension_stockage": "Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler.",
     "batterie_gonflee": "Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec."
   },

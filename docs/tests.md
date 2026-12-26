@@ -555,6 +555,7 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/a-propos.test.tsx` | vraie appli : ouvert depuis Plus, textes mot pour mot et dans l'ordre, sans appui ; nom et version de l'appli ; somme écrite par source égale au total ; pièces mesurées ; catalogue illisible ; iPhone sans promesse sur les données (BUG-001) ; ni prix ni site ; zones tactiles |
+| `tests/ui/glossaire.test.tsx` | ticket 058 : 18 entrées mot pour mot, coupe au premier « : », lecteur d'écran, batterie gonflée ; ligne de Plus dans les 16 combinaisons d'interrupteurs ; retour au build intact, par l'écran et par le téléphone ; place du lien |
 | `src/catalogue/sources.test.ts` | comptes par source, catalogue réel et d'essai, pièces retirées écartées |
 
 ### Poids pesé et photo d'un quad (ticket 021)

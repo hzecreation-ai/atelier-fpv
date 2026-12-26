@@ -8,7 +8,7 @@ import { estVisible } from '@/fonctions';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { MenuBuild } from '@/ui/builds/MenuBuild';
 import { dupliquerBuild, effacerSiVide, supprimerBuild } from '@/ui/builds/liste';
-import { lienBuild, lienChoisir, lienChoisirCompare, lienDivers, lienResultats, lienValider, LISTE_BUILDS } from '@/ui/builds/navigation';
+import { lienBuild, lienChoisir, lienChoisirCompare, lienDivers, lienGlossaire, lienResultats, lienValider, LISTE_BUILDS } from '@/ui/builds/navigation';
 import { NomBuild } from '@/ui/builds/NomBuild';
 import { NoteDoublon } from '@/ui/builds/NoteDoublon';
 import { RangAjouterDivers, RangDivers, RangRole } from '@/ui/builds/RangRole';
@@ -18,6 +18,7 @@ import { useBuild, useEcriture, useGestesBuild, type BuildOuvert } from '@/ui/bu
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
+import { Lien } from '@/ui/composants/Lien';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 
@@ -162,6 +163,8 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
             onPress={() => router.push(lienDivers(id))}
           />
         </View>
+        {/* Pas `push` : deux appuis rapides ouvriraient deux pages. */}
+        <Lien bouton petit texte={t('glossaire.lien')} onPress={() => router.navigate(lienGlossaire(id))} />
       </View>
       {!resumeFixe && resume}
     </Ecran>

@@ -19,7 +19,7 @@ Planche : `docs/design/maquettes-058.html`. Style : `docs/design/identite.md`. M
 
 - **Pourquoi le mot sur sa ligne** : les sigles s'alignent à gauche et l'œil descend de mot en mot. En gras au début d'une phrase, le mot se perdrait : les deux graisses de Figtree sont proches.
 - **Pourquoi deux tons** : ils séparent mot et définition sans filet ni carte. Les deux paires sont déjà vérifiées, AAA dans les deux modes.
-- La définition commence par une minuscule, comme dans un dictionnaire. Le « : » n'est pas affiché.
+- La définition, seule sur sa ligne, s'affiche avec une majuscule (chef de projet, 2026-12-26) ; `fr.json` garde sa minuscule. Le « : » n'est pas affiché.
 
 **Batterie gonflée** : dernière entrée, seule sur une surface (`Groupe`). Icône `batterie_gonflee` de 24 et mot en `rouge`, définition en `texte`, entière. C'est la seule couleur d'état et la seule surface de la page. Pas d'aplat rouge : il reste réservé à une batterie réellement notée gonflée.
 
@@ -75,7 +75,7 @@ Pourquoi pas deux clés : `batterie_gonflee` et `tension_stockage` sont affiché
 | `glossaire.tension_stockage` | (existant, inchangé : `besoins.md` §6.6) |
 | `glossaire.batterie_gonflee` | (existant, inchangé : `besoins.md` §6.6) |
 
-21 clés nouvelles, 2 existantes. Réutilisées : `plus.titre`, `cal.nav.pieces`.
+21 clés nouvelles, 2 existantes. Au développement s'ajoute `glossaire.cycle_sans_batterie`, le texte de `glossaire.cycle` sans sa dernière phrase, tant que les batteries sont cachées (fiche 058). Réutilisées : `plus.titre`, `cal.nav.pieces`.
 
 ## 4. Pour le développeur
 - Aucun nouveau composant de base : `Ecran`, `BoutonNavigation`, `Texte`, `Groupe`, `Icone`, `Ligne`, `Lien`.

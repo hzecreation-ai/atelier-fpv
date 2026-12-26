@@ -355,6 +355,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.stockage.marquee_stockage` | bouton | Mise en stockage |
 | `bat.avertissement.general` | bas de l'écran Batteries | Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur. |
 | `glossaire.tension_stockage` | glossaire dans l'appli | Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler. |
+| `glossaire.types` | glossaire dans l'appli | Lipo, LiHV, Li-ion : types de batterie. Ils n'ont pas les mêmes tensions : règle toujours ton chargeur sur le bon type et suis les consignes du fabricant. |
 | `glossaire.batterie_gonflee` | glossaire dans l'appli | Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec. |
 
 Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote expérimenté. Textes exacts : `docs/design/maquettes-024-028.md` §8.3. Un test compare le tableau ci-dessus à `fr.json` : **chaque ticket ajoute ses textes aux deux endroits en même temps**, et met à jour le nombre de lignes attendu par `tests/outillage/textes-batteries.test.ts`.
@@ -363,6 +364,7 @@ Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote ex
 - 025 : `bat.planche.decoupe`, ajouté au tableau ; reformulé par le PO le 2026-12-26, **à valider par le porteur**, qui avait validé la version d'avant.
 - 027 : `bat.fiche.charge_sans_date.aide`, puis (PO, 2026-12-26) `bat.rappel.erreur_ecartee` et `bat.rappel.erreur_liste`, ajoutés au tableau.
 - 028 : `bat.ri.aide`, `bat.ri.limite`, `bat.ri.arret_gonflee`, ajoutés au tableau.
+- 058 : `glossaire.types`, ajouté au tableau.
 
 **Pas au MVP, décidé par le porteur le 2026-12-25 (D31).** Proposition gardée pour plus tard : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». » Recommandation du PO du 2026-12-25 (choix B3), si le porteur accepte : pas au MVP. Le type de batterie est facultatif : le message manquerait souvent, et son absence pourrait rassurer à tort. S'il est fait un jour, seulement pour une batterie notée « Lipo ».
 
