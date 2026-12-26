@@ -250,7 +250,7 @@ Jest ne calcule pas la mise en page : largeurs, écarts, chevauchements et mots 
 **Verdict : vert.** Détail dans chaque fiche. « À propos » modifié et les deux écrans de licences ajoutés : aucun défaut, rien de coupé ; seules des adresses web et des noms de paquets se coupent à 320 en police × 2. Captures refaites et regardées pour les écrans changés, aux deux largeurs et dans les deux thèmes. Trouvé en plus : BUG-037, qui existait avant.
 
 ### Essai sur le Galaxy S25 Ultra (15 minutes au plus)
-À préparer : une batterie chargée, une gonflée, un build complet.
+À préparer : deux batteries chargées avec leur étiquette, une gonflée, un build complet.
 
 **1. Police et affichage au maximum, 5 min**
 - [ ] Barre du bas : « Batteries » et « Atelier » en entier (BUG-031).
@@ -267,8 +267,8 @@ Jest ne calcule pas la mise en page : largeurs, écarts, chevauchements et mots 
 
 **3. Plein soleil, mode terrain, police normale, au doigt, 4 min**
 - [ ] Batteries, une fiche, les résultats d'un build : textes gris et couleurs d'état lisibles.
-- [ ] Scanner une étiquette, puis « +1 cycle », d'une seule main.
-- [ ] Batterie chargée, deux appuis très rapides tout en bas de « +1 cycle », à gauche : le cycle reste-t-il noté ? Défaut attendu, à confirmer (BUG-037).
+- [ ] Deux batteries chargées à la suite, d'une seule main : scanner, « +1 cycle », « Scanner la suivante », « +1 cycle ». Les deux vols comptent (BUG-037).
+- [ ] « Marquer chargée », attendre, puis deux appuis très rapides tout en bas de « +1 cycle », à gauche : un seul cycle de plus, il reste noté (BUG-037).
 - [ ] Toucher « Ajouter », puis la première batterie de la liste : aucun appui ne part à côté (BUG-034).
 
 Seulement s'il reste du temps : TalkBack, Ajouter une batterie, tout vider, Enregistrer : l'erreur est lue. Voice Access : « appuie sur Voir ce build ».

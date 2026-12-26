@@ -23,11 +23,13 @@ interface Options {
   batterieId: string;
   ecrire: (operation: () => Promise<void>) => Promise<void>;
   recharger: () => Promise<void>;
+  /** « Annuler » découvre aussitôt les boutons qu'il cachait : rend leur appui sans effet pendant une seconde. */
+  suspendre: () => void;
   facultatives: RefObject<PoigneeFacultatives | null>;
 }
 
 /** « +1 cycle », « -1 » et « Annuler » de la fiche. Un échec n'écrit rien : le compteur garde sa valeur. */
-export function useCycles({ batterieId, ecrire, recharger, facultatives }: Options) {
+export function useCycles({ batterieId, ecrire, recharger, suspendre, facultatives }: Options) {
   const { t } = useTranslation();
   const confirmer = useConfirmation();
   /** Police agrandie : « +1 cycle » reste libre sous le doigt. */
@@ -79,6 +81,7 @@ export function useCycles({ batterieId, ecrire, recharger, facultatives }: Optio
         await recharger();
         setNote({ id: cycle.id, n: cycle.n, quads });
         const annuler = async () => {
+          suspendre();
           try {
             await retirer(cycle.id);
           } catch {
