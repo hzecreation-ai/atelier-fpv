@@ -82,7 +82,7 @@ $env:EXPO_NO_TELEMETRY = "1"
 npx.cmd expo prebuild --platform android --no-install
 git --no-pager diff
 cd android
-.\gradlew.bat app:assembleRelease "-PreactNativeArchitectures=arm64-v8a" --max-workers=4
+.\gradlew.bat app:assembleRelease "-PreactNativeArchitectures=arm64-v8a" "-Pexpo.android.cmakeObjectPathMax=0" --no-daemon --max-workers=4
 ```
 
 - `prebuild` crée `android/`, ignoré par Git, depuis le modèle déjà installé. Il change aussi deux scripts de `package.json` [9] : dans ce dossier jetable, ne pas committer.
@@ -90,6 +90,9 @@ cd android
 - **`release`, pas `debug`** : une version `debug` a besoin du serveur Metro et montre les fonctions cachées.
 - Résultat : `android\app\build\outputs\apk\release\app-release.apk`. Le copier hors du dossier sous le nom `A-normale.apk`.
 - Ces réglages `$env:` valent pour la fenêtre PowerShell ouverte : les refaire dans une nouvelle. Le `PATH` donne `adb`, `aapt2` et `apksigner`, utilisés au §6.
+- **`cmakeObjectPathMax=0` est obligatoire** sur un Windows sans chemins longs. Expo met cette limite à 1024 : un fichier intermédiaire atteint alors 315 caractères, même dans `C:\afpv`, et le build échoue (« ninja: error: mkdir »). À 0, CMake raccourcit lui-même les chemins.
+- Mesuré le 2026-12-26 : environ 4 minutes pour les dépendances, 3 min 31 pour le build qui a réussi (une partie était déjà compilée), APK de 45 Mo.
+- **Installer avec `adb install --user 0 -r`** : sans `--user 0`, l'APK va aussi dans le second profil Samsung.
 - Ne jamais lancer `gradlew --stop` : d'autres travaux partagent le démon.
 
 ### Étape 4 — Contrôles sans téléphone
