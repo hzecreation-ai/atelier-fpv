@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.20",
+  "versionCatalogue": "2026.12.21",
   "pieces": [
     {
       "id": "moteur-iflight-xing2-2207-1855kv",
@@ -5422,7 +5422,7 @@
       "categorie": "moteur",
       "nom": "F1404 2900KV",
       "marque": "T-Motor",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 9.34,
       "caracteristiques": {
         "taille": "1404",
@@ -5482,7 +5482,7 @@
       "categorie": "moteur",
       "nom": "F1404 3800KV",
       "marque": "T-Motor",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 9.34,
       "caracteristiques": {
         "taille": "1404",
@@ -5502,7 +5502,7 @@
       "categorie": "moteur",
       "nom": "F1404 4600KV",
       "marque": "T-Motor",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 9.34,
       "caracteristiques": {
         "taille": "1404",
@@ -5522,7 +5522,7 @@
       "categorie": "moteur",
       "nom": "F1408-II 2800KV",
       "marque": "T-Motor",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 14.9,
       "caracteristiques": {
         "taille": "1408",
@@ -5565,7 +5565,7 @@
       "categorie": "moteur",
       "nom": "F1408-II 3950KV",
       "marque": "T-Motor",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 14.95,
       "caracteristiques": {
         "taille": "1408",
@@ -5759,7 +5759,7 @@
       "categorie": "moteur",
       "nom": "Pacer P1804 2400KV",
       "marque": "T-Motor",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 13.78,
       "caracteristiques": {
         "taille": "1804",
@@ -5795,7 +5795,7 @@
       "categorie": "moteur",
       "nom": "Pacer P1804 3400KV",
       "marque": "T-Motor",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 14.3,
       "caracteristiques": {
         "taille": "1804",
@@ -5828,7 +5828,7 @@
       "categorie": "moteur",
       "nom": "SPEEDX2 1404 3000KV",
       "marque": "GEPRC",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 10.5,
       "caracteristiques": {
         "taille": "1404",
@@ -5850,7 +5850,7 @@
       "categorie": "moteur",
       "nom": "SPEEDX2 1505 4300KV",
       "marque": "GEPRC",
-      "classes": ["3.5po"],
+      "classes": ["2.5po", "3po", "3.5po"],
       "poids_g": 12.7,
       "caracteristiques": {
         "taille": "1505",
@@ -5872,7 +5872,7 @@
       "categorie": "moteur",
       "nom": "ECO II 2004 3000KV",
       "marque": "Emax",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po", "5po"],
       "poids_g": 16.4,
       "caracteristiques": {
         "taille": "2004",
@@ -6005,7 +6005,7 @@
       "categorie": "moteur",
       "nom": "Aether 1505 4000KV",
       "marque": "DeepSpace",
-      "classes": ["3.5po"],
+      "classes": ["2.5po", "3po", "3.5po"],
       "poids_g": 12.2,
       "caracteristiques": {
         "taille": "1505",
@@ -6026,7 +6026,7 @@
       "categorie": "moteur",
       "nom": "Aether 2006 2550KV",
       "marque": "DeepSpace",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po", "5po"],
       "poids_g": 23.2,
       "caracteristiques": {
         "taille": "2006",
@@ -6047,7 +6047,7 @@
       "categorie": "moteur",
       "nom": "Aether 1404 4600KV",
       "marque": "DeepSpace",
-      "classes": ["3.5po"],
+      "classes": ["2.5po", "3po", "3.5po"],
       "poids_g": 10,
       "caracteristiques": {
         "taille": "1404",
