@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 par le PO, en répondant au BUG-016. Même cause, autre contrôle.
 - Gravité : moyenne. Fausse alerte orange, ou « non vérifié » au lieu de « ok ». N'empêche jamais d'enregistrer.
-- Statut : revue et QA vertes.
+- Statut : **terminé** (2026-12-26), revue + QA verte — **Non vérifié sur appareil** (aucun écran ne montre encore ces contrôles)
 
 ## Constat
 Le contrôle 1 (hélice et châssis) compare les pouces tels que publiés. Les fabricants de whoops les arrondissent : une 40 mm s'écrit « 1,6 pouce » sur l'hélice, et 1,57 sur un châssis annoncé en mm. L'appli y voit un dépassement de 1,9 %, alors que c'est la même taille.

@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du 041-10. Antérieur à ce lot.
 - Gravité : moyenne. Fausses alertes en 1S, et quelques faux « ok » en 2S. N'empêche jamais d'enregistrer.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte — **Non vérifié sur appareil** (aucun écran ne montre encore ces contrôles)
 
 ## Constat
 Le contrôle KV arrondit le diamètre au millimètre entier, puis choisit la ligne : jusqu'à 35 mm, ou de 36 à 45 mm (ticket 004). Une page qui écrit « 1.4 inch (35mm) » est saisie 1,4 pouce : sous 3 pouces, `docs/catalogue.md` garde les pouces publiés. Or 1,4 pouce donne 35,56 mm, arrondi à 36. L'hélice passe dans la ligne des 40 mm, et l'écran écrit « 36 mm ».

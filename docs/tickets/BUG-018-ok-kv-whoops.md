@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 pendant le BUG-016. Antérieur, mais étendu par lui aux hélices écrites « 1,8 pouce ».
 - Gravité : moyenne. « ok » non fondé. N'empêche jamais d'enregistrer.
-- Statut : revue et QA vertes.
+- Statut : **terminé** (2026-12-26), revue + QA verte — **Non vérifié sur appareil** (aucun écran ne montre encore ces contrôles)
 
 ## Constat
 Les plages KV publiées pour les whoops ne couvrent que les hélices de 31 et 40 mm. Le contrôle appliquait celle des 31 mm jusqu'à 35 mm, et celle des 40 mm jusqu'à 45 mm. Il disait donc « ok » pour une hélice plus grande que celle du repère. Exemple : une 45 mm en 1S avec un 0702 de 25000KV.
