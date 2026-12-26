@@ -41,6 +41,18 @@ describe('licences.json', () => {
     ['standard-navigation', 'MIT', 'Copyright (c) 2026 React Navigation Contributors'],
     ['@react-native/virtualized-lists', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
     ['@ungap/structured-clone', 'ISC', 'Andrea Giammarchi'],
+    // Auteurs cités seulement en commentaire dans un fichier embarqué.
+    ['@expo/metro-runtime', 'MIT', 'Copyright 2018-2023 the Deno authors.'],
+    ['@react-native/js-polyfills', 'MIT', 'Copyright Joyent, Inc. and other Node contributors.'],
+    ['expo-file-system', 'MIT', 'Copyright Joyent, Inc. and other Node contributors.'],
+    ['expo', 'MIT', 'Copyright 2024 Mattias Buelens, Diwank Singh Tomer and other contributors.'],
+    ['react-native', 'MIT', 'Original work Copyright (c) 2017 Toru Nagashima'],
+    ['react-native', 'MIT', '@copyright 2014-2015 Gaëtan Renaudeau. MIT License.'],
+    ['react-native', 'MIT', 'Copyright (c) 2010-2018 Diego Perini'],
+    ['qrcode', 'MIT', 'Copyright (c) 2009 Kazuhiko Arase'],
+    ['zod', 'MIT, Apache 2.0', 'Copyright 2024, Jaen - https://github.com/jaens'],
+    ['zod', 'MIT, Apache 2.0', 'Copyright (c) Fabian Hiller'],
+    ['stacktrace-parser', 'MIT', 'Onur Can Cakmak'],
     ['dijkstrajs', 'MIT', 'Wyatt Baldwin'],
   ])('%s : %s, « %s »', (nom, licence, extrait) => {
     expect(nommerLicences(entree(nom))).toBe(licence);

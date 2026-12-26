@@ -36,6 +36,8 @@ const OFL = [
 
 interface Complements {
   natif: { android: { etat: string } };
+  textes_types: Record<string, string[]>;
+  exceptions: Record<string, unknown>[];
   paquets: Record<string, unknown>[];
   polices: Record<string, unknown>[];
 }
@@ -95,12 +97,28 @@ export function creerProjet({ windows = false } = {}) {
   paquet('node_modules/jamais-embarque', { name: 'jamais-embarque', version: '1.0.0', license: 'MIT' });
   texte('node_modules/jamais-embarque/LICENSE', MIT('Copyright (c) 2020 Jamais'));
   for (const source of sources) if (source.startsWith('/node_modules')) ecrire(source.slice(1), '');
+  // Commentaires que l'export retire : renvoi à la licence du paquet, code d'autres auteurs, documentation.
+  texte('node_modules/alpha/index.js', '/**\n * Copyright (c) Alpha\n * This source code is licensed under the MIT license found in the\n * LICENSE file. See the copyright notice.\n */');
+  texte('node_modules/beta/lib/index.js', '/*!\n * Repris de Cerise\n * Copyright (c) 2015 Auteur Cité\n * Licensed under the MIT license: https://exemple.test/mit/\n */\nconst signe = "©";');
+  texte('node_modules/sans-fichier/index.js', '  // based on https://exemple.test/datte (MIT)\n/** Comments licensed under CC-BY-SA */');
 
   const releve = { source: 'https://exemple.test/LICENSE', lu_le: '2026-12-26' };
   const ecrireComplements = (complements: Complements) => ecrire('scripts/licences-complements.json', JSON.stringify(complements));
   ecrireComplements({
     natif: { android: { etat: 'a_relever' } },
-    paquets: [{ paquet: 'sans-fichier', version: '4.0.0', texte: MIT('Copyright (c) 2021 Auteur Absent').split('\n'), ...releve }],
+    textes_types: { MIT: MIT('').split('\n') },
+    paquets: [
+      { paquet: 'sans-fichier', version: '4.0.0', texte: MIT('Copyright (c) 2021 Auteur Absent').split('\n'), ...releve },
+      {
+        paquet: 'Beta', version: '3.0.0', fichiers: ['lib/index.js'], licence: 'MIT', ...releve,
+        mention: ['Repris de Cerise', 'Copyright (c) 2015 Auteur Cité', 'Licensed under the MIT license: https://exemple.test/mit/'],
+      },
+      {
+        paquet: 'sans-fichier', version: '4.0.0', fichiers: ['index.js'], licence: 'MIT', ...releve,
+        repere: 'based on https://exemple.test/datte (MIT)', auteur: ['Copyright (c) 2012 Auteur de Datte'],
+      },
+    ],
+    exceptions: [{ paquet: 'sans-fichier', version: '4.0.0', fichiers: ['index.js'], ligne: 'Comments licensed under CC-BY-SA', raison: 'documentation' }],
     polices: [
       {
         nom: 'Figue', paquet: '@polices/figue', version: '1.0.0', licence: 'OFL-1.1', fichier_licence: 'LICENSE_FONT',

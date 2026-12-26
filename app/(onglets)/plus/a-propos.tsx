@@ -44,7 +44,7 @@ export default function APropos() {
         <Texte>{t('apropos.catalogue.texte')}</Texte>
         {typeof etat === 'object' && <Nombres catalogue={etat.catalogue} />}
         {estVisible('calculateur') && (
-          <Lien bouton texte={t('apropos.catalogue.voir')} onPress={() => router.push('/plus/catalogue')} />
+          <Lien bouton texte={t('apropos.catalogue.voir')} onPress={() => router.navigate('/plus/catalogue')} />
         )}
       </Section>
       {/* iPhone : la base peut partir dans iCloud, la phrase y serait fausse. À étendre une fois BUG-001 corrigé, pas avant. */}
@@ -55,7 +55,7 @@ export default function APropos() {
           <Texte>{t('apropos.donnees.mlkit')}</Texte>
         </Section>
       )}
-      <Ligne libelle={t('licences.titre')} filet onPress={() => router.push('/plus/licences')} />
+      <Ligne libelle={t('licences.titre')} filet onPress={() => router.navigate('/plus/licences')} />
     </Ecran>
   );
 }

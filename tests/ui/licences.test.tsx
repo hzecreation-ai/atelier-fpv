@@ -1,5 +1,5 @@
 /** Écran « Licences » et texte d'une licence (054a), dans la vraie appli. */
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { Dimensions, Linking, Platform } from 'react-native';
 
@@ -98,6 +98,22 @@ it('chaque rang ouvre son texte complet, mot pour mot', async () => {
   }
   expect(ouvrir).not.toHaveBeenCalled();
 }, 60_000); // 72 écrans ouverts : la durée suit les données
+
+it.each([
+  ['« Voir le catalogue »', '/plus/a-propos', apropos.catalogue.voir, '/plus/catalogue'],
+  ['« Licences »', '/plus/a-propos', licences.titre, '/plus/licences'],
+  ['un rang de la liste', '/plus/licences', lecture(entree('Figtree')), adresse(entree('Figtree'))],
+])('double appui sur %s : une seule page, un seul retour', async (_, depart, bouton, arrivee) => {
+  const rendu = await ouvrirEcran(depart);
+  const ouvre = screen.getByRole('button', { name: bouton });
+  await act(async () => {
+    fireEvent.press(ouvre);
+    fireEvent.press(ouvre);
+  });
+  await waitFor(() => expect(decodeURIComponent(rendu.getPathname())).toBe(decodeURIComponent(arrivee)));
+  await act(async () => router.back());
+  expect(rendu.getPathname()).toBe(depart);
+});
 
 it('auteur sans mention de copyright : c’est dit, et seulement là', async () => {
   const rendu = await ouvrirEcran(adresse(entree('Material Design Icons')));

@@ -34,7 +34,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 ## Règles
 1. La liste vient des cartes de source et de la carte des ressources de l'export Android et iOS, jamais de `package.json`.
 2. Chaque entrée : nom, version, licence, mention de copyright, texte complet d'origine, non traduit.
-3. Tous les fichiers de licence du paquet comptent, y compris ceux du code copié dedans.
+3. Tous les fichiers de licence du paquet comptent, y compris ceux du code copié dedans, et les mentions portées en commentaire par les fichiers embarqués.
 4. Paquet sans fichier de licence : complément avec adresse source, date de lecture et version. Aucune mention de copyright inventée.
 5. Police sans entrée connue, source non reconnue ou licence hors liste acceptée (MIT, ISC, BSD 2 et 3 clauses, 0BSD, Apache 2.0, OFL 1.1) : la vérification échoue.
 6. Aucune nouvelle bibliothèque, ni dans l'appli ni en développement.
@@ -94,12 +94,14 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
 
-- **Relevé** : 70 paquets et 2 polices, 42 textes différents. 69 paquets MIT, 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
-- **Taille ajoutée à l'export** : 73 Ko par plateforme (Android 5 008 776 → 5 081 388 octets, iOS 5 004 236 → 5 076 696), écrans compris.
+- **Relevé** : 70 paquets et 2 polices, 57 textes différents. 69 paquets MIT, dont `zod` aussi sous Apache 2.0, et 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
+- **Taille ajoutée à l'export** : 73 Ko par plateforme (Android 5 008 776 → 5 081 388 octets, iOS 5 004 236 → 5 076 696), écrans compris, avant l'ajout des auteurs cités en commentaire (18 Ko de plus).
 - **Script** `scripts/licences.mjs`, compléments `scripts/licences-complements.json`, résultat `src/licences/licences.json`. CI : étape « Licences » après la construction.
 - **Écrans** `app/(onglets)/plus/licences/index.tsx` et `[cle].tsx` ; paragraphes recomposés par `src/licences/paragraphes.ts`.
 - **Police d'icônes** : le fichier installé dit seulement « Version 1.0 ». Ses 7 447 icônes ont les mêmes noms et les mêmes codes que Material Design Icons **7.4.47**, et aucune autre version comparée (5.9.55 à 7.3.67). La licence de cette version est bien Apache 2.0 pour les polices. L'auteur n'y donne aucune mention de copyright : l'écran le dit.
 - **Polices reconnues à leur empreinte** : un fichier de police changé fait échouer la vérification.
+
+- **Double appui** : « Voir le catalogue », « Licences » et les rangs de la liste n'ouvrent qu'une page (`router.navigate`, comme au BUG-032).
 
 ### Choix à relire
 1. **`dijkstrajs`, cas absent de la fiche** : son `LICENSE.md` porte la mention de l'auteur et cite la licence MIT, sans la phrase de permission. Il est affiché tel quel, suivi du texte standard, sans la ligne de copyright à remplir.
@@ -107,16 +109,33 @@ Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
 3. **Figtree** a deux lignes, comme les icônes : la police (OFL 1.1) et le paquet `@expo-google-fonts/figtree` (MIT). La version affichée est celle du paquet, comme sur la maquette ; la police elle-même est en 2.002.
 4. **Fichier NOTICE** : repris et affiché s'il existe ; aucun aujourd'hui.
 
-### Point ouvert, à trancher par l'architecte
-Des fichiers embarqués portent en commentaire la mention d'un autre auteur, sans fichier de licence dans le paquet. La règle 3 ne vise que les fichiers : ces mentions **ne sont pas affichées**. Relevé par recherche de mots dans les cartes, peut-être incomplet :
+### Auteurs cités en commentaire : affichés (décision de l'architecte, 2026-12-26)
+L'export retire les commentaires, mais la licence demande de garder la mention. Elle est donc affichée sur la page du paquet, à la suite de sa licence. Aucune ligne de plus dans la liste ; `zod` y devient « MIT, Apache 2.0 ».
 
-| Paquet | Mention dans le code |
+- **Complément `fichiers`** : `mention` (lignes exactes du fichier) ou `repere` (phrase du fichier, quand la mention vient de la source, dans `auteur`), puis `licence`, dont le texte est dans `textes_types`. Échec si le fichier n'est plus embarqué ou si la phrase a changé.
+- **Contrôle** : chaque fichier de code embarqué est relu. Un auteur ou une licence cités en commentaire, et absents des textes affichés du paquet, font échouer la vérification, même dans un fichier déjà traité. 25 citations différentes signalées au premier essai ; une seule exception reste nécessaire.
+- **Exception** : `DOMRect.js` et `DOMRectReadOnly.js` de `react-native`. La licence CC-BY-SA y couvre les commentaires repris de MDN, que l'export retire.
+
+| Paquet | Auteurs ajoutés |
 |---|---|
-| `@react-native/js-polyfills`, `expo-file-system` | Joyent, Inc. and other Node contributors |
+| `@expo/cli`, `expo` | Meta Platforms ; Facebook (`expo`) ; Mattias Buelens et Diwank Singh Tomer (`expo`) |
 | `@expo/metro-runtime` | the Deno authors |
-| `expo` | Mattias Buelens, Diwank Singh Tomer and other contributors |
-| `react-native` | Toru Nagashima ; Gaëtan Renaudeau |
-| `qrcode` | Kazuhiko Arase |
+| `@react-native-community/datetimepicker` | Facebook |
+| `@react-native/js-polyfills`, `expo-file-system` | Joyent and other Node contributors |
+| `expo-notifications` | James Ide |
+| `qrcode` | Ryan Day (2011), Kazuhiko Arase |
+| `react-native` | Toru Nagashima, Gaëtan Renaudeau, Diego Perini, Sebastian Mayr |
+| `react-native-screens` | Th3rd Wave (code repris de `react-native-safe-area-context`) |
+| `react-native-svg` | Rich Harris |
+| `stacktrace-parser` | Onur Can Cakmak, Andrey Tarantsov (TraceKit) |
+| `zod` | Fabian Hiller (valibot), Jaen (Apache 2.0) |
+
+**Écartés, absents de l'export** : `@babel/runtime` `regenerator`, `ExceptionsManager` de `@expo/metro-runtime`, `css` de `react-native-svg`, `sha1` d'`expo-modules-core`, `aria-hidden` et `dom` de `@radix-ui/utils`.
+
+**Limite** : un « repris de » sans auteur ni licence n'est pas détecté. À chercher à la main à chaque montée de version d'Expo. Cette recherche a trouvé quatre extraits **non affichés**, à trancher par l'architecte :
+- `expo-sqlite` `queryUtils.js` : réécriture d'un analyseur de Bun, dont la licence (MIT) ne donne pas de ligne de copyright pour ce code ;
+- `expo-sqlite` `hooks.js` : fonction `use`, d'après la documentation de React ;
+- `react-native` `BlobManager.js` et `zod` `regexes.js` : courts extraits d'après Stack Overflow.
 
 ### Comment tester
 - `npm run licences` : `licences.json` ne change pas. `npm run licences:publication` : échoue, c'est voulu.

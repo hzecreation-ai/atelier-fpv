@@ -52,7 +52,7 @@ function RangLicence({ entree, filet }: { entree: EntreeLicence; filet: boolean 
     <Rang
       filet={filet}
       lecture={t('licences.ligne.a11y', { nom, version, licence })}
-      onPress={() => router.push({ pathname: '/plus/licences/[cle]', params: { cle: cleLicence(entree) } })}
+      onPress={() => router.navigate({ pathname: '/plus/licences/[cle]', params: { cle: cleLicence(entree) } })}
       gauche={
         <>
           <Texte>{nom}</Texte>

@@ -6,6 +6,11 @@
  */
 import { MIT, creerProjet, type Projet } from '../jeux/licences';
 
+const CITE = 'Repris de Cerise\nCopyright (c) 2015 Auteur Cité\nLicensed under the MIT license: https://exemple.test/mit/';
+const BETA = 'node_modules/beta/lib/index.js';
+const DATTE = 'node_modules/sans-fichier/index.js';
+const ajouterLigne = (p: Projet, chemin: string, ligne: string) => p.ecrire(chemin, `${p.lire(chemin)}\n${ligne}`);
+
 let projet: Projet;
 beforeEach(() => {
   projet = creerProjet();
@@ -22,8 +27,9 @@ describe('résultat', () => {
     expect(noms()).toEqual(['@expo/cli 1.0.0', '@polices/figue 1.0.0', 'alpha 1.0.0', 'alpha 2.0.0', 'Beta 3.0.0', 'sans-fichier 4.0.0']);
     const { bibliotheques, police_icones: polices, textes, natif } = lire();
     const textesDe = (nom: string) => bibliotheques.find((e: { nom: string }) => e.nom === nom).textes.map((id: string) => textes[id]);
-    expect(textesDe('Beta')).toEqual([MIT('Copyright (c) 2020 Beta'), MIT('Copyright (c) 2010 Code Copie')]);
-    expect(textesDe('sans-fichier')).toEqual([MIT('Copyright (c) 2021 Auteur Absent')]);
+    expect(textesDe('Beta')).toEqual([MIT('Copyright (c) 2020 Beta'), MIT('Copyright (c) 2010 Code Copie'), `${CITE}\n\n${MIT('')}`]);
+    // La mention d'un auteur seulement cité vient de sa source ; la phrase du fichier sert de repère.
+    expect(textesDe('sans-fichier')).toEqual([MIT('Copyright (c) 2021 Auteur Absent'), `Copyright (c) 2012 Auteur de Datte\n\n${MIT('')}`]);
     expect(polices).toEqual([{ nom: 'Figue', version: '1.0.0', licences: ['OFL-1.1'], textes: [expect.any(String)] }]);
     expect(natif).toEqual({ android: { etat: 'a_relever' } });
   });
@@ -78,6 +84,18 @@ describe('échecs, un essai par cas', () => {
     ['complément d’un paquet qui a maintenant sa licence', (p) => p.ecrire('node_modules/sans-fichier/LICENSE', MIT('Copyright (c) 2021 Auteur Absent')), /^complément inutile : sans-fichier fournit LICENSE$/],
     ['complément de mauvaise version', (p) => p.paquet('node_modules/sans-fichier', { name: 'sans-fichier', version: '4.0.1', license: 'MIT' }), /^complément de mauvaise version : sans-fichier 4\.0\.0, installé 4\.0\.1$/],
     ['complément sans source', (p) => p.complements((c) => { delete c.paquets[0].source; }), /^complément sans source ou sans date : sans-fichier$/],
+    ['auteur cité en commentaire, inconnu', (p) => ajouterLigne(p, 'node_modules/alpha/index.js', '// Copyright 2020 Inconnu'), /^mention non affichée : alpha 1\.0\.0, index\.js:\d+ « Copyright 2020 Inconnu »$/],
+    ['auteur cité par « @copyright » ou « © »', (p) => ajouterLigne(p, 'node_modules/alpha/index.js', '// © Inconnu'), /^mention non affichée : alpha 1\.0\.0, index\.js:\d+ « © Inconnu »$/],
+    ['second auteur dans un fichier déjà traité', (p) => ajouterLigne(p, BETA, '// Copyright (c) 2021 Autre'), /^mention non affichée : Beta 3\.0\.0, lib\/index\.js:\d+ /],
+    ['licence citée en commentaire, inconnue', (p) => ajouterLigne(p, 'node_modules/alpha/index.js', '// taken from fig (MIT)'), /^licence citée non affichée : alpha 1\.0\.0, index\.js:\d+ « taken from fig \(MIT\) »$/],
+    ['seconde licence citée dans un fichier déjà traité', (p) => ajouterLigne(p, DATTE, '// taken from fig (MIT)'), /^licence citée non affichée : sans-fichier 4\.0\.0, index\.js:\d+ « taken from fig \(MIT\) »$/],
+    ['fichier du code cité disparu de l’export', (p) => p.retirer(BETA), /^complément inutile : Beta, lib\/index\.js n'est plus dans l'export$/],
+    ['mention changée dans le fichier', (p) => p.ecrire(BETA, p.lire(BETA).replace('2015', '2016')), /^mention changée : Beta, lib\/index\.js ne contient plus « Copyright \(c\) 2015 Auteur Cité »$/],
+    ['repère changé dans le fichier', (p) => p.ecrire(DATTE, p.lire(DATTE).replace('datte', 'olive')), /^mention changée : sans-fichier, index\.js ne contient plus « based on /],
+    ['complément sans mention ni repère', (p) => p.complements((c) => { delete c.paquets[2].repere; }), /^complément sans mention ni repère : sans-fichier, index\.js$/],
+    ['complément dont la licence n’a pas de texte', (p) => p.complements((c) => { c.paquets[1].licence = 'ISC'; }), /^complément de Beta : aucun texte pour la licence ISC$/],
+    ['exception devenue inutile', (p) => p.ecrire(DATTE, p.lire(DATTE).replace(/.*CC-BY-SA.*/, '')), /^exception inutile : sans-fichier, index\.js$/],
+    ['exception sans raison', (p) => p.complements((c) => { delete c.exceptions[0].raison; }), /^exception sans raison : sans-fichier$/],
     ['export sans carte de source', (p) => p.effacer('dist-verif/_expo/static/js/ios/entry.hbc.map'), /^carte de source absente pour ios/],
     ['export sans carte des ressources', (p) => p.effacer('dist-verif/assetmap.json'), /^carte des ressources absente/],
   ])('%s', (_, casser, attendue) => {

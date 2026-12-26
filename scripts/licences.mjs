@@ -59,6 +59,20 @@ function reconnaitre(texte) {
 /** Une vraie mention, ni la phrase « copyright notice », ni l'alinéa « (c) » ou le modèle à remplir de la licence Apache. */
 const aUneMention = (texte) => /^\W*(?:copyright\s*(?:\(c\)|©)\s*(?!\[yyyy)\S|(?:copyright|\(c\)|©)\s*\d{4})/im.test(texte);
 
+/** Code embarqué : ses commentaires peuvent citer un auteur ou une licence, que l'export retire. */
+const CODE = /\.[cm]?[jt]sx?$/;
+const MENTION = /copyright\b(?!\s+(?:notice|holders?|owners?)\b)|©\s*[\p{L}\d]|\(c\)\s*\d{4}/iu;
+const LICENCE_CITEE = /licen[sc]ed under|released under|SPDX-License-Identifier|\b(?:MIT|BSD|ISC|Apache)\b.{0,12}licen[sc]e|\((?:MIT|Apache-2\.0)\)/i;
+/** « … found in the LICENSE file in the root directory » : la licence du paquet, déjà affichée. */
+const RENVOI_A_LA_RACINE = /found in the/i;
+/** Ligne sans ses marques de commentaire. */
+const nettoyer = (ligne) => ligne.replace(/^[\s/*#]+|\s*\*+\/\s*$|\s+$/g, '').replace(/\s+/g, ' ');
+const lireLignes = (chemin) => readFileSync(chemin, 'utf8').split(/\r?\n/).map(nettoyer);
+const enMots = (texte) => ` ${texte.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+/** Qui est cité : ce qui suit la marque de copyright, sans les années ni la licence. */
+const titulaire = (ligne) =>
+  enMots(ligne.split(/copyright|\(c\)|©/i).at(-1).split(' -- ')[0].replace(/\b\d{4}\b|\bpresent\b|all rights reserved|\bMIT license\b/gi, ' '));
+
 /** `MIT AND OFL-1.1` ; toute autre écriture est refusée. */
 function licencesDeclarees({ license }) {
   if (typeof license !== 'string') return null;
@@ -160,8 +174,16 @@ function produire() {
     else if (!vise) signaler(`complément de mauvaise version : ${nom} ${version}, installé ${candidats.map(({ description }) => description.version).join(', ')}`);
     return vise;
   };
-  const texteDuComplement = ({ paquet, texte, copie_de: copie }) => {
+  /** Lignes de l'auteur (lues dans le fichier, puis à la source), suivies du texte complet de sa licence. */
+  const texteDuComplement = (complement) => {
+    const { mention = [], auteur = [], paquet, licence } = complement;
+    const type = licence === undefined ? undefined : complements.textes_types[licence]?.join('\n');
+    if (licence !== undefined && type === undefined) signaler(`complément de ${paquet} : aucun texte pour la licence ${licence}`);
+    return [mention.join('\n'), auteur.join('\n'), type ?? corpsDuComplement(complement)].filter(Boolean).join('\n\n') || undefined;
+  };
+  const corpsDuComplement = ({ paquet, texte, copie_de: copie }) => {
     if (texte !== undefined) return texte.join('\n');
+    if (copie === undefined) return undefined;
     const fichier = `node_modules/${copie.paquet}/${copie.fichier}`;
     if (!estFichier(fichier)) return void signaler(`complément de ${paquet} : ${fichier} introuvable`);
     const { version } = lireJson(`node_modules/${copie.paquet}/package.json`);
@@ -186,6 +208,7 @@ function produire() {
     }
     connues.licences.push(police.licence);
     const contenus = (police.textes ?? []).map((texte) => texte.join('\n'));
+    if (complements.textes_types[police.licence]) contenus.push(complements.textes_types[police.licence].join('\n'));
     if (police.fichier_licence !== undefined) {
       connues.textes.add(police.fichier_licence);
       const chemin = `${vise.racine}/${police.fichier_licence}`;
@@ -210,11 +233,53 @@ function produire() {
     };
   }
 
+  /** Code d'un autre auteur, cité en commentaire dans ces fichiers : la phrase doit toujours y être. */
+  function controlerExtraits({ racine, embarques }, { paquet, fichiers: vises, mention, repere }) {
+    const attendues = (mention ?? [repere]).filter((ligne) => ligne);
+    if (attendues.length === 0) signaler(`complément sans mention ni repère : ${paquet}, ${vises.join(', ')}`);
+    for (const fichier of vises) {
+      if (!embarques.includes(fichier)) {
+        signaler(`complément inutile : ${paquet}, ${fichier} n'est plus dans l'export`);
+        continue;
+      }
+      const lignes = new Set(lireLignes(`${racine}/${fichier}`));
+      for (const ligne of attendues) if (!lignes.has(nettoyer(ligne))) signaler(`mention changée : ${paquet}, ${fichier} ne contient plus « ${ligne} »`);
+    }
+  }
+
+  const exceptions = (complements.exceptions ?? []).map((exception) => {
+    if (!exception.raison) signaler(`exception sans raison : ${exception.paquet}`);
+    return { ...exception, vise: viser(exception), vus: new Set() };
+  });
+  /** Tout auteur et toute licence cités en commentaire doivent être dans les textes affichés du même paquet. */
+  function controlerMentions(paquet, nom, contenus, ajouts) {
+    const affiche = enMots(contenus.join('\n'));
+    // Phrase repère d'un complément : l'auteur qu'elle cite est affiché, d'après sa source.
+    const estRepere = (fichier, ligne) => ajouts.some((c) => c.repere !== undefined && c.fichiers.includes(fichier) && nettoyer(c.repere) === ligne);
+    for (const fichier of paquet.embarques.filter((chemin) => CODE.test(chemin))) {
+      lireLignes(`${paquet.racine}/${fichier}`).forEach((ligne, i) => {
+        const mention = MENTION.test(ligne);
+        if (!mention && !LICENCE_CITEE.test(ligne)) return;
+        if (affiche.includes(enMots(ligne))) return;
+        const qui = mention ? titulaire(ligne) : '';
+        if (mention ? qui.trim() !== '' && affiche.includes(qui) : RENVOI_A_LA_RACINE.test(ligne) || estRepere(fichier, ligne)) return;
+        const exception = exceptions.find((e) => e.vise === paquet && e.fichiers.includes(fichier) && nettoyer(e.ligne) === ligne);
+        if (exception) exception.vus.add(fichier);
+        else signaler(`${mention ? 'mention' : 'licence citée'} non affichée : ${nom}, ${fichier}:${i + 1} « ${ligne.slice(0, 160)} »`);
+      });
+    }
+  }
+
   const complementsDe = new Map();
   for (const complement of complements.paquets) {
     const vise = viser(complement);
     if (!vise) continue;
-    const { paquet, dossier, complete } = complement;
+    const { paquet, dossier, complete, fichiers: vises } = complement;
+    if (vises !== undefined) {
+      controlerExtraits(vise, complement);
+      complementsDe.set(vise, [...(complementsDe.get(vise) ?? []), complement]);
+      continue;
+    }
     const dedans = (chemin) => dossier === undefined || chemin.startsWith(`${dossier}/`);
     if (!vise.embarques.some(dedans)) signaler(`complément inutile : ${paquet}, ${dossier} n'est plus dans l'export`);
     // « complete » : le fichier de l'auteur cite sa licence sans en donner le texte. Il est gardé, le texte vient à la suite.
@@ -251,7 +316,7 @@ function produire() {
     const lues = [...paquet.licences].filter((chemin) => !connues?.textes.has(chemin));
     lues.sort((a, b) => aProfondeur(a) - aProfondeur(b) || comparer(a, b));
     const ajouts = complementsDe.get(paquet) ?? [];
-    const remplace = ({ dossier, complete }) => dossier === undefined && complete === undefined;
+    const remplace = ({ dossier, complete, fichiers: vises }) => dossier === undefined && complete === undefined && vises === undefined;
     const completes = new Set(ajouts.map(({ complete }) => complete));
     for (const complement of ajouts.filter(remplace)) ajouter('son complément', texteDuComplement(complement));
     for (const chemin of lues) {
@@ -263,6 +328,7 @@ function produire() {
       signaler(`paquet sans licence : ${nom}`);
       continue;
     }
+    controlerMentions(paquet, nom, contenus, ajouts);
     const manquantes = (declarees ?? []).filter((id) => !licences.includes(id) && !connues?.licences.includes(id));
     if (manquantes.length > 0) signaler(`paquet sans licence : ${nom} déclare ${manquantes.join(', ')}, sans son texte`);
     const nouvelle = entree(paquet.description.name, paquet.description.version, licences, contenus, ajouts.some((c) => c.sans_copyright));
@@ -273,6 +339,10 @@ function produire() {
       nouvelle.textes = [...new Set([...deja.textes, ...nouvelle.textes])];
     }
     parNomEtVersion.set(nom, nouvelle);
+  }
+
+  for (const { vise, vus, paquet, fichiers: vises } of exceptions) {
+    for (const fichier of vise ? vises : []) if (!vus.has(fichier)) signaler(`exception inutile : ${paquet}, ${fichier}`);
   }
 
   const parNom = (a, b) => comparer(a.nom.toLowerCase(), b.nom.toLowerCase()) || comparer(a.nom, b.nom) || comparer(a.version, b.version);

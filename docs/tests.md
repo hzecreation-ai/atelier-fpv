@@ -570,9 +570,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 ### Licences (ticket 054a)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/outillage/licences.test.ts` | `scripts/licences.mjs` lancé sur un petit projet d'essai (`tests/jeux/licences.ts`) : résultat, même fichier sous Windows et Linux, un essai par cas d'échec, contrôle avant publication |
+| `tests/outillage/licences.test.ts` | `scripts/licences.mjs` lancé sur un petit projet d'essai (`tests/jeux/licences.ts`) : résultat, même fichier sous Windows et Linux, un essai par cas d'échec, dont les auteurs et licences cités en commentaire, contrôle avant publication |
 | `src/licences/licences.test.ts` | fichier livré : chaque entrée complète, mentions attendues, rien du développement ; paragraphes : mots d'origine exacts pour tous les textes |
-| `tests/ui/licences.test.tsx` | vraie appli : depuis « À propos » et retour, un rang par entrée, chaque texte affiché mot pour mot, zones tactiles, textes de la fiche |
+| `tests/ui/licences.test.tsx` | vraie appli : depuis « À propos » et retour, double appui, un rang par entrée, chaque texte affiché mot pour mot, zones tactiles, textes de la fiche |
 
 La conformité de `licences.json` au vrai export se vérifie avec `npm run licences:verifier`, en CI après la construction.
 
