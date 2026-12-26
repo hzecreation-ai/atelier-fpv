@@ -41,7 +41,7 @@ Références : maquette §4 et §8 ; planche, partie « Planche de QR codes » ;
 - [x] Rien de coché : bouton désactivé et `bat.planche.aucune`. Aucune batterie : `bat.planche.vide`.
 - [x] Échec du PDF : `bat.planche.erreur`, « Réessayer », la sélection reste. Partage annulé : retour à l'aperçu, sans message.
 - [x] Deux batteries au même numéro : deux étiquettes, deux codes différents.
-- [x] Un numéro contenant `<`, `&` ou des guillemets s'imprime tel quel. Numéro très long : réduit, puis « … », code intact.
+- [x] Un numéro contenant `<`, `&` ou des guillemets s'imprime tel quel. Numéro très long : réduit, puis coupé au milieu par « … » (PO, 2026-12-26), code intact.
 - [x] Consignes d'échelle et de découpe présentes dans l'écran et dans le PDF.
 - [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
@@ -78,11 +78,24 @@ Imprimante d'étiquettes, choix de la taille du code (à ouvrir si l'essai 1S é
 **Pour la revue**
 - Android : `textZoom: 100`, sinon la taille de texte du téléphone agrandirait les numéros du PDF. À essayer avec une grande police.
 - Android ne dit pas si l'impression a été annulée ; l'iPhone le dit par une erreur, ignorée ici.
-- Rangement par numéro (« B-9 » avant « B-10 »), à l'écran et sur la page : la maquette ne fixe pas l'ordre.
-
-**Pour le PO**
-1. Retour de l'aperçu : la planche dessine « Choix », sans clé au §8.3. Affiché : « QR codes à imprimer », le nom de l'écran. Proposition : le garder.
-2. Partage ou impression impossibles alors que le PDF est créé : aucun texte. Affiché : `bat.planche.erreur`, inexact dans ce cas. Proposition, `bat.planche.envoi_impossible` : « La planche est prête, mais le téléphone n'a pas pu l'ouvrir. Réessaie. »
-3. Numéro très long : la fin est coupée, donc « CNHL MiniStar 08 » et « CNHL MiniStar 09 » donnent la même étiquette « CNHL MiniS… ». Le code reste juste. Proposition : l'accepter au MVP.
+- Rangement par numéro (« B-9 » avant « B-10 »), à l'écran et sur la page : ordre gardé par le PO.
 
 **Non vérifié sur appareil** : conversion par Android et par l'iPhone, partage, impression, mode avion, lecture sur papier, lecteur d'écran.
+
+## Réponses du PO (2026-12-26)
+
+1. **Retour de l'aperçu** : « QR codes à imprimer », gardé.
+2. **PDF créé, partage ou impression en panne** : un texte par action, `bat.planche.partage_impossible` et `bat.planche.impression_impossible`. « Réessayer » refait la même action, l'autre bouton efface le message.
+3. **Numéro long** : couper la fin est refusé, deux étiquettes identiques peuvent finir sur la mauvaise batterie. Coupure au milieu, tous les chiffres de la fin restent s'ils tiennent. Si deux étiquettes portent encore le même texte, l'aperçu prévient sans bloquer : `bat.planche.identiques`.
+4. **Ordre par numéro** : gardé ; même numéro, la plus ancienne d'abord.
+5. **Consigne de découpe**, écran et PDF : « Découpe les étiquettes, puis colle-les. Ne coupe jamais sur la batterie : tu pourrais la percer. » **À valider par le porteur** : elle remplace un texte qu'il avait validé. Repli s'il préfère plus court : « Découpe les étiquettes avant de les coller. Ne coupe jamais sur la batterie. » À relire aussi par le pilote expérimenté.
+
+### Réalisation de ces réponses
+- `src/qr/numero.ts` : texte imprimé, taille et doublons. « CNHL MiniStar 08 » donne « CN…tar 08 ». Accents et emojis composés jamais coupés en deux ; espaces en trop et signes invisibles retirés.
+- La page ne peut pas mesurer le texte : les largeurs sont comptées larges. En secours, si la police du téléphone est plus large, les 4 derniers signes ne rétrécissent jamais (`.fin`).
+- En-tête du PDF : textes à 3,2 mm au lieu de 3,4 pour la nouvelle consigne. Elle tient sur une ligne et finit à 18 mm du haut ; la grille commence à 24. Dans une police très large (Verdana), deux lignes, jusqu'à 22 mm. Cotes de la grille, des codes et du trait inchangées.
+- Vrais PDF refaits avec Edge : 132 codes sur 132 redonnent la bonne batterie, dont une série de 20 « CNHL MiniStar » et une de 20 « Batterie longue distance rouge ».
+- Contre-épreuves : chiffres de fin non protégés, fin coupée, signes composés coupés, sans avertissement, un seul message d'échec, messages inversés. Chacune fait échouer un test.
+- La planche `maquettes-024-028.html` garde l'ancienne consigne ; le texte à jour est au §8.3 de la maquette.
+
+**Limite connue, base abîmée seulement, à reprendre après le MVP** (revue, M1) : si le code d'une batterie est abîmé dans la base, toute la planche échoue sans dire quelle batterie décocher.

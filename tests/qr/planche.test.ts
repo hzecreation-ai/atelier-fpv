@@ -8,7 +8,7 @@ import { batteriesAProposer, ETIQUETTES_PAR_PAGE, placeEtiquette } from '@/domai
 import type { EtatBatterie } from '@/domaine/modele/batterie';
 import { PLANCHE_QR } from '@/domaine/parametres';
 import { lireContenuQr } from '@/qr/contenu';
-import { creerPlanche, dessinerQr, echapperHtml, MODULES_QR, tailleNumero } from '@/qr/planche';
+import { creerPlanche, dessinerQr, echapperHtml, MODULES_QR } from '@/qr/planche';
 
 import { lirePlanche } from './lirePlanche';
 
@@ -58,7 +58,7 @@ it('deux batteries au même numéro : deux étiquettes, deux codes', () => {
   expect(page.map(({ contenu, numero }) => [lireContenuQr(contenu!), numero])).toEqual([[a, 'B-01'], [b, 'B-01']]);
 });
 
-it.each(['<b>&"\'</b>', '</div></section><script>alert(1)</script>', '&amp;', '<!--', '"><svg onload=x>', 'É-01 🔋', ' B 1 '])(
+it.each(['<b>&"\'</b>', '</div><b>', '<script>', '&amp;', '<!--', '"><svg>', 'É-01 🔋'])(
   'numéro %s : imprimé tel quel, la page reste entière',
   (numero) => {
     const [a, b] = codes(2);
@@ -66,27 +66,13 @@ it.each(['<b>&"\'</b>', '</div></section><script>alert(1)</script>', '&amp;', '<
     const [page] = lirePlanche(html);
     expect(page.map((e) => e.numero)).toEqual([numero, 'B-02']);
     expect(page.map((e) => lireContenuQr(e.contenu!))).toEqual([a, b]);
-    expect(html).not.toMatch(/<(script|b>|!--)|onload=x>/);
+    expect(html).not.toMatch(/<(script|b>|!--)|"><svg>/);
     expect(html.match(/<\/section>/g)).toHaveLength(1);
   },
 );
 
 it('échappe les cinq signes du HTML', () => {
   expect(echapperHtml(`a&b<c>d"e'f`)).toBe('a&amp;b&lt;c&gt;d&quot;e&#39;f');
-});
-
-it('numéro long : réduit jusqu’à des chiffres de 2 mm, puis coupé par « … » ; le code ne change pas', () => {
-  const chiffres = (numero: string) => tailleNumero(numero) * 0.71;
-  expect(chiffres('B-08')).toBeCloseTo(3);
-  expect(chiffres('Longue-08')).toBeLessThan(3);
-  expect(chiffres('Longue-08')).toBeGreaterThan(2);
-  expect(chiffres('B'.repeat(200))).toBeCloseTo(2);
-  const [code] = codes(1);
-  const html = creerPlanche([{ code, numero: 'B'.repeat(200) }], TEXTES);
-  expect(html).toMatch(/\.numero\{[^}]*white-space:nowrap;overflow:hidden;text-overflow:ellipsis/);
-  const [[lue]] = lirePlanche(html);
-  expect(lireContenuQr(lue.contenu!)).toBe(code);
-  expect(lue.code.cote_mm).toBeCloseTo(15);
 });
 
 it('cotes de la maquette : 90 étiquettes centrées dans la page, trait de contrôle de 50 mm sur chaque page', () => {
@@ -120,4 +106,22 @@ it('propose les bonnes et celles à surveiller, par numéro ; compte les autres'
   expect(proposees.map(({ numero }) => numero)).toEqual(['B-9', 'B-10']);
   expect(masquees).toBe(2);
   expect(parc[0].numero).toBe('B-10');
+});
+
+it('B-1, B-2, B-9, B-10 ; même numéro : la plus ancienne d’abord, quel que soit l’ordre reçu des autres', () => {
+  const parc = ['B-10', 'B-2', 'B-9', 'B-1', 'B-2'].map((numero, id) => ({ id, numero, etat: 'bonne' as const }));
+  expect(batteriesAProposer(parc).proposees.map(({ id, numero }) => [numero, id])).toEqual([['B-1', 3], ['B-2', 1], ['B-2', 4], ['B-9', 2], ['B-10', 0]]);
+});
+
+it('numéros longs qui se ressemblent : chaque code redonne sa batterie, la fin de son numéro dessous', () => {
+  const demandees = codes(20).map((code, i) => ({ code, numero: `CNHL MiniStar ${String(i + 1).padStart(2, '0')}` }));
+  const [page] = lirePlanche(creerPlanche(demandees, TEXTES));
+  expect(page.map(({ contenu }) => lireContenuQr(contenu!))).toEqual(demandees.map(({ code }) => code));
+  page.forEach(({ numero }, i) => expect(numero).toMatch(new RegExp(`^CN.*….*${demandees[i].numero.slice(-2)}$`)));
+});
+
+it('police du téléphone plus large que prévu : la fin du numéro ne rétrécit jamais', () => {
+  const html = creerPlanche([{ code: codes(1)[0], numero: 'CNHL MiniStar 08' }], TEXTES);
+  expect(html).toMatch(/<span>CN.*<\/span><span class="fin">.*08<\/span><\/div>/);
+  expect(html).toContain('.numero .fin{flex:none}');
 });

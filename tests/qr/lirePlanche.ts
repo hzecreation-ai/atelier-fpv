@@ -61,7 +61,7 @@ export function lirePlanche(html: string): EtiquetteLue[][] {
       return {
         contenu: lu?.data ?? null,
         version: lu?.version,
-        numero: lireTexte(texte),
+        numero: lireTexte(texte.replace(/<\/?span[^>]*>/g, '')),
         taille_mm: Number(taille),
         code: { x_mm: Number(x) - coupe.x, y_mm: Number(y) - coupe.y, cote_mm: Math.max(...modules.map((m) => m.x + m.l)) - Math.min(...modules.map((m) => m.x)) },
         numeroPlace: { x_mm: Number(gauche) - coupe.x, y_mm: Number(haut) - coupe.y },

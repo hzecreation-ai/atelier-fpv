@@ -4,7 +4,7 @@ import { File, Paths } from 'expo-file-system';
 import { printAsync, printToFileAsync } from 'expo-print';
 import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
 import { shareAsync } from 'expo-sharing';
-import { Dimensions } from 'react-native';
+import { AccessibilityInfo, Dimensions } from 'react-native';
 
 import type { EtatBatterie } from '@/domaine/modele/batterie';
 import fr from '@/i18n/fr.json';
@@ -268,6 +268,43 @@ describe('aperçu et PDF', () => {
     await waitFor(() => expect(cases()).toEqual([['B-01', false], ['B-02', true]]));
   });
 
+  it.each([
+    ['partage', bat.planche.partager, bat.planche.imprimer, bat.planche.partage_impossible, shareAsync, printAsync],
+    ['impression', bat.planche.imprimer, bat.planche.partager, bat.planche.impression_impossible, printAsync, shareAsync],
+  ] as const)('%s en panne, PDF créé : son message, annoncé ; « Réessayer » refait la même action, l’autre bouton l’efface', async (_, action, autre, message, enPanne, issue) => {
+    const annoncer = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+    await creer('B-01');
+    await ouvrirApercu('B-01');
+    jest.mocked(enPanne as jest.Mock).mockRejectedValue(new Error('panne'));
+    await appuyer(action);
+    expect(await screen.findByText(message)).toBeTruthy();
+    expect(screen.queryByText(bat.planche.erreur)).toBeNull();
+    expect(annoncer.mock.lastCall!.map(enEspacesSimples)).toEqual([message]);
+    await appuyer(commun.reessayer);
+    await waitFor(() => expect(enPanne).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText(message)).toBeTruthy();
+    expect(issue).not.toHaveBeenCalled();
+    await appuyer(autre);
+    await waitFor(() => expect(issue).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText(message)).toBeNull();
+    expect(screen.getByRole('header', { name: '1 QR code · 1 page' })).toBeTruthy();
+    annoncer.mockRestore();
+  });
+
+  it('étiquettes au même texte : le dit, sans bloquer ; numéros longs différents : rien', async () => {
+    for (const numero of ['CNHL MiniStar 08', 'CNHL MiniStar 09', 'B-01', 'B-01', '<A> & "B"', '<A> & "B"']) await creer(numero);
+    await ouvrirApercu('CNHL MiniStar 08', 'CNHL MiniStar 09');
+    expect(screen.queryByText(/^Plusieurs étiquettes/)).toBeNull();
+    await appuyer(bat.planche.titre);
+    await choix();
+    await appuyer(bat.lot.tout);
+    await appuyer(bat.planche.continuer);
+    expect(await screen.findByText(bat.planche.identiques.replace('{{etiquettes}}', '<A> & "B", B-01'))).toBeTruthy();
+    await appuyer(bat.planche.partager);
+    await waitFor(() => expect(shareAsync).toHaveBeenCalledTimes(1));
+    expect(imprimees()).toHaveLength(6);
+  });
+
   it('deux appuis rapprochés : un seul PDF, un seul partage', async () => {
     await creer('B-01');
     await ouvrirApercu('B-01');
@@ -297,7 +334,7 @@ describe('aperçu et PDF', () => {
   });
 
   it('numéro avec des signes du HTML et doublon : imprimés tels quels, chacun avec son code', async () => {
-    const a = await creer('<b>"A" & \'B\'</b>');
+    const a = await creer('<b>"&\'');
     const b = await creer('B-01');
     const c = await creer('B-01');
     await ouvrirEcran(PLANCHE);

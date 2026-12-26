@@ -121,7 +121,8 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 | Contrôle | trait de **50 mm** en haut, avec sa consigne |
 
 - Noir sur blanc, dans les deux modes. L'étiquette ne porte que le numéro (D14).
-- Numéro long : réduit jusqu'à 2 mm de haut, puis « … ». Le code reste juste.
+- Numéro long (PO, 2026-12-26) : réduit jusqu'à 2 mm de haut, puis coupé au milieu par « … ». Tous les chiffres de la fin restent s'ils tiennent, le reste de la place est partagé entre le début et la fin. Le code reste juste.
+- Ordre : par numéro (B-2 avant B-10), à l'écran et sur la page ; même numéro, la plus ancienne d'abord (PO, 2026-12-26).
 - Le trait de 50 mm sert à voir si l'imprimante a réduit la page, le premier risque pour un code de 15 mm.
 
 | État | Affichage |
@@ -130,8 +131,9 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 | Aucune batterie à proposer | `bat.planche.vide` |
 | Plus de 90 | Pages suivantes, « 96 QR codes · 2 pages » |
 | PDF impossible | `bat.planche.erreur`, « Réessayer », la sélection reste |
+| PDF créé, partage ou impression en panne | `bat.planche.partage_impossible` ou `.impression_impossible`, « Réessayer » ; l'autre bouton efface le message |
 | Partage ou impression annulés | Retour à l'aperçu, sans message |
-| Deux numéros identiques | Les deux sont imprimés : chaque code reste différent |
+| Deux étiquettes au même texte | Les deux sont imprimées : chaque code reste différent. L'aperçu prévient : `bat.planche.identiques` |
 
 **Critères d'acceptation**
 - [ ] Imprimée à 100 % : le trait mesure 50 mm (± 0,5) et un code 15 mm (± 0,3).
@@ -326,7 +328,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 
 | Clé | Où | Texte exact |
 |---|---|---|
-| `bat.planche.titre` | menu, écran | QR codes à imprimer |
+| `bat.planche.titre` | menu, écran, et bouton retour de l'aperçu (PO, 2026-12-26) | QR codes à imprimer |
 | `bat.lot.tout` / `.rien` | haut des listes à cocher | Tout choisir / Ne rien choisir |
 | `bat.planche.continuer` | bouton | Voir la planche |
 | `bat.planche.resume` | aperçu | {n} QR code / {n} QR codes |
@@ -336,7 +338,10 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.planche.aucune` | sous le bouton désactivé | Choisis au moins une batterie. |
 | `bat.planche.vide` | aucune à proposer | Aucune batterie à étiqueter pour l'instant. |
 | `bat.planche.erreur` | échec | La planche n'a pas pu être créée. Réessaie. |
-| `bat.planche.decoupe` | sous la consigne, et dans le PDF (PO) | Découpe les étiquettes avant de les coller, jamais sur la batterie. |
+| `bat.planche.partage_impossible` | PDF créé, partage en panne (PO, 2026-12-26) | La planche est prête, mais le partage n'a pas marché. Réessaie, ou touche « Imprimer ». |
+| `bat.planche.impression_impossible` | PDF créé, impression en panne (PO, 2026-12-26) | La planche est prête, mais l'impression n'a pas marché. Réessaie, ou touche « Partager le PDF ». |
+| `bat.planche.identiques` | aperçu, sans bloquer (PO, 2026-12-26) | Plusieurs étiquettes porteront le même texte : {etiquettes}. Change le numéro de ces batteries avant d'imprimer, pour ne pas les confondre. |
+| `bat.planche.decoupe` | sous la consigne, et dans le PDF (PO, 2026-12-26, à valider par le porteur) | Découpe les étiquettes, puis colle-les. Ne coupe jamais sur la batterie : tu pourrais la percer. |
 | `bat.lot.illisibles` | sous les listes à cocher (PO) | {n} batterie à l'état illisible n'est pas proposée. Choisis d'abord son état. / {n} batteries à l'état illisible ne sont pas proposées. Choisis d'abord leur état. |
 | `bat.planche.pdf_titre` | dans le PDF (PO : la sélection peut avoir des trous) | Atelier FPV · {n} QR code / Atelier FPV · {n} QR codes |
 | `bat.planche.pdf_trait` | dans le PDF | Ce trait doit mesurer 50 mm. Sinon, réimprime à 100 %. |

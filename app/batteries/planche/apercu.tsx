@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { batteriesAProposer, mettreEnPages } from '@/domaine/batteries/planche';
+import { textesEnDouble } from '@/qr/numero';
 import type { Etiquette } from '@/qr/planche';
 import { ApercuPlanche } from '@/ui/batteries/ApercuPlanche';
 import { compter } from '@/ui/batteries/caracteristiques';
@@ -42,8 +43,9 @@ export default function ApercuDeLaPlanche() {
 
 function Planche({ batteries }: { batteries: readonly Etiquette[] }) {
   const { t } = useTranslation();
-  const { partager, imprimer, reessayer, enCours } = usePdf(batteries);
+  const { partager, imprimer, echec, enCours } = usePdf(batteries);
   const nombre = batteries.length;
+  const doubles = textesEnDouble(batteries);
   // Espace insécable : « 2 » ne reste pas seul au bout de la ligne sur un petit écran.
   const pages = t('bat.planche.pages', compter(mettreEnPages(batteries).length)).replace(' ', '\u00A0');
   return (
@@ -52,14 +54,15 @@ function Planche({ batteries }: { batteries: readonly Etiquette[] }) {
         {`${t('bat.planche.resume', compter(nombre))} · ${pages}`}
       </Texte>
       <ApercuPlanche nombre={nombre} />
+      {doubles.length > 0 && <MessageChamp avertissement texte={t('bat.planche.identiques', { etiquettes: doubles.join(', ') })} />}
       <View style={styles.consignes}>
         <Texte>{t('bat.planche.consigne')}</Texte>
         <Texte>{t('bat.planche.decoupe')}</Texte>
       </View>
-      {reessayer && (
+      {echec && (
         <View>
-          <MessageChamp texte={t('bat.planche.erreur')} />
-          <Lien bouton texte={t('commun.reessayer')} onPress={reessayer} />
+          <MessageChamp texte={echec.texte} />
+          <Lien bouton texte={t('commun.reessayer')} onPress={echec.reessayer} />
         </View>
       )}
       <View style={styles.boutons}>

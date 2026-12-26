@@ -9,6 +9,7 @@ import type { Batterie } from '@/domaine/modele/batterie';
 import { PLANCHE_QR } from '@/domaine/parametres';
 
 import { construireContenuQr } from './contenu';
+import { tailleNumero, texteImprime } from './numero';
 
 export type Etiquette = Pick<Batterie, 'code' | 'numero'>;
 
@@ -49,25 +50,13 @@ const ENTITES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '
 /** Le numéro est tapé par le pilote : imprimé tel quel, jamais lu comme du HTML. */
 export const echapperHtml = (texte: string): string => texte.replace(/[&<>"']/g, (signe) => ENTITES[signe]);
 
-/** Hauteur d'un chiffre pour une police de 1 (Roboto, San Francisco). */
-const HAUTEUR_CHIFFRE = 0.71;
-/** Largeur d'un signe en gras pour une police de 1, comptée large : le numéro doit tenir. */
-const LARGEURS: readonly [RegExp, number][] = [
-  [/[ilj.,:;'|! ]/, 0.34],
-  [/[-/()frtI1]/, 0.6],
-  [/[0-9a-z]/, 0.64],
-  [/[MWmw@%]/, 1],
-  [/[ -~À-ÿ]/, 0.76],
-];
-const largeurSigne = (signe: string) => LARGEURS.find(([famille]) => famille.test(signe))?.[1] ?? 1.3;
-
-/** Taille de police, en mm. Au minimum, un numéro encore trop long est coupé par « … » à l'impression. */
-export function tailleNumero(numero: string): number {
-  const { etiquette, numero: cotes } = PLANCHE_QR;
-  const place_mm = etiquette.largeur_mm - 2 * cotes.marge_mm;
-  const largeur = [...numero].reduce((somme, signe) => somme + largeurSigne(signe), 0);
-  const [min, max] = [cotes.chiffres_min_mm, cotes.chiffres_mm].map((hauteur) => hauteur / HAUTEUR_CHIFFRE);
-  return Math.min(max, Math.max(min, place_mm / largeur));
+/**
+ * La fin (4 signes simples au plus) ne rétrécit jamais : si la police du téléphone est plus large que prévu,
+ * c'est le début qui est coupé. Une fin en arabe ou en emojis reste avec le début : la séparer la déformerait.
+ */
+function ecrireNumero(texte: string): string {
+  const [, debut, fin] = /^(.*?)([ -~]{1,4})$/s.exec(texte) ?? [texte, texte, ''];
+  return `<span>${echapperHtml(debut)}</span><span class="fin">${echapperHtml(fin)}</span>`;
 }
 
 /** 3 décimales : le millième de millimètre suffit, et les sommes restent lisibles. */
@@ -90,9 +79,11 @@ html,body{background:#fff;color:#000;font-family:Roboto,-apple-system,"Helvetica
 .page+.page{page-break-before:always}
 .page>*{position:absolute}
 .page>svg{left:0;top:0}
-.tete{top:${HAUT_mm}mm;left:${PLANCHE_QR.marge_gauche_mm}mm;width:125mm;font-size:3.4mm;line-height:4.4mm}
+.tete{top:${HAUT_mm}mm;left:${PLANCHE_QR.marge_gauche_mm}mm;width:134mm;font-size:3.2mm;line-height:4mm}
 .trait{top:${HAUT_mm + 3}mm;left:${DROITE_mm - TRAIT}mm;width:${TRAIT}mm;font-size:3mm;line-height:3.6mm}
-.numero{width:${ETIQUETTE.largeur_mm - 2 * NUMERO.marge_mm}mm;height:${mm(NUMERO_HAUTEUR_mm)}mm;line-height:${mm(NUMERO_HAUTEUR_mm)}mm;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.numero{width:${ETIQUETTE.largeur_mm - 2 * NUMERO.marge_mm}mm;height:${mm(NUMERO_HAUTEUR_mm)}mm;line-height:${mm(NUMERO_HAUTEUR_mm)}mm;font-weight:600;display:flex;justify-content:center;white-space:pre;overflow:hidden}
+.numero span{overflow:hidden;text-overflow:ellipsis}
+.numero .fin{flex:none}
 `.trim();
 
 function dessinerPage(etiquettes: readonly Etiquette[], textes: TextesPlanche): string {
@@ -104,8 +95,9 @@ function dessinerPage(etiquettes: readonly Etiquette[], textes: TextesPlanche): 
     coupes.push(`M${mm(x_mm)} ${mm(y_mm)}h${ETIQUETTE.largeur_mm}v${ETIQUETTE.hauteur_mm}h-${ETIQUETTE.largeur_mm}z`);
     const [x, y] = [x_mm + CODE.marge_mm, y_mm + CODE.marge_mm].map(mm);
     codes.push(`<path transform="translate(${x} ${y}) scale(${CODE.cote_mm / MODULES_QR})" d="${dessinerQr(code)}"/>`);
+    const texte = texteImprime(numero);
     numeros.push(
-      `<div class="numero" dir="auto" style="left:${mm(x_mm + NUMERO.marge_mm)}mm;top:${mm(y_mm + NUMERO_HAUT_mm)}mm;font-size:${mm(tailleNumero(numero))}mm">${echapperHtml(numero)}</div>`,
+      `<div class="numero" dir="auto" style="left:${mm(x_mm + NUMERO.marge_mm)}mm;top:${mm(y_mm + NUMERO_HAUT_mm)}mm;font-size:${mm(tailleNumero(texte))}mm">${ecrireNumero(texte)}</div>`,
     );
   });
   // Trait de contrôle : 50 mm d'un bout à l'autre, épaisseur des deux bouts comprise.
