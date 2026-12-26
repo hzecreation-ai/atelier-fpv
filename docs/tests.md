@@ -53,6 +53,8 @@ Les textes affichés ont des espaces insécables, `fr.json` non (BUG-012). Pour 
 
 Un numéro de batterie affiché contient un signe invisible, U+2060 (BUG-035). `tests/preparer.ts` le retire du texte affiché, donc de `getByText`, et `enEspacesSimples` aussi : chercher « B-07 » normalement. Il ne le retire pas de ce qui est lu ou saisi : un `getByLabelText('B-07')` qui échoue peut montrer une vraie fuite. L'audit signale ce signe dans un texte lu, une saisie ou un texte à copier.
 
+Un test de charge ou de rappel fixe son heure de départ (`jest.setSystemTime`, après `prechargerAppli`) : après 21 h, un rappel attend un jour de plus et les durées attendues changent.
+
 Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 
 Panne pendant un rendu : la simuler à **chaque** appel (`mockImplementation`), jamais une seule fois. React refait un rendu qui échoue, et le test réussirait sans protection.
@@ -272,6 +274,7 @@ Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord 
 | `tests/qr/numero.test.ts` | numéro long coupé au milieu, fin gardée, signes composés entiers, emojis à leur largeur ; textes en double annoncés, jamais à tort |
 | `tests/qr/pdf-expo.test.ts` | création, partage et impression par Expo, annulation, fichier temporaire |
 | `tests/ui/expliquer-qr.test.tsx` | ticket 061 : écran après l'ajout d'une batterie ou d'une série, première seconde sans effet, retours, ajouts à la suite ; « Imprimer son QR code » selon l'état |
+| `tests/ui/expliquer-qr-revue.test.tsx` | revue du 061 : écriture lente ou en panne, double appui et retours à chaque étape, jamais de batterie en double ni perdue ; étiquette seule jusqu'au PDF, état changé menu ouvert ; aucune espace insécable en base, dans l'annonce ni dans le numéro imprimé |
 | `tests/ui/planche-qr.test.tsx` | dans la vraie appli : après une série, choix, aperçu, avertissement, échecs et leurs messages, double appui |
 | `tests/ui/planche-revue.test.tsx` | revue : bords du parcours, batterie supprimée ou changée entre le choix et le PDF, retour arrière |
 

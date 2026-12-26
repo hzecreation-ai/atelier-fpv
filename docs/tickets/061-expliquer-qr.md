@@ -128,3 +128,30 @@ Types et lint verts. `tests/ui` : 2 137 tests verts sur 2 145. `src`, textes, ou
 **Les huit échecs ne viennent pas du ticket** : `charge-rappels` et `charge-rappels-revue`, lancés après 21 h (`HEURE_LIMITE_RAPPEL_STOCKAGE`), attendent « 2 jours » quand le rappel, reporté au lendemain, en annonce 3. Mêmes échecs sur `develop` à la même heure ; 108 sur 108 avec l'horloge à 15 h. Ces tests devraient fixer leur heure : à corriger à part.
 
 Suite complète d'un seul tenant et construction non lancées (QA).
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Aucun défaut bloquant ni important.
+
+**Vérifié**
+- **Ajout** : une batterie, une série, trois ajouts à la suite. Double appui et retours du téléphone pendant une écriture lente, écriture en panne puis nouvel essai, deux retours au même instant, retour depuis le formulaire, l'écran suivant, la planche et l'aperçu : une seule écriture, rien en double, rien de perdu. Le brouillon est effacé, le formulaire rouvert propose le numéro suivant.
+- **Batterie créée depuis un code scanné** : inchangé, pas de proposition de QR code.
+- **« Imprimer son QR code »** : suivi jusqu'au PDF, décodé : son code et son numéro, aucun autre. Absent si elle est gonflée ou retirée ; état illisible : l'écran « État » s'ouvre, sans menu. Si l'état change menu ouvert : l'action disparaît dès que la fiche est relue. Pas encore relue : la planche ne propose pas la batterie, même devenue illisible ou supprimée, et « Voir la planche » est désactivé si rien n'est coché.
+- **`usePremiereSeconde`** : même calcul que dans l'ancien panneau des rappels ; ses tests passent sans changement. Retour du téléphone immédiat dans les deux cas.
+- **Espace insécable** : ajoutée aux textes de l'appli seulement. Un numéro « QR code 1 » tapé par le pilote reste tel quel en base, dans l'annonce et sous son code imprimé ; le nom du PDF est fixe. Elle figure dans le titre imprimé en haut de la planche, comme déjà celle de « 50 mm » : sans effet visible. Pour le lecteur d'écran, même signe que dans les autres textes depuis BUG-012 ; pas écouté sur un téléphone.
+- **États inscrits et audités** : « une ajoutée », « série ajoutée » et « retirée, menu », dans `tests/jeux/ecrans.ts`.
+- **Captures refaites** dans un autre navigateur, avec les couleurs du thème : 9 vues, à 412 et à 320 police × 2, nuit et terrain. Nuit regardée en entier, terrain sur les écrans principaux. Rien de coupé, « QR code » jamais séparé, première batterie reconnaissable au-dessus du bouton.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | mineur | À 320 police × 2, un numéro long comme « FREESTYLE-6S-12 » passe à la ligne avant « 12 » : il est plus large que l'écran. Rien n'est perdu. Rien à faire |
+| 2 | mineur | « Hors périmètre » cite encore « imprimer depuis la fiche », ajouté ensuite par le chef de projet. L'ajout l'emporte |
+
+**Contre-épreuves** : treize défauts introduits un par un, code restauré ensuite. Douze détectés, dont la double écriture, la question d'abandon pendant l'écriture (après renfort du test), le brouillon gardé, l'action proposée à une gonflée, la première seconde supprimée (écran d'ajout et rappels).
+Les deux du développeur, rejouées : le numéro sécable du titre est bien détecté ; le garde contre deux retours de suite était bien inutile, l'action jouée deux fois mène toujours à la liste (c'est le treizième, sans effet à détecter).
+
+**Tests lancés après 21 h (hors ticket, commit à part)** : `charge-rappels` et `charge-rappels-revue` partent maintenant de 15 h. L'appli ne se trompe pas : une batterie chargée après 21 h est rappelée un jour plus tard, à 18 h (`docs/besoins.md`, 027), et la durée citée compte les jours du calendrier, donc 3 au lieu de 2 ; `src/domaine/batteries/rappels.test.ts` le vérifie déjà. Pas de bug. Autres tests d'écran et de rappels rejoués avec l'horloge à 23 h 36, et ceux des rappels et des batteries juste après minuit : aucun autre ne dépend de l'heure.
+
+**Tests** : 9 642 verts sur 9 642, 256 fichiers, en douze parts, lancés après 21 h ; dont 18 ajoutés (`tests/ui/expliquer-qr-revue.test.tsx`). Types, lint, expo-doctor (20 sur 20), construction Android et iPhone, licences : verts.
+
+**Non vérifié** : sur appareil, dont le parcours complet du porteur, du QR code imprimé au scan, la lecture par TalkBack et l'impression réelle.
