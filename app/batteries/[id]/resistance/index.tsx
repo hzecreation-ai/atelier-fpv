@@ -8,7 +8,6 @@ import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import type { Lecture } from '@/donnees/tables';
 import type { LigneResistanceInterne } from '@/donnees/types';
 import { estProposable } from '@/domaine/batteries/etats';
-import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 import { compter } from '@/ui/batteries/caracteristiques';
 import { CourbeResistance } from '@/ui/batteries/CourbeResistance';
 import { lienAjouterMesure, lienBatterie, lienEtat, LISTE_BATTERIES } from '@/ui/batteries/navigation';
@@ -135,7 +134,7 @@ function Historique({ mesures }: { mesures: readonly LigneResistanceInterne[] })
     void ecrire(async () => {
       setTentee(mesure.id);
       await supprimerMesure(mesure.id);
-      confirmer(t('bat.ri.supprimee'), () => remettre(mesure), { delaiAnnuler: DELAI_DOUBLE_APPUI_MS });
+      confirmer(t('bat.ri.supprimee'), () => remettre(mesure));
     });
 
   return (
