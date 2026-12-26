@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 041-8, fusionné.
 - Branche : `feature/041-9-moteurs-35-whoops`
-- Statut : **en revue** (2026-12-26)
+- Statut : **revue + QA verte** (2026-12-26)
 
 ## But
 Ajouter des moteurs 3,5 pouces et whoops récents et courants, avec leur tableau de poussée quand il porte sur une hélice du catalogue. Règles et critères : fiche 041. Les moteurs 11xx à 13xx attendent le 041-13, sauf si leur page annonce un whoop de 75 mm ou du 3,5 pouces.
@@ -158,3 +158,35 @@ Deux autres pages ont une plage générale qui contient 3,5 pouces, mais annonce
 Types et lint sans erreur, export Android et iOS réussi, **101 suites, 4 795 tests verts**. Après la suite complète, seul le typage du nouveau test a été corrigé ; ce fichier a été relancé seul (52 tests verts). `expo-doctor` non lancé.
 
 Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Les 42 moteurs sont conformes à leur page, sans faux « ok ». Trois remarques mineures. Travail relu : 50c266f, avec `develop`. Ni code ni données modifiés par la QA ; aucun site ouvert, relecture sur les copies de pages.
+
+### Relecture des données
+- **16 tableaux, 147 points** : comparés aux pages par un script écrit à part, qui contrôle aussi le KV, l'hélice et la tension. Aucun écart. Tension au plein gaz cohérente avec le S. Tension × courant redonne la puissance imprimée à 3 % près, sauf quatre petits points où l'arrondi suffit à l'expliquer : le courant est bien celui d'un seul moteur.
+- **Mesures communes** : aucun essai du catalogue ne partage deux points avec un autre. M0803 19000KV écarté à raison : poids identique à celui du M0802 V2 22000KV, et les trois essais déjà au catalogue se retrouvent point par point sur sa page.
+- **Six courants absents** : justifiés, l'annonce est chaque fois sous un essai du même KV. Pour les six autres T-Motor, elle couvre tous les essais de la page.
+- **SPEEDX2 1003** : « 3S » lu comme 3 secondes, à raison. La page donne aussi « Input Volts: 7.4V (2S LiPo) ».
+- **XING 1504** : 16,8 V et « not 6S » confirmés. Aucune taille de quad dans le texte ; seul indice, un châssis de 3,5 pouces parmi les produits liés.
+- **Poids** : avec fils quand la page le dit. La remarque des six whoops sans précision est exacte.
+- **Doublons** : aucun. 132 moteurs existants inchangés.
+
+### Calculs
+- **Faux « ok »** : les 42 moteurs croisés avec les hélices, batteries, châssis, ESC et cartes de leur taille, comparés à une règle réécrite à part (courant, décharge, S, entraxe). Aucun écart. Repères KV : rien d'anormal, BUG-016 mis à part.
+- **Rapport** : « exact » seulement avec un essai de même hélice et même S ; valeur recalculée à chaque fois.
+
+### Accès aux sites
+Journal comparé aux `robots.txt` : aucune adresse interdite. Aucune image, aucun PDF ni script demandé.
+
+### Mineur
+- **M1.** SPEEDX2 1404 3000KV : « 10A/3″ » est lu comme une hélice de 3 pouces, mais peut aussi vouloir dire 3 secondes, comme « 21.56A/3s » sur le 1505. La réserve affichée pourrait donc être la mauvaise. Le chiffre, lui, est juste.
+- **M2.** Pacer P1804 2400KV : à 60 % de gaz, la courbe de la D90-3 est irrégulière. Le point est cohérent avec sa puissance et son rendement imprimés : saisi tel que publié.
+- **M3.** Les tests ne voyaient pas une mauvaise hélice, un entraxe faux sur les moteurs à tableau, ni un KV faux. Complétés par la QA.
+
+### Tests
+- **114 suites, 5 175 tests verts** (`--maxWorkers=2`), types et lint sans erreur, export Android et iOS réussi, `expo-doctor` 20 sur 20.
+- Quatorze contre-épreuves, annulées ensuite. Huit échouaient déjà ; les six autres (hélices, entraxes, KV) échouent depuis les tests ajoutés.
+
+### Non vérifié
+Poids réels, plans et essais publiés en image, essai sur appareil (aucun écran dans ce ticket) et CI.
