@@ -444,7 +444,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `src/ui/builds/compatibilite.test.ts` | les 8 contrôles toujours retrouvés, ligne propre ou en attente de pièces, rappel, remarques réunies, sujet du KV |
 | `tests/i18n/textes-compatibilite.test.ts` | découpage : visible + replié = texte exact pour chaque message du moteur ; un nouveau texte sans découpage prévu fait échouer le test ; le risque n'est jamais seulement au dépliage |
+| `tests/ui/alertes-revue.test.tsx` | revue : 200 builds de vraies pièces comparés au moteur, rappel recompté ; remarque d'un contrôle en attente visible sans appui, une seule fois |
 | `tests/ui/alertes.test.tsx` | vraie appli : build Vapor-D5 de la maquette, lecture et dépliage, rappel, changement de pièce, non vérifiés, sept rouges, pièces illisibles, zones tactiles |
+| `tests/ui/alertes-revue.test.tsx` | 200 builds de vraies pièces au hasard comparés au moteur : chaque contrôle une fois, risque visible, un non vérifié jamais vert ni OK ; même rappel dans les résultats et le résumé ; état des lignes quand une pièce change ; remarque d'un contrôle en attente (`.failing`, défaut du 017) |
 
 ### Comparer deux builds (ticket 018)
 | Fichier | Ce qui est vérifié |

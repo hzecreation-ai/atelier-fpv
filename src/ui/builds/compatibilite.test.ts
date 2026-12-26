@@ -65,6 +65,11 @@ describe('où va chaque contrôle', () => {
   });
 });
 
+it('caméra sans taille connue et sans châssis : ligne propre, ses deux textes visibles', () => {
+  const ligne = preparer(buildCompatible({ chassis: null, camera: { format: undefined } })).lignes.find(({ controle }) => controle === 'camera')!;
+  expect(textesControle(t, ligne).visibles).toHaveLength(2);
+});
+
 describe('rappel : le plus grave seulement', () => {
   const orange = { camera: { format: 'mini' } };
   it.each([
@@ -100,7 +105,7 @@ describe('conseil d’un complément', () => {
 describe('remarques sur des contrôles OK', () => {
   const remarques = (build: BuildResolu) => {
     const compatibilite = preparer(build);
-    return { nombreOk: compatibilite.ok.length, liste: reunirRemarques(t, compatibilite) };
+    return { nombreOk: compatibilite.ok.length, liste: reunirRemarques(t, compatibilite, 'ok') };
   };
 
   it('la même sur deux contrôles : une seule, avec les deux sujets ; le compte ne change pas', () => {

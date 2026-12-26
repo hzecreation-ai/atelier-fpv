@@ -35,20 +35,22 @@ export function BlocCompatibilite({ compatibilite, refTitre, onLayout }: Props) 
     // Le niveau dans la clé : un contrôle qui devient rouge s'ouvre, même s'il était déjà affiché.
     ...lignes.map((ligne) => <RangControle key={`${ligne.controle} ${ligne.niveau}`} ligne={ligne} kv={kv} />),
     enAttente.length > 0 && (
-      <RangDepliable
-        key="en_attente"
-        niveau="non_verifie"
-        mot={t('cal.resume.en_attente', { count: enAttente.length })}
-        textes={[t('cal.resume.en_attente.aide', { count: enAttente.length })]}
-      >
-        {enAttente.map(({ controle, manquants }) => (
-          <Detail
-            key={controle}
-            sujet={texteSujet(t, controle, kv)}
-            textes={[...new Set(manquants.map((manque) => texteManqueControle(t, manque)))]}
-          />
-        ))}
-      </RangDepliable>
+      <View key="en_attente">
+        <RangDepliable
+          niveau="non_verifie"
+          mot={t('cal.resume.en_attente', { count: enAttente.length })}
+          textes={[t('cal.resume.en_attente.aide', { count: enAttente.length })]}
+        >
+          {enAttente.map(({ controle, manquants }) => (
+            <Detail
+              key={controle}
+              sujet={texteSujet(t, controle, kv)}
+              textes={[...new Set(manquants.map((manque) => texteManqueControle(t, manque)))]}
+            />
+          ))}
+        </RangDepliable>
+        <Remarques compatibilite={compatibilite} groupe="enAttente" />
+      </View>
     ),
     ok.length > 0 && (
       <View key="ok">
@@ -57,12 +59,7 @@ export function BlocCompatibilite({ compatibilite, refTitre, onLayout }: Props) 
             <Detail key={controle} sujet={texteSujet(t, controle, kv)} textes={[traduireMessage(t, message)]} />
           ))}
         </RangDepliable>
-        {reunirRemarques(t, compatibilite).map(({ titre, texte }) => (
-          <View key={texte} accessible accessibilityLabel={`${titre}. ${texte}`} style={styles.suite}>
-            <Texte fort>{titre}</Texte>
-            <Texte>{texte}</Texte>
-          </View>
-        ))}
+        <Remarques compatibilite={compatibilite} groupe="ok" />
       </View>
     ),
   ].filter((rang) => rang !== false);
@@ -83,6 +80,18 @@ export function BlocCompatibilite({ compatibilite, refTitre, onLayout }: Props) 
       )}
     </View>
   );
+}
+
+/** Toujours visibles, sous la ligne de leur groupe. */
+function Remarques({ compatibilite, groupe }: { compatibilite: Compatibilite; groupe: 'ok' | 'enAttente' }) {
+  const { t } = useTranslation();
+  const styles = useStyles(STYLES);
+  return reunirRemarques(t, compatibilite, groupe).map(({ titre, texte }) => (
+    <View key={texte} accessible accessibilityLabel={`${titre}. ${texte}`} style={styles.suite}>
+      <Texte fort>{titre}</Texte>
+      <Texte>{texte}</Texte>
+    </View>
+  ));
 }
 
 /** Une alerte ou un contrôle non vérifié : constat et risque visibles, conseil et données absentes au dépliage. */

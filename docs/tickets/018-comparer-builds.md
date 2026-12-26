@@ -73,7 +73,7 @@ Plus de deux builds, comparer un quad ou deux pièces, écarts chiffrés, note o
 ### Comment tester
 `npm run verifier`, puis dans l'appli : dupliquer un build, changer la batterie de la copie, menu « … », « Comparer avec un autre build ». Changer le style, puis chaque nom.
 
-Types, lint, expo-doctor (20/20) et export Android + iOS verts. Suite complète : voir la fin de cette section. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débordement.
+Types, lint, expo-doctor (20/20) et export Android + iOS verts. Avec le 017 corrigé : 154 suites, 6 589 tests réussis. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débordement.
 
 Contre-épreuve : huit défauts introduits un par un, chacun fait échouer au moins un test, puis code rétabli. Style propre à chaque build, style du second à droite, style écrit dans le build, contrôles en attente tus, non vérifiés tus à côté d'une alerte, OK dits avec des non vérifiés, une valeur en vert, phrase de sécurité seulement avec deux temps.
 
