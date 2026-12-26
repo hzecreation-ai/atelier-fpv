@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 pendant la revue + QA des BUG-017 et BUG-018.
 - Gravité : mineure, mais ce sont de faux « ok ». N'empêche jamais d'enregistrer.
-- Statut : en revue.
+- Statut : revue + QA verte (2026-12-26).
 
 ## Constat
 1. **Hélice et châssis.** Deux tailles situées de part et d'autre d'une même taille vendue se lisaient pareil. Châssis de 1,19 pouce (30,2 mm), hélice de 1,25 (31,8 mm) : les deux lues 31 mm, donc « ok », malgré 1,5 mm de trop.
@@ -65,3 +65,16 @@ Résultats : 134 suites, 5889 tests verts ; types, lint et export Android et iPh
 ### Points d'attention
 - Une taille de moteur mal écrite dans une copie ou une sauvegarde (« 07022 », « 0702 II ») compte comme illisible, donc « non vérifié ».
 - Rien à voir sur appareil : aucun écran ne montre encore ces contrôles.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Tous les critères du PO sont tenus. Aucun défaut trouvé, aucune correction faite. Travail relu : ba92be4, sur `develop` à jour.
+
+- **Hélice et châssis saisis** : 102 040 cas de 0,8 à 1,85 pouce, au millième, avec un maximum ou une taille conseillée. Aucun « ok » dès 1 mm réel de trop, aucun résultat moins sévère qu'avant. Seuls d'anciens « ok » d'au moins 1 mm changent.
+- **KV saisi** : 221 085 cas, 17 tailles de moteur dont absente, vide, espace, « 702 », « 0702 II » et nombre, comparés à la règle réécrite à part. Aucun écart, aucun orange ni rouge perdu.
+- **Catalogue, ancien code contre nouveau** : 19 050 couples hélice et châssis, aucun changement. 234 150 cas KV, 225 changements, tous de « ok » à « non vérifié » : les cinq moteurs et les hélices annoncés plus haut.
+- **Jeux d'essai complétés** : aucune couverture perdue. Remis dans leur ancienne version, ils n'échouent que sur « ok » devenu « non vérifié » avec une hélice de 36 à 40 mm. L'absence de taille est testée à part, par deux tests écrits différemment. Le quatrième fichier, `electrique.test.ts`, donne « 0802 » par défaut.
+- **Contre-épreuves** : 10 sur 10 détectées, puis annulées (seuil de 1 mm des deux côtés, décimale, même taille lue, taille absente ou mal écrite, orange perdu, donnée non citée, borne de 36 mm).
+- **Résultats** : 134 suites, 5 889 tests verts (`--maxWorkers=2`) ; types, lint et export Android et iPhone sans erreur. `expo-doctor` non lancé : aucune dépendance changée.
+
+Non vérifié : appareil (aucun écran n'appelle encore ces contrôles) et CI.
