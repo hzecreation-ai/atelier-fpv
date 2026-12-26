@@ -39,11 +39,12 @@ Valeurs d'essai insérées. Le comptage automatique donne 1 après, « repère K
 - 15 écrans capturés avant et après à 320 en police × 2, et 4 à 320 et 412 en police normale : aucun débordement nouveau.
 - 4 contre-épreuves (règle débranchée, options de format modifiées, apostrophe oubliée, ancienne coupe de « pouces ») : toutes détectées.
 
-- Suite complète (`--maxWorkers=2`) : 4 575 tests sur 4 575. Types, lint et export Android et iPhone verts.
+- Suite complète (`--maxWorkers=2`) : 5 078 tests sur 5 078, `develop` acf69fd compris. Types, lint et export Android et iPhone verts.
 - L'expression régulière est acceptée par le compilateur Hermes du projet (elle est construite à l'exécution, l'export ne la contrôle pas).
 
 ### Pour la revue et les autres branches
-- **Tests** : un test qui compare `i18n.t(…)` ou un `accessibilityLabel` à un texte exact doit passer par `enEspacesSimples` (`tests/jeux/textes.ts`). 27 tests étaient dans ce cas. `getByText`, `getByRole` et `getByLabelText` acceptent les deux espaces. Les branches ouvertes auront sans doute quelques tests à adapter à leur mise à jour.
+- **Tests** : un test qui compare `i18n.t(…)` ou un `accessibilityLabel` à un texte exact doit passer par `enEspacesSimples` (`tests/jeux/textes.ts`). 28 tests étaient dans ce cas. `getByText`, `getByRole` et `getByLabelText` acceptent les deux espaces. Les branches ouvertes auront sans doute quelques tests à adapter à leur mise à jour.
 - **Code** : ne jamais couper ni chercher une espace simple dans un texte traduit.
 - **Vu en passant, déjà présent, non corrigé** : à 320 en police × 2, « Batteries acceptées » se coupe au milieu du mot dans le formulaire (vu sur le web).
+- **Écrans des builds** (arrivés de `develop` après les captures) : leurs textes suivent la règle et leurs tests passent, mais ni captures ni mesure de largeur n'ont été faites.
 - **Non vérifié sur appareil** : captures faites sur la version web. Lecteur d'écran non essayé.
