@@ -1,7 +1,7 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
  * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7)
- * et des BUG-008, BUG-007 et BUG-023, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
+ * et des BUG-008, BUG-007, BUG-023 et BUG-022, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
  * en centièmes d'ampère, de volt et de pouce, en entiers sauf le courant prudent. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
 import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from '@/domaine/compatibilite/electrique';
@@ -165,12 +165,13 @@ function prudentAttendu(t: Tirage, fiche: number): number | 'incomparable' | 'gr
     const taille = tailleAttendue(t);
     return taille === 'convient' ? fiche : taille; // 3 pales : la fiche suffit
   }
-  if (!t.pasConnu) return 'incomparable';
-  if (retenus.some((e) => e.diametre >= t.helice && (e.pas ?? 0) >= 360 && e.pales >= 3)) return fiche;
+  // BUG-022 : sous 2 pouces, le pas inconnu compte pour le pire cas, et aucun essai ne couvre l'hélice.
+  if (!t.pasConnu && t.helice >= 200) return 'incomparable';
+  if (t.pasConnu && retenus.some((e) => e.diametre >= t.helice && (e.pas ?? 0) >= 360 && e.pales >= 3)) return fiche;
   const plusFort = Math.max(...retenus.map((e) => e.a));
   return Math.max(fiche, ...retenus.filter((e) => plusFort - e.a < 1e-3).map((e) => {
     if (!e.pas) return Infinity;
-    const pas = t.helice < 200 ? Math.min(1.25, 360 / e.pas) : 360 / e.pas;
+    const pas = !t.pasConnu ? 1.25 : t.helice < 200 ? Math.min(1.25, 360 / e.pas) : 360 / e.pas;
     return e.a * (e.pales === 2 ? 1.2 : 1) * Math.max(1, (t.helice / e.diametre) ** 3) * Math.max(1, pas);
   }));
 }
