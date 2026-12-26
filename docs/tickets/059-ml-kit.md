@@ -2,7 +2,7 @@
 
 - Taille : 059a S, 059b M — Écran : oui (« À propos ») — Priorité : **à finir avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a et maquette (059a) ; premier build Android (059b).
-- Statut : **059a en revue** (2026-12-26), **Non vérifié sur appareil** ; 059b à faire. Suite du point M2 du 033a et de l'avis de l'architecte du 2026-12-26.
+- Statut : **059a revue + QA verte** (2026-12-26), **Non vérifié sur appareil** ; 059b à faire. Suite du point M2 du 033a et de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -53,6 +53,19 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - **Non vérifié sur appareil.**
 
 **À savoir, pour le PO** : `apropos.donnees.texte` cite « une sauvegarde », alors que la sauvegarde est encore cachée en version diffusée. Deux tests l'ont signalé ; le texte exact est gardé et l'exception y est écrite. `src/fonctions.ts` prévoit de la rendre visible avant toute diffusion réelle : si ce n'était pas le cas, ce texte serait à revoir.
+
+## Revue + QA du 059a (2026-12-26)
+**Verdict : vert.** Aucune remarque.
+
+- Textes mot pour mot, Android seulement, visibles sans appui, y compris batteries cachées. Section absente sur iPhone (BUG-001).
+- « Rien n'en part » n'existe plus dans `fr.json`. Pas de lien vers une politique qui n'existe pas.
+- Captures regardées, dont 412 en terrain et 320 police × 2 en nuit : rien de tronqué. La section y est forcée, le web n'étant pas Android.
+- **Contre-épreuves** : phrase montrée sur iPhone, phrase cachée avec les batteries : deux défauts, deux détectés.
+- Suite complète et contrôles : voir la fiche 054.
+
+**Rappel, déjà noté** : le texte cite « une sauvegarde », encore cachée en version diffusée. À rendre visible avant toute diffusion.
+
+**Non vérifié** : appareil, TalkBack.
 
 ## 059b — Au premier build Android
 

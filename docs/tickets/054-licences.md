@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a en revue** (2026-12-26), **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
+- Statut : **054a à corriger** (revue + QA rouge, 2026-12-26), **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -77,8 +77,8 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 - [ ] Même résultat sous Windows et sous Linux, sans chemin du poste dans le fichier.
 - [x] `licences:publication` échoue tant que le natif Android est « à relever ».
 - [x] Textes de l'écran identiques au tableau ci-dessus.
-- [ ] Écran : liste et texte complet lisibles, police au maximum, zones de 48, lecteur d'écran, retour vers « À propos ». Critères de la maquette §6.
-- [ ] `npm run verifier` et l'export passent. Noter ici le nombre de paquets et la taille ajoutée.
+- [x] Écran : liste et texte complet lisibles, police au maximum, zones de 48, lecteur d'écran, retour vers « À propos ». Critères de la maquette §6.
+- [x] `npm run verifier` et l'export passent. Noter ici le nombre de paquets et la taille ajoutée.
 
 ## Critères, vérifiés sur l'appareil
 - [ ] En mode avion : ouvrir la liste, puis le texte Apache 2.0 jusqu'à la fin.
@@ -150,6 +150,42 @@ Limites de cette décision : les pages Stack Overflow n'ont pas pu être lues, e
 - **Non vérifié sur appareil** : mode avion, TalkBack, retour à la même hauteur.
 - Suite complète et `npm run verifier` : laissés à la QA. L'étape de CI n'a pas tourné, et « même fichier sous Linux » est vérifié avec un projet d'essai sous Windows, pas sur une vraie machine Linux.
 - **`CLAUDE.md` non modifié** : à faire par le chef de projet ou le porteur. Lignes à ajouter au tableau des commandes, les mêmes que dans `docs/architecture.md` §15.
+
+## Revue + QA (2026-12-26)
+**Verdict : rouge, pour un auteur oublié.** Le reste est vert.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | **Important**, au développeur | `react-native-svg`, `src/lib/Matrix2D.ts` (embarqué, 178 lignes) commence par « based on » suivi de l'adresse de `Matrix2D.js` d'EaselJS. Ce fichier d'origine est sous licence MIT, « Copyright (c) 2010 gskinner.com, inc. », et demande de garder la mention. Elle n'est pas affichée, et le cas manque dans la liste des « repris de » ci-dessus. |
+| 2 | Mineur, au développeur | Page `expo-sqlite` : les lignes de l'attribution se suivent dans un seul paragraphe (« …Suspense.md Licensed under the… »). Mettre une ligne vide entre elles dans le complément. |
+| 3 | Mineur, au choix | Un paquet dont seul un fichier JSON serait embarqué n'apparaîtrait ni dans les cartes, ni dans le relevé, sans erreur. Aucun cas aujourd'hui. À écrire dans les limites. |
+
+**Complément proposé pour le n° 1** : `fichiers` : `src/lib/Matrix2D.ts` ; `repere` : `https://github.com/CreateJS/EaselJS/blob/631cdffb85eff9413dab43b4676f059b4232d291/src/easeljs/geom/Matrix2D.js` ; `auteur` : `Copyright (c) 2010 gskinner.com, inc.` ; `licence` : `MIT` ; `source` : la même adresse sur `raw.githubusercontent.com`. Puis `npm run licences`.
+
+**Exactitude**
+- Les 70 paquets, et pas seulement quinze : version et fichiers de licence comparés à `node_modules`, identiques.
+- Tous les compléments : mentions d'un seul tenant dans les fichiers embarqués, sources rouvertes en ligne. Aucune mention inventée. Apache 2.0 identique au texte officiel.
+- Police d'icônes : noms et codes de la 7.4.47, à un glyphe vide près ; 81 différences avec la 7.3.67.
+- Extrait de React : la licence CC BY 4.0 est confirmée à la source. Elle est refusée pour un autre paquet, et CC BY-SA l'est aussi pour `expo-sqlite`.
+
+**Exhaustivité, sans le script**
+- 70 paquets et 3 fichiers de police (Figtree en deux graisses, icônes) relevés depuis les cartes et les ressources : mêmes listes.
+- 49 modules sur 1 945 n'ont pas de source dans la carte d'un export non réduit : modules vides, images et polices, nos JSON, table des icônes. Aucun paquet caché.
+- Commentaires des fichiers embarqués relus avec une recherche plus large que celle du script : seul le n° 1 manque.
+
+**Le contrôle échoue vraiment** : 23 défauts posés un par un sur le vrai export, 23 refusés. `DOMRect` : l'exception ne couvre que sa ligne et sa version ; une autre licence dans le même fichier est refusée. Carte illisible : arrêt en erreur. Fins de ligne Windows et sources dans un autre ordre : même résultat.
+
+**CI** : étape après l'export, options présentes, rien de propre à Windows.
+
+**Écran** (rendu web) : conforme à la maquette, 412 et 320 police × 2, nuit et terrain. Pages `zod`, `qrcode` et `expo-sqlite` refaites. Aucun débordement dans la page. Retour à la même hauteur dans la liste et dans « À propos ». Clé inconnue : la liste. Les onglets coupés en police × 2 sont suivis dans BUG-031.
+
+**Contre-épreuves** (code remis ensuite) : 9 défauts d'écran, 9 détectés, dont le double appui dans « À propos » et dans la liste.
+
+**Chiffres** : 239 suites, 9 090 tests verts, en 8 parts. Types, lint, expo-doctor (20/20), export et `licences:verifier` verts, avec 221943c. `licences:publication` échoue, comme prévu. `licences.json` : 70 paquets, 2 polices, 58 textes, 100 Ko.
+
+**Corrigé dans la passe** : `licences.origine`, voir plus haut.
+
+**Non vérifié** : appareil, TalkBack, mode avion, vraie machine Linux et étape de CI.
 
 ## Hors périmètre
 Ce que ML Kit envoie, déclaration du Play Store, politique de confidentialité, essai sans autorisation Internet : ticket 059. Parties natives iPhone : premier build iOS.
