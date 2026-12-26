@@ -26,7 +26,7 @@ Références : `docs/design/maquettes-020-022-029.md` §2, §4, §7 et §9.
   - Ne comptent pas : la batterie prévue et « Corriger ici » (022).
   - Changement annulé : l'avis part.
   - Poids sans date : dépassé si un tel changement existe, valable sinon.
-- **Pesé avec la batterie ?** [P] Avertissement, sans bloquer, si la batterie prévue pèse au moins 50 g et si la saisie est strictement à moins d'une demi-batterie du calculé avec batterie.
+- **Pesé avec la batterie ?** [P] Avertissement, sans bloquer, si la batterie prévue pèse au moins 50 g et si la saisie est strictement à moins d'une demi-batterie du calculé avec batterie. Tant que l'avertissement est affiché, la saisie ne montre ni écart ni « Non compté : … ». Une fois le poids enregistré, la fiche montre l'écart (PO, 2026-12-26).
 - **Liste** : pesé s'il est valable, sinon calculé avec « estimation ».
 
 ### Photo
@@ -55,12 +55,22 @@ Ceux du §7 de la maquette, mot pour mot.
 - [x] Copie d'une photo géolocalisée : aucune donnée de position dans le fichier.
 - [x] Photo retirée puis « Annuler » : elle revient. Délai passé, ou quad supprimé : plus de fichier.
 - [x] « Pesé » et « Calculé » lus avec leur valeur. Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Saisie à 715 : avertissement, ni écart ni « Non compté ». À 595 et 799 : écart, pas d'avertissement. 715 enregistré : la fiche montre « 220,8 g de plus que le calcul ».
+- [x] Avertissement annoncé par le lecteur d'écran, sans l'écart (propriété vérifiée par test ; voix à écouter sur l'appareil).
+- [x] Les cinq textes du PO, mot pour mot (l'autorisation photos de `app.json` est relue à la main).
+- [x] Photo remplacée depuis la sauvegarde, puis import de celle-ci : la comparaison trouve une perte, donc « Rien : tout ce qui est sur ce téléphone… » ne s'affiche pas.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Prendre une photo, en choisir une, refuser chaque autorisation deux fois.
 - [ ] Effacer l'original de la galerie : la fiche garde sa photo.
 - [ ] Saisie du poids : clavier numérique, écart et bouton visibles clavier ouvert.
-- [ ] Captures nuit et terrain pour le porteur : pesé et calculé, pesée à vérifier, panneau photo.
+- [ ] « Enregistrer le poids » visible clavier ouvert, police au maximum comprise.
+- [ ] Photo prise avec la localisation activée, sauvegarde partagée : aucune position dans la photo du fichier.
+- [ ] Photo prise en portrait : dans le bon sens sur la fiche.
+- [ ] Poids réel d'une copie noté dans cette fiche.
+- [ ] Export puis import avec plusieurs photos : elles reviennent, l'appli ne se ferme pas.
+- [ ] Photo prise depuis l'appli : est-elle aussi dans la galerie ? Si **non**, `quad.photo.aide` devient : « L'appli garde sa propre copie, sur ton téléphone. Elle est ajoutée au fichier quand tu fais une sauvegarde. Une photo prise ici n'est pas dans ta galerie. » Pas changé avant cet essai.
+- [ ] Captures nuit et terrain pour le porteur : pesé et calculé, pesée à vérifier, saisie à 512 et 715, panneau photo, appareil et galerie refusés, liste, Sauvegarde.
 
 ## Technique
 - `expo-image-picker`, `expo-image-manipulator` et `expo-file-system` par `npx expo install` ; présence dans Expo Go à confirmer.
@@ -92,16 +102,24 @@ Plusieurs photos, recadrage à la main, peser avec la batterie, historique des p
 
 **Sauvegarde : modifiée, à relire de près.** Cette fiche renvoie au 031, mais les 031a, 031c et 031d renvoient au 021, et rien n'était branché : export sans photos, import qui les perdait. Le texte validé `quad.photo.aide` aurait été faux. `useExport` et `useImport` lisent et rangent donc les photos ; le format ne change pas. Anciennes photos effacées après la réussite de l'import seulement ; après un échec, elles restent.
 
-**Écarts et textes à confirmer par le PO**
-1. Autorisation de la caméra sur iPhone : « Aucune image n'est enregistrée » (026) devient faux. Mis : « La caméra sert à lire le QR code de tes batteries et à prendre la photo de ton quad. »
-2. Autorisation des photos sur iPhone, texte absent de la maquette. Mis : « Tes photos servent à choisir celle de ton quad. L'appli en garde une copie, sur ton téléphone. »
-3. Autorisation refusée : bouton « Annuler » ajouté sous les deux de la maquette. Sans lui, l'iPhone, sans bouton retour, n'a pas de sortie.
-4. Galerie refusée : « Prendre une photo » proposé en principal, comme l'inverse pour l'appareil.
-5. Avertissement « avec batterie » : l'écart reste affiché au-dessus (la planche, sur un extrait, ne le montre pas).
-6. Écart : les deux poids sont arrondis au dixième d'abord, pour que la soustraction tombe juste à l'écran.
-7. « Enregistrer le poids » est fixe en bas de l'écran, pour rester visible clavier ouvert ; la planche le met sous l'aide.
+**Réponses du PO (2026-12-26)**, appliquées
 
-**Tests** : `tests/domaine/pesee`, `tests/photos/*`, `tests/ui/quads-pesee`, `tests/ui/quads-photo`, plus export et import dans `tests/ui/sauvegarde` et `import-sauvegarde`. Suite complète : 193 suites, 7 841 tests verts. Types, lint, expo-doctor (20/20) et export Android + iOS verts. 31 contre-épreuves, toutes détectées. Tests existants adaptés : `quads.test` et `quads-revue.test` (le poids se lit « Calculé, 494,2 g, estimation »), `import-sauvegarde` (la photo est maintenant gardée).
+| # | Sujet | Décision |
+|---|---|---|
+| 1 | Autorisation caméra, iPhone | Acceptée telle quelle. |
+| 2 | Autorisation photos, iPhone | Changée : « L'accès à tes photos sert à choisir celle de ton quad. L'appli garde une copie de cette photo seulement, sur ton téléphone. » |
+| 3 | « Annuler » après un refus | Accepté : sans lui, pas de sortie visible sur iPhone. |
+| 4 | Galerie refusée, « Prendre une photo » en principal | Accepté ; le texte annonce maintenant ce choix. |
+| 5 | Écart au-dessus de l'avertissement | Changé : ni écart ni « Non compté » tant qu'il est affiché. |
+| 6 | Écart entre les deux poids arrondis | Accepté [P]. Effet : 0,1 g au plus. |
+| 7 | « Enregistrer le poids » fixe en bas | Accepté, à vérifier clavier ouvert. |
+
+- **Textes de la sauvegarde changés** : `export.aide`, `manque.quad` et `perte.quads` disent que les photos partent dans le fichier. Reportés dans les maquettes et la fiche 011.
+- **Écarts acceptés** : « Il manque : » sans « Poids total non calculé. » ; « Retirer la photo » proposé avec « Photo introuvable ».
+- **Ne pas promettre « sans position » à l'écran** avant l'essai avec une vraie photo.
+- **Suite** : nommer les photos perdues avant un import, fiche 053.
+
+**Tests** : `tests/domaine/pesee`, `tests/photos/*`, `tests/ui/quads-pesee`, `tests/ui/quads-photo`, plus export et import dans `tests/ui/sauvegarde` et `import-sauvegarde`. Suite complète, avant les réponses du PO : 193 suites, 7 841 tests verts. Après : tests ciblés (26 suites, 1 023 tests), types et lint verts, 8 contre-épreuves de plus détectées ; suite complète à relancer. Types, lint, expo-doctor (20/20) et export Android + iOS verts. 31 contre-épreuves, toutes détectées. Tests existants adaptés : `quads.test` et `quads-revue.test` (le poids se lit « Calculé, 494,2 g, estimation »), `import-sauvegarde` (la photo est maintenant gardée).
 
 **Non vérifié sur appareil** : appareil photo, galerie, refus d'autorisation, orientation d'une vraie photo, poids réel d'une copie (environ 200 Ko, estimation), clavier ouvert. iPhone : jamais essayé.
 
