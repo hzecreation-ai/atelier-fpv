@@ -73,6 +73,7 @@ function Navigation() {
         </Stack.Protected>
         <Stack.Protected guard={estVisible('batteries')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="batteries/ajouter" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="batteries/scanner" />
           <Stack.Screen name="batteries/[id]/index" />
           <Stack.Screen name="batteries/[id]/etat" />
           <Stack.Screen name="batteries/[id]/modifier" options={{ gestureEnabled: false }} />

@@ -1,21 +1,25 @@
-import { Redirect, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { Redirect, Stack, useIsFocused, useRouter } from 'expo-router';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { BackHandler, type ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { fuseauDuTelephone } from '@/domaine/batteries/fuseau';
 import { dureeDeCharge } from '@/domaine/batteries/liste';
+import { BlocCycles } from '@/ui/batteries/BlocCycles';
 import { BlocEtat } from '@/ui/batteries/BlocEtat';
-import { compter, ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
+import { ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
 import { enregistrerEtat, suivreRappels } from '@/ui/batteries/enregistrerEtat';
+import { LignesFacultatives, type PoigneeFacultatives } from '@/ui/batteries/LignesFacultatives';
 import { MenuBatterie } from '@/ui/batteries/MenuBatterie';
-import { lienEtat, lienModifierBatterie, LISTE_BATTERIES } from '@/ui/batteries/navigation';
+import { lienEtat, lienModifierBatterie, LISTE_BATTERIES, SCANNER } from '@/ui/batteries/navigation';
 import { useBatterie } from '@/ui/batteries/useBatterie';
+import { useCycles } from '@/ui/batteries/useCycles';
 import { useEcriture } from '@/ui/builds/useBuild';
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { Bouton } from '@/ui/composants/Bouton';
 import { BoutonMode } from '@/ui/composants/BoutonMode';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
@@ -25,11 +29,10 @@ import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
-import { formaterNombre } from '@/ui/nombres';
-import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
+import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
-/** Fiche d'une batterie (BAT-4). « +1 cycle » arrive avec 026, le bouton de charge avec 027, la résistance avec 028. */
+/** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. Le bouton de charge arrive avec 027, la résistance avec 028. */
 export default function FicheBatterie() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -38,6 +41,34 @@ export default function FicheBatterie() {
   const encoreOuvert = useEncoreOuvert();
   const { echec, ecrire } = useEcriture();
   const [tentee, setTentee] = useState<'suppression' | 'retrait'>();
+  const facultatives = useRef<PoigneeFacultatives>(null);
+  const defilement = useRef<ComponentRef<typeof ScrollView>>(null);
+  const { note, ajouter, retirer: retirerCycle } = useCycles({ ecrire, recharger, facultatives });
+  const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
+  const proposable = batterie?.etat === 'bonne' || batterie?.etat === 'a_surveiller';
+  const enSaisie = note !== undefined && proposable;
+  const auPremierPlan = useIsFocused();
+
+  /** Ce qui est tapé est enregistré avant de partir ; une valeur refusée garde la fiche ouverte. */
+  const enDepart = useRef(false);
+  const quitter = (partir: () => void) => {
+    if (!facultatives.current) return partir();
+    if (enDepart.current) return;
+    enDepart.current = true;
+    void facultatives.current.terminer().then((termine) => {
+      enDepart.current = false;
+      if (termine && encoreOuvert()) partir();
+    });
+  };
+  useEffect(() => {
+    // Un écran posé dessus gère lui-même son retour.
+    if (!enSaisie || !auPremierPlan) return;
+    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
+      quitter(retourner);
+      return true;
+    });
+    return () => ecoute.remove();
+  });
 
   // État illisible : rien d'autre à faire que le choisir. Batterie supprimée (lien périmé) : retour à la liste.
   if (illisible) return <Redirect href={lienEtat(id)} />;
@@ -74,39 +105,92 @@ export default function FicheBatterie() {
   return (
     <Ecran
       sansOnglets
-      retour={<BoutonNavigation icone="chevron-left" texte={t('bat.liste.titre')} onPress={retourner} />}
+      refDefilement={defilement}
+      retour={<BoutonNavigation icone="chevron-left" texte={t('bat.liste.titre')} iconeSeule={agrandie} onPress={() => quitter(retourner)} />}
       action={
         batterie && (
           <View style={styles.actions}>
             <BoutonMode />
             <MenuBatterie
               batterie={batterie}
-              onModifier={() => router.push(lienModifierBatterie(id))}
+              onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
               onSupprimer={supprimer}
               onRetirer={retirer}
             />
           </View>
         )
       }
-      pied={echec && batterie ? <MessageChamp texte={texteEchec(batterie)} /> : undefined}
+      pied={
+        batterie && (echec || note) ? (
+          <View style={styles.pied}>
+            {echec && <MessageChamp texte={texteEchec(batterie)} />}
+            {note && (
+              <Bouton
+                scanner
+                variante="secondaire"
+                icone="qrcode-scan"
+                texte={t('bat.scan.suivante')}
+                onPress={() => quitter(() => router.replace(SCANNER))}
+              />
+            )}
+          </View>
+        ) : undefined
+      }
     >
       {enErreur && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
-      {batterie && lues && <Contenu batterie={batterie} maintenant={lues.lueLe} />}
+      {/* Le glissement de l'iPhone partirait sans enregistrer. */}
+      <Stack.Screen options={{ gestureEnabled: !enSaisie }} />
+      {batterie && lues && (
+        <Contenu
+          batterie={batterie}
+          maintenant={lues.lueLe}
+          onAjouterCycle={() => ajouter(batterie)}
+          onRetirerCycle={() => retirerCycle(id)}
+          onOuvrir={(adresse) => quitter(() => router.push(adresse))}
+        >
+          {enSaisie && (
+            <LignesFacultatives
+              key={note.id}
+              ref={facultatives}
+              cycle={note}
+              quads={note.quads}
+              onMontrer={(y) => defilement.current?.scrollTo({ y: Math.max(0, y - MARGE_ECRAN) })}
+            />
+          )}
+        </Contenu>
+      )}
     </Ecran>
   );
 }
 
-function Contenu({ batterie, maintenant }: { batterie: BatterieAvecCycles; maintenant: Date }) {
+interface PropsContenu {
+  batterie: BatterieAvecCycles;
+  maintenant: Date;
+  onAjouterCycle: () => void;
+  onRetirerCycle: () => void;
+  onOuvrir: (adresse: ReturnType<typeof lienEtat> | ReturnType<typeof lienModifierBatterie>) => void;
+  /** Lignes facultatives du cycle qui vient d'être noté. */
+  children: ReactNode;
+}
+
+function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrir, children }: PropsContenu) {
   const { t } = useTranslation();
-  const router = useRouter();
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
-  const { id, numero, nom, etat, chimie, nombre_cycles } = batterie;
+  const { id, numero, nom, etat, chimie } = batterie;
   const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
   const aEcarter = etat === 'gonflee' || etat === 'retiree';
-  // Quatre chiffres en très grand dépasseraient un petit écran : un compteur coupé donnerait un nombre faux.
-  const grandCompteur = nombre_cycles < 1000 ? 'compteur' : 'rapport';
   const type = chimie ? [t(`bat.chimie.${chimie}`)] : [];
-  const ouvrirEtat = () => router.push(lienEtat(id));
+  const ouvrirEtat = () => onOuvrir(lienEtat(id));
+  const description = (
+    <>
+      {nom !== null && <Texte>{nom}</Texte>}
+      <Texte variante="petit" couleur="texte2" accessibilityLabel={[lireCaracteristiques(t, batterie), ...type].join(', ')}>
+        {[ecrireCaracteristiques(batterie), ...type].join(' · ')}
+      </Texte>
+    </>
+  );
+  // Police agrandie : « +1 cycle » doit être visible sans défiler, le nom et les caractéristiques passent dessous.
+  const dessous = agrandie && !aEcarter;
   return (
     <>
       {/* Avant le numéro, à l'écran comme au lecteur d'écran. */}
@@ -122,14 +206,7 @@ function Contenu({ batterie, maintenant }: { batterie: BatterieAvecCycles; maint
             <Texte variante="titre" accessibilityRole="header">
               {numero}
             </Texte>
-            {nom !== null && <Texte>{nom}</Texte>}
-            <Texte
-              variante="petit"
-              couleur="texte2"
-              accessibilityLabel={[lireCaracteristiques(t, batterie), ...type].join(', ')}
-            >
-              {[ecrireCaracteristiques(batterie), ...type].join(' · ')}
-            </Texte>
+            {!dessous && description}
           </View>
           {!aEcarter && (
             <View style={!agrandie && styles.etat}>
@@ -140,18 +217,15 @@ function Contenu({ batterie, maintenant }: { batterie: BatterieAvecCycles; maint
         {charge && <MentionChargee jours={charge.jours} />}
         {charge && etat === 'gonflee' && <Texte>{t('bat.fiche.charge_gonflee.aide')}</Texte>}
       </View>
-      <View accessible accessibilityLabel={t('bat.liste.ligne.cycles.a11y', compter(nombre_cycles))} style={styles.compteur}>
-        <Texte variante={aEcarter ? 'titre' : grandCompteur} numberOfLines={1} adjustsFontSizeToFit>
-          {formaterNombre(nombre_cycles)}
-        </Texte>
-        <Texte variante={aEcarter ? 'corps' : 'titreSection'}>{t('bat.fiche.cycles')}</Texte>
-      </View>
+      <BlocCycles batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle} />
+      {dessous && <View>{description}</View>}
+      {children}
       <View>
         <Texte variante="petit" couleur="texte2" accessibilityRole="header">
           {t('bat.fiche.section')}
         </Texte>
         <Ligne libelle={t('bat.etat.titre')} valeur={t(`bat.etat.${etat}`)} onPress={ouvrirEtat} />
-        <Ligne filet libelle={t('bat.fiche.caracteristiques')} onPress={() => router.push(lienModifierBatterie(id))} />
+        <Ligne filet libelle={t('bat.fiche.caracteristiques')} onPress={() => onOuvrir(lienModifierBatterie(id))} />
       </View>
     </>
   );
@@ -165,5 +239,5 @@ const styles = StyleSheet.create({
   noms: { flex: 1 },
   /** Au niveau du numéro. */
   etat: { flexShrink: 1, marginTop: ESPACES.esp2 },
-  compteur: { alignItems: 'center' },
+  pied: { gap: ESPACES.esp3 },
 });

@@ -37,14 +37,17 @@ const aplatir = (noeud: object, prefixe: string): [string, string][] =>
     typeof valeur === 'string' ? [[`${prefixe}.${cle}`, valeur]] : aplatir(valeur, `${prefixe}.${cle}`),
   );
 
-const { titre, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date } = fr.bat.liste;
+const { titre, scanner, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date } = fr.bat.liste;
 const lecture = Object.fromEntries(Object.entries(fr.bat.liste).filter(([cle]) => cle.startsWith('ligne.')));
 const { titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer, echec, echec_gonflee, echec_illisible } = fr.bat.etat;
-const { section, caracteristiques, cycles } = fr.bat.fiche;
+/** Hors maquette : comparés au tableau des besoins par `outillage/textes-batteries.test.ts`. */
+const DES_BESOINS = ['bouton_cycle', 'cycle_note_plus_chargee', 'tension_repos', 'tension_repos.unite', 'tension_repos.erreur'];
+const fiche = Object.fromEntries(Object.entries(fr.bat.fiche).filter(([cle]) => !DES_BESOINS.includes(cle)));
 const menus = Object.fromEntries(Object.entries(fr.bat).filter(([cle]) => /^(modifier|supprimer)/.test(cle)));
 const livres = [
   ...aplatir({ titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer, echec, echec_gonflee, echec_illisible }, 'bat.etat'),
-  ...aplatir({ section, caracteristiques, cycles, 'menu.a11y': fr.bat.fiche['menu.a11y'], 'charge_gonflee.aide': fr.bat.fiche['charge_gonflee.aide'] }, 'bat.fiche'),
+  ...aplatir(fiche, 'bat.fiche'),
+  ...aplatir({ scanner }, 'bat.liste'),
   ...aplatir(menus, 'bat'),
   ...aplatir(fr.bat.scan, 'bat.scan'),
   ...aplatir(fr.bat.ajout, 'bat.ajout'),

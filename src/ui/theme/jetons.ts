@@ -119,6 +119,9 @@ export const GRADUATION = {
   nombre: 48,
 } as const;
 
+/** Cadre de visée du scanner. Posé sur l'image de la caméra, il garde ses couleurs dans les deux thèmes. */
+export const VISEUR = { cote: 260, coteMin: 180, trait: 6, contour: 10, encre: '#FFFFFF', fond: '#000000' } as const;
+
 /** Case à cocher ; toute sa ligne est tactile. */
 export const CASE = { cote: 28, rayon: 8, contour: 2 } as const;
 

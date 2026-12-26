@@ -31,6 +31,8 @@ interface Props {
   batteries: LectureBatteries;
   /** Batterie déjà enregistrée à modifier ; absente : un ajout, d'une ou de plusieurs batteries. */
   modifiee?: string;
+  /** Batterie dont l'étiquette est déjà collée : une seule, à numéroter comme elle. */
+  etiquette?: boolean;
   /** Enregistre et rend ce qu'il reste à faire ensuite ; une erreur garde la saisie. */
   onEnregistrer: (controle: Controle) => Promise<() => void>;
   onAbandon: () => void;
@@ -41,7 +43,7 @@ const FACULTATIFS: readonly NomChamp[] = ['nom', 'c', 'marque', 'achat', 'prix',
 const UNITES = { s: 'S', capacite: 'mAh', prix: '€', poids: 'g' } as const;
 
 /** Ajout d'une batterie ou d'une série de batteries identiques, ou modification d'une seule (maquette 024 à 028, §3). */
-export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifiee: batterieId, onEnregistrer, onAbandon }: Props) {
+export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifiee: batterieId, etiquette = false, onEnregistrer, onAbandon }: Props) {
   const { t } = useTranslation();
   const [saisie, setSaisie] = useState(brouillon ?? depart);
   const [ouverts, setOuverts] = useState<readonly NomChamp[]>([]);
@@ -169,7 +171,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifie
         </Texte>
         {brouillon && <Texte style={styles.note}>{t('perso.brouillon')}</Texte>}
 
-        {batterieId === undefined && (
+        {batterieId === undefined && !etiquette && (
           <View style={styles.bloc}>
             <Compteur
               libelle={t('bat.ajout.nombre')}
@@ -196,7 +198,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifie
               valeur={saisie.numero}
               onChangeValeur={(numero) => changer({ numero })}
               erreur={erreurs.get('numero')}
-              aide={renumerotee ? t('bat.modifier.numero_aide') : undefined}
+              aide={etiquette ? t('bat.ajout.numero_etiquette') : renumerotee ? t('bat.modifier.numero_aide') : undefined}
               avertissement={alerte ? t(alerte.cle, alerte.valeurs) : undefined}
             />
           ),

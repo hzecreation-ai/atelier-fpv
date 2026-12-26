@@ -482,3 +482,11 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/ui/comparer.test.tsx` | vraie appli : entrées et choix, mêmes valeurs que les résultats dans les trois styles, style commun sans écriture, manques, phrase de sécurité, même dessin des deux côtés, ordre de lecture, noms fixes, zones tactiles, version diffusée ; réserve d'une poussée saisie pour d'autres pièces, ici et sous les pièces |
 | `tests/ui/comparer-revue.test.tsx` | 40 paires de vraies pièces au hasard : tout est identique à l'écran des résultats, base inchangée ; jamais le même build des deux côtés ; build modifié ou supprimé entre-temps ; double appui ; poussée saisie à vérifier, dans la comparaison et le résumé, jusqu'à « La garder » |
 | `tests/i18n/textes-resultats.test.ts` | textes `build.comparer.*` du PO, mot pour mot |
+
+### Scanner et cycles (ticket 026)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/donnees/cycles-batterie.test.ts` | « +1 », « -1 » et « Annuler » sur une vraie base : bon cycle, charge remise, rien si l'état a changé ; ce que vaut chaque QR code |
+| `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette |
+| `tests/ui/cycle-batterie.test.tsx` | vraie appli : un appui un cycle, échecs, gonflée et retirée, lignes facultatives et sorties de la fiche. `renderRouter` fige l'heure : l'avancer avec `jest.setSystemTime` |
+| `src/ui/batteries/facultatifs.test.ts`, `dernierCycle.test.ts` | durée et tension lues ou refusées ; date du dernier cycle |

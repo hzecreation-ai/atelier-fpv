@@ -348,7 +348,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.fiche.cycles` | compteur | Cycles |
 | `bat.fiche.dernier_cycle` | sous le compteur | Dernier cycle : {date} |
 | `bat.fiche.bouton_cycle` | gros bouton | +1 cycle |
-| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran | Ajouter un cycle. Batterie {nom}, {n} cycles. |
+| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran ; singulier (proposé au 026, à relire par le PO) | Ajouter un cycle. Batterie {nom}, {n} cycle. / Ajouter un cycle. Batterie {nom}, {n} cycles. |
 | `bat.fiche.moins_un` | bouton | -1 |
 | `bat.fiche.moins_un.a11y` | lecteur d'écran | Retirer un cycle pour corriger une erreur |
 | `bat.fiche.cycle_note` | confirmation | Cycle {n} noté |

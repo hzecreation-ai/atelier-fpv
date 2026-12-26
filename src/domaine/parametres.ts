@@ -156,6 +156,9 @@ export const DEBUT_NUMERO_BATTERIE = 'B-';
 /** Nombre maximal de batteries ajoutées en une fois [P] (BAT-1) : au-delà, on ajoute une autre série. */
 export const BATTERIES_PAR_AJOUT_MAX = 20;
 
+/** Tension au repos d'un élément la plus haute acceptée [P] (BAT-3) : au-dessus, c'est celle de toute la batterie. */
+export const TENSION_REPOS_ELEMENT_MAX_V = 4.5;
+
 // --- Compatibilité (ticket 004, besoins CAL-5) ---
 
 /**

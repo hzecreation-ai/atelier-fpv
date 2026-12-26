@@ -24,7 +24,8 @@ type Gere = 'id' | 'etat' | 'chargee_depuis' | 'cree_le' | 'modifie_le';
 export type NouvelleBatterie = Saisie<Omit<Batterie, Gere>>;
 /** Ni `code` (collé sur la batterie), ni état ou charge (opérations dédiées, avec historique). */
 export type ChangementsBatterie = Partial<Omit<Batterie, Gere | 'code'>>;
-export type BatterieAvecCycles = Batterie & { nombre_cycles: number };
+/** `dernier_cycle_le` : date du dernier cycle compté, `null` s'il n'y en a pas. */
+export type BatterieAvecCycles = Batterie & { nombre_cycles: number; dernier_cycle_le: string | null };
 /** Batterie à l'état inconnu : de quoi la nommer à l'écran, et ne reprendre ni son numéro ni son code. */
 export type BatterieIllisible = LigneIllisible & Pick<BatterieAvecCycles, 'numero' | 'code' | 'cree_le' | 'chargee_depuis' | 'nombre_cycles'>;
 export interface LectureBatteries {
@@ -84,14 +85,16 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
      * Une batterie à l'état inconnu est rendue dans `illisibles` : l'écran doit la signaler.
      */
     async lister(): Promise<LectureBatteries> {
-      const brutes = await base.lire<Record<string, ValeurSql> & BatterieIllisible>(
+      const brutes = await base.lire<Record<string, ValeurSql> & BatterieIllisible & Pick<BatterieAvecCycles, 'dernier_cycle_le'>>(
         `SELECT batterie.*,
-           (SELECT COUNT(*) FROM cycle WHERE batterie_id = batterie.id AND annule = 0) AS nombre_cycles
+           (SELECT COUNT(*) FROM cycle WHERE batterie_id = batterie.id AND annule = 0) AS nombre_cycles,
+           (SELECT MAX(date) FROM cycle WHERE batterie_id = batterie.id AND annule = 0) AS dernier_cycle_le
          FROM batterie ORDER BY cree_le, rowid`,
       );
       const { lignes, illisibles } = decoderLignes(brutes, (brute) => ({
         ...decoderLigne(TABLE, brute),
         nombre_cycles: brute.nombre_cycles,
+        dernier_cycle_le: brute.dernier_cycle_le,
       }));
       const parId = new Map(brutes.map((brute) => [brute.id, brute]));
       return {
