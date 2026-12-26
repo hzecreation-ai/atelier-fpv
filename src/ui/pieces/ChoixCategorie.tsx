@@ -44,7 +44,7 @@ export function ChoixCategorie({ categorie, onChange, erreur }: Props) {
       {erreur !== undefined && <MessageChamp texte={erreur} />}
       {ouvert && (
         <Groupe>
-          <View accessibilityRole="radiogroup">
+          <View accessibilityRole="radiogroup" accessibilityLabel={libelle}>
             {ORDRE_CATEGORIES.map((choix, index) => (
               <LigneChoix
                 key={choix}

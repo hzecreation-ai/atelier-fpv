@@ -564,7 +564,8 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 ### Accessibilité de tous les écrans (ticket 033)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/ui/accessibilite.test.tsx` | chaque écran de `app/` et ses états utiles, vraie appli, en nuit police × 1 et en terrain police × 2 : contrastes, zones de 48, noms, rôles et états, icônes muettes, titre, texte tronqué lu en entier, couleur jamais seule. `it.failing` : BUG-034 et BUG-036 |
+| `tests/ui/accessibilite.test.tsx` | chaque écran de `app/` et ses états utiles, vraie appli, en nuit police × 1 et en terrain police × 2 : contrastes, zones de 48, noms, rôles et états, icônes muettes, titre, texte tronqué lu en entier, couleur jamais seule, groupes de choix nommés (BUG-036), écart de BUG-034 |
+| `tests/i18n/textes-lus.test.ts` | BUG-036 : le nom lu de « +1 cycle », « -1 » et « Voir ce build » commence par le texte affiché |
 | `tests/ui/numero-insecable.test.tsx`, `src/ui/textes.test.ts` | BUG-035 : numéro insécable à l'écran ; ordinaire dans ce qui est lu, tapé, enregistré, exporté et imprimé ; loupe absente d'un petit écran en police agrandie |
 | `src/ui/theme/agrandissement.test.ts` | BUG-035 : plafond des titres, ordre des tailles de × 1 à × 3,5 |
 | `tests/ui/audit-accessibilite.ts` | les règles elles-mêmes, `auditer(racine, apparence)`, utilisables dans un autre test |

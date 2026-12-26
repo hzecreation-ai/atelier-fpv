@@ -350,9 +350,10 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.fiche.cycles` | compteur | Cycles |
 | `bat.fiche.dernier_cycle` | sous le compteur | Dernier cycle : {date} |
 | `bat.fiche.bouton_cycle` | gros bouton | +1 cycle |
-| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran ; singulier (PO, 2026-12-26) | Ajouter un cycle. Batterie {nom}, {n} cycle. / Ajouter un cycle. Batterie {nom}, {n} cycles. |
+| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran ; singulier (PO, 2026-12-26) ; texte affiché d'abord (chef de projet, 2026-12-26) | +1 cycle. Batterie {nom}, {n} cycle. / +1 cycle. Batterie {nom}, {n} cycles. |
 | `bat.fiche.moins_un` | bouton | -1 |
-| `bat.fiche.moins_un.a11y` | lecteur d'écran | Retirer un cycle pour corriger une erreur |
+| `bat.fiche.moins_un.a11y` | lecteur d'écran (chef de projet, 2026-12-26) | -1, retirer un cycle pour corriger une erreur |
+| `build.comparer.voir.a11y` | lecteur d'écran (chef de projet, 2026-12-26) | Voir ce build : {nom} |
 | `bat.fiche.cycle_note` | confirmation | Cycle {n} noté |
 | `bat.fiche.erreur_cycle` | confirmation, échec | Le cycle n'a pas été noté. Réessaie. |
 | `bat.fiche.facultatif` | section | Facultatif |

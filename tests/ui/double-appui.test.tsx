@@ -133,8 +133,8 @@ const CAS: Record<string, Cas> = {
   'Validation, choisir': { depuis: () => `${leBuild()}/valider`, preparer: pieceDisparue, sur: /^Choisir : .*récepteur/i, vers: () => `${leBuild()}/choisir/recepteur` },
   'Validation, alertes': { depuis: () => `${leBuild()}/valider`, sur: quad.valider.voir_alertes, vers: () => `${leBuild()}/resultats` },
   'Comparaison, changer': { depuis: () => `${leBuild()}/comparer/${ids.autre}`, sur: 'Bravo, changer de build', vers: () => `${leBuild()}/comparer` },
-  'Comparaison, résultats de ce build': { depuis: () => `${leBuild()}/comparer/${ids.autre}`, sur: 'Voir les résultats de Alpha', vers: () => `${leBuild()}/resultats` },
-  'Comparaison, résultats de l’autre': { depuis: () => `${leBuild()}/comparer/${ids.autre}`, sur: 'Voir les résultats de Bravo', vers: () => `/build/${ids.autre}/resultats` },
+  'Comparaison, résultats de ce build': { depuis: () => `${leBuild()}/comparer/${ids.autre}`, sur: 'Voir ce build : Alpha', vers: () => `${leBuild()}/resultats` },
+  'Comparaison, résultats de l’autre': { depuis: () => `${leBuild()}/comparer/${ids.autre}`, sur: 'Voir ce build : Bravo', vers: () => `/build/${ids.autre}/resultats` },
   'Quad, pièce': { depuis: leQuad, sur: /^FC, /, vers: () => '/quad/*/piece/*' },
   'Pièce d’un quad, remplacer': { depuis: leQuad, avant: [/^FC, /], sur: quad.remplacer.fc, vers: () => `${leQuad()}/choisir/fc` },
   'Pièce d’un quad, corriger': { depuis: leQuad, avant: [/^FC, /], sur: quad.piece.corriger, vers: () => `${leQuad()}/corriger/*` },
@@ -225,10 +225,10 @@ describe('même page déjà ouverte plus bas : rien ne se perd, chaque retour mo
     const { rendu, chemins } = await suivre(`${leBuild()}/resultats`, [
       [build.comparer, `${leBuild()}/comparer`],
       [/^Bravo, /, `${leBuild()}/comparer/${ids.autre}`],
-      ['Voir les résultats de Bravo', `${autre}/resultats`],
+      ['Voir ce build : Bravo', `${autre}/resultats`],
       [build.comparer, `${autre}/comparer`],
       [/^Alpha, /, `${autre}/comparer/${ids.build}`],
-      ['Voir les résultats de Alpha', `${leBuild()}/resultats`],
+      ['Voir ce build : Alpha', `${leBuild()}/resultats`],
     ]);
     // Une page par étape, sauf le choix du build : la comparaison prend sa place.
     const attendus = chemins.slice(0, -1).filter((chemin) => !chemin.endsWith('/comparer')).reverse();

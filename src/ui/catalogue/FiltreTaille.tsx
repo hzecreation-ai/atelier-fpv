@@ -44,7 +44,7 @@ export function FiltreTaille({ taille, onChangeTaille, children }: Props) {
       </View>
       {ouvert && (
         <Groupe>
-          <View accessibilityRole="radiogroup">
+          <View accessibilityRole="radiogroup" accessibilityLabel={texte}>
             {taillesProposees(taille).map((choix, index) => (
               <LigneChoix
                 key={choix}

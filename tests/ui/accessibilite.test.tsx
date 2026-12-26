@@ -125,8 +125,7 @@ describe.each(FORMATS)('%s, largeur %i, police × %i', (apparence, width, fontSc
   );
 });
 
-// À passer en `it` avec la correction de chaque bug.
-describe('défauts connus', () => {
+describe('défauts corrigés', () => {
   const etatDe = (ecran: string, nom: string) => ECRANS[ecran]!.find((etat) => etat.nom === nom)!;
 
   it('BUG-034 : « Choisir » et « Retirer du build » restent à 8 au moins l’un de l’autre, même l’un sous l’autre', async () => {
@@ -135,7 +134,7 @@ describe('défauts connus', () => {
     expect(Number(rowGap ?? gap ?? 0)).toBeGreaterThanOrEqual(8);
   });
 
-  it.failing.each([
+  it.each([
     ['(onglets)/batteries', 'rappels coupés, tri ouvert'],
     ['(onglets)/plus/index', 'rempli'],
     ['(onglets)/plus/sauvegarde', 'rempli'],
@@ -145,7 +144,15 @@ describe('défauts connus', () => {
   ])('BUG-036 : les choix de %s (%s) forment un groupe nommé', async (ecran, nom) => {
     await montrer(etatDe(ecran, nom), 'nuit');
     const groupes = screen.root!.queryAll(({ props }) => props.accessibilityRole === 'radiogroup');
-    if (groupes.length === 0) return; // Écran mal ouvert : `it.failing` le signale.
+    expect(groupes.length).toBeGreaterThan(0);
     expect(groupes.map(({ props }) => props.accessibilityLabel ?? '')).not.toContain('');
+  });
+
+  it('BUG-036 : l’échec de la lecture est annoncé quand il remplace l’écran', async () => {
+    const annoncer = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear();
+    await montrer(etatDe('(onglets)/batteries', 'erreur'), 'nuit');
+    const texte = screen.getAllByRole('header').at(-1)!.props.children;
+    expect(texte).toMatch(/batteries/);
+    expect(annoncer.mock.calls.filter(([dit]) => dit === texte)).toHaveLength(1);
   });
 });

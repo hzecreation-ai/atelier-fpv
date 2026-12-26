@@ -76,6 +76,11 @@ export function auditer(racine: Element, apparence: Apparence): string[] {
       if (role(e) === 'tab' && typeof etat.selected !== 'boolean') signaler('onglet sans état');
       if (role(e) === 'radio' && !parents(e).some((p) => role(p) === 'radiogroup')) signaler('choix hors d’un groupe');
     }
+    if (role(e) === 'radiogroup') {
+      if (!MOT.test(String(e.props.accessibilityLabel ?? ''))) signaler('groupe de choix sans nom');
+      // Il cacherait les choix eux-mêmes au lecteur d'écran.
+      if (estLu(e)) signaler('groupe de choix lu d’un bloc');
+    }
     if (e.type === 'Image' && !cache && e.props.accessible !== false && !e.props.accessibilityLabel && !parents(e).some(estLu)) {
       signaler('image sans nom');
     }

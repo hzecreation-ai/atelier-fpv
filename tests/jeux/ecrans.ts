@@ -104,7 +104,7 @@ export const ECRANS: Readonly<Record<string, readonly EtatEcran[]>> = {
     { nom: 'illisible', adresse: ({ illisible }) => `/batteries/${illisible}/etat` },
   ],
   'batteries/[id]/index': [
-    { nom: 'cycle noté', adresse: ({ bonne }) => `/batteries/${bonne}`, gestes: [appui('Ajouter un cycle')] },
+    { nom: 'cycle noté', adresse: ({ bonne }) => `/batteries/${bonne}`, gestes: [appui('+1 cycle')] },
     { nom: 'à surveiller', adresse: ({ surveillee }) => `/batteries/${surveillee}` },
     { nom: 'gonflée', adresse: ({ gonflee }) => `/batteries/${gonflee}` },
     { nom: 'retirée', adresse: ({ retiree }) => `/batteries/${retiree}` },

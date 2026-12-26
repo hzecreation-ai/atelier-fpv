@@ -32,7 +32,7 @@ const { bat, commun } = fr;
 const { fiche } = bat;
 const MINUTES = `${fiche.duree}, ${fiche['duree.minutes']}`;
 const SECONDES = `${fiche.duree}, ${fiche['duree.secondes']}`;
-const PLUS = /^Ajouter un cycle/;
+const PLUS = /^\+1 cycle/;
 const MOINS = fiche['moins_un.a11y'];
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 const bouton = (nom: string | RegExp) => screen.findByRole('button', { name: nom });

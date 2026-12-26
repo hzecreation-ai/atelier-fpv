@@ -42,7 +42,7 @@ export function OutilsListe({ tri, onChangeTri, onAjouter }: Props) {
       </View>
       {ouvert && (
         <Groupe>
-          <View accessibilityRole="radiogroup">
+          <View accessibilityRole="radiogroup" accessibilityLabel={texte}>
             {TRIS_BATTERIES.map((choix, index) => (
               <LigneChoix
                 key={choix}

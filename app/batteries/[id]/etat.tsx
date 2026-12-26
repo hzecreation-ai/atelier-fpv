@@ -63,7 +63,7 @@ export default function EtatDeBatterie() {
         />
       }
     >
-      {enErreur && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
+      {enErreur && <ErreurLecture muette cle="bat.liste.erreur" onReessayer={recharger} />}
       {trouvee && lues && (
         <Contenu
           batterie={trouvee}
@@ -154,7 +154,7 @@ function Contenu({ batterie: { id, numero: numeroSaisi, chargee_depuis }, etat, 
           <Texte>{t('bat.illisible.texte')}</Texte>
         </View>
       )}
-      <View accessibilityRole="radiogroup" onLayout={({ nativeEvent }) => void (places.current.groupe = nativeEvent.layout.y)}>
+      <View accessibilityRole="radiogroup" accessibilityLabel={t('bat.etat.titre')} onLayout={({ nativeEvent }) => void (places.current.groupe = nativeEvent.layout.y)}>
         {ETATS_BATTERIE.map((choix, index) => (
           <View
             key={choix}

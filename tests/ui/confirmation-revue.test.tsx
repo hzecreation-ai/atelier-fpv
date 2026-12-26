@@ -82,7 +82,7 @@ describe('hauteur du bouton fixe', () => {
 
   it('batterie, après un cycle : au-dessus de « Scanner la suivante », encore au retour de « État »', async () => {
     await ouvrirEcran(`/batteries/${ids.batterie}`);
-    await fireEvent.press(await screen.findByRole('button', { name: /^Ajouter un cycle/ }));
+    await fireEvent.press(await screen.findByRole('button', { name: /^\+1 cycle/ }));
     await mesurerPied('Scanner la suivante', 150);
     await fireEvent.press(await screen.findByRole('button', { name: /^État/ }));
     await screen.findByText('Gonflée');

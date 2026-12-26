@@ -229,7 +229,7 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 | `build.comparer.poids` | bande | Poids total, avec batterie |
 | `build.comparer.non_calcule` | temps sans valeur | Non calculé |
 | `build.comparer.voir` | sous chaque colonne | Voir ce build |
-| `build.comparer.voir.a11y` | lecteur d'écran | Voir les résultats de {nom} |
+| `build.comparer.voir.a11y` | lecteur d'écran (BUG-036, 2026-12-26) | Voir ce build : {nom} |
 | `build.comparer.vide` | un seul build | Il te faut un deuxième build pour comparer. Duplique celui-ci, puis change une pièce de la copie. |
 | `build.comparer.dupliquer` | bouton | Dupliquer ce build |
 | `build.comparer.changer.a11y` (ajout accepté par le PO) | lecteur d'écran, nom en tête | {nom}, changer de build |

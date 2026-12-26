@@ -36,7 +36,7 @@ export function ChoixType({ chimie, onChange, connu, filet, discret }: Props) {
       <Texte variante="petit" couleur="texte2">
         {libelle}
       </Texte>
-      <View accessibilityRole="radiogroup">
+      <View accessibilityRole="radiogroup" accessibilityLabel={libelle}>
         {(connu ? CHIMIES_BATTERIE : CHOIX).map((choix, index) => (
           <LigneChoix
             key={choix ?? 'inconnu'}

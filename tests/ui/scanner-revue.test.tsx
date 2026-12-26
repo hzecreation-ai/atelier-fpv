@@ -41,7 +41,7 @@ jest.mock('expo-camera', () => {
 const { bat, commun } = fr;
 const { fiche } = bat;
 const SCANNER = '/batteries/scanner';
-const PLUS = /^Ajouter un cycle/;
+const PLUS = /^\+1 cycle/;
 const MINUTES = `${fiche.duree}, ${fiche['duree.minutes']}`;
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 const bouton = (nom: string | RegExp) => screen.findByRole('button', { name: nom });

@@ -35,7 +35,7 @@ export default function Plus() {
           <Texte variante="petit" couleur="texte2">
             {t('reglages.apparence.titre')}
           </Texte>
-          <View accessibilityRole="radiogroup">
+          <View accessibilityRole="radiogroup" accessibilityLabel={t('reglages.apparence.titre')}>
             {APPARENCES.map((choix, index) => (
               <LigneChoix
                 key={choix}

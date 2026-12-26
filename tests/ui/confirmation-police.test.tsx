@@ -31,7 +31,7 @@ const bandeau = (texte: string) => screen.findByLabelText(texte);
 const affiche = async (texte: string) => enEspacesSimples(String((await bandeau(texte)).props.children));
 const bas = async (texte: string) => styleDe((await bandeau(texte)).parent!).bottom;
 const appuyer = async (name: string | RegExp) => fireEvent.press(await screen.findByRole('button', { name }));
-const plusUn = () => appuyer(/cycle\. Batterie|cycles\. Batterie|^Ajouter un cycle/);
+const plusUn = () => appuyer(/^\+1 cycle/);
 
 const nombreCycles = async () => (await depots.batteries.lister()).lignes[0].nombre_cycles;
 

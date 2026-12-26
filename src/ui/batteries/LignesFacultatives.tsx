@@ -132,7 +132,7 @@ export function LignesFacultatives({ ref, cycle, quads, onMontrer }: Props) {
             onPress={() => (ouverts.includes('quad') ? fermer('quad') : ouvrir('quad'))}
           />
           {ouverts.includes('quad') && (
-            <View accessibilityRole="radiogroup">
+            <View accessibilityRole="radiogroup" accessibilityLabel={t('bat.fiche.quad')}>
               {[{ id: undefined, nom: t('bat.fiche.quad.aucun') }, ...quads].map(({ id, nom }) => (
                 <LigneChoix
                   key={id ?? 'aucun'}

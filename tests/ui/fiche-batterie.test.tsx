@@ -104,7 +104,7 @@ describe('fiche', () => {
     expect(screen.getByLabelText('1 cycle')).toBeTruthy();
     expect(boutons()).toEqual([
       bat.liste.titre, fr.apparence['terrain.a11y'], bat.fiche['menu.a11y'],
-      'Ajouter un cycle. Batterie B-03, 1 cycle.', bat.fiche['moins_un.a11y'],
+      '+1 cycle. Batterie B-03, 1 cycle.', bat.fiche['moins_un.a11y'],
       bat.stockage.marquee_stockage, `${bat.etat.titre}, ${bat.etat.bonne}`, bat.ri.titre, bat.fiche.caracteristiques,
     ]);
     for (const b of screen.getAllByRole('button')) {

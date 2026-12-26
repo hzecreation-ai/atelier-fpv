@@ -36,7 +36,7 @@ const HIER = new Date(Date.now() - 24 * 3_600_000).toISOString();
 const MINUTES = `${fiche.duree}, ${fiche['duree.minutes']}`;
 const SECONDES = `${fiche.duree}, ${fiche['duree.secondes']}`;
 const TENSION = `${fiche.tension_repos}, ${fiche['tension_repos.unite']}`;
-const PLUS = /^Ajouter un cycle/;
+const PLUS = /^\+1 cycle/;
 const MOINS = fiche['moins_un.a11y'];
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 let replanifier: jest.SpyInstance;
@@ -89,7 +89,7 @@ describe('« +1 cycle »', () => {
     await ajouterCycles(id, 42);
     await donnees.depots.batteries.marquerChargee(id, HIER);
     await ouvrir(id);
-    const plus = await bouton('Ajouter un cycle. Batterie B-07, 42 cycles.');
+    const plus = await bouton('+1 cycle. Batterie B-07, 42 cycles.');
     expect(styleDe(plus).minHeight).toBe(112);
     expect(screen.queryByText(fiche.quad)).toBeNull();
     expect(screen.queryByText(fiche.duree)).toBeNull();

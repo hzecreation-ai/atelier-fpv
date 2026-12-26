@@ -55,7 +55,7 @@ export function BlocRappel({ etat, recharger }: { etat: EtatSauvegarde; recharge
     <View style={stylesPage.boutons}>
       <TitreBloc texte={t('sauvegarde.rappel.titre')} />
       <Groupe>
-        <View accessibilityRole="radiogroup">
+        <View accessibilityRole="radiogroup" accessibilityLabel={t('sauvegarde.rappel.titre')}>
           {CHOIX.map((valeur, index) => (
             <LigneChoix
               key={valeur}

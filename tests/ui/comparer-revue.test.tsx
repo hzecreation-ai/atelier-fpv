@@ -207,7 +207,7 @@ it('build changé pendant qu’on regarde ses pièces : la comparaison revient �
   await titre(textes['comparer.titre']);
   const poids = () => lectures().find((x) => x.startsWith('Poids total, avec batterie, Bravo'));
   const avant = poids();
-  await appuyer('Voir les résultats de Bravo');
+  await appuyer('Voir ce build : Bravo');
   await titre('Bravo');
   await donnees.depots.builds.poserPiece(b, { role: 'divers', libelle_divers: 'Lest', poids_divers_g: 100, quantite: 1 });
   await donnees.depots.builds.modifier(b, { nom: 'Delta' });
@@ -215,7 +215,7 @@ it('build changé pendant qu’on regarde ses pièces : la comparaison revient �
   await waitFor(() => expect(enTete()).toEqual(['Alpha', 'Delta']));
   expect(avant).toContain('532,2 grammes');
   expect(lectures().find((x) => x.startsWith('Poids total, avec batterie, Delta'))).toContain('632,2 grammes');
-  await appuyer('Voir les résultats de Delta');
+  await appuyer('Voir ce build : Delta');
   await titre('Delta');
   await donnees.depots.builds.supprimer(b);
   await act(async () => router.back());
@@ -272,7 +272,7 @@ it('« La garder », touché dans les résultats : la réserve quitte la compara
   await appuyer(/^Alpha, /);
   await titre(textes['comparer.titre']);
   expect(reserves()).toBe(1);
-  await appuyer('Voir les résultats de Bravo');
+  await appuyer('Voir ce build : Bravo');
   await appuyer(cal.poussee.garder);
   await waitFor(() => expect(screen.queryByText(cal.poussee.saisie_a_verifier)).toBeNull());
   await act(async () => router.back());

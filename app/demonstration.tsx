@@ -73,6 +73,7 @@ export default function Demonstration() {
       />
 
       <ControleSegmente
+        libelle={t('cal.style_vol.a11y')}
         choix={STYLES_VOL.map((valeur) => ({ valeur, texte: t(`cal.style_vol.${valeur}`) }))}
         valeur={styleVol}
         onChangeValeur={setStyleVol}

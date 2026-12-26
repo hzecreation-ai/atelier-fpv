@@ -210,7 +210,7 @@ describe('ce qui manque', () => {
       'Compatibilité, Bravo, 5 non vérifiés',
     ]);
     expect(lu()).not.toMatch(/3 contrôles OK/);
-    await appuyer('Voir les résultats de Bravo');
+    await appuyer('Voir ce build : Bravo');
     await titre('Bravo');
     await appuyer(cal.bouton.choisir_pieces);
     expect(await screen.findByRole('button', { name: /^Choisir : (hélices|Hélices)/ })).toBeTruthy();
@@ -233,11 +233,11 @@ describe('ce qui manque', () => {
       await appuyer(textes.menu.a11y);
       await appuyer(textes.comparer);
       await appuyer(new RegExp(`^${vers}, `));
-      await appuyer(`Voir les résultats de ${vers}`);
+      await appuyer(`Voir ce build : ${vers}`);
       await titre(vers);
       await appuyer(cal.nav.pieces);
       await screen.findByRole('button', { name: textes.menu.a11y });
-      expect(screen.queryByRole('button', { name: `Voir les résultats de ${de}` })).toBeNull();
+      expect(screen.queryByRole('button', { name: `Voir ce build : ${de}` })).toBeNull();
     };
     await appuyer(/^Alpha, /);
     // D'un build à l'autre, puis retour au premier : la pile grandit, le téléphone la remonte sans boucle.
@@ -270,7 +270,7 @@ describe('ce qui manque', () => {
 
   it('le bouton du téléphone ramène des résultats à la comparaison', async () => {
     await comparer(await creer('Alpha', SIX_S), await creer('Bravo', INCOMPLET));
-    await appuyer('Voir les résultats de Alpha');
+    await appuyer('Voir ce build : Alpha');
     await titre('Alpha');
     await act(async () => router.back());
     await titre(textes['comparer.titre']);
