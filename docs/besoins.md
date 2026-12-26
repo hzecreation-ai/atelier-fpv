@@ -227,8 +227,10 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | 4 et 8, S de la batterie inconnu ou pas de batterie | courant du moteur | alerte possible, jamais un OK : `cal.esc.non_verifie_s` |
 | 4 et 8, hélice du build ou de l'essai incomplète | essai peut-être fait avec la même hélice, et assez fort pour contredire la valeur retenue (ticket 038) | alerte possible, jamais un OK |
 | 4 et 8, courant pris sur la fiche, hélice peut-être plus gourmande [P] (BUG-007) | aucun essai au S du build ou plus n'égale ou ne dépasse l'hélice à la fois en diamètre, en pas et en pales | OK seulement si l'ESC ou la batterie convient aussi à un courant prudent : essai le plus fort × 1,2 par pale de plus × (rapport des diamètres)³ × rapport des pas (au plus 1,25 sous 2 pouces). Sinon non vérifié, `non_verifie_helice` |
+| | moteur sans essai utilisable, hélice au-dessus du diamètre maximal de sa plus grande taille annoncée : 1,4 pouce (65 mm), 1,8 (75 mm), 2,1, 2,6, 3,1, 3,7 et 5,3 (2 à 5 pouces) [P] (BUG-023) | alerte possible, jamais un OK : `non_verifie_helice_grande`. Diamètre inconnu : les tailles de l'hélice le remplacent, une seule qui convient suffit |
+| | moteur sans essai utilisable ni taille annoncée (pièce du pilote) [P] (BUG-023) | OK gardé, avec la remarque `cal.esc.source_fiche_sans_taille` |
 | | moteur sans aucun essai, plus de 3 pales | même principe : fiche × 1,2 par pale au-dessus de 3 |
-| | dimension de l'hélice inconnue (sans aucun essai : seulement les pales) | non vérifié, `cal.helice.non_comparable` |
+| | dimension de l'hélice inconnue (sans aucun essai : les pales, et le diamètre si l'hélice n'a pas de taille annoncée et le moteur en a une) | non vérifié, `cal.helice.non_comparable` |
 | | aucune hélice choisie | alerte possible, jamais un OK : `cal.helice.a_choisir` |
 | | un essai du moteur, à n'importe quel S, sans aucun courant lisible | alerte possible, jamais un OK |
 | 4 et 8, profil d'hélice différent de celui de l'essai [P] (048) | hélice classique et essai 3D, ou l'inverse | compte comme un essai avec une autre hélice : peut relever le courant de la fiche, jamais donner un OK ; ignoré par le courant prudent |

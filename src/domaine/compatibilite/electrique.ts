@@ -28,6 +28,7 @@ import {
   manquant,
   message,
   type MessageControle,
+  type Niveau,
   type NiveauAlerte,
   nommer,
   resumer,
@@ -35,10 +36,16 @@ import {
 } from './resultat';
 import { enMm, enPouces, tailleHelice_mm } from './taille-helice';
 
-/** Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). */
-function sourceCourant({ source }: CourantMaxMoteur): MessageControle[] {
+/**
+ * Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). Un « ok » dit aussi
+ * que la taille d'hélice prévue pour le moteur est inconnue (PO, BUG-023).
+ */
+function sourceCourant(build: BuildResolu, { source, courant_a }: CourantMaxMoteur, niveau: Niveau): MessageControle[] {
   if (source === 'tableau') {
     return [];
+  }
+  if (source === 'fiche' && niveau === 'ok' && courantPrudent(build, courant_a).moteurSansTaille) {
+    return [message('cal.esc.source_fiche_sans_taille')];
   }
   return [message(source === 'fiche' ? 'cal.esc.source_fiche' : 'cal.esc.source_partielle')];
 }
@@ -76,15 +83,16 @@ export function controlerEsc(build: BuildResolu): Verdict {
  * 2. aucune hélice choisie : le courant des moteurs dépend d'elle ;
  * 3. courant du moteur pas assez sûr ;
  * 4. courant pris sur la fiche, et hélice de vol 3D sans essai 3D (ticket 048) ;
- * 5. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais.
- * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication ; 2, 4 et 5 n'y ajoutent rien.
+ * 5. courant pris sur la fiche, sans essai utilisable, et hélice plus grande que celles prévues pour le moteur (BUG-023) ;
+ * 6. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais.
+ * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication ; 2, 4, 5 et 6 n'y ajoutent rien.
  * `convient` : la pièce supporte-t-elle ce courant, pour un moteur ?
  */
 function refuserOk(
   build: BuildResolu,
   courant: CourantMaxMoteur,
   convient: (moteur_a: number) => boolean,
-  textes: { courantIncertain: MessageControle; helice: MessageControle },
+  textes: { courantIncertain: MessageControle; helice: MessageControle; heliceGrande: MessageControle },
 ): Verdict | undefined {
   const refus = (texte: MessageControle, manquants: readonly DonneeControle[] = []): Verdict =>
     ({ niveau: 'non_verifie', message: texte, manquants });
@@ -104,12 +112,15 @@ function refuserOk(
   if (!uneBatterie || courant.source !== 'fiche') {
     return undefined;
   }
-  const { courant_a, dimensionsManquantes, sansEssai3d } = courantPrudent(build, courant.courant_a);
+  const { courant_a, dimensionsManquantes, sansEssai3d, heliceTropGrande } = courantPrudent(build, courant.courant_a);
   if (sansEssai3d) {
     return refus(message('cal.helice.non_comparable_3d'));
   }
   if (dimensionsManquantes.length > 0) {
     return refus(message('cal.helice.non_comparable'), dimensionsManquantes.map((donnee) => manquant('helice', helice, donnee)));
+  }
+  if (heliceTropGrande) {
+    return refus(textes.heliceGrande);
   }
   return convient(courant_a) ? undefined : refus(textes.helice);
 }
@@ -136,12 +147,13 @@ function comparerEsc(build: BuildResolu): Verdict {
     ? refuserOk(build, courant, avecMarge, {
         courantIncertain: message('cal.esc.non_verifie'),
         helice: message('cal.esc.non_verifie_helice', { esc: esc_a, moteur: moteur_a }),
+        heliceGrande: message('cal.esc.non_verifie_helice_grande', { esc: esc_a, moteur: moteur_a }),
       })
     : undefined;
   return refus ?? {
     niveau,
     message: message(`cal.esc.${niveau}`, { esc: esc_a, moteur: moteur_a }),
-    complements: sourceCourant(courant),
+    complements: sourceCourant(build, courant, niveau),
   };
 }
 
@@ -418,6 +430,7 @@ function comparerDecharge(build: BuildResolu): Verdict {
     ? refuserOk(build, courant, convient, {
         courantIncertain: message('cal.decharge.non_verifie'),
         helice: message('cal.decharge.non_verifie_helice', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
+        heliceGrande: message('cal.decharge.non_verifie_helice_grande', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
       })
     : undefined;
   const insuffisante = chimieDuBuild(build) === 'li_ion' ? 'cal.decharge.insuffisante_li_ion' : 'cal.decharge.insuffisante';
@@ -426,6 +439,6 @@ function comparerDecharge(build: BuildResolu): Verdict {
     message: message(suffisante ? 'cal.decharge.ok' : insuffisante, {
       batterie_a, moteurs_a, capacite_mah, c, nombre: NOMBRE_MOTEURS,
     }),
-    complements: sourceCourant(courant),
+    complements: sourceCourant(build, courant, suffisante ? 'ok' : 'orange'),
   };
 }

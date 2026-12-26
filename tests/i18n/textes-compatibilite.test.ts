@@ -12,7 +12,7 @@ import { decouperMessage, parlePieceChoisie, PHRASES_VISIBLES, preparerCompatibi
 
 import { buildComplet, tableau } from '../jeux/builds';
 import { enEspacesSimples } from '../jeux/textes';
-import { avecBatteries, buildCompatible } from '../jeux/compatibilite';
+import { avecBatteries, avecTailles, buildCompatible } from '../jeux/compatibilite';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
@@ -50,6 +50,8 @@ const BUILDS = {
     moteur: { poussee: [tableau(5.1, 3.6, 3, 6, null)], courant_max_a: undefined }, esc: { courant_continu_a: 8 },
   }),
   helicePlusGourmande: buildCompatible({ helice: { pales: 4 }, moteur: { courant_max_a: 40 }, esc: { courant_continu_a: 50 }, batterie: { c: 130 } }),
+  heliceTropGrande: avecTailles(buildCompatible({ moteur: { courant_max_a: 40, poussee: undefined } }), { moteur: ['3po', '3.5po'] }),
+  moteurSansTaille: buildCompatible({ moteur: { courant_max_a: 40, poussee: undefined } }),
   sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
   helice3d: buildCompatible({ helice: { profil_3d: true } }),
@@ -185,6 +187,9 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
 
   it.each([
     ['cal.esc.rouge', /casse de l'ESC\.$/, /^Choisis un ESC/],
+    ['cal.esc.non_verifie_helice_grande', /Le moteur peut aussi trop chauffer\.$/, /^L'ESC .*avec la tienne\.$/],
+    ['cal.decharge.non_verifie_helice_grande', /Ta batterie risque alors de trop chauffer\.$/, /^Elle annonce environ .*avec la tienne\.$/],
+    ['cal.esc.source_fiche_sans_taille', /^Courant moteur .*demande plus de courant\.$/, /^$/],
     ['cal.kv.orange', /moteur ou de l'ESC\.$/, /^Vérifie/],
     ['cal.kv.orange_plus_petite', /Risque de surchauffe du moteur ou de l'ESC\.$/, /^Vérifie/],
     ['cal.kv.rouge_plus_petite', /casse du moteur ou de l'ESC\.$/, /^Ce moteur/],
@@ -270,6 +275,15 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     }
     for (const dimension of ['diametre_po', 'pas_po', 'pales'] as const) {
       expect(fr.cal.donnee[dimension]).toBe(fr.cal.manquant[dimension]);
+    }
+  });
+
+  it('les 3 textes du BUG-023 sont repris mot pour mot', () => {
+    const bug = readFileSync(`${process.cwd()}/docs/tickets/BUG-023-helice-trop-grande-sans-essai.md`, 'utf8');
+    const nouveaux = [...bug.matchAll(/^\| `cal\.(\w+)\.(\w+)` \| (.*) \|\r?$/gm)];
+    expect(nouveaux).toHaveLength(3);
+    for (const [, bloc, nom, texte] of nouveaux) {
+      expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
     }
   });
 

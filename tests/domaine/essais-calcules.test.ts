@@ -4,6 +4,9 @@
  * Les tableaux courts (2 points) sont réunis par moteur : un par un, ils ne prouvent rien.
  */
 import { chargerCatalogue } from '@/catalogue/chargeur';
+import { rapportPousseePoids } from '@/domaine/calcul/rapport';
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 
 interface Essai {
   helice: string;
@@ -68,14 +71,8 @@ function essaisCalcules(moteurs: Moteurs): string[] {
   return [...new Set([...entreMoteurs, ...entreTableaux])].sort();
 }
 
-/** Signalés au 050, en attente du PO. À vider : ne rien y ajouter sans décision écrite. */
-const EN_ATTENTE_DU_PO = [
-  // Poussées de 16 à 123 g, au gramme près : l'arrondi peut aussi l'expliquer.
-  'moteur-rcinpower-gts-v3-0802-22000kv / moteur-rcinpower-gts-v3-0802-25000kv',
-  'moteur-rcinpower-gts-v3-0802-22000kv / moteur-rcinpower-gts-v3-0802-27000kv',
-  'moteur-rcinpower-gts-v3-0802-25000kv / moteur-rcinpower-gts-v3-0802-27000kv',
-  'moteur-rcinpower-gts-v3-1003-18000kv / moteur-rcinpower-gts-v3-1003-22000kv',
-];
+/** Paires signalées, en attente du PO. Vidée au BUG-021 : ne rien y ajouter sans décision écrite. */
+const EN_ATTENTE_DU_PO: readonly string[] = [];
 
 it('aucun essai du catalogue n’est calculé à partir d’un autre', () => {
   const moteurs = Object.fromEntries(
@@ -88,7 +85,8 @@ it('aucun essai du catalogue n’est calculé à partir d’un autre', () => {
         : [],
     ),
   );
-  expect(Object.keys(moteurs).length).toBeGreaterThan(100);
+  // Garde contre une lecture vide, pas un compte : loin du nombre réel, pour ne pas échouer à chaque retrait.
+  expect(Object.keys(moteurs).length).toBeGreaterThan(50);
   expect(essaisCalcules(moteurs).filter((paire) => !EN_ATTENTE_DU_PO.includes(paire))).toEqual([]);
 });
 
@@ -134,4 +132,62 @@ it('un vrai essai n’est pas pris pour un calcul : poussée proportionnelle par
     return [{ helice: 'x', s: 6, points: t.points.map((q) => [q.gaz_pct, q.poussee_g, q.courant_a] as const) }];
   };
   expect(essaisCalcules({ c206: reel('moteur-axisflying-c206-v1-1960kv', 3.5), p2207: reel('moteur-t-motor-p2207-v3-1750kv', 5.1) })).toEqual([]);
+});
+
+// BUG-021 : essais à plein gaz proportionnels d'un KV à l'autre, courant maximal compris. Ne pas les remettre sans mesure indépendante.
+const gtsV3 = (nom: string) => {
+  const p = chargerCatalogue().pieceParId(`moteur-rcinpower-gts-v3-${nom}`);
+  if (p?.categorie !== 'moteur') throw new Error(`Moteur absent : ${nom}`);
+  return p;
+};
+
+/** Build 1S avec une hélice de 1,57 x 3,5 x 3 et une carte de 12 A. */
+function whoop(nom: string): BuildResolu {
+  const pieces = [gtsV3(nom), ...['helice-gemfan-1635-3', 'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', 'batterie-dogcom-1s-300-75c'].map((id) => chargerCatalogue().pieceParId(id)!)];
+  return { id: 'gts', nom: 'gts', lignes: pieces.map((piece) => ({ role: piece.categorie, quantite: 1, piece }) as LigneBuild) };
+}
+
+const DOUTEUX = ['0802-22000kv', '0802-25000kv', '0802-27000kv', '1002-14000kv', '1002-19000kv', '1002-22000kv', '1003-18000kv', '1003-22000kv'];
+const REMARQUE =
+  'Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d\'un KV à l\'autre, à l\'arrondi près, donc peut-être calculés.';
+
+it.each(DOUTEUX)('BUG-021, GTS V3 %s : ni essai, ni courant maximal, ni réserve à leur sujet', (nom) => {
+  const { poids_g, caracteristiques: c, source } = gtsV3(nom);
+  expect([c.poussee, c.courant_max_a]).toEqual([undefined, undefined]);
+  expect(source?.reserves).toEqual(nom.startsWith('1003') ? ['autre_entraxe'] : undefined);
+  expect(source?.remarque).toContain(REMARQUE);
+  expect([poids_g, c.taille, c.entraxe_mm]).toEqual([{ '0802': 1.97, '1002': 2.5, '1003': 3.45 }[nom.slice(0, 4)], nom.slice(0, 4), [6.6, 6.6]]);
+  const rapport = rapportPousseePoids(whoop(nom));
+  expect([rapport.qualite, rapport.valeur]).toEqual(['manquante', undefined]);
+});
+
+// Toutes les hélices, sans limite de taille : la première décision n'avait compté que celles de moins de 2 pouces.
+it.each(DOUTEUX)('BUG-021, GTS V3 %s : ESC et décharge « non vérifié » avec tout le catalogue, courant du moteur cité', (nom) => {
+  const pieces = chargerCatalogue().pieces;
+  const uneParValeur = <P,>(liste: readonly P[], cle: (p: P) => unknown) => [...new Map(liste.map((p) => [JSON.stringify(cle(p)), p])).values()];
+  const helices = pieces.filter((p) => p.categorie === 'helice');
+  const batteries = uneParValeur(pieces.filter((p) => p.categorie === 'batterie'), (p) => p.caracteristiques);
+  const cartes = uneParValeur(
+    pieces.filter((p) => p.categorie === 'esc' || (p.categorie === 'fc' && p.caracteristiques.roles_integres?.includes('esc'))),
+    (p) => [p.categorie, 'courant_continu_a' in p.caracteristiques && p.caracteristiques.courant_continu_a],
+  );
+  expect([helices.length > 140, batteries.length > 100, cartes.length > 10]).toEqual([true, true, true]);
+  const niveaux = new Set<string>();
+  const verifier = (...choix: (typeof pieces)[number][]) => {
+    const lignes = [gtsV3(nom), ...choix].map((piece) => ({ role: piece.categorie, quantite: 1, piece }) as LigneBuild);
+    for (const c of controlerCompatibilite({ id: 'gts', nom: 'gts', lignes })) {
+      if (c.controle !== 'esc' && c.controle !== 'decharge') continue;
+      niveaux.add(`${c.controle} ${c.niveau}, courant du moteur cité : ${c.manquants.some((m) => m.role === 'moteur' && m.donnee === 'courant_max_a')}`);
+    }
+  };
+  for (const helice of helices) {
+    for (const batterie of batteries) verifier(helice, batterie, cartes[0]!);
+    for (const carte of cartes) verifier(helice, batteries[0]!, carte);
+  }
+  expect([...niveaux].sort()).toEqual(['decharge non_verifie, courant du moteur cité : true', 'esc non_verifie, courant du moteur cité : true']);
+});
+
+it('BUG-021 : le 1003 10000KV garde ses essais et ses 11,5 A', () => {
+  const c = gtsV3('1003-10000kv').caracteristiques;
+  expect([c.poussee?.length, c.courant_max_a]).toEqual([3, 11.5]);
 });

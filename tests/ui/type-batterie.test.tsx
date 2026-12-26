@@ -298,6 +298,20 @@ describe('effet sur les builds', () => {
     await changer(li_ion, lipo);
     expect(await alertes()).toEqual({ lihv: false, limite: false, decharge: true, dechargeLiIon: false });
   });
+
+  it.each([[412, 1], [320, 2]])('décharge Li-ion, écran de %d, police × %d : entière sans rien déplier, à l’écran comme à la lecture', async (width, fontScale) => {
+    Dimensions.set({ window: { width, height: 640, scale: 2, fontScale } });
+    const id = await creer('Alpha', { batterie: await maPiece('batterie', { s: 6, capacite_mah: 4500, c: 10, chimie: 'li_ion' }) });
+    await ouvrirEcran(`/build/${id}/resultats`);
+    await screen.findByRole('header', { name: 'Alpha' });
+    const phrases = enEspacesSimples(cal.decharge.insuffisante_li_ion).split(/(?<=\.) /);
+    const texte = lignes().find((ligne) => ligne.startsWith('Ta batterie Li-ion annonce environ 45 A'))!;
+    expect(phrases).toHaveLength(3);
+    for (const phrase of phrases.slice(1)) expect(texte).toContain(phrase);
+    const lue = screen.getAllByLabelText(/Ta batterie Li-ion annonce/).map((e) => enEspacesSimples(e.props.accessibilityLabel));
+    expect(lue.some((label) => label.includes(texte))).toBe(true);
+    expect(screen.getByText(/^Ta batterie Li-ion annonce/).props.numberOfLines).toBeUndefined();
+  });
 });
 
 describe('notes du moteur de calcul', () => {

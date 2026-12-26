@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; partie c **en revue** (2026-12-26)
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; partie c : revue + QA **verte** (2026-12-26), acceptée par le PO, **Non vérifié sur appareil**
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -227,7 +227,7 @@ Règle confirmée par le PO. M1 accepté, rien de changé.
 ## 041-14c — Type de batterie dans la fiche et le formulaire
 
 ### Règles
-- Formulaire d'une **pièce batterie** (ajout et correction, 014) : un choix parmi quatre. **Rien n'est présélectionné** sur une nouvelle pièce ; ne rien choisir ou « Je ne sais pas » laisse le champ absent.
+- Formulaire d'une **pièce batterie** (ajout et correction, 014) : un choix parmi quatre. **Aucun type n'est présélectionné** : « Je ne sais pas » est coché au départ et laisse le champ absent.
 - Jamais obligatoire, jamais d'alerte s'il manque.
 - Fiche d'une batterie : le type s'il est connu ; sinon, comme les autres caractéristiques absentes.
 - Correction : elle vaut pour tous les builds (D18) et leurs résultats suivent.
@@ -237,7 +237,7 @@ Règle confirmée par le PO. M1 accepté, rien de changé.
 | Clé | Texte |
 |---|---|
 | `cat.champ.chimie` | Type de batterie |
-| `bat.chimie.libelle` | Type de batterie (facultatif) |
+| `bat.chimie.libelle` | Type de batterie |
 | `bat.chimie.lipo` | Lipo |
 | `bat.chimie.lihv` | LiHV |
 | `bat.chimie.li_ion` | Li-ion |
@@ -265,13 +265,48 @@ Règle confirmée par le PO. M1 accepté, rien de changé.
 - **Deux défauts trouvés par la suite complète, hors du périmètre, corrigés ici** (présents sans ce ticket, dès la réunion des branches) :
   1. l'alerte de décharge de la Li-ion n'avait pas de découpage prévu (017 et 041-14b écrits séparément) : entière, jamais repliée, comme celle de la lipo ;
   2. comparaison (018) : le poids lu pouvait différer d'un dixième du poids écrit (173,35 g : lu 173,3, écrit 173,4). Un seul arrondi désormais, `arrondirDixieme`. À reporter sur la branche du 018 si elle est fusionnée avant.
-- **À trancher par le PO**
+- **Points posés au PO**, tranchés le 2026-12-26 (réponses plus bas)
   1. `bat.chimie.libelle` : la fiche dit « Type de batterie (facultatif) », l'appli « Type de batterie » depuis le 024, sous le titre « Facultatif ». Proposition : garder le texte du 024.
   2. « Rien n'est présélectionné » : le choix du 024 coche « Je ne sais pas » au départ. Le champ reste absent et aucun type n'est supposé. Proposition : garder, comme pour les batteries du pilote.
   3. Fiche des batteries du catalogue : toutes affichent « Type de batterie : Donnée manquante » jusqu'au 041-16. C'est la règle écrite ci-dessus. Proposition : garder.
   4. Les notes Li-ion ne se lisent que dans « D'où viennent ces chiffres ? ». Proposition : garder, comme la note des 2 à 3 pouces ; l'alerte de décharge, elle, est visible dans les résultats.
 - Vérifié : 162 suites, 6 933 tests ; types, lint, export Android et iOS. Sept contre-épreuves, toutes détectées. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débord, aucune petite cible
 - **Non vérifié sur appareil** : à essayer sur le Galaxy S25 Ultra avant la PR (formulaire, fiche, page « D'où viennent ces chiffres ? », police au maximum, TalkBack).
+
+### Réponses du PO (2026-12-26) [P]
+Le 041-14c est accepté tel quel, sans changement de code.
+1. **Libellé** : garder « Type de batterie ». Le titre « Facultatif » est juste au-dessus, et c'est le texte du 024. Tableau des textes corrigé.
+2. **« Je ne sais pas » coché au départ** : garder. Aucun type n'est supposé. Règle corrigée.
+3. **« Donnée manquante » sur les 236 batteries du catalogue** : garder la ligne. « Jusqu'au 041-16 », écrit plus haut, est inexact : ce ticket ajoute des batteries, il ne remplit pas celles déjà présentes. Ticket à créer, « Catalogue : type des batteries déjà présentes » (041-19 si le numéro est libre), à faire avant la publication publique.
+4. **Notes Li-ion dans « D'où viennent ces chiffres ? »** : suffisant. La phrase de sécurité, l'alerte de courant entière et « estimation approchée » sont déjà sur les résultats. À confirmer sur le téléphone au 041-16, avec un vrai build longue distance ; à faire relire par le pilote expérimenté.
+5. **« Je ne sais pas » en correction, quand le catalogue connaît le type** : acceptable aujourd'hui, car aucun type n'est au catalogue. À changer, voir la règle ci-dessous.
+
+**Règle à livrer au plus tard avec le premier type écrit au catalogue**
+- [ ] Correction d'une batterie dont le catalogue connaît le type : trois choix, Lipo, LiHV, Li-ion. Ni « Je ne sais pas », ni `bat.chimie.aide`, qui en parle.
+- [ ] « Rétablir » remet le type du catalogue.
+- [ ] Type absent du catalogue, ou pièce ajoutée par le pilote : les quatre choix, comme aujourd'hui.
+- [ ] Une correction déjà faite par le pilote est gardée quand le catalogue apprend le type.
+
+### Revue + QA de la partie c (2026-12-26)
+**Verdict : vert.** Aucune remarque bloquante, importante ou mineure. Relus : le commit de la partie c et sa réunion avec la QA du 018.
+
+**Vérifié**
+- **Type** : jamais enregistré sans choix ; « Je ne sais pas » retire le champ ; gardé dans le brouillon, puis après export et import, pour une pièce ajoutée comme pour une correction ; « Rétablir » supprime la correction.
+- **Effets** : résultats, « D'où viennent ces chiffres ? » et comparaison suivent le type, d'un seul côté dans la comparaison ; un quad déjà créé ne change pas.
+- **Batteries du pilote (024)** : `ChoixType` ne gagne que deux réglages d'affichage facultatifs, que le 024 n'utilise pas. Ses tests passent sans modification.
+- **Notes du moteur** : il y en a trois, toutes visibles une seule fois dans « D'où viennent ces chiffres ? ».
+- **Alerte de décharge Li-ion** : ses trois phrases sont à l'écran et lues, sans rien déplier, à 412 et à 320 avec la police × 2.
+- **Conflit de `BlocComparaison.tsx`** : bien réglé. Le poids lu vient du même arrondi que le poids écrit (`arrondirDixieme`), identique sur 20 000 valeurs, demi-dixièmes compris.
+- **Lecteur d'écran et zones tactiles** : ligne lue avec sa valeur, choix lus avec leur état, 48 de haut au moins, police × 1 et × 2.
+- **Captures web** : les 20 planches regardées (nuit et terrain ; 412, 360 et 320 ; police × 2 à 412 et 320). Aucun débord, aucun texte coupé.
+
+**Fait pendant la passe** : 2 tests ajoutés (alerte de décharge entière à l'écran et à la lecture) ; réponses du PO reportées.
+
+**Contre-épreuves** : 7 sur 7 détectées, puis annulées. Les deux corrections hors périmètre sont couvertes : alerte de décharge repliée ou sans découpage prévu, et poids lu avec l'ancien arrondi. Avant cette passe, aucun test d'écran ne vérifiait l'alerte entière.
+
+**Résultats** : 162 suites, 6 936 tests réussis, aucun échec ; types, lint, export Android et iOS verts.
+
+**Non vérifié sur appareil** : formulaire, fiche et « D'où viennent ces chiffres ? » sur le Galaxy S25 Ultra, police au maximum, avec TalkBack. À faire avant la PR, avec les captures pour le porteur.
 
 ---
 

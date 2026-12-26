@@ -202,6 +202,22 @@ export const COURANT_PRUDENT = {
   pales_sans_essai: 3,
 } as const;
 
+/**
+ * Moteur sans essai utilisable : plus grand diamètre d'hélice, compris, pour lequel le courant de sa fiche suffit à
+ * dire « ok », selon sa plus grande taille annoncée (PO, 2026-12-26, BUG-023) [P]. Le courant monte avec le cube du
+ * diamètre : 6 % de plus en demande 19 %, ce que couvre la marge de l'ESC. Whoops : plus grandes tailles vendues.
+ * Une taille ajoutée au catalogue doit avoir sa valeur ici : un test le vérifie.
+ */
+export const DIAMETRE_MAX_PAR_TAILLE_PO: Readonly<Partial<Record<string, number>>> = {
+  '65mm': 1.4,
+  '75mm': 1.8,
+  '2po': 2.1,
+  '2.5po': 2.6,
+  '3po': 3.1,
+  '3.5po': 3.7,
+  '5po': 5.3,
+};
+
 /** Contrôle 7 : largeur nominale des formats de caméra, entre trous de fixation (besoins CAL-5) [F]. */
 export const LARGEURS_CAMERA_MM = { nano: 14, micro: 19, '20mm': 20, mini: 21, standard: 28 } as const;
 
