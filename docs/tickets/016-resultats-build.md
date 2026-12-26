@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-2, CAL-3, CAL-4 (parent P1)
 - Dépend de : 015, **046** (contexte d'une poussée saisie), 002, 003, 038, 040. À passer avant 017 et 018.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## But
 Savoir vite si le build tient la route : poussée/poids, temps de vol, poids, prix, sans croire à un chiffre plus précis qu'il n'est.

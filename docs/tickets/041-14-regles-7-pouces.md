@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; partie c : revue + QA **verte** (2026-12-26), acceptée par le PO, **Non vérifié sur appareil**
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; partie c **terminée**, fusion acceptée par le porteur, revue + QA **verte** (2026-12-26), acceptée par le PO, **Non vérifié sur appareil**
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -256,7 +256,7 @@ Règle confirmée par le PO. M1 accepté, rien de changé.
 - [ ] Galaxy S25 Ultra, avant la PR : formulaire et fiche, police au maximum ; captures nuit et terrain pour le porteur.
 
 ### Réalisation de la partie c (2026-12-26)
-- Branche `feature/041-14c-type-batterie-ecran`. Statut : **en revue**.
+- Branche `feature/041-14c-type-batterie-ecran`. Statut : **terminée**.
 - **Formulaire** : le choix du 024 (`ChoixType`, textes `bat.chimie.*`) sert tel quel à l'ajout et à la correction d'une pièce batterie. Nouveau mode de saisie `chimie` dans `caracteristiques.ts` ; la ligne se déplie seule. Aucune donnée ni forme de brouillon nouvelle.
 - **Fiche** : `cat.champ.chimie`, en dernier, après le C. La ligne courte des listes (« 6S · 1 300 mAh ») ne change pas.
 - **Correction d'une batterie dont le catalogue connaît le type** (aucune aujourd'hui, prévu au 041-16) : « Je ne sais pas » remontre le type du catalogue. Vider un champ rétablit le catalogue (014) : afficher « Je ne sais pas » cacherait le type qui sert aux calculs. **Remplacé au 041-19** (réponse 5 du PO) : trois choix, sans « Je ne sais pas ».

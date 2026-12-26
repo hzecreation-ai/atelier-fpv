@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-7, QUAD-1 (parent P2)
 - Dépend de : **020a** (build vers quad, sans écran, en développement), 015. « Voir les alertes » demande le 017.
-- Statut : revue et QA vertes ; essai sur appareil et accord du porteur à faire
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; « Annuler » en bleu dans la suppression : réponse du porteur attendue (gardé par défaut)
 
 ## But
 Passer du projet au vrai quad sans ressaisir, puis retrouver ses pièces, son poids et son prix.
