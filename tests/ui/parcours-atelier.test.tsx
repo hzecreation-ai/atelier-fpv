@@ -4,7 +4,6 @@ import { fireEvent, screen, waitFor } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
 
 import type { Role } from '@/donnees/types';
-import { VISIBLE_EN_VERSION_DIFFUSEE, type Fonction } from '@/fonctions';
 import fr from '@/i18n/fr.json';
 
 import { PHOTO_GEOLOCALISEE } from '../jeux/photo-geolocalisee';
@@ -70,9 +69,7 @@ beforeEach(async () => {
 });
 afterEach(() => jest.restoreAllMocks());
 
-it.each([['cachées', false], ['visibles', true]])('batteries %s : build validé, complété, remplacé, « Annuler », pesé, photo, notes, relance, suppression', async (_, batteries) => {
-  // Seul interrupteur imposé : la question de suppression en dépend. Celui de l'atelier est le vrai.
-  jest.replaceProperty(VISIBLE_EN_VERSION_DIFFUSEE as Record<Fonction, boolean>, 'batteries', batteries);
+it('build validé, complété, remplacé, « Annuler », pesé, photo, notes, relance, suppression', async () => {
   const { builds, quads } = donnees.depots;
   const { id: idBuild } = await builds.creer({ nom: NOM, style_vol: 'freestyle' });
   for (const [role, ref_id] of Object.entries(PIECES)) await builds.poserPiece(idBuild, { role: role as Role, ref_type: 'catalogue', ref_id, quantite: 1 });
@@ -81,7 +78,7 @@ it.each([['cachées', false], ['visibles', true]])('batteries %s : build validé
 
   // Atelier vide, puis le build validé tel quel.
   await lancerAppli();
-  expect(onglets()).toEqual([...(batteries ? ['Batteries'] : []), 'Builds', 'Atelier', 'Plus']);
+  expect(onglets()).toEqual(['Batteries', 'Builds', 'Atelier', 'Plus']);
   await ouvrirOnglet(fr.onglets.atelier);
   expect(await screen.findByText(atelier.liste.vide)).toBeTruthy();
   await appuyer(quad.liste.voir_builds);
@@ -111,7 +108,7 @@ it.each([['cachées', false], ['visibles', true]])('batteries %s : build validé
   await appuyer(quad.pesee.enregistrer);
   expect(await screen.findByText(/^14,2\sg de plus que le calcul$/)).toBeTruthy();
   await appuyer(quad.photo.ajouter);
-  expect(await screen.findByText(quad.photo.aide_sans_sauvegarde)).toBeTruthy();
+  expect(await screen.findByText(quad.photo.aide)).toBeTruthy();
   await appuyer(quad.photo.choisir);
   await bouton(quad.photo.a11y.replace('{{nom}}', NOM));
   await appuyer(quad.notes.ajouter);
@@ -133,7 +130,7 @@ it.each([['cachées', false], ['visibles', true]])('batteries %s : build validé
   await appuyer(quad.menu.a11y);
   await appuyer(quad.menu.supprimer);
   await waitFor(() => expect(screen.queryAllByText(/Tes builds/)).not.toHaveLength(0));
-  expect(screen.queryAllByText(/tes batteries restent/).length > 0).toBe(batteries);
+  expect(screen.queryAllByText(/tes batteries restent/)).not.toHaveLength(0);
   await appuyer(quad.menu.supprimer);
   expect(await screen.findByText(atelier.liste.vide)).toBeTruthy();
   expect(await quads.lire(id)).toBeNull();

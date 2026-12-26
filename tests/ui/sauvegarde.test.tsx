@@ -393,7 +393,7 @@ describe('onglet Plus', () => {
     expect(await screen.findByRole('button', { name: textes.titre })).toBeTruthy();
   });
 
-  it('version diffusée : ni ligne ni écran', async () => {
+  it('cachée de nouveau : ni ligne ni écran', async () => {
     simulerVersionDiffusee();
     await ouvrirEcran(ADRESSE).catch(() => {});
     expect(onglets()).toEqual(['Plus']);

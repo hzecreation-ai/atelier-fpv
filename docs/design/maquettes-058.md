@@ -75,7 +75,7 @@ Pourquoi pas deux clés : `batterie_gonflee` et `tension_stockage` sont affiché
 | `glossaire.tension_stockage` | (existant, inchangé : `besoins.md` §6.6) |
 | `glossaire.batterie_gonflee` | (existant, inchangé : `besoins.md` §6.6) |
 
-21 clés nouvelles, 2 existantes. Au développement s'ajoute `glossaire.cycle_sans_batterie`, le texte de `glossaire.cycle` sans sa dernière phrase, tant que les batteries sont cachées (fiche 058). Réutilisées : `plus.titre`, `cal.nav.pieces`.
+21 clés nouvelles, 2 existantes. Réutilisées : `plus.titre`, `cal.nav.pieces`.
 
 ## 4. Pour le développeur
 - Aucun nouveau composant de base : `Ecran`, `BoutonNavigation`, `Texte`, `Groupe`, `Icone`, `Ligne`, `Lien`.

@@ -608,11 +608,13 @@ La conformité de `licences.json` au vrai export se vérifie avec `npm run licen
 | `tests/ui/photos-rappels-revue.test.tsx` | revue, avec le 027b : « Annuler » en échec répété, import pendant le bandeau, photos et rappels ensemble |
 | `tests/quads/pesee-revue.test.ts` | revue : écart et avertissement recalculés à part, « À vérifier » comparé à un modèle, export et import |
 
-### Version diffusée (tickets 019, 023, 030)
+### Version diffusée (tickets 019, 023, 030, 060)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/ui/version-diffusee.test.tsx` | `__DEV__` faux et vrais interrupteurs, pour les quatre combinaisons à venir : toutes les adresses de `app`, onglets, rappels au lancement, textes des écrans, menus et questions ; parcours complet du calculateur. Un nouveau texte partagé qui parle d'une fonction cachée doit être ajouté à sa liste |
-| `tests/ui/version-diffusee-revue.test.tsx` | revue : premier lancement sans demande ni rappel, build, quad, batterie et relance d'une traite avec les retours, sauvegarde inaccessible (adresses, rappel touché, tout `fr.json`), consignes de besoins §6.6 affichées |
-| `tests/ui/parcours-atelier.test.tsx` | ticket 023, `__DEV__` faux : build validé, fiche complétée, remplacement et « Annuler », pesée, photo, notes, relances, suppression ; batteries cachées puis visibles |
+| `tests/ui/version-diffusee.test.tsx` | `__DEV__` faux et vrais interrupteurs, pour les quatre fonctions visibles et trois cas où une ou plusieurs sont cachées de nouveau : toutes les adresses de `app`, onglets, rappels au lancement, textes des écrans, menus et questions ; parcours complet du calculateur. Un nouveau texte partagé qui parle d'une autre fonction doit être ajouté à sa liste. `__DEV__` n'est permis que dans trois fichiers |
+| `tests/ui/version-diffusee-revue.test.tsx` | revue : premier lancement sans demande ni rappel, build, quad, batterie et relance d'une traite avec les retours, sauvegarde ouverte (Plus, adresses, rappel touché), consignes de besoins §6.6 affichées |
+| `tests/ui/parcours-atelier.test.tsx` | ticket 023, `__DEV__` faux : build validé, fiche complétée, remplacement et « Annuler », pesée, photo, notes, relances, suppression |
 | `tests/ui/parcours-batteries.test.tsx` | ticket 030, `__DEV__` faux : série, planche relue par un décodeur, scan, cycles, charge, lot, rappel touché, gonflée, retirée, quad associé, relances |
-| `src/fonctions.test.ts` | fonctions visibles dans une version diffusée : toutes, sauf la sauvegarde |
+| `tests/ui/parcours-changement-appli.test.tsx` | ticket 060 : export dans Expo Go, puis import dans une appli neuve, `__DEV__` faux, autre dossier et autre forme de manifeste ; toutes les tables, photo, rappels, nouvel export |
+| `tests/ui/parcours-changement-appli-revue.test.tsx` | revue, `__DEV__` faux : fichier abîmé, trop récent, import interrompu à la dernière table ; tables, photo et rappels intacts, aussi après une relance ; rappel de sauvegarde, appli vide et notifications refusées |
+| `src/fonctions.test.ts` | fonctions visibles dans une version diffusée : toutes |

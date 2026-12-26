@@ -67,11 +67,10 @@ afterEach(() => jest.restoreAllMocks());
 
 it('fr.json : les textes de la maquette, mot pour mot, chacun avec son séparateur', () => {
   expect(ENTREES).toHaveLength(18);
-  const { section, cycle_sans_batterie, ...autres } = fr.glossaire;
+  const { section, ...autres } = fr.glossaire;
   const cles = { ...autres, ...Object.fromEntries(Object.entries(section).map(([cle, texte]) => [`section.${cle}`, texte])) };
   expect(cles).toEqual(Object.fromEntries(LIGNES.map(({ cle, texte }) => [cle, texte])));
   for (const { texte } of ENTREES) expect(texte).toMatch(/\S : \S/);
-  expect(maquette('cycle').startsWith(`${cycle_sans_batterie} `)).toBe(true);
 });
 
 it('18 entrées sans appui, dans l’ordre ; le mot, « : » et la définition redonnent le texte ; une entrée, un arrêt', async () => {
@@ -153,8 +152,6 @@ describe('depuis Plus', () => {
     await appuyer(maquette('titre'));
     await surPage();
     expect(entrees()).toHaveLength(18);
-    const cite = entrees().some((e) => lu(e).includes('+1 cycle'));
-    expect(cite).toBe(visibles.includes('batteries'));
     await appuyer(fr.plus.titre);
     await screen.findByText(fr.reglages.titre);
   });

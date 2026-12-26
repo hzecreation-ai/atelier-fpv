@@ -1,6 +1,6 @@
 /**
  * Revue des tickets 019, 023 et 030 : `__DEV__` faux et vrais interrupteurs. Premier lancement sur une base vide,
- * parcours d'une traite avec les retours, sauvegarde inaccessible, consignes de sécurité affichées.
+ * parcours d'une traite avec les retours, sauvegarde ouverte (060), consignes de sécurité affichées.
  */
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
@@ -73,7 +73,7 @@ jest.mock('expo-image-picker', () => ({
   requestCameraPermissionsAsync: async () => void mockTelephone.demandes.push('caméra'),
 }));
 
-const { bat, build, cal, cat, commun, quad } = fr;
+const { bat, build, cal, cat, commun, quad, sauvegarde } = fr;
 const PIECES: Partial<Record<Role, string>> = {
   chassis: 'chassis-tbs-source-one-v6-5po', moteur: 'moteur-iflight-xing2-2207-1855kv', helice: 'helice-gemfan-hurricane-mck-51466-3',
   fc: 'fc-speedybee-f405-v4-30x30', esc: 'esc-speedybee-bls-55a-30x30', batterie: 'batterie-tattu-r-line-v6-6s-1300-160c-st',
@@ -96,12 +96,12 @@ const dit = () =>
     ...screen.queryAllByText(/./).map((e) => texteDe(e.children)),
     ...screen.queryAllByLabelText(/./).map((e) => String(e.props.accessibilityLabel)),
   ].map(enEspacesSimples);
-/** L'écran attendu, et rien sur la sauvegarde. */
+/** L'écran attendu, sans la démonstration. */
 let rendu: Awaited<ReturnType<typeof renderRouter>>;
 const surEcran = async (chemin: string | RegExp) => {
   await waitFor(() => expect(rendu.getPathname()).toMatch(chemin));
   await attendre();
-  expect(dit().filter((texte) => /sauvegard|\bimport\b|\bimport(e|er|ée?)\b|\bexport/i.test(texte))).toEqual([]);
+  expect(dit()).not.toContain(fr.plus.demo);
 };
 const exact = (chemin: string) => new RegExp(`^${chemin}$`);
 
@@ -181,7 +181,7 @@ it('premier lancement, build, quad, batterie, relance : chaque retour mène au b
   expect(mockTelephone.demandes).toEqual([]);
   passer(1500);
   await appuyer(bat.rappel['demande.oui']);
-  await waitFor(() => expect(mockTelephone.prevues.size).toBeGreaterThan(0));
+  await waitFor(() => expect([...mockTelephone.prevues.keys()].map((cle) => cle.split(':')[0])).toEqual(expect.arrayContaining(['rappel-batterie', 'rappel-sauvegarde'])));
   await appuyer(bat.liste.titre);
   await surEcran(exact('/batteries'));
 
@@ -196,39 +196,39 @@ it('premier lancement, build, quad, batterie, relance : chaque retour mène au b
   expect(await donnees.depots.builds.lister()).toHaveLength(1);
   await onglet(fr.onglets.plus);
   await surEcran(exact('/plus'));
+  await bouton(sauvegarde.titre);
   expect(mockTelephone.demandes).toEqual(['notifications']);
 }, 60_000);
 
-describe('sauvegarde cachée', () => {
-  it.each(['/sauvegarde/importer', '/plus/sauvegarde'])('%s, appli déjà ouverte ou non : l’onglet Plus', async (adresse) => {
-    rendu = await renderRouter('./app', { initialUrl: adresse });
-    await surEcran(exact('/plus'));
+describe('sauvegarde visible (060)', () => {
+  it('sa ligne dans Plus ouvre son écran ; son adresse aussi, appli déjà ouverte ou non', async () => {
+    rendu = await lancerAppli();
+    await onglet(fr.onglets.plus);
+    await appuyer(sauvegarde.titre);
+    await surEcran(exact('/plus/sauvegarde'));
+    await bouton(sauvegarde.export.bouton);
+    await bouton(sauvegarde.import.choisir);
     await screen.unmount();
-    rendu = await lancerAppli();
-    await surEcran(exact('/batteries'));
-    await act(async () => router.push(adresse as '/plus'));
-    await surEcran(exact('/plus'));
-  });
-
-  it.each(['rappel-sauvegarde:2027-01-01', 'rappel-batterie:sauvegarde:2027-01-01'])('rappel « %s » touché : l’appli s’ouvre normalement', async (identifier) => {
-    const reponse = { notification: { request: { identifier } } };
-    mockTelephone.ouverture = reponse;
-    rendu = await lancerAppli();
-    await surEcran(exact('/batteries'));
+    rendu = await renderRouter('./app', { initialUrl: '/plus/sauvegarde' });
+    await surEcran(exact('/plus/sauvegarde'));
     await onglet(fr.onglets.builds);
-    await act(async () => mockTelephone.ecoutes.forEach((ecoute) => ecoute(reponse)));
-    await surEcran(exact('/builds'));
+    await act(async () => router.push('/plus/sauvegarde'));
+    await surEcran(exact('/plus/sauvegarde'));
   });
 
-  // « Tes données » (Android) la cite aussi, texte exact du PO (059a) : elle doit être visible avant toute diffusion réelle.
-  it('dans fr.json, hors de sa partie : deux textes cachés avec elle, et « Tes données »', () => {
-    const aplatir = (noeud: object, prefixe: string): [string, string][] =>
-      Object.entries(noeud).flatMap(([cle, valeur]) =>
-        typeof valeur === 'string' ? [[prefixe + cle, valeur] as [string, string]] : aplatir(valeur, `${prefixe}${cle}.`),
-      );
-    const { sauvegarde: _, ...reste } = fr;
-    const cles = aplatir(reste, '').filter(([, texte]) => /sauvegard|\bimport(e|er|ée?s?)?\b|\bexport/i.test(texte)).map(([cle]) => cle);
-    expect(cles.sort()).toEqual(['apropos.donnees.texte', 'bat.scan.inconnu.aide', 'quad.photo.aide']);
+  it('import ouvert par son adresse, sans fichier : l’écran Sauvegarde', async () => {
+    rendu = await renderRouter('./app', { initialUrl: '/sauvegarde/importer' });
+    await surEcran(exact('/plus/sauvegarde'));
+  });
+
+  it('son rappel touché ouvre son écran ; un autre rappel qui porte son nom, non', async () => {
+    const reponse = (identifier: string) => ({ notification: { request: { identifier } } });
+    mockTelephone.ouverture = reponse('rappel-sauvegarde:1:2027-01-01');
+    rendu = await lancerAppli();
+    await surEcran(exact('/plus/sauvegarde'));
+    await onglet(fr.onglets.builds);
+    await act(async () => mockTelephone.ecoutes.forEach((ecoute) => ecoute(reponse('rappel-batterie:sauvegarde:2027-01-01'))));
+    await surEcran(exact('/builds'));
   });
 });
 

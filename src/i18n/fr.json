@@ -353,7 +353,6 @@
     "c": "C : taux de décharge. Le courant annoncé est la capacité multipliée par le C : 1100 mAh à 100C, soit 1,1 × 100 = 110 A. Ce chiffre est souvent optimiste.",
     "types": "Lipo, LiHV, Li-ion : types de batterie. Ils n'ont pas les mêmes tensions : règle toujours ton chargeur sur le bon type et suis les consignes du fabricant.",
     "cycle": "Cycle : une utilisation de la batterie, soit un vol puis une recharge. Dans l'appli, note-le au retour du vol avec « +1 cycle ».",
-    "cycle_sans_batterie": "Cycle : une utilisation de la batterie, soit un vol puis une recharge.",
     "resistance_interne": "Résistance interne : ce qui freine le courant dans la batterie, en milliohms (mΩ). Elle monte en général quand la batterie s'use.",
     "tension_stockage": "Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler.",
     "batterie_gonflee": "Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec."
@@ -872,9 +871,7 @@
       "autres": "Autres valeurs",
       "enregistrer": "Enregistrer la correction",
       "effet_one": "Utilisée dans {{count, number}} build : ses calculs suivront. Tes fiches quad ne changent pas.",
-      "effet_other": "Utilisée dans {{count, number}} builds : leurs calculs suivront. Tes fiches quad ne changent pas.",
-      "effet_sans_quad_one": "Utilisée dans {{count, number}} build : ses calculs suivront.",
-      "effet_sans_quad_other": "Utilisée dans {{count, number}} builds : leurs calculs suivront."
+      "effet_other": "Utilisée dans {{count, number}} builds : leurs calculs suivront. Tes fiches quad ne changent pas."
     },
     "brouillon": "Ta saisie a été retrouvée. Termine-la ou annule-la.",
     "abandon": "Abandonner tes saisies ?",
@@ -882,7 +879,6 @@
     "abandon.non": "Continuer la saisie",
     "retirer": "Retirer de mes pièces",
     "retirer.aide": "Elle ne sera plus proposée. Les builds et les quads qui l'utilisent la gardent.",
-    "retirer.aide_sans_quad": "Elle ne sera plus proposée. Les builds qui l'utilisent la gardent.",
     "retiree": "Pièce retirée",
     "correction_ignoree": "Les caractéristiques que tu as corrigées ne peuvent pas être utilisées : l'appli prend celles du catalogue. Ton poids et ton prix, si tu les as changés, sont gardés.",
     "correction_ignoree.aide": "Les caractéristiques que tu avais corrigées ne peuvent pas être utilisées : celles du catalogue sont affichées. Entre à nouveau tes valeurs si besoin. Enregistrer efface les anciennes."
@@ -1008,8 +1004,7 @@
       "a11y": "Autres actions sur ce build"
     },
     "supprimer": {
-      "question": "Supprimer « {{nom}} » ? C'est définitif. Tes fiches quad ne changent pas.",
-      "question_sans_quad": "Supprimer « {{nom}} » ? C'est définitif."
+      "question": "Supprimer « {{nom}} » ? C'est définitif. Tes fiches quad ne changent pas."
     }
   },
   "atelier": {
@@ -1081,7 +1076,6 @@
       "choisir": "Choisir une photo",
       "retirer": "Retirer la photo",
       "aide": "L'appli garde sa propre copie, sur ton téléphone. Elle est ajoutée au fichier quand tu fais une sauvegarde.",
-      "aide_sans_sauvegarde": "L'appli garde sa propre copie, sur ton téléphone.",
       "retiree": "Photo retirée",
       "annuler_echec": "La photo n'a pas pu être remise. Réessaie.",
       "introuvable": "Photo introuvable",
@@ -1192,7 +1186,6 @@
     },
     "supprimer": {
       "question": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds et tes batteries restent. Les cycles faits avec ce quad comptent toujours, mais sans son nom.",
-      "question_sans_batterie": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds restent.",
       "echec": "Suppression impossible. La fiche de « {{nom}} » est toujours là. Réessaie."
     }
   },

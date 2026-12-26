@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Linking, StyleSheet, View } from 'react-native';
 
-import { estVisible } from '@/fonctions';
 import { retirerPhoto, type RetraitPhoto } from '@/photos';
 import { choisirPhoto, type SourcePhoto } from '@/photos/choisir';
 import { useConfirmation } from '@/ui/Confirmation';
@@ -127,7 +126,7 @@ export function PanneauPhoto({ quadId, avecPhoto, onFermer }: Props) {
             {avecPhoto && <Action filet texte={t('quad.photo.retirer')} onPress={() => void retirer()} />}
           </View>
           <Texte variante="petit" couleur="texte2">
-            {t(estVisible('sauvegarde') ? 'quad.photo.aide' : 'quad.photo.aide_sans_sauvegarde')}
+            {t('quad.photo.aide')}
           </Texte>
           <Bouton variante="secondaire" texte={t('commun.annuler')} onPress={onFermer} />
         </>

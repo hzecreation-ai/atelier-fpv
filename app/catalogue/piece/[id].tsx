@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
-import { estVisible } from '@/fonctions';
 import { remettrePieceAjoutee, retirerPieceAjoutee, type PiecePrete } from '@/pieces';
 import { ErreurLecture, PilotePasLu } from '@/ui/catalogue/ErreurLecture';
 import { FichePiece } from '@/ui/catalogue/FichePiece';
@@ -89,7 +88,7 @@ function Actions({ prete, recharger, onRetiree }: PropsActions) {
       <Bouton variante="secondaire" texte={t('perso.modifier')} onPress={modifier} />
       <Bouton variante="secondaire" texte={t('perso.retirer')} onPress={() => void retirer()} />
       <Texte variante="petit" couleur="texte2">
-        {t(estVisible('atelier') ? 'perso.retirer.aide' : 'perso.retirer.aide_sans_quad')}
+        {t('perso.retirer.aide')}
       </Texte>
       {echec && <MessageChamp texte={t('commun.erreur_enregistrement')} />}
     </View>

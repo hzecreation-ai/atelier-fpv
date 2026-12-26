@@ -1,6 +1,7 @@
 /**
- * Version diffusée simulée (ticket 019) : `__DEV__` faux et vrais interrupteurs de `src/fonctions.ts`. Pour chaque
- * combinaison qui arrivera, aucun écran ne mène à une fonction cachée ni n'en parle.
+ * Version diffusée simulée (tickets 019 et 060) : `__DEV__` faux et vrais interrupteurs de `src/fonctions.ts`. Elle montre
+ * tout, sauf la démonstration. Si une fonction est cachée de nouveau, aucun écran n'y mène, et rien n'en parle hors des
+ * textes connus de `SANS_VARIANTE`.
  */
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
@@ -18,7 +19,10 @@ import { nouvelleBase } from './donnees-appli';
 import { lancerAppli, onglets, prechargerAppli } from './lancer-appli';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { readdirSync } = require('fs') as { readdirSync(chemin: string, options: { recursive: true; encoding: 'utf8' }): string[] };
+const { readdirSync, readFileSync } = require('fs') as {
+  readdirSync(chemin: string, options: { recursive: true; encoding: 'utf8' }): string[];
+  readFileSync(chemin: string, format: 'utf8'): string;
+};
 
 /** Ce que l'appli demande au téléphone pour ses rappels. */
 const mockRappels: string[] = [];
@@ -47,7 +51,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
 
 const { bat, build, cal, cat, perso, quad, apropos, commun } = fr;
 const TOUTES = Object.keys(VISIBLE_EN_VERSION_DIFFUSEE) as Fonction[];
-/** Dans l'ordre où elles arriveront : 019, 023, 030, puis la sauvegarde. */
+/** La dernière est la vraie (060). Les autres : une ou plusieurs fonctions cachées de nouveau, dans l'ordre inverse de leur arrivée. */
 const COMBINAISONS: Fonction[][] = [
   ['calculateur'],
   ['calculateur', 'atelier'],
@@ -94,10 +98,25 @@ const dit = () =>
     ...screen.queryAllByText(/./).map((e) => texteDe(e.children)),
     ...screen.queryAllByLabelText(/./).map((e) => String(e.props.accessibilityLabel)),
   ].map(enEspacesSimples);
-/** Le glossaire explique le mot, sans citer d'écran. */
-const EXPLIQUES = ['Cycle', fr.glossaire.cycle_sans_batterie];
+/**
+ * Textes qui citeraient une fonction cachée de nouveau : leurs variantes ont été retirées au 060, une fois tout visible.
+ * Seule liste admise : tout autre texte qui parle d'une fonction cachée est une fuite.
+ */
+const SANS_VARIANTE = [
+  build.supprimer.question, perso['retirer.aide'], perso.corriger.effet_one, perso.corriger.effet_other,
+  quad.supprimer.question, quad.photo.aide, fr.glossaire.cycle,
+];
+/** Entier, ou coupé en morceaux par l'écran : mot du glossaire et sa définition, question de suppression. */
+const estSansVariante = (texte: string) =>
+  // Un mot seul, comme « Batteries », n'est pas un morceau de phrase : ce serait un titre ou un bouton.
+  (texte.includes(' ') || texte === 'Cycle') &&
+  SANS_VARIANTE.some((modele) => {
+    const fixes = modele.split(/\{\{[^}]+\}\}/);
+    const entier = new RegExp(`^${fixes.map((fixe) => fixe.replace(/[.*+?^$()|[\]\\]/g, '\\$&')).join('.+')}$`);
+    return entier.test(texte) || fixes.some((fixe) => fixe.toLowerCase().includes(texte.toLowerCase()));
+  });
 const promessesDe = (cachees: Fonction[]) =>
-  cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte) && !EXPLIQUES.includes(texte)).map((texte) => `${fonction} : ${texte}`));
+  cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte) && !estSansVariante(texte)).map((texte) => `${fonction} : ${texte}`));
 
 /** Fonction dont dépend une adresse ; aucune pour Plus, « Glossaire », « À propos » et les licences. Les batteries d'un quad arrivent après l'atelier. */
 function fonctionDe(adresse: string): Fonction | 'demonstration' | undefined {
@@ -177,6 +196,7 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
       const cachee = (f: typeof demandee) => f === 'demonstration' || (f !== undefined && cachees.includes(f));
       if (cachee(obtenue)) fuites.push(`${adresse} : ouvre ${arrivee}, caché`);
       if (!cachee(demandee) && demandee !== obtenue && adresse !== '/') fuites.push(`${adresse} : visible, mais mène à ${arrivee}`);
+      if (dit().includes(fr.plus.demo)) fuites.push(`${adresse} : démonstration proposée`);
       fuites.push(...promessesDe(cachees).map((promesse) => `${adresse} : ${promesse}`));
       await rendu.unmount();
     }
@@ -212,17 +232,17 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
     expect(screen.queryByRole('button', { name: cal.bouton.valider_quad }) !== null).toBe(avecQuad);
     expect(promessesDe(cachees)).toEqual([]);
     await appuyer(build.menu.supprimer);
-    const question = build.supprimer[avecQuad ? 'question' : 'question_sans_quad'].replace('{{nom}}', 'Alpha');
+    const question = build.supprimer.question.replace('{{nom}}', 'Alpha');
     expect(dit()).toContain(question);
     expect(promessesDe(cachees)).toEqual([]);
     await screen.unmount();
 
     // Pièce du pilote : retrait, puis effet d'une modification.
     await renderRouter('./app', { initialUrl: `/catalogue/piece/${ids.perso}` });
-    await screen.findByText(perso[avecQuad ? 'retirer.aide' : 'retirer.aide_sans_quad']);
+    await screen.findByText(perso['retirer.aide']);
     await screen.unmount();
     await renderRouter('./app', { initialUrl: `/catalogue/modifier/${ids.perso}` });
-    const effet = perso.corriger[avecQuad ? 'effet_one' : 'effet_sans_quad_one'].replace('{{count, number}}', '1');
+    const effet = perso.corriger.effet_one.replace('{{count, number}}', '1');
     await waitFor(() => expect(dit()).toContain(effet));
     expect(promessesDe(cachees)).toEqual([]);
     await screen.unmount();
@@ -231,13 +251,13 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
     // Fiche d'un quad : photo, puis suppression.
     await renderRouter('./app', { initialUrl: `/quad/${ids.quad}` });
     await appuyer(quad.photo.ajouter);
-    await screen.findByText(quad.photo[visibles.includes('sauvegarde') ? 'aide' : 'aide_sans_sauvegarde']);
+    await screen.findByText(quad.photo.aide);
     expect(promessesDe(cachees)).toEqual([]);
     await appuyer(commun.annuler);
     await appuyer(quad.menu.a11y);
     await appuyer(quad.menu.supprimer);
     await waitFor(() => expect(dit().join(' ')).toContain('Tes builds'));
-    expect(dit().join(' ').includes('tes batteries restent')).toBe(visibles.includes('batteries'));
+    expect(dit().join(' ')).toContain('tes batteries restent');
     expect(promessesDe(cachees)).toEqual([]);
   });
 
@@ -258,8 +278,18 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
   });
 });
 
-it('réglage réel de la version diffusée : tout, sauf la sauvegarde', () => {
-  expect(TOUTES.filter((fonction) => VISIBLE_EN_VERSION_DIFFUSEE[fonction])).toEqual(['calculateur', 'atelier', 'batteries']);
+it('réglage réel de la version diffusée : tout', () => {
+  expect(TOUTES.filter((fonction) => VISIBLE_EN_VERSION_DIFFUSEE[fonction])).toEqual(['calculateur', 'atelier', 'batteries', 'sauvegarde']);
+  expect(COMBINAISONS.at(-1)).toEqual(TOUTES);
+});
+
+/** Un outil de développement ajouté ailleurs doit être vu ici, et caché comme la démonstration. */
+it('`__DEV__` : la démonstration, sa ligne dans Plus et les interrupteurs, rien d’autre', () => {
+  const lire = (dossier: string) =>
+    readdirSync(`${process.cwd()}/${dossier}`, { recursive: true, encoding: 'utf8' })
+      .map((nom) => `${dossier}/${nom.replace(/\\/g, '/')}`)
+      .filter((nom) => /(?<!\.test)\.tsx?$/.test(nom) && readFileSync(`${process.cwd()}/${nom}`, 'utf8').includes('__DEV__'));
+  expect([...lire('app'), ...lire('src')].sort()).toEqual(['app/(onglets)/plus/index.tsx', 'app/_layout.tsx', 'src/fonctions.ts']);
 });
 
 /** Un texte ajouté plus tard dans une partie visible, et qui parle d'une fonction encore cachée, doit être vu ici. */
@@ -275,18 +305,16 @@ describe('textes d’une partie visible qui parlent d’une autre fonction : tou
     const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages, glossaire: fr.glossaire };
     expect(quiParlentDe(partage, ['atelier', 'batteries', 'sauvegarde'])).toEqual([
     'apropos.batteries.rappels', // caché sans les batteries
-    // Android, texte exact du PO (059a) : cite la sauvegarde même cachée. Elle doit être visible avant toute diffusion réelle.
-    'apropos.donnees.texte',
+    'apropos.donnees.texte', // Android : nomme les données du pilote et la sauvegarde
     'apropos.donnees.mlkit', // toujours dit : ML Kit est embarqué même sans les batteries
-    'build.supprimer.question', // variante sans quad
-    'glossaire.cycle', // variante sans batterie
-    'glossaire.cycle_sans_batterie', // explique le mot, sans citer d'écran
+    'build.supprimer.question', // sans variante
+    'glossaire.cycle', // sans variante
     'cal.batteries.alerte', // les batteries mises dans le build
     'cal.batteries.non_verifie',
     'cal.bouton.valider_quad', // bouton caché sans l'atelier
-    'perso.corriger.effet_one', // variante sans quad
+    'perso.corriger.effet_one', // sans variante
     'perso.corriger.effet_other',
-    'perso.retirer.aide', // variante sans quad
+    'perso.retirer.aide', // sans variante
     ].sort());
   });
 
@@ -297,8 +325,8 @@ describe('textes d’une partie visible qui parlent d’une autre fonction : tou
       'quad.batteries.choisir',
       'quad.batteries.titre',
       'quad.batteries.toutes',
-      'quad.photo.aide', // variante sans sauvegarde
-      'quad.supprimer.question', // variante sans batterie
+      'quad.photo.aide', // sans variante
+      'quad.supprimer.question', // sans variante
     ]);
   });
 
