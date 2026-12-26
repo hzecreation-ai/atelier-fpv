@@ -45,13 +45,13 @@ function Contenu({ quadId, montee, retour }: { quadId: string; montee: PieceMont
       <View style={styles.boutons}>
         <Bouton
           texte={t(`quad.remplacer.${role}`)}
-          onPress={() => router.push(role === 'divers' ? lienDiversQuad(quadId, { remplace: id }) : lienChoisirPour(quadId, role, id))}
+          onPress={() => router.navigate(role === 'divers' ? lienDiversQuad(quadId, { remplace: id }) : lienChoisirPour(quadId, role, id))}
         />
         {corrigeable && (
           <Bouton
             variante="secondaire"
             texte={t(role === 'divers' ? 'build.divers.modifier' : 'quad.piece.corriger')}
-            onPress={() => router.push(role === 'divers' ? lienDiversQuad(quadId, { corrige: id }) : lienCorriger(quadId, id))}
+            onPress={() => router.navigate(role === 'divers' ? lienDiversQuad(quadId, { corrige: id }) : lienCorriger(quadId, id))}
           />
         )}
         <View style={styles.retirer}>

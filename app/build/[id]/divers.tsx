@@ -35,7 +35,8 @@ export default function Divers() {
       {({ pret }) => {
         const ligne = pret.lignes.find((l) => l.ligne.id === idLigne)?.ligne;
         // Gardé à l'écran pendant son retrait : seul un lien périmé n'a jamais eu de ligne.
-        return <Contenu retourner={retourner} attendue={idLigne !== undefined} ligne={ligne} />;
+        // `key` : un appui rapide sur une autre ligne change l'adresse de cette page, pas la page (BUG-032).
+        return <Contenu key={idLigne ?? ''} retourner={retourner} attendue={idLigne !== undefined} ligne={ligne} />;
       }}
     </EcranBuild>
   );

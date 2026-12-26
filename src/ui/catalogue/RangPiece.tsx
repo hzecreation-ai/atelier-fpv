@@ -40,7 +40,7 @@ export const RangPiece = memo(function RangPiece({ prete, filet, depuis }: Props
     <Rang
       filet={filet}
       lecture={lecture.join(', ')}
-      onPress={() => router.push(lienFiche(piece.id, depuis))}
+      onPress={() => router.navigate(lienFiche(piece.id, depuis))}
       gauche={
         <>
           <Texte fort numberOfLines={3}>

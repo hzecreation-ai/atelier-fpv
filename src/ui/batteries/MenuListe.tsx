@@ -14,7 +14,7 @@ export function MenuListe() {
   const fermer = () => setOuvert(false);
   const ouvrir = (lien: Href) => () => {
     fermer();
-    router.push(lien);
+    router.navigate(lien);
   };
   return (
     <>

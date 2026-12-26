@@ -30,7 +30,7 @@ export default function Batteries() {
   // Rappel de plusieurs gonflées : elles d'abord. Le tri choisi par le pilote reste gardé pour la prochaine ouverture.
   useEffect(() => suivreTriParEtat(() => setTri('etat')), []);
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
-  const ajouter = () => router.push('/batteries/ajouter');
+  const ajouter = () => router.navigate('/batteries/ajouter');
   const changerTri = (choix: TriBatteries) => {
     setTri(choix);
     enregistrerTri(choix);
@@ -84,9 +84,9 @@ export default function Batteries() {
           keyExtractor={({ id }) => id}
           renderItem={({ item, index }) =>
             'colonne' in item ? (
-              <LigneIllisible batterie={item} maintenant={lues.lueLe} filet={index > 0} onPress={() => router.push(lienEtat(item.id))} />
+              <LigneIllisible batterie={item} maintenant={lues.lueLe} filet={index > 0} onPress={() => router.navigate(lienEtat(item.id))} />
             ) : (
-              <LigneBatterie batterie={item} maintenant={lues.lueLe} filet={index > 0} onPress={() => router.push(lienBatterie(item.id))} />
+              <LigneBatterie batterie={item} maintenant={lues.lueLe} filet={index > 0} onPress={() => router.navigate(lienBatterie(item.id))} />
             )
           }
           extraData={lues.lueLe}

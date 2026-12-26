@@ -563,6 +563,7 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/a-propos.test.tsx` | vraie appli : ouvert depuis Plus, textes mot pour mot et dans l'ordre, sans appui ; nom et version de l'appli ; somme écrite par source égale au total ; pièces mesurées ; catalogue illisible ; iPhone sans promesse sur les données (BUG-001) ; ni prix ni site ; zones tactiles |
 | `tests/ui/glossaire.test.tsx` | ticket 058 : 18 entrées mot pour mot, coupe au premier « : », lecteur d'écran, batterie gonflée ; ligne de Plus dans les 16 combinaisons d'interrupteurs ; retour au build intact, par l'écran et par le téléphone ; place du lien ; deux appuis rapides, build disparu |
+| `tests/ui/double-appui.test.tsx` | BUG-032 : deux appuis rapides sur chaque bouton ou ligne qui ouvre une page : une seule page, un seul retour ; deux lignes différentes vers la même saisie ; même page déjà ouverte plus bas. Nouvelle page : `router.navigate`, pas `push`, et une ligne dans la table `CAS` |
 | `src/catalogue/sources.test.ts` | comptes par source, catalogue réel et d'essai, pièces retirées écartées |
 
 ### Poids pesé et photo d'un quad (ticket 021)

@@ -92,7 +92,7 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
 
   // Police agrandie : fixe, le résumé ne laisserait plus de place aux pièces. Il suit alors la liste.
   const resumeFixe = useWindowDimensions().fontScale < POLICE_AGRANDIE;
-  const resume = <ResumeBuild pret={pret} onVoir={() => router.push(lienResultats(id))} />;
+  const resume = <ResumeBuild pret={pret} onVoir={() => router.navigate(lienResultats(id))} />;
 
   const divers = pret.lignes.filter(({ ligne }) => ligne.role === 'divers');
   const roles = rolesDuBuild(pret);
@@ -110,8 +110,8 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
           nom={nom}
           onRenommer={() => setSaisieNom(nom)}
           onDupliquer={dupliquer}
-          onComparer={() => router.push(lienChoisirCompare(id))}
-          onValider={estVisible('atelier') ? () => router.push(lienValider(id)) : undefined}
+          onComparer={() => router.navigate(lienChoisirCompare(id))}
+          onValider={estVisible('atelier') ? () => router.navigate(lienValider(id)) : undefined}
           onSupprimer={supprimer}
         />
       }
@@ -132,7 +132,7 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
               <RangRole
                 etat={etat}
                 filet={index > 0 && !apresNote(index)}
-                onPress={() => router.push(lienChoisir(id, etat.role))}
+                onPress={() => router.navigate(lienChoisir(id, etat.role))}
               />
               {etat.etat === 'posee' && etat.hote !== undefined && estIntegrable(etat.role) && (
                 <NoteDoublon
@@ -154,13 +154,13 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
               key={ligne.id}
               ligne={ligne}
               filet={index > 0 || !apresNote(roles.length)}
-              onPress={() => router.push(lienDivers(id, ligne.id))}
+              onPress={() => router.navigate(lienDivers(id, ligne.id))}
             />
           ))}
           <RangAjouterDivers
             premier={divers.length === 0}
             filet={divers.length > 0 || !apresNote(roles.length)}
-            onPress={() => router.push(lienDivers(id))}
+            onPress={() => router.navigate(lienDivers(id))}
           />
         </View>
         {/* Pas `push` : deux appuis rapides ouvriraient deux pages. */}

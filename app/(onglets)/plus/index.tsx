@@ -21,11 +21,11 @@ export default function Plus() {
   return (
     <Ecran titre={t('plus.titre')}>
       <Groupe>
-        {calculateur && <Ligne libelle={t('cat.titre')} onPress={() => router.push('/plus/catalogue')} />}
+        {calculateur && <Ligne libelle={t('cat.titre')} onPress={() => router.navigate('/plus/catalogue')} />}
         {sauvegarde && <LigneSauvegarde filet={calculateur} />}
         {/* Pas `push` : deux appuis rapides ouvriraient deux pages. */}
         <Ligne libelle={t('glossaire.titre')} filet={calculateur || sauvegarde} onPress={() => router.navigate('/plus/glossaire')} />
-        <Ligne libelle={t('apropos.titre')} filet onPress={() => router.push('/plus/a-propos')} />
+        <Ligne libelle={t('apropos.titre')} filet onPress={() => router.navigate('/plus/a-propos')} />
       </Groupe>
       <View style={styles.section}>
         <Texte variante="titreSection" accessibilityRole="header">
@@ -55,7 +55,7 @@ export default function Plus() {
       </View>
       {__DEV__ && (
         <Groupe>
-          <Ligne libelle={t('plus.demo')} onPress={() => router.push('/demonstration')} />
+          <Ligne libelle={t('plus.demo')} onPress={() => router.navigate('/demonstration')} />
         </Groupe>
       )}
     </Ecran>
@@ -74,7 +74,7 @@ function LigneSauvegarde({ filet }: { filet: boolean }) {
       libelle={t('sauvegarde.titre')}
       filet={filet}
       valeur={lu?.rappel.repere ? t(`sauvegarde.ligne.${lu.rappel.repere}`) : date}
-      onPress={() => router.push('/plus/sauvegarde')}
+      onPress={() => router.navigate('/plus/sauvegarde')}
     />
   );
 }
@@ -88,7 +88,7 @@ function LigneRappel() {
     <Ligne
       libelle={t('bat.rappel.reglage')}
       valeur={typeof delai === 'object' ? t('bat.rappel.reglage.jours', { count: delai.jours, n: delai.jours }) : undefined}
-      onPress={() => router.push('/plus/rappel')}
+      onPress={() => router.navigate('/plus/rappel')}
     />
   );
 }

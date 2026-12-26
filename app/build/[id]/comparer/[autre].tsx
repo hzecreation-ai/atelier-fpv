@@ -66,13 +66,13 @@ function Contenu({ pieces, retour }: Pick<BuildOuvert, 'pieces'> & { retour: Rea
       </Texte>
       <NomsCompares
         noms={[colonnes[0].nom, colonnes[1].nom]}
-        onChanger={(cote) => router.push(lienChoisirCompare(id, { garde: compares[1 - cote], cote }))}
+        onChanger={(cote) => router.navigate(lienChoisirCompare(id, { garde: compares[1 - cote], cote }))}
       />
       <Bandes
         colonnes={colonnes}
         style={style}
         onChangeStyle={setStyleChoisi}
-        onVoir={(cote) => router.push(lienResultats(compares[cote]))}
+        onVoir={(cote) => router.navigate(lienResultats(compares[cote]))}
       />
     </Ecran>
   );

@@ -27,7 +27,8 @@ export default function DiversDuQuad() {
         const montee = cible === undefined ? undefined : trouverMontee(lecture, cible);
         const possible = cible === undefined || (montee?.role === 'divers' && (corrige === undefined || montee.corrigeable));
         if (!possible) return <RetourFiche id={id} />;
-        return <Contenu quadId={id} montee={montee} corrige={corrige !== undefined} retourner={retourner} />;
+        // `key` : un appui rapide sur l'autre bouton change l'adresse de cette page, pas la page (BUG-032).
+        return <Contenu key={`${corrige !== undefined} ${cible}`} quadId={id} montee={montee} corrige={corrige !== undefined} retourner={retourner} />;
       }}
     </EcranQuad>
   );
