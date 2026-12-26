@@ -1,0 +1,41 @@
+# Reprendre le projet sur un autre poste
+
+État au 2026-12-26 au soir. À mettre à jour à chaque fin de session. Les fiches de `docs/tickets/` font foi pour le détail.
+
+## Où en est le code
+- `develop` : écrans du calculateur, de l'atelier, des batteries et de la sauvegarde tous visibles. Suite complète verte sur b56296a (9 729 tests).
+- `main` : premier commit seulement. Aucune version livrée.
+- Consigne du porteur (2026-12-26) : décider et fusionner dans `develop` dès que la revue + QA est verte, sans attendre sa validation, et résumer après coup. Restent à lui : `main`, tags, publication, comptes, secrets.
+
+## En cours
+| Branche | Sujet | Reste |
+|---|---|---|
+| `qa/054b-licences-android` | Licences des parties Android, 19 autorisations retirées | Contre-vérification, puis fusion |
+| `fix/BUG-038-chemins-apk` | Nom de session du poste dans l'APK. Contient aussi une version antérieure de `qa/054b-licences-android` | QA, puis fusion **après** le 054b |
+| `fix/BUG-011-courant-esc` | Courant des ESC existants | Bloqué, voir la fiche |
+
+## Essais sur le Galaxy S25 Ultra
+APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).
+- Faits, bons : ajout d'une batterie, QR code en PDF, scan, « +1 cycle ».
+- À faire par le porteur : son build avec une batterie 120C ou 160C (062) ; photo d'un quad ; « Voir la source » ; export de la sauvegarde.
+- À faire le 2026-12-27 : revoir la tâche d'envoi de ML Kit restée en attente (`059-ml-kit.md`) : ni plantage, ni envoi.
+- Avec l'APK suivant : rappel écran éteint, rappel après un redémarrage, scan. Nécessaire après le retrait de `WAKE_LOCK`.
+- Jamais essayé sur téléphone : import d'une sauvegarde. À faire avec des données inventées et une photo.
+- Liste complète : fin de `033-finitions.md`.
+
+## Suite, dans l'ordre
+1. Fusionner 054b, puis BUG-038 ; suite complète.
+2. Troisième APK : `npm ci`, prebuild, build, contrôles de `premier-build-android.md`, arbre Gradle fait juste après l'APK, puis `npm run licences:android`.
+3. Décision 059b : retirer `INTERNET` pour de bon par `android.blockedPermissions` si les essais passent. Le porteur a demandé des explications et n'a pas encore donné son avis.
+4. Avant toute diffusion : avis juridique (ML Kit, code de `react-native-svg` sans licence retrouvée), relecture des valeurs [P] et des textes de sécurité par un pilote expérimenté, politique de confidentialité.
+5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 053, 055, 044, 041-15, 041-16. 041-12 (châssis) et 041-18 (poussées 2 à 3 pouces) attendent l'accord du porteur sur la liste des sites à lire. 041-5 attend le BUG-011.
+
+## Ce qui ne marche que sur le poste du porteur
+- Essais sur le téléphone : `adb` et Expo Go demandent le téléphone branché ou sur le même Wi-Fi.
+- Build Android actuel : dossier de build local préparé (JDK 17, SDK 37, NDK 27.1). `-Pexpo.android.cmakeObjectPathMax=0` ne sert que sous Windows (chemins trop longs).
+- La CI n'a encore jamais tourné : premier passage sous Linux au premier push. Un échec peut venir de là plutôt que du code.
+
+## Règles et équipe
+- `.claude/rules/regles-porteur.md` : copie des règles globales du porteur (2026-12-27), chargée avec le `CLAUDE.md` du projet. En cas d'écart, celles de son poste font foi : recopier ici tout changement.
+- `.claude/agents/` : copie des 9 agents de l'équipe.
+- Les lignes « Poste de travail (Windows) » et les chemins `~/.claude` ne valent que sur son poste.
