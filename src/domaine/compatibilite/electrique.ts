@@ -86,12 +86,13 @@ export function controlerEsc(build: BuildResolu): Verdict {
  * 5. courant pris sur la fiche, sans essai utilisable, et hélice plus grande que celles prévues pour le moteur (BUG-023) ;
  * 6. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais.
  * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication ; 2, 4, 5 et 6 n'y ajoutent rien.
- * `convient` : la pièce supporte-t-elle ce courant, pour un moteur ?
+ * `convient` : la pièce supporte-t-elle ce courant, pour un moteur ? `accepterPasSuppose` : le contrôle garde
+ * une marge, qui permet un « ok » sur un pas supposé ; sinon, le pas de l'hélice est demandé (PO, BUG-022).
  */
 function refuserOk(
   build: BuildResolu,
   courant: CourantMaxMoteur,
-  convient: (moteur_a: number) => boolean,
+  { convient, accepterPasSuppose }: { convient: (moteur_a: number) => boolean; accepterPasSuppose: boolean },
   textes: { courantIncertain: MessageControle; helice: MessageControle; heliceGrande: MessageControle },
 ): Verdict | undefined {
   const refus = (texte: MessageControle, manquants: readonly DonneeControle[] = []): Verdict =>
@@ -112,12 +113,13 @@ function refuserOk(
   if (!uneBatterie || courant.source !== 'fiche') {
     return undefined;
   }
-  const { courant_a, dimensionsManquantes, sansEssai3d, heliceTropGrande } = courantPrudent(build, courant.courant_a);
+  const { courant_a, dimensionsManquantes, sansEssai3d, heliceTropGrande, pasSuppose } = courantPrudent(build, courant.courant_a);
   if (sansEssai3d) {
     return refus(message('cal.helice.non_comparable_3d'));
   }
-  if (dimensionsManquantes.length > 0) {
-    return refus(message('cal.helice.non_comparable'), dimensionsManquantes.map((donnee) => manquant('helice', helice, donnee)));
+  const aDemander = pasSuppose && !accepterPasSuppose ? (['pas_po'] as const) : dimensionsManquantes;
+  if (aDemander.length > 0) {
+    return refus(message('cal.helice.non_comparable'), aDemander.map((donnee) => manquant('helice', helice, donnee)));
   }
   if (heliceTropGrande) {
     return refus(textes.heliceGrande);
@@ -144,7 +146,7 @@ function comparerEsc(build: BuildResolu): Verdict {
   const avecMarge = (courant_a: number) => esc_a >= sansBruit(courant_a * (1 + MARGE_ESC));
   const niveau = esc_a < moteur_a ? 'rouge' : avecMarge(moteur_a) ? 'ok' : 'orange';
   const refus = niveau === 'ok'
-    ? refuserOk(build, courant, avecMarge, {
+    ? refuserOk(build, courant, { convient: avecMarge, accepterPasSuppose: true }, {
         courantIncertain: message('cal.esc.non_verifie'),
         helice: message('cal.esc.non_verifie_helice', { esc: esc_a, moteur: moteur_a }),
         heliceGrande: message('cal.esc.non_verifie_helice_grande', { esc: esc_a, moteur: moteur_a }),
@@ -427,7 +429,7 @@ function comparerDecharge(build: BuildResolu): Verdict {
   const convient = (moteur_a: number) => batterie_a >= sansBruit(NOMBRE_MOTEURS * moteur_a);
   const suffisante = convient(courant.courant_a);
   const refus = suffisante
-    ? refuserOk(build, courant, convient, {
+    ? refuserOk(build, courant, { convient, accepterPasSuppose: false }, {
         courantIncertain: message('cal.decharge.non_verifie'),
         helice: message('cal.decharge.non_verifie_helice', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
         heliceGrande: message('cal.decharge.non_verifie_helice_grande', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
