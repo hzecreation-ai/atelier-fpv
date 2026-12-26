@@ -100,11 +100,14 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/donnees/base.test.ts` | transactions (retour arrière au milieu, transactions imbriquées), écritures concurrentes, opération après la fin, transaction bloquée annulée après 10 s d'inactivité, long import non coupé, écriture tardive ou en cours au moment de l’annulation |
-| `tests/donnees/migrations.test.ts` | base vide → toutes les tables, colonnes conformes à `src/donnees/tables.ts`, migration rejouée sans effet, échec au milieu, base plus récente refusée |
+| `tests/donnees/migrations.test.ts` | base vide → toutes les tables, colonnes conformes à `src/donnees/tables.ts`, migration rejouée sans effet, échec au milieu, base plus récente refusée ; base de version 1 remplie, passée en version 2 sans perte |
 | `tests/donnees/depots.test.ts` | chaque dépôt, contraintes, archivage ou suppression, « +1 / -1 », opérations multi-lignes annulées en entier, valeurs hostiles (SQL dans les champs), JSON abîmé écarté et signalé |
+| `tests/donnees/quads-changements.test.ts` | pièces d'un quad (049) : annuler chaque geste à l'identique, refus s'il n'est plus le dernier, panne à chaque écriture ; pièce illisible remplacée ou retirée, puis sauvegardée ; « Corriger ici » et ses refus ; pesée à vérifier, y compris heure du téléphone reculée |
+| `tests/donnees/quads-revue.test.ts` | revue du 049 : 30 suites de gestes au hasard sur trois quads, heure déréglée, comparées à un modèle écrit à part ; panne à chaque écriture des autres gestes ; totaux après « Corriger ici » |
 | `tests/donnees/ouverture.test.ts` | adaptateur expo-sqlite avec un **faux** module natif (branché sur sql.js) : réglages, ouverture unique, nouvel essai après échec |
-| `tests/donnees/contraintes.test.ts` | chaque contrainte de la migration 001 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
-| `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise, processus tué pendant une transaction |
+| `tests/donnees/contraintes.test.ts` | chaque contrainte des migrations 001 et 002 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
+| `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise (001 et 002), processus tué pendant une transaction |
+| `tests/donnees/migration-002-revue.test.ts` | revue du 047, sur un vrai fichier : base de version 1 avec valeurs limites (valeurs, types, rangs, index et contraintes gardés), panne à chaque commande et après chaque colonne, base déjà à jour ou plus récente, même sauvegarde par mise à jour ou par import |
 
 ### Pièces du pilote et corrections (ticket 042)
 Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du nombre de pièces livrées.
@@ -119,7 +122,8 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/quads/quads.test.ts` | copie entière, corrections comprises, puis figée ; mêmes totaux que le build ; carte tout-en-un comptée une fois ; pièce introuvable dans chacun des 9 rôles : liste complète, aucun quad ; copies abîmées ; export puis import |
-| `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde d'un quad abîmé (`it.failing` du BUG-013) |
+| `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde puis import d'un quad abîmé : poids et prix jamais complets (BUG-013) |
+| `tests/quads/quads-lignes-perdues.test.ts` | pièce de « Mes pièces » perdue : ligne du quad gardée, poids juste ; quantité, référence ou rôle abîmés : ligne écartée et perte dite, limite acceptée (BUG-014) |
 
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
@@ -132,6 +136,8 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/doublons-batteries.test.ts` | BUG-004 : batteries en double (identifiant, code, de proche en proche) dans tous les ordres, historique écarté, manques comptés ; identifiants `__proto__`, `constructor`… |
 | `tests/sauvegarde/doublons-revue.test.ts` | revue de BUG-004 : 4 000 fichiers de doublons au hasard comparés à une règle écrite à part, codes presque identiques, `__proto__` dans chaque identifiant et chaque renvoi |
 | `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
+| `tests/sauvegarde/reference-v2.json` | sauvegarde figée de version 2 (ticket 047), même règle |
+| `tests/jeux/sauvegardeV1.ts` | résultat attendu de l'import d'un fichier v1, écrit sans le code de conversion |
 | `tests/sauvegarde/revue-robustesse.test.ts` | tests de la revue : 150 bases au hasard remplies en SQL direct (aller-retour, puis mêmes actions et mêmes rappels des deux côtés), chaque champ de chaque ligne avec 24 valeurs abîmées, 500 fichiers à plusieurs défauts (base relue après chaque import), panne à chaque étape de l'import, fichiers hostiles, valeurs figées de la version 1 (catégories, caractéristiques, rôles, styles, états) : **ne jamais en retirer** ; remarques I1 et M1 de la revue, corrigées par BUG-004 |
 | `tests/sauvegarde/etats-prudents.test.ts` | 031b : les 16 cas d'état par identifiant et par code de QR, deux batteries pour une, état illisible, gonflée dans le fichier, gonflée ou illisible disparue, historique, date de sauvegarde effacée, import répété, changement de dernière minute, panne à chaque étape, base illisible |
 | `tests/sauvegarde/comparaison.test.ts` | 031b : pertes nommées, cycles, chaque champ modifié un par un, photo, téléphone vide, aucune perte ou base illisible |

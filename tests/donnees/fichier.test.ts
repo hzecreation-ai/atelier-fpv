@@ -5,7 +5,9 @@
  */
 import { creerBaseSql, type ValeurSql } from '@/donnees/base';
 import { appliquerMigrations, lireVersion } from '@/donnees/migrations';
+import { MIGRATIONS } from '@/donnees/sql';
 import { MIGRATION_001 } from '@/donnees/sql/001';
+import { MIGRATION_002 } from '@/donnees/sql/002';
 
 interface BaseNode {
   exec(sql: string): void;
@@ -70,8 +72,25 @@ describe('base sur fichier, processus tué', () => {
     expect(await lireVersion(base)).toBe(0);
     expect(await base.lire('SELECT name FROM sqlite_master')).toEqual([]);
     await appliquerMigrations(base);
-    expect(await lireVersion(base)).toBe(1);
+    expect(await lireVersion(base)).toBe(MIGRATIONS.length);
     expect(await base.lire('PRAGMA journal_mode')).toEqual([{ journal_mode: 'wal' }]);
+    db.close();
+  });
+
+  it('version 1 → 2 interrompue au milieu : la base reste en version 1 avec ses données, puis se met à jour', async () => {
+    const v1 = ouvrir();
+    await appliquerMigrations(v1.base, MIGRATIONS.slice(0, 1));
+    await v1.base.executer("INSERT INTO quad (id, nom, poids_pese_g, cree_le, modifie_le) VALUES ('q', 'Q', 612.3, 'd', 'd')");
+    v1.db.close();
+    const moitie = MIGRATION_002.slice(0, MIGRATION_002.indexOf('ALTER TABLE batterie'));
+    executerPuisTuer(`BEGIN IMMEDIATE; ${moitie} PRAGMA user_version = 2;`);
+
+    const { db, base } = ouvrir();
+    expect(await lireVersion(base)).toBe(1);
+    await appliquerMigrations(base);
+    expect(await lireVersion(base)).toBe(MIGRATIONS.length);
+    expect(await base.lire('SELECT id, poids_pese_g, poids_pese_le FROM quad')).toEqual([{ id: 'q', poids_pese_g: 612.3, poids_pese_le: null }]);
+    expect(await base.lire('PRAGMA integrity_check')).toEqual([{ integrity_check: 'ok' }]);
     db.close();
   });
 

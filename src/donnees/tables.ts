@@ -12,6 +12,7 @@ import type {
   LigneQuadPiece,
   LigneReglage,
   LigneResistanceInterne,
+  Role,
   Saisie,
 } from './types';
 
@@ -49,7 +50,7 @@ export const TABLES: {
   },
   build: {
     nom: 'build',
-    colonnes: { id: S, nom: S, notes: S, style_vol: S, poussee_saisie_g: S, cree_le: S, modifie_le: S },
+    colonnes: { id: S, nom: S, notes: S, style_vol: S, poussee_saisie_g: S, poussee_saisie_pour: S, cree_le: S, modifie_le: S },
   },
   buildPiece: {
     nom: 'build_piece',
@@ -60,8 +61,8 @@ export const TABLES: {
   quad: {
     nom: 'quad',
     colonnes: {
-      id: S, nom: S, photo_chemin: S, build_origine_id: S, date_construction: S, poids_pese_g: S, notes: S,
-      style_vol: S, cree_le: S, modifie_le: S, archive: S,
+      id: S, nom: S, photo_chemin: S, build_origine_id: S, date_construction: S, poids_pese_g: S, poids_pese_le: S,
+      notes: S, style_vol: S, cree_le: S, modifie_le: S, archive: S,
     },
   },
   quadPiece: {
@@ -75,7 +76,7 @@ export const TABLES: {
   batterie: {
     nom: 'batterie',
     colonnes: {
-      id: S, code: S, numero: S, nom: S, s: S, capacite_mah: S, c: S, marque: S, date_achat: S,
+      id: S, code: S, numero: S, nom: S, s: S, capacite_mah: S, c: S, chimie: S, marque: S, date_achat: S,
       prix_centimes: S, poids_g: S, etat: 'etat', chargee_depuis: S, cree_le: S, modifie_le: S,
     },
   },
@@ -125,6 +126,8 @@ export interface LigneIllisible {
   table: string;
   id: string;
   colonne: string;
+  /** Rôle de la pièce, si la table en a un : l'écran peut nommer ce qui est à remplacer. */
+  role?: Role;
 }
 
 export class ErreurLigneIllisible extends Error {
@@ -150,7 +153,12 @@ export function decoderLigne<T>(table: Table<T>, ligne: Record<string, ValeurSql
       try {
         return [colonne, decoder(codage, ligne[colonne])];
       } catch {
-        throw new ErreurLigneIllisible({ table: table.nom, id: String(ligne.id), colonne });
+        throw new ErreurLigneIllisible({
+          table: table.nom,
+          id: String(ligne.id),
+          colonne,
+          ...('role' in table.colonnes && { role: ligne.role as Role }),
+        });
       }
     }),
   ) as T;

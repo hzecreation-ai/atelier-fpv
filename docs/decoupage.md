@@ -28,8 +28,8 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 
 | Parent | Sous-tickets | Dernier sous-ticket |
 |---|---|---|
-| P1 — Calculateur de build | 015, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
-| P2 — Atelier (fiches quad) | 020a, 020, 021, 022 | 023 « rendre visible l'atelier » |
+| P1 — Calculateur de build | 015, 047, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
+| P2 — Atelier (fiches quad) | 020a, 020, 049, 021, 022 | 023 « rendre visible l'atelier » |
 | P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029 | 030 « rendre visible les batteries » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
@@ -149,12 +149,13 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - But : liste des builds, création, choix des pièces par rôle, divers, enregistrement immédiat (build incomplet possible).
 - US : CAL-1. Dépend de : 009, 012, 013, 042 ; de préférence après 014 (« Ajouter ma pièce » pendant le choix). Fiche : `docs/tickets/015-composer-build.md`.
 
-**047 — Migration 002 et sauvegarde v2** (S) — Écran : non
-- But : colonnes `build.poussee_saisie_pour`, `batterie.chimie`, `quad.poids_pese_le`, en une seule migration. Dépend de : 009, 011.
-
 **046 — Poussée saisie : savoir quand elle est à vérifier** (S) — Écran : non
 - But : retenir pour quel moteur, quelle hélice et quel S la poussée a été saisie (migration et format v2 : 047).
 - US : CAL-3. Dépend de : 015, 047. **À passer avant 016. Parallèle avec 020.** Fiche : `docs/tickets/046-poussee-saisie-a-verifier.md`.
+
+**047 — Migration 002 et format de sauvegarde v2** (S) — Écran : non
+- But : colonnes `build.poussee_saisie_pour`, `quad.poids_pese_le` et `batterie.chimie`, données seules, en une fois pour les tickets qui en ont besoin.
+- US : CAL-3, QUAD-1, BAT-1, SAV-1, SAV-2. Dépend de : 009, 011. **À passer avant 046 et 024.** Fiche : `docs/tickets/047-migration-002.md`.
 
 **016 — Résultats du build** (M) — Écran : oui
 - But : poids, prix, poussée/poids, temps de vol en fourchette, style de vol, « d'où vient ce chiffre ? », saisie d'une poussée si absente.
@@ -186,7 +187,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : QUAD-2, QUAD-1 (photo). Dépend de : 020, 047, 049. Fiche : `docs/tickets/021-poids-pese-photo.md`.
 
 **049 — Quad : annuler, corriger, pièce illisible, côté données** (S) — Écran : non
-- But : annuler un changement avec sa ligne d’historique, corriger une pièce montée, traiter une pièce illisible, dire si une pesée est dépassée. Dépend de : 009, 047 (pour la pesée).
+- But : annuler un changement avec sa ligne d’historique, corriger une pièce montée, traiter une pièce illisible, dire si une pesée est dépassée.
+- US : QUAD-2, QUAD-3. Dépend de : 009, 020a, 047 (pesée). **À passer avant 021 et 022.** Fiche : `docs/tickets/049-depots-quads.md`.
 
 **022 — Remplacer une pièce + historique** (M) — Écran : oui
 - US : QUAD-3. Dépend de : 020, 049. **Parallèle avec 021.** Fiche : `docs/tickets/022-remplacer-piece-historique.md`.

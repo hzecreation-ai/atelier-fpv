@@ -58,6 +58,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - Nouveaux et corrigés : §7.3 de la maquette, clés `sauvegarde.*` hors `sauvegarde.rappel.*` et `sauvegarde.ligne.*` (032), mot pour mot.
 - Déjà rédigés : fiche 011, « Pour le ticket 031 ».
 - `sauvegarde.manque.pieces_build` remplace celui de la fiche 011 : « Build {nom} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce. »
+- `sauvegarde.manque.pieces_quad` s'affiche aussi quand `quadPieces.instantane` est vidé (`champ_vide`, BUG-013). **Texte à venir du PO** : il doit aussi dire quoi faire, comme celui de `pieces_build` (BUG-014).
 
 ## Critères d'acceptation
 
@@ -93,6 +94,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - [ ] Ordre des boutons selon les trois cas du §4.2, et `deja_sauve_incomplet` si la sauvegarde faite dans ce parcours a des manques.
 - [ ] Échec : données **et photos** d'avant intactes, brouillons gardés ; « Réessayer » reprend le même fichier.
 - [ ] Réussite : brouillons effacés, rappels replanifiés, préférences gardées.
+- [ ] Pièce d'un quad écartée (`ligne_ecartee`) ou à la copie vidée (`champ_vide`) : `sauvegarde.manque.pieces_quad`, avec le nom du quad, avant l'import et au bilan (BUG-013, BUG-014).
 - [ ] Mêmes manques avant et après. 11 manques : 10 lignes, « et 1 autre », puis « Tout voir » les montre tous.
 - [ ] Import d'au moins une batterie, même sur un téléphone vide : `sauvegarde.apres.charge` au bilan.
 - [ ] `reference-v1.json` s'importe depuis l'écran après le passage du format en version 2.

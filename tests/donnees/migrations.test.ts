@@ -1,8 +1,12 @@
+import type { ValeurSql } from '@/donnees/base';
+import { type LigneBrute, NOMS_TABLES, type NomTable, TABLES_PILOTE } from '@/donnees/depots/sauvegarde';
 import { appliquerMigrations, lireVersion } from '@/donnees/migrations';
 import { MIGRATIONS } from '@/donnees/sql';
 import { TABLES } from '@/donnees/tables';
 
 import { compterLignes, creerBaseVide } from '../baseSqlJs';
+import { donneesV1Converties } from '../jeux/sauvegardeV1';
+import reference from '../sauvegarde/reference-v1.json';
 
 const lireSchema = async (base: Awaited<ReturnType<typeof creerBaseVide>>) =>
   (await base.lire<{ sql: string }>('SELECT sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY name')).map(
@@ -18,7 +22,7 @@ describe('migrations', () => {
     const base = await creerBaseVide();
     expect(await lireVersion(base)).toBe(0);
     await appliquerMigrations(base);
-    expect(await lireVersion(base)).toBe(1);
+    expect(await lireVersion(base)).toBe(MIGRATIONS.length);
 
     const tables = await base.lire<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table'");
     expect(tables.map((t) => t.name).sort()).toEqual(Object.values(TABLES).map((t) => t.nom).sort());
@@ -42,7 +46,7 @@ describe('migrations', () => {
 
     await appliquerMigrations(base);
     expect(await lireSchema(base)).toEqual(schema);
-    expect(await lireVersion(base)).toBe(1);
+    expect(await lireVersion(base)).toBe(MIGRATIONS.length);
     expect(await compterLignes(base, 'reglage')).toBe(1);
   });
 
@@ -50,10 +54,36 @@ describe('migrations', () => {
     const base = await creerBaseVide();
     await appliquerMigrations(base);
     await base.executer("INSERT INTO reglage VALUES ('jours_rappel_stockage', '3')");
-    await appliquerMigrations(base, [...MIGRATIONS, { version: 2, sql: 'CREATE TABLE crash (id TEXT)' }]);
-    expect(await lireVersion(base)).toBe(2);
+    await appliquerMigrations(base, [...MIGRATIONS, { version: MIGRATIONS.length + 1, sql: 'CREATE TABLE crash (id TEXT)' }]);
+    expect(await lireVersion(base)).toBe(MIGRATIONS.length + 1);
     expect(await compterLignes(base, 'crash')).toBe(0);
     expect(await compterLignes(base, 'reglage')).toBe(1);
+  });
+
+  it('002 : une base de version 1, remplie dans toutes les tables, ne perd rien ; les nouvelles colonnes sont vides', async () => {
+    const base = await creerBaseVide();
+    await appliquerMigrations(base, MIGRATIONS.slice(0, 1));
+    const donnees = reference.donnees as unknown as Record<NomTable, LigneBrute[]>;
+    // Écrites en SQL direct : les dépôts connaissent déjà les colonnes de la version 2.
+    for (const table of NOMS_TABLES) {
+      for (const ligne of donnees[table]) {
+        const valeurs = Object.values(ligne).map((v) => (typeof v === 'object' && v !== null ? JSON.stringify(v) : v) as ValeurSql);
+        const colonnes = Object.keys(ligne);
+        await base.executer(`INSERT INTO ${TABLES_PILOTE[table].nom} (${colonnes}) VALUES (${colonnes.map(() => '?')})`, valeurs);
+      }
+    }
+    const lireTout = async () => {
+      const contenu: Record<string, unknown[]> = {};
+      for (const table of NOMS_TABLES) contenu[table] = await base.lire(`SELECT * FROM ${TABLES_PILOTE[table].nom} ORDER BY rowid`);
+      return contenu;
+    };
+    const avant = await lireTout();
+    for (const lignes of Object.values(avant)) expect(lignes.length).toBeGreaterThan(0);
+
+    await appliquerMigrations(base);
+    expect(await lireVersion(base)).toBe(MIGRATIONS.length);
+    expect(await lireTout()).toEqual(donneesV1Converties(avant));
+    expect(await base.lire('PRAGMA foreign_key_check')).toEqual([]);
   });
 
   it('ne laissent rien derrière elles si l’une échoue au milieu', async () => {

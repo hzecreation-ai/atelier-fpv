@@ -6,7 +6,7 @@
  *   (code de batterie, dates, caractéristiques par catégorie).
  * - **Toute modification de ce fichier, des tables ou de `schemasCaracteristiques` qui refuserait
  *   une ancienne sauvegarde demande une nouvelle `VERSION_FORMAT` et une étape dans `migrations.ts`.**
- *   `tests/sauvegarde/reference-v1.json` le vérifie.
+ *   `reference-v1.json` et `reference-v2.json` (tests/sauvegarde) le vérifient.
  *
  * Fichier pur : aucun import de React, React Native ou Expo.
  */
@@ -14,12 +14,12 @@ import { z } from 'zod';
 
 import { CATEGORIES, schemasCaracteristiques } from '@/catalogue/schema';
 import { estCodeBatterie } from '@/domaine/batteries/code';
-import { ETATS_BATTERIE } from '@/domaine/modele/batterie';
+import { CHIMIES_BATTERIE, ETATS_BATTERIE } from '@/domaine/modele/batterie';
 import { FACTEURS_STYLE_VOL, type StyleVol } from '@/domaine/parametres';
 import { type DonneesPilote, type LigneBrute, NOMS_TABLES, type NomTable } from '@/donnees/depots/sauvegarde';
 
 export const FORMAT = 'atelier-fpv-sauvegarde';
-export const VERSION_FORMAT = 1;
+export const VERSION_FORMAT = 2;
 
 /** En caractères. Une photo réduite en fait environ 135 000 : la place d'environ 350 quads avec photo. */
 export const TAILLE_MAX = 50_000_000;
@@ -106,6 +106,7 @@ export const SCHEMAS_LIGNES = {
     notes: texte.nullable(),
     style_vol: styleVol.nullable(),
     poussee_saisie_g: positif.nullable(),
+    poussee_saisie_pour: texte.nullable(),
     cree_le: instant,
     modifie_le: instant,
   }),
@@ -128,6 +129,7 @@ export const SCHEMAS_LIGNES = {
     build_origine_id: id.nullable(),
     date_construction: jour.nullable(),
     poids_pese_g: positif.nullable(),
+    poids_pese_le: instant.nullable(),
     notes: texte.nullable(),
     style_vol: styleVol.nullable(),
     cree_le: instant,
@@ -157,6 +159,7 @@ export const SCHEMAS_LIGNES = {
     s: entierPositif,
     capacite_mah: entierPositif,
     c: positif.nullable(),
+    chimie: z.enum(CHIMIES_BATTERIE).nullable(),
     marque: texte.nullable(),
     date_achat: jour.nullable(),
     prix_centimes: entierPositifOuNul.nullable(),
@@ -207,10 +210,9 @@ export const RENVOIS: Readonly<
     { colonne: 'ref_id', cible: 'piecesPerso', perso: true },
   ],
   quads: [{ colonne: 'build_origine_id', cible: 'builds' }],
-  quadPieces: [
-    { colonne: 'quad_id', cible: 'quads' },
-    { colonne: 'ref_id', cible: 'piecesPerso', perso: true },
-  ],
+  // Pas de renvoi sur `ref_id` : la copie suffit au quad. Écartée avec sa pièce ajoutée, la ligne laisserait
+  // un poids trop faible se dire complet (BUG-014). Un build n'a pas de copie, il a besoin de la pièce.
+  quadPieces: [{ colonne: 'quad_id', cible: 'quads' }],
   quadHistorique: [{ colonne: 'quad_id', cible: 'quads' }],
   cycles: [
     { colonne: 'batterie_id', cible: 'batteries' },
