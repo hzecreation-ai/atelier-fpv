@@ -3395,8 +3395,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-220mah-1s-45c-3-7v-lipo-battery-molex-plug-fpv-classic-5pcs/",
-        "remarque": "Poids net annoncé à ± 20 g.",
-        "reserves": ["poids_a_20g"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3415,8 +3415,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-450mah-3.8v-high-voltage-75c-1s1p-lipo-battery-pack-with-bt-2.0-plug-5pcs/",
-        "remarque": "Poids net annoncé à ± 20 g.",
-        "reserves": ["poids_a_20g"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3435,8 +3435,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-1s-550mah-75c-3-8v-hv-lipo-battery-pack-with-bt-2-0-plug-5pcs/",
-        "remarque": "Poids net annoncé à ± 20 g.",
-        "reserves": ["poids_a_20g"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3455,8 +3455,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-550mah-2s-7-4v-long-lipo-battery-xt30-plug-r-line-1-0/",
-        "remarque": "Poids net annoncé à ± 20 g.",
-        "reserves": ["poids_a_20g"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3475,8 +3475,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-550mah-2s-7-6v-hv-lipo-battery-long-pack-with-xt30-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
-        "reserves": ["poids_a_20g"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3495,8 +3495,8 @@
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/tattu-300mah-7-6v-75c-2s1p-lipo-battery-pack-with-jst-phr-plug",
-        "remarque": "Poids net annoncé à ± 20 g.",
-        "reserves": ["poids_a_20g"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3515,8 +3515,8 @@
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/tattu-270mah-3-8v-75c-1s1p-hv-5x-lipobattery-pack-with-jst-phr-2-0-plug-65x-75x-whoop-lipo",
-        "remarque": "Poids net annoncé à ± 10 g.",
-        "reserves": ["poids_a_10g"],
+        "remarque": "Marge publiée : ± 10 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },

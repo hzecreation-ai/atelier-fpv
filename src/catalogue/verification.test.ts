@@ -160,13 +160,27 @@ describe('catalogue livré avec l’appli', () => {
     expect(sousEstimes).toEqual([]);
   });
 
-  it('pose « poids_a_20g » sur les 38 batteries Tattu annoncées à ± 20 g, et sur aucune autre pièce', () => {
+  it('pose « poids_a_20g » sur les 32 batteries Tattu annoncées à ± 20 g, et sur aucune autre pièce', () => {
     const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
     const reservees = pieces.filter((p) => p.source.reserves?.includes('poids_a_20g'));
-    expect(reservees).toHaveLength(38);
+    expect(reservees).toHaveLength(32);
     expect(reservees.every((p) => p.categorie === 'batterie' && p.marque === 'Tattu')).toBe(true);
     // Une remarque « ± 20 g » ajoutée plus tard sans son code doit être vue.
-    expect(pieces.filter((p) => p.source.remarque?.includes('± 20 g'))).toEqual(reservees);
+    expect(pieces.filter((p) => p.source.remarque?.includes('à ± 20 g'))).toEqual(reservees);
+  });
+
+  // Règle du PO (041-10) : « à 20 g près » sur une batterie de 6 g n'aide pas le pilote.
+  it('remplace le code de marge par « poids_approche » quand la marge dépasse la moitié du poids', () => {
+    const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
+    const demesurees = pieces.filter((p) => {
+      const marge_g = Number(/± (\d+) g/.exec(p.source.remarque ?? '')?.[1] ?? 0);
+      return marge_g >= 10 && marge_g > p.poids_g / 2;
+    });
+    expect(demesurees).toHaveLength(7);
+    for (const { id, source } of demesurees) {
+      expect([id, source.reserves]).toEqual([id, ['poids_approche']]);
+      expect(source.remarque).toContain('plus de la moitié du poids');
+    }
   });
 
   it.each([10, 15])('pose « poids_a_%ig » sur les pièces dont la remarque dit cette marge, et sur aucune autre', (marge) => {
