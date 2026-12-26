@@ -96,3 +96,43 @@ it.each<[string, string, number, number | null, number, number | null, number | 
 it('AOS Supernova 1404 : taille du stator contradictoire, donc absente', () => {
   expect(moteur('rcinpower-aos-supernova-1404-4000kv').caracteristiques.taille).toBeUndefined();
 });
+
+it('Wasp Major V2 1980KV : essais en partie calculés, donc ni tableau, ni courant, ni réserve de courant', () => {
+  const nom = 'rcinpower-wasp-major-v2-22-6-6-6-1980kv';
+  const { poids_g, source } = piece(`moteur-${nom}`);
+  const c = moteur(nom).caracteristiques;
+  expect([poids_g, c.kv, c.entraxe_mm, c.s_min, c.s_max]).toEqual([33, 1980, [16, 16], 5, 6]);
+  expect([c.poussee, c.courant_max_a, source?.reserves]).toEqual([undefined, undefined, undefined]);
+  expect(niveaux(quad(nom, T5143S))).toMatchObject({ esc: 'non_verifie', decharge: 'non_verifie' });
+});
+
+// De vrais essais ne suivent pas exactement la tension : ces deux tableaux-là seraient calculés l'un d'après l'autre.
+it('aucun moteur n’a deux tensions dont poussées et courants sont tous dans le rapport des tensions, à 1 % près', () => {
+  const moteurs = chargerCatalogue().rechercher('', { categorie: 'moteur' }) as readonly PieceMoteur[];
+  const calcules = moteurs.flatMap((m) => {
+    const essais = m.caracteristiques.poussee ?? [];
+    return essais.flatMap((a, i) =>
+      essais.slice(i + 1).flatMap((b) => {
+        const memeHelice = a.helice.diametre_po === b.helice.diametre_po && a.helice.pas_po === b.helice.pas_po && a.helice.pales === b.helice.pales;
+        if (!memeHelice || a.s === b.s) return [];
+        const tension = (b.tension_v ?? b.s) / (a.tension_v ?? a.s);
+        const ecarts = a.points.flatMap((p) => {
+          const q = b.points.find((autre) => autre.gaz_pct === p.gaz_pct);
+          return q ? [q.poussee_g / p.poussee_g / tension, q.courant_a / p.courant_a / tension] : [];
+        });
+        return ecarts.length >= 4 && ecarts.every((e) => Math.abs(e - 1) < 0.01) ? [`${m.nom} ${a.s}S et ${b.s}S`] : [];
+      }),
+    );
+  });
+  expect(calcules).toEqual([]);
+});
+
+it.each(['t-motor-f60pro-v-lv-1950kv', 't-motor-f60pro-v-lv-2020kv'])('%s : version de la R35 signalée dans la remarque', (nom) => {
+  expect(piece(`moteur-${nom}`).source?.remarque).toContain('« HQR 35-3 » rapprochée de la HQProp Racing R35 V2 5.1x3.5x3 ; version non précisée par T-Motor.');
+});
+
+it('Datura en 5 pouces et 4S : KV rouge, malgré la taille annoncée', () => {
+  const build = quad('foxeer-datura-2105-5-3650kv', T5143S);
+  const lignes = build.lignes.map((l) => (l.role === 'batterie' ? { ...l, piece: piece('batterie-tattu-r-line-4s-650-95c') } : l)) as LigneBuild[];
+  expect(niveaux({ ...build, lignes }).kv).toBe('rouge');
+});

@@ -47,14 +47,14 @@ Les autres hélices demandées étaient déjà au catalogue depuis le 041-6 : HQ
 |---|---|---|---|
 | [Foxeer Datura 2105.5 3650KV](https://www.rotorama.com/product/foxeer-datura-2105-5-3650kv) | « 20g (s krátkými kabely) », avec des câbles courts | « 3-3.5" Cinewhoops, powerful 4" copters or 5" ultralights » | 3, 3,5 et 5 |
 | [AOS Supernova 1404 4000KV](https://newbeedrone.com/products/rcinpower-aos-supernova-1404-4000kv) | « 10.2g (with 3cm cable) » | « Recommended Prop Size: 2.5–4" » | 2,5, 3 et 3,5 |
-| [XING 1303 5000KV](https://shop.iflight.com/xing-1303-5000kv-fpv-micro-motor-pro1292) | « only 6.5g on short wires » | aucune (« 3~4S brushless whoop drone ») | 2, 2,5 et 3, comme le Flash 1303.5 et le Sub250 1304 |
+| [XING 1303 5000KV](https://shop.iflight.com/xing-1303-5000kv-fpv-micro-motor-pro1292) | « only 6.5g on short wires » et « Weight(included wire): 6.5g » ; la description de la page dit « only 6g on short wires » | aucune (« 3~4S brushless whoop drone ») | 2, 2,5 et 3, comme le F1303 5000KV (3), le Flash 1303.5 et le SPEEDX2 1303.5 5500KV |
 | [GTS V3 1404.6 Plus 3850KV](https://newbeedrone.com/products/rcinpower-gts-v3-1404-6-3850kv-red-black) | « 9g (with 3cm cable) » | « 4S 2.5–3" / 3S 4" » | 2,5 et 3 |
 | [AOS Supernova 2207 1980KV](https://www.rotorama.com/product/rcinpower-aos-supernova-2207-1980kv) | « 31g (2cm cable) » | aucune | 5, comme les autres 2207 |
 | [Vanover V3 2207 2060KV](https://www.rotorama.com/product/rcinpower-vanover-v3-2207-2060kv) | « 31g (2cm cable) » | aucune | 5, comme les autres 2207 |
 
 Les deux derniers sont ceux déjà prévus par le PO au 041-8. Pour les deux, la fiche RCinPower écrit aussi « 31 (2cm Wire) ».
 
-**Poids avec fils complets** : cherché dans toutes les copies, y compris les listes de boutiques. Aucun trouvé. Les pages non lues sont listées plus bas.
+**Poids avec fils complets** : cherché dans toutes les copies, y compris les listes de boutiques. Aucun trouvé. Le « included wire » du XING 1303 n'en est pas un : c'est le même 6,5 g que « on short wires », donc fils courts compris. 6,5 g et la réserve sont gardés, lecture prudente (PO). Les pages non lues sont listées plus bas.
 
 ### Données absentes
 | Donnée | Pièces | Raison |
@@ -84,8 +84,8 @@ Les deux derniers sont ceux déjà prévus par le PO au 041-8. Pour les deux, la
 - `catalogue-moteurs-2-3-pouces.test.ts`, « copie à un facteur près » : poussée **et** courant proportionnels. La poussée seule l'était par hasard entre le P2207 V3 1750KV et le C206 V1, sur quatre points. Le cas du F2203.5 3550KV serait toujours refusé (écarts de 1,0000 et 1,0016).
 
 ### Points d'attention pour la revue
-- **Wasp Major V2 1980KV, déjà au catalogue (041-8), non modifié** : ses essais sont dans un rapport constant avec ceux du 2100KV (1,055 à 1,057, sur 16 points de 4 hélices communes), et ceux en 5S avec ceux en 6S (environ 24/21). Même défaut que la Supernova. Question au PO.
-- **Datura en 5 pouces** : annoncé par la page, mais son KV est au-dessus du repère en 5 pouces. Le contrôle KV le signale.
+- **Wasp Major V2 1980KV** (041-8) : essais et courant maximal retirés, voir « Réponses du PO ».
+- **Datura en 5 pouces** : annoncé par la page (« 5" ultralights »), mais **en 5 pouces et 4S, le contrôle KV donne un rouge** : 3650KV, au-dessus de 3400. En 3S il n'y a pas de repère, donc « non vérifié ». Le moteur apparaît dans le filtre 5 pouces, jamais avec un « ok » trompeur sur son KV.
 - **GTS V3 1404.6** : plage 3S à 4S déduite des montages conseillés, avec `s_max_deduit`.
 
 ### Pages à lire (accord du porteur demandé)
@@ -100,7 +100,7 @@ Les deux derniers sont ceux déjà prévus par le PO au 041-8. Pour les deux, la
 
 gfprops.com : rien à relire pour ce ticket.
 
-### Questions au PO
+### Questions au PO (répondues le 2026-12-26, voir plus bas)
 1. **Wasp Major V2 1980KV** : retirer ses deux tableaux et son courant maximal ? Proposition : oui, comme pour le F2203.5 3550KV, dans un petit correctif.
 2. **R35 V2 pour « HQR 35-3 »** : accepter le rapprochement avec réserve ? Proposition : oui, comme la 51466 V2 au 039.
 3. **XING 1303 en 2, 2,5 et 3 pouces**, sans taille annoncée. Proposition : garder.
@@ -116,3 +116,76 @@ gfprops.com : rien à relire pour ce ticket.
 **138 suites, 6 146 tests verts** (`--maxWorkers=2`), types, lint sans cache et export Android et iOS réussis. Ensuite, seules deux remarques du catalogue et cette fiche ont été corrigées ; tests du catalogue relancés, verts. `expo-doctor` non lancé.
 
 Non vérifié sur appareil : la réserve s'affiche par le composant existant de la fiche pièce. CI non exécutée.
+
+## Réponses du PO (2026-12-26)
+1. **Wasp Major V2 1980KV** : retirer les deux tableaux, le courant maximal et `courant_bref`. Fait. Poids, KV, entraxe et 5S à 6S gardés. Poussée « donnée manquante », ESC et décharge « non vérifié ». Un test refuse le retour de ces valeurs. Note ajoutée à la fiche 041-8.
+2. **« HQR 35-3 »** : accepté. « Version non précisée par T-Motor » ajouté à la remarque des deux F60PRO V-LV.
+3. **XING 1303** : tailles, 6,5 g et réserve gardés ; remarque et tableau ci-dessus corrigés. En 3 pouces et 4S, son KV est au-dessus du repère : orange.
+4. **Datura** : 5 pouces gardé, rouge du contrôle KV en 4S écrit ci-dessus et testé.
+
+**Avant / après** : sur 38 472 montages, seul le Wasp change (168). ESC et décharge passent d'orange à « non vérifié », jamais à « ok ». Exemple avec une 51466 en 6S : rapport de 14,3 à « manquante », temps de vol de 4,1 à 5,3 min par le repli.
+
+## Recherche de tableaux proportionnels (2026-12-26)
+Catalogue tel qu'avant le retrait du Wasp : 174 tableaux, 109 moteurs, 2 967 paires d'essais de même marque. **Rien d'autre n'est retiré.**
+
+### Règle de lecture
+1. Pour chaque point commun, à gaz égaux : rapport des poussées et rapport des courants. L'**écart** est le plus grand rapport divisé par le plus petit, moins 1.
+2. **Repère des vrais essais** : entre deux KV d'un même modèle, avec la même hélice et au moins 4 points, l'écart de poussée est de 12 % en médiane. Une paire sur dix est sous 4 % environ.
+3. **Précision** : un nombre imprimé a une incertitude d'un demi-pas. « 16 g » laisse déjà 6 % de doute sur le rapport ; « 1 645 g », 0,06 %. On garde le plus grand des deux : écart mesuré ou doute d'arrondi.
+4. **Hasard** : environ (cette valeur ÷ 4 %) à la puissance (nombre de points − 1). C'est une preuve si ce hasard, multiplié par les 2 967 paires, reste sous 1 %, **et** si les courants sont constants aussi, à l'arrondi près. Ordre de grandeur, pas un calcul exact : les points d'un même essai ne sont pas indépendants.
+5. Si le doute d'arrondi dépasse 4 %, un rapport constant **ne prouve rien**, dans aucun sens.
+
+| Cas connus, fiches complètes | Points | Écart de poussée | Conclusion |
+|---|---|---|---|
+| F2203.5 3550KV (D90, 4S) et 2850KV (D76, 4S), T-Motor | 11 | constant à l'arrondi près | preuve, régimes identiques en plus (041-13) |
+| Supernova 2207 et Vanover V3, RCinPower | 19 sur 20 | 0,2 % | preuve pour ces 19 points |
+| Wasp 1980 et 2100KV | 16 | 0,2 % | preuve |
+| Wasp 1980KV, 21 V et 24 V | 10 | 0,4 % | preuve |
+
+### Deux tensions, même moteur et même hélice : 4 paires
+| Moteur | Hélice | Tensions | Rapport des tensions | Rapport des poussées | Points | Écart poussée ; courant |
+|---|---|---|---|---|---|---|
+| **Wasp Major V2 1980KV** (retiré) | 5,1x3,6x3 | 5S et 6S | 1,143 | 1,139 à 1,142 | 2 | **0,3 % ; 0,1 %** |
+| F1408-II 3950KV | 3,5x2x3 | 3S et 4S | 1,327 | 1,513 à 1,676 | 11 | 10,8 % ; 4,6 % |
+| F1404 2900KV | 3,5x2x3 | 4S et 5S | 1,254 | 1,204 à 1,362 | 11 | 13,1 % ; 10,8 % |
+| C224 2750KV | 3,6x3x3 | 4S et 6S | 1,495 | 1,797 à 2,219 | 7 | 23,4 % ; 22,3 % |
+
+Aucun autre cas que le Wasp. Un test refuse maintenant deux tensions dont poussées et courants suivent tous le rapport des tensions, à 1 % près.
+
+### Deux KV du même modèle, même hélice
+**Aucune preuve.** Les paires les plus proches, hors RCinPower :
+
+| Moteurs | Hélice | Rapport des poussées | Points | Écart poussée ; courant |
+|---|---|---|---|---|
+| Velox V3 2207, 1950 et 2050KV | 5,1x4,3x3 | 1,026 à 1,050 | 5 | 2,3 % ; 7,7 % |
+| F60PRO V, 1950 et 2020KV | 5,1x3,6x3 | 1,008 à 1,034 | 5 | 2,6 % ; 2,6 % |
+| F1408-II, 2800KV en 4S et 3950KV en 3S | 3,5x2x3 | 0,915 à 0,943 | 11 | 3,1 % ; 6,0 % |
+| F60PRO V, 1750KV en 6S et 2550KV en 4S | 5,1x3,6x3 | 0,859 à 0,889 | 5 | 3,4 % ; 9,4 % |
+
+Leurs poussées sont précises à 0,1 % près : un calcul se verrait. Ce sont de vrais écarts.
+
+**RCinPower GTS V3 : non concluant.** Même fabricant que le Wasp, la Supernova et la Vanover, et leurs rapports sont constants **à l'arrondi près**. Mais ces petits moteurs poussent de 16 à 125 g, au gramme, sur 2 points par hélice :
+
+| Moteurs | Hélices | Rapport des KV | Rapport des poussées | Points | Écart poussée ; courant | Doute d'arrondi, poussée |
+|---|---|---|---|---|---|---|
+| 1003, 18000 et 22000KV | 3 | 1,222 | 1,172 à 1,194 | 6 | 1,9 % ; 2,0 % | 5,1 % |
+| 0802, 25000 et 27000KV | 3 | 1,080 | 1,077 à 1,107 | 6 | 2,8 % ; 4,4 % | 10,0 % |
+| 1002, 14000KV en 2S et 22000KV en 1S | 2 | 1,571 | 0,795 à 0,825 | 4 | 3,8 % ; 1,4 % | 5,8 % |
+| 0802, 22000 et 25000KV | 3 | 1,136 | 1,130 à 1,188 | 6 | 5,1 % ; 7,7 % | 11,5 % |
+| 0802, 22000 et 27000KV | 3 | 1,227 | 1,217 à 1,313 | 6 | 7,8 % ; 5,2 % | 11,0 % |
+
+Le doute d'arrondi dépasse 4 % partout : la règle ne permet ni de les accuser, ni de les blanchir. Pour trancher, il faudrait les fiches complètes, avec plus d'hélices ; elles ne sont pas dans les copies.
+
+### Entre modèles différents
+Aucun cas : sous 1 % d'écart avec au moins 4 points, une seule paire, P2207 V3 1750KV et C206 V1 1960KV (marques différentes, 4 points, 0,3 % en poussée mais 15,5 % en courant) : un hasard.
+
+### Limite
+Cette recherche ne voit que les tableaux saisis. Une copie dont l'original n'est pas au catalogue lui échappe, comme le Wasp 2100KV.
+
+**Question au PO** : les sept GTS V3 du tableau (0802, 1002 et 1003). Proposition : les garder, faute de preuve, et lire leurs fiches complètes si le porteur donne accès à rcinpower.com.
+
+### Résultats après les réponses du PO
+- Suite complète : 138 suites, 6 150 tests, tout vert. Types et lint : verts.
+- `versionCatalogue` et `reference-v1.json` inchangés.
+- Nouveaux tests : Wasp sans essai, courant ni réserve ; deux tensions calculées l'une d'après l'autre refusées ; remarque des deux F60PRO V-LV ; Datura en 5 pouces 4S rouge.
+- Export et expo-doctor non relancés après ces réponses. **Non vérifié sur appareil.**

@@ -117,6 +117,9 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 - Le **tableau du 2207 2050KV reste** : son image date d'avant le blocage. Son courant à 100 % (56 A) est aussi dans le texte.
 - **Une seule valeur venait seulement des six images** : le second courant du 2407E, cité dans sa remarque. Valeur et adresse de l'image retirées. Aucune autre pièce ne dépend de ces images.
 
+### Correction du 050 (2026-12-26)
+**Wasp Major V2 1980KV** : ses deux tableaux, son courant maximal (55,7 A) et la réserve `courant_bref` sont retirés, sur décision du PO. Les valeurs à 21 V et à 24 V sont proportionnelles, comme celles du 2100KV : une partie au moins est calculée par le fabricant. Restent le poids, le KV, l'entraxe et la plage 5S à 6S. Les comptes et citations de cette fiche décrivent le lot d'origine. Si le 2100KV entre un jour au catalogue : ni essais ni courant de sa fiche. Détail : fiche 050.
+
 ### Tests
 `tests/domaine/catalogue-moteurs-5-pouces.test.ts` : poids et sommes de chaque tableau, repli des moteurs sans tableau, un calcul complet et un calcul sur deux points. Les règles existantes ont écarté trois erreurs du premier jet (hélice absente du catalogue, tableau recopié, tableau à un seul point) ; aucune n'a été modifiée.
 
