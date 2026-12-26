@@ -30,7 +30,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 |---|---|---|
 | P1 — Calculateur de build | 015, 047, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
 | P2 — Atelier (fiches quad) | 020a, 020, 049, 021, 022 | 023 « rendre visible l'atelier » |
-| P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029 | 030 « rendre visible les batteries » |
+| P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029, 056 | 030 « rendre visible les batteries » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
 Une fonction en cours est **visible dans Expo Go** (pour tes essais) mais **cachée dans une version diffusée** jusqu'à son ticket « rendre visible » (ADR 0010).
@@ -172,7 +172,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : CAL-6. Dépend de : 016 ; de préférence après 017 (bande « Compatibilité »). Fiche : `docs/tickets/018-comparer-builds.md`.
 
 **019 — Rendre visible le calculateur** (S) — Écran : oui
-- But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018.
+- But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018. Fiche : `docs/tickets/019-calculateur-visible.md`.
 
 ### Étape 5 — Atelier (parent P2)
 
@@ -204,7 +204,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **053 — Nommer les photos perdues avant un import** (S) — Écran : oui (une ligne) — **Priorité basse**
 - US : sauvegarde. Dépend de : 021, 031d. Fiche : `docs/tickets/053-photos-perdues-import.md`.
 
-**023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
+**023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022. Fiche : `docs/tickets/023-atelier-visible.md`.
 - Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 
 ### Étapes 6 à 8 — Batteries (parent P3)
@@ -242,7 +242,13 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **029 — Batteries d'un quad** (S) — Écran : oui
 - US : QUAD-4. Dépend de : 024, 020, 004 ; de préférence après 022. Fiche : `docs/tickets/029-batteries-quad.md`.
 
-**030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
+**056 — Enlever d'un quad une batterie gonflée, retirée ou à l'état illisible** (S) — Écran : oui
+- US : QUAD-4. Dépend de : 029. Fiche : `docs/tickets/056-retirer-batterie-quad.md`.
+
+**BUG-030 — Saisie perdue quand une relecture échoue au retour dans l'appli** (S) — Écran : oui (un avis)
+- Dépend de : 029. Fiche : `docs/tickets/BUG-030-saisie-perdue-relecture.md`.
+
+**030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029. Fiche : `docs/tickets/030-batteries-visibles.md`.
 
 ### Étape 9 — Sauvegarde
 

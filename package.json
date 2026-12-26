@@ -13,7 +13,7 @@
     "test": "jest",
     "test:couverture": "jest --coverage",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint",
+    "lint": "expo lint app src tests",
     "doctor": "npx --yes expo-doctor",
     "verifier": "npm run typecheck && npm run lint && npm test && npm run doctor"
   },

@@ -1,6 +1,6 @@
 /** Revue du 027b : échecs jamais muets, panneau à sa place, délai changé vite, suites de gestes au hasard. */
-import { act, fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
-import { AppState, Dimensions, Linking, Platform, type AppStateStatus } from 'react-native';
+import { act, fireEvent, screen } from 'expo-router/testing-library';
+import { AppState, Dimensions, type AppStateStatus } from 'react-native';
 
 import { noterCharge } from '@/batteries/charge';
 import { noterCycle, retirerCycle } from '@/batteries/cycles';
@@ -12,7 +12,7 @@ import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { nouvelleBase } from './donnees-appli';
-import { lancerAppli, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
+import { ouvrirEcran, prechargerAppli } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -72,7 +72,7 @@ jest.mock('expo-notifications', () => ({
   scheduleNotificationAsync: async (prevue: Prevue) => void mockTelephone.prevues.set(prevue.identifier, prevue),
 }));
 
-const { bat, commun } = fr;
+const { bat } = fr;
 const { stockage, rappel } = bat;
 const JOUR_MS = 24 * 3_600_000;
 const PLUS = /^Ajouter un cycle/;
@@ -99,7 +99,6 @@ const laisserFaire = () =>
   act(async () => {
     for (let n = 0; n < 200; n += 1) await Promise.resolve();
   });
-const revenirDansLAppli = () => act(async () => ecouteurs.forEach((ecouter) => ecouter('active')));
 /** De la plus proche à la plus lointaine : l'identifiant finit par le moment. */
 const prevues = (type: 'stockage' | 'gonflee') =>
   [...mockTelephone.prevues.values()]
@@ -317,7 +316,7 @@ it('gestes au hasard, export et import compris : jamais une gonflée ni une reti
     mockTelephone.prevues.clear();
     const ids = [await creer(), await creer(), await creer()];
     for (let geste = 0; geste < 30; geste += 1) {
-      const { batteries, cycles, reglages } = donnees.depots;
+      const { batteries, reglages } = donnees.depots;
       const id = ids[hasard(3)];
       const lue = await batteries.lire(id);
       const etat = (['bonne', 'a_surveiller', 'gonflee', 'retiree'] as const)[hasard(4)];

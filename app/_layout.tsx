@@ -63,7 +63,9 @@ function Navigation() {
     // Fond de la fenêtre, visible un instant derrière les écrans (clavier, changement d'écran).
     SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});
   }, [couleurs.fond]);
-  useEffect(suivreOuvertures, []);
+  // Batteries cachées : rien à rappeler, et le téléphone n'a pas à préparer de notifications.
+  useEffect(() => (estVisible('batteries') ? suivreOuvertures() : undefined), []);
+  // Cachée, la sauvegarde retire les rappels qu'une version précédente a pu planifier.
   useEffect(suivreOuverturesSauvegarde, []);
 
   return (
@@ -95,6 +97,10 @@ function Navigation() {
           <Stack.Screen name="quad/[id]/ajouter/[role]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="quad/[id]/corriger/[piece]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="quad/[id]/divers" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={estVisible('atelier') && estVisible('batteries')} redirectTo={PAGE_PLUS}>
+          <Stack.Screen name="quad/[id]/batteries/index" />
+          <Stack.Screen name="quad/[id]/batteries/choisir" />
         </Stack.Protected>
         <Stack.Protected guard={estVisible('batteries')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="batteries/ajouter" options={{ gestureEnabled: false }} />

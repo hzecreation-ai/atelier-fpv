@@ -2,7 +2,7 @@ import type { ChimieBatterie, EtatBatterie } from '../modele/batterie';
 import type { BuildResolu, LigneBuild } from '../modele/build';
 import { controlerElements } from '../compatibilite/electrique';
 
-import { abregerBatteries, controlerBatterie, elementsPrevus, rangerBatteries } from './quad';
+import { abregerBatteries, batteriesAEnlever, controlerBatterie, elementsPrevus, rangerBatteries } from './quad';
 
 const ligne = (role: 'esc' | 'fc' | 'vtx' | 'moteur' | 'batterie', caracteristiques: object): LigneBuild =>
   ({ role, quantite: 1, piece: { id: role, categorie: role, nom: role, caracteristiques } }) as unknown as LigneBuild;
@@ -73,6 +73,15 @@ it('autre S que la batterie prévue : dit s’il n’y a pas d’alerte, jamais 
   expect(autre(quad(), 6)).toBeUndefined();
   expect(autre(quad(), 8)).toBeUndefined();
   expect(autre(quad({}, null), 4)).toBeUndefined();
+});
+
+it('à enlever : gonflées, états illisibles, retirées, par numéro ; seulement celles de ce quad', () => {
+  const b = (id: string, etat: EtatBatterie) => ({ ...batterie(id, 6, etat), id });
+  const lignes = [b('R-1', 'retiree'), b('G-10', 'gonflee'), b('OK', 'bonne'), b('S', 'a_surveiller'), b('G-9', 'gonflee'), b('G-1', 'gonflee')];
+  const illisibles = ['I-2', 'I-1'].map((id) => ({ id, numero: id }));
+  const ids = (sauf: string) => batteriesAEnlever({ lignes, illisibles }, (id) => id !== sauf).map((l) => ('illisible' in l ? l.illisible : l.batterie).id);
+  expect(ids('G-1')).toEqual(['G-9', 'G-10', 'I-1', 'I-2', 'R-1']);
+  expect(batteriesAEnlever({ lignes, illisibles }, () => false)).toEqual([]);
 });
 
 describe('dans la fiche', () => {

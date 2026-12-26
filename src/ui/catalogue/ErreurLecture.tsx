@@ -46,4 +46,15 @@ export function PilotePasLu({ onReessayer }: { onReessayer: () => void }) {
   );
 }
 
+/** Fixe en bas : la relecture a échoué, ce qui était affiché reste. */
+export function PasAJour({ onReessayer }: { onReessayer: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <View>
+      <MessageChamp avertissement texte={t('quad.pas_a_jour')} />
+      <Lien bouton texte={t('commun.reessayer')} onPress={onReessayer} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({ bloc: { flexGrow: 1, gap: ESPACES.esp6 } });

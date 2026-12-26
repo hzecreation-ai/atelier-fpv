@@ -529,7 +529,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `src/domaine/batteries/quad.test.ts` | ticket 029 : contrôle du nombre d'éléments d'une vraie batterie, ordre, abrégé au-delà de 6 |
 | `tests/ui/batteries-quad.test.tsx` | ticket 029, vraie appli : alertes sur la fiche, page complète, choix, état changé pendant le choix, panne, associations gardées |
 | `tests/domaine/batteries-quad-revue.test.ts` | revue du 029 : 8 000 quads du catalogue comparés à une règle réécrite et à un build ; 600 listes au hasard, rien de dangereux caché. Graine fixe |
-| `tests/ui/batteries-quad-revue.test.tsx` | revue du 029 : batterie écartée écran ouvert, pièce retirée ou corrigée, deux quads par l'import, case bleue dans les deux thèmes, saisies gardées au retour dans l'appli. `it.failing` : nom du quad perdu si la relecture échoue |
+| `tests/ui/batteries-quad-revue.test.tsx` | revue du 029 : batterie écartée écran ouvert, pièce retirée ou corrigée, deux quads par l'import, case bleue dans les deux thèmes, saisies gardées au retour dans l'appli. |
+| `tests/ui/quads-relecture.test.tsx` | BUG-030 : relecture en échec sur les cinq écrans d'un quad, nom en cours de saisie gardé, autre quad, lot annulé par-dessus la fiche |
+| `tests/ui/batteries-enlever-revue.test.tsx` | revue du 056 et du BUG-030 : enlever ne change que le lien (toute la base comparée), gestes au hasard à graine fixe comparés à un modèle, remise selon l'état au retrait (25 cas), appuis rapides, état périmé toujours signalé, autres écrans de batterie. |
 | `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
 | `tests/ui/delai-annuler.test.tsx` | 051 : pour chaque geste qui a un « Annuler », appui ignoré avant une seconde sans fermer la confirmation, tout revient après ; 6 s inchangées ; heure du téléphone reculée. Les autres tests passent la seconde par `passerDelaiAnnuler` (`lancer-appli.tsx`) |
 | `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 |
@@ -570,3 +572,12 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/photos/photos-revue.test.ts` | revue : import en panne à chaque écriture, appli tuée, téléphone plein, fichiers hostiles, 20 photos, gestes au hasard, métadonnées |
 | `tests/ui/photos-rappels-revue.test.tsx` | revue, avec le 027b : « Annuler » en échec répété, import pendant le bandeau, photos et rappels ensemble |
 | `tests/quads/pesee-revue.test.ts` | revue : écart et avertissement recalculés à part, « À vérifier » comparé à un modèle, export et import |
+
+### Version diffusée (tickets 019, 023, 030)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/version-diffusee.test.tsx` | `__DEV__` faux et vrais interrupteurs, pour les quatre combinaisons à venir : toutes les adresses de `app`, onglets, rappels au lancement, textes des écrans, menus et questions ; parcours complet du calculateur. Un nouveau texte partagé qui parle d'une fonction cachée doit être ajouté à sa liste |
+| `tests/ui/version-diffusee-revue.test.tsx` | revue : premier lancement sans demande ni rappel, build, quad, batterie et relance d'une traite avec les retours, sauvegarde inaccessible (adresses, rappel touché, tout `fr.json`), consignes de besoins §6.6 affichées |
+| `tests/ui/parcours-atelier.test.tsx` | ticket 023, `__DEV__` faux : build validé, fiche complétée, remplacement et « Annuler », pesée, photo, notes, relances, suppression ; batteries cachées puis visibles |
+| `tests/ui/parcours-batteries.test.tsx` | ticket 030, `__DEV__` faux : série, planche relue par un décodeur, scan, cycles, charge, lot, rappel touché, gonflée, retirée, quad associé, relances |
+| `src/fonctions.test.ts` | fonctions visibles dans une version diffusée : toutes, sauf la sauvegarde |

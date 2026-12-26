@@ -2,6 +2,7 @@
 import type { AnnulationChangement, ChangementsQuad } from '@/donnees/depots/quads';
 import type { Depots } from '@/donnees/depots';
 import type { LectureBatteries } from '@/donnees/depots/batteries';
+import type { Retrait } from '@/donnees/depots/batteriesQuads';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { Lecture } from '@/donnees/tables';
 import type { LigneQuad, LigneQuadHistorique, LigneQuadPiece } from '@/donnees/types';
@@ -91,11 +92,15 @@ export async function lireBatteriesDuQuad(id: string) {
 }
 
 /** Une batterie qui n'est plus proposable n'est pas associée : la relecture qui suit l'enlève du choix. */
-export async function associerBatterie(quadId: string, batterieId: string, associee: boolean): Promise<void> {
-  const { batteriesQuads } = await ouvrirDonnees();
-  if (associee) await batteriesQuads.associer(batterieId, quadId);
-  else await batteriesQuads.dissocier(batterieId, quadId);
-}
+export const associerBatterie = async (quadId: string, batterieId: string) =>
+  (await ouvrirDonnees()).batteriesQuads.associer(batterieId, quadId);
+
+/** Rend de quoi la remettre ; `null` : elle n'était pas sur ce quad. */
+export const enleverBatterie = async (quadId: string, batterieId: string) =>
+  (await ouvrirDonnees()).batteriesQuads.dissocier(batterieId, quadId);
+
+/** Pour une batterie enlevée sur le même écran, recochée avant de le quitter. */
+export const remettreBatterie = async (retrait: Retrait) => (await ouvrirDonnees()).batteriesQuads.remettre(retrait);
 
 export async function lireHistorique(id: string) {
   return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {

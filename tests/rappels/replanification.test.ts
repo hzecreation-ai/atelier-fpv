@@ -1,5 +1,5 @@
 /** Rappels de la base (sql.js) au téléphone, remplacé par un faux planificateur en mémoire. */
-import { MS_PAR_HEURE, MS_PAR_JOUR, type Fuseau } from '@/domaine/batteries/fuseau';
+import { MS_PAR_JOUR, type Fuseau } from '@/domaine/batteries/fuseau';
 import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificateur';
 import { creerReplanification, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
 
