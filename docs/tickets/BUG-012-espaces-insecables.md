@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 sur les écrans existants.
 - Gravité : faible (aucun chiffre faux), mais visible en police agrandie et sur petit écran.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, captures validées par le porteur — **Non vérifié sur appareil**
 - Branche : `fix/BUG-012-espaces-insecables`
 
 ## Constat
