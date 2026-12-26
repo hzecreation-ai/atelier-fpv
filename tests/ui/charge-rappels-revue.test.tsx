@@ -223,9 +223,9 @@ describe('bouton de charge, base et écriture', () => {
   });
 });
 
-// BUG-028 : la seconde part de l'appui, pas de la fin de l'écriture. Remettre `it.each` une fois corrigé.
+// BUG-028 : la seconde part de la fin de l'écriture, pas de l'appui.
 describe('« +1 cycle » et « -1 », écriture lente (BUG-028)', () => {
-  it.failing.each([
+  it.each([
     [PLUS, 'ajouter', 3],
     [/^Retirer un cycle/, 'annulerDernier', 1],
   ] as const)('%s : un second appui juste après la confirmation ne compte pas', async (nom, ecriture, attendu) => {
