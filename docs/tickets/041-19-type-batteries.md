@@ -3,7 +3,7 @@
 - Taille : M — Écran : la correction d'une batterie — US : CAT-1, CAT-4. Fiche parent : 041.
 - Dépend de : 041-14c (la branche part de lui).
 - Branche : `feature/041-19-type-batteries-catalogue`
-- Statut : **en revue** (2026-12-26). — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-26), PR à faire. — **Non vérifié sur appareil**
 
 ## But
 Donner leur type (lipo, LiHV, Li-ion) aux 236 batteries du catalogue quand leur page l'écrit, pour que la remarque « LiHV » ne s'affiche plus sur une lipo. Décision du PO : réponses au 041-14c, points 3 et 5 (2026-12-26).
@@ -341,3 +341,31 @@ Chaque citation porte la preuve : tension du pack ou de l'élément, « HV » ou
 | CNHL Lightning 4S LiHV 750 mAh 120C | « This is a 4S LiHV battery with a maximum full-charge voltage of 17.4V (4.35V per cell). » |
 | CNHL MiniStar 4S LiHV 550 mAh 150C | « Each battery is a 4S LiHV pack with a maximum charge voltage of 17.40V (4.35V per cell). » |
 | BETAFPV LAVA II 2S LiHV 680 mAh 95C | « Voltage: 7.6V LiHV (Spicier than standard LiPo). » |
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Aucun défaut bloquant ni important.
+
+### Preuves, relues dans les copies de pages
+- Chaque page est retrouvée par son lien canonique, puis lue sans menu, pied de page ni blocs communs au site.
+- **59 `lihv` sur 59** et **128 `lipo` sur 128** justifiées. Tri automatique des tensions et des mentions de type, puis lecture des extraits des 59 `lihv` et des `lipo` douteuses (GEPRC, Dogcom, TheFPV, iFlight, BETAFPV, Auline, GNB, SMC, SLS, Tattu R-Line 2S).
+- Les mentions « LiHV », 3,8 V et 4,35 V sur des pages `lipo` parlent d'un autre produit, d'un conseil général, ou disent que la batterie n'est pas une LiHV.
+- Les 17 sans type qui ont une copie : page muette, contradictoire ou sans tension. Les 32 autres n'ont pas de copie.
+- Seul `chimie` change dans `batterie.json` ; ordre et autres champs identiques. 22 LiHV n'ont pas « HV » dans leur nom et 2 noms en « HV » restent sans type : rien n'est déduit du nom.
+
+### Avant / après, par un calcul séparé
+184 packs typés ou non, 599 pièces : aucun niveau ni message ne change. Une lipo perd seulement la remarque LiHV ; les LiHV et les sans type la gardent.
+
+### Tests
+- Suite complète : 7 002 tests, 166 suites, verte. Types, lint sans cache, export Android et iOS : verts.
+- Ajoutés : correction d'un type connu après export et import ; trois choix et « Rétablir » à 412 et à 320 police × 2 ; brouillon enregistré sans type.
+- Contre-épreuves, toutes annulées, le test échoue bien : quatre choix pour un type connu ; aide toujours affichée ; trois choix pour un type absent ; ligne de choix de 40 ; remarque LiHV gardée pour une lipo ; LiHV notée lipo ; garde-fou du nom retiré ; type refusé à l'import ; brouillon vidé montré vide.
+- L'ancien test du brouillon ne passait pas par le code qu'il annonçait. Il est renommé, et un nouveau test couvre ce cas.
+- Captures à 320 police × 2, nuit : rien de coupé, aucune cible sous 48. Planches à 412, nuit et terrain : conformes.
+
+### Mineur
+- Les GEPRC 4S LiHV 1100 et Dogcom 1S 450 restent sans type à cause d'une page qui se contredit : à lever avec la fiche du fabricant.
+
+### Non vérifié
+- Essai sur appareil et lecteur d'écran réel (TalkBack) : seuls les libellés et les états sont testés.
+- 320 police × 2 en thème terrain.
+- Les pages en ligne d'aujourd'hui : aucun site contacté.
