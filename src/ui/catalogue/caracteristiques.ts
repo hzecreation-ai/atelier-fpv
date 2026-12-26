@@ -42,6 +42,8 @@ type Champ = keyof Champs & string;
 export type ModeSaisie =
   | { type: 'nombre'; champ: Champ; unite?: Unite; entier?: true }
   | { type: 'texte'; champ: Champ }
+  /** Vraie ou absente : la fiche n'en parle que cochée, ou changée par le pilote. */
+  | { type: 'case'; champ: Champ }
   | { type: 'plage'; min: Champ; max: Champ; unite: Unite; entier?: true }
   /** Premier entraxe dans `premier`, les suivants dans `liste` ; sans `liste`, un seul entraxe se saisit. */
   | { type: 'entraxes'; premier?: Champ; liste?: Champ }
@@ -183,6 +185,12 @@ export const CARACTERISTIQUES: Readonly<Record<CategoriePiece, readonly Caracter
       lire: (c) => siConnu(c.pales, formaterNombre),
       saisie: { type: 'nombre', champ: 'pales', entier: true },
     },
+    {
+      libelle: 'cat.champ.profil_3d',
+      lire: (c, t) => t(c.profil_3d ? 'commun.oui' : 'commun.non'),
+      saisie: { type: 'case', champ: 'profil_3d' },
+      aide: 'cat.champ.profil_3d.aide',
+    },
   ],
   esc: [COURANT_CONTINU, PLAGE_S, ENTRAXE],
   fc: [
@@ -248,10 +256,11 @@ const champsDe = (piece: Piece): Champs => piece.caracteristiques;
 /** Valeur d'une ligne, telle que la fiche l'écrit ; `undefined` si elle manque. */
 export const lireValeur = ({ lire }: Caracteristique, caracteristiques: object, t: TFunction) => lire(caracteristiques as Champs, t);
 
-/** Lignes de la fiche d'une pièce, dans l'ordre d'affichage. */
-export function lignesFiche(piece: Piece, t: TFunction): LigneFiche[] {
+/** Lignes de la fiche d'une pièce, dans l'ordre d'affichage ; `corriges` : champs changés par le pilote. */
+export function lignesFiche(piece: Piece, t: TFunction, corriges: readonly string[] = []): LigneFiche[] {
   const c = champsDe(piece);
   return CARACTERISTIQUES[piece.categorie].flatMap(({ libelle, lire, omiseSiAbsente, saisie }) => {
+    if (saisie.type === 'case' && !c[saisie.champ] && !corriges.includes(saisie.champ)) return [];
     const valeur = lire(c, t);
     return valeur === undefined && omiseSiAbsente?.(c) ? [] : [{ libelle: t(libelle), champs: champsDeSaisie(saisie), valeur }];
   });

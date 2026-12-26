@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 041-3, 041-6, 041-7. Branche : `feature/041-10-whoops`
-- Statut : **terminé** (2026-12-26), revue + QA verte ; BUG-016 à part
+- Statut : **terminé** (2026-12-26), revue + QA verte — **Non vérifié sur appareil**
 
 ## But
 Compléter les châssis, hélices et batteries (1S et 2S) des whoops de 65 et 75 mm. Règles et critères : fiche 041.

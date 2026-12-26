@@ -277,6 +277,7 @@ export function Formulaire(props: Props) {
           const cle = ligne.libelle;
           const lue = lireLigne(saisie, ligne, corrigee);
           const changer = (textes: string[]) => setSaisie(changerLigne(saisie, cle, textes));
+          const estCase = ligne.saisie.type === 'case'; // toujours visible : la déplier ferait un appui de trop
           const origine = corrigee && lue.corrigee && (
             <ValeurOrigine
               libelle={t(cle)}
@@ -284,7 +285,7 @@ export function Formulaire(props: Props) {
               onRetablir={() => changer(textesDe(ligne, corrigee.caracteristiques))}
             />
           );
-          if (!ouvertes.includes(cle)) {
+          if (!estCase && !ouvertes.includes(cle)) {
             const valeur = lireValeur(ligne, lue.valeurs ?? {}, t);
             const discret = corrigee !== undefined;
             return bloc(
@@ -305,8 +306,10 @@ export function Formulaire(props: Props) {
               erreur={erreurs.get(cle)}
               avertissement={lue.douteuse ? douteuse : undefined}
               actifAuDepart={touchee === cle}
+              filet={apresLigne(cle)}
               origine={origine}
             />,
+            estCase,
           );
         })}
         {!corrigee &&
@@ -413,21 +416,23 @@ interface PropsChampLigne {
   erreur?: string;
   avertissement?: string;
   actifAuDepart: boolean;
+  filet: boolean;
   origine: ReactNode;
 }
 
 /** Caractéristique dépliée : ses champs, la valeur du catalogue, l'aide et un seul message. */
-function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDepart, origine }: PropsChampLigne) {
+function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDepart, filet, origine }: PropsChampLigne) {
   const { t } = useTranslation();
   const message = erreur ?? avertissement;
   return (
-    <View style={styles.champLigne}>
+    <View style={[styles.champLigne, ligne.saisie.type === 'case' && styles.champCase]}>
       <SaisieLigne
         ligne={ligne}
         valeurs={valeurs}
         onChange={onChange}
         enErreur={erreur !== undefined}
         actifAuDepart={actifAuDepart}
+        filet={filet}
       />
       {origine}
       {ligne.aide && (
@@ -455,5 +460,7 @@ const styles = StyleSheet.create({
   },
   valeurOrigine: { flexShrink: 1 },
   champLigne: { gap: ESPACES.esp2 },
+  /** La ligne suivante a son trait : l'aide ne le touche pas. */
+  champCase: { gap: ESPACES.esp1, paddingBottom: ESPACES.esp3 },
   fin: { gap: ESPACES.esp3, marginTop: ESPACES.esp6 },
 });
