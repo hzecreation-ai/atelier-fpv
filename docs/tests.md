@@ -308,8 +308,10 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `tests/rappels/replanification.test.ts` | de la base (sql.js) à un faux téléphone : textes, réglage, stockage, autorisation, état illisible, heure corrigée, appels simultanés, échecs |
 | `tests/rappels/telephone.test.ts` | adaptateur expo-notifications ; canal Android créé avant toute planification, coupé seul ; replanification au lancement et au retour au premier plan, sans demander l'autorisation |
 | `tests/ui/charge-rappels.test.tsx` | ticket 027b, dans la vraie appli : bouton de charge selon l'état, double appui, base changée ailleurs, téléphone muet ou en panne ; panneau de la première charge ; « Rappels coupés » selon la cause, retour des réglages ; délai réglé, illisible, en panne, police agrandie ; gonflée ou retirée, rappels non mis à jour dits dans la page et dans la liste ; autorisation illisible ; garde d'une seconde du panneau |
+| `tests/ui/charge-rappels-revue.test.tsx` | revue du 027b : 750 gestes au hasard, export et import compris, rappels comparés à la base ; échec dit une fois sur chaque écran ; panneau jamais posé sur un autre écran ; appuis rapides et panne sur le délai. `it.failing` : défaut connu, à corriger |
 | `tests/rappels/expo-go.test.ts` | charger expo-notifications dans Expo Go sur Android (simulé) ne lève aucune erreur |
 | `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
+| `tests/rappels/heure-hiver-revue.test.ts` | revue du 027b : passage à l'heure d'hiver, téléphone avancé puis corrigé, sans doublon |
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
 
 Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.

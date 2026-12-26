@@ -126,23 +126,50 @@ afterEach(() => jest.restoreAllMocks());
 
 const choisirEtat = async (etat: EtatBatterie) => fireEvent.press(await screen.findByRole('radio', { name: bat.etat[etat] }));
 
-describe('échec des rappels, toujours dit', () => {
+describe('échec des rappels, dit une seule fois sur chaque écran', () => {
   beforeEach(() => void (mockTelephone.granted = true));
-
-  // I1 de la revue : échoue tant que ce n'est pas corrigé ; remettre `it.each` ensuite.
-  it.failing.each(['gonflee', 'retiree'] as const)('%s ouverte depuis sa fiche, puis de nouveau « Bonne » : l’échec est dit', async (etat) => {
-    const id = await creer(etat, ilYA(1));
+  /** Nombre de messages d'échec visibles, bandeau et lignes confondus. */
+  const dits = () => [rappel.erreur, rappel.erreur_ecartee, rappel.erreur_liste].flatMap((texte) => screen.queryAllByText(texte)).length;
+  const passerDe = async (de: EtatBatterie, vers: EtatBatterie) => {
+    const id = await creer(de, ilYA(1));
     await ouvrirEcran(`/batteries/${id}`);
     await laisserFaire();
     mockTelephone.enPanne = true;
-    await appuyer(/^État, |que faire/i);
-    await choisirEtat('bonne');
+    await appuyer(/^État, /);
+    await choisirEtat(vers);
     await laisserFaire();
     const changer = screen.queryByRole('button', { name: bat.etat.changer });
     if (changer) await fireEvent.press(changer);
     await laisserFaire();
-    expect((await donnees.depots.batteries.lire(id))!.etat).toBe('bonne');
-    expect(visible(rappel.erreur)).toBe(true);
+    expect((await donnees.depots.batteries.lire(id))!.etat).toBe(vers);
+    const lus = [dits()];
+    for (const retour of ['B-07', bat.liste.titre]) {
+      await appuyer(retour);
+      await laisserFaire();
+      lus.push(dits());
+    }
+    return lus;
+  };
+
+  it.each([
+    ['bonne', 'a_surveiller'],
+    ['a_surveiller', 'bonne'],
+    ['bonne', 'gonflee'],
+    ['a_surveiller', 'retiree'],
+    ['gonflee', 'retiree'],
+    ['retiree', 'gonflee'],
+  ] as const)('de %s à %s : dans « État », la fiche, puis la liste', async (de, vers) => {
+    expect(await passerDe(de, vers)).toEqual([1, 1, 1]);
+  });
+
+  // I1 de la revue : échoue tant que ce n'est pas corrigé ; remettre `it.each` ensuite.
+  it.failing.each([
+    ['gonflee', 'bonne'],
+    ['gonflee', 'a_surveiller'],
+    ['retiree', 'bonne'],
+    ['retiree', 'a_surveiller'],
+  ] as const)('de %s à %s : dans « État », la fiche, puis la liste', async (de, vers) => {
+    expect(await passerDe(de, vers)).toEqual([1, 1, 1]);
   });
 });
 
@@ -170,7 +197,17 @@ describe('panneau', () => {
   });
 });
 
-describe('bouton de charge, écriture lente', () => {
+describe('bouton de charge, base et écriture', () => {
+  it('passée « À surveiller » ailleurs, fiche encore ouverte : rien n’est marqué, le nouvel état s’affiche', async () => {
+    const id = await creer();
+    await ouvrirEcran(`/batteries/${id}`);
+    await bouton(stockage.marquer);
+    await donnees.depots.batteries.changerEtat(id, 'a_surveiller');
+    await appuyer(stockage.marquer);
+    expect(await screen.findByRole('button', { name: `${bat.etat.titre}, ${bat.etat.a_surveiller}` })).toBeTruthy();
+    expect(await marquages(id)).toEqual([]);
+  });
+
   // M1 de la revue, même règle (`it`).
   it.failing('l’écriture dure plus d’une seconde : un appui juste après le changement du bouton n’efface pas la charge', async () => {
     mockTelephone.granted = true;

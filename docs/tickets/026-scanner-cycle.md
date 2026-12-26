@@ -240,3 +240,6 @@ Appareil réel : caméra, lampe, vibration, ordre des paroles de TalkBack, gants
 
 ### Non vérifié
 Appareil réel et TalkBack, comme à la seconde passe. iPhone : rien.
+
+## Revue du complément 3 (2026-12-26) — **vert**
+Avec le 027b (`71555d1`). Valeur perdue écrite sous le bloc de sécurité, avant le numéro, sans bandeau ; elle part avec « -1 », un autre vol ou le retour à « Bonne ». Captures à 320 police × 2 en nuit regardées. Deux règles cassées (texte absent, texte gardé pour un autre cycle), deux détectées. Vaut aussi pour BUG-024. Non vérifié sur appareil.
