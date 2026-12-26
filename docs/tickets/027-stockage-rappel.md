@@ -2,7 +2,7 @@
 
 > **Validé par le porteur le 2026-12-25** : maquette, marquage de plusieurs batteries d'un coup (D30). Concerne 027b et 027c ; le 027a n'a pas d'écran.
 
-- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; 027c **en revue** (2026-12-26), **non vérifié sur appareil**
+- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; 027c **revue + QA verte** (2026-12-26), **non vérifié sur appareil**
 
 | Sous-ticket | Contenu | Taille | Écran | Dépend de |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ Besoins §6.6 (`bat.stockage.*`, `bat.gonflee.notif.*`, `glossaire.tension_stock
 - [x] Batterie du rappel déjà traitée entre-temps : la liste à jour, sans erreur.
 
 ### Les deux
-- [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Délai à 1 jour, batterie marquée chargée, appli fermée, mode avion : la notification arrive le lendemain. Noter l'heure prévue et l'heure réelle.
@@ -156,6 +156,31 @@ Seule une gonflée est notée chargée : l'écran dit « Aucune batterie n'est m
 
 ### À vérifier sur l'appareil
 Les tests simulent la réponse du téléphone. Restent à essayer : appui sur un vrai rappel, appli fermée, en arrière-plan et ouverte ; deux appuis de suite ; ancien rappel resté dans le volet ; bouton retour ensuite. Dans Expo Go, l'appli fermée rouvre d'abord Expo Go : ce cas se vérifie sur une version installable.
+
+## Revue + QA du 027c (2026-12-26) — **vert**
+Sur b0ce3d9 réuni avec le 052, le 021, « À propos » et develop (01bef78). **Non vérifié sur appareil.**
+
+### Contrôles
+- Suite complète : 219 suites, 8 640 tests réussis, en quatre parts. Types, lint sans cache, expo-doctor et export Android + iOS réussis. Ajouté ensuite et passé seul : le test de BUG-029.
+- Critères du 027c relus un par un avec leur test ; planches nuit, terrain et police × 2 relues : conformes à la maquette.
+- `tests/ui/lot-rappels-revue.test.tsx`, écrit à part, départ fixe : 1 500 gestes au hasard (lots, « Annuler », états, charges, vols), la base illisible une fois sur trois pour les rappels.
+- Contre-épreuve : 15 pannes mises dans le code, 15 vues par les tests, puis annulées.
+
+### Points demandés
+- **Réunion du 052 et du 021 (`useImport.ts`) : juste.** Rangement des photos en échec ou sans fin, et base illisible aussitôt après : la gonflée du fichier n'est plus comptée. Appli fermée pendant ce rangement : même cas que le 052, corrigé à l'ouverture suivante.
+- **Jamais une gonflée, une retirée ni une illisible** marquée ou proposée : l'état est relu dans la transaction, un seul refus arrête le lot.
+- **« Annuler »** défait le lot entier. Une charge ou un vol notés depuis gardent leur effet. Une batterie devenue gonflée après un lot « en stockage » redevient chargée : elle revient dans son propre rappel, jamais dans celui du stockage.
+- **Avec le 052** : un lot ne change aucun état, `noterEtat` n'a donc pas à être appelé. Le lot et son « Annuler » refont les rappels par le chemin commun, corrections comprises.
+- **Rappel touché** : ancien, double, gonflée supprimée, fiche d'une autre batterie ou lot dans l'autre sens dessous : bon écran, rien de coché ni de saisi n'est perdu.
+- **Écrans hors batteries** : retour et menus comme avant au premier plan ; les tests existants le vérifient.
+
+### Remarques
+- Bloquant, important : aucun.
+- **M1, texte** : `bat.lot.vide_stockage`, « Aucune batterie n'est marquée chargée. », est faux si une gonflée, une retirée ou une illisible est chargée. « Aucune batterie à mettre en stockage. » est juste. À changer aussi dans `docs/design/maquettes-024-028.md` §8.3 et dans la question au PO plus haut. Aucun autre texte n'est concerné.
+- **M2** : rappel touché pendant « Ton fichier est bien arrivé ? » : la question est abandonnée, comme en changeant d'onglet (031). La date de la sauvegarde n'est pas notée. Sans perte de données : à laisser ainsi.
+
+### Non vérifié
+- Tout « À vérifier sur l'appareil » du 027c, et la liste du Galaxy plus haut. iPhone : pas d'appareil.
 
 ## Revue + QA du 027b (2026-12-26), provisoire — **rouge**
 
