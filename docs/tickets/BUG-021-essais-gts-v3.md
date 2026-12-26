@@ -3,83 +3,73 @@
 - Trouvé le 2026-12-26 pendant la revue + QA du 050 (point I1).
 - Gravité : moyenne : un « ok » de l'ESC reposait sur un chiffre douteux. N'empêche jamais d'enregistrer.
 - Branche : `fix/BUG-021-essais-gts-v3`
-- Statut : **revue + QA rouge** (2026-12-26) ; trois points à trancher par le PO **avant la fusion**. **Non vérifié sur appareil.**
+- Statut : **en revue** (2026-12-26), seconde décision du PO appliquée. **Non vérifié sur appareil.**
 
 ## Constat
-Sept moteurs RCinPower GTS V3 ont des essais proportionnels d'un KV à l'autre, à l'arrondi près. Ce n'est pas une preuve, mais trois indices vont ensemble : tous les points communs sont constants, des témoins de même format ne le sont pas, et ce fabricant a déjà publié des valeurs calculées (Wasp, Supernova, Vanover).
+Huit moteurs RCinPower GTS V3 ont des essais proportionnels d'un KV à l'autre, à l'arrondi près. Ce n'est pas une preuve, mais ce fabricant a déjà publié des valeurs calculées (Wasp, Supernova, Vanover). Leur courant maximal est lui-même une ligne de ces essais.
 
-Exemple : 1003 18000KV, hélice de 1,57 x 3,5 x 3, carte de 12 A. L'essai donne 8,7 A, donc « ok ». Le fabricant annonce 14,6 A pendant 3 s, donc rouge.
+Exemple : 1003 18000KV, hélice de 1,57 x 3,5 x 3, carte de 12 A. L'essai donne 8,7 A, donc « ok ». Le fabricant annonce 14,6 A pendant 3 s.
 
-## Décision du PO (2026-12-26) [P]
-Retirer les essais en attendant les fiches complètes. Les moteurs restent au catalogue, avec poids, KV, S, entraxe et tailles.
+## Décision du PO, seconde version (2026-12-26) [P]
+Elle remplace la première, qui gardait le courant maximal des 1002 et 1003 et les essais du 1002 19000KV.
 
-| Moteurs | Essais | Courant maximal | Réserves retirées |
-|---|---|---|---|
-| 0802 22000, 25000 et 27000KV | retirés | **retiré** : presque égal au plus fort essai, sans doute la même origine | `courant_bref` |
-| 1002 14000 et 22000KV | retirés | gardé (9 et 14 A), avec `courant_bref` | `helice_rapprochee` |
-| 1003 18000 et 22000KV | retirés | gardé (14,6 et 18,1 A), avec `courant_bref` | `helice_rapprochee` |
+**Ni essai ni courant maximal** pour huit moteurs : 0802 (22000, 25000 et 27000KV), 1002 (14000, 19000 et 22000KV), 1003 (18000 et 22000KV). Ils restent au catalogue, avec poids, KV, S, entraxe et tailles.
 
-1002 19000KV et 1003 10000KV : inchangés, aucun rapport constant relevé.
+- **Limite retenue** : on retire quand poussées **et** courants sont constants à plein gaz sur **toutes** les hélices communes, chez un fabricant déjà pris en défaut.
+- **1002 19000KV** : à plein gaz, ses cinq hélices suivent le 22000KV (poussées de 0,849 à 0,861, courants de 0,835 à 0,851).
+- **1003 10000KV : gardé, avec un doute.** Comparé au 22000KV à plein gaz, six hélices sur huit, dont les trois saisies, sont aussi presque constantes (poussées de 1,009 à 1,019, courants de 0,525 à 0,528). Mais GF2015R x 2 et GF2023R x 3 s'en écartent (1,071 et 1,104 en poussée), et ses 11,5 A ne sont pas sa ligne la plus forte (10,2 A).
+- **Contrepartie** : ces moteurs n'ont plus d'alerte. Une carte de 12 A avec un 1003 18000KV est « non vérifié », pas rouge. Le pilote peut saisir une poussée ou un courant qu'il a mesuré.
+- L'acceptation de 407 « ok » ESC et 31 « ok » décharge, liée à la première version, est **annulée** : ces « ok » n'existent plus.
 
 ## Critères
-- [x] Plus de tableau pour les sept ; ni courant maximal ni `courant_bref` pour les trois 0802.
-- [x] 1003 18000KV et 1002 22000KV, hélice de 1,57 x 3,5 x 3, 1S, carte de 12 A : rouge, avec `cal.esc.source_fiche`.
-- [x] Les trois 0802 : ESC et décharge « non vérifié », jamais « ok ».
-- [ ] Nouveaux « ok » : seulement les 407 ESC et 31 décharge listés ci-dessous, acceptés par le PO le 2026-12-26. Aucun autre. **Tenu sous 2 pouces, pas au-dessus** (revue, B1).
-- [x] Temps de vol identiques ; les 222 autres moteurs inchangés.
+Toutes les hélices du catalogue sans limite de taille, toutes les cartes, toutes les batteries, de 1S à 6S.
+- [x] Les huit moteurs n'ont ni essai, ni courant maximal, ni `helice_rapprochee`, ni `courant_bref`. Un test refuse leur retour.
+- [x] ESC et décharge : zéro « ok », zéro rouge, zéro orange ; « non vérifié » cite le courant du moteur.
+- [x] Nouveaux « ok » par rapport à `develop`, tous contrôles et tous moteurs : zéro.
+- [x] Poussée et rapport : « donnée manquante », aucun chiffre.
+- [x] Temps de vol identiques, aussi avec les hélices de 2 pouces et plus : aucun écart à lister.
+- [x] Les 221 autres moteurs sont inchangés, dont le 1003 10000KV.
+- [x] Un build déjà enregistré avec chacun des huit s'ouvre ; un courant saisi par le pilote est gardé.
+- [x] `develop` réuni, avec le 041-14b ; suite complète, types, lint et export relancés.
 
 ## Avant / après
-Les sept moteurs, 46 hélices de moins de 2 pouces, 100 cartes (ESC et FC avec ESC) en 1S, 2S, 4S et 6S, puis 236 batteries. Un cas ESC est un couple carte et S ; un cas décharge, une batterie.
+Huit moteurs, 151 hélices, 60 cartes différentes (sur 100) de 1S à 6S, 236 batteries : 719 968 montages, tous les contrôles, comparés à `develop` 93ebfc1. Les autres moteurs et le calcul ne changent pas.
 
-**Poussée calculable** : 18 moteurs de whoop sur 49, contre 25 avant. Les sept autres affichent « donnée manquante », et le pilote peut saisir sa poussée.
+- **Nouveaux « ok » : 0.** Seuls l'ESC et la décharge changent, toujours vers « non vérifié ».
+- **Poussée calculable avec une hélice de moins de 2 pouces : 17 moteurs de whoop sur 49**, contre 25 avant.
 
-### Nouveaux « ok » : 407 pour l'ESC, 31 pour la décharge
-| Moteurs | Hélice | Cas | Cause |
+« Ok » perdus (ESC : couples carte et S ; décharge : batteries et couples carte et S) :
+
+| Moteur | ESC, moins de 2 po | ESC, 2 po et plus | Décharge |
 |---|---|---|---|
-| 1002 14000KV | Gemfan 1609-4 | ESC 164 (cartes de 20 A et plus), décharge 19 | le pas de cette hélice n'est pas connu |
-| 1002 22000KV, 1003 18000 et 22000KV | Gemfan 1609-4 | ESC 81 chacun (cartes de 30 A et plus), décharge 2, 2 et 0 | même cause |
-| 1002 14000KV en 2S | quatre HQProp de 1,8 pouce (1,1x3, 1,2x3, 1,3x3 et 1,4x2) | décharge 8 : Auline et GNB 2S HV 450 mAh 80C | 36 A disponibles, 36 A demandés par la fiche |
-
-- **Gemfan 1609-4** : avec des essais, une hélice sans pas ne peut pas être comparée, donc « non vérifié ». Sans essai, la règle du BUG-007 ne demande que les pales : courant annoncé × 1,2 pour la quatrième pale. C'est ce que donne déjà tout moteur sans essai. Aucune carte de 12 A ou moins n'est concernée.
-- **Hélices de 1,8 pouce** : l'essai retiré menait à 9,04 A par moteur, contre 9 A sur la fiche. Il manquait 0,2 A au total.
-
-**Proposition au PO** : accepter. Le courant vient de la fiche, au-dessus de tous les essais retirés, avec la règle commune. Sinon, retirer aussi le courant maximal des quatre 1002 et 1003 : plus aucun « ok », mais plus de rouge ni d'orange non plus.
-
-### « Ok » perdus
-| Moteurs | Contrôle | Devient | Cas | Hélices ; cartes ou batteries |
-|---|---|---|---|---|
-| 0802 22000KV | ESC | non vérifié | 3 870 | 45 hélices ; 12 A et plus |
-| 0802 25000KV | ESC | non vérifié | 3 870 | 45 hélices ; 12 A et plus |
-| 0802 27000KV | ESC | non vérifié | 3 842 | 45 hélices ; 12 A et plus |
-| 0802 22000, 25000 et 27000KV | décharge | non vérifié | 1 334, 1 131 et 1 036 | 45 hélices |
-| 1002 14000KV | ESC | non vérifié | 68 | 9 hélices à 4 pales ; 12 A |
-| 1002 22000KV | ESC | non vérifié | 8 | 8 hélices à 4 pales ; 20 A |
-| 1003 18000KV | ESC | non vérifié | 9 | 9 hélices à 4 pales ; 20 A |
-| 1002 22000KV | ESC | **rouge** | 12 | 1,57x1x2 (deux modèles) et 1,57x3,5x3 ; 12 A |
-| 1003 18000KV | ESC | **rouge** | 8 | 1,57x0,8x3 et 1,57x3,5x3 ; 12 A |
-| 1003 22000KV | ESC | orange | 3 | 1,57x0,8x3, 1,57x3,5x3 et 1,77x1,5x3 ; 20 A |
-| 1002 14000 et 22000KV | décharge | non vérifié ; orange | 94 et 24 ; 20 et 44 | 4 pales ; hélices des essais |
-| 1003 18000 et 22000KV | décharge | non vérifié ; orange | 21 et 9 ; 33 et 29 | 4 pales ; hélices des essais |
-
-Les 0802 perdent aussi leurs alertes : une carte de 5 A passe de rouge ou orange à « non vérifié ». Contrepartie prévue par le PO.
+| 0802 22000KV | 4 140 | 28 | 3 614 |
+| 0802 25000KV | 4 140 | 0 | 3 171 |
+| 0802 27000KV | 4 126 | 0 | 1 096 |
+| 1002 14000KV | 7 198 | 1 400 | 1 537 |
+| 1002 19000KV | 4 056 | 0 | 601 |
+| 1002 22000KV | 4 055 | 0 | 266 |
+| 1003 18000KV | 4 054 | 0 | 252 |
+| 1003 22000KV | 4 008 | 0 | 74 |
 
 ## Réalisation
-- `src/catalogue/donnees/moteur.json` : les sept moteurs. `versionCatalogue` et `reference-v1.json` inchangés.
-- `tests/domaine/essais-calcules.test.ts` : liste d'attente vidée ; non-retour des essais, courants, réserves et contrôles. Écrits avant la correction, ces tests échouaient.
-- `docs/sources.md` : règle [P] ajoutée ; le repère des 45 mm s'appuie sur le 1003 10000KV, dont les essais restent (+ 23 % de courant de 40 à 45 mm).
-- Notes dans les fiches 050 et 041-10, et `docs/tests.md`.
+- `src/catalogue/donnees/moteur.json` : les huit moteurs. `versionCatalogue` et `reference-v1.json` inchangés.
+- `tests/domaine/essais-calcules.test.ts` : liste d'attente vidée ; non-retour des essais, courants et réserves ; ESC et décharge « non vérifié » avec toutes les hélices, toutes les batteries et toutes les cartes différentes du catalogue. Le seuil de garde du premier test passe de « plus de 100 » à « 100 ou plus » moteurs avec essais : il en reste 100.
+- `tests/ui/moteurs-sans-essai.test.tsx` (QA) : 1002 19000KV ajouté ; courant du pilote gardé, vérifié sur les huit.
+- `docs/sources.md` : règle [P] ; le repère des 45 mm s'appuie sur le 1003 10000KV seul (+ 23 % de courant de 40 à 45 mm).
+- Notes dans les fiches 050 et 041-10, `docs/tests.md`, fiches BUG-022 et BUG-023 créées.
 
-Comment tester : `npx jest tests/domaine/essais-calcules`. Dans l'appli : un 1003 18000KV, une Gemfan 1635-3 et une carte de 12 A donnent un ESC rouge.
+Comment tester : `npx jest tests/domaine/essais-calcules tests/ui/moteurs-sans-essai`. Dans l'appli : un 1003 18000KV, une Gemfan 1635-3 et une carte de 12 A donnent un ESC « non vérifié ».
 
-Résultats : 139 suites, 6 147 tests verts ; types et lint sans erreur. 10 tests ajoutés ; 19 cas générés par tableau disparaissent avec les 19 tableaux retirés. Export et `expo-doctor` non relancés, dépendances inchangées.
+Résultats : 141 suites, 6 210 tests verts ; types, lint, export Android et iPhone sans erreur. `expo-doctor` non relancé, dépendances inchangées.
 
 ## Reste ouvert
-Pages 55 et 59 de rcinpower.com, à ouvrir par le porteur s'il le souhaite. Si leurs tableaux complets montrent des rapports qui varient, les essais reviennent. Par défaut, ils restent absents.
+Rien à demander au porteur : les fiches complètes étaient déjà dans les copies. À lui signaler : huit moteurs de whoop RCinPower restent au catalogue sans poussée ni courant.
+- **BUG-023** (moyenne) : « ok » d'un moteur sans essai avec une hélice trop grande.
+- **BUG-022** (basse) : hélice de moins de 2 pouces au pas inconnu.
 
-## Réponse du PO aux nouveaux « ok » (2026-12-26) [P]
-Les 407 « ok » ESC et les 31 de la décharge listés plus haut sont **acceptés** ; courant maximal des 1002 et 1003 gardé. Raison : avec la 1609-4, le courant annoncé × 1,2 dépasse le pire cas tiré des essais retirés. L'incohérence de la règle (hélice de pas inconnu, moteur avec essais) fera un ticket à part.
+## Revue + QA de la première version (2026-12-26)
+Historique : elle porte sur la première décision, avec sept moteurs. Ses trois points sont réglés par la seconde.
 
-## Revue + QA (2026-12-26)
 **Verdict : ROUGE.** La réalisation suit exactement la décision, mais un critère n'est pas tenu (B1) et deux faits sur lesquels la décision s'appuie sont contredits par les copies (I1, I2). Les trois points vont au PO ; aucun défaut de code.
 
 ### À trancher

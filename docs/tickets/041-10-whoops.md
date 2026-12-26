@@ -214,4 +214,4 @@ En attendant, la « 40mm x3 » et la 1.6x1.1x3 restent toutes les deux au catalo
 - Poids réels, photos des pages, essai sur appareil (aucun écran dans ce ticket) et CI.
 
 ## Correction du BUG-021 (2026-12-26)
-Sept moteurs GTS V3, présents avant ce lot, n'ont plus d'essai : 0802 (22000, 25000 et 27000KV, sans courant maximal non plus), 1002 (14000 et 22000KV) et 1003 (18000 et 22000KV). Leur rapport poussée/poids s'affiche « donnée manquante ». Aucune pièce du 041-10 ne change.
+Huit moteurs GTS V3, présents avant ce lot, n'ont plus ni essai ni courant maximal : 0802 (22000, 25000 et 27000KV), 1002 (14000, 19000 et 22000KV) et 1003 (18000 et 22000KV). Leur rapport poussée/poids s'affiche « donnée manquante », ESC et décharge « non vérifié ». Aucune pièce du 041-10 ne change.

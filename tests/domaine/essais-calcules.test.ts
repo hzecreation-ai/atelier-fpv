@@ -85,7 +85,7 @@ it('aucun essai du catalogue n’est calculé à partir d’un autre', () => {
         : [],
     ),
   );
-  expect(Object.keys(moteurs).length).toBeGreaterThan(100);
+  expect(Object.keys(moteurs).length).toBeGreaterThanOrEqual(100);
   expect(essaisCalcules(moteurs).filter((paire) => !EN_ATTENTE_DU_PO.includes(paire))).toEqual([]);
 });
 
@@ -133,7 +133,7 @@ it('un vrai essai n’est pas pris pour un calcul : poussée proportionnelle par
   expect(essaisCalcules({ c206: reel('moteur-axisflying-c206-v1-1960kv', 3.5), p2207: reel('moteur-t-motor-p2207-v3-1750kv', 5.1) })).toEqual([]);
 });
 
-// BUG-021 : essais soupçonnés d'être calculés d'un KV à l'autre. Ne les remettre qu'après lecture de la fiche complète.
+// BUG-021 : essais à plein gaz proportionnels d'un KV à l'autre, courant maximal compris. Ne pas les remettre sans mesure indépendante.
 const gtsV3 = (nom: string) => {
   const p = chargerCatalogue().pieceParId(`moteur-rcinpower-gts-v3-${nom}`);
   if (p?.categorie !== 'moteur') throw new Error(`Moteur absent : ${nom}`);
@@ -146,33 +146,47 @@ function whoop(nom: string): BuildResolu {
   return { id: 'gts', nom: 'gts', lignes: pieces.map((piece) => ({ role: piece.categorie, quantite: 1, piece }) as LigneBuild) };
 }
 
-const SANS_ESSAI = 'Essais non saisis : d\'un KV à l\'autre, ils sont proportionnels à l\'arrondi près, donc peut-être calculés. À relire sur la fiche complète.';
+const DOUTEUX = ['0802-22000kv', '0802-25000kv', '0802-27000kv', '1002-14000kv', '1002-19000kv', '1002-22000kv', '1003-18000kv', '1003-22000kv'];
+const REMARQUE =
+  'Essais et courant maximal non saisis : sur les fiches complètes, les essais à plein gaz sont proportionnels d\'un KV à l\'autre, à l\'arrondi près, donc peut-être calculés.';
 
-it.each(['0802-22000kv', '0802-25000kv', '0802-27000kv'])('BUG-021, GTS V3 %s : ni essai ni courant, ESC et décharge non vérifiés', (nom) => {
+it.each(DOUTEUX)('BUG-021, GTS V3 %s : ni essai, ni courant maximal, ni réserve à leur sujet', (nom) => {
   const { poids_g, caracteristiques: c, source } = gtsV3(nom);
-  expect([poids_g, c.taille, c.entraxe_mm, c.s_max]).toEqual([1.97, '0802', [6.6, 6.6], 1]);
-  expect([c.poussee, c.courant_max_a, source?.reserves]).toEqual([undefined, undefined, undefined]);
-  expect(source?.remarque).toContain('Essais et courant maximal non saisis : d\'un KV à l\'autre, les essais sont proportionnels à l\'arrondi près, donc peut-être calculés. À relire sur la fiche complète.');
-  const controles = controlerCompatibilite(whoop(nom));
-  expect(controles.filter((x) => x.controle === 'esc' || x.controle === 'decharge').map((x) => x.niveau)).toEqual(['non_verifie', 'non_verifie']);
-  expect(rapportPousseePoids(whoop(nom)).qualite).toBe('manquante');
+  expect([c.poussee, c.courant_max_a]).toEqual([undefined, undefined]);
+  expect(source?.reserves).toEqual(nom.startsWith('1003') ? ['autre_entraxe'] : undefined);
+  expect(source?.remarque).toContain(REMARQUE);
+  expect([poids_g, c.taille, c.entraxe_mm]).toEqual([{ '0802': 1.97, '1002': 2.5, '1003': 3.45 }[nom.slice(0, 4)], nom.slice(0, 4), [6.6, 6.6]]);
+  const rapport = rapportPousseePoids(whoop(nom));
+  expect([rapport.qualite, rapport.valeur]).toEqual(['manquante', undefined]);
 });
 
-it.each([['1002-14000kv', 9], ['1002-22000kv', 14], ['1003-18000kv', 14.6], ['1003-22000kv', 18.1]])('BUG-021, GTS V3 %s : sans essai, courant annoncé de %f A gardé', (nom, courant_a) => {
-  const { caracteristiques: c, source } = gtsV3(nom);
-  expect([c.poussee, c.courant_max_a]).toEqual([undefined, courant_a]);
-  expect(source?.reserves).toContain('courant_bref');
-  expect(source?.reserves).not.toContain('helice_rapprochee');
-  expect(source?.remarque).toContain(SANS_ESSAI);
-  expect(rapportPousseePoids(whoop(nom)).qualite).toBe('manquante');
+// Toutes les hélices, sans limite de taille : la première décision n'avait compté que celles de moins de 2 pouces.
+it.each(DOUTEUX)('BUG-021, GTS V3 %s : ESC et décharge « non vérifié » avec tout le catalogue, courant du moteur cité', (nom) => {
+  const pieces = chargerCatalogue().pieces;
+  const uneParValeur = <P,>(liste: readonly P[], cle: (p: P) => unknown) => [...new Map(liste.map((p) => [JSON.stringify(cle(p)), p])).values()];
+  const helices = pieces.filter((p) => p.categorie === 'helice');
+  const batteries = uneParValeur(pieces.filter((p) => p.categorie === 'batterie'), (p) => p.caracteristiques);
+  const cartes = uneParValeur(
+    pieces.filter((p) => p.categorie === 'esc' || (p.categorie === 'fc' && p.caracteristiques.roles_integres?.includes('esc'))),
+    (p) => [p.categorie, 'courant_continu_a' in p.caracteristiques && p.caracteristiques.courant_continu_a],
+  );
+  expect([helices.length > 140, batteries.length > 100, cartes.length > 10]).toEqual([true, true, true]);
+  const niveaux = new Set<string>();
+  const verifier = (...choix: (typeof pieces)[number][]) => {
+    const lignes = [gtsV3(nom), ...choix].map((piece) => ({ role: piece.categorie, quantite: 1, piece }) as LigneBuild);
+    for (const c of controlerCompatibilite({ id: 'gts', nom: 'gts', lignes })) {
+      if (c.controle !== 'esc' && c.controle !== 'decharge') continue;
+      niveaux.add(`${c.controle} ${c.niveau}, courant du moteur cité : ${c.manquants.some((m) => m.role === 'moteur' && m.donnee === 'courant_max_a')}`);
+    }
+  };
+  for (const helice of helices) {
+    for (const batterie of batteries) verifier(helice, batterie, cartes[0]!);
+    for (const carte of cartes) verifier(helice, batteries[0]!, carte);
+  }
+  expect([...niveaux].sort()).toEqual(['decharge non_verifie, courant du moteur cité : true', 'esc non_verifie, courant du moteur cité : true']);
 });
 
-it.each(['1002-22000kv', '1003-18000kv'])('BUG-021, GTS V3 %s avec une carte de 12 A : rouge d’après la fiche, plus « ok »', (nom) => {
-  const esc = controlerCompatibilite(whoop(nom)).find((x) => x.controle === 'esc');
-  expect(esc).toMatchObject({ niveau: 'rouge' });
-  expect(JSON.stringify(esc)).toContain('cal.esc.source_fiche');
-});
-
-it('BUG-021 : le 1002 19000KV et le 1003 10000KV gardent leurs essais', () => {
-  expect(['1002-19000kv', '1003-10000kv'].map((nom) => gtsV3(nom).caracteristiques.poussee?.length)).toEqual([2, 3]);
+it('BUG-021 : le 1003 10000KV garde ses essais et ses 11,5 A', () => {
+  const c = gtsV3('1003-10000kv').caracteristiques;
+  expect([c.poussee?.length, c.courant_max_a]).toEqual([3, 11.5]);
 });

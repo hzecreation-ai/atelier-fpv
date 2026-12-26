@@ -20,7 +20,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
 
 const HELICE = 'helice-gemfan-1635-3';
 const AUTRES: [Role, string][] = [['helice', HELICE], ['fc', 'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder'], ['batterie', 'batterie-dogcom-1s-300-75c']];
-const MOTEURS = ['0802-22000kv', '0802-25000kv', '0802-27000kv', '1002-14000kv', '1002-22000kv', '1003-18000kv', '1003-22000kv'];
+const MOTEURS = ['0802-22000kv', '0802-25000kv', '0802-27000kv', '1002-14000kv', '1002-19000kv', '1002-22000kv', '1003-18000kv', '1003-22000kv'];
 
 prechargerAppli('/builds', `/catalogue/piece/${HELICE}`);
 beforeEach(() => Dimensions.set({ window: { width: 412, height: 915, scale: 2, fontScale: 1 } }));
@@ -42,13 +42,13 @@ it.each(MOTEURS)('GTS V3 %s : le build enregistré s’ouvre, la fiche dit « do
   expect(screen.queryByText(fr.cat.fiche.poussee_connue)).toBeNull();
 });
 
-it('courant corrigé par le pilote avant le retrait : gardé, et le rapport reste manquant', async () => {
-  const moteur = 'moteur-rcinpower-gts-v3-0802-27000kv';
+it.each(MOTEURS)('GTS V3 %s, courant corrigé par le pilote avant le retrait : gardé, et le rapport reste manquant', async (nom) => {
+  const moteur = `moteur-rcinpower-gts-v3-${nom}`;
   const { depots } = await nouvelleBase();
   await corrigerPiece(depots, moteur, { caracteristiques: { courant_max_a: 7.5 } });
   const pieces = await chargerPieces(depots, chargeur.chargerCatalogue());
   const prete = pieces.lire('catalogue', moteur)!;
-  expect(prete.piece.caracteristiques).toMatchObject({ kv: 27000, courant_max_a: 7.5 });
+  expect(prete.piece.caracteristiques).toMatchObject({ kv: Number(nom.slice(5, 10)), courant_max_a: 7.5 });
   const lignes = [prete.piece, ...AUTRES.map(([, ref]) => pieces.lire('catalogue', ref)!.piece)].map((piece) => ({ role: piece.categorie, quantite: 1, piece }) as LigneBuild);
   expect(rapportPousseePoids({ id: 'b', nom: 'b', lignes })).toMatchObject({ qualite: 'manquante' });
 });

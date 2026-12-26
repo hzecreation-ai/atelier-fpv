@@ -3,7 +3,7 @@
 - Taille : S — Écran : non (un texte de réserve en plus sur la fiche pièce) — US : CAT-1 (D17, D21).
 - Dépend de : 041-6, 041-8, 041-9, 041-13, 048, fusionnés.
 - Branche : `feature/050-helices-moteurs`
-- Statut : **terminé** (2026-12-26), revue + QA verte ; essais des sept GTS V3 retirés au BUG-021. — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte ; essais de huit GTS V3 retirés au BUG-021. — **Non vérifié sur appareil**
 
 ## But
 Saisir les essais de poussée laissés de côté faute d'hélice, et ajouter les moteurs dont le poids est publié avec des fils courts, avec une réserve qui le dit au pilote.
@@ -251,4 +251,4 @@ Trois sur trois en échec comme attendu, puis annulées : essais du F2203.5 3550
 Essai sur appareil ; pages en ligne ; CI. Un essai dont l'original n'est pas au catalogue reste invisible pour les tests.
 
 ## Suite donnée aux GTS V3 (2026-12-26)
-Le PO n'a pas suivi la proposition de les garder : le doute suffit, car ces essais donnaient des « ok ». Essais des sept moteurs retirés, et courant maximal des trois 0802. Liste d'attente du test vidée. Détail : fiche BUG-021.
+Le PO n'a pas suivi la proposition de les garder : le doute suffit, car ces essais donnaient des « ok ». Essais et courant maximal retirés pour huit moteurs : les sept, et le 1002 19000KV, qui suit les autres à plein gaz. Les fiches complètes étaient déjà dans les copies, en images. Liste d'attente du test vidée. Détail : fiche BUG-021.
