@@ -68,10 +68,21 @@ export function formaterDateCourte(instant: string): string {
 export const formaterDate = (jour: string) =>
   insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour)));
 
-/** « 25 déc. 2026 », d'après une date AAAA-MM-JJ ; `undefined` si elle est illisible. */
-export function formaterDateAbregee(jour: string): string | undefined {
+/**
+ * Jour AAAA-MM-JJ d'une date en base, qui peut porter une heure après un import ; `undefined` si elle est illisible.
+ * Le même jour partout : celui que la fiche montre est celui que le calendrier ouvre.
+ */
+export function lireDateEnBase(texte: string): string | undefined {
+  const date = new Date(texte);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(texte) || Number.isNaN(date.getTime())) return undefined;
+  return date.toISOString().slice(0, 10);
+}
+
+/** « 25 déc. 2026 », d'après une date en base ; `undefined` si elle est illisible. */
+export function formaterDateAbregee(texteEnBase: string): string | undefined {
+  const jour = lireDateEnBase(texteEnBase);
+  if (jour === undefined) return undefined;
   const date = new Date(jour);
-  if (Number.isNaN(date.getTime())) return undefined;
   const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
   const texte = new Intl.DateTimeFormat(i18n.language, options).format(date).replace(/^1(?=\s)/, '1er');
   // Assez courte pour ne jamais être coupée.

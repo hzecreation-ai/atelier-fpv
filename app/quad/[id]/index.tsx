@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -14,6 +14,7 @@ import { Lien } from '@/ui/composants/Lien';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { useConfirmation } from '@/ui/Confirmation';
+import { lireDateEnBase } from '@/ui/nombres';
 import { preparerFiche, texteConstruit } from '@/ui/quads/fiche';
 import { MenuQuad } from '@/ui/quads/MenuQuad';
 import { lienNotes, LISTE_QUADS } from '@/ui/quads/navigation';
@@ -59,7 +60,9 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
   const [saisieNom, setSaisieNom] = useState<string>();
   const { id, nom, notes } = quad;
   const { pieces, illisibles, totaux } = useMemo(() => preparerFiche(quad, lecture), [quad, lecture]);
-  useGarderNom(id, nom, saisieNom);
+  /** Vrai une fois la fiche effacée : il n'y a plus de nom à garder. */
+  const effacee = useRef(Promise.resolve(false));
+  useGarderNom(id, nom, saisieNom, effacee);
 
   const finirNom = () => {
     const choisi = saisieNom?.trim();
@@ -83,7 +86,14 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
   const supprimer = () => {
     setGeste('supprimer');
     void ecrire(
-      () => supprimerQuad(id),
+      async () => {
+        const suppression = supprimerQuad(id);
+        effacee.current = suppression.then(
+          () => true,
+          () => false,
+        );
+        await suppression;
+      },
       () => {
         if (encoreOuvert()) router.dismissTo(LISTE_QUADS);
       },
@@ -97,7 +107,7 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
       action={
         <MenuQuad
           nom={nom}
-          date={quad.date_construction ?? ''}
+          date={lireDateEnBase(quad.date_construction ?? '') ?? ''}
           onRenommer={() => setSaisieNom(nom)}
           onChangerDate={changerDate}
           onSupprimer={supprimer}
@@ -166,19 +176,21 @@ const TitreSection = ({ texte }: { texte: string }) => (
   </Texte>
 );
 
-/** En quittant la fiche, garde un nom en cours de saisie ; un nom vide laisse l'ancien. */
-function useGarderNom(id: string, nom: string, saisie: string | undefined) {
+/** En quittant la fiche, garde un nom en cours de saisie, sauf si elle vient d'être effacée ; un nom vide laisse l'ancien. */
+function useGarderNom(id: string, nom: string, saisie: string | undefined, effacee: RefObject<Promise<boolean>>) {
   const { t } = useTranslation();
   const confirmer = useConfirmation();
-  const quitter = useRef(() => {});
+  const quitter = useRef(async () => {});
   useEffect(() => {
-    quitter.current = () => {
+    quitter.current = async () => {
       const choisi = saisie?.trim();
       if (!choisi || choisi === nom) return;
-      modifierQuad(id, { nom: choisi }).catch(() => confirmer(t('commun.erreur_enregistrement')));
+      // Une suppression encore en cours compte aussi.
+      if (await effacee.current) return;
+      await modifierQuad(id, { nom: choisi }).catch(() => confirmer(t('commun.erreur_enregistrement')));
     };
   });
-  useEffect(() => () => quitter.current(), []);
+  useEffect(() => () => void quitter.current(), []);
 }
 
 const styles = StyleSheet.create({

@@ -109,7 +109,7 @@ Composer un build, « Valider en quad », créer la fiche ; revenir à la liste.
 - À lui montrer aussi : date en ligne, écran des notes, « Voir les contrôles ».
 - L'onglet Atelier ne s'ouvre pas au public avant le 022 (noté dans le 022 et le découpage).
 
-### Textes et écarts, pour le PO
+### Textes et écarts proposés au PO (réponses ci-dessus)
 1. Suppression échouée : `commun.erreur_enregistrement` en attendant, qui parle de saisies. Proposition : `quad.supprimer.echec` « La fiche de « {nom} » n'a pas pu être supprimée. Rien n'a été effacé : réessaie. »
 2. L'avis d'une pièce illisible dit « Remplace-la », impossible avant le 022. Proposition : garder, l'atelier est caché d'ici là.
 3. « Effacer la date » reprend `bat.ajout.achat_effacer` et « Renommer » `build.menu.renommer`. Proposition : garder.
@@ -142,3 +142,13 @@ Composer un build, « Valider en quad », créer la fiche ; revenir à la liste.
 Transaction retirée de `quads.creer`, de `validerBuild`, puis des deux ; fiche ouverte malgré le retour ; double appui non bloqué ; moteurs comptés une fois : un test échoue à chaque fois.
 
 Tests : `tests/ui/quads-revue.test.tsx` (25, dont 4 échouent sur les défauts ci-dessus) et `tests/quads/valider-revue.test.ts` (2).
+
+## Corrections après la première passe (2026-12-26)
+**Non vérifié sur appareil.** Seconde passe à faire.
+
+1. **Supprimer pendant un renommage** : le nom en cours n'est plus enregistré si la fiche est effacée, même si l'on part pendant la suppression. Si elle échoue, il est gardé. Date et notes : rien à changer, la date s'enregistre dès le choix, et la suppression n'est pas accessible depuis l'écran des notes.
+2. **Pièce du pilote devenue illisible** : les pièces sont relues avec le build (`toutRelire`). Le bloc « À régler » apparaît, l'écran et le lecteur d'écran y vont, la saisie reste.
+3. et 4. **Date en base** : `lireDateEnBase` donne le même jour à la fiche, à la liste et au calendrier. Une date avec une heure ouvre son jour ; une date illisible, « Ajouter ». Ouvrir puis fermer n'écrit rien.
+5. **Trouvé en regardant les captures** : à 320, police × 2, la confirmation d'une pièce retirée cachait la moitié de « Créer la fiche quad ». Elle se pose maintenant au-dessus.
+
+**Vérifications** : 171 suites, 7 131 tests verts, dont les 4 qui échouaient ; types, lint, export Android + iOS verts. Contre-épreuves : 7 pour les réponses du PO, 7 pour ces corrections, un test échoue à chaque fois. Planches de terrain refaites à 412, 360, 320, et police × 2 à 412 et 320, avec mesure : seuls les noms des onglets (« Batteries », et « Atelier » à 320) dépassent à police × 2, comme avant ce ticket.

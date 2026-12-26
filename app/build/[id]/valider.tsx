@@ -1,5 +1,5 @@
 import { Redirect, useRouter } from 'expo-router';
-import { useMemo, useRef, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, StyleSheet, View, type ScrollView, type Text } from 'react-native';
 
@@ -26,7 +26,7 @@ import { Groupe, SuiteGroupe } from '@/ui/composants/Groupe';
 import { Lien } from '@/ui/composants/Lien';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
-import { useConfirmation } from '@/ui/Confirmation';
+import { useConfirmation, useDeclarerPied } from '@/ui/Confirmation';
 import { ecrireJour } from '@/ui/nombres';
 import { compterNiveaux } from '@/ui/quads/controles';
 import { nomLibre } from '@/ui/quads/fiche';
@@ -70,10 +70,12 @@ interface Props extends BuildOuvert {
 function Contenu({ pret, nomPropose, retour }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
-  const { id, relire } = useBuild();
+  const { id, toutRelire } = useBuild();
   const { echec, ecrire } = useEcriture();
   const encoreOuvert = useEncoreOuvert();
   const confirmer = useConfirmation();
+  const declarerPied = useDeclarerPied();
+  useEffect(() => () => declarerPied(0), [declarerPied]);
   const [nom, setNom] = useState(nomPropose);
   const [date, setDate] = useState(() => ecrireJour(new Date()));
   const [tentative, setTentative] = useState(false);
@@ -81,6 +83,7 @@ function Contenu({ pret, nomPropose, retour }: Props) {
   const defilement = useRef<ComponentRef<typeof ScrollView>>(null);
   const titreARegler = useRef<ComponentRef<typeof Text>>(null);
   const hautChamps = useRef(0);
+  const aMontrer = useRef(false);
 
   const copie = useMemo(() => copierPieces(pret), [pret]);
   const nomManquant = nom.trim() === '';
@@ -90,6 +93,12 @@ function Contenu({ pret, nomPropose, retour }: Props) {
     defilement.current?.scrollTo({ y: 0 });
     if (titreARegler.current) AccessibilityInfo.sendAccessibilityEvent(titreARegler.current, 'focus');
   };
+  // Le bloc n'existe qu'une fois la relecture affichée.
+  useEffect(() => {
+    if (!aMontrer.current || copie.complet) return;
+    aMontrer.current = false;
+    montrerARegler();
+  }, [copie]);
   const creer = () => {
     setTentative(true);
     if (!copie.complet) return montrerARegler();
@@ -102,14 +111,14 @@ function Contenu({ pret, nomPropose, retour }: Props) {
     void ecrire(
       async () => {
         quadId = await validerBuild(await ouvrirDonnees(), id, { nom: nom.trim(), date_construction: date || null });
-        // Une pièce a disparu depuis l'affichage : la relecture la fait apparaître, à régler.
-        if (quadId === null) await relire();
+        // Une pièce a disparu, ou est devenue illisible, depuis l'affichage : la relecture la fait apparaître, à régler.
+        if (quadId === null) {
+          aMontrer.current = true;
+          await toutRelire();
+        }
       },
       () => {
-        if (quadId === null) {
-          montrerARegler();
-          return false;
-        }
+        if (quadId === null) return false;
         confirmer(t('quad.cree'));
         if (!encoreOuvert()) return;
         // Le retour de la fiche mène à la liste des quads, pas à une seconde validation.
@@ -154,7 +163,10 @@ function Contenu({ pret, nomPropose, retour }: Props) {
         />
       </View>
       <ResumeValidation pret={pret} />
-      <Bouton texte={t('quad.valider.creer')} onPress={creer} />
+      {/* La confirmation d'une pièce retirée se pose au-dessus, même s'il tient sur deux lignes. */}
+      <View onLayout={({ nativeEvent }) => declarerPied(nativeEvent.layout.height + ESPACES.esp6 + ESPACES.esp1)}>
+        <Bouton texte={t('quad.valider.creer')} onPress={creer} />
+      </View>
     </Ecran>
   );
 }

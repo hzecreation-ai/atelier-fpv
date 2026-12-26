@@ -2,7 +2,7 @@
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
-import { BackHandler, Dimensions, Platform, ScrollView } from 'react-native';
+import { AccessibilityInfo, BackHandler, Dimensions, Platform, ScrollView } from 'react-native';
 
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { Role } from '@/donnees/types';
@@ -322,6 +322,14 @@ describe('pièces introuvables', () => {
     absent(build.retire.camera);
   });
 
+  it('« Créer la fiche quad » sur deux lignes : la confirmation se pose au-dessus', async () => {
+    await ouvrirValidation(await creer('A', { ...FREESTYLE, camera: 'disparue' }));
+    await fireEvent((await bouton(textes.valider.creer)).parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 112 } } });
+    await appuyer(build.choix.retirer.camera);
+    const bande = (await screen.findByText(build.retire.camera)).parent!;
+    expect(Number(styleDe(bande).bottom)).toBeGreaterThanOrEqual(112 + 24);
+  });
+
   it('ESC introuvable, carte qui l’intègre : ni poids, ni OK, ni fiche', async () => {
     const carte = chargerCatalogue().pieces.find((p) => p.categorie === 'fc' && (p.caracteristiques as { roles_integres?: string[] }).roles_integres?.includes('esc'))!.id;
     await ouvrirValidation(await creer('A', { ...FREESTYLE, fc: carte, esc: 'disparu' }));
@@ -346,12 +354,17 @@ describe('pièces introuvables', () => {
     expect(screen.getByText(textes.valider.alertes)).toBeTruthy();
   });
 
-  it('pièce perdue juste avant l’appui : rien n’est créé, le bloc apparaît', async () => {
+  it('pièce perdue juste avant l’appui : rien n’est créé, le bloc apparaît et se lit, la saisie reste', async () => {
+    const lire = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     const id = await creer('A', FREESTYLE);
     await ouvrirValidation(id);
+    await fireEvent.changeText(screen.getByLabelText(textes.champ.nom), 'Gardé');
     await poser(id, 'vtx', 'disparu');
+    lire.mockClear();
     await appuyer(textes.valider.creer);
     expect(await screen.findByText(textes.valider['introuvable.titre'])).toBeTruthy();
+    expect(lire.mock.calls.map(([, type]) => type)).toEqual(['focus']);
+    expect(screen.getByLabelText(textes.champ.nom).props.value).toBe('Gardé');
     expect(await quads()).toHaveLength(0);
   });
 });
@@ -485,6 +498,37 @@ describe('fiche', () => {
     await appuyer(commun.fermer);
     expect(await screen.findByText(textes.date_inconnue)).toBeTruthy();
     expect(await enBase()).toBeNull();
+  });
+
+  it.each([
+    ['2026-10-03T12:00:00.000Z', 'Construit le 3 oct. 2026', /^Date de construction, 3.octobre 2026$/],
+    ['hier', textes.date_inconnue, `${textes.champ.date}, ${commun.ajouter}`],
+    ['1', textes.date_inconnue, `${textes.champ.date}, ${commun.ajouter}`],
+  ])('date « %s » en base : la même dans la fiche et le menu ; ouvrir et fermer ne la change pas', async (date_construction, fiche, menu) => {
+    const quad = await donnees.depots.quads.creer({ nom: 'A', date_construction });
+    await ouvrirFiche(quad.id);
+    expect(screen.getByText(fiche)).toBeTruthy();
+    await appuyer(textes.menu.a11y);
+    await appuyer(textes.menu.date);
+    expect(await bouton(menu)).toBeTruthy();
+    await appuyer(commun.fermer);
+    expect((await donnees.depots.quads.lire(quad.id))!.date_construction).toBe(date_construction);
+  });
+
+  it('suppression échouée pendant un renommage : le nom saisi est gardé en quittant', async () => {
+    const quad = await valider(await creer('A', FREESTYLE));
+    await appuyer(textes.menu.a11y);
+    await appuyer(build.menu.renommer);
+    await fireEvent.changeText(screen.getByLabelText(textes.champ.nom), 'B');
+    mettreEnPanne();
+    await appuyer(textes.menu.a11y);
+    await appuyer(textes.menu.supprimer);
+    await appuyer(textes.menu.supprimer);
+    await screen.findByText(/^Suppression impossible/);
+    mettreEnPanne(false);
+    await retourTelephone();
+    expect(await bouton(/^B, /)).toBeTruthy();
+    expect((await donnees.depots.quads.lire(quad.id))!.nom).toBe('B');
   });
 
   it('notes : enregistrées pendant la frappe, retrouvées ; panne : le dire, et ne pas quitter sans demander', async () => {
