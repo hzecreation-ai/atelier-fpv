@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import { estVisible } from '@/fonctions';
 import { nettoyerPhotos, viderCachePhotos } from '@/photos';
 import { suivreOuvertures } from '@/rappels';
+import { suivreOuverturesSauvegarde } from '@/rappels/sauvegarde';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 import { FournisseurConfirmation } from '@/ui/Confirmation';
 import { FournisseurPieces } from '@/ui/pieces/usePieces';
@@ -64,6 +65,8 @@ function Navigation() {
   }, [couleurs.fond]);
   // Batteries cachées : rien à rappeler, et le téléphone n'a pas à préparer de notifications.
   useEffect(() => (estVisible('batteries') ? suivreOuvertures() : undefined), []);
+  // Cachée, la sauvegarde retire les rappels qu'une version précédente a pu planifier.
+  useEffect(suivreOuverturesSauvegarde, []);
 
   return (
     <ThemeProvider

@@ -75,7 +75,7 @@ export function BlocCycles({ refAjouter, batterie, maintenant, onAjouter, onReti
             onPress={onRetirer}
           />
         </View>
-        {children && <View style={!agrandie && styles.moitie}>{children}</View>}
+        {children && <View style={!agrandie && styles.charge}>{children}</View>}
       </View>
       {agrandie && dateDernier}
     </View>
@@ -90,4 +90,6 @@ const styles = StyleSheet.create({
   duo: { flexDirection: 'row', gap: ESPACES.esp3 },
   empile: { flexDirection: 'column' },
   moitie: { flex: 1 },
+  // « Marquer en stockage » sur une ligne, à la même hauteur que « -1 » (057).
+  charge: { flex: 1.25 },
 });

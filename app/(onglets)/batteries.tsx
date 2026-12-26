@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { trierBatteries, type TriBatteries } from '@/domaine/batteries/liste';
 import { LigneBatterie, LigneIllisible } from '@/ui/batteries/LigneBatterie';
@@ -19,7 +19,7 @@ import { Texte } from '@/ui/composants/Texte';
 import { ICONE_ONGLET } from '@/ui/onglets';
 import { AvisRappels } from '@/ui/rappels/AvisRappels';
 import { useEchecEnPlace } from '@/ui/rappels/useEchecEnPlace';
-import { ESPACES } from '@/ui/theme';
+import { ESPACES, HAUTEURS, POLICE_AGRANDIE } from '@/ui/theme';
 
 /** « Mes batteries » (BAT-1, BAT-4, BAT-7). */
 export default function Batteries() {
@@ -29,6 +29,7 @@ export default function Batteries() {
   const [tri, setTri] = useState(triDepart);
   // Rappel de plusieurs gonflées : elles d'abord. Le tri choisi par le pilote reste gardé pour la prochaine ouverture.
   useEffect(() => suivreTriParEtat(() => setTri('etat')), []);
+  const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const ajouter = () => router.push('/batteries/ajouter');
   const changerTri = (choix: TriBatteries) => {
     setTri(choix);
@@ -40,6 +41,7 @@ export default function Batteries() {
   const vide = lues !== undefined && lues.lignes.length + lues.illisibles.length === 0;
   // Une batterie dont on ne sait plus si elle est gonflée passe avant tout, quel que soit le tri.
   const rangs = lues ? [...lues.illisibles, ...trierBatteries(lues.lignes, tri)] : [];
+  const boutonAjouter = <Bouton texte={t('commun.ajouter')} onPress={ajouter} />;
   return (
     <Ecran
       titre={t('bat.liste.titre')}
@@ -50,23 +52,30 @@ export default function Batteries() {
         </View>
       }
       liste={rangs.length > 0}
-      // Toujours là, même pendant la lecture ou après une erreur : c'est le geste du terrain.
+      // Là même pendant la lecture ou après une erreur : c'est le geste du terrain. Liste vide : rien à scanner, et
+      // la caméra serait demandée pour rien (057). Sa place reste, pour qu'« Ajouter » ne bouge pas ;
+      // police agrandie, « Ajouter » la prend : sous la phrase, il sortirait d'un petit écran.
       pied={
-        <Bouton
-          scanner
-          icone="qrcode-scan"
-          texte={t('bat.liste.scanner')}
-          variante={vide ? 'secondaire' : 'principal'}
-          // Pas `push` : deux appuis rapides ouvriraient deux scanners.
-          onPress={() => router.navigate(SCANNER)}
-        />
+        vide && agrandie ? (
+          boutonAjouter
+        ) : vide ? (
+          <View testID="place-scanner" style={styles.placeScanner} />
+        ) : (
+          <Bouton
+            scanner
+            icone="qrcode-scan"
+            texte={t('bat.liste.scanner')}
+            // Pas `push` : deux appuis rapides ouvriraient deux scanners.
+            onPress={() => router.navigate(SCANNER)}
+          />
+        )
       }
     >
       {etat === 'erreur' && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
       {vide && (
         <View style={styles.vide}>
           <EtatVide icone={ICONE_ONGLET.batteries} texte={t('bat.liste.vide')} />
-          <Bouton texte={t('commun.ajouter')} onPress={ajouter} />
+          {!agrandie && boutonAjouter}
         </View>
       )}
       {lues && !vide && (
@@ -103,5 +112,6 @@ const styles = StyleSheet.create({
   actions: { flexDirection: 'row', alignItems: 'center', gap: ESPACES.esp3 },
   tete: { gap: ESPACES.esp3 },
   vide: { flexGrow: 1, gap: ESPACES.esp6 },
+  placeScanner: { height: HAUTEURS.scanner },
   avertissement: { marginTop: ESPACES.esp4 },
 });

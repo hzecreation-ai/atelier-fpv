@@ -7,6 +7,7 @@ import { chargerCatalogue } from '@/catalogue/chargeur';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { lirePhotos } from '@/photos';
 import type { Preparation, ResultatPreparation } from '@/sauvegarde/fichiers';
+import { replanifierRappelSauvegarde } from '@/rappels/sauvegarde';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 
 /** Texte à afficher ; l'erreur du téléphone n'est jamais montrée. */
@@ -132,6 +133,8 @@ export function useExport() {
       }
       return false;
     }
+    // Échec sans message : il remplacerait « Sauvegarde notée ». La prochaine ouverture réessaie.
+    void replanifierRappelSauvegarde().catch(() => {});
     if (courante.current !== preparation) return false;
     quitter();
     return true;

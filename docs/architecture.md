@@ -274,7 +274,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 - **Batterie devenue « Gonflée » ou « Retirée »**, ou écartée par un import (ticket 052) : chaque rappel garde les identifiants des batteries qu'il compte. Les anciens rappels de stockage sont corrigés **avant** de lire la base ; si la mise à jour échoue ensuite, ceux qui la comptent encore sont annulés. La liste des écartées reste en mémoire.
 - Autorisation ou canal coupé : mêmes rappels planifiés, que le téléphone n'affiche pas ; l'écran dit « Rappels coupés ».
 - Permission demandée **au premier marquage « chargée »**, pas au lancement. Android 13+ : permission notifications ; pas besoin d'alarme exacte (un retard de quelques minutes est acceptable).
-- Même mécanisme pour le rappel de sauvegarde mensuel (SAV-3, ticket 032) : 30 jours après la dernière sauvegarde notée, vers 18 h, sans relance entre deux ; réglage dans l'écran Sauvegarde.
+- Même mécanisme pour le rappel de sauvegarde mensuel (SAV-3, ticket 032) : 30 jours après la dernière sauvegarde notée, vers 18 h, sans relance entre deux ; réglage dans l'écran Sauvegarde. Préfixe, file et canal Android à lui ; 12 rappels planifiés d'avance.
 - Texte prudent, sans promesse (risque sécurité batteries de la fiche).
 
 ---

@@ -211,7 +211,7 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   expect(Object.fromEntries(textes)).toEqual(Object.fromEntries(tableau));
 });
 
-it.each(['batterie_gonflee', 'tension_stockage'] as const)('glossaire, %s = tableau §6.6', (cle) => {
+it.each(['batterie_gonflee', 'tension_stockage', 'types'] as const)('glossaire, %s = tableau §6.6', (cle) => {
   const [, texte] = new RegExp(`^\\| \`glossaire\\.${cle}\` \\| [^|]* \\| ([^|]*) \\|\\r?$`, 'm').exec(readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8'))!;
   expect(fr.glossaire[cle]).toBe(texte);
 });

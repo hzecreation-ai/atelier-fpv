@@ -67,12 +67,12 @@ Clés de `fr.json`. « Existe » : texte déjà validé dans `identite.md` §8, 
 | `onglets.atelier` | onglet | Atelier | nouveau |
 | `onglets.plus` | onglet | Plus | nouveau |
 | `bat.liste.titre` | titre | Batteries | existe |
-| `bat.liste.vide` | état vide | Ajoute ta première batterie pour suivre ses cycles et son état. | existe |
+| `bat.liste.vide` | état vide | Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état. | existe |
 | `cal.liste.titre` | titre | Builds | nouveau |
-| `cal.liste.vide` | état vide | Compose ton premier build pour estimer son poids, son rapport poussée/poids et son temps de vol. | nouveau |
+| `cal.liste.vide` | état vide | Compose ton premier build, pièce par pièce, pour estimer son poids, son rapport poussée/poids et son temps de vol. | nouveau |
 | `atelier.liste.titre` | titre | Atelier | nouveau |
 | `atelier.liste.vide` | état vide | Quand un build est prêt, valide-le en quad : tu retrouveras ici sa fiche, avec ses pièces et son historique. | nouveau |
-| `commun.pas_encore_disponible` | sous les trois états vides | Cette partie n'est pas encore disponible. | nouveau |
+| `commun.pas_encore_disponible` | sous les trois états vides | Cette partie n'est pas encore disponible. | retiré (057) |
 | `plus.titre` | titre | Plus | nouveau |
 | `plus.demo` | ligne, en développement seulement | Écran de démonstration | nouveau |
 | `reglages.titre` | section | Réglages | nouveau |

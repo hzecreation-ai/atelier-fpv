@@ -22,15 +22,21 @@ const { readdirSync } = require('fs') as { readdirSync(chemin: string, options: 
 
 /** Ce que l'appli demande au téléphone pour ses rappels. */
 const mockRappels: string[] = [];
+/** Pareil pour le rappel de sauvegarde, planifié à part (032). */
+const mockRappelSauvegarde: string[] = [];
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 jest.mock('@/rappels/planificateurExpo', () => {
-  const noter = (nom: string, reponse: unknown) => async () => {
-    mockRappels.push(nom);
-    return reponse;
+  const creer = (journal: string[]) => {
+    const noter = (nom: string, reponse: unknown) => async () => {
+      journal.push(nom);
+      return reponse;
+    };
+    return { estAutorise: noter('estAutorise', true), lister: noter('lister', []), annuler: noter('annuler', undefined), planifier: noter('planifier', undefined) };
   };
   return {
     CANAL_RAPPELS: 'rappels',
-    planificateurExpo: { estAutorise: noter('estAutorise', true), lister: noter('lister', []), annuler: noter('annuler', undefined), planifier: noter('planifier', undefined) },
+    planificateurExpo: creer(mockRappels),
+    planificateurSauvegarde: creer(mockRappelSauvegarde),
   };
 });
 jest.mock('expo-camera', () => ({ CameraView: () => null, useCameraPermissions: () => [{ granted: true }, async () => {}, async () => {}] }));
@@ -88,10 +94,12 @@ const dit = () =>
     ...screen.queryAllByText(/./).map((e) => texteDe(e.children)),
     ...screen.queryAllByLabelText(/./).map((e) => String(e.props.accessibilityLabel)),
   ].map(enEspacesSimples);
+/** Le glossaire explique le mot, sans citer d'écran. */
+const EXPLIQUES = ['Cycle', fr.glossaire.cycle_sans_batterie];
 const promessesDe = (cachees: Fonction[]) =>
-  cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte)).map((texte) => `${fonction} : ${texte}`));
+  cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte) && !EXPLIQUES.includes(texte)).map((texte) => `${fonction} : ${texte}`));
 
-/** Fonction dont dépend une adresse ; aucune pour Plus, « À propos » et les licences. Les batteries d'un quad arrivent après l'atelier. */
+/** Fonction dont dépend une adresse ; aucune pour Plus, « Glossaire », « À propos » et les licences. Les batteries d'un quad arrivent après l'atelier. */
 function fonctionDe(adresse: string): Fonction | 'demonstration' | undefined {
   if (/^\/demonstration/.test(adresse)) return 'demonstration';
   if (/^\/quad\/[^/]+\/batteries/.test(adresse)) return 'batteries';
@@ -136,6 +144,7 @@ prechargerAppli('/builds', '/plus/catalogue');
 beforeEach(async () => {
   donnees = await nouvelleBase();
   mockRappels.length = 0;
+  mockRappelSauvegarde.length = 0;
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -185,6 +194,12 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
     else {
       await attendre();
       expect(mockRappels).toEqual([]);
+    }
+    // Cachée, elle cherche seulement ses anciens rappels à retirer : ni canal, ni planification.
+    if (visibles.includes('sauvegarde')) await waitFor(() => expect(mockRappelSauvegarde).toContain('planifier'));
+    else {
+      await attendre();
+      expect(mockRappelSauvegarde).toEqual(['lister']);
     }
   });
 
@@ -257,13 +272,15 @@ describe('textes d’une partie visible qui parlent d’une autre fonction : tou
     aplatir(textes, 'fr').filter(([, texte]) => fonctions.some((f) => PROMESSES[f].test(texte))).map(([cle]) => cle.slice(3)).sort();
 
   it('calculateur', () => {
-    const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages };
+    const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages, glossaire: fr.glossaire };
     expect(quiParlentDe(partage, ['atelier', 'batteries', 'sauvegarde'])).toEqual([
     'apropos.batteries.rappels', // caché sans les batteries
     // Android, texte exact du PO (059a) : cite la sauvegarde même cachée. Elle doit être visible avant toute diffusion réelle.
     'apropos.donnees.texte',
     'apropos.donnees.mlkit', // toujours dit : ML Kit est embarqué même sans les batteries
     'build.supprimer.question', // variante sans quad
+    'glossaire.cycle', // variante sans batterie
+    'glossaire.cycle_sans_batterie', // explique le mot, sans citer d'écran
     'cal.batteries.alerte', // les batteries mises dans le build
     'cal.batteries.non_verifie',
     'cal.bouton.valider_quad', // bouton caché sans l'atelier

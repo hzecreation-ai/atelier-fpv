@@ -27,6 +27,9 @@ export const lienValider = (id: string) => ({ pathname: '/build/[id]/valider', p
 /** « D'où viennent ces chiffres ? » */
 export const lienOrigine = (id: string) => ({ pathname: '/build/[id]/origine', params: { id } }) as const;
 
+/** Ouvert par-dessus le build. */
+export const lienGlossaire = (id: string) => ({ pathname: '/build/[id]/glossaire', params: { id } }) as const;
+
 /** Choix d'un build à comparer. Par défaut : celui qui se place à côté de `id`. */
 export const lienChoisirCompare = (id: string, change?: { garde: string; cote: 0 | 1 }) =>
   ({

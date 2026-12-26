@@ -98,10 +98,9 @@ beforeEach(async () => {
 afterEach(() => jest.restoreAllMocks());
 
 describe('liste', () => {
-  it('vide : une phrase et « Ajouter », ni tri ni « pas encore disponible »', async () => {
+  it('vide : une phrase et « Ajouter », sans tri', async () => {
     await lancerAppli();
     expect(await screen.findByText(bat.liste.vide)).toBeTruthy();
-    expect(screen.queryByText(commun.pas_encore_disponible)).toBeNull();
     expect(screen.queryByRole('button', { name: /^Tri/ })).toBeNull();
     await appuyer(commun.ajouter);
     expect(await screen.findByRole('header', { name: bat.ajout.titre })).toBeTruthy();

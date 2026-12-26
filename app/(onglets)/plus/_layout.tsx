@@ -9,6 +9,7 @@ export default function NavigationPlus() {
   return (
     <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: { backgroundColor: couleurs.fond } }}>
       <Stack.Screen name="index" />
+      <Stack.Screen name="glossaire" />
       <Stack.Screen name="a-propos" />
       <Stack.Screen name="licences/index" />
       <Stack.Screen name="licences/[cle]" />

@@ -9,6 +9,7 @@ import fr from '@/i18n/fr.json';
 import { adressePhoto } from '@/photos';
 import { noterImport, replanifierRappels } from '@/rappels';
 import * as autorisation from '@/rappels/autorisation';
+import * as rappelSauvegarde from '@/rappels/sauvegarde';
 import type { FichiersTelephone } from '@/sauvegarde/fichiers';
 import { fichiersExpo } from '@/sauvegarde/fichiersExpo';
 
@@ -768,6 +769,38 @@ describe('import', () => {
     await appuyer(imp.bouton);
     await titre(apres.titre);
     expect(screen.queryByText(apres.charge)).toBeNull();
+  });
+});
+
+describe('rappel de sauvegarde (032)', () => {
+  /** Ce que la base dit du rappel au moment où il est refait. */
+  const suivre = () => {
+    const lus: ReturnType<typeof rappelSauvegarde.lireRappelEnBase>[] = [];
+    jest
+      .spyOn(rappelSauvegarde, 'replanifierRappelSauvegarde')
+      .mockImplementation(async () => void lus.push(rappelSauvegarde.lireRappelEnBase(donnees.depots, new Date('2027-01-10T12:00:00Z'))));
+    return () => Promise.all(lus);
+  };
+
+  it('import complet : compté depuis la date du fichier, avec le réglage du fichier', async () => {
+    const lus = suivre();
+    choisira((d) => void (d.reglages.find(({ cle }) => cle === 'rappel_sauvegarde')!.valeur = 'jamais'));
+    await choisirFichier();
+    expect(await lus()).toEqual([]);
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect(await lus()).toEqual([expect.objectContaining({ derniere: '2026-12-25T20:15:00.000Z', choix: 'jamais' })]);
+  });
+
+  it('import incomplet : date effacée, compté depuis la donnée la plus ancienne', async () => {
+    const lus = suivre();
+    choisira((_, f) => void (f.manques = [{ table: 'quads', id: 'q', nom: 'Q', champ: 'photo', effet: 'champ_vide' }]));
+    await choisirFichier();
+    await appuyer(imp.bouton_reste);
+    await titre(apres.titre);
+    const [lu] = await lus();
+    const donnee = (await donnees.depots.sauvegarde.datesDeCreation()).sort()[0];
+    expect(lu).toMatchObject({ derniere: null, choix: 'mensuel', reference: String(Date.parse(donnee)) });
   });
 });
 
