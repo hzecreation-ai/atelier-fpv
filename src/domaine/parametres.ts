@@ -204,7 +204,7 @@ export const COURANT_PRUDENT = {
   /** Par pale de plus que l'essai. */
   facteur_par_pale: 1.2,
   exposant_diametre: 3,
-  /** Sous ce diamètre, le pas publié compte peu : son effet est plafonné. */
+  /** Sous ce diamètre, le pas publié compte peu : son effet est plafonné. Un pas inconnu vaut ce plafond à l'ESC (BUG-022). */
   petite_helice_sous_po: 2,
   facteur_pas_max_petite_helice: 1.25,
   /** Moteur sans aucun essai : sa fiche est supposée valoir jusqu'à ce nombre de pales. */

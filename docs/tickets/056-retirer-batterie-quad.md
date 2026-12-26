@@ -21,7 +21,7 @@ Références : `docs/design/maquettes-020-022-029.md` §6 et §7 ; fiche 029.
 - [x] Pas sur ce quad, même associée ailleurs : absente, et les notes sous la liste le disent.
 - [x] Une batterie décochée quand elle était encore bonne, puis notée gonflée : absente, non recochable.
 - [x] Cycles et autres quads inchangés ; panne : c'est dit, la case reste cochée.
-- [ ] Suite complète et `npm run verifier` : à faire par la QA.
+- [x] Suite complète, types, lint, expo-doctor, export (QA, 2026-12-26).
 - [ ] Sur le Galaxy S25 Ultra : enlever une gonflée, la recocher, l'enlever, rouvrir l'écran.
 
 ## Réalisation (2026-12-26)
@@ -43,3 +43,28 @@ Références : `docs/design/maquettes-020-022-029.md` §6 et §7 ; fiche 029.
 **Tests** : `tests/ui/batteries-quad.test.tsx`, `src/domaine/batteries/quad.test.ts`, `tests/donnees/depots.test.ts`. Un test de revue du 029 attendait la batterie absente du choix : adapté, elle est maintenant dans le groupe.
 
 **Non vérifié sur appareil.**
+
+## Revue + QA (2026-12-26)
+**Rouge : un point important à corriger (remarque 1), quelques lignes dans `choisir.tsx`.** Le reste est vert.
+
+Accepté par le chef de projet (2026-12-26) : l'enregistrement à chaque appui, comme la maquette.
+
+**Vérifié**
+- Enlever puis remettre une gonflée, une retirée, une illisible : toute la base est identique, sauf le lien. Autre quad et cycles intacts. Aucun appel aux rappels dans ce code (lecture).
+- 240 gestes au hasard (appuis, états changés avec ou sans relecture, écran rouvert) : une batterie à écarter n'arrive sur le quad que si elle y a été depuis l'ouverture de l'écran.
+- Cinq appuis de suite sans attendre, puis écran rouvert : enlevée, plus proposée.
+- Affichée « Bonne » alors qu'elle est gonflée en base : l'appui ne l'ajoute pas.
+- Lien ouvert vers le choix d'un autre quad (`navigate`, `push`, `replace`) : elle n'y est pas proposée.
+- Captures à 412 et à 320 police × 2, vues dans un seul thème chacune : rien de coupé.
+- Suite complète, 226 fichiers et 8 786 tests réussis, dont 2 `it.failing` (remarques 1 et 2 du 056) ; types, lint sans cache, expo-doctor (20/20), export Android et iOS.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Important | Enlevée gonflée, redevenue bonne, cochée puis décochée, de nouveau gonflée, sans quitter l'écran : elle revient dans « Déjà sur ce quad », décochée, et peut être recochée. Contraire au 4e critère. `enlevees` ne la perd jamais. À faire : l'en retirer quand elle est enlevée ou associée comme une batterie proposable. Rare : l'état doit changer pendant que le choix reste ouvert dessous. Test `it.failing` prêt. |
+| 2 | Mineur | `enlevees` ne dépend pas du quad : si l'adresse de l'écran changeait sur place, une gonflée enlevée du premier quad serait proposée au second, et ajoutée. Aucun geste de l'appli ne le fait aujourd'hui (`setParams` n'est pas utilisé). À corriger avec la 1, en liant `enlevees` à l'`id` du quad. Test `it.failing` prêt. |
+
+**Contre-épreuves** (code cassé, test en échec, code restauré) : remise sans condition ; `associer` sans contrôle de l'état ; groupe non limité à ce quad ; lien enlevé de tous les quads.
+
+**Tests** : `tests/ui/batteries-enlever-revue.test.tsx`. Une fois corrigé, passer les deux `it.failing` en `it`.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra.
