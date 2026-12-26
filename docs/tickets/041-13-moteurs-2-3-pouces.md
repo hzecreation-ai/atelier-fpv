@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11 et 041-9, fusionnés.
 - Branche : `feature/041-13-2-3-pouces`
-- Statut : **en revue** (2026-12-26)
+- Statut : **à corriger** (2026-12-26) : revue + QA rouge, un point bloquant
 
 ## But
 Ajouter des moteurs pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Châssis, hélices, batteries et VTX de ces tailles : 041-12.
@@ -106,7 +106,7 @@ Tous sont en texte, dans des pages déjà lues. Il faut l'hélice au catalogue, 
 ### Questions au PO
 1. **Tailles des moteurs déjà au catalogue** : 13 moteurs classés seulement en 3,5 pouces ont une page qui annonce aussi 2,5 ou 3 pouces : F1404 (3), F1408-II (2), P1804 (2), SPEEDX2 1404 3000KV et 1505, ECO II 2004 3000KV, Aether 1404, 1505 et 2006. Proposition : ajouter ces classes, dans un petit ticket.
 2. **Tableaux** ci-dessus. Proposition : un petit ticket après la fusion du 041-12.
-3. **Neuf poids sans précision sur les fils**. Proposition : les garder avec la remarque. L'écart possible est d'environ 3 g pour le quad, plus qu'au 041-9.
+3. **Neuf poids sans précision sur les fils**. Proposition : les garder avec la remarque. L'écart possible va jusqu'à environ 6 g pour le quad (corrigé par le PO, voir ses réponses), plus qu'au 041-9.
 4. **XING 1303 et GTS V3 1404.6**. Proposition : les joindre au ticket 050.
 
 ### Tests
@@ -119,3 +119,69 @@ Tous sont en texte, dans des pages déjà lues. Il faut l'hélice au catalogue, 
 Types et lint (`npx expo lint --no-cache`) sans erreur, export Android et iOS réussi, **115 suites, 5 282 tests verts** (`--maxWorkers=2`). `expo-doctor` non lancé.
 
 Non vérifié sur appareil : aucun écran dans ce ticket, mais les tailles 2, 2,5 et 3 pouces apparaissent maintenant dans le filtre du catalogue. CI non exécutée.
+
+## Réponses du PO (2026-12-26)
+Données au moment de la revue, avant le point bloquant ci-dessous. Aucune ne change le lot.
+
+1. **Tailles des 13 moteurs déjà au catalogue** : oui, petit ticket, moteur par moteur, après le 041-12. Seules les classes changent, d'après les copies de pages déjà faites ; citation et classes notées dans la fiche, valeurs figées dans les tests.
+
+   | Moteur | Tailles à avoir | Pourquoi |
+   |---|---|---|
+   | F1404 (3), F1408-II (2), P1804 (2) | 3 et 3,5 pouces | plages « 2.5-4 », « 3-4 », « 3-3.5-4 » ; essais en 3 pouces |
+   | SPEEDX2 1404 3000KV | 3 et 3,5 pouces | « 3 inch – 4 inch » |
+   | SPEEDX2 1505 | 2,5, 3 et 3,5 pouces | « 2.5 inch – 3.5 inch » |
+   | ECO II 2004 3000KV | 3, 3,5 et 5 pouces | « 3–5 in » écrit pour ce KV |
+   | Aether 1404 4600KV | 2,5, 3 et 3,5 pouces | « 2.5-4inch », aucun essai publié |
+   | Aether 1505 et 2006 | d'après la citation | citation à recopier ; sans elle, rien ne change |
+
+   - Pas de 2,5 pouces pour les F1404 : annoncé, mais aucun essai à cette taille.
+   - F1404, F1408-II et P1804 : vérifier d'abord que **ce KV** a un essai en 3 pouces à une tension courante (3S ou 4S ; 6S aussi pour un KV bas).
+2. **Tableaux en attente** : oui, second petit ticket après le 041-12. Hélice du catalogue aux mêmes dimensions et au même nombre de pales ; une hélice n'est ajoutée que si son poids est publié. À chercher en priorité au 041-12 : GF 2540, HQ 3020, GF 3016, HQ 3018, GF D76 ; ensuite GF 2023-3, D63-3, GF 3028-3, HQ 3x3x3, GF 2828.
+3. **Neuf poids sans précision sur les fils** : gardés avec la remarque, sans réserve affichée. **Correction** : l'écart possible va jusqu'à environ **6 g par quad**, et non 3 g. Le GTS V3 1304 pèse 1,5 g de plus avec le fil long. Cela reste sous le seuil de 10 g [P]. Seul l'EX1103 est nettement plus léger que ses voisins, d'environ 2,5 g pour quatre moteurs.
+4. **XING 1303 5000KV et GTS V3 1404.6 3850KV** : au ticket 050, avec `cat.reserve.poids_fil_court`. À vérifier là-bas : aucun poids avec fils complets publié pour ce KV, et taille annoncée citée. Remarque : « 3 cm » pour le GTS, « longueur non chiffrée » pour le XING.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : rouge.** Un point bloquant, sur un seul moteur : les 22 points du F2203.5 3550KV ne sont pas des mesures. Les 48 autres moteurs et les six pièces modifiées sont conformes. Travail relu : dffaf1f, puis fusion de `develop` (a41887a, règles KV des BUG-016 à 018). Ni code ni données modifiés par la QA ; aucun site ouvert.
+
+### Bloquant
+**B1. F2203.5 3550KV : les deux tableaux D90 sont calculés par le fabricant à partir d'un autre essai.** Les 22 points sont bien recopiés de la page. Mais ils répètent l'essai du **2850KV avec une D76 en 4S**, multiplié par une constante, sur les 11 points :
+
+| Tableau du 3550KV | Poussée | Courant | Régime |
+|---|---|---|---|
+| D90 en 4S | × 1,0254 | × 1,125 à 1,127 | **identique au tour près** (21 021 à 39 042) |
+| D90 en 3S | × 0,7692 | × 0,846 à 0,847 | × 0,752 |
+
+- Un autre KV avec une autre hélice ne peut pas tourner au même régime aux 11 points. De vrais essais donnent un rapport qui varie : de 1,18 à 1,57 pour ce même 2850KV entre 4S et 6S.
+- Conséquence : l'appli annonce une poussée « exacte » et un temps de vol tirés de chiffres inventés.
+- Même principe que pour le M0803 19000KV, écarté au 041-9.
+- Les essais 4023 (3S et 4S) et 5125 (3S) du 3550KV ont le même défaut : à ne pas saisir plus tard. Ceux du 2850KV et du 1500KV ne sont pas touchés.
+- **À faire** : retirer les deux tableaux, `helice_rapprochee` et l'adresse de la D90 ; garder le courant absent, avec une remarque qui dit pourquoi ; remplacer le test des 22 points ; activer le test `it.failing` ajouté par la QA ; mettre à jour les comptes de cette fiche.
+- **Question au PO** : la classe 3,5 pouces de ce moteur s'appuyait sur ces essais D90. La garder d'après « Matching Frame: 3-5 Inch » seul, ou la retirer ?
+
+### Relecture des données
+- **48 autres moteurs** : poids, courant, entraxe et S relus dans le bloc de leur KV. Aucun écart, aucune valeur prise à un autre KV.
+- **Tailles** : conformes à la règle du PO, dont F2004 et F2203.5 1500 et 2850KV.
+- **Courants absents** : justifiés. Courants saisis : jamais sous un essai du même KV.
+- **Pièces existantes** : six modifiées, exactement celles de la fiche, et seulement sur les champs annoncés. Aucune retirée. Aucun doublon.
+- **Autres tableaux du catalogue** : 152 comparés deux à deux, aucun autre cas de copie à un facteur près.
+
+### Calculs et filtre
+- **Faux « ok »** : aucun, avant et après la fusion de `develop`. 49 moteurs croisés avec des hélices de 1,4 à 5,1 pouces, les batteries, ESC, cartes et châssis, comparés à une règle réécrite à part. Hélices de 2 à 3 pouces fictives, le catalogue n'en ayant pas encore.
+- **Règles du 041-11** : en 2 et 2,5 pouces, KV « non vérifié » hors 4S. Temps de vol toujours « très approximatif », avec sa note.
+- **Filtre** : 3, 2,5 et 2 pouces proposés sur le vrai catalogue, tous les textes présents.
+
+### Accès aux sites
+Journal comparé aux `robots.txt` : aucune adresse interdite, aucune image, aucun PDF ni script.
+
+### Mineur
+- **M1.** Jusqu'au 041-12, les tailles 2, 2,5 et 3 pouces ne montrent guère que des moteurs. Le texte « rien ici pour cette taille » s'affiche ailleurs : correct, mais mieux vaut publier les deux lots ensemble.
+- **M2.** Les tests ne voyaient pas une taille de moteur fausse, et le filtre n'était essayé que sur un catalogue fictif. Complétés par la QA.
+
+### Tests
+- Après fusion de `develop` : **117 suites, 5 354 tests verts** (`--maxWorkers=2`), types sans erreur.
+- Avant cette fusion : lint sans erreur, export Android et iOS réussi, `expo-doctor` 20 sur 20. À relancer après la correction.
+- Dix contre-épreuves, annulées ensuite. Neuf échouaient ; la dixième, la taille du moteur, échoue depuis le test ajouté.
+
+### Non vérifié
+Poids réels, plans et essais publiés en image, filtre sur appareil et CI.
