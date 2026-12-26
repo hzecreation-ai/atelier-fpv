@@ -436,7 +436,10 @@
       "erreur_remise": "La mesure n'a pas pu être remise.",
       "illisible_one": "{{n}} mesure est abîmée et ne peut pas être affichée.",
       "illisible_other": "{{n}} mesures sont abîmées et ne peuvent pas être affichées.",
-      "valeur.a11y": "{{valeur}} milliohms, le {{date}}"
+      "valeur.a11y": "{{valeur}} milliohms, le {{date}}",
+      "milliohms.a11y": "{{valeur}} milliohms",
+      "unite.a11y": "milliohms",
+      "somme.a11y": "Total : {{valeur}} milliohms"
     },
     "planche": {
       "titre": "QR codes à imprimer",

@@ -45,8 +45,8 @@ const ouvrir = (id: string) => ouvrirEcran(`/batteries/${id}/resistance`);
 const ouvrirAjout = (id: string) => ouvrirEcran(`/batteries/${id}/resistance/ajouter`);
 const bouton = (nom: string | RegExp) => screen.findByRole('button', { name: nom });
 const appuyer = async (nom: string | RegExp) => fireEvent.press(await bouton(nom));
-const champ = (n: number) => screen.getByLabelText(`Élément ${n}, mΩ`);
-const taperTotal = async (texte: string) => fireEvent.changeText(await screen.findByLabelText(`${ri.total}, mΩ`), texte);
+const champ = (n: number) => screen.getByLabelText(`Élément ${n}, milliohms`);
+const taperTotal = async (texte: string) => fireEvent.changeText(await screen.findByLabelText(`${ri.total}, milliohms`), texte);
 const parElement = async () => fireEvent.press(await screen.findByRole('radio', { name: ri.par_element }));
 const mesures = () =>
   screen.getAllByRole('button').map((b) => enEspacesSimples(b.props.accessibilityLabel as string)).filter((nom) => nom.includes('milliohms'));
@@ -65,13 +65,25 @@ beforeEach(async () => {
 });
 afterEach(() => jest.restoreAllMocks());
 
+/** Tout ce que le lecteur d'écran lit : le nom donné, sinon les textes d'un élément. */
+const lectures = () => {
+  const lire = (noeud: ReturnType<typeof screen.toJSON> | string): string[] => {
+    if (noeud === null) return [];
+    if (typeof noeud === 'string') return [noeud];
+    if (noeud.props.importantForAccessibility === 'no-hide-descendants' || noeud.props.importantForAccessibility === 'no') return [];
+    const nom = noeud.props.accessibilityLabel as string | undefined;
+    return nom === undefined ? (noeud.children ?? []).flatMap((enfant) => lire(enfant as string)) : [nom];
+  };
+  return lire(screen.toJSON());
+};
+
 describe('fiche', () => {
   it('dernière valeur sur la ligne, qui ouvre l’historique', async () => {
     const id = await creer();
     await mesurer(id, 23.1, '2026-12-20');
     await mesurer(id, 18.6);
     await ouvrirEcran(`/batteries/${id}`);
-    await appuyer(/^Résistance interne, 23,1 mΩ$/);
+    await appuyer(/^Résistance interne, 23,1 milliohms$/);
     expect(await screen.findByText(ri.limite)).toBeTruthy();
   });
 
@@ -242,17 +254,35 @@ describe('historique', () => {
   });
 });
 
+it('lecteur d’écran : jamais « mΩ », sur la fiche, l’historique, un détail et la saisie', async () => {
+  const id = await creer();
+  await mesurer(id, 23.1, '2026-06-12', [3.8, 3.7, 3.9, 3.8, 4.1, 3.8]);
+  await ouvrirEcran(`/batteries/${id}`);
+  await appuyer(/^Résistance interne, 23,1 milliohms$/);
+  await appuyer(/^23,1 milliohms/);
+  await screen.findByLabelText('Élément 5, 4,1 milliohms');
+  expect(screen.getAllByText(/mΩ/).length).toBeGreaterThan(6);
+  expect(lectures().filter((texte) => texte.includes('mΩ'))).toEqual([]);
+  await appuyer(ri.ajouter);
+  await parElement();
+  await waitFor(() => champ(6));
+  for (const [i, texte] of SIX.entries()) await fireEvent.changeText(champ(i + 1), texte);
+  await screen.findByText('Total : 23,1 mΩ');
+  expect(lectures().length).toBeGreaterThan(8);
+  expect(lectures().filter((texte) => texte.includes('mΩ'))).toEqual([]);
+});
+
 describe('détail et suppression', () => {
   it('toucher une mesure montre ses éléments, même si la batterie en a changé depuis', async () => {
     const id = await creer('bonne', 4);
     await mesurer(id, 23.1, '2026-06-12', [3.8, 3.7, 3.9, 3.8, 4.1, 3.8]);
     await ouvrir(id);
-    expect(screen.queryByLabelText('Élément 6, 3,8 mΩ')).toBeNull();
+    expect(screen.queryByLabelText('Élément 6, 3,8 milliohms')).toBeNull();
     const ligne = await bouton(/milliohms/);
     expect(ligne.props.accessibilityState).toMatchObject({ expanded: false });
     await fireEvent.press(ligne);
-    expect(await screen.findByLabelText('Élément 5, 4,1 mΩ')).toBeTruthy();
-    expect(screen.getByLabelText('Élément 6, 3,8 mΩ')).toBeTruthy();
+    expect(await screen.findByLabelText('Élément 5, 4,1 milliohms')).toBeTruthy();
+    expect(screen.getByLabelText('Élément 6, 3,8 milliohms')).toBeTruthy();
     expect((await bouton(/milliohms/)).props.accessibilityState).toMatchObject({ expanded: true });
   });
 
@@ -344,6 +374,7 @@ describe('ajout', () => {
     expect(screen.queryByText(/^Total : /)).toBeNull(); // une somme partielle serait un chiffre faux
     await fireEvent.changeText(champ(6), SIX[5]);
     expect(await screen.findByText('Total : 23,1 mΩ')).toBeTruthy();
+    expect(screen.getByLabelText('Total : 23,1 milliohms')).toBeTruthy();
     for (const refuse of ['', '0', 'abc']) {
       await fireEvent.changeText(champ(6), refuse);
       expect(screen.queryByText(/^Total : /)).toBeNull();
@@ -361,7 +392,7 @@ describe('ajout', () => {
     await ouvrirAjout(id);
     await parElement();
     await waitFor(() => champ(4));
-    expect(screen.queryByLabelText('Élément 5, mΩ')).toBeNull();
+    expect(screen.queryByLabelText('Élément 5, milliohms')).toBeNull();
     for (const n of [1, 2, 4]) await fireEvent.changeText(champ(n), '3,8');
     await appuyer(ri.enregistrer);
     expect(await screen.findAllByText(perso.valeur.invalide)).toHaveLength(1);
@@ -385,7 +416,7 @@ describe('ajout', () => {
     await waitFor(() => champ(2));
     await fireEvent.changeText(champ(2), '3,7');
     await fireEvent.press(screen.getByRole('radio', { name: ri.total }));
-    expect((await screen.findByLabelText(`${ri.total}, mΩ`)).props.value).toBe('20');
+    expect((await screen.findByLabelText(`${ri.total}, milliohms`)).props.value).toBe('20');
     await parElement();
     await waitFor(() => expect(champ(2).props.value).toBe('3,7'));
   });
@@ -427,7 +458,7 @@ describe('ajout', () => {
     mettreEnPanne();
     await appuyer(ri.enregistrer);
     expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
-    expect(screen.getByLabelText(`${ri.total}, mΩ`).props.value).toBe('20');
+    expect(screen.getByLabelText(`${ri.total}, milliohms`).props.value).toBe('20');
     mettreEnPanne(false);
     await appuyer(ri.enregistrer);
     expect(await screen.findByText(ri.limite)).toBeTruthy();
@@ -466,7 +497,7 @@ describe('ajout', () => {
     const id = await creer();
     await ouvrirAjout(id);
     await taperTotal('20');
-    await waitFor(() => expect(screen.getByLabelText(`${ri.total}, mΩ`).props.value).toBe('20'));
+    await waitFor(() => expect(screen.getByLabelText(`${ri.total}, milliohms`).props.value).toBe('20'));
     await act(async () => void ecouteurs.at(-1)!({} as never));
     expect(await screen.findByText(perso.abandon)).toBeTruthy();
     await appuyer(perso['abandon.non']);
@@ -477,7 +508,7 @@ describe('ajout', () => {
 
   it('nombre d’éléments impossible : seul le total est proposé', async () => {
     await ouvrirAjout(await creer('bonne', 5000));
-    expect(await screen.findByLabelText(`${ri.total}, mΩ`)).toBeTruthy();
+    expect(await screen.findByLabelText(`${ri.total}, milliohms`)).toBeTruthy();
     expect(screen.queryByRole('radio', { name: ri.par_element })).toBeNull();
   });
 

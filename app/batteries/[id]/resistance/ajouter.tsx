@@ -122,7 +122,11 @@ function Formulaire({ batterie: { id, s }, onFin, onRefus }: Props) {
   };
 
   const somme = controle.somme !== undefined && (
-    <Texte variante="titreSection" accessibilityLiveRegion="polite">
+    <Texte
+      variante="titreSection"
+      accessibilityLiveRegion="polite"
+      accessibilityLabel={t('bat.ri.somme.a11y', { valeur: formaterNombre(controle.somme) })}
+    >
       {t('bat.ri.somme', { valeur: formaterNombre(controle.somme) })}
     </Texte>
   );
@@ -164,6 +168,7 @@ function Formulaire({ batterie: { id, s }, onFin, onRefus }: Props) {
               <ChampNumerique
                 libelle={t('bat.ri.total')}
                 unite={UNITE}
+                lectureUnite={t('bat.ri.unite.a11y')}
                 valeur={saisie.total}
                 onChangeValeur={(total) => changer({ total })}
                 erreur={erreur(0)}
@@ -179,6 +184,7 @@ function Formulaire({ batterie: { id, s }, onFin, onRefus }: Props) {
                 <ChampNumerique
                   libelle={t('bat.ri.element', { n: rang + 1 })}
                   unite={UNITE}
+                  lectureUnite={t('bat.ri.unite.a11y')}
                   valeur={texte}
                   onChangeValeur={(valeur) => changer({ elements: saisie.elements.map((avant, i) => (i === rang ? valeur : avant)) })}
                   erreur={erreur(rang)}

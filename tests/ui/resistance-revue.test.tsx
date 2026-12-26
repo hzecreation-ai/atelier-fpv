@@ -53,7 +53,7 @@ describe('état changé pendant la saisie', () => {
     await ouvrirEcran(`/batteries/${id}`);
     await appuyer(ri.titre);
     await appuyer(ri.ajouter);
-    await fireEvent.changeText(await screen.findByLabelText(`${ri.total}, mΩ`), '20');
+    await fireEvent.changeText(await screen.findByLabelText(`${ri.total}, milliohms`), '20');
   };
 
   const refuser = async (etat: 'gonflee' | 'retiree') => {
@@ -213,11 +213,11 @@ it('« Total » enregistré alors que des éléments sont tapés, un refusé : l
   const id = await creer(2);
   await ouvrirEcran(`/batteries/${id}/resistance/ajouter`);
   await fireEvent.press(await screen.findByRole('radio', { name: ri.par_element }));
-  await fireEvent.changeText(await screen.findByLabelText('Élément 1, mΩ'), 'abc');
+  await fireEvent.changeText(await screen.findByLabelText('Élément 1, milliohms'), 'abc');
   await appuyer(ri.enregistrer);
   await screen.findAllByText(fr.perso.valeur.invalide);
   await fireEvent.press(screen.getByRole('radio', { name: ri.total }));
-  await fireEvent.changeText(await screen.findByLabelText(`${ri.total}, mΩ`), '7.5');
+  await fireEvent.changeText(await screen.findByLabelText(`${ri.total}, milliohms`), '7.5');
   await appuyer(ri.enregistrer);
   await screen.findByText(ri.limite);
   expect(await enBase(id)).toMatchObject([{ valeur_totale_mohm: 7.5, valeurs_par_element_mohm: null }]);

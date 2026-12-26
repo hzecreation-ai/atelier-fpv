@@ -428,6 +428,9 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.ri.erreur_suppression` | sous « Supprimer cette mesure » (PO, 2026-12-26) | La mesure n'a pas été supprimée. Réessaie. |
 | `bat.ri.erreur_remise` | bandeau, « Annuler » en échec (PO, 2026-12-26) | La mesure n'a pas pu être remise. |
 | `bat.ri.valeur.a11y` | lecteur d'écran | {valeur} milliohms, le {date} |
+| `bat.ri.milliohms.a11y` | lecteur d'écran, valeur sans date (fiche, détail) | {valeur} milliohms |
+| `bat.ri.unite.a11y` | lecteur d'écran, unité d'un champ | milliohms |
+| `bat.ri.somme.a11y` | lecteur d'écran, total | Total : {valeur} milliohms |
 
 ### 8.4 Accessibilité
 - Zones ≥ 48, boutons 56, « Scanner » 64, « +1 cycle » 112. « -1 » et le bouton de charge sont à 12 de « +1 cycle ».

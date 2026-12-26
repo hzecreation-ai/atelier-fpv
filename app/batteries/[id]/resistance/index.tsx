@@ -176,7 +176,7 @@ function Elements({ valeurs }: { valeurs: readonly number[] }) {
           <View
             key={rang}
             accessible
-            accessibilityLabel={`${libelle}, ${texte}`}
+            accessibilityLabel={`${libelle}, ${t('bat.ri.milliohms.a11y', { valeur: formaterNombre(valeur) })}`}
             style={[styles.element, !agrandie && styles.moitie]}
           >
             <Texte variante="petit" couleur="texte2">
