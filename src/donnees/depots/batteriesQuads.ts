@@ -18,11 +18,18 @@ export function depotBatteriesQuads({ base }: Contexte) {
         await tx.executer('INSERT INTO batterie_quad (batterie_id, quad_id) VALUES (?, ?) ON CONFLICT DO NOTHING', [batterieId, quadId]);
         return 'associee';
       }),
-    async dissocier(batterieId: string, quadId: string): Promise<void> {
-      await base.executer('DELETE FROM batterie_quad WHERE batterie_id = ? AND quad_id = ?', [
-        batterieId,
-        quadId,
-      ]);
+    /** Dit si le lien existait. La batterie, ses cycles et ses autres quads ne changent pas. */
+    dissocier: async (batterieId: string, quadId: string): Promise<boolean> =>
+      (await base.executer('DELETE FROM batterie_quad WHERE batterie_id = ? AND quad_id = ?', [batterieId, quadId])) > 0,
+    /**
+     * Remet un lien que `dissocier` vient d'enlever, quel que soit l'état de la batterie : ce n'est pas un ajout, qui
+     * passe par `associer`. Sans effet si la batterie ou le quad n'existe plus.
+     */
+    remettre: async (batterieId: string, quadId: string): Promise<void> => {
+      await base.executer(
+        'INSERT INTO batterie_quad (batterie_id, quad_id) SELECT batterie.id, quad.id FROM batterie, quad WHERE batterie.id = ? AND quad.id = ? ON CONFLICT DO NOTHING',
+        [batterieId, quadId],
+      );
     },
     idsDuQuad: async (quadId: string): Promise<ReadonlySet<string>> =>
       new Set((await base.lire<{ id: string }>('SELECT batterie_id AS id FROM batterie_quad WHERE quad_id = ?', [quadId])).map(({ id }) => id)),

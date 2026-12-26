@@ -391,7 +391,12 @@ describe('liens batterie-quad', () => {
     await depots.batteriesQuads.associer(b1.id, quad.id);
     expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b1, b2], illisibles: [] });
     expect(await depots.batteriesQuads.quadsDeLaBatterie(b1.id)).toEqual([quad]);
-    await depots.batteriesQuads.dissocier(b1.id, quad.id);
+    expect(await depots.batteriesQuads.dissocier(b1.id, quad.id)).toBe(true);
+    expect(await depots.batteriesQuads.dissocier(b1.id, quad.id)).toBe(false);
+    expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b2], illisibles: [] });
+    await depots.batteriesQuads.remettre('absente', quad.id);
+    await depots.batteriesQuads.remettre(b1.id, 'absent');
+    await depots.batteriesQuads.remettre(b2.id, quad.id);
     expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b2], illisibles: [] });
     await expect(depots.batteriesQuads.associer(b1.id, 'absent')).rejects.toThrow(/FOREIGN KEY/);
   });

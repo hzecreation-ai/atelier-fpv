@@ -91,11 +91,16 @@ export async function lireBatteriesDuQuad(id: string) {
 }
 
 /** Une batterie qui n'est plus proposable n'est pas associée : la relecture qui suit l'enlève du choix. */
-export async function associerBatterie(quadId: string, batterieId: string, associee: boolean): Promise<void> {
-  const { batteriesQuads } = await ouvrirDonnees();
-  if (associee) await batteriesQuads.associer(batterieId, quadId);
-  else await batteriesQuads.dissocier(batterieId, quadId);
-}
+export const associerBatterie = async (quadId: string, batterieId: string) =>
+  (await ouvrirDonnees()).batteriesQuads.associer(batterieId, quadId);
+
+/** Dit si elle était sur ce quad. */
+export const enleverBatterie = async (quadId: string, batterieId: string) =>
+  (await ouvrirDonnees()).batteriesQuads.dissocier(batterieId, quadId);
+
+/** Seulement pour une batterie enlevée sur le même écran, recochée avant de le quitter. */
+export const remettreBatterie = async (quadId: string, batterieId: string) =>
+  (await ouvrirDonnees()).batteriesQuads.remettre(batterieId, quadId);
 
 export async function lireHistorique(id: string) {
   return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {

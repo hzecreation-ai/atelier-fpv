@@ -69,6 +69,23 @@ export function rangerBatteries<L extends BatterieLue, I extends { numero: strin
   );
 }
 
+/**
+ * Déjà sur ce quad, mais plus proposables : le choix les montre pour les enlever, jamais pour les ajouter. Gonflées,
+ * états illisibles, puis retirées. `surLeQuad` : associées, ou enlevées depuis l'ouverture de l'écran.
+ */
+export function batteriesAEnlever<L extends Pick<Batterie, 'id' | 'numero' | 'etat'>, I extends { id: string; numero: string }>(
+  { lignes, illisibles }: { lignes: readonly L[]; illisibles: readonly I[] },
+  surLeQuad: (id: string) => boolean,
+): ({ batterie: L } | { illisible: I })[] {
+  const enEtat = (etat: 'gonflee' | 'retiree') =>
+    lignes
+      .filter((batterie) => batterie.etat === etat && surLeQuad(batterie.id))
+      .sort(parNumero)
+      .map((batterie) => ({ batterie }));
+  const inconnues = illisibles.filter(({ id }) => surLeQuad(id)).sort(parNumero);
+  return [...enEtat('gonflee'), ...inconnues.map((illisible) => ({ illisible })), ...enEtat('retiree')];
+}
+
 /** Celles de la fiche. Une gonflée, un état illisible ou un mauvais nombre d'éléments n'est jamais laissé derrière le lien. */
 export function abregerBatteries<L extends BatterieLue, I>(lignes: readonly BatterieDuQuad<L, I>[]): readonly BatterieDuQuad<L, I>[] {
   if (lignes.length <= BATTERIES_FICHE.max) return lignes;

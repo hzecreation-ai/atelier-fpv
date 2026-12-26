@@ -1138,6 +1138,8 @@
       "aller": "Aller aux batteries",
       "meme_s": "{{s}}S, comme la batterie prévue",
       "autres": "Autres",
+      "deja": "Déjà sur ce quad",
+      "deja_aide": "Tu peux seulement les enlever.",
       "autre_s": "{{s}}S, alors que la batterie prévue est en {{prevu}}S.",
       "controle": "Ici, l'appli ne contrôle que le nombre d'éléments (S).",
       "etat_inconnu": "État inconnu. Ouvre sa fiche et choisis son état avant de l'utiliser.",

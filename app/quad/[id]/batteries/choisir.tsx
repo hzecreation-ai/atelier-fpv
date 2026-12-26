@@ -3,7 +3,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionList, StyleSheet, View } from 'react-native';
 
-import { elementsPrevus } from '@/domaine/batteries/quad';
+import { batteriesAEnlever, elementsPrevus } from '@/domaine/batteries/quad';
 import { batteriesAProposer } from '@/domaine/batteries/planche';
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { quadResolu } from '@/quads';
@@ -12,48 +12,102 @@ import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { LigneCase } from '@/ui/composants/Ligne';
-import { ETATS, MentionEtat } from '@/ui/composants/MentionEtat';
+import { ETATS, MentionEtat, type Etat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { lienQuad, LISTE_QUADS } from '@/ui/quads/navigation';
-import { associerBatterie, lireBatteriesDuQuad } from '@/ui/quads/quads';
+import { associerBatterie, enleverBatterie, lireBatteriesDuQuad, remettreBatterie } from '@/ui/quads/quads';
 import { AucuneBatterie, nombreBatteries } from '@/ui/quads/SectionBatteries';
 import { useLecture } from '@/ui/quads/useLecture';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
-/** « Choisir les batteries » d'un quad (QUAD-4) : chaque appui est enregistré. Ni gonflée, ni retirée, ni état illisible. */
+interface Choix {
+  id: string;
+  numero: string;
+  etat: Etat;
+  detail: string;
+  /** Détail, pour le lecteur d'écran. */
+  lu: string;
+  /** Gonflée, retirée ou état illisible, déjà sur ce quad : à enlever seulement. */
+  aEnlever: boolean;
+}
+interface GroupeChoix {
+  titre?: string;
+  aide?: string;
+  data: Choix[];
+}
+
+/**
+ * « Choisir les batteries » d'un quad (QUAD-4) : chaque appui est enregistré. Gonflée, retirée ou état illisible : montrée
+ * seulement si elle est déjà sur ce quad, pour l'enlever.
+ */
 export default function ChoisirBatteries() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const retourner = useRetour(lienQuad(id));
   const { etat, relire } = useLecture(useCallback(() => lireBatteriesDuQuad(id), [id]));
   const [echec, setEchec] = useState(false);
+  /** Plus proposables, enlevées depuis l'ouverture : elles peuvent être recochées tant que l'écran reste ouvert. */
+  const [enlevees, setEnlevees] = useState<ReadonlySet<string>>(new Set());
   const lu = typeof etat === 'object' ? etat.lu : undefined;
-  const { sections, masquees } = useMemo(() => {
-    const { proposees, masquees } = batteriesAProposer(lu?.batteries.toutes.lignes ?? []);
+  const { sections, masquees, illisibles } = useMemo(() => {
+    const { toutes, associees } = lu?.batteries ?? { toutes: { lignes: [], illisibles: [] }, associees: new Set<string>() };
+    const deja = batteriesAEnlever(toutes, (batterie) => associees.has(batterie) || enlevees.has(batterie));
+    const inconnues = deja.filter((ligne) => 'illisible' in ligne).length;
+    const lisible = (batterie: BatterieAvecCycles, aEnlever = false): Choix => ({
+      id: batterie.id,
+      numero: batterie.numero,
+      etat: `batterie_${batterie.etat}`,
+      detail: ecrireCaracteristiques(batterie),
+      lu: lireCaracteristiques(t, batterie),
+      aEnlever,
+    });
+    const { proposees, masquees } = batteriesAProposer(toutes.lignes);
     const prevu = lu ? elementsPrevus(quadResolu(lu.quad, lu.lecture)) : undefined;
+    const autres = t('quad.batteries.autres');
     const groupes: { titre?: string; data: BatterieAvecCycles[] }[] =
       prevu === undefined
-        ? [{ data: proposees }]
+        ? // Sous « Déjà sur ce quad », il faut un titre : on peut les ajouter, elles.
+          [{ titre: deja.length > 0 ? autres : undefined, data: proposees }]
         : [
             { titre: t('quad.batteries.meme_s', { s: prevu }), data: proposees.filter(({ s }) => s === prevu) },
-            { titre: t('quad.batteries.autres'), data: proposees.filter(({ s }) => s !== prevu) },
+            { titre: autres, data: proposees.filter(({ s }) => s !== prevu) },
           ];
-    return { sections: groupes.filter(({ data }) => data.length > 0), masquees };
-  }, [t, lu]);
+    const sections: GroupeChoix[] = [
+      {
+        titre: t('quad.batteries.deja'),
+        aide: t('quad.batteries.deja_aide'),
+        data: deja.map((ligne) => {
+          if ('batterie' in ligne) return lisible(ligne.batterie, true);
+          const texte = t('quad.batteries.etat_inconnu');
+          return { id: ligne.illisible.id, numero: ligne.illisible.numero, etat: 'controle_orange', detail: texte, lu: texte, aEnlever: true };
+        }),
+      },
+      ...groupes.map(({ titre, data }) => ({ titre, data: data.map((batterie) => lisible(batterie)) })),
+    ];
+    return {
+      sections: sections.filter(({ data }) => data.length > 0),
+      // Celles qui ne sont pas à l'écran.
+      masquees: masquees - (deja.length - inconnues),
+      illisibles: toutes.illisibles.length - inconnues,
+    };
+  }, [t, lu, enlevees]);
   if (lu === null) return <Redirect href={LISTE_QUADS} />;
 
-  const basculer = async (batterieId: string, cochee: boolean) => {
+  const basculer = async ({ id: batterieId, aEnlever }: Choix, cochee: boolean) => {
     try {
-      await associerBatterie(id, batterieId, cochee);
+      if (!cochee) {
+        const etaitLa = await enleverBatterie(id, batterieId);
+        if (aEnlever && etaitLa) setEnlevees((avant) => new Set(avant).add(batterieId));
+      } else if (aEnlever) await remettreBatterie(id, batterieId);
+      else await associerBatterie(id, batterieId);
       setEchec(false);
     } catch {
       setEchec(true);
     }
     await relire();
   };
-  const illisibles = lu?.batteries.toutes.illisibles.length ?? 0;
   return (
     <Ecran
       sansOnglets
@@ -68,27 +122,31 @@ export default function ChoisirBatteries() {
           extraData={lu.batteries}
           keyExtractor={(batterie) => batterie.id}
           stickySectionHeadersEnabled={false}
-          renderSectionHeader={({ section: { titre } }) =>
+          renderSectionHeader={({ section: { titre, aide } }) =>
             titre === undefined ? null : (
-              <Texte variante="titreSection" accessibilityRole="header" style={styles.groupe}>
-                {titre}
-              </Texte>
+              <View style={styles.groupe}>
+                <Texte variante="titreSection" accessibilityRole="header">
+                  {titre}
+                </Texte>
+                {aide !== undefined && (
+                  <Texte variante="petit" couleur="texte2">
+                    {aide}
+                  </Texte>
+                )}
+              </View>
             )
           }
-          renderItem={({ item, index }) => {
-            const etatBatterie = `batterie_${item.etat}` as const;
-            return (
-              <LigneCase
-                filet={index > 0}
-                libelle={item.numero}
-                detail={ecrireCaracteristiques(item)}
-                mention={<MentionEtat etat={etatBatterie} />}
-                lecture={`${t('bat.liste.ligne.a11y', { numero: item.numero })}, ${t(ETATS[etatBatterie].cle)}, ${lireCaracteristiques(t, item)}`}
-                cochee={lu.batteries.associees.has(item.id)}
-                onChange={(cochee) => void basculer(item.id, cochee)}
-              />
-            );
-          }}
+          renderItem={({ item, index }) => (
+            <LigneCase
+              filet={index > 0}
+              libelle={item.numero}
+              detail={item.detail}
+              mention={<MentionEtat etat={item.etat} />}
+              lecture={`${t('bat.liste.ligne.a11y', { numero: item.numero })}, ${t(ETATS[item.etat].cle)}, ${item.lu}`}
+              cochee={lu.batteries.associees.has(item.id)}
+              onChange={(cochee) => void basculer(item, cochee)}
+            />
+          )}
           ListHeaderComponent={
             <Texte variante="titre" accessibilityRole="header">
               {t('quad.batteries.choisir')}
@@ -117,6 +175,6 @@ export default function ChoisirBatteries() {
 }
 
 const styles = StyleSheet.create({
-  groupe: { marginTop: ESPACES.esp5 },
+  groupe: { marginTop: ESPACES.esp5, gap: ESPACES.esp1 },
   notes: { marginTop: ESPACES.esp4, gap: ESPACES.esp2 },
 });

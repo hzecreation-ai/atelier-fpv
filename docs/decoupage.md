@@ -30,7 +30,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 |---|---|---|
 | P1 — Calculateur de build | 015, 047, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
 | P2 — Atelier (fiches quad) | 020a, 020, 049, 021, 022 | 023 « rendre visible l'atelier » |
-| P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029 | 030 « rendre visible les batteries » |
+| P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029, 056 | 030 « rendre visible les batteries » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
 Une fonction en cours est **visible dans Expo Go** (pour tes essais) mais **cachée dans une version diffusée** jusqu'à son ticket « rendre visible » (ADR 0010).
@@ -241,6 +241,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 
 **029 — Batteries d'un quad** (S) — Écran : oui
 - US : QUAD-4. Dépend de : 024, 020, 004 ; de préférence après 022. Fiche : `docs/tickets/029-batteries-quad.md`.
+
+**056 — Enlever d'un quad une batterie gonflée, retirée ou à l'état illisible** (S) — Écran : oui
+- US : QUAD-4. Dépend de : 029. Fiche : `docs/tickets/056-retirer-batterie-quad.md`.
 
 **030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
 
