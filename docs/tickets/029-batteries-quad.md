@@ -44,7 +44,7 @@ Ceux du §7 de la maquette, mot pour mot. États et badges : composant du 024, s
 - [x] Aucune batterie enregistrée : « Aller aux batteries ». Sans batterie prévue : une seule liste.
 - [x] Même batterie sur deux quads : la retirer de l'un ne change pas l'autre.
 - [x] Cases lues « cochée » ou « non cochée ». Aucun texte en dur ; zones tactiles ≥ 48 × 48.
-- [ ] `npm run verifier` et l'export Android + iOS passent : non lancés par le développeur, à faire par la QA.
+- [x] `npm run verifier` et l'export Android + iOS passent : étapes lancées une par une par la QA.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Associer trois batteries, en marquer une gonflée, revenir à la fiche.
@@ -91,3 +91,28 @@ Contrôles du KV et de la décharge pour une vraie batterie, temps de vol par ba
 **À relire de près**
 - Une batterie de 8S sur un quad 6S affiche une phrase par pièce dépassée, donc jusqu'à quatre : c'est le texte du build, sans dépliage comme demandé.
 - `ListeACocher`, `useBatteries`, `tri` et `navigation` des batteries ne sont pas modifiés. Après la fusion du 027c, vérifier si la fiche du quad doit écouter `prevenirBatteries`.
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Tous les critères vérifiables par des tests sont tenus. Un point mineur à corriger, sans bloquer.
+
+**Vérifié**
+- Suite complète : 220 suites, 8 655 tests verts, dont 24 ajoutés (`tests/domaine/batteries-quad-revue.test.ts`, `tests/ui/batteries-quad-revue.test.tsx`) ; l'un d'eux marque le point 1. Types, lint, expo-doctor (20/20) et export Android + iOS verts, lancés un par un au lieu de `npm run verifier`.
+- **Contrôle du nombre d'éléments** : 8 000 quads tirés du catalogue, de 1S à 12S, quatre types de batterie. Même niveau et mêmes remarques LiHV qu'une règle réécrite à part, même réponse qu'un build. La batterie prévue n'y change rien.
+- **Ordre** : 600 listes au hasard. Les gonflées sont toujours en tête ; une gonflée, un état illisible ou un mauvais S n'est jamais caché.
+- **État changé écran ouvert** : gonflée, retirée ou illisible, la batterie quitte le choix au retour dans l'appli, sans appui, et son lien reste. Notée gonflée depuis sa fiche, elle passe en tête, même si elle était cachée au-delà de 6.
+- **Alerte** : ESC retiré, « Non vérifié » ; « Annuler » l'enlève. Le poids corrigé sur la fiche ou une correction du catalogue ne la change pas : le quad garde sa copie (D18).
+- **Associations** : une batterie sur deux quads, une gonflée et une retirée passent par la sauvegarde et l'import. Supprimer une batterie ou un quad n'enlève que ses liens.
+- **Case bleue** : bons fond, contour et coche en nuit et en terrain, avec ou sans détail (formulaires de pièces, planche de QR codes). Ces couleurs ont déjà leur contraste vérifié (`contrastes.test.ts`).
+- **Retour dans l'appli pendant une saisie** : note, poids pesé, divers et correction sont gardés, même si la relecture échoue. Nom d'un quad à valider et recherche d'une pièce : gardés quand la relecture réussit.
+- Captures du développeur regardées : alertes et choix à 412 en nuit et terrain, choix à 320 en police × 2.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur, au développeur | Fiche du quad, nom en cours de saisie : si la relecture échoue au retour dans l'appli, l'erreur remplace la fiche et le champ disparaît. Le nom tapé est perdu si la base ne répond pas non plus à l'enregistrement. Rare : il faut une panne de la base à ce moment. Nouveau avec ce ticket, car la fiche ne se relisait pas au retour. Test `it.failing` prêt. |
+| 2 | Mineur | `docs/tests.md` ne citait pas les tests du ticket. Ajoutés pendant la revue. |
+
+Dissocier une gonflée ou une retirée est impossible : conforme à la fiche, traité à part.
+
+**Contre-épreuves** (code remis ensuite), un test au moins échoue à chaque fois : batterie prévue gardée dans le contrôle, type de batterie perdu, gonflée pas en tête, gonflée, mauvais S ou état illisible caché, pas de relecture au retour, saisie remplacée par la relecture, case blanche, coche de la mauvaise couleur, gonflée proposée. La gonflée cachée passait d'abord inaperçue : le test a été renforcé.
+
+**Non vérifié** : essai sur appareil (les trois critères du Galaxy S25 Ultra restent ouverts), lecture en plein soleil.

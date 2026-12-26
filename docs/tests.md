@@ -518,6 +518,10 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/quads/changements-revue.test.ts` | 022, revue : 400 gestes au hasard avec totaux recalculés à part, « Annuler » à l'identique, panne à chaque écriture, quad supprimé, export puis import, dates à l'heure de Paris |
 | `tests/ui/remplacer-piece-revue.test.tsx` | 022, revue, vraie appli : gestes croisés, doubles appuis, quad ou pièce changés pendant le choix, doublons de quatre rôles, prix incomplet, zones tactiles à 320 |
 | `tests/ui/quads-revue.test.tsx` | revue : totaux de builds au hasard recalculés à part, fiche figée, export et import, gestes rapides, suppression pendant un renommage, pièce devenue illisible, noms et dates limites, 60 quads |
+| `src/domaine/batteries/quad.test.ts` | ticket 029 : contrôle du nombre d'éléments d'une vraie batterie, ordre, abrégé au-delà de 6 |
+| `tests/ui/batteries-quad.test.tsx` | ticket 029, vraie appli : alertes sur la fiche, page complète, choix, état changé pendant le choix, panne, associations gardées |
+| `tests/domaine/batteries-quad-revue.test.ts` | revue du 029 : 8 000 quads du catalogue comparés à une règle réécrite et à un build ; 600 listes au hasard, rien de dangereux caché. Graine fixe |
+| `tests/ui/batteries-quad-revue.test.tsx` | revue du 029 : batterie écartée écran ouvert, pièce retirée ou corrigée, deux quads par l'import, case bleue dans les deux thèmes, saisies gardées au retour dans l'appli. `it.failing` : nom du quad perdu si la relecture échoue |
 | `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
 | `tests/ui/delai-annuler.test.tsx` | 051 : pour chaque geste qui a un « Annuler », appui ignoré avant une seconde sans fermer la confirmation, tout revient après ; 6 s inchangées ; heure du téléphone reculée. Les autres tests passent la seconde par `passerDelaiAnnuler` (`lancer-appli.tsx`) |
 | `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 |
