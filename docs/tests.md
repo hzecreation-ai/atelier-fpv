@@ -415,7 +415,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Type des batteries du catalogue (ticket 041-19)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-type-batteries-041-19.test.ts` | types figés : 130 lipo, 33 LiHV, 73 sans type ; avant / après avec chaque pièce alimentée du catalogue : pour une lipo, seule la remarque LiHV disparaît ; poussée, rapport et temps de vol identiques |
+| `tests/domaine/catalogue-type-batteries-041-19.test.ts` | types figés : 128 lipo, 56 LiHV, 52 sans type ; avant / après avec chaque pièce alimentée du catalogue : pour une lipo, seule la remarque LiHV disparaît ; poussée, rapport et temps de vol identiques |
 | `src/catalogue/verification.test.ts` | un nom avec « LiHV » ou « HV » et un autre type est refusé ; type absent accepté |
 
 ### Hélices des essais et fils courts (ticket 050)

@@ -516,7 +516,8 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 650,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -557,7 +558,8 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 750,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -598,7 +600,8 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 850,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -681,7 +684,8 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 850,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -820,8 +824,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1100,
-        "c": 110,
-        "chimie": "lihv"
+        "c": 110
       },
       "source": {
         "type": "fabricant",
@@ -2369,8 +2372,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 750,
-        "c": 120,
-        "chimie": "lihv"
+        "c": 120
       },
       "source": {
         "type": "fabricant",
@@ -3070,8 +3072,7 @@
       "poids_g": 182,
       "caracteristiques": {
         "s": 4,
-        "capacite_mah": 1500,
-        "chimie": "lipo"
+        "capacite_mah": 1500
       },
       "source": {
         "type": "boutique",
@@ -3109,8 +3110,7 @@
       "poids_g": 202,
       "caracteristiques": {
         "s": 6,
-        "capacite_mah": 1100,
-        "chimie": "lipo"
+        "capacite_mah": 1100
       },
       "source": {
         "type": "boutique",
@@ -3228,7 +3228,8 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1300,
-        "c": 120
+        "c": 120,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3247,7 +3248,8 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1500,
-        "c": 120
+        "c": 120,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3535,7 +3537,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 450,
-        "c": 75
+        "c": 75,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -3555,7 +3558,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 550,
-        "c": 75
+        "c": 75,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -3596,7 +3600,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 550,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -3637,7 +3642,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 270,
-        "c": 75
+        "c": 75,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3678,7 +3684,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 300,
-        "c": 75
+        "c": 75,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3698,7 +3705,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 320,
-        "c": 75
+        "c": 75,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3757,7 +3765,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 350,
-        "c": 75
+        "c": 75,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3815,7 +3824,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 500,
-        "c": 80
+        "c": 80,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3833,7 +3843,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 450,
-        "c": 80
+        "c": 80,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3870,7 +3881,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 300,
-        "c": 30
+        "c": 30,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3888,7 +3900,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 550,
-        "c": 40
+        "c": 40,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3927,7 +3940,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 450,
-        "c": 75
+        "c": 75,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3946,7 +3960,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 580,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -3965,8 +3980,7 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 680,
-        "c": 95,
-        "chimie": "lihv"
+        "c": 95
       },
       "source": {
         "type": "boutique",
@@ -3985,7 +3999,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 380,
-        "c": 90
+        "c": 90,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4003,7 +4018,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 300,
-        "c": 30
+        "c": 30,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4021,7 +4037,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 450,
-        "c": 80
+        "c": 80,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4039,7 +4056,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 350,
-        "c": 70
+        "c": 70,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4058,7 +4076,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 380,
-        "c": 90
+        "c": 90,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4076,7 +4095,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 450,
-        "c": 80
+        "c": 80,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4115,7 +4135,8 @@
       "caracteristiques": {
         "s": 1,
         "capacite_mah": 300,
-        "c": 40
+        "c": 40,
+        "chimie": "lihv"
       },
       "source": {
         "type": "boutique",
@@ -4417,7 +4438,8 @@
       "caracteristiques": {
         "s": 2,
         "capacite_mah": 750,
-        "c": 95
+        "c": 95,
+        "chimie": "lihv"
       },
       "source": {
         "type": "fabricant",
@@ -4544,8 +4566,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 550,
-        "c": 150,
-        "chimie": "lihv"
+        "c": 150
       },
       "source": {
         "type": "fabricant",

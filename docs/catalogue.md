@@ -58,9 +58,13 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
 - **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket, avec le code `s_max_deduit`.
 - **Type de batterie** (`chimie`, tickets 041-14b et 041-19) : `lipo`, `lihv` ou `li_ion`, seulement si la page source l'écrit pour cette batterie. Sinon, pas de champ : ne jamais le déduire de la capacité, du C ou du nom.
-  - « HV LiPo », 4,35 V par élément, ou « LiPo » seul avec 3,8 V par élément : `lihv`.
+  - Règle du PO [P] (2026-12-26). Tension par élément = tension du pack écrite sur la page ÷ nombre d'éléments.
+  - `lihv` : « LiHV » ou « HV », ou 3,8 V nominal, ou 4,35 V pleine par élément ; rien contre (3,7 V nominal ou 4,2 V pleine).
+  - `lipo` : « LiPo » **et** 3,7 V nominal ou 4,2 V pleine par élément, ou une ligne « Type : LiPo » ; rien contre (« LiHV », « HV », 3,8 V, 4,35 V).
+  - `li_ion` : « Li-ion » ou « lithium-ion », rien contre.
+  - « Lipo » à côté d'une preuve LiHV n'est pas une contradiction. « High voltage » en toutes lettres ne prouve rien seul. Une tension seule ne donne pas `lipo`.
   - Menu, pied de page, étiquettes de boutique, produits conseillés, avis et conseils de charge ne comptent pas.
-  - Page qui se contredit : pas de type, à signaler au PO. Recopier la phrase lue dans la fiche du ticket.
+  - Page qui se contredit : pas de type, à signaler au PO. Recopier dans la fiche du ticket la phrase qui porte la preuve.
   - Un nom avec « LiHV » ou « HV » et un autre type fait échouer les tests.
 - **C calculé** [P] (ticket 041-14b) : si la page donne un **courant continu** mais pas de C, `c` = courant continu ÷ capacité en Ah, arrondi au dixième inférieur. Remarque : « C calculé : 45 A continus ÷ 4,5 Ah = 10. »
   - « continuous », « continue » ou « constant » doit être écrit. Un nombre d'ampères seul (« 140A ») ne suffit pas.
