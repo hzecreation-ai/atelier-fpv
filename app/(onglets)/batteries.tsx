@@ -6,6 +6,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { trierBatteries, type TriBatteries } from '@/domaine/batteries/liste';
 import { LigneBatterie, LigneIllisible } from '@/ui/batteries/LigneBatterie';
 import { lienBatterie, lienEtat, SCANNER } from '@/ui/batteries/navigation';
+import { MenuListe } from '@/ui/batteries/MenuListe';
 import { OutilsListe } from '@/ui/batteries/OutilsListe';
 import { enregistrerTri, lireTri } from '@/ui/batteries/tri';
 import { useBatteries } from '@/ui/batteries/useBatteries';
@@ -18,7 +19,7 @@ import { Texte } from '@/ui/composants/Texte';
 import { ICONE_ONGLET } from '@/ui/onglets';
 import { ESPACES } from '@/ui/theme';
 
-/** « Mes batteries » (BAT-1, BAT-4, BAT-7). Le menu arrive avec 025 et 027. */
+/** « Mes batteries » (BAT-1, BAT-4, BAT-7). */
 export default function Batteries() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -37,7 +38,12 @@ export default function Batteries() {
   return (
     <Ecran
       titre={t('bat.liste.titre')}
-      action={<BoutonMode />}
+      action={
+        <View style={styles.actions}>
+          <BoutonMode />
+          {rangs.length > 0 && <MenuListe />}
+        </View>
+      }
       liste={rangs.length > 0}
       // Toujours là, même pendant la lecture ou après une erreur : c'est le geste du terrain.
       pied={
@@ -84,6 +90,7 @@ export default function Batteries() {
 }
 
 const styles = StyleSheet.create({
+  actions: { flexDirection: 'row', alignItems: 'center', gap: ESPACES.esp3 },
   vide: { flexGrow: 1, gap: ESPACES.esp6 },
   avertissement: { marginTop: ESPACES.esp4 },
 });

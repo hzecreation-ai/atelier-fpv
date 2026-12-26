@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : BAT-3 (parent P3)
 - Dépend de : 024, 035, 037. En parallèle avec 025.
-- Statut : à corriger
+- Statut : en revue
 
 ## But
 Noter une batterie en moins de 5 secondes, dehors, avec des gants, sans se tromper.
@@ -82,7 +82,7 @@ Bouton de charge et de stockage dans la fiche (027), message « tension basse »
 ### Comment tester
 `npx jest scanner cycle-batterie cycles-batterie facultatifs dernierCycle`. Contre-épreuve : dix règles cassées une par une (délai d'une seconde, relecture de l'état, verrou du scanner, code étranger, état illisible, gonflée, « Annuler », code repris, valeur refusée, 4,5 V), dix détectées.
 
-### Textes proposés au PO
+### Textes proposés au PO, tous acceptés le 2026-12-26
 | Où | Proposition |
 |---|---|
 | `bat.fiche.erreur_retrait` | Le cycle n'a pas été retiré. Réessaie. |
@@ -93,10 +93,9 @@ Bouton de charge et de stockage dans la fiche (027), message « tension basse »
 | `app.json`, autorisation de l'iPhone | La caméra sert à lire le QR code de tes batteries. Aucune image n'est enregistrée. |
 
 ### Écarts et points pour la revue
-- Un quad choisi peut être changé, pas enlevé : il manque un texte « Aucun ».
-- Une valeur facultative refusée bloque aussi un nouveau « +1 cycle », avec son erreur, pour ne rien perdre en silence.
+- Quad et valeur refusée : tranchés par le PO, voir « Corrections » plus bas.
 - Police agrandie : le retour est en icône seule (nom lu par le lecteur d'écran). Dans le scanner, le message du code étranger remplace la consigne, sinon l'image sortirait de l'écran.
-- À 320 × 640 en police × 2, la confirmation couvre « +1 cycle » pendant 6 s au plus, et un numéro très long (« Grande batterie longue distance 01 ») le repousse sous le bord.
+- À 320 × 640 en police × 2, la confirmation couvre « +1 cycle » pendant 6 s au plus.
 - iPhone : le glissement de retour est désactivé tant que les lignes facultatives sont ouvertes.
 - `depots.batteries.lister()` rend aussi `dernier_cycle_le`. `ajouter.tsx` et `ajout.ts` peuvent croiser le 025.
 
@@ -132,3 +131,37 @@ Six règles cassées une par une, six détectées : garde après « Fermer », v
 
 ### Non vérifié
 Appareil réel : caméra, lampe, vibration, extinction de la caméra en arrière-plan (gérée par `expo-camera`, lue dans son code), TalkBack, gants, soleil. iPhone : rien.
+
+## Corrections (2026-12-26)
+
+**Toujours non vérifié sur appareil.**
+
+### Réponses du PO (2026-12-26)
+| Point | Décision | Fait |
+|---|---|---|
+| 1 à 5, textes | acceptés | inchangés |
+| 6, quad | « Aucun » en tête de liste, coché au départ | enlève le quad du cycle, durée et tension gardées |
+| 7, valeur refusée | le « +1 cycle » passe toujours | valeurs valables dans le cycle d'avant ; `cycle_note_refus` ou `cycle_note_refus_plus_chargee`, avec « Annuler ». Une valeur valable impossible à écrire bloque encore |
+| 8, gonflée ou retirée | conforme ; limite à faire relire | question ajoutée à `docs/sources.md` pour le pilote expérimenté |
+| 9, confirmation | « Annuler » ignoré pendant la première seconde [P] | `DELAI_DOUBLE_APPUI_MS`, inscrit dans `docs/sources.md` |
+| 9, numéro long | une ligne, coupé au milieu, entier sous les boutons | police agrandie, bonne ou à surveiller seulement |
+| Bandeau à 412 | même marge à droite qu'à gauche, de l'air en haut | pour toutes les confirmations |
+
+Trouvé en corrigeant le point 7 : « 4 » minutes s'enregistrait en passant aux secondes, puis restait en base si « 75 » était refusé. Une valeur refusée efface maintenant ce que ce champ avait enregistré.
+
+### Points de la QA
+| Point | Correction |
+|---|---|
+| Deux scanners, caméra allumée sous la fiche | « Scanner » n'ouvre qu'un écran ; caméra montée seulement au premier plan |
+| Saisie perdue par « Passer en Retirée » | valeurs valables enregistrées d'abord ; une valeur refusée ne bloque pas ; une écriture en panne le dit et ne change pas l'état |
+| Autres sorties | « État », « Caractéristiques », menu « Modifier », retour, bouton du téléphone, « Scanner la suivante » passent déjà par l'enregistrement. Une suppression est refusée dès qu'un cycle existe |
+| Maquette §8.4 | ouverte par scan : la batterie est dite, le curseur va sur « +1 cycle » ; gonflée ou retirée, il va sur l'avertissement, dit en premier. Ordre réel des paroles à vérifier avec TalkBack et VoiceOver |
+
+### Réunion avec le 025
+- `qa/025-planche-qr` (760c3de) réunie ici : les deux tickets partent ensemble.
+- Une seule coupure au milieu, celle du 025, dans `src/qr/numero.ts` : `couperAuMilieu(numero, place)` sert à la fiche et à l'étiquette (`texteImprime`).
+- `tests/ui/chaine-qr.test.tsx` : planche imprimée par l'appli, codes relus par un vrai décodeur, puis scannés. Chacun ouvre sa batterie, même avec deux numéros identiques.
+
+### À savoir pour la revue
+- Le délai sur « Annuler » ne vaut que pour « Cycle noté ». Les autres écrans gardent un « Annuler » immédiat.
+- « Passer en Retirée » avec une valeur refusée : elle est perdue sans message, faute de texte. À trancher par le PO.

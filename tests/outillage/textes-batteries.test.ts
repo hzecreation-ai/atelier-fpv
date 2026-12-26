@@ -75,14 +75,37 @@ const TEXTES_D_ECRAN = [
   'bat.liste.ligne.elements.a11y_one',
   'bat.liste.ligne.elements.a11y_other',
   'bat.liste.ligne.taux.a11y',
+  'bat.liste.menu.a11y',
   'bat.liste.scanner',
   'bat.liste.titre',
   'bat.liste.tri.achat',
   'bat.liste.tri.cycles',
   'bat.liste.tri.etat',
   'bat.liste.vide',
+  'bat.lot.illisibles_one',
+  'bat.lot.illisibles_other',
+  'bat.lot.rien',
+  'bat.lot.tout',
   'bat.modifier',
   'bat.modifier.numero_aide',
+  'bat.planche.aucune',
+  'bat.planche.consigne',
+  'bat.planche.continuer',
+  'bat.planche.erreur',
+  'bat.planche.identiques',
+  'bat.planche.impression_impossible',
+  'bat.planche.imprimer',
+  'bat.planche.pages_one',
+  'bat.planche.pages_other',
+  'bat.planche.partage_impossible',
+  'bat.planche.partager',
+  'bat.planche.pdf_titre_one',
+  'bat.planche.pdf_titre_other',
+  'bat.planche.pdf_trait',
+  'bat.planche.resume_one',
+  'bat.planche.resume_other',
+  'bat.planche.titre',
+  'bat.planche.vide',
   'bat.rappel.canal',
   'bat.scan.autre_code',
   'bat.scan.camera_erreur',
@@ -118,7 +141,7 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   const tableau = [...section.matchAll(/^\| `(bat\.[^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(
     ([, cle, texte]) => [cle, texte.replace(/\{(\w+)\}/g, '{{$1}}')],
   );
-  expect(tableau).toHaveLength(33);
+  expect(tableau).toHaveLength(34);
   const textes = aplatir(fr.bat, 'bat').filter(([cle]) => !TEXTES_D_ECRAN.includes(cle) && !BLOCS_D_ECRAN.test(cle));
   expect(Object.fromEntries(textes)).toEqual(Object.fromEntries(tableau));
 });

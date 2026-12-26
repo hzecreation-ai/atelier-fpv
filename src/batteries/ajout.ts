@@ -4,12 +4,13 @@ import { getRandomBytes } from 'expo-crypto';
 import type { Depots } from '@/donnees/depots';
 import type { NouvelleBatterie } from '@/donnees/depots/batteries';
 import { genererCode } from '@/domaine/batteries/code';
+import type { Batterie } from '@/domaine/modele/batterie';
 
 /** Ce que les batteries d'un même ajout ont en commun. */
 export type ModeleBatterie = Omit<NouvelleBatterie, 'code' | 'numero'>;
 
 /**
- * Une batterie par numéro, toutes ou aucune, chacune avec son propre code.
+ * Une batterie par numéro, toutes ou aucune, chacune avec son propre code. Rend les batteries créées.
  * `codeEtiquette` : code d'une étiquette déjà collée, repris par la première.
  */
 export async function ajouterBatteries(
@@ -17,7 +18,7 @@ export async function ajouterBatteries(
   modele: ModeleBatterie,
   numeros: readonly string[],
   codeEtiquette?: string,
-): Promise<void> {
+): Promise<Batterie[]> {
   const { lignes, illisibles } = await depots.batteries.lister();
   const codes = new Set([...lignes, ...illisibles].map(({ code }) => code));
   const batteries = numeros.map((numero, index) => {
@@ -25,5 +26,5 @@ export async function ajouterBatteries(
     codes.add(code);
     return { ...modele, numero, code };
   });
-  await depots.batteries.creerSerie(batteries);
+  return depots.batteries.creerSerie(batteries);
 }

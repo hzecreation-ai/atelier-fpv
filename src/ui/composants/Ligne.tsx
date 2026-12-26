@@ -95,23 +95,42 @@ export function LigneChoix({ libelle, filet, choisie, mention, onPress }: PropsL
 }
 
 interface PropsLigneCase extends PropsCommunes {
+  /** Seconde ligne, plus discrète. La case passe à gauche : elle se repère mieux dans une longue liste. */
+  detail?: string;
+  /** Ce que lit le lecteur d'écran, si le libellé seul ne suffit pas. */
+  lecture?: string;
   cochee: boolean;
   onChange: (cochee: boolean) => void;
 }
 
 /** Case à cocher en pleine largeur : plusieurs choix possibles. */
-export function LigneCase({ libelle, filet, cochee, onChange }: PropsLigneCase) {
+export function LigneCase({ libelle, detail, lecture = libelle, filet, cochee, onChange }: PropsLigneCase) {
   const styles = useStyles(STYLES);
+  const laCase = <View style={[styles.case, cochee && styles.caseCochee]}>{cochee && <Icone nom="check" couleur="fond" />}</View>;
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityLabel={libelle}
+      accessibilityLabel={lecture}
       accessibilityState={{ checked: cochee }}
       onPress={() => onChange(!cochee)}
       style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
     >
-      <Texte style={styles.libelle}>{libelle}</Texte>
-      <View style={[styles.case, cochee && styles.caseCochee]}>{cochee && <Icone nom="check" couleur="fond" />}</View>
+      {detail === undefined ? (
+        <>
+          <Texte style={styles.libelle}>{libelle}</Texte>
+          {laCase}
+        </>
+      ) : (
+        <>
+          {laCase}
+          <View style={styles.libelleEtDetail}>
+            <Texte fort>{libelle}</Texte>
+            <Texte variante="petit" couleur="texte2">
+              {detail}
+            </Texte>
+          </View>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -137,6 +156,7 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     },
     textesEmpiles: { flexDirection: 'column', alignItems: 'stretch', gap: ESPACES.esp1 },
     libelle: { flexShrink: 1 },
+    libelleEtDetail: { flex: 1 },
     mention: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: ESPACES.esp2 },
     valeur: { flexShrink: 1, textAlign: 'right' },
     valeurEmpilee: { textAlign: 'left' },

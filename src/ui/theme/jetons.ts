@@ -125,6 +125,9 @@ export const VISEUR = { cote: 260, coteMin: 180, trait: 6, contour: 10, encre: '
 /** Case à cocher ; toute sa ligne est tactile. */
 export const CASE = { cote: 28, rayon: 8, contour: 2 } as const;
 
+/** Aperçu de la planche de QR codes : du papier et de l'encre, dans les deux thèmes. */
+export const APERCU_PLANCHE = { largeur: 150, papier: '#FFFFFF', encre: '#000000' } as const;
+
 /** Derrière une question posée par-dessus l'écran, dans les deux thèmes. */
 export const VOILE = 'rgba(0, 0, 0, 0.6)';
 
