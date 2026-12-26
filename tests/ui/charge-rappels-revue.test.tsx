@@ -296,9 +296,21 @@ describe('délai, une batterie chargée', () => {
 /** Tirage reproductible. */
 const tirage = (graine: number) => (n: number) => (graine = (graine * 48271) % 2147483647) % n;
 
+/** Réglage absent, illisible ou hors de 1 à 7 jours : 2 jours. */
+const delaiAttendu = (reglage: string | null) => (/^\d+$/.test(reglage ?? '') && Number(reglage) >= 1 && Number(reglage) <= 7 ? Number(reglage) : 2);
+/** Recalculé à part. Une batterie peut n'être due qu'après le dernier des sept rappels prévus : elle n'y est pas. */
+const jourDeRappel = (chargee: string, delai: number) => {
+  const c = new Date(chargee);
+  const apres21h = c.getHours() * 3_600_000 + c.getMinutes() * 60_000 + c.getSeconds() * 1000 + c.getMilliseconds() > 21 * 3_600_000;
+  const j = new Date(Date.UTC(c.getFullYear(), c.getMonth(), c.getDate() + delai + (apres21h ? 1 : 0)));
+  return j.toISOString().slice(0, 10);
+};
+
 it('gestes au hasard, export et import compris : jamais une gonflée ni une retirée dans un rappel de stockage', async () => {
   mockTelephone.granted = true;
   const hasard = tirage(2027);
+  // Départ fixe : parti de l'heure réelle, le tirage donnait un résultat différent selon le moment de la journée.
+  jest.setSystemTime(new Date(2026, 11, 26, 8));
   const vus = { stockage: 0, gonflee: 0, ecartees: 0, imports: 0 };
   for (let suite = 0; suite < 25; suite += 1) {
     donnees = await nouvelleBase({ vraieHeure: true });
@@ -358,8 +370,13 @@ it('gestes au hasard, export et import compris : jamais une gonflée ni une reti
       const [auStockage, enGonflee] = [prevues('stockage'), prevues('gonflee')];
       expect(auStockage).toHaveLength(bonnes ? 7 : 0);
       expect(enGonflee).toHaveLength(gonflees ? 7 : 0);
-      if (bonnes) expect(Math.max(...auStockage.map(nombre))).toBe(bonnes);
-      if (gonflees) expect(Math.max(...enGonflee.map(nombre))).toBe(gonflees);
+      const delai = delaiAttendu(await delaiEnBase());
+      for (const { identifier, content } of mockTelephone.prevues.values()) {
+        const jour = /\d{4}-\d{2}-\d{2}/.exec(identifier)![0];
+        const etats = identifier.includes(':gonflee:') ? ['gonflee'] : ['bonne', 'a_surveiller'];
+        const echues = chargees.filter((b) => etats.includes(b.etat) && jourDeRappel(b.chargee_depuis!, delai) <= jour);
+        expect({ jour, n: nombre(content) }).toEqual({ jour, n: echues.length });
+      }
       for (const { body } of enGonflee) expect(body).not.toMatch(/stockage|3,8/);
       const jours = [...mockTelephone.prevues.keys()].map((cle) => cle.slice(0, cle.indexOf('T')));
       expect(new Set(jours).size).toBe(jours.length);
