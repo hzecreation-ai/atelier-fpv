@@ -242,7 +242,7 @@ describe('batterie du catalogue corrigée', () => {
     expect(choixProposes()).toEqual([[lipo, false], [lihv, false], [li_ion, true]]);
   });
 
-  it('brouillon où le type avait été vidé : celui du catalogue est montré', async () => {
+  it('brouillon resté sans type, puis le catalogue l’apprend : celui du catalogue est montré', async () => {
     typerAuCatalogue();
     const premiere = await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
     await choisir(inconnu, li_ion);
@@ -254,6 +254,21 @@ describe('batterie du catalogue corrigée', () => {
     await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
     expect(screen.getByLabelText(`${cat.poids.unite}, g`).props.value).toBe('210');
     expect(await bouton(`${LIBELLE}, ${lihv}`)).toBeTruthy();
+  });
+
+  it('brouillon enregistré sans type alors que le catalogue en a un : celui du catalogue est montré', async () => {
+    const premiere = await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
+    await fireEvent.changeText(screen.getByLabelText(`${cat.poids.unite}, g`), '210');
+    await premiere.unmount();
+    const [cle, brouillon] = [...mockStockage].find(([, valeur]) => valeur.includes('cat.champ.chimie'))!;
+    const vide = JSON.parse(brouillon) as { saisie: { lignes: Record<string, string[]> } };
+    expect(vide.saisie.lignes['cat.champ.chimie']).toEqual(['lipo']);
+    delete vide.saisie.lignes['cat.champ.chimie'];
+    mockStockage.set(cle, JSON.stringify(vide));
+
+    await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
+    expect(screen.getByLabelText(`${cat.poids.unite}, g`).props.value).toBe('210');
+    expect(await bouton(`${LIBELLE}, ${lipo}`)).toBeTruthy();
   });
 });
 
