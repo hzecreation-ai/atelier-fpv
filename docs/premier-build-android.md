@@ -77,9 +77,10 @@ npm.cmd ci
 ```powershell
 $env:JAVA_HOME = "<dossier du JDK 17>"
 $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:PATH = "$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\build-tools\37.0.0;$env:PATH"
 $env:EXPO_NO_TELEMETRY = "1"
 npx.cmd expo prebuild --platform android --no-install
-git diff
+git --no-pager diff
 cd android
 .\gradlew.bat app:assembleRelease "-PreactNativeArchitectures=arm64-v8a" --max-workers=4
 ```
@@ -88,6 +89,7 @@ cd android
 - `arm64-v8a` seul : c'est l'architecture du téléphone de test. Moins de temps et de disque.
 - **`release`, pas `debug`** : une version `debug` a besoin du serveur Metro et montre les fonctions cachées.
 - Résultat : `android\app\build\outputs\apk\release\app-release.apk`. Le copier hors du dossier sous le nom `A-normale.apk`.
+- Ces réglages `$env:` valent pour la fenêtre PowerShell ouverte : les refaire dans une nouvelle. Le `PATH` donne `adb`, `aapt2` et `apksigner`, utilisés au §6.
 - Ne jamais lancer `gradlew --stop` : d'autres travaux partagent le démon.
 
 ### Étape 4 — Contrôles sans téléphone
@@ -147,10 +149,10 @@ Trois builds en tout : A (normal), B (sans Internet), C (final, avec les correct
 - [ ] Aucun envoi vers Firebase, aucun jeton demandé.
 
 ### Partie 3 — Build A, données et fonctions
-- [ ] Importer la sauvegarde d'Expo Go (§8). Comparer le nombre de quads, builds et batteries, et les photos.
+- [ ] **Refaire l'export dans Expo Go juste avant**, puis importer ce fichier (§8) : celui de l'étape 0 ne contient pas ce qui a été saisi depuis. Comparer le nombre de quads, builds et batteries, et les photos.
 - [ ] **033, parcours complet en mode avion** : créer un build, le comparer, le valider en quad, ajouter une batterie, imprimer et scanner son QR, « +1 cycle », sauvegarder, importer.
 - [ ] Photos : autorisation demandée seulement à l'appui (023). Notifications : après la première charge, jamais au lancement (030).
-- [ ] Rappels : icône lisible dans la barre du haut ; canal « Rappels batteries » présent ; canal coupé, la ligne « Rappels coupés » apparaît (027). Rappel touché, appli fermée : le bon écran s'ouvre. Téléphone redémarré : le rappel arrive encore.
+- [ ] Rappels : icône lisible dans la barre du haut ; canaux « Rappels batteries » et « Rappel de sauvegarde » présents ; canal coupé, la ligne « Rappels coupés » apparaît (027). Rappel touché, appli fermée : le bon écran s'ouvre. Téléphone redémarré : le rappel arrive encore.
 - [ ] Appli fermée, de l'icône au cycle noté : moins de 5 s, 9 fois sur 10 (026).
 - [ ] **054a** : en mode avion, liste des licences et texte Apache 2.0 jusqu'à la fin.
 - [ ] **033, essai de 15 minutes** : police au maximum, TalkBack, plein soleil. Liste détaillée à la fin de `docs/tickets/033-finitions.md`.
