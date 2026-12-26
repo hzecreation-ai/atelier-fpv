@@ -96,5 +96,10 @@ Les 104 moteurs de 3,5 et 5 pouces du catalogue (1700 à 6000KV) changent aussi,
 - **35 mm en 1S, 7 moteurs de 26000 à 30000KV** (liste B) : orange → ok. C'est le même emprunt que pour les 45 mm : la plage est publiée pour des 31 mm, et une 35 mm demande plus de couple. Déjà vrai avant pour les hélices saisies 1,38.
 - **45 mm en 1S, juste à la limite de 25000KV** : 0802 Racing 2026 25000KV et GTS V3 0802 25000KV, en plus des quatre moteurs de 65 mm déjà cités.
 
+### Avec le 041-9, arrivé dans `develop` pendant la revue (`b28fed3`)
+- Réunion essayée sur une branche jetable : aucun conflit, types sans erreur, 3 570 tests du domaine et du catalogue verts. Suite complète non lancée sur cette réunion.
+- Le tableau de la fiche reste celui du catalogue 2026.12.16 : 20 moteurs de whoop de plus n'y sont pas.
+- **À dire au PO** : NewBeeDrone Flow 0702 29000KV et Flow 0802 27000KV ne publient pas leur nombre d'éléments. En 2S avec une « 1,4 pouce », le rouge KV disparaît et le contrôle des éléments dit « non vérifié » : plus aucune alerte rouge. La règle le veut (35 mm en 2S : pas de repère), et c'était déjà le cas avec une hélice saisie 1,38. Les autres moteurs annoncés 1S restent en rouge.
+
 ### Non vérifié
 Sur appareil. `expo-doctor` non lancé : aucune dépendance ne change.
