@@ -20,7 +20,7 @@ interface Lu {
 export interface BuildOuvert {
   pieces: Pieces;
   ligneBuild: LigneBuild;
-  /** Résolu une seule fois par changement : le résumé et les résultats du 016 s'en serviront aussi. */
+  /** Résolu une seule fois par changement ; le résumé et les résultats s'en servent aussi. */
   pret: BuildPret;
 }
 

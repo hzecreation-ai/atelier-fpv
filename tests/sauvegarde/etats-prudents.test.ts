@@ -261,3 +261,12 @@ describe('lecture des états impossible', () => {
     expect((await vider(telephone.base)).batteries[0].etat).toBe('gonflee');
   });
 });
+
+it('limite connue : gonflée perdue au premier import, puis « Bonne » dans un second fichier, sans annonce', async () => {
+  const telephone = await creerTelephone(avecEtat('gonflee'));
+  const premier = await comparerPuisImporter(telephone, lireFichier((d) => retirerBatterie(d, B.id)));
+  expect(premier.etats.gonfleesDisparues).toEqual([{ id: B.id, nom: B.numero }]);
+  const second = await comparerPuisImporter(telephone, avecEtat('bonne'));
+  expect(second.apres.batteries.find(({ id }) => id === B.id)).toMatchObject({ etat: 'bonne' });
+  for (const liste of Object.values(second.etats)) expect(liste.map(({ id }: { id: string }) => id)).not.toContain(B.id);
+});

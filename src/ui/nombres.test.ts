@@ -1,4 +1,4 @@
-import { formaterDate, formaterGrammes, formaterRapport, insecable, lireNombre } from './nombres';
+import { formaterDate, formaterGrammes, insecable, lireNombre } from './nombres';
 
 describe('lireNombre', () => {
   it.each([
@@ -18,8 +18,6 @@ describe('lireNombre', () => {
 
 it('format français : espace fine pour les milliers, virgule décimale', () => {
   expect(formaterGrammes(1250)).toBe('1\u202F250\u00A0g');
-  expect(formaterRapport(7.4)).toBe('7,4:1');
-  expect(formaterRapport(7)).toBe('7,0:1');
 });
 
 it('un nombre ne se sépare pas de ce qui le suit', () => {

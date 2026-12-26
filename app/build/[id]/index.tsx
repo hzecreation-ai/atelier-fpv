@@ -1,24 +1,24 @@
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { MenuBuild } from '@/ui/builds/MenuBuild';
 import { dupliquerBuild, effacerSiVide, supprimerBuild } from '@/ui/builds/liste';
-import { lienBuild, lienChoisir, lienDivers, LISTE_BUILDS } from '@/ui/builds/navigation';
+import { lienBuild, lienChoisir, lienDivers, lienResultats, LISTE_BUILDS } from '@/ui/builds/navigation';
 import { NomBuild } from '@/ui/builds/NomBuild';
 import { NoteDoublon } from '@/ui/builds/NoteDoublon';
 import { RangAjouterDivers, RangDivers, RangRole } from '@/ui/builds/RangRole';
+import { ResumeBuild } from '@/ui/builds/ResumeBuild';
 import { estIntegrable, rolesDuBuild } from '@/ui/builds/roles';
-import { TexteAChoisir } from '@/ui/builds/TexteAChoisir';
 import { useBuild, useEcriture, useGestesBuild, type BuildOuvert } from '@/ui/builds/useBuild';
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
-import { ESPACES } from '@/ui/theme';
+import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
 /** Un build, pièce par pièce. Tout est enregistré à chaque geste : il n'y a pas de bouton pour cela. */
@@ -87,6 +87,10 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
       },
     );
 
+  // Police agrandie : fixe, le résumé ne laisserait plus de place aux pièces. Il suit alors la liste.
+  const resumeFixe = useWindowDimensions().fontScale < POLICE_AGRANDIE;
+  const resume = <ResumeBuild pret={pret} onVoir={() => router.push(lienResultats(id))} />;
+
   const divers = pret.lignes.filter(({ ligne }) => ligne.role === 'divers');
   const roles = rolesDuBuild(pret);
   /** Pas de filet sous une note : elle sépare déjà. */
@@ -102,10 +106,10 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
         <MenuBuild nom={nom} onRenommer={() => setSaisieNom(nom)} onDupliquer={dupliquer} onSupprimer={supprimer} />
       }
       pied={
-        echec || pret.lignes.length > 0 ? (
+        echec || resumeFixe ? (
           <View style={styles.pied}>
             {echec && <MessageChamp texte={t('commun.erreur_enregistrement')} />}
-            {pret.lignes.length > 0 && <TexteAChoisir pret={pret} />}
+            {resumeFixe && resume}
           </View>
         ) : undefined
       }
@@ -150,6 +154,7 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
           />
         </View>
       </View>
+      {!resumeFixe && resume}
     </Ecran>
   );
 }

@@ -11,7 +11,7 @@ Les pièces, poids et mesures de la planche viennent de `src/catalogue/donnees` 
 
 1. **Composer** (015) : le bas de l'écran montre un résumé qui suit chaque changement de pièce, puis « Voir les résultats ».
 2. **Résultats** (016) : écran à part. « Pièces », en haut, ramène à la liste. Il contient aussi **Compatibilité** (017).
-3. **Comparer** (018) : depuis les résultats ou le menu « … » du build.
+3. **Comparer** (018) : depuis les résultats ou le menu « … » de la liste des pièces.
 
 Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est à jour dès le retour à la liste, sans ouvrir les résultats (CAL-4).
 
@@ -44,8 +44,10 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 4. « D'où viennent ces chiffres ? ».
 5. Compatibilité (017), puis « Comparer avec un autre build » (018). « Valider en quad » arrive avec le 020 et devient le bouton principal.
 
+Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026-12-26).
+
 **Règles d'affichage**
-- **Rapport** : une décimale. Si l'arrondi fait changer d'étiquette, ajouter une décimale : 1,96 s'écrit « 1,96:1 », avec « Insuffisant », et non « 2,0:1 ».
+- **Rapport** : une décimale. Si l'arrondi fait changer d'étiquette, ajouter une décimale : 1,96 s'écrit « 1,96:1 », avec « Insuffisant », et non « 2,0:1 ». Sous 1 : deux décimales, jamais plus de « 0,99:1 » (PO, 2026-12-26).
 - **Temps** : bas **et** haut arrondis aux 10 secondes **inférieures** (sous 1 minute, à la seconde inférieure). L'appli n'annonce jamais plus que le calcul. La valeur centrale n'est pas affichée.
 - **Poids** : au dixième de gramme. Rôles vides non comptés (`rolesNonComptes`) : `cal.poids.non_comptes` et la liste, sous le poids, sans dépliage.
 - **Prix** : pas de mot de qualité. Prix incomplet : `cal.prix.sans_prix`.
@@ -65,6 +67,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 |---|---|
 | Build vide | `cal.vide` et « Choisir les pièces ». Ni groupe ni graduation |
 | Pièces manquantes | « Donnée manquante », liste de ce qui manque **une seule fois**, en haut ; « Donnée manquante » seul sur les autres lignes. Une pièce non choisie n'est citée que pour elle-même, sans ses données |
+| Pièce introuvable | Même forme : « caméra : pièce introuvable », avec « Choisir les pièces » |
 | Poids inconnu d'une pièce | Même forme : « moteurs « XING2 2306 » : poids » |
 | Poussée inconnue | `cal.poussee.manquante` et « Saisir la poussée ». Le temps de vol reste affiché, « estimation très approximative » |
 | Résultat approché avec une donnée absente (pas de l'hélice, pales) | Le chiffre, sa qualité, puis « Il manque : … » sous la qualité |
@@ -182,6 +185,8 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 | `cal.bouton.choisir_pieces` | build incomplet | Choisir les pièces |
 | `cal.manquant.ligne` | liste de ce qui manque | {role} : {donnee} |
 | `cal.manquant.ligne_nom` | même liste, pièce choisie | {role} « {nom} » : {donnee} |
+| `cal.manquant.piece_introuvable` (ajout du PO) | même liste, pièce introuvable | pièce introuvable |
+| `cal.style_vol.a11y` (ajout du PO) | lecteur d'écran, groupe des trois styles | Style de vol |
 | `cal.manquant.titre` | sous une valeur approchée | Il manque : |
 | `cal.prix.aide` | aucun prix | Le prix payé s'ajoute dans la fiche de chaque pièce. |
 | `cal.origine.section` | page des explications | {resultat} : {valeur} |

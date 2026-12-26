@@ -159,9 +159,12 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/fichiers-expo.test.ts` | ticket 031a : adaptateur Expo sur le système de fichiers simulé d'`expo-file-system` ; partage et choix de fichier simulés |
 | `tests/sauvegarde/fichiers-revue.test.ts` | revue du 031a, logique et adaptateur ensemble : aller-retour de toutes les tables avec photo et accents, fichiers voisins intacts, limite à l'octet près, disque plein, double appui, délai avec les minuteurs de Jest, copie de l'iPhone |
 | `tests/sauvegarde/manques.test.ts` | ticket 031c : une ligne par sorte de perte et par élément, texte choisi et ordre des manques ; copie de pièce abîmée (BUG-013) |
-| `tests/i18n/textes-sauvegarde.test.ts` | ticket 031c : textes de l'écran Sauvegarde, mot pour mot |
+| `tests/i18n/textes-sauvegarde.test.ts` | tickets 031c et 031d : textes de l'export et de l'import, mot pour mot |
 | `tests/ui/sauvegarde.test.tsx` | ticket 031c, faux téléphone : date notée seulement après « Oui », manques avant le partage, double appui, départ pendant la préparation, échecs, nettoyage au démarrage, version diffusée |
 | `tests/ui/sauvegarde-revue.test.tsx` | revue du 031c : départ pendant un partage encore ouvert, réponse tardive, écran rouvert pendant la préparation, liste des manques quittée, doubles appuis, défilement remis en haut |
+| `tests/ui/import-sauvegarde.test.tsx` | ticket 031d, vraie base et faux téléphone : refus, confirmation, pertes nommées, états de batterie avant et après, mêmes manques, échec sans effet, page fermée pendant l'import, noms piégés, base illisible, notifications |
+| `tests/sauvegarde/comptes.test.ts` | ticket 031d : nombres du tableau et du bilan, fichier vide |
+| `tests/rappels/autorisation.test.ts` | ticket 031d : notifications accordées, à demander ou bloquées |
 
 `tests/jeux/sauvegardes.ts` fabrique un fichier et un téléphone à partir de la sauvegarde de référence.
 
@@ -425,3 +428,12 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038), essais seulement à moins de S (BUG-008), hélice plus gourmande (BUG-007) ; échoue si un cas prévu n'est pas atteint |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.
+
+### Résultats du build (ticket 016)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/resultats.test.tsx` | vraie appli : résumé, builds de la maquette, style de vol, manques, prix, poussée saisie, explications, version diffusée, zones tactiles |
+| `tests/ui/resultats-revue.test.tsx` | trois builds recalculés à la main (whoop, 3,5 et 5 pouces) dans les trois styles et sur les trois écrans ; saisies difficiles ; double appui et retour pendant une écriture ; pièce absente ou introuvable : aucun chiffre |
+| `tests/ui/bloc-temps.test.tsx`, `src/ui/builds/resultats.test.ts` | textes à la place du temps ; arrondis du temps et du rapport ; ce qui est cité |
+| `src/domaine/calcul/poussee-douteuse.test.ts` | seuils de l'avertissement sur une poussée saisie |
+| `tests/i18n/textes-resultats.test.ts` | textes du PO mot pour mot |

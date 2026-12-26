@@ -108,6 +108,17 @@ export const HAUTEURS = {
   cycle: 112,
 } as const;
 
+/** Graduation du rapport poussée/poids (planche 016 à 018) : traits posés sur `ligne`, comptée depuis le haut. */
+export const GRADUATION = {
+  hauteur: 28,
+  ligne: 19,
+  trait: { largeur: 1.5, hauteur: 8 },
+  seuil: { largeur: 2, hauteur: 14, haut: 9 },
+  plage: { hauteur: 4, haut: 21, rayon: 2 },
+  repere: { largeur: 4, hauteur: 22, haut: 5, rayon: 2 },
+  nombre: 48,
+} as const;
+
 /** Case à cocher ; toute sa ligne est tactile. */
 export const CASE = { cote: 28, rayon: 8, contour: 2 } as const;
 
