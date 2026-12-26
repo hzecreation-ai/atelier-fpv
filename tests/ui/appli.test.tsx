@@ -7,9 +7,11 @@ import fr from '@/i18n/fr.json';
 import { JETONS } from '@/ui/theme';
 import { CLE_APPARENCE } from '@/ui/theme/stockage';
 
+import { nouvelleBase } from './donnees-appli';
 import { lancerAppli, onglets, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
+jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 jest.mock('expo-sqlite/kv-store', () => ({
   __esModule: true,
   default: {
@@ -29,8 +31,9 @@ const VERS_TERRAIN = fr.apparence['terrain.a11y'];
 const VERS_NUIT = fr.apparence['nuit.a11y'];
 
 prechargerAppli();
-beforeEach(() => {
+beforeEach(async () => {
   mockStockage.clear();
+  await nouvelleBase();
   jest.clearAllMocks();
 });
 afterEach(() => jest.restoreAllMocks());
@@ -50,7 +53,6 @@ describe('onglets', () => {
   });
 
   it.each([
-    ['Batteries', fr.bat.liste],
     ['Atelier', fr.atelier.liste],
   ])('%s : titre, état vide et « pas encore disponible », sans bouton « Ajouter »', async (nom, textes) => {
     await lancerAppli();
@@ -58,8 +60,7 @@ describe('onglets', () => {
     expect(await screen.findByRole('header', { name: textes.titre })).toBeTruthy();
     expect(screen.getByText(textes.vide)).toBeTruthy();
     expect(screen.getByText(fr.commun.pas_encore_disponible)).toBeTruthy();
-    // Bouton de mode sur Batteries seulement.
-    expect(screen.queryAllByRole('button')).toHaveLength(nom === 'Batteries' ? 1 : 0);
+    expect(screen.queryAllByRole('button')).toHaveLength(0);
   });
 
   it('version diffusée, aucune fonction visible : seul « Plus », et l’appli s’ouvre dessus', async () => {

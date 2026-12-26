@@ -7,6 +7,7 @@ import fr from '@/i18n/fr.json';
 
 import { nouvelleBase } from './donnees-appli';
 import { ouvrirEcran, prechargerAppli } from './lancer-appli';
+import { enEspacesSimples } from '../jeux/textes';
 
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 jest.mock('expo-sqlite/kv-store', () => ({
@@ -92,6 +93,15 @@ it.each<[string, Pieces, string, string, string, string, string[]]>([
     await appuyer(commun.fermer);
     await screen.findByRole('header', { name: 'Essai' });
   }
+});
+
+it('hélice de vol 3D, moteur essayé avec des hélices classiques : pas de poussée, et la raison est dite (048)', async () => {
+  const id = await creer({ ...CINQ_POUCES, helice: 'helice-gemfan-513d-3' });
+  await ouvrirResultats(id);
+  expect(enEspacesSimples(lu())).toContain(`${cal.rapport.titre}\n${commun.donnee_manquante}`);
+  expect(enEspacesSimples(lu())).toContain(cal.poussee.manquante_3d);
+  expect(lu()).not.toContain('12,7:1');
+  expect(screen.getByRole('button', { name: cal.poussee.bouton_saisir })).toBeTruthy();
 });
 
 describe('poussée saisie', () => {

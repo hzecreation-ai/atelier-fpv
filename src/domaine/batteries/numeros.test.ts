@@ -1,5 +1,5 @@
 import type { EtatBatterie } from '../modele/batterie';
-import { numeroterSerie, verifierNumero } from './numeros';
+import { debutPropose, numeroterSerie, verifierNumero } from './numeros';
 
 describe('numeroterSerie', () => {
   it.each<[string, string, number, string[], string[]]>([
@@ -60,5 +60,22 @@ describe('verifierNumero', () => {
   ])('numéro libre : %s', (_cas, saisie, numeros, libre) => {
     const alerte = verifierNumero(saisie, numeros.map((numero, i) => b(`${i}`, numero)));
     expect(alerte?.valeurs).toMatchObject({ libre });
+  });
+});
+
+describe('debutPropose', () => {
+  it.each([
+    ['aucune batterie', [], 'B-'],
+    ['celui de la dernière ajoutée, pas du plus grand numéro', ['B-07', 'Lipo 6S-02'], 'Lipo 6S-'],
+    ['numéro sans rang', ['C-01', 'Bleue'], 'B-'],
+    ['numéro fait de chiffres seulement', ['12'], ''],
+  ])('%s', (_cas, numeros, debut) => {
+    const batteries = numeros.map((numero, i) => ({ numero, cree_le: `2026-01-0${i + 1}T00:00:00.000Z` }));
+    expect(debutPropose(batteries)).toBe(debut);
+    expect(debutPropose([...batteries].reverse())).toBe(debut);
+  });
+
+  it('état illisible : son numéro est pris comme les autres', () => {
+    expect(verifierNumero('B-01', [{ id: '1', numero: 'B-01', etat: null }])?.cle).toBe('bat.numero.deja_pris');
   });
 });

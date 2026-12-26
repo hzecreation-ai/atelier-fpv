@@ -11,14 +11,16 @@ interface Props {
   droite?: ReactNode;
   /** Filet au-dessus : sur tous les rangs d'une liste sauf le premier. */
   filet?: boolean;
+  /** Rang de plusieurs lignes : plus aéré, et la partie droite reste en haut. */
+  haut?: boolean;
   onPress?: () => void;
 }
 
 /** Rang d'une longue liste, posé sur le fond de l'écran, sans carte ni chevron. */
-export function Rang({ lecture, gauche, droite, filet, onPress }: Props) {
+export function Rang({ lecture, gauche, droite, filet, haut, onPress }: Props) {
   const styles = useStyles(STYLES);
   const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
-  const style = [styles.rang, empile && styles.empile, filet && styles.filet];
+  const style = [styles.rang, haut && styles.haut, empile && styles.empile, filet && styles.filet];
   const contenu = (
     <>
       <View style={!empile && styles.gauche}>{gauche}</View>
@@ -54,6 +56,7 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       justifyContent: 'space-between',
       gap: ESPACES.esp4,
     },
+    haut: { alignItems: 'flex-start', paddingVertical: ESPACES.esp4 },
     empile: { flexDirection: 'column', alignItems: 'stretch', justifyContent: 'center', gap: ESPACES.esp1 },
     filet: { borderTopWidth: FILET, borderTopColor: couleurs.trait },
     appui: { backgroundColor: couleurs.surface2, borderRadius: RAYONS.petit },

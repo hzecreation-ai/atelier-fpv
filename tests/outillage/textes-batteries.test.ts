@@ -17,17 +17,37 @@ function aplatir(noeud: object, prefixe: string): [string, string][] {
   );
 }
 
+/** Textes sans consigne de sécurité ; ceux du 024a sont comparés à la maquette par `tests/i18n/textes-batteries.test.ts`. */
 const TEXTES_D_ECRAN = [
   'bat.fiche.bouton_cycle',
   'bat.fiche.tension_repos',
   'bat.fiche.tension_repos.erreur',
   'bat.fiche.tension_repos.unite',
+  'bat.illisible.titre',
+  'bat.liste.chargee_aujourdhui',
   'bat.liste.chargee_depuis_one',
   'bat.liste.chargee_depuis_other',
+  'bat.liste.chargee_sans_date',
+  'bat.liste.cycles_one',
+  'bat.liste.cycles_other',
+  'bat.liste.erreur',
+  'bat.liste.ligne.a11y',
+  'bat.liste.ligne.capacite.a11y_one',
+  'bat.liste.ligne.capacite.a11y_other',
+  'bat.liste.ligne.cycles.a11y_one',
+  'bat.liste.ligne.cycles.a11y_other',
+  'bat.liste.ligne.elements.a11y_one',
+  'bat.liste.ligne.elements.a11y_other',
+  'bat.liste.ligne.taux.a11y',
   'bat.liste.titre',
+  'bat.liste.tri.achat',
+  'bat.liste.tri.cycles',
+  'bat.liste.tri.etat',
   'bat.liste.vide',
   'bat.rappel.canal',
 ];
+/** Formulaire d'ajout : aucun de ses textes ne parle de sécurité. */
+const BLOCS_D_ECRAN = /^bat\.(ajout|chimie)\./;
 
 it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   const besoins = readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8');
@@ -35,7 +55,7 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   const tableau = [...section.matchAll(/^\| `(bat\.[^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(
     ([, cle, texte]) => [cle, texte.replace(/\{(\w+)\}/g, '{{$1}}')],
   );
-  expect(tableau).toHaveLength(26);
-  const textes = aplatir(fr.bat, 'bat').filter(([cle]) => !TEXTES_D_ECRAN.includes(cle));
+  expect(tableau).toHaveLength(27);
+  const textes = aplatir(fr.bat, 'bat').filter(([cle]) => !TEXTES_D_ECRAN.includes(cle) && !BLOCS_D_ECRAN.test(cle));
   expect(Object.fromEntries(textes)).toEqual(Object.fromEntries(tableau));
 });

@@ -15,7 +15,7 @@ import { Ecran } from '../composants/Ecran';
 import { Lien } from '../composants/Lien';
 import { LigneCase } from '../composants/Ligne';
 import { MessageChamp } from '../composants/MessageChamp';
-import { Rang } from '../composants/Rang';
+import { RangFerme } from '../composants/RangFerme';
 import { Texte } from '../composants/Texte';
 import { ecrireSaisie, formaterPrix, formaterUnite, insecable } from '../nombres';
 import { ChoixCategorie } from './ChoixCategorie';
@@ -362,38 +362,6 @@ export function Formulaire(props: Props) {
 
 const GRAMME = 'g';
 const EURO = '€';
-
-interface PropsRangFerme {
-  libelle: string;
-  /** Absente : « Ajouter ». */
-  valeur?: string;
-  filet?: boolean;
-  /** Libellé en second plan : la valeur compte plus que lui. */
-  discret?: boolean;
-  onPress?: () => void;
-}
-
-/** Ligne facultative repliée : un appui ouvre son champ sur place. */
-function RangFerme({ libelle, valeur, filet, discret = false, onPress }: PropsRangFerme) {
-  const { t } = useTranslation();
-  return (
-    <Rang
-      filet={filet}
-      lecture={`${libelle}, ${valeur ?? t('commun.ajouter')}`}
-      onPress={onPress}
-      gauche={<Texte couleur={discret ? 'texte2' : 'texte'}>{libelle}</Texte>}
-      droite={
-        valeur === undefined ? (
-          <Texte fort couleur="accent">
-            {t('commun.ajouter')}
-          </Texte>
-        ) : (
-          <Texte>{valeur}</Texte>
-        )
-      }
-    />
-  );
-}
 
 /** Sous une valeur corrigée : celle du catalogue, et le moyen d'y revenir. */
 function ValeurOrigine({ libelle, valeur, onRetablir }: { libelle: string; valeur: string; onRetablir: () => void }) {
