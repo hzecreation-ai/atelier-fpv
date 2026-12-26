@@ -6,6 +6,7 @@ import { SectionList, StyleSheet, View } from 'react-native';
 import { batteriesAEnlever, elementsPrevus } from '@/domaine/batteries/quad';
 import { batteriesAProposer } from '@/domaine/batteries/planche';
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
+import type { Retrait } from '@/donnees/depots/batteriesQuads';
 import { quadResolu } from '@/quads';
 import { compter, ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
 import { ErreurLecture, PasAJour } from '@/ui/catalogue/ErreurLecture';
@@ -48,12 +49,15 @@ export default function ChoisirBatteries() {
   const retourner = useRetour(lienQuad(id));
   const { etat, perime, relire } = useLecture(useCallback(() => lireBatteriesDuQuad(id), [id]));
   const [echec, setEchec] = useState(false);
-  /** Plus proposables, enlevées depuis l'ouverture : elles peuvent être recochées tant que l'écran reste ouvert. */
-  const [enlevees, setEnlevees] = useState<ReadonlySet<string>>(new Set());
+  /** Dernier retrait de chaque batterie depuis l'ouverture : il peut être défait tant que l'écran reste ouvert. */
+  const [retraits, setRetraits] = useState<ReadonlyMap<string, Retrait>>(new Map());
   const lu = typeof etat === 'object' ? etat.lu : undefined;
   const { sections, masquees, illisibles } = useMemo(() => {
     const { toutes, associees } = lu?.batteries ?? { toutes: { lignes: [], illisibles: [] }, associees: new Set<string>() };
-    const deja = batteriesAEnlever(toutes, (batterie) => associees.has(batterie) || enlevees.has(batterie));
+    const deja = batteriesAEnlever(toutes, (batterie, etat) => {
+      const retrait = retraits.get(batterie);
+      return associees.has(batterie) || (retrait?.quadId === id && retrait.etat === etat);
+    });
     const inconnues = deja.filter((ligne) => 'illisible' in ligne).length;
     const lisible = (batterie: BatterieAvecCycles, aEnlever = false): Choix => ({
       id: batterie.id,
@@ -92,16 +96,21 @@ export default function ChoisirBatteries() {
       masquees: masquees - (deja.length - inconnues),
       illisibles: toutes.illisibles.length - inconnues,
     };
-  }, [t, lu, enlevees]);
+  }, [t, id, lu, retraits]);
   if (lu === null) return <Redirect href={LISTE_QUADS} />;
 
   const basculer = async ({ id: batterieId, aEnlever }: Choix, cochee: boolean) => {
     try {
       if (!cochee) {
-        const etaitLa = await enleverBatterie(id, batterieId);
-        if (aEnlever && etaitLa) setEnlevees((avant) => new Set(avant).add(batterieId));
-      } else if (aEnlever) await remettreBatterie(id, batterieId);
-      else await associerBatterie(id, batterieId);
+        const retrait = await enleverBatterie(id, batterieId);
+        if (retrait) setRetraits((avant) => new Map(avant).set(batterieId, retrait));
+      } else {
+        const retrait = retraits.get(batterieId);
+        if (!aEnlever) await associerBatterie(id, batterieId);
+        else if (retrait?.quadId === id) await remettreBatterie(retrait);
+        // Sur le quad de nouveau : ce retrait ne compte plus.
+        setRetraits((avant) => new Map([...avant].filter(([enlevee]) => enlevee !== batterieId)));
+      }
       setEchec(false);
     } catch {
       setEchec(true);

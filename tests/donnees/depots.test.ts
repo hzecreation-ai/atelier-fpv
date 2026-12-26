@@ -391,14 +391,33 @@ describe('liens batterie-quad', () => {
     await depots.batteriesQuads.associer(b1.id, quad.id);
     expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b1, b2], illisibles: [] });
     expect(await depots.batteriesQuads.quadsDeLaBatterie(b1.id)).toEqual([quad]);
-    expect(await depots.batteriesQuads.dissocier(b1.id, quad.id)).toBe(true);
-    expect(await depots.batteriesQuads.dissocier(b1.id, quad.id)).toBe(false);
-    expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b2], illisibles: [] });
-    await depots.batteriesQuads.remettre('absente', quad.id);
-    await depots.batteriesQuads.remettre(b1.id, 'absent');
-    await depots.batteriesQuads.remettre(b2.id, quad.id);
+    expect(await depots.batteriesQuads.dissocier(b1.id, quad.id)).toEqual({ batterieId: b1.id, quadId: quad.id, etat: 'bonne' });
+    expect(await depots.batteriesQuads.dissocier(b1.id, quad.id)).toBeNull();
     expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toEqual({ lignes: [b2], illisibles: [] });
     await expect(depots.batteriesQuads.associer(b1.id, 'absent')).rejects.toThrow(/FOREIGN KEY/);
+  });
+
+  it('remet une gonflée enlevée ; redevenue bonne, aussi ; refuse si elle est à écarter dans un autre état, ou si elle est supprimée', async () => {
+    const [b] = await depots.batteries.creerSerie([batterie('AAAAAAAA', 'B-001')]);
+    const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' });
+    const { associer, dissocier, remettre, idsDuQuad } = depots.batteriesQuads;
+    const surLeQuad = async () => (await idsDuQuad(quad.id)).has(b.id);
+    await associer(b.id, quad.id);
+    const bonne = (await dissocier(b.id, quad.id))!;
+    await associer(b.id, quad.id);
+    await depots.batteries.changerEtat(b.id, 'gonflee');
+    const gonflee = (await dissocier(b.id, quad.id))!;
+    expect(gonflee.etat).toBe('gonflee');
+    expect([await remettre(bonne), await surLeQuad()]).toEqual(['refusee', false]);
+    expect([await remettre(gonflee), await remettre(gonflee), await surLeQuad()]).toEqual(['remise', 'remise', true]);
+    await dissocier(b.id, quad.id);
+    await depots.batteries.changerEtat(b.id, 'bonne', 'bat.etat.quitter_gonflee');
+    expect([await remettre(gonflee), await surLeQuad()]).toEqual(['remise', true]);
+    await dissocier(b.id, quad.id);
+    await depots.batteries.changerEtat(b.id, 'retiree');
+    expect([await remettre(gonflee), await surLeQuad()]).toEqual(['refusee', false]);
+    await depots.batteries.supprimer(b.id);
+    expect(await remettre(gonflee)).toBe('refusee');
   });
 });
 

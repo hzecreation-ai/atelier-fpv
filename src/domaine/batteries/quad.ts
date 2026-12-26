@@ -71,18 +71,19 @@ export function rangerBatteries<L extends BatterieLue, I extends { numero: strin
 
 /**
  * Déjà sur ce quad, mais plus proposables : le choix les montre pour les enlever, jamais pour les ajouter. Gonflées,
- * états illisibles, puis retirées. `surLeQuad` : associées, ou enlevées depuis l'ouverture de l'écran.
+ * états illisibles, puis retirées. `surLeQuad` : associée, ou enlevée dans cet état (`null` : illisible) depuis
+ * l'ouverture de l'écran.
  */
 export function batteriesAEnlever<L extends Pick<Batterie, 'id' | 'numero' | 'etat'>, I extends { id: string; numero: string }>(
   { lignes, illisibles }: { lignes: readonly L[]; illisibles: readonly I[] },
-  surLeQuad: (id: string) => boolean,
+  surLeQuad: (id: string, etat: Batterie['etat'] | null) => boolean,
 ): ({ batterie: L } | { illisible: I })[] {
   const enEtat = (etat: 'gonflee' | 'retiree') =>
     lignes
-      .filter((batterie) => batterie.etat === etat && surLeQuad(batterie.id))
+      .filter((batterie) => batterie.etat === etat && surLeQuad(batterie.id, etat))
       .sort(parNumero)
       .map((batterie) => ({ batterie }));
-  const inconnues = illisibles.filter(({ id }) => surLeQuad(id)).sort(parNumero);
+  const inconnues = illisibles.filter(({ id }) => surLeQuad(id, null)).sort(parNumero);
   return [...enEtat('gonflee'), ...inconnues.map((illisible) => ({ illisible })), ...enEtat('retiree')];
 }
 

@@ -1,8 +1,22 @@
 import { estProposable } from '@/domaine/batteries/etats';
-import type { EtatBatterie } from '@/domaine/modele/batterie';
+import { ETATS_BATTERIE, type EtatBatterie } from '@/domaine/modele/batterie';
 
+import type { BaseSql } from '../base';
 import { lireAvecIllisibles, lireLignes, TABLES } from '../tables';
 import type { Contexte } from './contexte';
+
+/** Lien enlevé, rendu par `dissocier`. `etat` : celui de la batterie à ce moment, `null` s'il est illisible. */
+export interface Retrait {
+  batterieId: string;
+  quadId: string;
+  etat: EtatBatterie | null;
+}
+
+/** `null` : état illisible ; `undefined` : batterie supprimée. */
+async function lireEtat(tx: BaseSql, batterieId: string): Promise<EtatBatterie | null | undefined> {
+  const [batterie] = await tx.lire<{ etat: unknown }>('SELECT etat FROM batterie WHERE id = ?', [batterieId]);
+  return batterie && (ETATS_BATTERIE.find((connu) => connu === batterie.etat) ?? null);
+}
 
 /** Quelles batteries vont avec quel quad (QUAD-4). */
 export function depotBatteriesQuads({ base }: Contexte) {
@@ -13,24 +27,29 @@ export function depotBatteriesQuads({ base }: Contexte) {
      */
     associer: (batterieId: string, quadId: string): Promise<'associee' | 'refusee'> =>
       base.transaction(async (tx) => {
-        const [batterie] = await tx.lire<{ etat: EtatBatterie }>('SELECT etat FROM batterie WHERE id = ?', [batterieId]);
-        if (!batterie || !estProposable(batterie.etat)) return 'refusee';
+        const etat = await lireEtat(tx, batterieId);
+        if (!etat || !estProposable(etat)) return 'refusee';
         await tx.executer('INSERT INTO batterie_quad (batterie_id, quad_id) VALUES (?, ?) ON CONFLICT DO NOTHING', [batterieId, quadId]);
         return 'associee';
       }),
-    /** Dit si le lien existait. La batterie, ses cycles et ses autres quads ne changent pas. */
-    dissocier: async (batterieId: string, quadId: string): Promise<boolean> =>
-      (await base.executer('DELETE FROM batterie_quad WHERE batterie_id = ? AND quad_id = ?', [batterieId, quadId])) > 0,
+    /** Rend de quoi remettre le lien, ou `null` s'il n'existait pas. La batterie, ses cycles et ses autres quads ne changent pas. */
+    dissocier: (batterieId: string, quadId: string): Promise<Retrait | null> =>
+      base.transaction(async (tx) => {
+        const etat = await lireEtat(tx, batterieId);
+        const enleves = await tx.executer('DELETE FROM batterie_quad WHERE batterie_id = ? AND quad_id = ?', [batterieId, quadId]);
+        return enleves > 0 && etat !== undefined ? { batterieId, quadId, etat } : null;
+      }),
     /**
-     * Remet un lien que `dissocier` vient d'enlever, quel que soit l'état de la batterie : ce n'est pas un ajout, qui
-     * passe par `associer`. Sans effet si la batterie ou le quad n'existe plus.
+     * Défait un retrait, même pour une gonflée : ce n'est pas un ajout, qui passe par `associer`. Refusé, sans rien écrire,
+     * si la batterie n'existe plus, ou si elle n'est plus proposable et que son état a changé depuis le retrait.
      */
-    remettre: async (batterieId: string, quadId: string): Promise<void> => {
-      await base.executer(
-        'INSERT INTO batterie_quad (batterie_id, quad_id) SELECT batterie.id, quad.id FROM batterie, quad WHERE batterie.id = ? AND quad.id = ? ON CONFLICT DO NOTHING',
-        [batterieId, quadId],
-      );
-    },
+    remettre: ({ batterieId, quadId, etat }: Retrait): Promise<'remise' | 'refusee'> =>
+      base.transaction(async (tx) => {
+        const actuel = await lireEtat(tx, batterieId);
+        if (actuel === undefined || (actuel !== etat && !(actuel && estProposable(actuel)))) return 'refusee';
+        await tx.executer('INSERT INTO batterie_quad (batterie_id, quad_id) VALUES (?, ?) ON CONFLICT DO NOTHING', [batterieId, quadId]);
+        return 'remise';
+      }),
     idsDuQuad: async (quadId: string): Promise<ReadonlySet<string>> =>
       new Set((await base.lire<{ id: string }>('SELECT batterie_id AS id FROM batterie_quad WHERE quad_id = ?', [quadId])).map(({ id }) => id)),
     /** Une batterie à l'état inconnu est rendue dans `illisibles` : l'écran doit la signaler. */

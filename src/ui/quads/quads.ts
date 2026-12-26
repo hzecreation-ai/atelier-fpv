@@ -2,6 +2,7 @@
 import type { AnnulationChangement, ChangementsQuad } from '@/donnees/depots/quads';
 import type { Depots } from '@/donnees/depots';
 import type { LectureBatteries } from '@/donnees/depots/batteries';
+import type { Retrait } from '@/donnees/depots/batteriesQuads';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { Lecture } from '@/donnees/tables';
 import type { LigneQuad, LigneQuadHistorique, LigneQuadPiece } from '@/donnees/types';
@@ -94,13 +95,12 @@ export async function lireBatteriesDuQuad(id: string) {
 export const associerBatterie = async (quadId: string, batterieId: string) =>
   (await ouvrirDonnees()).batteriesQuads.associer(batterieId, quadId);
 
-/** Dit si elle était sur ce quad. */
+/** Rend de quoi la remettre ; `null` : elle n'était pas sur ce quad. */
 export const enleverBatterie = async (quadId: string, batterieId: string) =>
   (await ouvrirDonnees()).batteriesQuads.dissocier(batterieId, quadId);
 
-/** Seulement pour une batterie enlevée sur le même écran, recochée avant de le quitter. */
-export const remettreBatterie = async (quadId: string, batterieId: string) =>
-  (await ouvrirDonnees()).batteriesQuads.remettre(batterieId, quadId);
+/** Pour une batterie enlevée sur le même écran, recochée avant de le quitter. */
+export const remettreBatterie = async (retrait: Retrait) => (await ouvrirDonnees()).batteriesQuads.remettre(retrait);
 
 export async function lireHistorique(id: string) {
   return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {

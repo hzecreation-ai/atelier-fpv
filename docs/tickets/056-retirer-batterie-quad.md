@@ -33,7 +33,7 @@ Références : `docs/design/maquettes-020-022-029.md` §6 et §7 ; fiche 029.
 | Textes | `quad.batteries.deja`, `.deja_aide` |
 
 - **`associer` ne change pas** : l'état est toujours relu dans la transaction, et une gonflée est refusée.
-- **`remettre` ne regarde pas l'état** : il rétablit un lien, il n'en ajoute pas. L'écran ne l'appelle que pour une batterie du groupe, dont `dissocier` a confirmé qu'elle était sur ce quad.
+- **`remettre` défait un retrait, rien d'autre** : `dissocier` rend la batterie, le quad et l'état lu en base au moment du retrait. `remettre` relit l'état dans sa transaction et refuse une gonflée, une retirée ou une illisible dont l'état n'est pas celui du retrait.
 
 **Choix du développeur (2026-12-26)**
 - **Pas de bouton « Enregistrer »** : la consigne parlait de recocher « tant que l'écran n'est pas enregistré », mais la maquette validée par le porteur enregistre chaque appui. L'écran reste ainsi ; quitter l'écran remplace l'enregistrement. L'appli fermée juste après un appui, la batterie est déjà enlevée.
@@ -43,6 +43,12 @@ Références : `docs/design/maquettes-020-022-029.md` §6 et §7 ; fiche 029.
 **Tests** : `tests/ui/batteries-quad.test.tsx`, `src/domaine/batteries/quad.test.ts`, `tests/donnees/depots.test.ts`. Un test de revue du 029 attendait la batterie absente du choix : adapté, elle est maintenant dans le groupe.
 
 **Non vérifié sur appareil.**
+
+## Corrections après la revue (2026-12-26)
+- **Remarques 1 et 2** : l'écran gardait une liste d'identifiants. Il garde maintenant le **dernier retrait** de chaque batterie, avec son quad et son état, et l'oublie quand elle est recochée. Une batterie n'est montrée décochée dans « Déjà sur ce quad » que si ce retrait vient de ce quad et de l'état actuel.
+- **Garde en base** : même si l'écran se trompe, une batterie enlevée quand elle était bonne ne peut pas être remise une fois gonflée.
+- **Effet voulu** : une gonflée enlevée, puis notée retirée écran ouvert, n'est plus proposée. Avant, elle restait recochable.
+- Les deux `it.failing` sont repassés en `it` ; trois tests ajoutés (`batteries-enlever-revue`, `depots`). Suite complète à relancer par la QA.
 
 ## Revue + QA (2026-12-26)
 **Rouge : un point important à corriger (remarque 1), quelques lignes dans `choisir.tsx`.** Le reste est vert.

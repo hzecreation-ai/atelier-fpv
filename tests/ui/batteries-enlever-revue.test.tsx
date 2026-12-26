@@ -215,8 +215,8 @@ describe('jamais d’ajout', () => {
     expect(await liees(autre)).toEqual([]);
   });
 
-  // Revue du 056, remarque 2 : `enlevees` garde les batteries du quad d'avant.
-  it.failing('même écran, adresse changée pour un autre quad : elle n’y est pas proposée', async () => {
+  // Revue du 056, remarque 2.
+  it('même écran, adresse changée pour un autre quad : elle n’y est pas proposée', async () => {
     const batterie = await creer(1);
     await lier(batterie);
     await forcerEtat(batterie, 'gonflee');
@@ -227,8 +227,8 @@ describe('jamais d’ajout', () => {
     expect(caseDe(1) === undefined).toBe(true);
   });
 
-  // Revue du 056, remarque 1 : décochée quand elle était bonne, elle reste dans `enlevees`.
-  it.failing('enlevée gonflée, redevenue bonne, cochée puis décochée, de nouveau gonflée : plus proposée', async () => {
+  // Revue du 056, remarque 1.
+  it('enlevée gonflée, redevenue bonne, cochée puis décochée, de nouveau gonflée : plus proposée', async () => {
     const batterie = await creer(1);
     await lier(batterie);
     await forcerEtat(batterie, 'gonflee');
@@ -240,6 +240,35 @@ describe('jamais d’ajout', () => {
     expect(await liees()).toEqual([batterie]);
     await cocher(1);
     expect(await liees()).toEqual([]);
+    await forcerEtat(batterie, 'gonflee');
+    await revenir();
+    expect(caseDe(1) === undefined).toBe(true);
+  });
+});
+
+describe('remise refusée par la base', () => {
+  it('enlevée gonflée, devenue retirée sans relecture : l’appui ne la remet pas, elle disparaît', async () => {
+    const batterie = await creer(1);
+    await lier(batterie);
+    await forcerEtat(batterie, 'gonflee');
+    await ouvrirChoix();
+    await cocher(1);
+    await forcerEtat(batterie, 'retiree');
+    await cocher(1);
+    expect(await liees()).toEqual([]);
+    expect(caseDe(1) === undefined).toBe(true);
+  });
+
+  it('enlevée gonflée, redevenue bonne puis cochée, lien enlevé ailleurs, de nouveau gonflée : plus proposée', async () => {
+    const batterie = await creer(1);
+    await lier(batterie);
+    await forcerEtat(batterie, 'gonflee');
+    await ouvrirChoix();
+    await cocher(1);
+    await forcerEtat(batterie, 'bonne');
+    await revenir();
+    await cocher(1);
+    await donnees.depots.batteriesQuads.dissocier(batterie, id);
     await forcerEtat(batterie, 'gonflee');
     await revenir();
     expect(caseDe(1) === undefined).toBe(true);
