@@ -2,7 +2,7 @@
 
 - Trouvés le 2026-12-25 pendant la revue + QA du 015 ; le n° 5 pendant la correction.
 - Gravité : mineur. Aucune pièce perdue, sauf le n° 2 : une pièce que « Annuler » proposait encore de remettre.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, captures validées par le porteur — **Non vérifié sur appareil**
 
 ## Constat et attendu
 | N° | Défaut | Attendu |
