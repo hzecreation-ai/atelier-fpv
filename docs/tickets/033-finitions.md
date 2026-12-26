@@ -144,3 +144,119 @@ Appareil Android, TalkBack, iPhone, CI (pas de dépôt distant). Captures faites
 - **I1** : corrigé. Texte retenu : « Un chiffre non publié reste « Donnée manquante » ; s'il est déduit, la fiche le dit. »
 - **M1** : laissé, le cas n'existe que dans une version diffusée sans le calculateur. Clos au 019 : le calculateur est visible.
 - **M2** : à vérifier à la source avant de remplir la déclaration de sécurité des données du Play Store, et avant toute publication.
+
+## Revue + QA du point 3, accessibilité (2026-12-26)
+
+**Verdict : vert, avec réserves.** Aucun défaut bloquant. Contrastes et tailles de zones conformes partout ; quatre fiches ouvertes, deux de gravité moyenne. **Non vérifié sur appareil**, ni avec TalkBack, ni sur iPhone.
+
+### Écrans et états contrôlés
+50 écrans, 120 états. Hors tableau : les quatre cadres `_layout` et `app/index.tsx`, qui renvoie au premier onglet. Chaque état est contrôlé par un test, et capturé en nuit et en terrain, à 412 police × 1 et à 320 police × 2 : 480 captures.
+
+| Fichier de `app/` | États | Lesquels |
+|---|---|---|
+| `(onglets)/atelier` | 3 | rempli ; vide ; erreur |
+| `(onglets)/batteries` | 5 | rempli, dont gonflée ; rappels coupés, tri ouvert ; menu ; vide ; erreur |
+| `(onglets)/builds` | 3 | rempli ; vide ; erreur |
+| `(onglets)/plus/index` | 1 | rempli |
+| `(onglets)/plus/a-propos` | 1 | rempli |
+| `(onglets)/plus/glossaire` | 1 | rempli |
+| `(onglets)/plus/catalogue` | 4 | rempli ; recherche ; recherche sans résultat ; pièces du pilote illisibles |
+| `(onglets)/plus/rappel` | 3 | rempli ; rappels coupés ; erreur |
+| `(onglets)/plus/sauvegarde` | 4 | rempli ; rappels coupés ; vide ; erreur |
+| `batteries/ajouter` | 4 | erreurs ; série ; abandon ; erreur |
+| `batteries/marquer/[sens]` | 3 | charger ; stocker, rien de coché ; vide |
+| `batteries/planche/index` | 2 | rempli ; vide |
+| `batteries/planche/apercu` | 2 | rempli ; vide |
+| `batteries/scanner` | 4 | viser ; autre code ; étiquette inconnue ; caméra refusée |
+| `batteries/[id]/etat` | 5 | bonne ; à surveiller ; gonflée ; gonflée, question ; illisible |
+| `batteries/[id]/index` | 6 | cycle noté ; à surveiller ; gonflée ; retirée ; menu ; gonflée, suppression |
+| `batteries/[id]/modifier` | 1 | rempli |
+| `batteries/[id]/resistance/ajouter` | 2 | erreur ; par élément |
+| `batteries/[id]/resistance/index` | 3 | mesure ouverte ; vide ; gonflée |
+| `build/[id]/ajouter/[role]` | 1 | erreurs |
+| `build/[id]/choisir/[role]` | 2 | pièce en place ; sans résultat |
+| `build/[id]/comparer/index` | 1 | rempli |
+| `build/[id]/comparer/[autre]` | 2 | alerte rouge ; incomplet |
+| `build/[id]/divers` | 2 | erreurs ; modifier |
+| `build/[id]/glossaire` | 1 | rempli |
+| `build/[id]/index` | 7 | complet ; alerte rouge ; incomplet, poussée à vérifier ; vide ; pièce introuvable ; menu ; suppression |
+| `build/[id]/origine` | 2 | complet ; incomplet |
+| `build/[id]/piece/[piece]` | 1 | corrigée |
+| `build/[id]/poussee` | 2 | erreur ; douteuse |
+| `build/[id]/resultats` | 4 | complet ; alerte rouge ; incomplet, poussée à vérifier ; vide |
+| `build/[id]/valider` | 3 | alerte rouge ; pièce introuvable ; nom manquant |
+| `catalogue/ajouter` | 1 | erreurs |
+| `catalogue/mes-pieces` | 3 | rempli ; vide ; erreur |
+| `catalogue/modifier/[id]` | 3 | pièce corrigée ; pièce du pilote ; châssis |
+| `catalogue/piece/[id]` | 2 | corrigée ; pièce du pilote |
+| `catalogue/[categorie]` | 2 | filtre ouvert ; sans résultat |
+| `demonstration` | 1 | rempli |
+| `quad/[id]/ajouter/[role]` | 1 | vide |
+| `quad/[id]/batteries/choisir` | 1 | rempli, dont gonflée |
+| `quad/[id]/batteries/index` | 1 | rempli, dont gonflée |
+| `quad/[id]/choisir/[role]` | 1 | remplacer |
+| `quad/[id]/corriger/[piece]` | 1 | erreur |
+| `quad/[id]/divers` | 2 | erreurs ; corriger |
+| `quad/[id]/historique` | 1 | rempli |
+| `quad/[id]/index` | 5 | pesé, batterie gonflée ; sans pièce ; pièce et photo abîmées ; photo ; suppression |
+| `quad/[id]/notes` | 1 | rempli |
+| `quad/[id]/pesee` | 3 | écart ; avec la batterie ; erreur |
+| `quad/[id]/piece/[piece]` | 2 | moteur ; illisible |
+| `quad/[id]/voir/[voir]` | 1 | rempli |
+| `sauvegarde/importer` | 3 | pertes ; refus ; bilan |
+
+Le registre est dans `tests/jeux/ecrans.ts`. **Un écran ajouté à `app/` sans sa ligne fait échouer `tests/ui/accessibilite.test.tsx`.**
+
+États vus seulement par d'autres tests, sans capture ici : panne de la caméra, export incomplet, série ajoutée, import en cours. « Bilan » de l'import : réussi sous Jest ; la capture montre l'échec, le navigateur n'ayant pas le dossier des photos.
+
+### Résultats
+| Sujet | Résultat |
+|---|---|
+| Contraste | conforme. Plus faible texte : 6,4:1 en nuit, 6,7:1 en terrain, pour 4,5 demandés ; icônes au-dessus de 3:1. Dessins vectoriels et image de la caméra non mesurés |
+| Zones d'appui | toutes ≥ 48 × 48. Écarts inférieurs à 8 : BUG-034 |
+| Coupé, recouvert, inaccessible | tout s'atteint en défilant, fenêtres comprises. Confirmation en police × 2 : BUG-033. Mots coupés : BUG-035, onglets : BUG-031 |
+| Couleur seule | jamais : chaque état a son icône et son mot |
+| Lecteur d'écran, d'après le rendu | nom, rôle et état partout ; icônes muettes ; texte tronqué toujours lu en entier. Détails : BUG-036 |
+
+### Corrigé dans cette passe
+- Titre manquant pour le lecteur d'écran : écrans vides, erreurs de lecture (`EtatVide`) et aperçu de planche vide. Rien ne change à l'œil.
+
+### Bloquant
+Aucun.
+
+### Important
+- **BUG-033** : à 320 et police × 2, la confirmation recouvre le compteur et « +1 cycle ».
+- **BUG-034** : zones d'appui qui se touchent, dont « Choisir » et « Retirer du build ».
+
+### Mineur
+- **BUG-035** : mots et numéros coupés en deux en police × 2.
+- **BUG-036** : groupes de choix sans nom, erreur de lecture non annoncée.
+- Écran de scan, police agrandie, après un mauvais QR code : plus de titre. Choix déjà fait, la place va à l'image. Exception inscrite dans le registre, comme l'écran de démonstration.
+- À 320 et police × 2, le crayon du nom d'un build long sort de 10 du bord. Vu dans le navigateur, probablement pas sur un téléphone : à regarder pendant l'essai.
+
+### Contre-épreuves
+Six, toutes détectées, code restauré : écran retiré du registre, titre sans rôle, zone tactile à 40, texte secondaire trop pâle, icône lue, état qui ouvre un autre écran.
+
+### Limites du contrôle automatique
+Jest ne calcule pas la mise en page : largeurs, écarts, chevauchements et mots coupés viennent des captures dans un navigateur, à refaire à la main. L'ordre de lecture et le retour du focus après une fenêtre ne sont vérifiés qu'au téléphone.
+
+### Essai sur le Galaxy S25 Ultra (15 minutes au plus)
+À préparer : une batterie chargée, une gonflée, un build complet.
+
+**1. Police et affichage au maximum, 5 min**
+- [ ] Barre du bas : « Batteries » et « Atelier » en entier (BUG-031).
+- [ ] Batterie chargée, « +1 cycle » : le compteur et le bouton restent-ils visibles sous le message noir ou blanc ? (BUG-033)
+- [ ] Plus, Sauvegarde, puis une batterie, Caractéristiques : titres coupés au milieu d'un mot ? (BUG-035)
+- [ ] Un build au nom long : crayon entier. Ses résultats : le grand rapport tient sur une ligne.
+
+**2. TalkBack, police normale, 6 min**
+- [ ] Onglet Batteries, balayer vers la droite : l'ordre suit l'écran, la gonflée est dite « Gonflée : ne plus utiliser ».
+- [ ] « +1 cycle » : le message est lu, et « Annuler » s'atteint sans se presser.
+- [ ] Menu « … », Supprimer, puis Annuler : la lecture reste dans la fenêtre, puis revient sur « … » ou tout près.
+- [ ] Ajouter une batterie, tout vider, Enregistrer : l'erreur est lue.
+- [ ] « Tri : état » ouvert : comprend-on qu'on choisit un tri ? (BUG-036)
+
+**3. Plein soleil, mode terrain, au doigt, 4 min**
+- [ ] Batteries, une fiche, les résultats d'un build : textes gris et couleurs d'état lisibles.
+- [ ] Scanner une étiquette, puis « +1 cycle », d'une seule main.
+- [ ] Toucher « Ajouter », puis la première batterie de la liste : aucun appui ne part à côté (BUG-034).

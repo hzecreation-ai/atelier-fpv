@@ -558,6 +558,15 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
 | `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |
 
+### Accessibilité de tous les écrans (ticket 033)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/accessibilite.test.tsx` | chaque écran de `app/` et ses états utiles, vraie appli, en nuit police × 1 et en terrain police × 2 : contrastes, zones de 48, noms, rôles et états, icônes muettes, titre, texte tronqué lu en entier, couleur jamais seule. `it.failing` : BUG-034 et BUG-036 |
+| `tests/ui/audit-accessibilite.ts` | les règles elles-mêmes, `auditer(racine, apparence)`, utilisables dans un autre test |
+| `tests/jeux/ecrans.ts`, `atelier-complet.ts` | registre des écrans et téléphone rempli |
+
+**Nouvel écran** : ajouter sa ligne dans `tests/jeux/ecrans.ts`, avec ses états vide, rempli, erreur et alerte. Sans elle, le premier test échoue. Jest ne calcule pas la mise en page : écarts, chevauchements et mots coupés se regardent sur captures, à 412 et à 320 police × 2.
+
 ### À propos (ticket 033a)
 | Fichier | Ce qui est vérifié |
 |---|---|

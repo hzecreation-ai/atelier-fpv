@@ -12,7 +12,7 @@ import { ECRANS, type EtatEcran } from '../jeux/ecrans';
 import reference from '../sauvegarde/reference-v1.json';
 import { auditer, SANS_TITRE } from './audit-accessibilite';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { ouvrirEcran, prechargerAppli } from './lancer-appli';
+import { ouvrirEcran, prechargerAppli, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 const mockEtat: { camera?: string; notifications?: string; fichier: string; lire?: (lu: { data: string }) => void } = { fichier: '' };
@@ -123,4 +123,29 @@ describe.each(FORMATS)('%s, largeur %i, police × %i', (apparence, width, fontSc
     },
     20_000,
   );
+});
+
+// À passer en `it` avec la correction de chaque bug.
+describe('défauts connus', () => {
+  const etatDe = (ecran: string, nom: string) => ECRANS[ecran]!.find((etat) => etat.nom === nom)!;
+
+  it.failing('BUG-034 : « Choisir » et « Retirer du build » restent à 8 au moins l’un de l’autre, même l’un sous l’autre', async () => {
+    await montrer(etatDe('build/[id]/valider', 'pièce introuvable'), 'nuit');
+    const { rowGap, gap } = styleDe(screen.getByRole('button', { name: 'Choisir : châssis' }).parent!);
+    expect(Number(rowGap ?? gap ?? 0)).toBeGreaterThanOrEqual(8);
+  });
+
+  it.failing.each([
+    ['(onglets)/batteries', 'rappels coupés, tri ouvert'],
+    ['(onglets)/plus/index', 'rempli'],
+    ['(onglets)/plus/sauvegarde', 'rempli'],
+    ['batteries/[id]/etat', 'bonne'],
+    ['catalogue/[categorie]', 'filtre ouvert'],
+    ['catalogue/ajouter', 'erreurs'],
+  ])('BUG-036 : les choix de %s (%s) forment un groupe nommé', async (ecran, nom) => {
+    await montrer(etatDe(ecran, nom), 'nuit');
+    const groupes = screen.root!.queryAll(({ props }) => props.accessibilityRole === 'radiogroup');
+    if (groupes.length === 0) return; // Écran mal ouvert : `it.failing` le signale.
+    expect(groupes.map(({ props }) => props.accessibilityLabel ?? '')).not.toContain('');
+  });
 });
