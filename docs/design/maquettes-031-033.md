@@ -227,7 +227,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.aucune` | même endroit, sans date | Aucune sauvegarde notée sur ce téléphone. |
 | `sauvegarde.contenu` | sous la date (PO) | Un seul fichier avec tes batteries et tes quads, leur historique, les photos de tes quads, tes builds, tes pièces et tes réglages de rappel. |
 | `sauvegarde.export.bouton` | bouton | Sauvegarder mes données |
-| `sauvegarde.export.aide` | sous le bouton | Tu choisis où l'envoyer. Garde-le ailleurs que sur ce téléphone. Il n'a pas de mot de passe : toute personne qui l'a peut le lire. |
+| `sauvegarde.export.aide` | sous le bouton | Tu choisis où l'envoyer. Garde-le ailleurs que sur ce téléphone. Il n'a pas de mot de passe : toute personne qui l'a peut lire tes données et voir les photos de tes quads. |
 | `sauvegarde.export.rien` | bouton désactivé | Rien à sauvegarder pour l'instant : ajoute d'abord une batterie, un build ou une pièce. |
 | `sauvegarde.export.en_cours` | bouton | Préparation de ta sauvegarde… |
 | `sauvegarde.export.echec` | sous le bouton (PO) | La sauvegarde n'a pas pu être créée. Tes données n'ont pas changé. Réessaie. Si ça recommence, vérifie qu'il reste de la place sur ton téléphone. |
@@ -266,7 +266,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.perte.batterie_gonflee` | pertes (PO, corrigé) | Batterie {nom}, gonflée, avec son historique. L'appli ne la connaîtra plus : ne la recharge pas et ne vole plus avec. |
 | `sauvegarde.perte.batterie_illisible` | pertes, après les gonflées (PO, ajout) | Batterie {nom}, avec son historique. L'appli n'arrive pas à lire son état : vérifie-la avant de la recharger. |
 | `sauvegarde.perte.batteries` | pertes | Batterie {noms}, avec son historique / Batteries {noms}, avec leur historique |
-| `sauvegarde.perte.quads` | pertes | Quad {noms}, avec ses pièces et son historique / Quads {noms}, avec leurs pièces et leur historique |
+| `sauvegarde.perte.quads` | pertes | Quad {noms}, avec ses pièces, son historique et sa photo / Quads {noms}, avec leurs pièces, leur historique et leurs photos |
 | `sauvegarde.perte.builds` | pertes | Build {noms} / Builds {noms} |
 | `sauvegarde.perte.pieces` | pertes | Pièce {noms} / Pièces {noms} |
 | `sauvegarde.perte.cycles` | pertes (PO) | {n} cycle noté sur les batteries que tu gardes / {n} cycles notés sur les batteries que tu gardes |

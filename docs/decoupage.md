@@ -200,6 +200,9 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **052 — Un ancien rappel ne parle plus d'une batterie écartée** (M) — Écran : non
 - US : BAT-5. Dépend de : 027b. **À terminer avant de donner l'appli à qui que ce soit d'autre que le porteur, même par Expo Go** (PO, 2026-12-26). Fiche : `docs/tickets/052-rappels-perimes.md`.
 
+**053 — Nommer les photos perdues avant un import** (S) — Écran : oui (une ligne) — **Priorité basse**
+- US : sauvegarde. Dépend de : 021, 031d. Fiche : `docs/tickets/053-photos-perdues-import.md`.
+
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
 - Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 

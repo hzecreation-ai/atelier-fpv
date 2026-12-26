@@ -9,6 +9,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { estVisible } from '@/fonctions';
+import { nettoyerPhotos, viderCachePhotos } from '@/photos';
 import { suivreOuvertures } from '@/rappels';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 import { FournisseurConfirmation } from '@/ui/Confirmation';
@@ -52,6 +53,11 @@ function Navigation() {
   }, []);
   // Sauvegardes laissées par un arrêt brutal de l'appli.
   useEffect(() => fichiersSauvegarde.nettoyer(), []);
+  // Photos retirées dont le délai d'« Annuler » n'a pas pu finir, et copies de travail.
+  useEffect(() => {
+    viderCachePhotos();
+    void nettoyerPhotos();
+  }, []);
   useEffect(() => {
     // Fond de la fenêtre, visible un instant derrière les écrans (clavier, changement d'écran).
     SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});
@@ -76,6 +82,7 @@ function Navigation() {
         </Stack.Protected>
         <Stack.Protected guard={estVisible('atelier')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="quad/[id]/index" />
+          <Stack.Screen name="quad/[id]/pesee" />
           {/* Un glissement quitterait les notes avant la fin de leur enregistrement. */}
           <Stack.Screen name="quad/[id]/notes" options={{ gestureEnabled: false }} />
           <Stack.Screen name="quad/[id]/historique" />

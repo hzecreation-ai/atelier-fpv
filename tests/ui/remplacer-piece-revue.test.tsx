@@ -216,7 +216,7 @@ it('rôle lui-même illisible : la ligne se montre, sans action, sans total', as
   await ouvrirFiche();
   expect(screen.getByText('1 pièce illisible')).toBeTruthy();
   expect(screen.queryByText(textes.remplacer.court)).toBeNull();
-  expect(lectures().find((l) => l.startsWith('Poids sans batterie'))).toContain(commun.donnee_manquante);
+  expect(lectures().find((l) => l.startsWith('Calculé,'))).toContain(commun.donnee_manquante);
 });
 
 it.each([[320, 1], [320, 2]])('%i de large, police × %i : tous les écrans du ticket ont des zones d’au moins 48', async (width, fontScale) => {
