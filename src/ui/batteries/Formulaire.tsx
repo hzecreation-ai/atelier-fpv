@@ -214,6 +214,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
           <ChampDate
             filet={filet('achat')}
             libelle={t('bat.ajout.achat')}
+            effacer={t('bat.ajout.achat_effacer')}
             jour={saisie.achat}
             onChange={(achat) => changer({ achat })}
             erreur={erreurs.get('achat')}

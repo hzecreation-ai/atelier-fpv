@@ -210,9 +210,9 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 |---|---|
 | `src/domaine/batteries/liste.test.ts` | les trois tris et leurs égalités ; durée de charge en jours du calendrier : 0, 1, 60 et 61 jours, demain, illisible |
 | `src/domaine/batteries/numeros.test.ts` | complété : début de numéro proposé, numéro d'une batterie à l'état illisible |
-| `tests/donnees/charge.test.ts` | complété : une batterie illisible garde son numéro, son code et ses cycles |
+| `tests/donnees/charge.test.ts` | complété : une batterie illisible garde son numéro, son code, sa charge et ses cycles |
 | `tests/i18n/textes-batteries.test.ts` | textes d'écran mot pour mot : maquette 024 à 028 §8.3 et `identite.md` §8 |
-| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge, lecture d'écran, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée |
+| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge (illisible comprise), lecture d'écran mot pour mot, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat choisie puis effacée, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée |
 
 Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord un texte (la confirmation), puis lire.
 

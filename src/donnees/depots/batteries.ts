@@ -25,7 +25,7 @@ export type NouvelleBatterie = Saisie<Omit<Batterie, Gere>>;
 export type ChangementsBatterie = Partial<Omit<Batterie, Gere | 'code'>>;
 export type BatterieAvecCycles = Batterie & { nombre_cycles: number };
 /** Batterie à l'état inconnu : de quoi la nommer à l'écran, et ne reprendre ni son numéro ni son code. */
-export type BatterieIllisible = LigneIllisible & Pick<BatterieAvecCycles, 'numero' | 'code' | 'cree_le' | 'nombre_cycles'>;
+export type BatterieIllisible = LigneIllisible & Pick<BatterieAvecCycles, 'numero' | 'code' | 'cree_le' | 'chargee_depuis' | 'nombre_cycles'>;
 export interface LectureBatteries {
   lignes: BatterieAvecCycles[];
   illisibles: BatterieIllisible[];
@@ -93,8 +93,8 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
       return {
         lignes,
         illisibles: illisibles.map((illisible) => {
-          const { numero, code, cree_le, nombre_cycles } = parId.get(illisible.id)!;
-          return { ...illisible, numero, code, cree_le, nombre_cycles };
+          const { numero, code, cree_le, chargee_depuis, nombre_cycles } = parId.get(illisible.id)!;
+          return { ...illisible, numero, code, cree_le, chargee_depuis, nombre_cycles };
         }),
       };
     },

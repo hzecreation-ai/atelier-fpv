@@ -170,7 +170,51 @@ describe('liste', () => {
     expect(screen.getByText(bat.illisible.texte).props.numberOfLines).toBeUndefined();
     expect(screen.queryByText(bat.etat.bonne)).toBeNull();
     expect(screen.queryByText(bat.etat['gonflee.badge'])).toBeNull();
-    expect(lignes()).toEqual([`Batterie B-01, État illisible, 0 cycle. ${bat.illisible.texte}`]);
+    // Non chargée : rien n'en est dit. Ses cycles ne sont pas affichés, donc pas lus.
+    expect(screen.queryByText(/chargée/i)).toBeNull();
+    expect(lignes()).toEqual([`Batterie B-01, État illisible. ${bat.illisible.texte}`]);
+  });
+
+  it('état illisible et encore chargée : la mention entre l’état et la consigne, sans aucune action', async () => {
+    const ilYA = (jours: number) => new Date(Date.now() - jours * JOUR_MS).toISOString();
+    const cas: [string, string, string][] = [
+      ['B-01', ilYA(4), 'Chargée depuis 4 jours'],
+      ['B-02', 'hier soir', bat.liste.chargee_sans_date],
+      ['B-03', ilYA(-2), bat.liste.chargee_sans_date],
+      ['B-04', ilYA(62), bat.liste.chargee_sans_date],
+    ];
+    for (const [numero, date] of cas) {
+      const { id } = await creer(numero);
+      await forcer(id, 'chargee_depuis', date);
+      await forcer(id, 'etat', 'neuve');
+    }
+    await lancerAppli();
+    await laListe();
+    expect(lignes()).toEqual(cas.map(([numero, , charge]) => `Batterie ${numero}, État illisible, ${charge}. ${bat.illisible.texte}`));
+    for (const [numero, , charge] of cas) {
+      const ligne = within(screen.getByLabelText(new RegExp(`^Batterie ${numero},`)));
+      expect(ligne.getAllByText(/./).map((texte) => texte.props.children)).toEqual([numero, bat.illisible.titre, charge, bat.illisible.texte]);
+      expect(ligne.queryByRole('button')).toBeNull();
+    }
+  });
+
+  it('lecture d’écran : tout ce qui est affiché, l’état et la charge d’abord, rien pour une partie absente', async () => {
+    const nom = 'Une, , batterie au nom vraiment très long '.repeat(4).trim();
+    const cas: [string, Partial<NouvelleBatterie>, EtatBatterie, number, string][] = [
+      ['B-05', { nom: 'Verte' }, 'bonne', 31, 'Bonne, Chargée, date à vérifier, Verte, 6 éléments, 1\u202f300 milliampères-heures, taux de décharge 160 C, 31 cycles'],
+      ['B-04', {}, 'a_surveiller', 86, 'À surveiller, 6 éléments, 1\u202f300 milliampères-heures, taux de décharge 160 C, 86 cycles'],
+      ['B-09', { c: null }, 'bonne', 1, 'Bonne, 6 éléments, 1\u202f300 milliampères-heures, 1 cycle'],
+      ['B-03', { nom, s: 1, capacite_mah: 1_000_000, c: null }, 'gonflee', 0, `Gonflée : ne plus utiliser, ${nom}, 1 élément, 1\u202f000\u202f000 milliampères-heures, 0 cycle`],
+    ];
+    for (const [numero, plus, etat, cycles] of cas) {
+      const { id } = await creer(numero, plus);
+      if (etat !== 'bonne') await donnees.depots.batteries.changerEtat(id, etat);
+      await ajouterCycles(id, cycles);
+      if (numero === 'B-05') await forcer(id, 'chargee_depuis', 'hier soir');
+    }
+    await lancerAppli();
+    await laListe();
+    expect(lignes().sort()).toEqual(cas.map(([numero, , , , texte]) => `Batterie ${numero}, ${texte}`).sort());
   });
 
   it('charge : une durée seulement si la date est fiable', async () => {
@@ -192,9 +236,10 @@ describe('liste', () => {
     await creer('vide');
     await lancerAppli();
     await laListe();
+    const suite = '6 éléments, 1\u202f300 milliampères-heures, taux de décharge 160 C, 0 cycle';
     expect(lignes()).toEqual([
-      ...cas.map(([numero, , texte]) => `Batterie ${numero}, Bonne, ${texte}, 0 cycle`),
-      'Batterie vide, Bonne, 0 cycle',
+      ...cas.map(([numero, , texte]) => `Batterie ${numero}, Bonne, ${texte}, ${suite}`),
+      `Batterie vide, Bonne, ${suite}`,
     ]);
     for (const [numero, , texte] of cas) {
       expect(within(screen.getByLabelText(new RegExp(`^Batterie ${numero},`))).getByText(texte)).toBeTruthy();
@@ -400,6 +445,43 @@ describe('date d’achat', () => {
     await appuyer(bat.ajout.enregistrer_one);
     await confirmee();
     expect((await lister()).map((b) => b.date_achat)).toEqual([ecrireJour(aujourdhui)]);
+  });
+
+  it('« Effacer la date » : seulement si une date est choisie, même refusée ; enregistrée sans date', async () => {
+    await ouvrirEcran(AJOUT);
+    await remplir();
+    await appuyer(`${bat.ajout.achat}, ${commun.ajouter}`);
+    expect(screen.queryByText(bat.ajout.achat_effacer)).toBeNull();
+    await choisir(demain());
+    expect(screen.getByText(bat.ajout.achat_futur)).toBeTruthy();
+    expect(styleDe(await bouton(bat.ajout.achat_effacer)).minHeight).toBeGreaterThanOrEqual(48);
+
+    await appuyer(bat.ajout.achat_effacer);
+    expect(screen.queryByText(bat.ajout.achat_futur)).toBeNull();
+    expect(screen.queryByText(bat.ajout.achat_effacer)).toBeNull();
+    expect(screen.queryByTestId('calendrier')).toBeNull();
+    expect(await bouton(`${bat.ajout.achat}, ${commun.ajouter}`)).toBeTruthy();
+    await passerA(3);
+    await appuyer(enregistrerN(3));
+    await confirmee();
+    expect((await lister()).map((b) => b.date_achat)).toEqual([null, null, null]);
+  });
+
+  it('date effacée : elle ne revient pas après une fermeture de l’appli', async () => {
+    const premiere = await ouvrirEcran(AJOUT);
+    await remplir();
+    await appuyer(`${bat.ajout.achat}, ${commun.ajouter}`);
+    await choisir(new Date());
+    await changerEtatAppli('background');
+    expect(mockStockage.get(BROUILLON)).toContain(ecrireJour(new Date()));
+    await appuyer(bat.ajout.achat_effacer);
+    await changerEtatAppli('background');
+    await premiere.unmount();
+
+    await ouvrirEcran(AJOUT);
+    expect(screen.getByText(perso.brouillon)).toBeTruthy();
+    expect(await bouton(`${bat.ajout.achat}, ${commun.ajouter}`)).toBeTruthy();
+    expect(screen.queryByText(bat.ajout.achat_effacer)).toBeNull();
   });
 
   it('Android : le calendrier du téléphone s’ouvre ; sans choix, rien n’est noté', async () => {
