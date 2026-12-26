@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : oui (textes, et « Scanner » caché sur une liste vide) — US : 033, point 2.
 - Dépend de : 019, 023, 030 (faits). Suite : 058 (glossaire).
-- Statut : en revue (branche `feature/057-textes-premiere-version`) — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Appliquer la relecture des textes faite par le PO pour le 033 : ce qui est obligatoire avant la première version, et le confort.
