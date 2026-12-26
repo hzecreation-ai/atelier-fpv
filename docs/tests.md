@@ -386,7 +386,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Hélices des essais et fils courts (ticket 050)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-helices-fil-court-050.test.ts` | T5143S et ses 17 essais ; rapport et courant calculés à la main ; essai le plus faible retenu entre hélices de mêmes dimensions ; six moteurs pesés avec des fils courts : valeurs, réserve, données volontairement absentes |
+| `tests/domaine/catalogue-helices-fil-court-050.test.ts` | T5143S et ses 17 essais ; rapport et courant calculés à la main ; essai le plus faible retenu entre hélices de mêmes dimensions ; six moteurs pesés avec des fils courts : valeurs, réserve, données volontairement absentes ; Wasp Major V2 sans essai ni courant ; aucun moteur avec deux tensions calculées l'une d'après l'autre ; Datura en 5 pouces 4S : KV rouge |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |

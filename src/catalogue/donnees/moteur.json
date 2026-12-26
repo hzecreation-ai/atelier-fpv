@@ -3565,7 +3565,7 @@
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f60prov-lv-fpv-motor.html",
         "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html", "https://hqprop.com/hq-racing-prop-r35v2-2cw2ccw-poly-carbonate-p0399.html"],
-        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. « HQR 35-3 » rapprochée de la HQProp Racing R35 V2 5.1x3.5x3. Essais T5146-3 et T5147-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. « HQR 35-3 » rapprochée de la HQProp Racing R35 V2 5.1x3.5x3 ; version non précisée par T-Motor. Essais T5146-3 et T5147-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
@@ -3613,7 +3613,7 @@
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f60prov-lv-fpv-motor.html",
         "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html", "https://hqprop.com/hq-racing-prop-r35v2-2cw2ccw-poly-carbonate-p0399.html"],
-        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. « HQR 35-3 » rapprochée de la HQProp Racing R35 V2 5.1x3.5x3. Essais T5146-3 et T5147-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. « HQR 35-3 » rapprochée de la HQProp Racing R35 V2 5.1x3.5x3 ; version non précisée par T-Motor. Essais T5146-3 et T5147-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
@@ -5142,36 +5142,14 @@
       "caracteristiques": {
         "kv": 1980,
         "entraxe_mm": [16, 16],
-        "courant_max_a": 55.7,
         "s_min": 5,
-        "s_max": 6,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
-            "s": 5,
-            "tension_v": 21,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 667, "courant_a": 9.7 },
-              { "gaz_pct": 100, "poussee_g": 1645, "courant_a": 47.5 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
-            "s": 6,
-            "tension_v": 24,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 760, "courant_a": 11.1 },
-              { "gaz_pct": 100, "poussee_g": 1879, "courant_a": 54.3 }
-            ]
-          }
-        ]
+        "s_max": 6
       },
       "source": {
         "type": "boutique",
         "url": "https://www.rotorama.com/product/rcinpower-wasp-major-v2-22-6-6-6-1980kv",
-        "urls_complementaires": ["https://www.rotorama.cz/cms/assets/docs/cd2d38578fdc02d4ac281af6c99ad5ab/23814-0/wasp-major-v2-22.6-6.6-1980.jpg", "https://www.rcinpower.com/G-SERIES/67.html", "https://newbeedrone.com/products/rcinpower-wasp-major-v2-22-6-6-6-1980kv-gold-gun-metal", "https://pyrodrone.com/products/gemfan-hurricane-mck-edition-v2-51466-durable-tri-blade-5-prop-2cw-2ccw"],
-        "remarque": "Poids avec câbles complets, publié par deux boutiques ; le fabricant donne 29,5 g avec 3 cm de fil. Stator de 22,6 x 6,6 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Courant maximal annoncé pour 5 s (« Max Current(5S) », essai de 5 s à plein gaz). tension_v : tension relevée au point 100 %.",
-        "reserves": ["courant_bref"],
+        "urls_complementaires": ["https://www.rotorama.cz/cms/assets/docs/cd2d38578fdc02d4ac281af6c99ad5ab/23814-0/wasp-major-v2-22.6-6.6-1980.jpg", "https://www.rcinpower.com/G-SERIES/67.html", "https://newbeedrone.com/products/rcinpower-wasp-major-v2-22-6-6-6-1980kv-gold-gun-metal"],
+        "remarque": "Poids avec câbles complets, publié par deux boutiques ; le fabricant donne 29,5 g avec 3 cm de fil. Stator de 22,6 x 6,6 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Essais et courant maximal non saisis : les valeurs à 21 V et à 24 V sont proportionnelles, comme celles du 2100KV, donc une partie au moins est calculée.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -7532,7 +7510,7 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/xing-1303-5000kv-fpv-micro-motor-pro1292",
-        "remarque": "Poids avec des fils courts, longueur non chiffrée. Taille de quad non annoncée (« 3~4S brushless whoop drone ») : classé comme le Flash 1303.5 et le Sub250 1304. Essais publiés seulement en image.",
+        "remarque": "Poids de 6,5 g fils compris, des fils courts, longueur non chiffrée ; la description de la page dit 6 g. Taille de quad non annoncée (« 3~4S brushless whoop drone ») : classé comme le F1303 5000KV, le Flash 1303.5 et le SPEEDX2 1303.5 5500KV. Essais publiés seulement en image.",
         "reserves": ["poids_fil_court"],
         "verifie_le": "2026-12-25"
       }

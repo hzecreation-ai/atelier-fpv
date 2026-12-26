@@ -54,7 +54,6 @@ it.each<[string, number, [number, number, number][]]>([
   ['iflight-vyro-2208-1950kv', 39, [[6, 5733, 138.89], [6, 5165, 132.16]]],
   ['deepspace-aether-2207-3-1960kv', 35.6, [[7, 7042.3, 121], [8, 8756.8, 159.8]]],
   ['vci-spark-2306-5-1950kv', 32.2, [[8, 7272, 141.39], [8, 7318, 128.62], [8, 7588, 138.91]]],
-  ['rcinpower-wasp-major-v2-22-6-6-6-1980kv', 33, [[2, 2312, 57.2], [2, 2639, 65.4]]],
   ['geprc-speedx2-2207-2050kv', 32.4, [[2, 3352, 67.3]]],
   // Ticket 050 : essais avec la T5143S, les Gemfan Freestyle 3S et 4S et la HQ R36.
   ['t-motor-p2207-v3-1750kv', 34.2, [[5, 4602.6, 86.4]]],
@@ -105,6 +104,7 @@ it.each([
   'iflight-xing2-2207-black-2050kv', // tableaux identiques à ceux du R5, retirés
   'geprc-speedx2-2207-1960kv',
   'geprc-speedx2-2407e-1750kv',
+  'rcinpower-wasp-major-v2-22-6-6-6-1980kv', // essais en partie calculés, retirés au 050
 ])('%s, sans tableau pour la 51466 : poussée manquante, temps de vol par le repli', (nom) => {
   const build = quad(nom, GF_51466);
   expect(rapportPousseePoids(build)).toMatchObject({ qualite: 'manquante' });
@@ -138,6 +138,7 @@ it.each([
   'iflight-r5-2207-2050kv',
   'iflight-xing2-2207-black-2050kv',
   'geprc-speedx2-2407e-1750kv',
+  'rcinpower-wasp-major-v2-22-6-6-6-1980kv', // essais en partie calculés, retirés au 050
 ])('%s, sans courant maximal ni tableau : ESC et batterie non vérifiés', (nom) => {
   expect(niveaux(quad(nom, GF_51466))).toMatchObject({ esc: 'non_verifie', decharge: 'non_verifie' });
 });
