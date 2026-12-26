@@ -1,7 +1,7 @@
 /** Cas limites de « Composer un build » (ticket 015), ajoutés à la revue : gestes pressés, retours, échecs. */
 import { router } from 'expo-router';
 import { act, fireEvent, screen } from 'expo-router/testing-library';
-import { Dimensions } from 'react-native';
+import { BackHandler, Dimensions } from 'react-native';
 
 import * as chargeur from '@/catalogue/chargeur';
 import { fichierFictif, pieceMinimale } from '@/catalogue/pieces-de-test';
@@ -103,8 +103,8 @@ describe('gestes pressés', () => {
     expect(screen.queryByText(textes.choix.titre.esc)).toBeNull();
   });
 
-  // Défaut 1 de la revue du 015 : retirer `.failing` une fois corrigé.
-  it.failing('retour du téléphone pendant l’enregistrement d’un choix : on reste sur le build, la pièce y est', async () => {
+  // BUG-015, 1.
+  it('retour du téléphone pendant l’enregistrement d’un choix : on reste sur le build, la pièce y est', async () => {
     const id = await creer('A', ['esc', 'esc-1']);
     await ouvrirDepuisListe('A');
     await appuyer(/^ESC, Quatuor/);
@@ -115,6 +115,51 @@ describe('gestes pressés', () => {
     await finir();
     expect(await bouton(/^ESC, Quintette/)).toBeTruthy();
     expect(await lignesDe(id)).toEqual(['esc-2']);
+  });
+
+  it('même retour depuis la fiche ouverte pendant le choix : le choix reste, la pièce y est marquée', async () => {
+    const id = await creer('A', ['esc', 'esc-1']);
+    await ouvrirDepuisListe('A');
+    await appuyer(/^ESC, Quatuor/);
+    await appuyer('Voir la fiche de Quintette');
+    const finir = poseLente();
+    await appuyer(textes.choix.valider);
+    await act(async () => router.back());
+    await finir();
+    expect(await bouton(/^Quintette, .*Dans ce build$/)).toBeTruthy();
+    expect(await lignesDe(id)).toEqual(['esc-2']);
+  });
+
+  it('même retour pendant l’ajout d’un divers ou d’une pièce : on reste sur le build', async () => {
+    const id = await creer('A', ['esc', 'esc-1']);
+    await ouvrirDepuisListe('A');
+    await appuyer(/^Ajouter un divers/);
+    await fireEvent.changeText(await screen.findByLabelText(perso.champ.nom), 'Sangle');
+    await fireEvent.changeText(screen.getByLabelText(`${textes.divers.poids}, g`), '6');
+    const finir = poseLente();
+    await appuyer(textes.divers.valider);
+    await act(async () => router.back());
+    await finir();
+    expect(await bouton('Divers, Sangle, 6 grammes')).toBeTruthy();
+
+    await fireEvent.press(await bouton(`Choisir : ${cal.role.camera}`));
+    await appuyer(textes.choix.ma_piece);
+    await fireEvent.changeText(await screen.findByLabelText(perso.champ.nom), 'Œil');
+    await fireEvent.changeText(screen.getByLabelText(`${cat.poids.unite}, g`), '5');
+    let finirAjout = () => {};
+    const vraie = donnees.depots.enTransaction;
+    jest.spyOn(donnees.depots, 'enTransaction').mockImplementationOnce(async (operation) => {
+      await new Promise<void>((resolve) => (finirAjout = resolve));
+      return vraie(operation);
+    });
+    await appuyer(perso.enregistrer);
+    await act(async () => {
+      router.back();
+      router.back();
+    });
+    await act(async () => finirAjout());
+    expect(await bouton(/^Caméra, Œil/)).toBeTruthy();
+    expect(await lignesDe(id)).toHaveLength(3);
   });
 
   it('build neuf quitté aussitôt après un choix : gardé, avec sa pièce', async () => {
@@ -156,8 +201,38 @@ describe('« Annuler » depuis la liste', () => {
     expect(await lignesDe(id)).toEqual(['esc-1']);
   });
 
-  // Défaut 2 de la revue du 015 : retirer `.failing` une fois corrigé.
-  it.failing('la seule pièce d’un build neuf, retirée puis build quitté : « Annuler » ne finit pas en erreur', async () => {
+  // BUG-015, 3.
+  it('un retrait : la ligne du build se met à jour aussitôt', async () => {
+    await creer('A', ['chassis', 'chassis-1'], ['moteur', 'moteur-1'], ['helice', 'helice-1'], ['batterie', 'batterie-1'], ['esc', 'esc-1']);
+    await ouvrirDepuisListe('A');
+    await appuyer(/^ESC, Quatuor/);
+    await appuyer(textes.choix.retirer.esc);
+    await choisirEsc();
+    await appuyer(cal.liste.titre);
+    await bouton(/^A, .*À choisir : 5.pièces$/);
+    await appuyer(commun.annuler);
+    expect(await bouton(/^A, .*À choisir : FC, caméra, VTX, récepteur$/)).toBeTruthy();
+  });
+
+  it('puis « Nouveau build » aussitôt : le build neuf n’est pas effacé par la mise à jour de la liste', async () => {
+    await creer('A', ['esc', 'esc-1']);
+    await ouvrirDepuisListe('A');
+    await appuyer(/^ESC, Quatuor/);
+    await appuyer(/^Quintette/);
+    await bouton(/^ESC, Quintette/);
+    await appuyer(cal.liste.titre);
+    await bouton(/^A,/);
+    const [annuler, nouveau] = [await bouton(commun.annuler), await bouton(textes.nouveau)];
+    await act(async () => {
+      annuler.props.onClick();
+      nouveau.props.onClick();
+    });
+    await choisirEsc();
+    expect(await builds()).toHaveLength(2);
+  });
+
+  // BUG-015, 2.
+  it('la seule pièce d’un build neuf, retirée puis build quitté : « Annuler » ne finit pas en erreur', async () => {
     await ouvrirEcran('/builds');
     await appuyer(textes.nouveau);
     await fireEvent.press(await choisirEsc());
@@ -171,6 +246,26 @@ describe('« Annuler » depuis la liste', () => {
     if (annuler) await fireEvent.press(annuler);
     await act(async () => {});
     expect(screen.queryByText(commun.erreur_enregistrement)).toBeNull();
+    // Le build revient avec sa pièce, et s'ouvre.
+    await appuyer(/^Build du /);
+    expect(await bouton(/^ESC, Quatuor/)).toBeTruthy();
+    expect(await builds()).toHaveLength(1);
+  });
+
+  it('un build supprimé par le pilote ne revient pas', async () => {
+    await creer('A', ['esc', 'esc-1']);
+    await ouvrirDepuisListe('A');
+    await appuyer(/^ESC, Quatuor/);
+    await appuyer(textes.choix.retirer.esc);
+    await choisirEsc();
+    await appuyer(textes.menu.a11y);
+    await appuyer(textes.menu.supprimer);
+    await appuyer(textes.menu.supprimer);
+    await screen.findByText(cal.liste.vide);
+    const annuler = screen.queryByRole('button', { name: commun.annuler });
+    if (annuler) await fireEvent.press(annuler);
+    await act(async () => {});
+    expect(await builds()).toEqual([]);
   });
 });
 
@@ -233,5 +328,197 @@ describe('rien de bon à la place d’un manque', () => {
     await bouton(`ESC, ${textes.piece.introuvable}`);
     expect(await screen.findByText('À choisir : ESC')).toBeTruthy();
     expect(screen.queryByText(textes.pieces_choisies)).toBeNull();
+  });
+});
+
+// BUG-015, 5.
+describe('autre geste pendant « Supprimer » ou « Dupliquer »', () => {
+  /** Retient l'écriture jusqu'à `finir()`. */
+  function lente(methode: 'supprimer' | 'dupliquer') {
+    const vraie = donnees.depots.builds[methode] as (...args: string[]) => Promise<never>;
+    let finir = () => {};
+    const attente = new Promise<void>((resolve) => (finir = resolve));
+    jest.spyOn(donnees.depots.builds, methode).mockImplementation(async (...args: string[]) => {
+      await attente;
+      return vraie(...args);
+    });
+    return () => act(async () => finir());
+  }
+  async function supprimer() {
+    await appuyer(textes.menu.a11y);
+    await appuyer(textes.menu.supprimer);
+    await appuyer(textes.menu.supprimer);
+  }
+  async function dupliquer() {
+    await appuyer(textes.menu.a11y);
+    await appuyer(textes.menu.dupliquer);
+  }
+  const surListe = async () => {
+    expect(await bouton(textes.nouveau)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: textes.menu.a11y })).toBeNull();
+  };
+  beforeEach(async () => {
+    await creer('A', ['esc', 'esc-1']);
+    await creer('B', ['esc', 'esc-1']);
+  });
+
+  it('retour pendant « Supprimer » : on reste sur la liste, sans le build', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('supprimer');
+    await supprimer();
+    await act(async () => router.back());
+    await bouton(/^A,/);
+    await finir();
+    await surListe();
+    expect(await bouton(/^B,/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^A,/ })).toBeNull();
+  });
+
+  it('retour, puis autre build ouvert pendant « Supprimer » : il reste ouvert', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('supprimer');
+    await supprimer();
+    await act(async () => router.back());
+    await appuyer(/^B,/);
+    await screen.findByRole('header', { name: 'B' });
+    await finir();
+    expect(await screen.findByRole('header', { name: 'B' })).toBeTruthy();
+    expect(await bouton(textes.menu.a11y)).toBeTruthy();
+  });
+
+  it('choix ouvert pendant « Supprimer » : retour à la liste, jamais au build supprimé', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('supprimer');
+    await supprimer();
+    await appuyer(/^ESC, Quatuor/);
+    await screen.findByRole('header', { name: textes.choix.titre.esc });
+    await finir();
+    await surListe();
+    expect(screen.queryByRole('button', { name: /^A,/ })).toBeNull();
+  });
+
+  it('build ouvert par un lien, puis supprimé : la liste', async () => {
+    const [{ id }] = await builds();
+    await ouvrirEcran(`/build/${id}`);
+    await supprimer();
+    await surListe();
+  });
+
+  it('retour pendant « Dupliquer » : on reste sur la liste, avec la copie', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('dupliquer');
+    await dupliquer();
+    await act(async () => router.back());
+    await bouton(/^A,/);
+    await finir();
+    await surListe();
+    expect(await bouton(/^A \(copie\),/)).toBeTruthy();
+    expect(await builds()).toHaveLength(3);
+  });
+
+  it('choix ouvert pendant « Dupliquer » : il reste ouvert, la copie est enregistrée', async () => {
+    await ouvrirDepuisListe('A');
+    const finir = lente('dupliquer');
+    await dupliquer();
+    await appuyer(/^ESC, Quatuor/);
+    await screen.findByRole('header', { name: textes.choix.titre.esc });
+    await finir();
+    expect(await screen.findByRole('header', { name: textes.choix.titre.esc })).toBeTruthy();
+    expect(await builds()).toHaveLength(3);
+    await appuyer(commun.annuler);
+    expect(await screen.findByRole('header', { name: 'A' })).toBeTruthy();
+    // Le menu marche encore.
+    await dupliquer();
+    expect(await screen.findByRole('header', { name: 'A (copie)' })).toBeTruthy();
+  });
+});
+
+// BUG-015, 4.
+describe('fermer un divers', () => {
+  const nom = () => screen.getByLabelText(perso.champ.nom);
+  const poids = () => screen.getByLabelText(`${textes.divers.poids}, g`);
+  const question = () => screen.queryByText(perso.abandon);
+  let retourAndroid: () => Promise<void>;
+  beforeEach(() => {
+    let ecoute: (() => unknown) | undefined;
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_, action) => {
+      ecoute = action as unknown as typeof ecoute;
+      return { remove: () => {} };
+    });
+    retourAndroid = () => act(async () => void ecoute?.());
+  });
+  async function ouvrirDivers() {
+    const id = await creer('A');
+    await donnees.depots.builds.poserPiece(id, { role: 'divers', libelle_divers: 'Sangle', poids_divers_g: 6, quantite: 1 });
+    await ouvrirDepuisListe('A');
+    await appuyer('Divers, Sangle, 6 grammes');
+    await screen.findByRole('header', { name: textes.divers.modifier });
+    return id;
+  }
+  const FERMETURES: [string, () => Promise<unknown>][] = [
+    ['la croix', () => appuyer(commun.annuler)],
+    ['le retour d’Android', () => retourAndroid()],
+  ];
+
+  it.each(FERMETURES)('%s, rien de changé : fermé sans question, nouveau ou existant', async (_, fermer) => {
+    await ouvrirDivers();
+    await fireEvent.changeText(nom(), 'Autre');
+    await fireEvent.changeText(nom(), 'Sangle');
+    await fermer();
+    expect(question()).toBeNull();
+    await appuyer(/^Ajouter un divers/);
+    await screen.findByRole('header', { name: textes.divers.ajouter });
+    await fermer();
+    expect(question()).toBeNull();
+    expect(await bouton(textes.menu.a11y)).toBeTruthy();
+  });
+
+  it.each(FERMETURES)('%s, nom ou poids changé : question ; « Continuer » garde tout, « Abandonner » n’écrit rien', async (_, fermer) => {
+    const id = await ouvrirDivers();
+    const avant = await donnees.depots.builds.listerPieces(id);
+    await fireEvent.changeText(poids(), '8,');
+    await fermer();
+    expect(question()).toBeTruthy();
+    await appuyer(perso['abandon.non']);
+    expect(question()).toBeNull();
+    expect([nom().props.value, poids().props.value]).toEqual(['Sangle', '8,']);
+    await fireEvent.changeText(poids(), '6');
+    await fireEvent.changeText(nom(), 'Vis');
+    await fermer();
+    await appuyer(perso['abandon.oui']);
+    expect(await bouton('Divers, Sangle, 6 grammes')).toBeTruthy();
+    expect(await donnees.depots.builds.listerPieces(id)).toEqual(avant);
+  });
+
+  it('« Enregistrer » et « Retirer » : pas de question, même avec un retour pendant l’écriture', async () => {
+    const id = await ouvrirDivers();
+    await fireEvent.changeText(nom(), 'Vis');
+    let finir = () => {};
+    const vraie = donnees.depots.builds.modifierPiece;
+    jest.spyOn(donnees.depots.builds, 'modifierPiece').mockImplementationOnce(async (...args) => {
+      await new Promise<void>((resolve) => (finir = resolve));
+      return vraie(...args);
+    });
+    await appuyer(textes.divers.enregistrer);
+    await retourAndroid();
+    expect(question()).toBeNull();
+    await act(async () => finir());
+    await appuyer('Divers, Vis, 6 grammes');
+    await fireEvent.changeText(await screen.findByLabelText(perso.champ.nom), 'Écrou');
+    await appuyer(textes.divers.retirer);
+    await bouton(/^Ajouter un divers/);
+    expect(question()).toBeNull();
+    expect(await donnees.depots.builds.listerPieces(id)).toEqual([]);
+  });
+
+  it('échec d’enregistrement : la croix marche de nouveau, avec la question', async () => {
+    await ouvrirDivers();
+    await fireEvent.changeText(nom(), 'Vis');
+    mettreEnPanne();
+    await appuyer(textes.divers.enregistrer);
+    await screen.findByText(commun.erreur_enregistrement);
+    mettreEnPanne(false);
+    await appuyer(commun.annuler);
+    expect(question()).toBeTruthy();
   });
 });

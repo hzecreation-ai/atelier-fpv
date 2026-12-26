@@ -30,9 +30,12 @@ export function depotBuilds({ base, nouvelId, maintenant }: Contexte) {
     async supprimer(id: string): Promise<void> {
       await base.executer('DELETE FROM build WHERE id = ?', [id]);
     },
-    /** Efface un build quitté sans rien dedans et sans autre nom que `nom` ; sinon, ne fait rien. */
-    async supprimerSiVide(id: string, nom: string): Promise<void> {
-      await base.executer(`DELETE FROM build WHERE id = ? AND nom = ? AND ${SANS_LIGNE}`, [id, nom]);
+    /** Efface un build quitté sans rien dedans et sans autre nom que `nom` ; sinon, ne fait rien et rend `false`. */
+    supprimerSiVide: async (id: string, nom: string): Promise<boolean> =>
+      (await base.executer(`DELETE FROM build WHERE id = ? AND nom = ? AND ${SANS_LIGNE}`, [id, nom])) > 0,
+    /** Remet un build effacé, tel qu'il était : identifiant et dates compris. */
+    async remettre(build: LigneBuild): Promise<void> {
+      await inserer(base, TABLES.build, build);
     },
     /** Builds créés puis jamais touchés : l'appli s'est arrêtée avant que leur écran ne les efface. */
     async supprimerJamaisTouches(): Promise<void> {
