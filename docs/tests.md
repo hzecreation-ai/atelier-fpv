@@ -371,3 +371,12 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038), essais seulement à moins de S (BUG-008), hélice plus gourmande (BUG-007) ; échoue si un cas prévu n'est pas atteint |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.
+
+### Résultats du build (ticket 016)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/resultats.test.tsx` | vraie appli : résumé, builds de la maquette, style de vol, manques, prix, poussée saisie, explications, version diffusée, zones tactiles |
+| `tests/ui/resultats-revue.test.tsx` | trois builds recalculés à la main (whoop, 3,5 et 5 pouces) dans les trois styles et sur les trois écrans ; saisies difficiles ; double appui et retour pendant une écriture ; pièce absente ou introuvable : aucun chiffre |
+| `tests/ui/bloc-temps.test.tsx`, `src/ui/builds/resultats.test.ts` | textes à la place du temps ; arrondis du temps et du rapport ; ce qui est cité |
+| `src/domaine/calcul/poussee-douteuse.test.ts` | seuils de l'avertissement sur une poussée saisie |
+| `tests/i18n/textes-resultats.test.ts` | textes du PO mot pour mot |

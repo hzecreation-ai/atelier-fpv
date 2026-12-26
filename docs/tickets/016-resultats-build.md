@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-2, CAL-3, CAL-4 (parent P1)
 - Dépend de : 015, **046** (contexte d'une poussée saisie), 002, 003, 038, 040. À passer avant 017 et 018.
-- Statut : en revue
+- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
 
 ## But
 Savoir vite si le build tient la route : poussée/poids, temps de vol, poids, prix, sans croire à un chiffre plus précis qu'il n'est.
@@ -125,3 +125,41 @@ Résultat, réponses du PO comprises : 120 suites, 5 157 tests réussis ; types 
 - Les guillemets peuvent passer seuls à la ligne en police agrandie, comme dans toute l'appli (déjà noté au 015).
 - La confirmation à la fermeture de « Divers », demandée par le PO le même jour, relève du 015 : pas faite ici.
 - Captures dans un navigateur, nuit et terrain, à 412, 360 et 320, et en police × 2 à 412 et 320.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Relu : 721c7eb et les réponses du PO (5be809b), réunis avec `develop`, 046 et 047.
+
+| Contrôle | Résultat |
+|---|---|
+| Tests | 123 suites, 5 395 tests verts, dont 23 ajoutés par la QA (`tests/ui/resultats-revue.test.tsx`) |
+| Types, lint, export Android + iOS, `expo-doctor` | verts (20/20) |
+
+**Chiffres recalculés hors du code de l'appli**, avec les seules données du catalogue et `docs/besoins.md` §7. Résumé, résultats et explications affichent ces valeurs :
+
+| Build, sans divers | Rapport | Poids avec / sans batterie | Vol calme | Freestyle | Course |
+|---|---|---|---|---|---|
+| Whoop 65 mm, BetaFPV 0702 Racing 2026 (041-9) | 6,7:1 | 21,3 / 14,5 g | 3 min 10 à 9 min 40 | 1 min 50 à 5 min 40 | 1 min 10 à 3 min 50 |
+| 3,5 pouces 4S, T-Motor F1404 2900KV | 6,2:1 | 225,7 / 165,7 g | 6 min à 10 min 20 | 3 min 30 à 6 min 10 | 2 min 20 à 4 min 10 |
+| 5 pouces 6S, XING2 2207 1855KV | 12,7:1 | 532,2 / 329,2 g | 7 min 40 à 13 min 20 | 4 min 30 à 8 min | 3 min à 5 min 20 |
+
+**Vérifié aussi**
+- Moteur, hélice ou batterie introuvable ou absent, châssis absent : quatre fois « Donnée manquante », aucun chiffre, même avec une poussée saisie ; la pièce est citée une fois.
+- Poussée saisie : virgule, point, espace, 0, négatif, texte, valeur énorme, total des quatre ; changement de moteur, d'hélice et de S ; même S avec une autre batterie, sans avis ; « La garder », « Retirer ma valeur ».
+- Double appui et retour pendant une écriture : une seule fermeture, l'écran et la base disent le même style.
+- Fichiers communs : `libelle` et `valeur` facultatifs dans `ControleSegmente`, seul autre usage (démonstration) inchangé ; `nombres.ts` garde ses formats, `saisie.ts` ne fait qu'exporter, `jetons.ts` et `parametres.ts` ne font qu'ajouter.
+- Écrans cachés en version diffusée. Textes de sécurité et textes du PO mot pour mot.
+
+**Contre-épreuves** : 11, toutes suivies d'un échec attendu, code rétabli. Arrondi du temps, sécurité retirée, décimales du rapport, total des moteurs, retour non gardé, seuil de l'avertissement, borne des explications, manques répétés, style non relu, garde de version diffusée, nom du groupe des styles. Une première tentative sur la garde visait la page de démonstration, sans effet ; refaite sur la bonne.
+
+**Corrigé dans la passe** (commits séparés)
+- `BlocRapport.tsx` écrivait lui-même la clé `cal.poussee.manquante`. Il affiche maintenant le texte rendu par le moteur : sinon, le texte du 048 sur les hélices de vol 3D ne serait jamais apparu sur cet écran.
+- Menu « … » retiré des écrans de résultats de la planche.
+- Section 016 ajoutée à `docs/tests.md`, elle manquait.
+
+**Remarques** : aucune bloquante ni importante.
+- Mineur, pour le PO : de 0,95 à moins de 1, le rapport s'écrit « 1,0:1 » alors que le texte du temps dit que le quad ne pourrait pas décoller. L'étiquette « Insuffisant » reste juste. Proposition : une décimale de plus sous 1, « 0,97:1 ».
+
+**À vérifier à la fusion du 048** : hélice 3D et essai classique, l'écran doit montrer `cal.poussee.manquante_3d`. Aucun test ne le couvre ici, la clé n'existe pas encore sur cette branche.
+
+**Non vérifié** : Galaxy S25 Ultra (tous les critères de la liste ci-dessus), TalkBack, clavier ouvert, plein soleil, CI. Captures : deux planches sur quatre regardées par la QA, avant les réponses du PO, sans défaut vu.
