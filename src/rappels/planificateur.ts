@@ -15,15 +15,16 @@ export interface NotificationEnPlace {
 }
 
 /** Ce que les rappels demandent au téléphone ; `planificateurExpo` dans l'appli, un faux dans les tests. */
-export interface Planificateur {
+/** `N` : ce que ce planificateur garde avec chaque notification. */
+export interface Planificateur<N = NotificationAPlanifier> {
   /**
    * Dit si un rappel peut s'afficher, sans jamais demander l'autorisation au pilote. « Non » aussi
-   * s'il a coupé les seuls rappels de batteries dans les réglages du téléphone.
+   * s'il a coupé ces seuls rappels dans les réglages du téléphone.
    */
   estAutorise(): Promise<boolean>;
   /** Toutes les notifications en attente de l'appli. */
   lister(): Promise<NotificationEnPlace[]>;
   annuler(id: string): Promise<void>;
   /** Remplace la notification en attente qui porterait le même identifiant. */
-  planifier(notification: NotificationAPlanifier): Promise<void>;
+  planifier(notification: N): Promise<void>;
 }

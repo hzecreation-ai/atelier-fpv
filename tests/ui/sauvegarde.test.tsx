@@ -4,6 +4,7 @@ import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
 import { BackHandler, Dimensions } from 'react-native';
 
 import fr from '@/i18n/fr.json';
+import * as rappelSauvegarde from '@/rappels/sauvegarde';
 import type { FichiersTelephone } from '@/sauvegarde/fichiers';
 import { fichiersExpo, fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 
@@ -41,6 +42,12 @@ let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 const appuyer = async (name: string) => fireEvent.press(await screen.findByRole('button', { name }));
 const titre = (name: string) => screen.findByRole('header', { name });
 const dateNotee = () => donnees.depots.reglages.lire('derniere_sauvegarde');
+/** Dates notées en base à chaque mise à jour du rappel demandée par un écran (ticket 032). */
+const suivreRappel = () => {
+  const lues: Promise<string | null>[] = [];
+  jest.spyOn(rappelSauvegarde, 'replanifierRappelSauvegarde').mockImplementation(async () => void lues.push(dateNotee()));
+  return () => Promise.all(lues);
+};
 const creerBatterie = () => donnees.depots.batteries.creer({ numero: 'B-01', code: 'ABCDEFG2', s: 6, capacite_mah: 1300 });
 /** Une photo notée dans la base, mais que l'appli n'a pas : sauvegarde incomplète. */
 const creerQuadSansPhoto = (nom: string) => donnees.depots.quads.creer({ nom, photo_chemin: 'photos/x.jpg' });
@@ -135,6 +142,7 @@ describe('sauvegarde complète', () => {
   });
 
   it('partage, demande si le fichier est arrivé, et note la date de création après « Oui »', async () => {
+    const rappels = suivreRappel();
     await ouvrirEcran(ADRESSE);
     await appuyer(exp.bouton);
     expect(await titre(exp.arrivee_titre)).toBeTruthy();
@@ -142,11 +150,14 @@ describe('sauvegarde complète', () => {
     const [[dossier, contenu]] = [...mockDisque];
     expect(screen.getByText(/^atelier-fpv-.*\.atelierfpv\.json$/)).toBeTruthy();
     expect(await dateNotee()).toBe(ANCIENNE);
+    expect(await rappels()).toEqual([]);
 
     await appuyer(exp.arrivee_oui);
     expect(await screen.findByText(exp.notee)).toBeTruthy();
     expect(await dateNotee()).toBe(JSON.parse(contenu).exporteLe);
     expect(await dateNotee()).toBe(new Date(Number(dossier)).toISOString());
+    // Le rappel repart de la nouvelle date.
+    expect(await rappels()).toEqual([await dateNotee()]);
     expect(await titre(textes.titre)).toBeTruthy();
     expect(screen.queryByText(/3\s+décembre\s+2026/)).toBeNull();
     // Rien à annuler.
@@ -182,7 +193,8 @@ describe('sauvegarde complète', () => {
       await fireEvent.press(screen.getByRole('tab', { name: 'Builds' }));
       await fireEvent.press(screen.getByRole('tab', { name: 'Plus' }));
     }],
-  ])('%s : la date ne change pas', async (_, partir) => {
+  ])('%s : la date ne change pas, le rappel non plus', async (_, partir) => {
+    const rappels = suivreRappel();
     await ouvrirEcran(ADRESSE);
     await appuyer(exp.bouton);
     await titre(exp.arrivee_titre);
@@ -190,6 +202,7 @@ describe('sauvegarde complète', () => {
     expect(await titre(textes.titre)).toBeTruthy();
     expect(await screen.findByText(/3\s+décembre\s+2026/)).toBeTruthy();
     expect(await dateNotee()).toBe(ANCIENNE);
+    expect(await rappels()).toEqual([]);
     // Le fichier partagé est peut-être encore lu : il garde son délai.
     expect(mockDisque.size).toBe(1);
   });
@@ -362,7 +375,9 @@ it('démarrage de l’appli : les restes d’un arrêt brutal sont effacés', as
 
 describe('onglet Plus', () => {
   it('la ligne donne la date courte, relue après une sauvegarde', async () => {
+    // Une date ancienne sans rappel (« Jamais ») : pas de « À refaire » (ticket 032).
     await creerBatterie();
+    await donnees.depots.reglages.ecrire('rappel_sauvegarde', 'jamais');
     await donnees.depots.reglages.ecrire('derniere_sauvegarde', '2020-12-03T12:00:00.000Z');
     await ouvrirEcran('/plus');
     await fireEvent.press(await screen.findByRole('button', { name: /^Sauvegarde, 3\s+déc\.\s+2020$/ }));

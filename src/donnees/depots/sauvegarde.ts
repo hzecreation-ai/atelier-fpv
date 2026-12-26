@@ -66,6 +66,12 @@ export function depotSauvegarde({ base, nouvelId }: Contexte) {
       const [ligne] = await base.lire<{ existe: number }>(`SELECT ${existe} AS existe`);
       return ligne.existe === 0;
     },
+    /** Dates de création de ce qui compte pour `estVide`, telles qu'en base : aucune, rien à sauvegarder. */
+    async datesDeCreation(): Promise<string[]> {
+      const tables = [TABLES.piecePerso, TABLES.build, TABLES.quad, TABLES.batterie];
+      const lignes = await base.lire<{ cree_le: string }>(tables.map(({ nom }) => `SELECT cree_le FROM ${nom}`).join(' UNION '));
+      return lignes.map(({ cree_le }) => cree_le);
+    },
     /**
      * Efface tout puis insère les données rendues par `composer`, tout ou rien. Elles doivent déjà
      * être validées ; les contraintes de la base restent le dernier rempart.
