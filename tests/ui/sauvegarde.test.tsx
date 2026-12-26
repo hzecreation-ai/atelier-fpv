@@ -77,6 +77,8 @@ describe('écran Sauvegarde', () => {
     await creerBatterie();
     await ouvrirEcran(ADRESSE);
     expect(await screen.findByText(textes.aucune)).toBeTruthy();
+    // Le bouton retour du téléphone quitte l'écran normalement.
+    expect(retours.size).toBe(0);
     expect(screen.getByText(textes.contenu)).toBeTruthy();
     expect(screen.getByText(exp.aide)).toBeTruthy();
     expect(telephone.ecrireExport).not.toHaveBeenCalled();

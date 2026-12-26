@@ -414,7 +414,10 @@ describe('rappel touché', () => {
     await bouton(bat.planche.titre);
     await toucher(reponse('stockage'));
     await titre(lot.stocker);
-    expect(screen.queryByRole('button', { name: bat.planche.titre })).toBeNull();
+    // Une boîte de dialogue reste devant tout, même quand son écran est caché.
+    expect(screen.queryByRole('button', { name: bat.planche.titre, includeHiddenElements: true })).toBeNull();
+    await retourTelephone();
+    expect(await bouton(bat.planche.titre)).toBeTruthy();
   });
 
   it('autre notification, version diffusée ou téléphone sans cette fonction : l’appli s’ouvre normalement', async () => {
@@ -434,5 +437,7 @@ describe('rappel touché', () => {
     await ouvrirEcran('/');
     await laisserFaire();
     expect(ecrans()).toEqual(['(onglets)']);
+    expect(mockTelephone.ecoutes.size).toBe(0);
+    expect(mockTelephone.derniere).not.toBeNull();
   });
 });

@@ -87,4 +87,10 @@ it('charge connue sans son marquage (batterie importée) : « Annuler » la rend
   expect(await charge(id)).toBeNull();
   await donnees.depots.batteries.annulerLot(marquages);
   expect(await charge(id)).toBe('2026-01-02T10:00:00.000Z');
+  // Un vol noté puis retiré ne compte pas.
+  const autres = await donnees.depots.batteries.marquerLot([id], 'stocker');
+  await donnees.depots.cycles.ajouter(id);
+  await donnees.depots.cycles.annulerDernier(id);
+  await donnees.depots.batteries.annulerLot(autres);
+  expect(await charge(id)).toBe('2026-01-02T10:00:00.000Z');
 });
