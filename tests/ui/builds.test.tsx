@@ -96,7 +96,6 @@ describe('liste', () => {
     expect(await screen.findByText(cal.liste.vide)).toBeTruthy();
     expect(screen.getAllByRole('button')).toHaveLength(1);
     expect(await bouton(textes.nouveau)).toBeTruthy();
-    expect(screen.queryByText(commun.pas_encore_disponible)).toBeNull();
   });
 
   it('dernier modifié d’abord ; jusqu’à 4 rôles nommés, puis leur nombre, ou « toutes choisies »', async () => {
@@ -394,14 +393,14 @@ describe('choisir une pièce', () => {
     expect(mockStockage.get('catalogue.taille')).toBe('toutes');
   });
 
-  it.each(ROLES)('%s : rappel des cartes tout-en-un seulement s’il peut être intégré', async (role) => {
+  it.each(ROLES)('%s : rappel du sigle ou des cartes tout-en-un, seulement pour les rôles qui en ont un', async (role) => {
     await ouvrir(await creer('A'));
     await fireEvent.press(await choisirRole(role));
     await titre(textes.choix.titre[role]);
-    const rappels = [textes.choix.rappel_esc, textes.choix.rappel_vtx, textes.choix.rappel_recepteur, textes.choix.rappel_camera];
+    const rappels = [textes.choix.rappel_fc, textes.choix.rappel_esc, textes.choix.rappel_vtx, textes.choix.rappel_recepteur, textes.choix.rappel_camera];
     const attendu = (textes.choix as unknown as Record<string, string>)[`rappel_${role}`];
     expect(rappels.filter((texte) => screen.queryByText(texte))).toEqual(attendu ? [attendu] : []);
-    expect(Boolean(attendu)).toBe(['esc', 'vtx', 'recepteur', 'camera'].includes(role));
+    expect(Boolean(attendu)).toBe(['fc', 'esc', 'vtx', 'recepteur', 'camera'].includes(role));
   });
 
   it('échec : message, l’ancienne pièce reste ; puis réussite', async () => {

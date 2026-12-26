@@ -87,7 +87,7 @@ Les poids, noms et comptes de la planche viennent de `src/catalogue/donnees` (ve
 - Le rôle couvert affiche « Intégré à « … » » avec une coche ; il n'est pas « à choisir » et n'affiche pas de poids.
 - Toucher cette ligne permet d'en poser un à part. Les deux poids comptent, et une note le dit, avec « Retirer… ». L'appli ne retire jamais rien d'elle-même.
 - Retirer la carte : les rôles qu'elle couvrait repassent à « Choisir ».
-- Choix d'un ESC, d'un VTX ou d'un récepteur : une ligne rappelle que les cartes tout-en-un sont dans « FC ». Pour une caméra : dans « VTX ».
+- Choix d'un ESC, d'un VTX ou d'un récepteur : une ligne rappelle que les cartes tout-en-un sont dans « FC ». Pour une caméra : dans « VTX ». Pour le FC, l'ESC et le VTX, elle explique aussi le sigle (PO, 2026-12-26).
 
 | État | Affichage |
 |---|---|
@@ -241,8 +241,9 @@ Pour un moteur, `entraxe_mm` s'affiche avec `cat.champ.entraxe_moteur_mm`.
 | `build.choix.dans_ce_build` | Dans ce build |
 | `build.choix.ma_piece` | Ajouter ma pièce |
 | `build.choix.valider` | Choisir pour ce build |
-| `build.choix.rappel_esc` | Ta carte fait FC et ESC ? Choisis-la dans « FC » : l'ESC sera compté avec. |
-| `build.choix.rappel_vtx` | Ta carte FC intègre un VTX ? Choisis-la dans « FC » : il sera compté avec. |
+| `build.choix.rappel_fc` | Le FC (contrôleur de vol) est le cerveau du quad : il lit tes commandes et stabilise le vol. |
+| `build.choix.rappel_esc` | L'ESC alimente les moteurs et règle leur vitesse. Ta carte fait FC et ESC ? Choisis-la dans « FC » : l'ESC sera compté avec. |
+| `build.choix.rappel_vtx` | Le VTX envoie l'image de ta caméra à tes lunettes. Ta carte FC intègre un VTX ? Choisis-la dans « FC » : il sera compté avec. |
 | `build.choix.rappel_recepteur` | Ta carte FC intègre un récepteur ? Choisis-la dans « FC » : il sera compté avec. |
 | `build.choix.rappel_camera` | Ton VTX est vendu avec sa caméra ? Choisis-le dans « VTX » : elle sera comptée avec. |
 | `build.choix.retirer.*` | Retirer le châssis de ce build / les moteurs / les hélices / le FC / l'ESC / la batterie / la caméra / le VTX / le récepteur |
@@ -323,7 +324,7 @@ Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une
 | `courant_bref` | Courant maximal annoncé pour une durée limitée. |
 | `courant_autre_essai` | Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché. |
 | `socle_a_verifier` (moteur) | Moteur démontable : la page source ne dit pas clairement si le socle est compris. Vérifie-le avant de choisir ce moteur, et pèse le moteur complet si tu peux. |
-| `pile_30_deconseillee` | Le fabricant déconseille une pile de 30,5 mm sur ce châssis. |
+| `pile_30_deconseillee` | Le fabricant déconseille une pile FC/ESC de 30,5 mm sur ce châssis. |
 | `poids_a_20g` (batterie, châssis) | Poids annoncé à ± 20 g par le fabricant. Pèse la pièce si tu peux. |
 | `poids_a_15g` (batterie, châssis) | Poids annoncé à ± 15 g par le fabricant. Pèse la pièce si tu peux. |
 | `poids_a_10g` (batterie, châssis) | Poids annoncé à ± 10 g par le fabricant. Pèse la pièce si tu peux. |

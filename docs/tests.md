@@ -537,7 +537,7 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/donnees/cycles-batterie.test.ts` | « +1 », « -1 » et « Annuler » sur une vraie base : bon cycle, charge remise, rien si l'état a changé ; ce que vaut chaque QR code |
-| `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette |
+| `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette ; « Scanner » absent d'une liste vide, là dans tous les autres cas (057) |
 | `tests/ui/cycle-batterie.test.tsx` | vraie appli : un appui un cycle, échecs, gonflée et retirée, lignes facultatives et sorties de la fiche ; BUG-028 : écriture lente, réussie ou en échec. `renderRouter` fige l'heure : l'avancer avec `jest.setSystemTime` |
 | `tests/ui/ecriture-lente-revue.test.tsx` | revue de BUG-028, sur « +1 cycle » et « Noter un vol déjà fait » : écriture lente ou en échec, double appui, « -1 », « Annuler », heure changée, batterie supprimée ou devenue gonflée, valeur facultative refusée ou non écrite |
 | `tests/ui/scanner-revue.test.tsx` | revue : gestes rapides, une seule caméra, lectures croisées, QR étrangers, 300 gestes au hasard, sorties de la fiche, index de la liste ; « Annuler » avec un lecteur d'écran, valeur refusée dite une seule fois, menu et « Scanner » ensemble ; « État » avec une valeur refusée ou une base en panne (BUG-024) |
