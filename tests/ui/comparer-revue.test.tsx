@@ -21,6 +21,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
 }));
 
 const { build: textes, cal, commun } = fr;
+const RESERVE = enEspacesSimples(cal.poussee.saisie_a_verifier_court);
 const STYLES: readonly StyleVol[] = ['calme', 'freestyle', 'course'];
 const { pieces } = chargerCatalogue();
 
@@ -55,6 +56,11 @@ async function tirer(nom: string, style: StyleVol) {
   }
   if (hasard(3) === 0) await donnees.depots.builds.poserPiece(id, { role: 'divers', libelle_divers: 'Lest', poids_divers_g: 20 + hasard(3000), quantite: 1 });
   if (hasard(2) === 0) await saisirPoussee(donnees.depots, id, 50 + hasard(2000)).catch(() => {});
+  // Une pièce changée après la saisie : le moteur, l'hélice, la batterie (même S ou non), ou une autre, sans effet.
+  if (hasard(2) === 0) {
+    const role = parmi(['moteur', 'helice', 'batterie', 'camera'] as const);
+    await poser(id, role, parmi(pieces.filter((p) => p.categorie === role)).id);
+  }
   return id;
 }
 
@@ -79,6 +85,8 @@ async function lireResultats(id: string) {
     ...(gris > 0 ? [`${gris} non vérifié${s(gris)}`] : []),
   ];
   const lu = {
+    // L'avis complet des résultats, attendu en court ailleurs dès qu'un rapport est affiché.
+    aVerifier: l.includes(enEspacesSimples(cal.poussee.saisie_a_verifier)) && lus.some((x) => x.startsWith('Poussée sur poids')),
     rapport: lus.find((x) => x.startsWith('Poussée sur poids')) ?? `Poussée / poids, ${commun.donnee_manquante}`,
     temps: lus.find((x) => x.startsWith('Temps de vol : ')) ?? (apres(cal.temps.titre) === commun.donnee_manquante ? commun.donnee_manquante : 'Non calculé'),
     // « Poids total, 532,2 g, estimation, avec batterie… »
@@ -104,7 +112,7 @@ it('40 paires au hasard : mêmes valeurs, mots et comptes que les résultats, au
       id_catalogue_origine: id, categorie, nom, prix_centimes: 100 + hasard(9000), poids_g: null, caracteristiques: {},
     } as never);
   }
-  const vus = { temps: 0, nonCalcule: 0, manquant: 0, insuffisant: 0, prix: 0, reserve: 0, gris: 0, uneSeule: 0 };
+  const vus = { temps: 0, nonCalcule: 0, manquant: 0, insuffisant: 0, prix: 0, reserve: 0, gris: 0, uneSeule: 0, aVerifier: 0 };
   for (let i = 0; i < 40; i += 1) {
     const style = parmi(STYLES);
     const [a, b] = [await tirer('Alpha', parmi(STYLES)), await tirer('Bravo', parmi(STYLES))];
@@ -118,13 +126,20 @@ it('40 paires au hasard : mêmes valeurs, mots et comptes que les résultats, au
     expect(await base()).toBe(avant);
 
     let temps = 0;
+    let reserves = 0;
     for (const [id, nom] of [[a, 'Alpha'], [b, 'Bravo']]) {
       await donnees.depots.builds.modifier(id, { style_vol: style });
       const attendu = await lireResultats(id);
       const cases = lus.filter((x) => new RegExp(`(^|, )${nom}, (?!changer)`).test(x));
       expect(cases).toHaveLength(5);
       const [rapport, tempsLu, poids, prix, comptes] = cases;
-      expect(rapport).toBe(attendu.rapport.startsWith('Poussée sur') ? `${nom}, ${attendu.rapport}` : attendu.rapport.replace(', ', `, ${nom}, `));
+      expect(rapport).toBe(attendu.rapport.startsWith('Poussée sur') ? `${nom}, ${attendu.rapport}${attendu.aVerifier ? `, ${RESERVE}` : ''}` : attendu.rapport.replace(', ', `, ${nom}, `));
+      reserves += Number(attendu.aVerifier);
+      // Sous les pièces : la même réserve, dans les mêmes cas.
+      await ouvrirEcran(`/build/${id}`);
+      await screen.findByRole('button', { name: textes.resultats });
+      expect(lignes().filter((x) => x === RESERVE)).toHaveLength(attendu.aVerifier ? 1 : 0);
+      await screen.unmount();
       const avecTemps = attendu.temps.startsWith('Temps de vol');
       expect(tempsLu).toBe(avecTemps ? `${nom}, ${attendu.temps}` : `Temps de vol, ${nom}, ${attendu.temps}`);
       expect(poids.replace(/ grammes?/, ' g')).toBe(['Poids total, avec batterie', nom, ...attendu.poids, ...attendu.nonComptes].join(', '));
@@ -141,6 +156,8 @@ it('40 paires au hasard : mêmes valeurs, mots et comptes que les résultats, au
     }
     // La phrase de sécurité, une fois, dès qu'un temps est montré.
     expect(ecrit.filter((x) => x === enEspacesSimples(cal.temps_vol.securite))).toHaveLength(temps > 0 ? 1 : 0);
+    expect(ecrit.filter((x) => x === RESERVE)).toHaveLength(reserves);
+    vus.aVerifier += reserves;
     vus.temps += temps;
     vus.uneSeule += Number(temps === 1);
     for (const id of [a, b]) await donnees.depots.builds.supprimer(id);
@@ -239,4 +256,29 @@ it('poussée saisie pour un autre moteur : à vérifier dans les résultats, don
   await titre(textes['comparer.titre']);
   const rapport = lectures().find((x) => x.startsWith('Bravo, Poussée sur poids'));
   expect(rapport).toMatch(/vérifier/i);
+});
+
+it('« La garder », touché dans les résultats : la réserve quitte la comparaison et le résumé sous les pièces', async () => {
+  const a = await creer('Alpha');
+  await saisirPoussee(donnees.depots, a, 1500);
+  const copie = (await donnees.depots.builds.dupliquer(a, 'Bravo')).id;
+  await poser(copie, 'moteur', 'moteur-t-motor-f1404-2900kv');
+  const reserves = () => lignes().filter((x) => x === RESERVE).length;
+  await ouvrirEcran(`/build/${copie}`);
+  await screen.findByRole('button', { name: textes.resultats });
+  expect(reserves()).toBe(1);
+  await appuyer(textes.menu.a11y);
+  await appuyer(textes.comparer);
+  await appuyer(/^Alpha, /);
+  await titre(textes['comparer.titre']);
+  expect(reserves()).toBe(1);
+  await appuyer('Voir les résultats de Bravo');
+  await appuyer(cal.poussee.garder);
+  await waitFor(() => expect(screen.queryByText(cal.poussee.saisie_a_verifier)).toBeNull());
+  await act(async () => router.back());
+  await titre(textes['comparer.titre']);
+  await waitFor(() => expect(reserves()).toBe(0));
+  await act(async () => router.back());
+  await screen.findByRole('button', { name: textes.menu.a11y });
+  await waitFor(() => expect(reserves()).toBe(0));
 });
