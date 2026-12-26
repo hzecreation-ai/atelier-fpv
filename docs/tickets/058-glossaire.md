@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : oui — Priorité : **obligatoire avant la première version** (PO, 2026-12-26)
 - Dépend de : 015, 016, 033a.
-- Statut : **à corriger** (revue + QA rouge, 2026-12-26 : une définition). **Non vérifié sur appareil.**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Un débutant comprend les sigles sans quitter l'appli. `docs/besoins.md` §3 promet un premier build « sans connaître tous les termes ».
