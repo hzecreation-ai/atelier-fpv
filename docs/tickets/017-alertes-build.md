@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-5 (parent P1)
 - Dépend de : 016 (l'écran qui l'accueille), 004, 045.
-- Statut : en revue
+- Statut : à corriger (revue + QA rouge, 2026-12-26)
 
 ## But
 Voir ce qui ne va pas ensemble et comprendre le risque, sans être bloqué ni rassuré à tort.
@@ -104,3 +104,33 @@ Critères ajoutés par le PO, vérifiés par des tests :
 - `attendDesPieces` : sans manque cité, le contrôle garde sa ligne.
 - Les noms de pièces sont mis de côté avant de compter les phrases.
 - Une alerte rouge repliée se rouvre à chaque ouverture de l'écran.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : rouge**, pour un seul défaut, important. Tout le reste est vert. Relu : 0b655d5, le 017 seul.
+
+| Contrôle | Résultat |
+|---|---|
+| Tests | 152 suites, 6 547 tests verts, dont 6 ajoutés par la QA (`tests/ui/alertes-revue.test.tsx`) ; 2 d'entre eux sont en `.failing` : ils décrivent le défaut |
+| Types, lint, export Android + iOS | verts |
+
+### À corriger
+**Important : la remarque d'un contrôle en attente n'est écrite nulle part.** Un contrôle rangé dans « n contrôles non vérifiés » ne montre que ses pièces à choisir ; ses `complements` sont ignorés (`BlocCompatibilite.tsx`, ligne `en_attente`), même au dépliage et au lecteur d'écran. Deux textes du moteur se perdent, tant que la pièce manque :
+- `cal.entraxe_pile.vtx_different` (« Les trous du VTX ne correspondent pas… ») : Source One V6, FC F405 V4, VTX BLITZ Whoop 1.6W, sans ESC. Avec ce FC, 942 des 11 938 couples châssis et VTX du catalogue.
+- `cal.elements.lihv` (LiHV au-dessus de ce que la pièce accepte) : R-Line V6 6S et Avatar GT 2W, sans ESC ni FC. 430 des 16 748 couples batterie et VTX.
+
+Proposition : montrer ces remarques sous la ligne grise, sans appui, comme sous les OK. La maquette ne prévoit pas ce cas : place à confirmer par le PO. Ne pas se fier à « complément présent » : `cal.camera.non_verifie` est aussi un complément quand châssis et caméra manquent, et n'apprend rien de plus que les pièces à choisir. Une fois corrigé, retirer `.failing` du test.
+
+**Mineur, au choix du PO** : à 320 de large et police × 2, un mot long se coupe (« corresponde / nt », planche des sept rouges). Rien n'est perdu ni superposé.
+
+### Vérifié
+- 200 builds de vraies pièces tirées au hasard (absentes, introuvables, deux batteries) comparés au moteur : chaque contrôle une seule fois, sous son niveau ; un seul texte vert, le compte exact des OK ; un seul libellé lu avec « OK » ; tout replié, chaque phrase de risque reste écrite et lue ; `cal.decharge.insuffisante` entière. 30 des 32 couples contrôle et niveau rencontrés.
+- 12 autres builds dans la vraie appli : même rappel, au compte recalculé, dans les résultats et le résumé. Build sans pièce : aucun rappel.
+- Découpage de chaque clé relu : le risque est toujours dans la partie visible.
+- Orange qui devient rouge sous l'écran : la ligne s'ouvre ; les autres gardent leur état.
+- Aucune action bloquée par une alerte (tests du développeur relus).
+- Planches 320, 320 × 2, 412 × 2 (nuit) et sept rouges (nuit) : ni débordement ni superposition ; 320 et 320 × 2 vues aussi en terrain.
+
+**Contre-épreuves** : 7, chacune suivie d'un échec, code rétabli. Pièce introuvable mise en attente, rappel qui compte les contrôles en attente, clé sans niveau, décharge coupée, risque du VTX replié, lecture sans le texte, rappel absent du résumé ; la clé sans niveau a d'abord échappé à mon test, corrigé puis rejoué.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra, TalkBack, niveaux de gris.
