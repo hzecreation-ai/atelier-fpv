@@ -1265,7 +1265,7 @@
       "batterie": "Batterie {{nom}}, avec son historique. Avant de la recréer, vérifie son état : si elle est gonflée, ne la recharge pas.",
       "charge": "Batterie {{nom}} : l'appli ne sait plus si elle est chargée. Vérifie-la, et marque-la chargée si c'est le cas.",
       "batterie_double": "Batterie {{nom}} : elle était en double dans le fichier, une seule est gardée. Vérifie sa fiche et son état.",
-      "historique_batterie": "Batterie {{nom}} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou en stockage.",
+      "historique_batterie": "Batterie {{nom}} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Regarde si elle a gonflé et vérifie sa tension. Si elle n'est pas gonflée, marque-la chargée ou en stockage.",
       "mesure_batterie": "Batterie {{nom}} : une partie des mesures de résistance interne.",
       "lien_quad": "Batterie {{nom}} : un des quads qui vont avec.",
       "quad": "Quad {{nom}}, avec ses pièces, son historique et sa photo.",

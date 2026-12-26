@@ -80,7 +80,7 @@ describe('D37 : aucun texte ne propose le stockage sans parler du gonflement', (
     expect(oublis.filter((cle) => cle !== HISTORIQUE)).toEqual([]);
   });
   // Revue du 057, remarque 1.
-  it.failing('historique d’une batterie incomplet après un import', () => {
+  it('historique d’une batterie incomplet après un import', () => {
     expect(textes.find(([cle]) => cle === HISTORIQUE)![1]).toMatch(/gonfl/);
   });
 });
