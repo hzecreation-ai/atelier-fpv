@@ -117,7 +117,8 @@ describe('whoops complets du catalogue', () => {
     [WHOOP_65.nom, WHOOP_65, { helice: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
     [WHOOP_75.nom, WHOOP_75, { helice: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
     // 0,35 Ah × 70 C = 24,5 A pour 4 × 7 = 28 A.
-    [WHOOP_45MM_2S.nom, WHOOP_45MM_2S, { helice: 'ok', camera: 'non_verifie', decharge: 'orange' }],
+    // KV : aucun repère publié pour une 45 mm (BUG-018).
+    [WHOOP_45MM_2S.nom, WHOOP_45MM_2S, { helice: 'ok', kv: 'non_verifie', camera: 'non_verifie', decharge: 'orange' }],
   ])('%s : contrôles de compatibilité', (_nom, build, attendu) => {
     const niveaux = Object.fromEntries(controlerCompatibilite(build).map((r) => [r.controle, r.niveau]));
     expect(niveaux).toEqual({ entraxe_moteur: 'ok', entraxe_pile: 'ok', esc: 'ok', elements: 'ok', kv: 'ok', ...attendu });
