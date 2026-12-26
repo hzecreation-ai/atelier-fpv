@@ -27,7 +27,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
 }));
 
 const { bat, cal, cat, perso, commun } = fr;
-const { lipo, li_ion, inconnu, aide } = bat.chimie;
+const { lipo, lihv, li_ion, inconnu, aide } = bat.chimie;
 const LIBELLE = bat.chimie.libelle;
 const BATTERIE = 'batterie-tattu-r-line-v6-6s-1300-160c-st';
 type Pieces = Partial<Record<Role, string>>;
@@ -71,6 +71,17 @@ async function creer(nom: string, miennes: Pieces = {}) {
   }
   return id;
 }
+/** Le catalogue livré, où `BATTERIE` a ce type, ou n'en a pas. */
+function typerAuCatalogue(chimie?: string) {
+  jest.restoreAllMocks();
+  const fichiers = JSON.parse(JSON.stringify(Object.values(chargeur.FICHIERS_CATALOGUE))) as { pieces: { id: string; caracteristiques: object }[] }[];
+  Object.assign(fichiers.flatMap((f) => f.pieces).find((p) => p.id === BATTERIE)!.caracteristiques, { chimie });
+  jest.spyOn(chargeur, 'chargerCatalogue').mockReturnValue(chargeur.creerCatalogue(fichiers));
+}
+/** Les choix de type proposés, avec leur état. */
+const choixProposes = () =>
+  screen.getAllByRole('radio').filter((e) => Object.values(bat.chimie).includes(e.props.accessibilityLabel))
+    .map((e) => [e.props.accessibilityLabel, e.props.accessibilityState.checked]);
 /** Comme si l'appli venait d'être lancée : tout est relu depuis la base. */
 async function ouvrir(initialUrl: string, titre: string) {
   await screen.unmount();
@@ -148,10 +159,14 @@ describe('pièce ajoutée par le pilote', () => {
 });
 
 describe('batterie du catalogue corrigée', () => {
-  it('type corrigé puis rétabli : la fiche montre les deux, la correction disparaît', async () => {
+  it('type absent du catalogue : quatre choix, corrigé puis rétabli, la correction disparaît', async () => {
+    typerAuCatalogue();
     await ouvrirEcran(`/catalogue/piece/${BATTERIE}`);
     await appuyer(cat.fiche.corriger);
-    await choisir(inconnu, li_ion);
+    await appuyer(`${LIBELLE}, ${inconnu}`);
+    expect(choixProposes()).toEqual([[lipo, false], [lihv, false], [li_ion, false], [inconnu, true]]);
+    expect(screen.getByText(aide)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('radio', { name: li_ion }));
     expect(screen.getByText(`Catalogue : ${commun.donnee_manquante}`)).toBeTruthy();
     await appuyer(perso.corriger.enregistrer);
     expect(await screen.findByLabelText(`${cat.champ.chimie}, ${li_ion}, Catalogue : ${commun.donnee_manquante}`)).toBeTruthy();
@@ -166,17 +181,56 @@ describe('batterie du catalogue corrigée', () => {
     expect(await donnees.depots.piecesPerso.lireToutes()).toEqual([]);
   });
 
-  it('type écrit au catalogue : « Je ne sais pas » le remontre, car il sert toujours aux calculs', async () => {
-    const fichiers = JSON.parse(JSON.stringify(Object.values(chargeur.FICHIERS_CATALOGUE))) as { pieces: { id: string; caracteristiques: object }[] }[];
-    const typee = fichiers.flatMap((f) => f.pieces).find((p) => p.id === BATTERIE)!;
-    Object.assign(typee.caracteristiques, { chimie: 'li_ion' });
-    const catalogue = chargeur.creerCatalogue(fichiers);
-    jest.spyOn(chargeur, 'chargerCatalogue').mockReturnValue(catalogue);
-    await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
-    await choisir(li_ion, lipo);
-    await choisir(lipo, inconnu);
-    expect(await bouton(`${LIBELLE}, ${li_ion}`)).toBeTruthy();
+  it('type connu du catalogue : trois choix sans l’aide, « Rétablir » le remet', async () => {
+    await ouvrirEcran(`/catalogue/piece/${BATTERIE}`);
+    expect(await screen.findByLabelText(`${cat.champ.chimie}, ${lipo}`)).toBeTruthy();
+    await appuyer(cat.fiche.corriger);
+    await appuyer(`${LIBELLE}, ${lipo}`);
+    expect(choixProposes()).toEqual([[lipo, true], [lihv, false], [li_ion, false]]);
+    expect(screen.queryByText(aide)).toBeNull();
+    await fireEvent.press(screen.getByRole('radio', { name: li_ion }));
+    expect(screen.getByText(`Catalogue : ${lipo}`)).toBeTruthy();
+    await appuyer(perso.corriger.enregistrer);
+    expect(await screen.findByLabelText(`${cat.champ.chimie}, ${li_ion}, Catalogue : ${lipo}`)).toBeTruthy();
+
+    await appuyer(cat.fiche.corriger);
+    await appuyer(`${perso.corriger.retablir}, ${cat.champ.chimie}`);
+    expect(await bouton(`${LIBELLE}, ${lipo}`)).toBeTruthy();
     expect(screen.queryByText(/^Catalogue : /)).toBeNull();
+    await appuyer(perso.corriger.enregistrer);
+    await screen.findByLabelText(`${cat.champ.chimie}, ${lipo}`);
+    expect(await donnees.depots.piecesPerso.lireToutes()).toEqual([]);
+  });
+
+  it('le catalogue apprend le type après la correction : celle du pilote est gardée', async () => {
+    typerAuCatalogue();
+    await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
+    await choisir(inconnu, li_ion);
+    await appuyer(perso.corriger.enregistrer);
+    await screen.findByLabelText(new RegExp(`^${cat.champ.chimie}, ${li_ion}`));
+
+    typerAuCatalogue('lipo');
+    await screen.unmount();
+    await ouvrirEcran(`/catalogue/piece/${BATTERIE}`);
+    expect(await screen.findByLabelText(`${cat.champ.chimie}, ${li_ion}, Catalogue : ${lipo}`)).toBeTruthy();
+    expect((await pieces()).lire('catalogue', BATTERIE)?.piece.caracteristiques).toMatchObject({ chimie: 'li_ion' });
+    await appuyer(cat.fiche.corriger);
+    await appuyer(`${LIBELLE}, ${li_ion}`);
+    expect(choixProposes()).toEqual([[lipo, false], [lihv, false], [li_ion, true]]);
+  });
+
+  it('brouillon où le type avait été vidé : celui du catalogue est montré', async () => {
+    typerAuCatalogue();
+    const premiere = await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
+    await choisir(inconnu, li_ion);
+    await choisir(li_ion, inconnu);
+    await fireEvent.changeText(screen.getByLabelText(`${cat.poids.unite}, g`), '210');
+    await premiere.unmount();
+
+    typerAuCatalogue('lihv');
+    await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
+    expect(screen.getByLabelText(`${cat.poids.unite}, g`).props.value).toBe('210');
+    expect(await bouton(`${LIBELLE}, ${lihv}`)).toBeTruthy();
   });
 });
 
@@ -207,7 +261,7 @@ describe('effet sur les builds', () => {
     };
     await ouvrirEcran('/builds');
     const avant = await ecrans();
-    await corriger(inconnu, li_ion);
+    await corriger(lipo, li_ion);
     const apres = await ecrans();
     // Mêmes chiffres : seules la qualité du rapport et les deux notes changent.
     const RAPPORT = 'Très nerveux (freestyle musclé / course)';
@@ -219,7 +273,7 @@ describe('effet sur les builds', () => {
     for (const note of notes) expect(avant.origine).not.toContain(note);
     expect(apres.origine.split('\n').filter((texte) => !avant.origine.includes(texte))).toEqual(notes);
     expect(await lireQuad()).toEqual(quadAvant);
-    await corriger(li_ion, inconnu);
+    await corriger(li_ion, lipo);
     expect(await ecrans()).toEqual(avant);
   });
 

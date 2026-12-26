@@ -57,7 +57,11 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
 - **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket, avec le code `s_max_deduit`.
-- **Type de batterie** (`chimie`, ticket 041-14b) : `lipo`, `lihv` ou `li_ion`, seulement si la page du fabricant l'écrit. Sinon, pas de champ : ne jamais le déduire de la capacité, du C ou du nom.
+- **Type de batterie** (`chimie`, tickets 041-14b et 041-19) : `lipo`, `lihv` ou `li_ion`, seulement si la page source l'écrit pour cette batterie. Sinon, pas de champ : ne jamais le déduire de la capacité, du C ou du nom.
+  - « HV LiPo », 4,35 V par élément, ou « LiPo » seul avec 3,8 V par élément : `lihv`.
+  - Menu, pied de page, étiquettes de boutique, produits conseillés, avis et conseils de charge ne comptent pas.
+  - Page qui se contredit : pas de type, à signaler au PO. Recopier la phrase lue dans la fiche du ticket.
+  - Un nom avec « LiHV » ou « HV » et un autre type fait échouer les tests.
 - **C calculé** [P] (ticket 041-14b) : si la page donne un **courant continu** mais pas de C, `c` = courant continu ÷ capacité en Ah, arrondi au dixième inférieur. Remarque : « C calculé : 45 A continus ÷ 4,5 Ah = 10. »
   - « continuous », « continue » ou « constant » doit être écrit. Un nombre d'ampères seul (« 140A ») ne suffit pas.
   - Le courant est celui du **pack entier**. Ne jamais multiplier celui d'une cellule : câbles, soudures et prise peuvent limiter avant.

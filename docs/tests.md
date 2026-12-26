@@ -220,7 +220,7 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 |---|---|
 | `tests/domaine/type-batterie.test.ts` | exemples du PO (contrôles 5 et 8, repli 7 pouces) ; contrôle 5 près du minimum et du maximum sur l'ESC, le FC, le VTX et le moteur ; trop de tension : même niveau en Li-ion qu'en lipo (remarque I1) ; notes et qualité d'une Li-ion ; type absent, inconnu ou LiHV : résultats identiques sur chaque pièce du catalogue ; lipo : seule la remarque LiHV disparaît ; jamais un « ok » de plus en Li-ion ; textes mot pour mot |
 | `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/i18n/textes-compatibilite.test.ts` | complétés : types acceptés et refusés ; type lu, retiré ou gardé par le formulaire (041-14c) ; message de la Li-ion |
-| `tests/ui/type-batterie.test.tsx` | vraie appli (041-14c) : type jamais deviné, choisi, retrouvé après fermeture puis après export et import, retiré ; seulement pour une batterie ; batterie du catalogue corrigée puis rétablie ; résultats, origine, comparaison et alertes selon le type, quad déjà créé inchangé ; **chaque note du moteur (`cal.*.note_*`) a sa place à l'écran** |
+| `tests/ui/type-batterie.test.tsx` | vraie appli (041-14c) : type jamais deviné, choisi, retrouvé après fermeture puis après export et import, retiré ; seulement pour une batterie ; batterie du catalogue corrigée puis rétablie ; trois choix si le catalogue connaît le type, quatre sinon, correction du pilote gardée (041-19) ; résultats, origine, comparaison et alertes selon le type, quad déjà créé inchangé ; **chaque note du moteur (`cal.*.note_*`) a sa place à l'écran** |
 
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
@@ -411,6 +411,12 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
 | `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries annoncées pour 3 à 5 pouces : filtre, résultats identiques à ceux d'avant |
+
+### Type des batteries du catalogue (ticket 041-19)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-type-batteries-041-19.test.ts` | types figés : 130 lipo, 33 LiHV, 73 sans type ; avant / après avec chaque pièce alimentée du catalogue : pour une lipo, seule la remarque LiHV disparaît ; poussée, rapport et temps de vol identiques |
+| `src/catalogue/verification.test.ts` | un nom avec « LiHV » ou « HV » et un autre type est refusé ; type absent accepté |
 
 ### Hélices des essais et fils courts (ticket 050)
 | Fichier | Ce qui est vérifié |

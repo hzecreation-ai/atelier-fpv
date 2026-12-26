@@ -272,6 +272,22 @@ describe('verifierCatalogue', () => {
     expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toEqual([expect.stringContaining('courant_continu_a = 12000')]);
   });
 
+  it.each<[string, string | undefined, number]>([
+    ['4S LiHV 850 mAh', 'lipo', 1],
+    ['R-Line 4S 750 mAh HV', 'lipo', 1],
+    ['1S Li-HV 300 mAh', 'li_ion', 1],
+    ['4S HV-750', 'lipo', 1],
+    ['4S LiHV 850 mAh', 'lihv', 0],
+    ['4S LiHV 850 mAh', undefined, 0],
+    ['Explorer 4S 850 mAh', 'lihv', 0],
+    ['HVision 4S 850 mAh', 'lipo', 0],
+  ])('batterie « %s » de type %s : %i problème', (nom, chimie, nombre) => {
+    const batterie = fichierFictif([pieceMinimale('batterie', { nom, poids_g: 90, caracteristiques: { ...(chimie && { chimie }) } })]);
+    const problemes = verifierCatalogue({ ...VIDE, batterie }, AUJOURDHUI);
+    expect(problemes).toHaveLength(nombre);
+    if (nombre) expect(problemes[0]).toContain(`chimie = ${chimie}`);
+  });
+
   // Chaque champ numérique du schéma doit avoir sa borne : sans elle, une faute d'unité passerait.
   it.each([
     ['chassis', 'helice_max_po', 127],

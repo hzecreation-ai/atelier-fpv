@@ -221,7 +221,10 @@ describe('temps de vol', () => {
 });
 
 describe('catalogue entier', () => {
-  const pieces = chargerCatalogue().pieces;
+  // Sans le type écrit au catalogue : c'est la référence des comparaisons ci-dessous.
+  const pieces = chargerCatalogue().pieces.map((p) =>
+    p.categorie === 'batterie' ? { ...p, caracteristiques: { ...p.caracteristiques, chimie: undefined } } : p,
+  );
   const de = (categorie: string) => pieces.filter((p) => p.categorie === categorie);
   const batteries = [...new Map(de('batterie').map((b) => [(b.caracteristiques as { s?: number }).s, b])).values()];
   const base = buildCompatible();

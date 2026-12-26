@@ -13,6 +13,8 @@ interface Props {
   /** `null` : « Je ne sais pas ». */
   chimie: ChimieBatterie | null;
   onChange: (chimie: ChimieBatterie | null) => void;
+  /** Correction d'une batterie dont le catalogue connaît le type : pas de « Je ne sais pas », ni l'aide qui en parle. */
+  connu?: boolean;
   /** Présentation de la ligne repliée : voir `RangFerme`. */
   filet?: boolean;
   discret?: boolean;
@@ -21,7 +23,7 @@ interface Props {
 const CHOIX = [...CHIMIES_BATTERIE, null];
 
 /** Type de batterie, donné par le pilote et jamais deviné : un appui ouvre les choix, un second choisit et referme. */
-export function ChoixType({ chimie, onChange, filet, discret }: Props) {
+export function ChoixType({ chimie, onChange, connu, filet, discret }: Props) {
   const { t } = useTranslation();
   const [ouvert, setOuvert] = useState(false);
   const nom = (choix: ChimieBatterie | null) => t(`bat.chimie.${choix ?? 'inconnu'}`);
@@ -35,7 +37,7 @@ export function ChoixType({ chimie, onChange, filet, discret }: Props) {
         {libelle}
       </Texte>
       <View accessibilityRole="radiogroup">
-        {CHOIX.map((choix, index) => (
+        {(connu ? CHIMIES_BATTERIE : CHOIX).map((choix, index) => (
           <LigneChoix
             key={choix ?? 'inconnu'}
             libelle={nom(choix)}
@@ -48,9 +50,11 @@ export function ChoixType({ chimie, onChange, filet, discret }: Props) {
           />
         ))}
       </View>
-      <Texte variante="petit" couleur="texte2">
-        {t('bat.chimie.aide')}
-      </Texte>
+      {!connu && (
+        <Texte variante="petit" couleur="texte2">
+          {t('bat.chimie.aide')}
+        </Texte>
+      )}
     </View>
   );
 }
