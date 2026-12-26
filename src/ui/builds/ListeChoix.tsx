@@ -118,7 +118,7 @@ export function ListeChoix({ retour, titre, avis, rappel, pieces, role, actuelle
 }
 
 const styles = StyleSheet.create({
-  entete: { gap: ESPACES.esp3, paddingBottom: ESPACES.esp1 },
+  entete: { gap: ESPACES.esp3, paddingBottom: ESPACES.esp2 },
   fin: { paddingTop: ESPACES.esp4 },
   pied: { gap: ESPACES.esp2 },
   // 16 avant le champ, comme au catalogue.

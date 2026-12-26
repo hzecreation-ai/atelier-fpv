@@ -73,7 +73,7 @@ const STYLES = stylesParApparence(({ couleurs, fondCommande, contourCommande }) 
       alignItems: 'center',
       justifyContent: 'space-between',
       columnGap: ESPACES.esp3,
-      rowGap: ESPACES.esp1,
+      rowGap: ESPACES.esp2,
     },
     bouton: {
       minHeight: HAUTEURS.zoneTactile,

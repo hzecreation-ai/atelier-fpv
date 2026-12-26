@@ -62,11 +62,13 @@ export function ListeACocher({ titre, batteries, cochees, onChange, aide, detail
           </Texte>
           {aide !== undefined && batteries.length > 0 && <Texte style={styles.aide}>{aide}</Texte>}
           {batteries.length > 0 ? (
-            <Lien
-              bouton
-              texte={t(toutes ? 'bat.lot.rien' : 'bat.lot.tout')}
-              onPress={() => onChange(new Set(toutes ? [] : batteries.map(({ id }) => id)))}
-            />
+            <View style={styles.tout}>
+              <Lien
+                bouton
+                texte={t(toutes ? 'bat.lot.rien' : 'bat.lot.tout')}
+                onPress={() => onChange(new Set(toutes ? [] : batteries.map(({ id }) => id)))}
+              />
+            </View>
           ) : (
             <Texte style={styles.vide}>{vide}</Texte>
           )}
@@ -93,6 +95,7 @@ export function ListeACocher({ titre, batteries, cochees, onChange, aide, detail
 
 const styles = StyleSheet.create({
   aide: { marginTop: ESPACES.esp2 },
+  tout: { marginBottom: ESPACES.esp2 },
   vide: { marginTop: ESPACES.esp4 },
   notes: { marginTop: ESPACES.esp4, gap: ESPACES.esp2 },
 });

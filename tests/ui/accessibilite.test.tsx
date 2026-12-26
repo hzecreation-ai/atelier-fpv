@@ -129,7 +129,7 @@ describe.each(FORMATS)('%s, largeur %i, police × %i', (apparence, width, fontSc
 describe('défauts connus', () => {
   const etatDe = (ecran: string, nom: string) => ECRANS[ecran]!.find((etat) => etat.nom === nom)!;
 
-  it.failing('BUG-034 : « Choisir » et « Retirer du build » restent à 8 au moins l’un de l’autre, même l’un sous l’autre', async () => {
+  it('BUG-034 : « Choisir » et « Retirer du build » restent à 8 au moins l’un de l’autre, même l’un sous l’autre', async () => {
     await montrer(etatDe('build/[id]/valider', 'pièce introuvable'), 'nuit');
     const { rowGap, gap } = styleDe(screen.getByRole('button', { name: 'Choisir : châssis' }).parent!);
     expect(Number(rowGap ?? gap ?? 0)).toBeGreaterThanOrEqual(8);

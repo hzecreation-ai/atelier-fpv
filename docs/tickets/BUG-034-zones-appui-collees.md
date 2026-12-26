@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033.
 - Gravité : **moyenne** pour les deux premières lignes (actions opposées), mineure pour les autres.
-- Statut : à faire. Change une mise en page validée : accord du porteur sur captures.
+- Statut : en revue (2026-12-26). Non vérifié sur appareil. Change une mise en page validée : accord du porteur sur captures.
 
 ## Constat
 `identite.md` §3.2 demande 8 au moins entre deux zones. Mesuré dans un navigateur, chaque zone faisant bien 48 de haut :
@@ -24,8 +24,8 @@ Les lignes d'une même liste ou d'un même groupe se touchent aussi : c'est voul
 - Les autres : `ESPACES.esp2` entre les deux zones.
 
 ## Critères
-- [ ] Chaque paire du tableau a 8 au moins, à 320 police × 2 et à 412.
-- [ ] Test `BUG-034` de `tests/ui/accessibilite.test.tsx` passé de `it.failing` à `it`.
+- [x] Chaque paire du tableau a 8 au moins, à 320 police × 2 et à 412.
+- [x] Test `BUG-034` de `tests/ui/accessibilite.test.tsx` passé de `it.failing` à `it`.
 
 ## Décision du designer (2026-12-26)
 
@@ -52,6 +52,26 @@ Mesures prises sur les captures :
 - Tri ouvert : le groupe reste à 12 sous la barre, puis 8 de plus avant la première batterie.
 
 ### Critères ajoutés
-- [ ] Batteries à 320, police × 2, avec chacun des trois tris : 8 au moins entre « Tri » et « Ajouter », et aucun mot coupé.
-- [ ] Batteries à 412 et 320, sous les actions du haut : 8 au moins entre la dernière zone de la barre du haut et « Tri ».
-- [ ] Lignes d'une même liste : toujours collées, séparées par leur filet.
+- [x] Batteries à 320, police × 2, avec chacun des trois tris : 8 au moins entre « Tri » et « Ajouter », et aucun mot coupé.
+- [x] Batteries à 412 et 320, sous les actions du haut : 8 au moins entre la dernière zone de la barre du haut et « Tri ».
+- [x] Lignes d'une même liste : toujours collées, séparées par leur filet.
+
+## Réalisation (2026-12-26)
+**Fait** : les huit changements du tableau, rien d'autre.
+
+**Mesuré dans un navigateur**, à 412 en police normale et à 320 en police × 2, en nuit et en terrain
+
+| Zones | Avant | Après |
+|---|---|---|
+| « Choisir » et « Retirer du build », l'un sous l'autre | 0 | 8 |
+| Date de construction et « Effacer la date » | 0 | 8 |
+| « Tri » ou « Ajouter » et la première batterie, pour les trois tris | 0 à 4 | 8 au moins |
+| « Tri » et « Ajouter », l'un sous l'autre (« cycles » et « date d'achat », à 320) | 0 | 8 |
+| « Tout choisir » et la première batterie, trois écrans | 0 | 8 |
+| « Quad : toutes tailles » et « Ajouter ma pièce » | 4 | 8 |
+
+Barre du haut et « Tri » : 12. Les lignes d'une liste restent collées.
+
+**Test** : `BUG-034` de `tests/ui/accessibilite.test.tsx` passé en `it`. Il échoue si l'écart est retiré. Les autres écarts ne sont vérifiés que par capture : Jest ne calcule pas la mise en page.
+
+**À essayer sur le téléphone** : dans Batteries, toucher « Ajouter », puis la première batterie.

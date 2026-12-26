@@ -110,7 +110,7 @@ export default function Batteries() {
 
 const styles = StyleSheet.create({
   actions: { flexDirection: 'row', alignItems: 'center', gap: ESPACES.esp3 },
-  tete: { gap: ESPACES.esp3 },
+  tete: { gap: ESPACES.esp3, paddingBottom: ESPACES.esp2 },
   vide: { flexGrow: 1, gap: ESPACES.esp6 },
   placeScanner: { height: HAUTEURS.scanner },
   avertissement: { marginTop: ESPACES.esp4 },

@@ -97,7 +97,7 @@ function Contenu({ pieces, pilote, categorie, onReessayer }: PropsContenu) {
 }
 
 const styles = StyleSheet.create({
-  entete: { gap: ESPACES.esp3, paddingBottom: ESPACES.esp1 },
+  entete: { gap: ESPACES.esp3, paddingBottom: ESPACES.esp2 },
   fin: { paddingTop: ESPACES.esp3 },
   // 16 entre le titre et le champ, comme à l'accueil : le champ ne bouge pas d'un écran à l'autre.
   titre: { marginBottom: ESPACES.esp4 - ESPACES.esp3 },

@@ -44,13 +44,19 @@ export function ChampDate({ libelle, effacer, jour, onChange, filet, erreur }: P
         {ouvert && <DateTimePicker {...reglages} display="inline" locale={i18n.language} themeVariant={apparence === 'nuit' ? 'dark' : 'light'} />}
         {erreur !== undefined && <MessageChamp texte={erreur} />}
       </View>
-      {effacer !== undefined && jour !== '' && <Lien bouton petit texte={effacer} onPress={vider} />}
+      {effacer !== undefined && jour !== '' && (
+        <View style={styles.effacer}>
+          <Lien bouton petit texte={effacer} onPress={vider} />
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   bloc: { gap: ESPACES.esp2 },
+  /** 8 entre deux zones, au-dessus et en dessous (BUG-034). */
+  effacer: { marginVertical: ESPACES.esp2 },
   /** Avant le trait de la ligne suivante, quand « Effacer la date » ne l'écarte pas déjà. */
   suivi: { paddingBottom: ESPACES.esp3 },
 });

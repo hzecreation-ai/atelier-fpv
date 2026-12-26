@@ -71,6 +71,7 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       columnGap: ESPACES.esp3,
+      rowGap: ESPACES.esp2,
     },
     tri: {
       minHeight: HAUTEURS.zoneTactile,
