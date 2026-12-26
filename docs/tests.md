@@ -142,6 +142,7 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/manques.test.ts` | ticket 031c : une ligne par sorte de perte et par élément, texte choisi et ordre des manques ; copie de pièce abîmée (BUG-013) |
 | `tests/i18n/textes-sauvegarde.test.ts` | ticket 031c : textes de l'écran Sauvegarde, mot pour mot |
 | `tests/ui/sauvegarde.test.tsx` | ticket 031c, faux téléphone : date notée seulement après « Oui », manques avant le partage, double appui, départ pendant la préparation, échecs, nettoyage au démarrage, version diffusée |
+| `tests/ui/sauvegarde-revue.test.tsx` | revue du 031c : départ pendant un partage encore ouvert, réponse tardive, écran rouvert pendant la préparation, liste des manques quittée, doubles appuis, défilement remis en haut |
 
 `tests/jeux/sauvegardes.ts` fabrique un fichier et un téléphone à partir de la sauvegarde de référence.
 
