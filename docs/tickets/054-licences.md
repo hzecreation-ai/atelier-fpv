@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b : contre-vérification verte** (2026-12-26), à fusionner, branches `qa/054b-licences-android` et `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b terminé**, revue + QA verte, fusionné dans `develop`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|

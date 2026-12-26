@@ -10,8 +10,7 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
-| `qa/054b-licences-android` | Licences des parties Android, 19 autorisations retirées | Contre-vérification, puis fusion |
-| `fix/BUG-038-chemins-apk` | Nom de session du poste dans l'APK. Contient aussi une version antérieure de `qa/054b-licences-android` | QA, puis fusion **après** le 054b |
+| `fix/BUG-038-chemins-apk` | Nom de session du poste dans l'APK | Correction après une QA rouge, contre-vérification, puis fusion |
 | `fix/BUG-011-courant-esc` | Courant des ESC existants | Bloqué, voir la fiche |
 
 ## Essais sur le Galaxy S25 Ultra
@@ -24,7 +23,7 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 - Liste complète : fin de `033-finitions.md`.
 
 ## Suite, dans l'ordre
-1. Fusionner 054b, puis BUG-038 ; suite complète.
+1. Fusionner le BUG-038 ; suite complète.
 2. Troisième APK : `npm ci`, prebuild, build, contrôles de `premier-build-android.md`, arbre Gradle fait juste après l'APK, puis `npm run licences:android`.
 3. Décision 059b : retirer `INTERNET` pour de bon par `android.blockedPermissions` si les essais passent. Le porteur a demandé des explications et n'a pas encore donné son avis.
 4. Avant toute diffusion : avis juridique (ML Kit, code de `react-native-svg` sans licence retrouvée), relecture des valeurs [P] et des textes de sécurité par un pilote expérimenté, politique de confidentialité.
