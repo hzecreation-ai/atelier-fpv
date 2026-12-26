@@ -22,7 +22,7 @@ Si la base, le délai ou l'autorisation ne se lit pas, tous les rappels en place
 7. La mise à jour réussie suivante remet les textes et les durées exacts.
 
 ## Textes
-Aucun nouveau. Si le porteur accepte d'ajouter « si elle n'est pas gonflée » aux rappels de stockage, les textes « sans date » en profitent.
+Aucun nouveau. Les textes « sans date » disent déjà « si elle n'est pas gonflée » (D37).
 
 ## Critères d'acceptation
 

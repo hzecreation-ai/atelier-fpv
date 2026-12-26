@@ -195,6 +195,7 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 - **Plusieurs à la fois** (choix B2) : même liste à cocher que la planche. « Marquer chargées » montre celles qui ne le sont pas ; « Marquer en stockage », celles qui le sont, avec `bat.lot.stocker_aide`. Gonflées, retirées et états illisibles n'y sont pas. Toutes ou aucune.
 - **Première fois** : la charge est enregistrée **d'abord**, puis un panneau explique le rappel avant la question du téléphone. Ses deux boutons ignorent les appuis pendant la première seconde : il s'ouvre sous le doigt, et ne revient pas (PO, 2026-12-26).
 - **Notifications non autorisées** (refusées, ou « Plus tard ») : une ligne sous le titre de la liste, seulement si une batterie est chargée. Bouton « Autoriser les rappels » si le téléphone peut encore poser la question, sinon « Ouvrir les réglages ». Les mentions « Chargée depuis… » restent le repère.
+- **Texte du rappel de stockage** : « si elle n'est pas gonflée » (« si elles ne sont pas gonflées ») vient avant la tension, dans ses six variantes (porteur, 2026-12-26, D37).
 - **Notification touchée** : stockage, la liste à cocher « Marquer en stockage », rien de coché d'avance ; gonflée, sa fiche, ou la liste triée par état s'il y en a plusieurs.
 - **Réglage** : Plus, Réglages, « Rappel de stockage », de 1 à 7 jours, avec `bat.stockage.reglage.aide` et `glossaire.tension_stockage`.
 - **Replanifier** à chaque ouverture, marquage, cycle, changement d'état et réglage.

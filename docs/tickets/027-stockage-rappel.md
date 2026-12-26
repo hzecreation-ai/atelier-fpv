@@ -125,8 +125,8 @@ Comment tester : `npm test -- charge-rappels`.
 - `Compteur` accepte une valeur avec son unité ; en police agrandie elle passe au-dessus des boutons. Le formulaire de batterie ne change pas.
 - L'aide « date à vérifier » passe sous les boutons en police agrandie, pour garder « +1 cycle » à l'écran.
 
-### Au porteur
-Ajouter « si elle n'est pas gonflée » aux six textes du rappel de stockage ? Recommandé par le PO. Rien n'est changé en attendant son accord.
+### Décision du porteur
+Les six textes du rappel de stockage disent « si elle n'est pas gonflée », avant la tension : accepté le 2026-12-26 (D37). Au plus 186 caractères, moins que le rappel d'une gonflée. Android les montre en entier une fois la notification dépliée (`BigTextStyle` d'`expo-notifications`) ; **à regarder sur l'appareil**.
 
 ### Limite d'Expo Go
 L'autorisation et les réglages ouverts sont ceux d'Expo Go, pas de l'appli. Le nom et l'importance du canal « Rappels batteries » se vérifient sur une version installable.
