@@ -12,7 +12,7 @@ export type Fonction = 'calculateur' | 'atelier' | 'batteries' | 'sauvegarde';
 /** Visibilité dans une version diffusée (hors mode développement). */
 export const VISIBLE_EN_VERSION_DIFFUSEE: Readonly<Record<Fonction, boolean>> = {
   calculateur: true, // ticket 019
-  atelier: false, // rendue visible par le ticket 023
+  atelier: true, // ticket 023
   batteries: false, // rendue visible par le ticket 030
   // Complète depuis le 031d. À rendre visible avant toute diffusion réelle : sans elle, un pilote perdrait ses builds (019).
   sauvegarde: false,

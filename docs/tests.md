@@ -566,8 +566,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/ui/photos-rappels-revue.test.tsx` | revue, avec le 027b : « Annuler » en échec répété, import pendant le bandeau, photos et rappels ensemble |
 | `tests/quads/pesee-revue.test.ts` | revue : écart et avertissement recalculés à part, « À vérifier » comparé à un modèle, export et import |
 
-### Version diffusée (ticket 019)
+### Version diffusée (tickets 019, 023, 030)
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/version-diffusee.test.tsx` | `__DEV__` faux et vrais interrupteurs, pour les quatre combinaisons à venir : toutes les adresses de `app`, onglets, rappels au lancement, textes des écrans, menus et questions ; parcours complet du calculateur. Un nouveau texte partagé qui parle d'une fonction cachée doit être ajouté à sa liste |
-| `src/fonctions.test.ts` | seul le calculateur est visible dans une version diffusée |
+| `tests/ui/parcours-atelier.test.tsx` | ticket 023, `__DEV__` faux : build validé, fiche complétée, remplacement et « Annuler », pesée, photo, notes, relances, suppression ; batteries cachées puis visibles |
+| `src/fonctions.test.ts` | fonctions visibles dans une version diffusée : le calculateur et l'atelier |

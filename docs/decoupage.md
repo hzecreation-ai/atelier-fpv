@@ -204,7 +204,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **053 — Nommer les photos perdues avant un import** (S) — Écran : oui (une ligne) — **Priorité basse**
 - US : sauvegarde. Dépend de : 021, 031d. Fiche : `docs/tickets/053-photos-perdues-import.md`.
 
-**023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
+**023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022. Fiche : `docs/tickets/023-atelier-visible.md`.
 - Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 
 ### Étapes 6 à 8 — Batteries (parent P3)

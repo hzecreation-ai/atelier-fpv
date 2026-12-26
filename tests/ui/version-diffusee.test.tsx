@@ -241,19 +241,22 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
   });
 });
 
-it('réglage réel de la version diffusée : le calculateur seul', () => {
-  expect(TOUTES.filter((fonction) => VISIBLE_EN_VERSION_DIFFUSEE[fonction])).toEqual(['calculateur']);
+it('réglage réel de la version diffusée : le calculateur et l’atelier', () => {
+  expect(TOUTES.filter((fonction) => VISIBLE_EN_VERSION_DIFFUSEE[fonction])).toEqual(['calculateur', 'atelier']);
 });
 
 /** Un texte ajouté plus tard dans une partie visible, et qui parle d'une fonction encore cachée, doit être vu ici. */
-it('textes des parties du calculateur qui parlent d’une autre fonction : tous connus', () => {
+describe('textes d’une partie visible qui parlent d’une autre fonction : tous connus', () => {
   const aplatir = (noeud: object, prefixe: string): [string, string][] =>
     Object.entries(noeud).flatMap(([cle, valeur]) =>
       typeof valeur === 'string' ? [[`${prefixe}.${cle}`, valeur] as [string, string]] : aplatir(valeur, `${prefixe}.${cle}`),
     );
-  const partage = aplatir({ build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages }, 'fr');
-  const trouves = partage.filter(([, texte]) => (['atelier', 'batteries', 'sauvegarde'] as const).some((f) => PROMESSES[f].test(texte)));
-  expect(trouves.map(([cle]) => cle.slice(3)).sort()).toEqual([
+  const quiParlentDe = (textes: object, fonctions: readonly Fonction[]) =>
+    aplatir(textes, 'fr').filter(([, texte]) => fonctions.some((f) => PROMESSES[f].test(texte))).map(([cle]) => cle.slice(3)).sort();
+
+  it('calculateur', () => {
+    const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages };
+    expect(quiParlentDe(partage, ['atelier', 'batteries', 'sauvegarde'])).toEqual([
     'apropos.batteries.rappels', // caché sans les batteries
     'build.supprimer.question', // variante sans quad
     'cal.batteries.alerte', // les batteries mises dans le build
@@ -262,7 +265,20 @@ it('textes des parties du calculateur qui parlent d’une autre fonction : tous 
     'perso.corriger.effet_one', // variante sans quad
     'perso.corriger.effet_other',
     'perso.retirer.aide', // variante sans quad
-  ].sort());
+    ].sort());
+  });
+
+  it('atelier', () => {
+    expect(quiParlentDe({ quad, atelier: fr.atelier }, ['batteries', 'sauvegarde'])).toEqual([
+      'quad.batteries.aller', // section et écrans cachés sans les batteries
+      'quad.batteries.aucune',
+      'quad.batteries.choisir',
+      'quad.batteries.titre',
+      'quad.batteries.toutes',
+      'quad.photo.aide', // variante sans sauvegarde
+      'quad.supprimer.question', // variante sans batterie
+    ]);
+  });
 });
 
 describe('parcours complet du calculateur, version diffusée', () => {
