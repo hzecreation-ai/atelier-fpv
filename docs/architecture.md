@@ -366,7 +366,8 @@ Tout changement visible est essayé sur téléphone **avant la PR** ; sinon « N
 | Vérifier que l'appli se construit | `npx expo export --platform android --platform ios --output-dir dist-verif` |
 | Mettre à jour les licences, **après tout changement de dépendance** | `npm run licences` (exporte avec les cartes, puis écrit `src/licences/licences.json`) |
 | Vérifier les licences après un export fait avec `--source-maps external --dump-assetmap` | `npm run licences:verifier` |
-| Avant de donner un APK ou un AAB à quelqu'un | `npm run licences:publication` (échoue tant que les parties natives ne sont pas relevées, 054b) |
+| Avant de donner un APK ou un AAB à quelqu'un | `npm run licences:publication` (échoue tant que le relevé Android est absent, retouché ou plus ancien que les paquets natifs) |
+| Relever les licences natives Android, **après tout build où une dépendance change** | `npm run licences:android -- --arbre <fichier> --apk <fichier> --travail <dossier>` (écrit `src/licences/licences-android.json` ; voir `docs/premier-build-android.md`, §6) |
 | Tout vérifier d'un coup (avant PR) | `npm run verifier` (= typecheck + lint + test + expo-doctor) |
 
 ### iPhone (à savoir)

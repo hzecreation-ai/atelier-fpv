@@ -1,0 +1,100 @@
+/**
+ * @jest-environment node
+ *
+ * Relevé des parties natives Android (054b), sur un petit projet d'essai : le résultat, un essai par cas d'échec, puis
+ * ce que `licences:publication` en fait. Aucun téléchargement : les textes du projet d'essai sont dans ses paquets.
+ */
+import { MIT } from '../jeux/licences';
+import { creerProjetAndroid, type ProjetAndroid } from '../jeux/releve-android';
+
+const RESULTAT = 'src/licences/licences-android.json';
+let projet: ProjetAndroid;
+beforeEach(() => {
+  projet = creerProjetAndroid();
+});
+afterEach(() => projet.supprimer());
+
+it('une ligne par groupe et version, une par composant de Google, les paquets npm natifs et le code C++', () => {
+  expect(projet.relever()).toEqual({ code: 0, erreurs: [] });
+  const { android, textes, paragraphes } = JSON.parse(projet.lire(RESULTAT));
+  expect(android.map((e: { nom: string; version: string; licences: string[] }) => [e.nom, e.version, e.licences])).toEqual([
+    // `alpha` a déjà sa ligne dans les bibliothèques : seul le code repris par sa partie Android est ici.
+    ['alpha (Android)', '1.0.0', ['MIT']],
+    ['com.google.mlkit:lecture', '17.0.0', ['LicenseRef-Google']],
+    ['Figue', '1.2', ['MIT']],
+    ['org.prune', '2.0', ['MIT']],
+    ['react-native-verger', '3.1.0', ['MIT']],
+  ]);
+  const lire = (nom: string) =>
+    android.find((e: { nom: string }) => e.nom === nom).textes.map(({ titre, id }: { titre?: string; id: string }) => [titre, textes[id].map((rang: number) => paragraphes[rang]).join('\n\n')]);
+  expect(lire('com.google.mlkit:lecture')).toEqual([
+    [undefined, 'Distributed by Google under its own terms, not under an open source license.\n\nML Kit Terms of Service\nhttps://developers.google.com/ml-kit/terms'],
+    ['Datte', 'Texte de Datte, assez long.'],
+    ['Kaki', 'Texte de Kaki, assez long.'],
+  ]);
+  // Le NOTICE est dans le JAR de l'AAR.
+  expect(lire('org.prune')).toEqual(expect.arrayContaining([[undefined, 'Prune\nCopyright 2018 Les Auteurs de Prune'], [undefined, MIT('Copyright (c) 2018 Prune')]]));
+  expect(lire('react-native-verger')).toEqual([[undefined, MIT('Copyright (c) 2022 Verger')], ['Poire', MIT('Copyright (c) 2011 Poire')]]);
+  expect(new Set(paragraphes).size).toBe(paragraphes.length);
+  expect(JSON.parse(projet.lire('scripts/licences-android-releve.json'))).toMatchObject({ etat: 'releve', bibliotheques_natives: ['libprune.so', 'libverger.so'], sans_binaire: ['org.prune:renvoi:2.0'] });
+});
+
+it.each<[string, (p: ProjetAndroid) => void, RegExp]>([
+  ['module sans licence déclarée ni texte', (p) => { p.module('org.noix:noix:1.0', undefined, { 'a.class': '' }); p.arbre('\\--- org.noix:noix:1.0'); }, /^module sans licence : org\.noix:noix:1\.0$/],
+  ['licence déclarée inconnue', (p) => p.module('org.prune:noyau:2.0', ['GPL v3', 'https://exemple.test/gpl'], { 'a.class': '' }), /^licence inconnue : org\.prune:noyau:2\.0 déclare « GPL v3 »/],
+  ['licence déclarée sans son texte', (p) => p.module('org.prune:noyau:2.0', ['Apache 2.0', 'https://exemple.test/apache'], { 'a.class': '' }), /^module sans texte de licence : org\.prune:noyau:2\.0 déclare Apache-2\.0$/],
+  ['fichier de licence inconnu dans un AAR', (p) => p.module('org.prune:noyau:2.0', ['MIT', ''], { 'LICENSE.txt': 'Ask me first.' }), /^licence inconnue : org\.prune:noyau:2\.0, LICENSE\.txt$/],
+  ['binaire absent du cache', (p) => { p.module('org.noix:noix:1.0', ['MIT', '']); p.arbre('\\--- org.noix:noix:1.0'); }, /^module sans binaire dans le cache : org\.noix:noix:1\.0$/],
+  ['dépendance non résolue', (p) => p.arbre('\\--- org.noix:noix:1.0 FAILED'), /^dépendance non résolue : org\.noix:noix:1\.0 FAILED$/],
+  ['projet inconnu', (p) => p.arbre('\\--- project :react-native-noix'), /^projet inconnu : react-native-noix$/],
+  ['bibliothèque native inconnue', (p) => p.apk({ 'lib/arm64-v8a/libnoix.so': '' }), /^bibliothèque native inconnue : libnoix\.so$/],
+  ['code tiers là où il n’est pas attendu', (p) => p.apk({ 'lib/arm64-v8a/libprune.so': 'x 5figue y' }), /^code tiers inattendu : « 5figue » dans libprune\.so$/],
+  ['NOTICE de l’APK que personne ne reprend', (p) => p.apk({ 'META-INF/noix/NOTICE.txt': 'Noix' }), /^texte de l'APK non repris : META-INF\/noix\/NOTICE\.txt$/],
+  ['paquet natif sans fichier de licence', (p) => p.effacer('node_modules/react-native-verger/LICENSE'), /^paquet sans licence : react-native-verger$/],
+  ['code repris qui n’est plus dans le fichier', (p) => p.ecrire('node_modules/react-native-verger/android/Poire.kt', ''), /^mention changée : react-native-verger, android\/Poire\.kt ne contient plus « Adapted from Poire »$/],
+  ['texte changé à sa source', (p) => p.ecrire('node_modules/textes/PRUNE', MIT('Copyright (c) 2019 Prune')), /^texte changé : org\.prune:noyau:2\.0, textes\/PRUNE, empreinte \w{64}$/],
+  ['texte disparu', (p) => p.effacer('node_modules/textes/PRUNE'), /^texte introuvable : Figue, textes\/PRUNE$/],
+  ['mention de copyright absente', (p) => p.complementsAndroid((c) => { c.composants[0].textes = [{ source: 'textes/SANS', licence: 'MIT', empreintes: [] }]; p.ecrire('node_modules/textes/SANS', MIT('')); }), /^mention de copyright absente : Figue 1\.2$/],
+  ['licence de complément hors liste', (p) => p.complementsAndroid((c) => { (c.composants[0].textes as { licence: string }[])[0].licence = 'GPL-3.0'; }), /^licence inconnue : Figue, GPL-3\.0$/],
+  ['composant C++ d’une autre version', (p) => p.ecrire('node_modules/react-native/gradle/libs.versions.toml', 'figue="1_3"'), /^complément de mauvaise version : Figue 1\.2, React Native compile 1\.3$/],
+  ['composant C++ sans trace', (p) => p.complementsAndroid((c) => { c.composants[0].preuve = ['libverger.so', 'kiwi']; }), /^complément inutile : Figue, aucune trace dans libverger\.so$/],
+  ['composant C++ sans preuve ni raison', (p) => p.complementsAndroid((c) => { delete c.composants[0].preuve; }), /^complément sans preuve ni raison : Figue$/],
+  ['complément d’un module parti', (p) => p.complementsAndroid((c) => { c.modules.push({ module: 'org.noix', lu_le: '2026-12-26' }); }), /^complément inutile : org\.noix$/],
+  ['complément sans date', (p) => p.complementsAndroid((c) => { delete c.modules[0].lu_le; }), /^complément sans date : org\.prune$/],
+  ['complément d’une bibliothèque native partie', (p) => p.complementsAndroid((c) => { c.compilees['libnoix.so'] = 'alpha'; }), /^complément inutile : libnoix\.so n'est plus dans l'APK$/],
+])('échec : %s ; rien n’est écrit', (_, casser, attendue) => {
+  casser(projet);
+  const { code, erreurs } = projet.relever();
+  expect(code).toBe(1);
+  expect(erreurs).toEqual(expect.arrayContaining([expect.stringMatching(attendue)]));
+  expect(() => projet.lire(RESULTAT)).toThrow();
+});
+
+describe('publication', () => {
+  it('refusée sans relevé, acceptée après', () => {
+    expect(projet.lancer('publication')).toEqual({ code: 1, erreurs: [expect.stringMatching(/^parties natives Android non relevées/)] });
+    projet.relever();
+    expect(projet.lancer('publication')).toEqual({ code: 0, erreurs: [] });
+  });
+
+  it.each<[string, (p: ProjetAndroid) => void, RegExp]>([
+    ['relevé marqué incomplet', (p) => p.ecrire('scripts/licences-android-releve.json', p.lire('scripts/licences-android-releve.json').replace('"releve"', '"a_relever"')), /^parties natives Android non relevées/],
+    ['fichier affiché absent', (p) => p.effacer(RESULTAT), /^parties natives Android non relevées/],
+    ['fichier affiché retouché à la main', (p) => p.ecrire(RESULTAT, p.lire(RESULTAT).replace('Poire', 'Pomme')), /ne vient pas du dernier relevé/],
+    ['paquet natif mis à jour depuis', (p) => p.paquet('node_modules/react-native-verger', { name: 'react-native-verger', version: '3.2.0', license: 'MIT' }), /^relevé Android à refaire après un nouveau build : react-native-verger, 3\.1\.0 au relevé, 3\.2\.0 aujourd'hui$/],
+    ['paquet natif ajouté depuis', (p) => p.ecrire('node_modules/beta/android/build.gradle', ''), /beta, absent au relevé, 3\.0\.0 aujourd'hui$/],
+    ['paquet natif retiré depuis', (p) => p.effacer('node_modules/react-native-verger'), /react-native-verger, 3\.1\.0 au relevé, absent aujourd'hui$/],
+  ])('refusée : %s', (_, casser, attendue) => {
+    projet.relever();
+    casser(projet);
+    const { code, erreurs } = projet.lancer('publication');
+    expect(code).toBe(1);
+    expect(erreurs).toEqual(expect.arrayContaining([expect.stringMatching(attendue)]));
+  });
+
+  it('acceptée avec des fins de ligne Windows', () => {
+    projet.relever();
+    projet.ecrire(RESULTAT, projet.lire(RESULTAT).replace(/\n/g, '\r\n'));
+    expect(projet.lancer('publication')).toEqual({ code: 0, erreurs: [] });
+  });
+});

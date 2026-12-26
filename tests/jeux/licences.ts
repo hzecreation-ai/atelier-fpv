@@ -1,4 +1,4 @@
-/** Petit projet d'essai, avec son export, pour `scripts/licences.mjs`. */
+/** Petit projet d'essai, avec son export, pour `scripts/licences.mjs` et `scripts/licences-android.mjs`. */
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require('fs') as {
@@ -35,7 +35,6 @@ const OFL = [
 ].join('\n');
 
 interface Complements {
-  natif: { android: { etat: string } };
   textes_types: Record<string, string[]>;
   exceptions: Record<string, unknown>[];
   paquets: Record<string, unknown>[];
@@ -105,7 +104,6 @@ export function creerProjet({ windows = false } = {}) {
   const releve = { source: 'https://exemple.test/LICENSE', lu_le: '2026-12-26' };
   const ecrireComplements = (complements: Complements) => ecrire('scripts/licences-complements.json', JSON.stringify(complements));
   ecrireComplements({
-    natif: { android: { etat: 'a_relever' } },
     textes_types: { MIT: MIT('').split('\n') },
     paquets: [
       { paquet: 'sans-fichier', version: '4.0.0', texte: MIT('Copyright (c) 2021 Auteur Absent').split('\n'), ...releve },
@@ -127,13 +125,20 @@ export function creerProjet({ windows = false } = {}) {
     ],
   });
   mkdirSync(`${racine}/src/licences`, { recursive: true });
-  cpSync(`${process.cwd()}/scripts/licences.mjs`, `${racine}/scripts/licences.mjs`);
+  for (const nom of ['licences', 'licences-android', 'licences-textes']) cpSync(`${process.cwd()}/scripts/${nom}.mjs`, `${racine}/scripts/${nom}.mjs`);
   exporter();
 
+  const executer = (...options: string[]) => {
+    const { status, stderr } = spawnSync(execPath, options, { cwd: racine, encoding: 'utf8' });
+    return { code: status, erreurs: stderr.split('\n').filter((ligne) => ligne.startsWith('- ')).map((ligne) => ligne.slice(2)) };
+  };
+
   return {
+    racine,
     ecrire,
     lire,
     paquet,
+    executer,
     effacer: (chemin: string) => rmSync(`${racine}/${chemin}`, { recursive: true }),
     embarquer: (source: string) => {
       sources.push(source);
@@ -155,9 +160,6 @@ export function creerProjet({ windows = false } = {}) {
     },
     supprimer: () => rmSync(racine, { recursive: true }),
     /** Code de sortie et erreurs, comme les verrait la CI. */
-    lancer: (commande: string) => {
-      const { status, stderr } = spawnSync(execPath, ['scripts/licences.mjs', commande], { cwd: racine, encoding: 'utf8' });
-      return { code: status, erreurs: stderr.split('\n').filter((ligne) => ligne.startsWith('- ')).map((ligne) => ligne.slice(2)) };
-    },
+    lancer: (commande: string) => executer('scripts/licences.mjs', commande),
   };
 }

@@ -26,13 +26,12 @@ describe('résultat', () => {
     expect(projet.lancer('ecrire')).toEqual({ code: 0, erreurs: [] });
     // `jamais-embarque` est installé, avec sa licence, mais absent des cartes.
     expect(noms()).toEqual(['@expo/cli 1.0.0', '@polices/figue 1.0.0', 'alpha 1.0.0', 'alpha 2.0.0', 'Beta 3.0.0', 'sans-fichier 4.0.0']);
-    const { bibliotheques, police_icones: polices, textes, natif } = lire();
+    const { bibliotheques, police_icones: polices, textes } = lire();
     const textesDe = (nom: string) => bibliotheques.find((e: { nom: string }) => e.nom === nom).textes.map((id: string) => textes[id]);
     expect(textesDe('Beta')).toEqual([MIT('Copyright (c) 2020 Beta'), MIT('Copyright (c) 2010 Code Copie'), `${CITE}\n\n${MIT('')}`]);
     // La mention d'un auteur seulement cité vient de sa source ; la phrase du fichier sert de repère.
     expect(textesDe('sans-fichier')).toEqual([MIT('Copyright (c) 2021 Auteur Absent'), `Copyright (c) 2012 Auteur de Datte\n\n${MIT('')}`]);
     expect(polices).toEqual([{ nom: 'Figue', version: '1.0.0', licences: ['OFL-1.1'], textes: [expect.any(String)] }]);
-    expect(natif).toEqual({ android: { etat: 'a_relever' } });
   });
 
   it('textes identiques gardés une seule fois', () => {
@@ -114,13 +113,8 @@ describe('échecs, un essai par cas', () => {
     expect(projet.lire('src/licences/licences.json')).toBe(avant);
   });
 
-  it('publication : refusée tant que les parties natives Android ne sont pas relevées', () => {
+  it('publication : refusée tant que les parties natives Android ne sont pas relevées (suite dans licences-android.test.ts)', () => {
     expect(projet.lancer('publication')).toEqual({ code: 1, erreurs: [expect.stringMatching(/^parties natives Android non relevées/)] });
-    projet.complements((c) => {
-      c.natif.android.etat = 'releve';
-    });
-    projet.lancer('ecrire');
-    expect(projet.lancer('publication')).toEqual({ code: 0, erreurs: [] });
   });
 
   it('commande inconnue', () => expect(projet.lancer('autre').code).toBe(2));

@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b à faire** au premier build Android. Suivi de l'avis de l'architecte du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b en revue** (2026-12-26), branche `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -36,7 +36,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 2. Chaque entrée : nom, version, licence, mention de copyright, texte complet d'origine, non traduit.
 3. Tous les fichiers de licence du paquet comptent, y compris ceux du code copié dedans, et les mentions portées en commentaire par les fichiers embarqués.
 4. Paquet sans fichier de licence : complément avec adresse source, date de lecture et version. Aucune mention de copyright inventée.
-5. Police sans entrée connue, source non reconnue ou licence hors liste acceptée (MIT, ISC, BSD 2 et 3 clauses, 0BSD, Apache 2.0, OFL 1.1) : la vérification échoue.
+5. Police sans entrée connue, source non reconnue ou licence hors liste acceptée (MIT, ISC, BSD 2 et 3 clauses, 0BSD, Apache 2.0, OFL 1.1) : la vérification échoue. Parties Android (054b), en plus : Apache 2.0 avec l'exception LLVM, Boost 1.0, zlib, IJG, dtoa, Unlicense, SQLite Blessing et les conditions de Google.
 6. Aucune nouvelle bibliothèque, ni dans l'appli ni en développement.
 7. Parties Android non relevées : le groupe est absent de l'écran, sans message, et le contrôle avant distribution échoue.
 
@@ -85,11 +85,48 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 - [ ] Captures nuit et terrain pour le porteur.
 
 ## 054b, au premier build Android
-- [ ] Dépendances de la version release relevées, avec licence et version ; code C++ de React Native, Hermes et SQLite ajouté avec sa source.
-- [ ] Fichiers NOTICE repris, y compris ceux des fichiers AAR.
-- [ ] ML Kit et Play services : conditions de Google citées, et licences libres qu'ils contiennent. ML Kit n'est pas sous licence libre [7].
-- [ ] Groupe « Parties Android » visible, `licences:publication` passe.
+- [x] Dépendances de la version release relevées, avec licence et version ; code C++ de React Native, Hermes et SQLite ajouté avec sa source.
+- [x] Fichiers NOTICE repris, y compris ceux des fichiers AAR.
+- [x] ML Kit et Play services : conditions de Google citées, et licences libres qu'ils contiennent. ML Kit n'est pas sous licence libre [7].
+- [x] Groupe « Parties Android » visible, `licences:publication` passe.
 - [ ] `licences:publication` est lancé avant de donner tout APK ou AAB à quelqu'un.
+
+## Réalisation du 054b (2026-12-26)
+
+**Relevé** : `npm run licences:android` lit l'arbre des dépendances `release`, les POM et AAR du cache Gradle, et l'APK. Il échoue sur tout ce qu'il ne connaît pas : module sans licence, licence nouvelle, texte changé à sa source, bibliothèque native ou code C++ inattendu, NOTICE de l'APK non repris. Rien n'est écrit dans ce cas.
+
+**Résultat** : 249 modules Android et les paquets npm natifs, regroupés en **136 lignes**. **17** sont sous les conditions de Google (ML Kit, Play services, une partie de Firebase, Install Referrer) ; elles ont chacune leur ligne, jamais mêlées à une licence libre, et les licences libres qu'elles contiennent sont reprises.
+- Code C++ : React Native, Hermes, SQLite, Folly, fmt, Boost, double-conversion, libc++, libyuv, libjpeg-turbo, libwebp, giflib et leurs propres emprunts.
+- `scripts/licences-android-complements.json` : ce que les fichiers ne disent pas. Chaque texte a sa source, sa date et son empreinte ; chaque composant C++ a sa trace dans l'APK, ou la raison pour laquelle il n'y en a pas (Boost, fmt).
+
+**Écran** : troisième groupe, sur Android seulement. Le texte d'une licence est maintenant une liste, car celui de ML Kit dépasse 1 500 paragraphes : les 200 premiers tout de suite, la suite au défilement.
+
+**`licences:publication`** passe. Il échoue de nouveau si le relevé est absent, incomplet ou retouché, ou si un paquet npm natif est ajouté, retiré ou mis à jour.
+
+**Autorisations** : 19 retirées, `ACCESS_NETWORK_STATE` et `RECEIVE_BOOT_COMPLETED` gardées. Tableau et preuves : `docs/premier-build-android.md`, §7. `INTERNET` : inchangé.
+
+**Poids** : `licences-android.json` pèse environ 600 Ko avant compression. Absent du paquet iPhone, vérifié par un export.
+
+**Tests** : `tests/outillage/licences-android.test.ts` (22 cas d'échec du relevé, 7 refus de publication), `src/licences/licences.test.ts`, `tests/ui/licences.test.tsx`, `tests/outillage/premier-build-revue.test.ts`. Contre-épreuves : 9 défauts, 9 détectés. Suite complète non lancée.
+
+### Comment tester
+Sur l'appareil : Plus, « À propos », « Licences », puis le groupe « Parties Android » en bas de liste ; ouvrir `com.google.mlkit:barcode-scanning` et défiler. Contrôles des autorisations : §7 du document de build.
+
+### Points d'attention pour la revue
+- Noms de licence affichés sans texte du PO : « Apache 2.0 LLVM », « Boost 1.0 », « zlib », « IJG », « dtoa », « Unlicense », « SQLite Blessing ». **À valider par le PO.**
+- Le relevé porte sur l'APK arm64. L'AAB aura d'autres architectures : à refaire à ce moment-là.
+- `licences:publication` ne lit pas l'APK donné : une bibliothèque Android qui change sans qu'un paquet npm change lui échappe.
+- Certains textes viennent de la branche principale du projet d'origine, et non de la version exacte. Leur empreinte signale tout changement.
+- Une partie de ce code C++ est aussi dans la version iPhone. Son relevé reste à faire au premier build iOS.
+
+### Demande un avis juridique
+Ce relevé n'est pas un avis juridique.
+1. Conditions de ML Kit et du SDK Android : citées par leur adresse, texte ni reproduit ni analysé.
+2. Les textes tiers fournis par Google citent des licences à obligations particulières : MPL (Eigen), NPL, GPL avec exception GCC. Repris tels quels.
+3. Liste des suffixes publics d'OkHttp, sous MPL 2.0 : son NOTICE est repris.
+4. `react-native-svg`, `TSpanView.visualToLogical` : signé « Nesterovsky bros », licence introuvable. **Non affiché.**
+5. `jsr305` : Apache 2.0 selon son POM, BSD selon les textes de Google.
+6. Extraits courts écartés : exemples de Stack Overflow, `Uri.fromFile` d'`expo-print`, liste de polices d'`expo-constants`.
 
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.

@@ -1,9 +1,14 @@
-/** Fichier livré (054a) : complet, et affiché mot pour mot. La règle des paragraphes, sur des textes courts. */
-import { cleLicence, GROUPES_LICENCES, nommerLicences, textesDe, trouverLicence } from './index';
+/** Fichiers livrés (054) : complet, et affiché mot pour mot. La règle des paragraphes, sur des textes courts. */
+import { Platform } from 'react-native';
+
+import { cleLicence, groupesLicences, nommerLicences as nommer, textesDe, trouverLicence, type EntreeLicence } from './index';
+import android from './licences-android.json';
 import donnees from './licences.json';
 import { recomposer } from './paragraphes';
 
-const entrees = GROUPES_LICENCES.flatMap(({ data }) => data);
+const nommerLicences = (e: EntreeLicence) => nommer(e, 'Conditions de Google');
+/** Commun aux deux plateformes ; les parties Android sont vérifiées plus bas. */
+const entrees = groupesLicences().flatMap(({ data }) => data);
 const entree = (nom: string) => entrees.find((e) => e.nom === nom)!;
 const sansBlancs = (texte: string) => texte.replace(/\s+/g, '');
 const texte = (nom: string) => textesDe(entree(nom)).join('\n');
@@ -86,16 +91,83 @@ describe('licences.json', () => {
   });
 
   it('ordre alphabétique sans tenir compte des majuscules ; ni chemin du poste, ni fin de ligne Windows', () => {
-    for (const { data } of GROUPES_LICENCES) {
+    for (const { data } of groupesLicences()) {
       const noms = data.map(({ nom }) => nom.toLowerCase());
       expect(noms).toEqual([...noms].sort());
     }
     expect(JSON.stringify(donnees)).not.toMatch(/\\r|node_modules|[A-Z]:\\|\/(home|Users)\//);
   });
 
-  it('parties natives Android : encore à relever, aucun groupe à l’écran', () => {
-    expect(donnees.natif.android.etat).toBe('a_relever');
-    expect(GROUPES_LICENCES.map(({ groupe }) => groupe)).toEqual(['police_icones', 'bibliotheques']);
+  it('iPhone : aucun groupe Android', () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    expect(groupesLicences().map(({ groupe }) => groupe)).toEqual(['police_icones', 'bibliotheques']);
+  });
+});
+
+describe('licences-android.json (054b)', () => {
+  beforeEach(() => void jest.replaceProperty(Platform, 'OS', 'android'));
+  afterEach(() => jest.restoreAllMocks());
+  const parties: EntreeLicence[] = android.android;
+  const partie = (nom: string) => parties.find((e) => e.nom === nom)!;
+  const texteDe = (nom: string) => textesDe(partie(nom)).join('\n');
+
+  it('troisième groupe, après les bibliothèques ; une seule clé par ligne, tous groupes confondus', () => {
+    expect(groupesLicences().map(({ groupe }) => groupe)).toEqual(['police_icones', 'bibliotheques', 'android']);
+    const toutes = groupesLicences().flatMap(({ data }) => data);
+    expect(new Set(toutes.map(cleLicence)).size).toBe(toutes.length);
+    for (const e of parties) expect(trouverLicence(cleLicence(e))).toBe(e);
+  });
+
+  it('chaque ligne : version, licences nommées, textes ; aucun texte ni paragraphe orphelin', () => {
+    expect(parties.length).toBeGreaterThan(100);
+    for (const e of parties) {
+      expect([e.nom, e.version, nommerLicences(e)]).toEqual([expect.stringMatching(/\S/), expect.stringMatching(/^\d/), expect.stringMatching(/^[\w. ]+(, [\w. ]+)*$/)]);
+      expect(nommerLicences(e)).not.toMatch(/LicenseRef|WITH|BSL|blessing/);
+      expect(e.textes.length).toBeGreaterThan(0);
+      for (const contenu of textesDe(e)) expect(contenu).toMatch(/\S{3}/);
+    }
+    expect(new Set(android.android.flatMap(({ textes }) => textes.map(({ id }) => id)))).toEqual(new Set(Object.keys(android.textes)));
+    expect(new Set(Object.values(android.textes).flat()).size).toBe(android.paragraphes.length);
+    expect(new Set(android.paragraphes).size).toBe(android.paragraphes.length);
+  });
+
+  it('composants de Google sous conditions propres : nommés ainsi, avec leur adresse, jamais mêlés à une licence libre', () => {
+    const google = parties.filter((e) => nommerLicences(e).includes('Conditions de Google'));
+    const noms = google.map(({ nom }) => nom);
+    expect(noms).toEqual(expect.arrayContaining(['com.google.mlkit:barcode-scanning', 'com.google.mlkit:common', 'com.google.android.gms:play-services-basement', 'com.android.installreferrer:installreferrer']));
+    for (const e of google) {
+      expect(nommerLicences(e)).toBe('Conditions de Google');
+      expect(textesDe(e)[0]).toMatch(/^Distributed by Google under its own terms, not under an open source license\.\n\n.+\nhttps:\/\/develop\S+$/);
+      expect(e.sans_copyright).toBeUndefined();
+    }
+    for (const { nom } of parties.filter(({ nom: n }) => /^com\.google\.(mlkit|android\.gms)/.test(n))) expect(noms).toContain(nom);
+    // Licences libres du code repris par Google : un titre, puis le texte.
+    expect(textesDe(partie('com.google.mlkit:barcode-scanning')).some((t) => /^Eigen 3\n\n/.test(t))).toBe(true);
+  });
+
+  it.each([
+    ['androidx.camera', 'BSD 3 clauses, Apache 2.0', 'The LibYuv Project Authors'],
+    ['com.facebook.react:react-android', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
+    ['com.facebook.hermes:hermes-android', /^MIT, .*Apache 2\.0 LLVM, Boost 1\.0, zlib, dtoa, Unlicense$/, 'Copyright (c) 1991, 2000, 2001 by Lucent Technologies.'],
+    ['com.facebook.fresco', /IJG/, 'this software is based in part on the work of the Independent JPEG Group'],
+    ['com.squareup.okhttp3', 'Apache 2.0', 'publicsuffix'],
+    ['commons-codec:commons-codec', 'Apache 2.0', 'The Apache Software Foundation'],
+    ['jakarta.inject:jakarta.inject-api', 'Apache 2.0', 'Notices for Eclipse Jakarta Dependency Injection'],
+    ['org.jetbrains.kotlin:kotlin-stdlib', /Apache 2\.0/, 'Copyright 2010-2024 JetBrains s.r.o and respective authors and developers'],
+    ['SQLite', 'SQLite Blessing', 'May you do good and not evil.'],
+    ['Folly', 'Apache 2.0', 'folly/external/farmhash'],
+    ['libc++ (Android NDK)', 'Apache 2.0 LLVM', 'LLVM Exceptions'],
+    ['react-native-worklets', 'MIT, BSD 2 clauses', 'Copyright (c) 2013 Juan Palacios'],
+    ['react-native (Android)', /MIT/, 'Copyright (c) 2014-2019 Georg Tavonius'],
+  ])('%s : %s, « %s »', (nom, licence, extrait) => {
+    expect(nommerLicences(partie(nom))).toEqual(typeof licence === 'string' ? licence : expect.stringMatching(licence));
+    expect(texteDe(nom).replace(/\s+/g, ' ')).toContain(extrait);
+  });
+
+  it('ordre alphabétique sans majuscules ; aucun chemin du poste', () => {
+    const noms = parties.map(({ nom }) => nom.toLowerCase());
+    expect(noms).toEqual([...noms].sort());
+    expect(JSON.stringify(android)).not.toMatch(/\\r|node_modules\/|[A-Z]:\\\\|\/(home|Users)\//);
   });
 });
 

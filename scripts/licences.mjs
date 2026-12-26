@@ -2,7 +2,7 @@
  * Licences de ce que l'appli embarque (ticket 054a). Node seul, à lancer à la racine du projet :
  *   node scripts/licences.mjs ecrire       écrit src/licences/licences.json
  *   node scripts/licences.mjs verifier     compare ce fichier avec l'export déjà fait dans dist-verif
- *   node scripts/licences.mjs publication  vérifie aussi que les parties natives sont relevées
+ *   node scripts/licences.mjs publication  vérifie aussi le relevé des parties natives Android (054b)
  *
  * La liste vient des cartes de l'export, jamais de package.json. Tout ce qui n'est pas reconnu (source, police,
  * licence) est une erreur, jamais un oubli silencieux.
@@ -10,6 +10,9 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { posix } from 'node:path';
+
+import { controlerReleve } from './licences-android.mjs';
+import { aUneMention, comparer, nettoyer, normaliser, parNom, reconnaitre } from './licences-textes.mjs';
 
 const EXPORT = 'dist-verif';
 const PLATEFORMES = ['android', 'ios'];
@@ -37,31 +40,6 @@ const signaler = (message) => void erreurs.push(message);
 const lireJson = (chemin) => JSON.parse(readFileSync(chemin, 'utf8'));
 const barres = (chemin) => chemin.replace(/\\/g, '/');
 const estFichier = (chemin) => existsSync(chemin) && statSync(chemin).isFile();
-/** Ordre fixe : `localeCompare` dépend du poste. */
-const comparer = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-/** Seuls la marque d'ordre des octets, les fins de ligne et les lignes vides du bord changent. */
-const normaliser = (texte) => texte.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/^(?:[ \t]*\n)+|\s+$/g, '');
-
-/** Licences reconnues dans un texte ; vide si une partie ne l'est pas. */
-function reconnaitre(texte) {
-  const mots = texte.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
-  const a = (...phrases) => phrases.every((phrase) => mots.includes(phrase));
-  if (/gnu (lesser |affero )?general public|mozilla public|creative commons|commons clause|all advertising materials|business source/.test(mots)) return [];
-  const trouvees = [];
-  if (a('permission is hereby granted free of charge', 'the above copyright notice and this permission notice', 'provided as is')) trouvees.push('MIT');
-  if (a('permission to use copy modify and or distribute this software for any purpose with or without fee is hereby granted')) {
-    trouvees.push(a('provided that the above copyright notice and this permission notice appear in all copies') ? 'ISC' : '0BSD');
-  }
-  if (a('redistributions of source code must retain', 'redistributions in binary form must reproduce')) {
-    trouvees.push(/neither the names? of|names? of .{0,80} may not be used to endorse/.test(mots) ? 'BSD-3-Clause' : 'BSD-2-Clause');
-  }
-  if (a('apache license version 2 0 january 2004', 'end of terms and conditions')) trouvees.push('Apache-2.0');
-  if (a('sil open font license version 1 1', 'permission is hereby granted free of charge to any person obtaining a copy of the font software')) trouvees.push('OFL-1.1');
-  return trouvees;
-}
-
-/** Une vraie mention, ni la phrase « copyright notice », ni l'alinéa « (c) » ou le modèle à remplir de la licence Apache. */
-const aUneMention = (texte) => /^\W*(?:copyright\s*(?:\(c\)|©)\s*(?!\[yyyy)\S|(?:copyright|\(c\)|©)\s*\d{4})/im.test(texte);
 
 /** Code embarqué : ses commentaires peuvent citer un auteur ou une licence, que l'export retire. */
 const CODE = /\.[cm]?[jt]sx?$/;
@@ -69,8 +47,6 @@ const MENTION = /copyright\b(?!\s+(?:notice|holders?|owners?)\b)|©\s*[\p{L}\d]|
 const LICENCE_CITEE = /licen[sc]ed under|released under|SPDX-License-Identifier|\b(?:MIT|BSD|ISC|Apache)\b.{0,12}licen[sc]e|\((?:MIT|Apache-2\.0)\)/i;
 /** « … found in the LICENSE file in the root directory » : la licence du paquet, déjà affichée. */
 const RENVOI_A_LA_RACINE = /found in the/i;
-/** Ligne sans ses marques de commentaire. */
-const nettoyer = (ligne) => ligne.replace(/^[\s/*#]+|\s*\*+\/\s*$|\s+$/g, '').replace(/\s+/g, ' ');
 const lireLignes = (chemin) => readFileSync(chemin, 'utf8').split(/\r?\n/).map(nettoyer);
 const enMots = (texte) => ` ${texte.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
 /** Qui est cité : ce qui suit la marque de copyright, sans les années ni la licence. */
@@ -349,9 +325,7 @@ function produire() {
     for (const fichier of vise ? vises : []) if (!vus.has(fichier)) signaler(`exception inutile : ${paquet}, ${fichier}`);
   }
 
-  const parNom = (a, b) => comparer(a.nom.toLowerCase(), b.nom.toLowerCase()) || comparer(a.nom, b.nom) || comparer(a.version, b.version);
   return {
-    natif: complements.natif,
     police_icones: polices.sort(parNom),
     bibliotheques: [...parNomEtVersion.values()].sort(parNom),
     textes: Object.fromEntries(Object.entries(textes).sort(([a], [b]) => comparer(a, b))),
@@ -370,9 +344,7 @@ if (commande !== 'ecrire') {
   // Inutile de le dire en plus d'une autre erreur : le résultat serait incomplet.
   if (erreurs.length === 0 && versionne !== contenu) signaler(`${RESULTAT} périmé : lancer npm run licences`);
 }
-if (commande === 'publication' && resultat.natif?.android?.etat !== 'releve') {
-  signaler('parties natives Android non relevées (054b) : ne donner aucun APK ni AAB, à personne');
-}
+if (commande === 'publication') controlerReleve(resultat).forEach(signaler);
 if (erreurs.length > 0) {
   console.error(`Licences : ${erreurs.length} erreur(s).\n${[...new Set(erreurs)].map((erreur) => `- ${erreur}`).join('\n')}`);
   process.exit(1);

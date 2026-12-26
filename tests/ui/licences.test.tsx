@@ -1,10 +1,10 @@
-/** Écran « Licences » et texte d'une licence (054a), dans la vraie appli. */
+/** Écran « Licences » et texte d'une licence (054), dans la vraie appli. */
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { Dimensions, Linking, Platform } from 'react-native';
 
 import fr from '@/i18n/fr.json';
-import { cleLicence, GROUPES_LICENCES, nommerLicences, textesDe, type EntreeLicence } from '@/licences';
+import { cleLicence, groupesLicences, nommerLicences, textesDe, type EntreeLicence } from '@/licences';
 import { HAUTEURS } from '@/ui/theme';
 
 import { enEspacesSimples } from '../jeux/textes';
@@ -17,9 +17,10 @@ jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
 
 const { licences, apropos } = fr;
-const entrees = GROUPES_LICENCES.flatMap(({ data }) => data);
+/** Commun aux deux plateformes : lu avant que les essais ne choisissent Android. */
+const entrees = groupesLicences().flatMap(({ data }) => data);
 const entree = (nom: string) => entrees.find((e) => e.nom === nom)!;
-const lecture = (e: EntreeLicence) => `${e.nom}, version ${e.version}, licence ${nommerLicences(e)}`;
+const lecture = (e: EntreeLicence) => `${e.nom}, version ${e.version}, licence ${nommerLicences(e, licences.conditions_google)}`;
 const adresse = (e: EntreeLicence) => `/plus/licences/${encodeURIComponent(cleLicence(e))}`;
 const titres = () => screen.getAllByRole('header').map((titre) => enEspacesSimples(String(titre.props.children)));
 
@@ -31,11 +32,15 @@ function textes(noeud: unknown = screen.toJSON()): string[] {
 }
 
 /** Fait défiler la liste jusqu'au bout : elle ne dessine que les rangs proches de l'écran. */
-async function toutDessiner() {
+async function toutDessiner(nombre: number) {
   const vus = new Set<string>();
-  const noter = () => screen.getAllByRole('button').forEach((bouton) => vus.add(enEspacesSimples(bouton.props.accessibilityLabel)));
+  const groupes = new Set<string>();
+  const noter = () => {
+    titres().forEach((titre) => groupes.add(titre));
+    screen.getAllByRole('button').forEach((bouton) => vus.add(enEspacesSimples(bouton.props.accessibilityLabel)));
+  };
   const liste = screen.getByTestId('liste-licences');
-  const [largeur, hauteur, total] = [372, 800, 60 * (entrees.length + 8)];
+  const [largeur, hauteur, total] = [372, 800, 60 * (nombre + 8)];
   await fireEvent(liste, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: largeur, height: hauteur } } });
   await fireEvent(liste, 'contentSizeChange', largeur, total);
   for (let y = 0; y <= total; y += 400) {
@@ -45,7 +50,7 @@ async function toutDessiner() {
     await act(async () => void jest.advanceTimersByTime(100));
     noter();
   }
-  return vus;
+  return { vus, groupes: [...groupes] };
 }
 
 prechargerAppli('/plus/licences');
@@ -74,20 +79,30 @@ it.each(['android', 'ios'] as const)('%s : dernière ligne d’« À propos », 
   await screen.findByRole('header', { name: apropos.catalogue.titre });
 });
 
-it('chaque entrée a son rang ; ni groupe Android, ni nombre, ni lien', async () => {
+it.each(['android', 'ios'] as const)('%s : chaque entrée a son rang, « Parties Android » sur Android seulement ; ni nombre, ni lien', async (os) => {
+  jest.replaceProperty(Platform, 'OS', os);
+  const attendues = groupesLicences().flatMap(({ data }) => data);
+  expect(attendues.length > entrees.length).toBe(os === 'android');
   await ouvrirEcran('/plus/licences');
-  const vus = await toutDessiner();
-  expect(entrees.map(lecture).filter((rang) => !vus.has(rang))).toEqual([]);
-  expect(vus.size - entrees.length).toBe(1); // le retour ; les onglets ont leur propre rôle
-  expect(textes().join('\n')).not.toMatch(/Parties Android|relever|\{\{|undefined/);
+  const { vus, groupes } = await toutDessiner(attendues.length);
+  expect(attendues.map(lecture).filter((rang) => !vus.has(rang))).toEqual([]);
+  expect(vus.size - attendues.length).toBe(1); // le retour ; les onglets ont leur propre rôle
+  const { police_icones: police, bibliotheques, android } = licences.groupe;
+  expect(groupes).toEqual([licences.titre, police, bibliotheques, ...(os === 'android' ? [android] : [])]);
+  expect(textes().join('\n')).not.toMatch(/relever|LicenseRef|\{\{|undefined/);
   expect(screen.queryAllByRole('link')).toEqual([]);
 });
+
+/** Toutes les lignes communes, et de quoi couvrir les cas propres à Android : titres, plusieurs textes, conditions de Google. */
+const ANDROID_OUVERTES = ['com.android.installreferrer:installreferrer', 'com.facebook.fresco', 'com.squareup.okhttp3', 'SQLite'];
 
 it('chaque rang ouvre son texte complet, mot pour mot', async () => {
   const ouvrir = jest.spyOn(Linking, 'openURL');
   await ouvrirEcran('/plus/licences');
   const mots = (contenu: string) => enEspacesSimples(contenu).split(/\s+/).filter(Boolean);
-  for (const e of entrees) {
+  const parties = groupesLicences().at(-1)!.data.filter(({ nom }) => ANDROID_OUVERTES.includes(nom));
+  expect(parties).toHaveLength(ANDROID_OUVERTES.length);
+  for (const e of [...entrees, ...parties]) {
     await act(async () => router.push({ pathname: '/plus/licences/[cle]', params: { cle: cleLicence(e) } }));
     await screen.findByRole('header', { name: e.nom });
     const lus = textes();
@@ -113,6 +128,15 @@ it.each([
   await waitFor(() => expect(decodeURIComponent(rendu.getPathname())).toBe(decodeURIComponent(arrivee)));
   await act(async () => router.back());
   expect(rendu.getPathname()).toBe(depart);
+});
+
+it('très long texte (ML Kit) : le début tout de suite, la suite au défilement', async () => {
+  const mlkit = groupesLicences().at(-1)!.data.find(({ nom }) => nom === 'com.google.mlkit:barcode-scanning')!;
+  await ouvrirEcran(adresse(mlkit));
+  expect(textes()).toEqual(expect.arrayContaining([`Version ${mlkit.version} · ${licences.conditions_google}`, expect.stringContaining('https://developers.google.com/ml-kit/terms')]));
+  const liste = screen.getByTestId('texte-licence');
+  expect(liste.props.data.length).toBeGreaterThan(1000);
+  expect(textes().length).toBeLessThan(400);
 });
 
 it('auteur sans mention de copyright : c’est dit, et seulement là', async () => {
@@ -151,12 +175,10 @@ it.each([[412, 1], [320, 1], [320, 2]])('à %i, police × %i : zones tactiles, r
   }
 });
 
-it('textes identiques au tableau de la fiche ; seuls ceux du 054b manquent', () => {
+it('textes identiques au tableau de la fiche', () => {
   const fiche = readFileSync(`${process.cwd()}/docs/tickets/054-licences.md`, 'utf8');
   const attendus = Object.fromEntries([...fiche.matchAll(/^\| `(licences\.[\w.]+)` \| [^|]+ \| ([^|]+?) \|\r?$/gm)].map(([, cle, texte]) => [cle, texte]));
-  const { 'licences.groupe.android': android, 'licences.conditions_google': google, ...du054a } = attendus;
-  expect([android, google]).toEqual(['Parties Android', 'Conditions de Google']);
   const { groupe, ...autres } = licences;
-  const livres = { ...autres, 'groupe.police_icones': groupe.police_icones, 'groupe.bibliotheques': groupe.bibliotheques };
-  expect(Object.fromEntries(Object.entries(livres).map(([cle, texte]) => [`licences.${cle}`, texte]))).toEqual(du054a);
+  const livres = { ...autres, 'groupe.police_icones': groupe.police_icones, 'groupe.bibliotheques': groupe.bibliotheques, 'groupe.android': groupe.android };
+  expect(Object.fromEntries(Object.entries(livres).map(([cle, texte]) => [`licences.${cle}`, texte]))).toEqual(attendus);
 });

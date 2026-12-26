@@ -3,7 +3,7 @@
  * Un écran ajouté sans sa ligne ici fait échouer `tests/ui/accessibilite.test.tsx`.
  */
 import fr from '@/i18n/fr.json';
-import { cleLicence, GROUPES_LICENCES, type EntreeLicence } from '@/licences';
+import { cleLicence, groupesLicences, type EntreeLicence } from '@/licences';
 
 import { CATALOGUE, type Ids } from './atelier-complet';
 
@@ -34,7 +34,7 @@ const { bat, build, cal, cat, commun, perso, quad, sauvegarde } = fr;
 const appui = (nom: string, role?: 'radio' | 'checkbox'): Geste => ({ appui: nom, role });
 const SAISIE_BATTERIE: readonly Geste[] = [{ champ: cat.champ.s, texte: '6' }, { champ: cat.champ.capacite_mah, texte: '1300' }];
 const ALERTE = 'alerte rouge';
-const ENTREES = GROUPES_LICENCES.flatMap(({ data }) => data);
+const ENTREES = groupesLicences().flatMap(({ data }) => data);
 const lienLicence = (choisie: (entree: EntreeLicence) => boolean) => `/plus/licences/${encodeURIComponent(cleLicence(ENTREES.find(choisie)!))}`;
 const NOM_LE_PLUS_LONG = Math.max(...ENTREES.map(({ nom }) => nom.length));
 

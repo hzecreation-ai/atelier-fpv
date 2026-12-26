@@ -5,7 +5,10 @@ const { execFileSync, spawnSync } = require('child_process') as {
   execFileSync(commande: string, arguments_: string[], options: object): string;
   spawnSync(commande: string, arguments_: string[]): { status: number };
 };
-const { readFileSync } = require('fs') as { readFileSync(chemin: string): Uint8Array };
+const { readFileSync, readdirSync } = require('fs') as {
+  readFileSync(chemin: string): Uint8Array;
+  readdirSync(chemin: string, options: { recursive: true; encoding: 'utf8' }): string[];
+};
 const { inflateSync } = require('zlib') as { inflateSync(donnees: Uint8Array): Uint8Array };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
@@ -28,7 +31,8 @@ beforeAll(() => {
 }, 60_000);
 
 // Rappels, appareil photo, galerie, partage : leurs bibliothèques demandent ces autorisations, `app.json` ne doit pas les retirer.
-it.each(['CAMERA', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'VIBRATE', 'READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE'])(
+// `ACCESS_NETWORK_STATE` : l'envoi de mesures de ML Kit la lit sans vérifier qu'il l'a.
+it.each(['CAMERA', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'VIBRATE', 'READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE', 'ACCESS_NETWORK_STATE'])(
   '%s : jamais retirée',
   (nom) => {
     const complet = `android.permission.${nom}`;
@@ -37,6 +41,23 @@ it.each(['CAMERA', 'POST_NOTIFICATIONS', 'RECEIVE_BOOT_COMPLETED', 'VIBRATE', 'R
     expect(lignes.filter(({ $ }) => $['android:name'] === complet && $['tools:node'] === 'remove')).toEqual([]);
   },
 );
+
+/** Retirées au 054b, avec la fonction qui en aurait besoin. Si l'appli l'appelle un jour, l'autorisation est à remettre. */
+it.each([
+  ['com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE', /getInstallReferrer/],
+  ['com.google.android.c2dm.permission.RECEIVE', /PushToken|registerTaskAsync|subscribeToTopic/],
+  ['android.permission.WAKE_LOCK', /PushToken|registerTaskAsync|subscribeToTopic|HeadlessTask/],
+  ['com.sec.android.provider.badge.permission.WRITE', /setBadgeCount/],
+  ['com.huawei.android.launcher.permission.CHANGE_BADGE', /setBadgeCount/],
+  ['android.permission.READ_APP_BADGE', /setBadgeCount/],
+])('%s : retirée, et rien dans notre code n’en a besoin', (nom, appel) => {
+  const lignes = calcul._internal.modResults.android.manifest.manifest['uses-permission'].filter(({ $ }) => $['android:name'] === nom);
+  expect(lignes.map(({ $ }) => $['tools:node'])).toEqual(['remove']);
+  const appelants = ['app', 'src'].flatMap((dossier) =>
+    readdirSync(dossier, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && appel.test(String.fromCharCode(...readFileSync(`${dossier}/${f}`)))),
+  );
+  expect(appelants).toEqual([]);
+});
 
 it('iPhone : aucun droit aux notifications d’un serveur', () => {
   const { entitlements, infoPlist } = calcul._internal.modResults.ios;
