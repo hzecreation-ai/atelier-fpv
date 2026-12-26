@@ -35,7 +35,7 @@ export default function ApercuDeLaPlanche() {
       retour={<BoutonNavigation icone="chevron-left" texte={t('bat.planche.titre')} onPress={retourner} />}
     >
       {etat === 'erreur' && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
-      {batteries?.length === 0 && <Texte>{t('bat.planche.vide')}</Texte>}
+      {batteries?.length === 0 && <Texte accessibilityRole="header">{t('bat.planche.vide')}</Texte>}
       {batteries && batteries.length > 0 && <Planche batteries={batteries} />}
     </Ecran>
   );

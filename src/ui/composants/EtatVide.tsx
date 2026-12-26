@@ -11,17 +11,21 @@ interface Props {
   texte: string;
 }
 
-/** Écran sans contenu : dit ce qu'on y trouvera. */
+/** Écran sans contenu : dit ce qu'on y trouvera. Sa première phrase est un titre pour le lecteur d'écran. */
 export function EtatVide({ icone, titre, texte }: Props) {
   return (
     <View style={styles.bloc}>
       <Icone nom={icone} taille="bloc" couleur="texte2" />
       {titre !== undefined && (
-        <Texte variante="titreSection" style={styles.texte}>
+        <Texte variante="titreSection" accessibilityRole="header" style={styles.texte}>
           {titre}
         </Texte>
       )}
-      <Texte couleur={titre === undefined ? 'texte' : 'texte2'} style={styles.texte}>
+      <Texte
+        accessibilityRole={titre === undefined ? 'header' : undefined}
+        couleur={titre === undefined ? 'texte' : 'texte2'}
+        style={styles.texte}
+      >
         {texte}
       </Texte>
     </View>
