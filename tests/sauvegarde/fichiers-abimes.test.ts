@@ -40,7 +40,7 @@ describe('une donnée abîmée dans chaque table', () => {
     ['builds', 1, 'cree_le', 'hier', null, {}],
     ['buildPieces', 0, 'quantite', 0, 'Hibou', {}],
     ['quads', 1, 'archive', 2, 'Ancien', {}],
-    ['quadPieces', 0, 'instantane', { poids_g: '12' }, 'Hibou', {}],
+    ['quadPieces', 0, 'quantite', 0, 'Hibou', {}],
     ['quadHistorique', 0, 'role', 'aile', 'Hibou', {}],
     ['cycles', 0, 'annule', true, 'B-001', {}],
     ['batteriesQuads', 0, 'quad_id', 'absent', 'B-001', {}],
@@ -66,6 +66,18 @@ describe('une donnée abîmée dans chaque table', () => {
     expect(resume(trouves)).toEqual([`${table}.${champ} champ_vide`]);
     expect(pertes).toEqual({});
     expect((donnees[table][0] as unknown as Record<string, unknown>)[champ]).toBeNull();
+  });
+
+  it.each<[string, unknown]>([
+    ['poids en texte', { nom: 'X', poids_g: '12' }], ['texte', 'x'], ['liste', []], ['null', null], ['absente', undefined],
+    ['clé `toString`', { nom: { toString: 1 } }],
+  ])('copie d’une pièce de quad (%s) : vidée, la ligne garde tout le reste (BUG-013)', (_cas, instantane) => {
+    for (const [i, ligne] of D.quadPieces.entries()) {
+      const { trouves, pertes, donnees } = analyserApres((d) => Object.assign(d.quadPieces[i], { instantane }));
+      expect(trouves).toEqual([{ table: 'quadPieces', id: ligne.id, nom: 'Hibou', champ: 'instantane', effet: 'champ_vide' }]);
+      expect(pertes).toEqual({});
+      expect(donnees.quadPieces).toEqual(D.quadPieces.map((l, j) => (j === i ? { ...l, instantane: {} } : l)));
+    }
   });
 
   it.each(TABLES)('%s : ligne qui n’est pas un objet, ou aux valeurs piégées', (table) => {
@@ -176,9 +188,16 @@ describe('liens cassés en cascade', () => {
     expect(pertes).toEqual({ [table]: 1 });
   });
 
-  it.each(['buildPieces', 'quadPieces'] as const)('%s vers une pièce ajoutée absente : ligne écartée', (table) => {
-    const { pertes } = analyserApres((d) => Object.assign(d[table][1], { ref_type: 'perso', ref_id: 'absente' }));
-    expect(pertes).toEqual({ [table]: 1 });
+  it('build vers une pièce ajoutée absente : ligne écartée, il n’en a pas de copie', () => {
+    const { pertes } = analyserApres((d) => Object.assign(d.buildPieces[1], { ref_type: 'perso', ref_id: 'absente' }));
+    expect(pertes).toEqual({ buildPieces: 1 });
+  });
+
+  it('quad vers une pièce ajoutée absente : ligne gardée telle quelle, rien à signaler (BUG-014)', () => {
+    const absente = { ref_type: 'perso', ref_id: 'absente' } as const;
+    const { trouves, donnees } = analyserApres((d) => Object.assign(d.quadPieces[1], absente));
+    expect(trouves).toEqual([]);
+    expect(donnees.quadPieces).toEqual(D.quadPieces.map((l, i) => (i === 1 ? { ...l, ...absente } : l)));
   });
 
   it('pièce du catalogue inconnue : acceptée, elle peut venir d’un catalogue plus récent', () => {
@@ -280,4 +299,28 @@ it('ce qui reste s’importe vraiment, même avec une ligne abîmée dans chaque
   expect(await compterLignes(base, 'quad')).toBe(1);
   expect(await compterLignes(base, 'cycle')).toBe(0);
   expect(await base.lire('PRAGMA foreign_key_check')).toEqual([]);
+});
+
+describe('hélice de vol 3D dans une sauvegarde de version 1 (ticket 048)', () => {
+  /** Pièce de référence changée en hélice : ajoutée par le pilote, ou correction d'une pièce du catalogue. */
+  const importee = (categorie: string, origine: string | null, caracteristiques: object) => {
+    const { trouves, donnees } = analyserApres((d) => {
+      d.buildPieces = d.buildPieces.filter(({ ref_type }) => ref_type !== 'perso');
+      Object.assign(d.piecesPerso[0], { categorie, id_catalogue_origine: origine, caracteristiques });
+    });
+    return [donnees.piecesPerso[0].caracteristiques, resume(trouves)];
+  };
+  const VIDE = [{}, ['piecesPerso.caracteristiques champ_vide']];
+
+  it('case cochée : gardée, dans une hélice ajoutée comme dans une correction', () => {
+    expect(importee('helice', null, { profil_3d: true })).toEqual([{ profil_3d: true }, []]);
+    expect(importee('helice', 'helice-gemfan-d90s-5', { profil_3d: true })).toEqual([{ profil_3d: true }, []]);
+  });
+
+  it('case décochée : gardée dans la correction d’une hélice, refusée partout ailleurs', () => {
+    expect(importee('helice', 'helice-gemfan-353d', { profil_3d: false })).toEqual([{ profil_3d: false }, []]);
+    expect(importee('helice', null, { profil_3d: false })).toEqual(VIDE);
+    expect(importee('batterie', 'batterie-x', { profil_3d: false })).toEqual(VIDE);
+    expect(importee('helice', 'helice-gemfan-353d', { profil_3d: 'non' })).toEqual(VIDE);
+  });
 });

@@ -42,9 +42,9 @@ Aucune méthode ne manque aux dépôts. Aucune bibliothèque, aucun texte, aucun
 ### Points d'attention
 - Copie sans nom, ou d'une autre catégorie que son rôle : traitée comme illisible.
 - Les caractéristiques copiées ne sont pas revérifiées par le schéma : une copie ancienne doit rester lisible.
-- Une ligne au JSON illisible n'a pas de rôle connu : même le poids **sans batterie** manque si c'est la batterie qui est abîmée. À préciser quand `LigneIllisible` rendra le rôle (ticket 049).
+- Une ligne au JSON illisible n'a pas de rôle connu : même le poids **sans batterie** manque si c'est la batterie qui est abîmée. Réglé au 049.
 - Pièce illisible : `prixTotal` rend un minimum, marqué incomplet. La maquette du 020, pas encore validée, prévoit de ne montrer aucun prix : à faire dans l'écran.
-- `prixTotal` ne compte pas les divers. Si le 049 permet de leur donner un prix, il faudra l'y ajouter.
+- `prixTotal` ne compte pas les divers. Le 049 compte ceux qui ont un prix sur la fiche.
 
 ## Revue + QA (2026-12-25)
 **Verdict : vert**, sur 332fcd7 réuni avec `develop` (014, 045 et hélices). Aucun défaut dans le code du ticket. Pas d'écran, donc rien à essayer sur l'appareil.

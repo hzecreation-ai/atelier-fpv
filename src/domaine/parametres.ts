@@ -211,16 +211,22 @@ export interface RepereKv {
 /**
  * Contrôle 6 : repères KV (besoins §7 bis ; plages [F], seuils [P]), par catégorie d'hélice,
  * bornes de diamètre comprises. Les whoops se classent en mm entiers, les autres en pouces.
+ * `taille_publiee_mm` : seule taille de whoop que le repère publié couvre. L'appliquer à plus grand est un choix
+ * du projet, qui ne permet jamais « ok » à lui seul (BUG-018).
  */
 export const REPERES_KV: readonly {
   unite: 'mm' | 'po';
   diametre_min: number;
   diametre_max: number;
+  taille_publiee_mm?: number;
   reperes: readonly RepereKv[];
 }[] = [
-  { unite: 'mm', diametre_min: 0, diametre_max: 35, reperes: [{ s: 1, kv_min: 23000, kv_max: 30000, kv_rouge: 37500 }] },
   {
-    unite: 'mm', diametre_min: 36, diametre_max: 45,
+    unite: 'mm', diametre_min: 0, diametre_max: 35, taille_publiee_mm: 31,
+    reperes: [{ s: 1, kv_min: 23000, kv_max: 30000, kv_rouge: 37500 }],
+  },
+  {
+    unite: 'mm', diametre_min: 36, diametre_max: 45, taille_publiee_mm: 40,
     reperes: [
       { s: 1, kv_min: 20000, kv_max: 25000, kv_rouge: 31300 },
       { s: 2, kv_min: 12000, kv_max: 14000, kv_rouge: 17500 },
@@ -252,7 +258,21 @@ export const REPERES_KV: readonly {
       { s: 6, kv_min: 1700, kv_max: 2100, kv_rouge: 2600 },
     ],
   },
+  { unite: 'po', diametre_min: 6.8, diametre_max: 7.2, reperes: [{ s: 6, kv_min: 980, kv_max: 1300, kv_rouge: 1600 }] },
 ];
 
 /** Plus grande hélice de whoop, dont la taille se lit en mm (besoins §7 bis). */
 export const DIAMETRE_MAX_WHOOP_MM = 45;
+
+/**
+ * Tailles vendues des hélices de whoop, et écart accepté pour les reconnaître (besoins §7 bis, BUG-016) [P].
+ * Les fabricants arrondissent les pouces : « 1,8 pouce » donne 45,72 mm pour une hélice de 45 mm.
+ */
+export const TAILLES_WHOOP_MM = [31, 35, 40, 45] as const;
+export const TOLERANCE_TAILLE_WHOOP_MM = 0.8;
+
+/**
+ * Moteurs trop petits pour un « ok » du contrôle KV (BUG-018) [P] : diamètre du stator, soit les deux premiers
+ * chiffres de la taille (« 0702 »), et hélices concernées, bornes comprises.
+ */
+export const PETIT_MOTEUR_KV = { stators_mm: [6, 7], helice_min_mm: 36, helice_max_mm: 40 } as const;

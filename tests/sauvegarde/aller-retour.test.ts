@@ -311,12 +311,13 @@ describe('export d’une base abîmée : tout est signalé', () => {
     expect(donnees.buildPieces).toHaveLength(4);
   });
 
-  it('instantané illisible : ligne écartée et signalée', async () => {
+  it('instantané illisible : copie vidée et signalée, la ligne garde son rôle (BUG-013)', async () => {
     const { manques, donnees } = await abimer("UPDATE quad_piece SET instantane = '{' WHERE role = 'chassis'");
     expect(manques).toEqual([
-      { table: 'quadPieces', id: expect.any(String), nom: 'Hibou', champ: 'instantane', effet: 'ligne_ecartee' },
+      { table: 'quadPieces', id: expect.any(String), nom: 'Hibou', champ: 'instantane', effet: 'champ_vide' },
     ]);
-    expect(donnees.quadPieces.map((p) => p.role)).toEqual(['divers', 'moteur']);
+    expect(donnees.quadPieces.map((p) => p.role)).toEqual(['divers', 'chassis', 'moteur']);
+    expect(donnees.quadPieces[1].instantane).toEqual({});
   });
 
   it('historique : un instantané illisible sur deux est vidé, la ligne reste', async () => {
@@ -331,9 +332,9 @@ describe('export d’une base abîmée : tout est signalé', () => {
     expect(donnees.batteries[0].poids_g).toBeNull();
   });
 
-  it('nombre infini caché dans un instantané : ligne écartée', async () => {
+  it('nombre infini caché dans un instantané : copie vidée', async () => {
     const { manques } = await abimer(`UPDATE quad_piece SET instantane = '{"x":[1e999]}' WHERE role = 'divers'`);
-    expect(manques).toMatchObject([{ table: 'quadPieces', champ: 'instantane', effet: 'ligne_ecartee' }]);
+    expect(manques).toMatchObject([{ table: 'quadPieces', champ: 'instantane', effet: 'champ_vide' }]);
   });
 
   it('état inconnu : la batterie et tout ce qui en dépend sont écartés et signalés un par un', async () => {

@@ -4,6 +4,7 @@ import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificat
 import { creerReplanification, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
+import { enEspacesSimples } from '../jeux/textes';
 
 const UTC: Fuseau = {
   versLocal: (ms) => ({ jour: Math.floor(ms / MS_PAR_JOUR), heure_ms: ms - Math.floor(ms / MS_PAR_JOUR) * MS_PAR_JOUR }),
@@ -72,7 +73,7 @@ describe('replanification des rappels', () => {
     const rappels = telephone.rappels();
     expect(jours(rappels)).toEqual([3, 4, 5, 6, 7, 8, 9].map((jour) => `2026-01-0${jour}T18`));
     expect(rappels[0].titre).toBe('Batteries à mettre en stockage');
-    expect(rappels[0].corps).toMatch(/^1 batterie chargée depuis 2 jours : /);
+    expect(enEspacesSimples(rappels[0].corps)).toMatch(/^1 batterie chargée depuis 2 jours : /);
     expect(rappels.every(({ id }) => id.startsWith(PREFIXE_RAPPEL_BATTERIE))).toBe(true);
   });
 

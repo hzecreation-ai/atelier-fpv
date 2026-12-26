@@ -5,6 +5,9 @@ import { verifierReference, type Contexte } from './contexte';
 
 type Gere = 'id' | 'cree_le' | 'modifie_le';
 export type NouveauBuild = Saisie<Omit<LigneBuild, Gere>>;
+/** Une poussée ne s'écrit pas sans ses pièces : celles de l'ancienne valeur la feraient croire vérifiée (046). */
+export type ChangementsBuild = Partial<Omit<LigneBuild, Gere | 'poussee_saisie_g'>> &
+  ({ poussee_saisie_g?: undefined } | Pick<LigneBuild, 'poussee_saisie_g' | 'poussee_saisie_pour'>);
 export type NouvellePieceBuild = Saisie<Omit<LigneBuildPiece, 'id' | 'build_id'>>;
 export type ChangementsPieceBuild = Partial<
   Pick<LigneBuildPiece, 'quantite' | 'libelle_divers' | 'poids_divers_g'>
@@ -24,15 +27,18 @@ export function depotBuilds({ base, nouvelId, maintenant }: Contexte) {
     },
     lire: (id: string) => lireParId(base, TABLES.build, id),
     lister: () => lireLignes(base, TABLES.build, 'ORDER BY modifie_le DESC, rowid DESC'),
-    modifier: (id: string, changements: Partial<Omit<LigneBuild, Gere>>) =>
+    modifier: (id: string, changements: ChangementsBuild) =>
       modifierLigne(base, TABLES.build, id, { ...changements, modifie_le: maintenant() }),
     /** Supprime le build et ses pièces ; un quad qui en vient garde ses instantanés. */
     async supprimer(id: string): Promise<void> {
       await base.executer('DELETE FROM build WHERE id = ?', [id]);
     },
-    /** Efface un build quitté sans rien dedans et sans autre nom que `nom` ; sinon, ne fait rien. */
-    async supprimerSiVide(id: string, nom: string): Promise<void> {
-      await base.executer(`DELETE FROM build WHERE id = ? AND nom = ? AND ${SANS_LIGNE}`, [id, nom]);
+    /** Efface un build quitté sans rien dedans et sans autre nom que `nom` ; sinon, ne fait rien et rend `false`. */
+    supprimerSiVide: async (id: string, nom: string): Promise<boolean> =>
+      (await base.executer(`DELETE FROM build WHERE id = ? AND nom = ? AND ${SANS_LIGNE}`, [id, nom])) > 0,
+    /** Remet un build effacé, tel qu'il était : identifiant et dates compris. */
+    async remettre(build: LigneBuild): Promise<void> {
+      await inserer(base, TABLES.build, build);
     },
     /** Builds créés puis jamais touchés : l'appli s'est arrêtée avant que leur écran ne les efface. */
     async supprimerJamaisTouches(): Promise<void> {

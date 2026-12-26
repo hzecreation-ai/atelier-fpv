@@ -22,7 +22,7 @@ export const schemaSaisie = z.strictObject({
   prix: z.string(),
   /** Rôles intégrés cochés. */
   roles: z.array(z.string()),
-  /** Textes de chaque ligne, par libellé : une valeur, deux bornes, des paires d'entraxe ou des choix. */
+  /** Textes de chaque ligne, par libellé : une valeur, deux bornes, des paires d'entraxe, des choix ou `COCHEE`. */
   lignes: z.record(z.string(), z.array(z.string())),
 });
 export type Saisie = z.infer<typeof schemaSaisie>;
@@ -39,6 +39,9 @@ export const ROLES_INTEGRABLES: Readonly<Partial<Record<CategoriePiece, readonly
  * En dessous, elle s'afficherait « 0 ».
  */
 export const LIMITES = { min: 0.001, max: 1_000_000 } as const;
+
+/** Texte d'une case cochée ; décochée, la ligne n'a pas de texte. */
+export const COCHEE = 'true';
 
 type Valeurs = Record<string, unknown>;
 type CleErreur = ParseKeys &
@@ -105,6 +108,8 @@ function lireTextes(categorie: CategoriePiece, { saisie }: Caracteristique, text
       if (accepte(categorie, saisie.champ, valeur)) return { valeur: { [saisie.champ]: valeur } };
       return { erreur: lireMesure(valeur, invalide).erreur ?? invalide };
     }
+    case 'case':
+      return { valeur: { [saisie.champ]: textes[0] === COCHEE ? true : undefined } };
     case 'plage': {
       const min = nombre(saisie.min, textes[0]);
       const max = nombre(saisie.max, textes[1]);
@@ -226,11 +231,15 @@ export interface LigneLue {
 export function lireLigne(saisie: Saisie, ligne: Caracteristique, catalogue?: PieceCatalogue): LigneLue {
   const { categorie } = saisie;
   const textes = saisie.lignes[ligne.libelle] ?? [];
+  const origine = catalogue?.caracteristiques as Valeurs | undefined;
+  // Une case décochée est une réponse, pas un champ vide : elle corrige le catalogue au lieu de le rétablir.
+  if (ligne.saisie.type === 'case' && textes[0] !== COCHEE && origine?.[ligne.saisie.champ] === true) {
+    return { valeurs: { [ligne.saisie.champ]: false }, douteuse: false, corrigee: true };
+  }
   if (categorie === null || textes.every(vide)) return { valeurs: {}, douteuse: false, corrigee: false };
   const { valeur, erreur } = lireTextes(categorie, ligne, textes);
   if (!valeur) return { erreur, douteuse: false, corrigee: catalogue !== undefined };
 
-  const origine = catalogue?.caracteristiques as Valeurs | undefined;
   const valeurs = Object.fromEntries(
     Object.entries(valeur)
       .filter(([, v]) => v !== undefined)

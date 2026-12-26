@@ -53,6 +53,7 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D33 | Avant un import : **« Sauvegarder d’abord ce téléphone » est le bouton principal**. | 2026-12-25 |
 | D34 | Transfert direct d’un téléphone Android à l’autre : **laissé possible** (BUG-001). | 2026-12-25 |
 | D35 | iPhone : **un petit module local exclut la base de la sauvegarde iCloud**, dans un ticket à part, avant toute diffusion sur iPhone (BUG-001). | 2026-12-25 |
+| D36 | Repère KV des **7 pouces en 6S** : 980 à 1 300 KV, orange au-dessus de 1 300, rouge au-dessus de 1 600. À faire relire par un pilote expérimenté avant la publication. | 2026-12-26 |
 
 ## 3. Principes produit
 
@@ -165,13 +166,16 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 | | plus de 10 % | rouge `cal.helice.rouge_conseillee` |
 | Aucune, ou diamètre d'hélice inconnu | – | non vérifié `cal.helice.non_verifie` |
 
+**Châssis de whoop** (PO, 2026-12-26, BUG-017) [P]. La taille du châssis se lit comme au §7 bis : 31, 35, 40 ou 45 mm si elle en est à 0,8 mm au plus, sinon le mm entier. À 45 mm ou moins, l'hélice se lit de la même façon, et les deux tailles se comparent et s'écrivent en mm. Au-dessus, tout reste en pouces. L'unité dépend du châssis seul. Limite acceptée : un châssis dont le vrai maximum tombe entre deux tailles vendues (1,55 pouce, soit 39,4 mm) est lu 40 mm.
+
 | Clé | Texte exact |
 |---|---|
-| `cal.helice.orange_max` | Tes hélices ({helice} pouces) dépassent un peu le maximum annoncé pour ce châssis ({chassis} pouces). Vérifie qu'elles ne touchent ni le châssis ni les autres hélices. |
-| `cal.helice.rouge_max` | Tes hélices ({helice} pouces) sont plus grandes que le maximum annoncé pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
-| `cal.helice.non_verifie_conseillee` | Le fabricant du châssis annonce une taille de {chassis} pouces, sans maximum précis, et tes hélices mesurent {helice} pouces. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié. |
-| `cal.helice.orange_conseillee` | Tes hélices ({helice} pouces) sont plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Vérifie auprès du fabricant qu'elles passent. |
-| `cal.helice.rouge_conseillee` | Tes hélices ({helice} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.ok` | Tes hélices ({helice}) ne dépassent pas la taille annoncée pour ce châssis ({chassis}). |
+| `cal.helice.orange_max` | Tes hélices ({helice}) dépassent un peu le maximum annoncé pour ce châssis ({chassis}). Vérifie qu'elles ne touchent ni le châssis ni les autres hélices. |
+| `cal.helice.rouge_max` | Tes hélices ({helice}) sont plus grandes que le maximum annoncé pour ce châssis ({chassis}). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.non_verifie_conseillee` | Le fabricant du châssis annonce une taille de {chassis}, sans maximum précis, et tes hélices mesurent {helice}. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié. |
+| `cal.helice.orange_conseillee` | Tes hélices ({helice}) sont plus grandes que la taille annoncée pour ce châssis ({chassis}). Vérifie auprès du fabricant qu'elles passent. |
+| `cal.helice.rouge_conseillee` | Tes hélices ({helice}) sont bien plus grandes que la taille annoncée pour ce châssis ({chassis}). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
 | `cal.helice.non_verifie` | Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié. |
 
 **Contrôle 7, caméra et châssis** (PO, 2026-12-25). Largeur = distance entre les trous de fixation des deux côtés. Largeurs nominales [F] : nano 14 mm, micro 19 mm, « 20 mm » (DJI O4 Pro), mini 21 mm, standard 28 mm. Une caméra plus étroite se monte avec un adaptateur [F]. Seuils et niveaux [P]. On compare les largeurs nominales des formats :
@@ -227,6 +231,8 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | | dimension de l'hélice inconnue (sans aucun essai : seulement les pales) | non vérifié, `cal.helice.non_comparable` |
 | | aucune hélice choisie | alerte possible, jamais un OK : `cal.helice.a_choisir` |
 | | un essai du moteur, à n'importe quel S, sans aucun courant lisible | alerte possible, jamais un OK |
+| 4 et 8, profil d'hélice différent de celui de l'essai [P] (048) | hélice classique et essai 3D, ou l'inverse | compte comme un essai avec une autre hélice : peut relever le courant de la fiche, jamais donner un OK ; ignoré par le courant prudent |
+| | hélice de vol 3D, courant pris sur la fiche, aucun essai 3D au S du build ou plus | alerte possible, jamais un OK : `cal.helice.non_comparable_3d`, même si une dimension manque |
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 - La compatibilité est montrée aussi (PO, 2026-12-25) : sans elle, un build qui ne se monte pas pourrait paraître meilleur.
@@ -353,7 +359,7 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
 - Toutes : poids (g), prix (facultatif).
 - Châssis : taille d'hélice maximale (pouces), entraxe moteur, entraxe pile FC/ESC, taille de caméra acceptée.
 - Moteur : taille (ex. 2207), KV, entraxe de fixation (un ou plusieurs), courant maximal, plage de S, **tableau de poussée** (poussée et courant selon hélice et tension, tiré des fiches des fabricants).
-- Hélice : diamètre, pas, nombre de pales.
+- Hélice : diamètre, pas, nombre de pales, hélice de vol 3D ou classique (048).
 - ESC : courant continu maximal, plage de S, entraxe (un ou plusieurs).
 - Batterie : S, capacité (mAh), C, poids.
 - FC, VTX, caméra : plage de tension, entraxe (un ou plusieurs) ou format.
@@ -381,10 +387,12 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 | Diamètre | 4 % du diamètre de l'hélice du build | 5,0 pour 5,1 pouces ; 32 pour 31 mm | 3 pour 3,5 pouces ; 35 pour 31 mm |
 | Pas | 15 % du pas de l'hélice du build | 4,1 pour 3,6 pouces | 4,3 pour 3,6 pouces |
 | Nombre de pales | aucun | 3 pour 3 | 2 pour 3 |
+| Profil (048) | aucun | vol 3D pour vol 3D | classique pour vol 3D, et l'inverse |
 
 - Écarts en pourcentage, et non en pouces, pour valoir aussi bien sur un whoop que sur un 5 pouces. Diamètres en mm convertis en pouces, arrondis à deux décimales (31 mm = 1,22 ; 40 mm = 1,57).
 - Pourquoi si peu sur le diamètre : à vitesse de rotation égale, la poussée varie comme le diamètre puissance 4, avec un coefficient qui dépend du dessin de l'hélice [F] (cours du MIT, voir `docs/sources.md`). 4 % de diamètre représentent donc déjà environ 17 % de poussée. Les seuils eux-mêmes sont un choix du projet [P].
 - Pas ou nombre de pales inconnu pour l'hélice du build : la condition n'est pas vérifiable, le résultat est « approchée » au mieux et la donnée manquante est citée. Diamètre inconnu : poussée « manquante ».
+- **Hélice de vol 3D** [P] (ticket 048) : faite pour pousser dans les deux sens, elle a un autre profil. L'essai d'une hélice classique de mêmes dimensions ne vaut pas pour elle, et aucune mesure trouvée ne chiffre l'écart : aucune correction n'est appliquée. Sans essai 3D, la poussée est « manquante » (`cal.poussee.manquante_3d` si un essai classique aurait servi) et le temps de vol vient du repli. L'appli ne déduit jamais le profil : il vient du fabricant, ou de la case cochée par le pilote. Une hélice sans indication est classique.
 
 **Règles du temps de vol** (PO, 2026-12-25)
 
@@ -428,10 +436,18 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | 3,5 pouces (freestyle et cinewhoop) | 6S | 1 800 – 3 000 | 3 000 | 3 800 |
 | 5 pouces freestyle | 4S | 2 300 – 2 700 (course légère : jusqu'à 3 000) | 2 700 | 3 400 |
 | 5 pouces freestyle | 6S | 1 700 – 2 100 (course légère : jusqu'à 2 300) | 2 100 | 2 600 |
-| Toute autre combinaison (ex. 2 ou 2,5 pouces hors 4S, 5 pouces en 3S ou 5S, whoop 65 mm en 2S, 4 pouces, 6 pouces et plus) | – | pas de repère | – | – (contrôle « non vérifié ») |
+| 7 pouces | 6S | 980 – 1 300 (à relire par une personne ; des moteurs de 1 500 KV sont vendus pour cette taille) | 1 300 | 1 600 |
+| Toute autre combinaison (ex. 2 ou 2,5 pouces hors 4S, 5 pouces en 3S ou 5S, 7 pouces hors 6S, whoop 65 mm en 2S, 4 pouces, 6 pouces, plus de 7,2 pouces) | – | pas de repère | – | – (contrôle « non vérifié ») |
 
 **Règles d'application** [P]
-- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 1,9 à 2,2 pouces → 2 pouces (1,8 pouce est une hélice de whoop) ; 2,3 à 2,7 pouces → 2,5 pouces ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
+- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm (voir « Tailles voisines ») ; 1,9 à 2,2 pouces → 2 pouces (1,8 pouce est une hélice de whoop) ; 2,3 à 2,7 pouces → 2,5 pouces ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; 6,8 à 7,2 pouces → 7 pouces ; sinon pas de repère.
+- Les hélices de whoop se vendent en 31, 35, 40 et 45 mm. Un diamètre à 0,8 mm au plus d'une de ces tailles est lu comme cette taille : « 1,4 pouce » est une 35 mm, « 1,8 pouce » une 45 mm [P].
+- **Tailles voisines** (PO, 2026-12-26, BUG-018). Les plages publiées [F] ne couvrent que 31 et 40 mm. Les appliquer à 32–35 et 41–45 mm est un choix du projet [P] : un KV trop haut pour une petite hélice l'est aussi pour une plus grande, mais un KV correct pour la petite ne l'est pas forcément pour la grande.
+  - 41 à 45 mm, en 1S, 2S et 3S : jusqu'au haut de la plage des 40 mm, « non vérifié », jamais « ok ». Au-dessus, mêmes seuils orange et rouge.
+  - 32 à 35 mm en 1S : « ok » jusqu'à 25 000 KV, permis même en 40 mm ; « non vérifié » de 25 001 à 30 000 KV. Au-dessus, mêmes seuils.
+  - 31 à 35 mm en 2S et 3S : orange au-dessus du seuil rouge des 40 mm pour la même tension (17 500 KV en 2S, 13 800 en 3S), sinon « non vérifié ». Jamais « ok » ni rouge.
+  - À partir de 4S, aucune hélice de whoop n'a de repère : « non vérifié ».
+- **Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm** : « non vérifié » au lieu de « ok », alertes inchangées [P] (BUG-018). La taille du moteur fait foi, pas la classe. Taille absente ou illisible : résultat inchangé.
 - **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
 - KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
 - La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).
@@ -442,6 +458,12 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | `cal.kv.orange` | KV élevé pour des hélices de {taille} en {s}S : le repère courant est {min}–{max} KV. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension. |
 | `cal.kv.rouge` | KV très élevé pour des hélices de {taille} en {s}S (repère courant : {min}–{max} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche. |
 | `cal.kv.non_verifie` | Pas de repère KV pour des hélices de {taille} en {s}S : contrôle non vérifié. |
+| `cal.kv.ok_plus_grande` | Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de {voisine} en {s}S ({min}–{max} KV). Les tiennes sont plus petites ({taille}) et forcent moins sur le moteur. |
+| `cal.kv.non_verifie_plus_petite` | Pas de repère KV pour des hélices de {taille} en {s}S. Ton KV ne dépasse pas celui des hélices de {voisine} ({min}–{max} KV), mais les tiennes sont plus grandes et forcent plus sur le moteur. Regarde sur la fiche du moteur s'il est prévu pour cette taille. Contrôle non vérifié. |
+| `cal.kv.orange_plus_petite` | KV élevé pour des hélices de {taille} en {s}S : il dépasse déjà le repère courant des hélices de {voisine}, plus petites ({min}–{max} KV). Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension et cette taille d'hélice. |
+| `cal.kv.rouge_plus_petite` | KV très élevé pour des hélices de {taille} en {s}S : il dépasse largement le repère courant des hélices de {voisine}, plus petites ({min}–{max} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche. |
+| `cal.kv.non_verifie_petit_moteur` | Ton KV ne dépasse pas le repère courant pour des hélices de {taille} en {s}S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié. |
+| `cal.kv.orange_sans_repere` | KV très élevé pour du {s}S. Il n'y a pas de repère publié pour des hélices de {taille} en {s}S, mais ton KV dépasse de plus de 25 % celui des hélices de {voisine} ({min}–{max} KV). Des hélices plus petites ne suffisent sans doute pas à compenser. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour du {s}S. |
 
 ## 8. Exigences non fonctionnelles
 

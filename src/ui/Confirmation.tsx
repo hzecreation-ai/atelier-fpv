@@ -24,7 +24,7 @@ interface Message {
 
 const Contexte = createContext<(texte: string, annuler?: Annulation) => void>(() => {});
 
-/** `confirmer(texte, annuler)` : dit ce qui vient d'être fait, avec « Annuler » pendant 6 s si on peut (identite.md §3.5). */
+/** `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5). */
 export const useConfirmation = () => use(Contexte);
 
 const ContextePied = createContext<(hauteur: number) => void>(() => {});
@@ -148,7 +148,7 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
-      // Avec `flexWrap`, `alignItems` ne centre pas dans la hauteur minimale : un texte seul resterait en haut.
+      // Sans « Annuler », le texte seul est moins haut que la bande.
       alignContent: 'center',
       justifyContent: 'space-between',
       columnGap: ESPACES.esp2,

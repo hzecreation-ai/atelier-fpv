@@ -119,6 +119,7 @@ SPEEDX2 1804 2450KV, 1804 3450KV et 2105.5 3450KV ont des essais avec « GF D90*
 - Notice : `docs/catalogue.md`. Jamais eCalc ni une base concurrente. Une boutique se lit pièce par pièce, sans aspirer son catalogue.
 - Pièce déjà au catalogue pour une autre taille : ajouter la classe, pas un doublon.
 - Une pièce dont la taille annoncée n’a pas encore de classe attend le lot qui la crée. Si la page n’annonce aucune taille, le classement reste le nôtre, d’après les pièces voisines (PO, 2026-12-25, 041-4).
+- **Taille d'un moteur** (PO, 2026-12-26, 041-9 et 041-13) [P] : la taille annoncée pour un KV précis passe avant la plage générale de la page. Sans taille pour ce KV, on suit la plage, limitée aux tailles essayées à une tension courante. Sans essai valable, on garde les tailles de la plage que confirment un moteur voisin et le repère KV, s'il existe. **Un essai calculé par le fabricant n'est pas un essai** : deux tableaux proportionnels à chaque point ne sont pas deux mesures. La partie « sans essai valable » vaut pour les pages lues à partir du 2026-12-26 ; les classes déjà fixées ne changent pas.
 - Une erreur vue dans une pièce existante est notée dans la fiche du lot, pas corrigée en passant.
 - `versionCatalogue` est dans les neuf fichiers : elle change une seule fois, **à la fusion**, pas dans chaque lot.
 - Chaque lot reçoit sa fiche à son lancement (`041-1-esc.md`…), avec les pièces écartées et leur raison.

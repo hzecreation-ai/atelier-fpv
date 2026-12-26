@@ -34,7 +34,7 @@ Construire le fichier de sauvegarde à partir de la base, et le réimporter sans
 
 ### Choix
 - **Lecture directe des tables, par `rowid`**, sans passer par les listes des autres dépôts : l'ordre d'enregistrement est gardé et rien n'est recalculé à l'import (`chargee_depuis`, `modifie_le`).
-- **Données abîmées** : un champ facultatif abîmé est vidé, sinon la ligne est écartée avec celles qui en dépendent. Chaque cas est dans les manques. Une pièce perso aux caractéristiques illisibles garde son nom, son poids et son prix.
+- **Données abîmées** : un champ facultatif abîmé est vidé, sinon la ligne est écartée avec celles qui en dépendent. Chaque cas est dans les manques. Une pièce perso aux caractéristiques illisibles garde son nom, son poids et son prix. Depuis BUG-013, une pièce de quad à la copie illisible garde sa ligne, avec une copie vide : le poids du quad manque. Depuis BUG-014, elle reste aussi quand sa pièce de « Mes pièces » est absente ou écartée : sa copie suffit. Une pièce de build, sans copie, est toujours écartée.
 - L'export relit son propre fichier et échoue s'il est refusé, si un nouveau manque apparaît ou si les manques notés ne se relisent pas à l'identique.
 - Un champ inconnu dans une ligne est retiré et noté avec le champ « ? » : son nom vient du fichier, il n'est pas repris. Même « ? » pour une ligne qui n'est pas un objet. Une entrée abîmée de `manques` a `table`, `id` et `nom` à `null`.
 - Doublon (identifiant, code de batterie, rôle, réglage) : la première ligne est gardée, les suivantes sont écartées et notées. Exception depuis BUG-004 : des batteries en double aux états différents ou illisibles sont toutes écartées.
@@ -143,7 +143,7 @@ Date et heure **du téléphone** : `atelier-fpv-2026-12-25-2115.atelierfpv.json`
 - Une photo que le téléphone n'arrive pas à ranger (`null` dans `cheminsPhotos`) n'est pas un manque du fichier : à dire à part.
 - Ne pas filtrer les fichiers sur leur extension : un partage peut les renommer.
 - Conseiller d'exporter avant d'importer si le téléphone contient déjà des données (architecture, risques).
-- Afficher les manques, après l'export comme avant la confirmation de l'import. Au-delà de 10 lignes, les 10 premières puis `sauvegarde.manque.autres`. Une ligne par quad ou batterie, pas une par cycle. Les batteries d'abord.
+- Afficher les manques, après l'export comme avant la confirmation de l'import. Nombre de lignes et ordre : `docs/design/maquettes-031-033.md` §5, qui fait foi (PO, 2026-12-26).
 - Replanifier les rappels de stockage après un import.
 
 Textes exacts (PO, 2026-12-25) :
@@ -161,7 +161,7 @@ Textes exacts (PO, 2026-12-25) :
 | `sauvegarde.manque.historique_batterie` | cycle ou événement écarté | Batterie {nom} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou mise en stockage. |
 | `sauvegarde.manque.mesure_batterie` | mesure de résistance interne écartée | Batterie {nom} : une partie des mesures de résistance interne. |
 | `sauvegarde.manque.quad` | quad écarté | Quad {nom}, avec ses pièces et son historique. |
-| `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. |
+| `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté, ou copie d'une pièce montée vidée (BUG-013) | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. |
 | `sauvegarde.manque.photo` | photo | Quad {nom} : la photo. |
 | `sauvegarde.manque.build` | build écarté | Build {nom}. |
 | `sauvegarde.manque.pieces_build` | pièce d'un build écartée | Build {nom} : une partie des pièces. Ses résultats peuvent être faux. |
@@ -175,7 +175,7 @@ Textes exacts (PO, 2026-12-25) :
 
 Choix de la ligne pour une batterie :
 - ligne écartée, et son identifiant est absent des batteries gardées → `batterie` ; présent → `batterie_double` ;
-- une seule ligne par batterie, la première qui s'applique : `batterie`, `historique_batterie`, `charge`, `batterie_double`, `mesure_batterie`, `champ`.
+- ordre et nombre de lignes : règle remplacée le 2026-12-26, voir `docs/design/maquettes-031-033.md` §5.
 
 ## Non vérifié
 - **Non vérifié sur appareil** : `expo-sqlite` réel, durée et mémoire d'un gros fichier sur téléphone ; à essayer avec le 031.

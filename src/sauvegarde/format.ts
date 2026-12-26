@@ -65,9 +65,16 @@ const instantane = z.looseObject({
 /**
  * Caractéristiques d'une correction (ADR 0012) : chaque champ est contrôlé, pas les règles entre champs.
  * Elle n'a que les champs corrigés, ex. `courant_continu_a` sans le `roles_integres` de la carte.
+ * `profil_3d: false` y décoche la case d'une hélice que le catalogue classe en vol 3D (ticket 048).
  */
 const SCHEMAS_CORRECTION = Object.fromEntries(
-  CATEGORIES.map((categorie) => [categorie, z.strictObject(schemasCaracteristiques[categorie].shape)]),
+  CATEGORIES.map((categorie) => [
+    categorie,
+    z.strictObject({
+      ...schemasCaracteristiques[categorie].shape,
+      ...(categorie === 'helice' && { profil_3d: z.boolean().optional() }),
+    }),
+  ]),
 );
 
 type LigneAReference = { role: string; ref_type: string | null; ref_id: string | null };
@@ -210,10 +217,9 @@ export const RENVOIS: Readonly<
     { colonne: 'ref_id', cible: 'piecesPerso', perso: true },
   ],
   quads: [{ colonne: 'build_origine_id', cible: 'builds' }],
-  quadPieces: [
-    { colonne: 'quad_id', cible: 'quads' },
-    { colonne: 'ref_id', cible: 'piecesPerso', perso: true },
-  ],
+  // Pas de renvoi sur `ref_id` : la copie suffit au quad. Écartée avec sa pièce ajoutée, la ligne laisserait
+  // un poids trop faible se dire complet (BUG-014). Un build n'a pas de copie, il a besoin de la pièce.
+  quadPieces: [{ colonne: 'quad_id', cible: 'quads' }],
   quadHistorique: [{ colonne: 'quad_id', cible: 'quads' }],
   cycles: [
     { colonne: 'batterie_id', cible: 'batteries' },

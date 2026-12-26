@@ -36,8 +36,8 @@ export function FichePiece({ prete, children }: Props) {
   const integre = texteIntegre(piece, t);
   const manque = t('commun.donnee_manquante');
   const libelle = t(libellePoids(categorie));
-  const lignes = lignesFiche(piece, t);
-  const deCatalogue = new Map(catalogue && lignesFiche(catalogue, t).map((ligne) => [ligne.libelle, ligne.valeur]));
+  const lignes = lignesFiche(piece, t, champsCorriges);
+  const deCatalogue = new Map(catalogue && lignesFiche(catalogue, t, champsCorriges).map((ligne) => [ligne.libelle, ligne.valeur]));
   const origine = (valeur = manque) => t('perso.corriger.origine', { valeur });
   const poidsOrigine =
     catalogue && champsCorriges.includes('poids_g') ? origine(formaterUnite(catalogue.poids_g, 'g')) : undefined;
