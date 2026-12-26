@@ -42,6 +42,11 @@ export interface DimensionsHelice {
   pales: number;
 }
 
+/** Hélice de vol 3D (ticket 048) : absent = hélice classique. Rempli d'après le fabricant, jamais déduit. */
+export interface ProfilHelice {
+  profil_3d?: true;
+}
+
 /** Une ligne d'un tableau de poussée : valeurs pour UN moteur. */
 export interface PointPoussee {
   gaz_pct: number;
@@ -51,7 +56,7 @@ export interface PointPoussee {
 
 /** Mesures d'un moteur avec une hélice et un nombre d'éléments donnés. */
 export interface TableauPoussee {
-  helice: DimensionsHelice;
+  helice: DimensionsHelice & ProfilHelice;
   s: number;
   tension_v?: number;
   points: readonly PointPoussee[];
@@ -78,7 +83,7 @@ export interface CaracteristiquesMoteur extends PlageS, Fixation {
   poussee?: readonly TableauPoussee[];
 }
 
-export type CaracteristiquesHelice = Partial<DimensionsHelice>;
+export type CaracteristiquesHelice = Partial<DimensionsHelice> & ProfilHelice;
 
 export interface CaracteristiquesEsc extends PlageS, Fixation {
   /** Courant continu par moteur, jamais le courant de pointe (besoins §12, H3). */

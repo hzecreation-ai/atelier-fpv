@@ -9,6 +9,7 @@ import fr from '@/i18n/fr.json';
 import { CLE_TAILLE } from '@/ui/catalogue/taille';
 
 import { fichiersDe1500Pieces } from '../jeux/catalogue';
+import { enEspacesSimples } from '../jeux/textes';
 import './donnees-appli'; // dès le départ : il ajoute un `beforeAll`
 import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
@@ -34,7 +35,7 @@ const chercher = async (texte: string) => fireEvent.changeText(screen.getByLabel
 const rangs = () =>
   screen
     .getAllByRole('button')
-    .map((bouton) => bouton.props.accessibilityLabel as string)
+    .map((bouton) => enEspacesSimples(bouton.props.accessibilityLabel))
     .filter((nom) => nom.includes(', '));
 
 prechargerAppli('/plus/catalogue', '/catalogue/moteur', `/catalogue/piece/${XING}`);

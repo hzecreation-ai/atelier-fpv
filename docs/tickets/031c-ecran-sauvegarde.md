@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : SAV-1
 - Dépend de : 031a, 012. Suite : 031d (import), 032 (rappel).
 - Branche : `feature/031c-ecran-sauvegarde`
-- Statut : **revue + QA verte** (2026-12-26) — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte, captures validées par le porteur — **Non vérifié sur appareil**
 
 Règles, textes et critères : fiche parent `031-exporter-importer.md`, qui fait foi. Maquette : `docs/design/maquettes-031-033.md`.
 

@@ -28,6 +28,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/domaine/parametres.test.ts` | valeurs initiales de `parametres.ts` (capacité utilisable 80 %, facteurs de style A6) |
 | `src/fonctions.test.ts` | fonctions visibles en développement, cachées en version diffusée tant que leur ticket « rendre visible » n'est pas fusionné |
 | `src/i18n/langue.test.ts` | choix de la langue du téléphone, repli sur le français |
+| `src/i18n/insecables.test.ts` | BUG-012 : espaces insécables devant les signes et les unités ; valeurs insérées, heures et adresses inchangées ; nombres au-delà de mille sans espace double |
+| `src/i18n/insecables-revue.test.ts` | revue du BUG-012 : clés et emplacements de chaque texte intacts, valeur piégée rendue telle quelle, noms de builds enregistrés sans insécable |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | `tests/outillage/sauvegarde-systeme.test.ts` | BUG-001 : sauvegarde automatique d'Android coupée dans la configuration et le manifeste calculés par Expo |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
@@ -44,6 +46,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/ui/nombres.test.ts` | virgule et point acceptés, saisies refusées, format français |
 | `tests/outillage/regles-interface.test.ts` | `app` et `src/ui` : ni couleur, ni taille, ni texte en dur hors du thème, pas de capitales par style ; chaque détection a son cas fautif |
 | `tests/i18n/textes-coquille.test.ts` | textes mot pour mot ceux de la fiche 012 et de `identite.md` §8 |
+
+Les textes affichés ont des espaces insécables, `fr.json` non (BUG-012). Pour comparer mot pour mot `i18n.t(…)` ou un `accessibilityLabel`, passer par `enEspacesSimples` (`tests/jeux/textes.ts`) ; `getByText` et `getByRole` acceptent les deux.
 
 Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 
@@ -89,7 +93,8 @@ Tests longs (BUG-010) :
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/builds.test.tsx` | dans la vraie appli : liste, build neuf effacé ou gardé, nom, copie, suppression ; choix, remplacement, retrait et « Annuler » dans les 9 rôles ; rôles intégrés et doublons ; divers ; pièces introuvables, retirées ou non lues |
-| `tests/ui/builds-limites.test.tsx` | revue : appuis répétés, retours pendant un enregistrement, « Annuler » depuis la liste, échecs, pièce introuvable sous une carte tout-en-un. Les deux `it.failing` sont les défauts 1 et 2 de la revue, à passer en `it` une fois corrigés |
+| `tests/ui/builds-limites.test.tsx` | revue : appuis répétés, retours pendant un enregistrement, « Annuler » depuis la liste, échecs, pièce introuvable sous une carte tout-en-un. BUG-015 : fermeture d'un divers, retour pendant « Supprimer » ou « Dupliquer » |
+| `tests/ui/builds-annuler-revue.test.tsx` | revue du BUG-015 : build neuf effacé puis remis une seule fois, build supprimé jamais remis, retours et échecs pendant chaque écriture |
 | `tests/donnees/builds-composer.test.ts` | copie complète, effacement des seuls builds vides, « Annuler » dans la base |
 | `src/ui/builds/roles.test.ts`, `src/ui/builds/dates.test.ts` | état de chaque rôle ; dates de la liste et noms provisoires |
 | `tests/i18n/textes-builds.test.ts` | textes du §5.3 de la maquette |
@@ -118,6 +123,12 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 | `tests/pieces/pieces.test.ts` | une seule ligne par correction, effacement, doublons, saisie refusée, panne au milieu ; listes, recherche, pièces retirées ou abîmées ; builds qui suivent, instantané figé, renvoi vers une correction, pièce introuvable jamais « ok » ; aller-retour de sauvegarde |
 | `tests/pieces/pieces-revue.test.ts` | revue : valeurs absurdes sur les pièces réelles, pièce introuvable dans chacun des 9 rôles, panne à chaque écriture, dates égales avant et après une sauvegarde |
 
+### Poussée saisie à vérifier (ticket 046)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/pieces/poussee.test.ts` | avis selon le moteur, l'hélice et le S ; empreinte absente ou illisible ; saisir, garder, retirer ; copie, sauvegarde ; calculs inchangés |
+| `tests/pieces/poussee-revue.test.ts` | revue : appels simultanés, écriture refusée, mises à jour du catalogue, pièces livrées, sauvegarde v1, poussée seule refusée par les types |
+
 ### Du build au quad (ticket 020a)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -134,7 +145,7 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 |---|---|
 | `tests/sauvegarde/aller-retour.test.ts` | base → fichier → base vide identique, ordre des lignes, marque « chargée » et événements, remplacement complet, erreur au milieu sans effet, base abîmée : manques notés et relus à l'identique, réglage `derniere_sauvegarde`, nom à l'heure locale, photos au-delà de la limite, toutes les tables et colonnes dans le format |
 | `tests/sauvegarde/fichiers-hostiles.test.ts` | refus total : fichiers tronqués, trop gros, étrangers, clés en double, piégés (`__proto__`, imbrication, nombre infini), versions, enveloppe |
-| `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder |
+| `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder ; `profil_3d` accepté ou refusé selon la pièce (048) |
 | `tests/sauvegarde/doublons-batteries.test.ts` | BUG-004 : batteries en double (identifiant, code, de proche en proche) dans tous les ordres, historique écarté, manques comptés ; identifiants `__proto__`, `constructor`… |
 | `tests/sauvegarde/doublons-revue.test.ts` | revue de BUG-004 : 4 000 fichiers de doublons au hasard comparés à une règle écrite à part, codes presque identiques, `__proto__` dans chaque identifiant et chaque renvoi |
 | `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
@@ -195,6 +206,13 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
 | `tests/ui/mes-pieces.test.tsx` | complété : une pièce ajoutée, sans taille, reste visible en 2,5 pouces et ne fait proposer aucune taille de plus |
 | `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
+
+### Bornes et repère KV du 7 pouces (041-14a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | complété : chaque nouvelle borne des deux côtés, 12S réservé aux ESC et aux FC |
+| `src/ui/pieces/saisie.test.ts` | complété : le formulaire avertit au-delà de ces bornes, sans bloquer |
+| `src/domaine/compatibilite/electrique.test.ts` | complété : repère 7 pouces en 6S, limites de diamètre et de KV ; ESC et FC 4-12S avec une 6S |
 
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
@@ -360,6 +378,13 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO ; ces dernières, sans essai à leurs dimensions : jamais « exacte » |
+
+### Hélices de vol 3D (ticket 048)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/helices-vol-3d.test.ts` | poussée selon le profil de l'hélice et de l'essai, et le texte qui l'explique ; temps au repli ; contrôles 4 et 8 : jamais « ok » sans essai 3D, alertes gardées, ordre des refus ; les quatre pièces du catalogue, avec chaque moteur en 4S et 6S ; 200 moteurs tirés au hasard |
+| `tests/ui/helices-vol-3d.test.tsx` | vraie appli : case cochée, décochée, retrouvée après fermeture, puis après export et import ; pièce du catalogue corrigée puis rétablie ; zone tactile |
+| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/pieces/correction.test.ts`, `tests/i18n/` | complétés : `false` refusé au catalogue ; aller-retour du formulaire ; case décochée gardée dans une correction ; textes mot pour mot |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

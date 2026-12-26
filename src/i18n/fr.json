@@ -9,6 +9,8 @@
     "fermer": "Fermer",
     "annuler": "Annuler",
     "ajouter": "Ajouter",
+    "oui": "Oui",
+    "non": "Non",
     "reessayer": "Réessayer",
     "donnee_manquante": "Donnée manquante",
     "pas_encore_disponible": "Cette partie n'est pas encore disponible.",
@@ -33,6 +35,7 @@
       "approchee": "{{nombre}} × {{poussee_g, number}} g : valeur approchée. Ton hélice n'a pas pu être retrouvée exactement dans le tableau du moteur en {{s}}S : l'appli prend la plus proche ({{diametre_po, number}} × {{pas_po, number}} pouces, {{pales}} pales). La vraie poussée peut être nettement différente.",
       "saisie": "{{nombre}} × {{poussee_g, number}} g : poussée d'un seul moteur, que tu as saisie.",
       "manquante": "Poussée inconnue pour cette combinaison moteur, hélice et batterie. Tu peux saisir la poussée à plein gaz d'un seul moteur, lue sur la fiche du fabricant avec la même hélice et la même tension.",
+      "manquante_3d": "Poussée inconnue : ton hélice est faite pour le vol 3D, et les essais de ce moteur utilisent des hélices classiques. Si tu trouves un essai avec ton hélice et ta tension, tu peux saisir la poussée à plein gaz d'un seul moteur.",
       "saisie_libelle": "Poussée maximale d'un seul moteur",
       "saisie_aide": "À plein gaz, avec ton hélice et ta tension de batterie. N'entre pas le total des quatre moteurs : l'appli multiplie déjà par {{nombre}}.",
       "saisie_total": "Soit {{total_g, number}} g pour les {{nombre}} moteurs.",
@@ -116,7 +119,8 @@
       "rouge_conseillee": "Tes hélices ({{helice}}) sont bien plus grandes que la taille annoncée pour ce châssis ({{chassis}}). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis.",
       "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié.",
       "a_choisir": "Contrôle non vérifié : choisis d'abord tes hélices. Le courant que demandent tes moteurs dépend de leur taille.",
-      "non_comparable": "Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice."
+      "non_comparable": "Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice.",
+      "non_comparable_3d": "Contrôle non vérifié : ton hélice est faite pour le vol 3D. L'appli ne peut pas dire si elle demande plus de courant que l'hélice classique qui a servi à mesurer ton moteur."
     },
     "entraxe_moteur": {
       "ok": "Les trous de tes moteurs ({{moteur}}) correspondent à un entraxe annoncé pour les bras de ce châssis.",
@@ -373,6 +377,8 @@
       "diametre_po": "Diamètre",
       "pas_po": "Pas",
       "pales": "Nombre de pales",
+      "profil_3d": "Hélice de vol 3D",
+      "profil_3d.aide": "Faite pour pousser dans les deux sens, pour voler sur le dos. Coche seulement si le fabricant le dit.",
       "courant_continu_a": "Courant continu par moteur",
       "entraxe_mm": "Entraxe de fixation",
       "plage_s": "Batteries acceptées",

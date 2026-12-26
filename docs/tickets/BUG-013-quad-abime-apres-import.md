@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue du 020a. Défaut du format de sauvegarde (011), pas du 020a.
 - Gravité : important, rare. Il faut une copie déjà abîmée en base ; l'appli n'en écrit pas.
-- Statut : **revue + QA verte avec le BUG-014** (2026-12-26). À fusionner avant l'écran d'un quad (020).
+- Statut : **terminé** (2026-12-26), revue + QA verte (049, BUG-013 et BUG-014 ensemble) — **Non vérifié sur appareil**
 - Branche : `fix/BUG-013-quad-abime`
 
 ## Constat

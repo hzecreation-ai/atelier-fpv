@@ -10,6 +10,7 @@ import { LigneCase, LigneChoix } from '../composants/Ligne';
 import { Texte } from '../composants/Texte';
 import { enDebutDeLigne } from '../textes';
 import { ListeEntraxes } from './ListeEntraxes';
+import { COCHEE } from './saisie';
 
 interface Props {
   ligne: Caracteristique;
@@ -17,14 +18,16 @@ interface Props {
   onChange: (valeurs: string[]) => void;
   enErreur: boolean;
   actifAuDepart: boolean;
+  /** Trait au-dessus d'une case à cocher : elle se présente comme les lignes repliées. */
+  filet: boolean;
 }
 
-/** « pouces » n'a pas de clé seule : c'est le mot qui suit le nombre dans « 5 pouces ». */
+/** « pouces » n'a pas de clé seule : c'est le mot qui suit le nombre dans « 5 pouces », après une espace insécable. */
 const texteUnite = (unite: Unite, t: TFunction) =>
-  unite === 'po' ? t('cal.taille_helice.po', { taille: 2 }).split(' ').slice(1).join(' ') : unite;
+  unite === 'po' ? t('cal.taille_helice.po', { taille: 2 }).split(/\s/).slice(1).join(' ') : unite;
 
 /** Champs d'une caractéristique, selon sa nature. */
-export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart }: Props) {
+export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart, filet }: Props) {
   const { t } = useTranslation();
   const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const { saisie } = ligne;
@@ -42,6 +45,15 @@ export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart 
           onChangeValeur={(texte) => onChange([texte])}
           enErreur={enErreur}
           actifAuDepart={actifAuDepart}
+        />
+      );
+    case 'case':
+      return (
+        <LigneCase
+          libelle={libelle}
+          filet={filet}
+          cochee={valeurs[0] === COCHEE}
+          onChange={(cochee) => onChange(cochee ? [COCHEE] : [])}
         />
       );
     case 'plage': {

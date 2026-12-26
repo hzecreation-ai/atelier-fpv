@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 par l'architecte, en étudiant BUG-013. Défaut du format de sauvegarde (011).
 - Gravité : important, rare. L'appli n'écrit pas ces lignes ; il faut une base ou un fichier abîmé.
-- Statut : **revue + QA verte** (2026-12-26). À fusionner avec le 049 et le BUG-013, avant 020.
+- Statut : **terminé** (2026-12-26), revue + QA verte (049, BUG-013 et BUG-014 ensemble) — **Non vérifié sur appareil**
 - Branche : `fix/BUG-014-ligne-ecartee`
 
 ## Constat

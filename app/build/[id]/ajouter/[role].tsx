@@ -1,4 +1,4 @@
-import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -10,6 +10,7 @@ import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { lienBuild } from '@/ui/builds/navigation';
 import { quantiteDe } from '@/ui/builds/roles';
 import { useBuild, useGestesBuild, type BuildOuvert } from '@/ui/builds/useBuild';
+import { useFermer } from '@/ui/builds/useFermer';
 import { estCategorie } from '@/ui/catalogue/listes';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Formulaire } from '@/ui/pieces/Formulaire';
@@ -39,7 +40,7 @@ interface Props extends BuildOuvert {
 }
 
 function Contenu({ pieces, pret, role, nom, retourner }: Props) {
-  const router = useRouter();
+  const fermer = useFermer();
   const { toutRelire } = useBuild();
   const { direRemplacee } = useGestesBuild();
   const [brouillon, setBrouillon] = useState(() => lireBrouillon(CLE_BROUILLON, schemaSaisie)?.saisie);
@@ -65,7 +66,7 @@ function Contenu({ pieces, pret, role, nom, retourner }: Props) {
         });
         await toutRelire();
         return () => {
-          router.dismissAll();
+          fermer();
           if (remplacee) direRemplacee(categorie, remplacee.ligne);
         };
       }}
