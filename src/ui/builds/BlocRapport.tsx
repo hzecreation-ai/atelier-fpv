@@ -11,7 +11,7 @@ import { Texte } from '../composants/Texte';
 import { insecable } from '../nombres';
 import { Graduation } from './Graduation';
 import { DonneeManquante, ListeManques } from './Manques';
-import { texteRapport, type Resultats } from './resultats';
+import { texteExplication, texteRapport, type Resultats } from './resultats';
 
 interface Props {
   resultats: Resultats;
@@ -24,7 +24,7 @@ interface Props {
 export function BlocRapport({ resultats, onChoisirPieces, onSaisir, onGarder }: Props) {
   const { t } = useTranslation();
   const petitEcran = useWindowDimensions().width < LARGEUR_PETIT_ECRAN;
-  const { rapport, manques, pousseeInconnue, piecesAChoisir, saisieUtile } = resultats;
+  const { rapport, poussee, manques, pousseeInconnue, piecesAChoisir, saisieUtile } = resultats;
   const { valeur, etiquette } = rapport;
   if (valeur === undefined || etiquette === undefined) {
     return (
@@ -33,7 +33,7 @@ export function BlocRapport({ resultats, onChoisirPieces, onSaisir, onGarder }: 
           <Texte couleur="texte2">{t('cal.rapport.titre')}</Texte>
           <DonneeManquante grand />
         </View>
-        <Texte>{t(pousseeInconnue ? 'cal.poussee.manquante' : 'cal.rapport.manquant')}</Texte>
+        <Texte>{texteExplication(t, (pousseeInconnue ? poussee : rapport).explication)}</Texte>
         {/* Le tableau de poussée absent est déjà dans le texte de la poussée inconnue. */}
         <ListeManques
           titre={pousseeInconnue}
