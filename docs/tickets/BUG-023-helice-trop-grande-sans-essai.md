@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26 pendant la revue + QA du BUG-021 (point B1). Règle à préciser : BUG-007.
 - Gravité : moyenne : faux « ok » de l'ESC et de la décharge. N'empêche jamais d'enregistrer.
 - Branche : `fix/BUG-023-helice-trop-grande` (contient le BUG-021 et les écrans 016, 017, 018, 024b, 031d).
-- Statut : **en revue** (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **revue + QA verte** (2026-12-26). **Non vérifié sur appareil.**
 
 ## Constat
 Sans essai, la règle du BUG-007 ne regardait que les pales. Un moteur de whoop avec une hélice de 5,1 pouces et une carte de 12 A pouvait être « ok », d'après un courant mesuré avec une petite hélice.
@@ -40,6 +40,7 @@ Phrases visibles sans appui : 2, 2 et texte entier.
 - [x] Moteurs avec un essai utilisable : résultats identiques.
 - [x] Moteur du pilote : remarque visible une seule fois ; en rouge ou en orange, `cal.esc.source_fiche`.
 - [x] Pièce du catalogue corrigée par le pilote : la règle s'applique.
+- [x] Moteur sans taille ni essai utilisable, hélice à 3 pales : même niveau et même remarque, que le diamètre soit connu ou non, pour l'ESC et la décharge. Pales inconnues : toujours « non vérifié » (complément du PO, 2026-12-26).
 - [x] Un test échoue si une taille du catalogue n'a pas de diamètre maximal.
 - [x] Les trois clés sont dans `PHRASES_VISIBLES`.
 - [x] `docs/besoins.md`, `docs/sources.md`, `parametres.ts` et captures.
@@ -78,5 +79,34 @@ Comment tester : résultats d'un build VYRO 2006 2500KV, hélices de 5,1 pouces,
 Résultats : 164 suites, 6 961 tests verts ; types, lint, export Android et iPhone sans erreur. `expo-doctor` non relancé, dépendances inchangées.
 
 ### Points d'attention pour la revue
-- Moteur sans taille **et** hélice sans diamètre : « ok » avec la remarque. Le cas n'est pas écrit par le PO ; l'ancien résultat est gardé.
+- Moteur sans taille **et** hélice sans diamètre : « ok » avec la remarque. **Accepté par le PO le 2026-12-26** : sans taille de moteur, le diamètre ne pourrait être comparé à rien.
 - Champ « Taille d'hélice prévue » dans le formulaire du moteur : à proposer au porteur, hors ticket.
+
+## Revue + QA (2026-12-26)
+**Verdict : VERT.** Rien de bloquant ni d'important. Relu : 1027f57 et sa réunion avec les écrans et le catalogue 2026.12.23.
+
+### Vérifié
+- **Calcul refait à part**, ancien et nouveau code côte à côte, règle réécrite : 229 moteurs, 151 hélices, 13 831 600 cas ESC et 8 160 644 cas décharge. **Aucun écart.**
+  - Seuls des « ok » deviennent « non vérifié » : 1 094 451 pour l'ESC, 280 705 pour la décharge. Aucun nouvel « ok », aucune alerte perdue ni ajoutée.
+  - Comptes de la fiche exacts pour chaque taille, « gardés » et « texte seul » compris.
+  - Moteurs avec essais et moteurs annoncés 5 pouces : résultats identiques, texte compris.
+- **Bords des sept diamètres** : 0,01 pouce au-dessous et la valeur exacte passent, 0,01 au-dessus est refusé. Valeurs converties des millimètres aussi. 35 mm passe en 65 mm ; 45 mm passe en 75 mm seulement.
+- **Sbang 4934-3 et D90S** : conformes. Moteur à plusieurs tailles : la plus grande compte. Moteur du catalogue corrigé par le pilote : il garde sa taille.
+- **Moteur sans taille** : remarque visible une seule fois, lue une seule fois par le lecteur d'écran. Complément du PO tenu et testé.
+- **Textes** : identiques mot pour mot à la réponse du PO. Risque visible et lu, ligne repliée ; conseil et chiffres au dépliage.
+- **Comparaison (018)** : les deux contrôles comptent dans les non vérifiés.
+- **Tests modifiés** : pas affaiblis. `compatibilite-regles` couvre plus de cas ; dans les deux autres, seule la remarque attendue change.
+- **Réunion** : `cal.decharge.insuffisante_li_ion` n'est plus qu'une fois, texte entier. `src/domaine` identique à 1027f57.
+- **Captures** : huit regardées sur seize, nuit et terrain, 412 et 320 police × 2. Rien de coupé ni de débordant.
+
+### Tests ajoutés
+Bords au centième et en millimètres, whoops de 35 et 45 mm, complément du PO, lecteur d'écran.
+
+### Contre-épreuves
+Six erreurs mises exprès, six échecs, annulées : limite exclue ; bruit des décimales non effacé ; limite relevée de 0,05 ; diamètre exigé pour un moteur sans taille ; règle appliquée aussi avec essais ; risque de l'ESC replié. L'avant-dernière n'est vue que par `compatibilite-regles`.
+
+### Tests
+165 suites, 6 985 tests verts ; types, lint, export Android et iPhone sans erreur.
+
+### Non vérifié
+Essai sur appareil ; lecteur d'écran réel ; CI.
