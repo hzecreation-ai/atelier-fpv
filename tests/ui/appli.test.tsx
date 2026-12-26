@@ -51,7 +51,6 @@ describe('onglets', () => {
 
   it.each([
     ['Batteries', fr.bat.liste],
-    ['Builds', fr.cal.liste],
     ['Atelier', fr.atelier.liste],
   ])('%s : titre, état vide et « pas encore disponible », sans bouton « Ajouter »', async (nom, textes) => {
     await lancerAppli();

@@ -1,0 +1,22 @@
+/** Adresses des écrans d'un build. */
+import type { CategoriePiece } from '@/catalogue/schema';
+
+export const LISTE_BUILDS = '/builds';
+
+/** `nouveau` : créé à l'instant ; il s'efface si on le quitte sans rien y mettre. */
+export const lienBuild = (id: string, nouveau = false) =>
+  ({ pathname: '/build/[id]', params: { id, ...(nouveau && { nouveau: '1' }) } }) as const;
+
+export const lienChoisir = (id: string, role: CategoriePiece) =>
+  ({ pathname: '/build/[id]/choisir/[role]', params: { id, role } }) as const;
+
+export const lienFicheBuild = (id: string, piece: string) =>
+  ({ pathname: '/build/[id]/piece/[piece]', params: { id, piece } }) as const;
+
+/** `nom` : texte cherché, repris tel que tapé. */
+export const lienAjouterAuBuild = (id: string, role: CategoriePiece, nom: string) =>
+  ({ pathname: '/build/[id]/ajouter/[role]', params: { id, role, nom } }) as const;
+
+/** `ligne` absente : un nouveau divers. */
+export const lienDivers = (id: string, ligne?: string) =>
+  ({ pathname: '/build/[id]/divers', params: { id, ...(ligne !== undefined && { ligne }) } }) as const;

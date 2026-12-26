@@ -38,7 +38,7 @@ export type LigneBrute = Record<string, unknown>;
  * (`rowid`, qui départage cycles et marquages de même date) est gardé quel que soit l'ordre de leurs
  * listes, et rien n'est recalculé (`chargee_depuis`, `modifie_le`…).
  */
-export function depotSauvegarde({ base }: Contexte) {
+export function depotSauvegarde({ base, nouvelId }: Contexte) {
   return {
     /** Photo cohérente de toutes les tables : aucune écriture ne s'intercale. */
     lireTout: (): Promise<Record<NomTable, LigneBrute[]>> =>
@@ -52,11 +52,26 @@ export function depotSauvegarde({ base }: Contexte) {
         return tout;
       }),
     /**
-     * Efface tout puis insère `donnees`, tout ou rien. Les données doivent déjà être validées ;
-     * les contraintes de la base restent le dernier rempart.
+     * Efface tout puis insère les données rendues par `composer`, tout ou rien. Elles doivent déjà
+     * être validées ; les contraintes de la base restent le dernier rempart.
+     *
+     * `composer` reçoit les batteries en place, lues **dans la transaction** : aucun changement d'état
+     * ne peut se glisser entre cette lecture et le remplacement. Si elles sont illisibles, rien n'est
+     * remplacé, sauf avec `tolererIllisible` : `composer` reçoit alors `null`.
      */
-    remplacerTout: (donnees: DonneesPilote): Promise<void> =>
+    remplacerTout: (
+      composer: (batteries: LigneBrute[] | null, nouvelId: () => string) => DonneesPilote,
+      { tolererIllisible = false } = {},
+    ): Promise<void> =>
       base.transaction(async (tx) => {
+        let batteries: LigneBrute[] | null;
+        try {
+          batteries = await tx.lire<LigneBrute>('SELECT id, code, numero, etat FROM batterie ORDER BY rowid');
+        } catch (erreur) {
+          if (!tolererIllisible) throw erreur;
+          batteries = null;
+        }
+        const donnees = composer(batteries, nouvelId);
         for (const nom of [...NOMS_TABLES].reverse()) {
           await tx.executer(`DELETE FROM ${TABLES_PILOTE[nom].nom}`);
         }

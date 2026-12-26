@@ -10,8 +10,8 @@ import { Lien } from '../composants/Lien';
 import { MessageChamp } from '../composants/MessageChamp';
 
 interface Props {
-  /** Catalogue illisible, ou pièces du pilote illisibles. */
-  cle: ParseKeys & ('cat.erreur' | 'perso.erreur');
+  /** Catalogue, pièces du pilote ou builds illisibles. */
+  cle: ParseKeys & ('cat.erreur' | 'perso.erreur' | 'build.erreur');
   onReessayer: () => void;
 }
 
