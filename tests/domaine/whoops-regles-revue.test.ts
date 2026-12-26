@@ -1,5 +1,5 @@
 /**
- * BUG-017 et BUG-018, revue + QA : les règles du PO réécrites ici d'après ses tableaux, sans les paramètres ni
+ * BUG-017, BUG-018 et BUG-019, revue + QA : les règles du PO réécrites ici d'après ses tableaux, sans les paramètres ni
  * le code testés, puis comparées à chaque centième de pouce.
  */
 import { controlerKv } from '@/domaine/compatibilite/electrique';
@@ -32,10 +32,10 @@ function kvAttendu(mm: number, s: number, kv: number, taille?: string): string {
     return mm >= 32 && kv > haut ? 'non_verifie' : 'ok';
   }
   if (kv > haut) return kv > rouge ? 'rouge' : 'orange';
-  return mm > 40 || /^0[67]/.test(taille ?? '') ? 'non_verifie' : 'ok';
+  return mm > 40 || !taille || /^0[67]/.test(taille) ? 'non_verifie' : 'ok';
 }
 
-it('KV : règle du PO de 0,8 à 1,81 pouce, en 1S à 6S, autour de chaque seuil, avec et sans petit moteur', () => {
+it('KV : règle du PO de 0,8 à 1,81 pouce, en 1S à 6S, autour de chaque seuil, selon la taille du moteur', () => {
   const seuils = [11_000, 13_800, 14_000, 17_500, 25_000, 30_000, 31_300, 37_500].flatMap((kv) => [kv, kv + 1]);
   const ecarts: string[] = [];
   for (let po = 80; po <= 181; po += 1) {
@@ -57,7 +57,9 @@ it('hélice et châssis : règle du PO pour chaque couple de 0,8 à 2,2 pouces ;
   for (let chassis = 80; chassis <= 220; chassis += 1) {
     for (let helice = 80; helice <= 220; helice += 1) {
       const enMm = lireMm(chassis) <= 45;
-      const [h, c] = enMm ? [lireMm(helice), lireMm(chassis)] : [helice, chassis];
+      // Même taille lue, 1 mm de trop ou plus : tailles réelles (BUG-019). En centièmes de mm, sans bruit.
+      const reelles = enMm && lireMm(helice) === lireMm(chassis) && Math.round((helice - chassis) * 254) >= 1000;
+      const [h, c] = enMm && !reelles ? [lireMm(helice), lireMm(chassis)] : [helice, chassis];
       const part = (h - c) / c;
       const attendus = {
         helice_max_po: part <= 0 ? 'ok' : part <= 0.03 ? 'orange' : 'rouge',

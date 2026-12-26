@@ -14,7 +14,7 @@ const HELICE = (diametre_po: number) =>
 
 function build(helice: Piece, s: number, kv: number, s_max?: number): BuildResolu {
   const lignes = [
-    { role: 'moteur', quantite: 4, piece: { id: 'm', categorie: 'moteur', nom: 'Moteur', poids_g: 2, caracteristiques: { kv, s_max } } },
+    { role: 'moteur', quantite: 4, piece: { id: 'm', categorie: 'moteur', nom: 'Moteur', poids_g: 2, caracteristiques: { taille: '0802', kv, s_max } } },
     { role: 'helice', quantite: 4, piece: helice },
     { role: 'batterie', quantite: 1, piece: { id: 'b', categorie: 'batterie', nom: 'Lipo', poids_g: 9, caracteristiques: { s, capacite_mah: 300 } } },
   ];

@@ -39,7 +39,7 @@ export interface DonneeControle {
   role: CategoriePiece;
   donnee:
     | 'piece' | 'taille_helice' | 'diametre_po' | 'pas_po' | 'pales' | 'entraxe_moteur_mm' | 'entraxes_pile_mm' | 'entraxe_mm'
-    | 'courant_continu_a' | 'courant_max_a' | 's' | 'plage_s' | 'kv' | 'format' | 'formats_camera'
+    | 'courant_continu_a' | 'courant_max_a' | 's' | 'plage_s' | 'kv' | 'taille' | 'format' | 'formats_camera'
     | 'capacite_mah' | 'c';
   nom?: string;
 }

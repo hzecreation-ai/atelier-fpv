@@ -202,7 +202,8 @@ describe('contrôle 5 : nombre d’éléments', () => {
 });
 
 describe('contrôle 6 : KV', () => {
-  const controler = (diametre_po: unknown, s: unknown, kv: unknown, taille?: unknown) =>
+  // Sans précision, un moteur ni petit ni sans taille : elle ne sert qu'avec une hélice de 36 à 40 mm.
+  const controler = (diametre_po: unknown, s: unknown, kv: unknown, taille: unknown = '0802') =>
     controlerKv(buildCompatible({ helice: { diametre_po }, batterie: { s }, moteur: { kv, taille } }));
 
   // Tableau des besoins §7 bis, recopié : hélice, S, bas, haut (orange au-dessus), rouge au-dessus.
@@ -345,13 +346,36 @@ describe('contrôle 6 : KV', () => {
           Array(2).fill('cal.kv.non_verifie_petit_moteur'),
         );
       }
-      // Moteur plus gros ; taille absente ou illisible : résultat inchangé (PO).
-      for (const taille of ['0802', '1102', '2207', undefined, null, '', '702', 'M0702', 702, Number.NaN]) {
+      for (const taille of ['0802', '1102', '2207', '2207.5']) {
         expect([taille, controler(diametre, 1, 25000, taille).niveau]).toEqual([taille, 'ok']);
       }
     }
     // 31 et 35 mm : ces moteurs y sont à leur place.
     expect([1.22, 1.38].map((diametre) => controler(diametre, 1, 25000, '0702').niveau)).toEqual(['ok', 'ok']);
+  });
+
+  // `null` pour une taille absente : `undefined` prendrait la valeur par défaut.
+  it.each([null, '', '702', '07022', 'M0702', '0702 II', 702, Number.NaN])('BUG-019, taille de moteur %j : jamais « ok » de 36 à 40 mm', (taille) => {
+    for (const diametre of [1.42, 1.57, 1.6]) {
+      for (const [s, max, rouge] of [[1, 25000, 31300], [2, 14000, 17500], [3, 11000, 13800]]) {
+        const verdict = controler(diametre, s, max, taille);
+        expect(verdict).toMatchObject({
+          niveau: 'non_verifie', message: { cle: 'cal.kv.non_verifie_taille_moteur', parametres: { s } },
+          manquants: [{ role: 'moteur', donnee: 'taille', nom: 'Moteur 2207' }],
+        });
+        expect([max + 1, rouge + 1].map((kv) => controler(diametre, s, kv, taille))).toEqual(
+          [max + 1, rouge + 1].map((kv) => controler(diametre, s, kv, '0802')),
+        );
+      }
+    }
+    // Autres hélices : la taille du moteur n'y sert pas.
+    for (const [diametre, s, kv] of [[1.22, 1, 25000], [1.38, 1, 25000], [1.4, 1, 30000], [1.8, 1, 21000], [2, 4, 5500], [5, 6, 1950]]) {
+      expect(controler(diametre, s, kv, taille)).toEqual(controler(diametre, s, kv, '0802'));
+    }
+    // KV, hélice ou batterie absents : le message d'avant.
+    for (const [diametre, s, kv] of [[1.6, 1, null], [null, 1, 23000], [1.6, null, 23000]]) {
+      expect(controler(diametre, s, kv, taille).message.cle).toBe('cal.kv.donnee_manquante');
+    }
   });
 
   it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {

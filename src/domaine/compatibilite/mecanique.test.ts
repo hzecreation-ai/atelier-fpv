@@ -73,6 +73,14 @@ describe('contrôle 1 : hélice et châssis', () => {
     // Châssis juste au-dessus de 45 mm : en pouces, comme avant.
     [1.8, 1.81, '1,8 pouces', '1,81 pouces', 'ok', 'ok'],
     [1.82, 1.81, '1,82 pouces', '1,81 pouces', 'orange', 'non_verifie'],
+    // Même taille lue (BUG-019) : à partir de 1 mm d'écart réel, tailles réelles comparées et écrites au dixième.
+    [1.4, 1.38, '35 mm', '35 mm', 'ok', 'ok'],
+    [1.25, 1.19, '31,8 mm', '30,2 mm', 'rouge', 'orange'],
+    [1.24, 1.2, '31,5 mm', '30,5 mm', 'rouge', 'orange'],
+    [1.6, 1.55, '40,6 mm', '39,4 mm', 'rouge', 'orange'],
+    [1.4, 1.36, '35,6 mm', '34,5 mm', 'orange', 'non_verifie'],
+    [1.8, 1.76, '45,7 mm', '44,7 mm', 'orange', 'non_verifie'],
+    [1.19, 1.25, '31 mm', '31 mm', 'ok', 'ok'],
   ])('hélice %s, châssis %s : %s et %s, %s ou %s', (helice, chassis, helice_ecrite, chassis_ecrit, avec_max, conseillee) => {
     const resultats = [controler(chassis, undefined, helice), controler(undefined, chassis, helice)];
     expect(resultats.map((r) => r.niveau)).toEqual([avec_max, conseillee]);
@@ -96,6 +104,24 @@ describe('contrôle 1 : hélice et châssis', () => {
         expect([mm, controler(max, conseillee, enPo(mm + 1)).niveau]).not.toEqual([mm, 'ok']);
       }
     }
+  });
+
+  it('BUG-019 : au centième de pouce, de 0,8 à 1,8, jamais « ok » si l’hélice dépasse de 1 mm ou plus', () => {
+    const fautes: string[] = [];
+    for (let chassis = 80; chassis <= 180; chassis += 1) {
+      for (let helice = chassis; helice <= 180; helice += 1) {
+        for (const verdict of [controler(chassis / 100, undefined, helice / 100), controler(undefined, chassis / 100, helice / 100)]) {
+          // 1 mm = 3,94 centièmes de pouce : dès 4 centièmes.
+          if (helice - chassis >= 4 && verdict.niveau === 'ok') fautes.push(`${chassis} / ${helice}`);
+        }
+      }
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it('BUG-019 : exactement 1 mm n’est plus « ok », juste en dessous si', () => {
+    const niveau = (ecart_mm: number) => controler(39.4 / 25.4, undefined, (39.4 + ecart_mm) / 25.4).niveau;
+    expect([0, 0.99, 1].map(niveau)).toEqual(['ok', 'ok', 'orange']);
   });
 
   it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {

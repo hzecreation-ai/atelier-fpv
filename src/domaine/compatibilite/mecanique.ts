@@ -5,6 +5,7 @@ import type { Explication } from '../modele/estimation';
 import type { Entraxe_mm, FormatCamera } from '../modele/piece';
 import {
   DEPASSEMENT_CAMERA_ORANGE_MM,
+  DEPASSEMENT_REEL_WHOOP_MM,
   DIAMETRE_MAX_WHOOP_MM,
   ECART_HELICE_CHASSIS,
   LARGEURS_CAMERA_MM,
@@ -24,7 +25,27 @@ import {
   resumer,
   type Verdict,
 } from './resultat';
-import { enMm, enPouces, tailleHelice_mm } from './taille-helice';
+import { auDixieme, enMm, enPouces, tailleHelice_mm, tailleReelle_mm } from './taille-helice';
+
+/**
+ * Tailles de l'hélice et du châssis, dans l'unité du châssis seul (PO, BUG-017) : châssis de whoop, tailles
+ * vendues en mm ; sinon, pouces publiés. Deux whoops lus à la même taille, mais l'hélice dépasse de 1 mm ou plus :
+ * tailles réelles, car l'arrondi des pouces n'explique plus l'écart (PO, BUG-019).
+ */
+function taillesAComparer(
+  diametre_po: number,
+  taille_po: number,
+): { diametre: number; taille: number; ecrire: (taille: number) => Explication } {
+  const chassis_mm = tailleHelice_mm(taille_po);
+  if (chassis_mm > DIAMETRE_MAX_WHOOP_MM) {
+    return { diametre: diametre_po, taille: taille_po, ecrire: enPouces };
+  }
+  const helice_mm = tailleHelice_mm(diametre_po);
+  const [diametre, taille] = [tailleReelle_mm(diametre_po), tailleReelle_mm(taille_po)];
+  return helice_mm === chassis_mm && sansBruit(diametre - taille) >= DEPASSEMENT_REEL_WHOOP_MM
+    ? { diametre, taille, ecrire: (mm) => enMm(auDixieme(mm)) }
+    : { diametre: helice_mm, taille: chassis_mm, ecrire: enMm };
+}
 
 /** Contrôle 1 : hélices plus grandes que ce que le châssis accepte. */
 export function controlerHelice(build: BuildResolu): Verdict {
@@ -47,12 +68,7 @@ export function controlerHelice(build: BuildResolu): Verdict {
     };
   }
 
-  // L'unité dépend du châssis seul : châssis de whoop, les deux tailles en mm (PO, BUG-017).
-  const chassis_mm = tailleHelice_mm(taille_po);
-  const enWhoop = chassis_mm <= DIAMETRE_MAX_WHOOP_MM;
-  const [diametre, taille] = enWhoop ? [tailleHelice_mm(diametre_po), chassis_mm] : [diametre_po, taille_po];
-  const ecrire = enWhoop ? enMm : enPouces;
-
+  const { diametre, taille, ecrire } = taillesAComparer(diametre_po, taille_po);
   const ecart = sansBruit((diametre - taille) / taille);
   const rendre = (niveau: Verdict['niveau'], cle: string): Verdict => ({
     niveau,

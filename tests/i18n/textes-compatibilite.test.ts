@@ -70,6 +70,7 @@ const BUILDS = {
   kv45Rouge: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 36000 } }),
   kv35En2S: buildCompatible({ helice: { diametre_po: 1.4 }, batterie: { s: 2 }, moteur: { kv: 27000 } }),
   kvPetitMoteur: buildCompatible({ helice: { diametre_po: 1.6 }, batterie: { s: 1 }, moteur: { kv: 23000, taille: '0702' } }),
+  kvSansTailleMoteur: buildCompatible({ helice: { diametre_po: 1.6 }, batterie: { s: 1 }, moteur: { kv: 23000, taille: undefined } }),
 };
 
 const resultats = Object.values(BUILDS).flatMap((build) => controlerCompatibilite(build));
@@ -128,6 +129,10 @@ describe('messages des contrôles', () => {
     expect(textesDe('kvPetitMoteur')).toContain(
       "Ton KV ne dépasse pas le repère courant pour des hélices de 40 mm en 1S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié.",
     );
+    expect(textesDe('kvSansTailleMoteur')).toContain(
+      "Ton KV ne dépasse pas le repère courant pour des hélices de 40 mm en 1S, mais la taille de ton moteur manque. Un moteur trop petit peut surchauffer avec ces hélices. Regarde sur sa fiche s'il est prévu pour cette taille. Contrôle non vérifié.",
+    );
+    expect(fr.cal.donnee.taille).toBe('taille du moteur (ex. 0802)');
   });
 
   it('aucune promesse ni point d’exclamation dans les textes ajoutés', () => {
@@ -144,8 +149,8 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
   const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
 
-  it('les 23 textes fixés sont tous trouvés', () => {
-    expect(textes).toHaveLength(23);
+  it('les 24 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(24);
   });
 
   it.each(textes)('%s : repris mot pour mot', (cle, texte) => {
