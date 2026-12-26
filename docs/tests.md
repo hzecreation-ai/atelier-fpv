@@ -320,7 +320,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Whoops de 65 et 75 mm (ticket 041-10)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés |
+| `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés ; repère KV des hélices de 35 mm (BUG-016, échec attendu) |
 | `src/catalogue/verification.test.ts` (041-10) | marge publiée supérieure à la moitié du poids : `poids_approche`, jamais le code de marge |
 
 ### Moteurs 5 pouces (ticket 041-8)

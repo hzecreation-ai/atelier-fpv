@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — US : CAT-1 (D17). Fiche parent : 041.
 - Dépend de : 041-3, 041-6, 041-7. Branche : `feature/041-10-whoops`
-- Statut : **en revue** (2026-12-25)
+- Statut : **revue + QA verte** (2026-12-26)
 
 ## But
 Compléter les châssis, hélices et batteries (1S et 2S) des whoops de 65 et 75 mm. Règles et critères : fiche 041.
@@ -112,7 +112,7 @@ Citations recherchées par script dans les copies des pages : toutes présentes.
 - **BETAFPV Air65 Champion (2,20 g)** : la boutique la vend à côté de l'édition weBLEEDfpv (2,08 g), déjà au catalogue. La remarque de cette dernière demandait si c'était la même version : ce sont deux articles. Remarque existante non modifiée.
 - **BETAFPV Meteor65 Pro II** : empattement réel de 70 mm, rangé en 65 mm comme son nom.
 - **HQProp 0,1 g (1.2x1x2)** : exactement la borne basse de plausibilité. Bornes inchangées.
-- **Test existant modifié** : dans `verification.test.ts`, la recherche des Tattu porte sur « à ± 20 g » ; leur nombre reste à 32. Un test vérifie la règle des marges démesurées.
+- **Test existant modifié** : dans `verification.test.ts`, la recherche des Tattu à ± 20 g écarte les marges démesurées ; leur nombre reste à 32. Un test vérifie la règle des marges démesurées.
 
 ### Pièces laissées de côté
 | Pièces | Raison |
@@ -174,3 +174,41 @@ Les copies de pages du 041-6 et du 041-10 ont été fouillées : aucune ne conti
 | pas 1 | garder la « 40mm x3 » et la 1.6x1.1x3 ; décider pour la 1.6x1x3 |
 
 En attendant, la « 40mm x3 » et la 1.6x1.1x3 restent toutes les deux au catalogue, avec le même poids et un pas différent.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Les 65 pièces sont conformes à leur page, sans faux « ok » dû au lot. Quatre remarques mineures et un bug antérieur, BUG-016. Travail relu : b48436b et 5029b39, avec `develop` (84d96f0). Ni code ni données modifiés par la QA ; aucun site ouvert, relecture sur les copies de pages.
+
+### Relecture des données
+- **38 batteries** : S, capacité, poids et taux relus dans leur contexte. Tous les poids sont ceux d'une seule batterie, y compris dans les lots de 2 à 8.
+- **Taux C** : 16 pages donnent un taux continu et une pointe ; c'est toujours le continu qui est saisi. Les autres ne donnent qu'un chiffre, jamais présenté comme un maximum bref. LAVA 1S 550 : « Explosive Discharge Rate of 75C » est un titre, la fiche technique écrit 75C seul.
+- **Trois LAVA 2S à l'adresse trompeuse** : sûres, elles restent. Titre, description, capacité, poids, taux et contenu du lot décrivent le même produit sur chaque page. La page de la 680 donne aussi « 4.3g heavier than the 580mAh », ce qui confirme 33,5 et 29,2 g. L'adresse est un reste de l'ancien article.
+- **20 hélices et 7 châssis** : aucun écart. Poids d'une seule hélice partout.
+- **Doublons** : aucun. Les pièces proches diffèrent par le taux, la prise, la tension ou la gamme. Aucune pièce existante modifiée.
+
+### Compléments du PO
+- Sept batteries en `poids_approche`, marge dans la remarque. Toutes les Tattu ont leur marge en remarque, sauf la BT2.0 270, dont la page écrit « ~7g » sans marge.
+- La recherche « à ± 20 g » n'écartait aucune batterie, mais laissait passer une remarque formulée autrement et sans code. Test resserré par la QA.
+- Le nouveau test attrape un oubli de code et un retour à `poids_a_20g` ou `poids_a_10g`.
+- **HQProp « 40mm x3 » et 1.6x1.1x3** : contrôles, poussée et temps de vol identiques sur 8 160 builds de 75 mm. Aucun essai de moteur ne porte sur ces dimensions. Pas de faux résultat en attendant la page P0328, absente des copies.
+
+### Calculs
+- **Faux « ok »** : 27 moteurs, 46 hélices, 58 batteries, 25 châssis, cartes de whoop et caméras croisés avec les pièces du lot, comparés à une règle réécrite à part. Seuls écarts : la tolérance de 0,5 mm entre piles 25,5 et 26, voulue (ticket 004), et BUG-016.
+- **Temps de vol** : 3 à 8 min en freestyle, 5 à 13 min en vol calme, dans la continuité des batteries déjà présentes. Toujours « très approximatif ».
+- **Repères KV** : justes, sauf pour les hélices de 35 mm écrites « 1.4 inch » (BUG-016).
+
+### Accès aux sites
+154 demandes comparées aux `robots.txt` : aucune adresse interdite, au moins 10 s avant chaque page.
+
+### Mineur
+- **M1.** [BUG-016](BUG-016-kv-helices-35-mm.md) : une hélice « 1.4 inch (35mm) » est jugée comme une 36 mm. Fausses alertes en 1S, deux faux « ok » en 2S. Deux Gemfan déjà présentes l'avaient ; le lot en ajoute trois. Saisie conforme à `docs/catalogue.md` : c'est la règle qui est à revoir.
+- **M2.** Tattu 1S 450 : rangée en 75 mm seulement, alors que sa page cite aussi le Meteor65.
+- **M3.** « HV » ou « LiHV » est dans le nom des 2S, pas dans celui des 1S, comme pour les 1S déjà présentes. Sans effet sur les calculs.
+- **M4.** Le test « pas la pointe » ne couvrait que 6 des 16 batteries à deux taux. Complété par la QA.
+
+### Tests
+- **113 suites, 5 054 tests verts** (`--maxWorkers=2`), types et lint sans erreur, export Android et iOS réussi, `expo-doctor` 20 sur 20.
+- Contre-épreuves, annulées ensuite : poids du lot de 8, pointe au lieu du continu, S faux, poids de quatre hélices, entraxe du NF16, codes de marge oubliés ou remis. Toutes font échouer un test. Les pointes de la BETAFPV 2S 300, de la TheFPV 350 et de la CNHL Pizza passaient : cas ajoutés depuis.
+
+### Non vérifié
+- Poids réels, photos des pages, essai sur appareil (aucun écran dans ce ticket) et CI.
