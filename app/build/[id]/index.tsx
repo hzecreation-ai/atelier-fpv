@@ -7,7 +7,7 @@ import { ouvrirDonnees } from '@/donnees/ouverture';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { MenuBuild } from '@/ui/builds/MenuBuild';
 import { dupliquerBuild, effacerSiVide, supprimerBuild } from '@/ui/builds/liste';
-import { lienBuild, lienChoisir, lienDivers, lienResultats, LISTE_BUILDS } from '@/ui/builds/navigation';
+import { lienBuild, lienChoisir, lienChoisirCompare, lienDivers, lienResultats, LISTE_BUILDS } from '@/ui/builds/navigation';
 import { NomBuild } from '@/ui/builds/NomBuild';
 import { NoteDoublon } from '@/ui/builds/NoteDoublon';
 import { RangAjouterDivers, RangDivers, RangRole } from '@/ui/builds/RangRole';
@@ -103,7 +103,13 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
       sansOnglets
       retour={retour}
       action={
-        <MenuBuild nom={nom} onRenommer={() => setSaisieNom(nom)} onDupliquer={dupliquer} onSupprimer={supprimer} />
+        <MenuBuild
+          nom={nom}
+          onRenommer={() => setSaisieNom(nom)}
+          onDupliquer={dupliquer}
+          onComparer={() => router.push(lienChoisirCompare(id))}
+          onSupprimer={supprimer}
+        />
       }
       pied={
         echec || resumeFixe ? (

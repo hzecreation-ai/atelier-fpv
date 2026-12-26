@@ -1,14 +1,14 @@
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { FlatList, useWindowDimensions, View } from 'react-native';
 
 import type { Pieces } from '@/pieces';
 import { texteModifie } from '@/ui/builds/dates';
-import { creerBuild, ecouterBuilds, lireBuilds, type BuildAvecLignes } from '@/ui/builds/liste';
+import { creerBuild, type BuildAvecLignes } from '@/ui/builds/liste';
 import { lienBuild } from '@/ui/builds/navigation';
 import { TexteAChoisir, texteAChoisir } from '@/ui/builds/TexteAChoisir';
 import { useEcriture } from '@/ui/builds/useBuild';
+import { useBuilds } from '@/ui/builds/useBuilds';
 import { useMaintenant } from '@/ui/builds/useMaintenant';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { Bouton } from '@/ui/composants/Bouton';
@@ -27,7 +27,7 @@ export default function Builds() {
   const { t } = useTranslation();
   const router = useRouter();
   const { etat, recharger } = usePieces();
-  const { builds, relire } = useBuilds();
+  const { builds, relire } = useBuilds({ effacerVides: true });
   const { echec, ecrire } = useEcriture();
 
   const nouveau = () => {
@@ -107,28 +107,4 @@ function Liste({ builds, pieces }: { builds: readonly BuildAvecLignes[]; pieces:
       contentContainerStyle={CONTENU_ECRAN}
     />
   );
-}
-
-/** Relue chaque fois que l'écran s'ouvre ou revient, et après un changement fini pendant qu'il est affiché. */
-function useBuilds() {
-  const [builds, setBuilds] = useState<readonly BuildAvecLignes[] | 'chargement' | 'erreur'>('chargement');
-  const derniere = useRef(0);
-  const relire = useCallback(async (effacerVides = true) => {
-    const numero = ++derniere.current;
-    let lus: typeof builds;
-    try {
-      lus = await lireBuilds(effacerVides);
-    } catch {
-      lus = 'erreur';
-    }
-    if (numero === derniere.current) setBuilds(lus);
-  }, []);
-  useFocusEffect(
-    useCallback(() => {
-      void relire();
-      // Sans effacer les builds vides : il peut y en avoir un tout neuf, en train de s'ouvrir.
-      return ecouterBuilds(() => void relire(false));
-    }, [relire]),
-  );
-  return { builds, relire };
 }

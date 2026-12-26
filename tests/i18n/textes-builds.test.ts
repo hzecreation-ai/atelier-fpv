@@ -52,7 +52,9 @@ it('bloc « build » de fr.json = tableau du PO', () => {
   const { retire, ...textes } = fr.build;
   expect(retire).toBeDefined();
   const attendus = textesDeLaMaquette();
-  const livres = aplatir(textes, 'build').map(([cle, texte]) => [cle, texte.replace(/\{\{(\w+)\}\}/g, '{$1}')]);
+  const livres = aplatir(textes, 'build')
+    .filter(([cle]) => !/^build\.comparer(\.|$)/.test(cle)) // 018 : contrôlés par `textes-resultats.test.ts`
+    .map(([cle, texte]) => [cle, texte.replace(/\{\{(\w+)\}\}/g, '{$1}')]);
   expect(Object.fromEntries(livres)).toEqual(attendus);
 });
 

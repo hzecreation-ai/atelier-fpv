@@ -8,11 +8,12 @@ interface Props {
   nom: string;
   onRenommer: () => void;
   onDupliquer: () => void;
+  onComparer: () => void;
   onSupprimer: () => void;
 }
 
 /** Bouton « … » du build. La question remplace le menu dans la même fenêtre : l'iPhone n'en ouvre pas deux de suite. */
-export function MenuBuild({ nom, onRenommer, onDupliquer, onSupprimer }: Props) {
+export function MenuBuild({ nom, onRenommer, onDupliquer, onComparer, onSupprimer }: Props) {
   const { t } = useTranslation();
   const [ouvert, setOuvert] = useState<'menu' | 'question'>();
   const fermer = () => setOuvert(undefined);
@@ -23,6 +24,7 @@ export function MenuBuild({ nom, onRenommer, onDupliquer, onSupprimer }: Props) 
   const actions = [
     { texte: t('build.menu.renommer'), onPress: puis(onRenommer) },
     { texte: t('build.menu.dupliquer'), onPress: puis(onDupliquer) },
+    { texte: t('build.comparer'), onPress: puis(onComparer) },
     { texte: t('build.menu.supprimer'), onPress: () => setOuvert('question') },
   ];
   return (

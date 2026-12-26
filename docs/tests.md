@@ -445,3 +445,10 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `src/ui/builds/compatibilite.test.ts` | les 8 contrôles toujours retrouvés, ligne propre ou en attente de pièces, rappel, remarques réunies, sujet du KV |
 | `tests/i18n/textes-compatibilite.test.ts` | découpage : visible + replié = texte exact pour chaque message du moteur ; un nouveau texte sans découpage prévu fait échouer le test ; le risque n'est jamais seulement au dépliage |
 | `tests/ui/alertes.test.tsx` | vraie appli : build Vapor-D5 de la maquette, lecture et dépliage, rappel, changement de pièce, non vérifiés, sept rouges, pièces illisibles, zones tactiles |
+
+### Comparer deux builds (ticket 018)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/ui/builds/comparaison.test.ts` | compte des contrôles (le plus grave, puis tous les non vérifiés), style imposé sans toucher au build, « Non calculé » |
+| `tests/ui/comparer.test.tsx` | vraie appli : entrées et choix, mêmes valeurs que les résultats dans les trois styles, style commun sans écriture, manques, phrase de sécurité, même dessin des deux côtés, ordre de lecture, noms fixes, zones tactiles, version diffusée |
+| `tests/i18n/textes-resultats.test.ts` | textes `build.comparer.*` du PO, mot pour mot |

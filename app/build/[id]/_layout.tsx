@@ -22,6 +22,8 @@ export default function NavigationBuild() {
         <Stack.Screen name="resultats" />
         <Stack.Screen name="origine" />
         <Stack.Screen name="poussee" />
+        <Stack.Screen name="comparer/index" />
+        <Stack.Screen name="comparer/[autre]" />
       </Stack>
     </FournisseurBuild>
   );

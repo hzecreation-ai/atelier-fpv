@@ -12,7 +12,7 @@ import { BlocTemps } from '@/ui/builds/BlocTemps';
 import { BlocPoids, BlocPrix } from '@/ui/builds/BlocTotal';
 import { preparerCompatibilite } from '@/ui/builds/compatibilite';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
-import { lienBuild, lienOrigine, lienPoussee } from '@/ui/builds/navigation';
+import { lienBuild, lienChoisirCompare, lienOrigine, lienPoussee } from '@/ui/builds/navigation';
 import { calculerResultats } from '@/ui/builds/resultats';
 import { useBuild, useEcriture, type BuildOuvert } from '@/ui/builds/useBuild';
 import { Bouton } from '@/ui/composants/Bouton';
@@ -23,13 +23,14 @@ import { Lien } from '@/ui/composants/Lien';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { ESPACES, FILET, stylesParApparence, useStyles } from '@/ui/theme';
-import { useRetour } from '@/ui/useRetour';
 
 /** Résultats d'un build : des estimations, recalculées à chaque changement. */
 export default function ResultatsBuild() {
   const { t } = useTranslation();
   const { id } = useBuild();
-  const retourner = useRetour(lienBuild(id));
+  const router = useRouter();
+  // Aux pièces de ce build, même ouvert depuis une comparaison ; le bouton du téléphone, lui, y ramène.
+  const retourner = () => router.dismissTo(lienBuild(id));
   const retour = <BoutonNavigation icone="chevron-left" texte={t('cal.nav.pieces')} onPress={retourner} />;
   return (
     <EcranBuild retour={retour}>
@@ -117,6 +118,7 @@ function Contenu({ ligneBuild, pret, retour, retourner }: BuildOuvert & { retour
               hautCompatibilite.current = nativeEvent.layout.y;
             }}
           />
+          <Bouton variante="secondaire" texte={t('build.comparer')} onPress={() => router.push(lienChoisirCompare(id))} />
         </>
       )}
     </Ecran>

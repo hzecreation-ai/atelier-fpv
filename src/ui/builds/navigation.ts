@@ -22,6 +22,17 @@ export const lienResultats = (id: string) => ({ pathname: '/build/[id]/resultats
 /** « D'où viennent ces chiffres ? » */
 export const lienOrigine = (id: string) => ({ pathname: '/build/[id]/origine', params: { id } }) as const;
 
+/** Choix d'un build à comparer. Par défaut : celui qui se place à côté de `id`. */
+export const lienChoisirCompare = (id: string, change?: { garde: string; cote: 0 | 1 }) =>
+  ({
+    pathname: '/build/[id]/comparer',
+    params: { id, ...(change && { garde: change.garde, cote: String(change.cote) }) },
+  }) as const;
+
+/** `id` : build d'où l'on vient ; il n'est plus à l'écran si les deux noms ont été changés. */
+export const lienComparaison = (id: string, premier: string, autre: string) =>
+  ({ pathname: '/build/[id]/comparer/[autre]', params: { id, premier, autre } }) as const;
+
 export const lienPoussee = (id: string) => ({ pathname: '/build/[id]/poussee', params: { id } }) as const;
 
 /** `ligne` absente : un nouveau divers. */

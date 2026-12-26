@@ -78,6 +78,9 @@ export function NonComptes({ poids: { rolesNonComptes } }: Pick<Resultats, 'poid
   );
 }
 
+/** Pièces sans prix, une par rôle : quatre moteurs sont une seule pièce sans prix. */
+export const nombreSansPrix = ({ manquants }: Resultats['prix']) => new Set(manquants.map(({ role }) => role)).size;
+
 /** Prix total : seulement ceux que le pilote a entrés. `seul` : build incomplet, « Donnée manquante » suffit. */
 export function BlocPrix({ prix, seul }: Pick<Resultats, 'prix'> & { seul: boolean }) {
   const { t } = useTranslation();
@@ -89,12 +92,10 @@ export function BlocPrix({ prix, seul }: Pick<Resultats, 'prix'> & { seul: boole
       </BlocTotal>
     );
   }
-  /** Une ligne par rôle : quatre moteurs sont une seule pièce sans prix. */
-  const sansPrix = new Set(prix.manquants.map(({ role }) => role)).size;
   return (
     <BlocTotal
       titre={titre}
-      detail={prix.incomplet ? insecable(t('cal.prix.sans_prix', { count: sansPrix })) : undefined}
+      detail={prix.incomplet ? insecable(t('cal.prix.sans_prix', { count: nombreSansPrix(prix) })) : undefined}
       valeur={formaterPrix(prix.valeur)}
     />
   );

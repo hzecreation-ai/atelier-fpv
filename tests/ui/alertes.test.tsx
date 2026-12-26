@@ -38,8 +38,12 @@ const texteDe = (noeud: unknown): string =>
 /** Lignes visibles de l'écran du dessus, dans l'ordre. */
 const lignes = () => screen.queryAllByText(/./).map((e) => enEspacesSimples(texteDe(e.children)));
 const lu = () => lignes().join('\n');
-/** Ce qui suit le titre « Compatibilité ». */
-const section = () => lignes().slice(lignes().lastIndexOf(cal.alertes.titre) + 1).join('\n');
+/** Ce qui suit le titre « Compatibilité », sans le bouton du bas. */
+const section = () =>
+  lignes()
+    .slice(lignes().lastIndexOf(cal.alertes.titre) + 1)
+    .filter((texte) => texte !== textes.comparer)
+    .join('\n');
 /** Ligne dont la lecture commence ainsi. */
 function rang(debut: string) {
   const trouvees = screen.getAllByRole('button').filter((e) => enEspacesSimples(String(e.props.accessibilityLabel)).startsWith(debut));

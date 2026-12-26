@@ -20,7 +20,8 @@
   "cal": {
     "vide": "Ajoute au moins un châssis, des moteurs, des hélices, un ESC (seul ou intégré au FC) et une batterie pour voir les résultats.",
     "nav": {
-      "pieces": "Pièces"
+      "pieces": "Pièces",
+      "retour": "Retour"
     },
     "bouton": {
       "choisir_pieces": "Choisir les pièces"
@@ -720,6 +721,16 @@
     "a_choisir": "À choisir : {{roles}}",
     "a_choisir_nombre": "À choisir : {{n}} pièces",
     "resultats": "Voir les résultats",
+    "comparer": "Comparer avec un autre build",
+    "comparer.choix": "Comparer avec…",
+    "comparer.titre": "Comparer",
+    "comparer.poids": "Poids total, avec batterie",
+    "comparer.non_calcule": "Non calculé",
+    "comparer.voir": "Voir ce build",
+    "comparer.voir.a11y": "Voir les résultats de {{nom}}",
+    "comparer.changer.a11y": "{{nom}}, changer de build",
+    "comparer.vide": "Il te faut un deuxième build pour comparer. Duplique celui-ci, puis change une pièce de la copie.",
+    "comparer.dupliquer": "Dupliquer ce build",
     "pieces_choisies": "Toutes les pièces sont choisies",
     "choisir": "Choisir",
     "choisir.a11y": "Choisir : {{role}}",

@@ -225,6 +225,8 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 | `build.comparer.voir.a11y` | lecteur d'écran | Voir les résultats de {nom} |
 | `build.comparer.vide` | un seul build | Il te faut un deuxième build pour comparer. Duplique celui-ci, puis change une pièce de la copie. |
 | `build.comparer.dupliquer` | bouton | Dupliquer ce build |
+| `build.comparer.changer.a11y` (**proposé** par le développeur, 018) | lecteur d'écran, nom en tête | {nom}, changer de build |
+| `cal.nav.retour` (visible sur la planche, absent de ce tableau) | retour, en haut de la comparaison | Retour |
 | `cal.rapport.a11y` | lecteur d'écran | Poussée sur poids : {valeur} pour 1, {etiquette}, {qualite} |
 | `cal.temps.a11y` (ajout du PO) | lecteur d'écran | Temps de vol : de {min} à {max}, {qualite} |
 | `cal.poussee.douteuse` (ajout du PO) | sous le champ, avertissement | Cette poussée paraît élevée pour ton build. Vérifie que c'est bien celle d'un seul moteur, et non le total des quatre. |

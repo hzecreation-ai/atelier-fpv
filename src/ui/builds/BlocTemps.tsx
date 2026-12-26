@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -19,11 +20,10 @@ interface Props {
   onChangeStyle: (style: StyleVol) => void;
 }
 
-/** Temps de vol et style de vol. Un temps n'apparaît jamais sans son rappel de sécurité. */
-export function BlocTemps({ affichage, style, onChangeStyle }: Props) {
+/** Les trois styles de vol. */
+export function ChoixStyle({ style, onChangeStyle }: Pick<Props, 'style' | 'onChangeStyle'>) {
   const { t } = useTranslation();
-  const titre = <Texte couleur="texte2">{t('cal.temps.titre')}</Texte>;
-  const choixStyle = (
+  return (
     <ControleSegmente
       choix={STYLES_VOL.map((valeur) => ({ valeur, texte: t(`cal.style_vol.${valeur}`) }))}
       libelle={t('cal.style_vol.a11y')}
@@ -31,22 +31,32 @@ export function BlocTemps({ affichage, style, onChangeStyle }: Props) {
       onChangeValeur={onChangeStyle}
     />
   );
+}
+
+/** « Temps de vol : de 3 min 30 à 6 min, estimation approchée ». */
+export function lectureTemps(t: TFunction, affichage: Extract<AffichageTemps, { cas: 'fourchette' }>): string {
+  const { basse_s, haute_s } = affichage;
+  const qualite = t(`cal.qualite.${affichage.qualite}`);
+  return basse_s === haute_s
+    ? `${t('cal.origine.section', { resultat: t('cal.temps.titre'), valeur: texteFourchette(t, affichage) })}, ${qualite}`
+    : t('cal.temps.a11y', { min: texteDuree(t, basse_s), max: texteDuree(t, haute_s), qualite });
+}
+
+/** Temps de vol et style de vol. Un temps n'apparaît jamais sans son rappel de sécurité. */
+export function BlocTemps({ affichage, style, onChangeStyle }: Props) {
+  const { t } = useTranslation();
+  const titre = <Texte couleur="texte2">{t('cal.temps.titre')}</Texte>;
+  const choixStyle = <ChoixStyle style={style} onChangeStyle={onChangeStyle} />;
   switch (affichage.cas) {
     case 'fourchette': {
-      const { basse_s, haute_s, manques } = affichage;
-      const valeur = texteFourchette(t, affichage);
-      const qualite = t(`cal.qualite.${affichage.qualite}`);
-      const lecture =
-        basse_s === haute_s
-          ? `${t('cal.origine.section', { resultat: t('cal.temps.titre'), valeur })}, ${qualite}`
-          : t('cal.temps.a11y', { min: texteDuree(t, basse_s), max: texteDuree(t, haute_s), qualite });
+      const { manques } = affichage;
       return (
         <View style={styles.bloc}>
-          <View accessible accessibilityLabel={lecture}>
+          <View accessible accessibilityLabel={lectureTemps(t, affichage)}>
             {titre}
-            <Texte variante="valeur">{valeur}</Texte>
+            <Texte variante="valeur">{texteFourchette(t, affichage)}</Texte>
             <Texte variante="petit" couleur="texte2">
-              {qualite}
+              {t(`cal.qualite.${affichage.qualite}`)}
             </Texte>
           </View>
           <ListeManques titre manques={manques} />

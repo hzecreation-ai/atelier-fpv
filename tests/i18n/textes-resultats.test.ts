@@ -67,6 +67,13 @@ it('sujets des contrôles ajoutés par la fiche 004', () => {
   for (const [, nom, texte] of sujets) expect(lire(`cal.sujet.${nom}`)).toBe(texte);
 });
 
+it('comparaison (018)', () => {
+  const attendus = Object.entries(textesDuPo()).filter(([cle]) => /^build\.comparer(\.|$)/.test(cle));
+  const livres = Object.entries(fr.build).filter(([cle]) => /^comparer(\.|$)/.test(cle));
+  expect(attendus).toHaveLength(10);
+  expect(Object.fromEntries(livres.map(([cle, texte]) => [`build.${cle}`, sansFormat(texte)]))).toEqual(Object.fromEntries(attendus));
+});
+
 it('« deux calculs » : aucun temps cité', () => {
   expect(fr.cal.temps_vol.tableau_incertain).not.toMatch(/repli_min|\bmin\b/);
 });
