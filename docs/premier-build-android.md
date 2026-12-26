@@ -223,3 +223,34 @@ Déjà correct : version 0.1.0, icônes adaptative et monochrome en 1024 × 1024
 13. Build de publication en local : https://docs.expo.dev/guides/local-app-production/
 14. Tests exigés par le Play Store : https://support.google.com/googleplay/android-developer/answer/14151465?hl=en
 15. Règles de l'identifiant : https://developer.android.com/build/configure-app-module
+
+## 10. Revue + QA (2026-12-26)
+**Vert.** La configuration et la marche à suivre peuvent servir au premier build. Rien n'a été construit : ni prebuild, ni Gradle.
+
+**Vérifié dans le code installé**
+- **Autorisations** : `SYSTEM_ALERT_WINDOW` et `RECORD_AUDIO` retirées. Le modèle Expo demande la première aussi dans ses manifestes `debug`, sans effet sur la version `release`. Caméra, galerie (Android 12L et avant), vibreur, notifications et redémarrage gardés. Le partage n'en demande pas.
+- **`allowBackup`** : `false` dans le manifeste calculé et dans le modèle.
+- **Icône des rappels** : 96 × 96, 8 bits avec transparence, coins transparents. Posée dans les deux réglages lus par `expo-notifications`. Réduite par l'outil d'Expo que `prebuild` utilise : les quatre moteurs restent lisibles de 24 à 96 pixels. Sans elle, le code prend bien l'icône de l'appli.
+- **`enableRemoteNotifications: false`** : option reconnue par la version installée, iPhone seulement. Les rappels locaux n'en dépendent pas.
+- **`.gitignore`** : `android/`, clés, mots de passe de signature, APK et AAB ignorés ; aucun fichier déjà suivi n'est touché.
+- **Versions du §3** : Gradle 9.4.1, Build-Tools 37.0.0, NDK 27.1.12297006, Java 17, plateforme 37, relues dans `react-native` et dans le modèle Expo. R8 est bien actif en `release`.
+- **Marche à suivre** : l'appli installée a son propre identifiant, donc rien ne touche aux données d'Expo Go. Les versions A, B et C ont la même clé, celle du modèle : `install -r` garde les données. Le dossier jetable doit être propre avant `prebuild`, qui recrée `android/`.
+- **Données personnelles** : aucune dans ce document.
+
+**Corrigé dans la passe** (commit séparé, document seulement)
+- Export d'Expo Go à refaire juste avant l'import : le premier peut dater de plusieurs jours.
+- `PATH` complété : `adb`, `aapt2` et `apksigner` étaient cités au §6 sans chemin.
+- Canal « Rappel de sauvegarde » ajouté aux contrôles ; `git diff` sans page à fermer.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur | `google-services.json` et une clé de compte de service Google (`.json`) ne sont pas ignorés par Git. Rien de tel n'existe aujourd'hui, et le §6 contrôle l'absence du premier. À ajouter au plus tard avec la publication. |
+| 2 | Mineur | Rien ne dit de supprimer `C:\afpv` à la fin (`git worktree remove`), alors que le disque est presque plein. |
+
+**Rappel** : `"package"` manque encore dans `app.json` et la sauvegarde est encore cachée. Ce sont les points 2 et 3 de l'étape 0, à faire avant le build.
+
+**Tests** : `tests/outillage/premier-build-revue.test.ts`, 15 tests. **Contre-épreuves** (réglage cassé, test en échec, fichier restauré) : caméra retirée ; notifications retirées ; `SYSTEM_ALERT_WINDOW` gardée ; `allowBackup: true` ; notifications d'un serveur permises ; icône absente ; icône de l'appli à la place ; APK suivi par Git.
+
+**Contrôles** : 20 tests ciblés, types, lint, expo-doctor (20/20), export Android et iOS, `licences:verifier`. Suite complète non relancée, déjà passée avant cette revue.
+
+**Non vérifié** : le build lui-même, le manifeste final fusionné, les autorisations ajoutées par Firebase, ML Kit et Play services, l'icône sur le téléphone, les pages web du §9.
