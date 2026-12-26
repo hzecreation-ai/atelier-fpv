@@ -134,3 +134,20 @@ Huit règles cassées, huit détectées : état relu avant d'écrire, courbe dep
 
 ### Non vérifié
 Appareil réel : clavier numérique avec six champs, calendrier, signe Ω, police au maximum, TalkBack. iPhone : rien.
+
+## Revue + QA, passe finale (2026-12-26)
+
+**Verdict : vert**, sur 67005b3. Aucun défaut nouveau dans ce ticket.
+
+- **Tests** : suite complète en quatre parts, 189 suites, 7 818 tests réussis. Types, lint sans cache, expo-doctor (20/20) et export Android + iOS verts.
+- **Réponses du PO** : toutes suivies. Les deux tests `.failing` de la première passe sont redevenus normaux ; seuls les noms de champs ont changé, pour « milliohms ».
+- **Retour** : un seul appui mène à la fiche, que la saisie soit ouverte depuis l'historique ou par son adresse.
+- **Pannes** : « Annuler » en échec dit que la mesure n'a pas pu être remise. Les trois cas de la ligne de la fiche ont le bon texte, et la ligne redevient normale après une lecture réussie.
+- **Courbe** : trois mesures le même jour, pas de courbe ; sur deux jours, courbe.
+- **Composants partagés** : `Ligne` et `Champ` lisent le texte affiché si rien d'autre n'est donné. Les tests des autres écrans passent.
+- **Test ajouté** (`tests/ui/resistance-revue.test.tsx`) : export puis import avec quads, cycles et résistances ensemble, comparés ligne par ligne.
+- **Contre-épreuves** : 5 sur 5 font échouer un test (retour, nombre de jours, « Annuler » en panne, « Aucune mesure notée. » avec une mesure abîmée, « Dernière lisible »). Code remis en l'état.
+- **Captures** regardées, à 412 et à 320 en police × 2 : rien de coupé dans ce ticket, sauf le Ω au-delà de 1 000 mΩ, accepté.
+- **Hors périmètre** : BUG-027, « Caractéristiques » coupé à 320 en police × 2.
+
+**Non vérifié sur appareil** : les trois critères du Galaxy S25 Ultra, TalkBack, iPhone.

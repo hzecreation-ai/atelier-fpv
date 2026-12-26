@@ -2,6 +2,7 @@
 import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
 import { AccessibilityInfo, AppState, Dimensions } from 'react-native';
 
+import { ajouterMesure } from '@/batteries/resistances';
 import { fuseauDuTelephone, MS_PAR_HEURE } from '@/domaine/batteries/fuseau';
 import { dateDeMesure, sommeElements } from '@/domaine/batteries/resistances';
 import fr from '@/i18n/fr.json';
@@ -11,6 +12,7 @@ import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 import { ecrireJour } from '@/ui/nombres';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
+import { remplirAtelier } from '../jeux/atelier';
 import { enEspacesSimples } from '../jeux/textes';
 import { nouvelleBase } from './donnees-appli';
 import { ouvrirEcran, prechargerAppli } from './lancer-appli';
@@ -189,6 +191,33 @@ it('export puis import : mêmes mesures, même ordre, même détail ; les abîm�
   const cible = await creerDepotsDeTest();
   await importerSauvegarde(cible.depots, analyse, { cheminsPhotos: new Map(), maintenant: '2026-12-26T09:00:00.000Z' });
   expect((await cible.depots.resistancesInternes.lister(id)).lignes).toEqual(avant);
+});
+
+it('export puis import d’un atelier entier : quads, cycles et résistances reviennent ensemble, ligne par ligne', async () => {
+  const { b1 } = await remplirAtelier(donnees.depots);
+  for (const [i, total_mohm] of [15, 16, 17].entries()) {
+    const jour = Date.UTC(2026, 10, 3) / (24 * MS_PAR_HEURE);
+    const elements_mohm = i === 1 ? [2.5, 2.6, 2.7, 2.7, 2.7, 2.8] : null;
+    expect(await ajouterMesure(donnees.depots, b1.id, { jour, total_mohm, elements_mohm }, new Date(), fuseauDuTelephone)).toBe(true);
+  }
+  const { contenu, manques } = await exporterSauvegarde(donnees.depots, {
+    versionAppli: '0.1.0', versionCatalogue: '2026.12.1', exporteLe: '2026-12-26T08:00:00.000Z',
+    momentLocal: { jour: 20813, heure_ms: 0 }, photos: new Map(),
+  });
+  expect(manques.map(({ table }) => table)).toEqual(['quads']); // sa photo, non fournie ici
+  const analyse = analyserSauvegarde(contenu);
+  if (!analyse.valide) throw new Error(analyse.refus);
+  const cible = await creerDepotsDeTest();
+  await importerSauvegarde(cible.depots, analyse, { cheminsPhotos: new Map(), maintenant: '2026-12-26T09:00:00.000Z' });
+  for (const table of ['cycle', 'batterie', 'batterie_quad', 'quad_piece', 'quad_historique', 'resistance_interne', 'evenement_batterie']) {
+    const lire = ({ base }: Pick<typeof donnees, 'base'>) => base.lire(`SELECT * FROM ${table} ORDER BY rowid`);
+    const attendues = await lire(donnees);
+    expect(attendues.length).toBeGreaterThan(0);
+    expect(await lire(cible)).toEqual(attendues);
+  }
+  const lues = async ({ depots }: Pick<typeof donnees, 'depots'>) => (await depots.resistancesInternes.lister(b1.id)).lignes;
+  expect(await lues(cible)).toEqual(await lues(donnees));
+  expect((await lues(cible)).map((m) => m.valeur_totale_mohm).filter((v) => v > 14)).toEqual([17, 16, 15]);
 });
 
 it('aucun jugement : stable, doublée ou en baisse, tout l’écran est le même, lecteur d’écran compris ; seul le tracé change', async () => {
