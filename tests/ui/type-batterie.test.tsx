@@ -202,6 +202,29 @@ describe('batterie du catalogue corrigée', () => {
     expect(await donnees.depots.piecesPerso.lireToutes()).toEqual([]);
   });
 
+  it('type connu, corrigé : la correction survit à un export et un import, le type du catalogue reste affiché', async () => {
+    await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
+    await choisir(lipo, lihv);
+    await appuyer(perso.corriger.enregistrer);
+    await screen.findByLabelText(new RegExp(`^${cat.champ.chimie}, ${lihv}`));
+    donnees = await transferer();
+    await ouvrir(`/catalogue/piece/${BATTERIE}`, 'R-Line V6 6S 1300 mAh 160C ST');
+    expect(await screen.findByLabelText(`${cat.champ.chimie}, ${lihv}, Catalogue : ${lipo}`)).toBeTruthy();
+    expect((await pieces()).lire('catalogue', BATTERIE)?.piece.caracteristiques).toMatchObject({ s: 6, chimie: 'lihv' });
+  });
+
+  it.each([[412, 1], [320, 2]])('écran de %d, police × %d : trois choix et « Rétablir » lus, 48 au moins', async (width, fontScale) => {
+    Dimensions.set({ window: { width, height: 640, scale: 2, fontScale } });
+    await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
+    expect(styleDe(await bouton(`${LIBELLE}, ${lipo}`)).minHeight).toBeGreaterThanOrEqual(48);
+    await appuyer(`${LIBELLE}, ${lipo}`);
+    expect(choixProposes()).toEqual([[lipo, true], [lihv, false], [li_ion, false]]);
+    for (const nom of [lipo, lihv, li_ion]) expect(styleDe(screen.getByRole('radio', { name: nom })).minHeight).toBeGreaterThanOrEqual(48);
+    await fireEvent.press(screen.getByRole('radio', { name: li_ion }));
+    expect(styleDe(await bouton(`${perso.corriger.retablir}, ${cat.champ.chimie}`)).minHeight).toBeGreaterThanOrEqual(48);
+    for (const texte of [LIBELLE, li_ion, `Catalogue : ${lipo}`]) expect(screen.getAllByText(texte)[0].props.numberOfLines).toBeUndefined();
+  });
+
   it('le catalogue apprend le type après la correction : celle du pilote est gardée', async () => {
     typerAuCatalogue();
     await ouvrirEcran(`/catalogue/modifier/${BATTERIE}`);
