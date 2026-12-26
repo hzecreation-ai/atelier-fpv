@@ -19,6 +19,11 @@ export const lienAjouterAuBuild = (id: string, role: CategoriePiece, nom: string
 
 export const lienResultats = (id: string) => ({ pathname: '/build/[id]/resultats', params: { id } }) as const;
 
+/** Les mêmes résultats, ouverts à « Compatibilité » depuis la validation (alertes ou contrôles non vérifiés), où leur retour ramène. */
+export const lienAlertes = (id: string) => ({ pathname: '/build/[id]/resultats', params: { id, alertes: '1' } }) as const;
+
+export const lienValider = (id: string) => ({ pathname: '/build/[id]/valider', params: { id } }) as const;
+
 /** « D'où viennent ces chiffres ? » */
 export const lienOrigine = (id: string) => ({ pathname: '/build/[id]/origine', params: { id } }) as const;
 

@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
+import type { CategoriePiece } from '@/catalogue/schema';
 import type { BuildPret } from '@/pieces';
 
 import { Texte } from '../composants/Texte';
@@ -11,8 +12,9 @@ import { rolesAChoisir } from './roles';
 const NOMMES_MAX = 4;
 
 /** « À choisir : hélices, batterie », « À choisir : 7 pièces », ou « Toutes les pièces sont choisies ». */
-export function texteAChoisir(pret: BuildPret, t: TFunction): string {
-  const roles = rolesAChoisir(pret);
+export const texteAChoisir = (pret: BuildPret, t: TFunction) => texteRolesAChoisir(rolesAChoisir(pret), t);
+
+export function texteRolesAChoisir(roles: readonly CategoriePiece[], t: TFunction): string {
   if (roles.length === 0) return t('build.pieces_choisies');
   return roles.length > NOMMES_MAX
     ? insecable(t('build.a_choisir_nombre', { n: roles.length }))

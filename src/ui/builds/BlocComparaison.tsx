@@ -265,7 +265,8 @@ function Cellule({ titre, nom, nomVisible, contenu }: PropsCellule) {
   );
 }
 
-function Compte({ niveau, texte }: { niveau: CompteControles['niveau']; texte: string }) {
+/** « 2 non vérifiés » : icône, nombre et mot, dans la couleur du niveau. */
+export function Compte({ niveau, texte }: { niveau: CompteControles['niveau']; texte: string }) {
   const { icone, couleur } = ETATS[`controle_${niveau}`];
   return (
     <View style={styles.compte}>

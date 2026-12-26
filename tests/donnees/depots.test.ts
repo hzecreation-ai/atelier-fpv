@@ -224,7 +224,7 @@ describe('quads', () => {
     expect(await depots.quads.lire(quad.id)).toEqual(quad);
   });
 
-  it('supprime un quad libre, archive un quad lié à un cycle ou à une batterie', async () => {
+  it('supprime pour de bon un quad, même lié à un cycle ou à une batterie ; archive et restaure', async () => {
     const [libre, vole, lie] = await Promise.all(
       ['libre', 'vole', 'lie'].map((nom) =>
         depots.quads.creer({ nom, style_vol: 'calme' }, [pieceQuad('esc', 'e')]),
@@ -234,16 +234,17 @@ describe('quads', () => {
     await depots.cycles.ajouter(id, { quad_id: vole.id });
     await depots.batteriesQuads.associer(id, lie.id);
 
-    expect(await depots.quads.supprimer(libre.id)).toBe('supprime');
-    expect(await depots.quads.supprimer(vole.id)).toBe('archive');
-    expect(await depots.quads.supprimer(lie.id)).toBe('archive');
-    expect(await depots.quads.lister()).toEqual([]);
-    expect((await depots.quads.lister({ archives: true })).map((q) => q.nom)).toEqual(['lie', 'vole']);
-    expect(await compterLignes(base, 'quad_piece')).toBe(2);
-    await depots.quads.restaurer(vole.id);
-    expect(await depots.quads.lister()).toHaveLength(1);
-    await depots.quads.archiver(vole.id);
-    expect(await depots.quads.lister()).toHaveLength(0);
+    await depots.quads.archiver(libre.id);
+    expect((await depots.quads.lister()).map((q) => q.nom)).toEqual(['lie', 'vole']);
+    expect((await depots.quads.lister({ archives: true })).map((q) => q.nom)).toEqual(['libre']);
+    await depots.quads.restaurer(libre.id);
+    expect(await depots.quads.lister()).toHaveLength(3);
+
+    for (const quad of [libre, vole, lie]) await depots.quads.supprimer(quad.id);
+    for (const archives of [false, true]) expect(await depots.quads.lister({ archives })).toEqual([]);
+    for (const table of ['quad_piece', 'batterie_quad']) expect(await compterLignes(base, table)).toBe(0);
+    expect(await base.lire('SELECT quad_id FROM cycle')).toEqual([{ quad_id: null }]);
+    await expect(depots.quads.supprimer(libre.id)).rejects.toThrow('introuvable');
   });
 
   it('modifie la fiche', async () => {

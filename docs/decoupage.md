@@ -198,6 +198,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - Délai d'une seconde sur « Annuler » dans toute l'appli. Dépend de : 026. **Avant le 022.** Fiche : `docs/tickets/051-delai-annuler.md`.
 
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
+- Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 
 ### Étapes 6 à 8 — Batteries (parent P3)
 

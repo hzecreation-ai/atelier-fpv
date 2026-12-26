@@ -29,6 +29,10 @@ Références : `docs/design/maquettes-020-022-029.md` §2, §5, §7 et §9.
 ## Textes
 Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie / remplacée / retirée », pour ne pas la confondre avec l'état « Retirée » d'une vraie batterie. `quad.prix.manquant` reprend ici sa seconde phrase.
 
+**Vient du 020** (réponse du PO, 2026-12-26) : `quad.pieces.illisibles.aide` retrouve ici sa dernière phrase, avec l'action qu'elle demande : « Remplace-la pour les retrouver. » (`_one`), « Remplace-les pour les retrouver. » (`_other`).
+
+**Ordre voulu** : l'onglet Atelier ne s'ouvre pas au public (023) avant ce ticket. « Tu pourras compléter la fiche plus tard. » n'est vrai qu'avec lui.
+
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
@@ -44,6 +48,7 @@ Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie
 - [ ] Panne à chaque écriture : tout est fait, ou rien.
 - [ ] Les 9 rôles et les divers ont des phrases bien accordées.
 - [ ] 200 changements : la fiche n'en lit que ce qu'elle affiche ; la page est rangée par année.
+- [ ] Une, puis deux pièces illisibles : l'avis finit par « Remplace-la… », « Remplace-les pour les retrouver. »
 - [ ] Ligne d'historique illisible : comptée en fin de liste, les autres s'affichent.
 - [ ] Lecture : date, changement, avant, après. Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 

@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26 par le PO, en lisant le code du 026 (point C de ses réponses).
 - Taille : S. Gravité : moyenne : retarde le moment de noter une batterie gonflée. L'erreur était visible, et vider le champ suffisait.
 - Branche : `feature/026-scanner-cycle`, dans un commit à part.
-- Statut : en revue. **Non vérifié sur appareil.**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## Constat
 Après « +1 cycle », une durée ou une tension refusée gardait la fiche ouverte, même pour aller à « État ».

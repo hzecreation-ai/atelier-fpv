@@ -1,0 +1,45 @@
+/** Lectures et écritures des quads, sur la base du téléphone. */
+import type { ChangementsQuad } from '@/donnees/depots/quads';
+import { ouvrirDonnees } from '@/donnees/ouverture';
+import type { Lecture } from '@/donnees/tables';
+import type { LigneQuad, LigneQuadPiece } from '@/donnees/types';
+
+export interface QuadAvecPieces {
+  quad: LigneQuad;
+  lecture: Lecture<LigneQuadPiece>;
+}
+
+/** Par nom. */
+export async function lireQuads(): Promise<QuadAvecPieces[]> {
+  return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {
+    const liste = await quads.lister();
+    const pieces = await quads.listerToutesPieces();
+    return liste.map((quad) => ({ quad, lecture: pieces.get(quad.id) ?? { lignes: [], illisibles: [] } }));
+  });
+}
+
+/** `null` : supprimé, ou lien périmé. */
+export async function lireQuad(id: string): Promise<QuadAvecPieces | null> {
+  return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {
+    const quad = await quads.lire(id);
+    return quad && { quad, lecture: await quads.listerPieces(id) };
+  });
+}
+
+const ecoutes = new Set<() => void>();
+
+/** Prévient d'un changement fini alors qu'un autre écran est déjà affiché : un nom gardé en quittant la fiche. */
+export function ecouterQuads(ecoute: () => void): () => void {
+  ecoutes.add(ecoute);
+  return () => void ecoutes.delete(ecoute);
+}
+
+export async function modifierQuad(id: string, changements: ChangementsQuad): Promise<void> {
+  await (await ouvrirDonnees()).quads.modifier(id, changements);
+  ecoutes.forEach((ecoute) => ecoute());
+}
+
+export async function supprimerQuad(id: string): Promise<void> {
+  await (await ouvrirDonnees()).quads.supprimer(id);
+  ecoutes.forEach((ecoute) => ecoute());
+}

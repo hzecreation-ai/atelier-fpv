@@ -4,7 +4,7 @@
 
 - Taille : L, donc fiche parent et quatre sous-tickets — Écran : oui — US : SAV-1, SAV-2
 - Dépend de : 011, 012, BUG-004. Le format passe en version 2 avec le 047 : fusionner le 047 avant 031d, ou rejouer ses tests ensuite.
-- Statut : 031a et 031b terminés ; 031c terminé, revue + QA verte (`031c-ecran-sauvegarde.md`) ; 031d : revue + QA verte, à essayer sur appareil (`031d-ecran-import.md`)
+- Statut : 031a et 031b terminés ; 031c terminé, revue + QA verte (`031c-ecran-sauvegarde.md`) ; 031d terminé, revue + QA verte, fusion acceptée par le porteur (`031d-ecran-import.md`)
 
 ## But
 Mettre ses données à l'abri dans un fichier, et les retrouver, sans perdre une donnée ni oublier une batterie dangereuse par surprise.

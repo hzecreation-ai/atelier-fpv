@@ -16,25 +16,30 @@ const DELAI_NAVIGATION_MS = 1000;
 const PIED_MIN = ESPACES.esp3 + HAUTEURS.commande + ESPACES.esp4;
 
 type Annulation = () => Promise<void>;
-interface Message {
+interface Options {
+  /** Lecture du bouton, si « Annuler » seul se confond avec un autre bouton de l'écran. */
+  lecture?: string;
+  /** Reste ses 6 s même si l'écran change : le pilote peut l'avoir quitté en croyant annuler. */
+  resteEnQuittant?: boolean;
+  /** « Annuler » ne répond pas avant ce délai, en ms : à donner si le bandeau s'ouvre sous le doigt, un double appui annulerait ce qui vient d'être fait. */
+  delaiAnnuler?: number;
+}
+interface Message extends Options {
   texte: string;
   annuler?: Annulation;
   ouvertLe: number;
-  /** « Annuler » ne répond pas avant ce délai. */
-  delaiAnnuler: number;
 }
 /** `attente` : message moins pressé, dit après celui-ci pour ne pas lui prendre son « Annuler ». */
 interface Affiche {
   message: Message | null;
   attente?: string;
 }
-type Confirmer = (texte: string, annuler?: Annulation, delaiAnnuler?: number) => void;
+type Confirmer = (texte: string, annuler?: Annulation, options?: Options) => void;
 
 const Contexte = createContext<Confirmer>(() => {});
 
 /**
  * `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5).
- * `delaiAnnuler`, en ms : à donner si le bandeau s'ouvre sous le doigt, un double appui annulerait ce qui vient d'être fait.
  */
 export const useConfirmation = () => use(Contexte);
 
@@ -48,7 +53,7 @@ const ContextePied = createContext<(hauteur: number) => void>(() => {});
 /** Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. */
 export const useDeclarerPied = () => use(ContextePied);
 
-const simple = (texte: string): Message => ({ texte, ouvertLe: Date.now(), delaiAnnuler: 0 });
+const simple = (texte: string): Message => ({ texte, ouvertLe: Date.now() });
 const suivant = ({ attente }: Affiche): Affiche => ({ message: attente === undefined ? null : simple(attente) });
 
 /** À placer autour de la navigation : la confirmation survit au changement d'écran. */
@@ -56,8 +61,8 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [{ message }, setAffiche] = useState<Affiche>({ message: null });
   const [hauteurPied, setHauteurPied] = useState(0);
-  const confirmer = useCallback<Confirmer>((texte, annuler, delaiAnnuler = 0) => {
-    setAffiche(({ attente }) => ({ message: { texte, annuler, ouvertLe: Date.now(), delaiAnnuler }, attente }));
+  const confirmer = useCallback<Confirmer>((texte, annuler, options) => {
+    setAffiche(({ attente }) => ({ message: { ...options, texte, annuler, ouvertLe: Date.now() }, attente }));
   }, []);
   const signaler = useCallback((texte: string) => {
     setAffiche((affiche) => {
@@ -104,8 +109,9 @@ interface PropsBandeau {
   onFermer: () => void;
 }
 
-function Bandeau({ message: { texte, annuler, ouvertLe, delaiAnnuler }, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
+function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { t } = useTranslation();
+  const { texte, annuler, ouvertLe, resteEnQuittant = false, delaiAnnuler = 0 } = message;
   const bandeau = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
   const avecOnglets = useSegments()[0] === '(onglets)';
@@ -135,8 +141,8 @@ function Bandeau({ message: { texte, annuler, ouvertLe, delaiAnnuler }, hauteurP
   useEffect(() => {
     if (adresse === adresseDepart.current) return;
     adresseDepart.current = adresse;
-    if (Date.now() - ouvertLe > DELAI_NAVIGATION_MS) fermer.current();
-  }, [adresse, ouvertLe]);
+    if (Date.now() - ouvertLe > (resteEnQuittant ? DUREE_MS : DELAI_NAVIGATION_MS)) fermer.current();
+  }, [adresse, ouvertLe, resteEnQuittant]);
 
   return (
     <View
@@ -152,7 +158,7 @@ function Bandeau({ message: { texte, annuler, ouvertLe, delaiAnnuler }, hauteurP
       {annuler && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('commun.annuler')}
+          accessibilityLabel={message.lecture ?? t('commun.annuler')}
           onPress={() => {
             // Valeur absolue : l'heure du téléphone a pu reculer.
             if (Math.abs(Date.now() - ouvertLe) >= delaiAnnuler) onAnnuler(annuler);

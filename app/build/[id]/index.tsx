@@ -4,10 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { estVisible } from '@/fonctions';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { MenuBuild } from '@/ui/builds/MenuBuild';
 import { dupliquerBuild, effacerSiVide, supprimerBuild } from '@/ui/builds/liste';
-import { lienBuild, lienChoisir, lienChoisirCompare, lienDivers, lienResultats, LISTE_BUILDS } from '@/ui/builds/navigation';
+import { lienBuild, lienChoisir, lienChoisirCompare, lienDivers, lienResultats, lienValider, LISTE_BUILDS } from '@/ui/builds/navigation';
 import { NomBuild } from '@/ui/builds/NomBuild';
 import { NoteDoublon } from '@/ui/builds/NoteDoublon';
 import { RangAjouterDivers, RangDivers, RangRole } from '@/ui/builds/RangRole';
@@ -109,6 +110,7 @@ function Contenu({ ligneBuild, pret, saisieNom, setSaisieNom, retour }: Props) {
           onRenommer={() => setSaisieNom(nom)}
           onDupliquer={dupliquer}
           onComparer={() => router.push(lienChoisirCompare(id))}
+          onValider={estVisible('atelier') ? () => router.push(lienValider(id)) : undefined}
           onSupprimer={supprimer}
         />
       }
