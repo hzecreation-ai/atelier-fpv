@@ -12,6 +12,10 @@ coverage/
 *.p8
 *.p12
 *.mobileprovision
+keystore.properties
+credentials.json
+*.apk
+*.aab
 .claude/settings.local.json
 
 # Expo (fichiers générés)

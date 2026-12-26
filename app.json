@@ -15,7 +15,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "allowBackup": false
+      "allowBackup": false,
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"]
     },
     "plugins": [
       "expo-router",
@@ -53,6 +54,13 @@
           "cameraPermission": "La caméra sert à lire le QR code de tes batteries et à prendre la photo de ton quad.",
           "photosPermission": "L'accès à tes photos sert à choisir celle de ton quad. L'appli garde une copie de cette photo seulement, sur ton téléphone.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "enableRemoteNotifications": false
         }
       ]
     ],
