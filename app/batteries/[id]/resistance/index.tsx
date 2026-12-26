@@ -135,7 +135,7 @@ function Historique({ mesures }: { mesures: readonly LigneResistanceInterne[] })
     void ecrire(async () => {
       setTentee(mesure.id);
       await supprimerMesure(mesure.id);
-      confirmer(t('bat.ri.supprimee'), () => remettre(mesure), DELAI_DOUBLE_APPUI_MS);
+      confirmer(t('bat.ri.supprimee'), () => remettre(mesure), { delaiAnnuler: DELAI_DOUBLE_APPUI_MS });
     });
 
   return (

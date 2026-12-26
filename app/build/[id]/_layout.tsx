@@ -22,6 +22,8 @@ export default function NavigationBuild() {
         <Stack.Screen name="resultats" />
         <Stack.Screen name="origine" />
         <Stack.Screen name="poussee" />
+        {/* L'écran renvoie lui-même au build si l'atelier est caché. */}
+        <Stack.Screen name="valider" />
         <Stack.Screen name="comparer/index" />
         <Stack.Screen name="comparer/[autre]" />
       </Stack>

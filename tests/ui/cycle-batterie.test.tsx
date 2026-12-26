@@ -486,6 +486,11 @@ describe('lignes facultatives', () => {
           await act(async () => jest.mocked(AppState.addEventListener).mock.calls.forEach(([, ecouter]) => ecouter('active' as AppStateStatus)));
           await bouton(PLUS);
           expect(screen.queryByText(fiche.duree)).toBeNull();
+          expect((await dernier(id)).tension_repos_mv_par_element).toBe(3800);
+          // Le cycle suivant a ses lignes, vides.
+          await noter();
+          expect(await bouton(`${fiche.duree}, ${commun.ajouter}`)).toBeTruthy();
+          expect(await bouton(`${fiche.tension_repos}, ${commun.ajouter}`)).toBeTruthy();
         },
       );
 
@@ -535,7 +540,9 @@ describe('lignes facultatives', () => {
         await laisserEcrire();
         passer(1500);
         await revenir();
-        expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+        expect(await screen.findByText(texte(fiche.valeurs_non_enregistrees, 43))).toBeTruthy();
+        expect(screen.queryByText(commun.erreur_enregistrement)).toBeNull();
+        expect(screen.queryByRole('button', { name: commun.annuler })).toBeNull();
       });
 
       it('cycle retiré par « -1 », puis « Retirée » : aucun bandeau pour un cycle qui n’existe plus', async () => {

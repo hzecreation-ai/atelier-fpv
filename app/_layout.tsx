@@ -71,6 +71,11 @@ function Navigation() {
           <Stack.Screen name="catalogue/modifier/[id]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="build/[id]" />
         </Stack.Protected>
+        <Stack.Protected guard={estVisible('atelier')} redirectTo={PAGE_PLUS}>
+          <Stack.Screen name="quad/[id]/index" />
+          {/* Un glissement quitterait les notes avant la fin de leur enregistrement. */}
+          <Stack.Screen name="quad/[id]/notes" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
         <Stack.Protected guard={estVisible('batteries')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="batteries/ajouter" options={{ gestureEnabled: false }} />
           <Stack.Screen name="batteries/scanner" />

@@ -10,8 +10,8 @@ import { Lien } from '../composants/Lien';
 import { MessageChamp } from '../composants/MessageChamp';
 
 interface Props {
-  /** Catalogue, pièces, builds, batteries ou mesures du pilote illisibles. */
-  cle: ParseKeys & ('cat.erreur' | 'perso.erreur' | 'build.erreur' | 'bat.liste.erreur' | 'bat.ri.erreur');
+  /** Catalogue, pièces, builds, quads, batteries ou mesures du pilote illisibles. */
+  cle: ParseKeys & ('cat.erreur' | 'perso.erreur' | 'build.erreur' | 'bat.liste.erreur' | 'bat.ri.erreur' | 'quad.erreur');
   onReessayer: () => void;
 }
 

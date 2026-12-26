@@ -500,13 +500,23 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/ui/comparer-revue.test.tsx` | 40 paires de vraies pièces au hasard : tout est identique à l'écran des résultats, base inchangée ; jamais le même build des deux côtés ; build modifié ou supprimé entre-temps ; double appui ; poussée saisie à vérifier, dans la comparaison et le résumé, jusqu'à « La garder » |
 | `tests/i18n/textes-resultats.test.ts` | textes `build.comparer.*` du PO, mot pour mot |
 
+### Quads (ticket 020)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/quads.test.tsx` | vraie appli : validation (alertes, build vide, pièces introuvables, nom, date, double appui, pannes), fiche inchangée quand le catalogue ou le build change, pièces illisibles sans total, notes, renommer, date, suppression, liste, version diffusée, zones tactiles |
+| `tests/quads/supprimer-quad.test.ts` | suppression réelle, en base et dans une nouvelle sauvegarde ; cycles gardés sans quad ; une panne à chaque écriture n'efface rien |
+| `tests/i18n/textes-quads.test.ts` | textes `quad.*` du PO, mot pour mot |
+| `tests/ui/quads-revue.test.tsx` | revue : totaux de builds au hasard recalculés à part, fiche figée, export et import, gestes rapides, suppression pendant un renommage, pièce devenue illisible, noms et dates limites, 60 quads |
+| `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
+| `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 en `it.failing` |
+
 ### Scanner et cycles (ticket 026)
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/donnees/cycles-batterie.test.ts` | « +1 », « -1 » et « Annuler » sur une vraie base : bon cycle, charge remise, rien si l'état a changé ; ce que vaut chaque QR code |
 | `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette |
 | `tests/ui/cycle-batterie.test.tsx` | vraie appli : un appui un cycle, échecs, gonflée et retirée, lignes facultatives et sorties de la fiche. `renderRouter` fige l'heure : l'avancer avec `jest.setSystemTime` |
-| `tests/ui/scanner-revue.test.tsx` | revue : gestes rapides, une seule caméra, lectures croisées, QR étrangers, 300 gestes au hasard, sorties de la fiche, index de la liste ; « Annuler » avec un lecteur d'écran, valeur refusée dite une seule fois, menu et « Scanner » ensemble |
+| `tests/ui/scanner-revue.test.tsx` | revue : gestes rapides, une seule caméra, lectures croisées, QR étrangers, 300 gestes au hasard, sorties de la fiche, index de la liste ; « Annuler » avec un lecteur d'écran, valeur refusée dite une seule fois, menu et « Scanner » ensemble ; « État » avec une valeur refusée ou une base en panne (BUG-024) |
 | `src/ui/batteries/facultatifs.test.ts`, `dernierCycle.test.ts` | durée et tension lues ou refusées ; date du dernier cycle |
 | `tests/ui/chaine-qr.test.tsx` | de la planche (025) à la fiche : chaque code imprimé, relu par `jsqr`, ouvre la bonne batterie ; gonflée, supprimée ; créée depuis une étiquette, puis réimprimée |
 | `src/qr/couper-au-milieu.test.ts` | numéro long en tête de la fiche : début et derniers chiffres gardés |
