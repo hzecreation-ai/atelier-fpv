@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next';
 
-import { Libelle, Poids } from '../builds/RangRole';
+import { Action, Libelle, Poids } from '../builds/RangRole';
 import { Icone } from '../composants/Icone';
 import { MessageChamp } from '../composants/MessageChamp';
 import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
 import type { RangPiece } from './fiche';
 
-/** Une pièce de la fiche, lue d'un bloc. Toucher une pièce arrive avec le 022. */
-export function RangMonte({ rang, filet }: { rang: RangPiece; filet: boolean }) {
+/** Une pièce de la fiche, lue d'un bloc. Un appui l'ouvre, ou ouvre le choix si le rôle est vide. */
+export function RangMonte({ rang, filet, onPress }: { rang: RangPiece; filet: boolean; onPress?: () => void }) {
   const { t } = useTranslation();
   const { role } = rang;
   const libelle = role && t(role === 'batterie' ? 'quad.role.batterie' : `build.role.${role}`);
@@ -22,6 +22,7 @@ export function RangMonte({ rang, filet }: { rang: RangPiece; filet: boolean }) 
       return (
         <Rang
           filet={filet}
+          onPress={onPress}
           lecture={lire(nom, poids_g === undefined ? t('commun.donnee_manquante') : fois + t('cat.poids.a11y', { count: poids_g }))}
           gauche={
             <>
@@ -38,6 +39,7 @@ export function RangMonte({ rang, filet }: { rang: RangPiece; filet: boolean }) 
       return (
         <Rang
           filet={filet}
+          onPress={onPress}
           lecture={lire(integre)}
           gauche={
             <>
@@ -53,26 +55,32 @@ export function RangMonte({ rang, filet }: { rang: RangPiece; filet: boolean }) 
       return (
         <Rang
           filet={filet}
-          lecture={lire(t('quad.role.vide'))}
+          onPress={onPress}
+          lecture={lire(t('quad.role.vide'), t('build.choisir'))}
           gauche={
             <>
-              {titre}
-              <Texte couleur="texte2">{t('quad.role.vide')}</Texte>
+              <Texte>{libelle}</Texte>
+              <Texte variante="petit" couleur="texte2">
+                {t('quad.role.vide')}
+              </Texte>
             </>
           }
+          droite={<Action texte={t('build.choisir')} />}
         />
       );
     case 'illisible':
       return (
         <Rang
           filet={filet}
-          lecture={lire(t('quad.piece.illisible'))}
+          onPress={onPress}
+          lecture={lire(t('quad.piece.illisible'), onPress && t('quad.remplacer.court'))}
           gauche={
             <>
               {titre}
               <MessageChamp avertissement texte={t('quad.piece.illisible')} />
             </>
           }
+          droite={onPress && <Action texte={t('quad.remplacer.court')} />}
         />
       );
   }
