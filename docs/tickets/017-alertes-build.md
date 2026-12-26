@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-5 (parent P1)
 - Dépend de : 016 (l'écran qui l'accueille), 004, 045.
-- Statut : revue + QA verte (2026-12-26) ; reste l'essai sur le Galaxy et l'accord du porteur
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## But
 Voir ce qui ne va pas ensemble et comprendre le risque, sans être bloqué ni rassuré à tort.

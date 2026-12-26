@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui (écran et mise en page du PDF) — US : BAT-2 (parent P3)
 - Dépend de : 024. Livre la **liste à cocher** réutilisée par le 027c : ne pas lancer les deux en même temps.
-- Statut : revue + QA verte (2026-12-26) ; attend la validation de la consigne de découpe et les essais du porteur
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; consigne de découpe et essai d'impression : réponse du porteur attendue
 
 ## But
 Passer d'une série de batteries à des étiquettes collées, dont chaque code se lit du premier coup.

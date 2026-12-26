@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : BAT-3 (parent P3)
 - Dépend de : 024, 035, 037. En parallèle avec 025.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; reste une correction : ligne sous l'avertissement au lieu du bandeau
 
 ## But
 Noter une batterie en moins de 5 secondes, dehors, avec des gants, sans se tromper.
