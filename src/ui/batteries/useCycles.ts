@@ -1,0 +1,97 @@
+import { useRef, useState, type RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { noterCycle, retirerCycle } from '@/batteries/cycles';
+import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
+import { ouvrirDonnees } from '@/donnees/ouverture';
+import type { LigneQuad } from '@/donnees/types';
+import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
+
+import { useConfirmation } from '../Confirmation';
+import { vibrer } from '../vibrer';
+import { suivreRappels } from './enregistrerEtat';
+import type { PoigneeFacultatives } from './LignesFacultatives';
+
+export interface CycleOuvert {
+  id: string;
+  n: number;
+  quads: LigneQuad[];
+}
+
+interface Options {
+  ecrire: (operation: () => Promise<void>) => Promise<void>;
+  recharger: () => Promise<void>;
+  facultatives: RefObject<PoigneeFacultatives | null>;
+}
+
+/** « +1 cycle », « -1 » et « Annuler » de la fiche. Un échec n'écrit rien : le compteur garde sa valeur. */
+export function useCycles({ ecrire, recharger, facultatives }: Options) {
+  const { t } = useTranslation();
+  const confirmer = useConfirmation();
+  /** Cycle noté depuis l'ouverture de la fiche : ses lignes facultatives sont affichées. */
+  const [note, setNote] = useState<CycleOuvert>();
+  const derniers = useRef({ ajout: -Infinity, retrait: -Infinity });
+
+  /** Une seule écriture à la fois, et un seul appui par seconde ; un échec permet de réessayer aussitôt. */
+  const unAppui = (geste: 'ajout' | 'retrait', operation: () => Promise<void>, echec: string) => {
+    // Valeur absolue : l'heure du téléphone a pu reculer.
+    if (Math.abs(Date.now() - derniers.current[geste]) < DELAI_DOUBLE_APPUI_MS) return;
+    void ecrire(async () => {
+      derniers.current[geste] = Date.now();
+      try {
+        await operation();
+      } catch {
+        derniers.current[geste] = -Infinity;
+        confirmer(echec);
+      }
+    });
+  };
+
+  const retirer = async (batterieId: string, cycleId?: string) => {
+    const rechargee = await retirerCycle(await ouvrirDonnees(), batterieId, cycleId);
+    suivreRappels();
+    setNote((avant) => (cycleId === undefined || avant?.id === cycleId ? undefined : avant));
+    await recharger();
+    confirmer(t(rechargee ? 'bat.fiche.cycle_retire_chargee' : 'bat.fiche.cycle_retire'));
+  };
+
+  const ajouter = (batterie: BatterieAvecCycles) =>
+    unAppui(
+      'ajout',
+      async () => {
+        // Ce qui est tapé va dans le cycle d'avant. Une valeur refusée ne retient pas le « +1 » : le pilote
+        // croirait son vol noté. La confirmation dit qu'elle est perdue.
+        const issue = await facultatives.current?.terminer({ malgreRefus: true });
+        if (issue === 'echec') {
+          derniers.current.ajout = -Infinity;
+          return;
+        }
+        const depots = await ouvrirDonnees();
+        const cycle = await noterCycle(depots, batterie);
+        if (!cycle) return recharger();
+        vibrer();
+        suivreRappels();
+        const quads = await depots.quads.lister().catch(() => []);
+        await recharger();
+        setNote({ id: cycle.id, n: cycle.n, quads });
+        const texte =
+          issue === 'refusee' && note
+            ? t(cycle.dechargee ? 'bat.fiche.cycle_note_refus_plus_chargee' : 'bat.fiche.cycle_note_refus', { n: cycle.n, precedent: note.n })
+            : t(cycle.dechargee ? 'bat.fiche.cycle_note_plus_chargee' : 'bat.fiche.cycle_note', { n: cycle.n });
+        confirmer(texte, async () => {
+          try {
+            await retirer(batterie.id, cycle.id);
+          } catch {
+            confirmer(t('bat.fiche.erreur_retrait'));
+          }
+        }, { delaiAnnuler: DELAI_DOUBLE_APPUI_MS });
+      },
+      t('bat.fiche.erreur_cycle'),
+    );
+
+  return {
+    note,
+    ajouter,
+    retirer: (batterieId: string) => unAppui('retrait', () => retirer(batterieId), t('bat.fiche.erreur_retrait')),
+  };
+}

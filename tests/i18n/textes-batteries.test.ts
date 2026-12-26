@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Textes d'écran des batteries (024), mot pour mot : `docs/design/maquettes-024-028.md` §8.3 et
+ * Textes d'écran des batteries (024, 025), mot pour mot : `docs/design/maquettes-024-028.md` §8.3 et
  * `docs/design/identite.md` §8. Les textes de sécurité sont comparés aux besoins par `outillage/textes-batteries.test.ts`.
  */
 import fr from '@/i18n/fr.json';
@@ -37,20 +37,25 @@ const aplatir = (noeud: object, prefixe: string): [string, string][] =>
     typeof valeur === 'string' ? [[`${prefixe}.${cle}`, valeur]] : aplatir(valeur, `${prefixe}.${cle}`),
   );
 
-const { titre, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date } = fr.bat.liste;
+const { titre, scanner, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date } = fr.bat.liste;
 const lecture = Object.fromEntries(Object.entries(fr.bat.liste).filter(([cle]) => cle.startsWith('ligne.')));
 const { titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer, echec, echec_gonflee, echec_illisible } = fr.bat.etat;
-const { section, caracteristiques, cycles } = fr.bat.fiche;
+/** Hors maquette : comparés au tableau des besoins par `outillage/textes-batteries.test.ts`. */
+const DES_BESOINS = ['bouton_cycle', 'cycle_note_plus_chargee', 'tension_repos', 'tension_repos.unite', 'tension_repos.erreur'];
+const fiche = Object.fromEntries(Object.entries(fr.bat.fiche).filter(([cle]) => !DES_BESOINS.includes(cle)));
 const menus = Object.fromEntries(Object.entries(fr.bat).filter(([cle]) => /^(modifier|supprimer)/.test(cle)));
 const livres = [
   ...aplatir({ titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer, echec, echec_gonflee, echec_illisible }, 'bat.etat'),
-  ...aplatir({ section, caracteristiques, cycles, 'menu.a11y': fr.bat.fiche['menu.a11y'], 'charge_gonflee.aide': fr.bat.fiche['charge_gonflee.aide'] }, 'bat.fiche'),
+  ...aplatir(fiche, 'bat.fiche'),
+  ...aplatir({ scanner }, 'bat.liste'),
   ...aplatir(menus, 'bat'),
   ...aplatir(fr.bat.scan, 'bat.scan'),
   ...aplatir(fr.bat.ajout, 'bat.ajout'),
   ...aplatir(fr.bat.chimie, 'bat.chimie'),
+  ...aplatir(fr.bat.lot, 'bat.lot'),
+  ...aplatir(fr.bat.planche, 'bat.planche'),
   ...aplatir(fr.bat.illisible, 'bat.illisible'),
-  ...aplatir(lecture, 'bat.liste'),
+  ...aplatir({ ...lecture, 'menu.a11y': fr.bat.liste['menu.a11y'] }, 'bat.liste'),
   ...aplatir({ titre, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date }, 'bat.liste'),
 ];
 

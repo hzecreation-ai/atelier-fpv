@@ -156,6 +156,15 @@ export const DEBUT_NUMERO_BATTERIE = 'B-';
 /** Nombre maximal de batteries ajoutées en une fois [P] (BAT-1) : au-delà, on ajoute une autre série. */
 export const BATTERIES_PAR_AJOUT_MAX = 20;
 
+/**
+ * Un deuxième appui plus rapproché est ignoré [P] (BAT-3) : avec des gants, un appui en fait facilement deux.
+ * Vaut pour « +1 cycle », « -1 » et « Annuler » qui suit un cycle : il s'ouvre parfois sous le doigt.
+ */
+export const DELAI_DOUBLE_APPUI_MS = 1000;
+
+/** Tension au repos d'un élément la plus haute acceptée [P] (BAT-3) : au-dessus, c'est celle de toute la batterie. */
+export const TENSION_REPOS_ELEMENT_MAX_V = 4.5;
+
 // --- Compatibilité (ticket 004, besoins CAL-5) ---
 
 /**
@@ -320,3 +329,24 @@ export const TOLERANCE_TAILLE_WHOOP_MM = 0.8;
  * taille lisible n'a pas de « ok » non plus (BUG-019).
  */
 export const PETIT_MOTEUR_KV = { stators_mm: [6, 7], helice_min_mm: 36, helice_max_mm: 40 } as const;
+
+// --- Planche de QR codes (ticket 025, BAT-2, D14) ---
+
+/**
+ * Cotes de la planche A4 et de ses étiquettes, en millimètres (maquette 024 à 028, §4).
+ * Le code fait 21 modules : sa marge blanche de 3 mm en vaut un peu plus de 4, le minimum de la norme QR.
+ */
+export const PLANCHE_QR = {
+  page: { largeur_mm: 210, hauteur_mm: 297 },
+  marge_gauche_mm: 10.5,
+  /** Marge de 10 et en-tête de 14. */
+  grille_haut_mm: 24,
+  colonnes: 9,
+  rangees: 10,
+  etiquette: { largeur_mm: 21, hauteur_mm: 26 },
+  code: { cote_mm: 15, marge_mm: 3 },
+  /** Chiffres d'environ 3 mm de haut ; un numéro long descend jusqu'à 2, puis est coupé par « … ». */
+  numero: { chiffres_mm: 3, chiffres_min_mm: 2, marge_mm: 1 },
+  trait_coupe_mm: 0.2,
+  trait_controle_mm: 50,
+} as const;

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { type HostInstance, StyleSheet, View } from 'react-native';
 
 import { ESPACES, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
@@ -9,6 +9,8 @@ import { ETATS } from '../composants/MentionEtat';
 import { Texte } from '../composants/Texte';
 
 interface Props {
+  /** Titre, pour y placer le lecteur d'écran. */
+  refTitre?: Ref<HostInstance>;
   etat: 'gonflee' | 'retiree';
   /** Consigne, toujours affichée en entier. */
   texte: string;
@@ -17,14 +19,14 @@ interface Props {
 }
 
 /** Grand aplat d'une batterie à ne plus utiliser : rouge si elle est gonflée, gris si elle est retirée (identite.md §5.2). */
-export function BlocEtat({ etat, texte, children }: Props) {
+export function BlocEtat({ refTitre, etat, texte, children }: Props) {
   const { t } = useTranslation();
   const styles = useStyles(STYLES);
   const { icone, cle } = ETATS[`batterie_${etat}`];
   return (
     <View style={[styles.bloc, styles[etat]]}>
       <Icone nom={icone} taille="bloc" couleur="surPlein" />
-      <Texte variante="titre" couleur="surPlein" accessibilityRole="header">
+      <Texte ref={refTitre} variante="titre" couleur="surPlein" accessibilityRole="header">
         {t(cle)}
       </Texte>
       <Texte couleur="surPlein">{texte}</Texte>
