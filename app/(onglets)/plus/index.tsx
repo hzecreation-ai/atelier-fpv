@@ -23,7 +23,9 @@ export default function Plus() {
       <Groupe>
         {calculateur && <Ligne libelle={t('cat.titre')} onPress={() => router.push('/plus/catalogue')} />}
         {sauvegarde && <LigneSauvegarde filet={calculateur} />}
-        <Ligne libelle={t('apropos.titre')} filet={calculateur || sauvegarde} onPress={() => router.push('/plus/a-propos')} />
+        {/* Pas `push` : deux appuis rapides ouvriraient deux pages. */}
+        <Ligne libelle={t('glossaire.titre')} filet={calculateur || sauvegarde} onPress={() => router.navigate('/plus/glossaire')} />
+        <Ligne libelle={t('apropos.titre')} filet onPress={() => router.push('/plus/a-propos')} />
       </Groupe>
       <View style={styles.section}>
         <Texte variante="titreSection" accessibilityRole="header">

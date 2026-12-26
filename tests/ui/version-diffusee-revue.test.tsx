@@ -242,7 +242,7 @@ it('consignes de sécurité de besoins §6.6 : affichées dans une version diffu
   ];
   const section = readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8').split('### 6.6')[1].split('\n## ')[0];
   const attendus = [...section.matchAll(/^\| `((?:bat|glossaire)\.[^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(([, cle, texte]) => ({ cle, texte }));
-  expect(attendus).toHaveLength(42);
+  expect(attendus).toHaveLength(43);
 
   const { depots, base } = donnees;
   const { batteries } = depots;
@@ -294,6 +294,7 @@ it('consignes de sécurité de besoins §6.6 : affichées dans une version diffu
   await voir(`/quad/${quadId}/batteries/choisir`);
   await voir('/plus/rappel');
   await voir('/plus/a-propos');
+  await voir('/plus/glossaire');
 
   const tout = [...lus].join('\n');
   const absents = attendus

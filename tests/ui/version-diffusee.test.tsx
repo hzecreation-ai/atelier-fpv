@@ -93,10 +93,12 @@ const dit = () =>
     ...screen.queryAllByText(/./).map((e) => texteDe(e.children)),
     ...screen.queryAllByLabelText(/./).map((e) => String(e.props.accessibilityLabel)),
   ].map(enEspacesSimples);
+/** Le glossaire explique le mot, sans citer d'écran. */
+const EXPLIQUES = ['Cycle', fr.glossaire.cycle_sans_batterie];
 const promessesDe = (cachees: Fonction[]) =>
-  cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte)).map((texte) => `${fonction} : ${texte}`));
+  cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte) && !EXPLIQUES.includes(texte)).map((texte) => `${fonction} : ${texte}`));
 
-/** Fonction dont dépend une adresse ; aucune pour Plus et « À propos ». Les batteries d'un quad arrivent après l'atelier. */
+/** Fonction dont dépend une adresse ; aucune pour Plus, « Glossaire » et « À propos ». Les batteries d'un quad arrivent après l'atelier. */
 function fonctionDe(adresse: string): Fonction | 'demonstration' | undefined {
   if (/^\/demonstration/.test(adresse)) return 'demonstration';
   if (/^\/quad\/[^/]+\/batteries/.test(adresse)) return 'batteries';
@@ -268,10 +270,12 @@ describe('textes d’une partie visible qui parlent d’une autre fonction : tou
     aplatir(textes, 'fr').filter(([, texte]) => fonctions.some((f) => PROMESSES[f].test(texte))).map(([cle]) => cle.slice(3)).sort();
 
   it('calculateur', () => {
-    const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages };
+    const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages, glossaire: fr.glossaire };
     expect(quiParlentDe(partage, ['atelier', 'batteries', 'sauvegarde'])).toEqual([
     'apropos.batteries.rappels', // caché sans les batteries
     'build.supprimer.question', // variante sans quad
+    'glossaire.cycle', // variante sans batterie
+    'glossaire.cycle_sans_batterie', // explique le mot, sans citer d'écran
     'cal.batteries.alerte', // les batteries mises dans le build
     'cal.batteries.non_verifie',
     'cal.bouton.valider_quad', // bouton caché sans l'atelier
