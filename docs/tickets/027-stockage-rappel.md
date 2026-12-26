@@ -2,7 +2,7 @@
 
 > **Validé par le porteur le 2026-12-25** : maquette, marquage de plusieurs batteries d'un coup (D30). Concerne 027b et 027c ; le 027a n'a pas d'écran.
 
-- US : BAT-5 (parent P3) — Statut : 027a en cours, le reste à faire
+- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b en revue, 027c à faire
 
 | Sous-ticket | Contenu | Taille | Écran | Dépend de |
 |---|---|---|---|---|
@@ -61,20 +61,20 @@ Besoins §6.6 (`bat.stockage.*`, `bat.gonflee.notif.*`, `glossaire.tension_stock
 ## Critères d'acceptation
 
 ### 027b, vérifiés par des tests
-- [ ] Bonne non chargée : « Marquer chargée » seul. Chargée : « Mise en stockage » seul. Gonflée, retirée, illisible : aucun des deux.
-- [ ] Double appui rapide sur « Marquer chargée » : la batterie est chargée, un seul événement en base.
-- [ ] Chaque appui affiche sa confirmation, puis appelle `replanifierRappels` une fois la transaction finie.
-- [ ] Première charge : enregistrée avant le panneau. « Plus tard », refus, appli fermée sur le panneau : la charge est gardée. Le panneau ne revient pas à chaque charge.
-- [ ] Autorisation accordée depuis le panneau : les rappels sont planifiés aussitôt.
-- [ ] Non autorisé et une batterie chargée : la ligne est là, avec le bouton prévu pour chacune des quatre causes. Canal seul coupé : « Ouvrir les réglages », jamais « Autoriser les rappels ». Aucune batterie chargée, ou seulement une retirée : pas de ligne.
-- [ ] Autorisé dans les réglages du téléphone : la ligne disparaît au retour, et les rappels sont planifiés.
-- [ ] Délai : « moins » désactivé à 1, « plus » à 7 ; « 1 jour », « 2 jours ». 5 choisi : retrouvé après redémarrage, et les rappels le suivent.
-- [ ] Base avec « abc », « 0 », « 30 » ou « 2,5 » : 2 jours affichés et utilisés, `bat.rappel.reglage.illisible` visible, valeur en base inchangée. Un nouveau choix fait partir le message.
-- [ ] Rien en base : 2 jours, aucun message.
-- [ ] Échec d'écriture du délai : ancienne valeur et message. Échec de la replanification : le délai ou la charge reste, `bat.rappel.erreur`.
-- [ ] Charge de 61 jours : l'aide est là pour une bonne, absente pour une gonflée et une retirée.
-- [ ] « +1 », « -1 » (026), changement d'état et suppression (024) replanifient.
-- [ ] Bonne et gonflée chargées le même jour : deux notifications, textes exacts du §6.6.
+- [x] Bonne non chargée : « Marquer chargée » seul. Chargée : « Mise en stockage » seul. Gonflée, retirée, illisible : aucun des deux.
+- [x] Double appui rapide sur « Marquer chargée » : la batterie est chargée, un seul événement en base.
+- [x] Chaque appui affiche sa confirmation, puis appelle `replanifierRappels` une fois la transaction finie.
+- [x] Première charge : enregistrée avant le panneau. « Plus tard », refus, appli fermée sur le panneau : la charge est gardée. Le panneau ne revient pas à chaque charge.
+- [x] Autorisation accordée depuis le panneau : les rappels sont planifiés aussitôt.
+- [x] Non autorisé et une batterie chargée : la ligne est là, avec le bouton prévu pour chacune des quatre causes. Canal seul coupé : « Ouvrir les réglages », jamais « Autoriser les rappels ». Aucune batterie chargée, ou seulement une retirée : pas de ligne.
+- [x] Autorisé dans les réglages du téléphone : la ligne disparaît au retour, et les rappels sont planifiés.
+- [x] Délai : « moins » désactivé à 1, « plus » à 7 ; « 1 jour », « 2 jours ». 5 choisi : retrouvé après redémarrage, et les rappels le suivent.
+- [x] Base avec « abc », « 0 », « 30 » ou « 2,5 » : 2 jours affichés et utilisés, `bat.rappel.reglage.illisible` visible, valeur en base inchangée. Un nouveau choix fait partir le message.
+- [x] Rien en base : 2 jours, aucun message.
+- [x] Échec d'écriture du délai : ancienne valeur et message. Échec de la replanification : le délai ou la charge reste, `bat.rappel.erreur`.
+- [x] Charge de 61 jours : l'aide est là pour une bonne, absente pour une gonflée et une retirée.
+- [x] « +1 », « -1 » (026), changement d'état et suppression (024) replanifient.
+- [x] Bonne et gonflée chargées le même jour : deux notifications, textes exacts du §6.6.
 
 ### 027c, vérifiés par des tests
 - [ ] « Marquer chargées » liste les bonnes et à surveiller non chargées ; « Marquer en stockage », celles qui sont chargées. Jamais une gonflée, une retirée ni une illisible ; les notes disent qui manque.
@@ -98,3 +98,28 @@ Besoins §6.6 (`bat.stockage.*`, `bat.gonflee.notif.*`, `glossaire.tension_stock
 
 ## Hors périmètre
 Règles et heures des rappels (010, 037), délai par batterie ou par type, rappel de sauvegarde (032), notification après 7 jours sans ouvrir l'appli, import des réglages (031).
+
+## Réalisation du 027b (2026-12-26)
+**Non vérifié sur appareil.** Rendu contrôlé dans un navigateur, nuit et terrain : 412, 360, 320, et police × 2 à 412 et 320.
+
+- **Charge** : `src/batteries/charge.ts` relit la batterie avant d'écrire et ne note rien si la base ne dit plus la même chose que l'écran. Bouton à part, `src/ui/batteries/BoutonCharge.tsx`, à côté de « -1 », dessous en police agrandie.
+- **Rappels** (`src/ui/rappels`) : aucun bouton n'attend le téléphone. `suivreRappels` part après l'écriture ; son échec est dit par `bat.rappel.erreur`, après la confirmation en cours pour ne pas lui prendre « Annuler ».
+- **Panneau** : proposé une seule fois, après la première charge. La préférence `rappels.demande` est notée à son ouverture, hors de la base : ni schéma ni sauvegarde ne changent.
+- **« Rappels coupés »** : liste et réglage, relu au retour dans l'appli.
+- **Délai** : `app/(onglets)/plus/rappel.tsx`, ouvert depuis Plus.
+
+Comment tester : `npm test -- charge-rappels`.
+
+### Points d'attention pour la revue
+- **Gonflée ou retirée, rappels en échec : rien n'est dit.** Un bandeau cacherait la consigne de sécurité (complément 3 du PO au 026). La prochaine ouverture réessaie. Écart avec « `bat.rappel.erreur` » des règles ci-dessus, à confirmer par le PO.
+- `Compteur` accepte une valeur avec son unité ; en police agrandie elle passe au-dessus des boutons. Le formulaire de batterie ne change pas.
+- L'aide « date à vérifier » passe sous les boutons en police agrandie, pour garder « +1 cycle » à l'écran.
+
+### Au PO
+- `bat.rappel.reglage.erreur`, texte proposé : « Impossible de lire ton délai de rappel. Réessaie. »
+- Délai non enregistré : `commun.erreur_enregistrement` dit « Tes saisies sont toujours là », alors que l'ancien délai revient.
+- Délai non relu, dit dans la liste : pas de lien vers le réglage. Garder 2 jours demande deux appuis (3, puis 2).
+- « Plus tard » est un bouton secondaire, pas un lien.
+
+### Limite d'Expo Go
+L'autorisation et les réglages ouverts sont ceux d'Expo Go, pas de l'appli. Le nom et l'importance du canal « Rappels batteries » se vérifient sur une version installable.

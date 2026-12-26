@@ -1,5 +1,5 @@
 /** Bouton de charge, autorisation, « Rappels coupés » et délai (ticket 027b) : vraie appli, vraie base, téléphone simulé. */
-import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
+import { act, fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
 import { AppState, Dimensions, Linking, Platform, type AppStateStatus } from 'react-native';
 
 import type { EtatBatterie } from '@/domaine/modele/batterie';
@@ -93,7 +93,7 @@ const prevues = (type: 'stockage' | 'gonflee') =>
     .map(({ content }) => ({ title: enEspacesSimples(content.title), body: enEspacesSimples(content.body) }));
 const visible = (texte: string) => screen.queryAllByText(texte).length > 0;
 
-prechargerAppli('/batteries', '/batteries/x', '/plus/rappel');
+prechargerAppli('/batteries', '/batteries/x', '/batteries/x/etat', '/plus/rappel');
 beforeEach(async () => {
   mockStockage.clear();
   Object.assign(mockTelephone, { granted: false, canAskAgain: true, canalCoupe: false, accepte: true, demandes: 0, enPanne: false });
@@ -232,6 +232,18 @@ describe('bouton de charge', () => {
     expect(await screen.findByText(bat.fiche.cycle_retire_chargee)).toBeTruthy();
     await act(async () => jest.advanceTimersByTime(6100));
     expect(await screen.findByText(rappel.erreur)).toBeTruthy();
+  });
+
+  it.each([['a_surveiller', true], ['gonflee', false], ['retiree', false]] as const)('état %s, rappels en échec : dit, %s', async (etat, dit) => {
+    const id = await creer(undefined, ilYA(1));
+    await ouvrirEcran(`/batteries/${id}/etat`);
+    await laisserFaire();
+    mockTelephone.enPanne = true;
+    await fireEvent.press(await screen.findByRole('radio', { name: bat.etat[etat] }));
+    await laisserFaire();
+    expect((await donnees.depots.batteries.lire(id))!.etat).toBe(etat);
+    // Un bandeau cacherait la consigne d'une gonflée ou d'une retirée.
+    expect(visible(rappel.erreur)).toBe(dit);
   });
 
   it('« +1 », « Annuler », gonflée, suppression : les rappels suivent', async () => {
@@ -520,6 +532,16 @@ describe('réglage du délai', () => {
     panne.mockRestore();
     await appuyer(commun.reessayer);
     expect(await attendre('2 jours')).toBeTruthy();
+  });
+
+  it('police agrandie à 320 : « 2 jours » passe au-dessus des boutons, qui restent à l’écran', async () => {
+    Dimensions.set({ window: { width: 320, height: 2000, scale: 2, fontScale: 2 } });
+    await ouvrirEcran('/plus/rappel');
+    const moins = await bouton(rappel['reglage.moins.a11y']);
+    const rang = moins.parent!;
+    expect(within(rang).getByRole('button', { name: rappel['reglage.plus.a11y'] })).toBeTruthy();
+    expect(within(rang).queryByText(/jours/)).toBeNull();
+    expect(screen.getByText(/^2\sjours$/)).toBeTruthy();
   });
 
   it('rappels coupés : dit ici aussi, avec le bouton', async () => {

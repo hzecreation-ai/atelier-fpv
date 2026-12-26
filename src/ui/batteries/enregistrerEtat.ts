@@ -1,4 +1,4 @@
-import type { CleConfirmationEtat } from '@/domaine/batteries/etats';
+import { estProposable, type CleConfirmationEtat } from '@/domaine/batteries/etats';
 import type { EtatBatterie } from '@/domaine/modele/batterie';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 
@@ -9,6 +9,7 @@ export { suivreRappels };
 /** Rend la question à poser si rien n'a été écrit, sinon `null`. `confirmee` : la question acceptée par le pilote. */
 export async function enregistrerEtat(id: string, etat: EtatBatterie, confirmee?: CleConfirmationEtat) {
   const question = await (await ouvrirDonnees()).batteries.changerEtat(id, etat, confirmee);
-  if (question === null) suivreRappels();
+  // Gonflée ou retirée : un bandeau cacherait la consigne de sécurité (PO, 2026-12-26, ticket 026).
+  if (question === null) suivreRappels({ muet: !estProposable(etat) });
   return question;
 }
