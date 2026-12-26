@@ -121,6 +121,12 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 | `tests/pieces/pieces.test.ts` | une seule ligne par correction, effacement, doublons, saisie refusée, panne au milieu ; listes, recherche, pièces retirées ou abîmées ; builds qui suivent, instantané figé, renvoi vers une correction, pièce introuvable jamais « ok » ; aller-retour de sauvegarde |
 | `tests/pieces/pieces-revue.test.ts` | revue : valeurs absurdes sur les pièces réelles, pièce introuvable dans chacun des 9 rôles, panne à chaque écriture, dates égales avant et après une sauvegarde |
 
+### Poussée saisie à vérifier (ticket 046)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/pieces/poussee.test.ts` | avis selon le moteur, l'hélice et le S ; empreinte absente ou illisible ; saisir, garder, retirer ; copie, sauvegarde ; calculs inchangés |
+| `tests/pieces/poussee-revue.test.ts` | revue : appels simultanés, écriture refusée, mises à jour du catalogue, pièces livrées, sauvegarde v1, poussée seule refusée par les types |
+
 ### Du build au quad (ticket 020a)
 | Fichier | Ce qui est vérifié |
 |---|---|
