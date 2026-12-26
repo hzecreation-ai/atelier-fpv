@@ -71,6 +71,10 @@ function Navigation() {
           <Stack.Screen name="catalogue/modifier/[id]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="build/[id]" />
         </Stack.Protected>
+        <Stack.Protected guard={estVisible('sauvegarde')} redirectTo={PAGE_PLUS}>
+          {/* Un glissement ne doit pas quitter un import en cours. */}
+          <Stack.Screen name="sauvegarde/importer" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
         <Stack.Protected guard={__DEV__} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="demonstration" />
         </Stack.Protected>

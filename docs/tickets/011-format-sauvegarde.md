@@ -161,7 +161,7 @@ Textes exacts (PO, 2026-12-25) :
 | `sauvegarde.manque.historique_batterie` | cycle ou événement écarté | Batterie {nom} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou mise en stockage. |
 | `sauvegarde.manque.mesure_batterie` | mesure de résistance interne écartée | Batterie {nom} : une partie des mesures de résistance interne. |
 | `sauvegarde.manque.quad` | quad écarté | Quad {nom}, avec ses pièces et son historique. |
-| `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté, ou copie d'une pièce montée vidée (BUG-013) | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. |
+| `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté, ou copie d'une pièce montée vidée (BUG-013) | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. Ouvre sa fiche et vérifie chaque pièce. |
 | `sauvegarde.manque.photo` | photo | Quad {nom} : la photo. |
 | `sauvegarde.manque.build` | build écarté | Build {nom}. |
 | `sauvegarde.manque.pieces_build` | pièce d'un build écartée | Build {nom} : une partie des pièces. Ses résultats peuvent être faux. |

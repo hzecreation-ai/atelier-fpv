@@ -40,9 +40,15 @@ export function lireNombre(saisie: string): number | null {
   return /^(\d+\.?\d*|\.\d+)$/.test(texte) ? Number(texte) : null;
 }
 
-/** « 25 décembre 2026 », le jour du téléphone à cet instant (ISO 8601). */
+/** « 25 décembre 2026 », « 1er mai 2027 » : le jour du téléphone à cet instant (ISO 8601). */
 export const formaterDateDuTelephone = (instant: string) =>
-  insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(new Date(instant)));
+  insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(new Date(instant)).replace(/^1(?=\s)/, '1er'));
+
+/** « 21 h 15 », l'heure du téléphone à cet instant (ISO 8601). */
+export function formaterHeureDuTelephone(instant: string): string {
+  const date = new Date(instant);
+  return `${date.getHours()}${INSECABLE}h${INSECABLE}${String(date.getMinutes()).padStart(2, '0')}`;
+}
 
 /** « 3 déc. », avec l'année si ce n'est pas celle en cours. */
 export function formaterDateCourte(instant: string): string {

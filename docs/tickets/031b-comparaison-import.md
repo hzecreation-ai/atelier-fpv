@@ -100,6 +100,12 @@ Textes pour 031d, **pas encore dans `fr.json`**. Ces lignes ne sont jamais repli
 | `sauvegarde.apres.batterie_illisible` | bilan | Batterie {nom} : elle n'est pas dans le fichier, et l'appli n'arrivait pas à lire son état. Vérifie-la avant de la recharger. |
 | `sauvegarde.apres.refaire` | bilan, après les états gardés | Fais une nouvelle sauvegarde : celle que tu viens d'importer ne contient pas les états gardés. |
 
+### Limite connue, acceptée par le PO (2026-12-25)
+Une batterie gonflée absente d'un premier fichier est signalée, puis oubliée. Si un **second** fichier, plus ancien, la contient « Bonne », elle revient « Bonne » et l'appli ne le signale pas : elle ne la connaît plus.
+- Pas de règle de plus : garder la batterie ne serait plus un remplacement complet ; une liste cachée des gonflées ne suivrait pas le pilote sur un autre téléphone.
+- La protection est dans les textes du premier import : la mettre à part, ne plus la recharger ni voler avec, choisir de nouveau « Gonflée » si elle revient (031d). `sauvegarde.apres.charge` reste affiché après chaque import.
+- Fixée par un test dans `etats-prudents.test.ts`. À rouvrir si une fusion de sauvegardes est ajoutée, ou si le pilote qui relit les textes de sécurité juge la limite trop risquée.
+
 ### Comment tester
 `npx jest tests/sauvegarde`
 
