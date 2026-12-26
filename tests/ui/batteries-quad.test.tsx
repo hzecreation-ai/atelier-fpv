@@ -239,15 +239,102 @@ describe('choix', () => {
     expect(cases()).toHaveLength(2);
   });
 
-  it('gonflée, retirée, état illisible : jamais proposées, même associées ; c’est dit', async () => {
-    await associer('B-01', 6, 'gonflee');
-    await associer('B-02', 6, 'retiree');
-    await abimerEtat(await associer('B-03'));
-    await ouvrirChoix();
-    expect(cases()).toEqual([]);
-    expect(visible(bat.liste.masquees.info)).toBe(true);
-    expect(visible(bat.lot.illisibles_one.replace('{{n}}', '1'))).toBe(true);
-    expect(visible(ici.aucune)).toBe(false);
+  describe('gonflée, retirée, état illisible', () => {
+    const ECARTER: [string, (b: string) => Promise<unknown>][] = [
+      ['gonflée', (b) => donnees.depots.batteries.changerEtat(b, 'gonflee')],
+      ['retirée', (b) => donnees.depots.batteries.changerEtat(b, 'retiree')],
+      ['à l’état illisible', abimerEtat],
+    ];
+    const titres = () => screen.getAllByRole('header').map((h) => enEspacesSimples(String(h.props.children)));
+
+    it('déjà sur ce quad : premier groupe, cochées, avec leur état ; rien touché, liens gardés', async () => {
+      const ids = [await associer('B-01', 6, 'retiree'), await associer('B-02'), await associer('B-03', 4, 'gonflee'), await associer('B-04')];
+      await abimerEtat(ids[1]);
+      await ouvrirChoix();
+      expect(titres()).toEqual([ici.choisir, ici.deja, '6S, comme la batterie prévue']);
+      expect(visible(ici.deja_aide)).toBe(true);
+      expect(cases()).toEqual([['B-03', true], ['B-02', true], ['B-01', true], ['B-04', true]]);
+      expect(lectures()).toContain(`Batterie B-02, ${cal.niveau.orange}, ${ici.etat_inconnu}`);
+      expect(visible(bat.etat['gonflee.badge'])).toBe(true);
+      expect(visible(bat.etat['retiree.badge'])).toBe(true);
+      expect(visible(bat.liste.masquees.info)).toBe(false);
+      expect(visible(/état illisible/)).toBe(false);
+      await screen.unmount();
+      expect(await liees()).toEqual([...ids].sort());
+    });
+
+    it('pas sur ce quad, même associées ailleurs : absentes, groupe compris ; c’est dit', async () => {
+      const autre = await creerQuad({}, 'Chouette');
+      for (const [i, [, ecarter]] of ECARTER.entries()) {
+        const batterie = await creer(`B-0${i}`);
+        await donnees.depots.batteriesQuads.associer(batterie, autre);
+        await ecarter(batterie);
+      }
+      await ouvrirChoix();
+      expect(cases()).toEqual([]);
+      expect(visible(ici.deja)).toBe(false);
+      expect(visible(bat.liste.masquees.info)).toBe(true);
+      expect(visible(bat.lot.illisibles_one.replace('{{n}}', '1'))).toBe(true);
+      expect(visible(ici.aucune)).toBe(false);
+    });
+
+    it.each(ECARTER)('%s : décochée, recochée, décochée ; écran rouvert, plus proposée ; cycles et autre quad intacts', async (_, ecarter) => {
+      const batterie = await associer('B-01');
+      const autre = await creerQuad({}, 'Chouette');
+      await donnees.depots.batteriesQuads.associer(batterie, autre);
+      await donnees.depots.cycles.ajouter(batterie);
+      await ecarter(batterie);
+      await ouvrirChoix();
+      for (const attendu of [false, true, false]) {
+        await cocher('B-01');
+        expect(cases()).toEqual([['B-01', attendu]]);
+        expect(await liees()).toEqual(attendu ? [batterie] : []);
+      }
+      await screen.unmount();
+      await ouvrirChoix();
+      expect(cases()).toEqual([]);
+      expect(visible(ici.deja)).toBe(false);
+      expect(await liees(autre)).toEqual([batterie]);
+      expect(await donnees.depots.cycles.compter(batterie)).toBe(1);
+    });
+
+    it.each(ECARTER)('%s après avoir été décochée comme une autre : absente, jamais recochable', async (_, ecarter) => {
+      const batterie = await associer('B-01');
+      await ouvrirChoix();
+      await cocher('B-01');
+      await ecarter(batterie);
+      await cocher('B-01');
+      expect(cases()).toEqual([]);
+      expect(await liees()).toEqual([]);
+    });
+
+    it('enlevée, puis de nouveau bonne : proposée comme les autres', async () => {
+      const batterie = await associer('B-01', 6, 'gonflee');
+      await ouvrirChoix();
+      await cocher('B-01');
+      expect(await donnees.depots.batteries.changerEtat(batterie, 'bonne', 'bat.etat.quitter_gonflee')).toBeNull();
+      await cocher('B-01');
+      expect(visible(ici.deja)).toBe(false);
+      expect(cases()).toEqual([['B-01', true]]);
+    });
+
+    it('panne en l’enlevant : c’est dit, elle reste cochée', async () => {
+      const batterie = await associer('B-01', 6, 'gonflee');
+      await ouvrirChoix();
+      jest.spyOn(donnees.depots.batteriesQuads, 'dissocier').mockRejectedValueOnce(new Error('disque plein'));
+      await cocher('B-01');
+      expect(visible(commun.erreur_enregistrement)).toBe(true);
+      expect(cases()).toEqual([['B-01', true]]);
+      expect(await liees()).toEqual([batterie]);
+    });
+
+    it('sans batterie prévue : celles à ajouter sont sous « Autres », pas sous « Déjà sur ce quad »', async () => {
+      id = await creerQuad({ batterie: undefined }, 'Sans batterie');
+      await associer('B-01', 6, 'gonflee');
+      await creer('B-02');
+      await ouvrirChoix();
+      expect(titres()).toEqual([ici.choisir, ici.deja, ici.autres]);
+    });
   });
 
   it.each<[string, (batterie: string) => Promise<unknown>]>([

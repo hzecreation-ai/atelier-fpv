@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import { LISTE_BUILDS } from '@/ui/builds/navigation';
-import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { ErreurLecture, PasAJour } from '@/ui/catalogue/ErreurLecture';
 import { Bouton } from '@/ui/composants/Bouton';
 import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { EtatVide } from '@/ui/composants/EtatVide';
@@ -20,11 +20,11 @@ import { ESPACES } from '@/ui/theme';
 export default function Atelier() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { etat, relire } = useLecture(lireQuads);
+  const { etat, perime, relire } = useLecture(lireQuads);
   const quads = typeof etat === 'object' ? etat.lu : undefined;
   const voirBuilds = () => router.navigate(LISTE_BUILDS);
   return (
-    <Ecran titre={t('atelier.liste.titre')} liste={quads !== undefined && quads.length > 0}>
+    <Ecran titre={t('atelier.liste.titre')} liste={quads !== undefined && quads.length > 0} pied={perime ? <PasAJour onReessayer={() => void relire()} /> : undefined}>
       {etat === 'erreur' && <ErreurLecture cle="quad.erreur" onReessayer={() => void relire()} />}
       {quads?.length === 0 && (
         <View style={styles.vide}>

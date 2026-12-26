@@ -42,6 +42,8 @@ const appuyer = async (name: string | RegExp) => fireEvent.press(await bouton(na
 const calmer = () => act(async () => {});
 const numeros = () =>
   screen.queryAllByLabelText(/^Batterie B-\d+,/).map((e) => /B-\d+/.exec(String(e.props.accessibilityLabel))![0]);
+const numerosCoches = () =>
+  screen.getAllByRole('checkbox', { checked: true }).map((c) => /B-\d+/.exec(String(c.props.accessibilityLabel))![0]);
 const creerQuad = async (nom: string) => {
   const { id: idBuild } = await donnees.depots.builds.creer({ nom });
   for (const [role, ref_id] of PIECES) await donnees.depots.builds.poserPiece(idBuild, { role, ref_type: 'catalogue', ref_id, quantite: 1 });
@@ -87,14 +89,16 @@ describe('batterie à écarter pendant que l’écran est ouvert', () => {
     ['à l’état illisible', abimerEtat],
   ];
 
-  it.each(CHANGEMENTS)('%s : enlevée du choix au retour dans l’appli, sans appui ; le lien reste', async (_nom, changer) => {
+  it.each(CHANGEMENTS)('%s : au retour dans l’appli, sans appui, elle passe dans « Déjà sur ce quad » ; le lien reste', async (_nom, changer) => {
     const batterie = await associer(1);
     await creer(2);
     await ouvrirEcran(`/quad/${id}/batteries/choisir`);
     expect(await screen.findAllByRole('checkbox')).toHaveLength(2);
     await changer(batterie);
     await allerRetour();
-    expect(screen.getAllByRole('checkbox')).toHaveLength(1);
+    // Depuis le 056 : montrée pour être enlevée, plus parmi celles à ajouter.
+    expect(visible(textes.batteries.deja)).toBe(true);
+    expect(numerosCoches()).toEqual(['B-01']);
     expect(await liees(id)).toEqual([batterie]);
   });
 
@@ -229,8 +233,8 @@ describe('saisie en cours, l’appli passe derrière et revient', () => {
     expect((await champ(textes.champ.nom)).props.value).toBe('Hibou grand');
   };
   it('nom du quad : gardé', () => renommer(false));
-  // Revue du 029, point 1 : la fiche entière laisse la place à l'erreur. Remettre `it` une fois corrigé.
-  it.failing('nom du quad, relecture en panne : gardé', () => renommer(true));
+  // BUG-030.
+  it('nom du quad, relecture en panne : gardé', () => renommer(true));
 
   it('nom d’un quad à valider : gardé', async () => {
     const { id: idBuild } = await donnees.depots.builds.creer({ nom: 'B' });
