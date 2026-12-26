@@ -41,3 +41,26 @@ Textes existants : `perso.abandon`, `perso.abandon.non`, `perso.abandon.oui`.
 
 ### À essayer sur le Galaxy
 Retirer la seule pièce d'un build neuf, revenir aussitôt à la liste, toucher « Annuler ». Taper un nom de divers, puis faire retour.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert**, pour 588b8f7 réuni avec develop (9e1580b). Les cinq défauts sont corrigés, aucun défaut bloquant ni important. **Non vérifié sur appareil.**
+
+Types, lint sans cache et export Android + iOS verts. Suite complète en trois parts : 113 suites, 4 990 tests réussis, dont 12 ajoutés (`tests/ui/builds-annuler-revue.test.tsx`). Un 13e a été ajouté ensuite, réussi avec son fichier.
+
+**Vérifié**
+- « Annuler » après l'effacement d'un build neuf : il revient avec sa pièce ou son divers, même identifiant ; deux appuis n'en font qu'un.
+- Build supprimé par le pilote : jamais de retour, même déjà revenu une fois, vidé juste avant, ou supprimé avec un retour aussitôt.
+- La mise à jour de la liste après « Annuler » laisse un build neuf créé au même moment.
+- Retour ou double retour pendant un choix, un retrait, un divers, un ajout, une suppression ou une copie : jamais un écran de trop fermé, l'écran ouvert entre-temps reste. Divers : la croix et le retour attendent la fin de l'écriture.
+- Échec d'une écriture : l'écran répond de nouveau. Divers enregistré mais build illisible juste après : le formulaire se ferme quand même, pas de risque de l'ajouter deux fois.
+- Divers : question seulement si le nom ou le poids diffère du départ. « 6 » retapé « 6,0 » la pose aussi : le texte compte, comme le dit la règle.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | mineur | Retour pendant un choix dont l'écriture échoue : l'ancienne pièce reste, mais aucun message ne le dit, son écran étant fermé. Déjà le cas avant ce ticket. Rare. |
+| 2 | mineur | « Annuler » touché dans la seconde qui suit la suppression du build par le pilote : message « Enregistrement impossible ». Le build ne revient pas, c'est voulu ; seul le message est maladroit. |
+
+**Contre-épreuves** (12, code restauré) : 10 détectées d'emblée. Une onzième a montré un manque : garder en mémoire un build qui n'a pas été effacé le ferait revenir après une suppression par le pilote. Le code est juste, le 13e test le prouve maintenant. La dernière (ne pas vérifier que le build existe avant de le remettre) ne change rien : c'est une sécurité de plus.
+
+**Non vérifié** : les gestes réels sur le Galaxy (voir « À essayer sur le Galaxy ») et le glissement de retour de l'iPhone, coupé sur les divers. Les tests simulent le retour, pas le geste.
