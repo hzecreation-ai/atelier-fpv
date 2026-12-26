@@ -2,7 +2,7 @@
 
 > **Validé par le porteur le 2026-12-25** : maquette, marquage de plusieurs batteries d'un coup (D30). Concerne 027b et 027c ; le 027a n'a pas d'écran.
 
-- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b en revue, 027c à faire
+- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b revue + QA verte (2026-12-26), attend les essais du porteur, 027c à faire
 
 | Sous-ticket | Contenu | Taille | Écran | Dépend de |
 |---|---|---|---|---|
@@ -164,3 +164,21 @@ I1, I2 et M1 ont leur test dans `tests/ui/charge-rappels-revue.test.tsx`.
 - **Captures** regardées : écartée en nuit, réglage en terrain et liste en nuit à 320 police × 2 ; fiche et liste à 412 en terrain. La ligne est sous le bloc de sécurité dans la fiche, en premier dans la liste, rien n'est coupé.
 - **Contre-épreuves**, avant la ligne de la liste : 18 règles cassées, 17 détectées. La dernière, état changé en « À surveiller » ailleurs, a maintenant son test, qui la détecte.
 - Tests ciblés, types et lint `--no-cache` réussis.
+
+## Revue + QA du 027b, passe finale (2026-12-26) — **vert**
+
+Corrections `9ecfeb4` et textes `7ba001f` (D37) relus, `develop` réuni. Rien de bloquant ni d'important. **Non vérifié sur appareil.**
+
+- **I1, I2, M1, M2 corrigés.** Les tests de la revue sont repassés en `it`, sans autre changement.
+- **Où l'échec est dit** : les 12 changements d'état, fiche ouverte depuis la liste ou directement, avec ou sans autre gonflée. Un seul message dans « État », la fiche et la liste ; tous partent dès que les rappels sont à jour, que ce soit depuis « État » ou depuis la liste (96 parcours).
+- **M2, messages retirés** : tous les messages de l'appli relus. Aucun échec important perdu : celui des rappels est redit dans la page, la question du téléphone reste visible par « Rappels coupés », et pour une charge ou un cycle non noté, la fiche montre la vraie valeur.
+- **Six textes** : mot pour mot ceux du PO, avertissement avant la parenthèse, identiques aux besoins §6.6.
+- **Sécurité** : 750 gestes au hasard rejoués, aucune gonflée ni retirée dans un rappel de stockage.
+- **Contre-épreuves** : 12 règles cassées, ligne de la liste comprise, 12 détectées.
+- **Suite complète** : 195 suites, 8 011 tests réussis. Types, lint `--no-cache`, expo-doctor (20/20) et export Android + iOS réussis.
+
+**Mineur, vu à la lecture, sans correction demandée** : gonflée redevenue bonne, rappels toujours en panne : le bandeau déjà lu et parti peut être redit une fois au retour dans la fiche, puis dans la liste.
+
+**Hors périmètre** : « +1 cycle » et « -1 » comptent deux fois si l'écriture dure plus d'une seconde, `docs/tickets/BUG-028-second-cycle-ecriture-lente.md`.
+
+**À essayer sur le Galaxy** : la liste plus haut, d'abord la notification reçue appli fermée, avec son texte entier une fois dépliée. Le 052 reste à faire avant de donner l'appli à quelqu'un d'autre.
