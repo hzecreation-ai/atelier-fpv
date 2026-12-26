@@ -4,7 +4,7 @@
 
 - Taille : **plus de M**, à faire en deux sous-tickets — Écran : oui — US : BAT-1, BAT-4, BAT-7 (parent P3)
 - Dépend de : 009, 010, 012, 035, 037, **047** (colonne `batterie.chimie`). À passer avant 025 à 028.
-- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b, réponses du PO appliquées, **en revue** ; BUG-020 et i1 corrigés à part, m1 chez l'architecte
+- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b, revue et QA vertes (avec BUG-020, i1 et m1), rendu à valider par le porteur
 
 | Sous-ticket | Contenu | Taille |
 |---|---|---|
@@ -207,7 +207,7 @@ Rien n'a été essayé sur le S25 Ultra ni sur iPhone. À regarder : consigne lu
 
 ## Revue + QA du 024b (2026-12-26)
 
-**Verdict : rouge.** Les écrans sont conformes et chaque critère du 024b est rempli. Mais après un import, une batterie qui a été gonflée peut redevenir « Bonne » sans la question. Code relu : c9e9601, réuni avec 016, 024a et 031d (3e7dd84), sur `qa/024b-fiche-batterie`. Code de production non modifié.
+**Verdict : rouge**, levé par la relecture en fin de fiche. Les écrans sont conformes et chaque critère du 024b est rempli. Mais après un import, une batterie qui a été gonflée peut redevenir « Bonne » sans la question. Code relu : c9e9601, réuni avec 016, 024a et 031d (3e7dd84), sur `qa/024b-fiche-batterie`. Code de production non modifié.
 
 ### Bloquant
 - **b1, corrigé (BUG-020) : l'import efface la trace « Gonflée »**, voir `BUG-020-import-oublie-gonflee.md`. Le défaut est dans l'import (031b), mais il annule la protection ajoutée ici.
@@ -275,3 +275,27 @@ Nuit et terrain, à 412, et à 320 en police × 2 : fiche gonflée et chargée, 
 
 ### Non vérifié sur appareil
 Rien sur le S25 Ultra ni sur iPhone. À regarder en plus : TalkBack ne doit pas lire deux fois le message d'échec (il est annoncé et affiché dans une zone lue d'office) ; défilement jusqu'au message en police maximale.
+
+## Relecture du complément (2026-12-26)
+
+**Verdict : vert.** b1, i1 et m1 sont corrigés, les réponses du PO appliquées. Code relu : 3019afd et 0358655, réunis dans 4cc5611. Code de production non modifié. Restent la validation du rendu par le porteur et l'essai sur appareil.
+
+### Réunion des deux branches dans `etat.tsx`
+| Cas | Résultat |
+|---|---|
+| Écrit, puis relecture en panne | Jamais « n'est pas enregistré » : la relecture ne lève pas d'erreur. L'écran dit que les batteries ne se lisent pas ; « Réessayer » montre le nouvel état et sa consigne |
+| État changé pendant la question | L'autre question est posée, rien n'est écrit avant sa réponse |
+| Panne après la confirmation | `bat.etat.echec`, la batterie reste « Gonflée » à l'écran et en base |
+| Échec encore affiché quand une question s'ouvre | Il disparaît, et ne revient pas après « Garder » |
+
+### Vérifié
+- **Textes** : les 13 textes nouveaux ou changés comparés aux réponses du PO, mot pour mot.
+- **Message d'échec** : sous la ligne touchée, entier à 320 et police × 2.
+- **Avertissement** : jamais bloquant, absent si la valeur est refusée.
+- **Import et saisies (BUG-020, i1)** : voir la fiche BUG-020.
+- **Contre-épreuves** : 21 modifications du code, 21 détectées. Code restauré.
+- **Tests ajoutés** : relecture en panne après l'écriture, échec suivi d'une question, deux téléphones au hasard.
+- **Résultats, branche réunie** : 149 suites, 6 451 tests réussis (`--maxWorkers=2`) ; types, lint sans cache et export Android + iOS verts. Expo-doctor pas relancé, aucune dépendance changée.
+
+### Non vérifié
+Rien sur le S25 Ultra ni sur iPhone. En priorité : TalkBack, qui pourrait lire deux fois le message d'échec, et le défilement jusqu'à ce message en police maximale.

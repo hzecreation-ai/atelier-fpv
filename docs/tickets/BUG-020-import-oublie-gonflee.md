@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 pendant la revue du 024b. Défaut de l'import (031b), pas des écrans du 024b.
 - Gravité : **bloquant** pour le 024b (sécurité). Rare : il faut un import, puis un choix « Bonne » du pilote.
-- Statut : **en revue** (2026-12-26), avec i1 et m1 de la revue du 024b — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-26), avec i1 et m1 de la revue du 024b — **Non vérifié sur appareil**
 - Branche : `fix/BUG-020-import-oublie-gonflee`
 
 ## Constat
@@ -22,7 +22,7 @@ Pour quitter « Retirée », la question « B-03 a déjà été notée gonflée 
 | indifférent | gonflée, historique abîmé | retirée | **aucune** |
 | gonflée | bonne | retirée | posée |
 
-Tests : `tests/sauvegarde/historique-gonflee.test.ts`, quatre `it.failing` « BUG-020 ».
+Tests : `tests/sauvegarde/historique-gonflee.test.ts`, « BUG-020 ».
 
 ## Attendu
 - [x] Batterie gonflée un jour, ici ou dans le fichier : la question est posée après l'import, dans les quatre cas.
@@ -65,3 +65,14 @@ Dans la transaction de l'import, un événement `etat` « gonflee » est remis d
 
 Pour tester : `npx jest tests/sauvegarde tests/ui/import-sauvegarde tests/ui/fiche-batterie`
 Sur appareil : les étapes de « Reproduire », avec la question au point 4.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Aucun point bloquant, important ou mineur. Relu avec le complément du 024b (4cc5611) ; suite complète et contre-épreuves dans la fiche 024.
+
+- **Règles de l'architecte** : date, ordre, absence de doublon, second import, export suivant, historique illisible et panne au milieu ont chacun leur test.
+- **Deux téléphones au hasard** (test ajouté) : 100 suites d'états, d'exports et d'imports croisés, comparées à un modèle à part. La question est posée exactement quand il le faut, et `infosGardees` est juste à chaque import.
+- **Bilan** : la phrase une seule fois, seulement si un état ou une trace vient de ce téléphone ; la date de dernière sauvegarde est alors effacée. Trace du fichier seule : ni phrase, ni date effacée.
+- **i1** : saisies annoncées, batterie puis pièce ; effacées après la réussite seulement ; une suppression n'efface que celle de sa batterie.
+- **Tests existants adaptés** : aucune protection perdue. `revue-robustesse` et `comparaison-revue` vérifient les traces en plus. `etats-prudents` met les événements « gonflée » à part quand l'état du fichier est pris et ne compte que ceux de B ; les autres batteries sont couvertes par `comparaison-revue`.
+- **Non vérifié** : appareil.
