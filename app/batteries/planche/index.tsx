@@ -6,18 +6,20 @@ import { batteriesAProposer } from '@/domaine/batteries/planche';
 import { ListeACocher } from '@/ui/batteries/ListeACocher';
 import { lienApercu, lireIds, LISTE_BATTERIES } from '@/ui/batteries/navigation';
 import { useBatteries } from '@/ui/batteries/useBatteries';
+import { useTexteRetour } from '@/ui/batteries/useTexteRetour';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { Bouton } from '@/ui/composants/Bouton';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { useRetour } from '@/ui/useRetour';
 
-/** « QR codes à imprimer » (BAT-2) : choix des batteries, celles d'une série déjà cochées. */
+/** « QR codes à imprimer » (BAT-2) : choix des batteries, celles que l'adresse donne déjà cochées. */
 export default function ChoisirPlanche() {
   const { t } = useTranslation();
   const router = useRouter();
   const { ids } = useLocalSearchParams<{ ids?: string }>();
   const retourner = useRetour(LISTE_BATTERIES);
+  const texteRetour = useTexteRetour();
   const { etat, recharger } = useBatteries();
   const [choix, setChoix] = useState(() => lireIds(ids));
 
@@ -29,7 +31,7 @@ export default function ChoisirPlanche() {
     <Ecran
       sansOnglets
       liste={lues !== undefined}
-      retour={<BoutonNavigation icone="chevron-left" texte={t('bat.liste.titre')} onPress={retourner} />}
+      retour={<BoutonNavigation icone="chevron-left" texte={texteRetour} onPress={retourner} />}
       pied={
         proposees.length > 0 ? (
           <Bouton

@@ -12,6 +12,8 @@ import { couperQuestion } from './question';
 
 interface Props {
   batterie: Pick<Batterie, 'numero' | 'etat'>;
+  /** Absent si la batterie est écartée : elle n'est plus proposée à l'impression. */
+  onImprimer?: () => void;
   onModifier: () => void;
   /** Rend `true` si la suppression est refusée : la batterie a un historique. */
   onSupprimer: () => Promise<boolean>;
@@ -19,7 +21,7 @@ interface Props {
 }
 
 /** Bouton « … » de la fiche. Menu, question et refus se suivent dans la même fenêtre. */
-export function MenuBatterie({ batterie: { numero: numeroSaisi, etat }, onModifier, onSupprimer, onRetirer }: Props) {
+export function MenuBatterie({ batterie: { numero: numeroSaisi, etat }, onImprimer, onModifier, onSupprimer, onRetirer }: Props) {
   const { t } = useTranslation();
   const numero = numeroInsecable(numeroSaisi);
   const [ouvert, setOuvert] = useState<'menu' | 'question' | 'refus'>();
@@ -37,6 +39,7 @@ export function MenuBatterie({ batterie: { numero: numeroSaisi, etat }, onModifi
           {ouvert === 'menu' && (
             <ActionsMenu
               actions={[
+                ...(onImprimer ? [{ texte: t('bat.fiche.imprimer_qr'), onPress: puis(onImprimer) }] : []),
                 { texte: t('bat.modifier'), onPress: puis(onModifier) },
                 { texte: t('bat.supprimer'), onPress: () => setOuvert('question') },
               ]}

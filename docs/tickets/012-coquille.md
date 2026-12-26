@@ -67,7 +67,7 @@ Clés de `fr.json`. « Existe » : texte déjà validé dans `identite.md` §8, 
 | `onglets.atelier` | onglet | Atelier | nouveau |
 | `onglets.plus` | onglet | Plus | nouveau |
 | `bat.liste.titre` | titre | Batteries | existe |
-| `bat.liste.vide` | état vide | Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état. | existe |
+| `bat.liste.vide` | état vide | Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état. Tu pourras ensuite imprimer un QR code à coller dessus, puis le scanner au retour du vol. | existe |
 | `cal.liste.titre` | titre | Builds | nouveau |
 | `cal.liste.vide` | état vide | Compose ton premier build, pièce par pièce, pour estimer son poids, son rapport poussée/poids et son temps de vol. | nouveau |
 | `atelier.liste.titre` | titre | Atelier | nouveau |

@@ -12,12 +12,13 @@ describe('modèles de texte', () => {
     ['« {{nom}} » : {{poids_g, number}} g.', '«~{{nom}}~»~: {{poids_g, number}}~g.'],
     ['{{a, number(maximumFractionDigits: 1)}} A, {{b}} % et 12 €', '{{a, number(maximumFractionDigits: 1)}}~A, {{b}}~% et 12~€'],
     ['({{x, number}} × {{y, number}} pouces, {{n}} pales)', '({{x, number}} × {{y, number}}~pouces, {{n}} pales)'],
+    ['Scanner un QR code, {{n}} QR codes à imprimer.', 'Scanner un QR~code, {{n}} QR~codes à imprimer.'],
     ['moteurs × 4, whoop 65 mm, {{jours}} jours', 'moteurs × 4, whoop 65~mm, {{jours}}~jours'],
   ])('%s', (modele, attendu) => expect(montrer(modele)).toBe(attendu));
 
   it.each([
     '18:30', 'https://exemple.fr/a?b=1;c', 'Oui, non. (peut-être)', '{{nom}} s’use', "{{nom}} s'use", '{{n}} batteries', '3 grandes hélices',
-    'déjà\u00A0: posé', '1\u202F250\u00A0g', 'en {{s}}S', '$t(cat.a : b)', '',
+    'déjà\u00A0: posé', '1\u202F250\u00A0g', 'en {{s}}S', '$t(cat.a : b)', 'un QR codé', '',
   ])('« %s » : inchangé', (texte) => expect(rendreInsecables(texte)).toBe(texte));
 
   it('deux passages donnent le même texte, sans espace doublée, et l’original reste intact', () => {
@@ -53,6 +54,6 @@ describe('textes affichés', () => {
     const lire = (valeur: unknown): string[] => (typeof valeur === 'string' ? [valeur] : Object.values(valeur as object).flatMap(lire));
     const textes = lire(i18n.getResourceBundle('fr', 'translation'));
     expect(textes.length).toBe(lire(fr).length);
-    expect(textes.filter((texte) => / [?!;:»%€]|« /.test(texte))).toEqual([]);
+    expect(textes.filter((texte) => / [?!;:»%€]|« |QR code/.test(texte))).toEqual([]);
   });
 });

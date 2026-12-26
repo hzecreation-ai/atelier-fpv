@@ -32,6 +32,7 @@ export interface EtatEcran {
 
 const { bat, build, cal, cat, commun, perso, quad, sauvegarde } = fr;
 const appui = (nom: string, role?: 'radio' | 'checkbox'): Geste => ({ appui: nom, role });
+const SAISIE_BATTERIE: readonly Geste[] = [{ champ: cat.champ.s, texte: '6' }, { champ: cat.champ.capacite_mah, texte: '1300' }];
 const ALERTE = 'alerte rouge';
 const ENTREES = GROUPES_LICENCES.flatMap(({ data }) => data);
 const lienLicence = (choisie: (entree: EntreeLicence) => boolean) => `/plus/licences/${encodeURIComponent(cleLicence(ENTREES.find(choisie)!))}`;
@@ -84,6 +85,8 @@ export const ECRANS: Readonly<Record<string, readonly EtatEcran[]>> = {
   'batteries/ajouter': [
     { nom: 'erreurs', adresse: () => '/batteries/ajouter', gestes: [{ champ: bat.ajout.numero, texte: ' ' }, appui('Enregistrer')] },
     { nom: 'série', adresse: () => '/batteries/ajouter', gestes: [appui(bat.ajout['plus.a11y'])] },
+    { nom: 'une ajoutée', adresse: () => '/batteries/ajouter', gestes: [...SAISIE_BATTERIE, { champ: bat.ajout.numero, texte: 'FREESTYLE-6S-12' }, appui('Enregistrer')] },
+    { nom: 'série ajoutée', adresse: () => '/batteries/ajouter', gestes: [...SAISIE_BATTERIE, appui(bat.ajout['plus.a11y']), appui('Enregistrer')] },
     { nom: 'abandon', adresse: () => '/batteries/ajouter', gestes: [appui(bat.ajout['plus.a11y']), appui(commun.annuler)] },
     { nom: 'erreur', adresse: () => '/batteries/ajouter', panne: true },
   ],
@@ -119,6 +122,7 @@ export const ECRANS: Readonly<Record<string, readonly EtatEcran[]>> = {
     { nom: 'gonflée', adresse: ({ gonflee }) => `/batteries/${gonflee}` },
     { nom: 'retirée', adresse: ({ retiree }) => `/batteries/${retiree}` },
     { nom: 'menu', adresse: ({ neuve }) => `/batteries/${neuve}`, gestes: [appui(bat.fiche['menu.a11y'])] },
+    { nom: 'retirée, menu', adresse: ({ retiree }) => `/batteries/${retiree}`, gestes: [appui(bat.fiche['menu.a11y'])] },
     {
       nom: 'gonflée, suppression',
       adresse: ({ gonflee }) => `/batteries/${gonflee}`,

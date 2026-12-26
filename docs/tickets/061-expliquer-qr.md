@@ -2,7 +2,8 @@
 
 - Taille : S — Écran : oui — Priorité : **avant de donner l'appli à d'autres pilotes**
 - US : BAT-2, BAT-3. Dépend de : 024a, 025, 026, 057 (faits), maquette.
-- Statut : à faire.
+- Branche : `feature/061-premier-apk-retours`
+- Statut : **en revue** (2026-12-26) — **Non vérifié sur appareil**
 
 ## Retour du porteur (2026-12-26, premier APK installé)
 « c'est quoi le scanner? », puis « j'ai pas ouvert le scanner car ya pas l'option pour l'ouvrir quand j'appuie pour ajouter une batterie ».
@@ -70,21 +71,21 @@ Après une série : textes inchangés. Aucun texte de sécurité ne change.
 - Batterie créée depuis une étiquette scannée : elle a déjà son QR code. Retour à la liste avec la confirmation, comme aujourd'hui.
 
 ## Critères, vérifiés par des tests
-- [ ] Liste vide : nouveau texte, « Ajouter » seul bouton, pas de « Scanner » (057 inchangé), caméra jamais demandée.
-- [ ] Liste avec une batterie, en lecture ou en erreur : « Scanner un QR code », aussi pour le lecteur d'écran.
-- [ ] Une batterie ajoutée à la main : titre, phrase et deux actions au singulier ; titre annoncé au lecteur d'écran ; aucun bandeau.
-- [ ] « Créer son QR code » : cette batterie est cochée, elle seule. Le retour mène à la liste.
-- [ ] « Plus tard » et retour du téléphone : liste, avec une seule batterie créée.
-- [ ] Batterie créée depuis un code scanné : pas de proposition de QR code.
-- [ ] Série de deux ou plus : rien ne change.
-- [ ] Formulaire d'ajout : aucun texte ni bouton ajouté.
-- [ ] Textes identiques au tableau ci-dessus et à la maquette.
+- [x] Liste vide : nouveau texte, « Ajouter » seul bouton, pas de « Scanner » (057 inchangé), caméra jamais demandée.
+- [x] Liste avec une batterie, en lecture ou en erreur : « Scanner un QR code », aussi pour le lecteur d'écran.
+- [x] Une batterie ajoutée à la main : titre, phrase et deux actions au singulier ; titre annoncé au lecteur d'écran ; aucun bandeau.
+- [x] « Créer son QR code » : cette batterie est cochée, elle seule. Le retour mène à la liste.
+- [x] « Plus tard » et retour du téléphone : liste, avec une seule batterie créée.
+- [x] Batterie créée depuis un code scanné : pas de proposition de QR code.
+- [x] Série de deux ou plus : mêmes textes ; disposition de l'écran suivant changée (voir « Choix retenus »).
+- [x] Formulaire d'ajout : aucun texte ni bouton ajouté.
+- [x] Textes identiques au tableau ci-dessus et à la maquette.
 
 ## Critères, vérifiés par captures
 À 412, et à 320 police × 2, nuit et terrain :
-- [ ] Liste vide : texte entier en défilant si besoin, « Ajouter » visible sans défiler.
-- [ ] Liste avec des batteries : bouton entier, sans « … », première batterie visible.
-- [ ] Écran après l'ajout, avec un numéro long.
+- [x] Liste vide : texte entier en défilant si besoin, « Ajouter » visible sans défiler.
+- [x] Liste avec des batteries : bouton entier, sans « … », première batterie visible.
+- [x] Écran après l'ajout, avec un numéro long.
 
 ## Critère, vérifié sur l'appareil
 - [ ] Le porteur part d'une liste vide, ajoute une batterie, arrive à la planche, puis scanne le code imprimé ou affiché sur un autre écran, **sans explication**. Noter où il hésite.
@@ -99,9 +100,27 @@ Lire les codes des fabricants ; imprimer depuis la fiche ; visite guidée au pre
 
 ## Ajout du chef de projet (2026-12-26)
 Le porteur, une batterie déjà enregistrée, a demandé : « et le code qr de la batterie ajouté, va être généré comment ? ». L'écran après l'ajout ne suffit donc pas : après « Plus tard », ou pour une batterie ancienne, le seul accès reste le menu « … » de la liste.
-- [ ] Depuis la fiche d'une batterie, un accès au QR code de cette batterie, dans le menu « … » de la fiche, sans rien ajouter à l'écran. Il ouvre la liste à imprimer avec cette seule batterie cochée. Absent pour une batterie gonflée, retirée ou à l'état illisible, comme au 025.
+- [x] Depuis la fiche d'une batterie, un accès au QR code de cette batterie, dans le menu « … » de la fiche, sans rien ajouter à l'écran. Il ouvre la liste à imprimer avec cette seule batterie cochée. Absent pour une batterie gonflée, retirée ou à l'état illisible, comme au 025.
 
 ## Choix retenus après la maquette (chef de projet, 2026-12-26)
 - « Imprimer son QR code » dans le menu de la fiche : retenu.
 - L'écran après une série prend la même disposition que celui d'une seule batterie, avec les mêmes textes qu'aujourd'hui. Cela remplace « Série de deux ou plus : rien ne change », pour la disposition seulement.
 - Planche envoyée au porteur ; à confirmer sur l'appareil.
+
+## Réalisation (2026-12-26)
+- **Textes** : ceux du tableau, plus `bat.fiche.imprimer_qr` (« Imprimer son QR code », maquette §8.3).
+- **« QR code » insécable** : une règle de plus dans `src/i18n/insecables.ts`, donc dans tous les textes de l'appli. `fr.json` garde des espaces simples.
+- **Après l'ajout** : `AjoutFait.tsx` remplace `SerieFaite.tsx`, pour une batterie ou une série. Batterie créée depuis un code scanné : inchangé.
+- **Double appui** : les deux boutons ignorent la première seconde. C'est la règle du panneau des rappels, sortie dans `usePremiereSeconde.ts` et partagée avec lui, sans changement pour lui. Le retour du téléphone répond tout de suite.
+- **Menu de la fiche** : « Imprimer son QR code » en premier, pour une batterie bonne ou à surveiller. Une saisie de cycle en cours est enregistrée avant de partir.
+- **« QR codes à imprimer »** : ouvert depuis une fiche, son bouton de retour dit « Retour » et non « Batteries », puisqu'il ramène à la fiche.
+- Trois états ajoutés à `tests/jeux/ecrans.ts`. `docs/tickets/012-coquille.md` suit le nouveau texte de la liste vide : un test compare les deux.
+
+### Comment tester
+`npx jest tests/ui/expliquer-qr tests/ui/planche-qr tests/ui/mes-batteries tests/ui/scanner tests/ui/double-appui src/i18n`.
+
+Contre-épreuve : quinze défauts introduits un par un, treize détectés. Les deux autres : un garde contre deux retours de suite, inutile, a été retiré ; le numéro insécable du titre a maintenant son test.
+
+Captures dans un navigateur, regardées à 412 et à 320 × 640 police × 2, nuit et terrain : rien de coupé, « QR code » jamais séparé. À 320, « Scanner un QR code » tient sur deux lignes, et le numéro, les caractéristiques et l'état de la première batterie restent visibles. « Ajouter » de la liste vide garde sa hauteur de 56.
+
+Suite complète et construction non lancées (QA).

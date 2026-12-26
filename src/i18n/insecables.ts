@@ -21,6 +21,7 @@ const ESPACES = new RegExp(
   [
     '\\{\\{.*?\\}\\}|\\$t\\(.*?\\)',
     '(?<=«) | (?=[?!;:»%€])', // une heure (18:30) n'a pas d'espace : rien à changer
+    '(?<=(?<!\\p{L})QR) (?=codes?(?!\\p{L}))', // jamais « QR » au bout d'une ligne et « code » sur la suivante (061)
     `(?<=\\d|\\}\\}) (?=(?:${UNITES})(?![\\p{L}\\d'’]))`, // « 5 pouces » ; pas « {{nom}} s'use »
   ].join('|'),
   'gu',

@@ -47,6 +47,9 @@ export function simulerVersionDiffusee(...visibles: Fonction[]) {
     .mockImplementation((fonction) => visibles.includes(fonction));
 }
 
+/** Un bouton qui s'ouvre sous le doigt ne répond pas pendant la première seconde. À appeler une fois son écran affiché. */
+export const passerPremiereSeconde = () => void jest.setSystemTime(Date.now() + DELAI_DOUBLE_APPUI_MS);
+
 /**
  * « Annuler » de la confirmation ne répond pas pendant la première seconde : avance l'heure, que le lanceur fige,
  * sans déclencher les minuteries. À appeler une fois la confirmation affichée.

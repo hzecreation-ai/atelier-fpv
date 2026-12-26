@@ -9,7 +9,7 @@ import { piecesFreestyle } from '../jeux/quad-freestyle';
 import { enEspacesSimples } from '../jeux/textes';
 import { lirePlanche } from '../qr/lirePlanche';
 import { nouvelleBase } from './donnees-appli';
-import { lancerAppli, onglets, prechargerAppli } from './lancer-appli';
+import { lancerAppli, onglets, passerPremiereSeconde, prechargerAppli } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -124,6 +124,8 @@ it('série, QR codes, scan, cycles, charge, lot, rappel, gonflée, retirée, qua
   await appuyer(bat.ajout['plus.a11y']);
   await appuyer(bat.ajout['plus.a11y']);
   await appuyer(bat.ajout.enregistrer_other.replace('{{n}}', '3'));
+  await bouton(bat.ajout.creer_planche);
+  passerPremiereSeconde();
   await appuyer(bat.ajout.creer_planche);
   await appuyer(bat.planche.continuer);
   await appuyer(bat.planche.partager);

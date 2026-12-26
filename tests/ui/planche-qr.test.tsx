@@ -13,7 +13,7 @@ import { lireContenuQr } from '@/qr/contenu';
 import { enEspacesSimples } from '../jeux/textes';
 import { lirePlanche } from '../qr/lirePlanche';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
+import { onglets, ouvrirEcran, passerPremiereSeconde, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -86,6 +86,7 @@ async function ajouterSerie(nombre: number) {
   for (let n = 1; n < nombre; n += 1) await fireEvent.press(screen.getByLabelText(bat.ajout['plus.a11y']));
   await appuyer(bat.ajout.enregistrer_other.replace('{{n}}', String(nombre)));
   await screen.findByRole('header', { name: `${nombre} batteries ajoutées` });
+  passerPremiereSeconde();
 }
 
 describe('après une série', () => {
@@ -117,18 +118,6 @@ describe('après une série', () => {
     await appuyer(bat.planche.titre);
     await choix();
     await appuyer(bat.liste.titre);
-    expect(await screen.findByText(bat.avertissement.general)).toBeTruthy();
-  });
-
-  it('une seule batterie : retour direct à la liste', async () => {
-    await creer('B-01');
-    await ouvrirEcran(LISTE);
-    await appuyer(bat.ajout.titre);
-    await fireEvent.changeText(await screen.findByLabelText(`${cat.champ.s}, S`), '6');
-    await fireEvent.changeText(screen.getByLabelText(`${cat.champ.capacite_mah}, mAh`), '1300');
-    await appuyer(bat.ajout.enregistrer_one);
-    expect(await screen.findByText('Batterie B-02 ajoutée')).toBeTruthy();
-    expect(screen.queryByText(bat.ajout.creer_planche)).toBeNull();
     expect(await screen.findByText(bat.avertissement.general)).toBeTruthy();
   });
 });

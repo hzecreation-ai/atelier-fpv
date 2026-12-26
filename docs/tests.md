@@ -271,6 +271,7 @@ Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord 
 | `tests/qr/planche.test.ts` | chaque code du HTML relu par `jsqr` (`lirePlanche.ts`), son numéro dessous, 90 par page, cotes de la maquette, signes du HTML, ordre par numéro |
 | `tests/qr/numero.test.ts` | numéro long coupé au milieu, fin gardée, signes composés entiers, emojis à leur largeur ; textes en double annoncés, jamais à tort |
 | `tests/qr/pdf-expo.test.ts` | création, partage et impression par Expo, annulation, fichier temporaire |
+| `tests/ui/expliquer-qr.test.tsx` | ticket 061 : écran après l'ajout d'une batterie ou d'une série, première seconde sans effet, retours, ajouts à la suite ; « Imprimer son QR code » selon l'état |
 | `tests/ui/planche-qr.test.tsx` | dans la vraie appli : après une série, choix, aperçu, avertissement, échecs et leurs messages, double appui |
 | `tests/ui/planche-revue.test.tsx` | revue : bords du parcours, batterie supprimée ou changée entre le choix et le PDF, retour arrière |
 

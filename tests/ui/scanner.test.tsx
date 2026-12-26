@@ -303,6 +303,9 @@ describe('code inconnu', () => {
     await fireEvent.changeText(screen.getByLabelText(`${cat.champ.capacite_mah}, mAh`), '1300');
     await appuyer(bat.ajout.enregistrer_one);
     expect(await screen.findByText('Batterie B-21 ajoutée')).toBeTruthy();
+    // Elle a déjà son étiquette : rien à imprimer (061).
+    expect(screen.queryByText(bat.ajout.creer_qr)).toBeNull();
+    expect(await screen.findByText(bat.avertissement.general)).toBeTruthy();
     expect((await donnees.depots.batteries.lister()).lignes.map(({ numero, code }) => [numero, code])).toEqual([['B-21', 'NEUF2345']]);
     expect(mockStockage.get('brouillon.batterie.ajout')).toBe(ajout);
     expect([...mockStockage.keys()].filter((cle) => cle.includes('etiquette'))).toEqual([]);

@@ -114,6 +114,7 @@ const CAS: Record<string, Cas> = {
   'Batteries, planche': { depuis: () => '/batteries', avant: [bat.liste['menu.a11y']], sur: bat.planche.titre, vers: () => '/batteries/planche' },
   'Batteries, marquer chargées': { depuis: () => '/batteries', avant: [bat.liste['menu.a11y']], sur: bat.lot.charger, vers: () => '/batteries/marquer/charger' },
   'Planche, aperçu': { depuis: () => `/batteries/planche?ids=${ids.batterie}`, sur: bat.planche.continuer, vers: () => '/batteries/planche/apercu' },
+  'Batterie, imprimer son QR code': { depuis: laBatterie, avant: [bat.fiche['menu.a11y']], sur: bat.fiche.imprimer_qr, vers: () => '/batteries/planche' },
   'Batterie, modifier': { depuis: laBatterie, avant: [bat.fiche['menu.a11y']], sur: bat.modifier, vers: () => `${laBatterie()}/modifier` },
   'Batterie, état': { depuis: laBatterie, sur: /^État/, vers: () => `${laBatterie()}/etat` },
   'Batterie, résistance': { depuis: laBatterie, sur: /^Résistance/, vers: () => `${laBatterie()}/resistance` },
