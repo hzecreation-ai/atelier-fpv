@@ -1,6 +1,7 @@
 /** Après un import, une batterie qui a été gonflée ne redevient pas « Bonne » sans la question du 024b (BUG-020). */
 import { confirmationEtat } from '@/domaine/batteries/etats';
 import type { EtatBatterie } from '@/domaine/modele/batterie';
+import { creerDepots } from '@/donnees/depots';
 import { exporterSauvegarde } from '@/sauvegarde/export';
 import { analyserSauvegarde } from '@/sauvegarde/import';
 
@@ -200,4 +201,58 @@ describe('changerEtat', () => {
     );
     expect(await telephone.depots.batteries.changerEtat(B.id, 'bonne')).toBe(attendu);
   });
+});
+
+/** Modèle à part : ce que deux téléphones et leurs fichiers savent du gonflement de B. */
+it('100 suites au hasard d’états, d’exports et d’imports entre deux téléphones : une trace connue n’est jamais perdue', async () => {
+  let graine = 20;
+  const hasard = (n: number) => {
+    graine = (graine + 0x6d2b79f5) | 0;
+    let x = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) % n;
+  };
+  const ETATS: EtatBatterie[] = ['bonne', 'a_surveiller', 'gonflee', 'retiree'];
+  const vus = { questions: 0, sansQuestion: 0, imports: 0 };
+  for (let essai = 0; essai < 100; essai += 1) {
+    const depart = fichier('bonne');
+    // Identifiants tirés au hasard dans l'appli : ceux d'un téléphone ne heurtent jamais ceux de l'autre.
+    const telephones = [];
+    for (const nom of ['a', 'b']) {
+      const { base } = await creerTelephone(depart);
+      let n = 0;
+      telephones.push({ depots: creerDepots({ base, nouvelId: () => `${nom}-${++n}`, maintenant: () => MAINTENANT }) });
+    }
+    const savent = [false, false];
+    const fichiers = [{ analyse: depart, sait: false }];
+    for (let pas = 0; pas < 10; pas += 1) {
+      const i = hasard(2);
+      const { batteries } = telephones[i].depots;
+      const action = hasard(5);
+      if (action < 3) {
+        const choisi = ETATS[hasard(4)];
+        const avant = (await batteries.lire(B.id))!.etat;
+        const question = await batteries.changerEtat(B.id, choisi);
+        const attendue = savent[i] && (avant === 'gonflee' || avant === 'retiree') && (choisi === 'bonne' || choisi === 'a_surveiller');
+        expect(question !== null).toBe(attendue);
+        vus[attendue ? 'questions' : 'sansQuestion'] += 1;
+        if (question && hasard(2)) await batteries.changerEtat(B.id, choisi, question);
+        savent[i] ||= choisi === 'gonflee';
+      } else if (action === 3) {
+        const { contenu } = await exporterSauvegarde(telephones[i].depots, {
+          versionAppli: '0.1.0', versionCatalogue: '2026.12.1', exporteLe: MAINTENANT, momentLocal: { jour: 20_812, heure_ms: 0 }, photos: new Map(),
+        });
+        const analyse = analyserSauvegarde(contenu);
+        if (!analyse.valide) throw new Error(analyse.refus);
+        fichiers.push({ analyse, sait: savent[i] });
+      } else {
+        const choix = fichiers[hasard(fichiers.length)];
+        const { infosGardees, etats } = await importer(telephones[i], choix.analyse);
+        expect(infosGardees).toBe((savent[i] && !choix.sait) || etats!.gardes.length > 0);
+        savent[i] ||= choix.sait;
+        vus.imports += 1;
+      }
+    }
+  }
+  expect(Math.min(...Object.values(vus))).toBeGreaterThan(100);
 });

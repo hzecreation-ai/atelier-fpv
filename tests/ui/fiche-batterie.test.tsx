@@ -659,6 +659,38 @@ describe('revue : appuis rapides, pannes et brouillon', () => {
     expect(await evenements(id)).toEqual(['gonflee', 'retiree', 'gonflee', 'bonne']);
   });
 
+  it('écrit, mais la relecture échoue : jamais « n’est pas enregistré » ; « Réessayer » montre le nouvel état', async () => {
+    const id = await creer();
+    await ouvrirEtat(id);
+    const relire = jest.spyOn(donnees.depots.batteries, 'lister').mockRejectedValue(new Error('panne'));
+    await choisir('gonflee');
+    expect(await screen.findByText(bat.liste.erreur)).toBeTruthy();
+    expect(screen.queryByText(/enregistré/)).toBeNull();
+    expect(annonces()).toEqual([ALERTE]);
+    expect((await lire(id))?.etat).toBe('gonflee');
+    relire.mockRestore();
+    await appuyer(commun.reessayer);
+    expect(await screen.findByText(ALERTE)).toBeTruthy();
+    expect(await radio('gonflee')).toBeChecked();
+    expect(screen.queryByText(/enregistré/)).toBeNull();
+  });
+
+  it('échec affiché, puis une question : le message disparaît, et ne revient pas après « Garder »', async () => {
+    const id = await creer(['gonflee']);
+    await ouvrirEtat(id);
+    mettreEnPanne();
+    await choisir('retiree');
+    const message = avec(bat.etat.echec, { etat: bat.etat.gonflee });
+    expect(await screen.findByText(message)).toBeTruthy();
+    mettreEnPanne(false);
+    await choisir('bonne');
+    expect(await screen.findByRole('header', { name: QUITTER })).toBeTruthy();
+    expect(screen.queryByText(message)).toBeNull();
+    await appuyer(bat.etat.garder_gonflee);
+    expect(screen.queryByText(message)).toBeNull();
+    expect(await evenements(id)).toEqual(['gonflee']);
+  });
+
   it('« Gonflée » puis « Bonne » dans la foulée : elle reste gonflée', async () => {
     const id = await creer();
     await ouvrirEtat(id);
