@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`
-- Statut : **premier lot terminé** (2026-12-26), revue + QA verte ; hélices et châssis restent à faire. — **Non vérifié sur appareil**
+- Statut : **en revue** pour le second lot, hélices (2026-12-26) ; premier lot terminé, revue + QA verte ; châssis à faire. — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
@@ -105,18 +105,113 @@ Copies retrouvées pour 718 des 870 pièces hors moteurs. **152 pièces sans cop
 | Flywoo Explorer 4S 450 HV | tension de charge incertaine, donc risque |
 | GEPRC 6S 380 LiHV | 6S : hors demande (2S à 4S) |
 
-## Second lot, en attente de lecture des sites
-La lecture a été refusée par le contrôle automatique de l'outil de travail avant la première demande ; ce n'est pas un refus d'un site. Elle attend l'accord du porteur.
+## Second lot : hélices, réalisation (2026-12-26)
+**45 hélices ajoutées** (196 au total) : 10 en 2 pouces, 15 en 2,5 pouces, 20 en 3 pouces. 25 HQProp, 20 Gemfan. `versionCatalogue` : 2026.12.25. Aucune autre pièce modifiée, aucune règle touchée.
 
-1. **Hélices, en priorité** (elles débloquent le 041-18), seulement si le poids est publié :
-   - Gemfan [2540](https://www.gfprops.com/products/gemfan-flash-2540-3.html), [3016](https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html), [D76](https://www.gfprops.com/products/gemfan-d76-5-3-cinewhoop-props.html) ;
-   - HQProp 3018 et 3020 : adresses à trouver dans les catégories du site ;
-   - ensuite Gemfan [3020](https://www.gfprops.com/products/gemfan-hurricane-30203.html), [3018](https://www.gfprops.com/products/gemfan-3018-2-toothpick-props.html), [2023](https://www.gfprops.com/products/gemfan-2023-3-toothpick-props.html), [D63-3](https://www.gfprops.com/products/gemfan-d63-3-2-5-cinewhoop-props.html), [3028](https://www.gfprops.com/products/gemfan-windancer-3028-3.html), [2828](https://www.gfprops.com/products/gemfan-2828-3-prop-for-200mm-drone-soccer.html), et HQProp 3x3x3.
-2. **Châssis** de 2 à 3 pouces. Première piste : Armattan Tadpole 3 pouces, 19,5 g d'après une page de catégorie de HobbyRC ; sa propre page reste à lire.
-3. Tattu 2S 850, 2S 800 et 3S 450 : pages non lues.
-4. Autres VTX et cartes tout-en-un, si besoin.
+Le porteur a autorisé la lecture des pages de gfprops.com et hqprop.com (2026-12-26). `robots.txt` respecté, une page à la fois, au moins 11 s d'écart. **57 pages produit lues, aucun refus.** Adresses prises dans cette fiche ou dans les catégories des sites. Chaque valeur a été comparée une seconde fois à la page enregistrée : aucun écart.
 
-**À lire par le porteur** : rien pour l'instant. Ces pages n'ont pas été demandées, donc pas refusées.
+Toutes sont en polycarbonate d'après leur page. Source : la page du fabricant, lue le 2026-12-26. « — » : non écrit sur la page. « 3018 » est la T3x1.8x3 de HQProp, « 3020 » la T3x2x3.
+
+| Hélice | Taille | g | Ø publié → pouces | Pas | Pales | Fixation publiée | Moteurs annoncés |
+|---|---|---|---|---|---|---|---|
+| [HQProp T3x1.8x3](https://www.hqprop.com/hqprop-t3x18x32cw2ccw-poly-carbonate-15mm-p0256.html) | 3 | 1,2 | 3 inch → 3 | 1,8 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp Durable T3x2x3](https://www.hqprop.com/hq-durable-prop-t3x2x3-2cw2ccw-poly-carbonate--p0365.html) | 3 | 1,2 | 3 inch → 3 | 2 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp 3x3x3](https://www.hqprop.com/hq-durable-prop-3x3x3-2cw2ccw-poly-carbonate-p0087.html) | 3 | 1,55 | 3 inch → 3 | 3 | 3 | trou de 5 mm | — |
+| [HQProp T3x3x3](https://www.hqprop.com/hq-durable-prop-t3x3x3-2cw2ccw-poly-carbonate-p0091.html) | 3 | 1,48 | 3 inch → 3 | 3 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp Durable T3x2.5x3](https://www.hqprop.com/hq-durable-prop-t3x25x3-grey-2cw2ccw-poly-carbonate-p0221.html) | 3 | 1,35 | 3 inch → 3 | 2,5 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp Durable T3x1.5x3](https://www.hqprop.com/hq-durable-prop-t3x15x3-grey-2cw2ccw-poly-carbonate-p0241.html) | 3 | 1,13 | 3 inch → 3 | 1,5 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T3x2](https://www.hqprop.com/hq-durable-prop-t3x2-2cw2ccw-poly-carbonate-p0161.html) | 3 | 0,95 | 3 inch → 3 | 2 | 2 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T3x1.6x3](https://www.hqprop.com/hqprop-t3x16x3-grey-2cw2ccw-poly-carbonate-p0446.html) | 3 | 1,3 | 3 inch → 3 | 1,6 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T3x2.9x3](https://www.hqprop.com/hqprop-t3x29x3-grey-2cw2ccw-poly-carbonate-p0497.html) | 3 | 1,7 | 3 inch → 3 | 2,9 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T2.8x2.4x3](https://www.hqprop.com/hqprop-t28x24x3-grey-2cw2ccw-poly-carbonate-p0463.html) | 3 | 1,83 | 2.8 inch → 2,8 | 2,4 | 3 | « Shaft : 1.5mm » | — |
+| [HQProp D76mm x3 Cinewhoop](https://www.hqprop.com/hqprop-d76mmx3-for-cinewhoop-grey-2cw2ccw-poly-carbonate-p0340.html) | 3 | 2 | 76MM → 2,99 | 3 | 3 | trou de 5 mm | — |
+| [HQProp DT76mm x3 V2 Cinewhoop](https://www.hqprop.com/hqprop-dt76mmx3-v2-for-cinewhoop-2cw2ccw-poly-carbonate-p0381.html) | 3 | 1,65 | 76MM → 2,99 | 3 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp DT76mm x4 Cinewhoop](https://www.hqprop.com/hqprop-dt76mmx4-for-cinewhoop-grey-2cw2ccw-poly-carbonate-p0376.html) | 3 | 1,99 | 76MM → 2,99 | 3 | 4 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp DT63mm x3 V2](https://www.hqprop.com/hq-durable-prop-t63mmx3v2-grey-2cw2ccw-poly-carbonate-p0386.html) | 2,5 | 1,13 | 63MM → 2,48 | 2,5 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp DT63mm x4](https://www.hqprop.com/hq-durable-prop-t63mmx4-light-grey-2cw2ccw-poly-carbonate-p0385.html) | 2,5 | 1,28 | 63MM → 2,48 | 1,5 | 4 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp DT63mm x5](https://www.hqprop.com/hq-durable-prop-t63mmx5-light-grey-2cw2ccw-poly-carbonate-p0384.html) | 2,5 | 1,53 | 63MM → 2,48 | 1,5 | 5 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T2.5x1.9x3](https://www.hqprop.com/hqprop-t25x19x3-grey-2cw2ccw-poly-carbonate-p0473.html) | 2,5 | 0,88 | 2.5 inch → 2,5 | 1,9 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T2.5x2x3 V2S](https://www.hqprop.com/hqprop-t25x2x3v2s-2cw2ccw-poly-carbonate-p0271.html) | 2,5 | 1,2 | 2.5 inch → 2,5 | 2 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp RT2.5x2.1x3](https://www.hqprop.com/hqprop-rt25x21x3-grey-2cw2ccw-poly-carbonate-p0470.html) | 2,5 | 1,16 | 2.5 inch → 2,5 | 2,1 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp TR2.5x2.5x3](https://www.hqprop.com/hqprop-tr25x25x3-grey-2cw2ccw-poly-carbonate-p0422.html) | 2,5 | 1,15 | 2.5 inch → 2,5 | 2,5 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp 2.5x1.1x3](https://www.hqprop.com/hqprop-25x11x3-grey-2cw2ccw-poly-carbonate-12mm-shaft-p0487.html) | 2,5 | 0,6 | 2.5 inch → 2,5 | 1,1 | 3 | « Shaft : 1.2/1.5mm » | — |
+| [HQProp T2.2x1.6x3](https://www.hqprop.com/hqprop-t22x16x3-grey-2cw2ccw-poly-carbonate-p0452.html) | 2 | 0,67 | 2.2 inch → 2,2 | 1,6 | 3 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T51mm x4](https://www.hqprop.com/hqprop-t51mmx4-light-grey-2cw2ccw-poly-carbonate-p0383.html) | 2 | 0,6 | 2 inch → 2 | 1,5 | 4 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp T51mm x6](https://www.hqprop.com/hqprop-t51mmx6-light-grey-2cw2ccw-poly-carbonate-p0318.html) | 2 | 0,94 | 2 inch → 2 | 1,5 | 6 | « Shaft : 2/1.5/2 mm » | — |
+| [HQProp Ultralight 2x0.8x3 (51 mm)](https://www.hqprop.com/hq-ultralight-prop-2x08x3-51mm-grey2cw2ccw-pc-1mm-shaft-p0469.html) | 2 | 0,4 | 2 inch(51mm) → 2 | 0,8 | 3 | axe de 1 mm | — |
+| [Gemfan Flash 2540-3](https://www.gfprops.com/products/gemfan-flash-2540-3.html) | 2,5 | 0,98 | 63.5mm → 2,5 | 2,4 | — | trois trous de 1,5 mm | 1404-1106 |
+| [Gemfan 3016-3 Toothpick](https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html) | 3 | 1,18 | 76.5mm → 3 | 1,5 | — | trou de 2 ou 1,5 mm | 1108-1303 |
+| [Gemfan D76-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d76-5-3-cinewhoop-props.html) | 3 | 3 | 76mm/3'' → 3 | 3 | — | M5 et T-mount, avec adaptateur | 1408-1606 |
+| [Gemfan Hurricane 3020-3](https://www.gfprops.com/products/gemfan-hurricane-30203.html) | 3 | 1,3 | 76.5mm → 3 | 2 | — | T-mount, 1,5 ou 2 mm | 1106 and up |
+| [Gemfan Windancer 3028-3](https://www.gfprops.com/products/gemfan-windancer-3028-3.html) | 3 | 1,49 | 77.06mm → 3 | 2,1 | — | T-mount et M5, avec adaptateur | 1106-1306 |
+| [Gemfan Flash 3052-3](https://www.gfprops.com/products/gemfan-flash-3052-3.html) | 3 | 1,65 | 76.35mm → 3 | 3,5 | — | M5 et T-mount 1,5 mm | 1306-1806 |
+| [Gemfan 3029-3 Drone Soccer](https://www.gfprops.com/products/gemfan3029-3fordronesoccerf9a-b.html) | 3 | 1,7 | 76.2mm → 3 | 2,9 | — | trou de 1,5 mm | 1408 3900kv |
+| [Gemfan DYH 2828-3 Drone Soccer](https://www.gfprops.com/products/gemfan-2828-3-prop-for-200mm-drone-soccer.html) | 3 | 1,7 | 71.12mm → 2,8 | 2,8 | 3 | T-mount 1,5 mm | 1506 4200kv |
+| [Gemfan D63-3 Cinewhoop](https://www.gfprops.com/products/gemfan-d63-3-2-5-cinewhoop-props.html) | 2,5 | 1,4 | 63.5mm/2.5'' → 2,5 | 3 | — | trois trous de 1,5 mm | 1105-1108 |
+| [Gemfan D63-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d63-5-2-5-cinewhoop-props.html) | 2,5 | 1,76 | 63.5mm/2.5'' → 2,5 | 1,65 | — | trois trous de 1,5 mm | 1105-5500 |
+| [Gemfan D2.5-3](https://www.gfprops.com/products/gan-feng-xin-kuan-luo-xuan-jiang-jiang-yed2-5-3.html) | 2,5 | 1,2 | 63.5mm → 2,5 | 2,4 | — | T-mount 1,5 mm | 1404 4600kv |
+| [Gemfan Hurricane 2520-3](https://www.gfprops.com/products/hurricane2520-3.html) | 2,5 | 1 | 2.5in ; 64mm → 2,5 | 2 | — | T-mount 1,5 mm | 1106-1404 |
+| [Gemfan 2512-3 Toothpick](https://www.gfprops.com/products/gemfan-2512-3-toothpick-props.html) | 2,5 | 0,8 | 63.76mm → 2,51 | 1,2 | — | trou de 1,5 mm | 1103-1108 |
+| [Gemfan 2609-3 Drone Soccer](https://www.gfprops.com/products/gemfan-new-prop-2609-3.html) | 2,5 | 0,56 | 65mm → 2,56 | 0,9 | 3 | contradictoire | 0816 Brushed Motor /1104 |
+| [Gemfan 2216S-3](https://www.gfprops.com/products/2216s-3pcprop.html) | 2 | 0,8 | 55.88mm → 2,2 | 1,6 | 3 | trou de 1,5 mm | 1104 |
+| [Gemfan 2023-3 Toothpick](https://www.gfprops.com/products/gemfan-2023-3-toothpick-props.html) | 2 | 0,88 | 52.17mm → 2,05 | 2,3 | — | trois trous, 1 ou 1,5 mm | 1105-1108 |
+| [Gemfan D51 2020-4 Cinewhoop](https://www.gfprops.com/products/gemfan-d51-2020-4-cinewhoop-props.html) | 2 | 0,91 | 50.3mm → 1,98 | 2 | — | trois trous de 1,5 mm | 1103-1105 |
+| [Gemfan D51-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d51-5-cinewhoop-props.html) | 2 | 0,996 | 51mm → 2,01 | 1,9 | — | trois trous de 1,5 mm | 1204 and up |
+| [Gemfan Hurricane 2009-3](https://www.gfprops.com/products/gemfanhurricane2009-3.html) | 2 | 0,4 | 2in ; 51.3mm → 2 | 0,9 | — | T-mount 1,5 mm | 1002-1102 |
+| [Gemfan Hurricane 2008-2](https://www.gfprops.com/products/hurricane2008-2.html) | 2 | 0,3 | 2in ; 51.3mm → 2 | 0,8 | — | T-mount 1,5 mm | 1002-1102 |
+
+### Valeurs absentes ou contradictoires
+- **Nombre de pales : 17 Gemfan sur 20.** Leur page ne l'écrit pas, seul le nom finit par « -3 » ou « -5 ». Champ vide : l'appli ne dira jamais « ok » pour l'ESC ni la décharge avec elles, ni poussée « exacte ». Les photos sont sur un autre site, non autorisé.
+- **Moteurs annoncés** : aucune HQProp.
+- **Fixation** : le catalogue n'a pas de champ pour elle. Elle est dans la remarque de la pièce ; l'appli ne la contrôle pas. « 2/1.5/2 mm » est recopié tel quel, sans l'appeler T-mount.
+- **Gemfan 2609-3** : trou de « 1/1.2/1.5 mm » en haut de page, « 1.2/1.4/1.5 mm » dans le tableau. Non tranché.
+- **Gemfan D63-5** : moteur « 1105-5500 », sans doute une taille suivie d'un KV. Non utilisé.
+- **Pas différent du nom** : 2540-3 (2,4), 3052-3 (3,5), 3028-3 (2,1), D63-5 (1,65). Le pas publié est gardé.
+
+### Hélices lues mais laissées de côté
+| Hélice | Raison |
+|---|---|
+| Gemfan 3018-2 | poids donné pour la paire (1,66 g) ; il faut une seconde source |
+| Gemfan 2015-2 | diamètre absent |
+| HQProp T2X2X3, T2X2.5X3, T2X1.8X3, DT2X1.8X3, T2X2.2X3, T2X2X4, TR2X2.2X4, D2X1.9X4, 2X1X3, 2X1.5 | description vide : ni poids ni dimensions |
+
+### Moteurs et hélices compatibles
+69 moteurs du catalogue sont classés de 2 à 3 pouces ; chacun a au moins 10 hélices de sa taille. L'accord réel de fixation n'est pas vérifiable : aucune fiche moteur n'a le diamètre de l'axe. Ci-dessous, seulement ce que les pages Gemfan annoncent, comparé à la taille du moteur.
+
+| Moteurs | Hélices qui les annoncent |
+|---|---|
+| 1002, 1003, 1102 (6,6 × 6,6 mm) | Hurricane 2009-3 et 2008-2, T-mount 1,5 mm |
+| 1103 | D51 2020-4 ; 2512-3 |
+| 1104 | 2216S-3, D51 2020-4 ; 2512-3, 2609-3 |
+| 1106 | 2540-3, 2520-3, 2512-3, D63-3 |
+| 1202.5 à 1206 | 2540-3, 2520-3 ; 3016-3, 3028-3 |
+| 1303 à 1304 | 2540-3, 2520-3 ; 3028-3 ; 3016-3 pour le 1303 seul |
+| 1404 | 2540-3, 2520-3, D2.5-3 ; 3052-3 |
+| 1408, 1505, 1507.2 | D76-5, 3052-3 ; 3029-3 pour le 1408 |
+| 1804, 1805.4 | 3052-3 |
+
+**Sans hélice qui les annonce, dans leur taille :**
+- iFlight VYRO 1202 11500KV et Happymodel EX1202.5 8000KV (2 pouces), VCI Spark 1104 7100KV (3 pouces) : aucune.
+- Emax ECO II 2004, Aether 2006, T-Motor F2004, F2203.5 (2850 et 3550KV), Foxeer Datura 2105.5 : seulement la 3020-3, « 1106 and up », en T-mount. C'est trop vague pour conclure. Pour un axe de 5 mm : HQProp 3x3x3 et D76mm x3, à confirmer sur la fiche du moteur.
+
+### Contrôles
+- Tests : `catalogue-helices-2-3-pouces.test.ts` (51 tests). Catalogue, hélices et écrans concernés : 35 fichiers, 2 864 tests verts. Types et lint propres. **Suite complète non lancée** : laissée à la QA.
+- Contre-épreuve : pales ajoutées à la 2540-3, poids d'un sachet pour la T3x2x3, pas du nom pour la 3028-3. Six tests échouent ; données rétablies, tests verts.
+- Avec 69 moteurs, deux batteries et deux cartes : aucune hélice sans nombre de pales ne reçoit « ok » en ESC ou en décharge.
+- Poussée toujours « manquante » en 2 à 3 pouces : les tableaux attendent le 041-18.
+- **Non vérifié sur appareil.**
+
+### Questions au PO
+1. **Pales des 17 Gemfan.** Le 041-6 acceptait le nombre du nom, avec une remarque ; ce lot l'interdisait. Il compte pour le 041-18 : sans lui, les essais faits avec la 2540, la 3016, la D76, la 2023 ou la D63-3 ne donneront jamais une poussée « exacte ». Proposition : appliquer la règle du 041-6 à ces 17 pièces.
+2. **Gemfan 3018-2** : accepter 0,83 g, moitié du poids de la paire ? Proposition : oui, avec une remarque ; la page dit clairement « pair ».
+3. **Poids plausible** : pas de plage écrite pour 2 à 3 pouces. Ce lot va de 0,3 à 3 g. Proposition : 0,3 à 3 g, à ajouter à `docs/catalogue.md`.
+
+## Reste à faire, en attente de lecture d'autres sites
+L'accord du porteur ne couvre que gfprops.com et hqprop.com.
+
+1. **Châssis** de 2 à 3 pouces. Première piste : Armattan Tadpole 3 pouces, 19,5 g d'après une page de catégorie de HobbyRC ; sa propre page reste à lire.
+2. Tattu 2S 850, 2S 800 et 3S 450 : pages non lues.
+3. Autres VTX et cartes tout-en-un, si besoin.
 
 ## Réponses du PO (2026-12-26) [P]
 1. **Nom d'un quad** (« Pavo20 ») : non, sauf si une page lue écrit la taille de ce quad. Mais l'absence de taille n'écarte pas une pièce : elle se classe d'après ses voisines (règle du 041-4), nommées dans la remarque. Pas de classe 75 mm par ce moyen.
