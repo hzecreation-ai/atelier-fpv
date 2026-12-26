@@ -17,7 +17,9 @@ const SANGLE = { role: 'divers', quantite: 2, libelle_divers: 'Sangle', poids_di
 
 describe('dupliquer', () => {
   it('copie toute la ligne et toutes les pièces ; seuls changent identifiants, nom et dates', async () => {
-    const original = await depots.builds.creer({ nom: 'A', notes: 'n', style_vol: 'course', poussee_saisie_g: 1500 });
+    const original = await depots.builds.creer({
+      nom: 'A', notes: 'n', style_vol: 'course', poussee_saisie_g: 1500, poussee_saisie_pour: 'catalogue:m|perso:h|6',
+    });
     await depots.builds.poserPiece(original.id, esc('e'));
     await depots.builds.poserPiece(original.id, SANGLE);
     const avant = (await depots.builds.lire(original.id))!;
