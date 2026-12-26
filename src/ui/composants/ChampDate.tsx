@@ -12,8 +12,8 @@ import { RangFerme } from './RangFerme';
 
 interface Props {
   libelle: string;
-  /** Texte du bouton qui vide la date, affiché seulement si une date est choisie. */
-  effacer: string;
+  /** Texte du bouton qui vide la date, affiché seulement si une date est choisie. Absent : date obligatoire. */
+  effacer?: string;
   /** AAAA-MM-JJ, ou vide tant que rien n'est choisi. */
   jour: string;
   onChange: (jour: string) => void;
@@ -44,7 +44,7 @@ export function ChampDate({ libelle, effacer, jour, onChange, filet, erreur }: P
         {ouvert && <DateTimePicker {...reglages} display="inline" locale={i18n.language} themeVariant={apparence === 'nuit' ? 'dark' : 'light'} />}
         {erreur !== undefined && <MessageChamp texte={erreur} />}
       </View>
-      {jour !== '' && <Lien bouton petit texte={effacer} onPress={vider} />}
+      {effacer !== undefined && jour !== '' && <Lien bouton petit texte={effacer} onPress={vider} />}
     </View>
   );
 }

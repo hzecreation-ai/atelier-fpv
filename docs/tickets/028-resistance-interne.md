@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : BAT-6 (parent P3)
 - Dépend de : 024. En parallèle avec 025 à 027.
-- Statut : à faire
+- Statut : en revue
 
 ## But
 Voir la valeur lue sur le chargeur évoluer au fil des mois, sans que l'appli juge la batterie.
@@ -31,21 +31,21 @@ Références : maquette §7 et §8 ; planche, partie « Résistance interne » ;
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
-- [ ] « 3,4 » et « 3.4 » donnent la même valeur.
-- [ ] 3,8 ; 3,7 ; 3,9 ; 3,8 ; 4,1 ; 3,8 : « Total : 23,1 mΩ », pendant la frappe puis en base, avec le détail.
-- [ ] Batterie 4S : quatre champs. Un champ vide : `perso.valeur.invalide` dessous, rien d'enregistré.
-- [ ] Vide, 0, négatif ou « abc » : refusé.
-- [ ] Date du jour au départ ; hier acceptée, demain refusée avec `bat.ri.date_future`.
-- [ ] 0 mesure : `bat.ri.vide`. 1 ou 2 : pas de courbe. 3 : courbe depuis zéro.
-- [ ] Deux mesures le même jour : les deux sont affichées, la dernière saisie d'abord.
-- [ ] Mesure supprimée puis « Annuler » : même date, même valeur, même détail.
-- [ ] Une mesure abîmée : `bat.ri.illisible`, les autres restent affichées.
-- [ ] `bat.ri.limite` visible dès la première mesure, sans dépliage.
-- [ ] Gonflée : historique, `bat.ri.arret_gonflee`, aucun bouton d'ajout. Retirée : historique, aucun bouton.
-- [ ] Deux historiques, l'un stable et l'autre qui double : mêmes couleurs, mêmes mots.
-- [ ] Lecteur d'écran : chaque ligne lue avec `bat.ri.valeur.a11y`, courbe ignorée.
-- [ ] Échec d'enregistrement : `commun.erreur_enregistrement`, la saisie reste.
-- [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] « 3,4 » et « 3.4 » donnent la même valeur.
+- [x] 3,8 ; 3,7 ; 3,9 ; 3,8 ; 4,1 ; 3,8 : « Total : 23,1 mΩ », pendant la frappe puis en base, avec le détail.
+- [x] Batterie 4S : quatre champs. Un champ vide : `perso.valeur.invalide` dessous, rien d'enregistré.
+- [x] Vide, 0, négatif ou « abc » : refusé.
+- [x] Date du jour au départ ; hier acceptée, demain refusée avec `bat.ri.date_future`.
+- [x] 0 mesure : `bat.ri.vide`. 1 ou 2 : pas de courbe. 3 : courbe depuis zéro.
+- [x] Deux mesures le même jour : les deux sont affichées, la dernière saisie d'abord.
+- [x] Mesure supprimée puis « Annuler » : même date, même valeur, même détail.
+- [x] Une mesure abîmée : `bat.ri.illisible`, les autres restent affichées.
+- [x] `bat.ri.limite` visible dès la première mesure, sans dépliage.
+- [x] Gonflée : historique, `bat.ri.arret_gonflee`, aucun bouton d'ajout. Retirée : historique, aucun bouton.
+- [x] Deux historiques, l'un stable et l'autre qui double : mêmes couleurs, mêmes mots.
+- [x] Lecteur d'écran : chaque ligne lue avec `bat.ri.valeur.a11y`, courbe ignorée.
+- [x] Échec d'enregistrement : `commun.erreur_enregistrement`, la saisie reste.
+- [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Six éléments saisis au clavier numérique, total et bouton visibles clavier ouvert.
@@ -54,3 +54,36 @@ Références : maquette §7 et §8 ; planche, partie « Résistance interne » ;
 
 ## Hors périmètre
 Seuil de remplacement, comparaison entre batteries, lecture automatique du chargeur (besoins §3), rappel de mesure, export de la courbe.
+
+## Réalisation (2026-12-26)
+
+- **Fiche** : ligne « Résistance interne » entre « État » et « Caractéristiques », dans `src/ui/batteries/LigneResistance.tsx`.
+- **Historique** : `app/batteries/[id]/resistance/index.tsx`. Toucher une mesure ouvre son détail et « Supprimer cette mesure ». Pas de question avant : « Annuler » remet la mesure à l'identique.
+- **Saisie** : `app/batteries/[id]/resistance/ajouter.tsx`, contrôles dans `src/ui/batteries/mesure.ts`.
+- **Courbe** : `src/ui/batteries/CourbeResistance.tsx`, avec `react-native-svg`, déjà installé. Aucune nouvelle bibliothèque.
+- **Règles** : `src/domaine/batteries/resistances.ts` (somme, date, points de la courbe) et `src/batteries/resistances.ts` (l'état est relu en base au moment d'enregistrer).
+- Aucun changement de schéma ni de format de sauvegarde. Une mesure est aussi « abîmée » si sa date ou une de ses valeurs ne veut rien dire, pas seulement si son JSON est illisible.
+- Composants communs : `ChampDate` accepte une date obligatoire (sans « Effacer »), `Rang` dit au lecteur d'écran s'il est ouvert.
+
+**Tester** : `npx jest resistance mesure.test textes-batteries fiche-batterie depots`.
+
+### Points d'attention pour la revue
+- **Ordre du même jour** : un jour passé est enregistré à midi, ou 1 ms après la dernière mesure de ce jour. L'ordre tient ainsi après « Annuler » et après un import.
+- **Total pendant la frappe** : affiché seulement quand tous les éléments sont remplis, car une somme partielle serait un chiffre faux.
+- **Place du total** : au-dessus du bouton et non sous les champs, pour rester visible clavier ouvert. Police agrandie : sous les champs, comme sur la planche.
+- **Mesures toutes du même jour** : la courbe est un trait vertical, puisque l'abscisse suit les dates.
+- Au-delà de 12 mesures, les points de la courbe rétrécissent. Au-delà de 24 éléments (donnée absurde), seul « Total » est proposé.
+- `bat.ri.aide` et `bat.ri.vide` sont cachés pour une gonflée ou une retirée : ils invitent à mesurer.
+
+### Pour le PO
+1. **Retirée sans aucune mesure** : l'écran n'a que le badge et le titre. Proposition : « Aucune mesure notée. », aussi pour une gonflée.
+2. **Lecture en panne** : `bat.liste.erreur` (« Impossible d'afficher tes batteries. Réessaie. ») est réutilisé. Proposition : « Impossible d'afficher les mesures. Réessaie. »
+3. **Suppression en panne** : `commun.erreur_enregistrement` parle de « tes saisies ». Proposition : « La mesure n'est pas supprimée. Réessaie. »
+4. **Détail et suppression peu visibles** : comme sur la planche, rien ne montre qu'une ligne se touche. Proposition : un chevron vers le bas.
+5. **Quitter une saisie commencée** : `perso.abandon` est réutilisé (« Abandonner tes saisies ? »).
+
+**Limite** : le signe Ω manque dans la police Figtree sur les captures web ; il y est dessiné par une autre police. À regarder sur le téléphone.
+
+**Captures** : version web, nuit et terrain, 412, 360, 320, police × 2 à 412 et 320 ; aucun débord, zones tactiles d'au moins 48. À 320 en police × 2, « Caractéristiques » se coupe sur la fiche, comme avant ce ticket.
+
+**Non vérifié sur appareil** : clavier numérique avec six champs, calendrier du téléphone, police au maximum, lecteur d'écran.

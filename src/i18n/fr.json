@@ -413,6 +413,26 @@
       "illisibles_one": "{{n}} batterie à l'état illisible n'est pas proposée. Choisis d'abord son état.",
       "illisibles_other": "{{n}} batteries à l'état illisible ne sont pas proposées. Choisis d'abord leur état."
     },
+    "ri": {
+      "titre": "Résistance interne",
+      "vide": "Note la valeur lue sur ton chargeur pour suivre son évolution.",
+      "ajouter": "Ajouter une mesure",
+      "total": "Total",
+      "par_element": "Par élément",
+      "element": "Élément {{n}}",
+      "somme": "Total : {{valeur}} mΩ",
+      "date": "Date",
+      "date_future": "Choisis la date d'aujourd'hui ou une date passée.",
+      "aide": "Compare des mesures faites dans les mêmes conditions : même chargeur, même niveau de charge, batterie à température ambiante. Suis la notice de ton chargeur.",
+      "limite": "Une valeur stable ne prouve pas que ta batterie est en bon état : regarde aussi si elle gonfle ou chauffe.",
+      "arret_gonflee": "Ne la remets pas sur un chargeur, même pour la mesurer.",
+      "enregistrer": "Enregistrer la mesure",
+      "supprimer": "Supprimer cette mesure",
+      "supprimee": "Mesure supprimée",
+      "illisible_one": "{{n}} mesure est abîmée et ne peut pas être affichée.",
+      "illisible_other": "{{n}} mesures sont abîmées et ne peuvent pas être affichées.",
+      "valeur.a11y": "{{valeur}} milliohms, le {{date}}"
+    },
     "planche": {
       "titre": "QR codes à imprimer",
       "continuer": "Voir la planche",
