@@ -1,0 +1,89 @@
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import type { BatterieDuQuad } from '@/domaine/batteries/quad';
+import type { BatterieAvecCycles, BatterieIllisible } from '@/donnees/depots/batteries';
+import { traduireMessage } from '@/i18n/messages';
+import { ESPACES } from '@/ui/theme';
+
+import { LigneBatterie } from '../batteries/LigneBatterie';
+import { lienBatterie } from '../batteries/navigation';
+import { texteManqueControle } from '../builds/compatibilite';
+import { ETATS, MentionEtat } from '../composants/MentionEtat';
+import { Rang } from '../composants/Rang';
+import { Texte } from '../composants/Texte';
+
+export type Associee = BatterieDuQuad<BatterieAvecCycles, BatterieIllisible>;
+export const cleAssociee = (ligne: Associee) => ('illisible' in ligne ? ligne.illisible : ligne.batterie).id;
+
+interface Props {
+  ligne: Associee;
+  maintenant: Date;
+  filet: boolean;
+}
+
+/** Batterie associée : la ligne de « Mes batteries », puis ce que dit le contrôle du nombre d'éléments, sans dépliage. */
+export function LigneBatterieQuad({ ligne, maintenant, filet }: Props) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  if ('illisible' in ligne) {
+    const { id, numero } = ligne.illisible;
+    const texte = t('quad.batteries.etat_inconnu');
+    return (
+      <Rang
+        haut
+        filet={filet}
+        onPress={() => router.push(lienBatterie(id))}
+        lecture={`${t('bat.liste.ligne.a11y', { numero })}, ${t(ETATS.controle_orange.cle)}. ${texte}`}
+        gauche={
+          <View style={styles.textes}>
+            <Texte variante="valeur">{numero}</Texte>
+            <MentionEtat etat="controle_orange" />
+            <Texte variante="petit">{texte}</Texte>
+          </View>
+        }
+      />
+    );
+  }
+  const { batterie } = ligne;
+  return (
+    <View>
+      <LigneBatterie batterie={batterie} maintenant={maintenant} filet={filet} onPress={() => router.push(lienBatterie(batterie.id))} />
+      <Controle {...ligne} />
+    </View>
+  );
+}
+
+/** Rien si tout est accepté : le dire passerait pour « compatible ». */
+function Controle({ batterie, controle, autreS }: Exclude<Associee, { illisible: unknown }>) {
+  const { t } = useTranslation();
+  const { niveau, message, complements = [], manquants = [] } = controle;
+  const signale = niveau === 'ok' ? undefined : (`controle_${niveau}` as const);
+  // Deux pièces du même nom peuvent donner deux fois le même texte.
+  const textes = [
+    ...new Set([
+      ...(signale ? [traduireMessage(t, message)] : []),
+      ...complements.map((complement) => traduireMessage(t, complement)),
+      ...manquants.map((manque) => texteManqueControle(t, manque)),
+      ...(autreS ? [t('quad.batteries.autre_s', autreS)] : []),
+    ]),
+  ];
+  if (textes.length === 0) return null;
+  const tete = [batterie.numero, ...(signale ? [t(ETATS[signale].cle)] : [])].join(', ');
+  return (
+    <View accessible accessibilityLabel={[tete, ...textes].join('. ').replace(/\.\. /g, '. ')} style={[styles.textes, styles.controle]}>
+      {signale && <MentionEtat etat={signale} />}
+      {textes.map((texte) => (
+        <Texte key={texte} variante="petit">
+          {texte}
+        </Texte>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  textes: { gap: ESPACES.esp1 },
+  controle: { paddingBottom: ESPACES.esp4 },
+});

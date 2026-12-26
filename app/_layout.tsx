@@ -15,6 +15,7 @@ import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 import { FournisseurConfirmation } from '@/ui/Confirmation';
 import { FournisseurPieces } from '@/ui/pieces/usePieces';
 import { EchecRappels } from '@/ui/rappels/EchecRappels';
+import { OuvertureParRappel } from '@/ui/rappels/OuvertureParRappel';
 import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
 import { POLICES } from '@/ui/theme/polices';
 
@@ -97,6 +98,7 @@ function Navigation() {
         <Stack.Protected guard={estVisible('batteries')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="batteries/ajouter" options={{ gestureEnabled: false }} />
           <Stack.Screen name="batteries/scanner" />
+          <Stack.Screen name="batteries/marquer/[sens]" />
           <Stack.Screen name="batteries/planche/index" />
           <Stack.Screen name="batteries/planche/apercu" />
           <Stack.Screen name="batteries/[id]/index" />
@@ -113,6 +115,7 @@ function Navigation() {
           <Stack.Screen name="demonstration" />
         </Stack.Protected>
       </Stack>
+      <OuvertureParRappel />
       <StatusBar style={icones} />
       <NavigationBar style={icones} />
     </ThemeProvider>

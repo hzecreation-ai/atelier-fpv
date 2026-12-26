@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 
@@ -8,7 +8,7 @@ import { LigneBatterie, LigneIllisible } from '@/ui/batteries/LigneBatterie';
 import { lienBatterie, lienEtat, SCANNER } from '@/ui/batteries/navigation';
 import { MenuListe } from '@/ui/batteries/MenuListe';
 import { OutilsListe } from '@/ui/batteries/OutilsListe';
-import { enregistrerTri, lireTri } from '@/ui/batteries/tri';
+import { enregistrerTri, suivreTriParEtat, triDepart } from '@/ui/batteries/tri';
 import { useBatteries } from '@/ui/batteries/useBatteries';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { Bouton } from '@/ui/composants/Bouton';
@@ -26,7 +26,9 @@ export default function Batteries() {
   const { t } = useTranslation();
   const router = useRouter();
   const { etat, recharger } = useBatteries();
-  const [tri, setTri] = useState(lireTri);
+  const [tri, setTri] = useState(triDepart);
+  // Rappel de plusieurs gonflées : elles d'abord. Le tri choisi par le pilote reste gardé pour la prochaine ouverture.
+  useEffect(() => suivreTriParEtat(() => setTri('etat')), []);
   const ajouter = () => router.push('/batteries/ajouter');
   const changerTri = (choix: TriBatteries) => {
     setTri(choix);

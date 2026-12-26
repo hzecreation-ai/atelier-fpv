@@ -354,3 +354,22 @@ it('appli ouverte sur une base illisible, sans rien savoir d’avant : les rappe
     expect([...m.enPlace.values()].some((r) => r.sansListe)).toBe(false);
   }
 });
+
+// BUG-029 : remettre `it` une fois corrigé.
+it.failing('BUG-029 : import, appli fermée, base lue sans la liste du téléphone, puis l’inverse : l’identifiant disparu n’est plus compté', async () => {
+  const m = creerMonde();
+  const [reste, disparue] = [m.ajouter(), m.ajouter()];
+  m.appli.replanifier();
+  await calmer(m);
+  m.base.delete(disparue);
+  m.partis.add(disparue);
+  m.reglages.issue = (op) => (op === 'lister' ? 'refus' : 'ok');
+  m.rouvrir();
+  await calmer(m);
+  m.reglages.issue = (op) => (op === 'batteries' ? 'refus' : 'ok');
+  m.appli.replanifier();
+  await calmer(m);
+  // Seule la dernière ligne échoue aujourd'hui.
+  if (m.passage.reussie || !m.passage.baseLue || !m.base.has(reste)) return;
+  expect(m.fautifs()).toEqual([]);
+});
