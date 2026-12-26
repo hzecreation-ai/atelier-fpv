@@ -162,25 +162,53 @@ describe.each(ABIMEES)('copie abîmée (%s)', (_, changer) => {
 });
 
 describe('sauvegarde puis import d’un quad à la copie abîmée', () => {
-  const importer = async (nom: string) => {
+  const importer = async (nom: string, role: Role = 'esc') => {
     const quadId = await valider(await creerBuild(COMPLET));
-    await abimer(quadId, 'esc', new Map(ABIMEES).get(nom)!);
+    await banc.depots.quads.ajouterPiece(quadId, { role: 'divers', quantite: 2, instantane: { nom: 'Sangle', poids_g: 5 } });
+    // Tout est connu au départ : sinon un total incomplet ne prouverait rien.
+    await banc.base.executer("UPDATE quad_piece SET instantane = json_set(instantane, '$.prix_centimes', 100)");
+    const avant = await totaux(quadId);
+    expect([avant.poids.avecBatterie.qualite, avant.prix.incomplet, avant.prix.diversNonComptes]).toEqual(['exacte', false, 0]);
+    await abimer(quadId, role, new Map(ABIMEES).get(nom)!);
     const { autre, manques, analyse } = await sauverPuisImporter();
-    return { manques, notes: analyse.dejaNotes, poids: (await totaux(quadId, autre)).poids.sansBatterie };
+    const { poids, prix } = await totaux(quadId, autre);
+    return { quadId, autre, manques, notes: analyse.dejaNotes, poids: poids.avecBatterie, sansBatterie: poids.sansBatterie, prix };
   };
 
   it.each(['poids absent', 'poids nul'])('%s : la ligne revient, le poids manque toujours', async (nom) => {
     expect((await importer(nom)).poids.valeur).toBeUndefined();
   });
 
-  const ECARTEES = ['JSON coupé', 'poids négatif', 'poids en texte', 'nom en nombre', 'liste'];
-  it.each(ECARTEES)('%s : ligne écartée, dite à l’export et à l’import', async (nom) => {
-    const perte = [expect.objectContaining({ table: 'quadPieces', nom: 'Q', effet: 'ligne_ecartee' })];
+  const VIDEES = ['JSON coupé', 'poids négatif', 'poids en texte', 'nom en nombre', 'liste'];
+  it.each(VIDEES)('%s : copie vidée, dite à l’export et à l’import', async (nom) => {
+    const perte = [{ table: 'quadPieces', id: expect.any(String), nom: 'Q', champ: 'instantane', effet: 'champ_vide' }];
     expect(await importer(nom)).toMatchObject({ manques: perte, notes: perte });
   });
 
-  // BUG-013 : la carte intègre un ESC, et plus rien ne dit que le quad en avait un à part. À passer en `it` une fois corrigé.
-  it.failing.each(ECARTEES)('BUG-013, %s : le poids ne se dit pas complet', async (nom) => {
-    expect((await importer(nom)).poids.valeur).toBeUndefined();
+  // La carte intègre un ESC : sans la ligne vidée, plus rien ne dirait que le quad en avait un à part.
+  it.each(VIDEES)('BUG-013, %s : ni le poids ni le prix ne se disent complets', async (nom) => {
+    const { poids, sansBatterie, prix } = await importer(nom);
+    for (const total of [poids, sansBatterie]) expect([total.valeur, total.qualite]).toEqual([undefined, 'manquante']);
+    expect(prix.incomplet).toBe(true);
+  });
+
+  it.each<Role>([...ROLES, 'divers'])('BUG-013, %s à la copie coupée : poids et prix incomplets', async (role) => {
+    const { poids, prix } = await importer('JSON coupé', role);
+    expect(poids.valeur).toBeUndefined();
+    expect(prix.incomplet).toBe(true);
+  });
+
+  it('BUG-013 : second export après l’import, rien de plus n’est perdu ; pièce remplacée, le poids revient', async () => {
+    const { quadId, autre } = await importer('JSON coupé');
+    const lire = async (depots = autre.depots) => (await depots.quads.listerPieces(quadId)).lignes;
+    const lignes = await lire();
+    expect(lignes.find((l) => l.role === 'esc')).toMatchObject({ ref_id: 'esc-minimal', quantite: 1, instantane: {} });
+    banc = autre;
+    const second = await sauverPuisImporter();
+    expect(second.manques).toEqual([]);
+    expect(await lire(second.autre.depots)).toEqual(lignes);
+    const { id } = lignes.find((l) => l.role === 'esc')!;
+    await autre.depots.quads.remplacerPiece(id, { role: 'esc', ref_type: 'catalogue', ref_id: 'esc-minimal', quantite: 1, instantane: { nom: 'ESC', poids_g: 12 } });
+    expect((await totaux(quadId, autre)).poids.sansBatterie).toMatchObject({ valeur: 100 + 120 + 16 + 12 + 15 + 28 + 10, qualite: 'exacte' });
   });
 });

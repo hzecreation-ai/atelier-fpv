@@ -9,6 +9,7 @@ import fr from '@/i18n/fr.json';
 import { CLE_TAILLE } from '@/ui/catalogue/taille';
 
 import { fichiersDe1500Pieces } from '../jeux/catalogue';
+import { enEspacesSimples } from '../jeux/textes';
 import './donnees-appli'; // dès le départ : il ajoute un `beforeAll`
 import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
@@ -34,7 +35,7 @@ const chercher = async (texte: string) => fireEvent.changeText(screen.getByLabel
 const rangs = () =>
   screen
     .getAllByRole('button')
-    .map((bouton) => bouton.props.accessibilityLabel as string)
+    .map((bouton) => enEspacesSimples(bouton.props.accessibilityLabel))
     .filter((nom) => nom.includes(', '));
 
 prechargerAppli('/plus/catalogue', '/catalogue/moteur', `/catalogue/piece/${XING}`);
@@ -177,6 +178,23 @@ describe('catégorie', () => {
     expect(screen.getByRole('button', { name: 'Quad : 2,5 pouces' })).toBeTruthy();
     expect(rangs()).toHaveLength(1);
     expect(mockStockage.get(CLE_TAILLE)).toBe('2.5po');
+  });
+
+  it.each([
+    ['3 pouces', '3po', 'F1303 5000KV', 'F2004 1700KV'],
+    ['2,5 pouces', '2.5po', 'Spark 1106 4500KV', 'F1303 5000KV'],
+    ['2 pouces', '2po', 'SPEEDX2 1104 7500KV', 'Spark 1106 4500KV'],
+  ])('vrai catalogue, %s : seulement les moteurs de cette taille', async (libelle, classe, present, absent) => {
+    await ouvrirEcran('/catalogue/moteur');
+    await appuyer('Quad : toutes tailles');
+    await fireEvent.press(screen.getByRole('radio', { name: libelle }));
+    expect(screen.getByRole('button', { name: `Quad : ${libelle}` })).toBeTruthy();
+    const attendus = reel.pieces.filter((p) => p.categorie === 'moteur' && !p.retiree && p.classes.some((c) => c === classe));
+    expect(screen.getByText(`${attendus.length} pièces`)).toBeTruthy();
+    await chercher(present);
+    expect(rangs()).toEqual([expect.stringContaining(present)]);
+    await chercher(absent);
+    expect(screen.getByText(fr.cat.vide.titre)).toBeTruthy();
   });
 
   it('taille gardée qui n’a plus de pièce : encore dans la liste, cochée', async () => {

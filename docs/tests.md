@@ -28,6 +28,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/domaine/parametres.test.ts` | valeurs initiales de `parametres.ts` (capacité utilisable 80 %, facteurs de style A6) |
 | `src/fonctions.test.ts` | fonctions visibles en développement, cachées en version diffusée tant que leur ticket « rendre visible » n'est pas fusionné |
 | `src/i18n/langue.test.ts` | choix de la langue du téléphone, repli sur le français |
+| `src/i18n/insecables.test.ts` | BUG-012 : espaces insécables devant les signes et les unités ; valeurs insérées, heures et adresses inchangées ; nombres au-delà de mille sans espace double |
+| `src/i18n/insecables-revue.test.ts` | revue du BUG-012 : clés et emplacements de chaque texte intacts, valeur piégée rendue telle quelle, noms de builds enregistrés sans insécable |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | `tests/outillage/sauvegarde-systeme.test.ts` | BUG-001 : sauvegarde automatique d'Android coupée dans la configuration et le manifeste calculés par Expo |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
@@ -44,6 +46,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/ui/nombres.test.ts` | virgule et point acceptés, saisies refusées, format français |
 | `tests/outillage/regles-interface.test.ts` | `app` et `src/ui` : ni couleur, ni taille, ni texte en dur hors du thème, pas de capitales par style ; chaque détection a son cas fautif |
 | `tests/i18n/textes-coquille.test.ts` | textes mot pour mot ceux de la fiche 012 et de `identite.md` §8 |
+
+Les textes affichés ont des espaces insécables, `fr.json` non (BUG-012). Pour comparer mot pour mot `i18n.t(…)` ou un `accessibilityLabel`, passer par `enEspacesSimples` (`tests/jeux/textes.ts`) ; `getByText` et `getByRole` acceptent les deux.
 
 Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 
@@ -89,7 +93,8 @@ Tests longs (BUG-010) :
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/builds.test.tsx` | dans la vraie appli : liste, build neuf effacé ou gardé, nom, copie, suppression ; choix, remplacement, retrait et « Annuler » dans les 9 rôles ; rôles intégrés et doublons ; divers ; pièces introuvables, retirées ou non lues |
-| `tests/ui/builds-limites.test.tsx` | revue : appuis répétés, retours pendant un enregistrement, « Annuler » depuis la liste, échecs, pièce introuvable sous une carte tout-en-un. Les deux `it.failing` sont les défauts 1 et 2 de la revue, à passer en `it` une fois corrigés |
+| `tests/ui/builds-limites.test.tsx` | revue : appuis répétés, retours pendant un enregistrement, « Annuler » depuis la liste, échecs, pièce introuvable sous une carte tout-en-un. BUG-015 : fermeture d'un divers, retour pendant « Supprimer » ou « Dupliquer » |
+| `tests/ui/builds-annuler-revue.test.tsx` | revue du BUG-015 : build neuf effacé puis remis une seule fois, build supprimé jamais remis, retours et échecs pendant chaque écriture |
 | `tests/donnees/builds-composer.test.ts` | copie complète, effacement des seuls builds vides, « Annuler » dans la base |
 | `src/ui/builds/roles.test.ts`, `src/ui/builds/dates.test.ts` | état de chaque rôle ; dates de la liste et noms provisoires |
 | `tests/i18n/textes-builds.test.ts` | textes du §5.3 de la maquette |
@@ -102,6 +107,8 @@ Outil : `tests/baseSqlJs.ts` (base sql.js en mémoire, `creerDepotsDeTest()` ave
 | `tests/donnees/base.test.ts` | transactions (retour arrière au milieu, transactions imbriquées), écritures concurrentes, opération après la fin, transaction bloquée annulée après 10 s d'inactivité, long import non coupé, écriture tardive ou en cours au moment de l’annulation |
 | `tests/donnees/migrations.test.ts` | base vide → toutes les tables, colonnes conformes à `src/donnees/tables.ts`, migration rejouée sans effet, échec au milieu, base plus récente refusée ; base de version 1 remplie, passée en version 2 sans perte |
 | `tests/donnees/depots.test.ts` | chaque dépôt, contraintes, archivage ou suppression, « +1 / -1 », opérations multi-lignes annulées en entier, valeurs hostiles (SQL dans les champs), JSON abîmé écarté et signalé |
+| `tests/donnees/quads-changements.test.ts` | pièces d'un quad (049) : annuler chaque geste à l'identique, refus s'il n'est plus le dernier, panne à chaque écriture ; pièce illisible remplacée ou retirée, puis sauvegardée ; « Corriger ici » et ses refus ; pesée à vérifier, y compris heure du téléphone reculée |
+| `tests/donnees/quads-revue.test.ts` | revue du 049 : 30 suites de gestes au hasard sur trois quads, heure déréglée, comparées à un modèle écrit à part ; panne à chaque écriture des autres gestes ; totaux après « Corriger ici » |
 | `tests/donnees/ouverture.test.ts` | adaptateur expo-sqlite avec un **faux** module natif (branché sur sql.js) : réglages, ouverture unique, nouvel essai après échec |
 | `tests/donnees/contraintes.test.ts` | chaque contrainte des migrations 001 et 002 (CHECK, clés étrangères, unicité, types), index des clés étrangères ; toute nouvelle contrainte y ajoute un cas |
 | `tests/donnees/fichier.test.ts` | base sur un vrai fichier en WAL (SQLite de Node, version 24 ou plus) : migration interrompue puis reprise (001 et 002), processus tué pendant une transaction |
@@ -126,7 +133,10 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/quads/quads.test.ts` | copie entière, corrections comprises, puis figée ; mêmes totaux que le build ; carte tout-en-un comptée une fois ; pièce introuvable dans chacun des 9 rôles : liste complète, aucun quad ; copies abîmées ; export puis import |
-| `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde d'un quad abîmé (`it.failing` du BUG-013) |
+| `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde puis import d'un quad abîmé : poids et prix jamais complets (BUG-013) |
+| `tests/quads/quads-import-abime.test.ts` | revue du BUG-013 : copie abîmée dans 8 rôles, trois aller-retour, perte dite une seule fois ; gestes du 049 sur une copie vide importée ; fichiers de référence v1 et v2 à la copie abîmée |
+| `tests/quads/quads-lignes-perdues.test.ts` | pièce de « Mes pièces » perdue : ligne du quad gardée, poids juste ; quantité, référence ou rôle abîmés : ligne écartée et perte dite, limite acceptée (BUG-014) |
+| `tests/quads/quads-piece-perdue.test.ts` | revue du BUG-014 : quad dont la pièce de « Mes pièces » n'existe plus ; gestes du 049, aller-retour suivants, comparaison du 031b, ligne du build toujours écartée |
 
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
@@ -135,7 +145,7 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 |---|---|
 | `tests/sauvegarde/aller-retour.test.ts` | base → fichier → base vide identique, ordre des lignes, marque « chargée » et événements, remplacement complet, erreur au milieu sans effet, base abîmée : manques notés et relus à l'identique, réglage `derniere_sauvegarde`, nom à l'heure locale, photos au-delà de la limite, toutes les tables et colonnes dans le format |
 | `tests/sauvegarde/fichiers-hostiles.test.ts` | refus total : fichiers tronqués, trop gros, étrangers, clés en double, piégés (`__proto__`, imbrication, nombre infini), versions, enveloppe |
-| `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder |
+| `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder ; `profil_3d` accepté ou refusé selon la pièce (048) |
 | `tests/sauvegarde/doublons-batteries.test.ts` | BUG-004 : batteries en double (identifiant, code, de proche en proche) dans tous les ordres, historique écarté, manques comptés ; identifiants `__proto__`, `constructor`… |
 | `tests/sauvegarde/doublons-revue.test.ts` | revue de BUG-004 : 4 000 fichiers de doublons au hasard comparés à une règle écrite à part, codes presque identiques, `__proto__` dans chaque identifiant et chaque renvoi |
 | `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
@@ -148,6 +158,10 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/fichiers.test.ts` | ticket 031a, faux téléphone en mémoire : export préparé, partagé une ou plusieurs fois ou abandonné, puis relu et importé, limite en octets, délai avant effacement, pannes, choix annulé ou refusé, restes d'un arrêt brutal, une seule opération à la fois |
 | `tests/sauvegarde/fichiers-expo.test.ts` | ticket 031a : adaptateur Expo sur le système de fichiers simulé d'`expo-file-system` ; partage et choix de fichier simulés |
 | `tests/sauvegarde/fichiers-revue.test.ts` | revue du 031a, logique et adaptateur ensemble : aller-retour de toutes les tables avec photo et accents, fichiers voisins intacts, limite à l'octet près, disque plein, double appui, délai avec les minuteurs de Jest, copie de l'iPhone |
+| `tests/sauvegarde/manques.test.ts` | ticket 031c : une ligne par sorte de perte et par élément, texte choisi et ordre des manques ; copie de pièce abîmée (BUG-013) |
+| `tests/i18n/textes-sauvegarde.test.ts` | ticket 031c : textes de l'écran Sauvegarde, mot pour mot |
+| `tests/ui/sauvegarde.test.tsx` | ticket 031c, faux téléphone : date notée seulement après « Oui », manques avant le partage, double appui, départ pendant la préparation, échecs, nettoyage au démarrage, version diffusée |
+| `tests/ui/sauvegarde-revue.test.tsx` | revue du 031c : départ pendant un partage encore ouvert, réponse tardive, écran rouvert pendant la préparation, liste des manques quittée, doubles appuis, défilement remis en haut |
 
 `tests/jeux/sauvegardes.ts` fabrique un fichier et un téléphone à partir de la sauvegarde de référence.
 
@@ -189,6 +203,13 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
 | `tests/ui/mes-pieces.test.tsx` | complété : une pièce ajoutée, sans taille, reste visible en 2,5 pouces et ne fait proposer aucune taille de plus |
 | `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
+
+### Bornes et repère KV du 7 pouces (041-14a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | complété : chaque nouvelle borne des deux côtés, 12S réservé aux ESC et aux FC |
+| `src/ui/pieces/saisie.test.ts` | complété : le formulaire avertit au-delà de ces bornes, sans bloquer |
+| `src/domaine/compatibilite/electrique.test.ts` | complété : repère 7 pouces en 6S, limites de diamètre et de KV ; ESC et FC 4-12S avec une 6S |
 
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
@@ -344,10 +365,23 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/catalogue-moteurs-35-whoops.test.ts` | poids, S, hélice et sommes de chaque tableau de poussée ; courant, entraxe et S de ces moteurs ; KV égal à celui du nom, pour tout le catalogue ; moteurs sans tableau : valeurs publiées, données volontairement absentes (courant, entraxe, S) et contrôles « non vérifiés » ; points et fiche écartés ; un rapport en 3,5 pouces et un en whoop |
 
+### Moteurs 2 à 3 pouces (ticket 041-13)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` | tailles, poids, courant, entraxe et S de chaque moteur ; données volontairement absentes et contrôles « non vérifiés » ; essais calculés du F2203.5 3550KV refusés ; classe 2 pouces ajoutée à cinq moteurs ; « /3″ » de GEPRC lu comme 3 secondes ; aucun essai du catalogue copié d'un autre à un facteur près |
+| `tests/ui/catalogue.test.tsx` | filtre 3, 2,5 et 2 pouces sur le vrai catalogue : libellés, compte, moteur présent et moteur absent |
+
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO ; ces dernières, sans essai à leurs dimensions : jamais « exacte » |
+
+### Hélices de vol 3D (ticket 048)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/helices-vol-3d.test.ts` | poussée selon le profil de l'hélice et de l'essai, et le texte qui l'explique ; temps au repli ; contrôles 4 et 8 : jamais « ok » sans essai 3D, alertes gardées, ordre des refus ; les quatre pièces du catalogue, avec chaque moteur en 4S et 6S ; 200 moteurs tirés au hasard |
+| `tests/ui/helices-vol-3d.test.tsx` | vraie appli : case cochée, décochée, retrouvée après fermeture, puis après export et import ; pièce du catalogue corrigée puis rétablie ; zone tactile |
+| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/pieces/correction.test.ts`, `tests/i18n/` | complétés : `false` refusé au catalogue ; aller-retour du formulaire ; case décochée gardée dans une correction ; textes mot pour mot |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

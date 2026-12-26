@@ -43,6 +43,17 @@ export function lireNombre(saisie: string): number | null {
   return /^(\d+\.?\d*|\.\d+)$/.test(texte) ? Number(texte) : null;
 }
 
+/** « 25 décembre 2026 », le jour du téléphone à cet instant (ISO 8601). */
+export const formaterDateDuTelephone = (instant: string) =>
+  insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(new Date(instant)));
+
+/** « 3 déc. », avec l'année si ce n'est pas celle en cours. */
+export function formaterDateCourte(instant: string): string {
+  const date = new Date(instant);
+  const year = date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric';
+  return insecable(new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short', year }).format(date));
+}
+
 /** « 25 décembre 2026 », d'après une date AAAA-MM-JJ : le jour écrit, quel que soit le fuseau. */
 export const formaterDate = (jour: string) =>
   insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour)));

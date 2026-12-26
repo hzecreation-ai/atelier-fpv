@@ -2,6 +2,7 @@ import { i18n } from '@/i18n';
 import { traduireMessage } from '@/i18n/messages';
 
 import { buildCompatible, NOMBRES_ILLISIBLES } from '../../../tests/jeux/compatibilite';
+import { enEspacesSimples } from '../../../tests/jeux/textes';
 
 import { controlerCamera, controlerEntraxeMoteur, controlerEntraxePile, controlerHelice } from './mecanique';
 import { enPouces } from './taille-helice';
@@ -76,7 +77,7 @@ describe('contrôle 1 : hélice et châssis', () => {
     const resultats = [controler(chassis, undefined, helice), controler(undefined, chassis, helice)];
     expect(resultats.map((r) => r.niveau)).toEqual([avec_max, conseillee]);
     for (const { niveau, message } of resultats) {
-      const texte = traduireMessage(i18n.t, message);
+      const texte = enEspacesSimples(traduireMessage(i18n.t, message));
       expect(texte.startsWith(message.cle === 'cal.helice.non_verifie_conseillee'
         ? `Le fabricant du châssis annonce une taille de ${chassis_ecrit}, sans maximum précis, et tes hélices mesurent ${helice_ecrite}.`
         : `Tes hélices (${helice_ecrite}) `)).toBe(true);

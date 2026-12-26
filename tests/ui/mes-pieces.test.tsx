@@ -10,6 +10,7 @@ import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import fr from '@/i18n/fr.json';
 import { ajouterPiece, chargerPieces, corrigerPiece, lireBuildPret, retirerPieceAjoutee } from '@/pieces';
 
+import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { ouvrirEcran, prechargerAppli, simulerVersionDiffusee, onglets, styleDe } from './lancer-appli';
 
@@ -105,7 +106,7 @@ describe('ajouter', () => {
     await ouvrirEcran(adresse);
     expect(screen.queryByRole('button', { name: cat.liste.ajouter })).toBeNull();
     await chercher('xing');
-    const boutons = screen.getAllByRole('button').map((b) => b.props.accessibilityLabel as string);
+    const boutons = screen.getAllByRole('button').map((b) => enEspacesSimples(b.props.accessibilityLabel));
     const [piece, lien] = [boutons.findIndex((nom) => nom.startsWith('XING2')), boutons.indexOf(cat.liste.ajouter)];
     expect(lien).toBeGreaterThan(piece);
     await appuyer(cat.liste.ajouter);
@@ -192,6 +193,13 @@ describe('ajouter', () => {
     const controles = JSON.stringify(controlerCompatibilite(build!.build));
     expect(controles).toContain('cal.esc.');
     expect(controles).not.toContain('cal.esc.ok');
+  });
+
+  it('BUG-012 : l’unité « pouces », tirée de « 5 pouces », reste lue et affichée', async () => {
+    await ouvrirEcran('/catalogue/ajouter?depuis=helice');
+    await appuyer(new RegExp(`^${cat.champ.diametre_po}`));
+    expect(champ(`${cat.champ.diametre_po}, pouces`)).toBeTruthy();
+    expect(screen.getAllByText('pouces', { includeHiddenElements: true }).length).toBeGreaterThan(0);
   });
 
   it('même nom dans la même catégorie : averti, sans bloquer', async () => {
@@ -438,7 +446,7 @@ describe('corriger', () => {
     expect(screen.getByText(/^Fiche du fabricant/)).toBeTruthy();
     for (const build of builds) expect(await poidsDansBuild(build)).toBe(33.1);
     await appuyer(cat.categorie.moteur);
-    const noms = screen.getAllByRole('button').map((b) => b.props.accessibilityLabel as string);
+    const noms = screen.getAllByRole('button').map((b) => enEspacesSimples(b.props.accessibilityLabel));
     expect(noms.filter((nom) => nom.startsWith('XING2'))).toEqual([
       'XING2 2306, iFlight, jusqu\'à 6S, Corrigée par toi, 33,1 grammes',
     ]);

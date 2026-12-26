@@ -16,7 +16,8 @@ const POIDS_G: Readonly<Record<CategoriePiece, Bornes>> = {
   esc: [1, 60],
   // Carte seule ; avec un ESC intégré, voir POIDS_FC_AVEC_ESC_G.
   fc: [1, 40],
-  batterie: [5, 700],
+  // Un pack Li-ion 6S4P de 16 000 mAh : 24 cellules de 70 g au plus, plus les câbles.
+  batterie: [5, 2000],
   camera: [0.5, 60],
   vtx: [0.5, 60],
   recepteur: [0.2, 30],
@@ -36,7 +37,7 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   diametre_po: [1, 8],
   pas_po: [0.3, 8],
   pales: [2, 8],
-  kv: [800, 45000],
+  kv: [500, 45000],
   courant_max_a: [1, 90],
   courant_continu_a: [3, 120],
   s: [1, 8],
@@ -45,8 +46,9 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   tension_v: [3, 36],
   tension_min_v: [2.5, 36],
   tension_max_v: [3, 60],
-  capacite_mah: [150, 6000],
-  c: [5, 250],
+  capacite_mah: [150, 16000],
+  // Bas prévu pour les Li-ion longue distance.
+  c: [1, 250],
   // Un moteur de whoop pousse moins d'un gramme à 10 % des gaz.
   poussee_g: [0.1, 4000],
   courant_a: [0.05, 90],
@@ -57,8 +59,14 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   entraxes_pile_mm: [14, 40],
 };
 
-/** Bornes propres à une catégorie, quand elles diffèrent de `CHAMPS` (ex. 12S pour un ESC). */
-const CHAMPS_PAR_CATEGORIE: Readonly<Partial<Record<CategoriePiece, Readonly<Record<string, Bornes>>>>> = {};
+/** ESC et cartes de vol existent en 12S ; ailleurs, plus de 8S est sans doute une faute. */
+const S_JUSQU_A_12: Readonly<Record<string, Bornes>> = { s_min: [1, 12], s_max: [1, 12] };
+
+/** Bornes propres à une catégorie, quand elles diffèrent de `CHAMPS`. */
+const CHAMPS_PAR_CATEGORIE: Readonly<Partial<Record<CategoriePiece, Readonly<Record<string, Bornes>>>>> = {
+  esc: S_JUSQU_A_12,
+  fc: S_JUSQU_A_12,
+};
 
 const bornesDe = (categorie: CategoriePiece, champ: string): Bornes | undefined =>
   CHAMPS_PAR_CATEGORIE[categorie]?.[champ] ?? CHAMPS[champ];

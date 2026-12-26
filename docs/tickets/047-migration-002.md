@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : CAL-3, QUAD-1, BAT-1, SAV-1, SAV-2
 - Dépend de : 009, 011. **À passer avant 046, 048 et 024.**
 - Branche : `feature/047-migration-002`
-- Statut : **revue + QA verte** (2026-12-25), essai sur téléphone à faire avant la fusion
+- Statut : **terminé** (2026-12-26), revue + QA verte. **Vérifié sur Galaxy S25 Ultra** (Expo Go, 2026-12-26) : base remplie avec la version précédente, ouverte après la migration, pièces et builds intacts
 
 ## But
 Trois tickets à venir ont besoin d'une nouvelle colonne. Une seule migration et un seul nouveau format de sauvegarde, livrés avant eux, évitent trois versions de suite. **Données seules** : rien ne change pour le pilote.
@@ -49,7 +49,7 @@ Contexte de la poussée et avis (046) ; annuler, corriger, peser (048 et 049) ; 
 - `reference-v2.json` ne doit plus être régénéré une fois ce ticket fusionné.
 - La fiche 015 dit encore « le 046 y ajoute une colonne » : c'est maintenant le 047. Non modifiée, le 015 y travaille.
 - BAT-1 dans `docs/besoins.md` ne cite pas encore le type de batterie : au PO.
-- **Non vérifié sur appareil** : à faire, une base déjà remplie avec la version précédente doit s'ouvrir après la mise à jour.
+- **Vérifié sur Galaxy S25 Ultra le 2026-12-26** : une base déjà remplie avec la version précédente doit s'ouvrir après la mise à jour.
 
 ## Revue + QA (2026-12-25)
 

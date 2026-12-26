@@ -5,11 +5,10 @@
  * ensuite (D18), ni une mise à jour du catalogue ne la change : la relecture ne consulte que la copie.
  */
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
-import type { NouvellePieceQuad } from '@/donnees/depots/quads';
-import type { Lecture } from '@/donnees/tables';
+import { estCopieLisible, type NouvellePieceQuad } from '@/donnees/depots/quads';
+import type { Lecture, LigneIllisible } from '@/donnees/tables';
 import type { LigneQuad, LigneQuadPiece, Role } from '@/donnees/types';
 import type { BuildPret } from '@/pieces';
-import { estObjetSimple } from '@/pieces/correction';
 
 /** Pièce du build introuvable ou illisible : à remplacer ou à retirer. */
 export interface PieceARegler {
@@ -53,23 +52,29 @@ export function copierPieces({ lignes }: Pick<BuildPret, 'lignes'>): PiecesDuQua
 const LIGNE_ILLISIBLE = null as unknown as LigneBuild;
 
 function lireCopie({ role, quantite, instantane }: LigneQuadPiece): LigneBuild {
-  if (!estObjetSimple(instantane)) return LIGNE_ILLISIBLE;
-  const { nom, poids_g, categorie = role } = instantane;
+  const lisible = estCopieLisible(role, instantane);
   if (role === 'divers') {
-    // Le moteur vérifie le poids et le libellé avant de s'en servir.
-    return { role, quantite, libelle_divers: nom, poids_divers_g: poids_g } as LigneBuild;
+    if (!lisible) return LIGNE_ILLISIBLE;
+    const { nom, poids_g, prix_centimes } = instantane;
+    // Copie vide : ce que la sauvegarde laisse d'une copie abîmée (BUG-013). Le divers avait peut-être un prix :
+    // `null` le dit inconnu, `undefined` dirait qu'il n'en a pas.
+    const sansPrix = Object.keys(instantane).length === 0 ? null : undefined;
+    // Le moteur vérifie ces valeurs avant de s'en servir.
+    return { role, quantite, libelle_divers: nom, poids_divers_g: poids_g, prix_divers_centimes: prix_centimes ?? sansPrix } as LigneBuild;
   }
-  // Copie sans nom, ou d'une autre catégorie que son rôle (fichier modifié à la main) : la ligne reste, sans
-  // pièce. Sinon, une carte qui intègre ce rôle serait lue à sa place.
-  const lisible = typeof nom === 'string' && nom !== '' && categorie === role;
-  return { role, quantite, piece: lisible ? { ...instantane, categorie } : undefined } as LigneBuild;
+  // Pièce illisible : la ligne reste, sans pièce. Sinon, une carte qui intègre ce rôle serait lue à sa place.
+  return { role, quantite, piece: lisible ? { ...instantane, categorie: role } : undefined } as LigneBuild;
 }
+
+/** Le rôle suffit à dire ce qui manque : une batterie illisible laisse connu le poids sans batterie. */
+const lireIllisible = ({ role }: LigneIllisible): LigneBuild =>
+  role === undefined || role === 'divers' ? LIGNE_ILLISIBLE : { role, quantite: 1, piece: undefined };
 
 /**
  * Quad sous la forme attendue par `poidsTotal` et `prixTotal`, avec leurs règles : moteurs et hélices × 4,
  * carte tout-en-un comptée une fois. `lecture` vient de `quads.listerPieces` : ses lignes illisibles sont
- * comptées comme telles.
+ * comptées comme telles. Un divers à qui le pilote a donné un prix sur la fiche est compté.
  */
 export function quadResolu({ id, nom }: Pick<LigneQuad, 'id' | 'nom'>, lecture: Lecture<LigneQuadPiece>): BuildResolu {
-  return { id, nom, lignes: [...lecture.lignes.map(lireCopie), ...lecture.illisibles.map(() => LIGNE_ILLISIBLE)] };
+  return { id, nom, lignes: [...lecture.lignes.map(lireCopie), ...lecture.illisibles.map(lireIllisible)] };
 }

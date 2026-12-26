@@ -243,7 +243,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 - Photos incluses en version réduite (≈ 800 px, ≈ 100 Ko chacune) pour que **le fichier soit vraiment complet** (question au porteur, section 13).
 - Export : écriture dans le cache, puis **feuille de partage du téléphone** (`expo-sharing`). Deux étapes : préparer le fichier, montrer ce qui y manque, puis partager. Le fichier partagé est gardé une heure, le temps que l'appli choisie finisse de le lire, puis effacé ; après un arrêt brutal, il l'est à la prochaine utilisation (ticket 031a).
 - Import : choix du fichier (`expo-document-picker`), puis :
-  1. lecture et **tri complets** (zod) **avant** toute écriture ; autre appli ou fichier illisible dans son ensemble → refus avec un message clair, rien n'est touché. Quelques données abîmées → **import partiel** : champ facultatif vidé, sinon ligne écartée avec celles qui en dépendent, rien de deviné (ticket 011) ;
+  1. lecture et **tri complets** (zod) **avant** toute écriture ; autre appli ou fichier illisible dans son ensemble → refus avec un message clair, rien n'est touché. Quelques données abîmées → **import partiel** : champ facultatif vidé, sinon ligne écartée avec celles qui en dépendent, rien de deviné (ticket 011) ; copie illisible d'une pièce de quad vidée, la ligne reste et le poids manque (BUG-013) ;
   2. `versionFormat` plus ancien → convertie par des fonctions de migration pures ; plus récent → refus (« mets l'appli à jour ») ;
   3. confirmation : ce qui manque dans le fichier, les nombres des deux côtés, les états de batterie différents, puis ce qui sera perdu, avec les noms (ticket 031) ;
   4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant. `derniere_sauvegarde` prend la date du fichier, ou est effacée s'il est incomplet ou si un état du téléphone est gardé. L'état de chaque batterie est le plus prudent du téléphone et du fichier, relu dans cette transaction (ticket 031b).
@@ -297,6 +297,7 @@ Le scanner est un écran plein, ouvert depuis le bouton de l'onglet Batteries.
 
 - `i18next` + `react-i18next`, langue du téléphone lue par `expo-localization`.
 - Un fichier `src/i18n/fr.json` ; **aucun texte en dur** dans les écrans ni dans les messages du moteur (vérifié en revue).
+- Espaces insécables posées au démarrage par `src/i18n/insecables.ts` (BUG-012) : `fr.json` garde des espaces simples.
 - Clés hiérarchiques (`bat.fiche.bouton_cycle`), pluriels gérés par i18next (« 1 batterie » / « 4 batteries »).
 - Nombres et dates formatés via `Intl` selon la langue (virgule décimale en français).
 - Anglais en V2 : ajouter `en.json`, rien d'autre à changer.

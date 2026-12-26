@@ -158,7 +158,11 @@ describe('du build au quad', () => {
         { role: 'divers', donnee: 'poids_g', nom: undefined },
       ]),
     );
-    expect(prix).toMatchObject({ qualite: 'manquante', manquants: [{ role: 'moteur', donnee: 'prix_centimes', nom: 'M' }] });
+    // Un divers sans rien ne se distingue pas d'une copie vidée par la sauvegarde : son prix est dit inconnu (BUG-014).
+    expect(prix).toMatchObject({
+      qualite: 'manquante',
+      manquants: [{ role: 'moteur', donnee: 'prix_centimes', nom: 'M' }, { role: 'divers', donnee: 'prix_centimes' }],
+    });
   });
 });
 
@@ -228,6 +232,25 @@ describe('quad abîmé', () => {
     expect((await totaux(quadId)).prix).toMatchObject({ valeur: 1200, incomplet: false });
     await instantane('esc', '{');
     expect((await totaux(quadId)).prix).toMatchObject({ valeur: 1100, incomplet: true });
+  });
+
+  it.each(['{', '5'])('batterie illisible (%s) : le poids sans batterie reste connu', async (valeur) => {
+    const avant = (await totaux(quadId)).poids.sansBatterie;
+    await instantane('batterie', valeur);
+    const { poids } = await totaux(quadId);
+    expect(poids.sansBatterie).toEqual(avant);
+    expect(poids.avecBatterie.valeur).toBeUndefined();
+    expect(poids.avecBatterie.manquants).toEqual([{ role: 'batterie', donnee: 'piece' }]);
+  });
+
+  it('divers avec un prix (049) : compté selon sa quantité ; prix vidé ou nul : de nouveau non compté', async () => {
+    const [{ id }] = (await depots.quads.listerPieces(quadId)).lignes.filter(({ role }) => role === 'divers');
+    await depots.quads.corrigerPiece(id, { prix_centimes: 450, quantite: 2 });
+    expect((await totaux(quadId)).prix).toMatchObject({ valeur: 900, diversNonComptes: 0 });
+    await depots.quads.corrigerPiece(id, { prix_centimes: null });
+    expect((await totaux(quadId)).prix).toMatchObject({ qualite: 'manquante', diversNonComptes: 1 });
+    await instantane('divers', { nom: 'S', poids_g: 3, prix_centimes: null });
+    expect((await totaux(quadId)).prix.manquants.filter(({ role }) => role === 'divers')).toEqual([]);
   });
 
   it('copie ancienne, sans catégorie ou aux caractéristiques abîmées : poids gardé', async () => {
