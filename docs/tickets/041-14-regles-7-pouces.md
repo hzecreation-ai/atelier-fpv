@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b : revue + QA **verte** (2026-12-26, I1 corrigé) ; c à faire
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; c à faire
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -61,7 +61,7 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 **Fichiers** : `src/catalogue/verification.ts`, `src/domaine/parametres.ts`, tests.
 
 ### Réalisation de la partie a (2026-12-25)
-- Branche `feature/041-14a-bornes-kv-7-pouces`. Statut : **en revue**.
+- Branche `feature/041-14a-bornes-kv-7-pouces`. Statut : **terminée**.
 - Bornes : 12S posé dans `CHAMPS_PAR_CATEGORIE` (prévu au 014), pour `esc` et `fc` seulement. Le contrôle du catalogue et l'avertissement du formulaire (`estPeuPlausible`) lisent les mêmes bornes.
 - Repère KV : une ligne dans `REPERES_KV`. Registre : seule la ligne du repère KV est reprise ; celles de la Li-ion et la source Molicel restent pour la partie b.
 - **Preuve avant/après** : chaque moteur × chaque hélice × un choix de batteries, temps de vol et 8 contrôles : 690 606 résultats du catalogue, identiques (script non gardé). Le test figé du 041-11 (270 résultats) passe aussi. Aucune hélice du catalogue ne dépasse 5,3 pouces.
@@ -162,7 +162,7 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 **Fichiers** : `src/catalogue/schema.ts`, `src/domaine/parametres.ts`, `calcul/poussee.ts`, `calcul/temps-vol.ts`, `modele/estimation.ts`, `compatibilite/electrique.ts`, `src/i18n/fr.json`, tests.
 
 ### Réalisation de la partie b (2026-12-26)
-- Branche `feature/041-14b-type-batterie`. Statut : **en revue**.
+- Branche `feature/041-14b-type-batterie`. Statut : **terminée**.
 - **Lecture du type** : `src/domaine/calcul/chimie.ts` (nouveau). `chimieDuBuild` rend le type, ou rien s'il est absent ou inconnu ; `tensionsElement` est la seule à lire le tableau `TENSIONS_ELEMENT_V` de `parametres.ts`.
 - **Notes** : champ facultatif `notes` sur l'estimation, celui que le temps de vol avait déjà. **Le 016 doit afficher les notes de la poussée et celles du temps** ; aucun écran n'est touché ici. Poussée/poids passe à « approchée » sans note, pour ne pas la montrer deux fois.
 - **Part utilisable** : 80 % pour tous les types, donc une seule constante (`CAPACITE_UTILISABLE`), pas une valeur par type.
