@@ -1,6 +1,6 @@
 /** Page « Glossaire » (ticket 058), ouverte depuis Plus et depuis un build, dans la vraie appli. */
 import { router } from 'expo-router';
-import { act, fireEvent, screen, within } from 'expo-router/testing-library';
+import { act, fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
 
 import type { Role } from '@/donnees/types';
@@ -132,6 +132,19 @@ describe('depuis Plus', () => {
     await screen.findByText(fr.reglages.titre);
   });
 
+  it('deux appuis rapides sur la ligne : une seule page, un seul retour du téléphone', async () => {
+    await ouvrirEcran('/plus');
+    const ligne = await bouton(maquette('titre'));
+    await act(async () => {
+      ligne.props.onClick();
+      ligne.props.onClick();
+    });
+    await surPage();
+    await act(async () => router.back());
+    await screen.findByText(fr.reglages.titre);
+    expect(screen.queryByRole('header', { name: maquette('titre') })).toBeNull();
+  });
+
   const TOUTES: Fonction[] = ['calculateur', 'atelier', 'batteries', 'sauvegarde'];
   const COMBINAISONS = Array.from({ length: 16 }, (_, n) => TOUTES.filter((_f, i) => n & (1 << i)));
   it.each(COMBINAISONS.map((visibles) => [visibles.join(' + ') || 'rien', visibles] as const))('version diffusée, visible : %s', async (_, visibles) => {
@@ -206,6 +219,13 @@ describe('depuis un build', () => {
     await surPage();
     await appuyer(fr.cal.nav.pieces);
     expect(await bouton(LIEN)).toBeTruthy();
+  });
+
+  it('adresse d’un build qui n’existe plus : la page se lit, le retour mène aux builds', async () => {
+    const rendu = await ouvrirEcran('/build/disparu/glossaire');
+    await surPage();
+    await appuyer(fr.cal.nav.pieces);
+    await waitFor(() => expect(rendu.getPathname()).toBe('/builds'));
   });
 
   it.each([['vide', {}, 1], ['complet', PIECES, 1], ['complet, police agrandie', PIECES, 2]] as const)('%s : lien après les pièces, avant le résumé', async (_, pieces, police) => {
