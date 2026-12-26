@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-3 (parent P1)
 - Dépend de : **015** (même dépôt, `builds.ts`) et **047** (colonne et format de sauvegarde). **À passer avant 016.**
-- Statut : en revue ; question au PO tranchée le 2026-12-25 (dernière section)
+- Statut : **terminé** (2026-12-26), revue + QA verte, réponses du PO reportées — **Non vérifié sur appareil**
 
 ## But
 Le pilote saisit la poussée de ses moteurs, puis change de moteur, d'hélice ou de batterie : son chiffre ne vaut peut-être plus. Le build n'enregistre que `poussee_saisie_g`, sans dire pour quelles pièces. Ce ticket retient cette information ; le 016 affiche « À vérifier », « La garder » et « La changer ».
@@ -21,7 +21,8 @@ La colonne `build.poussee_saisie_pour`, la migration 002 et le format de sauvega
 - Autre batterie de même S : pas d'avis.
 - Remettre l'ancienne pièce, ou « Annuler » un remplacement : l'avis disparaît seul.
 - S de la batterie corrigé par le pilote (CAT-3) : avis.
-- Moteur, hélice ou batterie non choisi, introuvable, ou batterie sans S connu : pas d'avis, la donnée manquante est déjà signalée. Il vient quand une valeur différente est connue.
+- Moteur, hélice ou batterie non choisi, introuvable, ou batterie sans S connu : **cet élément-là** ne donne pas d'avis, la donnée manquante est déjà signalée. Les autres sont comparés normalement : hélice retirée et moteur changé, l'avis s'affiche.
+- Moteur ou hélice corrigé (CAT-3), ou pièce ajoutée modifiée : pas d'avis, c'est toujours la même pièce. Seul un S de batterie corrigé en donne un.
 - Poussée enregistrée sans empreinte : avis. L'appli ne devine pas.
 - L'avis ne change aucun calcul et n'empêche rien : la poussée saisie reste utilisée.
 
