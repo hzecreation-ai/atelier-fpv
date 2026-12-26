@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : QUAD-4 (parent P3)
 - Dépend de : 020, 024, 004. De préférence après 022 (l'alerte suit un moteur remplacé).
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Savoir quelles batteries vont avec ce quad, sans cacher un danger ni promettre qu'elles conviennent.
