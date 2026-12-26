@@ -46,7 +46,7 @@ Seuils, niveaux et priorité du maximum annoncé inchangés. L'unité dépend du
 | 2 (51 mm) | 1,77 (45 mm) | rouge, en mm | rouge, en mm |
 | 1,22 | 5 pouces | ok, en pouces | ok, en pouces |
 
-Limite acceptée : un châssis dont le vrai maximum tombe entre deux tailles vendues (1,55 pouce, soit 39,4 mm) est lu 40 mm. Aucun châssis du catalogue n'est dans ce cas.
+Limite acceptée (corrigée par le PO au [BUG-019](BUG-019-faux-ok-pieces-saisies.md)) : un dépassement réel de moins de 1 mm entre deux pièces de la même taille vendue n'est pas signalé.
 
 - [x] Les 9 châssis du constat donnent « ok » avec l'hélice de leur taille, écrite des deux façons.
 - [x] Chaque ligne du tableau est testée, tailles écrites comprises.
@@ -81,7 +81,7 @@ Les 3 454 rouges restent rouges. Les 11 388 couples avec un châssis de plus de 
 
 ### Points d'attention
 - Une hélice publiée 1 mm plus grande que le châssis n'est jamais « ok » : vérifié pour chaque mm de 20 à 60, avec un maximum comme avec une taille conseillée.
-- Un écart autour d'une taille vendue n'est plus vu : c'est la règle, à 0,8 mm au plus de chaque côté, soit jusqu'à 1,5 mm entre une hélice et un châssis (corrigé en revue).
+- Un écart autour d'une taille vendue n'est plus vu : c'est la règle, à 0,8 mm au plus de chaque côté, soit jusqu'à 1,5 mm entre une hélice et un châssis (corrigé en revue). Ramené à moins de 1 mm au BUG-019.
 - Rien à voir sur appareil : aucun écran n'affiche encore ces phrases (corrigé en revue).
 
 ## Revue + QA (2026-12-26)
@@ -94,6 +94,6 @@ Les 3 454 rouges restent rouges. Les 11 388 couples avec un châssis de plus de 
 - **Tests existants modifiés** : seulement ce que la règle impose, aucun affaibli.
 - **Test ajouté** : `tests/domaine/whoops-regles-revue.test.ts`, la règle réécrite d'après le PO, comparée pour chaque couple de 0,8 à 2,2 pouces. Contre-épreuves : 3 sur 3 détectées.
 
-Remarque mineure, pour le PO : au centième de pouce, une hélice peut dépasser de 1 à 1,5 mm et être « ok », si les deux tailles tombent autour d'une même taille vendue (châssis 1,19, hélice 1,25 : rouge avant, « ok » maintenant). C'est la règle du PO, mais sa limite écrite ne cite que le châssis de 1,55 pouce. Aucune pièce du catalogue n'est concernée, seulement des pièces saisies.
+Remarque mineure, pour le PO : au centième de pouce, une hélice peut dépasser de 1 à 1,5 mm et être « ok », si les deux tailles tombent autour d'une même taille vendue (châssis 1,19, hélice 1,25 : rouge avant, « ok » maintenant). C'est la règle du PO, mais sa limite écrite ne cite que le châssis de 1,55 pouce. Aucune pièce du catalogue n'est concernée, seulement des pièces saisies. Le PO a refusé cette limite : BUG-019.
 
 Aucun écran n'appelle encore ce contrôle : pas d'essai sur appareil possible.

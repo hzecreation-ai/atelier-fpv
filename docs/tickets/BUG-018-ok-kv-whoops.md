@@ -23,7 +23,7 @@ Il ne regardait pas non plus la taille du moteur : un 0702 avec une 40 mm était
 
 La ligne 32 à 35 mm remplace l'attendu « ok » du BUG-016 pour les moteurs de plus de 25 000 KV.
 
-**B. Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm** : jamais « ok », « non vérifié ». Les alertes ne changent pas. Taille du moteur absente ou illisible : résultat inchangé.
+**B. Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm** : jamais « ok », « non vérifié ». Les alertes ne changent pas. Taille du moteur absente ou illisible : « non vérifié » aussi, depuis le [BUG-019](BUG-019-faux-ok-pieces-saisies.md) (résultat inchangé à l'origine).
 
 **C. Gros moteur avec une petite hélice** : « ok » gardé, il est vrai pour le KV.
 
@@ -54,7 +54,7 @@ Textes exacts : `docs/besoins.md` §7 bis.
 - Tests : `electrique.test.ts`, `catalogue-whoops-041-10.test.ts`, `textes-compatibilite.test.ts`.
 - **Tests existants modifiés**, car la règle change : bornes à 1,38 et 1,77 pouce, trois attendus « ok » du BUG-016, le build témoin de 45 mm en 2S (`catalogue-builds.test.ts`), deux tests de revue du BUG-016 (`kv-whoops-revue.test.ts`) et 11 lignes sur 270 de `reference-avant-041-11.json` (KV de 1,2 pouce en 2S et 3S, de 1,38, 1,77 et 1,8 pouce en 1S, 2S et 3S).
 
-**Taille du moteur** : lue dans le champ `taille`, dont le schéma impose la forme (« 0702 »), pas dans le nom. Dans le catalogue, il manque à cinq moteurs, tous de 5 pouces. Dans « Mes pièces », il est facultatif : un 0702 saisi sans taille garde son « ok » avec une 40 mm.
+**Taille du moteur** : lue dans le champ `taille`, dont le schéma impose la forme (« 0702 »), pas dans le nom. Dans le catalogue, il manque à cinq moteurs, tous de 5 pouces. Dans « Mes pièces », il est facultatif : un 0702 saisi sans taille gardait son « ok » avec une 40 mm, jusqu'au BUG-019.
 
 Comment tester : `npx jest src/domaine/compatibilite tests/domaine/catalogue-whoops tests/i18n/textes-compatibilite`.
 
@@ -105,6 +105,6 @@ Le contrôle hélice et châssis ne change pas (tous les couples comparés).
 - **Tests existants modifiés** : seulement ce que la règle impose, aucun affaibli. Les 11 lignes de référence correspondent aux décisions A et D ; celles de 1,8 pouce comprennent aussi le BUG-016.
 - **Test ajouté** : `tests/domaine/whoops-regles-revue.test.ts`, la règle réécrite d'après le PO, comparée au centième de pouce de 0,8 à 1,81, en 1S à 6S, autour de chaque seuil. Contre-épreuves : 6 sur 6 détectées.
 
-Question au PO (mineur) : un 0702 saisi dans « Mes pièces » sans sa taille garde son « ok » avec une 40 mm. C'est conforme à sa réponse, et la phrase affichée reste vraie, car elle ne parle que du KV. Mais une donnée manquante cache ici une réserve, ce que les règles produit évitent. Proposition : taille absente ou illisible avec une hélice de 36 à 40 mm, afficher « non vérifié » et demander la taille du moteur. Aucun moteur whoop du catalogue n'est concerné.
+Question au PO (mineur) : un 0702 saisi dans « Mes pièces » sans sa taille garde son « ok » avec une 40 mm. C'est conforme à sa réponse, et la phrase affichée reste vraie, car elle ne parle que du KV. Mais une donnée manquante cache ici une réserve, ce que les règles produit évitent. Proposition : taille absente ou illisible avec une hélice de 36 à 40 mm, afficher « non vérifié » et demander la taille du moteur. Aucun moteur whoop du catalogue n'est concerné. Accepté par le PO : BUG-019.
 
 Aucun écran n'appelle encore ce contrôle : pas d'essai sur appareil possible.
