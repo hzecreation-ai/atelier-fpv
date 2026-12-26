@@ -86,6 +86,7 @@ it.each<Ligne>([
   const c = moteur(nom).caracteristiques;
   expect([classes.join(' '), poids]).toEqual([tailles, poids_g]);
   expect([c.courant_max_a ?? null, c.entraxe_mm ?? null, c.s_min ?? null, c.s_max ?? null]).toEqual([courant, entraxe && [entraxe, entraxe], sMin, sMax]);
+  expect(piece(`moteur-${nom}`).nom).toContain(`${c.taille} `);
   const build = quad(nom);
   expect(rapportPousseePoids(build)).toMatchObject({ qualite: 'manquante' });
   expect(tempsVol(build, 'freestyle')).toMatchObject({ explication: { cle: 'cal.temps_vol.repli' } });
