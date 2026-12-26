@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 pendant la revue + QA des BUG-017 et BUG-018.
 - Gravité : mineure, mais ce sont de faux « ok ». N'empêche jamais d'enregistrer.
-- Statut : revue + QA verte (2026-12-26).
+- Statut : **terminé** (2026-12-26), revue + QA verte — **Non vérifié sur appareil**
 
 ## Constat
 1. **Hélice et châssis.** Deux tailles situées de part et d'autre d'une même taille vendue se lisaient pareil. Châssis de 1,19 pouce (30,2 mm), hélice de 1,25 (31,8 mm) : les deux lues 31 mm, donc « ok », malgré 1,5 mm de trop.
