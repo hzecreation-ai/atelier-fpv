@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { importerPhotos } from '@/photos';
 import { replanifierRappels } from '@/rappels';
 import type { EtatsCompares } from '@/sauvegarde/etats';
 import { importerSauvegarde } from '@/sauvegarde/import';
@@ -32,12 +33,14 @@ const premiereEtape = (choix: FichierChoisi): EtapeImport =>
 async function remplacer(fichier: FichierLu): Promise<Bilan> {
   const { analyse, comparaison } = fichier;
   const { photos, donnees } = analyse.sauvegarde;
-  // Photos : ticket 021. D'ici là, aucune n'est rangée sur le téléphone, et le bilan le dit.
-  const cheminsPhotos = new Map(Object.keys(photos).map((quadId) => [quadId, null]));
-  const { etats, infosGardees } = await importerSauvegarde(await ouvrirDonnees(), analyse, {
-    cheminsPhotos,
-    maintenant: new Date().toISOString(),
-    piloteAvertiBaseIllisible: comparaison.situation === 'base_illisible',
+  let photosPerdues = 0;
+  const { etats, infosGardees } = await importerPhotos(photos, async (cheminsPhotos) => {
+    photosPerdues = [...cheminsPhotos.values()].filter((chemin) => chemin === null).length;
+    return importerSauvegarde(await ouvrirDonnees(), analyse, {
+      cheminsPhotos,
+      maintenant: new Date().toISOString(),
+      piloteAvertiBaseIllisible: comparaison.situation === 'base_illisible',
+    });
   });
   // Après la réussite seulement, et même si la page a été fermée entre-temps.
   effacerBrouillons();
@@ -48,7 +51,7 @@ async function remplacer(fichier: FichierLu): Promise<Bilan> {
     fichier,
     etats,
     infosGardees,
-    photosPerdues: cheminsPhotos.size,
+    photosPerdues,
     chargee: donnees.batteries.some(
       ({ id, etat, chargee_depuis }) => chargee_depuis !== null && (gardes.get(id) ?? etat) !== 'retiree',
     ),

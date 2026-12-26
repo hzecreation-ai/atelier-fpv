@@ -111,7 +111,7 @@ Règles :
 - **Préférences du téléphone et brouillons** (ADR 0013) : apparence, filtre du catalogue et saisie en cours d'une pièce sont dans `expo-sqlite/kv-store`, un fichier à part, hors sauvegarde. Un formulaire à bouton « Enregistrer » garde ainsi sa saisie si l'appli est fermée.
 - **Identifiants** : UUID (`expo-crypto`), stables à vie, conservés à l'export/import.
 - **Dates** : texte ISO 8601 en UTC. **Prix** : entiers en centimes d'euro. **Poids** : grammes (décimal, 0,1 g pour les whoops).
-- **Photos** de quad : copiées dans le dossier privé de l'appli, réduites (~1 200 px, JPEG) via `expo-image-manipulator`.
+- **Photos** de quad : copiées dans le dossier privé de l'appli, réduites (1 200 px au plus, JPEG qualité 0,6) via `expo-image-manipulator`, puis débarrassées de toute métadonnée (position comprise) par `src/photos/jpeg.ts`. Chemin relatif en base ; un fichier que la base ne note plus est effacé, au plus tard à l'ouverture suivante (`src/photos`).
 - Tests : les dépôts parlent à une interface `BaseSql` (exécuter, lire, transaction). En test, elle est branchée sur **sql.js** (SQLite compilé en JavaScript, aucune compilation native sous Windows) ; dans l'appli, sur `expo-sqlite`. Mêmes migrations, même SQL.
 
 ---
@@ -240,7 +240,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
 - Pas d'empreinte du contenu : raisons et condition de réexamen dans l'ADR 0006.
 - Taille : 50 millions de caractères au plus. Les données passent d'abord, puis les photos tant qu'elles tiennent ; les autres sont dans `manques`.
 
-- Photos incluses en version réduite (≈ 800 px, ≈ 100 Ko chacune) pour que **le fichier soit vraiment complet** (question au porteur, section 13).
+- Photos incluses en version réduite (1 200 px au plus, JPEG qualité 0,6, ≈ 200 Ko chacune, estimation à mesurer ; ticket 021) pour que **le fichier soit vraiment complet** (question au porteur, section 13).
 - Export : écriture dans le cache, puis **feuille de partage du téléphone** (`expo-sharing`). Deux étapes : préparer le fichier, montrer ce qui y manque, puis partager. Le fichier partagé est gardé une heure, le temps que l'appli choisie finisse de le lire, puis effacé ; après un arrêt brutal, il l'est à la prochaine utilisation (ticket 031a).
 - Import : choix du fichier (`expo-document-picker`), puis :
   1. lecture et **tri complets** (zod) **avant** toute écriture ; autre appli ou fichier illisible dans son ensemble → refus avec un message clair, rien n'est touché. Quelques données abîmées → **import partiel** : champ facultatif vidé, sinon ligne écartée avec celles qui en dépendent, rien de deviné (ticket 011) ; copie illisible d'une pièce de quad vidée, la ligne reste et le poids manque (BUG-013) ;

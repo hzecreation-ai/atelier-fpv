@@ -93,7 +93,7 @@ describe('remplacer', () => {
     const avant = await tables();
     await ouvrirFiche();
     absent(textes.historique.titre);
-    expect(lectures()).toContain('Poids sans batterie, 494,2 g, estimation, Calculé');
+    expect(lectures()).toContain('Calculé, 494,2 g, estimation');
     await appuyer(/^Moteurs, /);
     expect(await screen.findByRole('header', { name: 'XING2 2207 1855KV' })).toBeTruthy();
     expect(screen.getByText('iFlight · Moteurs')).toBeTruthy();
@@ -108,14 +108,14 @@ describe('remplacer', () => {
     await appuyer(/^XING2 2306 1755KV/);
     await surFiche();
     expect(screen.getAllByText(build.remplace.moteur)).toHaveLength(2);
-    expect(lectures()).toEqual(expect.arrayContaining(['Poids sans batterie, 497,8 g, estimation, Calculé', 'Moteurs, XING2 2306 1755KV, 4 × 32,5 grammes']));
+    expect(lectures()).toEqual(expect.arrayContaining(['Calculé, 497,8 g, estimation', 'Moteurs, XING2 2306 1755KV, 4 × 32,5 grammes']));
     expect(lectures().filter((l) => /remplacés, Avant : XING2 2207 1855KV, Après : XING2 2306 1755KV$/.test(l))).toHaveLength(1);
     expect(await historique()).toEqual([['moteur', 'XING2 2207 1855KV', 'XING2 2306 1755KV']]);
     expect(router.canDismiss()).toBe(false);
 
     await annuler();
     expect(await tables()).toEqual(avant);
-    expect(lectures()).toContain('Poids sans batterie, 494,2 g, estimation, Calculé');
+    expect(lectures()).toContain('Calculé, 494,2 g, estimation');
     absent(textes.historique.titre);
     absent(build.remplace.moteur);
   });
@@ -296,11 +296,11 @@ describe('poser et retirer', () => {
     const hote = String((await pieceDe('fc')).instantane.nom);
     expect(screen.getByText(build.doublon.esc.replace('{{piece}}', hote))).toBeTruthy();
     expect(lectures()).toEqual(expect.arrayContaining([expect.stringMatching(/^ESC, BLS 55A.*23,5 grammes$/)]));
-    const [poids] = lectures().filter((l) => l.startsWith('Poids sans batterie'));
+    const [poids] = lectures().filter((l) => l.startsWith('Calculé,'));
     await appuyer(/^Retirer « BLS 55A/);
     await act(async () => {});
     expect(lectures()).toContain(`ESC, Intégré à « ${hote} »`);
-    expect(lectures().filter((l) => l.startsWith('Poids sans batterie'))).not.toEqual([poids]);
+    expect(lectures().filter((l) => l.startsWith('Calculé,'))).not.toEqual([poids]);
     await annuler(RETRAIT);
     expect(screen.getByText(build.doublon.esc.replace('{{piece}}', hote))).toBeTruthy();
     await appuyer(/^Retirer « BLS 55A/);
@@ -328,7 +328,7 @@ describe('pièce illisible', () => {
     expect(screen.queryAllByRole('button', { name: commun.annuler })).toHaveLength(0);
     absent('1 pièce illisible');
     expect(lectures().filter((l) => /VTX remplacé, Avant : pièce illisible, Après : TX Ultra$/.test(l))).toHaveLength(1);
-    expect(lectures()).toContain('Poids sans batterie, 494,2 g, estimation, Calculé');
+    expect(lectures()).toContain('Calculé, 494,2 g, estimation');
   });
 
   it.each(['esc', 'divers'] as const)('%s retiré : sans erreur ni « Annuler »', async (role) => {
@@ -378,7 +378,7 @@ describe('corriger ici', () => {
     await ecrire(perso.champ.prix_moteur, '24,90');
     await appuyer(build.divers.enregistrer);
     await surFiche();
-    expect(lectures()).toEqual(expect.arrayContaining(['Moteurs, XING2 2207 1855KV, 4 × 32,6 grammes', 'Poids sans batterie, 498,2 g, estimation, Calculé']));
+    expect(lectures()).toEqual(expect.arrayContaining(['Moteurs, XING2 2207 1855KV, 4 × 32,6 grammes', 'Calculé, 498,2 g, estimation']));
     expect(lectures().filter((l) => l.startsWith('Prix des pièces, 99,60 €'))).toHaveLength(1);
     expect(await temoins()).toEqual(avant);
     expect(screen.queryAllByRole('button', { name: commun.annuler })).toHaveLength(0);
@@ -395,7 +395,7 @@ describe('corriger ici', () => {
     expect(instantane).not.toHaveProperty('poids_g');
     expect(instantane).toMatchObject({ nom: 'XING2 2207 1855KV', caracteristiques: { kv: 1855 } });
     expect(lectures()).toContain('Moteurs, XING2 2207 1855KV, Donnée manquante');
-    expect(lectures()).toContain('Poids sans batterie, Donnée manquante, Calculé');
+    expect(lectures()).toContain('Calculé, Donnée manquante');
   });
 
   it('saisie en cours : la croix et le bouton du téléphone demandent ; panne : la saisie reste', async () => {
@@ -442,7 +442,7 @@ describe('divers', () => {
     await appuyer(textes.divers.ajouter);
     await surFiche();
     expect(screen.getAllByText(textes.pose.divers)).toHaveLength(2);
-    expect(lectures()).toContain('Poids sans batterie, 499,2 g, estimation, Calculé');
+    expect(lectures()).toContain('Calculé, 499,2 g, estimation');
 
     await appuyer(/^Divers, Sangle/);
     await appuyer(textes.remplacer.divers);
@@ -477,7 +477,7 @@ describe('divers', () => {
     await appuyer(build.divers.enregistrer);
     await surFiche();
     expect((await pieceDe('divers')).instantane).toEqual({ nom: 'Buzzer', prix_centimes: 150 });
-    expect(lectures()).toContain('Poids sans batterie, Donnée manquante, Calculé');
+    expect(lectures()).toContain('Calculé, Donnée manquante');
   });
 
   it('deux exemplaires d’un build : le poids et le prix de l’ensemble ne changent pas en corrigeant le nom', async () => {

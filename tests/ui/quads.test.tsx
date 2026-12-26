@@ -422,7 +422,7 @@ describe('fiche', () => {
     expect(lectures().filter((l) => l.endsWith(`, ${textes.piece.illisible}, Remplacer`))).toHaveLength(1);
     expect(lectures()).toContain('Moteurs, XING2 2207 1855KV, 4 × 31,6 grammes');
     expect(lectures().filter((l) => /^(Poids|Calculé|Prix)/.test(l))).toEqual([
-      'Poids sans batterie, Donnée manquante, Calculé', 'Calculé avec la batterie prévue, Donnée manquante', 'Prix des pièces, Donnée manquante',
+      'Calculé, Donnée manquante', 'Calculé avec la batterie prévue, Donnée manquante', 'Prix des pièces, Donnée manquante',
     ]);
     absent(/€/);
     absent(textes.prix.manquant);
