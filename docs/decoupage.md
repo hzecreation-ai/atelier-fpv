@@ -197,6 +197,9 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **051 — Un double appui n'annule plus ce qui vient d'être fait** (S) — Écran : non
 - Délai d'une seconde sur « Annuler » dans toute l'appli. Dépend de : 026. **Avant le 022.** Fiche : `docs/tickets/051-delai-annuler.md`.
 
+**052 — Un ancien rappel ne parle plus d'une batterie écartée** (S) — Écran : non
+- US : BAT-5. Dépend de : 027b. **À terminer avant toute version diffusée aux pilotes** (PO, 2026-12-26). Fiche : `docs/tickets/052-rappels-perimes.md`.
+
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
 - Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 
