@@ -58,7 +58,7 @@ export const quantiteDe = (role: CategoriePiece) => (role === 'moteur' || role =
  * Nombre de pièces à bord. Un fichier modifié à la main peut contenir deux batteries : l'écran le montre.
  * Pour les moteurs et les hélices, la quantité enregistrée est ignorée, comme dans les calculs.
  */
-export const nombreDe = ({ role, quantite }: LigneBuildPiece) =>
+export const nombreDe = ({ role, quantite }: Pick<LigneBuildPiece, 'role' | 'quantite'>) =>
   role === 'moteur' || role === 'helice' ? NOMBRE_MOTEURS : quantite;
 
 /** Poids d'un divers, quantité comprise : c'est « le poids de l'ensemble ». Arrondi au milligramme. */

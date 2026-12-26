@@ -1,0 +1,178 @@
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+
+import { useEcriture } from '@/ui/builds/useBuild';
+import { useEncoreOuvert } from '@/ui/builds/useFermer';
+import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
+import { Champ } from '@/ui/composants/Champ';
+import { Ecran } from '@/ui/composants/Ecran';
+import { Groupe, SuiteGroupe } from '@/ui/composants/Groupe';
+import { Lien } from '@/ui/composants/Lien';
+import { MessageChamp } from '@/ui/composants/MessageChamp';
+import { Texte } from '@/ui/composants/Texte';
+import { useConfirmation } from '@/ui/Confirmation';
+import { preparerFiche, texteConstruit } from '@/ui/quads/fiche';
+import { MenuQuad } from '@/ui/quads/MenuQuad';
+import { lienNotes, LISTE_QUADS } from '@/ui/quads/navigation';
+import { lireQuad, modifierQuad, supprimerQuad, type QuadAvecPieces } from '@/ui/quads/quads';
+import { RangMonte } from '@/ui/quads/RangMonte';
+import { PoidsAvecBatterie, PoidsSansBatterie, PrixPieces } from '@/ui/quads/Totaux';
+import { useLecture } from '@/ui/quads/useLecture';
+import { ESPACES } from '@/ui/theme';
+import { useRetour } from '@/ui/useRetour';
+
+/** Fiche d'un quad (QUAD-1) : ses propres copies des pièces. Ni poussée/poids, ni temps de vol, ni alertes. */
+export default function FicheQuad() {
+  const { t } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const retourner = useRetour(LISTE_QUADS);
+  const { etat, relire } = useLecture(useCallback(() => lireQuad(id), [id]));
+  const retour = <BoutonNavigation icone="chevron-left" texte={t('atelier.liste.titre')} onPress={retourner} />;
+  if (typeof etat !== 'object') {
+    return (
+      <Ecran sansOnglets retour={retour}>
+        {etat === 'erreur' && <ErreurLecture cle="quad.erreur" onReessayer={() => void relire()} />}
+      </Ecran>
+    );
+  }
+  // Supprimé, ou lien périmé.
+  if (!etat.lu) return <Redirect href={LISTE_QUADS} />;
+  return <Contenu {...etat.lu} retour={retour} relire={relire} />;
+}
+
+interface Props extends QuadAvecPieces {
+  retour: ReactNode;
+  relire: () => Promise<void>;
+}
+
+function Contenu({ quad, lecture, retour, relire }: Props) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const encoreOuvert = useEncoreOuvert();
+  const { echec, ecrire } = useEcriture();
+  /** Nom en cours de saisie. */
+  const [saisieNom, setSaisieNom] = useState<string>();
+  const { id, nom, notes } = quad;
+  const { pieces, illisibles, totaux } = useMemo(() => preparerFiche(quad, lecture), [quad, lecture]);
+  useGarderNom(id, nom, saisieNom);
+
+  const finirNom = () => {
+    const choisi = saisieNom?.trim();
+    if (!choisi) return; // le champ reste, avec son message
+    if (choisi === nom) return setSaisieNom(undefined);
+    void ecrire(async () => {
+      await modifierQuad(id, { nom: choisi });
+      await relire();
+      setSaisieNom(undefined);
+    });
+  };
+  const changerDate = async (jour: string) => {
+    try {
+      await modifierQuad(id, { date_construction: jour || null });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const supprimer = () =>
+    void ecrire(
+      () => supprimerQuad(id),
+      () => {
+        if (encoreOuvert()) router.dismissTo(LISTE_QUADS);
+      },
+    );
+
+  return (
+    <Ecran
+      sansOnglets
+      retour={retour}
+      action={
+        <MenuQuad
+          nom={nom}
+          date={quad.date_construction ?? ''}
+          onRenommer={() => setSaisieNom(nom)}
+          onChangerDate={changerDate}
+          onSupprimer={supprimer}
+        />
+      }
+      pied={echec ? <MessageChamp texte={t('commun.erreur_enregistrement')} /> : undefined}
+    >
+      <View style={styles.entete}>
+        {saisieNom === undefined ? (
+          <Texte variante="titre" accessibilityRole="header">
+            {nom}
+          </Texte>
+        ) : (
+          <Champ
+            libelle={t('quad.champ.nom')}
+            valeur={saisieNom}
+            onChangeValeur={setSaisieNom}
+            onFinSaisie={finirNom}
+            erreur={saisieNom.trim() === '' ? t('quad.nom_manquant') : undefined}
+            actifAuDepart
+          />
+        )}
+        <Texte couleur="texte2">{texteConstruit(t, quad)}</Texte>
+      </View>
+      <Groupe>
+        <PoidsSansBatterie poids={totaux?.poids} detail={t('quad.poids.calcule')} />
+        <SuiteGroupe>
+          <PoidsAvecBatterie poids={totaux?.poids} />
+        </SuiteGroupe>
+        <SuiteGroupe>
+          <PrixPieces prix={totaux?.prix} />
+        </SuiteGroupe>
+      </Groupe>
+      <View>
+        <TitreSection texte={t('quad.pieces.titre')} />
+        {illisibles > 0 && (
+          <View style={styles.avis}>
+            <MessageChamp avertissement texte={t('quad.pieces.illisibles', { count: illisibles })} />
+            <Texte>{t('quad.pieces.illisibles.aide', { count: illisibles })}</Texte>
+          </View>
+        )}
+        {pieces.map((rang, index) => (
+          <RangMonte key={rang.cle} rang={rang} filet={index > 0} />
+        ))}
+      </View>
+      <View style={styles.entete}>
+        <TitreSection texte={t('quad.notes.titre')} />
+        {notes !== null && <Texte>{notes}</Texte>}
+        <Lien
+          bouton
+          texte={t(notes === null ? 'quad.notes.ajouter' : 'quad.notes.modifier')}
+          onPress={() => router.push(lienNotes(id))}
+        />
+      </View>
+    </Ecran>
+  );
+}
+
+const TitreSection = ({ texte }: { texte: string }) => (
+  <Texte variante="titreSection" accessibilityRole="header">
+    {texte}
+  </Texte>
+);
+
+/** En quittant la fiche, garde un nom en cours de saisie ; un nom vide laisse l'ancien. */
+function useGarderNom(id: string, nom: string, saisie: string | undefined) {
+  const { t } = useTranslation();
+  const confirmer = useConfirmation();
+  const quitter = useRef(() => {});
+  useEffect(() => {
+    quitter.current = () => {
+      const choisi = saisie?.trim();
+      if (!choisi || choisi === nom) return;
+      modifierQuad(id, { nom: choisi }).catch(() => confirmer(t('commun.erreur_enregistrement')));
+    };
+  });
+  useEffect(() => () => quitter.current(), []);
+}
+
+const styles = StyleSheet.create({
+  entete: { gap: ESPACES.esp1 },
+  avis: { gap: ESPACES.esp2, marginVertical: ESPACES.esp2 },
+});

@@ -1,10 +1,11 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useMemo, useRef, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, StyleSheet, View, type ScrollView, type Text } from 'react-native';
 
 import type { StyleVol } from '@/domaine/parametres';
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { estVisible } from '@/fonctions';
 import { garderPoussee } from '@/pieces';
 import { BlocCompatibilite, RappelCompatibilite } from '@/ui/builds/BlocCompatibilite';
 import { BlocRapport, PousseeSaisie } from '@/ui/builds/BlocRapport';
@@ -12,17 +13,18 @@ import { BlocTemps } from '@/ui/builds/BlocTemps';
 import { BlocPoids, BlocPrix } from '@/ui/builds/BlocTotal';
 import { preparerCompatibilite } from '@/ui/builds/compatibilite';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
-import { lienBuild, lienChoisirCompare, lienOrigine, lienPoussee } from '@/ui/builds/navigation';
+import { lienBuild, lienChoisirCompare, lienOrigine, lienPoussee, lienValider } from '@/ui/builds/navigation';
 import { calculerResultats } from '@/ui/builds/resultats';
 import { useBuild, useEcriture, type BuildOuvert } from '@/ui/builds/useBuild';
 import { Bouton } from '@/ui/composants/Bouton';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
-import { Groupe } from '@/ui/composants/Groupe';
+import { Groupe, SuiteGroupe } from '@/ui/composants/Groupe';
 import { Lien } from '@/ui/composants/Lien';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
-import { ESPACES, FILET, stylesParApparence, useStyles } from '@/ui/theme';
+import { ESPACES } from '@/ui/theme';
+import { useRetour } from '@/ui/useRetour';
 
 /** Résultats d'un build : des estimations, recalculées à chaque changement. */
 export default function ResultatsBuild() {
@@ -31,32 +33,55 @@ export default function ResultatsBuild() {
   const router = useRouter();
   // Aux pièces de ce build, même ouvert depuis une comparaison ; le bouton du téléphone, lui, y ramène.
   const retourner = () => router.dismissTo(lienBuild(id));
-  const retour = <BoutonNavigation icone="chevron-left" texte={t('cal.nav.pieces')} onPress={retourner} />;
+  // « Voir les alertes » : retour à la validation, où le nom et la date sont peut-être déjà saisis.
+  const alertes = useLocalSearchParams<{ alertes?: string }>().alertes !== undefined;
+  const revenir = useRetour(lienBuild(id));
+  const retour = (
+    <BoutonNavigation
+      icone="chevron-left"
+      texte={t(alertes ? 'cal.nav.retour' : 'cal.nav.pieces')}
+      onPress={alertes ? revenir : retourner}
+    />
+  );
   return (
     <EcranBuild retour={retour}>
-      {(ouvert) => <Contenu {...ouvert} retour={retour} retourner={retourner} />}
+      {(ouvert) => <Contenu {...ouvert} retour={retour} retourner={retourner} alertes={alertes} />}
     </EcranBuild>
   );
 }
 
-function Contenu({ ligneBuild, pret, retour, retourner }: BuildOuvert & { retour: ReactNode; retourner: () => void }) {
+interface Props extends BuildOuvert {
+  retour: ReactNode;
+  retourner: () => void;
+  /** Ouvre l'écran à « Compatibilité ». */
+  alertes: boolean;
+}
+
+function Contenu({ ligneBuild, pret, retour, retourner, alertes }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
+  const navigation = useNavigation();
   const { id, relire } = useBuild();
   const { echec, ecrire } = useEcriture();
   const resultats = useMemo(() => calculerResultats(pret), [pret]);
-  const { vide, rapport, poids, prix, affichageTemps, piecesAChoisir } = resultats;
+  const { vide, rapport, poids, prix, affichageTemps, piecesAChoisir, saisieUtile } = resultats;
   const compatibilite = useMemo(() => preparerCompatibilite(pret), [pret]);
   const style = pret.build.style_vol;
 
   const defilement = useRef<ComponentRef<typeof ScrollView>>(null);
   const titreCompatibilite = useRef<ComponentRef<typeof Text>>(null);
-  const hautCompatibilite = useRef(0);
+  const hautCompatibilite = useRef<number>(undefined);
   const allerCompatibilite = () => {
-    defilement.current?.scrollTo({ y: hautCompatibilite.current });
+    defilement.current?.scrollTo({ y: hautCompatibilite.current ?? 0, ...(alertes && { animated: false }) });
     if (titreCompatibilite.current) AccessibilityInfo.sendAccessibilityEvent(titreCompatibilite.current, 'focus');
   };
 
+  /** Une validation déjà ouverte garde sa saisie : y revenir plutôt qu'en ouvrir une seconde. */
+  const valider = () => {
+    const ouverte = navigation.getState()?.routes.some(({ name }) => name === 'valider');
+    if (ouverte) router.dismissTo(lienValider(id));
+    else router.push(lienValider(id));
+  };
   const saisir = () => router.push(lienPoussee(id));
   const garder = () =>
     void ecrire(async () => {
@@ -102,12 +127,12 @@ function Contenu({ ligneBuild, pret, retour, retourner }: BuildOuvert & { retour
           <View style={styles.chiffres}>
             <Groupe>
               <BlocTemps affichage={affichageTemps} style={style} onChangeStyle={changerStyle} />
-              <Suite>
+              <SuiteGroupe>
                 <BlocPoids poids={poids} />
-              </Suite>
-              <Suite>
+              </SuiteGroupe>
+              <SuiteGroupe>
                 <BlocPrix prix={prix} seul={piecesAChoisir} />
-              </Suite>
+              </SuiteGroupe>
             </Groupe>
             {avecChiffre && <Lien bouton texte={t('cal.lien.origine')} onPress={() => router.push(lienOrigine(id))} />}
           </View>
@@ -115,30 +140,26 @@ function Contenu({ ligneBuild, pret, retour, retourner }: BuildOuvert & { retour
             compatibilite={compatibilite}
             refTitre={titreCompatibilite}
             onLayout={({ nativeEvent }) => {
+              const premier = hautCompatibilite.current === undefined;
               hautCompatibilite.current = nativeEvent.layout.y;
+              if (alertes && premier) allerCompatibilite();
             }}
           />
-          <Bouton variante="secondaire" texte={t('build.comparer')} onPress={() => router.push(lienChoisirCompare(id))} />
+          <View style={styles.actions}>
+            {estVisible('atelier') && (
+              <Bouton
+                // Un seul bouton principal : tant que le rapport manque, c'est celui qui permet de l'obtenir.
+                variante={rapport.valeur === undefined && (piecesAChoisir || saisieUtile) ? 'secondaire' : 'principal'}
+                texte={t('cal.bouton.valider_quad')}
+                onPress={valider}
+              />
+            )}
+            <Bouton variante="secondaire" texte={t('build.comparer')} onPress={() => router.push(lienChoisirCompare(id))} />
+          </View>
         </>
       )}
     </Ecran>
   );
 }
 
-/** Bloc suivant du groupe, sous un filet. */
-function Suite({ children }: { children: ReactNode }) {
-  return <View style={useStyles(STYLES).suite}>{children}</View>;
-}
-
-const styles = StyleSheet.create({ vide: { gap: ESPACES.esp4 }, chiffres: { gap: ESPACES.esp2 } });
-
-const STYLES = stylesParApparence(({ couleurs }) =>
-  StyleSheet.create({
-    suite: {
-      marginTop: ESPACES.esp4,
-      paddingTop: ESPACES.esp4,
-      borderTopWidth: FILET,
-      borderTopColor: couleurs.trait,
-    },
-  }),
-);
+const styles = StyleSheet.create({ vide: { gap: ESPACES.esp4 }, chiffres: { gap: ESPACES.esp2 }, actions: { gap: ESPACES.esp3 } });

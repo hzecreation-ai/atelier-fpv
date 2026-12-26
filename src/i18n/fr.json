@@ -24,7 +24,8 @@
       "retour": "Retour"
     },
     "bouton": {
-      "choisir_pieces": "Choisir les pièces"
+      "choisir_pieces": "Choisir les pièces",
+      "valider_quad": "Valider en quad"
     },
     "resume_compo": {
       "poids": "Avec batterie"
@@ -832,6 +833,75 @@
     "liste": {
       "titre": "Atelier",
       "vide": "Quand un build est prêt, valide-le en quad : tu retrouveras ici sa fiche, avec ses pièces et son historique."
+    }
+  },
+  "quad": {
+    "erreur": "Impossible d'afficher tes quads. Réessaie.",
+    "cree": "Fiche quad créée",
+    "champ": {
+      "nom": "Nom du quad",
+      "date": "Date de construction"
+    },
+    "nom_n": "{{nom}} ({{n}})",
+    "nom_manquant": "Donne un nom à ton quad.",
+    "date.future": "Choisis une date passée ou celle d'aujourd'hui.",
+    "construit_le": "Construit le {{date}}",
+    "date_inconnue": "Date non renseignée",
+    "valider": {
+      "aide": "La fiche garde une copie des pièces. Ton build reste disponible pour d'autres essais.",
+      "incomplet": "Tu pourras compléter la fiche plus tard.",
+      "vide": "Aucune pièce choisie",
+      "introuvable.titre": "À régler avant de créer la fiche",
+      "introuvable_one": "L'appli ne retrouve plus cette pièce : {{roles}}. Sans ses données, le poids et le prix de ta fiche seraient faux. Choisis-en une autre, ou retire-la de ton build.",
+      "introuvable_other": "L'appli ne retrouve plus ces pièces : {{roles}}. Sans leurs données, le poids et le prix de ta fiche seraient faux. Choisis-en d'autres, ou retire-les de ton build.",
+      "introuvable.retirer": "Retirer du build",
+      "alertes": "Une alerte n'empêche pas de créer la fiche. Vérifie-la avant de monter tes pièces ou de voler.",
+      "non_verifie": "Un contrôle non vérifié n'est pas un OK. Vérifie-le avant de monter tes pièces ou de voler.",
+      "voir_alertes": "Voir les alertes",
+      "creer": "Créer la fiche quad"
+    },
+    "liste": {
+      "voir_builds": "Voir mes builds",
+      "ajouter": "Ajouter un quad depuis un build",
+      "poids_manquant": "Poids : donnée manquante"
+    },
+    "poids": {
+      "titre": "Poids sans batterie",
+      "calcule": "Calculé",
+      "calcule_avec": "Calculé avec la batterie prévue",
+      "non_comptes_one": "Non compté : {{roles}}",
+      "non_comptes_other": "Non comptés : {{roles}}"
+    },
+    "prix": {
+      "titre": "Prix des pièces",
+      "manquant": "Aucun prix connu pour ce quad."
+    },
+    "pieces": {
+      "titre": "Pièces",
+      "illisibles_one": "{{count, number}} pièce illisible",
+      "illisibles_other": "{{count, number}} pièces illisibles",
+      "illisibles.aide_one": "Ses données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-la pour les retrouver.",
+      "illisibles.aide_other": "Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-les pour les retrouver."
+    },
+    "role": {
+      "batterie": "Batterie prévue",
+      "vide": "Aucune pièce sur cette fiche"
+    },
+    "piece": {
+      "illisible": "Pièce illisible"
+    },
+    "notes": {
+      "titre": "Notes",
+      "ajouter": "Ajouter une note",
+      "modifier": "Modifier les notes"
+    },
+    "menu": {
+      "date": "Modifier la date",
+      "supprimer": "Supprimer",
+      "a11y": "Autres actions sur ce quad"
+    },
+    "supprimer": {
+      "question": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds et tes batteries restent. Les cycles faits avec ce quad comptent toujours, mais sans son nom."
     }
   },
   "plus": {

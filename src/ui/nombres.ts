@@ -68,6 +68,16 @@ export function formaterDateCourte(instant: string): string {
 export const formaterDate = (jour: string) =>
   insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour)));
 
+/** « 25 déc. 2026 », d'après une date AAAA-MM-JJ ; `undefined` si elle est illisible. */
+export function formaterDateAbregee(jour: string): string | undefined {
+  const date = new Date(jour);
+  if (Number.isNaN(date.getTime())) return undefined;
+  const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
+  const texte = new Intl.DateTimeFormat(i18n.language, options).format(date).replace(/^1(?=\s)/, '1er');
+  // Assez courte pour ne jamais être coupée.
+  return texte.replace(/\s/g, '\u00A0');
+}
+
 /** Jour du calendrier du téléphone, en AAAA-MM-JJ, et l'inverse. */
 export const ecrireJour = (date: Date) =>
   [String(date.getFullYear()).padStart(4, '0'), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');

@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-7, QUAD-1 (parent P2)
 - Dépend de : **020a** (build vers quad, sans écran, en développement), 015. « Voir les alertes » demande le 017.
-- Statut : à faire
+- Statut : en revue
 
 ## But
 Passer du projet au vrai quad sans ressaisir, puis retrouver ses pièces, son poids et son prix.
@@ -71,3 +71,43 @@ Ceux du §7 de la maquette, mot pour mot. Dans ce ticket, `quad.prix.manquant` s
 
 ## Hors périmètre
 Créer un quad sans build, dupliquer un quad, archiver, rouvrir un quad en build, garder les alertes du jour, partage.
+
+## Réalisation (2026-12-26)
+
+**Non vérifié sur appareil.** Essai sur le Galaxy S25 Ultra à faire avant la PR.
+
+### Ce qui est fait
+- « Valider en quad » dans le menu « … » du build et en bas des résultats. L'écran relit le build et crée la fiche dans une seule transaction (`validerBuild`) : une fiche entière, ou rien.
+- Pièces introuvables ou illisibles : nommées en haut, avec « Choisir » et « Retirer du build » (avec « Annuler »). Le nom et la date déjà saisis restent.
+- Liste des quads et fiche : poids, prix, pièces, notes, renommer, modifier la date, supprimer. Une pièce illisible enlève tous les totaux.
+- Suppression définitive (D28) : `depots.quads.supprimer` n'archive plus. Les cycles restent, sans quad. Architecture et tests du 009 mis à jour.
+- Ni schéma, ni format de sauvegarde, ni bibliothèque changés. Saisie de la date : `ChampDate`, déjà utilisé pour les batteries (`@react-native-community/datetimepicker`, compatible Expo Go).
+
+### Fichiers
+- Écrans : `app/build/[id]/valider.tsx`, `app/(onglets)/atelier.tsx`, `app/quad/[id]/index.tsx` et `notes.tsx`.
+- Logique : `src/quads/validation.ts`, `src/donnees/depots/quads.ts`, `src/ui/quads/`.
+- Partagés, touchés au minimum : `app/_layout.tsx`, `fr.json`, `EtatVide` (mention « pas encore disponible » retirée), `Groupe` (`SuiteGroupe`, venu des résultats), `useFermer` (revient à la validation si le choix en vient), `MenuBuild`, `resultats.tsx`. `Bouton` et `BoutonNavigation` inchangés.
+
+### Comment tester
+Composer un build, « Valider en quad », créer la fiche ; revenir à la liste. Puis : changer une pièce du build et relire la fiche ; écrire une note et quitter aussitôt ; supprimer la fiche.
+
+### Vérifications
+169 suites, 7 095 tests verts ; types, lint, expo-doctor, export Android + iOS verts. Contre-épreuve : 10 défauts introduits un par un, chacun fait échouer un test. Captures nuit et terrain à 412, 360, 320, et police × 2 à 412 et 320 : aucune coupure sur ces écrans.
+
+### Points d'attention pour la revue
+- Le style de vol du build est copié dans le quad ; il n'est montré nulle part.
+- L'onglet Atelier reste caché en version diffusée, jusqu'au 023.
+- Une batterie illisible enlève aussi le poids sans batterie : l'avis dit que le poids ne peut pas être calculé.
+- « Voir les alertes » ouvre les résultats à « Compatibilité » ; leur retour ramène à la validation.
+- À vérifier sur appareil : clavier et champ des notes, calendrier, défilement vers « Compatibilité », TalkBack.
+
+### Textes et écarts, pour le PO
+1. Suppression échouée : `commun.erreur_enregistrement` en attendant, qui parle de saisies. Proposition : `quad.supprimer.echec` « La fiche de « {nom} » n'a pas pu être supprimée. Rien n'a été effacé : réessaie. »
+2. L'avis d'une pièce illisible dit « Remplace-la », impossible avant le 022. Proposition : garder, l'atelier est caché d'ici là.
+3. « Effacer la date » reprend `bat.ajout.achat_effacer` et « Renommer » `build.menu.renommer`. Proposition : garder.
+4. Date : une ligne qui ouvre le calendrier, comme pour les batteries, et non un champ encadré. Proposition : garder.
+5. Notes sur un écran à part, pour que le champ reste visible au-dessus du clavier. Proposition : garder.
+6. Question de suppression : « Annuler » reste le bouton principal, comme ailleurs dans l'appli ; la planche montre deux boutons neutres. Proposition : garder.
+7. Résultats : « Valider en quad » passe en second plan quand « Choisir les pièces » ou la saisie de la poussée est déjà le bouton principal. Proposition : garder.
+8. Contrôles non vérifiés seuls : pas de lien vers eux. Proposition : « Voir les contrôles ».
+9. Après « Retirer du build », deux boutons « Annuler » à l'écran : la croix et la confirmation. Proposition : lecture « Annuler le retrait » pour la confirmation.

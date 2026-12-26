@@ -52,17 +52,6 @@ describe('onglets', () => {
     expect(screen.getByRole('header', { name: 'Batteries' })).toBeTruthy();
   });
 
-  it.each([
-    ['Atelier', fr.atelier.liste],
-  ])('%s : titre, état vide et « pas encore disponible », sans bouton « Ajouter »', async (nom, textes) => {
-    await lancerAppli();
-    await appuyer('tab', nom);
-    expect(await screen.findByRole('header', { name: textes.titre })).toBeTruthy();
-    expect(screen.getByText(textes.vide)).toBeTruthy();
-    expect(screen.getByText(fr.commun.pas_encore_disponible)).toBeTruthy();
-    expect(screen.queryAllByRole('button')).toHaveLength(0);
-  });
-
   it('version diffusée, aucune fonction visible : seul « Plus », et l’appli s’ouvre dessus', async () => {
     simulerVersionDiffusee();
     await lancerAppli();
