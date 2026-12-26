@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, pendant la seconde passe du 020.
 - Gravité : mineure. **Priorité basse.** Six secondes, et seulement si le bouton tient sur deux lignes (petit écran, police très agrandie). Le geste marche toujours.
-- Statut : en revue
+- Statut : revue et QA vertes ; essai sur appareil à faire
 
 ## Reproduire
 Écran de 320, police × 2, build avec deux pièces introuvables.
@@ -32,3 +32,15 @@ Redéclarer la hauteur quand l'écran revient au premier plan (`useFocusEffect`)
 - Avec le 051 : 187 suites, 7 700 tests verts ; types, lint, export Android + iOS verts.
 
 **Reste, hors de ce bug** : en police agrandie, « Voir les résultats » du build n'est plus fixe, il suit la liste. En bas de liste, à 320 en police × 2, la confirmation en couvre encore le haut, avec ou sans retour. Même remède que pour la validation, si le PO le veut.
+
+## Revue + QA (2026-12-26, avec le 051, sur 9657054)
+**Verdict : vert.** **Non vérifié sur appareil.** Chiffres et contre-épreuves : voir le 051.
+
+- Hauteur donnée, retirée sous un autre écran, puis rendue au retour : build, pièce à choisir, batterie, ajout d'une batterie, planche QR, scanner. Notes du quad et choix de comparaison : au-dessus de leur message d'échec.
+- Onglets : toujours juste au-dessus d'eux. La hauteur d'une liste ne suit pas sur l'écran ouvert ensuite.
+- Test de la première revue repassé en `it`, sans autre changement.
+- Planches du développeur regardées en entier. Planche QR, notes et comparaison capturées en plus, à 412 et à 320 police × 2 : rien de coupé. Trois de ces captures ont des couleurs faussées par le navigateur : seules les places comptent. Scanner : vérifié par test, sans capture.
+
+**Déjà connu, inchangé** : dans l'onglet Builds, la confirmation couvre « Nouveau build » si l'on revient aussitôt à la liste (noté dans le 015).
+
+Le reste signalé plus haut a sa fiche : BUG-026.
