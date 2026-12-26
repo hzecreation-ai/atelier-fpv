@@ -56,8 +56,11 @@ function lireCopie({ role, quantite, instantane }: LigneQuadPiece): LigneBuild {
   if (role === 'divers') {
     if (!lisible) return LIGNE_ILLISIBLE;
     const { nom, poids_g, prix_centimes } = instantane;
+    // Copie vide : ce que la sauvegarde laisse d'une copie abîmée (BUG-013). Le divers avait peut-être un prix :
+    // `null` le dit inconnu, `undefined` dirait qu'il n'en a pas.
+    const sansPrix = Object.keys(instantane).length === 0 ? null : undefined;
     // Le moteur vérifie ces valeurs avant de s'en servir.
-    return { role, quantite, libelle_divers: nom, poids_divers_g: poids_g, prix_divers_centimes: prix_centimes ?? undefined } as LigneBuild;
+    return { role, quantite, libelle_divers: nom, poids_divers_g: poids_g, prix_divers_centimes: prix_centimes ?? sansPrix } as LigneBuild;
   }
   // Pièce illisible : la ligne reste, sans pièce. Sinon, une carte qui intègre ce rôle serait lue à sa place.
   return { role, quantite, piece: lisible ? { ...instantane, categorie: role } : undefined } as LigneBuild;

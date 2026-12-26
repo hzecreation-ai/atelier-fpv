@@ -188,9 +188,16 @@ describe('liens cassés en cascade', () => {
     expect(pertes).toEqual({ [table]: 1 });
   });
 
-  it.each(['buildPieces', 'quadPieces'] as const)('%s vers une pièce ajoutée absente : ligne écartée', (table) => {
-    const { pertes } = analyserApres((d) => Object.assign(d[table][1], { ref_type: 'perso', ref_id: 'absente' }));
-    expect(pertes).toEqual({ [table]: 1 });
+  it('build vers une pièce ajoutée absente : ligne écartée, il n’en a pas de copie', () => {
+    const { pertes } = analyserApres((d) => Object.assign(d.buildPieces[1], { ref_type: 'perso', ref_id: 'absente' }));
+    expect(pertes).toEqual({ buildPieces: 1 });
+  });
+
+  it('quad vers une pièce ajoutée absente : ligne gardée telle quelle, rien à signaler (BUG-014)', () => {
+    const absente = { ref_type: 'perso', ref_id: 'absente' } as const;
+    const { trouves, donnees } = analyserApres((d) => Object.assign(d.quadPieces[1], absente));
+    expect(trouves).toEqual([]);
+    expect(donnees.quadPieces).toEqual(D.quadPieces.map((l, i) => (i === 1 ? { ...l, ...absente } : l)));
   });
 
   it('pièce du catalogue inconnue : acceptée, elle peut venir d’un catalogue plus récent', () => {

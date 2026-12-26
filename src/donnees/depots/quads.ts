@@ -156,7 +156,7 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
   }
 
   async function remettrePiece(tx: BaseSql, { ligne, place }: PieceBrute) {
-    if (ligne.ref_type === 'perso') await exigerExistence(tx, TABLES.piecePerso, ligne.ref_id as string);
+    // La pièce d'origine peut ne plus exister dans « Mes pièces » : la copie suffit (BUG-014).
     // Le rang n'a pu être repris, par un autre quad, que si cette pièce avait le plus grand : un nouveau
     // rang la remet alors aussi en dernier dans son quad.
     const prise = await tx.lire('SELECT 1 FROM quad_piece WHERE rowid = ?', [place]);

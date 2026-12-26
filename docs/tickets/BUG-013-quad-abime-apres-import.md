@@ -26,7 +26,7 @@ Garder la ligne avec son rôle et une copie vide `{}` au lieu de l'écarter : `q
 ## Réalisation (2026-12-26)
 - `src/sauvegarde/tri.ts` : une copie illisible devient `{}`. La ligne garde son rôle, sa référence et sa quantité ; le manque est noté `champ_vide` au lieu de `ligne_ecartee`, à l'export comme à l'import. Format, base et fichiers de référence inchangés.
 - Après l'import, le poids manque et le prix est incomplet. Pièce remplacée : le poids redevient complet. Un second export ne note plus de manque, mais la ligne reste vide et le quad incomplet.
-- Un divers à la copie illisible rend le poids manquant ; le prix, lui, ne compte jamais les divers et le dit à part.
+- Un divers à la copie illisible rend le poids manquant ; le prix ne comptait alors pas les divers. Depuis le 049 il les compte, et devient incomplet aussi (BUG-014).
 - Comparaison du 031b inchangée : copie illisible ici, une perte ; copie vide des deux côtés, aucune.
 
 ### Comment tester

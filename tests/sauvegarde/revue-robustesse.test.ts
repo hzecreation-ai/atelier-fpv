@@ -294,9 +294,8 @@ function controlerPertes(fichier: FichierBrut) {
   for (const t of ['quadPieces', 'quadHistorique', 'cycles', 'batteriesQuads'] as const) lien(t, 'quad_id', 'quads');
   for (const t of ['cycles', 'batteriesQuads', 'resistancesInternes', 'evenementsBatteries'] as const) lien(t, 'batterie_id', 'batteries');
   const perso = ids('piecesPerso');
-  for (const t of ['buildPieces', 'quadPieces'] as const) {
-    verifierEgal(gardees[t].filter((l) => l.ref_type === 'perso' && !perso.has(l.ref_id)), []);
-  }
+  // Pas `quadPieces` : sa copie suffit, la pièce d'origine peut manquer (BUG-014).
+  verifierEgal(gardees.buildPieces.filter((l) => l.ref_type === 'perso' && !perso.has(l.ref_id)), []);
   return analyse;
 }
 

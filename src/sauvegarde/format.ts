@@ -210,10 +210,9 @@ export const RENVOIS: Readonly<
     { colonne: 'ref_id', cible: 'piecesPerso', perso: true },
   ],
   quads: [{ colonne: 'build_origine_id', cible: 'builds' }],
-  quadPieces: [
-    { colonne: 'quad_id', cible: 'quads' },
-    { colonne: 'ref_id', cible: 'piecesPerso', perso: true },
-  ],
+  // Pas de renvoi sur `ref_id` : la copie suffit au quad. Écartée avec sa pièce ajoutée, la ligne laisserait
+  // un poids trop faible se dire complet (BUG-014). Un build n'a pas de copie, il a besoin de la pièce.
+  quadPieces: [{ colonne: 'quad_id', cible: 'quads' }],
   quadHistorique: [{ colonne: 'quad_id', cible: 'quads' }],
   cycles: [
     { colonne: 'batterie_id', cible: 'batteries' },

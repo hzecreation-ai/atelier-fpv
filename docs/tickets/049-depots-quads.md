@@ -100,7 +100,7 @@ La section « Technique » excluait `src/quads`. Ces deux points y touchent, ave
 
 ### Points d'attention
 - Une copie lisible mais inutilisable (sans nom, ou d'une autre catégorie que son rôle) ne se corrige pas : il faut la remplacer. Ce changement-là peut s'annuler, car la base sait la réécrire.
-- Pièce de « Mes pièces » effacée pour de bon avant « Annuler » : refus, sinon la sauvegarde écarterait sa ligne.
+- Pièce de « Mes pièces » effacée pour de bon avant « Annuler » : elle revient avec sa copie. C'était un refus ; la sauvegarde n'écarte plus sa ligne depuis BUG-014.
 - Annuler après une pesée : permis pour la batterie, refusé pour le reste. Retirer la pesée rend l'annulation possible.
 - Les dates sont lues en SQL et comparées en TypeScript : une date importée sans millisecondes se comparerait mal comme un texte.
 - Date d'historique illisible : pesée à vérifier, par prudence.

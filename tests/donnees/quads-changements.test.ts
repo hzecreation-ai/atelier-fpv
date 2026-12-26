@@ -144,14 +144,22 @@ describe('annuler un changement', () => {
     expect(await historique()).toEqual([]);
   });
 
-  it('quad ou pièce du pilote supprimé entre-temps : refus, rien ne change', async () => {
+  it('pièce du pilote supprimée entre-temps : elle revient avec sa copie ; en poser une absente reste refusé (BUG-014)', async () => {
     const perso = await depots.piecesPerso.creer({ categorie: 'vtx', nom: 'V', poids_g: 5, caracteristiques: {} });
-    const { piece: vtx } = await depots.quads.ajouterPiece(quadId, piece('vtx', 'v', { ref_type: 'perso', ref_id: perso.id }));
+    const posee = piece('vtx', 'v', { ref_type: 'perso', ref_id: perso.id });
+    const { piece: vtx } = await depots.quads.ajouterPiece(quadId, posee);
+    const avant = await etat();
     const { annulation } = await depots.quads.retirerPiece(vtx.id);
     await depots.piecesPerso.supprimer(perso.id);
-    const avant = await etat();
-    await expect(depots.quads.annulerChangement(annulation!)).rejects.toThrow('introuvable');
+    const sansPiece = await etat();
+    await expect(depots.quads.ajouterPiece(quadId, posee)).rejects.toThrow('introuvable');
+    expect(await etat()).toEqual(sansPiece);
+    await depots.quads.annulerChangement(annulation!);
     expect(await etat()).toEqual(avant);
+  });
+
+  it('quad supprimé entre-temps : refus, rien n’est remis', async () => {
+    const { annulation } = await depots.quads.retirerPiece(await idDe('e'));
     await depots.quads.supprimer(quadId);
     await expect(depots.quads.annulerChangement(annulation!)).rejects.toThrow(ErreurAnnulationRefusee);
     expect(await compterLignes(base, 'quad_piece')).toBe(0);

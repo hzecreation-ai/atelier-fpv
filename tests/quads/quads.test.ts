@@ -158,7 +158,11 @@ describe('du build au quad', () => {
         { role: 'divers', donnee: 'poids_g', nom: undefined },
       ]),
     );
-    expect(prix).toMatchObject({ qualite: 'manquante', manquants: [{ role: 'moteur', donnee: 'prix_centimes', nom: 'M' }] });
+    // Un divers sans rien ne se distingue pas d'une copie vidée par la sauvegarde : son prix est dit inconnu (BUG-014).
+    expect(prix).toMatchObject({
+      qualite: 'manquante',
+      manquants: [{ role: 'moteur', donnee: 'prix_centimes', nom: 'M' }, { role: 'divers', donnee: 'prix_centimes' }],
+    });
   });
 });
 

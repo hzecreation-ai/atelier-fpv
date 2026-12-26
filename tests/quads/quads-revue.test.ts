@@ -168,7 +168,7 @@ describe('sauvegarde puis import d’un quad à la copie abîmée', () => {
     // Tout est connu au départ : sinon un total incomplet ne prouverait rien.
     await banc.base.executer("UPDATE quad_piece SET instantane = json_set(instantane, '$.prix_centimes', 100)");
     const avant = await totaux(quadId);
-    expect([avant.poids.avecBatterie.qualite, avant.prix.incomplet, avant.prix.diversNonComptes]).toEqual(['exacte', false, 1]);
+    expect([avant.poids.avecBatterie.qualite, avant.prix.incomplet, avant.prix.diversNonComptes]).toEqual(['exacte', false, 0]);
     await abimer(quadId, role, new Map(ABIMEES).get(nom)!);
     const { autre, manques, analyse } = await sauverPuisImporter();
     const { poids, prix } = await totaux(quadId, autre);
@@ -195,8 +195,7 @@ describe('sauvegarde puis import d’un quad à la copie abîmée', () => {
   it.each<Role>([...ROLES, 'divers'])('BUG-013, %s à la copie coupée : poids et prix incomplets', async (role) => {
     const { poids, prix } = await importer('JSON coupé', role);
     expect(poids.valeur).toBeUndefined();
-    // Le prix ne compte jamais les divers, et le dit toujours à part.
-    expect([prix.incomplet, prix.diversNonComptes]).toEqual([role !== 'divers', 1]);
+    expect(prix.incomplet).toBe(true);
   });
 
   it('BUG-013 : second export après l’import, rien de plus n’est perdu ; pièce remplacée, le poids revient', async () => {
