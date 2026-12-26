@@ -8,7 +8,7 @@ import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import type { Lecture } from '@/donnees/tables';
 import type { LigneResistanceInterne } from '@/donnees/types';
 import { estProposable } from '@/domaine/batteries/etats';
-import { DELAI_DOUBLE_APPUI_MS, MESURES_POUR_COURBE } from '@/domaine/parametres';
+import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 import { compter } from '@/ui/batteries/caracteristiques';
 import { CourbeResistance } from '@/ui/batteries/CourbeResistance';
 import { lienAjouterMesure, lienBatterie, lienEtat, LISTE_BATTERIES } from '@/ui/batteries/navigation';
@@ -54,7 +54,7 @@ export default function ResistanceInterne() {
     >
       {panne && (
         <ErreurLecture
-          cle="bat.liste.erreur"
+          cle="bat.ri.erreur"
           onReessayer={() => {
             void recharger();
             void mesures.recharger();
@@ -97,10 +97,12 @@ function Contenu({ batterie: { etat }, lecture }: { batterie: BatterieAvecCycles
         )}
         {/* Il invite à mesurer : jamais pour une batterie qu'il ne faut plus brancher. */}
         {!derniere && mesurable && <Texte>{t('bat.ri.vide')}</Texte>}
+        {/* Une mesure abîmée a été notée : dire « aucune » serait faux. */}
+        {!derniere && !mesurable && illisibles.length === 0 && <Texte>{t('bat.ri.aucune')}</Texte>}
       </View>
       {etat === 'gonflee' && <Texte fort>{t('bat.ri.arret_gonflee')}</Texte>}
       {illisibles.length > 0 && <MessageChamp avertissement texte={t('bat.ri.illisible', compter(illisibles.length))} />}
-      {lignes.length >= MESURES_POUR_COURBE && <CourbeResistance mesures={lignes} />}
+      <CourbeResistance mesures={lignes} />
       {lignes.length > 0 && <Historique mesures={lignes} />}
       {lignes.length > 0 && mesurable && (
         <Texte variante="petit" couleur="texte2">
@@ -122,11 +124,18 @@ function Historique({ mesures }: { mesures: readonly LigneResistanceInterne[] })
   const [ouverte, setOuverte] = useState<string>();
   const [tentee, setTentee] = useState<string>();
 
+  const remettre = async (mesure: LigneResistanceInterne) => {
+    try {
+      await remettreMesure(mesure);
+    } catch {
+      confirmer(t('bat.ri.erreur_remise'));
+    }
+  };
   const supprimer = (mesure: LigneResistanceInterne) =>
     void ecrire(async () => {
       setTentee(mesure.id);
       await supprimerMesure(mesure.id);
-      confirmer(t('bat.ri.supprimee'), () => remettreMesure(mesure), DELAI_DOUBLE_APPUI_MS);
+      confirmer(t('bat.ri.supprimee'), () => remettre(mesure), DELAI_DOUBLE_APPUI_MS);
     });
 
   return (
@@ -145,7 +154,7 @@ function Historique({ mesures }: { mesures: readonly LigneResistanceInterne[] })
             <View style={styles.detail}>
               {mesure.valeurs_par_element_mohm && <Elements valeurs={mesure.valeurs_par_element_mohm} />}
               <Lien bouton texte={t('bat.ri.supprimer')} onPress={() => supprimer(mesure)} />
-              {echec && tentee === mesure.id && <MessageChamp texte={t('commun.erreur_enregistrement')} />}
+              {echec && tentee === mesure.id && <MessageChamp texte={t('bat.ri.erreur_suppression')} />}
             </View>
           )}
         </View>

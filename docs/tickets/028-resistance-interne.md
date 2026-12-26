@@ -22,7 +22,7 @@ Références : maquette §7 et §8 ; planche, partie « Résistance interne » ;
 - **Gonflée** : aucune nouvelle mesure, car il faudrait la brancher ; `bat.ri.arret_gonflee` à la place du bouton. **Retirée** : aucune nouvelle mesure. L'historique reste lisible. **État illisible** : choix de l'état d'abord.
 - **Comparer** : `bat.ri.aide`. Niveau de charge et température [F] (CNHL, SkyRC) ; même chargeur [P].
 - **Par élément** : autant de champs que d'éléments, tous obligatoires. Total = somme, arrondie au dixième. Le détail d'une ancienne mesure ne change pas si le nombre d'éléments est modifié plus tard.
-- **Courbe** : axe vertical à zéro, abscisse selon les dates.
+- **Courbe** : au moins 3 mesures sur au moins 2 jours différents [P] (PO, 2026-12-26) ; axe vertical à zéro, abscisse selon les dates.
 - **Rien de perdu en silence** : une mesure abîmée est comptée et signalée ; passer de « Par élément » à « Total » garde les valeurs tapées tant que l'écran est ouvert.
 
 ## Textes
@@ -32,11 +32,11 @@ Références : maquette §7 et §8 ; planche, partie « Résistance interne » ;
 
 ### Vérifiés par des tests
 - [x] « 3,4 » et « 3.4 » donnent la même valeur.
-- [x] 3,8 ; 3,7 ; 3,9 ; 3,8 ; 4,1 ; 3,8 : « Total : 23,1 mΩ », pendant la frappe puis en base, avec le détail.
+- [x] « Total : 23,1 mΩ » apparaît dès que les six éléments (3,8 ; 3,7 ; 3,9 ; 3,8 ; 4,1 ; 3,8) sont valables, sans attendre « Enregistrer la mesure », et suit chaque frappe. Un élément vidé ou refusé : le total disparaît. Le bouton ne bouge pas. En base : le total et le détail. (Critère du PO, 2026-12-26.)
 - [x] Batterie 4S : quatre champs. Un champ vide : `perso.valeur.invalide` dessous, rien d'enregistré.
 - [x] Vide, 0, négatif ou « abc » : refusé.
 - [x] Date du jour au départ ; hier acceptée, demain refusée avec `bat.ri.date_future`.
-- [x] 0 mesure : `bat.ri.vide`. 1 ou 2 : pas de courbe. 3 : courbe depuis zéro.
+- [x] 0 mesure : `bat.ri.vide`. 1 ou 2 : pas de courbe. 3, sur au moins 2 jours différents : courbe depuis zéro.
 - [x] Deux mesures le même jour : les deux sont affichées, la dernière saisie d'abord.
 - [x] Mesure supprimée puis « Annuler » : même date, même valeur, même détail.
 - [x] Une mesure abîmée : `bat.ri.illisible`, les autres restent affichées.
@@ -71,16 +71,23 @@ Seuil de remplacement, comparaison entre batteries, lecture automatique du charg
 - **Ordre du même jour** : un jour passé est enregistré à midi, ou 1 ms après la dernière mesure de ce jour. L'ordre tient ainsi après « Annuler » et après un import.
 - **Total pendant la frappe** : affiché seulement quand tous les éléments sont remplis, car une somme partielle serait un chiffre faux.
 - **Place du total** : au-dessus du bouton et non sous les champs, pour rester visible clavier ouvert. Police agrandie : sous les champs, comme sur la planche.
-- **Mesures toutes du même jour** : la courbe est un trait vertical, puisque l'abscisse suit les dates.
 - Au-delà de 12 mesures, les points de la courbe rétrécissent. Au-delà de 24 éléments (donnée absurde), seul « Total » est proposé.
 - `bat.ri.aide` et `bat.ri.vide` sont cachés pour une gonflée ou une retirée : ils invitent à mesurer.
 
-### Pour le PO
-1. **Retirée sans aucune mesure** : l'écran n'a que le badge et le titre. Proposition : « Aucune mesure notée. », aussi pour une gonflée.
-2. **Lecture en panne** : `bat.liste.erreur` (« Impossible d'afficher tes batteries. Réessaie. ») est réutilisé. Proposition : « Impossible d'afficher les mesures. Réessaie. »
-3. **Suppression en panne** : `commun.erreur_enregistrement` parle de « tes saisies ». Proposition : « La mesure n'est pas supprimée. Réessaie. »
-4. **Détail et suppression peu visibles** : comme sur la planche, rien ne montre qu'une ligne se touche. Proposition : un chevron vers le bas.
-5. **Quitter une saisie commencée** : `perso.abandon` est réutilisé (« Abandonner tes saisies ? »).
+### Réponses du PO (2026-12-26)
+1. **Gonflée ou retirée sans mesure** : « Aucune mesure notée. », sauf si une mesure est abîmée (`bat.ri.illisible` seul).
+2. **Lecture en panne** : `bat.ri.erreur`.
+3. **Suppression en panne** : `bat.ri.erreur_suppression` sous le lien. « Annuler » en panne : `bat.ri.erreur_remise`, car la mesure n'est plus là.
+4. **Mesure qui se touche** : chevron en `texte2`, le même sur toutes les lignes, pour ne pas passer pour une baisse.
+5. **« Abandonner tes saisies ? »** : gardé.
+6. **Écarts** : total au-dessus du bouton, total seulement quand tout est rempli, aide et texte vide cachés : acceptés. Mesures toutes du même jour : **pas de courbe**.
+
+Critères ajoutés, vérifiés par des tests :
+- [x] Gonflée, puis retirée, sans mesure : le texte est affiché, aucun bouton d'ajout. Retirée avec une seule mesure, abîmée : `bat.ri.illisible`, sans « Aucune mesure notée. »
+- [x] Lecture en panne : `bat.ri.erreur`, aucun bouton d'ajout, « Réessayer » affiche l'historique.
+- [x] Suppression en panne : texte sous le lien, la mesure reste, second essai possible. « Annuler » en panne : sans « Tes saisies ».
+- [x] Stable ou doublée : mêmes chevrons, même couleur. Chevron ignoré du lecteur d'écran.
+- [x] 3 mesures le même jour : pas de courbe. Une quatrième un autre jour, ou 3 dont 2 le même jour : courbe. Une suppression qui ne laisse qu'un jour la retire, « Annuler » la remet.
 
 **Limite** : le signe Ω manque dans la police Figtree sur les captures web ; il y est dessiné par une autre police. À regarder sur le téléphone.
 

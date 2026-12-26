@@ -429,6 +429,10 @@
       "enregistrer": "Enregistrer la mesure",
       "supprimer": "Supprimer cette mesure",
       "supprimee": "Mesure supprimée",
+      "aucune": "Aucune mesure notée.",
+      "erreur": "Impossible d'afficher les mesures. Réessaie.",
+      "erreur_suppression": "La mesure n'a pas été supprimée. Réessaie.",
+      "erreur_remise": "La mesure n'a pas pu être remise.",
       "illisible_one": "{{n}} mesure est abîmée et ne peut pas être affichée.",
       "illisible_other": "{{n}} mesures sont abîmées et ne peuvent pas être affichées.",
       "valeur.a11y": "{{valeur}} milliohms, le {{date}}"

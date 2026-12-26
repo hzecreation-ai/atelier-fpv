@@ -59,7 +59,14 @@ describe('courbe', () => {
     expect(recente.y - ancienne.y).toBeLessThan(0.02);
   });
 
-  it('toutes le même jour : l’une au-dessus de l’autre', () => {
-    expect(tracer(['2026-01-01', 20], ['2026-01-01', 10], ['2026-01-01', 5]).map(({ x }) => x)).toEqual([0.5, 0.5, 0.5]);
+  it.each([
+    ['2 mesures', ['2026-01-02', '2026-01-01'], 0],
+    ['3 le même jour', ['2026-01-01', '2026-01-01', '2026-01-01'], 0],
+    ['3 dont 2 le même jour', ['2026-01-02', '2026-01-01', '2026-01-01'], 3],
+    ['une quatrième un autre jour', ['2026-01-02', '2026-01-01', '2026-01-01', '2026-01-01'], 4],
+  ])('%s', (_, jours, points) => {
+    const trace = tracer(...jours.map((jour): [string, number] => [jour, 10]));
+    expect(trace).toHaveLength(points);
+    expect(trace.every(({ x }) => x >= 0 && x <= 1)).toBe(true);
   });
 });

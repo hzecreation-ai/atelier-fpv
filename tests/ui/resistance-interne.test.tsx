@@ -149,10 +149,42 @@ describe('historique', () => {
     expect(screen.queryByText(ri.aide)).toBeNull();
   });
 
-  it('gonflée sans mesure : jamais invitée à en noter une', async () => {
-    await ouvrir(await creer('gonflee'));
-    expect(await screen.findByText(ri.arret_gonflee)).toBeTruthy();
+  it.each(['gonflee', 'retiree'] as const)('%s sans mesure : le dit, sans inviter à en noter une', async (etat) => {
+    await ouvrir(await creer(etat));
+    expect(await screen.findByText(ri.aucune)).toBeTruthy();
+    expect(screen.queryByText(ri.arret_gonflee) !== null).toBe(etat === 'gonflee');
     expect(screen.queryByText(ri.vide)).toBeNull();
+    expect(screen.queryByRole('button', { name: ri.ajouter })).toBeNull();
+  });
+
+  it('retirée, une seule mesure, abîmée : jamais « Aucune mesure notée. »', async () => {
+    const id = await creer('retiree');
+    await mesurer(id, 20);
+    await donnees.base.executer("UPDATE resistance_interne SET date = 'hier'");
+    await ouvrir(id);
+    expect(await screen.findByText('1 mesure est abîmée et ne peut pas être affichée.')).toBeTruthy();
+    expect(screen.queryByText(ri.aucune)).toBeNull();
+  });
+
+  it('3 mesures le même jour : pas de courbe ; supprimer ou remettre un autre jour la retire ou la rend', async () => {
+    const id = await creer();
+    const courbe = () => screen.queryByTestId('courbe', { includeHiddenElements: true });
+    for (const valeur of [20, 21, 22]) await mesurer(id, valeur);
+    const { unmount } = await ouvrir(id);
+    await screen.findByText(ri.limite);
+    expect(mesures()).toHaveLength(3);
+    expect(courbe()).toBeNull();
+    await unmount();
+    await mesurer(id, 23, '2026-06-20');
+    await ouvrir(id);
+    await screen.findByText(ri.limite);
+    expect(courbe()).not.toBeNull();
+    await appuyer(/^23 milliohms/);
+    await appuyer(ri.supprimer);
+    await waitFor(() => expect(courbe()).toBeNull());
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 2000);
+    await appuyer(commun.annuler);
+    await waitFor(() => expect(courbe()).not.toBeNull());
   });
 
   it('retirée : historique, aucun bouton', async () => {
@@ -199,7 +231,8 @@ describe('historique', () => {
     await mesurer(id, 20);
     mettreEnPanne();
     await ouvrir(id);
-    expect(await screen.findByText(bat.liste.erreur)).toBeTruthy();
+    expect(await screen.findByText(ri.erreur)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: ri.ajouter })).toBeNull();
     mettreEnPanne(false);
     await appuyer(commun.reessayer);
     expect(await screen.findByText(ri.limite)).toBeTruthy();
@@ -245,9 +278,43 @@ describe('détail et suppression', () => {
     await appuyer(/^18,6 milliohms/);
     mettreEnPanne();
     await appuyer(ri.supprimer);
-    expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+    expect(await screen.findByText(ri.erreur_suppression)).toBeTruthy();
     expect(mesures()).toHaveLength(1);
     expect(screen.queryByText(ri.supprimee)).toBeNull();
+    mettreEnPanne(false);
+    await appuyer(ri.supprimer);
+    expect(await screen.findByText(ri.supprimee)).toBeTruthy();
+    expect(await enBase(id)).toEqual([]);
+  });
+
+  it('« Annuler » en panne : dit que la mesure n’est pas revenue', async () => {
+    const id = await creer();
+    await mesurer(id, 18.6);
+    await ouvrir(id);
+    await appuyer(/^18,6 milliohms/);
+    await appuyer(ri.supprimer);
+    await screen.findByText(ri.supprimee);
+    mettreEnPanne();
+    jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 2000);
+    await appuyer(commun.annuler);
+    expect(await screen.findByText(ri.erreur_remise)).toBeTruthy();
+    expect(screen.queryByText(/saisies/)).toBeNull();
+  });
+
+  it('chevron : vers le bas fermée, vers le haut ouverte, ignoré du lecteur d’écran', async () => {
+    const id = await creer();
+    await mesurer(id, 20);
+    await mesurer(id, 40, '2026-07-01');
+    await ouvrir(id);
+    const icones = () =>
+      screen.getAllByTestId('icone', { includeHiddenElements: true }).map((icone) => JSON.stringify(icone.toJSON())).slice(-2);
+    await screen.findByText(ri.limite);
+    const [premiere, seconde] = icones();
+    expect(premiere).toBe(seconde);
+    await appuyer(/^40 milliohms/);
+    await waitFor(() => expect(icones()[0]).not.toBe(seconde));
+    expect(icones()[1]).toBe(seconde);
+    expect(screen.queryAllByTestId('icone')).toEqual([]);
   });
 });
 
@@ -274,6 +341,13 @@ describe('ajout', () => {
     expect(screen.queryByText(/^Total : /)).toBeNull(); // une somme partielle serait un chiffre faux
     await fireEvent.changeText(champ(6), SIX[5]);
     expect(await screen.findByText('Total : 23,1 mΩ')).toBeTruthy();
+    for (const refuse of ['', '0', 'abc']) {
+      await fireEvent.changeText(champ(6), refuse);
+      expect(screen.queryByText(/^Total : /)).toBeNull();
+      await fireEvent.changeText(champ(6), '4,8');
+      expect(await screen.findByText('Total : 24,1 mΩ')).toBeTruthy();
+    }
+    await fireEvent.changeText(champ(6), SIX[5]);
     await appuyer(ri.enregistrer);
     expect(await screen.findByText(ri.limite)).toBeTruthy();
     expect(await enBase(id)).toMatchObject([{ valeur_totale_mohm: 23.1, valeurs_par_element_mohm: [3.8, 3.7, 3.9, 3.8, 4.1, 3.8] }]);

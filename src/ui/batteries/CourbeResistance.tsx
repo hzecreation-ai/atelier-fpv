@@ -11,6 +11,7 @@ const AXE = `M${axe.marge} ${axe.y}H${largeur - axe.marge}`;
 
 /**
  * Courbe des mesures, depuis zéro pour ne pas grossir un petit écart. Une seule encre, quelle que soit la valeur.
+ * Rien s'il n'y a pas assez de mesures.
  * Le lecteur d'écran l'ignore : tout est dans la liste.
  */
 export function CourbeResistance({ mesures }: { mesures: readonly LigneResistanceInterne[] }) {
@@ -19,6 +20,7 @@ export function CourbeResistance({ mesures }: { mesures: readonly LigneResistanc
     x: marge + x * (largeur - 2 * marge),
     y: axe.y - y * (axe.y - haut),
   }));
+  if (points.length === 0) return null;
   const rayon = points.length > point.nombreMax ? point.petit : point.rayon;
   return (
     <View

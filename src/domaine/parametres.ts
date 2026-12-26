@@ -353,8 +353,8 @@ export const PLANCHE_QR = {
 
 // --- Résistance interne (ticket 028, BAT-6) ---
 
-/** Mesures à partir desquelles la courbe s'affiche (maquette 024 à 028, §7). */
-export const MESURES_POUR_COURBE = 3;
+/** Mesures et jours différents à partir desquels la courbe s'affiche (maquette 024 à 028, §7) [P]. */
+export const COURBE_RESISTANCE = { mesures_min: 3, jours_min: 2 } as const;
 
 /** Au-delà, une batterie n'est plus réelle : autant de champs bloqueraient l'écran. Seul le total reste proposé. */
 export const ELEMENTS_A_SAISIR_MAX = 24;

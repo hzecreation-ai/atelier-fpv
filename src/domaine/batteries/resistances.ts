@@ -2,6 +2,7 @@
  * Mesures de résistance interne d'une batterie (BAT-6). Aucun jugement ici : ni seuil, ni tendance. L'appli
  * n'a pas de source pour dire si une valeur est bonne.
  */
+import { COURBE_RESISTANCE } from '../parametres';
 import { type Fuseau, MS_PAR_HEURE } from './fuseau';
 
 /** Résistance de la batterie : somme de ses éléments en série, arrondie au dixième. */
@@ -34,19 +35,23 @@ export interface PointDeCourbe {
   y: number;
 }
 
-/** Points de la courbe, de la plus ancienne mesure à la plus récente. `mesures` : la plus récente d'abord. */
+/**
+ * Points de la courbe, de la plus ancienne mesure à la plus récente ; aucun s'il n'y a pas assez de mesures ou de
+ * jours différents pour montrer une évolution. `mesures` : la plus récente d'abord.
+ */
 export function pointsDeCourbe(
   mesures: readonly { date: string; valeur_totale_mohm: number }[],
   fuseau: Fuseau,
 ): PointDeCourbe[] {
   // En jours : deux mesures faites le même jour sont l'une au-dessus de l'autre.
   const jours = mesures.map(({ date }) => fuseau.versLocal(Date.parse(date)).jour);
+  if (mesures.length < COURBE_RESISTANCE.mesures_min || new Set(jours).size < COURBE_RESISTANCE.jours_min) return [];
   const premier = Math.min(...jours);
   const duree = Math.max(...jours) - premier;
   const maximum = Math.max(...mesures.map((mesure) => mesure.valeur_totale_mohm));
   return mesures
     .map(({ valeur_totale_mohm }, rang) => ({
-      x: duree === 0 ? 0.5 : (jours[rang] - premier) / duree,
+      x: (jours[rang] - premier) / duree,
       y: valeur_totale_mohm / maximum,
     }))
     .reverse();
