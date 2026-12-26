@@ -19,7 +19,7 @@ const IDENTITE = new Map(
   [...lire('docs/design/identite.md').matchAll(/^\| `([\w.]+)` \| [^|]+ \| ([^|]+) \|\r?$/gm)].map(([, cle, t]) => [cle, t]),
 );
 
-it('le tableau du ticket est lu en entier', () => expect(TICKET).toHaveLength(22));
+it('le tableau du ticket est lu en entier', () => expect(TICKET).toHaveLength(21));
 
 it.each(TICKET.map(([, cle, attendu]) => [cle, attendu]))('%s', (cle, attendu) => {
   expect(texte(cle)).toBe(attendu);

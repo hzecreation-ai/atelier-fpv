@@ -25,7 +25,7 @@ interface Props {
   recharger: () => Promise<void>;
 }
 
-/** « Marquer chargée », ou « Mise en stockage » si elle l'est déjà. La première charge propose ensuite les rappels. */
+/** « Marquer chargée », ou « Marquer en stockage » si elle l'est déjà. La première charge propose ensuite les rappels. */
 export function BoutonCharge({ batterie, ecrire, recharger }: Props) {
   const { t } = useTranslation();
   const confirmer = useConfirmation();

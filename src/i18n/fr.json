@@ -13,7 +13,6 @@
     "non": "Non",
     "reessayer": "Réessayer",
     "donnee_manquante": "Donnée manquante",
-    "pas_encore_disponible": "Cette partie n'est pas encore disponible.",
     "erreur_enregistrement": "Enregistrement impossible. Tes saisies sont toujours là : réessaie.",
     "ouvrir_reglages": "Ouvrir les réglages"
   },
@@ -185,7 +184,7 @@
     },
     "esc": {
       "ok": "Le courant continu de l'ESC ({{esc, number}} A) laisse au moins 20 % de marge au-dessus du courant maximal du moteur ({{moteur, number}} A).",
-      "orange": "Le courant continu de l'ESC ({{esc, number}} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({{moteur, number}} A). Ça peut passer, mais l'ESC risque de chauffer en vol très agressif.",
+      "orange": "Le courant continu de l'ESC ({{esc, number}} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({{moteur, number}} A). L'ESC risque de trop chauffer si tu restes longtemps à plein gaz. Un ESC avec plus de marge serait plus prudent.",
       "rouge": "Le courant continu de l'ESC ({{esc, number}} A) est inférieur au courant maximal du moteur ({{moteur, number}} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants.",
       "source_fiche": "Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché.",
       "non_verifie": "Donnée manquante : courant continu de l'ESC ou courant maximal du moteur. Contrôle non vérifié.",
@@ -285,7 +284,7 @@
     },
     "liste": {
       "titre": "Builds",
-      "vide": "Compose ton premier build pour estimer son poids, son rapport poussée/poids et son temps de vol."
+      "vide": "Compose ton premier build, pièce par pièce, pour estimer son poids, son rapport poussée/poids et son temps de vol."
     },
     "alertes": {
       "titre": "Compatibilité",
@@ -354,7 +353,7 @@
       "titre": "Batteries",
       "scanner": "Scanner",
       "menu.a11y": "Autres actions sur tes batteries",
-      "vide": "Ajoute ta première batterie pour suivre ses cycles et son état.",
+      "vide": "Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état.",
       "erreur": "Impossible d'afficher tes batteries. Réessaie.",
       "tri": {
         "etat": "Tri : état",
@@ -430,7 +429,7 @@
     },
     "ri": {
       "titre": "Résistance interne",
-      "vide": "Note la valeur lue sur ton chargeur pour suivre son évolution.",
+      "vide": "La résistance interne monte en général quand une batterie s'use. Si ton chargeur l'affiche, note-la ici pour suivre son évolution.",
       "ajouter": "Ajouter une mesure",
       "total": "Total",
       "par_element": "Par élément",
@@ -501,7 +500,7 @@
         "aide": "Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai."
       },
       "marquer": "Marquer chargée",
-      "marquee_stockage": "Mise en stockage",
+      "marquee_stockage": "Marquer en stockage",
       "note": "Batterie notée en stockage",
       "erreur": "La mise en stockage n'a pas été notée. Réessaie."
     },
@@ -560,7 +559,7 @@
       "liste": "Choisir dans la liste",
       "autre_code": "Ce n'est pas le QR code d'une batterie. Vise celui collé sur ta batterie.",
       "inconnu": "Ce QR code ne correspond à aucune batterie de ton atelier.",
-      "inconnu.aide": "Si tu as une sauvegarde de tes batteries, importe-la d'abord : l'import remplace ce qui est dans l'appli.",
+      "inconnu.aide": "Si tu as une sauvegarde de tes batteries, importe-la d'abord, dans Plus, puis Sauvegarde. L'import remplace tout ce qui est dans l'appli.",
       "rescanner": "Rescanner",
       "creer": "Créer une batterie",
       "camera_refusee": "Pour scanner tes batteries, l'appli a besoin de la caméra. Tu peux l'autoriser dans les réglages du téléphone.",
@@ -580,7 +579,7 @@
       "caracteristiques": "Caractéristiques",
       "cycles": "Cycles",
       "menu.a11y": "Autres actions sur cette batterie",
-      "charge_sans_date.aide": "L'appli ne sait pas depuis quand : l'heure du téléphone a pu être fausse, ou la charge est très ancienne. Vérifie sa tension. Si elle est pleine et que tu ne voles pas bientôt, mets-la en stockage.",
+      "charge_sans_date.aide": "L'appli ne sait pas depuis quand : l'heure du téléphone a pu être fausse, ou la charge est très ancienne. Vérifie sa tension et regarde si elle a gonflé. Si elle est pleine, pas gonflée, et que tu ne voles pas bientôt, mets-la en stockage.",
       "charge_gonflee.aide": "Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant.",
       "dernier_cycle": "Dernier cycle : {{date}}",
       "dernier_cycle_aujourdhui": "Dernier cycle : aujourd'hui, {{heure}}",
@@ -621,7 +620,7 @@
       "deja_pris_retiree": "Une batterie retirée porte déjà le numéro {{numero}}. Tu peux le réutiliser : pense à enlever l'ancien QR code."
     },
     "avertissement": {
-      "general": "Ces rappels t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
+      "general": "Les rappels de l'appli t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur."
     }
   },
   "cat": {
@@ -733,7 +732,7 @@
       "courant_bref": "Courant maximal annoncé pour une durée limitée.",
       "courant_autre_essai": "Courant maximal annoncé pour une hélice ou une tension différentes de celles d'un quad de cette taille : chiffre approché.",
       "socle_a_verifier": "Moteur démontable : la page source ne dit pas clairement si le socle est compris. Vérifie-le avant de choisir ce moteur, et pèse le moteur complet si tu peux.",
-      "pile_30_deconseillee": "Le fabricant déconseille une pile de 30,5 mm sur ce châssis.",
+      "pile_30_deconseillee": "Le fabricant déconseille une pile FC/ESC de 30,5 mm sur ce châssis.",
       "poids_a_20g": "Poids annoncé à ± 20 g par le fabricant. Pèse la pièce si tu peux.",
       "poids_a_15g": "Poids annoncé à ± 15 g par le fabricant. Pèse la pièce si tu peux.",
       "poids_a_10g": "Poids annoncé à ± 10 g par le fabricant. Pèse la pièce si tu peux.",
@@ -911,8 +910,9 @@
       "dans_ce_build": "Dans ce build",
       "ma_piece": "Ajouter ma pièce",
       "valider": "Choisir pour ce build",
-      "rappel_esc": "Ta carte fait FC et ESC ? Choisis-la dans « FC » : l'ESC sera compté avec.",
-      "rappel_vtx": "Ta carte FC intègre un VTX ? Choisis-la dans « FC » : il sera compté avec.",
+      "rappel_fc": "Le FC (contrôleur de vol) est le cerveau du quad : il lit tes commandes et stabilise le vol.",
+      "rappel_esc": "L'ESC alimente les moteurs et règle leur vitesse. Ta carte fait FC et ESC ? Choisis-la dans « FC » : l'ESC sera compté avec.",
+      "rappel_vtx": "Le VTX envoie l'image de ta caméra à tes lunettes. Ta carte FC intègre un VTX ? Choisis-la dans « FC » : il sera compté avec.",
       "rappel_recepteur": "Ta carte FC intègre un récepteur ? Choisis-la dans « FC » : il sera compté avec.",
       "rappel_camera": "Ton VTX est vendu avec sa caméra ? Choisis-le dans « VTX » : elle sera comptée avec.",
       "retirer": {
@@ -1265,7 +1265,7 @@
       "batterie": "Batterie {{nom}}, avec son historique. Avant de la recréer, vérifie son état : si elle est gonflée, ne la recharge pas.",
       "charge": "Batterie {{nom}} : l'appli ne sait plus si elle est chargée. Vérifie-la, et marque-la chargée si c'est le cas.",
       "batterie_double": "Batterie {{nom}} : elle était en double dans le fichier, une seule est gardée. Vérifie sa fiche et son état.",
-      "historique_batterie": "Batterie {{nom}} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou mise en stockage.",
+      "historique_batterie": "Batterie {{nom}} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Regarde si elle a gonflé et vérifie sa tension. Si elle n'est pas gonflée, marque-la chargée ou en stockage.",
       "mesure_batterie": "Batterie {{nom}} : une partie des mesures de résistance interne.",
       "lien_quad": "Batterie {{nom}} : un des quads qui vont avec.",
       "quad": "Quad {{nom}}, avec ses pièces, son historique et sa photo.",

@@ -15,9 +15,9 @@ Planche : `docs/design/maquettes-024-028.html`. Style et composants : `docs/desi
 | Batterie suivante | « Scanner la suivante », viser, « +1 cycle » | 2 |
 | À l'établi, nouveau lot | Ajouter, nombre, S et capacité, Enregistrer, puis la planche de QR codes | – |
 | Après la charge | Menu « … », « Marquer chargées », cocher, valider (choix B2) | – |
-| Au rappel | Toucher la notification, cocher, « Mise en stockage » | – |
+| Au rappel | Toucher la notification, cocher, « Marquer en stockage » | – |
 
-L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture.
+L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture, sauf s'il n'y a aucune batterie.
 
 ## 2. Règles communes
 
@@ -78,7 +78,7 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 
 | État | Affichage |
 |---|---|
-| Aucune batterie | `bat.liste.vide`, « Ajouter » en principal, « Scanner » en secondaire. Ni tri ni menu |
+| Aucune batterie | `bat.liste.vide`, « Ajouter » en principal. Ni « Scanner » (PO, 2026-12-26 : il demanderait la caméra pour rien ; sa place reste vide), ni tri ni menu |
 | État illisible | Ligne **en tête de liste, quel que soit le tri** : icône « ? », « État illisible », mention de charge si elle est encore notée chargée (PO, 2026-12-26), phrase sur le rappel. Ni caractéristiques ni cycles, affichés ou lus. Un appui ouvre le choix de l'état |
 | Erreur de lecture | `bat.liste.erreur` et « Réessayer » |
 | S ou capacité vide, 0 ou illisible | Contour rouge, icône, message ; l'écran remonte au premier champ en erreur |
@@ -191,7 +191,7 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 
 **Problème** : ne pas oublier une batterie pleine, sans saisie pénible après chaque charge.
 
-- **Un seul bouton de charge dans la fiche** : « Marquer chargée », ou « Mise en stockage » si elle l'est déjà. Jamais les deux. Il change de sens au même endroit : un deuxième appui dans la seconde est ignoré, et chaque appui est confirmé (`bat.charge.notee`, `bat.stockage.note`). Sinon, un double appui effacerait la charge, donc le rappel, sans que le pilote le voie (PO, 2026-12-25).
+- **Un seul bouton de charge dans la fiche** : « Marquer chargée », ou « Marquer en stockage » si elle l'est déjà. Jamais les deux. Il change de sens au même endroit : un deuxième appui dans la seconde est ignoré, et chaque appui est confirmé (`bat.charge.notee`, `bat.stockage.note`). Sinon, un double appui effacerait la charge, donc le rappel, sans que le pilote le voie (PO, 2026-12-25).
 - **Plusieurs à la fois** (choix B2) : même liste à cocher que la planche. « Marquer chargées » montre celles qui ne le sont pas ; « Marquer en stockage », celles qui le sont, avec `bat.lot.stocker_aide`. Gonflées, retirées et états illisibles n'y sont pas. Toutes ou aucune.
 - **Première fois** : la charge est enregistrée **d'abord**, puis un panneau explique le rappel avant la question du téléphone. Ses deux boutons ignorent les appuis pendant la première seconde : il s'ouvre sous le doigt, et ne revient pas (PO, 2026-12-26).
 - **Notifications non autorisées** (refusées, ou « Plus tard ») : une ligne sous le titre de la liste, seulement si une batterie est chargée. Bouton « Autoriser les rappels » si le téléphone peut encore poser la question, sinon « Ouvrir les réglages ». Les mentions « Chargée depuis… » restent le repère.
@@ -368,7 +368,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.scan.lampe.allumer_a11y` / `.eteindre_a11y` | lecteur d'écran | Allumer la lampe / Éteindre la lampe |
 | `bat.scan.liste` | lien | Choisir dans la liste |
 | `bat.scan.autre_code` | message | Ce n'est pas le QR code d'une batterie. Vise celui collé sur ta batterie. |
-| `bat.scan.inconnu.aide` | sous `bat.scan.inconnu`, après le 031 | Si tu as une sauvegarde de tes batteries, importe-la d'abord : l'import remplace ce qui est dans l'appli. |
+| `bat.scan.inconnu.aide` | sous `bat.scan.inconnu`, après le 031 | Si tu as une sauvegarde de tes batteries, importe-la d'abord, dans Plus, puis Sauvegarde. L'import remplace tout ce qui est dans l'appli. |
 | `bat.ajout.numero_etiquette` | sous le numéro, batterie créée depuis un scan (PO) | Reprends le numéro écrit sous le QR code. |
 | `bat.scan.camera_erreur` | panne | La caméra ne répond pas. Réessaie, ou choisis ta batterie dans la liste. |
 | `bat.scan.suivante` | après le cycle | Scanner la suivante |
@@ -393,7 +393,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.charge.notee` | confirmation, fiche (PO) | Batterie notée chargée |
 | `bat.stockage.note` | confirmation, fiche (PO) | Batterie notée en stockage |
 | `bat.charge.erreur` | « Marquer chargée » en échec (PO) | La charge n'a pas été notée. Réessaie. |
-| `bat.stockage.erreur` | « Mise en stockage » en échec (PO) | La mise en stockage n'a pas été notée. Réessaie. |
+| `bat.stockage.erreur` | « Marquer en stockage » en échec (PO) | La mise en stockage n'a pas été notée. Réessaie. |
 | `bat.lot.charger` / `.stocker` | menu, titres (PO : l'appli note, elle ne décharge rien) | Marquer chargées / Marquer en stockage |
 | `bat.lot.stocker_aide` | sous le titre « Marquer en stockage » (PO) | Coche celles que tu as déjà mises à leur tension de stockage. |
 | `bat.lot.valider_charger` | bouton | Marquer {n} batterie chargée / Marquer {n} batteries chargées |
@@ -422,14 +422,14 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.rappel.reglage.jours` | valeur | {n} jour / {n} jours |
 | `bat.rappel.reglage.moins.a11y` / `.plus.a11y` | boutons (PO : lus dans la planche, sans clé) | Un jour de moins / Un jour de plus |
 | `bat.rappel.reglage.heure` | dessous (PO) | Le rappel est prévu entre 18 h et 21 h. Le téléphone peut le retarder. |
-| `bat.fiche.charge_sans_date.aide` | fiche, bonne ou à surveiller seulement (PO) | L'appli ne sait pas depuis quand : l'heure du téléphone a pu être fausse, ou la charge est très ancienne. Vérifie sa tension. Si elle est pleine et que tu ne voles pas bientôt, mets-la en stockage. |
+| `bat.fiche.charge_sans_date.aide` | fiche, bonne ou à surveiller seulement (PO) | L'appli ne sait pas depuis quand : l'heure du téléphone a pu être fausse, ou la charge est très ancienne. Vérifie sa tension et regarde si elle a gonflé. Si elle est pleine, pas gonflée, et que tu ne voles pas bientôt, mets-la en stockage. |
 
 **Résistance interne (028)**
 
 | Clé | Où | Texte exact |
 |---|---|---|
 | `bat.ri.titre` | ligne, écran | Résistance interne |
-| `bat.ri.vide` | aucune mesure | Note la valeur lue sur ton chargeur pour suivre son évolution. |
+| `bat.ri.vide` | aucune mesure | La résistance interne monte en général quand une batterie s'use. Si ton chargeur l'affiche, note-la ici pour suivre son évolution. |
 | `bat.ri.ajouter` | bouton, titre | Ajouter une mesure |
 | `bat.ri.total` / `.par_element` | choix | Total / Par élément |
 | `bat.ri.element` | champ | Élément {n} |
@@ -501,7 +501,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 - Confirmation de `bat.etat.a_ete_gonflee` : lire les événements `etat` de la batterie, y compris quand son état actuel est illisible.
 - `illisibles` ne donne que l'identifiant : l'écran a besoin du **numéro** et du nombre de cycles. `trouverParCode` lève `ErreurLigneIllisible` : le scanner doit la rattraper.
 - Lots : une seule transaction pour N marquages.
-- « Marquer chargée » et « Mise en stockage » n'ont **pas d'annulation** dans les dépôts : la maquette n'en promet pas.
+- « Marquer chargée » et « Marquer en stockage » n'ont **pas d'annulation** dans les dépôts : la maquette n'en promet pas.
 - Somme des éléments : fonction à écrire dans `src/domaine`.
 - QR : `AFPV:B:` et 8 caractères tiennent en version 1 (21 modules) avec la correction **Q**, en mode alphanumérique. À imposer, sinon la taille des modules change.
 - Plusieurs étiquettes dans l'image : prendre celle du cadre, si `expo-camera` donne la position du code.
