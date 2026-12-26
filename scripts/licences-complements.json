@@ -427,6 +427,73 @@
       "lu_le": "2026-12-26"
     },
     {
+      "paquet": "@radix-ui/react-compose-refs",
+      "version": "1.1.7",
+      "fichiers": [
+        "dist/index.js"
+      ],
+      "repere": "var __copyProps = (to, from, except, desc) => {",
+      "auteur": [
+        "Copyright (c) 2020 Evan Wallace"
+      ],
+      "licence": "MIT",
+      "source": "https://raw.githubusercontent.com/evanw/esbuild/v0.25.0/LICENSE.md",
+      "lu_le": "2026-12-26"
+    },
+    {
+      "paquet": "@radix-ui/react-slot",
+      "version": "1.5.4",
+      "fichiers": [
+        "dist/index.js"
+      ],
+      "repere": "var __copyProps = (to, from, except, desc) => {",
+      "auteur": [
+        "Copyright (c) 2020 Evan Wallace"
+      ],
+      "licence": "MIT",
+      "source": "https://raw.githubusercontent.com/evanw/esbuild/v0.25.0/LICENSE.md",
+      "lu_le": "2026-12-26"
+    },
+    {
+      "paquet": "@radix-ui/utils",
+      "version": "0.0.6",
+      "fichiers": [
+        "dist/react.js",
+        "dist/type-checking.js"
+      ],
+      "repere": "var __copyProps = (to, from, except, desc) => {",
+      "auteur": [
+        "Copyright (c) 2020 Evan Wallace"
+      ],
+      "licence": "MIT",
+      "source": "https://raw.githubusercontent.com/evanw/esbuild/v0.25.0/LICENSE.md",
+      "lu_le": "2026-12-26"
+    },
+    {
+      "paquet": "await-lock",
+      "version": "2.2.2",
+      "fichiers": [
+        "build/AwaitLock.js"
+      ],
+      "repere": "var __classPrivateFieldGet = (this && this.__classPrivateFieldGet) || function (receiver, state, kind, f) {",
+      "texte": [
+        "Copyright (c) Microsoft Corporation.",
+        "",
+        "Permission to use, copy, modify, and/or distribute this software for any",
+        "purpose with or without fee is hereby granted.",
+        "",
+        "THE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH",
+        "REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY",
+        "AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,",
+        "INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM",
+        "LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR",
+        "OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR",
+        "PERFORMANCE OF THIS SOFTWARE."
+      ],
+      "source": "https://raw.githubusercontent.com/microsoft/tslib/v2.8.1/LICENSE.txt",
+      "lu_le": "2026-12-26"
+    },
+    {
       "paquet": "expo",
       "version": "58.1.5",
       "fichiers": [
@@ -472,6 +539,20 @@
       ],
       "licence": "MIT",
       "source": "https://raw.githubusercontent.com/MattiasBuelens/web-streams-polyfill/v4.1.0/LICENSE",
+      "lu_le": "2026-12-26"
+    },
+    {
+      "paquet": "expo",
+      "version": "58.1.5",
+      "fichiers": [
+        "virtual/streams.js"
+      ],
+      "repere": "function _classCallCheck(r, z) {",
+      "auteur": [
+        "Copyright (c) 2014-present Sebastian McKenzie and other contributors"
+      ],
+      "licence": "MIT",
+      "source": "https://raw.githubusercontent.com/babel/babel/v7.28.0/LICENSE",
       "lu_le": "2026-12-26"
     },
     {
@@ -560,6 +641,20 @@
       ],
       "licence": "MIT",
       "source": "https://raw.githubusercontent.com/satya164/use-latest-callback/main/LICENSE",
+      "lu_le": "2026-12-26"
+    },
+    {
+      "paquet": "expo-router",
+      "version": "58.1.2",
+      "fichiers": [
+        "build/ExpoRoot.js"
+      ],
+      "repere": "function _interop_require_wildcard(obj, nodeInterop) {",
+      "auteur": [
+        "Copyright 2024 SWC contributors."
+      ],
+      "licence": "Apache-2.0",
+      "source": "https://raw.githubusercontent.com/swc-project/swc/v1.15.0/packages/helpers/LICENSE",
       "lu_le": "2026-12-26"
     },
     {

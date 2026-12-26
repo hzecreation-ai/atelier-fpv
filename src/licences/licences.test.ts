@@ -36,8 +36,8 @@ describe('licences.json', () => {
     ['Figtree', 'OFL 1.1', 'Copyright 2022 The Figtree Project Authors'],
     ['Material Design Icons', 'Apache 2.0', 'Apache License'],
     ['react-native', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
-    ['expo-router', 'MIT', 'Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)'],
-    ['expo-router', 'MIT', 'Copyright (c) 2017 React Navigation Contributors'],
+    ['expo-router', 'MIT, Apache 2.0', 'Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)'],
+    ['expo-router', 'MIT, Apache 2.0', 'Copyright (c) 2017 React Navigation Contributors'],
     ['standard-navigation', 'MIT', 'Copyright (c) 2026 React Navigation Contributors'],
     ['@react-native/virtualized-lists', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
     ['@ungap/structured-clone', 'ISC', 'Andrea Giammarchi'],
@@ -61,8 +61,16 @@ describe('licences.json', () => {
     ['react-native-svg', 'MIT', 'Copyright (c) 2010-2016 David Majda'],
     ['react-native-svg', 'MIT', 'Copyright (c) 2010-2024 The Peggy AUTHORS'],
     ['expo-modules-core', 'MIT', 'Copyright (c) 2010-2016 Robert Kieffer and other contributors'],
-    ['expo-router', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
-    ['expo-router', 'MIT', 'Copyright (c) 2023 Satyajit Sahoo'],
+    ['expo-router', 'MIT, Apache 2.0', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
+    ['expo-router', 'MIT, Apache 2.0', 'Copyright (c) 2023 Satyajit Sahoo'],
+    // Fonctions d'aide recopiées par un compilateur (SWC, Babel, esbuild, TypeScript).
+    ['expo-router', 'MIT, Apache 2.0', 'Copyright 2024 SWC contributors.'],
+    ['expo-router', 'MIT, Apache 2.0', 'END OF TERMS AND CONDITIONS'],
+    ['expo', 'MIT', 'Copyright (c) 2014-present Sebastian McKenzie and other contributors'],
+    ['@radix-ui/react-compose-refs', 'MIT', 'Copyright (c) 2020 Evan Wallace'],
+    ['@radix-ui/react-slot', 'MIT', 'Copyright (c) 2020 Evan Wallace'],
+    ['@radix-ui/utils', 'MIT', 'Copyright (c) 2020 Evan Wallace'],
+    ['await-lock', 'MIT, 0BSD', 'Copyright (c) Microsoft Corporation.'],
   ])('%s : %s, « %s »', (nom, licence, extrait) => {
     expect(nommerLicences(entree(nom))).toBe(licence);
     expect(texte(nom)).toContain(extrait);
