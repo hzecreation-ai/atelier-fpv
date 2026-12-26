@@ -527,3 +527,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `src/ui/batteries/facultatifs.test.ts`, `dernierCycle.test.ts` | durée et tension lues ou refusées ; date du dernier cycle |
 | `tests/ui/chaine-qr.test.tsx` | de la planche (025) à la fiche : chaque code imprimé, relu par `jsqr`, ouvre la bonne batterie ; gonflée, supprimée ; créée depuis une étiquette, puis réimprimée |
 | `src/qr/couper-au-milieu.test.ts` | numéro long en tête de la fiche : début et derniers chiffres gardés |
+
+### Résistance interne (ticket 028)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
+| `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |
