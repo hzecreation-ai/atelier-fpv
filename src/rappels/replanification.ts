@@ -115,8 +115,13 @@ async function replanifier(
  *
  * Une écriture abandonnée faute de réponse peut encore aboutir, et défaire ce que la replanification
  * suivante a fait : dans ce cas, une nouvelle est lancée pour remettre les rappels en ordre.
+ *
+ * `siFinie` reçoit l'issue de chacune, même de celles que personne n'attend, avant l'appelant.
  */
-export function creerReplanification(dependances: Dependances): () => Promise<ResultatReplanification> {
+export function creerReplanification(
+  dependances: Dependances,
+  siFinie: (reussie: boolean) => void = () => {},
+): () => Promise<ResultatReplanification> {
   let enCours: Promise<unknown> = Promise.resolve();
   let enAttente: Promise<ResultatReplanification> | null = null;
   let derniere = 0;
@@ -128,7 +133,10 @@ export function creerReplanification(dependances: Dependances): () => Promise<Re
       const resultat = replanifier(dependances, () => {
         if (derniere > numero) void lancer().catch(() => {});
       });
-      enCours = resultat.catch(() => undefined);
+      enCours = resultat.then(
+        () => siFinie(true),
+        () => siFinie(false),
+      );
       return resultat;
     });
     return enAttente;

@@ -22,6 +22,7 @@ import { LigneChoix } from '@/ui/composants/Ligne';
 import { ETATS, MentionChargee, MentionIllisible } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
+import { useEchecEnPlace } from '@/ui/rappels/useEchecEnPlace';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -95,6 +96,7 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
   const { t } = useTranslation();
   const [question, setQuestion] = useState<{ cle: CleConfirmationEtat; choisi: EtatBatterie }>();
   const charge = dureeDeCharge(chargee_depuis, maintenant, fuseauDuTelephone);
+  const echecRappels = useEchecEnPlace('page', [etat]);
 
   const { height } = useWindowDimensions();
   const message = useRef<ComponentRef<typeof View>>(null);
@@ -169,7 +171,7 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
               choisie={choix === etat}
               onPress={() => choisir(choix)}
             />
-            {choix === etat && <Consigne etat={choix} />}
+            {choix === etat && <Consigne etat={choix} echecRappels={echecRappels} />}
             {/* Ici et non en bas de l'écran : en police agrandie, un message fixe cacherait les choix. */}
             {choix === echoue && (
               <View ref={message} style={styles.consigne}>
@@ -204,16 +206,19 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
   );
 }
 
-function Consigne({ etat }: { etat: EtatBatterie }) {
+function Consigne({ etat, echecRappels }: { etat: EtatBatterie; echecRappels: boolean }) {
   const { t } = useTranslation();
   const cle = CONSIGNES[etat];
   if (cle === null) return null;
   return (
-    <View style={styles.consigne}>{etat === 'gonflee' ? <BlocEtat etat={etat} texte={t(cle)} /> : <Texte>{t(cle)}</Texte>}</View>
+    <View style={styles.consigne}>
+      {etat === 'gonflee' ? <BlocEtat etat={etat} texte={t(cle)} /> : <Texte>{t(cle)}</Texte>}
+      {echecRappels && <Texte>{t('bat.rappel.erreur_ecartee')}</Texte>}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   illisible: { gap: ESPACES.esp2 },
-  consigne: { paddingTop: ESPACES.esp1, paddingBottom: ESPACES.esp3 },
+  consigne: { gap: ESPACES.esp3, paddingTop: ESPACES.esp1, paddingBottom: ESPACES.esp3 },
 });

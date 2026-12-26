@@ -10,6 +10,7 @@ import { dureeDeCharge } from '@/domaine/batteries/liste';
 import { couperAuMilieu, estCoupe } from '@/qr/numero';
 import { BlocCycles } from '@/ui/batteries/BlocCycles';
 import { BlocEtat } from '@/ui/batteries/BlocEtat';
+import { BoutonCharge } from '@/ui/batteries/BoutonCharge';
 import { ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
 import { enregistrerEtat, suivreRappels } from '@/ui/batteries/enregistrerEtat';
 import { LigneResistance } from '@/ui/batteries/LigneResistance';
@@ -32,11 +33,11 @@ import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
-import { useConfirmation } from '@/ui/Confirmation';
+import { useEchecEnPlace } from '@/ui/rappels/useEchecEnPlace';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
-/** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. Le bouton de charge arrive avec 027. */
+/** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. */
 export default function FicheBatterie() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -61,9 +62,11 @@ export default function FicheBatterie() {
     facultatives.current = poignee;
     if (poignee) derniereSaisie.current = poignee;
   }, []);
-  // Devenue « Gonflée » ou « Retirée », d'ici ou de l'écran « État » : dit ce que le cycle a perdu.
-  const confirmer = useConfirmation();
+  // Devenue « Gonflée » ou « Retirée », d'ici ou de l'écran « État » : la page dit ce que le cycle a perdu. Pas de
+  // bandeau, il cacherait la consigne de sécurité.
+  const [perte, setPerte] = useState<{ cycleId: string; texte: string }>();
   const ecartee = batterie !== undefined && !proposable;
+  if (perte && proposable) setPerte(undefined);
   useEffect(() => {
     if (!ecartee) return;
     const saisie = derniereSaisie.current;
@@ -72,10 +75,11 @@ export default function FicheBatterie() {
     if (!note || !saisie) return;
     void saisie.enregistrer().then((issue) => {
       setClose(note.id);
-      if (issue === 'refusee') confirmer(t('bat.fiche.valeur_refusee_perdue', { n: note.n }));
-      else if (issue === 'echec') confirmer(t('bat.fiche.valeurs_non_enregistrees', { n: note.n }));
+      if (issue === 'fait') return;
+      const cle = issue === 'refusee' ? 'bat.fiche.valeur_refusee_perdue' : 'bat.fiche.valeurs_non_enregistrees';
+      setPerte({ cycleId: note.id, texte: t(cle, { n: note.n }) });
     });
-  }, [note, ecartee, confirmer, t]);
+  }, [note, ecartee, t]);
   // Le bloc de sécurité vient d'apparaître en tête : une fiche défilée jusqu'à la saisie le laisserait hors de l'écran.
   useEffect(() => {
     if (ecartee) defilement.current?.scrollTo({ y: 0, animated: false });
@@ -120,7 +124,7 @@ export default function FicheBatterie() {
       () => {
         if (refusee) return false;
         effacerBrouillonBatterie(id);
-        suivreRappels();
+        suivreRappels('page_fermee');
         if (encoreOuvert()) router.dismissTo(LISTE_BATTERIES);
       },
     );
@@ -182,11 +186,14 @@ export default function FicheBatterie() {
         <Contenu
           batterie={batterie}
           maintenant={lues.lueLe}
+          // Cycle retiré, ou autre vol noté : elle ne le concerne plus.
+          perte={perte?.cycleId === note?.id ? perte?.texte : undefined}
           onAjouterCycle={() => ajouter(batterie)}
           onRetirerCycle={() => retirerCycle(id)}
           onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)), true)}
           onOuvrirResistance={() => quitter(() => router.push(lienResistance(id)))}
           onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
+          boutonCharge={<BoutonCharge batterie={batterie} ecrire={ecrire} recharger={recharger} />}
         >
           {enSaisie && (
             <LignesFacultatives
@@ -206,16 +213,31 @@ export default function FicheBatterie() {
 interface PropsContenu {
   batterie: BatterieAvecCycles;
   maintenant: Date;
+  /** Valeurs du dernier cycle non enregistrées, quand la batterie a été écartée. */
+  perte?: string;
   onAjouterCycle: () => void;
   onRetirerCycle: () => void;
   onOuvrirEtat: () => void;
   onOuvrirResistance: () => void;
   onModifier: () => void;
+  /** Bonne ou à surveiller seulement. */
+  boutonCharge: ReactNode;
   /** Lignes facultatives du cycle qui vient d'être noté. */
   children: ReactNode;
 }
 
-function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrirEtat, onOuvrirResistance, onModifier, children }: PropsContenu) {
+function Contenu({
+  batterie,
+  maintenant,
+  perte,
+  onAjouterCycle,
+  onRetirerCycle,
+  onOuvrirEtat,
+  onOuvrirResistance,
+  onModifier,
+  boutonCharge,
+  children,
+}: PropsContenu) {
   const { t } = useTranslation();
   const cible = useAnnonceScan(batterie, maintenant);
   const { width, fontScale } = useWindowDimensions();
@@ -223,6 +245,7 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
   const { numero, nom, etat, chimie } = batterie;
   const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
   const aEcarter = etat === 'gonflee' || etat === 'retiree';
+  const echecRappels = useEchecEnPlace('page', [etat]);
   const type = chimie ? [t(`bat.chimie.${chimie}`)] : [];
   const description = (
     <>
@@ -234,6 +257,8 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
   );
   // Police agrandie : « +1 cycle » doit être visible sans défiler, le nom et les caractéristiques passent dessous.
   const dessous = agrandie && !aEcarter;
+  // Elle parle de stockage : jamais pour une gonflée ni une retirée.
+  const aideDate = charge?.jours === null && !aEcarter && <Texte>{t('bat.fiche.charge_sans_date.aide')}</Texte>;
   // Un numéro sur plusieurs lignes le repousserait aussi. Gonflée ou retirée : entier, aucun doute sur laquelle.
   const place = (width - 2 * MARGE_ECRAN) / (TYPOGRAPHIE.titre.fontSize * fontScale);
   const coupe = dessous && estCoupe(numero, place);
@@ -246,6 +271,8 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
         </BlocEtat>
       )}
       {etat === 'retiree' && <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.retiree.resume')} />}
+      {echecRappels && <Texte>{t('bat.rappel.erreur_ecartee')}</Texte>}
+      {perte !== undefined && <Texte>{perte}</Texte>}
       <View style={styles.entete}>
         <View style={[styles.identite, agrandie && styles.empile]}>
           <View style={!agrandie && styles.noms}>
@@ -267,8 +294,12 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
         </View>
         {charge && <MentionChargee jours={charge.jours} />}
         {charge && etat === 'gonflee' && <Texte>{t('bat.fiche.charge_gonflee.aide')}</Texte>}
+        {!dessous && aideDate}
       </View>
-      <BlocCycles refAjouter={cible} batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle} />
+      <BlocCycles refAjouter={cible} batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle}>
+        {!aEcarter && boutonCharge}
+      </BlocCycles>
+      {dessous && aideDate}
       {dessous && (
         <View>
           {coupe && (

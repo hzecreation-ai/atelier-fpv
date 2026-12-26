@@ -193,8 +193,9 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 
 - **Un seul bouton de charge dans la fiche** : « Marquer chargée », ou « Mise en stockage » si elle l'est déjà. Jamais les deux. Il change de sens au même endroit : un deuxième appui dans la seconde est ignoré, et chaque appui est confirmé (`bat.charge.notee`, `bat.stockage.note`). Sinon, un double appui effacerait la charge, donc le rappel, sans que le pilote le voie (PO, 2026-12-25).
 - **Plusieurs à la fois** (choix B2) : même liste à cocher que la planche. « Marquer chargées » montre celles qui ne le sont pas ; « Marquer en stockage », celles qui le sont, avec `bat.lot.stocker_aide`. Gonflées, retirées et états illisibles n'y sont pas. Toutes ou aucune.
-- **Première fois** : la charge est enregistrée **d'abord**, puis un panneau explique le rappel avant la question du téléphone.
+- **Première fois** : la charge est enregistrée **d'abord**, puis un panneau explique le rappel avant la question du téléphone. Ses deux boutons ignorent les appuis pendant la première seconde : il s'ouvre sous le doigt, et ne revient pas (PO, 2026-12-26).
 - **Notifications non autorisées** (refusées, ou « Plus tard ») : une ligne sous le titre de la liste, seulement si une batterie est chargée. Bouton « Autoriser les rappels » si le téléphone peut encore poser la question, sinon « Ouvrir les réglages ». Les mentions « Chargée depuis… » restent le repère.
+- **Texte du rappel de stockage** : « si elle n'est pas gonflée » (« si elles ne sont pas gonflées ») vient avant la tension, dans ses six variantes (porteur, 2026-12-26, D37).
 - **Notification touchée** : stockage, la liste à cocher « Marquer en stockage », rien de coché d'avance ; gonflée, sa fiche, ou la liste triée par état s'il y en a plusieurs.
 - **Réglage** : Plus, Réglages, « Rappel de stockage », de 1 à 7 jours, avec `bat.stockage.reglage.aide` et `glossaire.tension_stockage`.
 - **Replanifier** à chaque ouverture, marquage, cycle, changement d'état et réglage.
@@ -206,9 +207,15 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 | Aucune batterie à cocher | `bat.lot.vide_charger` ou `bat.lot.vide_stockage` |
 | Délai à 1 ou à 7 | Le bouton « moins » ou « plus » est désactivé |
 | Délai jamais réglé | 2 jours, sans message |
-| Délai réglé mais illisible ou hors limites | 2 jours, et `bat.rappel.reglage.illisible` dans le réglage et en tête de liste, jusqu'au nouveau choix |
-| Délai non enregistré | L'ancienne valeur revient, `commun.erreur_enregistrement` |
-| Marquage ou délai enregistré, rappels non mis à jour | `bat.rappel.erreur` ; rien n'est défait |
+| Délai réglé mais illisible ou hors limites | 2 jours, et `bat.rappel.reglage.illisible` dans le réglage et en tête de liste, jusqu'au nouveau choix. « Choisir le délai » dans la liste, « Garder 2 jours » dans le réglage |
+| Délai non enregistré | L'ancienne valeur revient, `bat.rappel.reglage.erreur_ecriture` |
+| Charge ou stockage non noté | `bat.charge.erreur` ou `bat.stockage.erreur` ; la mention ne change pas, nouvel essai aussitôt |
+| Rappels non mis à jour | `bat.rappel.erreur`, après la confirmation en cours ; rien n'est défait |
+| Rappels non mis à jour, **gonflée ou retirée** | Pas de bandeau : `bat.rappel.erreur_ecartee` dans la page, juste sous la consigne, dans la fiche et dans « État ». Reste tant que la dernière mise à jour a échoué. Avant la ligne « valeur refusée » du 026 (PO, 2026-12-26) |
+| Consigne d'une **gonflée ou retirée** qui s'affiche | Tout message sans « Annuler » est retiré ; avec « Annuler », il finit ses 6 s. Le panneau des rappels ne s'ouvre pas : il attend une autre charge |
+| Même échec, **liste** contenant une gonflée ou une retirée | `bat.rappel.erreur_liste`, premier avis en tête, sans bandeau tant que la liste est au premier plan. Aucune gonflée ni retirée : le bandeau (PO, 2026-12-26) |
+| Autorisation illisible | `bat.rappel.inconnu` et « Ouvrir les réglages », là où « Rappels coupés » s'afficherait. Lecture en cours : rien |
+| Question du téléphone en échec | `bat.rappel.demande.erreur` |
 | Erreur pendant un lot | `commun.erreur_enregistrement`, les cases restent cochées |
 
 **Limite connue, à garder dans la fiche 027** : si l'heure du téléphone est corrigée sans rouvrir l'appli, les rappels gardent leur mauvaise date jusqu'à la prochaine ouverture. Le téléphone peut aussi retarder une notification. L'appli ne dit donc jamais qu'elle préviendra à coup sûr.
@@ -372,8 +379,8 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.fiche.erreur_retrait` | confirmation, échec de « -1 » ou « Annuler » (PO, 2026-12-26) | Le cycle n'a pas été retiré. Réessaie. |
 | `bat.fiche.cycle_note_refus` | confirmation du « +1 cycle », durée ou tension refusée au cycle d'avant (PO, 2026-12-26) | Cycle {n} noté. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
 | `bat.fiche.cycle_note_refus_plus_chargee` | la même, si la batterie était marquée « chargée » (PO, 2026-12-26) | Cycle {n} noté. La batterie n'est plus marquée chargée. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
-| `bat.fiche.valeur_refusee_perdue` | bandeau de 6 s, sans « Annuler », une fois la fiche en « Retirée » ou « Gonflée » (PO, 2026-12-26) | Cycle {n} : valeur refusée non enregistrée. |
-| `bat.fiche.valeurs_non_enregistrees` | même bandeau, sans « Annuler », si l'enregistrement échoue encore au retour de « État » (PO, 2026-12-26) | Cycle {n} : au moins une valeur n'a pas été enregistrée. |
+| `bat.fiche.valeur_refusee_perdue` | dans la page, juste sous le bloc « Gonflée » ou « Retirée », avant le numéro ; texte courant, sans annonce ; jusqu'au retrait du cycle ou au vol suivant (PO, 2026-12-26) | Cycle {n} : valeur refusée non enregistrée. |
+| `bat.fiche.valeurs_non_enregistrees` | même endroit, à la place du précédent, si l'enregistrement échoue encore au retour de « État » (PO, 2026-12-26) | Cycle {n} : au moins une valeur n'a pas été enregistrée. |
 | `bat.fiche.quad.aucun` | en tête de la liste des quads (PO, 2026-12-26) | Aucun |
 | `bat.fiche.dernier_cycle_aujourdhui` / `.dernier_cycle_hier` | sous le compteur, comme la planche (PO, 2026-12-26) | Dernier cycle : aujourd'hui, {heure} / Dernier cycle : hier, {heure} |
 | `bat.fiche.duree.minutes` / `.secondes` | champs de la durée (PO, 2026-12-26) | Minutes / Secondes |
@@ -385,6 +392,8 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 |---|---|---|
 | `bat.charge.notee` | confirmation, fiche (PO) | Batterie notée chargée |
 | `bat.stockage.note` | confirmation, fiche (PO) | Batterie notée en stockage |
+| `bat.charge.erreur` | « Marquer chargée » en échec (PO) | La charge n'a pas été notée. Réessaie. |
+| `bat.stockage.erreur` | « Mise en stockage » en échec (PO) | La mise en stockage n'a pas été notée. Réessaie. |
 | `bat.lot.charger` / `.stocker` | menu, titres (PO : l'appli note, elle ne décharge rien) | Marquer chargées / Marquer en stockage |
 | `bat.lot.stocker_aide` | sous le titre « Marquer en stockage » (PO) | Coche celles que tu as déjà mises à leur tension de stockage. |
 | `bat.lot.valider_charger` | bouton | Marquer {n} batterie chargée / Marquer {n} batteries chargées |
@@ -394,11 +403,19 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.lot.vide_charger` | rien à cocher | Aucune batterie à marquer chargée. |
 | `bat.lot.vide_stockage` | rien à cocher | Aucune batterie n'est marquée chargée. |
 | `bat.rappel.demande.titre` | panneau | Un rappel si elle reste chargée ? |
-| `bat.rappel.demande.texte` | panneau (PO) | L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jour, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. / … {jours} jours, … |
+| `bat.rappel.demande.texte` | panneau (PO) | L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jour, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. / L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jours, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. |
 | `bat.rappel.demande.oui` / `.non` | boutons | Autoriser les rappels / Plus tard |
 | `bat.rappel.refuse` | liste, réglage (PO : vrai aussi après « Plus tard ») | Rappels coupés : les notifications de l'appli ne sont pas autorisées. |
-| `bat.rappel.erreur` | après un marquage ou un réglage (PO) | C'est enregistré, mais les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture. |
+| `bat.rappel.demande.erreur` | question du téléphone en échec (PO) | L'autorisation n'a pas pu être demandée. Réessaie depuis la liste de tes batteries. |
+| `bat.rappel.inconnu` | liste, réglage, autorisation illisible (PO) | Rappels non vérifiés : l'appli n'arrive pas à savoir si les notifications sont autorisées. |
+| `bat.rappel.erreur` | rappels non mis à jour (PO) | Les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture. |
+| `bat.rappel.erreur_ecartee` | même échec, gonflée ou retirée, dans la page (PO) | Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas celle-ci sur le chargeur. L'appli réessaiera à sa prochaine ouverture. |
+| `bat.rappel.erreur_liste` | même échec, liste avec une gonflée ou une retirée (PO) | Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas sur le chargeur une batterie gonflée ou retirée. L'appli réessaiera à sa prochaine ouverture. |
 | `bat.rappel.reglage.illisible` | réglage, liste (PO) | Ton délai de rappel n'a pas pu être relu. En attendant, l'appli compte {jours} jours : choisis-le à nouveau. |
+| `bat.rappel.reglage.erreur` | réglage, à la place du compteur, avec « Réessayer » (PO) | Impossible de lire ton délai de rappel. Réessaie. |
+| `bat.rappel.reglage.erreur_ecriture` | réglage, sous le compteur (PO) | Ton délai n'a pas été enregistré. Réessaie. |
+| `bat.rappel.reglage.choisir` | liste, lien sous l'avis « délai non relu » (PO) | Choisir le délai |
+| `bat.rappel.reglage.garder` | réglage, bouton sous le même avis (PO) | Garder {jours} jours |
 | `bat.rappel.canal` | nom du canal, réglages Android (PO) | Rappels batteries |
 | `bat.rappel.reglage` | ligne, titre | Rappel de stockage |
 | `bat.rappel.reglage.delai` | compteur | Me le rappeler après |

@@ -7,7 +7,7 @@ import type { Batterie } from '@/domaine/modele/batterie';
 type DepotsCycles = Pick<Depots, 'batteries' | 'cycles'>;
 
 /** `null` : batterie supprimée, ou état illisible. */
-export async function relire({ batteries }: DepotsCycles, id: string): Promise<Batterie | null> {
+export async function relire({ batteries }: Pick<Depots, 'batteries'>, id: string): Promise<Batterie | null> {
   try {
     return await batteries.lire(id);
   } catch (erreur) {

@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { ESPACES, HAUTEURS, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
+import { ESPACES, HAUTEURS, POLICE_AGRANDIE, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
 import { Icone } from './Icone';
 import { Texte } from './Texte';
@@ -8,6 +8,8 @@ import { Texte } from './Texte';
 interface Props {
   libelle: string;
   valeur: number;
+  /** Valeur avec son unité ; sinon, le nombre seul. En police agrandie, elle prend toute la largeur au-dessus des boutons. */
+  affichage?: string;
   min: number;
   max: number;
   onChange: (valeur: number) => void;
@@ -17,8 +19,10 @@ interface Props {
 }
 
 /** Petit nombre choisi avec « moins » et « plus », sans clavier ; il s'arrête à ses bornes. */
-export function Compteur({ libelle, valeur, min, max, onChange, lectureMoins, lecturePlus }: Props) {
+export function Compteur({ libelle, valeur, affichage, min, max, onChange, lectureMoins, lecturePlus }: Props) {
   const styles = useStyles(STYLES);
+  const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE && affichage !== undefined;
+  const texte = affichage ?? String(valeur);
   const bouton = (icone: 'minus' | 'plus', lecture: string, suivante: number) => {
     const arret = suivante < min || suivante > max;
     return (
@@ -34,21 +38,25 @@ export function Compteur({ libelle, valeur, min, max, onChange, lectureMoins, le
       </Pressable>
     );
   };
+  const lue = (
+    <Texte
+      variante="titre"
+      accessibilityLabel={`${libelle}, ${texte}`}
+      accessibilityLiveRegion="polite"
+      style={!empile && styles.valeur}
+    >
+      {texte}
+    </Texte>
+  );
   return (
     <View style={styles.bloc}>
       <Texte variante="petit" couleur="texte2">
         {libelle}
       </Texte>
+      {empile && lue}
       <View style={styles.rang}>
         {bouton('minus', lectureMoins, valeur - 1)}
-        <Texte
-          variante="titre"
-          accessibilityLabel={`${libelle}, ${valeur}`}
-          accessibilityLiveRegion="polite"
-          style={styles.valeur}
-        >
-          {valeur}
-        </Texte>
+        {!empile && lue}
         {bouton('plus', lecturePlus, valeur + 1)}
       </View>
     </View>

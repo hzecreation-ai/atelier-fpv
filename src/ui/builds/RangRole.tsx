@@ -152,7 +152,7 @@ export const Libelle = ({ texte }: { texte: string }) => (
   </Texte>
 );
 
-const Action = ({ texte }: { texte: string }) => (
+export const Action = ({ texte }: { texte: string }) => (
   <Texte fort couleur="accent">
     {texte}
   </Texte>

@@ -12,6 +12,8 @@ jest.mock('expo-sqlite/kv-store', () => ({
 }));
 jest.mock('@/donnees/ouverture', () => ({ ouvrirDonnees: jest.fn(async () => Promise.reject(new Error('base'))) }));
 jest.mock('@/rappels', () => ({
+  rappelsAJour: () => true,
+  suivreMisesAJour: () => () => {},
   suivreOuvertures: jest.fn(jest.requireActual<typeof import('@/rappels')>('@/rappels').suivreOuvertures),
 }));
 

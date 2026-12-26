@@ -402,13 +402,32 @@ describe('lignes facultatives', () => {
       expect(await screen.findByText(bat.scan.retiree.resume)).toBeTruthy();
       expect(await lire(id)).toMatchObject({ etat: 'retiree', nombre_cycles: 43 });
       expect(await dernier(id)).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
-      // « Cycle 43 noté » était encore là : remplacé, et « -1 » retire toujours le cycle.
-      expect(await screen.findByText(texte(fiche.valeur_refusee_perdue, 43))).toBeTruthy();
+      const perdue = await screen.findByText(texte(fiche.valeur_refusee_perdue, 43));
+      expect(perdue.props.accessibilityLiveRegion).toBeUndefined();
+      // Dans la page, entre la consigne et le numéro. « Cycle 43 noté » finit son temps ; elle reste.
+      const ordre = screen.getAllByText(/./).map(({ props }) => props.children);
+      const rang = ordre.indexOf(perdue.props.children);
+      expect(rang).toBeGreaterThan(ordre.indexOf(bat.scan.retiree.resume));
+      expect(rang).toBeLessThan(ordre.indexOf('B-07'));
+      await act(async () => jest.advanceTimersByTime(10_000));
       expect(screen.queryByText(texte(fiche.cycle_note, 43))).toBeNull();
-      expect(screen.queryByRole('button', { name: commun.annuler })).toBeNull();
+      expect(screen.getByText(texte(fiche.valeur_refusee_perdue, 43))).toBeTruthy();
+      expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalledWith(texte(fiche.valeur_refusee_perdue, 43));
       await appuyer(MOINS);
       expect(await screen.findByText(fiche.cycle_retire)).toBeTruthy();
       expect((await lire(id)).nombre_cycles).toBe(42);
+      expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 43))).toBeNull();
+    });
+
+    it('« Passer en Retirée », puis un autre vol noté : la perte du cycle 43 disparaît', async () => {
+      const { id } = await taperDureeRefusee();
+      await passerEnRetiree();
+      await screen.findByText(texte(fiche.valeur_refusee_perdue, 43));
+      passer(1500);
+      await appuyer(fiche.vol_deja_fait);
+      await screen.findByText(texte(fiche.cycle_note, 44));
+      expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 43))).toBeNull();
+      expect((await lire(id)).nombre_cycles).toBe(44);
     });
 
     it('« Passer en Retirée » : la fiche défilée remonte au bloc de sécurité', async () => {
@@ -419,7 +438,7 @@ describe('lignes facultatives', () => {
       expect(defiler.mock.calls).toEqual([[{ y: 0, animated: false }]]);
     });
 
-    it.each(['', '4'])('« Passer en Retirée », durée « %s » : rien de refusé, aucun bandeau', async (minutes) => {
+    it.each(['', '4'])('« Passer en Retirée », durée « %s » : rien de refusé, aucun texte', async (minutes) => {
       const id = await creer();
       await ouvrir(id);
       await noter();
@@ -428,10 +447,10 @@ describe('lignes facultatives', () => {
       await passerEnRetiree();
       await screen.findByText(bat.scan.retiree.resume);
       await laisserEcrire();
-      expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 1))).toBeNull();
+      expect(screen.queryByText(/^Cycle 1\s:/)).toBeNull();
     });
 
-    it('« Passer en Retirée » en échec : son message seul, saisie gardée, aucun bandeau', async () => {
+    it('« Passer en Retirée » en échec : son message seul, saisie gardée, rien de perdu', async () => {
       const { id } = await taperDureeRefusee();
       jest.spyOn(donnees.depots.batteries, 'changerEtat').mockRejectedValue(new Error('panne'));
       await passerEnRetiree();
@@ -465,7 +484,7 @@ describe('lignes facultatives', () => {
       const revenir = () => appuyer('B-07');
 
       it.each([[bat.etat.gonflee, bat.scan.gonflee.resume, 'gonflee'], [bat.etat.retiree, bat.scan.retiree.resume, 'retiree']] as const)(
-        'durée refusée, tension valable, puis « %s » : bandeau au retour, une seule fois',
+        'durée refusée, tension valable, puis « %s » : dit dans la page au retour',
         async (libelle, resume, etat) => {
           const { id } = await taperDureeRefusee();
           await ouvrirLigne(fiche.tension_repos);

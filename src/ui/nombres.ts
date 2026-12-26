@@ -82,12 +82,12 @@ export function lireDateEnBase(texte: string): string | undefined {
   return date.toISOString().slice(0, 10);
 }
 
-/** « 25 déc. 2026 », d'après une date en base ; `undefined` si elle est illisible. */
-export function formaterDateAbregee(texteEnBase: string): string | undefined {
+/** « 25 déc. 2026 », ou « 25 déc. », d'après une date en base ; `undefined` si elle est illisible. */
+export function formaterDateAbregee(texteEnBase: string, { annee = true } = {}): string | undefined {
   const jour = lireDateEnBase(texteEnBase);
   if (jour === undefined) return undefined;
   const date = new Date(jour);
-  const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
+  const options = { day: 'numeric', month: 'short', year: annee ? 'numeric' : undefined, timeZone: 'UTC' } as const;
   const texte = new Intl.DateTimeFormat(i18n.language, options).format(date).replace(/^1(?=\s)/, '1er');
   // Assez courte pour ne jamais être coupée.
   return texte.replace(/\s/g, '\u00A0');
