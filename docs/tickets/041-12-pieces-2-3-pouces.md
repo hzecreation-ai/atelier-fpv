@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`
-- Statut : **en revue** pour le second lot, hélices (2026-12-26) ; premier lot terminé, revue + QA verte ; châssis à faire. — **Non vérifié sur appareil**
+- Statut : second lot, hélices : **revue + QA verte** (2026-12-26) ; premier lot terminé, revue + QA verte ; châssis à faire. — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
@@ -207,7 +207,7 @@ Toutes sont en polycarbonate d'après leur page. Source : la page du fabricant, 
 3. **Poids plausible** de 2 à 3 pouces : oui, 0,3 à 3 g, ajouté à `docs/catalogue.md` [P], comme repère de relecture et pas comme blocage. Aucune des 46 hélices n'en sort ; il n'y en avait pas d'autre de ces tailles.
 
 ### Nouveaux « ok » en ESC et en décharge
-Relevé sur les couples de même taille, avec deux batteries (GEPRC 4S LiHV 660, Tattu 2S HV 650) et deux ESC (TAKER 20A, SpeedyBee 35A Mini V2).
+Relevé sur les couples de même taille, avec deux batteries (GEPRC 4S LiHV 660, Tattu 2S HV 650) et deux ESC (TAKER 20A, SpeedyBee 35A Mini V2). La décharge ne dépend pas de l'ESC : chaque cas y est compté deux fois, soit 292 nouveaux « ok » distincts (précisé en revue).
 
 | Contrôle | « ok » avant | dont passés de « non vérifié » à « ok » | Ajoutés par la 3018-2 | « ok » après |
 |---|---|---|---|---|
@@ -377,3 +377,23 @@ Le 2026-12-26 : 135 suites, 6 050 tests verts ; types et lint sans erreur. Compa
 - **Suite** : 135 suites, 6 050 tests verts ; types, lint, export Android et iPhone sans erreur.
 
 Non vérifié : essai sur appareil ; pages en ligne.
+
+## Second lot, hélices : revue + QA (2026-12-26)
+**Verdict : vert.** Aucun point bloquant ni important. Relu sur les pages enregistrées, aucun site contacté.
+
+- **Suite complète**, `develop` compris : 203 suites, 8 301 tests verts ; types, lint, `expo-doctor` (20/20), export Android et iPhone sans erreur.
+- **Valeurs** : les 46 pages sont là, chacune à l'adresse de la fiche et datée du 2026-12-26. Diamètre, pas, poids et pales comparés avec un script écrit à part : aucun écart. Poids « par paire » : la 3018-2 seulement, bien divisée par deux.
+- **Pales d'après le nom** : 18 Gemfan (les 17, plus la 3018-2). Suffixe présent dans chaque nom publié, égal au nombre saisi, remarque présente. Aucun texte ne contredit ; les photos n'ont pas été vues.
+- **Nouveaux « ok »** : 764 en ESC et 292 en décharge (584 dans le compte du développeur), recalculés à part. Aucun ne vient d'une donnée manquante.
+- **Reste du catalogue** : aucune ancienne pièce changée, `reference-v1.json` intact, version 2026.12.25 dans les neuf fichiers, aucun doublon d'identifiant ni de marque et nom.
+- **Appli** : filtre 2, 2,5 et 3 pouces, recherche, build de 3 pouces complet enregistré et affiché (206,32 g, calculé à la main ; ESC, décharge, KV, hélice, entraxes et éléments « ok »).
+- **Tests ajoutés** : `tests/ui/helices-2-3-pouces.test.tsx` et trois cas dans `tests/ui/catalogue.test.tsx`. Contre-épreuves : 5 sur 5 détectées.
+
+### « ok » avec quatre ou cinq pales
+Il y en a : 132 des 764 en ESC et 47 des 292 en décharge. Ils sont conformes à la règle du BUG-007, écrite dans `docs/sources.md` : sans essai, « OK gardé jusqu'à 3 pales ; au-delà, fiche × 1,2 par pale », en supposant « une fiche mesurée avec 3 pales ». Le courant est donc compté × 1,2 pour quatre pales et × 1,44 pour cinq, avant la marge de l'ESC.
+
+Une exception : la D76-5 sur le P1804 2400KV avec un ESC de 20 A. Ce moteur a un essai en 6S avec une 3,5 pouces (15,3 A). Ramené au build, il reste sous les 16 A de la fiche, qui sert alors sans majoration. C'est la règle prévue pour un moteur avec essais.
+
+Cette hypothèse est un choix du projet [P], sans source, à faire relire par le pilote expérimenté. Elle porte plus de cas depuis ce lot.
+
+Non vérifié : essai sur appareil, pages en ligne, fixation réelle des hélices sur les moteurs.
