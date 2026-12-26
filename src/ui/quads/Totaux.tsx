@@ -10,7 +10,7 @@ import { Texte } from '../composants/Texte';
 import { formaterGrammes, formaterPrix, insecable } from '../nombres';
 
 /** « Non compté : récepteur » ; rien si tout est compté. */
-function NonComptes({ roles }: { roles: PoidsTotal['rolesNonComptes'] }) {
+export function NonComptes({ roles }: { roles: PoidsTotal['rolesNonComptes'] }) {
   const { t } = useTranslation();
   if (roles.length === 0) return null;
   const noms = roles.map((role) => t(`cal.role.${role}`)).join(', ');

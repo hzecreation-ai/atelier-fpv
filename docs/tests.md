@@ -402,6 +402,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` | valeurs publiées et tailles annoncées des pièces ajoutées ou reclassées ; batterie sans taille annoncée : voisine nommée ; énergie de 95 à 185 Wh/kg ; « ok » en éléments seulement avec un moteur annoncé pour ce nombre de S ; KV et décharge jamais « ok » sans hélice ; alerte avec un VTX en 5 V seulement |
+| `tests/domaine/catalogue-helices-2-3-pouces.test.ts` | 46 hélices : valeurs publiées, poids d'une seule hélice, filtre par taille ; nombre de pales pris dans le nom égal au suffixe et signalé ; s'il manquait, jamais de poussée « exacte » ni de « ok » en ESC et décharge |
+| `tests/ui/helices-2-3-pouces.test.tsx` | revue du second lot : build de 3 pouces complet, poids calculé à la main, contrôles et affichage ; « ok » en ESC et décharge comparés à la règle réécrite à part, pour tous les moteurs de 2 à 3 pouces sans essai |
 | `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries et les VTX |
 
 ### Moteurs 5 pouces (ticket 041-8)
@@ -539,3 +541,13 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
 | `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |
+
+### Poids pesé et photo d'un quad (ticket 021)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/pesee.test.ts`, `tests/ui/quads-pesee.test.tsx` | écart, avertissement « avec batterie », « À vérifier », saisies refusées, liste |
+| `tests/photos/photos.test.ts`, `jpeg.test.ts`, `tests/ui/quads-photo.test.tsx` | copie sans métadonnées, retrait et « Annuler », nettoyage, autorisations, pannes |
+| `tests/ui/quads-pesee-remplacement.test.tsx` | avec le 022 : chaque changement de pièce et son « Annuler », ordre de la fiche, suppression, sauvegarde |
+| `tests/photos/photos-revue.test.ts` | revue : import en panne à chaque écriture, appli tuée, téléphone plein, fichiers hostiles, 20 photos, gestes au hasard, métadonnées |
+| `tests/ui/photos-rappels-revue.test.tsx` | revue, avec le 027b : « Annuler » en échec répété, import pendant le bandeau, photos et rappels ensemble |
+| `tests/quads/pesee-revue.test.ts` | revue : écart et avertissement recalculés à part, « À vérifier » comparé à un modèle, export et import |

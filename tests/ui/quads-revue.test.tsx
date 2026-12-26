@@ -116,7 +116,7 @@ describe('totaux recalculés à part', () => {
       enEspacesSimples(new Intl.NumberFormat('fr', { maximumFractionDigits: decimales, minimumFractionDigits: decimales === 2 ? 2 : 0 }).format(n));
     const lu = lectures();
     // Arrondi au dixième du milligramme entier, sans l'erreur des nombres à virgule.
-    expect(lu).toContain(`${textes.poids.titre}, ${ecrire(Math.round(sans_mg / 100) / 10, 1)} g, estimation, ${textes.poids.calcule}`);
+    expect(lu).toContain(`${textes.poids.calcule}, ${ecrire(Math.round(sans_mg / 100) / 10, 1)} g, estimation`);
     expect(lu).toContain(`${textes.poids.calcule_avec}, ${ecrire(Math.round((sans_mg + batterie_mg) / 100) / 10, 1)} g, estimation`);
     expect(lu.find((l) => l.startsWith(textes.prix.titre))).toMatch(new RegExp(`^${textes.prix.titre}, ${ecrire(centimes / 100, 2)} €`));
     expect(lu).toContain('Divers, Divers, 36,9 grammes');
