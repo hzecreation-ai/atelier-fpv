@@ -3,7 +3,7 @@
 - Taille : S — Écran : non — US : QUAD-2, QUAD-3 (parent P2)
 - Dépend de : 009 ; **047** pour la pesée (colonne `quad.poids_pese_le`). Les règles 1 à 3 peuvent commencer avant, la fusion attend le 047.
 - **À passer avant 021 et 022.**
-- Statut : **revue + QA verte** (2026-12-25). À fusionner après le 047.
+- Statut : **terminé** (2026-12-26), revue + QA verte (049, BUG-013 et BUG-014 ensemble) — **Non vérifié sur appareil**
 - Branche : `feature/049-depots-quads`, partie du 020a, avec le 047
 
 ## But
