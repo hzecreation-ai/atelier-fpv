@@ -68,9 +68,8 @@ function essaisCalcules(moteurs: Moteurs): string[] {
   return [...new Set([...entreMoteurs, ...entreTableaux])].sort();
 }
 
-/** Signalés à la revue du 050, en attente du PO. À vider : ne rien y ajouter sans décision écrite. */
+/** Signalés au 050, en attente du PO. À vider : ne rien y ajouter sans décision écrite. */
 const EN_ATTENTE_DU_PO = [
-  'moteur-rcinpower-wasp-major-v2-22-6-6-6-1980kv / moteur-rcinpower-wasp-major-v2-22-6-6-6-1980kv',
   // Poussées de 16 à 123 g, au gramme près : l'arrondi peut aussi l'expliquer.
   'moteur-rcinpower-gts-v3-0802-22000kv / moteur-rcinpower-gts-v3-0802-25000kv',
   'moteur-rcinpower-gts-v3-0802-22000kv / moteur-rcinpower-gts-v3-0802-27000kv',

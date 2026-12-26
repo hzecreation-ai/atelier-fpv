@@ -4,11 +4,13 @@
  */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import { courantStationnaire } from '@/domaine/calcul/courant';
+import { poidsTotal } from '@/domaine/calcul/poids';
 import { rapportPousseePoids } from '@/domaine/calcul/rapport';
 import { tempsVol } from '@/domaine/calcul/temps-vol';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 import type { PieceMoteur } from '@/domaine/modele/piece';
+import fr from '@/i18n/fr.json';
 
 const AUTRES_PIECES = [
   'chassis-tbs-source-one-v6-5po', 'esc-geprc-taker-h60-bls-60a-4-en-1', 'fc-speedybee-f405-v4-30x30',
@@ -91,6 +93,12 @@ it.each<[string, string, number, number | null, number, number | null, number | 
   expect(tempsVol(build, 'freestyle')).toMatchObject({ explication: { cle: 'cal.temps_vol.repli' } });
   if (courant === null) expect(niveaux(build)).toMatchObject({ esc: 'non_verifie', decharge: 'non_verifie' });
   if (sMax === null) expect(niveaux(build)).toMatchObject({ elements: 'non_verifie' });
+});
+
+it('fils courts : texte exact du PO ; le poids total compte les quatre moteurs au poids publié', () => {
+  expect(fr.cat.reserve.poids_fil_court).toBe('Poids publié avec des fils courts. Avec des fils plus longs, chaque moteur pèsera un peu plus.');
+  const nom = 'rcinpower-aos-supernova-2207-1980kv';
+  expect(poidsTotal(quad(nom, T5143S)).avecBatterie.valeur).toBeCloseTo(total_g(nom, T5143S), 6);
 });
 
 it('AOS Supernova 1404 : taille du stator contradictoire, donc absente', () => {
