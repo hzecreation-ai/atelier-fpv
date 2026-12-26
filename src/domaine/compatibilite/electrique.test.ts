@@ -197,8 +197,8 @@ describe('contrôle 5 : nombre d’éléments', () => {
 });
 
 describe('contrôle 6 : KV', () => {
-  const controler = (diametre_po: unknown, s: unknown, kv: unknown) =>
-    controlerKv(buildCompatible({ helice: { diametre_po }, batterie: { s }, moteur: { kv } }));
+  const controler = (diametre_po: unknown, s: unknown, kv: unknown, taille?: unknown) =>
+    controlerKv(buildCompatible({ helice: { diametre_po }, batterie: { s }, moteur: { kv, taille } }));
 
   // Tableau des besoins §7 bis, recopié : hélice, S, bas, haut (orange au-dessus), rouge au-dessus.
   const TABLEAU: [number, number, number, number, number][] = [
@@ -232,9 +232,10 @@ describe('contrôle 6 : KV', () => {
     }
   });
 
-  // Bornes des catégories, des deux côtés. 1,38 pouce = 35 mm ; 1,42 = 36 mm ; 1,77 = 45 mm ; 1,81 = 46 mm.
+  // Bornes des catégories, des deux côtés. 1,42 pouce = 36 mm ; 1,81 = 46 mm.
+  // De 32 à 35 et de 41 à 45 mm : voir le BUG-018, plus bas.
   it.each([
-    [1.38, 1, 23000], [1.42, 1, 20000], [1.77, 1, 20000], [1.81, 1, null],
+    [1.22, 1, 23000], [1.42, 1, 20000], [1.6, 1, 20000], [1.81, 1, null],
     [1.89, 4, null], [1.9, 4, 5000], [2.2, 4, 5000], [2.21, 4, null], [2.29, 4, null], [2.3, 4, 4500], [2.7, 4, 4500], [2.71, 4, null],
     [2, 2, null], [2, 3, null], [2, 6, null], [2.5, 3, null], [2.5, 6, null],
     [2.79, 4, null], [2.8, 4, 3000], [3.2, 4, 3000], [3.25, 4, null],
@@ -249,8 +250,101 @@ describe('contrôle 6 : KV', () => {
   });
 
   it('écrit la taille d’un whoop en mm, les autres en pouces', () => {
-    expect(controler(1.22, 2, 20000).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.mm', parametres: { taille: 31 } }] });
+    expect(controler(1.22, 2, 10000).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.mm', parametres: { taille: 31 } }] });
     expect(controler(5.1, 6, 1950).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.po', parametres: { taille: 5.1 } }] });
+  });
+
+  // Les fabricants arrondissent les pouces (BUG-016) : « 1,4 pouce » donne 35,56 mm, « 1,8 pouce » 45,72 mm.
+  it.each([
+    [1.2, 31], [1.22, 31], [1.38, 35], [1.4, 35], [1.57, 40], [1.6, 40], [1.77, 45], [1.8, 45], [1.42, 36],
+  ])('hélice de %s pouce : lue %s mm', (diametre, taille) => {
+    // Écrite en 1S comme sans repère (5S).
+    for (const s of [1, 5]) {
+      expect(controler(diametre, s, 20000).message.textes).toMatchObject({ taille: [{ cle: 'cal.taille_helice.mm', parametres: { taille } }] });
+    }
+  });
+
+  it('0,8 mm d’écart au plus autour de chaque taille vendue ; au-delà, le mm entier', () => {
+    const lue = (mm: number) => controler(mm / 25.4, 1, 20000).message.textes?.taille[0].parametres.taille;
+    for (const taille of [31, 35, 40, 45]) {
+      expect([-0.8, 0.8].map((ecart) => lue(taille + ecart))).toEqual([taille, taille]);
+    }
+    expect([30.19, 31.81, 34.19, 35.81, 39.19, 40.81, 44.19].map(lue)).toEqual([30, 32, 34, 36, 39, 41, 44]);
+    expect(controler(45.81 / 25.4, 1, 20000).niveau).toBe('non_verifie');
+  });
+
+  it('1,8 pouce suit la ligne des 40 mm en 1S, 2S et 3S ; 1,4 pouce celle des 31 mm en 1S', () => {
+    expect([1, 2, 3, 4].map((s) => controler(1.8, s, 1000).message.parametres.min)).toEqual([20000, 12000, 8000, undefined]);
+    expect(controler(1.4, 1, 30000).message.parametres.min).toBe(23000);
+  });
+
+  // BUG-018 : le repère d'une hélice plus petite ne permet jamais « ok ». Bornes de 32 à 35 et de 41 à 45 mm comprises.
+  it.each([
+    [[1.26, 1.38, 1.4], 1, [
+      [1000, 'ok', 'ok_plus_grande', 40, 20000, 25000], [25000, 'ok', 'ok_plus_grande', 40, 20000, 25000],
+      [25001, 'non_verifie', 'non_verifie_plus_petite', 31, 23000, 30000], [30000, 'non_verifie', 'non_verifie_plus_petite', 31, 23000, 30000],
+      [30001, 'orange', 'orange_plus_petite', 31, 23000, 30000], [37500, 'orange', 'orange_plus_petite', 31, 23000, 30000],
+      [37501, 'rouge', 'rouge_plus_petite', 31, 23000, 30000],
+    ]],
+    [[1.61, 1.77, 1.8], 1, [
+      [1000, 'non_verifie', 'non_verifie_plus_petite', 40, 20000, 25000], [25000, 'non_verifie', 'non_verifie_plus_petite', 40, 20000, 25000],
+      [25001, 'orange', 'orange_plus_petite', 40, 20000, 25000], [31300, 'orange', 'orange_plus_petite', 40, 20000, 25000],
+      [31301, 'rouge', 'rouge_plus_petite', 40, 20000, 25000],
+    ]],
+    [[1.61, 1.77, 1.8], 2, [
+      [14000, 'non_verifie', 'non_verifie_plus_petite', 40, 12000, 14000], [14001, 'orange', 'orange_plus_petite', 40, 12000, 14000],
+      [17501, 'rouge', 'rouge_plus_petite', 40, 12000, 14000],
+    ]],
+    [[1.61, 1.77, 1.8], 3, [
+      [11000, 'non_verifie', 'non_verifie_plus_petite', 40, 8000, 11000], [11001, 'orange', 'orange_plus_petite', 40, 8000, 11000],
+      [13801, 'rouge', 'rouge_plus_petite', 40, 8000, 11000],
+    ]],
+  ] as const)('BUG-018, hélices de %j pouces en %sS', (diametres, s, cas) => {
+    for (const diametre of diametres) {
+      for (const [kv, niveau, cle, voisine, min, max] of cas) {
+        const verdict = controler(diametre, s, kv);
+        expect([kv, verdict.niveau, verdict.message.cle, verdict.message.parametres]).toEqual([kv, niveau, `cal.kv.${cle}`, { s, min, max }]);
+        expect(verdict.message.textes?.voisine).toEqual([{ cle: 'cal.taille_helice.mm', parametres: { taille: voisine } }]);
+      }
+    }
+  });
+
+  it('BUG-018, 31 à 35 mm en 2S et 3S : orange au-delà du rouge des 40 mm, sinon non vérifié ; jamais « ok » ni rouge', () => {
+    for (const diametre of [1.2, 1.22, 1.26, 1.38, 1.4]) {
+      for (const [s, seuil, min, max] of [[2, 17500, 12000, 14000], [3, 13800, 8000, 11000]]) {
+        expect([1000, max, seuil].map((kv) => controler(diametre, s, kv).message.cle)).toEqual(Array(3).fill('cal.kv.non_verifie'));
+        for (const kv of [seuil + 1, 36000, 90000]) {
+          expect(controler(diametre, s, kv)).toMatchObject({
+            niveau: 'orange',
+            message: {
+              cle: 'cal.kv.orange_sans_repere', parametres: { s, min, max },
+              textes: { voisine: [{ cle: 'cal.taille_helice.mm', parametres: { taille: 40 } }] },
+            },
+          });
+        }
+      }
+      // À partir de 4S, aucune hélice de whoop n'a de repère.
+      expect([4, 5, 6].map((s) => controler(diametre, s, 90000).niveau)).toEqual(Array(3).fill('non_verifie'));
+    }
+    // Sous 31 mm : la décision ne s'applique pas.
+    expect(controler(1.18, 2, 90000).message.cle).toBe('cal.kv.non_verifie');
+  });
+
+  it('BUG-018, moteur 06xx ou 07xx avec une hélice de 36 à 40 mm : jamais « ok », alertes gardées', () => {
+    for (const diametre of [1.42, 1.57, 1.6]) {
+      for (const taille of ['0603', '0702', '0702.5']) {
+        expect([25000, 25001, 31301].map((kv) => controler(diametre, 1, kv, taille).niveau)).toEqual(['non_verifie', 'orange', 'rouge']);
+        expect([controler(diametre, 2, 14000, taille), controler(diametre, 3, 11000, taille)].map((v) => v.message.cle)).toEqual(
+          Array(2).fill('cal.kv.non_verifie_petit_moteur'),
+        );
+      }
+      // Moteur plus gros ; taille absente ou illisible : résultat inchangé (PO).
+      for (const taille of ['0802', '1102', '2207', undefined, null, '', '702', 'M0702', 702, Number.NaN]) {
+        expect([taille, controler(diametre, 1, 25000, taille).niveau]).toEqual([taille, 'ok']);
+      }
+    }
+    // 31 et 35 mm : ces moteurs y sont à leur place.
+    expect([1.22, 1.38].map((diametre) => controler(diametre, 1, 25000, '0702').niveau)).toEqual(['ok', 'ok']);
   });
 
   it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {

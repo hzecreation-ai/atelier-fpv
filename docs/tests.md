@@ -185,7 +185,7 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/regles-2-3-pouces.test.ts` | 270 résultats des autres tailles identiques à ceux d'avant le lot ; fourchette et note de 2 à 3 pouces, et leurs limites ; repères KV en 4S, « non vérifié » ailleurs |
-| `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles |
+| `tests/domaine/reference-avant-041-11.json` | résultats produits par le code d'avant le lot. À ne régénérer que si le PO change une règle des autres tailles ; fait pour trois lignes, 1,8 pouce en 1S, 2S et 3S (BUG-016), puis pour le KV de 1,2, 1,38, 1,77 et 1,8 pouce (BUG-018) |
 | `tests/ui/catalogue.test.tsx` | complété : le filtre ne propose que les tailles qui ont une pièce, et garde le choix en cours |
 | `tests/ui/mes-pieces.test.tsx` | complété : une pièce ajoutée, sans taille, reste visible en 2,5 pouces et ne fait proposer aucune taille de plus |
 | `src/catalogue/verification.test.ts` | complété : pièces de 2 à 3 pouces dans les bornes de plausibilité |
@@ -329,7 +329,9 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Whoops de 65 et 75 mm (ticket 041-10)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés ; repère KV des hélices de 35 mm (BUG-016, échec attendu) |
+| `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés ; repère KV des hélices de 35 et 45 mm vendues en pouces arrondis (BUG-016), « ok » retirés à 35, 40 et 45 mm (BUG-018) ; chaque châssis « ok » avec l’hélice de sa taille, écrite des deux façons (BUG-017) ; en 2S, un moteur annoncé 1S reste signalé par le contrôle des éléments |
+| `tests/domaine/kv-whoops-revue.test.ts` | revue du BUG-016 : au centième de pouce, seuls 1,4 et 1,8 changent de ligne KV ; hélice du pilote, du formulaire au contrôle ; moteur 1S en 2S toujours rouge |
+| `tests/domaine/whoops-regles-revue.test.ts` | revue des BUG-017 et BUG-018 : règles du PO réécrites sans le code testé, comparées à chaque centième de pouce ; KV de 0,8 à 1,81 pouce en 1S à 6S, hélice et châssis de 0,8 à 2,2 pouces, unités comprises |
 | `src/catalogue/verification.test.ts` (041-10) | marge publiée supérieure à la moitié du poids : `poids_approche`, jamais le code de marge |
 
 ### Moteurs 5 pouces (ticket 041-8)
@@ -359,8 +361,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/compatibilite-exemples-po.test.ts` | les 26 exemples du PO pour les contrôles 2, 3, 5 et 8, puis ceux de sa réponse à la revue (plusieurs batteries, tableau sans plein gaz) |
-| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles |
-| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre |
+| `src/domaine/compatibilite/mecanique.test.ts` | contrôles 1, 2, 3 et 7 : exemples du PO, limites exactes des deux côtés (dont 0,5 mm), listes du châssis en partie illisibles ; whoops comparés et écrits en mm, 1 mm de trop jamais « ok » de 20 à 60 mm (BUG-017) |
+| `src/domaine/compatibilite/electrique.test.ts` | contrôles 4, 5, 6 et 8 : marge de 20 %, bornes de S et de tension par type de pièce, remarque LiHV, tableau KV complet et bornes de diamètre ; pouces arrondis des whoops lus 31, 35, 40 ou 45 mm, à 0,8 mm au plus (BUG-016) ; pas de « ok » tiré d'une hélice plus petite, moteurs 06xx et 07xx avec 36 à 40 mm, KV très élevé en 2S et 3S avec 31 à 35 mm (BUG-018) |
 | `src/domaine/compatibilite/controler.test.ts` | tri rouge, orange, non vérifié, ok ; build vide ou abîmé : tout « non vérifié », sans exception |
 | `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée, prévue pour moins de S ou essayée seulement à moins de S, BUG-008), minimum, S illisible ; tableaux abîmés |
 | `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle, et le cas hors catalogue du BUG-008 ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |
