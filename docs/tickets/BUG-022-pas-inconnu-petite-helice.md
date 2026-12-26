@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26 pendant le BUG-021. Règle à préciser : BUG-007.
 - Gravité : mineure. **Priorité basse.** Un « non vérifié » de trop, jamais un faux « ok ».
 - Dépend de : BUG-023, à faire avant : les deux touchent le courant prudent.
-- Statut : revue + QA verte, à fusionner (branche `fix/BUG-022-pas-inconnu`)
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Constat
 Hélice dont le pas manque, courant du moteur pris sur la fiche :
