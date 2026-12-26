@@ -34,3 +34,8 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 - Essais sur le téléphone : `adb` et Expo Go demandent le téléphone branché ou sur le même Wi-Fi.
 - Build Android actuel : dossier de build local préparé (JDK 17, SDK 37, NDK 27.1). `-Pexpo.android.cmakeObjectPathMax=0` ne sert que sous Windows (chemins trop longs).
 - La CI n'a encore jamais tourné : premier passage sous Linux au premier push. Un échec peut venir de là plutôt que du code.
+
+## Règles et équipe
+- `.claude/rules/regles-porteur.md` : copie des règles globales du porteur (2026-12-27), chargée avec le `CLAUDE.md` du projet. En cas d'écart, celles de son poste font foi : recopier ici tout changement.
+- `.claude/agents/` : copie des 9 agents de l'équipe.
+- Les lignes « Poste de travail (Windows) » et les chemins `~/.claude` ne valent que sur son poste.
