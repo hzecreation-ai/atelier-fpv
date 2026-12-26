@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { estVisible } from '@/fonctions';
 
 import { couperQuestion } from '../batteries/question';
 import { Bouton } from '../composants/Bouton';
@@ -75,7 +74,7 @@ export function MenuQuad({ nom, date, onRenommer, onChangerDate, onSupprimer }: 
           )}
           {ouvert === 'question' && (
             <Question
-              {...couperQuestion(t(estVisible('batteries') ? 'quad.supprimer.question' : 'quad.supprimer.question_sans_batterie', { nom }), nom)}
+              {...couperQuestion(t('quad.supprimer.question', { nom }), nom)}
               renoncer={{ texte: t('commun.annuler'), onPress: fermer }}
               confirmer={{ texte: t('quad.menu.supprimer'), onPress: puis(onSupprimer) }}
             />

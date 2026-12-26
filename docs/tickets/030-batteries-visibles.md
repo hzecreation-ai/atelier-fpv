@@ -13,7 +13,7 @@ Dans Expo Go, rien ne change : toutes les fonctions y restent visibles (ADR 0010
 ## Avant toute diffusion réelle
 - **`sauvegarde` reste cachée** : elle sera rendue visible après le 032 et l'essai sur le téléphone. Les quatre fonctions sont diffusées ensemble (chef de projet, 2026-12-26, fiche 019).
 - Les textes « sans sauvegarde » restent nécessaires : aide de la photo d'un quad, QR code inconnu.
-- Les textes `…_sans_quad` et `…_sans_batterie` du 019 ne s'affichent plus avec ces réglages. Ils sont à retirer avec les textes « sans sauvegarde », dans le ticket qui rendra la sauvegarde visible.
+- Les textes `…_sans_quad` et `…_sans_batterie` du 019 ne s'affichent plus avec ces réglages. Ils sont à retirer avec les textes « sans sauvegarde », dans le ticket qui rendra la sauvegarde visible. **Fait au 060.**
 
 ## Critères d'acceptation
 

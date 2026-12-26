@@ -2,7 +2,6 @@ import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, type ScrollView, StyleSheet, View } from 'react-native';
 
-import { estVisible } from '@/fonctions';
 import type { PiecePrete, Pieces } from '@/pieces';
 import { ESPACES, MARGE_ECRAN } from '@/ui/theme';
 
@@ -339,7 +338,7 @@ export function Formulaire(props: Props) {
           />
           {builds !== undefined && builds > 0 && (
             <Texte variante="petit" couleur="texte2">
-              {insecable(t(estVisible('atelier') ? 'perso.corriger.effet' : 'perso.corriger.effet_sans_quad', { count: builds }))}
+              {insecable(t('perso.corriger.effet', { count: builds }))}
             </Texte>
           )}
         </View>

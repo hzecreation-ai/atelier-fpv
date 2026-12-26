@@ -61,7 +61,7 @@ Recherche, index, mots soulignés ou bulles dans les autres écrans. Autres text
 - **Textes** : les 21 clés de la maquette. `glossaire.types` est aussi au §6.6 de `docs/besoins.md` ; le test des textes de sécurité en attend 43 et ouvre le glossaire.
 
 ### Texte ajouté, accepté le 2026-12-26
-`glossaire.cycle` cite « +1 cycle », un bouton absent si les batteries sont cachées. Dans ce cas seulement, l'écran affiche `glossaire.cycle_sans_batterie` : « Cycle : une utilisation de la batterie, soit un vol puis une recharge. » C'est le texte validé, moins sa dernière phrase. À retirer avec les autres variantes du 019, une fois toutes les fonctions visibles.
+`glossaire.cycle` cite « +1 cycle », un bouton absent si les batteries sont cachées. Dans ce cas seulement, l'écran affiche `glossaire.cycle_sans_batterie` : « Cycle : une utilisation de la batterie, soit un vol puis une recharge. » C'est le texte validé, moins sa dernière phrase. À retirer avec les autres variantes du 019, une fois toutes les fonctions visibles. **Retiré au 060.**
 
 ### Comment tester
 `npx jest tests/ui/glossaire tests/ui/version-diffusee tests/outillage/textes-batteries`.

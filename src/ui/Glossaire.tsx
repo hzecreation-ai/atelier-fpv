@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { estVisible } from '@/fonctions';
 import { ESPACES } from '@/ui/theme';
 
 import { Ecran } from './composants/Ecran';
@@ -26,9 +25,7 @@ function couper(texte: string) {
 /** Page « Glossaire » (058), ouverte depuis Plus ou depuis un build. Tout se lit sans appui. */
 export function Glossaire({ retour, sansOnglets }: { retour: ReactNode; sansOnglets?: boolean }) {
   const { t } = useTranslation();
-  const texteDe = (cle: (typeof SECTIONS)[keyof typeof SECTIONS][number]) =>
-    // Le texte complet cite « +1 cycle », bouton absent tant que les batteries sont cachées.
-    t(cle === 'cycle' && !estVisible('batteries') ? 'glossaire.cycle_sans_batterie' : `glossaire.${cle}`);
+  const texteDe = (cle: (typeof SECTIONS)[keyof typeof SECTIONS][number]) => t(`glossaire.${cle}`);
   return (
     <Ecran sansOnglets={sansOnglets} retour={retour}>
       <Texte variante="titre" accessibilityRole="header">

@@ -31,6 +31,7 @@ Rappel de méthode : **identité visuelle validée avant le premier écran codé
 | P1 — Calculateur de build | 015, 047, 046, 016, 017, 018 | 019 « rendre visible le calculateur » |
 | P2 — Atelier (fiches quad) | 020a, 020, 049, 021, 022 | 023 « rendre visible l'atelier » |
 | P3 — Batteries | 024a, 024b, 025, 026, 027a, 027b, 027c, 028, 029, 056 | 030 « rendre visible les batteries » |
+| 031 — Sauvegarde | 031a, 031b, 031c, 031d, 032 | 060 « rendre visible la sauvegarde » |
 | 041 — Élargir le catalogue | 041-1 à 041-16 | aucun : données seulement, visibles dès que le 013 existe |
 
 Une fonction en cours est **visible dans Expo Go** (pour tes essais) mais **cachée dans une version diffusée** jusqu'à son ticket « rendre visible » (ADR 0010).
@@ -265,11 +266,13 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : réglage dans l'écran Sauvegarde, notification locale, repère « À faire » ou « À refaire » dans l'onglet Plus.
 - US : SAV-3. Dépend de : 031, 027.
 
+**060 — Rendre visible la sauvegarde** (S) — Dépend de : 019, 023, 030, 031, 032. **Avant le premier APK.** Fiche : `docs/tickets/060-sauvegarde-visible.md`.
+
 ### Étape 10 — Finitions
 
 **033 — Finitions du MVP** (M) — Écran : oui
 - But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
-- Dépend de : 019, 023, 030, 031, 032, BUG-001 (contrôle sur le premier build).
+- Dépend de : 019, 023, 030, 031, 032, 060, BUG-001 (contrôle sur le premier build).
 
 **057 — Corrections de textes avant la première version** (S) — Écran : oui — **avant la première version**
 - US : 033, point 2 (relecture du PO). Dépend de : 019, 023, 030. Fiche : `docs/tickets/057-textes-premiere-version.md`.
@@ -310,6 +313,6 @@ Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** 
 | G | 046, 020 | 015, 047 ; 049 et BUG-013 (pour 020) |
 | G bis | 016 | 046, 040 |
 | H | 017, 018, 021, 022, 029, 032 | selon dépendances ; 016 (pour 017 et 018), 045 (pour 017) ; 018 de préférence après 017 |
-| I | 019, 023, 030 puis 033 | fin de chaque parent |
+| I | 019, 023, 030, 060 puis 033 | fin de chaque parent |
 | J | 054a puis 059a | maquettes |
 | K | 054b, 059b | premier build Android ; à finir avant toute distribution |

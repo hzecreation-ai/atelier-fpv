@@ -11,7 +11,7 @@ describe('fonctions cachées (ADR 0010)', () => {
     expect(estVisible(fonction, false)).toBe(VISIBLE_EN_VERSION_DIFFUSEE[fonction]);
   });
 
-  it('montre le calculateur (019), l’atelier (023) et les batteries (030) ; la sauvegarde reste cachée', () => {
-    expect(fonctions.filter((f) => estVisible(f, false))).toEqual(['calculateur', 'atelier', 'batteries']);
+  it('montre tout : calculateur (019), atelier (023), batteries (030), sauvegarde (060)', () => {
+    expect(fonctions.filter((f) => estVisible(f, false))).toEqual(['calculateur', 'atelier', 'batteries', 'sauvegarde']);
   });
 });
