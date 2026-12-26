@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue + QA du 041-10. Antérieur à ce lot.
 - Gravité : moyenne. Fausses alertes en 1S, et quelques faux « ok » en 2S. N'empêche jamais d'enregistrer.
-- Statut : en revue.
+- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
 
 ## Constat
 Le contrôle KV arrondit le diamètre au millimètre entier, puis choisit la ligne : jusqu'à 35 mm, ou de 36 à 45 mm (ticket 004). Une page qui écrit « 1.4 inch (35mm) » est saisie 1,4 pouce : sous 3 pouces, `docs/catalogue.md` garde les pouces publiés. Or 1,4 pouce donne 35,56 mm, arrondi à 36. L'hélice passe dans la ligne des 40 mm, et l'écran écrit « 36 mm ».
@@ -80,3 +80,21 @@ Les 104 moteurs de 3,5 et 5 pouces du catalogue (1700 à 6000KV) changent aussi,
 - **35 mm en 2S, le rouge KV disparaît** : le contrôle des éléments signale toujours en rouge les moteurs annoncés 1S (test ajouté).
 - Contrôle du châssis non corrigé : BUG-017.
 - Non vérifié sur appareil.
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Aucun défaut trouvé. Portée : `35b4a5f`, `develop` à `acf69fd`.
+
+- **Tolérance** : exacte à 0,8 mm des deux côtés de chaque taille, bruit de calcul effacé. La saisie se fait seulement en pouces ; les mm ne servent qu'à la comparaison.
+- **Tailles touchées** : au centième de pouce, de 0,5 à 8, seuls 1,4 et 1,8 changent de ligne. Sur le catalogue (132 moteurs, 146 hélices, 1S à 8S), même constat ; 1,2 et 1,6 ne changent que la taille affichée (31 et 40 mm).
+- **Tableau avant et après** : recalculé avec l'ancien contrôle, identique, nombres de moteurs compris (27 whoops, 104 grands, 1 sans KV publié donc inchangé). Les cinq hélices de chaque taille donnent le même résultat.
+- **`reference-avant-041-11.json`** : trois lignes changées, 1,8 pouce en 1S, 2S et 3S. La règle les impose, et aucune autre.
+- **Moteurs 1S en 2S** : toujours rouges au contrôle des éléments, avec une 35 mm comme avec une 45 mm.
+- **Pièces du pilote** : hélice ajoutée depuis le formulaire (« 1,4 », « 1,38 », « 1,8 », « 1,77 ») ou hélice du catalogue corrigée : même règle.
+- **114 suites, 5 080 tests verts**, dont 8 ajoutés (`tests/domaine/kv-whoops-revue.test.ts`) ; types, lint et export Android et iOS sans erreur. **6 contre-épreuves sur 6** détectées, code restauré.
+
+### Autres « ok » douteux, pour le PO
+- **35 mm en 1S, 7 moteurs de 26000 à 30000KV** (liste B) : orange → ok. C'est le même emprunt que pour les 45 mm : la plage est publiée pour des 31 mm, et une 35 mm demande plus de couple. Déjà vrai avant pour les hélices saisies 1,38.
+- **45 mm en 1S, juste à la limite de 25000KV** : 0802 Racing 2026 25000KV et GTS V3 0802 25000KV, en plus des quatre moteurs de 65 mm déjà cités.
+
+### Non vérifié
+Sur appareil. `expo-doctor` non lancé : aucune dépendance ne change.
