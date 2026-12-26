@@ -179,7 +179,7 @@ Règles :
 - **Bouton désactivé** : fond `surface2` sans contour, texte `texte2`, et une ligne `petit` qui dit pourquoi. Jamais de simple transparence.
 - **Lien** : `accent`, SemiBold, zone tactile 48, seul sur sa ligne ou au bout d'une ligne. Souligné s'il est dans une phrase.
 - **Bouton « +1 cycle »** : fond `accent`, 112, pleine largeur, `boutonCycle`, juste sous le compteur (DV6).
-- **Bouton « Scanner »** : bouton principal de 64, fixe au-dessus des onglets.
+- **Bouton « Scanner un QR code »** (« Scanner » avant le ticket 061) : bouton principal de 64, fixe au-dessus des onglets. Deux lignes, environ 112, à 320 de large et police × 2.
 - **Ligne facultative** : libellé à gauche, valeur ou « Ajouter » à droite, 56, toute la ligne est tactile. L'appui ouvre le champ sur place.
 - **Champ numérique** : libellé au-dessus, 56, `surface`, contour `bordure`, valeur en `valeur`, unité `texte2` à droite, clavier numérique avec virgule. En saisie : contour 2 `accent`. Erreur : contour 2 `rouge` + icône + message sous le champ.
 - **Groupe** : `surface`, rayon 24, marge intérieure 20, sans contour. Réunit plusieurs résultats. Tout résultat calculé garde le mot « estimation ».
@@ -254,7 +254,7 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 
 ### 5.3 Liste des batteries
 - **Problème** : ouvrir le scanner tout de suite, et repérer d'un coup d'œil une batterie à ne plus utiliser.
-- **Proposition** : une liste simple, sans cartes. À gauche numéro, caractéristiques et état ; à droite les cycles. « Scanner » fixe en bas. Tri par état au départ : gonflée, à surveiller, bonne, retirée ; à état égal, le plus de cycles d'abord. `bat.avertissement.general` en fin de liste.
+- **Proposition** : une liste simple, sans cartes. À gauche numéro, caractéristiques et état ; à droite les cycles. « Scanner un QR code » fixe en bas (061). Tri par état au départ : gonflée, à surveiller, bonne, retirée ; à état égal, le plus de cycles d'abord. `bat.avertissement.general` en fin de liste.
 - **États** :
   - Vide : `bat.liste.vide` et « Ajouter » en bouton principal ; pas de « Scanner » tant qu'il n'y a aucune batterie, sa place reste vide (PO, 2026-12-26).
   - Chargement : données locales ; aucun indicateur sous 300 ms, puis lignes grises sans animation.
@@ -382,13 +382,13 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `commun.ajouter` | ligne facultative, liste | Ajouter |
 | `commun.reessayer` | bouton après une erreur | Réessayer |
 | `bat.liste.titre` | titre de l'écran | Batteries |
-| `bat.liste.scanner` | bouton fixe | Scanner |
+| `bat.liste.scanner` | bouton fixe (PO, 2026-12-26, 061 ; à valider par le porteur ; avant : « Scanner ») | Scanner un QR code |
 | `bat.liste.tri.etat` | tri actif | Tri : état |
 | `bat.liste.cycles` | sous le nombre | cycle / cycles |
 | `bat.liste.chargee_aujourdhui` | ligne d'une batterie, 0 jour | Chargée aujourd'hui |
 | `bat.liste.chargee_depuis` | ligne d'une batterie, 1 jour ou plus | Chargée depuis {jours} jour / Chargée depuis {jours} jours |
 | `bat.liste.chargee_sans_date` | ligne d'une batterie, date de charge illisible ou dans le futur | Chargée, date à vérifier |
-| `bat.liste.vide` | liste vide | Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état. |
+| `bat.liste.vide` | liste vide (complété par le PO, 2026-12-26, 061) | Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état. Tu pourras ensuite imprimer un QR code à coller dessus, puis le scanner au retour du vol. |
 | `bat.liste.erreur` | erreur de lecture | Impossible d'afficher tes batteries. Réessaie. |
 
 Relecture du PO : les 9 textes sont gardés, deux sont ajoutés pour ne jamais afficher « depuis 0 jours » ni une durée fausse. `{jours}` se compte comme dans la notification : jours du calendrier du téléphone. Une batterie gonflée encore chargée affiche son badge **et** la mention « Chargée… ».

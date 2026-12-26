@@ -281,6 +281,10 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : une page qui explique les sigles, ouverte depuis Plus et depuis la liste des pièces d'un build.
 - Dépend de : 015, 016, 033a. Fiche : `docs/tickets/058-glossaire.md`.
 
+**061 — Expliquer les QR codes et le scanner** (S) — Écran : oui — **avant de donner l'appli à d'autres pilotes**
+- But : dire que l'appli crée le QR code, sur la liste vide et après l'ajout d'une batterie ; bouton « Scanner un QR code » (retour du porteur, 2026-12-26).
+- US : BAT-2, BAT-3. Dépend de : 024a, 025, 026, 057, maquette. Fiche : `docs/tickets/061-expliquer-qr.md`.
+
 **055 — Remarque : hélice petite pour ce moteur** (S) — Écran : oui (une remarque) — **Priorité basse, après la première version**
 - US : CAL-5. Dépend de : BUG-022, BUG-023. Fiche : `docs/tickets/055-helice-petite.md`.
 

@@ -154,9 +154,9 @@ it('premier lancement, build, quad, batterie, relance : chaque retour mène au b
   await fireEvent.changeText(await screen.findByLabelText(`${cat.champ.s}, S`), '6');
   await fireEvent.changeText(screen.getByLabelText(`${cat.champ.capacite_mah}, mAh`), '1300');
   await appuyer(bat.ajout.enregistrer_one);
-  await waitFor(async () => expect((await donnees.depots.batteries.lister()).lignes).toHaveLength(1));
-  await attendre();
-  if (rendu.getPathname() !== '/batteries') await appuyer(bat.ajout.plus_tard);
+  await bouton(bat.ajout.creer_qr);
+  passer(1000);
+  await appuyer(bat.ajout.plus_tard);
   await surEcran(exact('/batteries'));
   await onglet(fr.onglets.atelier);
   await appuyer(/^Hibou, /);

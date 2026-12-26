@@ -75,6 +75,12 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - [ ] Vérifier que rien ne casse : scanner, photo, rappels, PDF, sauvegarde, import, « Voir la source ».
 - [ ] Refaire la même mesure.
 
+**Mesuré le 2026-12-26 sur le Galaxy S25 Ultra**, version normale, compteurs réseau d'Android et journal du système :
+- lancement et tour de l'appli, scanner jamais ouvert, environ 10 minutes : aucun octet relevé ;
+- scanner ouvert et un QR lu : ML Kit démarre à 20:25:38, puis une requête part à 20:26:22 vers `firebaselogging.googleapis.com`, réponse 200. Environ 2,4 Ko envoyés et 6,8 Ko reçus en tout ;
+- la requête vient du composant d'envoi des mesures de Google (`com.google.android.datatransport`). Contenu non lu : il est chiffré ;
+- reste à faire : le lendemain, et les services Google Play, comptés à part.
+
 | Résultat | Suite |
 |---|---|
 | Rien ne casse et aucun envoi mesuré | Garder l'autorisation retirée. Le PO revoit la phrase, la politique et la déclaration |

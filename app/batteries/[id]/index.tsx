@@ -16,7 +16,7 @@ import { enregistrerEtat, suivreRappels } from '@/ui/batteries/enregistrerEtat';
 import { LigneResistance } from '@/ui/batteries/LigneResistance';
 import { LignesFacultatives, type PoigneeFacultatives } from '@/ui/batteries/LignesFacultatives';
 import { MenuBatterie } from '@/ui/batteries/MenuBatterie';
-import { lienEtat, lienModifierBatterie, lienResistance, LISTE_BATTERIES, SCANNER } from '@/ui/batteries/navigation';
+import { lienEtat, lienModifierBatterie, lienPlanche, lienResistance, LISTE_BATTERIES, SCANNER } from '@/ui/batteries/navigation';
 import { useAnnonceScan } from '@/ui/batteries/useAnnonceScan';
 import { useBatterie } from '@/ui/batteries/useBatterie';
 import { useCycles } from '@/ui/batteries/useCycles';
@@ -160,6 +160,7 @@ export default function FicheBatterie() {
             <BoutonMode />
             <MenuBatterie
               batterie={batterie}
+              onImprimer={proposable ? () => quitter(() => router.navigate(lienPlanche([id]))) : undefined}
               onModifier={() => quitter(() => router.navigate(lienModifierBatterie(id)))}
               onSupprimer={supprimer}
               onRetirer={retirer}
