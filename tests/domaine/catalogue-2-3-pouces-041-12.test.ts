@@ -125,9 +125,9 @@ it.each(BATTERIES_AJOUTEES)('$id : KV et décharge jamais « ok » sans hélice'
   expect([kv, decharge]).not.toContain('ok');
 });
 
-it('Ape 600mW : 5 V seulement, jamais « ok » branché sur la batterie sans régulateur connu', () => {
-  for (const { id } of BATTERIES_AJOUTEES) {
-    const seul = niveaux(id, 'vtx-darwinfpv-ape-600mw');
-    expect([id, Object.values(seul).includes('ok')]).toEqual([id, false]);
-  }
+// Un moteur annoncé pour ce nombre de S : sans lui, rien ne serait jamais « ok » et le test ne prouverait rien.
+it.each(BATTERIES_AJOUTEES)('$id : alerte avec l’Ape 600mW, qui accepte 5 V seulement', ({ id }) => {
+  const moteur = 'moteur-sub250-1404-4500kv';
+  expect(niveaux(id, moteur, 'vtx-darwinfpv-ape-600mw').elements).not.toBe('ok');
+  expect(niveaux(id, 'vtx-darwinfpv-ape-600mw').elements).toBe('orange');
 });
