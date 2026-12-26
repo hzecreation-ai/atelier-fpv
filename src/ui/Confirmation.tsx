@@ -1,4 +1,4 @@
-import { usePathname, useSegments } from 'expo-router';
+import { useFocusEffect, usePathname, useSegments } from 'expo-router';
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
@@ -38,18 +38,57 @@ const Contexte = createContext<Confirmer>(() => {});
  */
 export const useConfirmation = () => use(Contexte);
 
-const ContextePied = createContext<(hauteur: number) => void>(() => {});
+/** `hauteur` absente : ce pied n'est plus à l'écran. */
+type DeclarerPied = (pied: object, hauteur?: number) => void;
+const ContextePied = createContext<DeclarerPied>(() => {});
 
-/** Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. */
-export const useDeclarerPied = () => use(ContextePied);
+/**
+ * Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. Rend la
+ * fonction à appeler quand il est mesuré. Elle ne vaut que si l'écran est au premier plan, et elle est redonnée quand
+ * il y revient : il est resté monté sous l'autre, sa taille n'est pas mesurée de nouveau.
+ */
+export function useDeclarerPied(): (hauteur: number) => void {
+  const declarer = use(ContextePied);
+  const [pied] = useState(() => ({}));
+  const hauteur = useRef<number>(undefined);
+  const devant = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      devant.current = true;
+      declarer(pied, hauteur.current);
+      return () => {
+        devant.current = false;
+        declarer(pied);
+      };
+    }, [declarer, pied]),
+  );
+  return useCallback(
+    (mesuree) => {
+      hauteur.current = mesuree;
+      if (devant.current) declarer(pied, mesuree);
+    },
+    [declarer, pied],
+  );
+}
 
 /** À placer autour de la navigation : la confirmation survit au changement d'écran. */
 export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [message, setMessage] = useState<Message | null>(null);
-  const [hauteurPied, setHauteurPied] = useState(0);
+  // Par pied : celui d'un écran qui se ferme n'efface pas celui de l'écran qui revient.
+  const [pieds, setPieds] = useState<ReadonlyMap<object, number>>(new Map());
   const confirmer = useCallback<Confirmer>((texte, annuler, options) => {
     setMessage({ ...options, texte, annuler, ouvertLe: Date.now() });
+  }, []);
+
+  const declarerPied = useCallback<DeclarerPied>((pied, hauteur) => {
+    setPieds((avant) => {
+      if (avant.get(pied) === hauteur) return avant;
+      const apres = new Map(avant);
+      if (hauteur === undefined) apres.delete(pied);
+      else apres.set(pied, hauteur);
+      return apres;
+    });
   }, []);
 
   const annuler = async (operation: Annulation) => {
@@ -64,12 +103,12 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   return (
     <Contexte value={confirmer}>
       <View style={styles.tout}>
-        <ContextePied value={setHauteurPied}>{children}</ContextePied>
+        <ContextePied value={declarerPied}>{children}</ContextePied>
         {message && (
           <Bandeau
             key={message.ouvertLe}
             message={message}
-            hauteurPied={hauteurPied}
+            hauteurPied={Math.max(0, ...pieds.values())}
             onAnnuler={annuler}
             onFermer={() => setMessage(null)}
           />

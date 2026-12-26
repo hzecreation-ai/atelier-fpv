@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, pendant la seconde passe du 020.
 - Gravité : mineure. **Priorité basse.** Six secondes, et seulement si le bouton tient sur deux lignes (petit écran, police très agrandie). Le geste marche toujours.
-- Statut : à faire
+- Statut : en revue
 
 ## Reproduire
 Écran de 320, police × 2, build avec deux pièces introuvables.
@@ -15,9 +15,20 @@ Attendu : la confirmation se pose au-dessus de « Créer la fiche quad ». Obten
 Chaque écran déclare la hauteur de son bouton à `Confirmation.tsx` (`useDeclarerPied`). L'écran « Choisir » la remet à 0 en se fermant ; celui du dessous, resté monté, ne la redonne pas. D'après le code, `Pied` (`Ecran.tsx`) a le même défaut sur les autres écrans à bouton fixe, par exemple le build : non essayé.
 
 ## Critères
-- [ ] Au retour d'un autre écran, la hauteur du bouton visible est de nouveau connue, dans la validation et avec `Pied`.
-- [ ] Le test « BUG-025 » de `tests/ui/quads-cycles-revue.test.tsx` passe : remplacer `it.failing` par `it`.
-- [ ] Un écran sans bouton garde la place par défaut.
+- [x] Au retour d'un autre écran, la hauteur du bouton visible est de nouveau connue, dans la validation et avec `Pied`.
+- [x] Le test « BUG-025 » de `tests/ui/quads-cycles-revue.test.tsx` passe : remplacer `it.failing` par `it`.
+- [x] Un écran sans bouton garde la place par défaut.
 
 ## Piste
 Redéclarer la hauteur quand l'écran revient au premier plan (`useFocusEffect`), à un seul endroit pour `Pied` et la validation.
+
+## Réalisation (2026-12-26)
+**Non vérifié sur appareil.**
+
+- Tout est dans `useDeclarerPied` (`src/ui/Confirmation.tsx`), donc pour la validation et pour chaque écran à pied (`Ecran.tsx`) : la hauteur est gardée par l'écran, donnée quand il est au premier plan, retirée quand il ne l'est plus. Chaque pied a la sienne : celui qui se ferme n'efface pas celui qui revient.
+- `Pied` avait bien le défaut. **Changement visible sur le build, en police normale** : après une pièce retirée ou remplacée, la confirmation couvrait le résumé ; elle se pose au-dessus.
+- Test de la QA repassé en `it`, sans autre changement. Ajouté : `tests/ui/confirmation-pied.test.tsx` (build, plusieurs allers-retours, écran sans bouton).
+- Contre-épreuve : hauteur non redonnée, gardée en partant, déclarée sous un autre écran : un test échoue à chaque fois.
+- Avec le 051 : 187 suites, 7 700 tests verts ; types, lint, export Android + iOS verts.
+
+**Reste, hors de ce bug** : en police agrandie, « Voir les résultats » du build n'est plus fixe, il suit la liste. En bas de liste, à 320 en police × 2, la confirmation en couvre encore le haut, avec ou sans retour. Même remède que pour la validation, si le PO le veut.

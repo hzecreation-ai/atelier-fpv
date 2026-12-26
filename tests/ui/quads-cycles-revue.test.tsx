@@ -109,7 +109,7 @@ describe('« Annuler » de la confirmation', () => {
   });
 });
 
-it.failing('BUG-025 : au retour de « Choisir », la confirmation reste au-dessus de « Créer la fiche quad » sur deux lignes', async () => {
+it('BUG-025 : au retour de « Choisir », la confirmation reste au-dessus de « Créer la fiche quad » sur deux lignes', async () => {
   await ouvrirEcran(`/build/${await creerBuild({ camera: 'disparue', vtx: 'disparu' })}/valider`);
   await fireEvent((await bouton(textes.valider.creer)).parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 112 } } });
   await fireEvent.press((await screen.findAllByRole('button', { name: /^Choisir/ }))[0]);
