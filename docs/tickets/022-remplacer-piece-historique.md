@@ -3,7 +3,7 @@
 > **Validé par le porteur le 2026-12-25** : maquette, remplacement en un appui avec « Annuler » pendant 6 s (D27).
 
 - Taille : M — Écran : oui — US : QUAD-3 (parent P2)
-- Dépend de : 020, **049**. Parallèle avec 021.
+- Dépend de : 020, **049**. Parallèle avec 021. Le **051** passe avant ; sinon, demander ici le délai d'une seconde sur « Annuler ».
 - Statut : à faire
 
 ## But
@@ -34,6 +34,7 @@ Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie
 ### Vérifiés par des tests
 - [ ] Moteurs 4 × 31,6 g remplacés par 4 × 32,5 g : 494,2 devient 497,8 g, une ligne d'historique.
 - [ ] « Annuler » : pièce, poids, prix et historique exactement comme avant.
+- [ ] Double appui sur la nouvelle pièce ou sur « Retirer de ce quad » : le changement et sa ligne d'historique restent (PO, 2026-12-26).
 - [ ] Même pièce choisie : acceptée, avec sa ligne.
 - [ ] Rôle vide rempli : « posé », « Après » seul. Pièce retirée : « retiré », « Avant » seul.
 - [ ] Poids corrigé ici : seule cette fiche change ; aucune ligne d'historique.
