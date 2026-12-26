@@ -165,13 +165,16 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 | | plus de 10 % | rouge `cal.helice.rouge_conseillee` |
 | Aucune, ou diamètre d'hélice inconnu | – | non vérifié `cal.helice.non_verifie` |
 
+**Châssis de whoop** (PO, 2026-12-26, BUG-017) [P]. La taille du châssis se lit comme au §7 bis : 31, 35, 40 ou 45 mm si elle en est à 0,8 mm au plus, sinon le mm entier. À 45 mm ou moins, l'hélice se lit de la même façon, et les deux tailles se comparent et s'écrivent en mm. Au-dessus, tout reste en pouces. L'unité dépend du châssis seul. Limite acceptée : un châssis dont le vrai maximum tombe entre deux tailles vendues (1,55 pouce, soit 39,4 mm) est lu 40 mm.
+
 | Clé | Texte exact |
 |---|---|
-| `cal.helice.orange_max` | Tes hélices ({helice} pouces) dépassent un peu le maximum annoncé pour ce châssis ({chassis} pouces). Vérifie qu'elles ne touchent ni le châssis ni les autres hélices. |
-| `cal.helice.rouge_max` | Tes hélices ({helice} pouces) sont plus grandes que le maximum annoncé pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
-| `cal.helice.non_verifie_conseillee` | Le fabricant du châssis annonce une taille de {chassis} pouces, sans maximum précis, et tes hélices mesurent {helice} pouces. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié. |
-| `cal.helice.orange_conseillee` | Tes hélices ({helice} pouces) sont plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Vérifie auprès du fabricant qu'elles passent. |
-| `cal.helice.rouge_conseillee` | Tes hélices ({helice} pouces) sont bien plus grandes que la taille annoncée pour ce châssis ({chassis} pouces). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.ok` | Tes hélices ({helice}) ne dépassent pas la taille annoncée pour ce châssis ({chassis}). |
+| `cal.helice.orange_max` | Tes hélices ({helice}) dépassent un peu le maximum annoncé pour ce châssis ({chassis}). Vérifie qu'elles ne touchent ni le châssis ni les autres hélices. |
+| `cal.helice.rouge_max` | Tes hélices ({helice}) sont plus grandes que le maximum annoncé pour ce châssis ({chassis}). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
+| `cal.helice.non_verifie_conseillee` | Le fabricant du châssis annonce une taille de {chassis}, sans maximum précis, et tes hélices mesurent {helice}. C'est un écart courant, mais vérifie qu'elles ne touchent rien. Contrôle non vérifié. |
+| `cal.helice.orange_conseillee` | Tes hélices ({helice}) sont plus grandes que la taille annoncée pour ce châssis ({chassis}). Vérifie auprès du fabricant qu'elles passent. |
+| `cal.helice.rouge_conseillee` | Tes hélices ({helice}) sont bien plus grandes que la taille annoncée pour ce châssis ({chassis}). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis. |
 | `cal.helice.non_verifie` | Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié. |
 
 **Contrôle 7, caméra et châssis** (PO, 2026-12-25). Largeur = distance entre les trous de fixation des deux côtés. Largeurs nominales [F] : nano 14 mm, micro 19 mm, « 20 mm » (DJI O4 Pro), mini 21 mm, standard 28 mm. Une caméra plus étroite se monte avec un adaptateur [F]. Seuils et niveaux [P]. On compare les largeurs nominales des formats :

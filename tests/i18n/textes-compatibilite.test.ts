@@ -142,8 +142,8 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
   const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
 
-  it('les 22 textes fixés sont tous trouvés', () => {
-    expect(textes).toHaveLength(22);
+  it('les 23 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(23);
   });
 
   it.each(textes)('%s : repris mot pour mot', (cle, texte) => {
@@ -192,11 +192,12 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   it('les textes gardés par le PO sont repris mot pour mot, y compris ceux des plages et des données', () => {
     const lire = (cle: string) => cle.split('.').reduce<unknown>((bloc, nom) => (bloc as Record<string, unknown>)[nom], fr);
     const tableau = fiche.slice(fiche.indexOf('### Textes à relire par le PO'), fiche.indexOf('### Réponses du PO (2026-12-25)'));
-    const reecrits = reponses.map(([, cle]) => cle);
+    // `cal.helice.ok` a été réécrit ensuite (BUG-017) : `docs/besoins.md` fait foi.
+    const reecrits = [...reponses.map(([, cle]) => cle), 'cal.helice.ok'];
     const gardes = [...tableau.matchAll(/^\| `(cal\.[\w.]+)(\.\*)?` \| (.*?) \|\r?$/gm)].flatMap(([, cle, groupe, texte]) =>
       groupe ? texte.split(' ; ').map((t) => [`${cle}.${t.split('`')[1]}`, t.split('` ')[1]]) : [[cle, texte]],
     ).filter(([cle]) => !reecrits.includes(cle));
-    expect(gardes).toHaveLength(42);
+    expect(gardes).toHaveLength(41);
     for (const [cle, texte] of gardes) {
       expect([cle, lire(cle)]).toEqual([cle, texte]);
     }

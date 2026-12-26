@@ -5,6 +5,7 @@ import type { Explication } from '../modele/estimation';
 import type { Entraxe_mm, FormatCamera } from '../modele/piece';
 import {
   DEPASSEMENT_CAMERA_ORANGE_MM,
+  DIAMETRE_MAX_WHOOP_MM,
   ECART_HELICE_CHASSIS,
   LARGEURS_CAMERA_MM,
   NIVEAUX_COMPATIBILITE,
@@ -23,6 +24,7 @@ import {
   resumer,
   type Verdict,
 } from './resultat';
+import { enMm, enPouces, tailleHelice_mm } from './taille-helice';
 
 /** Contrôle 1 : hélices plus grandes que ce que le châssis accepte. */
 export function controlerHelice(build: BuildResolu): Verdict {
@@ -45,10 +47,16 @@ export function controlerHelice(build: BuildResolu): Verdict {
     };
   }
 
-  const ecart = sansBruit((diametre_po - taille_po) / taille_po);
+  // L'unité dépend du châssis seul : châssis de whoop, les deux tailles en mm (PO, BUG-017).
+  const chassis_mm = tailleHelice_mm(taille_po);
+  const enWhoop = chassis_mm <= DIAMETRE_MAX_WHOOP_MM;
+  const [diametre, taille] = enWhoop ? [tailleHelice_mm(diametre_po), chassis_mm] : [diametre_po, taille_po];
+  const ecrire = enWhoop ? enMm : enPouces;
+
+  const ecart = sansBruit((diametre - taille) / taille);
   const rendre = (niveau: Verdict['niveau'], cle: string): Verdict => ({
     niveau,
-    message: message(cle, { helice: diametre_po, chassis: taille_po }),
+    message: message(cle, {}, { helice: [ecrire(diametre)], chassis: [ecrire(taille)] }),
   });
   if (ecart <= 0) {
     return rendre('ok', 'cal.helice.ok');

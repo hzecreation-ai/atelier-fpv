@@ -69,6 +69,24 @@ it.each([
   expect(piece(id).caracteristiques).toEqual(caracteristiques);
 });
 
+it('BUG-017 : chaque châssis de whoop accepte l’hélice de sa taille, écrite des deux façons', () => {
+  const ECRITURES = [[1.2, 1.22], [1.38, 1.4], [1.57, 1.6], [1.77, 1.8]];
+  const helices = WHOOPS.filter((p): p is PieceCatalogueDe<'helice'> => p.categorie === 'helice');
+  const chassis = WHOOPS.filter((p): p is PieceCatalogueDe<'chassis'> => p.categorie === 'chassis').flatMap((p) => {
+    const { helice_max_po, helice_conseillee_po } = p.caracteristiques;
+    const taille = helice_max_po ?? helice_conseillee_po;
+    return taille ? [{ id: p.id, ecritures: ECRITURES.find((e) => e.includes(taille)) ?? [] }] : [];
+  });
+  expect(chassis).toHaveLength(15);
+  for (const { id, ecritures } of chassis) {
+    for (const diametre of ecritures) {
+      const helice = helices.find((h) => h.caracteristiques.diametre_po === diametre);
+      expect([id, diametre, helice && niveaux(id, helice.id).helice]).toEqual([id, diametre, 'ok']);
+    }
+    expect([id, ecritures.length]).toEqual([id, 2]);
+  }
+});
+
 function niveaux(...ids: string[]) {
   const lignes = ids.map((id) => ({ role: piece(id).categorie, quantite: 1, piece: piece(id) }) as LigneBuild);
   const controles = controlerCompatibilite({ id: 'whoop', nom: 'whoop', lignes });

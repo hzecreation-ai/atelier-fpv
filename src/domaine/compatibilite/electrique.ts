@@ -14,10 +14,8 @@ import {
   PETIT_MOTEUR_KV,
   type RepereKv,
   REPERES_KV,
-  TAILLES_WHOOP_MM,
   TENSION_NOMINALE_ELEMENT_V,
   TENSIONS_ELEMENT_V,
-  TOLERANCE_TAILLE_WHOOP_MM,
 } from '../parametres';
 
 import {
@@ -33,8 +31,7 @@ import {
   resumer,
   type Verdict,
 } from './resultat';
-
-const MM_PAR_POUCE = 25.4;
+import { enMm, enPouces, tailleHelice_mm } from './taille-helice';
 
 /** Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). */
 function sourceCourant({ source }: CourantMaxMoteur): MessageControle[] {
@@ -300,17 +297,6 @@ export function controlerKv(build: BuildResolu): Verdict {
   return selonBatteries(build, comparerKv(build));
 }
 
-/** Taille vendue si le diamètre en est proche (« 1,4 pouce » est une 35 mm), sinon le mm entier. */
-function tailleHelice_mm(diametre_po: number): number {
-  const diametre_mm = diametre_po * MM_PAR_POUCE;
-  return (
-    TAILLES_WHOOP_MM.find((taille) => sansBruit(Math.abs(diametre_mm - taille)) <= TOLERANCE_TAILLE_WHOOP_MM) ??
-    Math.round(diametre_mm)
-  );
-}
-
-const enMm = (taille_mm: number): Explication => ({ cle: 'cal.taille_helice.mm', parametres: { taille: taille_mm } });
-
 /** Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm. Taille du moteur absente ou illisible : `false` (PO, BUG-018). */
 function estTropPetit(taille: unknown, diametre_mm: number): boolean {
   const { stators_mm, helice_min_mm, helice_max_mm } = PETIT_MOTEUR_KV;
@@ -342,10 +328,7 @@ function comparerKv(build: BuildResolu): Verdict {
 
   const diametre_mm = tailleHelice_mm(diametre_po);
   const diametres = { mm: diametre_mm, po: sansBruit(diametre_po) };
-  const taille: Explication =
-    diametre_mm <= DIAMETRE_MAX_WHOOP_MM
-      ? enMm(diametre_mm)
-      : { cle: 'cal.taille_helice.po', parametres: { taille: diametre_po } };
+  const taille = diametre_mm <= DIAMETRE_MAX_WHOOP_MM ? enMm(diametre_mm) : enPouces(diametre_po);
   const categorie = REPERES_KV.find(
     ({ unite, diametre_min, diametre_max }) => diametres[unite] >= diametre_min && diametres[unite] <= diametre_max,
   );
