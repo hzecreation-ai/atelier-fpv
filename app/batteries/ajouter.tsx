@@ -7,14 +7,14 @@ import { ouvrirDonnees } from '@/donnees/ouverture';
 import { Formulaire } from '@/ui/batteries/Formulaire';
 import { saisieDeDepart, schemaSaisie } from '@/ui/batteries/saisie';
 import { useBatteries } from '@/ui/batteries/useBatteries';
-import { lireBrouillon } from '@/ui/brouillon';
+import { cleBrouillonBatterie, lireBrouillon } from '@/ui/brouillon';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { useConfirmation } from '@/ui/Confirmation';
 import { useRetour } from '@/ui/useRetour';
 
-const CLE_BROUILLON = 'brouillon.batterie.ajout';
+const CLE_BROUILLON = cleBrouillonBatterie('ajout');
 
 /** Ajout d'une batterie ou d'une série (024a). L'écran « Créer la planche », après une série, arrive avec 025. */
 export default function AjouterBatteries() {

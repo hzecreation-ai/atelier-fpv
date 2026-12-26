@@ -16,21 +16,25 @@ import { TitreBloc } from './TitreBloc';
 import { useDepliage } from './useDepliage';
 
 /** « Ce que tu vas perdre » (maquettes 031 à 033, §4.3), juste au-dessus des boutons. */
-export function BlocPertes({ comparaison, brouillon }: Pick<FichierLu, 'comparaison' | 'brouillon'>) {
+export function BlocPertes({ comparaison, brouillons }: Pick<FichierLu, 'comparaison' | 'brouillons'>) {
   const { t } = useTranslation();
   const { situation } = comparaison;
-  const saisie = brouillon && <Texte>{t('sauvegarde.perte.brouillon')}</Texte>;
+  const { batteries, pieces } = brouillons;
+  const saisies = [
+    batteries > 0 && <Texte key="batterie">{t('sauvegarde.perte.brouillon_batterie', { count: batteries })}</Texte>,
+    pieces > 0 && <Texte key="piece">{t('sauvegarde.perte.brouillon', { count: pieces })}</Texte>,
+  ];
   const titre = t('sauvegarde.perte.titre');
   if (situation === 'base_illisible') {
     return (
       <View style={stylesPage.serre}>
         <TitreBloc avertissement texte={titre} />
         <Texte>{t('sauvegarde.perte.inconnue')}</Texte>
-        <LignesFiletees>{saisie}</LignesFiletees>
+        <LignesFiletees>{saisies}</LignesFiletees>
       </View>
     );
   }
-  if (situation !== 'pertes' && !brouillon) {
+  if (situation !== 'pertes' && batteries + pieces === 0) {
     return (
       <View style={stylesPage.serre}>
         <TitreBloc texte={titre} />
@@ -54,7 +58,7 @@ export function BlocPertes({ comparaison, brouillon }: Pick<FichierLu, 'comparai
         {aRisque('batterie_illisible', etats.illisiblesDisparues)}
         {SORTES.map((sorte) => pertes[sorte].length > 0 && <Noms key={sorte} sorte={sorte} elements={pertes[sorte]} />)}
         {pertes.cycles > 0 && <Texte>{t('sauvegarde.perte.cycles', { count: pertes.cycles })}</Texte>}
-        {saisie}
+        {saisies}
         {pertes.autres && <Texte>{t('sauvegarde.perte.autres')}</Texte>}
       </LignesFiletees>
     </View>

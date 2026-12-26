@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, type ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { BatterieAvecCycles, BatterieIllisible } from '@/donnees/depots/batteries';
-import { ouvrirDonnees } from '@/donnees/ouverture';
-import { confirmationEtat, type CleConfirmationEtat } from '@/domaine/batteries/etats';
+import type { CleConfirmationEtat } from '@/domaine/batteries/etats';
 import { fuseauDuTelephone } from '@/domaine/batteries/fuseau';
 import { dureeDeCharge } from '@/domaine/batteries/liste';
 import { ETATS_BATTERIE, type EtatBatterie } from '@/domaine/modele/batterie';
@@ -123,20 +122,20 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
         throw erreur;
       }
     });
-  const enregistrer = async (choisi: EtatBatterie) => {
-    await enregistrerEtat(id, choisi);
+  const enregistrer = async (choisi: EtatBatterie, confirmee?: CleConfirmationEtat) => {
+    const cle = await enregistrerEtat(id, choisi, confirmee);
+    // Relue même sans écriture : l'état affiché est celui dont parle la question.
     await recharger();
+    if (cle) {
+      setQuestion({ cle, choisi });
+      return;
+    }
     const consigne = CONSIGNES[choisi];
     if (consigne) AccessibilityInfo.announceForAccessibility(t(consigne));
   };
   const choisir = (choisi: EtatBatterie) => {
     if (choisi === etat) return;
-    tenter(choisi, async () => {
-      const historique = await (await ouvrirDonnees()).batteries.listerEvenements(id);
-      const cle = confirmationEtat(etat, choisi, historique);
-      if (cle) setQuestion({ cle, choisi });
-      else await enregistrer(choisi);
-    });
+    tenter(choisi, () => enregistrer(choisi));
   };
 
   return (
@@ -196,7 +195,7 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
             texte: t('bat.etat.changer'),
             onPress: () => {
               setQuestion(undefined);
-              tenter(question.choisi, () => enregistrer(question.choisi));
+              tenter(question.choisi, () => enregistrer(question.choisi, question.cle));
             },
           }}
         />

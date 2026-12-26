@@ -633,6 +633,32 @@ describe('supprimer', () => {
 describe('revue : appuis rapides, pannes et brouillon', () => {
   const evenements = async (id: string) => (await donnees.depots.batteries.listerEvenements(id)).map((e) => e.valeur);
 
+  it('gonflée en base mais pas à l’écran : question, rien d’écrit, et l’écran se met à jour', async () => {
+    const id = await creer();
+    await ouvrirEtat(id);
+    const surveiller = await radio('a_surveiller');
+    await donnees.depots.batteries.changerEtat(id, 'gonflee');
+    await fireEvent.press(surveiller);
+    expect(await screen.findByRole('header', { name: QUITTER })).toBeTruthy();
+    expect(screen.getByText(ALERTE)).toBeTruthy();
+    expect(await evenements(id)).toEqual(['gonflee']);
+    expect(replanifier).not.toHaveBeenCalled();
+  });
+
+  it('gonflée de nouveau pendant la question « a déjà été gonflée » : l’autre question est posée', async () => {
+    const id = await creer(['gonflee', 'retiree']);
+    await ouvrirEtat(id);
+    await choisir('bonne');
+    await screen.findByRole('button', { name: bat.etat.changer });
+    await donnees.depots.batteries.changerEtat(id, 'gonflee');
+    await appuyer(bat.etat.changer);
+    expect(await screen.findByRole('header', { name: QUITTER })).toBeTruthy();
+    expect(await evenements(id)).toEqual(['gonflee', 'retiree', 'gonflee']);
+    await appuyer(bat.etat.changer);
+    await waitFor(() => expect(screen.getByRole('radio', { name: ETATS.bonne })).toBeChecked());
+    expect(await evenements(id)).toEqual(['gonflee', 'retiree', 'gonflee', 'bonne']);
+  });
+
   it('« Gonflée » puis « Bonne » dans la foulée : elle reste gonflée', async () => {
     const id = await creer();
     await ouvrirEtat(id);
@@ -718,9 +744,9 @@ describe('revue : appuis rapides, pannes et brouillon', () => {
     expect(screen.getByLabelText(bat.ajout.numero).props.value).toBe('B-30');
   });
 
-  // Revue du 024b, i1 : à réactiver avec la correction.
-  it.failing('batterie supprimée : son brouillon aussi', async () => {
+  it('batterie supprimée : son brouillon aussi, pas les autres', async () => {
     const id = await creer();
+    mockStockage.set('brouillon.batterie.autre', 'x').set('brouillon.batterie.ajout', 'x');
     const premiere = await ouvrirModifier(id);
     await taper(bat.ajout.numero, 'B-30');
     await changerEtatAppli('background');
@@ -731,5 +757,6 @@ describe('revue : appuis rapides, pannes et brouillon', () => {
     await appuyer(bat.supprimer);
     expect(await screen.findByText(bat.liste.vide)).toBeTruthy();
     expect(mockStockage.has(`brouillon.batterie.${id}`)).toBe(false);
+    expect([mockStockage.has('brouillon.batterie.autre'), mockStockage.has('brouillon.batterie.ajout')]).toEqual([true, true]);
   });
 });

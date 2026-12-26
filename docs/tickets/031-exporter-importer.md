@@ -51,7 +51,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - **Pertes** : comparées au fichier **après** son tri, avec les noms (§4.3 de la maquette).
 - **`sauvegarde.perte.rien`** seulement si rien de ce téléphone n'est absent ou différent dans le fichier. Ce que le fichier a en plus n'est pas une perte.
 - **« Sauvegarder d'abord ce téléphone »** garde le fichier choisi : après la sauvegarde, retour à la confirmation avec « Importer » en bouton principal.
-- **Après réussite seulement** : brouillons de pièce effacés, rappels replanifiés, anciennes photos effacées. Les préférences du téléphone restent (ADR 0013).
+- **Après réussite seulement** : brouillons de pièce et de batterie effacés, rappels replanifiés, anciennes photos effacées. Les préférences du téléphone restent (ADR 0013).
 - **Liste des manques** : la même avant et après, et la même qu'à l'export. Le 031d reprend `ListeManques` et `resumerManques` (031c) : une ligne par sorte de perte et par élément (maquette §5).
 
 ## Textes
@@ -65,7 +65,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 ### 031b, vérifiés par des tests
 - [ ] Les 16 cas du tableau, par identifiant et par code de QR.
 - [ ] Deux batteries d'ici, « À surveiller » et « Gonflée », pour une seule « Bonne » du fichier : « Gonflée ».
-- [ ] État gardé : un événement `etat` de plus, daté de l'import ; cycles, charge et caractéristiques sont ceux du fichier. État du fichier pris : aucun événement ajouté.
+- [ ] État gardé : un événement `etat` de plus, daté de l'import ; cycles, charge et caractéristiques sont ceux du fichier. État du fichier pris : aucun événement ajouté, sauf la trace « gonflée » manquante (BUG-020).
 - [ ] B-07 passée « Gonflée » entre la confirmation et l'import : elle reste « Gonflée » et figure au bilan.
 - [ ] Erreur au milieu de l'import : base identique à avant, sans événement ajouté.
 - [ ] Batterie, quad, build et pièce présents ici et absents du fichier trié : tous nommés. Une batterie écartée au tri mais présente ici est dans les manques et dans les pertes.

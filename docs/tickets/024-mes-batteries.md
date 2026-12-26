@@ -210,13 +210,13 @@ Rien n'a été essayé sur le S25 Ultra ni sur iPhone. À regarder : consigne lu
 **Verdict : rouge.** Les écrans sont conformes et chaque critère du 024b est rempli. Mais après un import, une batterie qui a été gonflée peut redevenir « Bonne » sans la question. Code relu : c9e9601, réuni avec 016, 024a et 031d (3e7dd84), sur `qa/024b-fiche-batterie`. Code de production non modifié.
 
 ### Bloquant
-- **b1 : l'import efface la trace « Gonflée »**, voir `BUG-020-import-oublie-gonflee.md`. Le défaut est dans l'import (031b), mais il annule la protection ajoutée ici.
+- **b1, corrigé (BUG-020) : l'import efface la trace « Gonflée »**, voir `BUG-020-import-oublie-gonflee.md`. Le défaut est dans l'import (031b), mais il annule la protection ajoutée ici.
 
 ### Important
-- **i1 : les brouillons de batterie ne sont pas effacés avec la batterie, ni à l'import.** `effacerBrouillonsDePiece` ne vise que `brouillon.piece.`, alors que l'ADR 0013 demande de tous les effacer. Une sauvegarde qui ramène la batterie ramène aussi l'ancienne saisie ; `perso.brouillon` le dit, et rien n'est enregistré sans le pilote. À faire : effacer `brouillon.batterie.<id>` après une suppression réussie, et tout `brouillon.` après un import réussi. Deux tests prêts en `it.failing`. **Question au PO** : avant l'import, `sauvegarde.perte.brouillon` n'annonce que « Ta saisie de pièce en cours ».
+- **i1, corrigé avec le BUG-020 : les brouillons de batterie ne sont pas effacés avec la batterie, ni à l'import.** `effacerBrouillonsDePiece` ne vise que `brouillon.piece.`, alors que l'ADR 0013 demande de tous les effacer. Une sauvegarde qui ramène la batterie ramène aussi l'ancienne saisie ; `perso.brouillon` le dit, et rien n'est enregistré sans le pilote. À faire : effacer `brouillon.batterie.<id>` après une suppression réussie, et tout `brouillon.` après un import réussi. Deux tests prêts en `it.failing`. **Question au PO** : avant l'import, `sauvegarde.perte.brouillon` n'annonce que « Ta saisie de pièce en cours ».
 
 ### Mineur
-- **m1 : la question se décide d'après l'état affiché** (`choisir`, `etat.tsx`), pas d'après la base. Un écart ne peut durer que quelques millisecondes, si l'appli revient au premier plan pendant l'écriture ; non reproduit. Lire l'état avec l'historique fermerait la porte.
+- **m1, corrigé avec le BUG-020 : la question se décide d'après l'état affiché** (`choisir`, `etat.tsx`), pas d'après la base. Un écart ne peut durer que quelques millisecondes, si l'appli revient au premier plan pendant l'écriture ; non reproduit. Lire l'état avec l'historique fermerait la porte.
 
 ### Vérifié
 - **Gonflée vers « Bonne » ou « À surveiller »** : question depuis Gonflée, Retirée et état illisible. Appuis rapides : un seul changement, aucun sans réponse.

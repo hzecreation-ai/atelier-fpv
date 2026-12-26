@@ -8,7 +8,7 @@ import { Formulaire } from '@/ui/batteries/Formulaire';
 import { lienBatterie, lienEtat, LISTE_BATTERIES } from '@/ui/batteries/navigation';
 import { reprendreSaisie, saisieDe, schemaSaisie } from '@/ui/batteries/saisie';
 import { useBatterie } from '@/ui/batteries/useBatterie';
-import { lireBrouillon } from '@/ui/brouillon';
+import { cleBrouillonBatterie, lireBrouillon } from '@/ui/brouillon';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
@@ -34,7 +34,7 @@ export default function ModifierBatterie() {
 
 function Modification({ batterie, lues, onFin }: { batterie: BatterieAvecCycles; lues: LectureBatteries; onFin: () => void }) {
   const { id } = batterie;
-  const cle = `brouillon.batterie.${id}`;
+  const cle = cleBrouillonBatterie(id);
   const [{ depart, brouillon }] = useState(() => {
     const depart = saisieDe(batterie);
     const garde = lireBrouillon(cle, schemaSaisie);
