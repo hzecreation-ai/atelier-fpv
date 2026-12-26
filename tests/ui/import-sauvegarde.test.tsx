@@ -33,7 +33,14 @@ jest.mock('expo-sqlite/kv-store', () => ({
   },
 }));
 jest.mock('expo-crypto', () => ({ randomUUID: () => 'nouvelle' }));
-jest.mock('@/rappels', () => ({ suivreOuvertures: () => () => {}, replanifierRappels: jest.fn() }));
+/** Issue de la dernière mise à jour des rappels. */
+let mockAJour = true;
+jest.mock('@/rappels', () => ({
+  suivreOuvertures: () => () => {},
+  replanifierRappels: jest.fn(),
+  rappelsAJour: () => mockAJour,
+  suivreMisesAJour: () => () => {},
+}));
 jest.mock('@/rappels/autorisation', () => ({ lireAutorisation: jest.fn(), demanderAutorisation: jest.fn() }));
 jest.mock('@/sauvegarde/fichiersExpo', () => {
   const { creerFichiersSauvegarde } = jest.requireActual('@/sauvegarde/fichiers');
@@ -122,6 +129,7 @@ prechargerAppli(ADRESSE);
 beforeEach(async () => {
   mockStockage.clear();
   mockDisque.clear();
+  mockAJour = true;
   jest.mocked(replanifierRappels).mockReset().mockResolvedValue({ autorise: true, planifies: 0, illisibles: [] });
   permission.lireAutorisation.mockReset().mockResolvedValue('accordee');
   permission.demanderAutorisation.mockReset();
@@ -741,7 +749,7 @@ describe('notifications au bilan', () => {
 
   it('batterie chargée, jamais demandées : la demande part de l’appui, puis les rappels sont refaits', async () => {
     permission.lireAutorisation.mockResolvedValue('a_demander');
-    permission.demanderAutorisation.mockResolvedValue('accordee');
+    permission.demanderAutorisation.mockImplementation(async () => void permission.lireAutorisation.mockResolvedValue('accordee'));
     await importer();
     expect(await screen.findByText(apres.notifications)).toBeTruthy();
     expect(permission.demanderAutorisation).not.toHaveBeenCalled();
@@ -766,6 +774,30 @@ describe('notifications au bilan', () => {
     await importer(modifier);
     await act(async () => {});
     expect(screen.queryByText(apres.notifications)).toBeNull();
+  });
+
+  const ouvrirListe = async () => {
+    await appuyer(apres.termine);
+    await fireEvent.press(await screen.findByRole('tab', { name: fr.onglets.batteries }));
+  };
+
+  it('autorisation illisible : rien au bilan, la liste le dit', async () => {
+    permission.lireAutorisation.mockRejectedValue(new Error('téléphone'));
+    await importer();
+    await act(async () => {});
+    expect(screen.queryByText(bat.rappel.inconnu)).toBeNull();
+    await ouvrirListe();
+    expect(await screen.findByText(bat.rappel.inconnu)).toBeTruthy();
+  });
+
+  it('gonflée rendue par l’import, rappels en échec : la liste le dit', async () => {
+    jest.mocked(replanifierRappels).mockImplementation(async () => {
+      mockAJour = false;
+      throw new Error('téléphone');
+    });
+    await importer(avecEtat('gonflee'));
+    await ouvrirListe();
+    expect(await screen.findByText(bat.rappel.erreur_liste)).toBeTruthy();
   });
 });
 

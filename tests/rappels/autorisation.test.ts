@@ -30,8 +30,8 @@ it.each([
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
 });
 
-it('demande, puis relit ce que le pilote a choisi', async () => {
-  etat(false, false, false);
-  expect(await demanderAutorisation()).toBe('bloquee');
+it('demande, sans mêler un échec de relecture à celui de la question', async () => {
+  jest.spyOn(planificateurExpo, 'estAutorise').mockRejectedValue(new Error('téléphone'));
+  await demanderAutorisation();
   expect(Notifications.requestPermissionsAsync).toHaveBeenCalledTimes(1);
 });

@@ -14,6 +14,7 @@ import { suivreOuvertures } from '@/rappels';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 import { FournisseurConfirmation } from '@/ui/Confirmation';
 import { FournisseurPieces } from '@/ui/pieces/usePieces';
+import { EchecRappels } from '@/ui/rappels/EchecRappels';
 import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
 import { POLICES } from '@/ui/theme/polices';
 
@@ -31,6 +32,7 @@ export default function RootLayout() {
     <ThemeAtelier>
       <FournisseurPieces>
         <FournisseurConfirmation>
+          <EchecRappels />
           <Navigation />
         </FournisseurConfirmation>
       </FournisseurPieces>

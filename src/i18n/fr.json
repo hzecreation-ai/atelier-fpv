@@ -327,6 +327,7 @@
     }
   },
   "glossaire": {
+    "tension_stockage": "Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler.",
     "batterie_gonflee": "Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec."
   },
   "bat": {
@@ -476,21 +477,50 @@
     "stockage": {
       "notif": {
         "titre": "Batteries à mettre en stockage",
-        "une": "1 batterie chargée depuis {{jours}} jours : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
-        "plusieurs": "{{n}} batteries chargées depuis {{jours}} jours : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
-        "une_un_jour": "1 batterie chargée depuis 1 jour : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
-        "plusieurs_un_jour": "{{n}} batteries chargées depuis 1 jour : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
-        "une_sans_date": "1 batterie est notée chargée : pense à la mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
-        "plusieurs_sans_date": "{{n}} batteries sont notées chargées : pense à les mettre en stockage (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant)."
+        "une": "1 batterie chargée depuis {{jours}} jours : pense à la mettre en stockage si elle n'est pas gonflée (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs": "{{n}} batteries chargées depuis {{jours}} jours : pense à les mettre en stockage si elles ne sont pas gonflées (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "une_un_jour": "1 batterie chargée depuis 1 jour : pense à la mettre en stockage si elle n'est pas gonflée (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs_un_jour": "{{n}} batteries chargées depuis 1 jour : pense à les mettre en stockage si elles ne sont pas gonflées (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "une_sans_date": "1 batterie est notée chargée : pense à la mettre en stockage si elle n'est pas gonflée (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant).",
+        "plusieurs_sans_date": "{{n}} batteries sont notées chargées : pense à les mettre en stockage si elles ne sont pas gonflées (environ 3,8 V par élément pour une lipo, sinon la valeur indiquée par le fabricant)."
       },
       "reglage": {
         "aide": "Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai."
       },
       "marquer": "Marquer chargée",
-      "marquee_stockage": "Mise en stockage"
+      "marquee_stockage": "Mise en stockage",
+      "note": "Batterie notée en stockage",
+      "erreur": "La mise en stockage n'a pas été notée. Réessaie."
+    },
+    "charge": {
+      "notee": "Batterie notée chargée",
+      "erreur": "La charge n'a pas été notée. Réessaie."
     },
     "rappel": {
-      "canal": "Rappels batteries"
+      "canal": "Rappels batteries",
+      "demande.titre": "Un rappel si elle reste chargée ?",
+      "demande.texte_one": "L'appli peut t'envoyer une notification quand une batterie reste chargée {{jours}} jour, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries.",
+      "demande.texte_other": "L'appli peut t'envoyer une notification quand une batterie reste chargée {{jours}} jours, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries.",
+      "demande.oui": "Autoriser les rappels",
+      "demande.non": "Plus tard",
+      "refuse": "Rappels coupés : les notifications de l'appli ne sont pas autorisées.",
+      "erreur": "Les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture.",
+      "erreur_ecartee": "Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas celle-ci sur le chargeur. L'appli réessaiera à sa prochaine ouverture.",
+      "erreur_liste": "Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas sur le chargeur une batterie gonflée ou retirée. L'appli réessaiera à sa prochaine ouverture.",
+      "demande.erreur": "L'autorisation n'a pas pu être demandée. Réessaie depuis la liste de tes batteries.",
+      "inconnu": "Rappels non vérifiés : l'appli n'arrive pas à savoir si les notifications sont autorisées.",
+      "reglage": "Rappel de stockage",
+      "reglage.choisir": "Choisir le délai",
+      "reglage.garder": "Garder {{jours}} jours",
+      "reglage.illisible": "Ton délai de rappel n'a pas pu être relu. En attendant, l'appli compte {{jours}} jours : choisis-le à nouveau.",
+      "reglage.delai": "Me le rappeler après",
+      "reglage.jours_one": "{{n}} jour",
+      "reglage.jours_other": "{{n}} jours",
+      "reglage.moins.a11y": "Un jour de moins",
+      "reglage.plus.a11y": "Un jour de plus",
+      "reglage.heure": "Le rappel est prévu entre 18 h et 21 h. Le téléphone peut le retarder.",
+      "reglage.erreur": "Impossible de lire ton délai de rappel. Réessaie.",
+      "reglage.erreur_ecriture": "Ton délai n'a pas été enregistré. Réessaie."
     },
     "gonflee": {
       "notif": {
@@ -537,6 +567,7 @@
       "caracteristiques": "Caractéristiques",
       "cycles": "Cycles",
       "menu.a11y": "Autres actions sur cette batterie",
+      "charge_sans_date.aide": "L'appli ne sait pas depuis quand : l'heure du téléphone a pu être fausse, ou la charge est très ancienne. Vérifie sa tension. Si elle est pleine et que tu ne voles pas bientôt, mets-la en stockage.",
       "charge_gonflee.aide": "Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant.",
       "dernier_cycle": "Dernier cycle : {{date}}",
       "dernier_cycle_aujourdhui": "Dernier cycle : aujourd'hui, {{heure}}",

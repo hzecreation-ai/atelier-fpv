@@ -30,6 +30,11 @@ interface Message extends Options {
   annuler?: Annulation;
   ouvertLe: number;
 }
+/** `attente` : message moins pressé, dit après celui-ci pour ne pas lui prendre son « Annuler ». */
+interface Affiche {
+  message: Message | null;
+  attente?: string;
+}
 type Confirmer = (texte: string, annuler?: Annulation, options?: Options) => void;
 
 const Contexte = createContext<Confirmer>(() => {});
@@ -39,6 +44,21 @@ const Contexte = createContext<Confirmer>(() => {});
  * « Annuler » ne répond pas pendant la première seconde, sur tous les écrans.
  */
 export const useConfirmation = () => use(Contexte);
+
+const ContexteSignal = createContext<(texte: string) => void>(() => {});
+
+/** `signaler(texte)` : ce qui n'a pas marché après coup. Attend la fin de la confirmation affichée. */
+export const useSignaler = () => use(ContexteSignal);
+
+type Retirer = (texte?: string) => void;
+const ContexteRetrait = createContext<Retirer>(() => {});
+
+/**
+ * `retirer(texte)` : retire ce qui a été signalé, affiché ou en attente ; l'écran le dit désormais lui-même.
+ * `retirer()` : retire tout message sans « Annuler », il cacherait une consigne de sécurité. Avec « Annuler », il finit
+ * ses 6 s : le geste ne pourrait plus être défait.
+ */
+export const useRetirerSignal = () => use(ContexteRetrait);
 
 /** `hauteur` absente : ce pied n'est plus à l'écran. */
 type DeclarerPied = (pied: object, hauteur?: number) => void;
@@ -73,14 +93,31 @@ export function useDeclarerPied(): (hauteur: number) => void {
   );
 }
 
+const simple = (texte: string): Message => ({ texte, ouvertLe: Date.now() });
+const suivant = ({ attente }: Affiche): Affiche => ({ message: attente === undefined ? null : simple(attente) });
+
 /** À placer autour de la navigation : la confirmation survit au changement d'écran. */
 export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const [message, setMessage] = useState<Message | null>(null);
+  const [{ message }, setAffiche] = useState<Affiche>({ message: null });
   // Par pied : celui d'un écran qui se ferme n'efface pas celui de l'écran qui revient.
   const [pieds, setPieds] = useState<ReadonlyMap<object, number>>(new Map());
   const confirmer = useCallback<Confirmer>((texte, annuler, options) => {
-    setMessage({ ...options, texte, annuler, ouvertLe: Date.now() });
+    setAffiche(({ attente }) => ({ message: { ...options, texte, annuler, ouvertLe: Date.now() }, attente }));
+  }, []);
+  const signaler = useCallback((texte: string) => {
+    setAffiche((affiche) => {
+      if (affiche.message === null) return { message: simple(texte) };
+      return affiche.message.texte === texte ? affiche : { ...affiche, attente: texte };
+    });
+  }, []);
+
+  const retirer = useCallback<Retirer>((texte) => {
+    setAffiche(({ message, attente }) => {
+      const vise = (affiche?: string, annuler?: Annulation) => (texte === undefined ? !annuler : affiche === texte);
+      const reste: Affiche = { message, attente: vise(attente) ? undefined : attente };
+      return message && vise(message.texte, message.annuler) ? suivant(reste) : reste;
+    });
   }, []);
 
   const declarerPied = useCallback<DeclarerPied>((pied, hauteur) => {
@@ -94,25 +131,31 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   }, []);
 
   const annuler = async (operation: Annulation) => {
-    setMessage(null); // un seul appui
+    setAffiche(({ attente }) => ({ message: null, attente })); // un seul appui
     try {
       await operation();
     } catch {
-      setMessage({ texte: t('commun.erreur_enregistrement'), ouvertLe: Date.now() });
+      confirmer(t('commun.erreur_enregistrement'));
     }
+    // L'opération n'a rien confirmé : place à ce qui attendait.
+    setAffiche((affiche) => (affiche.message === null ? suivant(affiche) : affiche));
   };
 
   return (
     <Contexte value={confirmer}>
       <View style={styles.tout}>
-        <ContextePied value={declarerPied}>{children}</ContextePied>
+        <ContexteSignal value={signaler}>
+          <ContexteRetrait value={retirer}>
+            <ContextePied value={declarerPied}>{children}</ContextePied>
+          </ContexteRetrait>
+        </ContexteSignal>
         {message && (
           <Bandeau
             key={message.ouvertLe}
             message={message}
             hauteurPied={Math.max(0, ...pieds.values())}
             onAnnuler={annuler}
-            onFermer={() => setMessage(null)}
+            onFermer={() => setAffiche(suivant)}
           />
         )}
       </View>

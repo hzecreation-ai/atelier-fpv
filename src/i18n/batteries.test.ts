@@ -80,6 +80,21 @@ describe('textes des batteries (besoins §6.6)', () => {
     );
   });
 
+  // Sécurité (D37) : une batterie a pu gonfler sans que le pilote l'ait vu, ou un ancien rappel rester dans le téléphone.
+  it.each([
+    ['une', "pense à la mettre en stockage si elle n'est pas gonflée (environ 3,8 V"],
+    ['une_un_jour', "pense à la mettre en stockage si elle n'est pas gonflée (environ 3,8 V"],
+    ['une_sans_date', "pense à la mettre en stockage si elle n'est pas gonflée (environ 3,8 V"],
+    ['plusieurs', "pense à les mettre en stockage si elles ne sont pas gonflées (environ 3,8 V"],
+    ['plusieurs_un_jour', "pense à les mettre en stockage si elles ne sont pas gonflées (environ 3,8 V"],
+    ['plusieurs_sans_date', "pense à les mettre en stockage si elles ne sont pas gonflées (environ 3,8 V"],
+  ] as const)('rappel de stockage « %s » : l’avertissement passe avant la tension, et le texte tient déplié', (cle, texte) => {
+    const lu = lire(`bat.stockage.notif.${cle}`, { n: 99, jours: 60 });
+    expect(lu).toContain(texte);
+    // Le plus long texte déjà accepté dans une notification.
+    expect(lu.length).toBeLessThan(lire('bat.gonflee.notif.une').length);
+  });
+
   // Sécurité (revue + QA) : toutes les compositions d'un parc de 3 batteries chargées.
   it('n’invite jamais à remettre en charge ou en stockage une batterie gonflée ou retirée', () => {
     const utc = { versLocal: (ms: number) => ({ jour: Math.floor(ms / 864e5), heure_ms: ms % 864e5 }), versInstant: (l: { jour: number; heure_ms: number }) => l.jour * 864e5 + l.heure_ms };

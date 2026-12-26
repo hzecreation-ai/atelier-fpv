@@ -17,6 +17,8 @@ import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { EtatVide } from '@/ui/composants/EtatVide';
 import { Texte } from '@/ui/composants/Texte';
 import { ICONE_ONGLET } from '@/ui/onglets';
+import { AvisRappels } from '@/ui/rappels/AvisRappels';
+import { useEchecEnPlace } from '@/ui/rappels/useEchecEnPlace';
 import { ESPACES } from '@/ui/theme';
 
 /** « Mes batteries » (BAT-1, BAT-4, BAT-7). */
@@ -32,6 +34,7 @@ export default function Batteries() {
   };
 
   const lues = typeof etat === 'object' ? etat : undefined;
+  const echecRappels = useEchecEnPlace('liste', lues?.lignes.map(({ etat }) => etat));
   const vide = lues !== undefined && lues.lignes.length + lues.illisibles.length === 0;
   // Une batterie dont on ne sait plus si elle est gonflée passe avant tout, quel que soit le tri.
   const rangs = lues ? [...lues.illisibles, ...trierBatteries(lues.lignes, tri)] : [];
@@ -76,7 +79,12 @@ export default function Batteries() {
             )
           }
           extraData={lues.lueLe}
-          ListHeaderComponent={<OutilsListe tri={tri} onChangeTri={changerTri} onAjouter={ajouter} />}
+          ListHeaderComponent={
+            <View style={styles.tete}>
+              <AvisRappels batteries={lues.lignes} echec={echecRappels} />
+              <OutilsListe tri={tri} onChangeTri={changerTri} onAjouter={ajouter} />
+            </View>
+          }
           ListFooterComponent={
             <Texte variante="petit" couleur="texte2" style={styles.avertissement}>
               {t('bat.avertissement.general')}
@@ -91,6 +99,7 @@ export default function Batteries() {
 
 const styles = StyleSheet.create({
   actions: { flexDirection: 'row', alignItems: 'center', gap: ESPACES.esp3 },
+  tete: { gap: ESPACES.esp3 },
   vide: { flexGrow: 1, gap: ESPACES.esp6 },
   avertissement: { marginTop: ESPACES.esp4 },
 });

@@ -7,6 +7,7 @@ import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 
 import { Bouton } from '../composants/Bouton';
 import { Texte } from '../composants/Texte';
+import { useDeclarerPied } from '../Confirmation';
 import { formaterGrammes } from '../nombres';
 import { RappelCompatibilite } from './BlocCompatibilite';
 import { preparerCompatibilite } from './compatibilite';
@@ -20,6 +21,7 @@ import { TexteAChoisir } from './TexteAChoisir';
  */
 export function ResumeBuild({ pret, onVoir }: { pret: BuildPret; onVoir: () => void }) {
   const { t } = useTranslation();
+  const declarerPied = useDeclarerPied();
   const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const { rapport, poids, vide, aVerifier } = useMemo(() => calculerResultats(pret), [pret]);
   const { rappel } = useMemo(() => preparerCompatibilite(pret), [pret]);
@@ -50,7 +52,10 @@ export function ResumeBuild({ pret, onVoir }: { pret: BuildPret; onVoir: () => v
           )}
         </View>
       )}
-      <Bouton texte={t('build.resultats')} onPress={onVoir} />
+      {/* Police agrandie : le résumé suit la liste, et la confirmation se pose au-dessus du bouton, avec la marge du bas (BUG-026). */}
+      <View onLayout={empile ? ({ nativeEvent }) => declarerPied(nativeEvent.layout.height + ESPACES.esp6 + ESPACES.esp1) : undefined}>
+        <Bouton texte={t('build.resultats')} onPress={onVoir} />
+      </View>
     </View>
   );
 }
