@@ -36,7 +36,7 @@ export default function APropos() {
         <Texte>{t('apropos.estimations.securite')}</Texte>
       </Section>
       <Section titre={t('apropos.batteries.titre')}>
-        <Texte>{t('apropos.batteries.rappels')}</Texte>
+        {estVisible('batteries') && <Texte>{t('apropos.batteries.rappels')}</Texte>}
         <Texte>{t('glossaire.batterie_gonflee')}</Texte>
       </Section>
       <Section titre={t('apropos.catalogue.titre')}>

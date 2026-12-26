@@ -11,7 +11,7 @@ describe('fonctions cachées (ADR 0010)', () => {
     expect(estVisible(fonction, false)).toBe(VISIBLE_EN_VERSION_DIFFUSEE[fonction]);
   });
 
-  it('cache toutes les fonctions du MVP tant que leur ticket « rendre visible » n’est pas fusionné', () => {
-    expect(fonctions.filter((f) => estVisible(f, false))).toEqual([]);
+  it('montre le calculateur (019), l’atelier (023) et les batteries (030) ; la sauvegarde reste cachée', () => {
+    expect(fonctions.filter((f) => estVisible(f, false))).toEqual(['calculateur', 'atelier', 'batteries']);
   });
 });

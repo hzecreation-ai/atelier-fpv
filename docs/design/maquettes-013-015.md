@@ -208,11 +208,13 @@ Pour un moteur, `entraxe_mm` s'affiche avec `cat.champ.entraxe_moteur_mm`.
 | `perso.corriger.autres` | Autres valeurs |
 | `perso.corriger.enregistrer` | Enregistrer la correction |
 | `perso.corriger.effet` | Utilisée dans {n} build : ses calculs suivront. Tes fiches quad ne changent pas. / Utilisée dans {n} builds : leurs calculs suivront. Tes fiches quad ne changent pas. |
+| `perso.corriger.effet_sans_quad` | Utilisée dans {n} build : ses calculs suivront. / Utilisée dans {n} builds : leurs calculs suivront. |
 | `perso.brouillon` | Ta saisie a été retrouvée. Termine-la ou annule-la. |
 | `perso.abandon` | Abandonner tes saisies ? |
 | `perso.abandon.oui` / `perso.abandon.non` | Abandonner / Continuer la saisie |
 | `perso.retirer` | Retirer de mes pièces |
 | `perso.retirer.aide` | Elle ne sera plus proposée. Les builds et les quads qui l'utilisent la gardent. |
+| `perso.retirer.aide_sans_quad` | Elle ne sera plus proposée. Les builds qui l'utilisent la gardent. |
 | `perso.retiree` | Pièce retirée |
 | `perso.mention.a_verifier` | Correction à vérifier |
 | `perso.correction_ignoree` | Les caractéristiques que tu as corrigées ne peuvent pas être utilisées : l'appli prend celles du catalogue. Ton poids et ton prix, si tu les as changés, sont gardés. |
@@ -259,6 +261,7 @@ Pour un moteur, `entraxe_mm` s'affiche avec `cat.champ.entraxe_moteur_mm`.
 | `build.menu.renommer` / `.dupliquer` / `.supprimer` | Renommer / Dupliquer / Supprimer |
 | `build.menu.a11y` | Autres actions sur ce build |
 | `build.supprimer.question` | Supprimer « {nom} » ? C'est définitif. Tes fiches quad ne changent pas. |
+| `build.supprimer.question_sans_quad` | Supprimer « {nom} » ? C'est définitif. |
 
 Divers : le nom reprend `perso.champ.nom`, un poids absent ou faux reprend `perso.poids.manquant` et `perso.poids.invalide`. Confirmation de suppression : `build.menu.supprimer` et `commun.annuler`.
 
