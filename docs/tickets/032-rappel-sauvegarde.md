@@ -84,3 +84,8 @@ Sauvegarde automatique, autre fréquence, choix de l'heure, relance quotidienne,
 - Adaptés, car la règle change ce qu'ils voyaient : `sauvegarde` (une date de 2020 donne « À refaire »), `marquer-lot`, `lot-rappels-revue` et `charge-rappels` (un rappel de sauvegarde existe désormais).
 - Contre-épreuve : 40 défauts introduits un par un, 39 détectés. Le dernier retire un contrôle de date abîmée que les comparaisons suivantes écartent déjà.
 - Captures web à 412 et à 320 police × 2, nuit et terrain : aucun débordement dans la page, zones ≥ 48.
+
+## Réponses du chef de projet (2026-12-26)
+1. Notifications bloquées : « Quand il sera temps, l'onglet Plus te le dira. », juste pour « À faire » comme pour « À refaire ».
+2. `bat.rappel.inconnu` et `commun.erreur_enregistrement` : gardés.
+3. Question du téléphone impossible à poser, depuis l'écran Sauvegarde : `sauvegarde.rappel.demande_erreur`, « L'autorisation n'a pas pu être demandée. Réessaie. » Le texte des batteries ne change pas.

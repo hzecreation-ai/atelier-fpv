@@ -306,7 +306,8 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.rappel.prochain` | sous les choix | Prochain rappel vers le {date}. |
 | `sauvegarde.rappel.a_autoriser` | sous les choix | Pour recevoir ce rappel, autorise les notifications. |
 | `sauvegarde.rappel.autoriser` | bouton | Autoriser les notifications |
-| `sauvegarde.rappel.refuse` | sous les choix | Les notifications sont bloquées : tu ne recevras pas ce rappel. Quand il sera temps, « À refaire » s'affichera dans l'onglet Plus. |
+| `sauvegarde.rappel.demande_erreur` | le téléphone n'a pas pu poser la question | L'autorisation n'a pas pu être demandée. Réessaie. |
+| `sauvegarde.rappel.refuse` | sous les choix | Les notifications sont bloquées : tu ne recevras pas ce rappel. Quand il sera temps, l'onglet Plus te le dira. |
 | `sauvegarde.rappel.notif.titre` | notification | Pense à ta sauvegarde |
 | `sauvegarde.rappel.notif.depuis` | corps, avec date | Ta dernière sauvegarde date du {date}. Fais-en une nouvelle pour garder ce que tu as noté depuis. |
 | `sauvegarde.rappel.notif.aucune` | corps, sans date (PO) | Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs, au cas où tu le perdrais ou le casserais. |

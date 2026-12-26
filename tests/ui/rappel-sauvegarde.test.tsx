@@ -33,6 +33,7 @@ const mockTelephone = {
   demandes: 0,
   poses: new Map<string, Posee>(),
   derniere: null as Reponse | null,
+  demandeEnPanne: false,
   ecoutes: new Set<(reponse: Reponse) => void>(),
 };
 jest.mock('expo-notifications', () => ({
@@ -42,6 +43,7 @@ jest.mock('expo-notifications', () => ({
   getPermissionsAsync: async () => mockTelephone.permission,
   requestPermissionsAsync: async () => {
     mockTelephone.demandes += 1;
+    if (mockTelephone.demandeEnPanne) throw new Error('panne');
     mockTelephone.permission = { granted: true, canAskAgain: true };
   },
   setNotificationChannelAsync: async () => ({ importance: 6 }),
@@ -235,6 +237,21 @@ describe('écran Sauvegarde', () => {
     expect(mockTelephone.demandes).toBe(1);
     expect(visible(rappel.a_autoriser)).toBe(false);
     expect(visible(/^Prochain rappel/)).toBe(true);
+  });
+
+  it('question impossible à poser : c’est dit, sans parler des batteries, et le bouton reste', async () => {
+    mockTelephone.permission = { granted: false, canAskAgain: true };
+    mockTelephone.demandeEnPanne = true;
+    try {
+      await creerQuad();
+      await ouvrirEcran(ADRESSE);
+      await appuyer(rappel.autoriser);
+      expect(await screen.findByText(rappel.demande_erreur)).toBeTruthy();
+      expect(visible(rappel.autoriser)).toBe(true);
+      expect(siens()).toEqual([]);
+    } finally {
+      mockTelephone.demandeEnPanne = false;
+    }
   });
 
   it('refusées : dit, réglage gardé, réglages du téléphone proposés, relu au retour', async () => {

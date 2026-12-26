@@ -1214,7 +1214,8 @@
       "prochain": "Prochain rappel vers le {{date}}.",
       "a_autoriser": "Pour recevoir ce rappel, autorise les notifications.",
       "autoriser": "Autoriser les notifications",
-      "refuse": "Les notifications sont bloquées : tu ne recevras pas ce rappel. Quand il sera temps, « À refaire » s'affichera dans l'onglet Plus.",
+      "demande_erreur": "L'autorisation n'a pas pu être demandée. Réessaie.",
+      "refuse": "Les notifications sont bloquées : tu ne recevras pas ce rappel. Quand il sera temps, l'onglet Plus te le dira.",
       "notif": {
         "titre": "Pense à ta sauvegarde",
         "depuis": "Ta dernière sauvegarde date du {{date}}. Fais-en une nouvelle pour garder ce que tu as noté depuis.",
