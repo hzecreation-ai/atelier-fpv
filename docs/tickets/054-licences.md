@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : à faire. Avis de l'architecte et textes du PO du 2026-12-26.
+- Statut : **054a en revue** (2026-12-26), **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -69,14 +69,14 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 - Auteur introuvable : texte standard, nom du paquet, auteur du `package.json` et `licences.sans_copyright`. Aucune licence déclarée : remplacer le paquet.
 
 ## Critères, vérifiés par des tests
-- [ ] Figtree (OFL 1.1), MaterialCommunityIcons (Apache 2.0), React Native, `expo-router`, React Navigation et `@ungap/structured-clone` (ISC) sont présents avec leur texte.
-- [ ] Aucune entrée sans texte, sans version ou sans licence.
-- [ ] Ni `jest`, ni `typescript`, ni `eslint`, ni `jsqr`, ni `sql.js` dans la liste.
-- [ ] Deux versions du même paquet : deux entrées.
-- [ ] Échec de la vérification, un essai par cas : paquet sans licence, licence inconnue, police inconnue, source non reconnue, fichier versionné périmé, complément inutile ou de mauvaise version.
+- [x] Figtree (OFL 1.1), MaterialCommunityIcons (Apache 2.0), React Native, `expo-router`, React Navigation et `@ungap/structured-clone` (ISC) sont présents avec leur texte.
+- [x] Aucune entrée sans texte, sans version ou sans licence.
+- [x] Ni `jest`, ni `typescript`, ni `eslint`, ni `jsqr`, ni `sql.js` dans la liste.
+- [x] Deux versions du même paquet : deux entrées.
+- [x] Échec de la vérification, un essai par cas : paquet sans licence, licence inconnue, police inconnue, source non reconnue, fichier versionné périmé, complément inutile ou de mauvaise version.
 - [ ] Même résultat sous Windows et sous Linux, sans chemin du poste dans le fichier.
-- [ ] `licences:publication` échoue tant que le natif Android est « à relever ».
-- [ ] Textes de l'écran identiques au tableau ci-dessus.
+- [x] `licences:publication` échoue tant que le natif Android est « à relever ».
+- [x] Textes de l'écran identiques au tableau ci-dessus.
 - [ ] Écran : liste et texte complet lisibles, police au maximum, zones de 48, lecteur d'écran, retour vers « À propos ». Critères de la maquette §6.
 - [ ] `npm run verifier` et l'export passent. Noter ici le nombre de paquets et la taille ajoutée.
 
@@ -90,6 +90,42 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 - [ ] ML Kit et Play services : conditions de Google citées, et licences libres qu'ils contiennent. ML Kit n'est pas sous licence libre [7].
 - [ ] Groupe « Parties Android » visible, `licences:publication` passe.
 - [ ] `licences:publication` est lancé avant de donner tout APK ou AAB à quelqu'un.
+
+## Réalisation du 054a (2026-12-26)
+Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
+
+- **Relevé** : 70 paquets et 2 polices, 42 textes différents. 69 paquets MIT, 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
+- **Taille ajoutée à l'export** : 73 Ko par plateforme (Android 5 008 776 → 5 081 388 octets, iOS 5 004 236 → 5 076 696), écrans compris.
+- **Script** `scripts/licences.mjs`, compléments `scripts/licences-complements.json`, résultat `src/licences/licences.json`. CI : étape « Licences » après la construction.
+- **Écrans** `app/(onglets)/plus/licences/index.tsx` et `[cle].tsx` ; paragraphes recomposés par `src/licences/paragraphes.ts`.
+- **Police d'icônes** : le fichier installé dit seulement « Version 1.0 ». Ses 7 447 icônes ont les mêmes noms et les mêmes codes que Material Design Icons **7.4.47**, et aucune autre version comparée (5.9.55 à 7.3.67). La licence de cette version est bien Apache 2.0 pour les polices. L'auteur n'y donne aucune mention de copyright : l'écran le dit.
+- **Polices reconnues à leur empreinte** : un fichier de police changé fait échouer la vérification.
+
+### Choix à relire
+1. **`dijkstrajs`, cas absent de la fiche** : son `LICENSE.md` porte la mention de l'auteur et cite la licence MIT, sans la phrase de permission. Il est affiché tel quel, suivi du texte standard, sans la ligne de copyright à remplir.
+2. **React Navigation** : second texte de l'entrée `expo-router`, pas une ligne à part. Le paquet ne donne pas la version de sa copie.
+3. **Figtree** a deux lignes, comme les icônes : la police (OFL 1.1) et le paquet `@expo-google-fonts/figtree` (MIT). La version affichée est celle du paquet, comme sur la maquette ; la police elle-même est en 2.002.
+4. **Fichier NOTICE** : repris et affiché s'il existe ; aucun aujourd'hui.
+
+### Point ouvert, à trancher par l'architecte
+Des fichiers embarqués portent en commentaire la mention d'un autre auteur, sans fichier de licence dans le paquet. La règle 3 ne vise que les fichiers : ces mentions **ne sont pas affichées**. Relevé par recherche de mots dans les cartes, peut-être incomplet :
+
+| Paquet | Mention dans le code |
+|---|---|
+| `@react-native/js-polyfills`, `expo-file-system` | Joyent, Inc. and other Node contributors |
+| `@expo/metro-runtime` | the Deno authors |
+| `expo` | Mattias Buelens, Diwank Singh Tomer and other contributors |
+| `react-native` | Toru Nagashima ; Gaëtan Renaudeau |
+| `qrcode` | Kazuhiko Arase |
+
+### Comment tester
+- `npm run licences` : `licences.json` ne change pas. `npm run licences:publication` : échoue, c'est voulu.
+- Plus → À propos → Licences → une ligne → retour : la liste est à la même hauteur (vu sur le rendu web).
+
+### Non fait ou non vérifié
+- **Non vérifié sur appareil** : mode avion, TalkBack, retour à la même hauteur.
+- Suite complète et `npm run verifier` : laissés à la QA. L'étape de CI n'a pas tourné, et « même fichier sous Linux » est vérifié avec un projet d'essai sous Windows, pas sur une vraie machine Linux.
+- **`CLAUDE.md` non modifié** : à faire par le chef de projet ou le porteur. Lignes à ajouter au tableau des commandes, les mêmes que dans `docs/architecture.md` §15.
 
 ## Hors périmètre
 Ce que ML Kit envoie, déclaration du Play Store, politique de confidentialité, essai sans autorisation Internet : ticket 059. Parties natives iPhone : premier build iOS.

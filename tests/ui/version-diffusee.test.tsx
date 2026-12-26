@@ -9,6 +9,7 @@ import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { Role } from '@/donnees/types';
 import { VISIBLE_EN_VERSION_DIFFUSEE, type Fonction } from '@/fonctions';
 import fr from '@/i18n/fr.json';
+import { cleLicence, GROUPES_LICENCES } from '@/licences';
 import { ajouterPiece } from '@/pieces';
 import { validerBuild } from '@/quads/validation';
 
@@ -90,7 +91,7 @@ const dit = () =>
 const promessesDe = (cachees: Fonction[]) =>
   cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte)).map((texte) => `${fonction} : ${texte}`));
 
-/** Fonction dont dépend une adresse ; aucune pour Plus et « À propos ». Les batteries d'un quad arrivent après l'atelier. */
+/** Fonction dont dépend une adresse ; aucune pour Plus, « À propos » et les licences. Les batteries d'un quad arrivent après l'atelier. */
 function fonctionDe(adresse: string): Fonction | 'demonstration' | undefined {
   if (/^\/demonstration/.test(adresse)) return 'demonstration';
   if (/^\/quad\/[^/]+\/batteries/.test(adresse)) return 'batteries';
@@ -115,6 +116,7 @@ function adresses(): string[] {
         .replace('[role]', role)
         .replace('[sens]', 'stocker')
         .replace('[categorie]', 'moteur')
+        .replace('[cle]', encodeURIComponent(cleLicence(GROUPES_LICENCES[0].data[0])))
         .replace('[autre]', ids.autre)
         .replace('[voir]', PIECES.camera!)
         .replace('[piece]', chemin.startsWith('/quad') ? ids.montee : PIECES.camera!);

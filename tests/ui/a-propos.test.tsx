@@ -77,6 +77,7 @@ it('depuis Plus : tout se lit sans appui, mot pour mot, dans l’ordre de la maq
     maquette('batteries.titre'), maquette('batteries.rappels'), GONFLEE,
     maquette('catalogue.titre'), maquette('catalogue.texte'), expect.stringMatching(/^[\d ]+ pièces : /), maquette('catalogue.voir'),
     maquette('donnees.titre'), maquette('donnees.texte'),
+    fr.licences.titre,
   ];
   expect(lus.slice(debut, debut + attendus.length)).toEqual(attendus);
   expect(screen.getAllByRole('header').map((titre) => titre.props.children)).toEqual([
@@ -199,6 +200,7 @@ it.each([[412, 1], [320, 1], [320, 2]])('zones tactiles à %i, police × %i', as
     const { minHeight, minWidth } = styleDe(screen.getAllByRole('button', { name: nom })[0]);
     expect(Math.min(Number(minHeight), Number(minWidth))).toBeGreaterThanOrEqual(HAUTEURS.zoneTactile);
   }
+  expect(styleDe(screen.getByRole('button', { name: fr.licences.titre })).minHeight).toBeGreaterThanOrEqual(HAUTEURS.commande);
 });
 
 it('chaque texte livré est celui de la maquette, et aucun ne manque', () => {

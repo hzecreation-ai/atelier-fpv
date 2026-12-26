@@ -10,6 +10,8 @@ export default function NavigationPlus() {
     <Stack screenOptions={{ headerShown: false, animation: 'none', contentStyle: { backgroundColor: couleurs.fond } }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="a-propos" />
+      <Stack.Screen name="licences/index" />
+      <Stack.Screen name="licences/[cle]" />
       <Stack.Protected guard={estVisible('calculateur')} redirectTo="index">
         <Stack.Screen name="catalogue" />
       </Stack.Protected>

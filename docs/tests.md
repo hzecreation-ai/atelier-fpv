@@ -17,6 +17,7 @@ Règles de la passe « revue + QA » :
 | Couverture | `npm run test:couverture` (seuil 95 % des lignes sur `src/domaine`) |
 | Versions conformes au SDK | `npx expo install --check` |
 | Construction | `npx expo export --platform android --platform ios --output-dir dist-verif`, puis supprimer `dist-verif` |
+| Licences | même export avec `--source-maps external --dump-assetmap`, puis `npm run licences:verifier` |
 
 Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais dans `app/` (chaque fichier y devient un écran).
 
@@ -558,6 +559,15 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/a-propos.test.tsx` | vraie appli : ouvert depuis Plus, textes mot pour mot et dans l'ordre, sans appui ; nom et version de l'appli ; somme écrite par source égale au total ; pièces mesurées ; catalogue illisible ; iPhone sans promesse sur les données (BUG-001) ; ni prix ni site ; zones tactiles |
 | `src/catalogue/sources.test.ts` | comptes par source, catalogue réel et d'essai, pièces retirées écartées |
+
+### Licences (ticket 054a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/outillage/licences.test.ts` | `scripts/licences.mjs` lancé sur un petit projet d'essai (`tests/jeux/licences.ts`) : résultat, même fichier sous Windows et Linux, un essai par cas d'échec, contrôle avant publication |
+| `src/licences/licences.test.ts` | fichier livré : chaque entrée complète, mentions attendues, rien du développement ; paragraphes : mots d'origine exacts pour tous les textes |
+| `tests/ui/licences.test.tsx` | vraie appli : depuis « À propos » et retour, un rang par entrée, chaque texte affiché mot pour mot, zones tactiles, textes de la fiche |
+
+La conformité de `licences.json` au vrai export se vérifie avec `npm run licences:verifier`, en CI après la construction.
 
 ### Poids pesé et photo d'un quad (ticket 021)
 | Fichier | Ce qui est vérifié |

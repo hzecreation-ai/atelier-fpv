@@ -364,6 +364,9 @@ Tout changement visible est essayé sur téléphone **avant la PR** ; sinon « N
 | Lint | `npm run lint` (= `expo lint`) |
 | Vérification de cohérence Expo | `npx expo-doctor` |
 | Vérifier que l'appli se construit | `npx expo export --platform android --platform ios --output-dir dist-verif` |
+| Mettre à jour les licences, **après tout changement de dépendance** | `npm run licences` (exporte avec les cartes, puis écrit `src/licences/licences.json`) |
+| Vérifier les licences après un export fait avec `--source-maps external --dump-assetmap` | `npm run licences:verifier` |
+| Avant de donner un APK ou un AAB à quelqu'un | `npm run licences:publication` (échoue tant que les parties natives ne sont pas relevées, 054b) |
 | Tout vérifier d'un coup (avant PR) | `npm run verifier` (= typecheck + lint + test + expo-doctor) |
 
 ### iPhone (à savoir)
@@ -372,7 +375,7 @@ Tout changement visible est essayé sur téléphone **avant la PR** ; sinon « N
 - **Android installable** : APK par EAS Build (compte Expo gratuit) ou build local avec Android Studio ; Google Play : 25 $ une fois.
 
 ### CI (GitHub Actions, quand le dépôt distant existera)
-- Sur chaque PR vers `develop` : `npm ci`, `npm run typecheck`, `npm run lint`, `npm test -- --coverage`, `npx expo-doctor`, `npx expo export` (Android + iOS). Machine Ubuntu, Node 24 ; durée visée < 10 min.
+- Sur chaque PR vers `develop` : `npm ci`, `npm run typecheck`, `npm run lint`, `npm test -- --coverage`, `npx expo-doctor`, `npx expo export` (Android + iOS, avec les cartes de source), `npm run licences:verifier`. Machine Ubuntu, Node 24 ; durée visée < 10 min.
 - Pas de build signé en CI pour le MVP ; les builds EAS se feront avec l'accord et les comptes du porteur.
 
 ### Conventions (à recopier dans le `CLAUDE.md`)

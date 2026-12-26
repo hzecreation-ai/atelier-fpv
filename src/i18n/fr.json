@@ -1196,6 +1196,18 @@
       "texte": "Elles restent sur ce téléphone, sans compte. Rien n'en part sans que tu le décides."
     }
   },
+  "licences": {
+    "titre": "Licences",
+    "intro": "L'appli utilise le travail d'autres personnes. Touche une ligne pour lire sa licence.",
+    "groupe": {
+      "police_icones": "Police et icônes",
+      "bibliotheques": "Bibliothèques"
+    },
+    "ligne": "Version {{version}} · {{licence}}",
+    "ligne.a11y": "{{nom}}, version {{version}}, licence {{licence}}",
+    "origine": "Texte d'origine, en anglais.",
+    "sans_copyright": "Mention de copyright non fournie par l'auteur."
+  },
   "reglages": {
     "titre": "Réglages",
     "apparence": {

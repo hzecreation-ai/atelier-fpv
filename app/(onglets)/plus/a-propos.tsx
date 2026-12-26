@@ -10,6 +10,7 @@ import { estVisible } from '@/fonctions';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { Lien } from '@/ui/composants/Lien';
+import { Ligne } from '@/ui/composants/Ligne';
 import { Texte } from '@/ui/composants/Texte';
 import { usePieces } from '@/ui/pieces/usePieces';
 import { ESPACES, LOGO } from '@/ui/theme';
@@ -52,6 +53,7 @@ export default function APropos() {
           <Texte>{t('apropos.donnees.texte')}</Texte>
         </Section>
       )}
+      <Ligne libelle={t('licences.titre')} filet onPress={() => router.push('/plus/licences')} />
     </Ecran>
   );
 }
