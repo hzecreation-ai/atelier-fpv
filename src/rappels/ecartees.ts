@@ -16,6 +16,12 @@ export function creerEcartees() {
   let importEnAttente: Set<string> | null = null;
   /** Aucune réussite depuis l'ouverture de l'appli : un import a pu précéder l'arrêt sans que rien d'ici le sache. */
   let jamaisReussie = true;
+  /**
+   * Batteries à rappeler, d'après la dernière lecture de la base, tant que la liste du téléphone n'a pas été lue après
+   * elle (BUG-029). Une batterie ajoutée depuis ne peut pas être prise pour une disparue : aucun rappel ne la compte
+   * avant une nouvelle lecture de la base, qui remplace celle-ci. `depuis` : un état noté ensuite l'emporte.
+   */
+  let baseEnAttente: { ids: Set<string>; depuis: number } | null = null;
   /** Batteries comptées par une écriture abandonnée faute de réponse : elle peut encore aboutir. */
   const enSuspens = new Set<readonly string[]>();
 
@@ -51,10 +57,10 @@ export function creerEcartees() {
       const depuis = numero;
       let aComparer = importEnAttente;
       /** Batteries à rappeler d'après la base, jusqu'à la première réussite. */
-      let enBase: Set<string> | null = null;
+      let enBase = baseEnAttente;
       /** Ce que cette mise à jour peut oublier en cas de réussite. */
       const connues = new Map(ecartees().map(([id, note]) => [id, note.numero]));
-      const noteeDepuis = (id: string) => (notes.get(id)?.numero ?? 0) > depuis;
+      const noteeDepuis = (id: string, date = depuis) => (notes.get(id)?.numero ?? 0) > date;
       const ecarter = (id: string) => {
         if (estEcartee(id)) return;
         noter(id, true);
@@ -67,7 +73,9 @@ export function creerEcartees() {
         /** Base relue : après un arrêt brutal, elle seule sait encore qui est écarté. Un état noté depuis l'emporte. */
         lireBase(batteries: readonly EtatDeBatterie[]): void {
           for (const { id, etat } of batteries) if (!estProposable(etat) && !noteeDepuis(id)) ecarter(id);
-          if (jamaisReussie) enBase = new Set(batteries.filter(({ etat }) => estProposable(etat)).map(({ id }) => id));
+          if (!jamaisReussie) return;
+          enBase = { ids: new Set(batteries.filter(({ etat }) => estProposable(etat)).map(({ id }) => id)), depuis };
+          baseEnAttente = enBase;
         },
 
         /**
@@ -81,7 +89,8 @@ export function creerEcartees() {
             importEnAttente = null;
           }
           aComparer = null;
-          if (enBase !== null) for (const id of comptees) if (!enBase.has(id) && !noteeDepuis(id)) ecarter(id);
+          if (enBase !== null) for (const id of comptees) if (!enBase.ids.has(id) && !noteeDepuis(id, enBase.depuis)) ecarter(id);
+          baseEnAttente = null;
         },
 
         /** Mise à jour réussie : les rappels ne comptent plus ces batteries, sauf si une écriture peut encore aboutir. */
