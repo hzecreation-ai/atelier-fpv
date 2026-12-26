@@ -183,11 +183,26 @@ export function texteManqueControle(t: TFunction, { role, donnee, nom, introuvab
   return nom ? t('cal.manquant.ligne_nom', { ...textes, nom }) : t('cal.manquant.ligne', textes);
 }
 
-/** Remarques des contrôles OK, chacune avec ses sujets ; deux textes identiques n'en font qu'une. */
-export function reunirRemarques(t: TFunction, { ok, kv }: Compatibilite): readonly { titre: string; texte: string }[] {
+/**
+ * Sans aucune valeur, le complément d'un contrôle en attente ne dit que ce qui manque, déjà dans la liste des
+ * pièces à choisir. Avec une valeur, il parle d'une pièce choisie : il doit se lire (PO, 2026-12-26).
+ */
+export const parlePieceChoisie = ({ parametres, textes }: MessageControle) =>
+  Object.keys(parametres).length > 0 || Object.keys(textes ?? {}).length > 0;
+
+/**
+ * Remarques des contrôles OK, ou de ceux qui attendent une pièce, chacune avec ses sujets ; deux textes
+ * identiques n'en font qu'une.
+ */
+export function reunirRemarques(
+  t: TFunction,
+  { ok, enAttente, kv }: Compatibilite,
+  groupe: 'ok' | 'enAttente',
+): readonly { titre: string; texte: string }[] {
   const sujets = new Map<string, string[]>();
-  for (const { controle, complements } of ok) {
+  for (const { controle, complements } of groupe === 'ok' ? ok : enAttente) {
     for (const complement of complements) {
+      if (groupe === 'enAttente' && !parlePieceChoisie(complement)) continue;
       const texte = traduireMessage(t, complement);
       sujets.set(texte, [...(sujets.get(texte) ?? []), texteSujet(t, controle, kv)]);
     }

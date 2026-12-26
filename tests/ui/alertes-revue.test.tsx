@@ -139,27 +139,73 @@ it('200 builds tirés au hasard : chaque résultat du moteur une fois, risque vi
   }
   // Le tirage doit avoir montré chaque niveau de presque tous les contrôles, sinon il ne prouve rien.
   expect(vus.size).toBeGreaterThanOrEqual(24);
-  // Aucun complément d'une alerte ou d'un OK n'est perdu ; pour un contrôle en attente, voir le test suivant.
-  expect(perdus.filter((perdu) => !perdu.startsWith('non_verifie'))).toEqual([]);
+  // Seul tu : le complément qui répète « châssis : pièce non choisie ».
+  expect(perdus.filter((perdu) => perdu !== 'non_verifie cal.camera.non_verifie')).toEqual([]);
 }, 180_000);
 
-// Défaut trouvé à la revue du 017 : retirer `.failing` une fois corrigé.
-it.failing.each<[string, Partial<Record<Role, string>>, RegExp]>([
+describe.each<[string, Partial<Record<Role, string>>, string, RegExp, string]>([
   ['VTX qui ne se fixe pas, ESC pas encore choisi', {
     chassis: 'chassis-tbs-source-one-v6-5po', fc: 'fc-speedybee-f405-v4-30x30', vtx: 'vtx-iflight-blitz-whoop-1-6w',
-  }, /Les trous du VTX/],
+  }, 'Fixation du FC et de l\'ESC', /^Les trous du VTX « .*vérifie qu'il a sa place\.$/, 'esc-speedybee-bls-55a-30x30'],
   ['LiHV trop haute pour le VTX, ESC et FC pas encore choisis', {
     batterie: 'batterie-tattu-r-line-v6-6s-1300-160c-st', vtx: 'vtx-walksnail-avatar-gt-2w',
-  }, /Si ta batterie est une LiHV/],
-])('contrôle en attente d’une pièce : sa remarque reste lisible (%s)', async (_nom, choix, remarque) => {
+  }, 'Tension de la batterie', /^Si ta batterie est une LiHV.*\.$/, 'esc-speedybee-bls-55a-30x30'],
+])('contrôle en attente d’une pièce : sa remarque reste lisible (%s)', (_nom, choix, sujet, remarque, esc) => {
+  const titre = `Remarque : ${sujet}`;
+  const montrer = async (ajout: Partial<Record<Role, string>> = {}) => {
+    const { id } = await donnees.depots.builds.creer({ nom: 'Essai', style_vol: 'freestyle' });
+    for (const [role, ref_id] of Object.entries({ ...choix, ...ajout })) {
+      await donnees.depots.builds.poserPiece(id, { role: role as Role, ref_type: 'catalogue', ref_id, quantite: 1 });
+    }
+    const compatibilite = preparerCompatibilite((await lireBuildPret(donnees.depots, id))!);
+    await render(<BlocCompatibilite compatibilite={compatibilite} />, { wrapper: ThemeAtelier });
+    return compatibilite;
+  };
+  const remarques = () => lignes().filter((ligne) => remarque.test(ligne));
+
+  it('sous la ligne grise, avant les OK, sans appui ; une seule fois, repliée ou dépliée', async () => {
+    await montrer();
+    const places = () => {
+      const l = lignes();
+      const [grise, ok] = [/non vérifiés?$/, /OK$/].map((motif) => l.findIndex((ligne) => motif.test(ligne)));
+      return { titre: l.indexOf(titre), grise, ok: ok === -1 ? l.length : ok, suite: l[l.indexOf(titre) + 1] };
+    };
+    for (let i = 0; i < 2; i += 1) {
+      const { titre: place, grise, ok, suite } = places();
+      expect([grise < place, place < ok]).toEqual([true, true]);
+      expect(suite).toMatch(remarque);
+      expect([remarques().length, lignes().filter((l) => l === titre).length]).toEqual([1, 1]);
+      await fireEvent.press(boutons()[0]);
+    }
+    expect(lectures().filter((l) => l.startsWith(`${titre}. `) && remarque.test(l.slice(titre.length + 2)))).toHaveLength(1);
+  });
+
+  it('ne change ni les comptes ni le rappel', async () => {
+    const compatibilite = await montrer();
+    const { enAttente, ok, rappel } = compatibilite;
+    expect(rappel).toBeUndefined();
+    const attendus = lignes().filter((l) => /^\d/.test(l));
+    await screen.unmount();
+    const nue = { ...compatibilite, enAttente: enAttente.map((c) => ({ ...c, complements: [] })) };
+    await render(<BlocCompatibilite compatibilite={nue} />, { wrapper: ThemeAtelier });
+    expect(lignes().filter((l) => /^\d/.test(l))).toEqual(attendus);
+    expect(remarques()).toEqual([]);
+    expect(enAttente.length + ok.length).toBe(8);
+  });
+
+  it('suit son contrôle une fois l’ESC choisi, sans se répéter', async () => {
+    await montrer({ esc, fc: 'fc-speedybee-f405-v4-30x30' });
+    expect(lignes().join('\n').split(/Les trous du VTX|Si ta batterie est une LiHV/)).toHaveLength(2);
+  });
+});
+
+it('ni châssis ni caméra : aucune remarque sous la ligne grise', async () => {
   const { id } = await donnees.depots.builds.creer({ nom: 'Essai', style_vol: 'freestyle' });
-  for (const [role, ref_id] of Object.entries(choix)) {
-    await donnees.depots.builds.poserPiece(id, { role: role as Role, ref_type: 'catalogue', ref_id, quantite: 1 });
-  }
-  const pret = (await lireBuildPret(donnees.depots, id))!;
-  await render(<BlocCompatibilite compatibilite={preparerCompatibilite(pret)} />, { wrapper: ThemeAtelier });
-  for (const bouton of boutons()) await fireEvent.press(bouton);
-  expect(lignes().join('\n')).toMatch(remarque);
+  await donnees.depots.builds.poserPiece(id, { role: 'fc', ref_type: 'catalogue', ref_id: 'fc-speedybee-f405-v4-30x30', quantite: 1 });
+  const compatibilite = preparerCompatibilite((await lireBuildPret(donnees.depots, id))!);
+  expect(compatibilite.enAttente.flatMap(({ complements }) => complements.map(({ cle }) => cle))).toEqual(['cal.camera.non_verifie']);
+  await render(<BlocCompatibilite compatibilite={compatibilite} />, { wrapper: ThemeAtelier });
+  expect(lignes().join('\n')).not.toMatch(/Remarque|Donnée manquante/);
 });
 
 it('12 builds tirés au hasard : le même rappel, au compte exact, sous le nom et dans le résumé', async () => {

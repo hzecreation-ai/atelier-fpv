@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-5 (parent P1)
 - Dépend de : 016 (l'écran qui l'accueille), 004, 045.
-- Statut : à corriger (revue + QA rouge, 2026-12-26)
+- Statut : en revue (défaut de la QA corrigé, 2026-12-26)
 
 ## But
 Voir ce qui ne va pas ensemble et comprendre le risque, sans être bloqué ni rassuré à tort.
@@ -21,7 +21,7 @@ Références : `docs/design/maquettes-016-018.md` §2, §4, §6 et §8 ; planche
 - **Non vérifié n'est jamais OK** : ni vert, ni coche, ni compté parmi les OK, même quand le contrôle attend seulement une pièce.
 - **Contrôles en attente** : réunis sur une ligne grise s'il leur manque quelque chose et que ce ne sont que des pièces non choisies. Tout autre contrôle non vérifié garde sa propre ligne, même si le moteur ne cite aucun manque (`cal.helice.non_verifie_conseillee`).
 - **Risque toujours visible** : seul le conseil est au dépliage. `cal.decharge.insuffisante` n'est jamais replié. `cal.helice.non_verifie_conseillee` garde « vérifie qu'elles ne touchent rien » visible.
-- **Remarque sur un contrôle OK, complément sur une alerte** : visibles sans dépliage.
+- **Remarque sur un contrôle OK ou en attente, complément sur une alerte** : visibles sans dépliage.
 - **Rappel** : rouge, sinon orange, sinon gris. Le gris compte tout contrôle non vérifié qui n'est pas dans la ligne « en attente de pièces ». Jamais de rappel vert.
 - **Tout vérifié et OK** : « 8 contrôles OK », sans félicitation.
 - **Couleur jamais seule** : icône et mot à chaque niveau.
@@ -134,3 +134,25 @@ Proposition : montrer ces remarques sous la ligne grise, sans appui, comme sous 
 **Contre-épreuves** : 7, chacune suivie d'un échec, code rétabli. Pièce introuvable mise en attente, rappel qui compte les contrôles en attente, clé sans niveau, décharge coupée, risque du VTX replié, lecture sans le texte, rappel absent du résumé ; la clé sans niveau a d'abord échappé à mon test, corrigé puis rejoué.
 
 **Non vérifié** : essai sur le Galaxy S25 Ultra, TalkBack, niveaux de gris.
+
+## Correction après la QA (2026-12-26)
+
+**Non vérifié sur appareil.**
+
+Une remarque d'un contrôle en attente s'affiche sous la ligne grise, avec la forme des remarques sous les OK (`reunirRemarques`, `BlocCompatibilite.tsx`). `parlePieceChoisie` écarte, pour ces seuls contrôles, un complément sans aucune valeur. Ni les comptes ni le rappel ne changent.
+
+Critères du PO :
+- [x] Source One V6, FC F405 V4, VTX BLITZ Whoop 1.6W, sans ESC : remarque et texte entier du VTX sous la ligne grise, sans appui.
+- [x] R-Line V6 6S et Avatar GT 2W, sans ESC ni FC : remarque et texte LiHV entier, au même endroit.
+- [x] Mêmes comptes et même rappel que sans la remarque.
+- [x] Ligne grise dépliée ou repliée : la remarque est visible une fois, et une seule.
+- [x] ESC ajouté : la remarque suit son contrôle, sans disparaître ni se répéter.
+- [x] Ni châssis ni caméra : aucune remarque sous la ligne grise.
+- [x] Caméra sans taille connue, sans châssis : ligne propre, ses deux textes visibles.
+- [x] Garde-fou : chaque build des tests de textes, avec toutes les combinaisons de pièces retirées ; seul `cal.camera.non_verifie` est tu. Les deux tests `.failing` sont redevenus normaux.
+- [x] Lecteur d'écran : titre puis texte.
+- [x] Captures nuit et terrain. **À montrer au porteur** : cas absent de la maquette.
+
+Mot coupé à 320, police × 2 : accepté par le PO, à regarder sur le Galaxy.
+
+Résultat : 152 suites, 6 554 tests réussis ; types, lint et export Android + iOS verts. Contre-épreuve : remarque tue, complément sans valeur montré, critère trop strict ; chacun fait échouer au moins un test, puis code rétabli.

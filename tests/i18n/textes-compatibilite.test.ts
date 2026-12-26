@@ -8,7 +8,7 @@ import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import { i18n } from '@/i18n';
 import fr from '@/i18n/fr.json';
 import { traduireMessage } from '@/i18n/messages';
-import { decouperMessage, PHRASES_VISIBLES } from '@/ui/builds/compatibilite';
+import { decouperMessage, parlePieceChoisie, PHRASES_VISIBLES, preparerCompatibilite } from '@/ui/builds/compatibilite';
 
 import { buildComplet, tableau } from '../jeux/builds';
 import { enEspacesSimples } from '../jeux/textes';
@@ -201,6 +201,23 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
     expect(visible(cle)).toMatch(fin);
     expect(replie(cle)).toMatch(debut);
   });
+});
+
+it('contrôle en attente : seul `cal.camera.non_verifie` est tu, quelles que soient les pièces retirées', () => {
+  const tus = new Set<string>();
+  const montres = new Set<string>();
+  for (const build of Object.values(BUILDS)) {
+    const roles = [...new Set(build.lignes.map(({ role }) => role))];
+    for (let retrait = 0; retrait < 2 ** roles.length; retrait += 1) {
+      const lignes = build.lignes.filter(({ role }) => !(retrait & (1 << roles.indexOf(role))));
+      for (const { complements } of preparerCompatibilite({ build: { ...build, lignes }, introuvables: [] }).enAttente) {
+        for (const complement of complements) (parlePieceChoisie(complement) ? montres : tus).add(complement.cle);
+      }
+    }
+  }
+  // Un futur complément sans valeur serait caché sans bruit : il doit échouer ici.
+  expect([...tus]).toEqual(['cal.camera.non_verifie']);
+  expect([...montres]).toEqual(expect.arrayContaining(['cal.entraxe_pile.vtx_different', 'cal.elements.lihv']));
 });
 
 describe('textes du product-owner (docs/besoins.md)', () => {
