@@ -59,6 +59,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - Nouveaux et corrigés : §7.3 de la maquette, clés `sauvegarde.*` hors `sauvegarde.rappel.*` et `sauvegarde.ligne.*` (032), mot pour mot.
 - Déjà rédigés : fiche 011, « Pour le ticket 031 ».
 - `sauvegarde.manque.pieces_build` remplace celui de la fiche 011 : « Build {nom} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce. »
+- `sauvegarde.manque.pieces_quad` s'affiche aussi quand `quadPieces.instantane` est vidé (`champ_vide`, BUG-013).
 
 ## Critères d'acceptation
 

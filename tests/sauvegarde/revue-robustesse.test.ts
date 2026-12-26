@@ -272,7 +272,7 @@ function controlerPertes(fichier: FichierBrut) {
       for (const [champ, valeur] of Object.entries(gardee)) {
         if (JSON.stringify(valeur) === JSON.stringify(brute[champ])) continue;
         // Vidé, jamais remplacé par une autre valeur.
-        verifierEgal([champ, valeur], [champ, champ === 'caracteristiques' ? {} : null]);
+        verifierEgal([champ, valeur], [champ, ['caracteristiques', 'instantane'].includes(champ) ? {} : null]);
         attendus.push(`${table} ${cle(gardee)} ${champ === 'photo_chemin' && typeof brute[champ] === 'string' ? 'photo' : champ}`);
       }
       if (table === 'batteries' && gardee.etat !== brute.etat) expect(gardee.etat).toBe(brute.etat);

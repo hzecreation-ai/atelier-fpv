@@ -34,7 +34,7 @@ Construire le fichier de sauvegarde à partir de la base, et le réimporter sans
 
 ### Choix
 - **Lecture directe des tables, par `rowid`**, sans passer par les listes des autres dépôts : l'ordre d'enregistrement est gardé et rien n'est recalculé à l'import (`chargee_depuis`, `modifie_le`).
-- **Données abîmées** : un champ facultatif abîmé est vidé, sinon la ligne est écartée avec celles qui en dépendent. Chaque cas est dans les manques. Une pièce perso aux caractéristiques illisibles garde son nom, son poids et son prix.
+- **Données abîmées** : un champ facultatif abîmé est vidé, sinon la ligne est écartée avec celles qui en dépendent. Chaque cas est dans les manques. Une pièce perso aux caractéristiques illisibles garde son nom, son poids et son prix. Depuis BUG-013, une pièce de quad à la copie illisible garde sa ligne, avec une copie vide : le poids du quad manque.
 - L'export relit son propre fichier et échoue s'il est refusé, si un nouveau manque apparaît ou si les manques notés ne se relisent pas à l'identique.
 - Un champ inconnu dans une ligne est retiré et noté avec le champ « ? » : son nom vient du fichier, il n'est pas repris. Même « ? » pour une ligne qui n'est pas un objet. Une entrée abîmée de `manques` a `table`, `id` et `nom` à `null`.
 - Doublon (identifiant, code de batterie, rôle, réglage) : la première ligne est gardée, les suivantes sont écartées et notées. Exception depuis BUG-004 : des batteries en double aux états différents ou illisibles sont toutes écartées.
@@ -161,7 +161,7 @@ Textes exacts (PO, 2026-12-25) :
 | `sauvegarde.manque.historique_batterie` | cycle ou événement écarté | Batterie {nom} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou mise en stockage. |
 | `sauvegarde.manque.mesure_batterie` | mesure de résistance interne écartée | Batterie {nom} : une partie des mesures de résistance interne. |
 | `sauvegarde.manque.quad` | quad écarté | Quad {nom}, avec ses pièces et son historique. |
-| `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. |
+| `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté, ou copie d'une pièce montée vidée (BUG-013) | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. |
 | `sauvegarde.manque.photo` | photo | Quad {nom} : la photo. |
 | `sauvegarde.manque.build` | build écarté | Build {nom}. |
 | `sauvegarde.manque.pieces_build` | pièce d'un build écartée | Build {nom} : une partie des pièces. Ses résultats peuvent être faux. |

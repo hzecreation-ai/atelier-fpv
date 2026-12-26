@@ -40,7 +40,7 @@ describe('une donnée abîmée dans chaque table', () => {
     ['builds', 1, 'cree_le', 'hier', null, {}],
     ['buildPieces', 0, 'quantite', 0, 'Hibou', {}],
     ['quads', 1, 'archive', 2, 'Ancien', {}],
-    ['quadPieces', 0, 'instantane', { poids_g: '12' }, 'Hibou', {}],
+    ['quadPieces', 0, 'quantite', 0, 'Hibou', {}],
     ['quadHistorique', 0, 'role', 'aile', 'Hibou', {}],
     ['cycles', 0, 'annule', true, 'B-001', {}],
     ['batteriesQuads', 0, 'quad_id', 'absent', 'B-001', {}],
@@ -66,6 +66,18 @@ describe('une donnée abîmée dans chaque table', () => {
     expect(resume(trouves)).toEqual([`${table}.${champ} champ_vide`]);
     expect(pertes).toEqual({});
     expect((donnees[table][0] as unknown as Record<string, unknown>)[champ]).toBeNull();
+  });
+
+  it.each<[string, unknown]>([
+    ['poids en texte', { nom: 'X', poids_g: '12' }], ['texte', 'x'], ['liste', []], ['null', null], ['absente', undefined],
+    ['clé `toString`', { nom: { toString: 1 } }],
+  ])('copie d’une pièce de quad (%s) : vidée, la ligne garde tout le reste (BUG-013)', (_cas, instantane) => {
+    for (const [i, ligne] of D.quadPieces.entries()) {
+      const { trouves, pertes, donnees } = analyserApres((d) => Object.assign(d.quadPieces[i], { instantane }));
+      expect(trouves).toEqual([{ table: 'quadPieces', id: ligne.id, nom: 'Hibou', champ: 'instantane', effet: 'champ_vide' }]);
+      expect(pertes).toEqual({});
+      expect(donnees.quadPieces).toEqual(D.quadPieces.map((l, j) => (j === i ? { ...l, instantane: {} } : l)));
+    }
   });
 
   it.each(TABLES)('%s : ligne qui n’est pas un objet, ou aux valeurs piégées', (table) => {
