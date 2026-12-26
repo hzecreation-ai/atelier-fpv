@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26, pendant BUG-025. Déjà là avant.
 - Gravité : mineure. **Priorité basse.** Six secondes, petit écran et police très agrandie. Le bas du bouton répond toujours.
 - Dépend de : BUG-025.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé**
 
 ## Reproduire
 Écran de 320 × 640, police × 2, build complet.

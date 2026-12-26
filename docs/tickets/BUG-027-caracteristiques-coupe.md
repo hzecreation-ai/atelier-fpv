@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, pendant la passe finale du 028. Déjà noté dans la fiche 024 : antérieur au 028.
 - Gravité : mineure. **Priorité basse.** Rien n'est perdu ni bloqué, le mot reste lisible.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé**
 
 ## Reproduire
 Fiche d'une batterie, écran de 320, police × 2, nuit ou terrain. Vu dans un navigateur ; non vérifié sur appareil.
