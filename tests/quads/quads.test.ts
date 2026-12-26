@@ -230,6 +230,25 @@ describe('quad abîmé', () => {
     expect((await totaux(quadId)).prix).toMatchObject({ valeur: 1100, incomplet: true });
   });
 
+  it.each(['{', '5'])('batterie illisible (%s) : le poids sans batterie reste connu', async (valeur) => {
+    const avant = (await totaux(quadId)).poids.sansBatterie;
+    await instantane('batterie', valeur);
+    const { poids } = await totaux(quadId);
+    expect(poids.sansBatterie).toEqual(avant);
+    expect(poids.avecBatterie.valeur).toBeUndefined();
+    expect(poids.avecBatterie.manquants).toEqual([{ role: 'batterie', donnee: 'piece' }]);
+  });
+
+  it('divers avec un prix (049) : compté selon sa quantité ; prix vidé ou nul : de nouveau non compté', async () => {
+    const [{ id }] = (await depots.quads.listerPieces(quadId)).lignes.filter(({ role }) => role === 'divers');
+    await depots.quads.corrigerPiece(id, { prix_centimes: 450, quantite: 2 });
+    expect((await totaux(quadId)).prix).toMatchObject({ valeur: 900, diversNonComptes: 0 });
+    await depots.quads.corrigerPiece(id, { prix_centimes: null });
+    expect((await totaux(quadId)).prix).toMatchObject({ qualite: 'manquante', diversNonComptes: 1 });
+    await instantane('divers', { nom: 'S', poids_g: 3, prix_centimes: null });
+    expect((await totaux(quadId)).prix.manquants.filter(({ role }) => role === 'divers')).toEqual([]);
+  });
+
   it('copie ancienne, sans catégorie ou aux caractéristiques abîmées : poids gardé', async () => {
     const { valeur } = (await totaux(quadId)).poids.sansBatterie;
     await instantane('esc', { nom: 'E', poids_g: 12 });

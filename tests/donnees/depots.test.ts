@@ -199,7 +199,7 @@ describe('quads', () => {
   it('remplace, ajoute et retire une pièce en gardant l’historique', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' }, [pieceQuad('esc', 'e1')]);
     const [esc1] = (await depots.quads.listerPieces(quad.id)).lignes;
-    const esc2 = await depots.quads.remplacerPiece(esc1.id, pieceQuad('esc', 'e2'), 'grillé');
+    const { piece: esc2 } = await depots.quads.remplacerPiece(esc1.id, pieceQuad('esc', 'e2'), 'grillé');
     await depots.quads.ajouterPiece(quad.id, pieceQuad('vtx', 'v'));
     await depots.quads.retirerPiece(esc2.id);
 
@@ -248,9 +248,8 @@ describe('quads', () => {
 
   it('modifie la fiche', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' });
-    const poids_pese_le = '2026-12-21T09:30:00.000Z';
-    await depots.quads.modifier(quad.id, { poids_pese_g: 612.4, poids_pese_le, notes: 'ok' });
-    expect(await depots.quads.lire(quad.id)).toMatchObject({ nom: 'Q', poids_pese_g: 612.4, poids_pese_le, notes: 'ok' });
+    await depots.quads.modifier(quad.id, { nom: 'R', notes: 'ok' });
+    expect(await depots.quads.lire(quad.id)).toMatchObject({ nom: 'R', style_vol: 'calme', notes: 'ok', poids_pese_g: null, poids_pese_le: null });
   });
 });
 
@@ -509,7 +508,7 @@ describe('JSON abîmé', () => {
 
   it('signale aussi pièces de quad, historique et mesures', async () => {
     const quad = await depots.quads.creer({ nom: 'Q', style_vol: 'calme' });
-    const piece = await depots.quads.ajouterPiece(quad.id, pieceQuad('esc', 'e'));
+    const { piece } = await depots.quads.ajouterPiece(quad.id, pieceQuad('esc', 'e'));
     const [change] = (await depots.quads.listerHistorique(quad.id)).lignes;
     const { id } = await depots.batteries.creer(batterie('AAAAAAAA'));
     const mesure = await depots.resistancesInternes.ajouter({ batterie_id: id, valeur_totale_mohm: 12 });
@@ -517,8 +516,8 @@ describe('JSON abîmé', () => {
     await abimer('quad_historique', 'piece_posee', change.id);
     await abimer('resistance_interne', 'valeurs_par_element_mohm', mesure.id);
 
-    expect(await depots.quads.listerPieces(quad.id)).toMatchObject({ lignes: [], illisibles: [{ id: piece.id }] });
-    expect(await depots.quads.listerHistorique(quad.id)).toMatchObject({ lignes: [], illisibles: [{ id: change.id }] });
+    expect(await depots.quads.listerPieces(quad.id)).toMatchObject({ lignes: [], illisibles: [{ id: piece.id, role: 'esc' }] });
+    expect(await depots.quads.listerHistorique(quad.id)).toMatchObject({ lignes: [], illisibles: [{ id: change.id, role: 'esc' }] });
     expect(await depots.resistancesInternes.lister(id)).toMatchObject({ lignes: [], illisibles: [{ id: mesure.id }] });
   });
 });
