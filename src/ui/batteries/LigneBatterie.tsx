@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -12,11 +13,26 @@ import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
 import { formaterNombre, formaterUnite } from '../nombres';
 
-/** « Batterie B-07, Bonne, Chargée aujourd'hui, 42 cycles » ; sans charge, sa place disparaît. */
-function useLecture() {
-  const { t } = useTranslation();
-  return ({ numero, nombre_cycles }: { numero: string; nombre_cycles: number }, etat: string, charge = '') =>
-    t('bat.liste.ligne.a11y', { numero, etat, charge, count: nombre_cycles, n: formaterNombre(nombre_cycles) }).replace(', ,', ',');
+/** Nombre à lire et forme du pluriel. Deux suffit : à 1 000 000, i18next chercherait une forme « many » absente. */
+const compter = (nombre: number) => ({ count: Math.min(nombre, 2), n: formaterNombre(nombre) });
+
+/**
+ * « Batterie B-05, Bonne, Chargée aujourd'hui, Verte, 6 éléments, … » : tout ce que la ligne affiche, l'état et la
+ * charge d'abord. Une partie absente disparaît avec sa virgule.
+ */
+function lireBatterie(t: TFunction, { numero, nom, s, capacite_mah, c, nombre_cycles }: BatterieAvecCycles, etat: string, charge?: string) {
+  return [
+    t('bat.liste.ligne.a11y', { numero }),
+    etat,
+    charge,
+    nom,
+    t('bat.liste.ligne.elements.a11y', compter(s)),
+    t('bat.liste.ligne.capacite.a11y', compter(capacite_mah)),
+    c !== null && t('bat.liste.ligne.taux.a11y', { n: formaterNombre(c) }),
+    t('bat.liste.ligne.cycles.a11y', compter(nombre_cycles)),
+  ]
+    .filter(Boolean)
+    .join(', ');
 }
 
 interface Props {
@@ -28,7 +44,6 @@ interface Props {
 /** Une batterie : numéro, caractéristiques, état et charge à gauche ; cycles à droite, dessous si la police est agrandie. */
 export function LigneBatterie({ batterie, maintenant, filet }: Props) {
   const { t } = useTranslation();
-  const lire = useLecture();
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const { numero, nom, s, capacite_mah, c, nombre_cycles } = batterie;
   const etat = `batterie_${batterie.etat}` as const;
@@ -40,7 +55,7 @@ export function LigneBatterie({ batterie, maintenant, filet }: Props) {
     <Rang
       haut
       filet={filet}
-      lecture={lire(batterie, t(ETATS[etat].cle), charge ? texteChargee(t, charge.jours) : undefined)}
+      lecture={lireBatterie(t, batterie, t(ETATS[etat].cle), charge ? texteChargee(t, charge.jours) : undefined)}
       gauche={
         <>
           <Texte variante="valeur">{numero}</Texte>
@@ -72,21 +87,27 @@ export function LigneBatterie({ batterie, maintenant, filet }: Props) {
   );
 }
 
-/** Batterie dont l'état ne se lit plus : rien n'est affirmé d'elle, sauf qu'il faut la regarder. */
-export function LigneIllisible({ batterie, filet }: { batterie: BatterieIllisible; filet: boolean }) {
+/** Batterie dont l'état ne se lit plus : encore chargée ou non, et qu'il faut la regarder. Rien d'autre n'est affirmé. */
+export function LigneIllisible({ batterie, maintenant, filet }: Omit<Props, 'batterie'> & { batterie: BatterieIllisible }) {
   const { t } = useTranslation();
-  const lire = useLecture();
+  const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
+  const lecture = [
+    t('bat.liste.ligne.a11y', { numero: batterie.numero }),
+    t('bat.illisible.titre'),
+    charge && texteChargee(t, charge.jours),
+  ];
   const texte = t('bat.illisible.texte');
   return (
     <Rang
       haut
       filet={filet}
-      lecture={`${lire(batterie, t('bat.illisible.titre'))}. ${texte}`}
+      lecture={`${lecture.filter(Boolean).join(', ')}. ${texte}`}
       gauche={
         <>
           <Texte variante="valeur">{batterie.numero}</Texte>
           <Mentions>
             <MentionIllisible />
+            {charge && <MentionChargee jours={charge.jours} />}
             <Texte variante="petit">{texte}</Texte>
           </Mentions>
         </>

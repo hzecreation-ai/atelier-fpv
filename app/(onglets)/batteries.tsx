@@ -48,7 +48,7 @@ export default function Batteries() {
           keyExtractor={({ id }) => id}
           renderItem={({ item, index }) =>
             'colonne' in item ? (
-              <LigneIllisible batterie={item} filet={index > 0} />
+              <LigneIllisible batterie={item} maintenant={lues.lueLe} filet={index > 0} />
             ) : (
               <LigneBatterie batterie={item} maintenant={lues.lueLe} filet={index > 0} />
             )

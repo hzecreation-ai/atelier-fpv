@@ -85,7 +85,7 @@ Références : maquette §2, §3 et §8 ; planche, partie « Mes batteries » ; 
 - **Liste** (`app/(onglets)/batteries.tsx`, `src/ui/batteries/`) : trois tris, dernier tri gardé (`batteries.tri`, préférence du téléphone), illisibles en tête, badge et mention de charge, écrans vide et erreur. Relue à chaque retour sur l'écran et au premier plan : « Chargée aujourd'hui » ne reste pas affiché le lendemain.
 - **Ajout** (`app/batteries/ajouter.tsx`) : un seul formulaire, de 1 à 20 batteries. La saisie est lue et contrôlée sans écran dans `src/ui/batteries/saisie.ts` ; l'enregistrement est dans `src/batteries/ajout.ts`. Brouillon : `brouillon.batterie.ajout`.
 - **Domaine** : `trierBatteries` et `dureeDeCharge` (`src/domaine/batteries/liste.ts`), `debutPropose` (`numeros.ts`), deux valeurs [P] dans `parametres.ts`.
-- **Base** : `batteries.lister()` rend aussi le numéro, le code et les cycles des batteries illisibles. Leur numéro et leur code ne sont jamais repris.
+- **Base** : `batteries.lister()` rend aussi le numéro, le code, la charge et les cycles des batteries illisibles. Leur numéro et leur code ne sont jamais repris.
 - **Composants** : `Compteur` et `ChampDate` nouveaux ; `RangFerme` sorti du formulaire des pièces, sans changement ; `Rang` accepte un rang de plusieurs lignes ; `confirmer` accepte une action sans « Annuler ».
 - **Texte de sécurité** `bat.illisible.texte` : ajouté au tableau du §6.6 et à `fr.json`.
 - **Bibliothèque ajoutée** : `@react-native-community/datetimepicker` 9.2.1, par `npx expo install`, incluse dans Expo Go. Elle ajoute une ligne à `app.json`.
@@ -103,22 +103,28 @@ Après une série, l'appli revient donc à la liste avec « 10 batteries ajouté
 ### Points d'attention pour la revue
 - **024a seul ne suffit pas à la sécurité** : `bat.illisible.texte` demande de choisir l'état, ce qui n'est possible qu'au 024b, comme noter une batterie gonflée. L'onglet reste caché en version diffusée.
 - Tri par cycles ou par date : une gonflée n'est plus en tête, seul son badge la signale (règle de la maquette). Une illisible y reste.
-- Une ligne illisible n'affiche ni caractéristiques, ni cycles, ni charge, comme la planche ; le lecteur d'écran dit ses cycles.
+- Une ligne illisible n'affiche ni caractéristiques ni cycles, comme la planche.
 - S, capacité, C, prix et poids au-delà de 1 000 000 : refusés avec `perso.valeur.hors_limites`, comme pour les pièces.
 - Une série peut avoir un début de numéro vide : c'est le cas de batteries numérotées « 1 », « 2 ».
 - iPhone : le calendrier s'ouvre sur aujourd'hui sans l'enregistrer ; pour choisir aujourd'hui, il faudra peut-être toucher un autre jour d'abord. À essayer.
 
-### Questions au PO
-1. **Enlever une date d'achat choisie par erreur** : on peut la changer, pas la vider, faute de texte. Défaut proposé : un bouton « Effacer la date ».
-2. **Après une série, sans la planche** : retour à la liste avec la confirmation. Défaut : oui, jusqu'au 025.
-3. **Nom et caractéristiques au lecteur d'écran** : `bat.liste.ligne.a11y` ne les dit pas. Défaut : laisser, la fiche (024b) les dira.
-4. **Batterie illisible encore marquée chargée** : la mention de charge n'est pas affichée. Défaut : l'afficher, c'est utile si elle est gonflée.
+### Réponses du PO (2026-12-26), appliquées
+Choix [P]. Textes exacts : maquette §8.3.
+1. **Enlever une date d'achat** : oui. « Effacer la date » (`bat.ajout.achat_effacer`) sous la ligne, seulement si une date est choisie, même refusée. Vide la date sans confirmation, pour toute la série ; le brouillon suit. Le 024b reprend `ChampDate` tel quel.
+2. **Après une série** : retour à la liste avec `bat.ajout.serie_faite`, jusqu'au 025. L'écran prévu ensuite est inscrit dans la fiche 025.
+3. **Lecteur d'écran** : ce qui est affiché est dit. Ordre : numéro, état, charge, nom, caractéristiques, cycles. Les parties présentes sont assemblées ; un nom contenant des virgules n'est plus modifié.
+4. **Illisible encore chargée** : la mention de charge est affichée et lue, entre l'état et `bat.illisible.texte`. Même règle de date que les autres lignes. Non chargée : rien. Ses cycles ne sont plus lus, car pas affichés.
+
+Critères vérifiés par des tests :
+- [x] Date effacée : « Ajouter » revient, le message disparaît, `NULL` pour toute la série, et elle ne revient pas après une fermeture.
+- [x] Les quatre lectures du PO mot pour mot ; nom long lu en entier.
+- [x] Illisible chargée depuis 4 jours, à une date illisible, future ou de plus de 60 jours ; illisible non chargée.
 
 ### Rendu
-Vu dans un navigateur, en nuit et en terrain, à 412, 360 et 320, et avec police × 2 à 412 et 320. Captures remises à part, **à valider par le porteur**.
+Vu dans un navigateur, en nuit et en terrain, à 412, 360 et 320, et avec police × 2 à 412 et 320. Captures remises à part, **à valider par le porteur**. Compléments du 2026-12-26 (« Effacer la date », illisible encore chargée) vus à 412 en nuit seulement ; ils s'écartent un peu de la maquette validée.
 
 ### Résultats
-98 suites, 4 614 tests réussis ; types, lint, expo-doctor (20/20) et export Android + iOS verts. Version diffusée, essayée sur l'export web : `/batteries` et `/batteries/ajouter` mènent à « Plus ».
+98 suites, 4 626 tests réussis (`--maxWorkers=2`) ; types et lint verts au 2026-12-26 ; expo-doctor (20/20) et export Android + iOS verts au 2026-12-25, pas relancés pour les compléments. Version diffusée, essayée sur l'export web : `/batteries` et `/batteries/ajouter` mènent à « Plus ».
 
 Défauts trouvés sur les captures et corrigés : le texte d'une confirmation sans « Annuler » n'était pas centré ; un trait touchait le champ ouvert ou le message au-dessus.
 
@@ -128,6 +134,7 @@ Défauts trouvés sur les captures et corrigés : le texte d'une confirmation sa
 - calendrier d'Android : choisir, annuler, couleurs en nuit et en terrain ;
 - appli fermée de force pendant la saisie ;
 - bouton retour du téléphone, avec et sans saisie ;
-- police au maximum ; TalkBack sur la liste et le compteur.
+- police au maximum ; TalkBack sur la liste et le compteur ;
+- TalkBack dit « 1 300 » « mille trois cents » ; sinon, lui donner le nombre sans espace.
 
 Non vérifié sur iPhone.

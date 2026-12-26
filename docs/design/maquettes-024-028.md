@@ -49,6 +49,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture.
 - Celle de `identite.md` §5.3 : une ligne par batterie, « Scanner » fixe en bas, `bat.avertissement.general` à la fin.
 - Tri : **état** (gonflée, à surveiller, bonne, retirée, puis le plus de cycles), **cycles** (le plus d'abord), **date d'achat** (la plus ancienne d'abord, sans date à la fin). Le dernier tri est gardé. Le badge « Gonflée » reste visible dans tous les tris.
 - Menu « … » : QR codes à imprimer (025), Marquer chargées et Marquer en stockage (027). Chaque entrée arrive avec son ticket.
+- **Lecteur d'écran** (PO, 2026-12-26) : ce qui est affiché sur la ligne est dit, dans l'ordre numéro, état, charge, nom, caractéristiques, cycles. L'état et la charge gardent leurs textes affichés, le nom est dit en entier. Une partie absente disparaît avec sa virgule.
 
 ### Ajouter, une ou plusieurs
 - **Un seul formulaire.** « Nombre de batteries » vaut 1 au départ, de 1 à 20.
@@ -57,6 +58,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture.
 - **À 1** : champ « Numéro », prérempli avec le prochain libre.
 - **À 2 ou plus** : le champ devient « Début du numéro » (« B- »), avec les numéros créés juste dessous : « B-08 à B-17 ». L'appli continue après le plus grand numéro existant, retirées comprises. Le nom disparaît : il serait le même partout. S'il était déjà tapé, `bat.ajout.nom_serie` le dit, et il revient si on repasse à 1.
 - Prix et poids : ceux **d'une seule** batterie, le libellé le dit.
+- **« Effacer la date »** (PO, 2026-12-26) : sous « Date d'achat », seulement si une date est choisie, même refusée. Vide la date sans confirmation.
 - Numéro déjà pris : avertissement orange sous le champ, le bouton marche.
 - Série enregistrée en une fois : toutes ou aucune. Écran suivant : « Créer la planche » ou « Plus tard ». Pour une seule batterie : retour à la liste avec une confirmation.
 - Saisie en cours retrouvée si l'appli se ferme, comme au ticket 014.
@@ -77,7 +79,7 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 | État | Affichage |
 |---|---|
 | Aucune batterie | `bat.liste.vide`, « Ajouter » en principal, « Scanner » en secondaire. Ni tri ni menu |
-| État illisible | Ligne **en tête de liste, quel que soit le tri** : icône « ? », « État illisible », phrase sur le rappel. Un appui ouvre le choix de l'état |
+| État illisible | Ligne **en tête de liste, quel que soit le tri** : icône « ? », « État illisible », mention de charge si elle est encore notée chargée (PO, 2026-12-26), phrase sur le rappel. Ni caractéristiques ni cycles, affichés ou lus. Un appui ouvre le choix de l'état |
 | Erreur de lecture | `bat.liste.erreur` et « Réessayer » |
 | S ou capacité vide, 0 ou illisible | Contour rouge, icône, message ; l'écran remonte au premier champ en erreur |
 | Date d'achat dans le futur | `bat.ajout.achat_futur`, bloquant sur ce champ |
@@ -265,7 +267,11 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 |---|---|---|
 | `bat.liste.tri.cycles` / `.achat` | tri actif | Tri : cycles / Tri : date d'achat |
 | `bat.liste.menu.a11y` | bouton « … » | Autres actions sur tes batteries |
-| `bat.liste.ligne.a11y` | lecteur d'écran | Batterie {numero}, {etat}, {charge}, {n} cycle / … {n} cycles |
+| `bat.liste.ligne.a11y` | lecteur d'écran, début (PO, 2026-12-26) | Batterie {numero} |
+| `bat.liste.ligne.elements.a11y` | lecteur d'écran (PO, 2026-12-26) | {n} élément / {n} éléments |
+| `bat.liste.ligne.capacite.a11y` | lecteur d'écran (PO, 2026-12-26) | {n} milliampère-heure / {n} milliampères-heures |
+| `bat.liste.ligne.taux.a11y` | lecteur d'écran (PO, 2026-12-26) | taux de décharge {n} C |
+| `bat.liste.ligne.cycles.a11y` | lecteur d'écran (PO, 2026-12-26) | {n} cycle / {n} cycles |
 | `bat.illisible.titre` | ligne, choix de l'état | État illisible |
 | `bat.illisible.texte` | dessous (PO) | L'appli ne sait plus si cette batterie est bonne ou gonflée. Regarde-la avant de t'en servir, puis choisis son état. En attendant, elle n'a aucun rappel. |
 | `bat.ajout.titre` | formulaire | Ajouter des batteries |
@@ -277,6 +283,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.ajout.numero_manquant` | erreur | Donne un numéro à cette batterie. |
 | `bat.ajout.entier_invalide` | S ou capacité | Entre un nombre entier plus grand que 0. |
 | `bat.ajout.achat` | champ | Date d'achat |
+| `bat.ajout.achat_effacer` | bouton, si une date est choisie (PO, 2026-12-26) | Effacer la date |
 | `bat.ajout.achat_futur` | erreur (PO) | Choisis la date d'aujourd'hui ou une date passée. |
 | `bat.ajout.nom_serie` | série, nom déjà tapé (PO) | Le nom ne sera pas repris : il serait le même pour toute la série. |
 | `bat.chimie.libelle` | première ligne de « Facultatif », caractéristiques (PO) | Type de batterie |

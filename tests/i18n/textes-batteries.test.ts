@@ -38,10 +38,12 @@ const aplatir = (noeud: object, prefixe: string): [string, string][] =>
   );
 
 const { titre, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date } = fr.bat.liste;
+const lecture = Object.fromEntries(Object.entries(fr.bat.liste).filter(([cle]) => cle.startsWith('ligne.')));
 const livres = [
   ...aplatir(fr.bat.ajout, 'bat.ajout'),
   ...aplatir(fr.bat.chimie, 'bat.chimie'),
   ...aplatir(fr.bat.illisible, 'bat.illisible'),
+  ...aplatir(lecture, 'bat.liste'),
   ...aplatir({ titre, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date }, 'bat.liste'),
 ];
 
@@ -50,11 +52,4 @@ it.each(livres)('%s', (cle, texte) => {
   const textes = attendus[base];
   expect(textes).toHaveLength(forme ? 2 : 1);
   expect(texte.replace(/\{\{(\w+)\}\}/g, '{$1}')).toBe(textes[forme === '_other' ? 1 : 0]);
-});
-
-it('ligne lue par le lecteur d’écran', () => {
-  const [une, plusieurs] = attendus['bat.liste.ligne.a11y'];
-  const lue = (texte: string) => texte.replace(/\{\{(\w+)\}\}/g, '{$1}');
-  expect(lue(fr.bat.liste['ligne.a11y_one'])).toBe(une);
-  expect(lue(fr.bat.liste['ligne.a11y_other'])).toBe(une.replace(/cycle$/, plusieurs.replace('… {n} ', '')));
 });

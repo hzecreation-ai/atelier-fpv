@@ -14,7 +14,8 @@ Références : maquette §4 et §8 ; planche, partie « Planche de QR codes » ;
 ## Dans ce ticket
 1. Liste à cocher des batteries, depuis le menu « … » et après une série.
 2. Aperçu, consignes d'impression et de découpe.
-3. PDF A4 aux cotes du §4 de la maquette ; « Partager le PDF » et « Imprimer ».
+3. **Écran après une série** (PO, 2026-12-26 ; laissé de côté au 024a) : `bat.ajout.serie_faite`, `bat.ajout.serie_suite` dessous, puis « Créer la planche » (`bat.ajout.creer_planche`), qui ouvre la liste avec la série cochée, et « Plus tard » (`bat.ajout.plus_tard`), qui ramène à « Mes batteries ». Remplace le retour direct à la liste de `app/batteries/ajouter.tsx`. Les trois derniers textes (maquette §8.3, partie 024) sont à ajouter à `fr.json`. Une seule batterie ajoutée : inchangé.
+4. PDF A4 aux cotes du §4 de la maquette ; « Partager le PDF » et « Imprimer ».
 
 ## Règles
 - **Contenu du code** : l'identifiant seul (`AFPV:B:` et le code). L'étiquette ne porte que le numéro (D14).
@@ -33,6 +34,7 @@ Références : maquette §4 et §8 ; planche, partie « Planche de QR codes » ;
 - [ ] Chaque code du PDF, relu par `lireContenuQr`, redonne le code de sa batterie, et son numéro est dessous.
 - [ ] Tous les codes ont 21 modules de côté, quel que soit le code tiré.
 - [ ] 90 batteries : une page ; 91 : deux pages. L'écran annonce les mêmes nombres.
+- [ ] Série de 10 enregistrée : l'écran après une série s'affiche ; « Plus tard » ramène à la liste, avec les 10 batteries.
 - [ ] Après une série de 10 : ces 10 sont cochées, les autres non. Depuis le menu : rien n'est coché.
 - [ ] Une bonne, une à surveiller, une gonflée, une retirée, une illisible : deux lignes proposées, et les deux notes.
 - [ ] Sélection B-03 et B-08 : le titre du PDF est « Atelier FPV · 2 QR codes ».
