@@ -19,12 +19,13 @@ import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
-import { useRetour } from '@/ui/useRetour';
 
 /** Un build, pièce par pièce. Tout est enregistré à chaque geste : il n'y a pas de bouton pour cela. */
 export default function Build() {
   const { t } = useTranslation();
-  const retourner = useRetour(LISTE_BUILDS);
+  const router = useRouter();
+  // Toujours la liste, telle qu'on l'a laissée ; le bouton du téléphone, lui, revient à une comparaison.
+  const retourner = () => router.dismissTo(LISTE_BUILDS);
   // Lu à l'ouverture : les paramètres peuvent disparaître quand on revient d'un choix.
   const [nouveau] = useState(useLocalSearchParams<{ nouveau?: string }>().nouveau !== undefined);
   const { id, etat, nomDepart } = useBuild();

@@ -11,6 +11,7 @@ import { calculerResultats, type Resultats } from './resultats';
 /** Une colonne. */
 export interface Compare {
   nom: string;
+  pret: BuildPret;
   resultats: Resultats;
   comptes: readonly CompteControles[];
 }
@@ -36,6 +37,7 @@ export function compterControles({ lignes, enAttente, ok, rappel }: Compatibilit
 /** `style` : le même pour les deux builds, à la place du leur ; rien n'est enregistré. */
 export const preparerColonne = (nom: string, pret: BuildPret, style: StyleVol | undefined): Compare => ({
   nom,
+  pret,
   resultats: calculerResultats({ ...pret, build: { ...pret.build, style_vol: style } }),
   comptes: compterControles(preparerCompatibilite(pret)),
 });

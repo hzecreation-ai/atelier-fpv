@@ -67,24 +67,38 @@ Plus de deux builds, comparer un quad ou deux pièces, écarts chiffrés, note o
 - Interface : `src/ui/builds/comparaison.ts` (préparation), `BlocComparaison.tsx`, `navigation.ts`, `MenuBuild.tsx`.
 - Extraits de fichiers existants, sans changer ce qu'ils montrent : `ChoixStyle` et `lectureTemps` (`BlocTemps`), `nombreSansPrix` (`BlocTotal`), `useBuilds` (liste des builds).
 - `Ecran.tsx` : `fixe`, l'élément qui reste en haut pendant le défilement.
+- `index.tsx` du build : « Builds » mène toujours à la liste.
 - `resultats.tsx` : le bouton, et « Pièces » mène toujours aux pièces de ce build. Avant, depuis une comparaison, « Pièces » et « Choisir les pièces » y seraient revenus.
 - Tests : `src/ui/builds/comparaison.test.ts`, `tests/ui/comparer.test.tsx`, `tests/i18n/textes-resultats.test.ts`.
 
 ### Comment tester
 `npm run verifier`, puis dans l'appli : dupliquer un build, changer la batterie de la copie, menu « … », « Comparer avec un autre build ». Changer le style, puis chaque nom.
 
-Types, lint, expo-doctor (20/20) et export Android + iOS verts. Avec le 017 corrigé : 154 suites, 6 589 tests réussis. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débordement.
+Types, lint, expo-doctor (20/20) et export Android + iOS verts. Avec le 017 corrigé et les réponses du PO : 154 suites, 6 596 tests réussis. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débordement.
 
-Contre-épreuve : huit défauts introduits un par un, chacun fait échouer au moins un test, puis code rétabli. Style propre à chaque build, style du second à droite, style écrit dans le build, contrôles en attente tus, non vérifiés tus à côté d'une alerte, OK dits avec des non vérifiés, une valeur en vert, phrase de sécurité seulement avec deux temps.
+Contre-épreuve : huit défauts introduits un par un, chacun fait échouer au moins un test, puis code rétabli. Style propre à chaque build, style du second à droite, style écrit dans le build, contrôles en attente tus, non vérifiés tus à côté d'une alerte, OK dits avec des non vérifiés, une valeur en vert, phrase de sécurité seulement avec deux temps. Puis six autres sur les réponses du PO : « Builds » en simple retour, « Builds » qui empile la liste, « À choisir » absent si tous les prix sont connus, présent sur un build complet, non lu, non écrit.
 
-### Écarts avec la maquette et textes à valider par le PO
-1. **Rôle vide non compté** : « Non comptés dans le poids… : récepteur » est écrit sous le poids, comme dans les résultats. Absent de la maquette. Proposition : garder, sinon un build sans récepteur paraît plus léger sans le dire.
-2. **Police agrandie** : la planche ne montre pas les noms en tête. Ils y restent, l'un sous l'autre et sans être fixes : sans eux, on ne pourrait plus changer de build. Proposition : garder.
-3. **`build.comparer.changer.a11y`** : « {nom}, changer de build », pour le lecteur d'écran. Texte absent, proposé.
-4. **`cal.nav.retour`** : « Retour », lu sur la planche, absent du tableau des textes. Proposition : accepter.
-5. **Rapport trop faible** : l'étiquette est orange dans les résultats, neutre ici, selon « ni couleur ». Proposition : garder, les mots sont les mêmes.
-6. **Style de vol** : le choix disparaît si aucun des deux builds n'a de temps, comme dans les résultats. Proposition : garder.
-7. **« Voir ce build » de l'autre build, puis « Pièces »** : le bouton du haut de ses pièces s'appelle « Builds » et ramène à la comparaison, comme un retour. Proposition : accepter.
+### Réponses du PO (2026-12-26)
+
+| Sujet | Décision |
+|---|---|
+| Rôle vide non compté, sous le poids | gardé. **À montrer au porteur avec les captures** |
+| Noms en tête en police agrandie | gardés, non fixes. **À montrer au porteur** |
+| `build.comparer.changer.a11y` | « {nom}, changer de build » accepté |
+| `cal.nav.retour` | « Retour » accepté |
+| Rapport trop faible | étiquette neutre : « Insuffisant » est écrit et lu |
+| Choix du style sans aucun temps | masqué ; affiché si le premier build n'a pas de style |
+| « Builds » en haut des pièces | mène toujours à la liste ; le retour du téléphone revient à la comparaison |
+| Prix d'un build incomplet | « À choisir : … » sous le prix, dans la comparaison seulement. **À montrer au porteur** |
+
+Critères ajoutés, vérifiés par des tests :
+- [x] Comparaison, « Voir ce build », « Pièces », « Builds » : la liste, et plus aucun build ouvert dessous. Retour du téléphone : la comparaison.
+- [x] D'un build à l'autre plusieurs fois : le téléphone remonte les écrans dans l'ordre, sans boucle.
+- [x] Quitter par « Builds » garde un nom en cours de saisie et efface un build neuf resté vide (tests du 015).
+- [x] Rapport sous 2, puis sous 1 : « Insuffisant » écrit et lu.
+- [x] Quatre rôles nommés, cinq comptés, toutes les pièces choisies avec un prix, rôle intégré, build complet, aucun prix ; lu avec le nom et le prix.
+- [x] À 320 et 320 police × 2 : rien de coupé ni superposé (captures web).
+- [ ] Défilement de la liste retrouvé après « Builds » : à voir sur le Galaxy.
 
 ### Points d'attention pour la revue
 - `compterControles` : les contrôles en attente d'une pièce comptent parmi les non vérifiés.

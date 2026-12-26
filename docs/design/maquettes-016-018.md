@@ -158,10 +158,13 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 - **Pas de gagnant**, ni couleur, ni flèche, ni écart calculé : les fourchettes se recouvrent souvent, et plus nerveux ou plus léger n'est pas toujours mieux. Pas de graduation : une seule par écran.
 - **Compatibilité**, ajoutée aux quatre critères de CAL-6 : niveau le plus grave et son nombre, puis le nombre de contrôles non vérifiés s'il y en a, quelle qu'en soit la cause. Sans elle, un build peut paraître meilleur alors qu'il ne se monte pas. Avant l'arrivée du 017, la bande est absente.
 - **Noms visibles** en haut pendant le défilement, à partir de 360 de large en police normale.
-- **Police ≥ 130 %** : une colonne ; le nom du build est répété au-dessus de chaque valeur.
+- **Police ≥ 130 %** : une colonne ; le nom du build est répété au-dessus de chaque valeur. Les noms en tête restent, l'un sous l'autre et non fixes, pour changer de build (PO, 2026-12-26).
 
 | État | Affichage |
 |---|---|
+| Rôle vide non compté (PO, 2026-12-26) | « Non comptés dans le poids… : récepteur » sous le poids, comme dans les résultats |
+| Prix affiché, pièces à choisir (PO, 2026-12-26) | « À choisir : … » sous le prix, après « Prix incomplet… » s'il y est ; même texte et même règle que la liste des builds. Les résultats ne changent pas |
+| Aucun temps des deux côtés, style connu | Choix du style masqué, comme dans les résultats |
 | Un seul build | `build.comparer.vide` et « Dupliquer ce build » : on change ensuite une pièce de la copie |
 | Un build incomplet | Proposé dans la liste ; « Donnée manquante » dans sa colonne, « Voir ce build » pour le détail |
 | Temps non calculé, sans donnée manquante | « Non calculé » ; la raison est dans les résultats du build |
@@ -226,8 +229,8 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 | `build.comparer.voir.a11y` | lecteur d'écran | Voir les résultats de {nom} |
 | `build.comparer.vide` | un seul build | Il te faut un deuxième build pour comparer. Duplique celui-ci, puis change une pièce de la copie. |
 | `build.comparer.dupliquer` | bouton | Dupliquer ce build |
-| `build.comparer.changer.a11y` (**proposé** par le développeur, 018) | lecteur d'écran, nom en tête | {nom}, changer de build |
-| `cal.nav.retour` (visible sur la planche, absent de ce tableau) | retour, en haut de la comparaison | Retour |
+| `build.comparer.changer.a11y` (ajout accepté par le PO) | lecteur d'écran, nom en tête | {nom}, changer de build |
+| `cal.nav.retour` | retour, en haut de la comparaison | Retour |
 | `cal.rapport.a11y` | lecteur d'écran | Poussée sur poids : {valeur} pour 1, {etiquette}, {qualite} |
 | `cal.temps.a11y` (ajout du PO) | lecteur d'écran | Temps de vol : de {min} à {max}, {qualite} |
 | `cal.poussee.douteuse` (ajout du PO) | sous le champ, avertissement | Cette poussée paraît élevée pour ton build. Vérifie que c'est bien celle d'un seul moteur, et non le total des quatre. |

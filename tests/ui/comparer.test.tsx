@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
 
+import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { StyleVol } from '@/domaine/parametres';
 import type { Role } from '@/donnees/types';
 import fr from '@/i18n/fr.json';
@@ -211,8 +212,58 @@ describe('ce qui manque', () => {
     await titre('Bravo');
     await appuyer(cal.bouton.choisir_pieces);
     expect(await screen.findByRole('button', { name: /^Choisir : (hélices|Hélices)/ })).toBeTruthy();
+    await act(async () => router.back());
+    await titre(textes['comparer.titre']); // le retour du téléphone
+  });
+
+  it('« Voir ce build », « Pièces », « Builds » : la liste, sans rien derrière elle', async () => {
+    const a = await creer('Alpha', SIX_S);
+    await creer('Bravo', INCOMPLET);
+    await renderRouter('./app', { initialUrl: '/builds' });
+    const ouverts = () => {
+      const etat = (screen as unknown as { getRouterState(): unknown }).getRouterState() as { routes: { name: string; state?: { routes: { name: string }[] } }[] };
+      const racine = etat.routes[0].name === '__root' ? etat.routes[0].state! : etat;
+      return racine.routes.map(({ name }) => name);
+    };
+    const avant = ouverts();
+    expect(avant).toHaveLength(1);
+    const versLAutre = async (de: string, vers: string) => {
+      await appuyer(textes.menu.a11y);
+      await appuyer(textes.comparer);
+      await appuyer(new RegExp(`^${vers}, `));
+      await appuyer(`Voir les résultats de ${vers}`);
+      await titre(vers);
+      await appuyer(cal.nav.pieces);
+      await screen.findByRole('button', { name: textes.menu.a11y });
+      expect(screen.queryByRole('button', { name: `Voir les résultats de ${de}` })).toBeNull();
+    };
+    await appuyer(/^Alpha, /);
+    // D'un build à l'autre, puis retour au premier : la pile grandit, le téléphone la remonte sans boucle.
+    await versLAutre('Alpha', 'Bravo');
+    await versLAutre('Bravo', 'Alpha');
+    for (let i = 0; i < 2; i += 1) {
+      await act(async () => router.back());
+      await titre(textes['comparer.titre']);
+      await act(async () => router.back());
+      await screen.findByRole('button', { name: textes.menu.a11y });
+    }
+    await versLAutre('Alpha', 'Bravo');
+    await versLAutre('Bravo', 'Alpha');
     await appuyer(cal.liste.titre);
-    await titre(textes['comparer.titre']);
+    await titre(cal.liste.titre);
+    expect(screen.getByRole('button', { name: /^Bravo, / })).toBeTruthy();
+    // Plus aucun build ouvert sous la liste : seuls les onglets restent.
+    expect(ouverts()).toEqual(avant);
+    expect((await donnees.depots.builds.lire(a))!.nom).toBe('Alpha');
+  });
+
+  it.each([[3000, /^1,\d+$/], [9000, /^0,\d\d$/]])('rapport trop faible (%i g de plus) : « Insuffisant » écrit et lu', async (poids_divers_g, valeur) => {
+    const [a, b] = [await creer('Alpha', SIX_S), await creer('Bravo', SIX_S)];
+    await donnees.depots.builds.poserPiece(b, { role: 'divers', libelle_divers: 'Enclume', poids_divers_g, quantite: 1 });
+    await comparer(a, b);
+    const [, rapport, etiquette] = /^Bravo, Poussée sur poids : (\S+) pour 1, (Insuffisant[^,]*), estimation$/.exec(lectures('Bravo')[0])!;
+    expect(rapport).toMatch(valeur);
+    expect(lignes()).toContain(etiquette);
   });
 
   it('le bouton du téléphone ramène des résultats à la comparaison', async () => {
@@ -259,6 +310,47 @@ describe('ce qui manque', () => {
     panne.mockRestore();
     await appuyer(commun.reessayer);
     await titre(textes['comparer.titre']);
+  });
+});
+
+describe('prix : ce qui reste à choisir', () => {
+  const prixDe = (nom: string) => lectures(nom).find((l) => l.startsWith('Prix total'));
+  const donnerPrix = async (...refs: string[]) => {
+    for (const id_catalogue_origine of refs) {
+      const categorie = id_catalogue_origine.split('-')[0] as 'esc';
+      await donnees.depots.piecesPerso.enregistrerCorrection({ id_catalogue_origine, categorie, nom: 'x', prix_centimes: 1000, poids_g: null, caracteristiques: {} } as never);
+    }
+  };
+  const sans = (...roles: Role[]) => Object.fromEntries(Object.entries(SIX_S).filter(([role]) => !roles.includes(role as Role)));
+
+  it('sous le prix et « Prix incomplet », avec le même texte que la liste ; rien pour un build complet', async () => {
+    await donnerPrix(SIX_S.esc!, SIX_S.fc!);
+    await comparer(await creer('Alpha', SIX_S), await creer('Bravo', sans('chassis', 'moteur', 'batterie', 'camera')));
+    expect(prixDe('Alpha')).toBe('Prix total, Alpha, 20,00 €, Prix incomplet : 7 pièces sans prix');
+    expect(prixDe('Bravo')).toBe('Prix total, Bravo, 20,00 €, Prix incomplet : 3 pièces sans prix, À choisir : châssis, moteurs, batterie, caméra');
+    const l = lignes();
+    expect(l[l.indexOf('Prix incomplet : 3 pièces sans prix') + 1]).toBe('À choisir : châssis, moteurs, batterie, caméra');
+  });
+
+  it('toutes les pièces choisies ont un prix : la réserve quand même', async () => {
+    const pieces = sans('recepteur');
+    await donnerPrix(...Object.values(pieces));
+    await comparer(await creer('Alpha', SIX_S), await creer('Bravo', pieces));
+    expect(prixDe('Bravo')).toMatch(/^Prix total, Bravo, [\d,]+ €, À choisir : récepteur$/);
+  });
+
+  it('au-delà de quatre rôles : leur nombre ; sans prix : « Donnée manquante » seule', async () => {
+    await donnerPrix(SIX_S.esc!);
+    await comparer(await creer('Alpha', sans('chassis', 'moteur', 'batterie', 'camera', 'vtx')), await creer('Bravo', { fc: SIX_S.fc }));
+    expect(prixDe('Alpha')).toMatch(/, À choisir : 5 pièces$/);
+    expect(prixDe('Bravo')).toBe('Prix total, Bravo, Donnée manquante');
+  });
+
+  it('rôle intégré à une autre pièce : pas à choisir', async () => {
+    const aio = chargerCatalogue().pieces.find((p) => p.categorie === 'fc' && (p.caracteristiques as { roles_integres?: string[] }).roles_integres?.includes('esc'))!;
+    await donnerPrix(aio.id);
+    await comparer(await creer('Alpha', SIX_S), await creer('Bravo', { ...sans('esc', 'chassis'), fc: aio.id }));
+    expect(prixDe('Bravo')).toMatch(/À choisir : châssis$/);
   });
 });
 

@@ -14,6 +14,8 @@ import { ChoixStyle, lectureTemps } from './BlocTemps';
 import { nombreSansPrix, NonComptes } from './BlocTotal';
 import { estNonCalcule, styleManque, type Compare, type CompteControles } from './comparaison';
 import { DonneeManquante } from './Manques';
+import { rolesAChoisir } from './roles';
+import { texteAChoisir } from './TexteAChoisir';
 import { texteFourchette, texteRapport } from './resultats';
 
 type Paire<T> = readonly [T, T];
@@ -133,12 +135,14 @@ export function Bandes({ colonnes, style, onChangeStyle, onVoir }: Props) {
         }}
       </Bande>
       <Bande titre={t('cal.prix.titre')} colonnes={colonnes}>
-        {({ resultats: { prix } }) =>
+        {({ pret, resultats: { prix } }) =>
           prix.valeur === undefined
             ? undefined
             : {
                 valeur: formaterPrix(prix.valeur),
                 qualite: prix.incomplet ? insecable(t('cal.prix.sans_prix', { count: nombreSansPrix(prix) })) : undefined,
+                // Deux totaux se comparent : celui d'un build à moitié choisi ne doit pas paraître avantageux.
+                reserve: rolesAChoisir(pret).length > 0 ? texteAChoisir(pret, t) : undefined,
               }
         }
       </Bande>
@@ -171,6 +175,8 @@ type Contenu =
       valeur: string;
       details?: readonly string[];
       qualite?: string;
+      /** Sous la qualité : ce que la valeur ne compte pas. */
+      reserve?: string;
       /** Lu d'un bloc après le nom du build, à la place du critère et de la valeur. */
       lecture?: string;
       /** Valeur telle qu'elle se lit : « 697,2 grammes ». */
@@ -240,8 +246,8 @@ function Cellule({ titre, nom, nomVisible, contenu }: PropsCellule) {
     lecture = [titre, nom, ...contenu.comptes.map(compte)];
     visible = contenu.comptes.map((c) => <Compte key={c.niveau} niveau={c.niveau} texte={compte(c)} />);
   } else {
-    const { valeur, details = [], qualite, lu } = contenu;
-    lecture = contenu.lecture === undefined ? [titre, nom, lu ?? valeur, ...details, qualite] : [nom, contenu.lecture];
+    const { valeur, details = [], qualite, reserve, lu } = contenu;
+    lecture = contenu.lecture === undefined ? [titre, nom, lu ?? valeur, ...details, qualite, reserve] : [nom, contenu.lecture];
     visible = (
       <>
         <Texte variante="valeur">{valeur}</Texte>
@@ -255,6 +261,7 @@ function Cellule({ titre, nom, nomVisible, contenu }: PropsCellule) {
             {qualite}
           </Texte>
         )}
+        {reserve !== undefined && <Texte variante="petit">{reserve}</Texte>}
       </>
     );
   }
