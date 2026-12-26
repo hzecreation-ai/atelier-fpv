@@ -1,5 +1,7 @@
 /** Lectures et écritures des quads, sur la base du téléphone. */
 import type { AnnulationChangement, ChangementsQuad } from '@/donnees/depots/quads';
+import type { Depots } from '@/donnees/depots';
+import type { LectureBatteries } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { Lecture } from '@/donnees/tables';
 import type { LigneQuad, LigneQuadHistorique, LigneQuadPiece } from '@/donnees/types';
@@ -44,21 +46,55 @@ export interface HistoriqueLu {
   /** Tous les changements, même non lus. */
   nombre: number;
 }
+
+/** Toutes les batteries du pilote, et celles qui vont avec ce quad. */
+export interface BatteriesLues {
+  toutes: LectureBatteries;
+  associees: ReadonlySet<string>;
+  lueLe: Date;
+}
+async function lireBatteries({ batteries, batteriesQuads }: Depots, quadId: string): Promise<BatteriesLues> {
+  return { toutes: await batteries.lister(), associees: await batteriesQuads.idsDuQuad(quadId), lueLe: new Date() };
+}
+
 export interface FicheLue extends QuadAvecPieces {
+  batteries: BatteriesLues;
   historique: HistoriqueLu;
 }
 
 /** Le quad, ses pièces et ses derniers changements ; `null` : supprimé, ou lien périmé. */
 export async function lireFiche(id: string): Promise<FicheLue | null> {
-  return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {
+  return (await ouvrirDonnees()).enTransaction(async (depots) => {
+    const { quads } = depots;
     const quad = await quads.lire(id);
     if (!quad) return null;
     const lecture = await quads.listerPieces(id);
     const aVerifier = await quads.listerPeseesAVerifier();
     const nombre = await quads.compterHistorique(id);
     const changements = await quads.listerHistorique(id, CHANGEMENTS_DE_LA_FICHE);
-    return { quad, lecture, peseeAVerifier: aVerifier.has(id), historique: { nombre, lecture: changements } };
+    return {
+      quad,
+      lecture,
+      peseeAVerifier: aVerifier.has(id),
+      historique: { nombre, lecture: changements },
+      batteries: await lireBatteries(depots, id),
+    };
   });
+}
+
+/** Le quad, ses pièces et les batteries ; `null` : supprimé, ou lien périmé. */
+export async function lireBatteriesDuQuad(id: string) {
+  return (await ouvrirDonnees()).enTransaction(async (depots) => {
+    const quad = await depots.quads.lire(id);
+    return quad && { quad, lecture: await depots.quads.listerPieces(id), batteries: await lireBatteries(depots, id) };
+  });
+}
+
+/** Une batterie qui n'est plus proposable n'est pas associée : la relecture qui suit l'enlève du choix. */
+export async function associerBatterie(quadId: string, batterieId: string, associee: boolean): Promise<void> {
+  const { batteriesQuads } = await ouvrirDonnees();
+  if (associee) await batteriesQuads.associer(batterieId, quadId);
+  else await batteriesQuads.dissocier(batterieId, quadId);
 }
 
 export async function lireHistorique(id: string) {

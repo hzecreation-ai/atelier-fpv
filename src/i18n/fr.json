@@ -1130,6 +1130,19 @@
       "illisible_one": "{{count, number}} changement illisible",
       "illisible_other": "{{count, number}} changements illisibles"
     },
+    "batteries": {
+      "titre": "Mes batteries pour ce quad",
+      "choisir": "Choisir les batteries",
+      "vide": "Choisis celles que tu utilises avec ce quad pour les retrouver ici.",
+      "aucune": "Tu n'as pas encore enregistré de batterie. Commence par l'onglet Batteries.",
+      "aller": "Aller aux batteries",
+      "meme_s": "{{s}}S, comme la batterie prévue",
+      "autres": "Autres",
+      "autre_s": "{{s}}S, alors que la batterie prévue est en {{prevu}}S.",
+      "controle": "Ici, l'appli ne contrôle que le nombre d'éléments (S).",
+      "etat_inconnu": "État inconnu. Ouvre sa fiche et choisis son état avant de l'utiliser.",
+      "toutes": "Toutes les batteries ({{n}})"
+    },
     "notes": {
       "titre": "Notes",
       "ajouter": "Ajouter une note",
