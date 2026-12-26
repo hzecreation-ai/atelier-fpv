@@ -80,15 +80,19 @@ export default function FicheBatterie() {
     if (ecartee) defilement.current?.scrollTo({ y: 0, animated: false });
   }, [ecartee]);
 
-  /** Ce qui est tapé est enregistré avant de partir ; une valeur refusée garde la fiche ouverte. */
+  /**
+   * Ce qui est tapé est enregistré avant de partir ; une valeur refusée garde la fiche ouverte.
+   * `toujours` : pour « État », rien ne doit retarder le moment de noter une batterie gonflée. La saisie reste ici.
+   */
   const enDepart = useRef(false);
-  const quitter = (partir: () => void) => {
+  const quitter = (partir: () => void, toujours = false) => {
     if (!facultatives.current) return partir();
     if (enDepart.current) return;
     enDepart.current = true;
-    void facultatives.current.terminer().then((issue) => {
+    const { enregistrer, terminer } = facultatives.current;
+    void (toujours ? enregistrer() : terminer()).then((issue) => {
       enDepart.current = false;
-      if (issue === 'fait' && encoreOuvert()) partir();
+      if ((toujours || issue === 'fait') && encoreOuvert()) partir();
     });
   };
   useEffect(() => {
@@ -179,7 +183,7 @@ export default function FicheBatterie() {
           maintenant={lues.lueLe}
           onAjouterCycle={() => ajouter(batterie)}
           onRetirerCycle={() => retirerCycle(id)}
-          onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)))}
+          onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)), true)}
           onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
         >
           {enSaisie && (

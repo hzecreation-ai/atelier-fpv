@@ -1,0 +1,31 @@
+# BUG-024 — « État » ne s'ouvre pas avec une valeur refusée en cours de saisie
+
+- Trouvé le 2026-12-26 par le PO, en lisant le code du 026 (point C de ses réponses).
+- Taille : S. Gravité : moyenne : retarde le moment de noter une batterie gonflée. L'erreur était visible, et vider le champ suffisait.
+- Branche : `feature/026-scanner-cycle`, dans un commit à part.
+- Statut : en revue. **Non vérifié sur appareil.**
+
+## Constat
+Après « +1 cycle », une durée ou une tension refusée gardait la fiche ouverte, même pour aller à « État ».
+
+## Règle du PO (2026-12-26)
+« État » s'ouvre toujours et la saisie reste dans la fiche. Si la batterie revient « Gonflée » ou « Retirée », même bandeau qu'au 026 : `bat.fiche.valeur_refusee_perdue`. Les autres sorties restent bloquées par une valeur refusée.
+
+## Critères
+- [x] Durée refusée, tension valable : « État » s'ouvre, la tension est enregistrée, pas la durée.
+- [x] Retour « Gonflée » ou « Retirée » : bandeau avec le numéro du cycle, une seule fois, sans « Annuler ».
+- [x] Retour sans changement, ou « À surveiller » : saisie et erreur toujours là, aucun bandeau, rien d'enregistré à tort. La valeur corrigée ensuite est enregistrée.
+- [x] Enregistrement en panne : « État » s'ouvre quand même. Au retour, saisie toujours là, ou nouvel essai si la batterie est écartée ; s'il échoue encore, `commun.erreur_enregistrement`.
+- [x] Cycle retiré par « -1 » avant le changement d'état : aucun bandeau.
+- [x] « Caractéristiques » reste bloqué par une valeur refusée.
+- [ ] Sur le Galaxy S25 Ultra : durée 4 min 75, « État », « Gonflée », retour.
+
+## Réalisation
+- `app/batteries/[id]/index.tsx` : « État » n'attend que l'enregistrement, pas son succès. La fiche garde la dernière saisie pour l'enregistrer et dire ce qui est perdu.
+- `src/ui/batteries/LignesFacultatives.tsx` : `enregistrer()`, sans défilement ni annonce, qui gêneraient l'écran suivant.
+- Une fois la batterie écartée, les lignes facultatives de ce cycle ne reviennent pas, même si elle redevient « Bonne » : vides, elles feraient croire la tension perdue.
+- Tests : `tests/ui/cycle-batterie.test.tsx`, « État » s'ouvre toujours.
+
+## Pour la revue
+- `commun.erreur_enregistrement` au retour est un texte existant : le PO n'a pas prévu ce cas.
+- À 320 × 640 en police × 2, le bandeau couvre pendant 6 s la fin du titre « Gonflée : ne plus utiliser ».

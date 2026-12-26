@@ -442,6 +442,106 @@ describe('lignes facultatives', () => {
       expect((await lire(id)).etat).toBe('bonne');
     });
 
+    describe('« État » s’ouvre toujours (BUG-024)', () => {
+      const choisirEtat = async (etat: string) => fireEvent.press(await screen.findByRole('radio', { name: etat }));
+      const ouvrirEtat = async () => {
+        await appuyer(new RegExp(`^${bat.etat.titre}, `));
+        await screen.findByRole('radio', { name: bat.etat.gonflee });
+      };
+      const revenir = () => appuyer('B-07');
+
+      it.each([[bat.etat.gonflee, bat.scan.gonflee.resume, 'gonflee'], [bat.etat.retiree, bat.scan.retiree.resume, 'retiree']] as const)(
+        'durée refusée, tension valable, puis « %s » : bandeau au retour, une seule fois',
+        async (libelle, resume, etat) => {
+          const { id } = await taperDureeRefusee();
+          await ouvrirLigne(fiche.tension_repos);
+          await taper(TENSION, '3,8');
+          await ouvrirEtat();
+          expect(await dernier(id)).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
+          await choisirEtat(libelle);
+          await laisserEcrire();
+          passer(1500);
+          await revenir();
+          expect(await screen.findByText(texte(fiche.valeur_refusee_perdue, 43))).toBeTruthy();
+          expect(screen.getByText(resume)).toBeTruthy();
+          expect(screen.queryByRole('button', { name: commun.annuler })).toBeNull();
+          expect(await lire(id)).toMatchObject({ etat, nombre_cycles: 43 });
+          expect(await dernier(id)).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
+          // Redevenue bonne : des lignes vides feraient croire la tension perdue.
+          await donnees.depots.batteries.changerEtat(id, 'bonne', etat === 'gonflee' ? 'bat.etat.quitter_gonflee' : undefined);
+          await act(async () => jest.mocked(AppState.addEventListener).mock.calls.forEach(([, ecouter]) => ecouter('active' as AppStateStatus)));
+          await bouton(PLUS);
+          expect(screen.queryByText(fiche.duree)).toBeNull();
+        },
+      );
+
+      it.each([null, bat.etat.a_surveiller])('retour sans l’écarter (%s) : saisie et erreur toujours là, rien d’enregistré', async (libelle) => {
+        const { id } = await taperDureeRefusee();
+        await ouvrirEtat();
+        if (libelle) await choisirEtat(libelle);
+        await laisserEcrire();
+        passer(1500);
+        await revenir();
+        expect(await screen.findByText(fiche['duree.erreur'])).toBeTruthy();
+        expect(screen.getByLabelText(MINUTES).props.value).toBe('4');
+        expect(screen.getByLabelText(SECONDES).props.value).toBe('75');
+        expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 43))).toBeNull();
+        expect((await dernier(id)).duree_vol_s).toBeNull();
+        // Corrigée ensuite, puis retirée : c'est la dernière saisie qui compte.
+        await taper(SECONDES, '30');
+        await passerEnRetiree();
+        await screen.findByText(bat.scan.retiree.resume);
+        await laisserEcrire();
+        expect((await dernier(id)).duree_vol_s).toBe(270);
+        expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 43))).toBeNull();
+      });
+
+      it('valeur valable impossible à écrire : « État » s’ouvre, elle est écrite au retour', async () => {
+        const { id } = await taperDureeRefusee();
+        await ouvrirLigne(fiche.tension_repos);
+        await taper(TENSION, '3,8');
+        const completer = jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));
+        await ouvrirEtat();
+        await choisirEtat(bat.etat.gonflee);
+        await laisserEcrire();
+        completer.mockRestore();
+        passer(1500);
+        await revenir();
+        expect(await screen.findByText(texte(fiche.valeur_refusee_perdue, 43))).toBeTruthy();
+        expect((await dernier(id)).tension_repos_mv_par_element).toBe(3800);
+      });
+
+      it('toujours impossible à écrire au retour : le dit', async () => {
+        await taperDureeRefusee();
+        await ouvrirLigne(fiche.tension_repos);
+        await taper(TENSION, '3,8');
+        jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));
+        await ouvrirEtat();
+        await choisirEtat(bat.etat.gonflee);
+        await laisserEcrire();
+        passer(1500);
+        await revenir();
+        expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+      });
+
+      it('cycle retiré par « -1 », puis « Retirée » : aucun bandeau pour un cycle qui n’existe plus', async () => {
+        await taperDureeRefusee();
+        await appuyer(MOINS);
+        await screen.findByText(fiche.cycle_retire);
+        await passerEnRetiree();
+        await screen.findByText(bat.scan.retiree.resume);
+        await laisserEcrire();
+        expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 43))).toBeNull();
+      });
+
+      it('« Caractéristiques » reste bloqué par une valeur refusée', async () => {
+        await taperDureeRefusee();
+        await appuyer(fiche.caracteristiques);
+        expect(await screen.findByText(fiche['duree.erreur'])).toBeTruthy();
+        expect(screen.getByRole('button', { name: PLUS })).toBeTruthy();
+      });
+    });
+
     it('« Passer en Retirée », écriture de la valeur en panne : le dit, l’état ne change pas', async () => {
       const { id } = await taperDureeRefusee();
       await ouvrirLigne(fiche.tension_repos);
