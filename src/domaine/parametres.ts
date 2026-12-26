@@ -7,6 +7,7 @@
  *
  * Chaque ticket du moteur y ajoute les valeurs dont il a besoin.
  */
+import type { ChimieBatterie } from './modele/batterie';
 
 /** Part de la capacité de la batterie réellement utilisée en vol (besoins §7, formule 4 : ≈ 80 %). */
 export const CAPACITE_UTILISABLE = 0.8;
@@ -64,8 +65,29 @@ export const HELICE_WHOOP_SOUS_PO = 2;
 export const HELICE_SANS_VOL_PUBLIE_PO = { des: 2, sous: 3.3 } as const;
 export const MARGE_BASSE_SANS_VOL_PUBLIE = { tableau: 0.5, repli: 0.6 } as const;
 
-/** Tension nominale d'un élément, pour le repli (besoins §7) [P] ; gardée aussi pour les LiHV, par prudence. */
-export const TENSION_NOMINALE_ELEMENT_V = 3.7;
+/**
+ * Tensions d'UN élément selon le type de batterie, lues par `tensionsElement` seulement (ticket 041-14b).
+ * - `nominale` : repli du temps de vol et contrôle 5, côté minimum seulement. 3,7 V gardés aussi pour une LiHV, par prudence [P].
+ * - `pleine` : contrôle 5. Pour une LiHV pleine, voir `TENSION_PLEINE_LIHV_V`.
+ * - `fin_de_vol_plage` : contrôle 5 seulement, pour comparer S à une plage annoncée en volts [P]. Ce n'est pas
+ *   une tension d'atterrissage : ne jamais l'afficher.
+ * Li-ion : 3,6 et 4,2 V lus sur une seule cellule, la Molicel P45B [F], étendus à toutes les Li-ion [P].
+ */
+const TENSIONS_LIPO_V = { nominale: 3.7, pleine: 4.2, fin_de_vol_plage: 3.5 } as const;
+export const TENSIONS_ELEMENT_V = {
+  lipo: TENSIONS_LIPO_V,
+  lihv: TENSIONS_LIPO_V,
+  li_ion: { nominale: 3.6, pleine: 4.2, fin_de_vol_plage: 3 },
+} as const satisfies Record<ChimieBatterie, object>;
+
+/**
+ * Contrôle 5, côté maximum : au-delà, « trop de tension » et non « limite » [P]. Seuil de sévérité commun à tous les
+ * types, pas la tension nominale d'une Li-ion : pleine, elle atteint 4,2 V par élément comme une lipo.
+ */
+export const TENSION_TROP_HAUTE_V = 3.7;
+
+/** Contrôle 5 : LiHV pleine [F]. Ne donne qu'une remarque, sans changer le niveau [P]. */
+export const TENSION_PLEINE_LIHV_V = 4.35;
 
 /** Nombre de moteurs, et donc d'hélices, d'un quad (besoins CAL-2 et §7, formules 1 et 2). */
 export const NOMBRE_MOTEURS = 4;
@@ -167,14 +189,6 @@ export const COURANT_PRUDENT = {
   /** Moteur sans aucun essai : sa fiche est supposée valoir jusqu'à ce nombre de pales. */
   pales_sans_essai: 3,
 } as const;
-
-/**
- * Contrôle 5 : tension d'UN élément, pour comparer S à une plage annoncée en volts, avec
- * `TENSION_NOMINALE_ELEMENT_V` (PO, 2026-12-25) [P]. Fin de vol : ≈ 3,5 V en charge (H4).
- * Pleine charge : 4,2 V pour une lipo, 4,35 V pour une LiHV [F], qui ne donne qu'une remarque
- * car le type de batterie est inconnu.
- */
-export const TENSIONS_ELEMENT_V = { fin_de_vol: 3.5, pleine: 4.2, pleine_lihv: 4.35 } as const;
 
 /** Contrôle 7 : largeur nominale des formats de caméra, entre trous de fixation (besoins CAL-5) [F]. */
 export const LARGEURS_CAMERA_MM = { nano: 14, micro: 19, '20mm': 20, mini: 21, standard: 28 } as const;

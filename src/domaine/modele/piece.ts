@@ -6,6 +6,8 @@
  * une « donnée manquante », il ne devine jamais une valeur.
  */
 
+import type { ChimieBatterie } from './batterie';
+
 /** Écartement des trous de fixation, en mm (largeur, longueur), ex. [30.5, 30.5]. */
 export type Entraxe_mm = readonly [number, number];
 
@@ -107,6 +109,8 @@ export interface CaracteristiquesBatterie {
   s?: number;
   capacite_mah?: number;
   c?: number;
+  /** Absent = « je ne sais pas » (ticket 041-14b) : jamais déduit du nom, de la capacité ou du C. */
+  chimie?: ChimieBatterie;
 }
 
 export interface CaracteristiquesCamera extends PlageS, PlageTension {
