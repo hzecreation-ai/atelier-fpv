@@ -87,13 +87,14 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 ### Moteurs laissés de côté
 | Moteur | Raison |
 |---|---|
-| T-Motor F2004, F2203.5 | annoncés pour 3 pouces et 4 à 6 pouces, jamais 3,5 |
+| T-Motor F2004, F2203.5 | plage générale « Matching Frame: 3-5 Inch », mais la taille annoncée par KV est 3 pouces ou 4 à 5 pouces : lot 041-13, pour les cinq (voir « Réponses du PO ») |
+| SPEEDX2 1404 3850KV, Aether 1404 3000KV | plage contenant 3,5 pouces, mais poids non publié pour ce KV dans les pages lues (voir « Tailles relues ») |
 | T-Motor DYH1408 | drone soccer de 200 mm, hélice de 2,8 pouces |
 | XING2 1404, SPEEDX2 1404 4600KV, VCI Spark 1408, 1507.2 et 1805.4 3850KV, C145, GTS V3 1404.6 | annoncés pour 2,5 ou 3 pouces : lot 041-13 |
 | SPEEDX2 1102 et 1303.5, VYRO 1202, XING 1303 | 11xx à 13xx : lot 041-13 |
 | GR1404, GR1408 | même courant et même puissance pour tous les KV ; taille absente ou 3 pouces |
 | GR2004, XING 2005, ECO II 2004 1600 à 2400KV, GTS V3 2104 et 2105 | 4 ou 5 pouces |
-| Foxeer Datura 2105.5, AOS Supernova 1404 | poids avec câbles courts, aucune réserve exacte |
+| Foxeer Datura 2105.5, AOS Supernova 1404 | poids avec câbles courts : ticket 050 |
 | Hummingbird 0702 V2 et 0802, EVO 0702 | poids non publié |
 
 Les 1002 et 1003 annoncés « 1,6 à 2 pouces » sont classés 75 mm seulement. Ajouter la classe 2 pouces revient au 041-13.
@@ -115,10 +116,37 @@ Les adresses des moteurs ajoutés sont dans `moteur.json`.
 - Pages web seulement : aucune image, aucun PDF, aucun script ni autre fichier.
 - NewBeeDrone : une adresse devinée a répondu 404. Aucune autre n'a été devinée ; pour Rotorama, les adresses viennent de ses pages de catégorie.
 
-### Questions au PO
-1. **Poids sans précision sur les fils** (6 whoops) : proposition, les garder avec la remarque.
-2. **F2004 et F2203.5** (3 pouces et 4 à 6 pouces, essais avec D90 pour l'un) : proposition, les laisser au 041-13 en 3 pouces.
-3. **Réserve « fil court »**, déjà prévue : proposition, y joindre le Foxeer Datura 2105.5 3650KV et l'AOS Supernova 1404 4000KV.
+### Réponses du PO (2026-12-26)
+1. **Six whoops aux fils non précisés** : gardés avec leur remarque, sans réserve affichée. L'écart possible est inférieur à 1 g pour le quad.
+2. **F2004 et F2203.5** : au 041-13. **Règle** : la taille annoncée pour un KV précis passe avant la plage générale de la page. Sans taille pour ce KV, on suit la plage, limitée aux tailles essayées à une tension courante pour cette taille.
+
+   | Moteur | Annoncé pour ce KV (texte de la page) | Classes au 041-13 |
+   |---|---|---|
+   | [F2004](https://www.ligpower.com/product/f2004-fpv-motor.html) 1700KV | « 1700KV for 4-5" 6s ultralight drone » | 5 pouces |
+   | F2004 3000KV | « 3000KV for 3" cinewhoop, 4-5" toothpick/ultralight drone » | 3 et 5 pouces |
+   | [F2203.5](https://www.ligpower.com/product/f2203_5-fpv-motor.html) 1500KV | « 1500KV suitable for 5" long range build » | 5 pouces |
+   | F2203.5 2850KV | « 2850KV suitable for 3" Cinewhoop/Racewhoop » | 3 pouces |
+   | F2203.5 3550KV | rien | 3 et 3,5 pouces |
+
+3. **Foxeer Datura 2105.5 3650KV et AOS Supernova 1404 4000KV** : au ticket 050, avec les deux moteurs déjà prévus. Textes lus :
+   - [Datura](https://www.rotorama.com/product/foxeer-datura-2105-5-3650kv) : « Weight: 20g (s krátkými kabely) », soit « avec des câbles courts », sans longueur ; « designed for 3-3.5" Cinewhoops ».
+   - [Supernova](https://newbeedrone.com/products/rcinpower-aos-supernova-1404-4000kv) : « Weight: 10.2g (with 3cm cable) » ; « Recommended Prop Size: 2.5–4" ».
+   - Reste à vérifier au 050 : qu'aucun poids avec les fils complets n'est publié ailleurs. Seules ces deux pages ont été lues.
+   - Nouveau texte, qui remplace celui du 25/12, valable pour les quatre moteurs. Code pour les moteurs seulement, incompatible avec `poids_sans_cable` :
+
+   | Clé | Texte |
+   |---|---|
+   | `cat.reserve.poids_fil_court` | Poids publié avec des fils courts. Avec des fils plus longs, chaque moteur pèsera un peu plus. |
+
+### Tailles relues (2026-12-26)
+Pages enregistrées relues hors ligne pour tous les moteurs écartés. Deux variantes, absentes de la première liste, ont une plage qui contient 3,5 pouces et aucune taille propre à leur KV. **Non ajoutées** : leur poids n'est pas dans les copies, et celui d'un autre KV ne se recopie pas.
+
+| Moteur | Texte de la page | Ce qui manque |
+|---|---|---|
+| [SPEEDX2 1404 3850KV](https://geprc.com/product/geprc-speedx2-1404-3000kv-4600kv-motor/) | « Suitable for 2-inch-4-inch lightweight chassis » | toute la fiche : seuls les 3000 et 4600KV sont décrits |
+| [Aether 1404 3000KV](https://newbeedrone.com/products/deepspace-aether-1404-4600kv-4s-brushless-motor-for-2-5-4inch-toothpick-rc-drone) | « 4600KV 3000KV 4S Brushless Motor For 2.5-4inch » | poids : Rotorama ne le donne que pour le 4600KV |
+
+Deux autres pages ont une plage générale qui contient 3,5 pouces, mais annoncent une autre taille par KV : SPEEDX2 1404 4600KV (« 2 inch – 3 inch ») et ECO II 2004 1600, 2000 et 2400KV (« 4–5 in »). Ils restent dehors.
 
 ### Tests
 `tests/domaine/catalogue-moteurs-35-whoops.test.ts` : poids et sommes de chaque tableau, valeurs publiées et **valeurs volontairement absentes** des 32 autres, « non vérifié » quand une donnée manque, deux rapports calculés à la main. Aucune règle existante modifiée.
