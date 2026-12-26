@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.19",
+  "versionCatalogue": "2026.12.20",
   "pieces": [
     {
       "id": "esc-speedybee-bls-55a-30x30",
@@ -111,7 +111,7 @@
       "categorie": "esc",
       "nom": "BLS 35A Mini V2 4-en-1 (pile F405 Mini)",
       "marque": "SpeedyBee",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7.2,
       "caracteristiques": {
         "courant_continu_a": 35,
@@ -478,7 +478,7 @@
       "categorie": "esc",
       "nom": "BLHeli_S 35A Mini 4-en-1 (pile F7 Mini)",
       "marque": "SpeedyBee",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7,
       "caracteristiques": {
         "courant_continu_a": 35,

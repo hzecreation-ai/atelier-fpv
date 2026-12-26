@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.19",
+  "versionCatalogue": "2026.12.20",
   "pieces": [
     {
       "id": "fc-speedybee-f405-v4-30x30",
@@ -86,7 +86,7 @@
       "categorie": "fc",
       "nom": "F405 Mini",
       "marque": "SpeedyBee",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 9.6,
       "caracteristiques": {
         "s_min": 3,
@@ -106,7 +106,7 @@
       "categorie": "fc",
       "nom": "F7 Mini",
       "marque": "SpeedyBee",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 5.7,
       "caracteristiques": {
         "s_min": 3,
@@ -1048,7 +1048,7 @@
       "categorie": "fc",
       "nom": "TAKER F405 20A ELRS",
       "marque": "GEPRC",
-      "classes": ["75mm"],
+      "classes": ["75mm", "2po"],
       "poids_g": 7,
       "caracteristiques": {
         "s_min": 2,
