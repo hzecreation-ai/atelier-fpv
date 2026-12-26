@@ -168,6 +168,7 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
   poids_sans_antenne: { categories: AVEC_ANTENNE },
   poids_avec_antenne: { categories: AVEC_ANTENNE },
   poids_sans_cable: { categories: ['moteur', 'esc', 'fc', 'camera', 'vtx', 'recepteur'] },
+  poids_fil_court: { categories: ['moteur'] },
   poids_recepteur_seul: { categories: ['recepteur'] },
   poids_avec_tpu: { categories: ['chassis'] },
   poids_sans_tpu: { categories: ['chassis'] },
@@ -178,6 +179,7 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
 const RESERVES_CONTRAIRES: readonly (readonly [CodeReserve, CodeReserve])[] = [
   ['poids_sans_antenne', 'poids_avec_antenne'],
   ['poids_avec_tpu', 'poids_sans_tpu'],
+  ['poids_sans_cable', 'poids_fil_court'],
   // Une seule marge est écrite sur la page.
   ['poids_a_10g', 'poids_a_15g'],
   ['poids_a_10g', 'poids_a_20g'],
