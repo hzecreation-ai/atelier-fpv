@@ -804,7 +804,8 @@
       "camera": "Caméra retirée",
       "vtx": "VTX retiré",
       "recepteur": "Récepteur retiré",
-      "divers": "Divers retiré"
+      "divers": "Divers retiré",
+      "annuler.a11y": "Annuler le retrait"
     },
     "piece": {
       "introuvable": "Pièce introuvable. Choisis-en une autre."
@@ -858,6 +859,7 @@
       "alertes": "Une alerte n'empêche pas de créer la fiche. Vérifie-la avant de monter tes pièces ou de voler.",
       "non_verifie": "Un contrôle non vérifié n'est pas un OK. Vérifie-le avant de monter tes pièces ou de voler.",
       "voir_alertes": "Voir les alertes",
+      "voir_controles": "Voir les contrôles",
       "creer": "Créer la fiche quad"
     },
     "liste": {
@@ -880,8 +882,8 @@
       "titre": "Pièces",
       "illisibles_one": "{{count, number}} pièce illisible",
       "illisibles_other": "{{count, number}} pièces illisibles",
-      "illisibles.aide_one": "Ses données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-la pour les retrouver.",
-      "illisibles.aide_other": "Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-les pour les retrouver."
+      "illisibles.aide_one": "Ses données sont abîmées. Le poids et le prix ne peuvent pas être calculés.",
+      "illisibles.aide_other": "Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés."
     },
     "role": {
       "batterie": "Batterie prévue",
@@ -901,7 +903,8 @@
       "a11y": "Autres actions sur ce quad"
     },
     "supprimer": {
-      "question": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds et tes batteries restent. Les cycles faits avec ce quad comptent toujours, mais sans son nom."
+      "question": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds et tes batteries restent. Les cycles faits avec ce quad comptent toujours, mais sans son nom.",
+      "echec": "Suppression impossible. La fiche de « {{nom}} » est toujours là. Réessaie."
     }
   },
   "plus": {

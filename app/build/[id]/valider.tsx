@@ -198,7 +198,8 @@ function PiecesARegler({ pret, refTitre }: Pick<BuildOuvert, 'pret'> & { refTitr
               onPress={() =>
                 void ecrire(async () => {
                   await retirer(ligne);
-                  direRetiree(ligne);
+                  // L'« Annuler » du haut ferme l'écran sans remettre la pièce : celui-ci doit lui survivre.
+                  direRetiree(ligne, { resteEnQuittant: true });
                 })
               }
             />
@@ -246,7 +247,13 @@ function ResumeValidation({ pret }: Pick<BuildOuvert, 'pret'>) {
             ))}
             {(alerte || nonVerifie) && <Texte>{t(alerte ? 'quad.valider.alertes' : 'quad.valider.non_verifie')}</Texte>}
           </View>
-          {alerte && <Lien bouton texte={t('quad.valider.voir_alertes')} onPress={() => router.push(lienAlertes(pret.build.id))} />}
+          {(alerte || nonVerifie) && (
+            <Lien
+              bouton
+              texte={t(alerte ? 'quad.valider.voir_alertes' : 'quad.valider.voir_controles')}
+              onPress={() => router.push(lienAlertes(pret.build.id))}
+            />
+          )}
         </SuiteGroupe>
       )}
     </Groupe>

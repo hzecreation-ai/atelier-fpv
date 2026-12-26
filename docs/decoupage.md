@@ -195,6 +195,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : QUAD-3. Dépend de : 020, 049. **Parallèle avec 021.** Fiche : `docs/tickets/022-remplacer-piece-historique.md`.
 
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
+- Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 
 ### Étapes 6 à 8 — Batteries (parent P3)
 

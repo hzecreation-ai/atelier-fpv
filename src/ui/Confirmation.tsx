@@ -16,13 +16,19 @@ const DELAI_NAVIGATION_MS = 1000;
 const PIED_MIN = ESPACES.esp3 + HAUTEURS.commande + ESPACES.esp4;
 
 type Annulation = () => Promise<void>;
-interface Message {
+interface Options {
+  /** Lecture du bouton, si « Annuler » seul se confond avec un autre bouton de l'écran. */
+  lecture?: string;
+  /** Reste ses 6 s même si l'écran change : le pilote peut l'avoir quitté en croyant annuler. */
+  resteEnQuittant?: boolean;
+}
+interface Message extends Options {
   texte: string;
   annuler?: Annulation;
   ouvertLe: number;
 }
 
-const Contexte = createContext<(texte: string, annuler?: Annulation) => void>(() => {});
+const Contexte = createContext<(texte: string, annuler?: Annulation, options?: Options) => void>(() => {});
 
 /** `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5). */
 export const useConfirmation = () => use(Contexte);
@@ -37,8 +43,8 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [message, setMessage] = useState<Message | null>(null);
   const [hauteurPied, setHauteurPied] = useState(0);
-  const confirmer = useCallback((texte: string, annuler?: Annulation) => {
-    setMessage({ texte, annuler, ouvertLe: Date.now() });
+  const confirmer = useCallback((texte: string, annuler?: Annulation, options?: Options) => {
+    setMessage({ ...options, texte, annuler, ouvertLe: Date.now() });
   }, []);
 
   const annuler = async (operation: Annulation) => {
@@ -75,8 +81,9 @@ interface PropsBandeau {
   onFermer: () => void;
 }
 
-function Bandeau({ message: { texte, annuler, ouvertLe }, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
+function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { t } = useTranslation();
+  const { texte, annuler, ouvertLe, resteEnQuittant = false } = message;
   const bandeau = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
   const avecOnglets = useSegments()[0] === '(onglets)';
@@ -106,8 +113,8 @@ function Bandeau({ message: { texte, annuler, ouvertLe }, hauteurPied, onAnnuler
   useEffect(() => {
     if (adresse === adresseDepart.current) return;
     adresseDepart.current = adresse;
-    if (Date.now() - ouvertLe > DELAI_NAVIGATION_MS) fermer.current();
-  }, [adresse, ouvertLe]);
+    if (Date.now() - ouvertLe > (resteEnQuittant ? DUREE_MS : DELAI_NAVIGATION_MS)) fermer.current();
+  }, [adresse, ouvertLe, resteEnQuittant]);
 
   return (
     <View
@@ -123,7 +130,7 @@ function Bandeau({ message: { texte, annuler, ouvertLe }, hauteurPied, onAnnuler
       {annuler && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('commun.annuler')}
+          accessibilityLabel={message.lecture ?? t('commun.annuler')}
           onPress={() => onAnnuler(annuler)}
           style={bandeau.annuler}
         >

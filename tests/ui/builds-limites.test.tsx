@@ -210,7 +210,7 @@ describe('« Annuler » depuis la liste', () => {
     await choisirEsc();
     await appuyer(cal.liste.titre);
     await bouton(/^A, .*À choisir : 5.pièces$/);
-    await appuyer(commun.annuler);
+    await appuyer(textes.retire['annuler.a11y']);
     expect(await bouton(/^A, .*À choisir : FC, caméra, VTX, récepteur$/)).toBeTruthy();
   });
 
@@ -242,7 +242,7 @@ describe('« Annuler » depuis la liste', () => {
     await choisirEsc();
     await appuyer(cal.liste.titre);
     await screen.findByText(cal.liste.vide);
-    const annuler = screen.queryByRole('button', { name: commun.annuler });
+    const annuler = screen.queryByRole('button', { name: textes.retire['annuler.a11y'] });
     if (annuler) await fireEvent.press(annuler);
     await act(async () => {});
     expect(screen.queryByText(commun.erreur_enregistrement)).toBeNull();
@@ -262,7 +262,7 @@ describe('« Annuler » depuis la liste', () => {
     await appuyer(textes.menu.supprimer);
     await appuyer(textes.menu.supprimer);
     await screen.findByText(cal.liste.vide);
-    const annuler = screen.queryByRole('button', { name: commun.annuler });
+    const annuler = screen.queryByRole('button', { name: textes.retire['annuler.a11y'] });
     if (annuler) await fireEvent.press(annuler);
     await act(async () => {});
     expect(await builds()).toEqual([]);

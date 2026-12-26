@@ -59,8 +59,9 @@ it('bloc « build » de fr.json = tableau du PO', () => {
 });
 
 it('« retiré » s’accorde comme « remplacé », pour les 9 rôles', () => {
-  const { divers, ...roles } = fr.build.retire;
+  const { divers, 'annuler.a11y': annuler, ...roles } = fr.build.retire;
   expect(divers).toBe('Divers retiré');
+  expect(annuler).toBe('Annuler le retrait');
   expect(roles).toEqual(
     Object.fromEntries(Object.entries(fr.build.remplace).map(([role, texte]) => [role, texte.replace('remplacé', 'retiré')])),
   );

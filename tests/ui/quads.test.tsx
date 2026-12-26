@@ -107,7 +107,7 @@ describe('valider un build', () => {
     await bouton(textes.valider.creer);
     expect(screen.getByLabelText(textes.champ.nom).props.value).toBe('Freestyle 5 pouces 6S');
     expect(lu()).toContain(`${textes.poids.titre}\n494,2 g\nestimation\n${build.pieces_choisies}\n8 contrôles OK`);
-    for (const texte of [textes.valider.alertes, textes.valider.non_verifie, textes.valider.voir_alertes]) absent(texte);
+    for (const texte of [textes.valider.alertes, textes.valider.non_verifie, textes.valider.voir_alertes, textes.valider.voir_controles]) absent(texte);
 
     await appuyer(textes.valider.creer);
     await titre(textes.pieces.titre);
@@ -153,6 +153,7 @@ describe('valider un build', () => {
     expect(lu()).toMatch(/1 bloquant probable\n(\d à vérifier\n)?\d non vérifiés?\n/);
     expect(screen.getByText(textes.valider.alertes)).toBeTruthy();
     absent(textes.valider.non_verifie);
+    absent(textes.valider.voir_controles);
     absent(/contrôles? OK/);
     expect(lu()).toContain('Non compté : récepteur');
     expect(lu()).toContain(`À choisir : récepteur\n${textes.valider.incomplet}`);
@@ -184,13 +185,23 @@ describe('valider un build', () => {
     await ouvrirValidation(await creer('A', { ...FREESTYLE, batterie: 'batterie-geprc-storm2-0-6s-850' }));
     expect(screen.getByText(textes.valider.non_verifie)).toBeTruthy();
     absent(textes.valider.alertes);
+    absent(textes.valider.voir_alertes);
     absent(/contrôles? OK/);
+    // « Voir les contrôles » : même destination, et la saisie est gardée.
+    await fireEvent.changeText(screen.getByLabelText(textes.champ.nom), 'Gardé');
+    await choisir(new Date(2026, 0, 5));
+    await appuyer(textes.valider.voir_controles);
+    await titre(cal.alertes.titre);
+    await appuyer(cal.nav.retour);
+    expect(await bouton(/^Date de construction, 5.janvier 2026$/)).toBeTruthy();
+    expect(screen.getByLabelText(textes.champ.nom).props.value).toBe('Gardé');
   });
 
   it('build vide : « Aucune pièce choisie », et la fiche se crée', async () => {
     await ouvrirValidation(await creer('Vide', {}, 0));
     expect(lu()).toContain(`${textes.valider.vide}\nÀ choisir : 9 pièces`);
     expect(screen.getByText('8 non vérifiés')).toBeTruthy();
+    expect(await bouton(textes.valider.voir_controles)).toBeTruthy();
     await appuyer(textes.valider.creer);
     await titre('Vide');
     expect(lignes().filter((l) => l === textes.role.vide)).toHaveLength(9);
@@ -257,6 +268,7 @@ describe('pièces introuvables', () => {
     await fireEvent.changeText(screen.getByLabelText(textes.champ.nom), 'Gardé');
     expect(screen.getByText(textes.valider.introuvable_other.replace('{{roles}}', 'caméra, VTX'))).toBeTruthy();
     expect(screen.getByLabelText(`${textes.poids.titre}, ${commun.donnee_manquante}`)).toBeTruthy();
+    expect(await bouton(textes.valider.voir_controles)).toBeTruthy();
     absent(new RegExp(`À choisir|${build.pieces_choisies}|contrôles? OK`));
     await appuyer(textes.valider.creer);
     expect(await quads()).toHaveLength(0);
@@ -271,8 +283,9 @@ describe('pièces introuvables', () => {
     await appuyer(build.choix.retirer.camera);
     await waitFor(() => absent(textes.valider['introuvable.titre']));
     expect(screen.getByText(build.retire.camera)).toBeTruthy();
-    // La croix de l'écran porte le même mot ; la confirmation vient après.
-    await fireEvent.press(screen.getAllByRole('button', { name: commun.annuler }).at(-1)!);
+    // La croix de l'écran montre le même mot, mais ne se lit pas pareil.
+    expect(screen.getAllByRole('button', { name: commun.annuler })).toHaveLength(1);
+    await appuyer(build.retire['annuler.a11y']);
     expect(await screen.findByText(textes.valider['introuvable.titre'])).toBeTruthy();
     await appuyer(build.choix.retirer.camera);
     await waitFor(() => absent(textes.valider['introuvable.titre']));
@@ -280,6 +293,33 @@ describe('pièces introuvables', () => {
     await titre('Gardé');
     const [quad] = await quads();
     expect((await donnees.depots.quads.listerPieces(quad.id)).lignes.map(({ role }) => role)).not.toContain('camera');
+  });
+
+  it('retirée, puis « Annuler » du haut par erreur : la confirmation tient ses 6 s sur le build, et remet la pièce', async () => {
+    const id = await creer('A', { ...FREESTYLE, camera: 'disparue' });
+    const cameras = async () => (await donnees.depots.builds.listerPieces(id)).filter(({ role }) => role === 'camera').length;
+    const attendre = (ms: number) => act(async () => jest.advanceTimersByTime(ms));
+    const retirerPuisQuitter = async () => {
+      await ouvrirValidation(id);
+      await appuyer(build.choix.retirer.camera);
+      await screen.findByText(build.retire.camera);
+      await attendre(3000);
+      await appuyer(commun.annuler);
+      await bouton(build.menu.a11y);
+      expect(await cameras()).toBe(0);
+    };
+    await retirerPuisQuitter();
+    await attendre(2000);
+    await appuyer(build.retire['annuler.a11y']);
+    await waitFor(() => absent(build.retire.camera));
+    expect(await bouton(/^Caméra, /)).toBeTruthy();
+    expect(await cameras()).toBe(1);
+    await screen.unmount();
+
+    await retirerPuisQuitter();
+    expect(screen.getByText(build.retire.camera)).toBeTruthy();
+    await attendre(3500);
+    absent(build.retire.camera);
   });
 
   it('ESC introuvable, carte qui l’intègre : ni poids, ni OK, ni fiche', async () => {
@@ -379,6 +419,16 @@ describe('fiche', () => {
     await screen.unmount();
     await ouvrirEcran('/atelier');
   };
+
+  it('deux pièces illisibles : accordé, et rien d’impossible n’est demandé', async () => {
+    const quad = await valider(await creer('A', FREESTYLE));
+    await screen.unmount();
+    for (const role of ['esc', 'vtx'] as const) await abimer(quad.id, role);
+    await ouvrirFiche(quad.id);
+    expect(screen.getByText('2 pièces illisibles')).toBeTruthy();
+    expect(screen.getByText('Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés.')).toBeTruthy();
+    absent(/Remplace/);
+  });
 
   it('divers à la copie vide, laissée par une sauvegarde : illisible, donc aucun total', async () => {
     const quad = await valider(await creer('A', FREESTYLE));
@@ -482,12 +532,18 @@ describe('fiche', () => {
     await demander();
     const question = enEspacesSimples(textes.supprimer.question.replace('{{nom}}', 'A. B'));
     expect(lu().replace(/\n/g, ' ')).toContain(question);
+    // Ce qui détruit n'est jamais mis en avant.
+    const fond = (name: string) => styleDe(screen.getByRole('button', { name })).backgroundColor;
+    expect(fond(textes.menu.supprimer)).not.toBe(fond(commun.annuler));
     await appuyer(commun.annuler);
     expect(await quads()).toHaveLength(1);
+    const avant = lectures();
     mettreEnPanne();
     await demander();
     await appuyer(textes.menu.supprimer);
-    expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+    expect(await screen.findByText('Suppression impossible. La fiche de « A. B » est toujours là. Réessaie.')).toBeTruthy();
+    absent(commun.erreur_enregistrement);
+    expect(lectures()).toEqual(avant);
     mettreEnPanne(false);
     expect(await quads()).toHaveLength(1);
     await demander();

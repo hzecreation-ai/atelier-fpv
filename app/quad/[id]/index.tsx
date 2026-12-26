@@ -53,6 +53,8 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
   const router = useRouter();
   const encoreOuvert = useEncoreOuvert();
   const { echec, ecrire } = useEcriture();
+  /** Dernière écriture tentée : son échec a son propre texte. */
+  const [geste, setGeste] = useState<'renommer' | 'supprimer'>();
   /** Nom en cours de saisie. */
   const [saisieNom, setSaisieNom] = useState<string>();
   const { id, nom, notes } = quad;
@@ -63,6 +65,7 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
     const choisi = saisieNom?.trim();
     if (!choisi) return; // le champ reste, avec son message
     if (choisi === nom) return setSaisieNom(undefined);
+    setGeste('renommer');
     void ecrire(async () => {
       await modifierQuad(id, { nom: choisi });
       await relire();
@@ -77,13 +80,15 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
       return false;
     }
   };
-  const supprimer = () =>
+  const supprimer = () => {
+    setGeste('supprimer');
     void ecrire(
       () => supprimerQuad(id),
       () => {
         if (encoreOuvert()) router.dismissTo(LISTE_QUADS);
       },
     );
+  };
 
   return (
     <Ecran
@@ -98,7 +103,11 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
           onSupprimer={supprimer}
         />
       }
-      pied={echec ? <MessageChamp texte={t('commun.erreur_enregistrement')} /> : undefined}
+      pied={
+        echec ? (
+          <MessageChamp texte={geste === 'supprimer' ? t('quad.supprimer.echec', { nom }) : t('commun.erreur_enregistrement')} />
+        ) : undefined
+      }
     >
       <View style={styles.entete}>
         {saisieNom === undefined ? (

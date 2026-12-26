@@ -101,13 +101,10 @@ Composer un build, « Valider en quad », créer la fiche ; revenir à la liste.
 - « Voir les alertes » ouvre les résultats à « Compatibilité » ; leur retour ramène à la validation.
 - À vérifier sur appareil : clavier et champ des notes, calendrier, défilement vers « Compatibilité », TalkBack.
 
-### Textes et écarts, pour le PO
-1. Suppression échouée : `commun.erreur_enregistrement` en attendant, qui parle de saisies. Proposition : `quad.supprimer.echec` « La fiche de « {nom} » n'a pas pu être supprimée. Rien n'a été effacé : réessaie. »
-2. L'avis d'une pièce illisible dit « Remplace-la », impossible avant le 022. Proposition : garder, l'atelier est caché d'ici là.
-3. « Effacer la date » reprend `bat.ajout.achat_effacer` et « Renommer » `build.menu.renommer`. Proposition : garder.
-4. Date : une ligne qui ouvre le calendrier, comme pour les batteries, et non un champ encadré. Proposition : garder.
-5. Notes sur un écran à part, pour que le champ reste visible au-dessus du clavier. Proposition : garder.
-6. Question de suppression : « Annuler » reste le bouton principal, comme ailleurs dans l'appli ; la planche montre deux boutons neutres. Proposition : garder.
-7. Résultats : « Valider en quad » passe en second plan quand « Choisir les pièces » ou la saisie de la poussée est déjà le bouton principal. Proposition : garder.
-8. Contrôles non vérifiés seuls : pas de lien vers eux. Proposition : « Voir les contrôles ».
-9. Après « Retirer du build », deux boutons « Annuler » à l'écran : la croix et la confirmation. Proposition : lecture « Annuler le retrait » pour la confirmation.
+### Réponses du PO (2026-12-26)
+- **Corrigé** : `quad.supprimer.echec` quand la suppression échoue ; « Remplace-la… » retiré jusqu'au 022 (noté dans sa fiche) ; « Voir les contrôles » quand il n'y a que des non vérifiés ; « Annuler » d'une pièce retirée se lit « Annuler le retrait ».
+- **Pièce retirée, puis « Annuler » du haut** : la confirmation reste ses 6 s sur le build, et remet la pièce.
+- **Gardé** : clés existantes pour « Effacer la date » et « Renommer », date en ligne, notes sur un écran à part, « Valider en quad » en second plan dans un build incomplet.
+- **À valider par le porteur** : question de suppression avec « Annuler » en bleu et en premier, comme ailleurs ; la planche montrait deux boutons gris. Par défaut : gardé.
+- À lui montrer aussi : date en ligne, écran des notes, « Voir les contrôles ».
+- L'onglet Atelier ne s'ouvre pas au public avant le 022 (noté dans le 022 et le découpage).
