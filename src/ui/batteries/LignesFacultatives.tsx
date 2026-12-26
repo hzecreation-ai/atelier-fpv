@@ -24,6 +24,8 @@ export interface PoigneeFacultatives {
    * l'appelant le dit lui-même.
    */
   terminer: (options?: { malgreRefus?: boolean }) => Promise<IssueFacultatives>;
+  /** Enregistre ce qui est valable sans rien amener à l'écran. Marche encore une fois les lignes disparues. */
+  enregistrer: () => Promise<IssueFacultatives>;
 }
 
 interface Props {
@@ -82,21 +84,27 @@ export function LignesFacultatives({ ref, cycle, quads, onMontrer }: Props) {
     void ecrire(tout);
   };
 
+  const refuse = (['duree', 'tension'] as const).find((champ) => erreurs[champ]);
+  const ecrireTout = async (): Promise<IssueFacultatives> => {
+    if (!(await ecrire(tout))) return 'echec';
+    return refuse ? 'refusee' : 'fait';
+  };
+  const enregistrer = () => {
+    setFinis(['duree', 'tension']);
+    return ecrireTout();
+  };
   const terminer: PoigneeFacultatives['terminer'] = async ({ malgreRefus = false } = {}) => {
-    if (!malgreRefus) setFinis(['duree', 'tension']);
-    const enregistre = await ecrire(tout);
-    const refuse = (['duree', 'tension'] as const).find((champ) => erreurs[champ]);
+    const issue = await (malgreRefus ? ecrireTout() : enregistrer());
     if (refuse && !malgreRefus) {
       onMontrer((positions.current.section ?? 0) + (positions.current[refuse] ?? 0));
       AccessibilityInfo.announceForAccessibility(t(erreurs[refuse]!));
-    } else if (!enregistre) {
+    } else if (issue === 'echec') {
       onMontrer(positions.current.section ?? 0);
       AccessibilityInfo.announceForAccessibility(t('commun.erreur_enregistrement'));
     }
-    if (!enregistre) return 'echec';
-    return refuse ? 'refusee' : 'fait';
+    return issue;
   };
-  useImperativeHandle(ref, () => ({ terminer }));
+  useImperativeHandle(ref, () => ({ terminer, enregistrer }));
   // Le téléphone peut fermer l'appli en arrière-plan sans prévenir.
   useEffect(() => {
     const ecoute = AppState.addEventListener('change', (etat) => {

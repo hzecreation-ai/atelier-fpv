@@ -163,5 +163,16 @@ Trouvé en corrigeant le point 7 : « 4 » minutes s'enregistrait en passant aux
 - `tests/ui/chaine-qr.test.tsx` : planche imprimée par l'appli, codes relus par un vrai décodeur, puis scannés. Chacun ouvre sa batterie, même avec deux numéros identiques.
 
 ### À savoir pour la revue
-- Le délai sur « Annuler » ne vaut que pour « Cycle noté ». Les autres écrans gardent un « Annuler » immédiat.
-- « Passer en Retirée » avec une valeur refusée : elle est perdue sans message, faute de texte. À trancher par le PO.
+- Le délai sur « Annuler » ne vaut que pour « Cycle noté ». Le PO garde cette limite ici ; le reste de l'appli est au 051.
+
+### Complément du PO (2026-12-26) : « Passer en Retirée » avec une valeur refusée
+Écarter la batterie compte plus qu'une durée : le passage se fait, puis `bat.fiche.valeur_refusee_perdue` le dit, dans le bandeau de 6 s, sans « Annuler ».
+
+- [x] Cycle 43, durée 4 min 75, tension 3,8 : bloc gris en tête, bandeau avec 43. La tension est dans le cycle, pas la durée.
+- [x] Rien de refusé (champs vides ou valables) : aucun bandeau.
+- [x] Passage en échec : `bat.etat.echec` seul, saisie toujours là.
+- [x] « Cycle 43 noté » encore affiché : remplacé. « -1 » retire toujours le cycle.
+- [x] 320 × 640, police × 2 : « Retirée » reste visible. La fiche défilée jusqu'à la saisie laissait le bloc de sécurité hors de l'écran : elle remonte maintenant en haut quand la batterie devient « Gonflée » ou « Retirée ».
+- [ ] Lecteur d'écran : bandeau lu sans déplacer le point de lecture. Même composant que les autres confirmations ; à vérifier avec TalkBack.
+
+L'ouverture de « État » avec une valeur refusée est au BUG-024.

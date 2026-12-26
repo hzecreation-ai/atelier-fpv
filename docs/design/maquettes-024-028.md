@@ -366,6 +366,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.fiche.erreur_retrait` | confirmation, échec de « -1 » ou « Annuler » (PO, 2026-12-26) | Le cycle n'a pas été retiré. Réessaie. |
 | `bat.fiche.cycle_note_refus` | confirmation du « +1 cycle », durée ou tension refusée au cycle d'avant (PO, 2026-12-26) | Cycle {n} noté. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
 | `bat.fiche.cycle_note_refus_plus_chargee` | la même, si la batterie était marquée « chargée » (PO, 2026-12-26) | Cycle {n} noté. La batterie n'est plus marquée chargée. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
+| `bat.fiche.valeur_refusee_perdue` | bandeau de 6 s, sans « Annuler », une fois la fiche en « Retirée » ou « Gonflée » (PO, 2026-12-26) | Au cycle {n}, la valeur refusée n'a pas été enregistrée. |
 | `bat.fiche.quad.aucun` | en tête de la liste des quads (PO, 2026-12-26) | Aucun |
 | `bat.fiche.dernier_cycle_aujourdhui` / `.dernier_cycle_hier` | sous le compteur, comme la planche (PO, 2026-12-26) | Dernier cycle : aujourd'hui, {heure} / Dernier cycle : hier, {heure} |
 | `bat.fiche.duree.minutes` / `.secondes` | champs de la durée (PO, 2026-12-26) | Minutes / Secondes |

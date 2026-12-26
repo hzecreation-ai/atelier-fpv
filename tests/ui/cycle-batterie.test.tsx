@@ -402,6 +402,44 @@ describe('lignes facultatives', () => {
       expect(await screen.findByText(bat.scan.retiree.resume)).toBeTruthy();
       expect(await lire(id)).toMatchObject({ etat: 'retiree', nombre_cycles: 43 });
       expect(await dernier(id)).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
+      // « Cycle 43 noté » était encore là : remplacé, et « -1 » retire toujours le cycle.
+      expect(await screen.findByText(texte(fiche.valeur_refusee_perdue, 43))).toBeTruthy();
+      expect(screen.queryByText(texte(fiche.cycle_note, 43))).toBeNull();
+      expect(screen.queryByRole('button', { name: commun.annuler })).toBeNull();
+      await appuyer(MOINS);
+      expect(await screen.findByText(fiche.cycle_retire)).toBeTruthy();
+      expect((await lire(id)).nombre_cycles).toBe(42);
+    });
+
+    it('« Passer en Retirée » : la fiche défilée remonte au bloc de sécurité', async () => {
+      await taperDureeRefusee();
+      const defiler = jest.spyOn(ScrollView.prototype as never, 'scrollTo' as never).mockClear().mockImplementation((() => {}) as never);
+      await passerEnRetiree();
+      await screen.findByText(bat.scan.retiree.resume);
+      expect(defiler.mock.calls).toEqual([[{ y: 0, animated: false }]]);
+    });
+
+    it.each(['', '4'])('« Passer en Retirée », durée « %s » : rien de refusé, aucun bandeau', async (minutes) => {
+      const id = await creer();
+      await ouvrir(id);
+      await noter();
+      await ouvrirLigne(fiche.duree);
+      await taper(MINUTES, minutes);
+      await passerEnRetiree();
+      await screen.findByText(bat.scan.retiree.resume);
+      await laisserEcrire();
+      expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 1))).toBeNull();
+    });
+
+    it('« Passer en Retirée » en échec : son message seul, saisie gardée, aucun bandeau', async () => {
+      const { id } = await taperDureeRefusee();
+      jest.spyOn(donnees.depots.batteries, 'changerEtat').mockRejectedValue(new Error('panne'));
+      await passerEnRetiree();
+      expect(await screen.findByText(bat.etat.echec.replace('{{numero}}', 'B-07').replace('{{etat}}', bat.etat.bonne))).toBeTruthy();
+      await laisserEcrire();
+      expect(screen.queryByText(texte(fiche.valeur_refusee_perdue, 43))).toBeNull();
+      expect(screen.getByLabelText(SECONDES).props.value).toBe('75');
+      expect((await lire(id)).etat).toBe('bonne');
     });
 
     it('« Passer en Retirée », écriture de la valeur en panne : le dit, l’état ne change pas', async () => {

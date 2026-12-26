@@ -1,5 +1,5 @@
 import { Redirect, Stack, useIsFocused, useRouter } from 'expo-router';
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, type ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -31,6 +31,7 @@ import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
+import { useConfirmation } from '@/ui/Confirmation';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -48,8 +49,36 @@ export default function FicheBatterie() {
   const { note, ajouter, retirer: retirerCycle } = useCycles({ ecrire, recharger, facultatives });
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const proposable = batterie?.etat === 'bonne' || batterie?.etat === 'a_surveiller';
-  const enSaisie = note !== undefined && proposable;
+  /** Cycle dont la saisie est close : la batterie a été écartée depuis. */
+  const [close, setClose] = useState<string>();
+  const enSaisie = note !== undefined && proposable && note.id !== close;
   const auPremierPlan = useIsFocused();
+
+  /** Dernière saisie, gardée quand ses lignes disparaissent avec le nouvel état. */
+  const derniereSaisie = useRef<PoigneeFacultatives>(null);
+  const suivreSaisie = useCallback((poignee: PoigneeFacultatives | null) => {
+    facultatives.current = poignee;
+    if (poignee) derniereSaisie.current = poignee;
+  }, []);
+  // Devenue « Gonflée » ou « Retirée », d'ici ou de l'écran « État » : dit ce que le cycle a perdu.
+  const confirmer = useConfirmation();
+  const ecartee = batterie !== undefined && !proposable;
+  useEffect(() => {
+    if (!ecartee) return;
+    const saisie = derniereSaisie.current;
+    derniereSaisie.current = null;
+    // Sans `note` : le cycle a été retiré, ses valeurs avec lui.
+    if (!note || !saisie) return;
+    void saisie.enregistrer().then((issue) => {
+      setClose(note.id);
+      if (issue === 'refusee') confirmer(t('bat.fiche.valeur_refusee_perdue', { n: note.n }));
+      else if (issue === 'echec') confirmer(t('commun.erreur_enregistrement'));
+    });
+  }, [note, ecartee, confirmer, t]);
+  // Le bloc de sécurité vient d'apparaître en tête : une fiche défilée jusqu'à la saisie le laisserait hors de l'écran.
+  useEffect(() => {
+    if (ecartee) defilement.current?.scrollTo({ y: 0, animated: false });
+  }, [ecartee]);
 
   /** Ce qui est tapé est enregistré avant de partir ; une valeur refusée garde la fiche ouverte. */
   const enDepart = useRef(false);
@@ -150,12 +179,13 @@ export default function FicheBatterie() {
           maintenant={lues.lueLe}
           onAjouterCycle={() => ajouter(batterie)}
           onRetirerCycle={() => retirerCycle(id)}
-          onOuvrir={(adresse) => quitter(() => router.push(adresse))}
+          onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)))}
+          onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
         >
           {enSaisie && (
             <LignesFacultatives
               key={note.id}
-              ref={facultatives}
+              ref={suivreSaisie}
               cycle={note}
               quads={note.quads}
               onMontrer={(y) => defilement.current?.scrollTo({ y: Math.max(0, y - MARGE_ECRAN) })}
@@ -172,21 +202,21 @@ interface PropsContenu {
   maintenant: Date;
   onAjouterCycle: () => void;
   onRetirerCycle: () => void;
-  onOuvrir: (adresse: ReturnType<typeof lienEtat> | ReturnType<typeof lienModifierBatterie>) => void;
+  onOuvrirEtat: () => void;
+  onModifier: () => void;
   /** Lignes facultatives du cycle qui vient d'être noté. */
   children: ReactNode;
 }
 
-function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrir, children }: PropsContenu) {
+function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrirEtat, onModifier, children }: PropsContenu) {
   const { t } = useTranslation();
   const cible = useAnnonceScan(batterie, maintenant);
   const { width, fontScale } = useWindowDimensions();
   const agrandie = fontScale >= POLICE_AGRANDIE;
-  const { id, numero, nom, etat, chimie } = batterie;
+  const { numero, nom, etat, chimie } = batterie;
   const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
   const aEcarter = etat === 'gonflee' || etat === 'retiree';
   const type = chimie ? [t(`bat.chimie.${chimie}`)] : [];
-  const ouvrirEtat = () => onOuvrir(lienEtat(id));
   const description = (
     <>
       {nom !== null && <Texte>{nom}</Texte>}
@@ -205,7 +235,7 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
       {/* Avant le numéro, à l'écran comme au lecteur d'écran. */}
       {etat === 'gonflee' && (
         <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.gonflee.resume')}>
-          <Lien surPlein texte={t('bat.scan.gonflee.lien')} onPress={ouvrirEtat} />
+          <Lien surPlein texte={t('bat.scan.gonflee.lien')} onPress={onOuvrirEtat} />
         </BlocEtat>
       )}
       {etat === 'retiree' && <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.retiree.resume')} />}
@@ -248,8 +278,8 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
         <Texte variante="petit" couleur="texte2" accessibilityRole="header">
           {t('bat.fiche.section')}
         </Texte>
-        <Ligne libelle={t('bat.etat.titre')} valeur={t(`bat.etat.${etat}`)} onPress={ouvrirEtat} />
-        <Ligne filet libelle={t('bat.fiche.caracteristiques')} onPress={() => onOuvrir(lienModifierBatterie(id))} />
+        <Ligne libelle={t('bat.etat.titre')} valeur={t(`bat.etat.${etat}`)} onPress={onOuvrirEtat} />
+        <Ligne filet libelle={t('bat.fiche.caracteristiques')} onPress={onModifier} />
       </View>
     </>
   );
