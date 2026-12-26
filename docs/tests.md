@@ -506,7 +506,7 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/donnees/cycles-batterie.test.ts` | « +1 », « -1 » et « Annuler » sur une vraie base : bon cycle, charge remise, rien si l'état a changé ; ce que vaut chaque QR code |
 | `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette |
 | `tests/ui/cycle-batterie.test.tsx` | vraie appli : un appui un cycle, échecs, gonflée et retirée, lignes facultatives et sorties de la fiche. `renderRouter` fige l'heure : l'avancer avec `jest.setSystemTime` |
-| `tests/ui/scanner-revue.test.tsx` | revue : gestes rapides, une seule caméra, lectures croisées, QR étrangers, 300 gestes au hasard, sorties de la fiche, index de la liste |
+| `tests/ui/scanner-revue.test.tsx` | revue : gestes rapides, une seule caméra, lectures croisées, QR étrangers, 300 gestes au hasard, sorties de la fiche, index de la liste ; « Annuler » avec un lecteur d'écran, valeur refusée dite une seule fois, menu et « Scanner » ensemble |
 | `src/ui/batteries/facultatifs.test.ts`, `dernierCycle.test.ts` | durée et tension lues ou refusées ; date du dernier cycle |
-| `tests/ui/chaine-qr.test.tsx` | de la planche (025) à la fiche : chaque code imprimé, relu par `jsqr`, ouvre la bonne batterie ; gonflée, supprimée |
+| `tests/ui/chaine-qr.test.tsx` | de la planche (025) à la fiche : chaque code imprimé, relu par `jsqr`, ouvre la bonne batterie ; gonflée, supprimée ; créée depuis une étiquette, puis réimprimée |
 | `src/qr/couper-au-milieu.test.ts` | numéro long en tête de la fiche : début et derniers chiffres gardés |

@@ -116,3 +116,19 @@ it('étiquette imprimée, batterie devenue gonflée puis supprimée : l’averti
   await scanner(contenu);
   expect(await screen.findByText(bat.scan.inconnu)).toBeTruthy();
 });
+
+it('batterie créée depuis une étiquette inconnue, puis planche : le même code est réimprimé et ouvre sa fiche', async () => {
+  const { depots } = await nouvelleBase();
+  await depots.batteries.creer({ numero: 'B-01', code: 'ABCD2345', s: 6, capacite_mah: 1300 });
+  const premier = await scanner('AFPV:B:NEUF2345');
+  await appuyer(bat.scan.creer);
+  await fireEvent.changeText(await screen.findByLabelText(bat.ajout.numero), 'B-21');
+  await fireEvent.changeText(screen.getByLabelText(`${fr.cat.champ.s}, S`), '6');
+  await fireEvent.changeText(screen.getByLabelText(`${fr.cat.champ.capacite_mah}, mAh`), '1300');
+  await appuyer(bat.ajout.enregistrer_one);
+  await screen.findByText('Batterie B-21 ajoutée');
+  await premier.unmount();
+  expect((await imprimer()).sort()).toEqual(['AFPV:B:ABCD2345', 'AFPV:B:NEUF2345']);
+  await scanner('AFPV:B:NEUF2345');
+  expect(await screen.findByRole('header', { name: 'B-21' })).toBeTruthy();
+});
