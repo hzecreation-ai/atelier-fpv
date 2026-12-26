@@ -5,7 +5,7 @@ import { SectionList, StyleSheet, View } from 'react-native';
 
 import type { Lecture } from '@/donnees/tables';
 import type { LigneQuadHistorique } from '@/donnees/types';
-import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { ErreurLecture, PasAJour } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { Texte } from '@/ui/composants/Texte';
@@ -22,11 +22,11 @@ export default function HistoriqueQuad() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const retourner = useRetour(lienQuad(id));
-  const { etat, relire } = useLecture(useCallback(() => lireHistorique(id), [id]));
+  const { etat, perime, relire } = useLecture(useCallback(() => lireHistorique(id), [id]));
   const lu = typeof etat === 'object' ? etat.lu : undefined;
   if (lu === null) return <Redirect href={LISTE_QUADS} />;
   const retour = <BoutonNavigation icone="chevron-left" texte={lu?.quad.nom ?? t('cal.nav.retour')} onPress={retourner} />;
-  if (lu) return <Contenu lecture={lu.lecture} retour={retour} />;
+  if (lu) return <Contenu lecture={lu.lecture} retour={retour} pied={perime ? <PasAJour onReessayer={() => void relire()} /> : undefined} />;
   return (
     <Ecran sansOnglets retour={retour}>
       {etat === 'erreur' && <ErreurLecture cle="quad.erreur" onReessayer={() => void relire()} />}
@@ -34,7 +34,7 @@ export default function HistoriqueQuad() {
   );
 }
 
-function Contenu({ lecture, retour }: { lecture: Lecture<LigneQuadHistorique>; retour: ReactNode }) {
+function Contenu({ lecture, retour, pied }: { lecture: Lecture<LigneQuadHistorique>; retour: ReactNode; pied: ReactNode }) {
   const { t } = useTranslation();
   const styles = useStyles(STYLES);
   const { sections, nombre, illisibles } = useMemo(() => {
@@ -42,7 +42,7 @@ function Contenu({ lecture, retour }: { lecture: Lecture<LigneQuadHistorique>; r
     return { sections: rangerParAnnee(lignes), nombre: lignes.length + illisibles, illisibles };
   }, [t, lecture]);
   return (
-    <Ecran sansOnglets liste retour={retour}>
+    <Ecran sansOnglets liste retour={retour} pied={pied}>
       <SectionList
         sections={sections}
         keyExtractor={({ id }) => id}
