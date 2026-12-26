@@ -73,7 +73,7 @@ L'adresse de chaque autre pièce est dans `moteur.json`. Les pages d'hélices ci
 | | VCI (6), ECO II | un seul point, à plein gaz |
 
 ### Réserves
-32 pièces en portent au moins une : `s_max_deduit` 20, `courant_bref` 7, `helice_rapprochee` 3, `poids_approche`, `s_contradictoire`, `courant_autre_essai` et `poids_sans_cable` 1 chacune.
+32 pièces en portent au moins une : `s_max_deduit` 20, `courant_bref` 8, `helice_rapprochee` 3, `poids_approche`, `s_contradictoire` et `poids_sans_cable` 1 chacune (compte corrigé au 041-13).
 
 ### Points d'attention pour la revue
 - **M0803 19000KV écarté** : ses quatre essais, son poids (1,91 g) et ses 4,4 A sont ceux du M0802 V2 22000KV, déjà au catalogue. Pour le M0802 V2, deux boutiques donnent les mêmes chiffres ; rien n'y a été changé.
@@ -180,7 +180,7 @@ Non vérifié sur appareil : aucun écran dans ce ticket. CI non exécutée.
 Journal comparé aux `robots.txt` : aucune adresse interdite. Aucune image, aucun PDF ni script demandé.
 
 ### Mineur
-- **M1.** SPEEDX2 1404 3000KV : « 10A/3″ » est lu comme une hélice de 3 pouces, mais peut aussi vouloir dire 3 secondes, comme « 21.56A/3s » sur le 1505. La réserve affichée pourrait donc être la mauvaise. Le chiffre, lui, est juste.
+- **M1.** SPEEDX2 1404 3000KV : « 10A/3″ » est lu comme une hélice de 3 pouces, mais peut aussi vouloir dire 3 secondes, comme « 21.56A/3s » sur le 1505. La réserve affichée pourrait donc être la mauvaise. Le chiffre, lui, est juste. **Fermé au 041-13** (2026-12-26) : lu comme 3 secondes, réserve `courant_bref` (PO).
 - **M2.** Pacer P1804 2400KV : à 60 % de gaz, la courbe de la D90-3 est irrégulière. Le point est cohérent avec sa puissance et son rendement imprimés : saisi tel que publié.
 - **M3.** Les tests ne voyaient pas une mauvaise hélice, un entraxe faux sur les moteurs à tableau, ni un KV faux. Complétés par la QA.
 
