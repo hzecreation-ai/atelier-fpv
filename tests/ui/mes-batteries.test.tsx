@@ -12,7 +12,7 @@ import { ecrireJour, formaterDate } from '@/ui/nombres';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
+import { lancerAppli, onglets, ouvrirEcran, passerPremiereSeconde, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -312,7 +312,7 @@ describe('liste', () => {
 });
 
 describe('ajouter une batterie', () => {
-  it('numéro proposé, enregistrement, retour à la liste avec une confirmation sans « Annuler »', async () => {
+  it('numéro proposé, enregistrement, puis « Plus tard » : retour à la liste, sans « Annuler »', async () => {
     await creer('B-07');
     await lancerAppli();
     await appuyer(bat.ajout.titre);
@@ -321,6 +321,8 @@ describe('ajouter une batterie', () => {
     await remplir();
     await appuyer(bat.ajout.enregistrer_one);
     expect(await screen.findByText('Batterie B-08 ajoutée')).toBeTruthy();
+    passerPremiereSeconde();
+    await appuyer(bat.ajout.plus_tard);
     await waitFor(() => expect(numeros()).toEqual(['B-07', 'B-08']));
     expect(screen.queryByRole('button', { name: commun.annuler })).toBeNull();
     expect((await lister())[1]).toMatchObject({

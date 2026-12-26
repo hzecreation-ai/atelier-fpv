@@ -6,10 +6,11 @@ import { ajouterBatteries } from '@/batteries/ajout';
 import type { LectureBatteries } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { estCodeBatterie } from '@/domaine/batteries/code';
+import type { Batterie } from '@/domaine/modele/batterie';
+import { AjoutFait } from '@/ui/batteries/AjoutFait';
 import { Formulaire } from '@/ui/batteries/Formulaire';
 import { lienBatterie, lienEtat } from '@/ui/batteries/navigation';
 import { saisieDeDepart, schemaSaisie } from '@/ui/batteries/saisie';
-import { SerieFaite } from '@/ui/batteries/SerieFaite';
 import { useBatteries } from '@/ui/batteries/useBatteries';
 import { cleBrouillonBatterie, lireBrouillon } from '@/ui/brouillon';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
@@ -21,7 +22,7 @@ import { useRetour } from '@/ui/useRetour';
 
 /**
  * Ajout d'une batterie ou d'une série (024a), ou de celle dont l'étiquette `code` vient d'être scannée (026).
- * Après une série, propose d'en imprimer les QR codes (025).
+ * Propose ensuite d'imprimer les QR codes (025, 061), sauf si l'étiquette existe déjà.
  */
 export default function AjouterBatteries() {
   const { t } = useTranslation();
@@ -30,9 +31,9 @@ export default function AjouterBatteries() {
   const retourner = useRetour('/batteries');
   // Figées à la première lecture : une relecture ne change ni le numéro proposé, ni la saisie en cours.
   const [lues, setLues] = useState<LectureBatteries>();
-  const [serie, setSerie] = useState<readonly string[]>();
+  const [creees, setCreees] = useState<readonly Batterie[]>();
   if (!lues && typeof etat === 'object') setLues(etat);
-  if (serie) return <SerieFaite ids={serie} onPlusTard={retourner} />;
+  if (creees) return <AjoutFait creees={creees} onPlusTard={retourner} />;
   if (!lues) {
     return (
       <Ecran sansOnglets retour={<BoutonNavigation icone="close" texte={t('commun.annuler')} onPress={retourner} />}>
@@ -46,18 +47,18 @@ export default function AjouterBatteries() {
   if (lisible) return <Redirect href={lienBatterie(lisible.id)} />;
   const illisible = lues.illisibles.find((batterie) => batterie.code === etiquette);
   if (illisible) return <Redirect href={lienEtat(illisible.id)} />;
-  return <Ajout batteries={lues} etiquette={etiquette} onFin={retourner} onSerie={setSerie} />;
+  return <Ajout batteries={lues} etiquette={etiquette} onFin={retourner} onCreees={setCreees} />;
 }
 
 interface Props {
   batteries: LectureBatteries;
   etiquette?: string;
   onFin: () => void;
-  /** Série enregistrée, avec les identifiants de ses batteries. */
-  onSerie: (ids: string[]) => void;
+  /** Batteries enregistrées, encore sans étiquette. */
+  onCreees: (batteries: Batterie[]) => void;
 }
 
-function Ajout({ batteries, etiquette, onFin, onSerie }: Props) {
+function Ajout({ batteries, etiquette, onFin, onCreees }: Props) {
   const { t } = useTranslation();
   const confirmer = useConfirmation();
   // Un brouillon par étiquette : un ajout déjà commencé n'est ni remplacé, ni mélangé.
@@ -76,7 +77,7 @@ function Ajout({ batteries, etiquette, onFin, onSerie }: Props) {
       onEnregistrer={async ({ modele, numeros }) => {
         const creees = await ajouterBatteries(await ouvrirDonnees(), modele, numeros, etiquette);
         return () => {
-          if (creees.length > 1) return onSerie(creees.map(({ id }) => id));
+          if (etiquette === undefined) return onCreees(creees);
           confirmer(t('bat.ajout.faite', { numero: numeroInsecable(creees[0].numero) }));
           onFin();
         };

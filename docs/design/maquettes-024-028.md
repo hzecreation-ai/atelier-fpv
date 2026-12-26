@@ -46,7 +46,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture,
 **Problème** : enregistrer 10 batteries identiques sans 10 saisies, et repérer tout de suite celle qu'il ne faut plus utiliser.
 
 ### Liste
-- Celle de `identite.md` §5.3 : une ligne par batterie, « Scanner » fixe en bas, `bat.avertissement.general` à la fin.
+- Celle de `identite.md` §5.3 : une ligne par batterie, « Scanner un QR code » fixe en bas (« Scanner » avant le ticket 061), `bat.avertissement.general` à la fin.
 - Tri : **état** (gonflée, à surveiller, bonne, retirée, puis le plus de cycles), **cycles** (le plus d'abord), **date d'achat** (la plus ancienne d'abord, sans date à la fin). Le dernier tri est gardé. Le badge « Gonflée » reste visible dans tous les tris.
 - Menu « … » : QR codes à imprimer (025), Marquer chargées et Marquer en stockage (027). Chaque entrée arrive avec son ticket.
 - **Lecteur d'écran** (PO, 2026-12-26) : ce qui est affiché sur la ligne est dit, dans l'ordre numéro, état, charge, nom, caractéristiques, cycles. L'état et la charge gardent leurs textes affichés, le nom est dit en entier. Une partie absente disparaît avec sa virgule.
@@ -60,7 +60,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture,
 - Prix et poids : ceux **d'une seule** batterie, le libellé le dit.
 - **« Effacer la date »** (PO, 2026-12-26) : sous « Date d'achat », seulement si une date est choisie, même refusée. Vide la date sans confirmation.
 - Numéro déjà pris : avertissement orange sous le champ, le bouton marche.
-- Série enregistrée en une fois : toutes ou aucune. Écran suivant : « Créer la planche » ou « Plus tard ». Pour une seule batterie : retour à la liste avec une confirmation.
+- Série enregistrée en une fois : toutes ou aucune. Écran suivant : « Créer la planche » ou « Plus tard ». Pour une seule batterie : le même écran au singulier (§12, ticket 061), sauf si elle vient d'une étiquette scannée : retour à la liste avec une confirmation.
 - Saisie en cours retrouvée si l'appli se ferme, comme au ticket 014.
 
 ### Changer l'état
@@ -71,7 +71,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture,
 - « Retirée » choisie : `bat.scan.retiree.resume` dessous, en entier, avec la mise au rebut.
 
 ### Fiche ouverte depuis la liste
-La même que la fiche scannée (§5), puis « Cette batterie » : État, Résistance interne (028), Caractéristiques. Menu « … » : Modifier, Supprimer.
+La même que la fiche scannée (§5), puis « Cette batterie » : État, Résistance interne (028), Caractéristiques. Menu « … » : Imprimer son QR code (§12, ticket 061 ; absent si elle est gonflée ou retirée), Modifier, Supprimer.
 - Renuméroter : `bat.modifier.numero_aide`. Le QR code reste valable.
 - Caractéristiques : le type de batterie y figure toujours, « Je ne sais pas » compris. S'il est connu, il suit aussi « 6S · 1 300 mAh · 160C » en tête de fiche.
 - Supprimer : question (`bat.supprimer.question_gonflee` si elle est gonflée), puis effacement. Si la batterie a des cycles ou des mesures, rien n'est effacé et l'appli propose « Retirée », sauf si elle l'est déjà. Gonflée : `bat.supprimer.refusee_aide_gonflee`, pour ne pas la pousser trop tôt vers « Retirée » (PO, 2026-12-26).
@@ -104,7 +104,7 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 **Problème** : passer d'une série de batteries à des étiquettes collées, sans code illisible.
 
 ### Écran
-- **Choix** : liste à cocher. Après une série, ses batteries sont cochées ; sinon rien ne l'est, « Tout choisir » est en haut. Gonflées et retirées n'y sont pas : `bat.liste.masquees.info`. État illisible non plus : `bat.lot.illisibles`.
+- **Choix** : liste à cocher. Après un ajout, ou depuis le menu d'une fiche (061), les batteries concernées sont cochées ; sinon rien ne l'est, « Tout choisir » est en haut. Gonflées et retirées n'y sont pas : `bat.liste.masquees.info`. État illisible non plus : `bat.lot.illisibles`.
 - **Aperçu** de la page, nombre de codes et de pages, consigne d'impression, consigne de découpe (`bat.planche.decoupe`), « Partager le PDF » (principal), « Imprimer » (secondaire).
 
 ### Étiquette et page, en millimètres
@@ -311,7 +311,9 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.chimie.aide` | sous les choix (PO) | Il est écrit sur l'étiquette ou sur la fiche du fabricant. Dans le doute, laisse « Je ne sais pas ». |
 | `bat.ajout.prix` / `.poids` | champs | Prix d'une seule batterie / Poids d'une seule batterie |
 | `bat.ajout.enregistrer` | bouton | Enregistrer la batterie / Enregistrer les {n} batteries |
-| `bat.ajout.faite` | confirmation, une | Batterie {numero} ajoutée |
+| `bat.ajout.faite` | titre de l'écran après une seule batterie (061) ; confirmation si elle vient d'une étiquette scannée | Batterie {numero} ajoutée |
+| `bat.ajout.une_suite` | dessous (PO, 2026-12-26, 061) | Colle son QR code dessus pour la retrouver en la scannant. |
+| `bat.ajout.creer_qr` | bouton principal (PO, 2026-12-26, 061) | Créer son QR code |
 | `bat.ajout.serie_faite` | écran après une série | {n} batteries ajoutées |
 | `bat.ajout.serie_suite` | dessous | Colle un QR code sur chacune pour la retrouver en la scannant. |
 | `bat.ajout.creer_planche` / `.plus_tard` | boutons | Créer la planche / Plus tard |
@@ -327,6 +329,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.fiche.caracteristiques` | ligne | Caractéristiques |
 | `bat.fiche.menu.a11y` | bouton « … » de la fiche (PO, 2026-12-26) | Autres actions sur cette batterie |
 | `bat.fiche.charge_gonflee.aide` | sous la mention de charge, gonflée encore chargée (PO, 2026-12-26) | Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant. |
+| `bat.fiche.imprimer_qr` | menu de la fiche, première ligne (061, à relire par le PO) | Imprimer son QR code |
 | `bat.modifier` / `bat.supprimer` | menu | Modifier / Supprimer |
 | `bat.modifier.numero_aide` | sous le numéro changé | Le QR code reste valable, mais le numéro imprimé dessus ne change pas. |
 | `bat.supprimer.question` | confirmation | Supprimer la batterie {numero} ? C'est définitif. |
@@ -544,3 +547,44 @@ Sections 1 à 10 déjà à jour ; les textes exacts sont au §8.3.
 | Chargée, sans date fiable | Nouvelle aide |
 | Résistance, et sa copie terrain | `bat.ri.limite` sous la valeur, nouvelle `bat.ri.aide` ; extrait « gonflée » sans bouton |
 | À valider, choix 3 | Reprendre l'argument et l'autre option du §9 (B3) |
+
+## 12. Expliquer les QR codes (061, 2026-12-26)
+
+État : **à valider par le porteur**. Planche : `docs/design/maquettes-061.html`, l'actuel et le nouveau côte à côte. Textes et comportement : `docs/tickets/061-expliquer-qr.md`.
+
+**Problème** : le porteur, premier utilisateur, ne savait pas ce qu'était « le scanner », ni que l'appli crée le QR code.
+
+**Dans tous les nouveaux textes**, « QR code » s'écrit avec une espace insécable : jamais « QR » au bout d'une ligne et « code » sur la suivante.
+
+### Liste vide
+- Même disposition. Seul `bat.liste.vide` s'allonge.
+- Police × 1,3 et plus : « Ajouter » est déjà fixe en bas, donc toujours visible ; la phrase défile au-dessus. À 320 × 640 et police × 2, la partie sur le QR code demande de défiler : accepté, l'écran après l'ajout le redit.
+
+### Bouton « Scanner un QR code »
+- 320, police × 2 : deux lignes, « Scanner un » puis « QR code ». Bouton de 112 au lieu de 64. Calcul à 640 de haut : barre du haut 118, bouton et marges 140, onglets 76 ; il reste environ 306 pour la liste, contre 354.
+- **Accepté** : « Tri » et « Ajouter », puis le numéro, les caractéristiques et l'état de la première batterie restent visibles. Le bouton reste fixe et garde son icône : c'est le geste du terrain. Enlever l'icône ne suffirait pas à tenir sur une ligne.
+- Avec l'avis « Rappels coupés » en tête, la première batterie passe sous l'écran. C'était déjà le cas avec « Scanner ».
+- Lecteur d'écran : le texte affiché.
+
+### Après l'ajout d'une seule batterie
+- En haut : `bat.ajout.faite` en titre, `bat.ajout.une_suite` dessous.
+- **Fixes en bas** (`pied`), à 12 l'un de l'autre : `bat.ajout.creer_qr`, principal, puis `bat.ajout.plus_tard`, bouton **secondaire** de 56 en pleine largeur, et non un lien. On ajoute souvent plusieurs batteries à la suite : le bouton qui revient à la liste est le plus près du pouce.
+- Les deux boutons ignorent les appuis pendant la première seconde (`DELAI_DOUBLE_APPUI_MS`) : l'écran s'ouvre sous le doigt qui vient d'enregistrer.
+- Numéro long : le titre passe à la ligne, en entier.
+- Pas de bouton retour en haut ; le retour du téléphone fait comme « Plus tard ».
+- Après une **série**, l'écran ne change pas (décision du PO). Recommandation : lui donner la même disposition, pour que les deux écrans jumeaux se ressemblent.
+
+### Menu « … » de la fiche
+- Première ligne : `bat.fiche.imprimer_qr`. « Supprimer » reste la dernière.
+- « Imprimer » et non « Créer » : le code d'une batterie existe déjà et ne change jamais. Une étiquette réimprimée vaut l'ancienne.
+- Ouvre `lienPlanche([id])` en passant par `quitter`, comme « Modifier » : une saisie en cours est enregistrée. Le retour mène à la fiche.
+- Gonflée ou retirée : ligne absente. État illisible : la fiche ne s'ouvre pas.
+
+**Critères d'acceptation, en plus de la fiche**
+- [ ] 320 × 640, police × 2, nuit et terrain : « Scanner un QR code » en entier sur deux lignes, avec le numéro et l'état de la première batterie visibles.
+- [ ] « QR » et « code » ne sont jamais séparés, à 320, 360 et 412, police × 1, × 1,3, × 1,5 et × 2.
+- [ ] 320 × 640, police × 2, numéro long : « Créer son QR code » et « Plus tard » visibles sans défiler.
+- [ ] Double appui sur « Enregistrer la batterie » : l'écran après l'ajout reste affiché.
+- [ ] Menu d'une batterie bonne ou à surveiller : trois lignes. Gonflée ou retirée : deux lignes.
+
+**Non vérifié** : rendu de la planche dans un navigateur, et tout essai sur appareil. Les hauteurs sont calculées.

@@ -40,6 +40,7 @@ const TEXTES_D_ECRAN = [
   'bat.fiche.cycles',
   'bat.fiche.dernier_cycle',
   'bat.fiche.dernier_cycle_aujourdhui',
+  'bat.fiche.imprimer_qr',
   'bat.fiche.dernier_cycle_hier',
   'bat.fiche.duree',
   'bat.fiche.duree.erreur',

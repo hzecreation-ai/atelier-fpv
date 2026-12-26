@@ -380,9 +380,9 @@
     },
     "liste": {
       "titre": "Batteries",
-      "scanner": "Scanner",
+      "scanner": "Scanner un QR code",
       "menu.a11y": "Autres actions sur tes batteries",
-      "vide": "Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état.",
+      "vide": "Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état. Tu pourras ensuite imprimer un QR code à coller dessus, puis le scanner au retour du vol.",
       "erreur": "Impossible d'afficher tes batteries. Réessaie.",
       "tri": {
         "etat": "Tri : état",
@@ -432,6 +432,8 @@
       "enregistrer_one": "Enregistrer la batterie",
       "enregistrer_other": "Enregistrer les {{n}} batteries",
       "faite": "Batterie {{numero}} ajoutée",
+      "une_suite": "Colle son QR code dessus pour la retrouver en la scannant.",
+      "creer_qr": "Créer son QR code",
       "serie_faite": "{{n}} batteries ajoutées",
       "serie_suite": "Colle un QR code sur chacune pour la retrouver en la scannant.",
       "creer_planche": "Créer la planche",
@@ -608,6 +610,7 @@
       "caracteristiques": "Caractéristiques",
       "cycles": "Cycles",
       "menu.a11y": "Autres actions sur cette batterie",
+      "imprimer_qr": "Imprimer son QR code",
       "charge_sans_date.aide": "L'appli ne sait pas depuis quand : l'heure du téléphone a pu être fausse, ou la charge est très ancienne. Vérifie sa tension et regarde si elle a gonflé. Si elle est pleine, pas gonflée, et que tu ne voles pas bientôt, mets-la en stockage.",
       "charge_gonflee.aide": "Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant.",
       "dernier_cycle": "Dernier cycle : {{date}}",

@@ -118,7 +118,7 @@ describe('hauteur du bouton fixe', () => {
     await dire('Fait');
     expect(bas()).toBe(80);
     await fireEvent.press(screen.getByRole('tab', { name: 'Batteries' }));
-    await mesurerPied('Scanner', 200);
+    await mesurerPied('Scanner un QR code', 200);
     await dire('Fait');
     expect(bas()).toBe(80);
     // Un écran plein ouvert depuis l'onglet ne garde rien de la liste.
