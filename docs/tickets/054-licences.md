@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a en revue** (auteurs manquants ajoutés après la QA rouge, 2026-12-26), **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
+- Statut : **054a revue + QA verte** (seconde passe, 2026-12-26), un point à trancher avant distribution, **Non vérifié sur appareil** ; 054b à faire. Avis de l'architecte et textes du PO du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -259,6 +259,16 @@ Faite sur les 1 651 fichiers de paquets embarqués, d'après les cartes des deux
 
 ### Suites données par le développeur (2026-12-26)
 Remarques 1, 2 et 3 traitées. Six autres fichiers repris ont été trouvés et affichés : voir « Recherche manuelle complète ». `licences.json` : 70 paquets, 2 polices, 64 textes. À revoir : ces six ajouts, et les cas « à confirmer par l'architecte ».
+
+### Seconde passe de la QA, ciblée (2026-12-26)
+**Verdict : vert pour la fusion. Un doute à trancher par l'architecte avant toute distribution.**
+
+- **Sept ajouts** : fichier embarqué, repère présent, mention relue à la source, texte MIT complet, bonne page.
+- **Les trois sans origine écrite** : la ressemblance est réelle. `bytesToUuid.js` : même code et mêmes commentaires que `uuid` 3.4.0. `useSyncExternalStoreWithSelector.js` : mêmes noms, même ordre et mêmes commentaires que React. `useLatestCallback.js` : même commentaire et même corps que `use-latest-callback`, avec une liste de dépendances en plus.
+- **Cas écartés, d'accord pour quatre** : expressions de `zod` (nom d'hôte ; courriel, émojis, base64, téléphone), `void-elements`, `escapeStringRegexp.js`. Une ligne chacun, ou une liste fixée par la norme. L'origine et la licence de l'expression d'emailregex.com n'ont pas été recherchées.
+- **Doute réel : `_interop_require_wildcard`**. Une quarantaine de lignes, dans 105 fichiers embarqués d'`expo-router`. Même code que l'outil de compilation SWC (Apache 2.0, « Copyright 2024 SWC contributors »), très proche de celui de Babel 7.23 (MIT). C'est le même cas que PEG.js et Peggy, qui sont affichés : du code recopié par un générateur. Avis de la QA : l'afficher aussi, ou écrire pourquoi la règle diffère.
+- **Page `expo-sqlite`** : un paragraphe par ligne, vérifié sur le texte et par le test, sans nouvelle capture.
+- Export, `licences:verifier` (70 paquets, 2 polices, 64 textes), types et lint verts. Tests ciblés : 8 suites, 290 tests verts. Suite complète non rejouée, à lancer sur `develop` après la fusion.
 
 ## Hors périmètre
 Ce que ML Kit envoie, déclaration du Play Store, politique de confidentialité, essai sans autorisation Internet : ticket 059. Parties natives iPhone : premier build iOS.
