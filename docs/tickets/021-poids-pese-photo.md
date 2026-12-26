@@ -119,6 +119,13 @@ Plusieurs photos, recadrage à la main, peser avec la batterie, historique des p
 - **Ne pas promettre « sans position » à l'écran** avant l'essai avec une vraie photo.
 - **Suite** : nommer les photos perdues avant un import, fiche 053.
 
+**Réunion avec le 022 (2026-12-26)**
+- Remplacer, choisir, ajouter ou retirer une pièce fait passer la pesée « À vérifier » ; « Annuler » la remet comme avant. La batterie prévue et « Corriger ici » n'y touchent pas.
+- `lireFiche` (022) rend aussi l'avis de pesée. Fiche : photo, poids, pièces, notes, puis historique.
+- Suppression, sauvegarde et import gardent ou effacent ensemble photo, pesée et historique.
+- Tests : `tests/ui/quads-pesee-remplacement`, 6 contre-épreuves détectées. Tests ciblés : 58 suites, 1 869 tests verts, types et lint verts. **Suite complète à relancer** par la QA sur la version réunie.
+- Tests du 022 adaptés : le poids calculé se lit « Calculé, 494,2 g, estimation ».
+
 **Tests** : `tests/domaine/pesee`, `tests/photos/*`, `tests/ui/quads-pesee`, `tests/ui/quads-photo`, plus export et import dans `tests/ui/sauvegarde` et `import-sauvegarde`. Suite complète, avant les réponses du PO : 193 suites, 7 841 tests verts. Après : tests ciblés (26 suites, 1 023 tests), types et lint verts, 8 contre-épreuves de plus détectées ; suite complète à relancer. Types, lint, expo-doctor (20/20) et export Android + iOS verts. 31 contre-épreuves, toutes détectées. Tests existants adaptés : `quads.test` et `quads-revue.test` (le poids se lit « Calculé, 494,2 g, estimation »), `import-sauvegarde` (la photo est maintenant gardée).
 
 **Non vérifié sur appareil** : appareil photo, galerie, refus d'autorisation, orientation d'une vraie photo, poids réel d'une copie (environ 200 Ko, estimation), clavier ouvert. iPhone : jamais essayé.

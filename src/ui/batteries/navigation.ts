@@ -14,4 +14,6 @@ export const lienBatterieScannee = (id: string) => ({ pathname: '/batteries/[id]
 /** Nouvelle batterie pour une étiquette déjà collée. */
 export const lienAjouterEtiquette = (code: string) => ({ pathname: '/batteries/ajouter', params: { code } }) as const;
 export const lienEtat = (id: string) => ({ pathname: '/batteries/[id]/etat', params: { id } }) as const;
+export const lienResistance = (id: string) => ({ pathname: '/batteries/[id]/resistance', params: { id } }) as const;
+export const lienAjouterMesure = (id: string) => ({ pathname: '/batteries/[id]/resistance/ajouter', params: { id } }) as const;
 export const lienModifierBatterie = (id: string) => ({ pathname: '/batteries/[id]/modifier', params: { id } }) as const;

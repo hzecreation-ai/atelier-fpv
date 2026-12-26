@@ -131,6 +131,19 @@ export const CASE = { cote: 28, rayon: 8, contour: 2 } as const;
 /** Aperçu de la planche de QR codes : du papier et de l'encre, dans les deux thèmes. */
 export const APERCU_PLANCHE = { largeur: 150, papier: '#FFFFFF', encre: '#000000' } as const;
 
+/** Courbe des mesures de résistance (planche 028), dans un cadre de 320 × 110 étiré à la largeur de l'écran. */
+export const COURBE = {
+  largeur: 320,
+  hauteur: 110,
+  axe: { y: 100, marge: 4, trait: 1.5 },
+  /** Place de la plus grande valeur, comptée depuis le haut. */
+  haut: 10,
+  marge: 12,
+  trait: 2.5,
+  /** Au-delà de `nombreMax` mesures, de gros points se toucheraient et cacheraient le tracé. */
+  point: { rayon: 5, petit: 2.5, nombreMax: 12 },
+} as const;
+
 /** Derrière une question posée par-dessus l'écran, dans les deux thèmes. */
 export const VOILE = 'rgba(0, 0, 0, 0.6)';
 

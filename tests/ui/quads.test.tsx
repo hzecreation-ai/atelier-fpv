@@ -419,7 +419,7 @@ describe('fiche', () => {
     await ouvrirFiche(quad.id);
     expect(screen.getByText('1 pièce illisible')).toBeTruthy();
     expect(screen.getByText(textes.pieces['illisibles.aide_one'])).toBeTruthy();
-    expect(lectures().filter((l) => l.endsWith(`, ${textes.piece.illisible}`))).toHaveLength(1);
+    expect(lectures().filter((l) => l.endsWith(`, ${textes.piece.illisible}, Remplacer`))).toHaveLength(1);
     expect(lectures()).toContain('Moteurs, XING2 2207 1855KV, 4 × 31,6 grammes');
     expect(lectures().filter((l) => /^(Poids|Calculé|Prix)/.test(l))).toEqual([
       'Calculé, Donnée manquante', 'Calculé avec la batterie prévue, Donnée manquante', 'Prix des pièces, Donnée manquante',
@@ -434,14 +434,14 @@ describe('fiche', () => {
     await ouvrirEcran('/atelier');
   };
 
-  it('deux pièces illisibles : accordé, et rien d’impossible n’est demandé', async () => {
+  it('deux pièces illisibles : accordé, et l’action demandée est là', async () => {
     const quad = await valider(await creer('A', FREESTYLE));
     await screen.unmount();
     for (const role of ['esc', 'vtx'] as const) await abimer(quad.id, role);
     await ouvrirFiche(quad.id);
     expect(screen.getByText('2 pièces illisibles')).toBeTruthy();
-    expect(screen.getByText('Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés.')).toBeTruthy();
-    absent(/Remplace/);
+    expect(screen.getByText('Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-les pour les retrouver.')).toBeTruthy();
+    expect(screen.getAllByText('Remplacer')).toHaveLength(2);
   });
 
   it('divers à la copie vide, laissée par une sauvegarde : illisible, donc aucun total', async () => {
@@ -449,7 +449,7 @@ describe('fiche', () => {
     await screen.unmount();
     await donnees.base.executer("UPDATE quad_piece SET instantane = '{}' WHERE role = 'divers'");
     await ouvrirFiche(quad.id);
-    expect(lectures()).toContain('Divers, Pièce illisible');
+    expect(lectures()).toContain('Divers, Pièce illisible, Remplacer');
     expect(lectures().filter((l) => /^(Poids|Calculé|Prix)/.test(l) && !l.includes('Donnée manquante'))).toEqual([]);
   });
 

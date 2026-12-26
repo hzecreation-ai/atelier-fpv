@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { ouvrirDonnees } from '@/donnees/ouverture';
+import { demonter } from '@/quads/changements';
 import { useEcriture } from '@/ui/builds/useBuild';
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
@@ -16,13 +18,15 @@ import { Texte } from '@/ui/composants/Texte';
 import { useConfirmation } from '@/ui/Confirmation';
 import { lireDateEnBase } from '@/ui/nombres';
 import { preparerFiche, texteConstruit } from '@/ui/quads/fiche';
+import { ListeMontee } from '@/ui/quads/ListeMontee';
 import { MenuQuad } from '@/ui/quads/MenuQuad';
 import { lienNotes, LISTE_QUADS } from '@/ui/quads/navigation';
 import { PhotoQuad } from '@/ui/quads/PhotoQuad';
 import { PoidsQuad } from '@/ui/quads/PoidsQuad';
-import { lireQuad, modifierQuad, supprimerQuad, type QuadAvecPieces } from '@/ui/quads/quads';
-import { RangMonte } from '@/ui/quads/RangMonte';
+import { lireFiche, modifierQuad, supprimerQuad, type FicheLue } from '@/ui/quads/quads';
+import { SectionHistorique } from '@/ui/quads/SectionHistorique';
 import { PoidsAvecBatterie, PrixPieces } from '@/ui/quads/Totaux';
+import { useDireChangement } from '@/ui/quads/useGestesQuad';
 import { useLecture } from '@/ui/quads/useLecture';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
@@ -32,7 +36,7 @@ export default function FicheQuad() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const retourner = useRetour(LISTE_QUADS);
-  const { etat, relire } = useLecture(useCallback(() => lireQuad(id), [id]));
+  const { etat, relire } = useLecture(useCallback(() => lireFiche(id), [id]));
   const retour = <BoutonNavigation icone="chevron-left" texte={t('atelier.liste.titre')} onPress={retourner} />;
   if (typeof etat !== 'object') {
     return (
@@ -46,18 +50,19 @@ export default function FicheQuad() {
   return <Contenu {...etat.lu} retour={retour} relire={relire} />;
 }
 
-interface Props extends QuadAvecPieces {
+interface Props extends FicheLue {
   retour: ReactNode;
   relire: () => Promise<void>;
 }
 
-function Contenu({ quad, lecture, peseeAVerifier, retour, relire }: Props) {
+function Contenu({ quad, lecture, peseeAVerifier, historique, retour, relire }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const encoreOuvert = useEncoreOuvert();
   const { echec, ecrire } = useEcriture();
+  const dire = useDireChangement();
   /** Dernière écriture tentée : son échec a son propre texte. */
-  const [geste, setGeste] = useState<'renommer' | 'supprimer'>();
+  const [geste, setGeste] = useState<'renommer' | 'supprimer' | 'retirer'>();
   /** Nom en cours de saisie. */
   const [saisieNom, setSaisieNom] = useState<string>();
   const { id, nom, notes } = quad;
@@ -155,9 +160,18 @@ function Contenu({ quad, lecture, peseeAVerifier, retour, relire }: Props) {
             <Texte>{t('quad.pieces.illisibles.aide', { count: illisibles })}</Texte>
           </View>
         )}
-        {pieces.map((rang, index) => (
-          <RangMonte key={rang.cle} rang={rang} filet={index > 0} />
-        ))}
+        <ListeMontee
+          id={id}
+          pieces={pieces}
+          onRetirer={({ cle, role }) => {
+            setGeste('retirer');
+            void ecrire(async () => {
+              const changement = await demonter(await ouvrirDonnees(), cle, role);
+              await relire();
+              dire(changement);
+            });
+          }}
+        />
       </View>
       <View style={styles.entete}>
         <TitreSection texte={t('quad.notes.titre')} />
@@ -168,6 +182,7 @@ function Contenu({ quad, lecture, peseeAVerifier, retour, relire }: Props) {
           onPress={() => router.push(lienNotes(id))}
         />
       </View>
+      <SectionHistorique id={id} historique={historique} />
     </Ecran>
   );
 }
