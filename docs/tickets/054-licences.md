@@ -23,7 +23,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 | `licences.groupe.android` | titre de groupe, Android seulement (054b) | Parties Android |
 | `licences.ligne` | sous un nom, dans la liste et sur la page du texte | Version {{version}} · {{licence}} |
 | `licences.ligne.a11y` | lecteur d'écran, rang de la liste | {{nom}}, version {{version}}, licence {{licence}} |
-| `licences.origine` | page du texte, au-dessus du texte complet | Texte d'origine, en anglais. |
+| `licences.origine` | page du texte, au-dessus du texte complet | Texte en anglais, non traduit. |
 | `licences.sans_copyright` | sous `licences.origine`, seulement si l'auteur n'en donne pas | Mention de copyright non fournie par l'auteur. |
 | `licences.conditions_google` | valeur de {{licence}} pour ML Kit (054b) | Conditions de Google |
 
@@ -140,7 +140,7 @@ L'export retire les commentaires, mais la licence demande de garder la mention. 
 
 Limites de cette décision : les pages Stack Overflow n'ont pas pu être lues, et « trop court pour être protégé » est une appréciation juridique, pas un fait.
 
-**À voir par le PO** : « Texte d'origine, en anglais. » n'est pas exact pour l'extrait d'`expo-sqlite`, écrit par nous. La phrase n'a pas été changée.
+**Texte changé** (décision du chef de projet, 2026-12-26) : `licences.origine` devient « Texte en anglais, non traduit. » au lieu de « Texte d'origine, en anglais. », inexact pour l'extrait d'`expo-sqlite`, écrit par nous.
 
 ### Comment tester
 - `npm run licences` : `licences.json` ne change pas. `npm run licences:publication` : échoue, c'est voulu.

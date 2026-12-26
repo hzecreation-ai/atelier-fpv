@@ -29,7 +29,7 @@ De haut en bas : retour « À propos », titre, une phrase, puis les groupes.
 
 ## 3. Le texte d'une licence
 
-De haut en bas : retour « Licences », nom, version et licence, phrase « texte d'origine », filet, texte complet.
+De haut en bas : retour « Licences », nom, version et licence, phrase « Texte en anglais, non traduit. », filet, texte complet.
 
 - **Nom en `titreSection`**, pas en `titre` : un nom de paquet long serait coupé en plein mot dès la police agrandie.
 - **Texte** : `petit` (15), en `texte`, aligné à gauche, dans la police de l'appli. Il n'est jamais replié ni limité en lignes.
@@ -64,7 +64,7 @@ De haut en bas : retour « Licences », nom, version et licence, phrase « texte
 | Groupes | Police et icônes / Bibliothèques / Parties Android | PO, fiche 059 |
 | Sous un nom | Version {version} · {licence} | proposition |
 | Lecteur d'écran, rang | {nom}, version {version}, licence {licence} | proposition |
-| Page du texte | Texte d'origine, en anglais. | proposition |
+| Page du texte | Texte en anglais, non traduit. | proposition |
 | « À propos », ML Kit | Pour lire les QR codes, l'appli utilise ML Kit, un outil de Google. Il envoie à Google des informations techniques, comme le modèle du téléphone, la version de l'appli, la durée des lectures et un identifiant de cette installation. Selon Google, ni l'image ni le contenu du QR code ne sont envoyés. | PO, fiche 059 |
 
 Les noms, versions et textes de licence ne sont pas dans `fr.json`.

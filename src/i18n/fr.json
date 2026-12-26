@@ -1230,7 +1230,7 @@
     },
     "ligne": "Version {{version}} · {{licence}}",
     "ligne.a11y": "{{nom}}, version {{version}}, licence {{licence}}",
-    "origine": "Texte d'origine, en anglais.",
+    "origine": "Texte en anglais, non traduit.",
     "sans_copyright": "Mention de copyright non fournie par l'auteur."
   },
   "reglages": {
