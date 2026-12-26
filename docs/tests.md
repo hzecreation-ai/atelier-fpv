@@ -121,6 +121,7 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 |---|---|
 | `tests/quads/quads.test.ts` | copie entière, corrections comprises, puis figée ; mêmes totaux que le build ; carte tout-en-un comptée une fois ; pièce introuvable dans chacun des 9 rôles : liste complète, aucun quad ; copies abîmées ; export puis import |
 | `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde puis import d'un quad abîmé : poids et prix jamais complets (BUG-013) |
+| `tests/quads/quads-lignes-perdues.test.ts` | ligne de quad écartée pour une quantité, une référence, un rôle ou une pièce ajoutée abîmés : perte dite ; poids jamais trop faible (`it.failing` du BUG-014) |
 
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
