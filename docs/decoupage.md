@@ -172,7 +172,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 - US : CAL-6. Dépend de : 016 ; de préférence après 017 (bande « Compatibilité »). Fiche : `docs/tickets/018-comparer-builds.md`.
 
 **019 — Rendre visible le calculateur** (S) — Écran : oui
-- But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018.
+- But : essai complet sur téléphone, interrupteur activé. Dépend de : 016, 017, 018. Fiche : `docs/tickets/019-calculateur-visible.md`.
 
 ### Étape 5 — Atelier (parent P2)
 
@@ -204,7 +204,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **053 — Nommer les photos perdues avant un import** (S) — Écran : oui (une ligne) — **Priorité basse**
 - US : sauvegarde. Dépend de : 021, 031d. Fiche : `docs/tickets/053-photos-perdues-import.md`.
 
-**023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
+**023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022. Fiche : `docs/tickets/023-atelier-visible.md`.
 - Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 
 ### Étapes 6 à 8 — Batteries (parent P3)
@@ -248,7 +248,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **BUG-030 — Saisie perdue quand une relecture échoue au retour dans l'appli** (S) — Écran : oui (un avis)
 - Dépend de : 029. Fiche : `docs/tickets/BUG-030-saisie-perdue-relecture.md`.
 
-**030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
+**030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029. Fiche : `docs/tickets/030-batteries-visibles.md`.
 
 ### Étape 9 — Sauvegarde
 

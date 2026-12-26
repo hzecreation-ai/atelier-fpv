@@ -844,7 +844,9 @@
       "autres": "Autres valeurs",
       "enregistrer": "Enregistrer la correction",
       "effet_one": "Utilisée dans {{count, number}} build : ses calculs suivront. Tes fiches quad ne changent pas.",
-      "effet_other": "Utilisée dans {{count, number}} builds : leurs calculs suivront. Tes fiches quad ne changent pas."
+      "effet_other": "Utilisée dans {{count, number}} builds : leurs calculs suivront. Tes fiches quad ne changent pas.",
+      "effet_sans_quad_one": "Utilisée dans {{count, number}} build : ses calculs suivront.",
+      "effet_sans_quad_other": "Utilisée dans {{count, number}} builds : leurs calculs suivront."
     },
     "brouillon": "Ta saisie a été retrouvée. Termine-la ou annule-la.",
     "abandon": "Abandonner tes saisies ?",
@@ -852,6 +854,7 @@
     "abandon.non": "Continuer la saisie",
     "retirer": "Retirer de mes pièces",
     "retirer.aide": "Elle ne sera plus proposée. Les builds et les quads qui l'utilisent la gardent.",
+    "retirer.aide_sans_quad": "Elle ne sera plus proposée. Les builds qui l'utilisent la gardent.",
     "retiree": "Pièce retirée",
     "correction_ignoree": "Les caractéristiques que tu as corrigées ne peuvent pas être utilisées : l'appli prend celles du catalogue. Ton poids et ton prix, si tu les as changés, sont gardés.",
     "correction_ignoree.aide": "Les caractéristiques que tu avais corrigées ne peuvent pas être utilisées : celles du catalogue sont affichées. Entre à nouveau tes valeurs si besoin. Enregistrer efface les anciennes."
@@ -976,7 +979,8 @@
       "a11y": "Autres actions sur ce build"
     },
     "supprimer": {
-      "question": "Supprimer « {{nom}} » ? C'est définitif. Tes fiches quad ne changent pas."
+      "question": "Supprimer « {{nom}} » ? C'est définitif. Tes fiches quad ne changent pas.",
+      "question_sans_quad": "Supprimer « {{nom}} » ? C'est définitif."
     }
   },
   "atelier": {
@@ -1048,6 +1052,7 @@
       "choisir": "Choisir une photo",
       "retirer": "Retirer la photo",
       "aide": "L'appli garde sa propre copie, sur ton téléphone. Elle est ajoutée au fichier quand tu fais une sauvegarde.",
+      "aide_sans_sauvegarde": "L'appli garde sa propre copie, sur ton téléphone.",
       "retiree": "Photo retirée",
       "annuler_echec": "La photo n'a pas pu être remise. Réessaie.",
       "introuvable": "Photo introuvable",
@@ -1140,7 +1145,7 @@
       "meme_s": "{{s}}S, comme la batterie prévue",
       "autres": "Autres",
       "deja": "Déjà sur ce quad",
-      "deja_aide": "Tu peux seulement les enlever.",
+      "deja_aide": "Gonflées, retirées ou à l'état inconnu : tu peux seulement les enlever de ce quad.",
       "autre_s": "{{s}}S, alors que la batterie prévue est en {{prevu}}S.",
       "controle": "Ici, l'appli ne contrôle que le nombre d'éléments (S).",
       "etat_inconnu": "État inconnu. Ouvre sa fiche et choisis son état avant de l'utiliser.",
@@ -1158,6 +1163,7 @@
     },
     "supprimer": {
       "question": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds et tes batteries restent. Les cycles faits avec ce quad comptent toujours, mais sans son nom.",
+      "question_sans_batterie": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds restent.",
       "echec": "Suppression impossible. La fiche de « {{nom}} » est toujours là. Réessaie."
     }
   },

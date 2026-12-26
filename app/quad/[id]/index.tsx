@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { estVisible } from '@/fonctions';
 import { demonter } from '@/quads/changements';
 import { useEcriture } from '@/ui/builds/useBuild';
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
@@ -179,7 +180,7 @@ function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, perime,
           }}
         />
       </View>
-      <SectionBatteries quad={quad} lecture={lecture} batteries={batteries} />
+      {estVisible('batteries') && <SectionBatteries quad={quad} lecture={lecture} batteries={batteries} />}
       <View style={styles.entete}>
         <TitreSection texte={t('quad.notes.titre')} />
         {notes !== null && <Texte>{notes}</Texte>}

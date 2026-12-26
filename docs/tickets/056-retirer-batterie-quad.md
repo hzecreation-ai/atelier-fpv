@@ -10,7 +10,7 @@ Depuis le 029, une gonflée, une retirée ou un état illisible n'est plus dans 
 Références : `docs/design/maquettes-020-022-029.md` §6 et §7 ; fiche 029.
 
 ## Règles (chef de projet, 2026-12-26)
-- Celles qui sont déjà sur ce quad forment un premier groupe, « Déjà sur ce quad », cochées, avec leur badge d'état. Sous le titre : « Tu peux seulement les enlever. » Groupe absent s'il est vide.
+- Celles qui sont déjà sur ce quad forment un premier groupe, « Déjà sur ce quad », cochées, avec leur badge d'état. Sous le titre : « Gonflées, retirées ou à l'état inconnu : tu peux seulement les enlever de ce quad. » Groupe absent s'il est vide.
 - Décochée, elle peut être recochée tant que l'écran est ouvert. Ensuite, elle n'est plus proposée.
 - Celle qui n'est pas sur ce quad reste absente et ne peut jamais être ajoutée, même si son état change écran ouvert ou si elle est associée ailleurs.
 - Si rien n'est touché, le lien reste. La batterie, ses cycles et ses autres quads ne changent pas.

@@ -142,5 +142,5 @@ Appareil Android, TalkBack, iPhone, CI (pas de dépôt distant). Captures faites
 
 ### Suites données (2026-12-26)
 - **I1** : corrigé. Texte retenu : « Un chiffre non publié reste « Donnée manquante » ; s'il est déduit, la fiche le dit. »
-- **M1** : laissé, le cas n'existe que dans une version diffusée sans le calculateur. À revoir au 019.
+- **M1** : laissé, le cas n'existe que dans une version diffusée sans le calculateur. Clos au 019 : le calculateur est visible.
 - **M2** : à vérifier à la source avant de remplir la déclaration de sécurité des données du Play Store, et avant toute publication.
