@@ -4,7 +4,7 @@
 
 - Taille : **plus de M**, à faire en deux sous-tickets — Écran : oui — US : BAT-1, BAT-4, BAT-7 (parent P3)
 - Dépend de : 009, 010, 012, 035, 037, **047** (colonne `batterie.chimie`). À passer avant 025 à 028.
-- Statut : 024a en revue ; 024b à faire
+- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b à faire
 
 | Sous-ticket | Contenu | Taille |
 |---|---|---|
@@ -138,3 +138,33 @@ Défauts trouvés sur les captures et corrigés : le texte d'une confirmation sa
 - TalkBack dit « 1 300 » « mille trois cents » ; sinon, lui donner le nombre sans espace.
 
 Non vérifié sur iPhone.
+
+## Revue + QA du 024a (2026-12-26)
+
+**Verdict : vert.** Chaque critère du 024a et chaque réponse du PO est vérifié. Code relu : 7ddc4a5, puis le complément (7d0be25), sur `qa/024a-batteries`. Restent la validation du rendu par le porteur et l'essai sur appareil.
+
+### Bloquant
+Aucun.
+
+### Important, corrigé dans la passe
+- **i1 : un test des rappels (027a) échouait sur la branche réunie.** `replanifierRappels` rend les batteries illisibles de `batteries.lister()`, qui portent maintenant leur numéro, leur code, leur charge et leurs cycles. Le test exigeait l'ancienne forme exacte. L'appli n'est pas en cause : deux attentes adaptées, le nombre de batteries illisibles reste contrôlé.
+
+### Mineur
+- **m1, corrigé** : `LigneBatterie.tsx` évitait une forme de pluriel « many » à 1 000 000. C'était inutile, i18next se rabat sur « other ». Protection et commentaire retirés, lecture inchangée.
+
+### Question au PO, pour le 024b
+- **Nombre d'éléments : « 1300 » est accepté sans rien dire**, par exemple une capacité tapée dans le mauvais champ. Le formulaire des pièces, lui, avertit d'une valeur inhabituelle. Défaut proposé : le même avertissement ici, sans bloquer, pour les éléments et la capacité.
+
+### Vérifié
+- **« Effacer la date »** : absente sans date, présente même si la date est refusée, message retiré, `NULL` pour toute la série, brouillon à jour, zone d'appui de 48 au moins, lue comme un bouton.
+- **Lecteur d'écran** : les quatre lectures du PO mot pour mot, « Gonflée : ne plus utiliser », nom long et nom contenant « , , » lus en entier.
+- **Illisible encore chargée** : mention affichée et lue entre l'état et la consigne, quatre dates essayées, aucun bouton ; non chargée, rien.
+- **Après une série** : retour à la liste avec la confirmation ; la suite est inscrite dans la fiche 025.
+- **Numéros** : 40 000 parcs tirés au hasard, aucun numéro proposé en double ni déjà pris.
+- **Version diffusée** : onglet et formulaire cachés.
+- **Contre-épreuves** : 26 modifications du code, 25 détectées. La 26e est la protection inutile de m1. Code restauré.
+- **Résultats, après les corrections** : 117 suites, 5 196 tests réussis (`--maxWorkers=2`) ; types, lint sans cache, expo-doctor (20/20) et export Android + iOS verts.
+
+### Non vérifié
+- Appareil : toute la liste « Non vérifié sur appareil » ci-dessus, dont le calendrier d'Android et TalkBack. iPhone : rien.
+- Captures des compléments : pas relues dans cette passe.
