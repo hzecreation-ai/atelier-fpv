@@ -172,7 +172,7 @@ Moteur XING2 2207 1855KV, hélice MCK 51466, batterie R-Line V3 6S 1050 mAh 120C
 
 ### Vérifications
 - Types et lint verts. Suite complète en 10 parts : 9 629 tests, 9 621 verts.
-- **8 échecs, sans lien avec ce ticket** : `charge-rappels.test.tsx` (7) et `charge-rappels-revue.test.tsx` (1). Les 8 mêmes échecs sortent avec le code de `develop` à la même heure. Cause probable, non prouvée : lancés à 21 h 18, après l'heure limite de rappel (21 h), qui reporte au lendemain. À rejouer en journée.
+- **8 échecs, sans lien avec ce ticket** : `charge-rappels.test.tsx` (7) et `charge-rappels-revue.test.tsx` (1). Les 8 mêmes échecs sortent avec le code de `develop` à la même heure. Ils dépendent de l'heure : lancés après 21 h, heure limite qui reporte le rappel au lendemain. Avec l'horloge réglée à 15 h, les 108 tests des deux fichiers sont verts. Tests à corriger dans une fiche à part.
 - Contre-épreuve : 13 défauts introduits un par un, chacun fait échouer un test.
 - Captures dans un navigateur, nuit et terrain, 412 et 320 police × 2 : fiche, fiche avec pièce illisible, résultats, build, validation. Rien de coupé ; le nom du quad défile dans son champ de saisie, comme avant.
 - Non lancés : `expo-doctor` et export Android + iOS (aucune dépendance changée).
