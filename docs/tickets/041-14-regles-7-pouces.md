@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **en revue** (2026-12-26, I1 corrigé) ; c à faire
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b : revue + QA **verte** (2026-12-26, I1 corrigé) ; c à faire
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -112,7 +112,7 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 |---|---|---|---|
 | Nominale (repli ; contrôle 5, côté **minimum**) | **3,6 V** | 3,7 V | [F] pour la cellule lue ; [P] pour toutes les Li-ion |
 | Seuil du rouge (contrôle 5, côté **maximum**) | **3,7 V** | 3,7 V | [P], précisé par le PO le 2026-12-26 (I1) |
-| Pleine (contrôle 5) | **4,2 V** | 4,2 V | idem |
+| Pleine (contrôle 5) | **4,2 V** | 4,2 V | [F] pour la cellule lue ; [P] pour toutes les Li-ion |
 | Fin de vol (contrôle 5 seulement) | **3,0 V** | 3,5 V | [P] |
 | Part de capacité utilisable | **80 %** | 80 % | [P], inchangée (H4) |
 
@@ -211,6 +211,16 @@ Règle confirmée par le PO. M1 accepté, rien de changé.
 - [x] Côté minimum et temps de vol inchangés ; les quatre tests désactivés sont activés.
 - Code : constante `TENSION_TROP_HAUTE_V`, lue seulement du côté maximum. Aucun texte ne change.
 - Vérifications, avec le catalogue 2026.12.22 : 5 358 804 résultats sans type, identiques à ceux du code de `develop` ; 140 suites, 6 198 tests réussis, aucun désactivé pour I1 ; types, lint, export Android et iOS verts. Contre-épreuve : sans la correction, les tests de l'ESC, du FC et du moteur échouent (celui du VTX non, orange dans les deux cas).
+
+### Relecture de la correction (2026-12-26)
+**Verdict : vert.** I1 levé, M1 accepté par le PO. Aucune nouvelle remarque.
+- **Règle** : 3,7 V côté maximum pour tous les types ; 3,6 V côté minimum et dans le repli seulement. Le calcul du temps de vol n'a pas changé depuis la première passe.
+- **Ma propre grille** (ESC, FC, VTX, moteur ; 1S à 12S ; 30 384 plages en volts) : sans type ou avec un type inconnu, 0 écart avec `develop`. En Li-ion, aucun « ok » nouveau, aucun niveau plus faible, et le même niveau partout quand seul le maximum est donné.
+- **Tests de I1** : les 4 sont activés et renforcés (niveau exact, maximum de 15 à 30 V, 6S sur 24 V).
+- **Documents** : `besoins.md`, `sources.md` et le code disent la même chose. Corrigé par la QA : le statut de la ligne « Pleine » de la fiche, « idem », renvoyait à la mauvaise ligne depuis l'ajout du seuil.
+- **Contre-épreuves** : 2 sur 2 détectées (3,6 V côté maximum, 3,7 V côté minimum), puis annulées.
+- **Résultats** : 140 suites, 6 198 tests réussis, aucun désactivé ni en échec ; types, lint, export Android et iOS verts.
+- **Non vérifié sur appareil** : rien de visible dans ce lot.
 
 ---
 
