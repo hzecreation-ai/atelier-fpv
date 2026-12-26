@@ -358,7 +358,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Batteries et VTX 2 à 3 pouces (ticket 041-12)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` | valeurs publiées et tailles annoncées des pièces ajoutées ou reclassées ; batterie sans taille annoncée : voisine nommée ; énergie de 95 à 185 Wh/kg ; « ok » en éléments seulement avec un moteur annoncé pour ce nombre de S ; KV et décharge jamais « ok » sans hélice |
+| `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` | valeurs publiées et tailles annoncées des pièces ajoutées ou reclassées ; batterie sans taille annoncée : voisine nommée ; énergie de 95 à 185 Wh/kg ; « ok » en éléments seulement avec un moteur annoncé pour ce nombre de S ; KV et décharge jamais « ok » sans hélice ; alerte avec un VTX en 5 V seulement |
+| `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries et les VTX |
 
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |
@@ -380,7 +381,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
-| `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries et le VTX A03 : filtre, résultats identiques à ceux d'avant ; A03 en alerte avec chaque batterie 1S, « ok » en 2S |
+| `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries annoncées pour 3 à 5 pouces : filtre, résultats identiques à ceux d'avant |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |

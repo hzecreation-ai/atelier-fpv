@@ -749,7 +749,7 @@
       "categorie": "vtx",
       "nom": "O4 Wide Air Unit",
       "marque": "DJI",
-      "classes": ["75mm"],
+      "classes": ["75mm", "2po"],
       "poids_g": 13.3,
       "caracteristiques": {
         "tension_min_v": 3.7,
@@ -973,7 +973,7 @@
       "categorie": "vtx",
       "nom": "A03 400mW",
       "marque": "BETAFPV",
-      "classes": ["5po", "3.5po", "3po", "65mm", "75mm"],
+      "classes": ["3.5po"],
       "poids_g": 4.9,
       "caracteristiques": {
         "tension_min_v": 7,
@@ -1202,7 +1202,7 @@
       "categorie": "vtx",
       "nom": "O4 Wide Air Unit Pro (avec caméra)",
       "marque": "Flywoo",
-      "classes": ["5po", "3.5po", "2po"],
+      "classes": ["5po", "3.5po"],
       "poids_g": 19,
       "caracteristiques": {
         "s_min": 2,

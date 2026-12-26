@@ -9,7 +9,7 @@
 13 moteurs classés seulement en 3,5 pouces ont une page qui annonce aussi d'autres tailles. Les compléter, d'après la réponse 1 du PO au 041-13. Tableaux de poussée : 041-18.
 
 ## Réalisation (2026-12-26)
-Seules les classes changent, dans `moteur.json`, puis `batterie.json` et `vtx.json` (voir « Plages incomplètes »). `versionCatalogue` inchangée. Aucun site contacté : copies de pages du 041-9.
+Seules les classes changent, dans `moteur.json`, puis `batterie.json` (voir « Plages incomplètes »). `versionCatalogue` inchangée. Aucun site contacté : copies de pages du 041-9.
 
 | Moteur | Classes (avant : 3,5) | Texte de la page |
 |---|---|---|
@@ -43,6 +43,14 @@ Condition du PO pour les sept T-Motor : un essai de **ce KV** en 3 pouces, en 3S
 - **2 pouces pour l'Aether 1404** : Rotorama écrit « smaller 2–4" drones », NewBeeDrone « 2.5 to 4-inch ». Seul le tableau du PO est appliqué.
 - **5 pouces pour l'Aether 2006** : retenu, mais la page le limite aux ultralégers en 4S. Le filtre ne montre pas cette nuance.
 
+### Recontrôle des versions (règle « Tableau de comparaison », 2026-12-26)
+**16 pièces relues** : les 13 moteurs et les 3 batteries. Aucune erreur, aucun tableau de comparaison entre produits. 12 sont sur une page qui décrit plusieurs versions :
+- **F1404, F1408-II, P1804** (7) : plage de la page, commune à tous les KV ; l'essai en 3 pouces est lu sous le nom de chaque KV.
+- **SPEEDX2 1404 3000KV** : bloc « SPEEDX2 1404 3000KV Motor », « 3 inch – 4 inch ». Le « 2 inch – 3 inch » de la même page est dans un autre bloc.
+- **ECO II 2004 3000KV** : ligne « 3000KV » ; les trois autres KV sont donnés pour 4 à 5 pouces.
+- **Aether 1404 4600KV** : la phrase nomme le 4600KV ; la page vend aussi un 3000KV.
+- **GEPRC 1100 4S et 6S** (2) : une phrase pour les deux.
+
 ## Contrôle avant / après
 - Données comparées à la branche de départ : 13 pièces changées, uniquement leur champ `classes`.
 - Chaque moteur essayé avec 3 hélices et 3 batteries (2S, 4S, 6S) : contrôles, rapport poussée/poids et temps de vol identiques avec les anciennes et les nouvelles classes. Donc aucun nouveau « ok ».
@@ -56,18 +64,14 @@ Vues au 041-12, complétées après la réponse du PO.
 | [Tattu R-Line V5 6S 1050](https://genstattu.com/tattu-r-line-version-5-0-1050mah-6s-22-2v-150c-lipo-battery-pack-with-xt60-plug/) | 3,5, 3 | « ideal match for 3 to 5-inch FPV drones » | 5 |
 | [GEPRC 4S LiHV 1100](https://geprc.com/product/geprc-1100mah-60c-100c-4-35v-lihv-battery-4s-6s/) | 3,5, 3 | « made for providing more power for 3-5 inch drone » | 5 |
 | GEPRC 6S LiHV 1100, même page | 3,5, 3 | même texte | 5 |
-| [BETAFPV A03 400mW](https://betafpv.com/products/a03-400mw-5-8g-vtx) | 3,5, 3 | « Compatible Drones » : « 3-5 inch Drones », « 65-85mm Whoop Drones » | 5, 65 mm et 75 mm |
 
 ### Réponse du PO (2026-12-26) [P]
-**Oui à tout** : les quatre pages écrivent ces tailles pour la pièce.
+**Oui pour les trois batteries** : leur page écrit ces tailles pour la pièce. Le VTX BETAFPV A03, d'abord accepté, est **retiré du ticket** après la QA du 041-12 : les tailles citées étaient dans les colonnes du M02 et du M03. Il reste en 3,5 pouces.
 - 5 pouces en 6S 1050 et 1100 mAh : courant en course et en freestyle léger (avis de métier, sans source citée). En 4S 1100 : plutôt un quad léger, mais la page l'annonce.
 - Ne pas étendre aux 4S sans taille écrite : la règle du 041-7 reste.
-- A03 : il lui faut 7 V au moins, et beaucoup de whoops de 65 mm volent en 1S. Le contrôle de tension doit avertir.
 
 ### Critères du PO
-- [x] Seul le champ `classes` de ces quatre pièces change ; citations ci-dessus.
-- [x] A03 avec chacune des batteries 1S du catalogue : alerte orange « en dessous de ce que le VTX accepte », jamais « ok ».
-- [x] A03 en 2S : **« ok »** avec chacune des batteries 2S. La tension de fin de vol retenue par l'appli (7 V) est juste le minimum annoncé : aucune marge.
+- [x] Seul le champ `classes` de ces trois pièces change ; citations relues dans la copie de leur propre page (GEPRC : une page pour la 4S et la 6S, « This battery » vaut pour les deux).
 - [x] Contrôles, rapport et temps de vol identiques avant et après, sur un whoop et un 3,5 pouces.
 - [x] Filtre : chaque pièce sort pour ses tailles et pour aucune autre.
 
@@ -77,8 +81,8 @@ Vues au 041-12, complétées après la réponse du PO.
 
 ## Tests
 - `tests/domaine/tailles-moteurs-041-17.test.ts` (nouveau) : classes figées, filtre, résultats identiques.
-- `tests/domaine/plages-completees-041-17.test.ts` (nouveau) : même chose pour les quatre plages, et A03 en 1S et 2S.
-- `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` : classes de ces quatre pièces mises à jour.
+- `tests/domaine/plages-completees-041-17.test.ts` (nouveau) : même chose pour les trois batteries.
+- `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` : classes de ces trois batteries mises à jour.
 
 ### Comment tester
 `npm ci`, `npx jest src/catalogue tests/domaine/tailles-moteurs-041-17.test.ts`, puis `npm run verifier`.
@@ -87,3 +91,5 @@ Vues au 041-12, complétées après la réponse du PO.
 Le 2026-12-26 : 136 suites, 6 045 tests verts ; types, lint et export Android et iPhone sans erreur. `expo-doctor` non relancé, dépendances inchangées. Aucun essai sur appareil.
 
 Après la réponse du PO, le même jour : 137 suites, 6 055 tests verts ; types et lint sans erreur. Export non relancé (données et tests seulement).
+
+Avec le 041-12 corrigé et sans l’A03, le même jour : 137 suites, 6 082 tests verts ; types et lint sans erreur. Par rapport au 041-12 : 16 pièces changées, uniquement leurs classes.

@@ -3445,7 +3445,7 @@
       "categorie": "batterie",
       "nom": "R-Line 2S 550 mAh 95C",
       "marque": "Tattu",
-      "classes": ["75mm", "3po"],
+      "classes": ["75mm", "2po", "2.5po", "3po"],
       "poids_g": 33,
       "caracteristiques": {
         "s": 2,
@@ -3465,7 +3465,7 @@
       "categorie": "batterie",
       "nom": "R-Line 2S HV 550 mAh 95C",
       "marque": "Tattu",
-      "classes": ["75mm", "3po"],
+      "classes": ["75mm", "2po", "2.5po", "3po"],
       "poids_g": 32,
       "caracteristiques": {
         "s": 2,
