@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : QUAD-3 (parent P2)
 - Dépend de : 020, **049**. Parallèle avec 021. Le **051** passe avant ; sinon, demander ici le délai d'une seconde sur « Annuler ».
-- Statut : en revue
+- Statut : revue + QA verte (2026-12-26) ; essai sur le Galaxy à faire avant la PR
 
 ## But
 Après une casse, garder une fiche vraie en deux appuis, et savoir ce qui a été changé.
@@ -56,7 +56,7 @@ Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie
 - [x] Batterie prévue présente : « Remplacer la batterie prévue » aux deux endroits.
 - [x] Divers : poids vide refusé à l'ajout et au remplacement ; accepté en correction, le poids total devient « Donnée manquante ».
 - [x] « Corriger ici », valeur changée puis croix ou retour Android : question posée ; « Abandonner » ne change rien.
-- [ ] Suite complète relancée après la correction (la dernière complète avait 2 échecs, corrigés depuis).
+- [x] Suite complète relancée après la correction (la dernière complète avait 2 échecs, corrigés depuis).
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Remplacer un moteur, annuler, recommencer, fermer l'appli de force : fiche et historique justes.
@@ -105,3 +105,24 @@ Atelier, un quad, « Moteurs », « Remplacer les moteurs », choisir : retour �
 Suite complète passée une fois : 190 suites, 7 823 tests verts sur 7 825. Les 2 échecs : unités « g » et « € » écrites en dur dans deux écrans (`regles-interface`). Corrigés, puis outillage, textes, quads et écrans du 022 rejoués : 23 suites, 955 tests verts. La suite complète n'a pas été relancée après cette correction. Types, lint, expo-doctor 20/20 et export Android + iOS verts.
 
 Après les réponses du PO : écrans du 022, textes, outillage et builds rejoués, 855 tests verts ; types et lint verts. Contre-épreuve de « Choisir la batterie prévue » : 5 cassures, un test échoue à chaque fois.
+
+## Revue + QA (2026-12-26, 398851e et 7c348be)
+**Verdict : vert.** Rien de bloquant ni d'important. **Non vérifié sur appareil** (ni TalkBack, ni clavier réel) : les 3 critères du Galaxy restent ouverts.
+
+- **Critères** : tous ceux « vérifiés par des tests » sont confirmés.
+- **Totaux** : 400 gestes au hasard, poids et prix recalculés à part après chacun. « Annuler », tiré au sort après ces gestes, rend pièces, rang et historique à l'identique ; l'autre quad et le catalogue ne bougent pas.
+- **Tout ou rien** : panne à chacune des écritures de chaque geste, annulation comprise.
+- **Gestes croisés** : nouvelle pièce corrigée puis annulée ; deux gestes de suite, seul le dernier s'annule ; quad supprimé ou pièce changée pendant le choix : refusé, dit, rien d'écrit.
+- **Doublons** : ESC, VTX, caméra et récepteur ajoutés à une carte qui les intègre : les deux restent, la note le dit.
+- **Historique** : même ordre après export puis import, même à la même milliseconde ; jour et année du téléphone au changement d'heure et au nouvel an.
+- **Zones tactiles** : au moins 48 sur les huit écrans, à 320 de large, police × 1 et × 2. Captures regardées, police × 2 en terrain comprise : rien de coupé, sauf l'indication du champ de recherche (ci-dessous).
+- **Build** : liste et ajout partagés, tous ses tests passent.
+- **Réponses du PO** : appliquées aux deux endroits ; le build garde « Choisir la batterie ».
+
+### Mineur
+- Quad supprimé, pièce changée ou annulation refusée : le message est « Enregistrement impossible… », sans la vraie raison. Rare, rien n'est perdu.
+- « Nom ou marque » coupé dans le champ de recherche à 320, police × 2. Déjà vrai dans le catalogue et le build.
+
+### Vérifications
+- Suite complète sur la version réunie, en quatre parts : 192 suites, 7 847 tests verts. Types, lint, expo-doctor 20/20, export Android + iOS verts.
+- Contre-épreuves, toutes annulées : dernier changement non contrôlé, ancienne pièce non remise, rang non remis, deux pièces par rôle, ajout hors transaction, double appui sans garde, ordre du même jour inversé, année en heure UTC. Un test échoue à chaque fois. Les deux dernières passaient d'abord : tests de revue renforcés.
