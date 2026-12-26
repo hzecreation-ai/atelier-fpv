@@ -9,9 +9,6 @@ import fr from '@/i18n/fr.json';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
 
-/** Texte de la maquette qui arrive avec le choix d'une pièce (015). */
-const PAS_ENCORE = ['cat.fiche.voir.a11y'];
-
 const CATEGORIES = ['chassis', 'moteur', 'helice', 'esc', 'fc', 'batterie', 'camera', 'vtx', 'recepteur'];
 
 /** Clé → texte. Une ligne peut porter plusieurs clés (« `cat.a.x` / `.y` ») et autant de textes. */
@@ -44,7 +41,7 @@ const livrer = (textes: object, prefixe: string) =>
     texte.replace('{{count, number}}', '{n}').replace(/\{\{(\w+)\}\}/g, '{$1}'),
   ]);
 
-it('bloc « cat » de fr.json = tableau du PO, moins ce qui arrive plus tard', () => {
+it('bloc « cat » de fr.json = tableau du PO', () => {
   const { reserve, ...textes } = fr.cat; // réserves : textes-reserves.test.ts
   expect(reserve).toBeDefined();
   const livres = livrer(textes, 'cat');
@@ -52,10 +49,6 @@ it('bloc « cat » de fr.json = tableau du PO, moins ce qui arrive plus tard', (
   const ajouts = [...fiche048].map(([, cle, texte]) => [cle, texte]);
   expect(ajouts).toHaveLength(2);
   const attendus = { ...textesDeLaMaquette('5.1', '5.2'), ...Object.fromEntries(ajouts) } as Record<string, string>;
-  for (const cle of PAS_ENCORE) {
-    expect(attendus).toHaveProperty([cle]);
-    delete attendus[cle];
-  }
   expect(Object.fromEntries(livres)).toEqual(attendus);
 });
 

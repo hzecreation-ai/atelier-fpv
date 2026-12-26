@@ -131,6 +131,7 @@ Pas de prix : il est saisi par le pilote (D15).
 
 - **Batterie ou châssis** : `poids_a_10g`, `poids_a_15g` ou `poids_a_20g`, selon la marge **écrite sur la page**. Un seul de ces codes par pièce.
 - Le code de marge **remplace** `poids_approche`, même si la page écrit aussi « approx. » : il dit la même chose, en plus précis. `poids_approche` sert quand aucune marge n'est chiffrée, ou si le poids est douteux pour une autre raison (deux sources qui se contredisent) ; dans ce dernier cas, les deux codes peuvent être posés.
+- **Marge supérieure à la moitié du poids publié** (petites batteries de whoop) : `poids_approche` à la place du code de marge, et la marge dans la remarque. Afficher « ± 20 g » sur une batterie de 6 g n'aiderait pas le pilote.
 - **Autre marge de 10 g ou plus** (± 12 g, ± 25 g, ± 10 %) : ne pas arrondir à un code voisin, le texte serait faux. Demander un texte au PO.
 - **Moteur ou hélice** (marge × 4 au-dessus du seuil) : demander un texte au PO.
 
