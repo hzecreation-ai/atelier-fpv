@@ -402,6 +402,24 @@ describe('« État » avec une valeur refusée (BUG-024)', () => {
     expect(await cycles(id)).toBe(1);
   });
 
+  it('redevenue bonne, puis de nouveau gonflée : le bandeau du premier passage ne revient pas', async () => {
+    const id = await saisir();
+    await appuyer(ETAT);
+    await gonfler();
+    await revenir();
+    expect(screen.getByText(PERDUE)).toBeTruthy();
+    const relire = () =>
+      act(async () => jest.mocked(AppState.addEventListener).mock.calls.forEach(([, ecouter]) => ecouter('active')));
+    await donnees.depots.batteries.changerEtat(id, 'bonne', 'bat.etat.quitter_gonflee');
+    await relire();
+    await bouton(PLUS);
+    passer(1500);
+    await appuyer(ETAT);
+    await gonfler();
+    await revenir();
+    expect(screen.queryByText(PERDUE)).toBeNull();
+  });
+
   it('écriture encore en panne au retour : le dit avec le cycle, une fois ; jamais « Tes saisies sont toujours là »', async () => {
     await saisir();
     jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));

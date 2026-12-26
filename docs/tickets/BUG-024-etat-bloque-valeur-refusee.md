@@ -31,3 +31,13 @@ Réponses du PO (2026-12-26, complément 2) :
 - `commun.erreur_enregistrement` refusé au retour : « Tes saisies sont toujours là » y est faux, les lignes ont disparu. Remplacé par `bat.fiche.valeurs_non_enregistrees`.
 - Lignes facultatives qui ne reviennent pas une fois la batterie écartée : **accepté**. Ce qui est enregistré reste dans le cycle ; le cycle suivant a ses lignes, vides.
 - `bat.fiche.valeur_refusee_perdue` raccourci en « Cycle {n} : valeur refusée non enregistrée. » pour dégager « Gonflée : ne plus utiliser » à 320 × 640 en police × 2. **Ne suffit pas** : voir la revue.
+
+## Revue + QA (2026-12-26)
+
+**VERT** pour la règle. **Non vérifié sur appareil.** Reste au PO le bandeau à 320 en police × 2 (fiche 026, passe finale) : le texte raccourci tient sur quatre lignes et cache encore « utiliser ».
+
+- Base fermée : « État » s'ouvre ; base revenue, « Réessayer » puis « Gonflée » est notée, et la tension tapée avant est écrite au retour.
+- « État » touché deux fois : un seul écran. Bandeau au premier retour, ni au deuxième, ni si la batterie redevient bonne puis de nouveau gonflée. Aucun cycle ajouté.
+- Trouvé en revue, corrigé avec le texte du PO : au retour, un nouvel échec d'écriture disait « Tes saisies sont toujours là » alors que les lignes avaient disparu.
+- Contre-épreuves : six règles cassées (ouverture malgré le refus, remontée de la fiche, bandeau une seule fois, cycle retiré, lignes qui ne reviennent pas, texte de l'échec), six détectées. « Une seule fois » ne l'était pas au premier essai ; un test est ajouté.
+- Cinq tests de revue dans `tests/ui/scanner-revue.test.tsx`. Suite complète, types, lint, expo-doctor, export : voir la fiche 026.

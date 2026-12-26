@@ -201,7 +201,7 @@ L'ouverture de « État » avec une valeur refusée est au BUG-024.
 - Réunion avec le 025 et le 041-19 relue : une seule coupure du numéro, menu et « Scanner » ensemble, code de l'étiquette gardé. Une étiquette ne crée jamais une série : nombre fixé à 1.
 - Batterie créée depuis une étiquette inconnue : la planche réimprime le même code, qui ouvre sa fiche.
 - « Annuler » avec un lecteur d'écran : sans effet à 0,9 s, bon à 1 s. Immédiat sur les autres écrans.
-- Liste avec menu et « Scanner », captures web à 412 et à 320 × 640 police × 2, nuit et terrain, menu ouvert et liste vide : rien de coupé, zones d'au moins 48. Seuls « Batteries » et « Atelier » de la barre d'onglets le sont en police × 2, déjà connu et propre au navigateur (fiche 015). Dix planches v2 du développeur regardées aussi.
+- Liste avec menu et « Scanner », captures web à 412 et à 320 × 640 police × 2 (ces dernières refaites à la passe finale : la première copie n'appliquait pas la disposition agrandie), nuit et terrain, menu ouvert et liste vide : rien de coupé, zones d'au moins 48. Seuls « Batteries » et « Atelier » de la barre d'onglets le sont en police × 2, déjà connu et propre au navigateur (fiche 015). Dix planches v2 du développeur regardées aussi.
 - Suites liées au ticket : 20 suites, 791 tests verts, puis 4 tests de revue ajoutés ; types, lint et expo-doctor (20/20) sans erreur.
 
 ### Contre-épreuves
@@ -213,3 +213,17 @@ Onze règles cassées, onze détectées : un seul scanner, caméra au premier pl
 
 ### Non vérifié
 Appareil réel : caméra, lampe, vibration, ordre des paroles de TalkBack, gants, soleil. iPhone : rien.
+
+## Revue + QA (2026-12-26), passe finale
+
+**VERT**, avec un point d'affichage ouvert chez le PO. **Non vérifié sur appareil.** Relu : ce qui suit 79f44cc, plus les deux textes du complément 2, changés pendant la passe à la demande du coordinateur, dans un commit à part, à relire par lui.
+
+- « Passer en Retirée » : la batterie est écartée, la fiche remonte, le bandeau dit le cycle, sans « Annuler » ; aucun cycle en trop.
+- Détail de « État », textes et point ouvert : BUG-024.
+- Suite complète : 179 suites, 7 555 tests verts. Types, lint `--no-cache`, expo-doctor (20/20) et export Android et iOS sans erreur.
+
+### Point ouvert, important, au PO
+À 320 × 640 en police × 2, le texte raccourci tient encore sur **quatre** lignes, pas trois : le bandeau cache toujours « utiliser » dans « Gonflée : ne plus utiliser », pendant 6 s, et jusqu'à l'action suivante avec un lecteur d'écran. Le titre finit à 346 (terrain 350), le bandeau commence à 284 (280). Une ligne de moins (48) ne suffirait pas. À 412 en police normale, rien n'est caché. « Retirée » se lit en entier partout.
+
+### Non vérifié
+Appareil réel et TalkBack, comme à la seconde passe. iPhone : rien.
