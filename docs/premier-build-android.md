@@ -247,7 +247,9 @@ Déjà correct : version 0.1.0, icônes adaptative et monochrome en 1024 × 1024
 | 1 | Mineur | `google-services.json` et une clé de compte de service Google (`.json`) ne sont pas ignorés par Git. Rien de tel n'existe aujourd'hui, et le §6 contrôle l'absence du premier. À ajouter au plus tard avec la publication. |
 | 2 | Mineur | Rien ne dit de supprimer `C:\afpv` à la fin (`git worktree remove`), alors que le disque est presque plein. |
 
-**Rappel** : `"package"` manque encore dans `app.json` et la sauvegarde est encore cachée. Ce sont les points 2 et 3 de l'étape 0, à faire avant le build.
+**Suites (2026-12-26)** : `"package": "fr.atelierfpv.app"` écrit dans `app.json` ; fichiers Google ajoutés à `.gitignore`. La sauvegarde devient visible au ticket 060, à fusionner avant le build.
+
+**Ménage, une fois les contrôles finis et les APK copiés ailleurs** : `git worktree remove --force C:\afpv`, depuis le dépôt.
 
 **Tests** : `tests/outillage/premier-build-revue.test.ts`, 15 tests. **Contre-épreuves** (réglage cassé, test en échec, fichier restauré) : caméra retirée ; notifications retirées ; `SYSTEM_ALERT_WINDOW` gardée ; `allowBackup: true` ; notifications d'un serveur permises ; icône absente ; icône de l'appli à la place ; APK suivi par Git.
 
