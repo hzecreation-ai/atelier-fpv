@@ -74,3 +74,20 @@ Accepté par le chef de projet (2026-12-26) : l'enregistrement à chaque appui, 
 **Tests** : `tests/ui/batteries-enlever-revue.test.tsx`. Une fois corrigé, passer les deux `it.failing` en `it`.
 
 **Non vérifié** : essai sur le Galaxy S25 Ultra.
+
+### Contrôle après correction (2026-12-26)
+**Vert.** Remarques 1 et 2 corrigées, aucune nouvelle remarque.
+
+Accepté par le chef de projet (2026-12-26) : une gonflée enlevée, puis notée retirée, n'est plus recochable.
+
+**Vérifié**
+- Écritures du lien dans le code : `associer` et `remettre`, plus l'import d'une sauvegarde, qui reprend les liens du fichier. `remettre` n'est appelé que par cet écran, avec un retrait du même quad.
+- `remettre`, 25 cas (cinq états au retrait, cinq au moment de remettre) : une batterie à écarter n'est remise que dans l'état où elle a été enlevée.
+- 240 gestes au hasard, comparés à un modèle exact, avec états et liens changés par un autre chemin écran ouvert : une batterie à écarter est montrée si elle est sur ce quad ou remettable, jamais sinon.
+- Suite complète, 226 fichiers et 8 795 tests réussis, sans `it.failing` pour ce ticket ; types, lint sans cache, export Android et iOS.
+
+**À savoir** : enlevée gonflée, redevenue bonne puis de nouveau gonflée sans avoir été recochée, elle reste recochable tant que l'écran est ouvert. C'est la règle : même état qu'au retrait.
+
+**Contre-épreuves** (code cassé, test en échec, code restauré) : ancien retrait gardé à la place du nouveau (test ajouté) ; retrait non oublié une fois recochée ; état ou quad du retrait ignoré à l'écran ; `remettre` sans contrôle de l'état ; état illisible accepté.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra.

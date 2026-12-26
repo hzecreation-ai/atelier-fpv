@@ -101,7 +101,7 @@ describe('jamais d’ajout', () => {
   };
 
   const compte = { ajoutRefuse: 0, remise: 0 };
-  it.each([1, 2, 3, 4, 5, 6])('gestes au hasard, graine %i : une batterie à écarter n’arrive sur le quad que si elle y était à l’ouverture', async (graine) => {
+  it.each([1, 2, 3, 4, 5, 6])('gestes au hasard, graine %i : une batterie à écarter n’est remise que dans l’état où cet écran l’a enlevée', async (graine) => {
     const hasard = tirage(graine);
     const parmi = <T,>(choix: readonly T[]) => choix[Math.floor(hasard() * choix.length)];
     const ids = [await creer(0), await creer(1), await creer(2), await creer(3)];
@@ -114,7 +114,9 @@ describe('jamais d’ajout', () => {
     await changer(1, parmi(ECARTEES));
     await changer(3, parmi(ECARTEES));
     await ouvrirChoix();
-    let ouverture = new Set(await liees());
+    /** Modèle : état de chaque batterie quand cet écran l'a enlevée, oublié dès qu'elle est recochée. */
+    const enlevees = new Map<string, Etat>();
+    const remettable = (batterie: string) => enlevees.get(batterie) === etats.get(batterie);
     /** Changée sans relecture : le geste suivant la vise. */
     let perimee: number | undefined;
     for (let geste = 0; geste < 40; geste += 1) {
@@ -131,7 +133,11 @@ describe('jamais d’ajout', () => {
       } else if (sorte < 0.36) {
         await screen.unmount();
         await ouvrirChoix();
-        ouverture = new Set(await liees());
+        enlevees.clear();
+      } else if (sorte < 0.44) {
+        // Lien enlevé ou remis par un autre chemin, écran ouvert.
+        if ((await liees()).includes(ids[n])) await donnees.depots.batteriesQuads.dissocier(ids[n], id);
+        else await lier(ids[n]);
       } else if (caseDe(n)) {
         const avant = await liees();
         const ajout = !cochee(n);
@@ -139,21 +145,25 @@ describe('jamais d’ajout', () => {
         const apres = await liees();
         // Les autres liens ne bougent pas.
         expect(apres.filter((batterie) => batterie !== ids[n])).toEqual(avant.filter((batterie) => batterie !== ids[n]));
-        if (!ajout) expect(apres).not.toContain(ids[n]);
+        if (!ajout) {
+          expect(apres).not.toContain(ids[n]);
+          if (avant.includes(ids[n])) enlevees.set(ids[n], etats.get(ids[n])!);
+        }
         else if (ECARTEES.includes(etats.get(ids[n])!)) {
           if (!apres.includes(ids[n])) compte.ajoutRefuse += 1;
           else {
             compte.remise += 1;
-            expect(ouverture.has(ids[n])).toBe(true);
+            expect(avant.includes(ids[n]) || remettable(ids[n])).toBe(true);
           }
         } else expect(apres).toContain(ids[n]);
         expect(cochee(n) ?? false).toBe(apres.includes(ids[n]));
-        ouverture = new Set([...ouverture, ...apres]);
+        if (ajout) enlevees.delete(ids[n]);
       }
-      // À écarter et montrée : elle est, ou était, sur ce quad.
+      // À écarter : montrée si elle est sur ce quad, ou remettable ; jamais sinon.
       await revenir();
+      const surLeQuad = await liees();
       for (const [i, batterie] of ids.entries()) {
-        if (ECARTEES.includes(etats.get(batterie)!) && caseDe(i)) expect(ouverture.has(batterie)).toBe(true);
+        if (ECARTEES.includes(etats.get(batterie)!)) expect(caseDe(i) !== undefined).toBe(surLeQuad.includes(batterie) || remettable(batterie));
       }
     }
   });
@@ -247,6 +257,39 @@ describe('jamais d’ajout', () => {
 });
 
 describe('remise refusée par la base', () => {
+  it('enlevée gonflée, redevenue bonne, lien remis ailleurs, décochée ici, de nouveau gonflée : seul le dernier retrait compte', async () => {
+    const batterie = await creer(1);
+    await lier(batterie);
+    await forcerEtat(batterie, 'gonflee');
+    await ouvrirChoix();
+    await cocher(1);
+    await forcerEtat(batterie, 'bonne');
+    await lier(batterie);
+    await revenir();
+    expect(cochee(1)).toBe(true);
+    await cocher(1);
+    expect(await liees()).toEqual([]);
+    await forcerEtat(batterie, 'gonflee');
+    await revenir();
+    expect(caseDe(1) === undefined).toBe(true);
+  });
+
+  it.each(['bonne', 'a_surveiller', ...ECARTEES] as Etat[])('base : enlevée dans l’état %s, remise selon chaque état actuel', async (enleveeEn) => {
+    const { dissocier, remettre } = donnees.depots.batteriesQuads;
+    const batterie = await creer(1);
+    for (const actuel of ['bonne', 'a_surveiller', ...ECARTEES] as Etat[]) {
+      await forcerEtat(batterie, 'bonne');
+      await lier(batterie);
+      await forcerEtat(batterie, enleveeEn);
+      const retrait = (await dissocier(batterie, id))!;
+      await forcerEtat(batterie, actuel);
+      const permise = !ECARTEES.includes(actuel) || actuel === enleveeEn;
+      expect(await remettre(retrait)).toBe(permise ? 'remise' : 'refusee');
+      expect(await liees()).toEqual(permise ? [batterie] : []);
+      expect(await liees(autre)).toEqual([]);
+    }
+  });
+
   it('enlevée gonflée, devenue retirée sans relecture : l’appui ne la remet pas, elle disparaît', async () => {
     const batterie = await creer(1);
     await lier(batterie);
