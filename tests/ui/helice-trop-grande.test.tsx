@@ -58,7 +58,12 @@ it('hélice trop grande : le risque se lit sans appui, le conseil et les chiffre
   await ouvrirEcran(`/build/${await creer(VYRO)}/resultats`);
   await screen.findByText(cal.alertes.titre);
   expect([compter(RISQUES.esc), compter(RISQUES.decharge), compter(CONSEIL), compter('44,44 A')]).toEqual([1, 1, 0, 0]);
-  for (const ligne of screen.getAllByRole('button').filter((e) => /^Non vérifié, (ESC et moteurs|Courant de la batterie)/.test(enEspacesSimples(String(e.props.accessibilityLabel))))) {
+  const lignes = screen.getAllByRole('button').filter((e) => /^Non vérifié, (ESC et moteurs|Courant de la batterie)/.test(enEspacesSimples(String(e.props.accessibilityLabel))));
+  // Lecteur d'écran : le risque est annoncé avec la ligne repliée.
+  expect(lignes.map((e) => [e.props.accessibilityState.expanded, enEspacesSimples(String(e.props.accessibilityLabel)).replace(/^.* : ton hélice est plus grande que celles prévues pour ton moteur, /, '')])).toEqual([
+    [false, RISQUES.esc], [false, RISQUES.decharge],
+  ]);
+  for (const ligne of lignes) {
     await fireEvent.press(ligne);
   }
   expect([compter(CONSEIL), compter("L'ESC (55 A) convient au courant annoncé (44,44 A)"), compter('Elle annonce environ 195 A')]).toEqual([2, 1, 1]);
@@ -69,6 +74,8 @@ it('moteur du pilote : remarque sous les OK, sans appui et une seule fois ; en r
   const premier = await ouvrirEcran(`/build/${await creer(await moteurMaison(40), 'perso')}/resultats`);
   await screen.findByText(cal.alertes.titre);
   expect([compter(remarque), compter(cal.esc.source_fiche)]).toEqual([1, 0]);
+  const lues = screen.getAllByLabelText(/taille d.hélice ce moteur est prévu/).map((e) => enEspacesSimples(String(e.props.accessibilityLabel)));
+  expect(lues).toEqual([`Remarque : ESC et moteurs, Courant de la batterie. ${remarque}`]);
   await premier.unmount();
   await ouvrirEcran(`/build/${await creer(await moteurMaison(60), 'perso')}/resultats`);
   await screen.findByText(cal.alertes.titre);

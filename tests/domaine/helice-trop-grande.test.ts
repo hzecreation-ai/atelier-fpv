@@ -38,6 +38,17 @@ it.each(Object.entries(MAXIMUMS))('moteur %s : %f pouces passe, 0,1 de plus est 
   expect(niveaux(avec(max + 0.1))).toEqual(GRANDE);
 });
 
+it.each(Object.entries(MAXIMUMS))('moteur %s, limite de %f pouces : un centième de chaque côté, et valeur convertie des millimètres', (taille, max) => {
+  const avec = (diametre_po: number) => niveaux(avecTailles(sansEssai({ diametre_po }), { moteur: [taille] }));
+  const mm = Number((max * 25.4).toFixed(2));
+  expect([avec(max - 0.01), avec(max + 0.01), avec(mm / 25.4), avec((mm + 0.1) / 25.4)]).toEqual([OK, GRANDE, OK, GRANDE]);
+});
+
+it('whoops : 35 mm passe en 65 mm, 45 mm en 75 mm seulement', () => {
+  const avec = (mm: number, taille: string) => niveaux(avecTailles(sansEssai({ diametre_po: mm / 25.4 }), { moteur: [taille] }));
+  expect([avec(35, '65mm'), avec(45, '65mm'), avec(45, '75mm'), avec(51, '75mm')]).toEqual([OK, GRANDE, OK, GRANDE]);
+});
+
 it('refus : chiffres du build, aucun complément, rien à compléter', () => {
   const [esc, decharge] = controler(avecTailles(sansEssai(), { moteur: ['3po'] }));
   expect(esc).toEqual({ controle: 'esc', niveau: 'non_verifie', complements: [], manquants: [], message: { cle: 'cal.esc.non_verifie_helice_grande', parametres: { esc: 100, moteur: 40 } } });
@@ -100,6 +111,17 @@ describe('moteur du pilote, sans taille', () => {
     expect(complements(buildCompatible({ moteur: { poussee: undefined, courant_max_a: 70 }, batterie: { c: 50 } }))).toEqual([
       ['rouge', ['cal.esc.source_fiche']], ['orange', ['cal.esc.source_fiche']],
     ]);
+  });
+
+  // Complément du PO, 2026-12-26 : sans taille de moteur, le diamètre ne pourrait être comparé à rien.
+  it('diamètre de l’hélice connu ou non : même résultat ; pales inconnues : « non vérifié »', () => {
+    const connu = controler(sansEssai({ diametre_po: 5.1 }));
+    expect(connu.map((r) => [r.niveau, r.complements.map((c) => c.cle)])).toEqual([['ok', ['cal.esc.source_fiche_sans_taille']], ['ok', ['cal.esc.source_fiche_sans_taille']]]);
+    expect(controler(sansEssai({ diametre_po: undefined }))).toEqual(connu);
+    expect(controler(avecTailles(sansEssai({ diametre_po: undefined }), { helice: ['5po'] }))).toEqual(connu);
+    for (const diametre_po of [5.1, undefined]) {
+      expect(niveaux(sansEssai({ diametre_po, pales: undefined }))).toEqual([['non_verifie', 'non_comparable'], ['non_verifie', 'non_comparable']]);
+    }
   });
 
   it('avec un essai utilisable, rien ne change', () => {
