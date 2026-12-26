@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { ESPACES, HAUTEURS, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
@@ -10,6 +10,7 @@ import { Texte } from '../composants/Texte';
 import { arrondirDixieme, formaterGrammes } from '../nombres';
 import { ICONE_ONGLET } from '../onglets';
 import { preparerFiche, texteConstruit } from './fiche';
+import { useAdressePhoto } from './PhotoQuad';
 import type { QuadAvecPieces } from './quads';
 
 interface Props extends QuadAvecPieces {
@@ -17,17 +18,20 @@ interface Props extends QuadAvecPieces {
   onPress: () => void;
 }
 
-/** Un quad de la liste : dessin, nom, date, poids calculé sans batterie. Photo et poids pesé arrivent avec le 021. */
-export function LigneQuad({ quad, lecture, filet, onPress }: Props) {
+/** Un quad de la liste : photo ou dessin, nom, date, poids sans batterie. Le poids pesé passe avant le calculé, tant qu'il est valable. */
+export function LigneQuad({ quad, lecture, peseeAVerifier, filet, onPress }: Props) {
   const { t } = useTranslation();
   const styles = useStyles(STYLES);
-  const poids = useMemo(() => preparerFiche(quad, lecture).totaux?.poids.sansBatterie, [quad, lecture]);
+  const { adresse, onError } = useAdressePhoto(quad.photo_chemin);
+  const calcule = useMemo(() => preparerFiche(quad, lecture).totaux?.poids.sansBatterie, [quad, lecture]);
+  const pese_g = peseeAVerifier ? null : quad.poids_pese_g;
+  const poids_g = pese_g ?? calcule?.valeur;
   const construit = texteConstruit(t, quad);
-  const qualite = poids?.valeur === undefined ? undefined : t(`cal.qualite.${poids.qualite}`);
+  const mention = pese_g !== null ? t('quad.poids.pese_mention') : calcule && t(`cal.qualite.${calcule.qualite}`);
   const poidsLu =
-    poids?.valeur === undefined
+    poids_g === undefined
       ? [t('quad.liste.poids_manquant')]
-      : [t('quad.poids.titre'), t('cat.poids.a11y', { count: arrondirDixieme(poids.valeur) }), qualite];
+      : [t('quad.poids.titre'), t('cat.poids.a11y', { count: arrondirDixieme(poids_g) }), mention];
   return (
     <Rang
       filet={filet}
@@ -35,9 +39,21 @@ export function LigneQuad({ quad, lecture, filet, onPress }: Props) {
       lecture={[quad.nom, construit, ...poidsLu].join(', ')}
       gauche={
         <View style={styles.quad}>
-          <View style={styles.vignette}>
-            <Icone nom={ICONE_ONGLET.atelier} taille="bloc" couleur="texte2" />
-          </View>
+          {adresse === null ? (
+            <View style={styles.vignette}>
+              <Icone nom={ICONE_ONGLET.atelier} taille="bloc" couleur="texte2" />
+            </View>
+          ) : (
+            // Lue avec le rang. `resize` : la photo entière ne reste pas en mémoire pour chaque quad.
+            <Image
+              testID="photo"
+              source={{ uri: adresse }}
+              onError={onError}
+              resizeMethod="resize"
+              accessible={false}
+              style={styles.vignette}
+            />
+          )}
           <View style={styles.textes}>
             <Texte fort numberOfLines={2}>
               {quad.nom}
@@ -45,7 +61,7 @@ export function LigneQuad({ quad, lecture, filet, onPress }: Props) {
             <Texte variante="petit" couleur="texte2">
               {construit}
             </Texte>
-            {qualite === undefined && (
+            {poids_g === undefined && (
               <View style={styles.manquant}>
                 <Icone nom="help-circle-outline" couleur="gris" />
                 <Texte variante="petit" fort couleur="gris" style={styles.mot}>
@@ -57,11 +73,11 @@ export function LigneQuad({ quad, lecture, filet, onPress }: Props) {
         </View>
       }
       droite={
-        poids?.valeur === undefined ? undefined : (
+        poids_g === undefined ? undefined : (
           <>
-            <Texte fort>{formaterGrammes(poids.valeur)}</Texte>
+            <Texte fort>{formaterGrammes(poids_g)}</Texte>
             <Texte variante="petit" couleur="texte2">
-              {qualite}
+              {mention}
             </Texte>
           </>
         )

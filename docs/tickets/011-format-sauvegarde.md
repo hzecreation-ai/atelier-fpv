@@ -160,7 +160,7 @@ Textes exacts (PO, 2026-12-25) :
 | `sauvegarde.manque.batterie_double` | batterie en double sans conflit d'état : une ligne est gardée (BUG-004) | Batterie {nom} : elle était en double dans le fichier, une seule est gardée. Vérifie sa fiche et son état. |
 | `sauvegarde.manque.historique_batterie` | cycle ou événement écarté | Batterie {nom} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou mise en stockage. |
 | `sauvegarde.manque.mesure_batterie` | mesure de résistance interne écartée | Batterie {nom} : une partie des mesures de résistance interne. |
-| `sauvegarde.manque.quad` | quad écarté | Quad {nom}, avec ses pièces et son historique. |
+| `sauvegarde.manque.quad` | quad écarté | Quad {nom}, avec ses pièces, son historique et sa photo. |
 | `sauvegarde.manque.pieces_quad` | pièce montée ou historique écarté, ou copie d'une pièce montée vidée (BUG-013) | Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. Ouvre sa fiche et vérifie chaque pièce. |
 | `sauvegarde.manque.photo` | photo | Quad {nom} : la photo. |
 | `sauvegarde.manque.build` | build écarté | Build {nom}. |

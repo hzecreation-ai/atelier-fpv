@@ -42,9 +42,17 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "La caméra sert à lire le QR code de tes batteries. Aucune image n'est enregistrée.",
+          "cameraPermission": "La caméra sert à lire le QR code de tes batteries et à prendre la photo de ton quad.",
           "microphonePermission": false,
           "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "La caméra sert à lire le QR code de tes batteries et à prendre la photo de ton quad.",
+          "photosPermission": "L'accès à tes photos sert à choisir celle de ton quad. L'appli garde une copie de cette photo seulement, sur ton téléphone.",
+          "microphonePermission": false
         }
       ]
     ],

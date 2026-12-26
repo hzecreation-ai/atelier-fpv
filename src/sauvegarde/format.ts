@@ -21,7 +21,10 @@ import { type DonneesPilote, type LigneBrute, NOMS_TABLES, type NomTable } from 
 export const FORMAT = 'atelier-fpv-sauvegarde';
 export const VERSION_FORMAT = 2;
 
-/** En caractères. Une photo réduite en fait environ 135 000 : la place d'environ 350 quads avec photo. */
+/**
+ * En caractères. Une photo réduite (1 200 px, ticket 021) en fait environ 300 000 : la place d'environ 160 quads avec
+ * photo.
+ */
 export const TAILLE_MAX = 50_000_000;
 
 /**

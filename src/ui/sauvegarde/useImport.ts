@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { importerPhotos } from '@/photos';
 import { noterImport, replanifierRappels } from '@/rappels';
 import type { EtatsCompares } from '@/sauvegarde/etats';
 import { importerSauvegarde } from '@/sauvegarde/import';
@@ -32,28 +33,28 @@ const premiereEtape = (choix: FichierChoisi): EtapeImport =>
 async function remplacer(fichier: FichierLu): Promise<Bilan> {
   const { analyse, comparaison } = fichier;
   const { photos, donnees } = analyse.sauvegarde;
-  // Photos : ticket 021. D'ici là, aucune n'est rangée sur le téléphone, et le bilan le dit.
-  const cheminsPhotos = new Map(Object.keys(photos).map((quadId) => [quadId, null]));
-  const { etats, infosGardees } = await importerSauvegarde(await ouvrirDonnees(), analyse, {
-    cheminsPhotos,
-    maintenant: new Date().toISOString(),
-    piloteAvertiBaseIllisible: comparaison.situation === 'base_illisible',
+  let photosPerdues = 0;
+  let chargee = false;
+  const { etats, infosGardees } = await importerPhotos(photos, async (cheminsPhotos) => {
+    photosPerdues = [...cheminsPhotos.values()].filter((chemin) => chemin === null).length;
+    const importees = await importerSauvegarde(await ouvrirDonnees(), analyse, {
+      cheminsPhotos,
+      maintenant: new Date().toISOString(),
+      piloteAvertiBaseIllisible: comparaison.situation === 'base_illisible',
+    });
+    const gardes = new Map(importees.etats?.gardes.map(({ id, ici }) => [id, ici]));
+    // État d'après l'import : celui de ce téléphone quand il est plus grave que celui du fichier.
+    const batteries = donnees.batteries.map(({ id, etat, chargee_depuis }) => ({ id, etat: gardes.get(id) ?? etat, chargee_depuis }));
+    chargee = batteries.some(({ etat, chargee_depuis }) => chargee_depuis !== null && etat !== 'retiree');
+    // Dès que la base est écrite, sans attendre le rangement des photos (ticket 052).
+    noterImport(batteries);
+    // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.
+    void replanifierRappels().catch(() => {});
+    return importees;
   });
   // Après la réussite seulement, et même si la page a été fermée entre-temps.
   effacerBrouillons();
-  const gardes = new Map(etats?.gardes.map(({ id, ici }) => [id, ici]));
-  // État d'après l'import : celui de ce téléphone quand il est plus grave que celui du fichier.
-  const batteries = donnees.batteries.map(({ id, etat, chargee_depuis }) => ({ id, etat: gardes.get(id) ?? etat, chargee_depuis }));
-  noterImport(batteries);
-  // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.
-  void replanifierRappels().catch(() => {});
-  return {
-    fichier,
-    etats,
-    infosGardees,
-    photosPerdues: cheminsPhotos.size,
-    chargee: batteries.some(({ etat, chargee_depuis }) => chargee_depuis !== null && etat !== 'retiree'),
-  };
+  return { fichier, etats, infosGardees, photosPerdues, chargee };
 }
 
 /** Déroulé de l'import : confirmer, remplacer, puis dire ce qui s'est passé. `null` : aucun fichier choisi. */
