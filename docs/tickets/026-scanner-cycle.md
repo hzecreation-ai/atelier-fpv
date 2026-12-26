@@ -179,16 +179,27 @@ Huit conflits réglés à la main (`8881766`) :
 - Le délai sur « Annuler » ne vaut que pour « Cycle noté ». Le PO garde cette limite ici ; le reste de l'appli est au 051.
 
 ### Complément du PO (2026-12-26) : « Passer en Retirée » avec une valeur refusée
-Écarter la batterie compte plus qu'une durée : le passage se fait, puis `bat.fiche.valeur_refusee_perdue` le dit, dans le bandeau de 6 s, sans « Annuler ».
+Écarter la batterie compte plus qu'une durée : le passage se fait, puis `bat.fiche.valeur_refusee_perdue` le dit, dans la page.
 
-- [x] Cycle 43, durée 4 min 75, tension 3,8 : bloc gris en tête, bandeau avec 43. La tension est dans le cycle, pas la durée.
+**Complément 3 du PO (2026-12-26), remplace le bandeau** : un texte de sécurité ne doit pas être caché par une information facultative. Pour « Gonflée » et « Retirée », la perte s'écrit juste sous le bloc de sécurité, avant le numéro, en texte courant, sans annonce à part. Elle reste jusqu'au retrait du cycle, au vol suivant ou à la fermeture de la fiche.
+
+- [x] Cycle 43, durée 4 min 75, tension 3,8 : bloc gris en tête, puis le texte avec 43. La tension est dans le cycle, pas la durée.
 - Texte raccourci par le PO le 2026-12-26 (complément 2) : « Cycle {n} : valeur refusée non enregistrée. »
 - Lignes facultatives qui ne reviennent pas une fois la batterie écartée : accepté par le PO le 2026-12-26.
-- [x] Rien de refusé (champs vides ou valables) : aucun bandeau.
+- [x] Rien de refusé (champs vides ou valables) : aucun texte.
 - [x] Passage en échec : `bat.etat.echec` seul, saisie toujours là.
-- [x] « Cycle 43 noté » encore affiché : remplacé. « -1 » retire toujours le cycle.
+- [x] « Cycle 43 noté » encore affiché : il finit son temps, « Retirée » reste lisible en entier. « -1 » retire toujours le cycle, et le texte avec.
 - [x] 320 × 640, police × 2 : « Retirée » reste visible. La fiche défilée jusqu'à la saisie laissait le bloc de sécurité hors de l'écran : elle remonte maintenant en haut quand la batterie devient « Gonflée » ou « Retirée ».
-- [ ] Lecteur d'écran : bandeau lu sans déplacer le point de lecture. Même composant que les autres confirmations ; à vérifier avec TalkBack.
+- [x] Mesuré dans le navigateur, retour de « État » en « Gonflée », aucun bandeau :
+
+| Écran | Titre | Bas du bloc | Texte | Haut du numéro |
+|---|---|---|---|---|
+| 320 × 640, police × 2, nuit | 142 à 346 | 1110 | 1138 à 1282 | 1310 |
+| 320 × 640, police × 2, terrain | 146 à 350 | 1114 | 1142 à 1286 | 1314 |
+| 412 × 915, nuit et terrain | 140 à 174 | 378 | 406 à 430 | 458 |
+
+  Après défilement à 320, le texte se lit en entier (211 à 355), au-dessus de « Scanner la suivante » (518). « Retirée » juste après « +1 cycle » : titre 142 à 210, bandeau « Cycle 43 noté » à partir de 384.
+- [ ] Lecteur d'écran : texte lu à sa place, entre le bloc et le numéro ; à vérifier avec TalkBack.
 
 L'ouverture de « État » avec une valeur refusée est au BUG-024.
 
@@ -209,7 +220,7 @@ Onze règles cassées, onze détectées : un seul scanner, caméra au premier pl
 
 ### Remarque mineure
 - État changé ailleurs pendant que la fiche est ouverte, avec une valeur refusée encore tapée : « +1 cycle » recharge la fiche sans dire que la valeur est perdue. Vu à la lecture, non testé, très improbable ; ne retient pas le ticket.
-  - **Réglé** par le complément du PO : devenue « Gonflée » ou « Retirée », même bandeau `bat.fiche.valeur_refusee_perdue`, aucun cycle ajouté. Devenue « À surveiller », la saisie reste. Trois tests dans `tests/ui/cycle-batterie.test.tsx`.
+  - **Réglé** par le complément du PO : devenue « Gonflée » ou « Retirée », même texte `bat.fiche.valeur_refusee_perdue`, aucun cycle ajouté. Devenue « À surveiller », la saisie reste. Trois tests dans `tests/ui/cycle-batterie.test.tsx`.
 
 ### Non vérifié
 Appareil réel : caméra, lampe, vibration, ordre des paroles de TalkBack, gants, soleil. iPhone : rien.
@@ -223,6 +234,8 @@ Appareil réel : caméra, lampe, vibration, ordre des paroles de TalkBack, gants
 - Suite complète : 179 suites, 7 555 tests verts. Types, lint `--no-cache`, expo-doctor (20/20) et export Android et iOS sans erreur.
 
 ### Point ouvert, important, au PO
+**Réglé** par le complément 3 : plus de bandeau, mesures plus haut.
+
 À 320 × 640 en police × 2, le texte raccourci tient encore sur **quatre** lignes, pas trois : le bandeau cache toujours « utiliser » dans « Gonflée : ne plus utiliser », pendant 6 s, et jusqu'à l'action suivante avec un lecteur d'écran. Le titre finit à 346 (terrain 350), le bandeau commence à 284 (280). Une ligne de moins (48) ne suffirait pas. À 412 en police normale, rien n'est caché. « Retirée » se lit en entier partout.
 
 ### Non vérifié
