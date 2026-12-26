@@ -17,6 +17,8 @@ export interface CourantPrudent {
   heliceTropGrande?: true;
   /** Aucun essai retenu, et taille du moteur inconnue : le « ok » reste possible, avec une remarque. */
   moteurSansTaille?: true;
+  /** Pas de l'hélice inconnu, compté au plafond de son effet : trop peu sûr pour un contrôle sans marge (BUG-022). */
+  pasSuppose?: true;
 }
 
 /** Diamètres maximaux des tailles connues d'une pièce ; vide pour une pièce saisie par le pilote. */
@@ -81,7 +83,7 @@ function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice
  *    vol 3D sans essai retenu : jamais de « ok » (ticket 048).
  * 2. Un même essai égale ou dépasse l'hélice en diamètre, en pas et en pales : la fiche suffit.
  * 3. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent. Sous 2 pouces,
- *    un pas inconnu compte pour le plafond de son effet (BUG-022).
+ *    un pas inconnu compte pour le plafond de son effet, et le résultat le signale (BUG-022).
  * 4. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà
  *    les autres cas) : rien si l'hélice est plus grande que celles prévues pour le moteur (BUG-023) ; sinon la fiche
  *    suffit jusqu'à 3 pales, puis augmente à chaque pale.
@@ -128,5 +130,5 @@ export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrud
   const maximum_a = sansBruit(plusFort(essais.map((essai) => essai.courant_a)));
   const plusForts = essais.filter((essai) => sansBruit(essai.courant_a) === maximum_a);
   const prudent_a = plusFort(plusForts.map((essai) => essai.courant_a * facteurHelice(connue, essai.helice)));
-  return { courant_a: Math.max(fiche_a, prudent_a), dimensionsManquantes };
+  return { courant_a: Math.max(fiche_a, prudent_a), dimensionsManquantes, ...(pirePas && { pasSuppose: true }) };
 }

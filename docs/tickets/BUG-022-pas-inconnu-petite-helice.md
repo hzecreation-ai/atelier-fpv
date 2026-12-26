@@ -14,72 +14,92 @@ Avoir plus de données donne un moins bon résultat. Sous 2 pouces, l'effet du p
 
 Au catalogue, une seule hélice est concernée : Gemfan 1609-4 (1,57 pouce, 4 pales).
 
-## Règle proposée par le PO [P]
-Hélice de moins de 2 pouces, diamètre et pales connus, seul le pas manque : courant prudent avec le plafond × 1,25, au lieu de « non vérifié ». Aucun essai ne « couvre » cette hélice. Sinon, rien ne change.
+## Règle du PO [P] (2026-12-26, remplace la première proposition)
+Hélice de moins de 2 pouces, hors vol 3D, diamètre et pales connus, seul le pas manque, courant pris sur la fiche, au moins un essai retenu :
+- **Contrôle 4 (ESC)** : courant prudent avec le plafond × 1,25, aucun essai ne couvre l'hélice. « Ok » si l'ESC ≥ 1,2 × courant prudent, sinon « non vérifié », `cal.esc.non_verifie_helice`.
+- **Contrôle 8 (décharge)** : jamais « ok ». `cal.helice.non_comparable`, le pas est cité, quelle que soit la batterie. Orange inchangé.
+- Le reste ne change pas, y compris un moteur sans aucun essai.
+
+Pourquoi : × 1,25 est plausible, × 1,4 n'est pas exclu. L'ESC garde 20 % de plus, la décharge n'a aucune marge.
+
+**Limite acceptée** : à la décharge, un moteur avec essais reste plus sévère qu'un moteur sans essai. Le message dit quoi chercher.
+
+**Pas connu et fort sous 2 pouces** : règle du BUG-007 inchangée. Question au pilote expérimenté dans `docs/sources.md`, avant la publication. **Hélice trop petite pour le moteur** : ticket 055.
 
 ## Critères
-- [x] Hélice de 1,57 pouce, 4 pales, pas inconnu, moteur avec essais : « ok » seulement si l'ESC ou la batterie supporte le courant prudent au plafond ; sinon « non vérifié » avec `non_verifie_helice`.
+- [x] 0802 Champion 28000KV, Gemfan 1609-4, 1S : ESC 16,1 A « non vérifié » (`non_verifie_helice`), 16,2 A « ok ».
+- [x] Même montage, batterie de 54 A puis de 200 A : « non vérifié », `cal.helice.non_comparable`, le pas est cité.
+- [x] Même montage avec la 1636-4 (pas 3,5), batterie de 54 A : « ok », inchangé.
 - [x] Même hélice, pas connu : jamais plus sévère qu'avec le pas inconnu.
 - [x] Diamètre ou pales inconnus, hélice de 2 pouces et plus, vol 3D : inchangés.
-- [ ] Nouveaux « ok » comptés avant et après, sur toutes les hélices, et montrés au PO (comptés ci-dessous ; reste à les montrer au PO).
-- [x] `docs/sources.md` et `docs/besoins.md` à jour.
+- [x] Contrôle 8 identique à `develop` sur tout le catalogue, textes et `manquants` compris : 0 nouvel « ok », 0 perdu.
+- [x] Contrôle 4 : 12 665 nouveaux « ok » en 1S, 2S, 4S et 6S, 17 876 de 1S à 6S. Compte accepté par le PO.
+- [x] Contre-épreuve : « ok » rendu au contrôle 8 avec un pas inconnu, un test échoue.
+- [x] `docs/besoins.md`, `docs/sources.md`, `docs/tests.md` et la fiche à jour.
 
 ## Où regarder
 `src/domaine/calcul/courant-prudent.ts` (`dimensionsManquantes`, `facteurHelice`), `COURANT_PRUDENT` dans `parametres.ts`.
 
 ## Réalisation
-- `src/domaine/calcul/courant-prudent.ts` : `seulPasManque`. Le pas inconnu y vaut l'infini : le plafond × 1,25 s'applique et aucun essai ne couvre l'hélice.
+- `src/domaine/calcul/courant-prudent.ts` : `seulPasManque`. Le pas inconnu y vaut l'infini : le plafond × 1,25 s'applique et aucun essai ne couvre l'hélice. Le résultat le signale (`pasSuppose`).
+- `src/domaine/compatibilite/electrique.ts` : l'ESC accepte un pas supposé, la décharge demande le pas.
 - `src/domaine/parametres.ts` : commentaire seul, aucune valeur changée.
 - Tests : `helice-gourmande.test.ts` (le cas de la 1609-4 attendait `non_comparable`, il suit la nouvelle règle) ; règle réécrite à part dans `compatibilite-regles.test.ts`.
 - Docs : `besoins.md`, `sources.md`, `tests.md`.
 
-Exemple : 0802 Champion 28000KV en 1S, 9 A sur la fiche. Courant prudent 9 × 1,2 × 1,25 = 13,5 A : « ok » dès 16,2 A d'ESC et 54 A de batterie.
+Exemple : 0802 Champion 28000KV en 1S, 9 A sur la fiche. Courant prudent 9 × 1,2 × 1,25 = 13,5 A : « ok » dès 16,2 A d'ESC. Décharge : « non vérifié », pas demandé.
 
 ### Avant et après
-Ancien et nouveau code côte à côte, catalogue 2026.12.24.
-- **Courant prudent**, 229 moteurs × 151 hélices × 4 S (1, 2, 4, 6) : seule la Gemfan 1609-4 change.
-- **Verdicts**, 46 hélices de moins de 2 pouces × 229 moteurs × 100 cartes (ESC et FC avec ESC) ou 236 batteries, en 1S, 2S, 4S et 6S. Tout ce qui change était `non_comparable` : aucune alerte ajoutée ni perdue, aucun « ok » perdu.
+`develop` et la branche côte à côte, catalogue 2026.12.25 : 229 moteurs × 197 hélices, 1S à 6S. Réponses comparées en entier, textes et `manquants` compris.
 
-| Contrôle | « ok » nouveaux | restent « non vérifié », `non_verifie_helice` |
-|---|---|---|
-| 4, ESC | 12 665 | 2 345 |
-| 8, décharge | 2 012 | 1 747 |
+| Contrôle | Cas comparés | « ok » nouveaux | « non vérifié » au texte changé |
+|---|---|---|---|
+| 4, ESC, 100 cartes | 27 067 800 | 17 876, dont 12 665 en 1S, 2S, 4S et 6S | 3 440, dont 2 345 |
+| 8, décharge, 236 batteries | 10 646 668 | **0** | **0** |
 
-- **Chaque nouvel « ok » recalculé à part** : ESC ≥ 1,2 × courant prudent, batterie ≥ 4 × courant prudent. Aucune exception.
-- Couples : 85 moteurs, soit 277 couples moteur + S. Pour les 15 moteurs de 65 et 75 mm, 1 323 « ok » à l'ESC et 144 à la décharge. Les autres viennent de 70 moteurs plus grands, un montage peu vraisemblable avec 1,57 pouce. Règle des couples : tout moteur qui a un courant de fiche et des essais, à chaque S égal ou inférieur à celui de ses essais.
+- Seule la Gemfan 1609-4 change ; les 46 hélices ajoutées par le 041-12 ne changent rien. Aucune alerte ajoutée ni perdue, aucun « ok » perdu.
+- **Chaque nouvel « ok » recalculé à part** : ESC ≥ 1,2 × courant prudent. Aucune exception.
+- Couples : 85 moteurs, soit 399 couples moteur + S (277 en 1S, 2S, 4S et 6S) : tout moteur qui a un courant de fiche et des essais, à chaque S égal ou inférieur à celui de ses essais. 70 de ces moteurs sont trop grands pour 1,57 pouce (ticket 055). Les 15 autres :
 
-| Moteur (65 et 75 mm) | S | Fiche | Prudent | ESC : ok / non vérifié | Décharge : ok / non vérifié |
-|---|---|---|---|---|---|
-| BETAFPV 0702 Champion 2026 36000KV | 1 | 7,17 A | 22,92 A | 81 / 5 | 0 / 25 |
-| BETAFPV 0702 Racing 2026 30000KV | 1 | 6,03 A | 19,28 A | 81 / 5 | 1 / 27 |
-| BETAFPV 0702 Freestyle 2026 25000KV | 1 | 3,86 A | 12,34 A | 82 / 7 | 8 / 30 |
-| BETAFPV 0802 Champion 2026 28000KV | 1 | 9 A | 13,5 A | 82 / 4 | 8 / 10 |
-| BETAFPV 0802 Racing 2026 25000KV | 1 | 8,15 A | 12,22 A | 82 / 4 | 8 / 14 |
-| BETAFPV 0802 Freestyle 2026 22000KV | 1 | 5,9 A | 8,85 A | 86 / 0 | 18 / 13 |
-| BETAFPV 1102 Freestyle 2026 21000KV | 1 | 9,2 A | 13,77 A | 82 / 4 | 6 / 9 |
-| VCI 0702 Pro DB 23000KV | 1 | 3,8 A | 12,77 A | 82 / 7 | 8 / 30 |
-| VCI 0702 Pro DB 27000KV | 1 | 5,1 A | 17,13 A | 81 / 5 | 2 / 33 |
-| VCI 0702 Pro DB 30000KV | 1 | 5,9 A | 19,82 A | 81 / 5 | 1 / 30 |
-| RCinPower GTS V3 1003 10000KV | 1 | 11,5 A | 11,5 A | 82 / 0 | 10 / 0 |
-| RCinPower GTS V3 1003 10000KV | 2 | 11,5 A | 11,5 A | 82 / 0 | 6 / 0 |
-| T-Motor M0703 19000KV | 1 | 2,03 A | 6,72 A | 86 / 3 | 25 / 19 |
-| T-Motor M1002 18000KV | 1 | 5,16 A | 6,6 A | 86 / 0 | 26 / 9 |
-| T-Motor M0802 27000KV | 1 | 5,65 A | 17,13 A | 81 / 5 | 2 / 29 |
-| T-Motor M0803 22000KV | 1 | 5,46 A | 9,63 A | 86 / 0 | 15 / 19 |
+| Moteur (65 et 75 mm) | S | Fiche | Prudent | ESC : ok / non vérifié |
+|---|---|---|---|---|
+| BETAFPV 0702 Champion 2026 36000KV | 1 | 7,17 A | 22,92 A | 81 / 5 |
+| BETAFPV 0702 Racing 2026 30000KV | 1 | 6,03 A | 19,28 A | 81 / 5 |
+| BETAFPV 0702 Freestyle 2026 25000KV | 1 | 3,86 A | 12,34 A | 82 / 7 |
+| BETAFPV 0802 Champion 2026 28000KV | 1 | 9 A | 13,5 A | 82 / 4 |
+| BETAFPV 0802 Racing 2026 25000KV | 1 | 8,15 A | 12,22 A | 82 / 4 |
+| BETAFPV 0802 Freestyle 2026 22000KV | 1 | 5,9 A | 8,85 A | 86 / 0 |
+| BETAFPV 1102 Freestyle 2026 21000KV | 1 | 9,2 A | 13,77 A | 82 / 4 |
+| VCI 0702 Pro DB 23000KV | 1 | 3,8 A | 12,77 A | 82 / 7 |
+| VCI 0702 Pro DB 27000KV | 1 | 5,1 A | 17,13 A | 81 / 5 |
+| VCI 0702 Pro DB 30000KV | 1 | 5,9 A | 19,82 A | 81 / 5 |
+| RCinPower GTS V3 1003 10000KV | 1 | 11,5 A | 11,5 A | 82 / 0 |
+| RCinPower GTS V3 1003 10000KV | 2 | 11,5 A | 11,5 A | 82 / 0 |
+| T-Motor M0703 19000KV | 1 | 2,03 A | 6,72 A | 86 / 3 |
+| T-Motor M1002 18000KV | 1 | 5,16 A | 6,6 A | 86 / 0 |
+| T-Motor M0802 27000KV | 1 | 5,65 A | 17,13 A | 81 / 5 |
+| T-Motor M0803 22000KV | 1 | 5,46 A | 9,63 A | 86 / 0 |
 
 ### Contre-épreuves
-Six erreurs mises exprès, six échecs, annulées : plafond oublié ; 2 pouces inclus ; vol 3D inclus ; toutes les tailles incluses ; pales inconnues acceptées ; essai autorisé à couvrir l'hélice.
+Après la décision du PO, quatre erreurs, quatre échecs, annulées : pas supposé accepté à la décharge ; refusé à l'ESC ; signalé même quand le pas est connu ; signalé sans aucun essai.
+
+Avant : six erreurs mises exprès, six échecs, annulées : plafond oublié ; 2 pouces inclus ; vol 3D inclus ; toutes les tailles incluses ; pales inconnues acceptées ; essai autorisé à couvrir l'hélice.
+
+### Tests de la QA adaptés à la décision du PO
+Un seul, dans `tests/domaine/pas-inconnu-revue.test.ts` : « décharge : chaque « ok » couvre quatre fois le courant prudent » devient « décharge : jamais « ok », le pas est demandé dès que la batterie suffirait à la fiche ». Les autres sont inchangés.
 
 ### Points d'attention pour la revue
-- Si l'essai le plus fort n'a pas de pas non plus, le résultat reste « non vérifié », mais avec `non_verifie_helice` au lieu de `non_comparable`. Aucun cas au catalogue.
+- Si l'essai le plus fort n'a pas de pas non plus, le résultat reste « non vérifié », mais avec `non_verifie_helice` au lieu de `non_comparable`, à l'ESC seulement. Aucun cas au catalogue.
 - Un essai de mêmes diamètre et pales qui atteint la fiche garde la règle 4 du 038 : « non vérifié », courant du moteur demandé. Inchangé.
 - Règle [P] à faire relire par un pilote expérimenté avant la publication.
 
-Comment tester : 0802 Champion 28000KV, Gemfan 1609-4, 1S : ESC de 16,1 A « Non vérifié », de 16,2 A « OK ».
+Comment tester : 0802 Champion 28000KV, Gemfan 1609-4, 1S : ESC de 16,1 A « Non vérifié », de 16,2 A « OK ». Décharge « Non vérifié » même avec une batterie de 200 A.
 
-Résultats : tests ciblés 55 suites, 3 702 tests verts ; types et lint sans erreur. Suite complète laissée à la QA. **Non vérifié sur appareil.**
+Résultats : tests ciblés 58 suites, 3 824 tests verts ; types et lint sans erreur. Suite complète laissée à la QA. **Non vérifié sur appareil.**
 
 ## Revue + QA (2026-12-26)
+Faite avant la décision du PO : ce qu'elle dit des « ok » de décharge ne vaut plus.
+
 **Verdict : vert pour le code et pour la Gemfan 1609-4. La justification physique du plafond n'est pas validée pour un pas fort** (point 1, au PO). La fusion n'ajoute pas ce doute : la règle du BUG-007 l'a déjà avec un pas connu.
 
 **Vérifié**
@@ -104,6 +124,6 @@ Résultats : tests ciblés 55 suites, 3 702 tests verts ; types et lint sans err
 
 **Contre-épreuves** (code remis ensuite), un test au moins échoue à chaque fois : règle retirée, pas inconnu compté petit, plafond à 1,1, plafond oublié pour un pas connu, pales ignorées, diamètre au carré, marge de l'ESC à 10 %, trois moteurs au lieu de quatre, 2 pouces inclus, vol 3D inclus.
 
-**Reste** : montrer les nouveaux « ok » au PO (critère 4).
+**Suite** : nouveaux « ok » montrés au PO, qui a gardé l'ESC et refusé la décharge. Le changement est à revoir.
 
 **Non vérifié** : essai sur appareil ; aucun courant mesuré avec une 1609-4.

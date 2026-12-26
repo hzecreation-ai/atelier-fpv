@@ -1,6 +1,6 @@
 /**
- * Revue de BUG-022 : hélice de moins de 2 pouces au pas inconnu. Chaque « ok » du catalogue est recalculé à part,
- * et un pas connu, quel qu'il soit, ne donne jamais un résultat plus sévère.
+ * Revue de BUG-022 : hélice de moins de 2 pouces au pas inconnu. Chaque « ok » de l'ESC au catalogue est recalculé à
+ * part, la décharge n'en rend aucun (PO, 2026-12-26), et un pas connu, quel qu'il soit, ne donne jamais un résultat plus sévère.
  */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import { controlerDecharge, controlerEsc } from '@/domaine/compatibilite/electrique';
@@ -68,16 +68,20 @@ describe('Gemfan 1609-4 au catalogue', () => {
     expect(ok).toBeGreaterThan(1000);
   });
 
-  it('décharge : chaque « ok » couvre quatre fois le courant prudent', () => {
-    let ok = 0;
+  it('décharge : jamais « ok », le pas est demandé dès que la batterie suffirait à la fiche', () => {
+    let demandes = 0;
     for (const { moteur, s, prudent_a } of couples) {
       for (const { piece, capacite_mah, c = 0 } of batteries.filter((b) => b.s === s)) {
-        if (!estOk(controlerDecharge(monter(moteur, helice, ESC, piece)))) continue;
-        ok += 1;
-        if ((capacite_mah * c) / 1000 < prudent_a * 4 - 1e-6) throw new Error(`« ok » trompeur : ${moteur.id}, ${piece.id}`);
+        const { niveau, message, manquants } = controlerDecharge(monter(moteur, helice, ESC, piece));
+        if (niveau === 'ok') throw new Error(`« ok » sans marge : ${moteur.id}, ${piece.id}`);
+        if ((capacite_mah * c) / 1000 < prudent_a * 4) continue;
+        // Courant du moteur déjà incertain (ticket 038) : cette raison passe avant celle de l'hélice.
+        if (message.cle === 'cal.decharge.non_verifie' && manquants?.[0]?.donnee === 'courant_max_a') continue;
+        demandes += 1;
+        expect([message.cle, manquants]).toEqual(['cal.helice.non_comparable', [{ role: 'helice', donnee: 'pas_po', nom: helice.nom }]]);
       }
     }
-    expect(ok).toBeGreaterThan(200);
+    expect(demandes).toBeGreaterThan(200);
   });
 });
 

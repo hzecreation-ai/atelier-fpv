@@ -77,16 +77,23 @@ describe('exemples du PO', () => {
   });
 
   // BUG-022 : 9 A à l'essai (3 pales) × 1,2 pour la 4e pale × 1,25 pour le pas inconnu = 13,5 A.
-  it('Gemfan 1609-4, pas inconnu, moteur avec essai : « ok » seulement au courant prudent du plafond', () => {
+  it('Gemfan 1609-4, pas inconnu, moteur avec essai : ESC « ok » au courant prudent du plafond, décharge jamais « ok »', () => {
     const avec = (options: { esc_a?: number; c?: number }) => build('betafpv-0802-champion-2026-28000kv', 'gemfan-1609-4', 1, options);
-    expect(courantPrudent(avec({}), 9)).toEqual({ courant_a: expect.closeTo(13.5, 6), dimensionsManquantes: [] });
+    expect(courantPrudent(avec({}), 9)).toEqual({ courant_a: expect.closeTo(13.5, 6), dimensionsManquantes: [], pasSuppose: true });
 
     expect(controler('esc', avec({ esc_a: 16.2 }))).toMatchObject({ niveau: 'ok', message: { cle: 'cal.esc.ok' }, complements: [{ cle: 'cal.esc.source_fiche' }] });
     expect(controler('esc', avec({ esc_a: 16.1 }))).toEqual({
       controle: 'esc', niveau: 'non_verifie', message: { cle: 'cal.esc.non_verifie_helice', parametres: { esc: 16.1, moteur: 9 } }, complements: [], manquants: [],
     });
-    expect(controler('decharge', avec({ c: 54 }))).toMatchObject({ niveau: 'ok', complements: [{ cle: 'cal.esc.source_fiche' }] });
-    expect(controler('decharge', avec({ c: 53.9 }))).toMatchObject({ niveau: 'non_verifie', message: { cle: 'cal.decharge.non_verifie_helice' }, manquants: [] });
+    // La décharge n'a aucune marge : le pas est demandé, quelle que soit la batterie.
+    for (const c of [36, 53.9, 54, 200]) {
+      expect(controler('decharge', avec({ c }))).toEqual({
+        controle: 'decharge', niveau: 'non_verifie', message: { cle: 'cal.helice.non_comparable', parametres: {} }, complements: [],
+        manquants: [{ role: 'helice', donnee: 'pas_po', nom: '1609-4' }],
+      });
+    }
+    // Pas connu et fort (3,5) : inchangé.
+    expect(controler('decharge', build('betafpv-0802-champion-2026-28000kv', 'gemfan-1636-4', 1, { c: 54 })).niveau).toBe('ok');
     // Les alertes ne dépendent pas du courant prudent.
     expect(controler('esc', avec({ esc_a: 8 })).niveau).toBe('rouge');
     expect(controler('esc', avec({ esc_a: 10 })).niveau).toBe('orange');
@@ -151,7 +158,7 @@ describe('courant prudent', () => {
     });
 
     it.each([undefined, null, 0, -1, Number.NaN])('pas illisible (%s) : même règle', (pas_po) => {
-      expect(prudent([mesuree()], { ...PETITE, pas_po })).toEqual({ courant_a: 50, dimensionsManquantes: [] });
+      expect(prudent([mesuree()], { ...PETITE, pas_po })).toEqual({ courant_a: 50, dimensionsManquantes: [], pasSuppose: true });
     });
 
     it('un pas connu n’est jamais plus sévère', () => {
@@ -160,6 +167,13 @@ describe('courant prudent', () => {
       for (let pas_po = 0.1; pas_po < 10; pas_po += 0.1) {
         expect(courant(essais, { ...PETITE, pas_po })).toBeLessThanOrEqual(inconnu_a);
       }
+    });
+
+    it('pas connu, ou aucun essai : rien n’est supposé', () => {
+      expect(prudent([mesuree()], { ...PETITE, pas_po: 3.5 })).not.toHaveProperty('pasSuppose');
+      expect(prudent(undefined, PETITE)).not.toHaveProperty('pasSuppose');
+      const sansEssai = buildCompatible({ moteur: { poussee: undefined, courant_max_a: 5 }, helice: PETITE });
+      expect(controler('decharge', sansEssai).niveau).toBe('ok');
     });
 
     it('2 pouces et plus, diamètre ou pales inconnus, vol 3D : le pas reste demandé', () => {
