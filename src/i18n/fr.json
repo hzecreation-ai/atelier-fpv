@@ -944,10 +944,41 @@
     },
     "poids": {
       "titre": "Poids sans batterie",
+      "pese": "Pesé",
+      "pese_le": "Pesé le {{date}}",
+      "pese_mention": "pesé",
       "calcule": "Calculé",
       "calcule_avec": "Calculé avec la batterie prévue",
+      "ecart_plus": "{{ecart}} g de plus que le calcul",
+      "ecart_moins": "{{ecart}} g de moins que le calcul",
+      "ecart_nul": "Même poids que le calcul",
+      "a_refaire": "Tu as changé une pièce depuis cette pesée. Pèse ton quad à nouveau.",
+      "entrer": "Entrer le poids pesé",
+      "modifier": "Modifier le poids pesé",
       "non_comptes_one": "Non compté : {{roles}}",
       "non_comptes_other": "Non comptés : {{roles}}"
+    },
+    "pesee": {
+      "titre": "Poids pesé",
+      "champ": "Poids du quad, sans batterie",
+      "aide": "Débranche et retire la batterie, puis pèse ton quad complet, avec ses hélices et tes divers. L'écart peut venir des câbles, des vis, de la soudure ou d'une pièce plus lourde qu'annoncé.",
+      "avec_batterie": "Ce poids est proche du poids calculé avec batterie ({{poids}} g). Vérifie que tu as bien pesé ton quad sans elle.",
+      "enregistrer": "Enregistrer le poids",
+      "retirer": "Retirer le poids pesé"
+    },
+    "photo": {
+      "titre": "Photo du quad",
+      "ajouter": "Ajouter une photo",
+      "prendre": "Prendre une photo",
+      "choisir": "Choisir une photo",
+      "retirer": "Retirer la photo",
+      "aide": "L'appli garde sa propre copie, sur ton téléphone. Elle est ajoutée au fichier quand tu fais une sauvegarde.",
+      "retiree": "Photo retirée",
+      "introuvable": "Photo introuvable",
+      "refusee": "L'appli n'a pas accès à l'appareil photo. Tu peux l'autoriser dans les réglages du téléphone, ou choisir une photo déjà prise.",
+      "galerie_refusee": "L'appli n'a pas accès à tes photos. Tu peux l'autoriser dans les réglages du téléphone.",
+      "echec": "Cette photo n'a pas pu être enregistrée. Essaie avec une autre, ou libère de la place sur ton téléphone.",
+      "a11y": "Photo de {{nom}}. Toucher pour la changer."
     },
     "prix": {
       "titre": "Prix des pièces",

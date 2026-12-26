@@ -3,10 +3,13 @@ import type { ChangementsQuad } from '@/donnees/depots/quads';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { Lecture } from '@/donnees/tables';
 import type { LigneQuad, LigneQuadPiece } from '@/donnees/types';
+import { nettoyerPhotos } from '@/photos';
 
 export interface QuadAvecPieces {
   quad: LigneQuad;
   lecture: Lecture<LigneQuadPiece>;
+  /** Une pièce a changé depuis la pesée : le poids pesé n'est plus celui du quad. */
+  peseeAVerifier: boolean;
 }
 
 /** Par nom. */
@@ -14,7 +17,12 @@ export async function lireQuads(): Promise<QuadAvecPieces[]> {
   return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {
     const liste = await quads.lister();
     const pieces = await quads.listerToutesPieces();
-    return liste.map((quad) => ({ quad, lecture: pieces.get(quad.id) ?? { lignes: [], illisibles: [] } }));
+    const aVerifier = await quads.listerPeseesAVerifier();
+    return liste.map((quad) => ({
+      quad,
+      lecture: pieces.get(quad.id) ?? { lignes: [], illisibles: [] },
+      peseeAVerifier: aVerifier.has(quad.id),
+    }));
   });
 }
 
@@ -22,7 +30,9 @@ export async function lireQuads(): Promise<QuadAvecPieces[]> {
 export async function lireQuad(id: string): Promise<QuadAvecPieces | null> {
   return (await ouvrirDonnees()).enTransaction(async ({ quads }) => {
     const quad = await quads.lire(id);
-    return quad && { quad, lecture: await quads.listerPieces(id) };
+    if (!quad) return null;
+    const aVerifier = await quads.listerPeseesAVerifier();
+    return { quad, lecture: await quads.listerPieces(id), peseeAVerifier: aVerifier.has(id) };
   });
 }
 
@@ -34,12 +44,16 @@ export function ecouterQuads(ecoute: () => void): () => void {
   return () => void ecoutes.delete(ecoute);
 }
 
+/** À appeler après chaque écriture sur un quad. */
+export const prevenirQuads = () => ecoutes.forEach((ecoute) => ecoute());
+
 export async function modifierQuad(id: string, changements: ChangementsQuad): Promise<void> {
   await (await ouvrirDonnees()).quads.modifier(id, changements);
-  ecoutes.forEach((ecoute) => ecoute());
+  prevenirQuads();
 }
 
 export async function supprimerQuad(id: string): Promise<void> {
   await (await ouvrirDonnees()).quads.supprimer(id);
-  ecoutes.forEach((ecoute) => ecoute());
+  void nettoyerPhotos();
+  prevenirQuads();
 }

@@ -1,10 +1,12 @@
 /** Import d'une sauvegarde (ticket 031d), dans la vraie appli, sur une vraie base ; choix du fichier simulé. */
+import { File } from 'expo-file-system';
 import { act, fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
 import { BackHandler, Dimensions, Linking } from 'react-native';
 
 import type { EtatBatterie } from '@/domaine/modele/batterie';
 import { TABLES_PILOTE } from '@/donnees/depots/sauvegarde';
 import fr from '@/i18n/fr.json';
+import { adressePhoto } from '@/photos';
 import { replanifierRappels } from '@/rappels';
 import * as autorisation from '@/rappels/autorisation';
 import type { FichiersTelephone } from '@/sauvegarde/fichiers';
@@ -30,6 +32,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
     getAllKeysSync: () => [...mockStockage.keys()],
   },
 }));
+jest.mock('expo-crypto', () => ({ randomUUID: () => 'nouvelle' }));
 jest.mock('@/rappels', () => ({ suivreOuvertures: () => () => {}, replanifierRappels: jest.fn() }));
 jest.mock('@/rappels/autorisation', () => ({ lireAutorisation: jest.fn(), demanderAutorisation: jest.fn() }));
 jest.mock('@/sauvegarde/fichiersExpo', () => {
@@ -676,14 +679,31 @@ describe('import', () => {
     expect((await contenuBase()).batteries).toHaveLength(2);
   });
 
-  it('photo du fichier : le bilan dit qu’elle n’a pas été gardée', async () => {
-    choisira((d, f) => {
-      d.quads[0].photo_chemin = 'photos/a.jpg';
-      f.photos = referenceV1.photos;
+  describe('photo du fichier', () => {
+    const perdue = apres.photos_one.replace('{{count, number}}', '1');
+    const importer = async () => {
+      choisira((d, f) => {
+        d.quads[0].photo_chemin = 'photos/a.jpg';
+        f.photos = referenceV1.photos;
+      });
+      await choisirFichier();
+      await appuyer(imp.bouton);
+      await titre(apres.titre);
+      return (await donnees.depots.quads.listerPhotos()).map(({ photo_chemin }) => photo_chemin);
+    };
+
+    it('rangée sur ce téléphone, sous un nouveau nom : le bilan n’en dit rien', async () => {
+      const [chemin] = await importer();
+      expect(chemin).not.toBe('photos/a.jpg');
+      expect(await new File(adressePhoto(chemin)!).base64()).toBe(Object.values(referenceV1.photos)[0]);
+      expect(screen.queryByText(perdue)).toBeNull();
     });
-    await choisirFichier();
-    await appuyer(imp.bouton);
-    expect(await screen.findByText(apres.photos_one.replace('{{count, number}}', '1'))).toBeTruthy();
+
+    it('téléphone plein : le bilan dit qu’elle n’a pas été gardée', async () => {
+      jest.spyOn(File.prototype, 'write').mockRejectedValue(new Error('ENOSPC'));
+      expect(await importer()).toEqual([]);
+      expect(screen.getByText(perdue)).toBeTruthy();
+    });
   });
 
   it('format 2 (migration 002) : chimie, pièces de la poussée, pesée et quads arrivent tels quels en base', async () => {

@@ -22,6 +22,8 @@ interface Options {
   lecture?: string;
   /** Reste ses 6 s même si l'écran change : le pilote peut l'avoir quitté en croyant annuler. */
   resteEnQuittant?: boolean;
+  /** Une fois la confirmation disparue, avec ou sans « Annuler » : il n'est plus possible de revenir en arrière. */
+  onDisparue?: () => void;
 }
 interface Message extends Options {
   texte: string;
@@ -127,7 +129,7 @@ interface PropsBandeau {
 
 function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { t } = useTranslation();
-  const { texte, annuler, ouvertLe, resteEnQuittant = false } = message;
+  const { texte, annuler, ouvertLe, resteEnQuittant = false, onDisparue } = message;
   const bandeau = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
   const avecOnglets = useSegments()[0] === '(onglets)';
@@ -154,6 +156,7 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
       clearTimeout(minuterie);
     };
   }, [texte]);
+  useEffect(() => () => onDisparue?.(), [onDisparue]);
   useEffect(() => {
     if (adresse === adresseDepart.current) return;
     adresseDepart.current = adresse;

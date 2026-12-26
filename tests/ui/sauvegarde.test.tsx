@@ -1,4 +1,5 @@
 /** Écran Sauvegarde et export (ticket 031c), dans la vraie appli, sur une vraie base ; partage simulé. */
+import { Directory, File, Paths } from 'expo-file-system';
 import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
 import { BackHandler, Dimensions } from 'react-native';
 
@@ -6,6 +7,7 @@ import fr from '@/i18n/fr.json';
 import type { FichiersTelephone } from '@/sauvegarde/fichiers';
 import { fichiersExpo, fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 
+import { PHOTO } from '../jeux/atelier';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee } from './lancer-appli';
 
@@ -274,6 +276,18 @@ describe('échecs', () => {
     await partage.finir();
     await waitFor(() => expect(screen.queryByText(textes.deja_en_cours)).toBeNull());
   });
+});
+
+it('les photos des quads partent dans le fichier (021)', async () => {
+  const { id } = await donnees.depots.quads.creer({ nom: 'Hibou', photo_chemin: 'photos/hibou.jpg' });
+  const dossier = new Directory(Paths.document, 'photos');
+  dossier.create({ intermediates: true, idempotent: true });
+  await new File(dossier, 'hibou.jpg').write(PHOTO, { encoding: 'base64' });
+  await ouvrirEcran(ADRESSE);
+  await appuyer(exp.bouton);
+  await waitFor(() => expect(telephone.partager).toHaveBeenCalled());
+  expect(JSON.parse([...mockDisque.values()][0])).toMatchObject({ photos: { [id]: PHOTO }, manques: [] });
+  dossier.delete();
 });
 
 describe('sauvegarde incomplète', () => {

@@ -18,9 +18,11 @@ import { lireDateEnBase } from '@/ui/nombres';
 import { preparerFiche, texteConstruit } from '@/ui/quads/fiche';
 import { MenuQuad } from '@/ui/quads/MenuQuad';
 import { lienNotes, LISTE_QUADS } from '@/ui/quads/navigation';
+import { PhotoQuad } from '@/ui/quads/PhotoQuad';
+import { PoidsQuad } from '@/ui/quads/PoidsQuad';
 import { lireQuad, modifierQuad, supprimerQuad, type QuadAvecPieces } from '@/ui/quads/quads';
 import { RangMonte } from '@/ui/quads/RangMonte';
-import { PoidsAvecBatterie, PoidsSansBatterie, PrixPieces } from '@/ui/quads/Totaux';
+import { PoidsAvecBatterie, PrixPieces } from '@/ui/quads/Totaux';
 import { useLecture } from '@/ui/quads/useLecture';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
@@ -49,7 +51,7 @@ interface Props extends QuadAvecPieces {
   relire: () => Promise<void>;
 }
 
-function Contenu({ quad, lecture, retour, relire }: Props) {
+function Contenu({ quad, lecture, peseeAVerifier, retour, relire }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const encoreOuvert = useEncoreOuvert();
@@ -119,7 +121,7 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
         ) : undefined
       }
     >
-      <View style={styles.entete}>
+      <PhotoQuad quad={quad}>
         {saisieNom === undefined ? (
           <Texte variante="titre" accessibilityRole="header">
             {nom}
@@ -135,9 +137,9 @@ function Contenu({ quad, lecture, retour, relire }: Props) {
           />
         )}
         <Texte couleur="texte2">{texteConstruit(t, quad)}</Texte>
-      </View>
+      </PhotoQuad>
       <Groupe>
-        <PoidsSansBatterie poids={totaux?.poids} detail={t('quad.poids.calcule')} />
+        <PoidsQuad quad={quad} poids={totaux?.poids} aVerifier={peseeAVerifier} />
         <SuiteGroupe>
           <PoidsAvecBatterie poids={totaux?.poids} />
         </SuiteGroupe>

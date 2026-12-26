@@ -350,3 +350,14 @@ export const PLANCHE_QR = {
   trait_coupe_mm: 0.2,
   trait_controle_mm: 50,
 } as const;
+
+// --- Fiche quad (ticket 021, QUAD-1 et QUAD-2) ---
+
+/**
+ * « Pesé avec la batterie ? » [P] : seulement si la batterie prévue pèse au moins ce poids, et si la saisie est à
+ * moins de cette part de batterie du poids calculé avec elle.
+ */
+export const PESEE = { batterie_min_g: 50, part_batterie: 0.5 } as const;
+
+/** Copie de la photo d'un quad (architecte, 2026-12-26) : grand côté au plus, et qualité du JPEG de 0 à 1. */
+export const PHOTO_QUAD = { cote_max_px: 1200, qualite_jpeg: 0.6 } as const;
