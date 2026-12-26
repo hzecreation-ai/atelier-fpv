@@ -272,7 +272,7 @@ function controlerPertes(fichier: FichierBrut) {
       for (const [champ, valeur] of Object.entries(gardee)) {
         if (JSON.stringify(valeur) === JSON.stringify(brute[champ])) continue;
         // Vidé, jamais remplacé par une autre valeur.
-        verifierEgal([champ, valeur], [champ, champ === 'caracteristiques' ? {} : null]);
+        verifierEgal([champ, valeur], [champ, ['caracteristiques', 'instantane'].includes(champ) ? {} : null]);
         attendus.push(`${table} ${cle(gardee)} ${champ === 'photo_chemin' && typeof brute[champ] === 'string' ? 'photo' : champ}`);
       }
       if (table === 'batteries' && gardee.etat !== brute.etat) expect(gardee.etat).toBe(brute.etat);
@@ -294,9 +294,8 @@ function controlerPertes(fichier: FichierBrut) {
   for (const t of ['quadPieces', 'quadHistorique', 'cycles', 'batteriesQuads'] as const) lien(t, 'quad_id', 'quads');
   for (const t of ['cycles', 'batteriesQuads', 'resistancesInternes', 'evenementsBatteries'] as const) lien(t, 'batterie_id', 'batteries');
   const perso = ids('piecesPerso');
-  for (const t of ['buildPieces', 'quadPieces'] as const) {
-    verifierEgal(gardees[t].filter((l) => l.ref_type === 'perso' && !perso.has(l.ref_id)), []);
-  }
+  // Pas `quadPieces` : sa copie suffit, la pièce d'origine peut manquer (BUG-014).
+  verifierEgal(gardees.buildPieces.filter((l) => l.ref_type === 'perso' && !perso.has(l.ref_id)), []);
   return analyse;
 }
 

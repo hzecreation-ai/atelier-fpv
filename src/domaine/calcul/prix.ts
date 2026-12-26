@@ -7,7 +7,7 @@ import { nombreUnites } from './poids';
 export interface PrixTotal extends Estimation {
   /** Vrai si le prix ou la quantité d'au moins une pièce choisie est inconnu : `valeur` est alors un minimum. */
   incomplet: boolean;
-  /** Nombre de lignes « divers », qui n'ont pas de prix et ne sont donc jamais comptées. */
+  /** Nombre de lignes « divers » sans prix, non comptées ; ce prix est facultatif, il ne rend pas le total incomplet. */
   diversNonComptes: number;
 }
 
@@ -26,11 +26,11 @@ export function prixTotal(build: BuildResolu): PrixTotal {
     manquants.push({ role: 'divers', donnee: 'prix_centimes' });
   }
   for (const ligne of lignes) {
-    if (ligne.role === 'divers') {
+    if (ligne.role === 'divers' && ligne.prix_divers_centimes === undefined) {
       diversNonComptes += 1;
       continue;
     }
-    const piece = pieceLisible(ligne);
+    const piece = ligne.role === 'divers' ? { prix_centimes: ligne.prix_divers_centimes, nom: ligne.libelle_divers } : pieceLisible(ligne);
     if (!piece) {
       manquants.push({ role: ligne.role, donnee: 'piece' });
       continue;

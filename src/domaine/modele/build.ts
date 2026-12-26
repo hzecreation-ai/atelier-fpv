@@ -20,12 +20,14 @@ export type LignePiece = {
   [C in CategoriePiece]: { role: C; quantite: number; piece: PieceDe<C> | undefined };
 }[CategoriePiece];
 
-/** Ligne « divers » à poids libre, sans prix (le modèle de données n'en prévoit pas). */
+/** Ligne « divers » à poids libre. */
 export interface LigneDivers {
   role: 'divers';
   quantite: number;
   libelle_divers?: string;
   poids_divers_g?: number;
+  /** Seulement dans une fiche quad (« Corriger ici ») : un build n'en enregistre pas. */
+  prix_divers_centimes?: number;
 }
 
 export type LigneBuild = LignePiece | LigneDivers;

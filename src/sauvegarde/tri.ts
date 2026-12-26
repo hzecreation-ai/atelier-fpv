@@ -60,6 +60,9 @@ function creerNommage(tout: Record<NomTable, readonly unknown[]>) {
 function valeurManquante(table: NomTable, champ: string): unknown {
   // Toutes les caractéristiques sont facultatives : la pièce, et ce qui y renvoie, est gardée.
   if (table === 'piecesPerso' && champ === 'caracteristiques') return {};
+  // Copie vide : la ligne tient sa place dans le quad, sans poids ni prix. Écartée, une carte qui intègre
+  // son rôle serait lue à sa place, et le poids du quad se dirait complet (BUG-013).
+  if (table === 'quadPieces' && champ === 'instantane') return {};
   const schemas: Record<string, { safeParse(valeur: unknown): { success: boolean } }> = SCHEMAS_LIGNES[table].shape;
   return Object.hasOwn(schemas, champ) && schemas[champ].safeParse(null).success ? null : undefined;
 }

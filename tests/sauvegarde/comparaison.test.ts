@@ -181,6 +181,18 @@ describe('autres changements', () => {
   });
 });
 
+it('copie d’une pièce de quad abîmée ici : une perte annoncée ; déjà vide des deux côtés, aucune (BUG-013)', async () => {
+  const vider = (valeur: unknown) => (d: Donnees) => void (d.quadPieces[0].instantane = valeur);
+  const abimee = await comparer({ sql: "UPDATE quad_piece SET instantane = '{' WHERE rowid = 1", fichier: vider('x') });
+  expect(abimee).toMatchObject({ situation: 'pertes', pertes: { ...AUCUNE, autres: true } });
+  expect(await comparer({ telephone: vider('x'), fichier: vider({}) })).toMatchObject({ situation: 'aucune_perte', pertes: AUCUNE });
+});
+
+it('pièce de quad dont la pièce ajoutée n’existe plus, des deux côtés : aucune perte (BUG-014)', async () => {
+  const orpheline = (d: Donnees) => void Object.assign(d.quadPieces[1], { ref_type: 'perso', ref_id: 'absente' });
+  expect(await comparer({ telephone: orpheline, fichier: orpheline })).toMatchObject({ situation: 'aucune_perte', pertes: AUCUNE });
+});
+
 it('ligne d’ici abîmée : la comparaison aboutit, un nom illisible vaut `null`', async () => {
   const { situation, pertes, etats } = await comparer({
     sql: `UPDATE piece_perso SET caracteristiques = '{abîmé'; UPDATE quad_piece SET instantane = 'x';
