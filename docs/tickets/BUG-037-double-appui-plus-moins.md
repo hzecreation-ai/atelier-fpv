@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue de BUG-033. **Existait avant** : BUG-033 ne touche pas à cette protection.
 - Gravité : **moyenne**. Le vol noté est perdu ; « Cycle retiré » le dit, mais on peut ne pas le lire sur le terrain.
-- Statut : en revue. Non vérifié sur appareil.
+- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
 
 ## Reproduire
 Fiche d'une batterie **chargée**, cas de chaque vol. Deux appuis rapides au même endroit, dans le bas de « +1 cycle », côté gauche.
@@ -66,3 +66,28 @@ Bloquer toujours « -1 » une seconde après « +1 » corrige ce cas, mais casse
 **Contre-épreuves**, toutes détectées : autre batterie bloquée, heure comparée sans valeur absolue, « Annuler » sans la seconde, bouton de charge non protégé, cycles non protégés.
 
 **À essayer sur téléphone** : batterie chargée, deux appuis rapides tout en bas de « +1 cycle », à gauche : le cycle reste noté. Puis « Marquer chargée », deux appuis rapides en haut du bouton : le compteur ne change pas.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Non vérifié sur appareil, ni avec TalkBack.
+
+| Vérifié, sans attendre entre les gestes | Résultat |
+|---|---|
+| « +1 », « Scanner la suivante », scan, « +1 » | un vol sur chaque batterie |
+| D'une fiche à l'autre, directement ou par la liste, puis retour sur la première | chaque vol compte : une fiche ouverte est toujours neuve |
+| Retour sur la fiche, charge inchangée | le premier appui compte aussitôt |
+| Charge changée ailleurs, fiche restée ouverte dessous | la seconde part quand la fiche se met à jour, puis chaque vol compte |
+| Écriture refusée | rien n'a bougé : le nouvel essai compte aussitôt |
+| Heure du téléphone changée pendant la seconde | bouton libre au plus tard deux secondes après. Pas de minuterie : l'arrière-plan ne peut pas le bloquer |
+| Écriture lente, « Annuler », « -1 » aussitôt sur une batterie non chargée | tests du développeur et de BUG-028, relus, verts |
+| Lecteur d'écran | un double appui TalkBack donne un seul appui à l'appli, d'après le code ; à écouter sur le téléphone |
+
+**Mesuré dans un navigateur** : 132 doubles appuis à 150 et 300 ms, à 10, 50, 70 et 90 % du bouton, page en haut puis en bas, 412 × 1, × 1,3, × 2 et 320 × 2. Premier appui sur « +1 cycle », « Marquer chargée » ou « -1 » : **aucun second appui n'a changé le compteur ni la charge.** Points cachés par les barres de l'écran non essayés.
+
+**Appui voulu ignoré sans signe : acceptable.** Deux vols ne se suivent pas en une seconde sur la même batterie, et un vol voulu sur une autre n'est jamais retenu. L'absence de vibration et le compteur inchangé le montrent. Un message serait pire : il s'afficherait à chaque double appui involontaire. Seul cas gênant, rare : corriger par « -1 » dans la seconde ; il suffit d'appuyer de nouveau.
+
+**Bloquant, important** : aucun.
+
+**Mineur, rien à faire aujourd'hui** : la seconde n'est pas remise à zéro si une même fiche passait à une autre batterie sans se rouvrir. Aucun chemin de l'appli ne le fait. À revoir si on ajoute un passage direct à la batterie suivante.
+
+**Tests** : `tests/ui/double-appui-charge-revue.test.tsx`, 9 tests. Contre-épreuves détectées : seconde ouverte au chargement de la fiche, heure comparée sans valeur absolue. Suite complète : 251 suites, 9 573 tests verts. Types, lint, `expo-doctor`, export et `licences:verifier` verts.
