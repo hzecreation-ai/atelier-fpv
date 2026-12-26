@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue de BUG-033. **Existait avant** : BUG-033 ne touche pas à cette protection.
 - Gravité : **moyenne**. Le vol noté est perdu ; « Cycle retiré » le dit, mais on peut ne pas le lire sur le terrain.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Reproduire
 Fiche d'une batterie **chargée**, cas de chaque vol. Deux appuis rapides au même endroit, dans le bas de « +1 cycle », côté gauche.
