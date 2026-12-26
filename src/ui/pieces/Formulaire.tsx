@@ -277,16 +277,15 @@ export function Formulaire(props: Props) {
           const cle = ligne.libelle;
           const lue = lireLigne(saisie, ligne, corrigee);
           const { type } = ligne.saisie;
-          const changer = (textes: string[]) =>
-            // « Je ne sais pas » laisse le type du catalogue : la ligne le remontre, au lieu de cacher ce qui sert aux calculs.
-            setSaisie(changerLigne(saisie, cle, corrigee && type === 'chimie' && !textes[0] ? textesDe(ligne, corrigee.caracteristiques) : textes));
+          const changer = (textes: string[]) => setSaisie(changerLigne(saisie, cle, textes));
+          const duCatalogue = corrigee ? textesDe(ligne, corrigee.caracteristiques) : [];
           // Toujours visible : la déplier ferait un appui de trop.
           const directe = type === 'case' || type === 'chimie';
           const origine = corrigee && lue.corrigee && (
             <ValeurOrigine
               libelle={t(cle)}
               valeur={lireValeur(ligne, corrigee.caracteristiques, t) ?? t('commun.donnee_manquante')}
-              onRetablir={() => changer(textesDe(ligne, corrigee.caracteristiques))}
+              onRetablir={() => changer(duCatalogue)}
             />
           );
           if (!directe && !ouvertes.includes(cle)) {
@@ -305,13 +304,15 @@ export function Formulaire(props: Props) {
             cle,
             <ChampLigne
               ligne={ligne}
-              valeurs={saisie.lignes[cle] ?? []}
+              // Type vidé dans un ancien brouillon : celui du catalogue sert aux calculs, c'est lui qu'on montre.
+              valeurs={saisie.lignes[cle] ?? (type === 'chimie' ? duCatalogue : [])}
               onChange={changer}
               erreur={erreurs.get(cle)}
               avertissement={lue.douteuse ? douteuse : undefined}
               actifAuDepart={touchee === cle}
               filet={apresLigne(cle)}
               discret={corrigee !== undefined}
+              connue={duCatalogue.length > 0}
               origine={origine}
             />,
             directe,
@@ -391,11 +392,12 @@ interface PropsChampLigne {
   actifAuDepart: boolean;
   filet: boolean;
   discret: boolean;
+  connue: boolean;
   origine: ReactNode;
 }
 
 /** Caractéristique dépliée : ses champs, la valeur du catalogue, l'aide et un seul message. */
-function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDepart, filet, discret, origine }: PropsChampLigne) {
+function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDepart, filet, discret, connue, origine }: PropsChampLigne) {
   const { t } = useTranslation();
   const message = erreur ?? avertissement;
   return (
@@ -408,6 +410,7 @@ function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDe
         actifAuDepart={actifAuDepart}
         filet={filet}
         discret={discret}
+        connue={connue}
       />
       {origine}
       {ligne.aide && (

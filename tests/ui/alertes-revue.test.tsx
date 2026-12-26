@@ -172,7 +172,7 @@ describe.each<[string, Partial<Record<Role, string>>, string, RegExp, string]>([
     chassis: 'chassis-tbs-source-one-v6-5po', fc: 'fc-speedybee-f405-v4-30x30', vtx: 'vtx-iflight-blitz-whoop-1-6w',
   }, 'Fixation du FC et de l\'ESC', /^Les trous du VTX « .*vérifie qu'il a sa place\.$/, 'esc-speedybee-bls-55a-30x30'],
   ['LiHV trop haute pour le VTX, ESC et FC pas encore choisis', {
-    batterie: 'batterie-tattu-r-line-v6-6s-1300-160c-st', vtx: 'vtx-walksnail-avatar-gt-2w',
+    batterie: 'batterie-geprc-6s-lihv-1550-60c', vtx: 'vtx-walksnail-avatar-gt-2w',
   }, 'Tension de la batterie', /^Si ta batterie est une LiHV.*\.$/, 'esc-speedybee-bls-55a-30x30'],
 ])('contrôle en attente d’une pièce : sa remarque reste lisible (%s)', (_nom, choix, sujet, remarque, esc) => {
   const titre = `Remarque : ${sujet}`;
