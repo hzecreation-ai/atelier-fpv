@@ -1,10 +1,11 @@
 /**
  * Revue du 032 : rappels de batteries et rappel de sauvegarde sur le même téléphone, avec des refus, des silences et des
  * réponses en retard tirés au hasard. Chaque sorte est comparée à elle-même **sans l'autre** : mêmes écritures, aux mêmes
- * instants. Puis la suite des rappels réellement affichés, pour des ouvertures au hasard pendant un an.
+ * instants. La sauvegarde est aussi cachée puis rendue visible en cours de route. Puis la suite des rappels réellement affichés, pour des ouvertures au hasard pendant un an.
  */
 import type { Fuseau } from '@/domaine/batteries/fuseau';
 import type { Depots } from '@/donnees/depots';
+import * as fonctions from '@/fonctions';
 import { DELAI_REPONSE_MS } from '@/rappels/attente';
 import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificateur';
 import { creerReplanification, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
@@ -30,7 +31,10 @@ function creerHasard(graine: number) {
 }
 
 beforeEach(() => jest.useFakeTimers({ doNotFake: ['setImmediate'], now: DEPART_MS }));
-afterEach(() => jest.useRealTimers());
+afterEach(() => {
+  jest.useRealTimers();
+  jest.restoreAllMocks();
+});
 const laisserFaire = async () => {
   for (let n = 0; n < 8; n += 1) await new Promise((suite) => setImmediate(suite));
 };
@@ -88,6 +92,8 @@ function creerMonde(graine: number, fuseau: Fuseau = fuseauFrance) {
 async function vivre(graine: number, sortes: readonly Sorte[]) {
   const hasard = creerHasard(graine + 100_000);
   const monde = creerMonde(graine);
+  let visible = true;
+  jest.spyOn(fonctions, 'estVisible').mockImplementation((fonction) => fonction !== 'sauvegarde' || visible);
   jest.setSystemTime(DEPART_MS);
   for (let tour = 0; tour < 14; tour += 1) {
     const [geste, qui, combien, duree] = [hasard(), hasard(), hasard(), hasard()];
@@ -97,6 +103,7 @@ async function vivre(graine: number, sortes: readonly Sorte[]) {
       monde.batteries.set(id, { id, etat: etats[Math.floor(combien * 3)], chargee_depuis: qui < 0.9 ? new Date().toISOString() : null });
     } else if (geste < 0.6) monde.reglages.set('derniere_sauvegarde', new Date(Date.now() - combien * 50 * JOUR_MS).toISOString());
     else if (geste < 0.8) monde.reglages.set('rappel_sauvegarde', combien < 0.4 ? 'jamais' : 'mensuel');
+    else if (geste < 0.9) visible = !visible;
     const appels: Sorte[] = qui < 0.5 ? ['batteries', 'sauvegarde'] : ['sauvegarde', 'batteries'];
     for (const sorte of appels) if (sortes.includes(sorte)) void monde.lancer[sorte]().catch(() => {});
     await laisserFaire();
@@ -119,13 +126,14 @@ async function vivre(graine: number, sortes: readonly Sorte[]) {
   }
   monde.afficher();
   for (const sorte of sortes) await monde.lancer[sorte]();
-  return monde;
+  return { ...monde, visible };
 }
 
 const GRAINES = Array.from({ length: Number(process.env.QA_ESSAIS ?? 60) }, (_, n) => n);
 
 it('refus, silences et retards au hasard : chaque sorte écrit ce qu’elle écrirait seule, aux mêmes instants', async () => {
   let pannes = 0;
+  const cachees = new Set<boolean>();
   for (const graine of GRAINES) {
     const ensemble = await vivre(graine, ['batteries', 'sauvegarde']);
     for (const sorte of ['batteries', 'sauvegarde'] as const) {
@@ -136,9 +144,11 @@ it('refus, silences et retards au hasard : chaque sorte écrit ce qu’elle écr
     }
     // Téléphone de nouveau en état : tout est en ordre, et sous la limite.
     expect(ensemble.poses.size).toBeLessThanOrEqual(26);
-    expect(ensemble.de('sauvegarde')).toHaveLength(ensemble.reglages.get('rappel_sauvegarde') === 'jamais' ? 0 : 12);
+    expect(ensemble.de('sauvegarde')).toHaveLength(ensemble.visible && ensemble.reglages.get('rappel_sauvegarde') !== 'jamais' ? 12 : 0);
+    cachees.add(!ensemble.visible);
   }
   expect(pannes).toBeGreaterThan(GRAINES.length);
+  expect(cachees.size).toBe(2);
 }, 120_000);
 
 it('200 batteries, bonnes et gonflées : 26 rappels au plus', async () => {

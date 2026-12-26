@@ -403,8 +403,51 @@ it('autorisation : ni le lancement, ni le réglage, ni un retour, ni un rappel t
   expect(mockTelephone.demandes).toBe(0);
 });
 
+describe('chaque combinaison d’interrupteurs', () => {
+  const FONCTIONS = ['calculateur', 'atelier', 'batteries', 'sauvegarde'] as const;
+  const COMBINAISONS = Array.from({ length: 16 }, (_, n) => FONCTIONS.filter((_f, bit) => n & (1 << bit)));
+
+  it.each(COMBINAISONS.map((visibles) => [visibles.join(' + ') || 'rien', visibles] as const))('%s : au lancement, puis au retour dans l’appli', async (_, visibles) => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const { id } = await donnees.depots.batteries.creer({ numero: 'B-01', code: 'ABCDEFGH', s: 6, capacite_mah: 1300 });
+    await donnees.depots.batteries.marquerChargee(id, ilYA(0));
+    const desBatteries = () => [...mockTelephone.poses.keys()].filter((cle) => cle.startsWith('rappel-batterie:')).sort();
+    // Une version précédente, où tout était visible, a posé les deux sortes.
+    await ouvrirEcran('/plus');
+    await laisserFaire();
+    const [avant, siensAvant] = [desBatteries(), siens()];
+    expect([avant.length, siensAvant.length]).toEqual([7, 12]);
+    await screen.unmount();
+    mockTelephone.canaux.clear();
+
+    simulerVersionDiffusee(...visibles);
+    const [batteries, sauvegarde] = [visibles.includes('batteries'), visibles.includes('sauvegarde')];
+    const canaux = [...(sauvegarde ? ['rappel-sauvegarde'] : []), ...(batteries ? ['rappels-batteries'] : [])];
+    await ouvrirEcran('/plus');
+    await laisserFaire();
+    expect(desBatteries()).toEqual(avant);
+    expect(siens()).toHaveLength(sauvegarde ? 12 : 0);
+    expect([...mockTelephone.canaux].sort()).toEqual(canaux);
+
+    // Au retour : seule une fonction visible suit la base ; cachée, la sauvegarde retire encore ce qui resterait.
+    await donnees.depots.batteries.changerEtat(id, 'retiree');
+    siensAvant.forEach((posee) => mockTelephone.poses.set(posee.identifier, posee));
+    await revenir();
+    expect(desBatteries()).toEqual(batteries ? [] : avant);
+    expect(siens()).toHaveLength(sauvegarde ? 12 : 0);
+    expect([...mockTelephone.canaux].sort()).toEqual(canaux);
+    expect(mockTelephone.demandes).toBe(0);
+
+    // Tout redevient visible : les rappels de sauvegarde reviennent, aux mêmes dates.
+    await screen.unmount();
+    simulerVersionDiffusee(...FONCTIONS);
+    await ouvrirEcran('/plus');
+    await laisserFaire();
+    expect(siens().map(({ identifier }) => identifier).sort()).toEqual(siensAvant.map(({ identifier }) => identifier).sort());
+  });
+});
+
 describe('version diffusée', () => {
-  // Revue du 032 : les rappels déjà posés sonnent encore jusqu'à un an. Remettre `it` avec la correction.
   it('fonction cachée de nouveau : ses rappels déjà posés sont retirés', async () => {
     await creerQuad(100);
     await ouvrirEcran('/plus');
