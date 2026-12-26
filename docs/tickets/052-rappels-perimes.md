@@ -2,7 +2,7 @@
 
 - Taille : M (S avant l'ajout de l'import et du nouvel ordre) — Écran : non — US : BAT-5 (parent P3)
 - Dépend de : 027b. **À terminer avant de donner l'appli à qui que ce soit d'autre que le porteur**, même un seul pilote, même par Expo Go. Ne bloque ni le 027b ni le 027c.
-- Statut : en revue (2026-12-26), **Non vérifié sur appareil**. Demandé par le PO le 2026-12-26, revu le même jour après la réponse de l'architecte.
+- Statut : revue + QA verte (2026-12-26), **Non vérifié sur appareil**. Demandé par le PO le 2026-12-26, revu le même jour après la réponse de l'architecte.
 
 ## But
 Un ancien rappel de stockage ne doit plus compter une batterie devenue « Gonflée » ou « Retirée », même si la mise à jour des rappels échoue : la mettre en stockage passe par le chargeur.
@@ -113,7 +113,7 @@ Reste :
 - [x] Rappels des gonflées déjà en place : inchangés aux étapes 1 et 3.
 - [x] Mise à jour réussie ensuite : rappels identiques à ceux d'une planification normale, sans doublon.
 - [x] Aucun numéro ni nom de batterie dans la liste gardée.
-- [ ] `npm run verifier` et l'export Android + iOS passent.
+- [x] `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra
 Dans Expo Go, puis dans la version signée quand elle existe :
@@ -184,3 +184,39 @@ La règle « aucun rappel ne conseille de stocker une gonflée » n'était pas t
 - Deux imports de suite, le second pendant la mise à jour du premier : seul le dernier est comparé, par la mise à jour suivante.
 - Batterie ajoutée et chargée juste après un import, alors qu'une mise à jour commencée avant l'import lit la base : elle peut être écartée à tort jusqu'à la réussite suivante. Un rappel perdu, jamais un mauvais conseil.
 - Le test `telephone.test.ts` « création du canal refusée » change d'attente : règle 8.
+
+## Revue + QA (2026-12-26) — **vert**
+Sur b1e2256 réuni avec develop (e5641a1, BUG-028 compris). **Non vérifié sur appareil.**
+
+### Contrôles
+- Suite complète : 203 suites, 8 278 tests réussis, en quatre parts. Types, lint sans cache, expo-doctor et export Android + iOS réussis (les commandes de `npm run verifier`, lancées une par une).
+- `tests/rappels/ecartees-revue.test.ts`, écrit à part : un modèle du téléphone et de la base, départ fixe. À chaque lecture et écriture, refus, silence ou réponse en retard ; à tout moment, changement d'état, import (identifiants changés ou disparus), ajout, charge, suppression, notifications coupées puis rendues, appli fermée. 400 suites dans le dépôt ; 3 000 suites (24 000 tours) passées une fois à la main, sans écart.
+- Résultat : après une réussite, les rappels sont ceux d'une planification neuve. Après un échec, un rappel fautif ne reste que dans les cas listés plus bas, et l'échec est rendu. Le rappel propre d'une gonflée dont l'état n'a pas bougé ne disparaît jamais. Une fois les pannes finies, une seule ouverture ou un seul retour dans l'appli remet tout.
+- Contre-épreuve : 18 pannes mises dans le code, 18 vues par les tests, puis annulées.
+- Critères relus un par un avec leur test. Texte D37 : `fr.json` ne change pas.
+
+### Quand un rappel fautif peut encore rester
+Toujours avec un échec rendu, sauf le dernier cas si les notifications sont coupées :
+- le téléphone ne répond pas, refuse sa liste, ou refuse aussi l'annulation ;
+- appli fermée avant la correction, puis base illisible (double panne acceptée) ;
+- import, appli fermée avant la correction, puis au moins deux échecs de suite : la base a été lue, mais pas la liste du téléphone (M1) ;
+- rappel **sans liste** qui compte une batterie disparue avec un import, sans aucune gonflée ni retirée connue : seulement sur les téléphones d'essai.
+
+### Les quatre ajouts : justes, à garder
+Chacun ferme un vrai trou : retiré seul, il fait échouer au moins un test. Ils tiennent en peu de lignes, dans `ecartees.ts` pour l'essentiel. L'ajout 4 est le plus difficile à lire, mais il est commenté et testé.
+
+### Limite « batterie ajoutée et chargée juste après un import » : reproduite, acceptable
+Il faut une mise à jour commencée avant l'import et encore en cours à l'ajout. Si la suivante réussit, rien n'est perdu. Si elle échoue, la batterie sort des rappels **jusqu'à la première réussite**, sans limite de temps tant que la base ne se lit pas. La première ouverture, ou le premier retour dans l'appli, qui réussit la remet. Les deux sont testés.
+
+### Test du 027a changé (`telephone.test.ts`, canal refusé) : légitime
+La règle 8 le demande : une autorisation illisible ne bloque plus la mise à jour. L'ancien test gardait un rappel périmé.
+
+### Correction du test au hasard du 027b (e5641a1) : pas d'affaiblissement
+Elle est plus stricte : chaque rappel est recalculé à son jour, au lieu du plus grand nombre seulement. Le nombre de rappels (7 ou 0) reste vérifié.
+
+### Remarques
+- Bloquant, important : aucun.
+- **M1, mineur** : après une fermeture, la comparaison entre la base et les rappels (`enBase`) est oubliée à la fin de chaque mise à jour. La garder jusqu'à la première liste lue fermerait le troisième cas ci-dessus. Trois incidents de suite sont nécessaires : peut attendre.
+
+### Non vérifié
+- Tout ce qui est listé sous « Vérifiés sur le Galaxy S25 Ultra », iPhone compris. Le plus important : un rappel remplacé donne une seule notification, avec le nouveau texte, et sa liste est rendue après un redémarrage. Tout le ticket en dépend, et Expo ne le documente pas.
