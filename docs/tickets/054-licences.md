@@ -94,7 +94,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
 
-- **Relevé** : 70 paquets et 2 polices, 64 textes différents. 69 paquets MIT, dont `zod` aussi sous Apache 2.0, et 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
+- **Relevé** : 70 paquets et 2 polices, 68 textes différents. 69 paquets MIT, dont `zod` et `expo-router` aussi sous Apache 2.0 et `await-lock` aussi sous 0BSD, et 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
 - **Taille ajoutée à l'export** : 73 Ko par plateforme (Android 5 008 776 → 5 081 388 octets, iOS 5 004 236 → 5 076 696), écrans compris, avant l'ajout des auteurs cités en commentaire (18 Ko de plus).
 - **Script** `scripts/licences.mjs`, compléments `scripts/licences-complements.json`, résultat `src/licences/licences.json`. CI : étape « Licences » après la construction.
 - **Écrans** `app/(onglets)/plus/licences/index.tsx` et `[cle].tsx` ; paragraphes recomposés par `src/licences/paragraphes.ts`.
@@ -110,7 +110,7 @@ Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
 4. **Fichier NOTICE** : repris et affiché s'il existe ; aucun aujourd'hui.
 
 ### Auteurs cités en commentaire : affichés (décision de l'architecte, 2026-12-26)
-L'export retire les commentaires, mais la licence demande de garder la mention. Elle est donc affichée sur la page du paquet, à la suite de sa licence. Aucune ligne de plus dans la liste ; `zod` y devient « MIT, Apache 2.0 ».
+L'export retire les commentaires, mais la licence demande de garder la mention. Elle est donc affichée sur la page du paquet, à la suite de sa licence. Aucune ligne de plus dans la liste ; `zod` et `expo-router` y deviennent « MIT, Apache 2.0 », `await-lock` « MIT, 0BSD ».
 
 - **Complément `fichiers`** : `mention` (lignes exactes du fichier) ou `repere` (phrase du fichier, quand la mention vient de la source, dans `auteur`), puis `licence`, dont le texte est dans `textes_types`. Échec si le fichier n'est plus embarqué ou si la phrase a changé.
 - **Contrôle** : chaque fichier de code embarqué est relu. Un auteur ou une licence cités en commentaire, et absents des textes affichés du paquet, font échouer la vérification, même dans un fichier déjà traité. 25 citations différentes signalées au premier essai ; une seule exception reste nécessaire.
@@ -118,13 +118,15 @@ L'export retire les commentaires, mais la licence demande de garder la mention. 
 
 | Paquet | Auteurs ajoutés |
 |---|---|
-| `@expo/cli`, `expo` | Meta Platforms ; Facebook (`expo`) ; Mattias Buelens et Diwank Singh Tomer (`expo`) |
+| `@expo/cli`, `expo` | Meta Platforms ; Facebook (`expo`) ; Mattias Buelens, Diwank Singh Tomer et Sebastian McKenzie (Babel) (`expo`) |
 | `@expo/metro-runtime` | the Deno authors |
+| `@radix-ui/react-compose-refs`, `react-slot`, `utils` | Evan Wallace (esbuild) |
 | `@react-native-community/datetimepicker` | Facebook |
 | `@react-native/js-polyfills`, `expo-file-system` | Joyent and other Node contributors |
+| `await-lock` | Microsoft (TypeScript, `tslib`, 0BSD) |
 | `expo-modules-core` | Robert Kieffer (`uuid`) |
 | `expo-notifications` | James Ide |
-| `expo-router` | Meta Platforms (React), Satyajit Sahoo (`use-latest-callback`) |
+| `expo-router` | Meta Platforms (React), Satyajit Sahoo (`use-latest-callback`), SWC contributors (Apache 2.0) |
 | `qrcode` | Ryan Day (2011), Kazuhiko Arase |
 | `react-native` | Toru Nagashima, Gaëtan Renaudeau, Diego Perini, Sebastian Mayr |
 | `react-native-screens` | Th3rd Wave (code repris de `react-native-safe-area-context`) |
@@ -207,8 +209,20 @@ Faite sur les 1 651 fichiers de paquets embarqués, d'après les cartes des deux
 | `expo-router` `isRenderingComponent.js:75` (React), `fast-refresh.js:32` (Metro) | Adresses qui expliquent le comportement de React et de Metro, sans copie. |
 | `react-native` `Easing.js` (easings.net, cubic-bezier.com), `SpringAnimation.js`, `Button.js:323` ; `qrcode` `galois-field.js:9` ; `base64-js` | Courbe, formule, couleur ou définition citée. |
 | `expo-sqlite` `Storage.js:372` | Dit seulement qu'il remplace `AsyncStorage`. |
-| Fonctions d'aide `_interop_require_wildcard`, dans `expo-router` | Ajoutées par le compilateur d'Expo dans chaque fichier, sans mention. **À confirmer par l'architecte.** |
 | Tous les autres | Texte d'une licence déjà affichée, documentation, norme (WHATWG, W3C, RFC, MDN), page de suivi de bogue, ou « copier », « origine », « version » au sens courant. |
+
+**Fonctions d'aide recopiées par un compilateur : affichées** (décision du chef de projet, 2026-12-26, par cohérence avec PEG.js et Peggy). Recherche sur tous les fichiers de code embarqués, par nom de fonction et par phrase caractéristique. Code comparé à la source, sauf mention contraire.
+
+| Paquet | Fonctions | Vient de |
+|---|---|---|
+| `expo-router` | `_interop_require_wildcard` (105 fichiers), `_export_star` (14), `_interop_require_default` (40) | SWC, Apache 2.0. Aucun fichier NOTICE. |
+| `@radix-ui/react-compose-refs`, `react-slot`, `utils` | `__copyProps`, `__toESM` | esbuild, MIT |
+| `expo` `virtual/streams.js` | `_classCallCheck`, `_createClass`, `_toPrimitive` | Babel, MIT ; noms de variables raccourcis |
+| `await-lock` | `__classPrivateFieldGet`, `__classPrivateFieldSet` | TypeScript. Microsoft publie le même code dans `tslib`, sous 0BSD : c'est ce texte qui est affiché. |
+
+- Repère d'`expo-router` : la fonction dans un seul fichier, `build/ExpoRoot.js`. La vérification échoue si elle en disparaît (essayé).
+- Limite : une fonction d'aide qui **apparaîtrait** dans un autre paquet n'est pas détectée. À chercher à la main à chaque montée de version d'Expo.
+- `@babel/runtime` et `regenerator-runtime` sont des paquets à part, déjà dans la liste.
 
 **Texte changé** (décision du chef de projet, 2026-12-26) : `licences.origine` devient « Texte en anglais, non traduit. » au lieu de « Texte d'origine, en anglais. », inexact pour l'extrait d'`expo-sqlite`, écrit par nous.
 
@@ -290,4 +304,4 @@ Ce relevé n'est pas un avis juridique.
 13. Police d'icônes : https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/LICENSE
 14. Pictogrammers : https://pictogrammers.com/docs/general/license/
 
-**Décision du chef de projet (2026-12-26)** : `_interop_require_wildcard` est affiché aussi, comme PEG.js et Peggy. Ajout dans un commit à part, juste après la fusion du 054a.
+**Décision du chef de projet (2026-12-26)** : `_interop_require_wildcard` est affiché aussi, comme PEG.js et Peggy. Ajout dans un commit à part, juste après la fusion du 054a : **fait** (2026-12-26), avec celles d'esbuild, de Babel et de TypeScript, voir « Recherche manuelle complète ». `licences.json` : 68 textes. **À relire par la QA.**
