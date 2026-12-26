@@ -1,14 +1,16 @@
 import { useRouter } from 'expo-router';
-import { useMemo, type ReactNode } from 'react';
+import { useMemo, useRef, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View, type ScrollView, type Text } from 'react-native';
 
 import type { StyleVol } from '@/domaine/parametres';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { garderPoussee } from '@/pieces';
+import { BlocCompatibilite, RappelCompatibilite } from '@/ui/builds/BlocCompatibilite';
 import { BlocRapport, PousseeSaisie } from '@/ui/builds/BlocRapport';
 import { BlocTemps } from '@/ui/builds/BlocTemps';
 import { BlocPoids, BlocPrix } from '@/ui/builds/BlocTotal';
+import { preparerCompatibilite } from '@/ui/builds/compatibilite';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { lienBuild, lienOrigine, lienPoussee } from '@/ui/builds/navigation';
 import { calculerResultats } from '@/ui/builds/resultats';
@@ -43,7 +45,16 @@ function Contenu({ ligneBuild, pret, retour, retourner }: BuildOuvert & { retour
   const { echec, ecrire } = useEcriture();
   const resultats = useMemo(() => calculerResultats(pret), [pret]);
   const { vide, rapport, poids, prix, affichageTemps, piecesAChoisir } = resultats;
+  const compatibilite = useMemo(() => preparerCompatibilite(pret), [pret]);
   const style = pret.build.style_vol;
+
+  const defilement = useRef<ComponentRef<typeof ScrollView>>(null);
+  const titreCompatibilite = useRef<ComponentRef<typeof Text>>(null);
+  const hautCompatibilite = useRef(0);
+  const allerCompatibilite = () => {
+    defilement.current?.scrollTo({ y: hautCompatibilite.current });
+    if (titreCompatibilite.current) AccessibilityInfo.sendAccessibilityEvent(titreCompatibilite.current, 'focus');
+  };
 
   const saisir = () => router.push(lienPoussee(id));
   const garder = () =>
@@ -66,11 +77,17 @@ function Contenu({ ligneBuild, pret, retour, retourner }: BuildOuvert & { retour
     <Ecran
       sansOnglets
       retour={retour}
+      refDefilement={defilement}
       pied={echec ? <MessageChamp texte={t('commun.erreur_enregistrement')} /> : undefined}
     >
-      <Texte variante="titre" accessibilityRole="header">
-        {ligneBuild.nom}
-      </Texte>
+      <View>
+        <Texte variante="titre" accessibilityRole="header">
+          {ligneBuild.nom}
+        </Texte>
+        {!vide && compatibilite.rappel && (
+          <RappelCompatibilite rappel={compatibilite.rappel} onPress={allerCompatibilite} />
+        )}
+      </View>
       {vide ? (
         <View style={styles.vide}>
           <Texte>{t('cal.vide')}</Texte>
@@ -93,6 +110,13 @@ function Contenu({ ligneBuild, pret, retour, retourner }: BuildOuvert & { retour
             </Groupe>
             {avecChiffre && <Lien bouton texte={t('cal.lien.origine')} onPress={() => router.push(lienOrigine(id))} />}
           </View>
+          <BlocCompatibilite
+            compatibilite={compatibilite}
+            refTitre={titreCompatibilite}
+            onLayout={({ nativeEvent }) => {
+              hautCompatibilite.current = nativeEvent.layout.y;
+            }}
+          />
         </>
       )}
     </Ecran>

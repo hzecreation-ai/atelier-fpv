@@ -8,6 +8,8 @@ import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 import { Bouton } from '../composants/Bouton';
 import { Texte } from '../composants/Texte';
 import { formaterGrammes } from '../nombres';
+import { RappelCompatibilite } from './BlocCompatibilite';
+import { preparerCompatibilite } from './compatibilite';
 import { calculerResultats, texteRapport } from './resultats';
 import { rolesAChoisir } from './roles';
 import { TexteAChoisir } from './TexteAChoisir';
@@ -20,12 +22,14 @@ export function ResumeBuild({ pret, onVoir }: { pret: BuildPret; onVoir: () => v
   const { t } = useTranslation();
   const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const { rapport, poids, vide } = useMemo(() => calculerResultats(pret), [pret]);
+  const { rappel } = useMemo(() => preparerCompatibilite(pret), [pret]);
   const { avecBatterie } = poids;
   // Une seule mention pour les deux : la plus prudente, celle du rapport. Il n'existe jamais sans le poids.
   const { qualite } = rapport.valeur === undefined ? avecBatterie : rapport;
   return (
     <View style={styles.resume}>
       {!vide && rolesAChoisir(pret).length > 0 && <TexteAChoisir pret={pret} />}
+      {rappel && <RappelCompatibilite rappel={rappel} />}
       {avecBatterie.valeur !== undefined && (
         <View>
           <View style={empile ? styles.empile : styles.valeurs}>

@@ -30,6 +30,8 @@ const CLES = [
   'cal.temps.titre', 'cal.temps.fourchette', 'cal.temps.a11y', 'cal.manquant.titre', 'cal.manquant.ligne', 'cal.manquant.ligne_nom',
   'cal.manquant.piece_introuvable', 'cal.style_vol.a11y',
   'cal.poussee.bouton_saisir', 'cal.poussee.lien_saisir', 'cal.poussee.lien_changer', 'cal.poussee.utiliser', 'cal.poussee.retirer',
+  'cal.alertes.titre', 'cal.alertes.pas_bloquant', 'cal.alertes.remarque', 'cal.resume.orange', 'cal.sujet.esc', 'cal.sujet.kv',
+  'cal.sujet.kv_inconnu', 'cal.sujet.camera',
   'cal.poussee.saisie_rappel', 'cal.poussee.garder', 'cal.poussee.changer', 'cal.poussee.douteuse', 'cal.temps_vol.tableau_incertain',
 ];
 const lire = (cle: string) =>
@@ -39,7 +41,7 @@ const sansFormat = (texte: unknown) => String(texte).replace(/\{\{(\w+)[^}]*\}\}
 it.each(CLES)('%s', (cle) => {
   const attendu = textesDuPo()[cle];
   expect(attendu).toBeTruthy();
-  expect(sansFormat(lire(cle))).toBe(attendu);
+  expect(sansFormat(lire(cle)).replace('{count}', '{n}')).toBe(attendu);
 });
 
 it('durées et pièces sans prix', () => {
@@ -51,6 +53,18 @@ it('durées et pièces sans prix', () => {
   expect(sansFormat(sans_prix_one)).toBe(un);
   expect(sansFormat(sans_prix_other)).toBe(`Prix incomplet : ${plusieurs}`);
   expect(enEspacesSimples(i18n.t('cal.prix.sans_prix', { count: 1 }))).toBe('Prix incomplet : 1 pièce sans prix');
+});
+
+it.each(['cal.resume.rouge', 'cal.resume.non_verifie', 'cal.resume.ok', 'cal.resume.en_attente', 'cal.resume.en_attente.aide'])('%s : singulier et pluriel', (cle) => {
+  const formes = [1, 2].map((count) => String(i18n.t(cle as never, { count } as never)));
+  expect(formes.join(' / ')).toBe(textesDuPo()[cle].split(' / ').map((forme, i) => forme.replace('{n}', String(i + 1))).join(' / '));
+});
+
+it('sujets des contrôles ajoutés par la fiche 004', () => {
+  const fiche = readFileSync('docs/tickets/004-controles-compatibilite.md', 'utf8');
+  const sujets = [...fiche.matchAll(/`cal\.sujet\.(\w+)` « ([^»]+) »/g)];
+  expect(sujets).toHaveLength(5);
+  for (const [, nom, texte] of sujets) expect(lire(`cal.sujet.${nom}`)).toBe(texte);
 });
 
 it('« deux calculs » : aucun temps cité', () => {

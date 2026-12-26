@@ -429,4 +429,11 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/ui/resultats-revue.test.tsx` | trois builds recalculés à la main (whoop, 3,5 et 5 pouces) dans les trois styles et sur les trois écrans ; saisies difficiles ; double appui et retour pendant une écriture ; pièce absente ou introuvable : aucun chiffre |
 | `tests/ui/bloc-temps.test.tsx`, `src/ui/builds/resultats.test.ts` | textes à la place du temps ; arrondis du temps et du rapport ; ce qui est cité |
 | `src/domaine/calcul/poussee-douteuse.test.ts` | seuils de l'avertissement sur une poussée saisie |
-| `tests/i18n/textes-resultats.test.ts` | textes du PO mot pour mot |
+| `tests/i18n/textes-resultats.test.ts` | textes du PO mot pour mot (016 et 017) |
+
+### Alertes dans les résultats (ticket 017)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/ui/builds/compatibilite.test.ts` | les 8 contrôles toujours retrouvés, ligne propre ou en attente de pièces, rappel, remarques réunies, sujet du KV |
+| `tests/i18n/textes-compatibilite.test.ts` | découpage : visible + replié = texte exact pour chaque message du moteur ; un nouveau texte sans découpage prévu fait échouer le test ; le risque n'est jamais seulement au dépliage |
+| `tests/ui/alertes.test.tsx` | vraie appli : build Vapor-D5 de la maquette, lecture et dépliage, rappel, changement de pièce, non vérifiés, sept rouges, pièces illisibles, zones tactiles |

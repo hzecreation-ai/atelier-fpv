@@ -278,6 +278,35 @@
       "titre": "Builds",
       "vide": "Compose ton premier build pour estimer son poids, son rapport poussée/poids et son temps de vol."
     },
+    "alertes": {
+      "titre": "Compatibilité",
+      "remarque": "Remarque : {{sujets}}",
+      "pas_bloquant": "Une alerte n'empêche jamais d'enregistrer ton build. Vérifie-la avant de monter tes pièces ou de voler."
+    },
+    "resume": {
+      "rouge_one": "{{count, number}} bloquant probable",
+      "rouge_other": "{{count, number}} bloquants probables",
+      "orange": "{{count, number}} à vérifier",
+      "non_verifie_one": "{{count, number}} non vérifié",
+      "non_verifie_other": "{{count, number}} non vérifiés",
+      "ok_one": "{{count, number}} contrôle OK",
+      "ok_other": "{{count, number}} contrôles OK",
+      "en_attente_one": "{{count, number}} contrôle non vérifié",
+      "en_attente_other": "{{count, number}} contrôles non vérifiés",
+      "en_attente.aide_one": "Il attend des pièces que tu n'as pas encore choisies.",
+      "en_attente.aide_other": "Ils attendent des pièces que tu n'as pas encore choisies."
+    },
+    "sujet": {
+      "helice": "Taille des hélices",
+      "entraxe_moteur": "Fixation des moteurs",
+      "entraxe_pile": "Fixation du FC et de l'ESC",
+      "esc": "ESC et moteurs",
+      "elements": "Tension de la batterie",
+      "kv": "KV des moteurs ({{kv, number}} KV)",
+      "kv_inconnu": "KV des moteurs",
+      "camera": "Taille de caméra",
+      "decharge": "Courant de la batterie"
+    },
     "lien": {
       "origine": "D'où viennent ces chiffres ?"
     },

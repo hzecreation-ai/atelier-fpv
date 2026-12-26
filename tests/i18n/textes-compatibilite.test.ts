@@ -8,6 +8,7 @@ import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import { i18n } from '@/i18n';
 import fr from '@/i18n/fr.json';
 import { traduireMessage } from '@/i18n/messages';
+import { decouperMessage, PHRASES_VISIBLES } from '@/ui/builds/compatibilite';
 
 import { buildComplet, tableau } from '../jeux/builds';
 import { enEspacesSimples } from '../jeux/textes';
@@ -140,6 +141,63 @@ describe('messages des contrôles', () => {
       // « n'est pas sûre » (PO, BUG-007) prévient : seule l'affirmation est interdite.
       expect(texte.replace("n'est pas sûre", '')).not.toMatch(/sans risque|garanti|\bsûre?s?\b|!/i);
     }
+  });
+});
+
+describe('découpage : visible, puis au dépliage (ticket 017)', () => {
+  const parties = new Map(messages.map((m) => [m.cle, decouperMessage(i18n.t, m)]));
+  const { visible, replie } = {
+    visible: (cle: string) => lisible(parties.get(cle)!.court),
+    replie: (cle: string) => lisible(parties.get(cle)!.detail ?? ''),
+  };
+
+  it('chaque texte du moteur a un découpage prévu, et aucun n’est prévu pour rien', () => {
+    expect(Object.keys(PHRASES_VISIBLES).sort()).toEqual([...clesMessages].sort());
+  });
+
+  it('visible + replié = texte exact ; un découpage prévu a toujours lieu', () => {
+    for (const message of messages) {
+      const { court, detail } = decouperMessage(i18n.t, message);
+      expect([court, ...(detail === undefined ? [] : [detail])].join(' ')).toBe(traduireMessage(i18n.t, message));
+      expect([message.cle, detail === undefined]).toEqual([message.cle, PHRASES_VISIBLES[message.cle] === Infinity]);
+    }
+  });
+
+  it('un nouveau texte, sans découpage prévu, reste entier et visible', () => {
+    const { court, detail } = decouperMessage(((cle: string) => cle) as never, { cle: 'Une. Deux. Trois.', parametres: {} });
+    expect([court, detail]).toEqual(['Une. Deux. Trois.', undefined]);
+  });
+
+  it('un nom de pièce avec des points ne décale pas la coupure', () => {
+    const [piece, plage] = ['Dr. Quad n. 2. Ultra', { cle: 'cal.plage.s_max', parametres: { max: 4 } }];
+    const { court, detail } = decouperMessage(i18n.t, { cle: 'cal.elements.trop', parametres: { s: 6, piece }, textes: { plage: [plage] } });
+    expect(lisible(court)).toBe('Ta batterie 6S dépasse ce que « Dr. Quad n. 2. Ultra » accepte (jusqu\'à 4S). Risque de surchauffe ou de casse.');
+    expect(lisible(detail!)).toBe("Choisis une batterie avec moins d'éléments ou une autre pièce.");
+  });
+
+  it('le risque d’une alerte n’est jamais seulement au dépliage', () => {
+    for (const { niveau, message } of resultats) {
+      if (niveau === 'ok') continue;
+      expect([message.cle, replie(message.cle)]).toEqual([message.cle, expect.not.stringMatching(/risque|surchauff|chauffer|gonfler|casser|toucher/i)]);
+    }
+  });
+
+  it.each([
+    ['cal.esc.rouge', /casse de l'ESC\.$/, /^Choisis un ESC/],
+    ['cal.kv.orange', /moteur ou de l'ESC\.$/, /^Vérifie/],
+    ['cal.kv.orange_plus_petite', /Risque de surchauffe du moteur ou de l'ESC\.$/, /^Vérifie/],
+    ['cal.kv.rouge_plus_petite', /casse du moteur ou de l'ESC\.$/, /^Ce moteur/],
+    ['cal.kv.orange_sans_repere', /Risque de surchauffe du moteur ou de l'ESC\.$/, /^Vérifie/],
+    ['cal.kv.non_verifie_plus_petite', /forcent plus sur le moteur\.$/, /^Regarde sur la fiche/],
+    ['cal.kv.non_verifie_petit_moteur', /très petit pour cette taille\.$/, /^Regarde sur sa fiche/],
+    ['cal.kv.non_verifie_taille_moteur', /peut surchauffer avec ces hélices\.$/, /^Regarde sur sa fiche/],
+    ['cal.kv.ok_plus_grande', /forcent moins sur le moteur\.$/, /^$/],
+    ['cal.helice.non_comparable_3d', /faite pour le vol 3D\.$/, /^L'appli ne peut pas dire/],
+    ['cal.helice.non_verifie_conseillee', /vérifie qu'elles ne touchent rien\.$/, /^Contrôle non vérifié\.$/],
+    ['cal.decharge.insuffisante', /suis les consignes du fabricant\.$/, /^$/],
+  ])('%s', (cle, fin, debut) => {
+    expect(visible(cle)).toMatch(fin);
+    expect(replie(cle)).toMatch(debut);
   });
 });
 

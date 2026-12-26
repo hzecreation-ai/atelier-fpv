@@ -115,6 +115,17 @@ Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026
 | Autres `non_verifie*`, `a_choisir`, `non_comparable`, `donnee_manquante` | première phrase | le reste |
 | Textes ok et compléments | texte entier | aucun |
 
+Textes ajoutés au moteur depuis la maquette. Découpage **proposé par le développeur (017), à valider par le PO** :
+
+| Clé | `.court` | `.detail` |
+|---|---|---|
+| `cal.kv.ok_plus_grande` | texte entier (texte ok) | aucun |
+| `cal.kv.orange_plus_petite`, `cal.kv.rouge_plus_petite` | deux phrases, jusqu'au risque | dernière phrase |
+| `cal.kv.orange_sans_repere` | quatre phrases, jusqu'à « Risque de surchauffe du moteur ou de l'ESC. » | dernière phrase |
+| `cal.kv.non_verifie_plus_petite` | deux phrases, jusqu'à « forcent plus sur le moteur. » | le reste |
+| `cal.kv.non_verifie_taille_moteur` | deux phrases, jusqu'à « peut surchauffer avec ces hélices. » | le reste |
+| `cal.kv.non_verifie_petit_moteur`, `cal.helice.non_comparable_3d` | première phrase | le reste |
+
 | État | Affichage |
 |---|---|
 | Aucune alerte, tout vérifié | « 8 contrôles OK ». Pas de félicitation : ce n'est pas une garantie |
