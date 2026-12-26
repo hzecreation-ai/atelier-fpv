@@ -175,6 +175,4 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Type de batterie absent | jamais deviné ; calculs d'une lipo, remarque LiHV gardée | [P] | choix du projet | 041-14b (CAL-5) | non |
 | Taux C absent, mais courant continu du pack publié | courant ÷ capacité en Ah, arrondi au dixième inférieur ; jamais depuis le courant d'une cellule | [P] | choix du projet | 041-14b, 041-16 | non |
 | Repère KV, hélice de 7 pouces en 6S | 980 à 1 300 KV ; orange au-dessus de 1 300, rouge au-dessus de 1 600 | [F] plage, à relire par une personne ; [P] seuils | Oscar Liang, tableau hélice / moteur / KV / S ; aucune fiche de fabricant lue pour la confirmer | 041-14a (CAL-5) | non |
-| Hélice de vol 3D | comparée seulement à un essai fait avec une hélice 3D ; sinon poussée manquante, temps par le repli, contrôles 4 et 8 jamais OK | [P] | choix du projet : profil différent ; aucune mesure trouvée qui chiffre l'écart | 048 (CAL-3, CAL-4, CAL-5) | non |
-| Gemfan 513D-3 classée vol 3D | d'après son nom, comme les 353D et 493D | [P] | la page ne l'écrit pas | 048 | non |
 | Pièce introuvable ou illisible à la validation d'un build | aucun quad créé tant qu'elle n'est pas remplacée ou retirée ; un rôle vide ne bloque pas | [P] | choix du projet : sans la fiche, poids et prix seraient faux | 020a (CAL-7) | non |
