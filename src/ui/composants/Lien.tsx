@@ -12,10 +12,12 @@ interface Props {
   /** Ouvre un écran ou change la page au lieu de mener ailleurs. */
   bouton?: boolean;
   petit?: boolean;
+  /** Posé sur un aplat de couleur : souligné, dans la couleur du texte de l'aplat. */
+  surPlein?: boolean;
 }
 
 /** Lien seul sur sa ligne ou au bout d'une ligne. */
-export function Lien({ texte, onPress, lecture = texte, bouton = false, petit = false }: Props) {
+export function Lien({ texte, onPress, lecture = texte, bouton = false, petit = false, surPlein = false }: Props) {
   return (
     <Pressable
       accessibilityRole={bouton ? 'button' : 'link'}
@@ -24,7 +26,12 @@ export function Lien({ texte, onPress, lecture = texte, bouton = false, petit = 
       style={styles.zone}
     >
       {({ pressed }) => (
-        <Texte variante={petit ? 'petit' : 'corps'} fort couleur={pressed ? 'accentAppui' : 'accent'}>
+        <Texte
+          variante={petit ? 'petit' : 'corps'}
+          fort
+          couleur={surPlein ? 'surPlein' : pressed ? 'accentAppui' : 'accent'}
+          style={surPlein && styles.souligne}
+        >
           {texte}
         </Texte>
       )}
@@ -33,6 +40,7 @@ export function Lien({ texte, onPress, lecture = texte, bouton = false, petit = 
 }
 
 const styles = StyleSheet.create({
+  souligne: { textDecorationLine: 'underline' },
   zone: {
     minHeight: HAUTEURS.zoneTactile,
     minWidth: HAUTEURS.zoneTactile,

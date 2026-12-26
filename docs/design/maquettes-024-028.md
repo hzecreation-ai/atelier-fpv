@@ -49,6 +49,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture.
 - Celle de `identite.md` §5.3 : une ligne par batterie, « Scanner » fixe en bas, `bat.avertissement.general` à la fin.
 - Tri : **état** (gonflée, à surveiller, bonne, retirée, puis le plus de cycles), **cycles** (le plus d'abord), **date d'achat** (la plus ancienne d'abord, sans date à la fin). Le dernier tri est gardé. Le badge « Gonflée » reste visible dans tous les tris.
 - Menu « … » : QR codes à imprimer (025), Marquer chargées et Marquer en stockage (027). Chaque entrée arrive avec son ticket.
+- **Lecteur d'écran** (PO, 2026-12-26) : ce qui est affiché sur la ligne est dit, dans l'ordre numéro, état, charge, nom, caractéristiques, cycles. L'état et la charge gardent leurs textes affichés, le nom est dit en entier. Une partie absente disparaît avec sa virgule.
 
 ### Ajouter, une ou plusieurs
 - **Un seul formulaire.** « Nombre de batteries » vaut 1 au départ, de 1 à 20.
@@ -57,6 +58,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture.
 - **À 1** : champ « Numéro », prérempli avec le prochain libre.
 - **À 2 ou plus** : le champ devient « Début du numéro » (« B- »), avec les numéros créés juste dessous : « B-08 à B-17 ». L'appli continue après le plus grand numéro existant, retirées comprises. Le nom disparaît : il serait le même partout. S'il était déjà tapé, `bat.ajout.nom_serie` le dit, et il revient si on repasse à 1.
 - Prix et poids : ceux **d'une seule** batterie, le libellé le dit.
+- **« Effacer la date »** (PO, 2026-12-26) : sous « Date d'achat », seulement si une date est choisie, même refusée. Vide la date sans confirmation.
 - Numéro déjà pris : avertissement orange sous le champ, le bouton marche.
 - Série enregistrée en une fois : toutes ou aucune. Écran suivant : « Créer la planche » ou « Plus tard ». Pour une seule batterie : retour à la liste avec une confirmation.
 - Saisie en cours retrouvée si l'appli se ferme, comme au ticket 014.
@@ -72,14 +74,17 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture.
 La même que la fiche scannée (§5), puis « Cette batterie » : État, Résistance interne (028), Caractéristiques. Menu « … » : Modifier, Supprimer.
 - Renuméroter : `bat.modifier.numero_aide`. Le QR code reste valable.
 - Caractéristiques : le type de batterie y figure toujours, « Je ne sais pas » compris. S'il est connu, il suit aussi « 6S · 1 300 mAh · 160C » en tête de fiche.
-- Supprimer : question (`bat.supprimer.question_gonflee` si elle est gonflée), puis effacement. Si la batterie a des cycles ou des mesures, rien n'est effacé et l'appli propose « Retirée », sauf si elle l'est déjà.
+- Supprimer : question (`bat.supprimer.question_gonflee` si elle est gonflée), puis effacement. Si la batterie a des cycles ou des mesures, rien n'est effacé et l'appli propose « Retirée », sauf si elle l'est déjà. Gonflée : `bat.supprimer.refusee_aide_gonflee`, pour ne pas la pousser trop tôt vers « Retirée » (PO, 2026-12-26).
 
 | État | Affichage |
 |---|---|
 | Aucune batterie | `bat.liste.vide`, « Ajouter » en principal, « Scanner » en secondaire. Ni tri ni menu |
-| État illisible | Ligne **en tête de liste, quel que soit le tri** : icône « ? », « État illisible », phrase sur le rappel. Un appui ouvre le choix de l'état |
+| État illisible | Ligne **en tête de liste, quel que soit le tri** : icône « ? », « État illisible », mention de charge si elle est encore notée chargée (PO, 2026-12-26), phrase sur le rappel. Ni caractéristiques ni cycles, affichés ou lus. Un appui ouvre le choix de l'état |
 | Erreur de lecture | `bat.liste.erreur` et « Réessayer » |
 | S ou capacité vide, 0 ou illisible | Contour rouge, icône, message ; l'écran remonte au premier champ en erreur |
+| S ou capacité inhabituels | `bat.ajout.valeur_inhabituelle` sous le champ, sans bloquer (PO, 2026-12-26) |
+| Panne en changeant l'état | La coche ne bouge pas ; sous l'état choisi, `bat.etat.echec_gonflee`, `.echec` ou `.echec_illisible` (PO, 2026-12-26) |
+| Panne en supprimant | `bat.supprimer.echec` (PO, 2026-12-26) |
 | Date d'achat dans le futur | `bat.ajout.achat_futur`, bloquant sur ce champ |
 | Nom long | 2 lignes puis « … » dans la liste, en entier dans la fiche |
 | Compteur à 4 chiffres | Une ligne, aligné à droite |
@@ -116,7 +121,8 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 | Contrôle | trait de **50 mm** en haut, avec sa consigne |
 
 - Noir sur blanc, dans les deux modes. L'étiquette ne porte que le numéro (D14).
-- Numéro long : réduit jusqu'à 2 mm de haut, puis « … ». Le code reste juste.
+- Numéro long (PO, 2026-12-26) : réduit jusqu'à 2 mm de haut, puis coupé au milieu par « … ». Tous les chiffres de la fin restent s'ils tiennent, le reste de la place est partagé entre le début et la fin. Le code reste juste.
+- Ordre : par numéro (B-2 avant B-10), à l'écran et sur la page ; même numéro, la plus ancienne d'abord (PO, 2026-12-26).
 - Le trait de 50 mm sert à voir si l'imprimante a réduit la page, le premier risque pour un code de 15 mm.
 
 | État | Affichage |
@@ -125,8 +131,9 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 | Aucune batterie à proposer | `bat.planche.vide` |
 | Plus de 90 | Pages suivantes, « 96 QR codes · 2 pages » |
 | PDF impossible | `bat.planche.erreur`, « Réessayer », la sélection reste |
+| PDF créé, partage ou impression en panne | `bat.planche.partage_impossible` ou `.impression_impossible`, « Réessayer » ; l'autre bouton efface le message |
 | Partage ou impression annulés | Retour à l'aperçu, sans message |
-| Deux numéros identiques | Les deux sont imprimés : chaque code reste différent |
+| Deux étiquettes au même texte | Les deux sont imprimées : chaque code reste différent. L'aperçu prévient : `bat.planche.identiques` |
 
 **Critères d'acceptation**
 - [ ] Imprimée à 100 % : le trait mesure 50 mm (± 0,5) et un code 15 mm (± 0,3).
@@ -195,7 +202,7 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 | État | Affichage |
 |---|---|
 | Date non fiable | « Chargée, date à vérifier » et, dans la fiche, `bat.fiche.charge_sans_date.aide`. **Gonflée ou retirée : la mention seule**, car l'aide parle de stockage |
-| Gonflée et chargée | Pas de bouton de charge. Son rappel est à part (`bat.gonflee.notif.*`) |
+| Gonflée et chargée | Pas de bouton de charge. `bat.fiche.charge_gonflee.aide` sous la mention, quelle que soit la date (PO, 2026-12-26). Son rappel est à part (`bat.gonflee.notif.*`) |
 | Aucune batterie à cocher | `bat.lot.vide_charger` ou `bat.lot.vide_stockage` |
 | Délai à 1 ou à 7 | Le bouton « moins » ou « plus » est désactivé |
 | Délai jamais réglé | 2 jours, sans message |
@@ -219,18 +226,24 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 
 **Problème** : voir la valeur monter au fil des mois, sans que l'appli joue à l'expert.
 
-- Dernière mesure en grand, courbe fine dès **3 mesures**, puis l'historique, la plus récente d'abord.
+- Dernière mesure en grand, courbe fine dès **3 mesures faites sur au moins 2 jours différents** (PO, 2026-12-26), puis l'historique, la plus récente d'abord.
 - **Aucun jugement** : ni seuil, ni couleur, ni « bonne » ou « mauvaise ». L'appli n'a pas de règle pour ça.
 - La courbe part de **zéro**, pour ne pas grossir un petit écart. Le lecteur d'écran l'ignore : tout est dans la liste.
-- **Saisie** : « Total » ou « Par élément ». Par élément : un champ par élément, tous obligatoires, et le total se calcule pendant la frappe. Date du jour, modifiable.
-- Toucher une mesure par élément montre le détail. Supprimer : confirmation avec « Annuler » pendant 6 s.
+- **Saisie** : « Total » ou « Par élément ». Par élément : un champ par élément, tous obligatoires, et le total apparaît dès que tous sont valables, suit chaque frappe et disparaît si l'un d'eux est vidé ou refusé : une somme partielle passerait pour la résistance de la batterie (PO, 2026-12-26). Date du jour, modifiable.
+- Toucher une mesure montre son détail et le lien pour la supprimer. Un chevron en `texte2`, le même sur toutes les lignes, vers le bas fermée, vers le haut ouverte (PO, 2026-12-26). Supprimer : confirmation avec « Annuler » pendant 6 s.
 - **Gonflée ou retirée** : l'historique reste lisible, « Ajouter une mesure » disparaît. Mesurer demande un chargeur : sur une gonflée, `bat.ri.arret_gonflee` le dit. État illisible : pas de mesure avant le choix de l'état.
 - `bat.ri.limite` toujours visible sous la valeur : une valeur stable ne doit pas rassurer à tort (PO, 2026-12-25).
 
 | État | Affichage |
 |---|---|
 | Aucune mesure | `bat.ri.vide` et « Ajouter une mesure » |
-| 1 ou 2 mesures | Pas de courbe |
+| Gonflée ou retirée, aucune mesure | `bat.ri.aucune`, sans bouton ; si une mesure est abîmée, seulement `bat.ri.illisible` |
+| 1 ou 2 mesures, ou toutes du même jour | Pas de courbe, sans message |
+| Lecture en panne | `bat.ri.erreur` et « Réessayer », sans bouton d'ajout |
+| Suppression en panne | `bat.ri.erreur_suppression` sous le lien, la mesure reste |
+| « Annuler » en panne | `bat.ri.erreur_remise` |
+| Ligne de la fiche, au moins une mesure abîmée, même ancienne | `bat.ri.derniere_lisible`, ou `bat.ri.ligne_illisible` s'il n'en reste aucune lisible |
+| Ligne de la fiche, lecture en panne | `bat.ri.ligne_erreur` |
 | Valeur vide, 0 ou illisible | `perso.valeur.invalide` sous le champ |
 | Mesure abîmée | `bat.ri.illisible`, les autres s'affichent |
 | Date dans le futur | `bat.ri.date_future` |
@@ -265,7 +278,11 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 |---|---|---|
 | `bat.liste.tri.cycles` / `.achat` | tri actif | Tri : cycles / Tri : date d'achat |
 | `bat.liste.menu.a11y` | bouton « … » | Autres actions sur tes batteries |
-| `bat.liste.ligne.a11y` | lecteur d'écran | Batterie {numero}, {etat}, {charge}, {n} cycle / … {n} cycles |
+| `bat.liste.ligne.a11y` | lecteur d'écran, début (PO, 2026-12-26) | Batterie {numero} |
+| `bat.liste.ligne.elements.a11y` | lecteur d'écran (PO, 2026-12-26) | {n} élément / {n} éléments |
+| `bat.liste.ligne.capacite.a11y` | lecteur d'écran (PO, 2026-12-26) | {n} milliampère-heure / {n} milliampères-heures |
+| `bat.liste.ligne.taux.a11y` | lecteur d'écran (PO, 2026-12-26) | taux de décharge {n} C |
+| `bat.liste.ligne.cycles.a11y` | lecteur d'écran (PO, 2026-12-26) | {n} cycle / {n} cycles |
 | `bat.illisible.titre` | ligne, choix de l'état | État illisible |
 | `bat.illisible.texte` | dessous (PO) | L'appli ne sait plus si cette batterie est bonne ou gonflée. Regarde-la avant de t'en servir, puis choisis son état. En attendant, elle n'a aucun rappel. |
 | `bat.ajout.titre` | formulaire | Ajouter des batteries |
@@ -276,7 +293,9 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.ajout.apercu` | sous le champ | Numéros créés : {premier} à {dernier} |
 | `bat.ajout.numero_manquant` | erreur | Donne un numéro à cette batterie. |
 | `bat.ajout.entier_invalide` | S ou capacité | Entre un nombre entier plus grand que 0. |
+| `bat.ajout.valeur_inhabituelle` | sous S ou la capacité, sans bloquer (PO, 2026-12-26) | Cette valeur paraît inhabituelle. Vérifie le nombre d'éléments et la capacité. |
 | `bat.ajout.achat` | champ | Date d'achat |
+| `bat.ajout.achat_effacer` | bouton, si une date est choisie (PO, 2026-12-26) | Effacer la date |
 | `bat.ajout.achat_futur` | erreur (PO) | Choisis la date d'aujourd'hui ou une date passée. |
 | `bat.ajout.nom_serie` | série, nom déjà tapé (PO) | Le nom ne sera pas repris : il serait le même pour toute la série. |
 | `bat.chimie.libelle` | première ligne de « Facultatif », caractéristiques (PO) | Type de batterie |
@@ -294,21 +313,28 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.etat.quitter_gonflee` | confirmation (PO) | {numero} est notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur. |
 | `bat.etat.a_ete_gonflee` | confirmation, retirée ou illisible (PO) | {numero} a déjà été notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur. |
 | `bat.etat.garder_gonflee` / `.changer` | boutons (PO) ; `commun.annuler` remplace le premier pour `a_ete_gonflee` | Garder « Gonflée » / Corriger l'état |
+| `bat.etat.echec_gonflee` | panne, « Gonflée » choisi (PO, 2026-12-26) | « Gonflée » n'est pas enregistré. Ne recharge plus {numero} et ne vole plus avec, même si l'appli ne la montre pas comme gonflée. Réessaie. |
+| `bat.etat.echec` | panne, autre choix (PO, 2026-12-26) | Ton choix n'est pas enregistré. {numero} reste notée « {etat} ». Réessaie. |
+| `bat.etat.echec_illisible` | panne, autre choix, état de départ illisible (PO, 2026-12-26) | Ton choix n'est pas enregistré. L'état de {numero} reste illisible. Réessaie. |
 | `bat.fiche.section` | section | Cette batterie |
 | `bat.fiche.caracteristiques` | ligne | Caractéristiques |
+| `bat.fiche.menu.a11y` | bouton « … » de la fiche (PO, 2026-12-26) | Autres actions sur cette batterie |
+| `bat.fiche.charge_gonflee.aide` | sous la mention de charge, gonflée encore chargée (PO, 2026-12-26) | Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant. |
 | `bat.modifier` / `bat.supprimer` | menu | Modifier / Supprimer |
 | `bat.modifier.numero_aide` | sous le numéro changé | Le QR code reste valable, mais le numéro imprimé dessus ne change pas. |
 | `bat.supprimer.question` | confirmation | Supprimer la batterie {numero} ? C'est définitif. |
 | `bat.supprimer.question_gonflee` | confirmation, gonflée (PO) | Supprimer la batterie {numero} ? Elle est notée gonflée : l'appli ne t'avertira plus. Fais-le seulement si tu ne l'as plus, ou pour corriger une erreur. C'est définitif. |
 | `bat.supprimer.refusee` | cycles ou mesures (PO) | Cette batterie a des cycles ou des mesures : elle ne peut pas être supprimée. |
 | `bat.supprimer.refusee_aide` | dessous, sauf si elle est déjà retirée (PO) | Si tu ne t'en sers plus, passe-la en « Retirée ». |
+| `bat.supprimer.refusee_aide_gonflee` | à la place, si elle est gonflée (PO, 2026-12-26) | Elle est notée gonflée. Passe-la en « Retirée » seulement quand tu ne l'as plus : l'appli ne t'avertira plus. |
+| `bat.supprimer.echec` | panne (PO, 2026-12-26) | Suppression impossible. La batterie {numero} est toujours là. Réessaie. |
 | `bat.supprimer.retirer` | bouton | Passer en « Retirée » |
 
 **Planche (025)**
 
 | Clé | Où | Texte exact |
 |---|---|---|
-| `bat.planche.titre` | menu, écran | QR codes à imprimer |
+| `bat.planche.titre` | menu, écran, et bouton retour de l'aperçu (PO, 2026-12-26) | QR codes à imprimer |
 | `bat.lot.tout` / `.rien` | haut des listes à cocher | Tout choisir / Ne rien choisir |
 | `bat.planche.continuer` | bouton | Voir la planche |
 | `bat.planche.resume` | aperçu | {n} QR code / {n} QR codes |
@@ -318,7 +344,10 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.planche.aucune` | sous le bouton désactivé | Choisis au moins une batterie. |
 | `bat.planche.vide` | aucune à proposer | Aucune batterie à étiqueter pour l'instant. |
 | `bat.planche.erreur` | échec | La planche n'a pas pu être créée. Réessaie. |
-| `bat.planche.decoupe` | sous la consigne, et dans le PDF (PO) | Découpe les étiquettes avant de les coller, jamais sur la batterie. |
+| `bat.planche.partage_impossible` | PDF créé, partage en panne (PO, 2026-12-26) | La planche est prête, mais le partage n'a pas marché. Réessaie, ou touche « Imprimer ». |
+| `bat.planche.impression_impossible` | PDF créé, impression en panne (PO, 2026-12-26) | La planche est prête, mais l'impression n'a pas marché. Réessaie, ou touche « Partager le PDF ». |
+| `bat.planche.identiques` | aperçu, sans bloquer (PO, 2026-12-26) | Plusieurs étiquettes porteront le même texte : {etiquettes}. Change le numéro de ces batteries avant d'imprimer, pour ne pas les confondre. |
+| `bat.planche.decoupe` | sous la consigne, et dans le PDF (PO, 2026-12-26, à valider par le porteur) | Découpe les étiquettes, puis colle-les. Ne coupe jamais sur la batterie : tu pourrais la percer. |
 | `bat.lot.illisibles` | sous les listes à cocher (PO) | {n} batterie à l'état illisible n'est pas proposée. Choisis d'abord son état. / {n} batteries à l'état illisible ne sont pas proposées. Choisis d'abord leur état. |
 | `bat.planche.pdf_titre` | dans le PDF (PO : la sélection peut avoir des trous) | Atelier FPV · {n} QR code / Atelier FPV · {n} QR codes |
 | `bat.planche.pdf_trait` | dans le PDF | Ce trait doit mesurer 50 mm. Sinon, réimprime à 100 %. |
@@ -340,6 +369,15 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.fiche.cycle_retire` | après « -1 » | Cycle retiré |
 | `bat.fiche.cycle_retire_chargee` | même endroit | Cycle retiré. La batterie est de nouveau marquée chargée. |
 | `bat.fiche.moins_un.aucun` | « -1 » désactivé | Aucun cycle à retirer. |
+| `bat.fiche.erreur_retrait` | confirmation, échec de « -1 » ou « Annuler » (PO, 2026-12-26) | Le cycle n'a pas été retiré. Réessaie. |
+| `bat.fiche.cycle_note_refus` | confirmation du « +1 cycle », durée ou tension refusée au cycle d'avant (PO, 2026-12-26) | Cycle {n} noté. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
+| `bat.fiche.cycle_note_refus_plus_chargee` | la même, si la batterie était marquée « chargée » (PO, 2026-12-26) | Cycle {n} noté. La batterie n'est plus marquée chargée. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
+| `bat.fiche.valeur_refusee_perdue` | bandeau de 6 s, sans « Annuler », une fois la fiche en « Retirée » ou « Gonflée » (PO, 2026-12-26) | Cycle {n} : valeur refusée non enregistrée. |
+| `bat.fiche.valeurs_non_enregistrees` | même bandeau, sans « Annuler », si l'enregistrement échoue encore au retour de « État » (PO, 2026-12-26) | Cycle {n} : au moins une valeur n'a pas été enregistrée. |
+| `bat.fiche.quad.aucun` | en tête de la liste des quads (PO, 2026-12-26) | Aucun |
+| `bat.fiche.dernier_cycle_aujourdhui` / `.dernier_cycle_hier` | sous le compteur, comme la planche (PO, 2026-12-26) | Dernier cycle : aujourd'hui, {heure} / Dernier cycle : hier, {heure} |
+| `bat.fiche.duree.minutes` / `.secondes` | champs de la durée (PO, 2026-12-26) | Minutes / Secondes |
+| `bat.fiche.duree.erreur` | sous la durée (PO, 2026-12-26) | Entre une durée en nombres entiers, plus grande que 0, avec 59 secondes au plus. |
 
 **Charge et rappel (027)**
 
@@ -387,7 +425,17 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.ri.enregistrer` | bouton | Enregistrer la mesure |
 | `bat.ri.supprimer` / `.supprimee` | lien, confirmation | Supprimer cette mesure / Mesure supprimée |
 | `bat.ri.illisible` | données abîmées | {n} mesure est abîmée et ne peut pas être affichée. / {n} mesures sont abîmées et ne peuvent pas être affichées. |
+| `bat.ri.aucune` | gonflée ou retirée, aucune mesure (PO, 2026-12-26) | Aucune mesure notée. |
+| `bat.ri.erreur` | lecture en panne, avec « Réessayer » (PO, 2026-12-26) | Impossible d'afficher les mesures. Réessaie. |
+| `bat.ri.erreur_suppression` | sous « Supprimer cette mesure » (PO, 2026-12-26) | La mesure n'a pas été supprimée. Réessaie. |
+| `bat.ri.erreur_remise` | bandeau, « Annuler » en échec (PO, 2026-12-26) | La mesure n'a pas pu être remise. |
+| `bat.ri.derniere_lisible` | ligne de la fiche, au moins une mesure abîmée et une lisible (PO, 2026-12-26) | Dernière lisible : {valeur} |
+| `bat.ri.ligne_illisible` | ligne de la fiche, seulement des mesures abîmées (PO, 2026-12-26) | Mesure illisible |
+| `bat.ri.ligne_erreur` | ligne de la fiche, lecture en panne (PO, 2026-12-26) | Lecture impossible |
 | `bat.ri.valeur.a11y` | lecteur d'écran | {valeur} milliohms, le {date} |
+| `bat.ri.milliohms.a11y` | lecteur d'écran, valeur sans date (fiche, détail) | {valeur} milliohms |
+| `bat.ri.unite.a11y` | lecteur d'écran, unité d'un champ | milliohms |
+| `bat.ri.somme.a11y` | lecteur d'écran, total | Total : {valeur} milliohms |
 
 ### 8.4 Accessibilité
 - Zones ≥ 48, boutons 56, « Scanner » 64, « +1 cycle » 112. « -1 » et le bouton de charge sont à 12 de « +1 cycle ».

@@ -12,7 +12,7 @@ import { controler, saisieDe, valeursCorrigees, type Saisie } from '@/ui/pieces/
 import { buildCompatible } from '../jeux/compatibilite';
 
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { ouvrirEcran, prechargerAppli, styleDe } from './lancer-appli';
+import { ouvrirEcran, passerDelaiAnnuler, prechargerAppli, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -148,6 +148,7 @@ it('double appui sur « Retirer » : un seul retour en arrière', async () => {
     appui();
   });
   await titre(perso.titre);
+  passerDelaiAnnuler();
   await appuyer(commun.annuler);
   expect(await screen.findByRole('button', { name: /^Abeille/ })).toBeTruthy();
 });
@@ -190,6 +191,7 @@ it('« Annuler » un retrait, base en panne : c’est dit, et la pièce n’est 
   await appuyer(perso.retirer);
   await screen.findByText(perso.retiree);
   mettreEnPanne();
+  passerDelaiAnnuler();
   await appuyer(commun.annuler);
   expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
   mettreEnPanne(false);

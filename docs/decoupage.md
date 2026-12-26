@@ -129,6 +129,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-12, 041-13 | Données 2 à 3 pouces | 041-11, 041-9, 041-10 |
 | 041-14 | Règles 7 pouces, dont Li-ion | 040, 013 (filtre), avis de l'architecte |
 | 041-15, 041-16 | Données 7 pouces et batteries longue distance | 041-14, 041-12, 041-13 |
+| 050 | Hélices des essais et moteurs à fil court | 041-6, 041-8, 041-9, 041-13 |
 
 ### Étape 3 — Catalogue
 
@@ -193,7 +194,11 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **022 — Remplacer une pièce + historique** (M) — Écran : oui
 - US : QUAD-3. Dépend de : 020, 049. **Parallèle avec 021.** Fiche : `docs/tickets/022-remplacer-piece-historique.md`.
 
+**051 — Un double appui n'annule plus ce qui vient d'être fait** (S) — Écran : non
+- Délai d'une seconde sur « Annuler » dans toute l'appli. Dépend de : 026. **Avant le 022.** Fiche : `docs/tickets/051-delai-annuler.md`.
+
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022.
+- Pas avant le 022 (PO, 2026-12-26) : la fiche promet de pouvoir compléter ses pièces.
 
 ### Étapes 6 à 8 — Batteries (parent P3)
 

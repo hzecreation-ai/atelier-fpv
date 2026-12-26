@@ -185,6 +185,14 @@ describe('relire une pièce', () => {
     expect(pieceAjoutee(saisie, controler(saisie)).caracteristiques).toEqual(caracteristiques);
   });
 
+  it('type de batterie : gardé, retiré par « Je ne sais pas », inconnu ignoré (ticket 041-14c)', () => {
+    const prete = telle(duCatalogue('batterie', { s: 6, chimie: 'li_ion' }));
+    const lu = (saisie: Saisie) => pieceAjoutee(saisie, controler(saisie), prete).caracteristiques;
+    expect(lu(saisieDe(prete))).toEqual({ s: 6, chimie: 'li_ion' });
+    expect(lu(changerLigne(saisieDe(prete), 'cat.champ.chimie', []))).toEqual({ s: 6 });
+    expect(lu(changerLigne(saisieDe(prete), 'cat.champ.chimie', ['nimh']))).toEqual({ s: 6 });
+  });
+
   it('un tableau de poussée, que le formulaire ne montre pas, est gardé', () => {
     const poussee = [{ helice: { diametre_po: 5, pas_po: 4, pales: 3 }, s: 6, points: [{ gaz_pct: 100, poussee_g: 1500, courant_a: 36 }] }];
     const prete = telle(duCatalogue('moteur', { kv: 1900, poussee }));

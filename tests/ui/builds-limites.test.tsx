@@ -9,7 +9,7 @@ import type { Role } from '@/donnees/types';
 import fr from '@/i18n/fr.json';
 
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { ouvrirEcran, prechargerAppli } from './lancer-appli';
+import { ouvrirEcran, passerDelaiAnnuler, prechargerAppli } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -196,6 +196,7 @@ describe('« Annuler » depuis la liste', () => {
     await bouton(/^ESC, Quintette/);
     await appuyer(cal.liste.titre);
     await bouton(/^A,/);
+    passerDelaiAnnuler();
     await appuyer(commun.annuler);
     await act(async () => {});
     expect(await lignesDe(id)).toEqual(['esc-1']);
@@ -210,7 +211,8 @@ describe('« Annuler » depuis la liste', () => {
     await choisirEsc();
     await appuyer(cal.liste.titre);
     await bouton(/^A, .*À choisir : 5.pièces$/);
-    await appuyer(commun.annuler);
+    passerDelaiAnnuler();
+    await appuyer(textes.retire['annuler.a11y']);
     expect(await bouton(/^A, .*À choisir : FC, caméra, VTX, récepteur$/)).toBeTruthy();
   });
 
@@ -222,6 +224,7 @@ describe('« Annuler » depuis la liste', () => {
     await bouton(/^ESC, Quintette/);
     await appuyer(cal.liste.titre);
     await bouton(/^A,/);
+    passerDelaiAnnuler();
     const [annuler, nouveau] = [await bouton(commun.annuler), await bouton(textes.nouveau)];
     await act(async () => {
       annuler.props.onClick();
@@ -242,7 +245,8 @@ describe('« Annuler » depuis la liste', () => {
     await choisirEsc();
     await appuyer(cal.liste.titre);
     await screen.findByText(cal.liste.vide);
-    const annuler = screen.queryByRole('button', { name: commun.annuler });
+    passerDelaiAnnuler();
+    const annuler = screen.queryByRole('button', { name: textes.retire['annuler.a11y'] });
     if (annuler) await fireEvent.press(annuler);
     await act(async () => {});
     expect(screen.queryByText(commun.erreur_enregistrement)).toBeNull();
@@ -262,7 +266,8 @@ describe('« Annuler » depuis la liste', () => {
     await appuyer(textes.menu.supprimer);
     await appuyer(textes.menu.supprimer);
     await screen.findByText(cal.liste.vide);
-    const annuler = screen.queryByRole('button', { name: commun.annuler });
+    passerDelaiAnnuler();
+    const annuler = screen.queryByRole('button', { name: textes.retire['annuler.a11y'] });
     if (annuler) await fireEvent.press(annuler);
     await act(async () => {});
     expect(await builds()).toEqual([]);
@@ -282,6 +287,7 @@ it('« Ajouter ma pièce », catégorie changée vers un rôle déjà pris : l�
   expect(await bouton(/^FC, Ma carte/)).toBeTruthy();
   expect(screen.getByText(textes.remplace.fc)).toBeTruthy();
   expect(await bouton(`Choisir : ${cal.role.batterie}`)).toBeTruthy();
+  passerDelaiAnnuler();
   await appuyer(commun.annuler);
   expect(await bouton(/^FC, AIO/)).toBeTruthy();
   expect(await lignesDe(id)).toEqual(['aio']);

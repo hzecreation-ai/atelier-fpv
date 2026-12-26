@@ -1,5 +1,17 @@
 import type { BaseSql, ValeurSql } from '../base';
-import { decoderLigne, ErreurLigneIllisible, exigerExistence, inserer, lireAvecIllisibles, lireLignes, lireParId, modifierLigne, TABLES } from '../tables';
+import {
+  decoderLigne,
+  decoderLignes,
+  ErreurLigneIllisible,
+  exigerExistence,
+  inserer,
+  lireAvecIllisibles,
+  lireLignes,
+  lireParId,
+  modifierLigne,
+  TABLES,
+  type Lecture,
+} from '../tables';
 import type { LigneQuad, LigneQuadPiece, ObjetJson, Role, Saisie } from '../types';
 import { verifierReference, type Contexte } from './contexte';
 
@@ -189,25 +201,30 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
       modifierLigne(base, TABLES.quad, id, { ...changements, modifie_le: maintenant() }),
     archiver: (id: string) => changerArchive(id, 1),
     restaurer: (id: string) => changerArchive(id, 0),
-    /** Supprime le quad, ses pièces et son historique, ou l'archive si une batterie ou un cycle y renvoie. */
-    supprimer: (id: string): Promise<'supprime' | 'archive'> =>
+    /**
+     * Efface pour de bon le quad, ses pièces, son historique et ses liens avec les batteries (D28), d'un seul coup.
+     * Ses cycles restent et comptent toujours pour leur batterie, mais sans quad.
+     */
+    supprimer: (id: string): Promise<void> =>
       base.transaction(async (tx) => {
         await exigerExistence(tx, TABLES.quad, id);
-        const renvois = await tx.lire(
-          `SELECT 1 FROM cycle WHERE quad_id = ?
-           UNION ALL SELECT 1 FROM batterie_quad WHERE quad_id = ? LIMIT 1`,
-          [id, id],
-        );
-        if (renvois.length > 0) {
-          await modifierLigne(tx, TABLES.quad, id, { archive: 1, modifie_le: maintenant() });
-          return 'archive';
-        }
+        await tx.executer('UPDATE cycle SET quad_id = NULL WHERE quad_id = ?', [id]);
+        // Pièces, historique et liens partent avec lui (ON DELETE CASCADE).
         await tx.executer('DELETE FROM quad WHERE id = ?', [id]);
-        return 'supprime';
       }),
 
     listerPieces: (quadId: string) =>
       lireAvecIllisibles(base, TABLES.quadPiece, 'WHERE quad_id = ? ORDER BY rowid', [quadId]),
+    /** Pièces de tous les quads en une requête, par quad ; absent : aucune pièce. */
+    listerToutesPieces: async (): Promise<ReadonlyMap<string, Lecture<LigneQuadPiece>>> => {
+      const brutes = await base.lire<Record<string, ValeurSql>>('SELECT * FROM quad_piece ORDER BY rowid');
+      const parQuad = new Map<string, Record<string, ValeurSql>[]>();
+      for (const brute of brutes) {
+        const quadId = String(brute.quad_id);
+        parQuad.set(quadId, [...(parQuad.get(quadId) ?? []), brute]);
+      }
+      return new Map([...parQuad].map(([id, lignes]) => [id, decoderLignes(lignes, (ligne) => decoderLigne(TABLES.quadPiece, ligne))]));
+    },
     ajouterPiece: (quadId: string, piece: NouvellePieceQuad, note?: string): Promise<ChangementPiece<LigneQuadPiece>> =>
       base.transaction((tx) => changerPiece(tx, quadId, null, piece, note)),
     /** Remplace aussi une pièce illisible. */

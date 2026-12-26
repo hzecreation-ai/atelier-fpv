@@ -1,6 +1,6 @@
 import { type BuildResolu, pieceDuRole } from '../modele/build';
-import type { DimensionsHelice, ProfilHelice } from '../modele/piece';
-import { COURANT_PRUDENT } from '../parametres';
+import type { ClasseQuad, DimensionsHelice, ProfilHelice } from '../modele/piece';
+import { COURANT_PRUDENT, DIAMETRE_MAX_PAR_TAILLE_PO } from '../parametres';
 
 import { DIMENSIONS_HELICE, lireMesures, lireS, lireTableaux, plusFort } from './courant-max';
 import { estPositif, sansBruit } from './nombres';
@@ -13,6 +13,32 @@ export interface CourantPrudent {
   dimensionsManquantes: readonly (keyof DimensionsHelice)[];
   /** Hélice de vol 3D, aucun essai 3D retenu : rien n'est calculé, et une dimension de plus n'y changerait rien. */
   sansEssai3d?: true;
+  /** Aucun essai retenu, et hélice plus grande que celles prévues pour le moteur : le courant de sa fiche ne prouve rien. */
+  heliceTropGrande?: true;
+  /** Aucun essai retenu, et taille du moteur inconnue : le « ok » reste possible, avec une remarque. */
+  moteurSansTaille?: true;
+}
+
+/** Diamètres maximaux des tailles connues d'une pièce ; vide pour une pièce saisie par le pilote. */
+const diametresPrevus = (classes: readonly ClasseQuad[] | undefined): readonly number[] =>
+  Array.isArray(classes) ? classes.map((classe) => DIAMETRE_MAX_PAR_TAILLE_PO[classe]).filter(estPositif) : [];
+
+/**
+ * Hélice du build et tailles annoncées pour le moteur, dont seule la plus grande compte (PO, BUG-023). Sans diamètre
+ * connu, les tailles de l'hélice le remplacent : il suffit qu'une seule convienne.
+ */
+function comparerAuMoteur(build: BuildResolu): 'convient' | 'trop_grande' | 'diametre_inconnu' | 'moteur_sans_taille' {
+  const helice = pieceDuRole(build, 'helice');
+  const max_po = plusFort(diametresPrevus(pieceDuRole(build, 'moteur')?.classes));
+  if (max_po === 0) {
+    return 'moteur_sans_taille';
+  }
+  const diametre_po = helice?.caracteristiques?.diametre_po;
+  const possibles = estPositif(diametre_po) ? [diametre_po] : diametresPrevus(helice?.classes);
+  if (possibles.length === 0) {
+    return 'diametre_inconnu';
+  }
+  return possibles.some((po) => sansBruit(po) <= max_po) ? 'convient' : 'trop_grande';
 }
 
 /** L'essai égale ou dépasse l'hélice du build sur les trois dimensions. */
@@ -47,7 +73,9 @@ function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice
  *    vol 3D sans essai retenu : jamais de « ok » (ticket 048).
  * 2. Un même essai égale ou dépasse l'hélice en diamètre, en pas et en pales : la fiche suffit.
  * 3. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent.
- * 4. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà les autres cas) : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale.
+ * 4. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà
+ *    les autres cas) : rien si l'hélice est plus grande que celles prévues pour le moteur (BUG-023) ; sinon la fiche
+ *    suffit jusqu'à 3 pales, puis augmente à chaque pale.
  */
 export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrudent {
   const helice: Partial<DimensionsHelice> & ProfilHelice = pieceDuRole(build, 'helice')?.caracteristiques ?? {};
@@ -69,7 +97,18 @@ export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrud
   }
   const connue = helice as DimensionsHelice;
   if (essais.length === 0) {
-    return { courant_a: fiche_a * facteurPales(connue.pales, COURANT_PRUDENT.pales_sans_essai), dimensionsManquantes };
+    const taille = comparerAuMoteur(build);
+    if (taille === 'trop_grande') {
+      return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes, heliceTropGrande: true };
+    }
+    if (taille === 'diametre_inconnu') {
+      return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes: ['diametre_po'] };
+    }
+    return {
+      courant_a: fiche_a * facteurPales(connue.pales, COURANT_PRUDENT.pales_sans_essai),
+      dimensionsManquantes,
+      ...(taille === 'moteur_sans_taille' && { moteurSansTaille: true }),
+    };
   }
   if (essais.some((essai) => couvre(essai.helice, connue))) {
     return { courant_a: fiche_a, dimensionsManquantes };

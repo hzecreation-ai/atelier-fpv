@@ -187,7 +187,7 @@ Règles :
 - **Bloc « Gonflée »** : fond `rouge`, tout en `surPlein`, icône 40, titre, texte, ligne tactile de 56. Seul grand aplat rouge de l'appli.
 - **État de batterie** : voir §4.
 - **Contrôle segmenté** : fond `surface2`, segments de 48, segment actif en `texte` sur lequel le mot est en `fond`. Pas d'accent.
-- **Confirmation (snackbar)** : fond `texte`, texte `fond`, « Annuler » souligné (zone 48 × 96), 6 s. Avec un lecteur d'écran actif, elle reste jusqu'à l'action suivante.
+- **Confirmation (snackbar)** : fond `texte`, texte `fond`, « Annuler » souligné (zone 48 × 96), sans effet pendant la première seconde (051), 6 s. Avec un lecteur d'écran actif, elle reste jusqu'à l'action suivante.
 - **Bouton de mode** : icône + mot, 48, même style que le bouton secondaire (§2.4).
 - **Graduation poussée/poids** : de 0 à 12, un trait par demi-point en `bordure`, traits hauts aux seuils 2, 3, 5 et 8 avec leur nombre ; plage atteinte en `accent`, repère `texte` à la valeur. Au-delà de 12, le repère reste au bout. La valeur et l'étiquette sont toujours écrites au-dessus ; le lecteur d'écran ignore la graduation.
 
@@ -333,7 +333,6 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `cal.resume.orange` | pastille | {n} à vérifier |
 | `cal.resume.non_verifie` | pastille | {n} non vérifié / {n} non vérifiés |
 | `cal.resume.ok` | ligne repliée | {n} contrôle OK / {n} contrôles OK |
-| `cal.resume.voir` | lien | Voir |
 | `cal.sujet.esc` | sujet d'alerte | ESC et moteurs |
 | `cal.sujet.kv` | sujet d'alerte | KV des moteurs ({kv} KV) |
 | `cal.sujet.camera` | sujet d'alerte | Taille de caméra |
@@ -349,7 +348,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.fiche.cycles` | compteur | Cycles |
 | `bat.fiche.dernier_cycle` | sous le compteur | Dernier cycle : {date} |
 | `bat.fiche.bouton_cycle` | gros bouton | +1 cycle |
-| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran | Ajouter un cycle. Batterie {nom}, {n} cycles. |
+| `bat.fiche.bouton_cycle.a11y` | lecteur d'écran ; singulier (PO, 2026-12-26) | Ajouter un cycle. Batterie {nom}, {n} cycle. / Ajouter un cycle. Batterie {nom}, {n} cycles. |
 | `bat.fiche.moins_un` | bouton | -1 |
 | `bat.fiche.moins_un.a11y` | lecteur d'écran | Retirer un cycle pour corriger une erreur |
 | `bat.fiche.cycle_note` | confirmation | Cycle {n} noté |
@@ -363,7 +362,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.fiche.tension_repos.erreur` | sous le champ, au-dessus de 4,5 V | Valeur trop haute pour un seul élément. Entre par exemple 3,7 et non la tension de toute la batterie. |
 | `bat.scan.gonflee.resume` | bannière fiche gonflée | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Ne la perce pas, ne l'écrase pas et éloigne-la de tout ce qui peut s'enflammer. |
 | `bat.scan.gonflee.lien` | lien bannière | Que faire de cette batterie ? |
-| `bat.scan.retiree.resume` | bannière fiche retirée | Tu as retiré cette batterie : ne vole plus avec. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
+| `bat.scan.retiree.resume` | bannière fiche retirée | Tu as retiré cette batterie : ne la recharge plus et ne vole plus avec. Si elle a gonflé, garde-la loin de tout ce qui peut s'enflammer. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
 | `bat.fiche.vol_deja_fait` | bouton (gonflée / retirée) | Noter un vol déjà fait |
 | `bat.fiche.vol_deja_fait.aide_gonflee` | sous le bouton | Seulement pour un vol fait avant de voir qu'elle était gonflée. |
 | `bat.fiche.vol_deja_fait.aide_retiree` | sous le bouton | Seulement pour un vol fait avant de la retirer. |
@@ -398,9 +397,9 @@ Relecture du PO : les 9 textes sont gardés, deux sont ajoutés pour ne jamais a
 | Clé | `.court`, toujours visible | `.detail`, au dépliage |
 |---|---|---|
 | `cal.esc.rouge`, `cal.kv.rouge`, `cal.kv.orange`, `cal.helice.rouge_max`, `cal.helice.rouge_conseillee` | deux premières phrases (constat, risque) | dernière phrase |
-| `cal.esc.orange`, `cal.helice.orange_max` | texte entier | aucun |
-| `cal.helice.orange_conseillee`, `cal.camera.adaptateur`, `cal.camera.serree`, `cal.camera.trop_large` | première phrase | le reste |
-| Textes « non vérifié » de plusieurs phrases, sauf `cal.helice.non_verifie_conseillee` (`maquettes-016-018.md` §4) | première phrase | le reste |
+| `cal.esc.orange`, `cal.helice.orange_max`, `cal.camera.serree` (PO, 2026-12-26 : risque et conseil dans la même phrase) | texte entier | aucun |
+| `cal.helice.orange_conseillee`, `cal.camera.adaptateur`, `cal.camera.trop_large` | première phrase | le reste |
+| Textes « non vérifié » de plusieurs phrases, sauf ceux cités dans `maquettes-016-018.md` §4 | première phrase | le reste |
 | Toute alerte à venir | jusqu'au risque compris | le reste |
 
 **Batteries : aucun texte `bat.*` n'est coupé ni replié.** `bat.scan.gonflee.resume` et `bat.scan.retiree.resume` restent visibles en entier ; ils contiennent les interdictions (ne plus recharger, ne plus voler, ne pas percer ni écraser). Le lien « Que faire de cette batterie ? » ouvre le texte complet, sans dépliage, avec le rangement et la mise au rebut. Ce même texte s'affiche en entier quand le pilote choisit « Gonflée ».

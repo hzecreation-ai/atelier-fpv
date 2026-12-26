@@ -168,6 +168,7 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
   poids_sans_antenne: { categories: AVEC_ANTENNE },
   poids_avec_antenne: { categories: AVEC_ANTENNE },
   poids_sans_cable: { categories: ['moteur', 'esc', 'fc', 'camera', 'vtx', 'recepteur'] },
+  poids_fil_court: { categories: ['moteur'] },
   poids_recepteur_seul: { categories: ['recepteur'] },
   poids_avec_tpu: { categories: ['chassis'] },
   poids_sans_tpu: { categories: ['chassis'] },
@@ -178,6 +179,7 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
 const RESERVES_CONTRAIRES: readonly (readonly [CodeReserve, CodeReserve])[] = [
   ['poids_sans_antenne', 'poids_avec_antenne'],
   ['poids_avec_tpu', 'poids_sans_tpu'],
+  ['poids_sans_cable', 'poids_fil_court'],
   // Une seule marge est écrite sur la page.
   ['poids_a_10g', 'poids_a_15g'],
   ['poids_a_10g', 'poids_a_20g'],
@@ -203,6 +205,17 @@ function problemesEntraxes(piece: PieceCatalogue): string[] {
   return cles.filter((cle, i) => cles.indexOf(cle) < i).map((cle) => `autres_entraxes_mm : ${cle} en double`);
 }
 
+/**
+ * Un nom qui dit « LiHV » ou « HV » ne va avec aucun autre type. Le type absent est accepté :
+ * il se lit sur la page source et ne se déduit jamais du nom (ticket 041-19).
+ */
+function problemesType(piece: PieceCatalogue): string[] {
+  if (piece.categorie !== 'batterie') return [];
+  const { chimie } = piece.caracteristiques;
+  const nomLihv = /(?<![a-z])(li-?)?hv(?![a-z])/i.test(piece.nom);
+  return nomLihv && chimie !== undefined && chimie !== 'lihv' ? [`chimie = ${chimie}, mais le nom dit LiHV`] : [];
+}
+
 function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   const problemes = valeursImplausibles(piece.categorie, piece.caracteristiques, '');
   const roles = piece.categorie === 'fc' ? piece.caracteristiques.roles_integres : undefined;
@@ -210,7 +223,7 @@ function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   if (horsBornes(piece.poids_g, poids)) {
     problemes.push(`poids_g = ${piece.poids_g} hors de [${poids.join(' ; ')}]`);
   }
-  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece));
+  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece), ...problemesType(piece));
   if (piece.source.verifie_le > aujourdhui) {
     problemes.push(`verifie_le = ${piece.source.verifie_le} est dans le futur`);
   }

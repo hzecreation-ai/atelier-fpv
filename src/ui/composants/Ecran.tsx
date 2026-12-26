@@ -1,4 +1,4 @@
-import { useEffect, type ComponentRef, type ReactNode, type Ref } from 'react';
+import { type ComponentRef, type ReactNode, type Ref } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
@@ -19,6 +19,8 @@ interface Props {
   liste?: boolean;
   /** Fixe en bas, sous le contenu qui défile. */
   pied?: ReactNode;
+  /** Rang de l'enfant qui reste en haut pendant le défilement ; il lui faut un fond opaque. */
+  fixe?: number;
   /** Pour faire défiler l'écran jusqu'à un champ. */
   refDefilement?: Ref<ComponentRef<typeof ScrollView>>;
   children: ReactNode;
@@ -27,7 +29,7 @@ interface Props {
 const BORDS: Edge[] = ['top', 'left', 'right'];
 
 /** Cadre de tous les écrans : barre du haut fixe, contenu qui défile. */
-export function Ecran({ titre, retour, action, sansOnglets = false, liste = false, pied, refDefilement, children }: Props) {
+export function Ecran({ titre, retour, action, sansOnglets = false, liste = false, pied, fixe, refDefilement, children }: Props) {
   const styles = useStyles(STYLES);
   return (
     <SafeAreaView edges={sansOnglets ? [...BORDS, 'bottom'] : BORDS} style={styles.ecran}>
@@ -47,6 +49,7 @@ export function Ecran({ titre, retour, action, sansOnglets = false, liste = fals
           // Un bouton répond au premier appui même quand le clavier est ouvert.
           <ScrollView
             ref={refDefilement}
+            stickyHeaderIndices={fixe === undefined ? undefined : [fixe]}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={[CONTENU_ECRAN, styles.contenu]}
           >
@@ -62,7 +65,6 @@ export function Ecran({ titre, retour, action, sansOnglets = false, liste = fals
 function Pied({ children }: { children: ReactNode }) {
   const styles = useStyles(STYLES);
   const declarer = useDeclarerPied();
-  useEffect(() => () => declarer(0), [declarer]);
   return (
     <View style={styles.pied} onLayout={({ nativeEvent }) => declarer(nativeEvent.layout.height)}>
       {children}

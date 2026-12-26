@@ -14,16 +14,38 @@
     "reessayer": "Réessayer",
     "donnee_manquante": "Donnée manquante",
     "pas_encore_disponible": "Cette partie n'est pas encore disponible.",
-    "erreur_enregistrement": "Enregistrement impossible. Tes saisies sont toujours là : réessaie."
+    "erreur_enregistrement": "Enregistrement impossible. Tes saisies sont toujours là : réessaie.",
+    "ouvrir_reglages": "Ouvrir les réglages"
   },
   "cal": {
+    "vide": "Ajoute au moins un châssis, des moteurs, des hélices, un ESC (seul ou intégré au FC) et une batterie pour voir les résultats.",
+    "nav": {
+      "pieces": "Pièces",
+      "retour": "Retour"
+    },
+    "bouton": {
+      "choisir_pieces": "Choisir les pièces",
+      "valider_quad": "Valider en quad"
+    },
+    "resume_compo": {
+      "poids": "Avec batterie"
+    },
+    "origine": {
+      "section": "{{resultat}} : {{valeur}}"
+    },
     "poids": {
+      "titre": "Poids total",
+      "detail": "avec batterie · {{g}} g sans",
       "avec_batterie": "Somme des poids des pièces choisies (moteurs × {{nombre}}, hélices × {{nombre}}) et des divers, batterie comprise.",
       "sans_batterie": "Somme des poids des pièces choisies (moteurs × {{nombre}}, hélices × {{nombre}}) et des divers, sans la batterie.",
       "manquant": "Poids total non calculé. Il manque :",
       "non_comptes": "Non comptés dans le poids, car aucune pièce n'est choisie :"
     },
     "prix": {
+      "titre": "Prix total",
+      "sans_prix_one": "Prix incomplet : {{count, number}} pièce sans prix",
+      "sans_prix_other": "Prix incomplet : {{count, number}} pièces sans prix",
+      "aide": "Le prix payé s'ajoute dans la fiche de chaque pièce.",
       "complet": "Somme des prix des pièces choisies (moteurs × {{nombre}}, hélices × {{nombre}}).",
       "incomplet": "Prix incomplet : somme des prix connus seulement (moteurs × {{nombre}}, hélices × {{nombre}}).",
       "manquant": "Aucun prix connu pour ce build.",
@@ -32,15 +54,28 @@
     "poussee": {
       "exacte": "{{nombre}} × {{poussee_g, number}} g : poussée à plein gaz du tableau du moteur, avec cette hélice en {{s}}S. Mesure sur banc : en vol, c'est souvent un peu moins.",
       "approchee": "{{nombre}} × {{poussee_g, number}} g : valeur approchée. Ton hélice n'a pas pu être retrouvée exactement dans le tableau du moteur en {{s}}S : l'appli prend la plus proche ({{diametre_po, number}} × {{pas_po, number}} pouces, {{pales}} pales). La vraie poussée peut être nettement différente.",
+      "note_li_ion": "Batterie Li-ion : à plein gaz, sa tension baisse souvent plus que celle d'une lipo. La vraie poussée sera sans doute plus faible.",
       "saisie": "{{nombre}} × {{poussee_g, number}} g : poussée d'un seul moteur, que tu as saisie.",
       "manquante": "Poussée inconnue pour cette combinaison moteur, hélice et batterie. Tu peux saisir la poussée à plein gaz d'un seul moteur, lue sur la fiche du fabricant avec la même hélice et la même tension.",
       "manquante_3d": "Poussée inconnue : ton hélice est faite pour le vol 3D, et les essais de ce moteur utilisent des hélices classiques. Si tu trouves un essai avec ton hélice et ta tension, tu peux saisir la poussée à plein gaz d'un seul moteur.",
       "saisie_libelle": "Poussée maximale d'un seul moteur",
       "saisie_aide": "À plein gaz, avec ton hélice et ta tension de batterie. N'entre pas le total des quatre moteurs : l'appli multiplie déjà par {{nombre}}.",
       "saisie_total": "Soit {{total_g, number}} g pour les {{nombre}} moteurs.",
-      "saisie_a_verifier": "Tu as changé le moteur, l'hélice ou la tension depuis cette saisie. Vérifie que cette poussée est toujours la bonne."
+      "saisie_a_verifier": "Tu as changé le moteur, l'hélice ou la tension depuis cette saisie. Vérifie que cette poussée est toujours la bonne.",
+      "saisie_a_verifier_court": "À vérifier : poussée saisie pour d'autres pièces",
+      "saisie_rappel": "Ta saisie : {{poussee_g, number}} g par moteur",
+      "douteuse": "Cette poussée paraît élevée pour ton build. Vérifie que c'est bien celle d'un seul moteur, et non le total des quatre.",
+      "bouton_saisir": "Saisir la poussée",
+      "lien_saisir": "Saisir ma propre poussée",
+      "lien_changer": "Changer la poussée saisie",
+      "utiliser": "Utiliser cette poussée",
+      "retirer": "Retirer ma valeur",
+      "garder": "La garder",
+      "changer": "La changer"
     },
     "rapport": {
+      "titre": "Poussée / poids",
+      "a11y": "Poussée sur poids : {{valeur}} pour 1, {{etiquette}}, {{qualite}}",
       "explication": "Poussée maximale estimée ({{poussee_g, number}} g) ÷ poids total avec batterie ({{poids_g, number}} g).",
       "manquant": "Rapport poussée/poids non calculé. Il manque :"
     },
@@ -50,12 +85,21 @@
       "ne_vole_pas": "La poussée maximale estimée ({{poussee_g, number(maximumFractionDigits: 0)}} g) est inférieure au poids total avec batterie ({{poids_g, number(maximumFractionDigits: 0)}} g) : avec ces pièces, ton quad ne pourrait pas décoller.",
       "manquant": "Courant en vol stationnaire non calculé. Il manque :"
     },
+    "temps": {
+      "titre": "Temps de vol",
+      "fourchette": "{{min}} à {{max}}",
+      "duree_min_s": "{{min}} min {{s}}",
+      "duree_min": "{{min}} min",
+      "duree_s": "{{s}} s",
+      "a11y": "Temps de vol : de {{min}} à {{max}}, {{qualite}}"
+    },
     "temps_vol": {
       "tableau": "Estimation : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). La consommation de la vidéo et du FC n'est pas comptée. Le vent, la température, l'âge de la batterie et ton pilotage changent beaucoup le résultat.",
       "repli": "Estimation très approximative : le tableau de poussée du moteur manque ou n'est pas utilisable. L'appli compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon la taille d'hélice et le style de vol. Le vrai temps de vol peut être très différent.",
       "petite_helice": "Estimation très approximative : avec une hélice de moins de {{diametre_po, number}} pouces, l'appli n'utilise pas le tableau de poussée du moteur, car il peut donner un temps très éloigné des vols réels. Elle compte {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie et une puissance moyenne de {{puissance_w_kg, number(maximumFractionDigits: 0)}} W par kilo, selon le style de vol. À poids et batterie égaux, changer de moteur ne change donc pas ce temps. Le vrai temps de vol peut être très différent.",
-      "tableau_incertain": "Estimation très approximative : deux calculs donnent des temps éloignés. Le premier part du tableau de poussée du moteur : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). Le second part du poids du quad et donne {{repli_min, number(maximumFractionDigits: 1)}} min : c'est le haut de la fourchette. Rien ne dit lequel est le plus juste : prévois plutôt le bas. Le vent, la température, l'âge de la batterie, la vidéo et ton pilotage changent aussi le résultat.",
+      "tableau_incertain": "Estimation très approximative : deux calculs donnent des temps différents. Le premier part du tableau de poussée du moteur : {{utilisable_pct}} % des {{capacite_mah, number}} mAh de la batterie ÷ courant moyen de {{courant_moyen_a, number(maximumFractionDigits: 1)}} A (courant en vol stationnaire × {{facteur, number}} pour ce style de vol). Le second part du poids du quad et donne le haut de la fourchette. Rien ne dit lequel est le plus juste : prévois plutôt le bas. Le vent, la température, l'âge de la batterie, la vidéo et ton pilotage changent aussi le résultat.",
       "note_2_3_pouces": "L'appli n'a pu comparer ce calcul à aucun vol réel avec des hélices de 2 à 3 pouces. La fourchette est donc volontairement large vers le bas.",
+      "note_li_ion": "Batterie Li-ion : sa tension est un peu plus basse que celle d'une lipo, donc tes moteurs demandent plus de courant. Prévois plutôt le bas de la fourchette.",
       "manquant": "Temps de vol non calculé. Il manque :",
       "style_manquant": "Choisis un style de vol pour estimer le temps de vol.",
       "correction_invalide": "Temps de vol non calculé : la correction enregistrée pour ce quad n'est pas valable.",
@@ -66,6 +110,7 @@
       "courant_inconnu": "Temps de vol non calculé : ton quad demande {{poussee_g, number(maximumFractionDigits: 0)}} g de poussée par moteur rien que pour tenir en l'air, et le tableau du moteur ne donne plus le courant au-delà de {{dernier_g, number(maximumFractionDigits: 0)}} g. Vérifie le poids de tes pièces."
     },
     "style_vol": {
+      "a11y": "Style de vol",
       "calme": "Vol calme",
       "freestyle": "Freestyle",
       "course": "Course"
@@ -85,6 +130,10 @@
       "manquante": "donnée manquante"
     },
     "manquant": {
+      "titre": "Il manque :",
+      "ligne": "{{role}} : {{donnee}}",
+      "ligne_nom": "{{role}} « {{nom}} » : {{donnee}}",
+      "piece_introuvable": "pièce introuvable",
       "piece": "pièce non choisie",
       "quantite": "quantité",
       "poids_g": "poids",
@@ -140,9 +189,11 @@
       "rouge": "Le courant continu de l'ESC ({{esc, number}} A) est inférieur au courant maximal du moteur ({{moteur, number}} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants.",
       "source_fiche": "Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché.",
       "non_verifie": "Donnée manquante : courant continu de l'ESC ou courant maximal du moteur. Contrôle non vérifié.",
+      "source_fiche_sans_taille": "Courant moteur pris sur la fiche du moteur : chiffre approché. L'appli ne sait pas pour quelle taille d'hélice ce moteur est prévu. Vérifie que la tienne convient : une hélice trop grande demande plus de courant.",
       "source_partielle": "Ce courant moteur est un minimum : les chiffres publiés sont mesurés avec moins de gaz ou moins d'éléments que ton build, ou se contredisent. Le vrai maximum est sans doute plus élevé.",
       "non_verifie_s": "Nombre d'éléments (S) de la batterie inconnu : l'appli ne peut pas dire si le courant annoncé pour ton moteur vaut pour ton build. Contrôle non vérifié.",
-      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. L'ESC ({{esc, number}} A) convient au courant annoncé ({{moteur, number}} A), mais sa marge n'est pas sûre avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois un ESC avec plus de marge."
+      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. L'ESC ({{esc, number}} A) convient au courant annoncé ({{moteur, number}} A), mais sa marge n'est pas sûre avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois un ESC avec plus de marge.",
+      "non_verifie_helice_grande": "Contrôle non vérifié : ton hélice est plus grande que celles prévues pour ton moteur, et demande peut-être plus de courant que le chiffre annoncé. Le moteur peut aussi trop chauffer. L'ESC ({{esc, number}} A) convient au courant annoncé ({{moteur, number}} A), mais sa marge n'est pas sûre avec ton hélice. Choisis une hélice prévue pour ton moteur, ou cherche un essai de ce moteur avec la tienne."
     },
     "batteries": {
       "non_verifie": "Contrôle non vérifié : l'appli ne sait le faire qu'avec une seule batterie dans le build, car un branchement en série ou en parallèle change le résultat. N'y compte pas tes batteries de rechange.",
@@ -185,8 +236,10 @@
     "decharge": {
       "ok": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), au moins autant que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). Le C annoncé est souvent optimiste : garde de la marge.",
       "insuffisante": "Ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de chauffer, de s'user plus vite et de gonfler. Choisis une batterie avec plus de capacité ou un C plus élevé, et suis les consignes du fabricant.",
+      "insuffisante_li_ion": "Ta batterie Li-ion annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de trop chauffer, de s'user plus vite et de perdre beaucoup de tension. Évite les pleins gaz, ou choisis une batterie qui accepte plus de courant, et suis les consignes du fabricant.",
       "non_verifie": "Donnée manquante : capacité ou C de la batterie, ou courant maximal du moteur. Contrôle non vérifié.",
-      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. Ta batterie annonce environ {{batterie_a, number}} A, assez pour le courant annoncé des {{nombre}} moteurs ({{moteurs_a, number}} A), mais peut-être pas avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois une batterie avec plus de capacité ou un C plus élevé."
+      "non_verifie_helice": "Contrôle non vérifié : ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur. Ta batterie annonce environ {{batterie_a, number}} A, assez pour le courant annoncé des {{nombre}} moteurs ({{moteurs_a, number}} A), mais peut-être pas avec ton hélice. Cherche un essai de ce moteur avec ton hélice, ou prévois une batterie avec plus de capacité ou un C plus élevé.",
+      "non_verifie_helice_grande": "Contrôle non vérifié : ton hélice est plus grande que celles prévues pour ton moteur, et demande peut-être plus de courant que le chiffre annoncé. Ta batterie risque alors de trop chauffer. Elle annonce environ {{batterie_a, number}} A, assez pour le courant annoncé des {{nombre}} moteurs ({{moteurs_a, number}} A), mais peut-être pas avec ton hélice. Choisis une hélice prévue pour ton moteur, ou cherche un essai de ce moteur avec la tienne."
     },
     "format_camera": {
       "nano": "nano (14 mm)",
@@ -234,6 +287,35 @@
       "titre": "Builds",
       "vide": "Compose ton premier build pour estimer son poids, son rapport poussée/poids et son temps de vol."
     },
+    "alertes": {
+      "titre": "Compatibilité",
+      "remarque": "Remarque : {{sujets}}",
+      "pas_bloquant": "Une alerte n'empêche jamais d'enregistrer ton build. Vérifie-la avant de monter tes pièces ou de voler."
+    },
+    "resume": {
+      "rouge_one": "{{count, number}} bloquant probable",
+      "rouge_other": "{{count, number}} bloquants probables",
+      "orange": "{{count, number}} à vérifier",
+      "non_verifie_one": "{{count, number}} non vérifié",
+      "non_verifie_other": "{{count, number}} non vérifiés",
+      "ok_one": "{{count, number}} contrôle OK",
+      "ok_other": "{{count, number}} contrôles OK",
+      "en_attente_one": "{{count, number}} contrôle non vérifié",
+      "en_attente_other": "{{count, number}} contrôles non vérifiés",
+      "en_attente.aide_one": "Il attend des pièces que tu n'as pas encore choisies.",
+      "en_attente.aide_other": "Ils attendent des pièces que tu n'as pas encore choisies."
+    },
+    "sujet": {
+      "helice": "Taille des hélices",
+      "entraxe_moteur": "Fixation des moteurs",
+      "entraxe_pile": "Fixation du FC et de l'ESC",
+      "esc": "ESC et moteurs",
+      "elements": "Tension de la batterie",
+      "kv": "KV des moteurs ({{kv, number}} KV)",
+      "kv_inconnu": "KV des moteurs",
+      "camera": "Taille de caméra",
+      "decharge": "Courant de la batterie"
+    },
     "lien": {
       "origine": "D'où viennent ces chiffres ?"
     },
@@ -244,6 +326,9 @@
       "ok": "OK"
     }
   },
+  "glossaire": {
+    "batterie_gonflee": "Batterie gonflée : batterie dont l'enveloppe a gonflé, signe d'usure ou de dommage interne. Elle peut prendre feu : on ne la recharge plus et on ne vole plus avec."
+  },
   "bat": {
     "etat": {
       "bonne": "Bonne",
@@ -253,16 +338,140 @@
       "a_surveiller.aide": "Par exemple : chauffe inhabituelle, autonomie en baisse ou un élément qui se vide plus vite que les autres. Observe-la à chaque charge et retire-la au moindre doute. Si elle gonfle, même un peu, choisis « Gonflée ».",
       "gonflee.badge": "Gonflée : ne plus utiliser",
       "gonflee.alerte": "Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Range-la sur une surface qui ne brûle pas, loin de tout ce qui peut s'enflammer. Ne la perce pas et ne l'écrase pas. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle.",
-      "retiree.badge": "Retirée"
+      "retiree.badge": "Retirée",
+      "titre": "État",
+      "titre_batterie": "État de {{numero}}",
+      "quitter_gonflee": "{{numero}} est notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur.",
+      "a_ete_gonflee": "{{numero}} a déjà été notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur.",
+      "garder_gonflee": "Garder « Gonflée »",
+      "changer": "Corriger l'état",
+      "echec": "Ton choix n'est pas enregistré. {{numero}} reste notée « {{etat}} ». Réessaie.",
+      "echec_gonflee": "« Gonflée » n'est pas enregistré. Ne recharge plus {{numero}} et ne vole plus avec, même si l'appli ne la montre pas comme gonflée. Réessaie.",
+      "echec_illisible": "Ton choix n'est pas enregistré. L'état de {{numero}} reste illisible. Réessaie."
     },
     "liste": {
       "titre": "Batteries",
+      "scanner": "Scanner",
+      "menu.a11y": "Autres actions sur tes batteries",
       "vide": "Ajoute ta première batterie pour suivre ses cycles et son état.",
+      "erreur": "Impossible d'afficher tes batteries. Réessaie.",
+      "tri": {
+        "etat": "Tri : état",
+        "cycles": "Tri : cycles",
+        "achat": "Tri : date d'achat"
+      },
+      "cycles_one": "cycle",
+      "cycles_other": "cycles",
+      "ligne.a11y": "Batterie {{numero}}",
+      "ligne.elements.a11y_one": "{{n}} élément",
+      "ligne.elements.a11y_other": "{{n}} éléments",
+      "ligne.capacite.a11y_one": "{{n}} milliampère-heure",
+      "ligne.capacite.a11y_other": "{{n}} milliampères-heures",
+      "ligne.taux.a11y": "taux de décharge {{n}} C",
+      "ligne.cycles.a11y_one": "{{n}} cycle",
+      "ligne.cycles.a11y_other": "{{n}} cycles",
+      "chargee_aujourdhui": "Chargée aujourd'hui",
+      "chargee_sans_date": "Chargée, date à vérifier",
       "chargee_depuis_one": "Chargée depuis {{jours}} jour",
       "chargee_depuis_other": "Chargée depuis {{jours}} jours",
       "masquees": {
         "info": "Les batteries gonflées ou retirées ne sont plus proposées."
       }
+    },
+    "illisible": {
+      "titre": "État illisible",
+      "texte": "L'appli ne sait plus si cette batterie est bonne ou gonflée. Regarde-la avant de t'en servir, puis choisis son état. En attendant, elle n'a aucun rappel."
+    },
+    "ajout": {
+      "titre": "Ajouter des batteries",
+      "nombre": "Nombre de batteries",
+      "moins.a11y": "Une batterie de moins",
+      "plus.a11y": "Une batterie de plus",
+      "numero": "Numéro",
+      "numero_etiquette": "Reprends le numéro écrit sous le QR code.",
+      "prefixe": "Début du numéro",
+      "apercu": "Numéros créés : {{premier}} à {{dernier}}",
+      "numero_manquant": "Donne un numéro à cette batterie.",
+      "entier_invalide": "Entre un nombre entier plus grand que 0.",
+      "valeur_inhabituelle": "Cette valeur paraît inhabituelle. Vérifie le nombre d'éléments et la capacité.",
+      "achat": "Date d'achat",
+      "achat_effacer": "Effacer la date",
+      "achat_futur": "Choisis la date d'aujourd'hui ou une date passée.",
+      "nom_serie": "Le nom ne sera pas repris : il serait le même pour toute la série.",
+      "prix": "Prix d'une seule batterie",
+      "poids": "Poids d'une seule batterie",
+      "enregistrer_one": "Enregistrer la batterie",
+      "enregistrer_other": "Enregistrer les {{n}} batteries",
+      "faite": "Batterie {{numero}} ajoutée",
+      "serie_faite": "{{n}} batteries ajoutées",
+      "serie_suite": "Colle un QR code sur chacune pour la retrouver en la scannant.",
+      "creer_planche": "Créer la planche",
+      "plus_tard": "Plus tard"
+    },
+    "lot": {
+      "tout": "Tout choisir",
+      "rien": "Ne rien choisir",
+      "illisibles_one": "{{n}} batterie à l'état illisible n'est pas proposée. Choisis d'abord son état.",
+      "illisibles_other": "{{n}} batteries à l'état illisible ne sont pas proposées. Choisis d'abord leur état."
+    },
+    "ri": {
+      "titre": "Résistance interne",
+      "vide": "Note la valeur lue sur ton chargeur pour suivre son évolution.",
+      "ajouter": "Ajouter une mesure",
+      "total": "Total",
+      "par_element": "Par élément",
+      "element": "Élément {{n}}",
+      "somme": "Total : {{valeur}} mΩ",
+      "date": "Date",
+      "date_future": "Choisis la date d'aujourd'hui ou une date passée.",
+      "aide": "Compare des mesures faites dans les mêmes conditions : même chargeur, même niveau de charge, batterie à température ambiante. Suis la notice de ton chargeur.",
+      "limite": "Une valeur stable ne prouve pas que ta batterie est en bon état : regarde aussi si elle gonfle ou chauffe.",
+      "arret_gonflee": "Ne la remets pas sur un chargeur, même pour la mesurer.",
+      "enregistrer": "Enregistrer la mesure",
+      "supprimer": "Supprimer cette mesure",
+      "supprimee": "Mesure supprimée",
+      "aucune": "Aucune mesure notée.",
+      "erreur": "Impossible d'afficher les mesures. Réessaie.",
+      "derniere_lisible": "Dernière lisible : {{valeur}}",
+      "ligne_illisible": "Mesure illisible",
+      "ligne_erreur": "Lecture impossible",
+      "erreur_suppression": "La mesure n'a pas été supprimée. Réessaie.",
+      "erreur_remise": "La mesure n'a pas pu être remise.",
+      "illisible_one": "{{n}} mesure est abîmée et ne peut pas être affichée.",
+      "illisible_other": "{{n}} mesures sont abîmées et ne peuvent pas être affichées.",
+      "valeur.a11y": "{{valeur}} milliohms, le {{date}}",
+      "milliohms.a11y": "{{valeur}} milliohms",
+      "unite.a11y": "milliohms",
+      "somme.a11y": "Total : {{valeur}} milliohms"
+    },
+    "planche": {
+      "titre": "QR codes à imprimer",
+      "continuer": "Voir la planche",
+      "resume_one": "{{n}} QR code",
+      "resume_other": "{{n}} QR codes",
+      "pages_one": "{{n}} page",
+      "pages_other": "{{n}} pages",
+      "consigne": "Imprime à 100 %, sans « Ajuster à la page ». Le trait en haut de la page doit mesurer 50 mm.",
+      "decoupe": "Découpe les étiquettes, puis colle-les. Ne coupe jamais sur la batterie : tu pourrais la percer.",
+      "partager": "Partager le PDF",
+      "imprimer": "Imprimer",
+      "aucune": "Choisis au moins une batterie.",
+      "vide": "Aucune batterie à étiqueter pour l'instant.",
+      "erreur": "La planche n'a pas pu être créée. Réessaie.",
+      "partage_impossible": "La planche est prête, mais le partage n'a pas marché. Réessaie, ou touche « Imprimer ».",
+      "impression_impossible": "La planche est prête, mais l'impression n'a pas marché. Réessaie, ou touche « Partager le PDF ».",
+      "identiques": "Plusieurs étiquettes porteront le même texte : {{etiquettes}}. Change le numéro de ces batteries avant d'imprimer, pour ne pas les confondre.",
+      "pdf_titre_one": "Atelier FPV · {{n}} QR code",
+      "pdf_titre_other": "Atelier FPV · {{n}} QR codes",
+      "pdf_trait": "Ce trait doit mesurer 50 mm. Sinon, réimprime à 100 %."
+    },
+    "chimie": {
+      "libelle": "Type de batterie",
+      "lipo": "Lipo",
+      "lihv": "LiHV",
+      "li_ion": "Li-ion",
+      "inconnu": "Je ne sais pas",
+      "aide": "Il est écrit sur l'étiquette ou sur la fiche du fabricant. Dans le doute, laisse « Je ne sais pas »."
     },
     "stockage": {
       "notif": {
@@ -290,10 +499,76 @@
         "plusieurs": "{{n}} batteries gonflées sont encore notées chargées. Ne les remets pas sur le chargeur et ne vole plus avec. Garde-les loin de tout ce qui peut s'enflammer. Suis les consignes du fabricant pour t'en débarrasser, puis passe-les en « Retirée »."
       }
     },
+    "modifier": "Modifier",
+    "modifier.numero_aide": "Le QR code reste valable, mais le numéro imprimé dessus ne change pas.",
+    "supprimer": "Supprimer",
+    "supprimer.question": "Supprimer la batterie {{numero}} ? C'est définitif.",
+    "supprimer.question_gonflee": "Supprimer la batterie {{numero}} ? Elle est notée gonflée : l'appli ne t'avertira plus. Fais-le seulement si tu ne l'as plus, ou pour corriger une erreur. C'est définitif.",
+    "supprimer.refusee": "Cette batterie a des cycles ou des mesures : elle ne peut pas être supprimée.",
+    "supprimer.refusee_aide": "Si tu ne t'en sers plus, passe-la en « Retirée ».",
+    "supprimer.refusee_aide_gonflee": "Elle est notée gonflée. Passe-la en « Retirée » seulement quand tu ne l'as plus : l'appli ne t'avertira plus.",
+    "supprimer.echec": "Suppression impossible. La batterie {{numero}} est toujours là. Réessaie.",
+    "supprimer.retirer": "Passer en « Retirée »",
+    "scan": {
+      "viser": "Place le QR code dans le cadre",
+      "lampe": "Lampe",
+      "lampe.allumer_a11y": "Allumer la lampe",
+      "lampe.eteindre_a11y": "Éteindre la lampe",
+      "liste": "Choisir dans la liste",
+      "autre_code": "Ce n'est pas le QR code d'une batterie. Vise celui collé sur ta batterie.",
+      "inconnu": "Ce QR code ne correspond à aucune batterie de ton atelier.",
+      "inconnu.aide": "Si tu as une sauvegarde de tes batteries, importe-la d'abord : l'import remplace ce qui est dans l'appli.",
+      "rescanner": "Rescanner",
+      "creer": "Créer une batterie",
+      "camera_refusee": "Pour scanner tes batteries, l'appli a besoin de la caméra. Tu peux l'autoriser dans les réglages du téléphone.",
+      "ouvrir_reglages": "Ouvrir les réglages",
+      "camera_erreur": "La caméra ne répond pas. Réessaie, ou choisis ta batterie dans la liste.",
+      "suivante": "Scanner la suivante",
+      "gonflee": {
+        "resume": "Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Ne la perce pas, ne l'écrase pas et éloigne-la de tout ce qui peut s'enflammer.",
+        "lien": "Que faire de cette batterie ?"
+      },
+      "retiree": {
+        "resume": "Tu as retiré cette batterie : ne la recharge plus et ne vole plus avec. Si elle a gonflé, garde-la loin de tout ce qui peut s'enflammer. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle."
+      }
+    },
     "fiche": {
+      "section": "Cette batterie",
+      "caracteristiques": "Caractéristiques",
+      "cycles": "Cycles",
+      "menu.a11y": "Autres actions sur cette batterie",
+      "charge_gonflee.aide": "Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant.",
+      "dernier_cycle": "Dernier cycle : {{date}}",
+      "dernier_cycle_aujourdhui": "Dernier cycle : aujourd'hui, {{heure}}",
+      "dernier_cycle_hier": "Dernier cycle : hier, {{heure}}",
       "bouton_cycle": "+1 cycle",
+      "bouton_cycle.a11y_one": "Ajouter un cycle. Batterie {{nom}}, {{n}} cycle.",
+      "bouton_cycle.a11y_other": "Ajouter un cycle. Batterie {{nom}}, {{n}} cycles.",
+      "moins_un": "-1",
+      "moins_un.a11y": "Retirer un cycle pour corriger une erreur",
+      "moins_un.aucun": "Aucun cycle à retirer.",
+      "vol_deja_fait": "Noter un vol déjà fait",
+      "vol_deja_fait.aide_gonflee": "Seulement pour un vol fait avant de voir qu'elle était gonflée.",
+      "vol_deja_fait.aide_retiree": "Seulement pour un vol fait avant de la retirer.",
+      "cycle_note": "Cycle {{n}} noté",
+      "cycle_note_refus": "Cycle {{n}} noté. Au cycle {{precedent}}, la valeur refusée n'a pas été enregistrée.",
+      "cycle_note_refus_plus_chargee": "Cycle {{n}} noté. La batterie n'est plus marquée chargée. Au cycle {{precedent}}, la valeur refusée n'a pas été enregistrée.",
+      "valeur_refusee_perdue": "Cycle {{n}} : valeur refusée non enregistrée.",
+      "valeurs_non_enregistrees": "Cycle {{n}} : au moins une valeur n'a pas été enregistrée.",
+      "cycle_retire": "Cycle retiré",
+      "cycle_retire_chargee": "Cycle retiré. La batterie est de nouveau marquée chargée.",
+      "erreur_cycle": "Le cycle n'a pas été noté. Réessaie.",
+      "erreur_retrait": "Le cycle n'a pas été retiré. Réessaie.",
+      "cycle_facultatif": "Cycle {{n}}, facultatif",
+      "quad": "Quad utilisé",
+      "quad.aucun": "Aucun",
+      "duree": "Durée du vol",
+      "duree.minutes": "Minutes",
+      "duree.secondes": "Secondes",
+      "duree.erreur": "Entre une durée en nombres entiers, plus grande que 0, avec 59 secondes au plus.",
       "tension_repos": "Tension au repos",
       "tension_repos.unite": "V par élément",
+      "tension_repos.aide": "Tension d'un seul élément, quelques minutes après le vol. Si ton testeur affiche chaque élément, note le plus bas. S'il affiche le total, divise par le nombre d'éléments.",
       "tension_repos.erreur": "Valeur trop haute pour un seul élément. Entre par exemple 3,7 et non la tension de toute la batterie.",
       "cycle_note_plus_chargee": "Cycle {{n}} noté. La batterie n'est plus marquée chargée."
     },
@@ -386,7 +661,8 @@
       "tension": "Alimentation",
       "s": "Nombre d'éléments (S)",
       "capacite_mah": "Capacité",
-      "c": "Taux de décharge (C)"
+      "c": "Taux de décharge (C)",
+      "chimie": "Type de batterie"
     },
     "fiche": {
       "poussee": "Tableau de poussée",
@@ -433,6 +709,7 @@
       "poids_sans_antenne": "Poids sans antenne.",
       "poids_avec_antenne": "Poids avec antenne.",
       "poids_sans_cable": "Poids sans câble.",
+      "poids_fil_court": "Poids publié avec des fils courts. Avec des fils plus longs, chaque moteur pèsera un peu plus.",
       "poids_recepteur_seul": "Poids du récepteur seul.",
       "poids_avec_tpu": "Poids avec les pièces en TPU.",
       "poids_sans_tpu": "Poids sans les pièces en TPU ou imprimées.",
@@ -558,6 +835,17 @@
     },
     "a_choisir": "À choisir : {{roles}}",
     "a_choisir_nombre": "À choisir : {{n}} pièces",
+    "resultats": "Voir les résultats",
+    "comparer": "Comparer avec un autre build",
+    "comparer.choix": "Comparer avec…",
+    "comparer.titre": "Comparer",
+    "comparer.poids": "Poids total, avec batterie",
+    "comparer.non_calcule": "Non calculé",
+    "comparer.voir": "Voir ce build",
+    "comparer.voir.a11y": "Voir les résultats de {{nom}}",
+    "comparer.changer.a11y": "{{nom}}, changer de build",
+    "comparer.vide": "Il te faut un deuxième build pour comparer. Duplique celui-ci, puis change une pièce de la copie.",
+    "comparer.dupliquer": "Dupliquer ce build",
     "pieces_choisies": "Toutes les pièces sont choisies",
     "choisir": "Choisir",
     "choisir.a11y": "Choisir : {{role}}",
@@ -621,7 +909,8 @@
       "camera": "Caméra retirée",
       "vtx": "VTX retiré",
       "recepteur": "Récepteur retiré",
-      "divers": "Divers retiré"
+      "divers": "Divers retiré",
+      "annuler.a11y": "Annuler le retrait"
     },
     "piece": {
       "introuvable": "Pièce introuvable. Choisis-en une autre."
@@ -650,6 +939,77 @@
     "liste": {
       "titre": "Atelier",
       "vide": "Quand un build est prêt, valide-le en quad : tu retrouveras ici sa fiche, avec ses pièces et son historique."
+    }
+  },
+  "quad": {
+    "erreur": "Impossible d'afficher tes quads. Réessaie.",
+    "cree": "Fiche quad créée",
+    "champ": {
+      "nom": "Nom du quad",
+      "date": "Date de construction"
+    },
+    "nom_n": "{{nom}} ({{n}})",
+    "nom_manquant": "Donne un nom à ton quad.",
+    "date.future": "Choisis une date passée ou celle d'aujourd'hui.",
+    "construit_le": "Construit le {{date}}",
+    "date_inconnue": "Date non renseignée",
+    "valider": {
+      "aide": "La fiche garde une copie des pièces. Ton build reste disponible pour d'autres essais.",
+      "incomplet": "Tu pourras compléter la fiche plus tard.",
+      "vide": "Aucune pièce choisie",
+      "introuvable.titre": "À régler avant de créer la fiche",
+      "introuvable_one": "L'appli ne retrouve plus cette pièce : {{roles}}. Sans ses données, le poids et le prix de ta fiche seraient faux. Choisis-en une autre, ou retire-la de ton build.",
+      "introuvable_other": "L'appli ne retrouve plus ces pièces : {{roles}}. Sans leurs données, le poids et le prix de ta fiche seraient faux. Choisis-en d'autres, ou retire-les de ton build.",
+      "introuvable.retirer": "Retirer du build",
+      "alertes": "Une alerte n'empêche pas de créer la fiche. Vérifie-la avant de monter tes pièces ou de voler.",
+      "non_verifie": "Un contrôle non vérifié n'est pas un OK. Vérifie-le avant de monter tes pièces ou de voler.",
+      "voir_alertes": "Voir les alertes",
+      "voir_controles": "Voir les contrôles",
+      "creer": "Créer la fiche quad"
+    },
+    "liste": {
+      "voir_builds": "Voir mes builds",
+      "ajouter": "Ajouter un quad depuis un build",
+      "poids_manquant": "Poids : donnée manquante"
+    },
+    "poids": {
+      "titre": "Poids sans batterie",
+      "calcule": "Calculé",
+      "calcule_avec": "Calculé avec la batterie prévue",
+      "non_comptes_one": "Non compté : {{roles}}",
+      "non_comptes_other": "Non comptés : {{roles}}"
+    },
+    "prix": {
+      "titre": "Prix des pièces",
+      "manquant": "Aucun prix connu pour ce quad."
+    },
+    "pieces": {
+      "titre": "Pièces",
+      "illisibles_one": "{{count, number}} pièce illisible",
+      "illisibles_other": "{{count, number}} pièces illisibles",
+      "illisibles.aide_one": "Ses données sont abîmées. Le poids et le prix ne peuvent pas être calculés.",
+      "illisibles.aide_other": "Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés."
+    },
+    "role": {
+      "batterie": "Batterie prévue",
+      "vide": "Aucune pièce sur cette fiche"
+    },
+    "piece": {
+      "illisible": "Pièce illisible"
+    },
+    "notes": {
+      "titre": "Notes",
+      "ajouter": "Ajouter une note",
+      "modifier": "Modifier les notes"
+    },
+    "menu": {
+      "date": "Modifier la date",
+      "supprimer": "Supprimer",
+      "a11y": "Autres actions sur ce quad"
+    },
+    "supprimer": {
+      "question": "Supprimer la fiche de « {{nom}} », avec ses notes, sa photo et son historique ? C'est définitif. Tes builds et tes batteries restent. Les cycles faits avec ce quad comptent toujours, mais sans son nom.",
+      "echec": "Suppression impossible. La fiche de « {{nom}} » est toujours là. Réessaie."
     }
   },
   "plus": {
@@ -710,7 +1070,7 @@
       "mesure_batterie": "Batterie {{nom}} : une partie des mesures de résistance interne.",
       "lien_quad": "Batterie {{nom}} : un des quads qui vont avec.",
       "quad": "Quad {{nom}}, avec ses pièces et son historique.",
-      "pieces_quad": "Quad {{nom}} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux.",
+      "pieces_quad": "Quad {{nom}} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. Ouvre sa fiche et vérifie chaque pièce.",
       "photo": "Quad {{nom}} : la photo.",
       "build": "Build {{nom}}.",
       "pieces_build": "Build {{nom}} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce.",
@@ -722,6 +1082,103 @@
       "autres_one": "et {{count, number}} autre",
       "autres_other": "et {{count, number}} autres",
       "tout_voir": "Tout voir"
+    },
+    "import": {
+      "abime": "Une partie de ce fichier est abîmée. L'appli peut importer le reste. Il manquera :",
+      "deja_incomplet": "Cette sauvegarde était déjà incomplète quand tu l'as créée. Il y manque :",
+      "autre_copie": "Si tu as une autre copie de ta sauvegarde, regarde d'abord si elle est complète.",
+      "bouton_reste": "Importer le reste",
+      "section": "Changer de téléphone",
+      "section_aide": "Importe ici le fichier de ton ancien téléphone. Tu verras ce qui change avant de confirmer.",
+      "choisir": "Importer une sauvegarde",
+      "lecture": "Lecture du fichier…",
+      "refus_titre": "Import impossible",
+      "autre_fichier": "Choisir un autre fichier",
+      "lecture_impossible": "L'appli n'a pas pu ouvrir ce fichier. S'il est dans un cloud, télécharge-le d'abord sur ton téléphone, puis réessaie. Tes données n'ont pas changé.",
+      "titre": "Importer cette sauvegarde ?",
+      "date": "Sauvegarde du {{date}} à {{heure}}",
+      "date_a_verifier": "Cette date est dans le futur : l'heure de l'ancien téléphone, ou de celui-ci, est sans doute fausse.",
+      "fichier_vide": "Cette sauvegarde est vide. L'importer effacerait tout ce qui est sur ce téléphone.",
+      "ici": "Ce téléphone",
+      "fichier": "Ce fichier",
+      "etats_titre": "État de tes batteries",
+      "etat_gonflee": "Batterie {{nom}} : gonflée ici, mais « {{etat}} » dans le fichier. Elle restera « Gonflée » après l'import. Ne la recharge pas.",
+      "etat_autre": "Batterie {{nom}} : « {{ici}} » ici, mais « {{etat}} » dans le fichier. Elle restera « {{ici}} » après l'import.",
+      "etat_illisible": "Batterie {{nom}} : l'appli n'arrive pas à lire son état ici. Après l'import, elle sera notée « {{etat}} », comme dans le fichier. Vérifie-la avant de la recharger.",
+      "etat_gonflee_fichier": "Batterie {{nom}} : gonflée dans le fichier. Elle sera notée « Gonflée » après l'import. Ne la recharge pas.",
+      "sauver_avant": "Sauvegarder d'abord ce téléphone",
+      "deja_sauve": "Tu viens de sauvegarder ce téléphone. Garde ce fichier : c'est lui qu'il faudra importer si tu veux retrouver ces données.",
+      "deja_sauve_incomplet": "Tu viens de sauvegarder ce téléphone, mais cette sauvegarde est incomplète : ce qui y manque sera perdu. Garde quand même ce fichier.",
+      "bouton": "Importer",
+      "en_cours": "Import en cours…",
+      "en_cours_aide": "Laisse l'appli ouverte. Tes données actuelles restent en place jusqu'à la fin.",
+      "echec_titre": "L'import n'a pas abouti",
+      "echec": "Rien n'a été remplacé : tes données sont comme avant."
+    },
+    "compte": {
+      "batteries": "Batteries",
+      "cycles": "Cycles",
+      "quads": "Quads",
+      "builds": "Builds",
+      "pieces": "Mes pièces",
+      "a11y": "{{libelle}} : {{ici}} sur ce téléphone, {{fichier}} dans le fichier",
+      "origine": "{{origine}} : {{nombre}}"
+    },
+    "perte": {
+      "titre": "Ce que tu vas perdre",
+      "aide": "L'import remplace tout ce qui est sur ce téléphone. Le fichier ne contient pas :",
+      "batterie_gonflee": "Batterie {{nom}}, gonflée, avec son historique. L'appli ne la connaîtra plus : ne la recharge pas et ne vole plus avec.",
+      "batterie_illisible": "Batterie {{nom}}, avec son historique. L'appli n'arrive pas à lire son état : vérifie-la avant de la recharger.",
+      "batteries_one": "Batterie {{noms}}, avec son historique",
+      "batteries_other": "Batteries {{noms}}, avec leur historique",
+      "quads_one": "Quad {{noms}}, avec ses pièces et son historique",
+      "quads_other": "Quads {{noms}}, avec leurs pièces et leur historique",
+      "builds_one": "Build {{noms}}",
+      "builds_other": "Builds {{noms}}",
+      "pieces_one": "Pièce {{noms}}",
+      "pieces_other": "Pièces {{noms}}",
+      "cycles_one": "{{count, number}} cycle noté sur les batteries que tu gardes",
+      "cycles_other": "{{count, number}} cycles notés sur les batteries que tu gardes",
+      "brouillon_batterie_one": "Ta saisie de batterie en cours",
+      "brouillon_batterie_other": "Tes {{count, number}} saisies de batterie en cours",
+      "brouillon_one": "Ta saisie de pièce en cours",
+      "brouillon_other": "Tes {{count, number}} saisies de pièce en cours",
+      "autres": "D'autres changements faits sur ce téléphone",
+      "rien": "Rien : tout ce qui est sur ce téléphone est aussi dans le fichier.",
+      "telephone_vide": "Rien : ce téléphone ne contient pas encore de données.",
+      "inconnue": "L'appli n'arrive pas à lire les données de ce téléphone. Avant d'importer, ferme complètement l'appli, rouvre-la et réessaie. Si ça recommence, tu peux importer, mais l'appli ne peut dire ni ce que tu vas perdre, ni quelles batteries étaient notées gonflées ici. Après l'import, vérifie chaque batterie avant de la recharger."
+    },
+    "apres": {
+      "titre": "Import terminé",
+      "manques": "Il manque, comme annoncé :",
+      "liste_unique": "Note ce qui te concerne : cette liste ne s'affichera plus.",
+      "etat_gonflee": "Batterie {{nom}} : laissée « Gonflée », alors que le fichier la dit « {{etat}} ». Ne la recharge pas.",
+      "etat_autre": "Batterie {{nom}} : laissée « {{avant}} », alors que le fichier la dit « {{etat}} ». Vérifie que c'est toujours juste.",
+      "etat_illisible": "Batterie {{nom}} : notée « {{etat}} », comme dans le fichier, car l'appli n'arrivait pas à lire son état d'avant. Vérifie-la avant de la recharger.",
+      "batterie_gonflee": "Batterie {{nom}} : elle était gonflée et n'est pas dans le fichier. L'appli ne la connaît plus. Mets-la à part, ne la recharge pas et ne vole plus avec. Si une autre sauvegarde la fait revenir, choisis de nouveau « Gonflée ».",
+      "etat_gonflee_fichier": "Batterie {{nom}} : notée « Gonflée », comme dans le fichier. Ne la recharge pas.",
+      "batterie_illisible": "Batterie {{nom}} : elle n'est pas dans le fichier, et l'appli n'arrivait pas à lire son état. Vérifie-la avant de la recharger.",
+      "refaire": "Fais une nouvelle sauvegarde : l'appli a gardé des informations sur tes batteries qui ne sont pas dans le fichier importé.",
+      "photos_one": "{{count, number}} photo n'a pas pu être enregistrée sur ce téléphone. Son quad est bien là.",
+      "photos_other": "{{count, number}} photos n'ont pas pu être enregistrées sur ce téléphone. Leurs quads sont bien là.",
+      "charge": "Avant de recharger, vérifie tes batteries : leur état ou leur charge ont pu changer depuis cette sauvegarde. Ne recharge jamais une batterie gonflée.",
+      "notifications": "Les rappels de stockage ont besoin des notifications.",
+      "termine": "Terminé",
+      "compte": {
+        "batteries_one": "{{count, number}} batterie",
+        "batteries_other": "{{count, number}} batteries",
+        "cycles_one": "{{count, number}} cycle",
+        "cycles_other": "{{count, number}} cycles",
+        "quads_one": "{{count, number}} quad",
+        "quads_other": "{{count, number}} quads",
+        "builds_one": "{{count, number}} build",
+        "builds_other": "{{count, number}} builds",
+        "pieces_one": "{{count, number}} pièce",
+        "pieces_other": "{{count, number}} pièces"
+      }
+    },
+    "rappel": {
+      "autoriser": "Autoriser les notifications"
     }
   }
 }

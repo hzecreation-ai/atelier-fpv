@@ -110,7 +110,7 @@ function pertesReelles(avant: Donnees, apres: Donnees) {
 
 it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moins prudent, et pertes annoncées = pertes réelles', async () => {
   const h = creerHasard(31);
-  const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0 };
+  const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0, traces: 0 };
   for (let essai = 0; essai < 400; essai += 1) {
     const telephone = await creerTelephone(lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: false })));
     for (let tour = 0; tour < 3; tour += 1) {
@@ -150,7 +150,23 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
       expect(ids(comparaison.etats.illisibles)).toEqual(aVerifier);
       // La date n'est notée que si le téléphone contient exactement un fichier complet.
       const date = apres.reglages.find((l) => l.cle === 'derniere_sauvegarde')?.valeur;
-      const fidele = comparaison.etats.gardes.length + analyse.dejaNotes.length + analyse.trouves.length === 0;
+      // Trace « gonflée » (BUG-020) : une de plus si l'historique du fichier est muet, et le fichier n'est plus fidèle si elle vient d'ici.
+      const { evenementsBatteries } = analyse.sauvegarde.donnees;
+      const nombreDites = (evenements: readonly { batterie_id?: unknown; valeur?: unknown }[], id: unknown) =>
+        evenements.filter((e) => e.batterie_id === id && e.valeur === 'gonflee').length;
+      let traces = 0;
+      for (const b of apres.batteries) {
+        const memes = avant.batteries.filter((a) => memeBatterie(a, b));
+        const gonfleeIci = memes.some((a) => a.etat === 'gonflee' || nombreDites(avant.evenementsBatteries, a.id) > 0);
+        const duFichier = nombreDites(evenementsBatteries, b.id);
+        const ajout = duFichier === 0 && (gonfleeIci || b.etat === 'gonflee');
+        expect(nombreDites(apres.evenementsBatteries, b.id) - duFichier - (ajout ? 1 : 0)).toBe(
+          duFichier > 0 && comparaison.etats.gardes.some(({ id, ici }) => id === b.id && ici === 'gonflee') ? 1 : 0,
+        );
+        if (ajout && gonfleeIci) traces += 1;
+      }
+      vus.traces += traces;
+      const fidele = traces + comparaison.etats.gardes.length + analyse.dejaNotes.length + analyse.trouves.length === 0;
       expect(date).toBe(fidele ? reference.exporteLe : undefined);
       // Un état d'après l'import vient du fichier ou de ce téléphone, jamais d'ailleurs.
       for (const b of apres.batteries) {

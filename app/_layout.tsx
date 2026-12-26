@@ -71,6 +71,26 @@ function Navigation() {
           <Stack.Screen name="catalogue/modifier/[id]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="build/[id]" />
         </Stack.Protected>
+        <Stack.Protected guard={estVisible('atelier')} redirectTo={PAGE_PLUS}>
+          <Stack.Screen name="quad/[id]/index" />
+          {/* Un glissement quitterait les notes avant la fin de leur enregistrement. */}
+          <Stack.Screen name="quad/[id]/notes" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={estVisible('batteries')} redirectTo={PAGE_PLUS}>
+          <Stack.Screen name="batteries/ajouter" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="batteries/scanner" />
+          <Stack.Screen name="batteries/planche/index" />
+          <Stack.Screen name="batteries/planche/apercu" />
+          <Stack.Screen name="batteries/[id]/index" />
+          <Stack.Screen name="batteries/[id]/etat" />
+          <Stack.Screen name="batteries/[id]/resistance/index" />
+          <Stack.Screen name="batteries/[id]/resistance/ajouter" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="batteries/[id]/modifier" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={estVisible('sauvegarde')} redirectTo={PAGE_PLUS}>
+          {/* Un glissement ne doit pas quitter un import en cours. */}
+          <Stack.Screen name="sauvegarde/importer" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
         <Stack.Protected guard={__DEV__} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="demonstration" />
         </Stack.Protected>

@@ -12,7 +12,7 @@ import { ajouterPiece, chargerPieces, corrigerPiece, lireBuildPret, retirerPiece
 
 import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { ouvrirEcran, prechargerAppli, simulerVersionDiffusee, onglets, styleDe } from './lancer-appli';
+import { ouvrirEcran, passerDelaiAnnuler, prechargerAppli, simulerVersionDiffusee, onglets, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -389,6 +389,7 @@ describe('modifier et retirer', () => {
     expect(await screen.findByText(perso.vide.titre)).toBeTruthy();
     expect(await poidsDansBuild(build)).toBe(31);
 
+    passerDelaiAnnuler();
     await appuyer(commun.annuler);
     expect(await bouton(/^Abeille/)).toBeTruthy();
     expect(screen.queryByText(perso.retiree)).toBeNull();

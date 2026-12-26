@@ -80,10 +80,10 @@ it.each([
   ['batterie-boslipo-p7-6s-650-95c', ['5po', '3.5po', '3po']],
   ['batterie-geprc-6s-lihv-1550-60c', ['5po', '3.5po', '3po']],
   ['batterie-geprc-4s-720-100c-lihv', ['3.5po', '2po', '2.5po', '3po']],
-  ['batterie-geprc-4s-1100-110c-lihv', ['3.5po', '3po']],
-  ['batterie-geprc-6s-1100-60c-lihv', ['3.5po', '3po']],
+  ['batterie-geprc-4s-1100-110c-lihv', ['5po', '3.5po', '3po']],
+  ['batterie-geprc-6s-1100-60c-lihv', ['5po', '3.5po', '3po']],
   ['batterie-tattu-r-line-4s-750-95c', ['3.5po', '3po']],
-  ['batterie-tattu-r-line-v5-6s-1050-150c', ['3.5po', '3po']],
+  ['batterie-tattu-r-line-v5-6s-1050-150c', ['5po', '3.5po', '3po']],
   ['batterie-tattu-r-line-v5-6s-850-150c', ['5po', '3.5po', '3po']],
   // Sa page décrit une « 850mAh 3S » : texte recopié, pas de taille pour elle.
   ['batterie-tattu-r-line-v5-4s-1300-150c', ['5po']],

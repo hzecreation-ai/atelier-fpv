@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`
-- Statut : **premier lot : corrigé après la QA, en revue** (2026-12-26) : batteries, VTX et tailles des pièces déjà présentes. **Second lot en attente de lecture des sites** : hélices et châssis — **Non vérifié sur appareil**
+- Statut : **premier lot terminé** (2026-12-26), revue + QA verte ; hélices et châssis restent à faire. — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
@@ -219,3 +219,14 @@ Réponses du PO [P], qui annulent son accord précédent sur l'A03.
 
 ### Résultats après correction
 Le 2026-12-26 : 135 suites, 6 050 tests verts ; types et lint sans erreur. Comparé à develop : 25 ajouts, et seules les classes changent sur 29 pièces. Export non relancé (données et tests seulement). Aucun essai sur appareil.
+
+## Relecture après corrections (2026-12-26)
+**Verdict : VERT.** Seules les corrections ont été relues.
+
+- **Données** : cinq pièces changent, uniquement leurs classes, exactement comme le tableau du PO : A03 en 3,5 ; O4 Wide Pro en 5 et 3,5 ; O4 Wide en 75 mm et 2 ; les deux Tattu 2S 550 en 75 mm, 2, 2,5 et 3. `versionCatalogue` inchangée.
+- **Citations** : la phrase de l'O4 Wide vise bien la version de 13 g ; celle des Tattu 550 est sur leurs deux pages.
+- **Règle** « Tableau de comparaison » : dans la fiche 041, mot pour mot.
+- **Tests** : valeurs figées à jour, filtre « 2 pouces » ajouté. Contre-épreuve : O4 Wide Pro remise en 2 pouces, deux tests échouent ; annulée.
+- **Suite** : 135 suites, 6 050 tests verts ; types, lint, export Android et iPhone sans erreur.
+
+Non vérifié : essai sur appareil ; pages en ligne.

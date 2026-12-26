@@ -261,7 +261,18 @@ describe('sécurité : état de batterie inconnu', () => {
 
     const lecture = await depots.batteries.lister();
     expect(lecture.lignes.map((b) => b.id)).toEqual([saine.id]);
-    expect(lecture.illisibles).toEqual([{ ...ILLISIBLE, id }]);
+    // Son numéro, son code, sa charge et ses cycles restent lisibles : l'écran la nomme, et rien n'est repris deux fois.
+    expect(lecture.illisibles).toEqual([
+      {
+        ...ILLISIBLE,
+        id,
+        numero: 'B-01',
+        code: 'AAAAAAAA',
+        chargee_depuis: expect.stringMatching(/^\d{4}-/),
+        nombre_cycles: 0,
+        cree_le: expect.any(String),
+      },
+    ]);
     expect(await depots.batteriesQuads.batteriesDuQuad(quad.id)).toMatchObject({
       lignes: [{ id: saine.id }],
       illisibles: [{ ...ILLISIBLE, id }],

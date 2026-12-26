@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { texteRapport } from '@/ui/builds/resultats';
 import { Bouton } from '@/ui/composants/Bouton';
 import { BoutonFermer } from '@/ui/composants/BoutonFermer';
 import { BoutonMode } from '@/ui/composants/BoutonMode';
@@ -15,7 +16,7 @@ import { Lien } from '@/ui/composants/Lien';
 import { Ligne } from '@/ui/composants/Ligne';
 import { ETATS, MentionChargee, MentionEtat, type Etat } from '@/ui/composants/MentionEtat';
 import { Texte } from '@/ui/composants/Texte';
-import { formaterGrammes, formaterRapport, lireNombre } from '@/ui/nombres';
+import { formaterGrammes, lireNombre } from '@/ui/nombres';
 import { ICONE_ONGLET } from '@/ui/onglets';
 import { ESPACES } from '@/ui/theme';
 
@@ -51,7 +52,7 @@ export default function Demonstration() {
 
       <Groupe>
         <Ligne libelle={t('cal.role.batterie')} valeur={formaterGrammes(EXEMPLE.poids_g)} />
-        <Ligne filet libelle={t('cal.qualite.exacte')} valeur={formaterRapport(EXEMPLE.rapport)} />
+        <Ligne filet libelle={t('cal.qualite.exacte')} valeur={`${texteRapport(EXEMPLE.rapport)}:1`} />
         <Ligne filet libelle={t('cal.manquant.prix_centimes')} valeur={t('cal.qualite.manquante')} onPress={sansEffet} />
       </Groupe>
       <Lien texte={t('cal.lien.origine')} onPress={sansEffet} />

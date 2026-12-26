@@ -8,9 +8,6 @@ import fr from '@/i18n/fr.json';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
 
-/** Arrive avec le 016. */
-const PAS_ENCORE = ['build.resultats'];
-
 const ROLES = ['chassis', 'moteur', 'helice', 'fc', 'esc', 'batterie', 'camera', 'vtx', 'recepteur'];
 /** Dans « Choisir le châssis / les moteurs… », le début et la fin de la phrase ne sont écrits qu'une fois. */
 const PHRASES: Record<string, [string, string]> = {
@@ -51,21 +48,20 @@ const aplatir = (noeud: object, prefixe: string): [string, string][] =>
     typeof valeur === 'string' ? [[`${prefixe}.${cle}`, valeur]] : aplatir(valeur, `${prefixe}.${cle}`),
   );
 
-it('bloc « build » de fr.json = tableau du PO, moins ce qui arrive avec le 016', () => {
+it('bloc « build » de fr.json = tableau du PO', () => {
   const { retire, ...textes } = fr.build;
   expect(retire).toBeDefined();
   const attendus = textesDeLaMaquette();
-  for (const cle of PAS_ENCORE) {
-    expect(attendus).toHaveProperty([cle]);
-    delete attendus[cle];
-  }
-  const livres = aplatir(textes, 'build').map(([cle, texte]) => [cle, texte.replace(/\{\{(\w+)\}\}/g, '{$1}')]);
+  const livres = aplatir(textes, 'build')
+    .filter(([cle]) => !/^build\.comparer(\.|$)/.test(cle)) // 018 : contrôlés par `textes-resultats.test.ts`
+    .map(([cle, texte]) => [cle, texte.replace(/\{\{(\w+)\}\}/g, '{$1}')]);
   expect(Object.fromEntries(livres)).toEqual(attendus);
 });
 
 it('« retiré » s’accorde comme « remplacé », pour les 9 rôles', () => {
-  const { divers, ...roles } = fr.build.retire;
+  const { divers, 'annuler.a11y': annuler, ...roles } = fr.build.retire;
   expect(divers).toBe('Divers retiré');
+  expect(annuler).toBe('Annuler le retrait');
   expect(roles).toEqual(
     Object.fromEntries(Object.entries(fr.build.remplace).map(([role, texte]) => [role, texte.replace('remplacé', 'retiré')])),
   );

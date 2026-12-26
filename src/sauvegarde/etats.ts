@@ -3,7 +3,7 @@
  * sauvegarde ne doit pas remettre « Bonne » une batterie notée gonflée depuis, le pilote la rechargerait.
  */
 import { type Batterie, ETATS_BATTERIE, type EtatBatterie } from '@/domaine/modele/batterie';
-import type { DonneesPilote, LigneBrute } from '@/donnees/depots/sauvegarde';
+import type { BatteriesEnPlace, DonneesPilote, LigneBrute } from '@/donnees/depots/sauvegarde';
 
 import { nomPropre } from './tri';
 
@@ -98,10 +98,59 @@ export function comparerEtats(ici: readonly LigneBrute[], fichier: readonly Batt
   return resultat;
 }
 
-/** Remet les états gardés dans les données du fichier, chacun noté dans l'historique à la date de l'import. */
+/** « Gonflée » à remettre dans l'historique importé, qui ne le dit pas (BUG-020). */
+export interface TraceGonflee {
+  /** Identifiant dans le fichier. */
+  id: string;
+  date: string;
+  /** Ce téléphone le savait. Sinon, seul l'état du fichier le dit. */
+  duTelephone: boolean;
+}
+
+/**
+ * Une batterie notée gonflée un jour ne doit pas redevenir « Bonne » sans question, et la question
+ * dépend de l'historique, que l'import remplace. Redevenue « Bonne » ici après confirmation, elle garde sa trace.
+ */
+export function chercherTraces(
+  { batteries, gonflements }: BatteriesEnPlace,
+  { batteries: importees, evenementsBatteries }: Pick<DonneesPilote, 'batteries' | 'evenementsBatteries'>,
+  gardes: readonly EtatGarde[],
+  maintenant: string,
+): TraceGonflee[] {
+  const dejaDites = new Set([
+    ...evenementsBatteries.filter(({ type, valeur }) => type === 'etat' && valeur === 'gonflee').map((e) => e.batterie_id),
+    ...gardes.filter(({ ici }) => ici === 'gonflee').map(({ id }) => id),
+  ]);
+  const parCode = new Map(batteries?.map((ligne) => [ligne.code, ligne]));
+  const gonflees = new Set(batteries?.filter((ligne) => lireEtat(ligne) === 'gonflee').map(({ id }) => id));
+  const dates = new Map<unknown, unknown[]>();
+  for (const { batterie_id, date } of gonflements) {
+    const connues = dates.get(batterie_id);
+    if (connues) connues.push(date);
+    else dates.set(batterie_id, [date]);
+  }
+  return importees.flatMap(({ id, code, etat }) => {
+    if (dejaDites.has(id)) return [];
+    const ids = [...new Set<unknown>([id, parCode.get(code)?.id])];
+    const duTelephone = ids.some((ici) => gonflees.has(ici) || dates.has(ici));
+    if (!duTelephone && etat !== 'gonflee') return [];
+    return [{ id, date: derniereDate(ids.flatMap((ici) => dates.get(ici) ?? []), maintenant), duTelephone }];
+  });
+}
+
+/** La plus récente, ou celle de l'import si elle est absente, illisible ou future. */
+function derniereDate(dates: readonly unknown[], maintenant: string): string {
+  const instants = dates.map((date) => Date.parse(String(date))).filter((instant) => instant <= Date.parse(maintenant));
+  return instants.length > 0 ? new Date(Math.max(...instants)).toISOString() : maintenant;
+}
+
+/**
+ * Remet dans les données du fichier les états gardés, notés dans l'historique à la date de l'import, et les
+ * traces « gonflée ». Les traces passent devant : à date égale, l'historique se lit dans l'ordre d'enregistrement.
+ */
 export function appliquerEtats(
   donnees: DonneesPilote,
-  gardes: readonly EtatGarde[],
+  { gardes, traces }: { gardes: readonly EtatGarde[]; traces: readonly TraceGonflee[] },
   maintenant: string,
   nouvelId: () => string,
 ): DonneesPilote {
@@ -114,6 +163,7 @@ export function appliquerEtats(
     }),
     evenementsBatteries: [
       ...donnees.evenementsBatteries,
+      ...traces.map(({ id, date }) => ({ id: nouvelId(), batterie_id: id, date, type: 'etat' as const, valeur: 'gonflee' as const })),
       ...gardes.map(({ id, ici }) => ({
         id: nouvelId(), batterie_id: id, date: maintenant, type: 'etat' as const, valeur: ici,
       })),

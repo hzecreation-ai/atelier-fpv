@@ -19,7 +19,7 @@ import {
   VERSION_FORMAT,
 } from './format';
 import { type Fichier, MIGRATIONS_FORMAT, migrerFichier } from './migrations';
-import { appliquerEtats, comparerEtats, type EtatsCompares } from './etats';
+import { appliquerEtats, chercherTraces, comparerEtats, type EtatsCompares } from './etats';
 import { photoManquante, trier } from './tri';
 
 /** Clé de `fr.json` à afficher quand le fichier n'est pas lisible dans son ensemble. */
@@ -116,12 +116,12 @@ const DERNIERE_SAUVEGARDE: CleReglage = 'derniere_sauvegarde';
 
 /**
  * La valeur du fichier est celle de la sauvegarde d'avant. Après l'import, la dernière sauvegarde est
- * ce fichier lui-même. S'il est incomplet, ou si un état d'ici a été gardé (`etatGarde`), il n'est pas
+ * ce fichier lui-même. S'il est incomplet, ou si le téléphone en savait plus (`infosGardees`), il n'est pas
  * une copie fidèle du téléphone : le réglage est effacé pour que le pilote en refasse une.
  */
-function reglagesImportes({ sauvegarde, dejaNotes, trouves }: AnalyseValide, maintenant: string, etatGarde: boolean) {
+function reglagesImportes({ sauvegarde, dejaNotes, trouves }: AnalyseValide, maintenant: string, infosGardees: boolean) {
   const reglages: DonneesPilote['reglages'] = sauvegarde.donnees.reglages.filter((r) => r.cle !== DERNIERE_SAUVEGARDE);
-  if (etatGarde || dejaNotes.length + trouves.length > 0) return reglages;
+  if (infosGardees || dejaNotes.length + trouves.length > 0) return reglages;
   const futur = Date.parse(sauvegarde.exporteLe) > Date.parse(maintenant);
   return [...reglages, { cle: DERNIERE_SAUVEGARDE, valeur: futur ? maintenant : sauvegarde.exporteLe }];
 }
@@ -145,6 +145,8 @@ export interface OptionsImport {
 /** Ce qui s'est réellement passé, pour le bilan. `etats` à `null` : états d'ici illisibles, rien n'a pu être comparé. */
 export interface ResultatImport {
   etats: EtatsCompares | null;
+  /** Un état ou une trace « gonflée » de ce téléphone a été gardé, et le fichier ne le contient pas : sauvegarde à refaire. */
+  infosGardees: boolean;
 }
 
 /**
@@ -163,20 +165,21 @@ export async function importerSauvegarde(
   const importees: DonneesPilote = {
     ...donnees,
     quads: donnees.quads.map((quad) => ({ ...quad, photo_chemin: cheminsPhotos.get(quad.id) ?? null })),
-    reglages: reglagesImportes(analyse, maintenant, false),
   };
   let etats: EtatsCompares | null = null;
+  let infosGardees = false;
   await depots.sauvegarde.remplacerTout(
-    (batteries, nouvelId) => {
-      if (batteries === null) return importees;
-      etats = comparerEtats(batteries, importees.batteries);
-      if (etats.gardes.length === 0) return importees;
+    (enPlace, nouvelId) => {
+      etats = enPlace.batteries && comparerEtats(enPlace.batteries, importees.batteries);
+      const gardes = etats?.gardes ?? [];
+      const traces = chercherTraces(enPlace, importees, gardes, maintenant);
+      infosGardees = gardes.length > 0 || traces.some(({ duTelephone }) => duTelephone);
       return {
-        ...appliquerEtats(importees, etats.gardes, maintenant, nouvelId),
-        reglages: reglagesImportes(analyse, maintenant, true),
+        ...appliquerEtats(importees, { gardes, traces }, maintenant, nouvelId),
+        reglages: reglagesImportes(analyse, maintenant, infosGardees),
       };
     },
     { tolererIllisible: piloteAvertiBaseIllisible },
   );
-  return { etats };
+  return { etats, infosGardees };
 }

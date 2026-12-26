@@ -126,11 +126,11 @@ describe('courant prudent', () => {
     expect(courant([essai(6, { diametre_po: 1.5, pas_po: 2, pales: 3 }, 40)], { diametre_po: 1.5, pas_po: 2.2, pales: 3 })).toBeCloseTo(44, 6);
   });
 
-  it('dimensions de l’hélice inconnues : les trois avec un essai, les pales seulement sans essai', () => {
+  it('dimensions de l’hélice inconnues : les trois avec un essai, les pales seulement sans essai, moteur sans taille', () => {
     const essais = [essai(6, HELICE, 40)];
     expect(prudent(essais, { diametre_po: undefined, pas_po: Number.NaN, pales: 0 }).dimensionsManquantes).toEqual(['diametre_po', 'pas_po', 'pales']);
     expect(prudent(essais, { ...HELICE, pas_po: undefined }).dimensionsManquantes).toEqual(['pas_po']);
-    expect(prudent(undefined, { diametre_po: undefined, pas_po: undefined, pales: 3 })).toEqual({ courant_a: 10, dimensionsManquantes: [] });
+    expect(prudent(undefined, { diametre_po: undefined, pas_po: undefined, pales: 3 })).toEqual({ courant_a: 10, dimensionsManquantes: [], moteurSansTaille: true });
     expect(prudent(undefined, { ...HELICE, pales: undefined }).dimensionsManquantes).toEqual(['pales']);
     expect(prudent(undefined, { ...HELICE, pales: 2 }).courant_a).toBe(10);
   });

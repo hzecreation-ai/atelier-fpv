@@ -153,15 +153,19 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/jeux/sauvegardeV1.ts` | résultat attendu de l'import d'un fichier v1, écrit sans le code de conversion |
 | `tests/sauvegarde/revue-robustesse.test.ts` | tests de la revue : 150 bases au hasard remplies en SQL direct (aller-retour, puis mêmes actions et mêmes rappels des deux côtés), chaque champ de chaque ligne avec 24 valeurs abîmées, 500 fichiers à plusieurs défauts (base relue après chaque import), panne à chaque étape de l'import, fichiers hostiles, valeurs figées de la version 1 (catégories, caractéristiques, rôles, styles, états) : **ne jamais en retirer** ; remarques I1 et M1 de la revue, corrigées par BUG-004 |
 | `tests/sauvegarde/etats-prudents.test.ts` | 031b : les 16 cas d'état par identifiant et par code de QR, deux batteries pour une, état illisible, gonflée dans le fichier, gonflée ou illisible disparue, historique, date de sauvegarde effacée, import répété, changement de dernière minute, panne à chaque étape, base illisible |
+| `tests/sauvegarde/historique-gonflee.test.ts` | BUG-020 : après un import, la question « a déjà été notée gonflée » reste posée ; date, ordre et absence de doublon de la trace, charge et cycles inchangés, panne. 024b, m1 : `changerEtat` rend la question sans rien écrire |
 | `tests/sauvegarde/comparaison.test.ts` | 031b : pertes nommées, cycles, chaque champ modifié un par un, photo, téléphone vide, aucune perte ou base illisible |
 | `tests/sauvegarde/comparaison-revue.test.ts` | revue du 031b : 1 200 imports au hasard comparés à la base avant et après (états, pertes, date), doublons contradictoires, retirée puis « Bonne », panne à chaque étape avec un état gardé |
 | `tests/sauvegarde/fichiers.test.ts` | ticket 031a, faux téléphone en mémoire : export préparé, partagé une ou plusieurs fois ou abandonné, puis relu et importé, limite en octets, délai avant effacement, pannes, choix annulé ou refusé, restes d'un arrêt brutal, une seule opération à la fois |
 | `tests/sauvegarde/fichiers-expo.test.ts` | ticket 031a : adaptateur Expo sur le système de fichiers simulé d'`expo-file-system` ; partage et choix de fichier simulés |
 | `tests/sauvegarde/fichiers-revue.test.ts` | revue du 031a, logique et adaptateur ensemble : aller-retour de toutes les tables avec photo et accents, fichiers voisins intacts, limite à l'octet près, disque plein, double appui, délai avec les minuteurs de Jest, copie de l'iPhone |
 | `tests/sauvegarde/manques.test.ts` | ticket 031c : une ligne par sorte de perte et par élément, texte choisi et ordre des manques ; copie de pièce abîmée (BUG-013) |
-| `tests/i18n/textes-sauvegarde.test.ts` | ticket 031c : textes de l'écran Sauvegarde, mot pour mot |
+| `tests/i18n/textes-sauvegarde.test.ts` | tickets 031c et 031d : textes de l'export et de l'import, mot pour mot |
 | `tests/ui/sauvegarde.test.tsx` | ticket 031c, faux téléphone : date notée seulement après « Oui », manques avant le partage, double appui, départ pendant la préparation, échecs, nettoyage au démarrage, version diffusée |
 | `tests/ui/sauvegarde-revue.test.tsx` | revue du 031c : départ pendant un partage encore ouvert, réponse tardive, écran rouvert pendant la préparation, liste des manques quittée, doubles appuis, défilement remis en haut |
+| `tests/ui/import-sauvegarde.test.tsx` | ticket 031d, vraie base et faux téléphone : refus, confirmation, pertes nommées, états de batterie avant et après, mêmes manques, échec sans effet, page fermée pendant l'import, noms piégés, base illisible, notifications |
+| `tests/sauvegarde/comptes.test.ts` | ticket 031d : nombres du tableau et du bilan, fichier vide |
+| `tests/rappels/autorisation.test.ts` | ticket 031d : notifications accordées, à demander ou bloquées |
 
 `tests/jeux/sauvegardes.ts` fabrique un fichier et un téléphone à partir de la sauvegarde de référence.
 
@@ -211,6 +215,13 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `src/ui/pieces/saisie.test.ts` | complété : le formulaire avertit au-delà de ces bornes, sans bloquer |
 | `src/domaine/compatibilite/electrique.test.ts` | complété : repère 7 pouces en 6S, limites de diamètre et de KV ; ESC et FC 4-12S avec une 6S |
 
+### Type de batterie dans les calculs (041-14b)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/type-batterie.test.ts` | exemples du PO (contrôles 5 et 8, repli 7 pouces) ; contrôle 5 près du minimum et du maximum sur l'ESC, le FC, le VTX et le moteur ; trop de tension : même niveau en Li-ion qu'en lipo (remarque I1) ; notes et qualité d'une Li-ion ; type absent, inconnu ou LiHV : résultats identiques sur chaque pièce du catalogue ; lipo : seule la remarque LiHV disparaît ; jamais un « ok » de plus en Li-ion ; textes mot pour mot |
+| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/i18n/textes-compatibilite.test.ts` | complétés : types acceptés et refusés ; type lu, retiré ou gardé par le formulaire (041-14c) ; message de la Li-ion |
+| `tests/ui/type-batterie.test.tsx` | vraie appli (041-14c) : type jamais deviné, choisi, retrouvé après fermeture puis après export et import, retiré ; seulement pour une batterie ; batterie du catalogue corrigée puis rétablie ; trois choix si le catalogue connaît le type, quatre sinon, correction du pilote gardée, même après import, 320 police × 2, brouillon enregistré sans type (041-19) ; résultats, origine, comparaison et alertes selon le type, quad déjà créé inchangé ; alerte de décharge Li-ion entière, à l'écran et à la lecture ; **chaque note du moteur (`cal.*.note_*`) a sa place à l'écran** |
+
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -231,6 +242,35 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `src/domaine/batteries/rappels.test.ts` | échéances, créneau de 18 h à 21 h, changements d'heure, fuseaux, 7 jours au plus, parcs tirés au hasard |
 | `src/i18n/batteries.test.ts` | textes assemblés, singulier et pluriel, aucune invitation à recharger une gonflée |
 | `tests/outillage/textes-batteries.test.ts` | bloc `bat` de `fr.json` identique au tableau §6.6 des besoins |
+
+### « Mes batteries », liste et ajout (ticket 024a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/liste.test.ts` | les trois tris et leurs égalités ; durée de charge en jours du calendrier : 0, 1, 60 et 61 jours, demain, illisible |
+| `src/domaine/batteries/numeros.test.ts` | complété : début de numéro proposé, numéro d'une batterie à l'état illisible |
+| `tests/donnees/charge.test.ts` | complété : une batterie illisible garde son numéro, son code, sa charge et ses cycles |
+| `tests/i18n/textes-batteries.test.ts` | textes d'écran mot pour mot : maquette 024 à 028 §8.3 et `identite.md` §8 |
+| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge (illisible comprise), lecture d'écran mot pour mot, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat choisie puis effacée, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée; valeur inhabituelle signalée sans bloquer |
+
+### Fiche d'une batterie (ticket 024b)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/etats.test.ts` | complété : quand demander confirmation avant un changement d'état |
+| `src/ui/batteries/question.test.ts` | question coupée après sa première phrase, même si le numéro contient un point |
+| `tests/ui/fiche-batterie.test.tsx` | dans la vraie appli : fiche bonne, gonflée, retirée ; choix de l'état, confirmations, échec, rappels ; état illisible réparé ; modification, numéro, type, date effacée, brouillon ; suppression, refus ; version diffusée ; appuis rapides, panne au milieu de l'écriture, fenêtre qui défile; panne selon le choix tenté, message ramené à l'écran, gonflée encore chargée, refus propre à une gonflée |
+
+Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord un texte (la confirmation), puis lire.
+
+### Planche de QR codes (ticket 025)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/qr/planche.test.ts` | chaque code du HTML relu par `jsqr` (`lirePlanche.ts`), son numéro dessous, 90 par page, cotes de la maquette, signes du HTML, ordre par numéro |
+| `tests/qr/numero.test.ts` | numéro long coupé au milieu, fin gardée, signes composés entiers, emojis à leur largeur ; textes en double annoncés, jamais à tort |
+| `tests/qr/pdf-expo.test.ts` | création, partage et impression par Expo, annulation, fichier temporaire |
+| `tests/ui/planche-qr.test.tsx` | dans la vraie appli : après une série, choix, aperçu, avertissement, échecs et leurs messages, double appui |
+| `tests/ui/planche-revue.test.tsx` | revue : bords du parcours, batterie supprimée ou changée entre le choix et le PDF, retour arrière |
+
+Ces tests ne voient pas la mise en page réelle. Après un changement du HTML : l'imprimer en PDF avec un navigateur, relire les codes et mesurer le trait.
 
 ### Raccord de la marque « chargée » (ticket 035)
 Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
@@ -374,8 +414,27 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Moteurs 2 à 3 pouces (ticket 041-13)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` | tailles, poids, courant, entraxe et S de chaque moteur ; données volontairement absentes et contrôles « non vérifiés » ; essais calculés du F2203.5 3550KV refusés ; classe 2 pouces ajoutée à cinq moteurs ; « /3″ » de GEPRC lu comme 3 secondes ; aucun essai du catalogue copié d'un autre à un facteur près |
+| `tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` | tailles, poids, courant, entraxe et S de chaque moteur ; données volontairement absentes et contrôles « non vérifiés » ; essais calculés du F2203.5 3550KV refusés ; classe 2 pouces ajoutée à cinq moteurs ; « /3″ » de GEPRC lu comme 3 secondes |
 | `tests/ui/catalogue.test.tsx` | filtre 3, 2,5 et 2 pouces sur le vrai catalogue : libellés, compte, moteur présent et moteur absent |
+
+### Tailles de moteurs déjà présents (ticket 041-17)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
+| `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries annoncées pour 3 à 5 pouces : filtre, résultats identiques à ceux d'avant |
+
+### Type des batteries du catalogue (ticket 041-19)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-type-batteries-041-19.test.ts` | types figés : 128 lipo, 59 LiHV, 49 sans type ; avant / après avec chaque pièce alimentée du catalogue : pour une lipo, seule la remarque LiHV disparaît ; poussée, rapport et temps de vol identiques |
+| `src/catalogue/verification.test.ts` | un nom avec « LiHV » ou « HV » et un autre type est refusé ; type absent accepté |
+
+### Hélices des essais et fils courts (ticket 050)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-helices-fil-court-050.test.ts` | T5143S et ses 17 essais ; rapport et courant calculés à la main ; essai le plus faible retenu entre hélices de mêmes dimensions ; six moteurs pesés avec des fils courts : valeurs, réserve, données volontairement absentes ; Wasp Major V2 sans essai ni courant ; aucun moteur avec deux tensions calculées l'une d'après l'autre ; Datura en 5 pouces 4S : KV rouge ; texte exact de la réserve, poids total |
+| `tests/domaine/essais-calcules.test.ts` | aucun essai calculé à partir d'un autre : un seul rapport en poussée et en courant, arrondi compris, entre tableaux, entre deux moteurs (tableaux courts réunis) ou entre deux tensions ; éprouvé sur les cas refusés (F2203.5 3550KV, Wasp Major, Supernova et Vanover) ; huit GTS V3 sans essai ni courant maximal, ESC et décharge « non vérifié » avec toutes les hélices, batteries et cartes du catalogue (BUG-021) |
+| `tests/ui/moteurs-sans-essai.test.tsx` | build déjà enregistré avec l'un des huit GTS V3 : il s'ouvre, la fiche dit « Donnée manquante » pour la poussée ; courant corrigé par le pilote gardé (BUG-021) |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
@@ -407,9 +466,66 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `src/domaine/calcul/courant-max.test.ts` | règle générale du courant moteur : tableau exact, fiche (relevée, prévue pour moins de S ou essayée seulement à moins de S, BUG-008), minimum, S illisible ; tableaux abîmés |
 | `tests/domaine/courant-moteur-po.test.ts` | les 13 lignes d'exemples du PO sur cette règle, et le cas hors catalogue du BUG-008 ; 2 × 20 000 tirages (graine fixe) : jamais « ok » si une mesure moins exigeante est plus forte, jamais « non vérifié » avec des données complètes et cohérentes |
 | `tests/domaine/helice-gourmande.test.ts` | hélice peut-être plus gourmande que celles des essais (BUG-007) : exemples du PO aux contrôles 4 et 8, hélice couverte ou non, courant prudent, plafond du pas, dimensions inconnues, moteur sans essai, aucune hélice choisie et ordre des refus, essai sans courant lisible, ESC et batterie juste à la limite |
+| `tests/domaine/helice-trop-grande.test.ts` | moteur sans essai et hélice plus grande que celles prévues pour lui (BUG-023) : limites de chaque taille, ordre des refus, alertes gardées, hélices sans diamètre, moteur du pilote, catalogue entier ; échoue si une taille du catalogue n'a pas de diamètre maximal |
+| `tests/ui/helice-trop-grande.test.tsx` | mêmes cas dans la vraie appli : risque visible sans appui, remarque une seule fois sous les OK, pièce corrigée, compte de la comparaison (BUG-023) |
 | `tests/domaine/compatibilite-catalogue.test.ts` | build 5 pouces 6S de vraies pièces du catalogue, variante sans repère KV, build commencé |
 | `tests/i18n/textes-compatibilite.test.ts` | textes du PO identiques à `docs/besoins.md` et à la fiche 004 (textes réécrits et textes gardés), et à celle du BUG-007 ; chaque message et chaque donnée manquante s'affiche sans trou |
 | `tests/domaine/compatibilite-revue.test.ts` | revue : 3,5 pouces, whoop tout-en-un (et ses variantes) et build volontairement mauvais, calculés à la main ; chaque champ abîmé un par un (jamais « ok », jamais d'alerte inventée ni masquée) ; 0,501 mm refusé ; B1 et I1 corrigés, leurs tests réactivés |
 | `tests/domaine/compatibilite-regles.test.ts` | contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, sur 40 000 builds (graine fixe, environ 3 s) : quantité de batteries, seconde ligne, tableaux sans plein gaz, à moins ou plus de S, contradictoires, avec une autre hélice, `s_max` du moteur, S de batterie inconnu et hélice incomplète (règles 3 et 4 du 038), essais seulement à moins de S (BUG-008), hélice plus gourmande (BUG-007) ; échoue si un cas prévu n'est pas atteint |
 
 Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à dérégler champ par champ. Pour chaque donnée lue, `NOMBRES_ILLISIBLES` (absente, null, NaN, infinie, négative, nulle, texte, objet) doit donner « non vérifié », sauf l'entraxe du VTX et le S minimum absent d'un moteur, qui ne manquent pas.
+
+### Résultats du build (ticket 016)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/resultats.test.tsx` | vraie appli : résumé, builds de la maquette, style de vol, manques, prix, poussée saisie, explications, version diffusée, zones tactiles |
+| `tests/ui/resultats-revue.test.tsx` | trois builds recalculés à la main (whoop, 3,5 et 5 pouces) dans les trois styles et sur les trois écrans ; saisies difficiles ; double appui et retour pendant une écriture ; pièce absente ou introuvable : aucun chiffre |
+| `tests/ui/bloc-temps.test.tsx`, `src/ui/builds/resultats.test.ts` | textes à la place du temps ; arrondis du temps et du rapport ; ce qui est cité |
+| `src/domaine/calcul/poussee-douteuse.test.ts` | seuils de l'avertissement sur une poussée saisie |
+| `tests/i18n/textes-resultats.test.ts` | textes du PO mot pour mot (016 et 017) |
+
+### Alertes dans les résultats (ticket 017)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/ui/builds/compatibilite.test.ts` | les 8 contrôles toujours retrouvés, ligne propre ou en attente de pièces, rappel, remarques réunies, sujet du KV |
+| `tests/i18n/textes-compatibilite.test.ts` | découpage : visible + replié = texte exact pour chaque message du moteur ; un nouveau texte sans découpage prévu fait échouer le test ; le risque n'est jamais seulement au dépliage |
+| `tests/ui/alertes.test.tsx` | vraie appli : build Vapor-D5 de la maquette, lecture et dépliage, rappel, changement de pièce, non vérifiés, sept rouges, pièces illisibles, zones tactiles |
+| `tests/ui/alertes-revue.test.tsx` | 400 builds de vraies pièces au hasard, dont 200 à moitié vides, comparés au moteur : chaque contrôle une fois, risque visible, un non vérifié jamais vert ni OK ; même rappel dans les résultats et le résumé ; état des lignes quand une pièce change ; remarque d'un contrôle en attente visible sans appui, une seule fois |
+
+### Comparer deux builds (ticket 018)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/ui/builds/comparaison.test.ts` | compte des contrôles (le plus grave, puis tous les non vérifiés), style imposé sans toucher au build, « Non calculé » |
+| `tests/ui/comparer.test.tsx` | vraie appli : entrées et choix, mêmes valeurs que les résultats dans les trois styles, style commun sans écriture, manques, phrase de sécurité, même dessin des deux côtés, ordre de lecture, noms fixes, zones tactiles, version diffusée ; réserve d'une poussée saisie pour d'autres pièces, ici et sous les pièces |
+| `tests/ui/comparer-revue.test.tsx` | 40 paires de vraies pièces au hasard : tout est identique à l'écran des résultats, base inchangée ; jamais le même build des deux côtés ; build modifié ou supprimé entre-temps ; double appui ; poussée saisie à vérifier, dans la comparaison et le résumé, jusqu'à « La garder » |
+| `tests/i18n/textes-resultats.test.ts` | textes `build.comparer.*` du PO, mot pour mot |
+
+### Quads (ticket 020)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/quads.test.tsx` | vraie appli : validation (alertes, build vide, pièces introuvables, nom, date, double appui, pannes), fiche inchangée quand le catalogue ou le build change, pièces illisibles sans total, notes, renommer, date, suppression, liste, version diffusée, zones tactiles |
+| `tests/quads/supprimer-quad.test.ts` | suppression réelle, en base et dans une nouvelle sauvegarde ; cycles gardés sans quad ; une panne à chaque écriture n'efface rien |
+| `tests/i18n/textes-quads.test.ts` | textes `quad.*` du PO, mot pour mot |
+| `tests/ui/quads-revue.test.tsx` | revue : totaux de builds au hasard recalculés à part, fiche figée, export et import, gestes rapides, suppression pendant un renommage, pièce devenue illisible, noms et dates limites, 60 quads |
+| `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
+| `tests/ui/delai-annuler.test.tsx` | 051 : pour chaque geste qui a un « Annuler », appui ignoré avant une seconde sans fermer la confirmation, tout revient après ; 6 s inchangées ; heure du téléphone reculée. Les autres tests passent la seconde par `passerDelaiAnnuler` (`lancer-appli.tsx`) |
+| `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 |
+| `tests/ui/confirmation-pied.test.tsx` | BUG-025 : la confirmation au-dessus du bouton fixe de l'écran visible, au retour d'un autre et après plusieurs allers-retours ; place par défaut sans bouton |
+| `tests/ui/confirmation-revue.test.tsx` | revue du 051 et de BUG-025 : place de la confirmation sur chaque écran à bouton fixe et dans les onglets ; « Annuler » avec deux messages qui se suivent, l'heure du téléphone changée, un lecteur d'écran |
+
+### Scanner et cycles (ticket 026)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/donnees/cycles-batterie.test.ts` | « +1 », « -1 » et « Annuler » sur une vraie base : bon cycle, charge remise, rien si l'état a changé ; ce que vaut chaque QR code |
+| `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette |
+| `tests/ui/cycle-batterie.test.tsx` | vraie appli : un appui un cycle, échecs, gonflée et retirée, lignes facultatives et sorties de la fiche. `renderRouter` fige l'heure : l'avancer avec `jest.setSystemTime` |
+| `tests/ui/scanner-revue.test.tsx` | revue : gestes rapides, une seule caméra, lectures croisées, QR étrangers, 300 gestes au hasard, sorties de la fiche, index de la liste ; « Annuler » avec un lecteur d'écran, valeur refusée dite une seule fois, menu et « Scanner » ensemble ; « État » avec une valeur refusée ou une base en panne (BUG-024) |
+| `src/ui/batteries/facultatifs.test.ts`, `dernierCycle.test.ts` | durée et tension lues ou refusées ; date du dernier cycle |
+| `tests/ui/chaine-qr.test.tsx` | de la planche (025) à la fiche : chaque code imprimé, relu par `jsqr`, ouvre la bonne batterie ; gonflée, supprimée ; créée depuis une étiquette, puis réimprimée |
+| `src/qr/couper-au-milieu.test.ts` | numéro long en tête de la fiche : début et derniers chiffres gardés |
+
+### Résistance interne (ticket 028)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
+| `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |

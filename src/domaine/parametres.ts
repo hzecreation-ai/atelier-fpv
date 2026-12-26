@@ -7,6 +7,7 @@
  *
  * Chaque ticket du moteur y ajoute les valeurs dont il a besoin.
  */
+import type { ChimieBatterie } from './modele/batterie';
 
 /** Part de la capacité de la batterie réellement utilisée en vol (besoins §7, formule 4 : ≈ 80 %). */
 export const CAPACITE_UTILISABLE = 0.8;
@@ -64,8 +65,29 @@ export const HELICE_WHOOP_SOUS_PO = 2;
 export const HELICE_SANS_VOL_PUBLIE_PO = { des: 2, sous: 3.3 } as const;
 export const MARGE_BASSE_SANS_VOL_PUBLIE = { tableau: 0.5, repli: 0.6 } as const;
 
-/** Tension nominale d'un élément, pour le repli (besoins §7) [P] ; gardée aussi pour les LiHV, par prudence. */
-export const TENSION_NOMINALE_ELEMENT_V = 3.7;
+/**
+ * Tensions d'UN élément selon le type de batterie, lues par `tensionsElement` seulement (ticket 041-14b).
+ * - `nominale` : repli du temps de vol et contrôle 5, côté minimum seulement. 3,7 V gardés aussi pour une LiHV, par prudence [P].
+ * - `pleine` : contrôle 5. Pour une LiHV pleine, voir `TENSION_PLEINE_LIHV_V`.
+ * - `fin_de_vol_plage` : contrôle 5 seulement, pour comparer S à une plage annoncée en volts [P]. Ce n'est pas
+ *   une tension d'atterrissage : ne jamais l'afficher.
+ * Li-ion : 3,6 et 4,2 V lus sur une seule cellule, la Molicel P45B [F], étendus à toutes les Li-ion [P].
+ */
+const TENSIONS_LIPO_V = { nominale: 3.7, pleine: 4.2, fin_de_vol_plage: 3.5 } as const;
+export const TENSIONS_ELEMENT_V = {
+  lipo: TENSIONS_LIPO_V,
+  lihv: TENSIONS_LIPO_V,
+  li_ion: { nominale: 3.6, pleine: 4.2, fin_de_vol_plage: 3 },
+} as const satisfies Record<ChimieBatterie, object>;
+
+/**
+ * Contrôle 5, côté maximum : au-delà, « trop de tension » et non « limite » [P]. Seuil de sévérité commun à tous les
+ * types, pas la tension nominale d'une Li-ion : pleine, elle atteint 4,2 V par élément comme une lipo.
+ */
+export const TENSION_TROP_HAUTE_V = 3.7;
+
+/** Contrôle 5 : LiHV pleine [F]. Ne donne qu'une remarque, sans changer le niveau [P]. */
+export const TENSION_PLEINE_LIHV_V = 4.35;
 
 /** Nombre de moteurs, et donc d'hélices, d'un quad (besoins CAL-2 et §7, formules 1 et 2). */
 export const NOMBRE_MOTEURS = 4;
@@ -81,6 +103,12 @@ export const SEUILS_POUSSEE_POIDS = {
   freestyle_des: 5,
   freestyle_jusqua: 8,
 } as const;
+
+/**
+ * Poussée saisie peu plausible (PO, 2026-12-25, maquettes 016-018 §8) [P] : simple avertissement, limites exclues.
+ * Sans tableau pour ce build, le rapport poussée/poids ou la poussée d'un seul moteur suffit à le donner.
+ */
+export const POUSSEE_DOUTEUSE = { fois_tableau: 2, rapport_max: 15, sans_tableau_g: 4000 } as const;
 
 /**
  * Écart maximal entre l'hélice du build et celle d'un tableau de poussée pour une valeur
@@ -121,6 +149,21 @@ export const JOURS_CHARGE_AFFICHES_MAX = 60;
 
 /** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
 export const CHIFFRES_NUMERO_BATTERIE = 2;
+
+/** Début de numéro proposé quand aucune batterie n'en donne un [P] (BAT-1). */
+export const DEBUT_NUMERO_BATTERIE = 'B-';
+
+/** Nombre maximal de batteries ajoutées en une fois [P] (BAT-1) : au-delà, on ajoute une autre série. */
+export const BATTERIES_PAR_AJOUT_MAX = 20;
+
+/**
+ * Un deuxième appui plus rapproché est ignoré [P] (BAT-3) : avec des gants, un appui en fait facilement deux.
+ * Vaut pour « +1 cycle », « -1 » et tout « Annuler » de la confirmation : il s'ouvre parfois sous le doigt.
+ */
+export const DELAI_DOUBLE_APPUI_MS = 1000;
+
+/** Tension au repos d'un élément la plus haute acceptée [P] (BAT-3) : au-dessus, c'est celle de toute la batterie. */
+export const TENSION_REPOS_ELEMENT_MAX_V = 4.5;
 
 // --- Compatibilité (ticket 004, besoins CAL-5) ---
 
@@ -169,12 +212,20 @@ export const COURANT_PRUDENT = {
 } as const;
 
 /**
- * Contrôle 5 : tension d'UN élément, pour comparer S à une plage annoncée en volts, avec
- * `TENSION_NOMINALE_ELEMENT_V` (PO, 2026-12-25) [P]. Fin de vol : ≈ 3,5 V en charge (H4).
- * Pleine charge : 4,2 V pour une lipo, 4,35 V pour une LiHV [F], qui ne donne qu'une remarque
- * car le type de batterie est inconnu.
+ * Moteur sans essai utilisable : plus grand diamètre d'hélice, compris, pour lequel le courant de sa fiche suffit à
+ * dire « ok », selon sa plus grande taille annoncée (PO, 2026-12-26, BUG-023) [P]. Le courant monte avec le cube du
+ * diamètre : 6 % de plus en demande 19 %, ce que couvre la marge de l'ESC. Whoops : plus grandes tailles vendues.
+ * Une taille ajoutée au catalogue doit avoir sa valeur ici : un test le vérifie.
  */
-export const TENSIONS_ELEMENT_V = { fin_de_vol: 3.5, pleine: 4.2, pleine_lihv: 4.35 } as const;
+export const DIAMETRE_MAX_PAR_TAILLE_PO: Readonly<Partial<Record<string, number>>> = {
+  '65mm': 1.4,
+  '75mm': 1.8,
+  '2po': 2.1,
+  '2.5po': 2.6,
+  '3po': 3.1,
+  '3.5po': 3.7,
+  '5po': 5.3,
+};
 
 /** Contrôle 7 : largeur nominale des formats de caméra, entre trous de fixation (besoins CAL-5) [F]. */
 export const LARGEURS_CAMERA_MM = { nano: 14, micro: 19, '20mm': 20, mini: 21, standard: 28 } as const;
@@ -278,3 +329,32 @@ export const TOLERANCE_TAILLE_WHOOP_MM = 0.8;
  * taille lisible n'a pas de « ok » non plus (BUG-019).
  */
 export const PETIT_MOTEUR_KV = { stators_mm: [6, 7], helice_min_mm: 36, helice_max_mm: 40 } as const;
+
+// --- Planche de QR codes (ticket 025, BAT-2, D14) ---
+
+/**
+ * Cotes de la planche A4 et de ses étiquettes, en millimètres (maquette 024 à 028, §4).
+ * Le code fait 21 modules : sa marge blanche de 3 mm en vaut un peu plus de 4, le minimum de la norme QR.
+ */
+export const PLANCHE_QR = {
+  page: { largeur_mm: 210, hauteur_mm: 297 },
+  marge_gauche_mm: 10.5,
+  /** Marge de 10 et en-tête de 14. */
+  grille_haut_mm: 24,
+  colonnes: 9,
+  rangees: 10,
+  etiquette: { largeur_mm: 21, hauteur_mm: 26 },
+  code: { cote_mm: 15, marge_mm: 3 },
+  /** Chiffres d'environ 3 mm de haut ; un numéro long descend jusqu'à 2, puis est coupé par « … ». */
+  numero: { chiffres_mm: 3, chiffres_min_mm: 2, marge_mm: 1 },
+  trait_coupe_mm: 0.2,
+  trait_controle_mm: 50,
+} as const;
+
+// --- Résistance interne (ticket 028, BAT-6) ---
+
+/** Mesures et jours différents à partir desquels la courbe s'affiche (maquette 024 à 028, §7) [P]. */
+export const COURBE_RESISTANCE = { mesures_min: 3, jours_min: 2 } as const;
+
+/** Au-delà, une batterie n'est plus réelle : autant de champs bloqueraient l'écran. Seul le total reste proposé. */
+export const ELEMENTS_A_SAISIR_MAX = 24;

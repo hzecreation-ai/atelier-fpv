@@ -1,84 +1,36 @@
 import { useRouter } from 'expo-router';
-import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, BackHandler, StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Bouton } from '@/ui/composants/Bouton';
-import { BoutonFermer } from '@/ui/composants/BoutonFermer';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
-import { Ecran } from '@/ui/composants/Ecran';
-import { Lien } from '@/ui/composants/Lien';
-import { MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { useConfirmation } from '@/ui/Confirmation';
 import { formaterDateDuTelephone } from '@/ui/nombres';
-import { ListeManques } from '@/ui/sauvegarde/ListeManques';
+import { deposerFichier } from '@/ui/sauvegarde/fichierChoisi';
+import { Page, stylesPage } from '@/ui/sauvegarde/Page';
+import { PagesExport, useAnnonceExport } from '@/ui/sauvegarde/PagesExport';
+import { TitreBloc } from '@/ui/sauvegarde/TitreBloc';
+import { useChoixFichier } from '@/ui/sauvegarde/useChoixFichier';
 import { useDerniereSauvegarde, type EtatSauvegarde } from '@/ui/sauvegarde/useDerniereSauvegarde';
 import { useExport, type Etape } from '@/ui/sauvegarde/useExport';
-import { ESPACES } from '@/ui/theme';
 
-/** Sauvegarder ses données dans un fichier (031c). L'import (031d) et le rappel (032) s'ajouteront dessous. */
+/** Sauvegarder ses données dans un fichier (031c), ou en importer un (031d). Le rappel (032) viendra entre les deux. */
 export default function Sauvegarde() {
   const { t } = useTranslation();
   const router = useRouter();
   const confirmer = useConfirmation();
   const { etat, recharger } = useDerniereSauvegarde();
   const { etape, preparer, partager, noter, quitter } = useExport();
+  useAnnonceExport({ etape, quitter });
 
-  useEffect(() => {
-    if (etape.nom === 'accueil') return;
-    const titres = {
-      preparation: 'sauvegarde.export.en_cours',
-      incomplet: 'sauvegarde.export.incomplet',
-      arrivee: 'sauvegarde.export.arrivee_titre',
-    } as const;
-    AccessibilityInfo.announceForAccessibility(t(titres[etape.nom]));
-    if (etape.nom === 'preparation') return; // le bouton du téléphone quitte l'écran
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      quitter();
-      return true;
-    });
-    return () => ecoute.remove();
-  }, [etape.nom, quitter, t]);
-
-  if (etape.nom === 'incomplet') {
-    return (
-      <Page key="incomplet" titre={t('sauvegarde.titre')} retour={<BoutonFermer onPress={() => quitter()} />}>
-        <View style={styles.serre}>
-          <MentionEtat etat="controle_orange" />
-          <Texte>{t('sauvegarde.export.incomplet')}</Texte>
-          <ListeManques manques={etape.preparation.manques} />
-        </View>
-        <Bouton texte={t('sauvegarde.export.partager')} onPress={() => void partager(etape.preparation)} />
-        {etape.erreur && <MessageChamp texte={t(etape.erreur)} />}
-      </Page>
-    );
-  }
-
-  if (etape.nom === 'arrivee') {
-    const { preparation, erreur } = etape;
-    const oui = async () => {
-      if (!(await noter(preparation))) return;
+  if (etape.nom === 'incomplet' || etape.nom === 'arrivee') {
+    const notee = async () => {
       await recharger();
       confirmer(t('sauvegarde.export.notee'));
     };
-    return (
-      <Page titre={t('sauvegarde.export.arrivee_titre')} retour={<BoutonFermer onPress={() => quitter()} />}>
-        <Texte>{t('sauvegarde.export.arrivee_texte')}</Texte>
-        <Texte variante="petit" couleur="texte2">
-          {preparation.nomFichier}
-        </Texte>
-        <View style={styles.boutons}>
-          {erreur && <MessageChamp texte={t(erreur)} />}
-          <Bouton texte={t('sauvegarde.export.arrivee_oui')} onPress={() => void oui()} />
-          <Bouton variante="secondaire" texte={t('sauvegarde.export.repartager')} onPress={() => void partager(preparation)} />
-          <View style={styles.centre}>
-            <Lien bouton texte={t('sauvegarde.export.plus_tard')} onPress={() => quitter()} />
-          </View>
-        </View>
-      </Page>
-    );
+    return <PagesExport etape={etape} partager={partager} noter={noter} quitter={quitter} onNotee={() => void notee()} />;
   }
 
   return (
@@ -86,44 +38,35 @@ export default function Sauvegarde() {
       titre={t('sauvegarde.titre')}
       retour={<BoutonNavigation icone="chevron-left" texte={t('plus.titre')} onPress={() => router.dismissTo('/plus')} />}
     >
-      {etat !== undefined && <Accueil etat={etat} etape={etape} onSauvegarder={() => void preparer()} />}
+      {etat !== undefined && (
+        <>
+          <Export etat={etat} etape={etape} onSauvegarder={() => void preparer()} />
+          <Import principal={etat !== 'erreur' && etat.vide} />
+        </>
+      )}
     </Page>
   );
 }
 
-function Page({ titre, retour, children }: { titre: string; retour: ReactNode; children: ReactNode }) {
-  return (
-    // `key` : chaque page commence en haut, sans garder le défilement de la précédente. Même titre : la clé est sur `Page`.
-    <Ecran key={titre} retour={retour}>
-      <View style={styles.page}>
-        <Texte variante="titre" accessibilityRole="header">
-          {titre}
-        </Texte>
-        {children}
-      </View>
-    </Ecran>
-  );
-}
-
-interface PropsAccueil {
+interface PropsExport {
   etat: EtatSauvegarde | 'erreur';
   etape: Extract<Etape, { nom: 'accueil' | 'preparation' }>;
   onSauvegarder: () => void;
 }
 
-function Accueil({ etat, etape, onSauvegarder }: PropsAccueil) {
+function Export({ etat, etape, onSauvegarder }: PropsExport) {
   const { t } = useTranslation();
   const vide = etat !== 'erreur' && etat.vide;
   const enPreparation = etape.nom === 'preparation';
   const erreur = etape.nom === 'accueil' ? etape.erreur : undefined;
   return (
     <>
-      <View style={styles.serre}>
+      <View style={stylesPage.serre}>
         {/* Base illisible : ne pas écrire qu'aucune sauvegarde n'est notée. */}
         {etat !== 'erreur' && <Derniere date={etat.derniere} future={etat.future} />}
         {!vide && <Texte couleur="texte2">{t('sauvegarde.contenu')}</Texte>}
       </View>
-      <View style={styles.boutons}>
+      <View style={stylesPage.boutons}>
         <Bouton
           texte={t(enPreparation ? 'sauvegarde.export.en_cours' : 'sauvegarde.export.bouton')}
           onPress={onSauvegarder}
@@ -141,6 +84,32 @@ function Accueil({ etat, etape, onSauvegarder }: PropsAccueil) {
   );
 }
 
+/** Choisir un fichier n'écrit rien : la page suivante montre ce qui change et demande de confirmer. */
+function Import({ principal }: { principal: boolean }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { enLecture, dejaEnCours, choisir } = useChoixFichier();
+  const importer = async () => {
+    const choix = await choisir();
+    if (choix === null || choix === 'annule') return;
+    deposerFichier(choix);
+    router.push('/sauvegarde/importer');
+  };
+  return (
+    <View style={stylesPage.boutons}>
+      <TitreBloc texte={t('sauvegarde.import.section')} />
+      <Texte couleur="texte2">{t('sauvegarde.import.section_aide')}</Texte>
+      <Bouton
+        variante={principal ? 'principal' : 'secondaire'}
+        texte={t(enLecture ? 'sauvegarde.import.lecture' : 'sauvegarde.import.choisir')}
+        onPress={() => void importer()}
+        enCours={enLecture}
+      />
+      {dejaEnCours && <MessageChamp texte={t('sauvegarde.deja_en_cours')} />}
+    </View>
+  );
+}
+
 function Derniere({ date, future }: { date: string | null; future: boolean }) {
   const { t } = useTranslation();
   if (date === null) return <Texte fort>{t('sauvegarde.aucune')}</Texte>;
@@ -150,10 +119,3 @@ function Derniere({ date, future }: { date: string | null; future: boolean }) {
     </Texte>
   );
 }
-
-const styles = StyleSheet.create({
-  page: { gap: ESPACES.esp5 },
-  serre: { gap: ESPACES.esp2 },
-  boutons: { gap: ESPACES.esp3 },
-  centre: { flexDirection: 'row', justifyContent: 'center' },
-});

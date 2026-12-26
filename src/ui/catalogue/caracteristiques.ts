@@ -44,6 +44,8 @@ export type ModeSaisie =
   | { type: 'texte'; champ: Champ }
   /** Vraie ou absente : la fiche n'en parle que cochée, ou changée par le pilote. */
   | { type: 'case'; champ: Champ }
+  /** Type de batterie : la ligne se déplie et se replie seule, et dit « Je ne sais pas » si le champ est absent. */
+  | { type: 'chimie'; champ: 'chimie' }
   | { type: 'plage'; min: Champ; max: Champ; unite: Unite; entier?: true }
   /** Premier entraxe dans `premier`, les suivants dans `liste` ; sans `liste`, un seul entraxe se saisit. */
   | { type: 'entraxes'; premier?: Champ; liste?: Champ }
@@ -214,6 +216,11 @@ export const CARACTERISTIQUES: Readonly<Record<CategoriePiece, readonly Caracter
       lire: (c) => siConnu(c.c, (taux) => `${formaterNombre(taux)}C`),
       saisie: { type: 'nombre', champ: 'c', unite: 'C' },
       aide: 'perso.champ.continu.aide',
+    },
+    {
+      libelle: 'cat.champ.chimie',
+      lire: (c, t) => siConnu(c.chimie, (chimie) => t(`bat.chimie.${chimie}`)),
+      saisie: { type: 'chimie', champ: 'chimie' },
     },
   ],
   camera: [

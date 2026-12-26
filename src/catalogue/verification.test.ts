@@ -272,6 +272,22 @@ describe('verifierCatalogue', () => {
     expect(verifierCatalogue({ ...VIDE, fc }, AUJOURDHUI)).toEqual([expect.stringContaining('courant_continu_a = 12000')]);
   });
 
+  it.each<[string, string | undefined, number]>([
+    ['4S LiHV 850 mAh', 'lipo', 1],
+    ['R-Line 4S 750 mAh HV', 'lipo', 1],
+    ['1S Li-HV 300 mAh', 'li_ion', 1],
+    ['4S HV-750', 'lipo', 1],
+    ['4S LiHV 850 mAh', 'lihv', 0],
+    ['4S LiHV 850 mAh', undefined, 0],
+    ['Explorer 4S 850 mAh', 'lihv', 0],
+    ['HVision 4S 850 mAh', 'lipo', 0],
+  ])('batterie « %s » de type %s : %i problème', (nom, chimie, nombre) => {
+    const batterie = fichierFictif([pieceMinimale('batterie', { nom, poids_g: 90, caracteristiques: { ...(chimie && { chimie }) } })]);
+    const problemes = verifierCatalogue({ ...VIDE, batterie }, AUJOURDHUI);
+    expect(problemes).toHaveLength(nombre);
+    if (nombre) expect(problemes[0]).toContain(`chimie = ${chimie}`);
+  });
+
   // Chaque champ numérique du schéma doit avoir sa borne : sans elle, une faute d'unité passerait.
   it.each([
     ['chassis', 'helice_max_po', 127],
@@ -370,6 +386,7 @@ describe('réserves (ADR 0005)', () => {
     ['moteur', ['s_max_ambigu', 'courant_gamme', 'kv_contradictoire'], {}],
     ['moteur', ['helice_rapprochee'], { poussee: [tableauFictif()] }],
     ['moteur', ['socle_a_verifier'], {}],
+    ['moteur', ['poids_fil_court'], {}],
     ['chassis', ['pile_30_deconseillee', 'poids_avec_tpu'], { entraxes_pile_mm: [[20, 20], [30.5, 30.5]] }],
     ['batterie', ['poids_a_20g'], {}],
     ['batterie', ['poids_a_15g'], {}],
@@ -432,6 +449,8 @@ describe('réserves (ADR 0005)', () => {
     ['camera', ['poids_sans_nacelle'], {}, 'impossible pour la catégorie camera'],
     ['vtx', ['poids_avec_antenne', 'poids_sans_antenne'], {}, 'réserves contraires'],
     ['chassis', ['poids_avec_tpu', 'poids_sans_tpu'], {}, 'réserves contraires'],
+    ['moteur', ['poids_sans_cable', 'poids_fil_court'], {}, 'réserves contraires'],
+    ['esc', ['poids_fil_court'], {}, 'impossible pour la catégorie esc'],
     ['batterie', ['poids_a_10g', 'poids_a_15g'], {}, 'réserves contraires'],
     ['batterie', ['poids_a_10g', 'poids_a_20g'], {}, 'réserves contraires'],
     ['chassis', ['poids_a_15g', 'poids_a_20g'], {}, 'réserves contraires'],

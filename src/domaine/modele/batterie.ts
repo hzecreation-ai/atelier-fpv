@@ -11,7 +11,7 @@ export const ETATS_BATTERIE = ['bonne', 'a_surveiller', 'gonflee', 'retiree'] as
 
 export type EtatBatterie = (typeof ETATS_BATTERIE)[number];
 
-/** Type de batterie, donné par le pilote et jamais deviné. Aucune règle ne le lit pour l'instant. */
+/** Type de batterie, donné par le fabricant ou le pilote, jamais deviné. Les calculs ne lisent que celui de la pièce. */
 export const CHIMIES_BATTERIE = ['lipo', 'lihv', 'li_ion'] as const;
 
 export type ChimieBatterie = (typeof CHIMIES_BATTERIE)[number];

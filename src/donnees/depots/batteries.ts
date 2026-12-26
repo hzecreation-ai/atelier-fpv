@@ -1,4 +1,5 @@
-import type { Batterie, EtatBatterie, EvenementBatterie } from '@/domaine/modele/batterie';
+import { confirmationEtat, type CleConfirmationEtat } from '@/domaine/batteries/etats';
+import { ETATS_BATTERIE, type Batterie, type EtatBatterie, type EvenementBatterie } from '@/domaine/modele/batterie';
 
 import type { BaseSql, ValeurSql } from '../base';
 import {
@@ -10,7 +11,7 @@ import {
   lireParId,
   modifierLigne,
   TABLES,
-  type Lecture,
+  type LigneIllisible,
 } from '../tables';
 import type { Saisie } from '../types';
 import { daterAction, recalculerCharge } from './charge';
@@ -23,7 +24,17 @@ type Gere = 'id' | 'etat' | 'chargee_depuis' | 'cree_le' | 'modifie_le';
 export type NouvelleBatterie = Saisie<Omit<Batterie, Gere>>;
 /** Ni `code` (collé sur la batterie), ni état ou charge (opérations dédiées, avec historique). */
 export type ChangementsBatterie = Partial<Omit<Batterie, Gere | 'code'>>;
-export type BatterieAvecCycles = Batterie & { nombre_cycles: number };
+/** `dernier_cycle_le` : date du dernier cycle compté, `null` s'il n'y en a pas. */
+export type BatterieAvecCycles = Batterie & { nombre_cycles: number; dernier_cycle_le: string | null };
+/** Batterie à l'état inconnu : de quoi la nommer à l'écran, et ne reprendre ni son numéro ni son code. */
+export type BatterieIllisible = LigneIllisible & Pick<BatterieAvecCycles, 'numero' | 'code' | 'cree_le' | 'chargee_depuis' | 'nombre_cycles'>;
+export interface LectureBatteries {
+  lignes: BatterieAvecCycles[];
+  illisibles: BatterieIllisible[];
+}
+
+const lireEvenements = (base: BaseSql, id: string) =>
+  lireLignes(base, TABLES.evenementBatterie, 'WHERE batterie_id = ? ORDER BY date, rowid', [id]);
 
 export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
   function creerDans(tx: BaseSql, batterie: NouvelleBatterie): Promise<Batterie> {
@@ -73,21 +84,39 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
      * Toutes les batteries, y compris gonflées et retirées, dans l'ordre de création.
      * Une batterie à l'état inconnu est rendue dans `illisibles` : l'écran doit la signaler.
      */
-    async lister(): Promise<Lecture<BatterieAvecCycles>> {
-      const lignes = await base.lire<Record<string, ValeurSql> & { nombre_cycles: number }>(
+    async lister(): Promise<LectureBatteries> {
+      const brutes = await base.lire<Record<string, ValeurSql> & BatterieIllisible & Pick<BatterieAvecCycles, 'dernier_cycle_le'>>(
         `SELECT batterie.*,
-           (SELECT COUNT(*) FROM cycle WHERE batterie_id = batterie.id AND annule = 0) AS nombre_cycles
+           (SELECT COUNT(*) FROM cycle WHERE batterie_id = batterie.id AND annule = 0) AS nombre_cycles,
+           (SELECT MAX(date) FROM cycle WHERE batterie_id = batterie.id AND annule = 0) AS dernier_cycle_le
          FROM batterie ORDER BY cree_le, rowid`,
       );
-      return decoderLignes(lignes, (ligne) => ({
-        ...decoderLigne(TABLE, ligne),
-        nombre_cycles: ligne.nombre_cycles,
+      const { lignes, illisibles } = decoderLignes(brutes, (brute) => ({
+        ...decoderLigne(TABLE, brute),
+        nombre_cycles: brute.nombre_cycles,
+        dernier_cycle_le: brute.dernier_cycle_le,
       }));
+      const parId = new Map(brutes.map((brute) => [brute.id, brute]));
+      return {
+        lignes,
+        illisibles: illisibles.map((illisible) => {
+          const { numero, code, cree_le, chargee_depuis, nombre_cycles } = parId.get(illisible.id)!;
+          return { ...illisible, numero, code, cree_le, chargee_depuis, nombre_cycles };
+        }),
+      };
     },
     modifier: (id: string, changements: ChangementsBatterie) =>
       modifierLigne(base, TABLE, id, { ...changements, modifie_le: maintenant() }),
-    changerEtat: (id: string, etat: EtatBatterie) =>
+    /**
+     * Rend `null` si l'état est écrit. Sinon, rend la question à poser et n'écrit rien : la rappeler avec
+     * `confirmee`, la question à laquelle le pilote a dit oui. Décidé d'après la base, pas d'après l'écran.
+     */
+    changerEtat: (id: string, etat: EtatBatterie, confirmee?: CleConfirmationEtat): Promise<CleConfirmationEtat | null> =>
       base.transaction(async (tx) => {
+        const [enBase] = await tx.lire<{ etat: unknown }>('SELECT etat FROM batterie WHERE id = ?', [id]);
+        const actuel = ETATS_BATTERIE.find((connu) => connu === enBase?.etat) ?? null;
+        const question = confirmationEtat(actuel, etat, await lireEvenements(tx, id));
+        if (question !== null && question !== confirmee) return question;
         const date = maintenant();
         await modifierLigne(tx, TABLE, id, { etat, modifie_le: date });
         await inserer(tx, TABLES.evenementBatterie, {
@@ -97,6 +126,7 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
           date,
           valeur: etat,
         });
+        return null;
       }),
     /**
      * « Marquer chargée » maintenant : ne pas passer `depuis`, la batterie est alors toujours chargée.
@@ -108,8 +138,7 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
       marquer(id, 'chargee', depuis === undefined ? undefined : new Date(depuis).toISOString()),
     marquerEnStockage: (id: string) => marquer(id, 'stockage'),
     /** Du plus ancien au plus récent (ordre des fonctions du domaine). */
-    listerEvenements: (id: string) =>
-      lireLignes(base, TABLES.evenementBatterie, 'WHERE batterie_id = ? ORDER BY date, rowid', [id]),
+    listerEvenements: (id: string) => lireEvenements(base, id),
     /**
      * Supprime une batterie saisie par erreur. Si elle a des cycles (même annulés) ou des mesures,
      * rien n'est effacé (`'refusee'`) : l'écran propose alors l'état « retirée ».

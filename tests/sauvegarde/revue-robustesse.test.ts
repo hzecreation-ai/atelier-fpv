@@ -128,6 +128,13 @@ async function remplirAuHasard(base: BaseSql, h: Hasard) {
       await ecrire('evenement_batterie', { ...commun, type, valeur: type === 'etat' ? h.ou('gonflee') : null });
     } else await ecrire('resistance_interne', { ...commun, valeur_totale_mohm: reel(), valeurs_par_element_mohm: h.ou('[2.1,0.30000000000000004]') });
   }
+  // Comme dans l'appli : une gonflée l'a toujours dans son historique, sinon l'import l'y remet (BUG-020).
+  await base.executer(
+    `INSERT INTO evenement_batterie (id, batterie_id, date, type, valeur)
+     SELECT 'gonfle-' || rowid, id, ?, 'etat', 'gonflee' FROM batterie WHERE etat = 'gonflee'
+       AND id NOT IN (SELECT batterie_id FROM evenement_batterie WHERE valeur = 'gonflee')`,
+    [iso(T0)],
+  );
   if (h.reel() < 0.9) await ecrire('reglage', { cle: 'jours_rappel_stockage', valeur: h.parmi(['1', '3', '7']) });
   if (h.reel() < 0.5) await ecrire('reglage', { cle: 'derniere_sauvegarde', valeur: iso(T0) });
   if (h.reel() < 0.5) await ecrire('reglage', { cle: 'rappel_sauvegarde', valeur: texte() });
@@ -183,7 +190,7 @@ describe('aller-retour de bases au hasard', () => {
       const analyse = lireValide(contenu);
       expect([analyse.dejaNotes, analyse.trouves]).toEqual([[], []]);
 
-      const cible = await creerDepotsDeTest();
+      const cible = await creerCible();
       await remplirAuHasard(cible.base, h); // données d'avant, à remplacer
       // D'autres batteries que celles du fichier : l'état le plus prudent a ses propres tests (031b).
       await cible.base.executer("UPDATE batterie SET code = 'Z' || substr(code, 2)");
@@ -299,6 +306,13 @@ function controlerPertes(fichier: FichierBrut) {
   return analyse;
 }
 
+/** Comme sur un téléphone, un nouvel identifiant ne heurte jamais ceux du fichier (`id-1`, `id-2`…). */
+async function creerCible() {
+  const { base, contexte } = await creerDepotsDeTest();
+  let n = 0;
+  return { base, contexte, depots: creerDepots({ ...contexte, nouvelId: () => `neuf-${++n}` }) };
+}
+
 describe('fichier abîmé : rien de perdu sans être noté, et la base accepte toujours le reste', () => {
   const importer = async (cible: Awaited<ReturnType<typeof creerDepotsDeTest>>, analyse: ReturnType<typeof lireValide>) => {
     const cheminsPhotos = new Map(Object.keys(analyse.sauvegarde.photos).map((id) => [id, 'p.jpg']));
@@ -320,12 +334,20 @@ describe('fichier abîmé : rien de perdu sans être noté, et la base accepte t
             }),
           ),
         );
-      verifierEgal(enBase[nom], attendues);
+      if (table !== 'evenementsBatteries') verifierEgal(enBase[nom], attendues);
+      else {
+        // En plus du fichier, et après : une trace par batterie « Gonflée » dont l'historique ne le dit pas (BUG-020).
+        const dites = new Set(attendues.filter((e) => e.valeur === 'gonflee').map((e) => e.batterie_id));
+        const muettes = donnees.batteries.filter((b) => b.etat === 'gonflee' && !dites.has(b.id)).map((b) => [b.id, 'etat', 'gonflee']);
+        verifierEgal(enBase[nom].slice(0, attendues.length), attendues);
+        const ajoutees = enBase[nom].slice(attendues.length) as LigneBrute[];
+        verifierEgal(ajoutees.map((e) => [e.batterie_id, e.type, e.valeur]), muettes);
+      }
     }
   };
 
   it.each(NOMS_TABLES)('%s : chaque champ de chaque ligne, avec 24 valeurs', async (table) => {
-    const cible = await creerDepotsDeTest();
+    const cible = await creerCible();
     // Beaucoup de valeurs abîmées donnent exactement les mêmes données à écrire : une seule écriture suffit.
     const dejaImportees = new Set<string>();
     for (const [i, ligne] of copier().donnees[table].entries()) {
@@ -348,7 +370,7 @@ describe('fichier abîmé : rien de perdu sans être noté, et la base accepte t
 
   it('500 fichiers avec 2 à 9 défauts à la fois', async () => {
     const h = creerHasard(1100);
-    const cible = await creerDepotsDeTest();
+    const cible = await creerCible();
     let pertes = 0;
     for (let essai = 0; essai < 500; essai += 1) {
       const fichier = copier();
@@ -412,8 +434,8 @@ describe('tout ou rien : panne à chaque étape', () => {
 
     const lignes = NOMS_TABLES.reduce((n, t) => n + reference.donnees[t].length, 0);
     expect(reference.donnees.reglages.map((r) => r.cle)).toContain('derniere_sauvegarde');
-    // Ouverture, lecture des états (031b), 12 effacements, une insertion par ligne (`derniere_sauvegarde` est remplacée), validation.
-    const attendues = 1 + 1 + 12 + lignes + 1;
+    // Ouverture, lecture des états (031b) et des gonflements (BUG-020), 12 effacements, une insertion par ligne (`derniere_sauvegarde` est remplacée), validation.
+    const attendues = 1 + 2 + 12 + lignes + 1;
     for (let n = 1; n <= attendues; n += 1) {
       preparerPanne(n);
       await expect(importer()).rejects.toThrow('panne');
