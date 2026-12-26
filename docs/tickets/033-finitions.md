@@ -98,3 +98,44 @@ Relevé du 2026-12-26 sur les fichiers installés et sur le contenu réel de l'e
 ### Vérifications
 Tests ciblés, types, lint, export Android et iOS : verts. Neuf contre-épreuves, toutes détectées. Captures web à 412 et à 320 police × 2, nuit et terrain : rien de coupé dans l'écran.
 Suite complète non lancée (QA). **Non vérifié sur appareil**, ni avec TalkBack. **Non vérifié sur iPhone.**
+
+## Revue + QA du 033a (2026-12-26)
+
+**Verdict : vert pour le code. Une phrase validée est inexacte (I1) : à trancher par le PO avant toute version diffusée.** Relu : f90993b, réuni avec `develop` (1ff2352). Code de production non modifié.
+
+### Bloquant
+Aucun.
+
+### Important
+**I1 — « Un chiffre non publié reste « Donnée manquante » » n'est pas toujours vrai.** 79 pièces du catalogue montrent un nombre d'éléments maximal **déduit** par l'équipe (réserve `s_max_deduit`), et leur fiche le dit. L'écran suit la maquette mot pour mot : c'est le texte qui est à revoir. Proposition : « Un chiffre non publié reste « Donnée manquante » ; s'il est déduit, la fiche le dit. » À changer dans la maquette §7.3 et dans `fr.json`.
+
+### Mineur
+- **M1** — Calculateur caché, le lien vers le catalogue disparaît, mais le texte dit encore « ouvre sa fiche pour la voir », et le pilote n'a aucune fiche à ouvrir. Sans effet si la première version diffusée montre le calculateur.
+- **M2** — `expo-camera` embarque ML Kit (Google) pour lire les QR. À ma connaissance, ML Kit envoie à Google des mesures d'usage, sans les images : **à vérifier à la source** avant la fiche du Play Store et la politique de confidentialité. La phrase de l'écran parle des données du pilote : elle reste vraie.
+
+### « Rien n'en part sans que tu le décides »
+| Sortie possible | Constat |
+|---|---|
+| Copie automatique d'Android | coupée (`allowBackup: false`, BUG-001). Sans effet dans Expo Go ; manifeste du premier build à contrôler |
+| Lien vers une source | ouvert par un appui, dans le navigateur ; seule l'adresse de la page est transmise |
+| Sauvegarde, planche de QR | partage ou impression lancés par le pilote |
+| Notifications | locales ; aucune fonction « push » appelée |
+| Autre envoi | aucun appel réseau dans `app/` ni `src/` |
+| iPhone | section absente, vérifié |
+
+### Vérifié
+- **Nombres**, recomptés à part dans les fichiers : 1 113 pièces, 795 et 318, aucune retirée, version 2026.12.24. Version de l'appli : 0.1.0. Toutes les pièces ont une date et une adresse.
+- **Cas particuliers** : catalogue illisible, base du pilote illisible (les nombres restent), pièce mesurée, pièce retirée.
+- **Textes** identiques à la maquette et aux besoins ; les trois avertissements visibles sans appui, jamais tronqués.
+- **Retour** vers Plus : depuis l'écran, depuis un lien direct, et depuis le catalogue ouvert par « Voir le catalogue ».
+- **Accessibilité** : zones de 48, titres déclarés, logo muet. Captures relues à 412 et à 320 police × 2, nuit et terrain : rien de coupé dans l'écran.
+- **`jetons.ts`** : une constante ajoutée, `LOGO`, utilisée par ce seul écran. Aucune valeur existante ne change.
+
+### Tests
+- Types, lint sans cache : 0 erreur. **203 suites, 8 217 tests verts**, en six parts. `expo-doctor` 20/20, export Android et iOS réussi, dossier supprimé.
+- **Aucun test ne dépend du nombre de pièces.** Un seul supposait qu'aucune pièce n'est mesurée par l'équipe : corrigé.
+- Ajoutés dans `a-propos.test.tsx` : pièce retirée et base illisible, lien direct en version diffusée, retour depuis le catalogue, logo et textes non tronqués.
+- **Contre-épreuves : 12 sur 12 détectées**, code restauré.
+
+### Non vérifié
+Appareil Android, TalkBack, iPhone, CI (pas de dépôt distant). Captures faites par le développeur, non refaites.

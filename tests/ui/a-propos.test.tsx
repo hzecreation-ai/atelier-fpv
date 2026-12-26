@@ -8,7 +8,7 @@ import { HAUTEURS } from '@/ui/theme';
 import fr from '@/i18n/fr.json';
 
 import { enEspacesSimples } from '../jeux/textes';
-import { nouvelleBase } from './donnees-appli';
+import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { lancerAppli, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -92,14 +92,16 @@ it('version lue dans l’appli', async () => {
   expect(textes()).toEqual(expect.arrayContaining(['Autre nom', 'Version 9.8.7']));
 });
 
-it('nombres du catalogue réel : la somme écrite est le total écrit ; aucune phrase « 0 pièce »', async () => {
+it('nombres du catalogue réel : la somme écrite est le total écrit ; jamais « 0 pièce mesurée »', async () => {
   await ouvrirEcran('/plus/a-propos');
   const [phrase, ...autres] = nombres();
   expect(autres).toEqual([]);
-  const lu = /^([\d ]+) pièces : ([\d ]+) d'après la fiche du fabricant, ([\d ]+) d'après la page d'une boutique\. Catalogue ([\d.]+)\.$/.exec(phrase)!;
+  const lu = /^([\d ]+) pièces : ([\d ]+) d'après la fiche du fabricant, ([\d ]+) d'après la page d'une boutique\. Catalogue ([\d.]+)\.(?: ([\d ]+) pièces? mesurées? par l'équipe d'Atelier FPV\.)?$/.exec(phrase)!;
   const [total, fabricant, boutique] = lu.slice(1, 4).map((texte) => Number(texte.replace(/ /g, '')));
   expect(total).toBe(chargeur.chargerCatalogue().pieces.filter((piece) => !piece.retiree).length);
-  expect(fabricant + boutique).toBe(total);
+  const mesurees = lu[5] === undefined ? 0 : Number(lu[5].replace(/ /g, ''));
+  expect(phrase).not.toMatch(/ 0 pièce/);
+  expect(fabricant + boutique + mesurees).toBe(total);
   expect(lu[4]).toBe(chargeur.chargerCatalogue().versionCatalogue);
 });
 
@@ -112,6 +114,15 @@ it.each([
   const [phrase] = nombres();
   expect(phrase.startsWith(debut)).toBe(true);
   expect(phrase.endsWith(fin)).toBe(true);
+});
+
+it('pièce retirée non comptée ; base du pilote illisible : les nombres restent', async () => {
+  const type = (id: string, retiree?: boolean) =>
+    pieceMinimale('moteur', { id, ...(retiree && { retiree }), source: { type: 'fabricant', verifie_le: '2026-12-01', url: 'https://exemple.test/x' } });
+  jest.spyOn(chargeur, 'chargerCatalogue').mockReturnValue(chargeur.creerCatalogue([fichierFictif([type('a'), type('b'), type('c', true)])]));
+  mettreEnPanne();
+  await ouvrirEcran('/plus/a-propos');
+  expect(nombres()).toEqual([expect.stringMatching(/^2 pièces : 2 d'après la fiche du fabricant, 0 d'après/)]);
 });
 
 it('catalogue illisible : l’écran s’ouvre, la section reste, sans nombre', async () => {
@@ -141,6 +152,8 @@ it('« Voir le catalogue » ouvre le catalogue de l’appli ; ni prix, ni achat,
   await fireEvent.press(screen.getByRole('button', { name: maquette('catalogue.voir') }));
   await screen.findByRole('header', { name: fr.cat.titre });
   expect(ouvrir).not.toHaveBeenCalled();
+  await fireEvent.press(screen.getByRole('button', { name: fr.plus.titre }));
+  await screen.findByText(fr.reglages.titre);
 });
 
 it('version diffusée, calculateur caché : « À propos » reste, sans lien vers le catalogue', async () => {
@@ -150,6 +163,33 @@ it('version diffusée, calculateur caché : « À propos » reste, sans lien ver
   await screen.findByText(maquette('catalogue.titre'));
   expect(textes()).toContain(GONFLEE);
   expect(screen.queryByRole('button', { name: maquette('catalogue.voir') })).toBeNull();
+});
+
+it('version diffusée : seule page proposée dans Plus ; un lien direct vers l’écran marche, retour compris', async () => {
+  simulerVersionDiffusee();
+  await ouvrirEcran('/plus/a-propos');
+  await fireEvent.press(screen.getByRole('button', { name: fr.plus.titre }));
+  await screen.findByText(fr.reglages.titre);
+  expect(screen.queryByRole('button', { name: fr.cat.titre })).toBeNull();
+  expect(screen.queryByRole('button', { name: fr.sauvegarde.titre })).toBeNull();
+  expect(screen.getByRole('button', { name: maquette('titre') })).toBeTruthy();
+});
+
+it('lecteur d’écran : le logo se tait, et rien n’est tronqué', async () => {
+  await ouvrirEcran('/plus/a-propos');
+  const images: { accessible?: boolean }[] = [];
+  const limites: unknown[] = [];
+  (function parcourir(noeud: unknown) {
+    if (Array.isArray(noeud)) return void noeud.forEach(parcourir);
+    if (!noeud || typeof noeud !== 'object' || !('type' in noeud)) return;
+    const { type, props, children } = noeud as { type: string; props: Record<string, unknown>; children: unknown };
+    if (type === 'Image') images.push(props);
+    if (type === 'Text' && JSON.stringify(children).length > 60) limites.push(props.numberOfLines);
+    parcourir(children);
+  })(screen.toJSON());
+  expect(images.map(({ accessible }) => accessible)).toEqual([false]);
+  expect(limites.length).toBeGreaterThanOrEqual(6);
+  expect(limites.filter((limite) => limite !== undefined && limite !== 0)).toEqual([]);
 });
 
 it.each([[412, 1], [320, 1], [320, 2]])('zones tactiles à %i, police × %i', async (width, fontScale) => {
