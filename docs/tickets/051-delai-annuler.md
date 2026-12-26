@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non (aucun écran nouveau) — US : socle, QUAD-3.
 - Dépend de : 026. **À faire avant le 022.** Si le 022 part avant, il demande le délai lui-même.
-- Statut : revue et QA vertes ; essai sur appareil à faire. Demandé par le PO le 2026-12-26 (026, point B).
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## But
 Un double appui rapide ne doit pas défaire sans le dire ce que le pilote vient de faire, quand « Annuler » s'ouvre sous son doigt.

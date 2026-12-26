@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : BAT-6 (parent P3)
 - Dépend de : 024. En parallèle avec 025 à 027.
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## But
 Voir la valeur lue sur le chargeur évoluer au fil des mois, sans que l'appli juge la batterie.
