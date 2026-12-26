@@ -1,4 +1,4 @@
-/** Hélices de 2 à 3 pouces (041-12, second lot) : valeurs publiées, nombre de pales jamais déduit du nom, jamais de faux « ok ». */
+/** Hélices de 2 à 3 pouces (041-12, second lot) : valeurs publiées, nombre de pales écrit sur la page ou dans le nom, jamais de faux « ok ». */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { PieceCatalogueDe } from '@/catalogue/schema';
 import { pousseeMaxDuBuild } from '@/domaine/calcul/poussee';
@@ -7,7 +7,7 @@ import type { LigneBuild } from '@/domaine/modele/build';
 
 const TAILLES = ['2po', '2.5po', '3po'] as const;
 
-/** Relues sur les pages : poids, diamètre, pas, pales (`null` si la page ne les écrit pas), taille. */
+/** Relues sur les pages : poids, diamètre, pas, pales, taille. */
 const AJOUTS = [
   ['hqprop-t3x1-8x3', 1.2, 3, 1.8, 3, '3po'],
   ['hqprop-durable-t3x2x3', 1.2, 3, 2, 3, '3po'],
@@ -34,26 +34,27 @@ const AJOUTS = [
   ['hqprop-t51mm-4', 0.6, 2, 1.5, 4, '2po'],
   ['hqprop-t51mm-6', 0.94, 2, 1.5, 6, '2po'],
   ['hqprop-ultralight-2x0-8x3', 0.4, 2, 0.8, 3, '2po'],
-  ['gemfan-flash-2540-3', 0.98, 2.5, 2.4, null, '2.5po'],
-  ['gemfan-3016-3', 1.18, 3, 1.5, null, '3po'],
-  ['gemfan-d76-5', 3, 3, 3, null, '3po'],
-  ['gemfan-hurricane-3020-3', 1.3, 3, 2, null, '3po'],
-  ['gemfan-windancer-3028-3', 1.49, 3, 2.1, null, '3po'],
-  ['gemfan-flash-3052-3', 1.65, 3, 3.5, null, '3po'],
-  ['gemfan-3029-3', 1.7, 3, 2.9, null, '3po'],
+  ['gemfan-flash-2540-3', 0.98, 2.5, 2.4, 3, '2.5po'],
+  ['gemfan-3016-3', 1.18, 3, 1.5, 3, '3po'],
+  ['gemfan-3018-2', 0.83, 3, 1.6, 2, '3po'],
+  ['gemfan-d76-5', 3, 3, 3, 5, '3po'],
+  ['gemfan-hurricane-3020-3', 1.3, 3, 2, 3, '3po'],
+  ['gemfan-windancer-3028-3', 1.49, 3, 2.1, 3, '3po'],
+  ['gemfan-flash-3052-3', 1.65, 3, 3.5, 3, '3po'],
+  ['gemfan-3029-3', 1.7, 3, 2.9, 3, '3po'],
   ['gemfan-dyh-2828-3', 1.7, 2.8, 2.8, 3, '3po'],
-  ['gemfan-d63-3', 1.4, 2.5, 3, null, '2.5po'],
-  ['gemfan-d63-5', 1.76, 2.5, 1.65, null, '2.5po'],
-  ['gemfan-d2-5-3', 1.2, 2.5, 2.4, null, '2.5po'],
-  ['gemfan-hurricane-2520-3', 1, 2.5, 2, null, '2.5po'],
-  ['gemfan-2512-3', 0.8, 2.51, 1.2, null, '2.5po'],
+  ['gemfan-d63-3', 1.4, 2.5, 3, 3, '2.5po'],
+  ['gemfan-d63-5', 1.76, 2.5, 1.65, 5, '2.5po'],
+  ['gemfan-d2-5-3', 1.2, 2.5, 2.4, 3, '2.5po'],
+  ['gemfan-hurricane-2520-3', 1, 2.5, 2, 3, '2.5po'],
+  ['gemfan-2512-3', 0.8, 2.51, 1.2, 3, '2.5po'],
   ['gemfan-2609-3', 0.56, 2.56, 0.9, 3, '2.5po'],
   ['gemfan-2216s-3', 0.8, 2.2, 1.6, 3, '2po'],
-  ['gemfan-2023-3', 0.88, 2.05, 2.3, null, '2po'],
-  ['gemfan-d51-2020-4', 0.91, 1.98, 2, null, '2po'],
-  ['gemfan-d51-5', 0.996, 2.01, 1.9, null, '2po'],
-  ['gemfan-hurricane-2009-3', 0.4, 2, 0.9, null, '2po'],
-  ['gemfan-hurricane-2008-2', 0.3, 2, 0.8, null, '2po'],
+  ['gemfan-2023-3', 0.88, 2.05, 2.3, 3, '2po'],
+  ['gemfan-d51-2020-4', 0.91, 1.98, 2, 4, '2po'],
+  ['gemfan-d51-5', 0.996, 2.01, 1.9, 5, '2po'],
+  ['gemfan-hurricane-2009-3', 0.4, 2, 0.9, 3, '2po'],
+  ['gemfan-hurricane-2008-2', 0.3, 2, 0.8, 2, '2po'],
 ] as const;
 
 const pieces = chargerCatalogue().pieces;
@@ -70,28 +71,35 @@ function build(...choix: (typeof pieces)[number][]) {
 it.each(AJOUTS)('%s : valeurs publiées', (id, poids_g, diametre_po, pas_po, pales, classe) => {
   const helice = pieces.find((p) => p.id === `helice-${id}`);
   expect(helice).toMatchObject({ poids_g, classes: [classe], source: { type: 'fabricant', verifie_le: '2026-12-26' } });
-  expect(helice?.caracteristiques).toEqual({ diametre_po, pas_po, ...(pales !== null && { pales }) });
+  expect(helice?.caracteristiques).toEqual({ diametre_po, pas_po, pales });
 });
 
 it('donne une hélice à chaque taille, et le poids d’une seule', () => {
-  expect(TAILLES.map((t) => AJOUTS.filter(([, , , , , classe]) => classe === t).length)).toEqual([10, 15, 20]);
+  expect(TAILLES.map((t) => AJOUTS.filter(([, , , , , classe]) => classe === t).length)).toEqual([10, 15, 21]);
   expect(lot).toHaveLength(AJOUTS.length);
   // La six pales de 2 pouces est à 0,94 g, la cinq pales de 3 pouces à 3 g : un sachet de huit dépasserait.
   expect(lot.filter((h) => h.poids_g < 0.3 || h.poids_g > 3).map((h) => h.id)).toEqual([]);
 });
 
-it('écrit « non écrit sur la page » pour chaque nombre de pales absent, et seulement là', () => {
-  for (const h of lot) {
-    expect([h.id, h.source.remarque?.includes('Nombre de pales non écrit sur la page.') ?? false]).toEqual([h.id, h.caracteristiques.pales === undefined]);
+// Décision du 2026-12-26 : le suffixe du nom publié (« -3 ») vaut nombre de pales, et la remarque le dit.
+it('signale les 18 nombres de pales pris dans le nom, égaux au suffixe', () => {
+  const duNom = lot.filter((h) => h.source.remarque?.includes("Nombre de pales d'après le nom."));
+  expect(duNom).toHaveLength(18);
+  for (const { nom, caracteristiques } of duNom) {
+    expect([nom, Number(/\d-(\d)(?= |$)/.exec(nom)?.[1])]).toEqual([nom, caracteristiques.pales]);
   }
 });
 
+it('3018-2 : la remarque dit que le poids publié est celui de la paire', () => {
+  expect(pieces.find((p) => p.id === 'helice-gemfan-3018-2')?.source.remarque).toContain('Poids publié pour la paire (1,66 g), divisé par deux.');
+});
+
 // Le contrôle du KV ne dépend pas des pales : il n'est pas concerné.
-it('sans nombre de pales : poussée jamais « exacte », ESC et décharge jamais « ok »', () => {
+it('si le nombre de pales manquait : poussée jamais « exacte », ESC et décharge jamais « ok »', () => {
   const batteries = ['batterie-geprc-4s-lihv-660-90c', 'batterie-tattu-2s-hv-650-95c'].map((id) => pieces.find((p) => p.id === id)!);
   const esc = pieces.find((p) => p.id === 'esc-speedybee-bls-35a-mini-v2-4-en-1')!;
-  const sansPales = lot.filter((h) => h.caracteristiques.pales === undefined);
-  expect([sansPales.length, moteurs.length > 60]).toEqual([17, true]);
+  const sansPales = lot.map((h) => ({ ...h, caracteristiques: { ...h.caracteristiques, pales: undefined } }));
+  expect([sansPales.length, moteurs.length > 60]).toEqual([46, true]);
   const fautes: string[] = [];
   for (const helice of sansPales) {
     for (const moteur of moteurs) {

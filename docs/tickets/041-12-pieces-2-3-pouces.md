@@ -106,7 +106,7 @@ Copies retrouvées pour 718 des 870 pièces hors moteurs. **152 pièces sans cop
 | GEPRC 6S 380 LiHV | 6S : hors demande (2S à 4S) |
 
 ## Second lot : hélices, réalisation (2026-12-26)
-**45 hélices ajoutées** (196 au total) : 10 en 2 pouces, 15 en 2,5 pouces, 20 en 3 pouces. 25 HQProp, 20 Gemfan. `versionCatalogue` : 2026.12.25. Aucune autre pièce modifiée, aucune règle touchée.
+**46 hélices ajoutées** (197 au total) : 10 en 2 pouces, 15 en 2,5 pouces, 21 en 3 pouces. 25 HQProp, 21 Gemfan. `versionCatalogue` : 2026.12.25. Aucune autre pièce modifiée, aucune règle touchée.
 
 Le porteur a autorisé la lecture des pages de gfprops.com et hqprop.com (2026-12-26). `robots.txt` respecté, une page à la fois, au moins 11 s d'écart. **57 pages produit lues, aucun refus.** Adresses prises dans cette fiche ou dans les catégories des sites. Chaque valeur a été comparée une seconde fois à la page enregistrée : aucun écart.
 
@@ -139,29 +139,30 @@ Toutes sont en polycarbonate d'après leur page. Source : la page du fabricant, 
 | [HQProp T51mm x4](https://www.hqprop.com/hqprop-t51mmx4-light-grey-2cw2ccw-poly-carbonate-p0383.html) | 2 | 0,6 | 2 inch → 2 | 1,5 | 4 | « Shaft : 2/1.5/2 mm » | — |
 | [HQProp T51mm x6](https://www.hqprop.com/hqprop-t51mmx6-light-grey-2cw2ccw-poly-carbonate-p0318.html) | 2 | 0,94 | 2 inch → 2 | 1,5 | 6 | « Shaft : 2/1.5/2 mm » | — |
 | [HQProp Ultralight 2x0.8x3 (51 mm)](https://www.hqprop.com/hq-ultralight-prop-2x08x3-51mm-grey2cw2ccw-pc-1mm-shaft-p0469.html) | 2 | 0,4 | 2 inch(51mm) → 2 | 0,8 | 3 | axe de 1 mm | — |
-| [Gemfan Flash 2540-3](https://www.gfprops.com/products/gemfan-flash-2540-3.html) | 2,5 | 0,98 | 63.5mm → 2,5 | 2,4 | — | trois trous de 1,5 mm | 1404-1106 |
-| [Gemfan 3016-3 Toothpick](https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html) | 3 | 1,18 | 76.5mm → 3 | 1,5 | — | trou de 2 ou 1,5 mm | 1108-1303 |
-| [Gemfan D76-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d76-5-3-cinewhoop-props.html) | 3 | 3 | 76mm/3'' → 3 | 3 | — | M5 et T-mount, avec adaptateur | 1408-1606 |
-| [Gemfan Hurricane 3020-3](https://www.gfprops.com/products/gemfan-hurricane-30203.html) | 3 | 1,3 | 76.5mm → 3 | 2 | — | T-mount, 1,5 ou 2 mm | 1106 and up |
-| [Gemfan Windancer 3028-3](https://www.gfprops.com/products/gemfan-windancer-3028-3.html) | 3 | 1,49 | 77.06mm → 3 | 2,1 | — | T-mount et M5, avec adaptateur | 1106-1306 |
-| [Gemfan Flash 3052-3](https://www.gfprops.com/products/gemfan-flash-3052-3.html) | 3 | 1,65 | 76.35mm → 3 | 3,5 | — | M5 et T-mount 1,5 mm | 1306-1806 |
-| [Gemfan 3029-3 Drone Soccer](https://www.gfprops.com/products/gemfan3029-3fordronesoccerf9a-b.html) | 3 | 1,7 | 76.2mm → 3 | 2,9 | — | trou de 1,5 mm | 1408 3900kv |
+| [Gemfan Flash 2540-3](https://www.gfprops.com/products/gemfan-flash-2540-3.html) | 2,5 | 0,98 | 63.5mm → 2,5 | 2,4 | 3 (nom) | trois trous de 1,5 mm | 1404-1106 |
+| [Gemfan 3016-3 Toothpick](https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html) | 3 | 1,18 | 76.5mm → 3 | 1,5 | 3 (nom) | trou de 2 ou 1,5 mm | 1108-1303 |
+| [Gemfan 3018-2 Toothpick](https://www.gfprops.com/products/gemfan-3018-2-toothpick-props.html) | 3 | 0,83 (1,66 la paire) | 76.5mm → 3 | 1,6 | 2 (nom) | trou de 2 ou 1,5 mm | 1108-1303 ; 1303 5000kv |
+| [Gemfan D76-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d76-5-3-cinewhoop-props.html) | 3 | 3 | 76mm/3'' → 3 | 3 | 5 (nom) | M5 et T-mount, avec adaptateur | 1408-1606 |
+| [Gemfan Hurricane 3020-3](https://www.gfprops.com/products/gemfan-hurricane-30203.html) | 3 | 1,3 | 76.5mm → 3 | 2 | 3 (nom) | T-mount, 1,5 ou 2 mm | 1106 and up |
+| [Gemfan Windancer 3028-3](https://www.gfprops.com/products/gemfan-windancer-3028-3.html) | 3 | 1,49 | 77.06mm → 3 | 2,1 | 3 (nom) | T-mount et M5, avec adaptateur | 1106-1306 |
+| [Gemfan Flash 3052-3](https://www.gfprops.com/products/gemfan-flash-3052-3.html) | 3 | 1,65 | 76.35mm → 3 | 3,5 | 3 (nom) | M5 et T-mount 1,5 mm | 1306-1806 |
+| [Gemfan 3029-3 Drone Soccer](https://www.gfprops.com/products/gemfan3029-3fordronesoccerf9a-b.html) | 3 | 1,7 | 76.2mm → 3 | 2,9 | 3 (nom) | trou de 1,5 mm | 1408 3900kv |
 | [Gemfan DYH 2828-3 Drone Soccer](https://www.gfprops.com/products/gemfan-2828-3-prop-for-200mm-drone-soccer.html) | 3 | 1,7 | 71.12mm → 2,8 | 2,8 | 3 | T-mount 1,5 mm | 1506 4200kv |
-| [Gemfan D63-3 Cinewhoop](https://www.gfprops.com/products/gemfan-d63-3-2-5-cinewhoop-props.html) | 2,5 | 1,4 | 63.5mm/2.5'' → 2,5 | 3 | — | trois trous de 1,5 mm | 1105-1108 |
-| [Gemfan D63-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d63-5-2-5-cinewhoop-props.html) | 2,5 | 1,76 | 63.5mm/2.5'' → 2,5 | 1,65 | — | trois trous de 1,5 mm | 1105-5500 |
-| [Gemfan D2.5-3](https://www.gfprops.com/products/gan-feng-xin-kuan-luo-xuan-jiang-jiang-yed2-5-3.html) | 2,5 | 1,2 | 63.5mm → 2,5 | 2,4 | — | T-mount 1,5 mm | 1404 4600kv |
-| [Gemfan Hurricane 2520-3](https://www.gfprops.com/products/hurricane2520-3.html) | 2,5 | 1 | 2.5in ; 64mm → 2,5 | 2 | — | T-mount 1,5 mm | 1106-1404 |
-| [Gemfan 2512-3 Toothpick](https://www.gfprops.com/products/gemfan-2512-3-toothpick-props.html) | 2,5 | 0,8 | 63.76mm → 2,51 | 1,2 | — | trou de 1,5 mm | 1103-1108 |
+| [Gemfan D63-3 Cinewhoop](https://www.gfprops.com/products/gemfan-d63-3-2-5-cinewhoop-props.html) | 2,5 | 1,4 | 63.5mm/2.5'' → 2,5 | 3 | 3 (nom) | trois trous de 1,5 mm | 1105-1108 |
+| [Gemfan D63-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d63-5-2-5-cinewhoop-props.html) | 2,5 | 1,76 | 63.5mm/2.5'' → 2,5 | 1,65 | 5 (nom) | trois trous de 1,5 mm | 1105-5500 |
+| [Gemfan D2.5-3](https://www.gfprops.com/products/gan-feng-xin-kuan-luo-xuan-jiang-jiang-yed2-5-3.html) | 2,5 | 1,2 | 63.5mm → 2,5 | 2,4 | 3 (nom) | T-mount 1,5 mm | 1404 4600kv |
+| [Gemfan Hurricane 2520-3](https://www.gfprops.com/products/hurricane2520-3.html) | 2,5 | 1 | 2.5in ; 64mm → 2,5 | 2 | 3 (nom) | T-mount 1,5 mm | 1106-1404 |
+| [Gemfan 2512-3 Toothpick](https://www.gfprops.com/products/gemfan-2512-3-toothpick-props.html) | 2,5 | 0,8 | 63.76mm → 2,51 | 1,2 | 3 (nom) | trou de 1,5 mm | 1103-1108 |
 | [Gemfan 2609-3 Drone Soccer](https://www.gfprops.com/products/gemfan-new-prop-2609-3.html) | 2,5 | 0,56 | 65mm → 2,56 | 0,9 | 3 | contradictoire | 0816 Brushed Motor /1104 |
 | [Gemfan 2216S-3](https://www.gfprops.com/products/2216s-3pcprop.html) | 2 | 0,8 | 55.88mm → 2,2 | 1,6 | 3 | trou de 1,5 mm | 1104 |
-| [Gemfan 2023-3 Toothpick](https://www.gfprops.com/products/gemfan-2023-3-toothpick-props.html) | 2 | 0,88 | 52.17mm → 2,05 | 2,3 | — | trois trous, 1 ou 1,5 mm | 1105-1108 |
-| [Gemfan D51 2020-4 Cinewhoop](https://www.gfprops.com/products/gemfan-d51-2020-4-cinewhoop-props.html) | 2 | 0,91 | 50.3mm → 1,98 | 2 | — | trois trous de 1,5 mm | 1103-1105 |
-| [Gemfan D51-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d51-5-cinewhoop-props.html) | 2 | 0,996 | 51mm → 2,01 | 1,9 | — | trois trous de 1,5 mm | 1204 and up |
-| [Gemfan Hurricane 2009-3](https://www.gfprops.com/products/gemfanhurricane2009-3.html) | 2 | 0,4 | 2in ; 51.3mm → 2 | 0,9 | — | T-mount 1,5 mm | 1002-1102 |
-| [Gemfan Hurricane 2008-2](https://www.gfprops.com/products/hurricane2008-2.html) | 2 | 0,3 | 2in ; 51.3mm → 2 | 0,8 | — | T-mount 1,5 mm | 1002-1102 |
+| [Gemfan 2023-3 Toothpick](https://www.gfprops.com/products/gemfan-2023-3-toothpick-props.html) | 2 | 0,88 | 52.17mm → 2,05 | 2,3 | 3 (nom) | trois trous, 1 ou 1,5 mm | 1105-1108 |
+| [Gemfan D51 2020-4 Cinewhoop](https://www.gfprops.com/products/gemfan-d51-2020-4-cinewhoop-props.html) | 2 | 0,91 | 50.3mm → 1,98 | 2 | 4 (nom) | trois trous de 1,5 mm | 1103-1105 |
+| [Gemfan D51-5 Cinewhoop](https://www.gfprops.com/products/gemfan-d51-5-cinewhoop-props.html) | 2 | 0,996 | 51mm → 2,01 | 1,9 | 5 (nom) | trois trous de 1,5 mm | 1204 and up |
+| [Gemfan Hurricane 2009-3](https://www.gfprops.com/products/gemfanhurricane2009-3.html) | 2 | 0,4 | 2in ; 51.3mm → 2 | 0,9 | 3 (nom) | T-mount 1,5 mm | 1002-1102 |
+| [Gemfan Hurricane 2008-2](https://www.gfprops.com/products/hurricane2008-2.html) | 2 | 0,3 | 2in ; 51.3mm → 2 | 0,8 | 2 (nom) | T-mount 1,5 mm | 1002-1102 |
 
 ### Valeurs absentes ou contradictoires
-- **Nombre de pales : 17 Gemfan sur 20.** Leur page ne l'écrit pas, seul le nom finit par « -3 » ou « -5 ». Champ vide : l'appli ne dira jamais « ok » pour l'ESC ni la décharge avec elles, ni poussée « exacte ». Les photos sont sur un autre site, non autorisé.
+- **Nombre de pales : 18 Gemfan sur 21.** Leur page ne l'écrit pas ; il vient du suffixe du nom publié (réponse 1 ci-dessous), noté « (nom) » dans le tableau. Aucun texte des pages enregistrées ne le contredit. Les photos n'ont pas été vues : elles sont sur un autre site, non autorisé.
 - **Moteurs annoncés** : aucune HQProp.
 - **Fixation** : le catalogue n'a pas de champ pour elle. Elle est dans la remarque de la pièce ; l'appli ne la contrôle pas. « 2/1.5/2 mm » est recopié tel quel, sans l'appeler T-mount.
 - **Gemfan 2609-3** : trou de « 1/1.2/1.5 mm » en haut de page, « 1.2/1.4/1.5 mm » dans le tableau. Non tranché.
@@ -171,7 +172,6 @@ Toutes sont en polycarbonate d'après leur page. Source : la page du fabricant, 
 ### Hélices lues mais laissées de côté
 | Hélice | Raison |
 |---|---|
-| Gemfan 3018-2 | poids donné pour la paire (1,66 g) ; il faut une seconde source |
 | Gemfan 2015-2 | diamètre absent |
 | HQProp T2X2X3, T2X2.5X3, T2X1.8X3, DT2X1.8X3, T2X2.2X3, T2X2X4, TR2X2.2X4, D2X1.9X4, 2X1X3, 2X1.5 | description vide : ni poids ni dimensions |
 
@@ -184,8 +184,8 @@ Toutes sont en polycarbonate d'après leur page. Source : la page du fabricant, 
 | 1103 | D51 2020-4 ; 2512-3 |
 | 1104 | 2216S-3, D51 2020-4 ; 2512-3, 2609-3 |
 | 1106 | 2540-3, 2520-3, 2512-3, D63-3 |
-| 1202.5 à 1206 | 2540-3, 2520-3 ; 3016-3, 3028-3 |
-| 1303 à 1304 | 2540-3, 2520-3 ; 3028-3 ; 3016-3 pour le 1303 seul |
+| 1202.5 à 1206 | 2540-3, 2520-3 ; 3016-3, 3018-2, 3028-3 |
+| 1303 à 1304 | 2540-3, 2520-3 ; 3028-3 ; 3016-3 et 3018-2 pour le 1303 seul |
 | 1404 | 2540-3, 2520-3, D2.5-3 ; 3052-3 |
 | 1408, 1505, 1507.2 | D76-5, 3052-3 ; 3029-3 pour le 1408 |
 | 1804, 1805.4 | 3052-3 |
@@ -195,16 +195,68 @@ Toutes sont en polycarbonate d'après leur page. Source : la page du fabricant, 
 - Emax ECO II 2004, Aether 2006, T-Motor F2004, F2203.5 (2850 et 3550KV), Foxeer Datura 2105.5 : seulement la 3020-3, « 1106 and up », en T-mount. C'est trop vague pour conclure. Pour un axe de 5 mm : HQProp 3x3x3 et D76mm x3, à confirmer sur la fiche du moteur.
 
 ### Contrôles
-- Tests : `catalogue-helices-2-3-pouces.test.ts` (51 tests). Catalogue, hélices et écrans concernés : 35 fichiers, 2 864 tests verts. Types et lint propres. **Suite complète non lancée** : laissée à la QA.
-- Contre-épreuve : pales ajoutées à la 2540-3, poids d'un sachet pour la T3x2x3, pas du nom pour la 3028-3. Six tests échouent ; données rétablies, tests verts.
-- Avec 69 moteurs, deux batteries et deux cartes : aucune hélice sans nombre de pales ne reçoit « ok » en ESC ou en décharge.
+- Tests : `catalogue-helices-2-3-pouces.test.ts` (53 tests). Catalogue, hélices et écrans concernés : 36 fichiers, 2 894 tests verts. Types et lint propres. **Suite complète non lancée** : laissée à la QA.
+- Contre-épreuve : deux pales données à la 2540-3, poids de la paire pour la 3018-2, pas du nom pour la 3028-3. Quatre tests échouent ; données rétablies, tests verts.
+- « ok » avant et après l'ajout des pales : voir « Nouveaux « ok » ».
 - Poussée toujours « manquante » en 2 à 3 pouces : les tableaux attendent le 041-18.
 - **Non vérifié sur appareil.**
 
-### Questions au PO
-1. **Pales des 17 Gemfan.** Le 041-6 acceptait le nombre du nom, avec une remarque ; ce lot l'interdisait. Il compte pour le 041-18 : sans lui, les essais faits avec la 2540, la 3016, la D76, la 2023 ou la D63-3 ne donneront jamais une poussée « exacte ». Proposition : appliquer la règle du 041-6 à ces 17 pièces.
-2. **Gemfan 3018-2** : accepter 0,83 g, moitié du poids de la paire ? Proposition : oui, avec une remarque ; la page dit clairement « pair ».
-3. **Poids plausible** : pas de plage écrite pour 2 à 3 pouces. Ce lot va de 0,3 à 3 g. Proposition : 0,3 à 3 g, à ajouter à `docs/catalogue.md`.
+### Réponses du chef de projet (2026-12-26)
+1. **Pales des 17 Gemfan** : oui, règle du 041-6. Nombre du nom, seulement si le suffixe est écrit dans le nom publié ; remarque « Nombre de pales d'après le nom ». Nom sans suffixe, ou contredit par la page : champ vide. Aucun cas ici. Les « -5 » (D76-5, D63-5, D51-5) suivent la même règle.
+2. **Gemfan 3018-2** : oui, 0,83 g, avec la remarque « Poids publié pour la paire (1,66 g), divisé par deux ». La page n'écrit aucun autre poids ; elle vend « 4CW + 4CCW ».
+3. **Poids plausible** de 2 à 3 pouces : oui, 0,3 à 3 g, ajouté à `docs/catalogue.md` [P], comme repère de relecture et pas comme blocage. Aucune des 46 hélices n'en sort ; il n'y en avait pas d'autre de ces tailles.
+
+### Nouveaux « ok » en ESC et en décharge
+Relevé sur les couples de même taille, avec deux batteries (GEPRC 4S LiHV 660, Tattu 2S HV 650) et deux ESC (TAKER 20A, SpeedyBee 35A Mini V2).
+
+| Contrôle | « ok » avant | dont passés de « non vérifié » à « ok » | Ajoutés par la 3018-2 | « ok » après |
+|---|---|---|---|---|
+| ESC | 1 256 | 712 | 52 | 2 020 |
+| Décharge | 906 | 554 | 30 | 1 490 |
+
+Aucun autre verdict « ok » ne change, et rien ne change pour les 28 autres hélices. Chaque nouveau « ok » a été recalculé à part avec la règle actuelle : courant de la fiche, × 1,2 par pale au-delà de trois, 20 % de marge pour l'ESC, diamètre permis par la taille du moteur. Un seul moteur a des essais, le P1804 2400KV : l'essai (15,3 A en 6S) ramené en 4S, même × 1,44 pour cinq pales, reste sous les 16 A de sa fiche. Aucun « ok » sans justification.
+
+Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu'à trois pales. Ils ne disent rien de la fixation, ni du KV.
+
+279 couples, par groupe d'hélices aux mêmes résultats :
+
+**Flash 2540-3, D63-3 Cinewhoop, D2.5-3, Hurricane 2520-3, 2512-3 Toothpick** (2,5 pouces, 16 moteurs)
+- 2S 650 ; ESC 20 A ; ESC 35 A : T-Motor F1203 7000KV, T-Motor F1204 5000KV, VCI Spark 1103 11000KV, VCI Spark 1103 7500KV, VCI Spark 1104 5400KV, VCI Spark 1106 6100KV, VCI Spark 1203 10000KV, VCI Spark 1206 6700KV.
+- 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1303.5 3800KV, GEPRC SPEEDX2 1303.5 5500KV, GEPRC SPEEDX2 1404 4600KV, iFlight XING 1303 5000KV, VCI Spark 1106 4500KV, VCI Spark 1204 5600KV, VCI Spark 1206 4800KV.
+- ESC 35 A : GEPRC SPEEDX2 1505 4300KV.
+
+**D63-5 Cinewhoop** (2,5 pouces, 15 moteurs)
+- 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1303.5 3800KV, GEPRC SPEEDX2 1303.5 5500KV, iFlight XING 1303 5000KV, VCI Spark 1106 4500KV, VCI Spark 1204 5600KV, VCI Spark 1206 4800KV.
+- ESC 35 A : GEPRC SPEEDX2 1404 4600KV, VCI Spark 1103 11000KV, VCI Spark 1106 6100KV, VCI Spark 1206 6700KV.
+- 2S 650 ; ESC 20 A ; ESC 35 A : T-Motor F1204 5000KV, VCI Spark 1103 7500KV, VCI Spark 1104 5400KV.
+- ESC 20 A ; ESC 35 A : T-Motor F1203 7000KV, VCI Spark 1203 10000KV.
+
+**2023-3 Toothpick, Hurricane 2009-3, Hurricane 2008-2** (2 pouces, 11 moteurs)
+- 2S 650 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1002 18000KV, GEPRC SPEEDX2 1003 14800KV, GEPRC SPEEDX2 1102 10000KV, T-Motor F1203 7000KV, VCI Spark 1103 11000KV, VCI Spark 1103 7500KV, VCI Spark 1203 10000KV.
+- 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1303.5 3800KV, GEPRC SPEEDX2 1303.5 5500KV, GEPRC SPEEDX2 1404 4600KV, iFlight XING 1303 5000KV.
+
+**D51 2020-4 Cinewhoop** (2 pouces, 11 moteurs)
+- 2S 650 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1002 18000KV, GEPRC SPEEDX2 1003 14800KV, GEPRC SPEEDX2 1102 10000KV, T-Motor F1203 7000KV, VCI Spark 1103 11000KV, VCI Spark 1103 7500KV, VCI Spark 1203 10000KV.
+- 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1303.5 3800KV, GEPRC SPEEDX2 1303.5 5500KV, iFlight XING 1303 5000KV.
+- ESC 35 A : GEPRC SPEEDX2 1404 4600KV.
+
+**D51-5 Cinewhoop** (2 pouces, 11 moteurs)
+- ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1002 18000KV, T-Motor F1203 7000KV, VCI Spark 1203 10000KV.
+- 2S 650 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1003 14800KV, GEPRC SPEEDX2 1102 10000KV, VCI Spark 1103 7500KV.
+- 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1303.5 3800KV, GEPRC SPEEDX2 1303.5 5500KV, iFlight XING 1303 5000KV.
+- ESC 35 A : GEPRC SPEEDX2 1404 4600KV, VCI Spark 1103 11000KV.
+
+**3016-3 Toothpick, 3018-2 Toothpick, Hurricane 3020-3, Windancer 3028-3, Flash 3052-3, 3029-3 Drone Soccer** (3 pouces, 19 moteurs)
+- ESC 35 A : GEPRC SPEEDX2 1505 4300KV, iFlight XING2 1404 4600KV, T-Motor DYH1408 3988KV, VCI Spark 1408 2750KV, VCI Spark 1408 3900KV, VCI Spark 1507.2 2600KV, VCI Spark 1805.4 3850KV.
+- 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1404 3000KV, GEPRC SPEEDX2 1404 4600KV, iFlight XING 1303 5000KV, iFlight XING2 1404 3000KV, VCI Spark 1204 5600KV.
+- 2S 650 ; ESC 20 A ; ESC 35 A : T-Motor F1203 7000KV, T-Motor F1204 5000KV, T-Motor F1303 5000KV, VCI Spark 1104 5400KV, VCI Spark 1104 7100KV.
+- ESC 20 A ; ESC 35 A : iFlight XING2 1404 3800KV, T-Motor Pacer P1804 2400KV.
+
+**D76-5 Cinewhoop** (3 pouces, 15 moteurs)
+- ESC 35 A : GEPRC SPEEDX2 1404 4600KV, iFlight XING2 1404 3000KV, iFlight XING2 1404 3800KV, iFlight XING2 1404 4600KV, VCI Spark 1408 2750KV, VCI Spark 1507.2 2600KV.
+- 2S 650 ; ESC 20 A ; ESC 35 A : T-Motor F1204 5000KV, T-Motor F1303 5000KV, VCI Spark 1104 5400KV, VCI Spark 1104 7100KV.
+- 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1404 3000KV, iFlight XING 1303 5000KV, VCI Spark 1204 5600KV.
+- ESC 20 A ; ESC 35 A : T-Motor F1203 7000KV, T-Motor Pacer P1804 2400KV.
 
 ## Reste à faire, en attente de lecture d'autres sites
 L'accord du porteur ne couvre que gfprops.com et hqprop.com.
