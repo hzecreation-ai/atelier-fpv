@@ -62,7 +62,7 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 2. **Honnête sur les chiffres** : tout calcul est présenté comme une **estimation**, avec sa marge d'erreur, et on montre d'où vient le chiffre.
 3. **Le pilote reste maître** : il peut corriger n'importe quelle valeur (poids réel pesé, prix payé, poussée mesurée). Sa valeur passe avant celle du catalogue.
 4. **Un avertissement n'est pas une interdiction** : l'appli signale une incompatibilité, elle n'empêche jamais d'enregistrer un build.
-5. **Ses données lui appartiennent** : rien ne part du téléphone sans action volontaire (export).
+5. **Ses données lui appartiennent** : rien de ce qu'il note ne part du téléphone sans action volontaire (export). Exception connue, qui ne porte pas sur ses données d'atelier : sur Android, l'outil de Google qui lit les QR codes envoie des mesures techniques, et l'appli le dit (059, précisé le 2026-12-26).
 6. **Simple d'abord** : un débutant doit pouvoir faire un premier build sans connaître tous les termes ; les champs avancés sont facultatifs.
 
 ### Ce que le produit ne fait pas (MVP)
@@ -495,7 +495,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 - **Lisibilité dehors** : textes et boutons lisibles en plein soleil, gros boutons utilisables avec des gants fins.
 - **Langue** : français pour la première version (anglais : Q3).
 - **Unités** : grammes, millimètres, pouces pour les hélices (usage du milieu), volts, ampères, mAh.
-- **Données** : stockées uniquement sur le téléphone ; aucune collecte, aucun traceur publicitaire.
+- **Données** : ce que le pilote note est stocké uniquement sur le téléphone ; l'équipe ne reçoit rien ; aucun traceur publicitaire. Sur Android, ML Kit (lecture des QR codes) envoie à Google des mesures techniques et un identifiant d'installation : à dire dans l'appli et à déclarer au Play Store (059, corrigé le 2026-12-26).
 - **Fiabilité** : aucune perte de données si l'appli est fermée brutalement en pleine saisie.
 - **Téléphones** : à préciser (Q2).
 

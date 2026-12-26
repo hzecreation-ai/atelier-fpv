@@ -19,7 +19,7 @@ Décisions détaillées : `docs/adr/0001` à `docs/adr/0013`. Découpage : `docs
 
 1. On écrit **une seule appli** qui marche sur Android **et** iPhone, avec un outil très répandu appelé **Expo** (une boîte à outils pour faire des applis téléphone).
 2. Pendant toute la construction, tu l'essaies sur **ton propre téléphone** avec l'appli gratuite **Expo Go** : tu scannes un code, l'appli Atelier FPV s'ouvre. Pas besoin de Mac, ni de compte payant pour ça.
-3. Toutes tes données restent **dans le téléphone**, dans une petite base de données interne. Rien ne part sur Internet.
+3. Toutes tes données restent **dans le téléphone**, dans une petite base de données interne. Elles n'en sortent que si tu le décides. Sur Android, l'outil de Google qui lit les QR codes envoie des mesures techniques à Google, pas tes données d'atelier (059, corrigé le 2026-12-26).
 4. La sauvegarde est **un seul fichier** que tu envoies où tu veux (mail à toi-même, Drive…) et que tu peux réimporter.
 5. Le **catalogue de pièces** est livré avec l'appli ; chaque pièce indique **d'où vient** son chiffre (fiche du fabricant).
 6. Les **calculs** (poids, poussée, temps de vol, compatibilité) sont rangés à part et vérifiés par des tests automatiques, chiffre par chiffre.
@@ -307,7 +307,8 @@ Le scanner est un écran plein, ouvert depuis le bouton de l'onglet Batteries.
 
 ## 12. Sécurité et vie privée
 
-- Aucune connexion réseau dans le code de l'appli ; aucun module d'analyse, de publicité ou de rapport de plantage en ligne.
+- Aucune connexion réseau dans le code de l'appli ; aucun module d'analyse, de publicité ou de rapport de plantage en ligne ajouté par nous.
+- **Bibliothèques natives, sur Android** (corrigé le 2026-12-26) : ML Kit, embarqué par `expo-camera`, envoie à Google des mesures techniques et un identifiant d'installation. Firebase Messaging, embarqué par `expo-notifications`, ne devrait rien envoyer sans configuration : à contrôler au premier build. Ticket 059.
 - Données dans le dossier privé de l'appli (inaccessible aux autres applis). Pas de chiffrement supplémentaire : pas de données sensibles (à revoir si on ajoute des données personnelles).
 - Permissions demandées au moment du besoin : caméra (scan, photo), notifications, galerie (photo de quad, facultatif).
 - Le fichier d'export n'est pas chiffré : l'écran d'export le dit (« ce fichier contient tes données d'atelier »).

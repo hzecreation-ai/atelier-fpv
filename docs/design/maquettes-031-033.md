@@ -323,7 +323,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `apropos.catalogue.mesurees` | à la suite, seulement s'il y en a (PO, ajout) | {n} pièce mesurée par l'équipe d'Atelier FPV. / {n} pièces mesurées par l'équipe d'Atelier FPV. |
 | `apropos.catalogue.voir` | lien | Voir le catalogue |
 | `apropos.donnees.titre` | section | Tes données |
-| `apropos.donnees.texte` | section | Elles restent sur ce téléphone, sans compte. Rien n'en part sans que tu le décides. |
+| `apropos.donnees.texte` | section | Tes batteries, tes quads, tes builds et tes pièces restent sur ce téléphone, sans compte. Ils n'en sortent que si tu le décides, par exemple avec une sauvegarde. |
 
 ---
 
