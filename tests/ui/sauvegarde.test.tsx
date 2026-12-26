@@ -217,7 +217,8 @@ describe('sauvegarde complète', () => {
     await titre(exp.arrivee_titre);
     mettreEnPanne();
     await appuyer(exp.arrivee_oui);
-    expect(await screen.findByText(fr.commun.erreur_enregistrement)).toBeTruthy();
+    expect(await screen.findByText(exp.date_non_notee)).toBeTruthy();
+    expect(screen.getByRole('header', { name: exp.arrivee_titre })).toBeTruthy();
     mettreEnPanne(false);
     expect(await dateNotee()).toBe(ANCIENNE);
     await appuyer(exp.arrivee_oui);

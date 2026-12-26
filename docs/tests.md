@@ -139,7 +139,7 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/sauvegarde/fichiers.test.ts` | ticket 031a, faux téléphone en mémoire : export préparé, partagé une ou plusieurs fois ou abandonné, puis relu et importé, limite en octets, délai avant effacement, pannes, choix annulé ou refusé, restes d'un arrêt brutal, une seule opération à la fois |
 | `tests/sauvegarde/fichiers-expo.test.ts` | ticket 031a : adaptateur Expo sur le système de fichiers simulé d'`expo-file-system` ; partage et choix de fichier simulés |
 | `tests/sauvegarde/fichiers-revue.test.ts` | revue du 031a, logique et adaptateur ensemble : aller-retour de toutes les tables avec photo et accents, fichiers voisins intacts, limite à l'octet près, disque plein, double appui, délai avec les minuteurs de Jest, copie de l'iPhone |
-| `tests/sauvegarde/manques.test.ts` | ticket 031c : une ligne par élément, texte choisi et ordre des manques ; copie de pièce abîmée (BUG-013) |
+| `tests/sauvegarde/manques.test.ts` | ticket 031c : une ligne par sorte de perte et par élément, texte choisi et ordre des manques ; copie de pièce abîmée (BUG-013) |
 | `tests/i18n/textes-sauvegarde.test.ts` | ticket 031c : textes de l'écran Sauvegarde, mot pour mot |
 | `tests/ui/sauvegarde.test.tsx` | ticket 031c, faux téléphone : date notée seulement après « Oui », manques avant le partage, double appui, départ pendant la préparation, échecs, nettoyage au démarrage, version diffusée |
 

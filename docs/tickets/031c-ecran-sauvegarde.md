@@ -26,20 +26,29 @@ Fichiers communs modifiés :
 ## Choix à connaître
 1. La question « bien arrivé ? » est posée dès l'ouverture du partage : le pilote la trouve à son retour, même si le téléphone ne répond pas.
 2. Section Import et rappel absents : 031d et 032. Sans date notée, la ligne de Plus n'affiche rien à droite (« À faire » vient avec le 032).
-3. Une ligne par batterie, quad ou build, comme au §5 de la maquette : si un quad perd des pièces **et** sa photo, seules les pièces sont citées.
+3. Manques : une ligne par sorte de perte et par élément (maquette §5). Élément écarté en entier : une seule ligne.
 4. Photos : le 021 les ajoutera. D'ici là, une photo notée dans la base sort dans les manques.
 
-## Textes à relire par le PO
-| Clé | Texte | Origine |
+## Textes ajoutés
+Absents de la maquette, acceptés ou rédigés par le PO le 2026-12-26.
+
+| Clé | Où | Texte exact |
 |---|---|---|
-| `sauvegarde.deja_en_cours` | Une sauvegarde ou un import est déjà en cours. Attends un instant, puis réessaie. Si ça recommence, ferme complètement l'appli et rouvre-la. | proposé, absent de la maquette |
-| `sauvegarde.export.repartage_impossible` | Ton téléphone n'arrive pas à rouvrir le partage. Vérifie si ton fichier est déjà arrivé, ou réessaie. | proposé, absent de la maquette |
-| `commun.erreur_enregistrement` | texte existant (« Tes saisies sont toujours là ») | réutilisé si la date ne peut pas être notée ; aucune saisie sur cet écran |
+| `sauvegarde.deja_en_cours` | sous le bouton | Une sauvegarde ou un import est déjà en cours. Attends un instant, puis réessaie. Si ça recommence, ferme complètement l'appli et rouvre-la. |
+| `sauvegarde.export.repartage_impossible` | « Ton fichier est bien arrivé ? » | Ton téléphone n'arrive pas à rouvrir le partage. Vérifie si ton fichier est déjà arrivé, ou réessaie. |
+| `sauvegarde.export.date_non_notee` | même page | La date de cette sauvegarde n'a pas pu être notée. Ton fichier n'a pas changé. Réessaie. |
+
+## Corrections du PO (2026-12-26)
+- [x] Date impossible à noter : son texte, la question reste affichée et « Oui, il est enregistré » redevient actif.
+- [x] Quad qui perd deux pièces et sa photo : deux lignes, pièces puis photo.
+- [x] Batterie qui perd trois cycles, une mesure et `chargee_depuis` : deux lignes, historique puis mesures.
+- [x] Batterie écartée avec ses cycles et ses mesures : une ligne.
 
 ## Vérifications
 - Contre-épreuves : 10 défauts introduits un par un (date notée sans « Oui », partage avant la liste, fichier non effacé, double appui…), tous détectés.
 - Captures web, avec un partage simulé : nuit et terrain, 412, 360 et 320 de large, police × 2 en 412 et 320. Pas de texte coupé dans l'écran, zones tactiles d'au moins 48. En police × 2, « Batteries » et « Atelier » sont abrégés dans la barre d'onglets (existant), et le titre « Sauvegarde » se coupe en fin de mot à 320.
 - `develop` intégré, puis suite complète : 115 suites, 5 063 tests réussis ; types, lint, export Android + iOS et expo-doctor verts. Captures faites avant cette intégration.
+- Après les corrections du PO : 115 suites, 5 069 tests réussis ; types et lint verts. Captures non refaites : la mise en page ne change pas, et les pertes montrées non plus.
 
 ## À essayer sur le Galaxy S25 Ultra
 1. Plus, Sauvegarde, « Sauvegarder mes données » : vers les fichiers du téléphone, puis vers un cloud. Ouvrir chaque fichier.
