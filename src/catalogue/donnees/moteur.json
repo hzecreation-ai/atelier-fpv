@@ -6179,52 +6179,12 @@
         "taille": "2203.5",
         "kv": 3550,
         "s_min": 3,
-        "s_max": 4,
-        "poussee": [
-          {
-            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
-            "s": 3,
-            "tension_v": 11.48,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 174.02, "courant_a": 3.33 },
-              { "gaz_pct": 55, "poussee_g": 206.13, "courant_a": 4.41 },
-              { "gaz_pct": 60, "poussee_g": 245.33, "courant_a": 5.72 },
-              { "gaz_pct": 65, "poussee_g": 282.87, "courant_a": 6.78 },
-              { "gaz_pct": 70, "poussee_g": 308.87, "courant_a": 7.62 },
-              { "gaz_pct": 75, "poussee_g": 357.55, "courant_a": 9.31 },
-              { "gaz_pct": 80, "poussee_g": 392.82, "courant_a": 10.75 },
-              { "gaz_pct": 85, "poussee_g": 428.31, "courant_a": 12.42 },
-              { "gaz_pct": 90, "poussee_g": 455.63, "courant_a": 13.91 },
-              { "gaz_pct": 95, "poussee_g": 494.8, "courant_a": 16.18 },
-              { "gaz_pct": 100, "poussee_g": 610.85, "courant_a": 20.21 }
-            ]
-          },
-          {
-            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
-            "s": 4,
-            "tension_v": 15.34,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 231.97, "courant_a": 4.43 },
-              { "gaz_pct": 55, "poussee_g": 274.77, "courant_a": 5.87 },
-              { "gaz_pct": 60, "poussee_g": 327.03, "courant_a": 7.61 },
-              { "gaz_pct": 65, "poussee_g": 377.06, "courant_a": 9.01 },
-              { "gaz_pct": 70, "poussee_g": 411.72, "courant_a": 10.14 },
-              { "gaz_pct": 75, "poussee_g": 476.61, "courant_a": 12.38 },
-              { "gaz_pct": 80, "poussee_g": 523.63, "courant_a": 14.29 },
-              { "gaz_pct": 85, "poussee_g": 570.93, "courant_a": 16.51 },
-              { "gaz_pct": 90, "poussee_g": 607.35, "courant_a": 18.49 },
-              { "gaz_pct": 95, "poussee_g": 659.57, "courant_a": 21.52 },
-              { "gaz_pct": 100, "poussee_g": 814.26, "courant_a": 26.87 }
-            ]
-          }
-        ]
+        "s_max": 4
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f2203_5-fpv-motor.html",
-        "urls_complementaires": ["https://www.gfprops.com/products/d90.html"],
-        "remarque": "Aucune taille annoncée pour ce KV ; classé d'après « Matching Frame: 3-5 Inch » et les essais (PO, 041-9). Poids avec câble. Courant maximal non saisi : 26,8 A annoncés, 26,87 A à l'essai. « GEMFAN D90 », sans nombre de pales, rapprochée de la Gemfan D90-3. Autres hélices d'essai absentes du catalogue. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
-        "reserves": ["helice_rapprochee"],
+        "remarque": "Aucune taille annoncée pour ce KV ; classé d'après « Matching Frame: 3-5 Inch », le KV et les moteurs voisins (PO, 041-13). Poids avec câble. Essais D90, 4023 et 5125 non saisis : calculés à partir de l'essai du 2850KV avec une D76 en 4S, ce ne sont pas des mesures. Courant maximal non saisi : 26,8 A annoncés, 26,87 A dans un de ces tableaux. Entraxe absent : plan publié seulement en image.",
         "verifie_le": "2026-12-25"
       }
     },

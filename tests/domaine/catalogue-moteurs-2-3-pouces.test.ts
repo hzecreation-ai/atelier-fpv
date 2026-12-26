@@ -27,7 +27,6 @@ function quad(nom: string): BuildResolu {
   const lignes = [`moteur-${nom}`, GF_D90, ...AUTRES_PIECES].map((id) => ({ role: piece(id).categorie, quantite: 1, piece: piece(id) }) as LigneBuild);
   return { id: nom, nom, lignes };
 }
-const somme = (valeurs: readonly number[]) => valeurs.reduce((total, v) => total + v, 0);
 const niveaux = (build: BuildResolu) => Object.fromEntries(controlerCompatibilite(build).map((c) => [c.controle, c.niveau]));
 
 // Tailles, poids, courant maximal, entraxe, S minimal et maximal ; null : donnée volontairement absente.
@@ -37,6 +36,7 @@ it.each<Ligne>([
   ['t-motor-f2004-3000kv', '3po 5po', 16.4, null, null, 4, 5],
   ['t-motor-f2203-5-1500kv', '5po', 19.7, 19.5, null, null, 6],
   ['t-motor-f2203-5-2850kv', '3po', 19.7, 31.4, null, 4, 6],
+  ['t-motor-f2203-5-3550kv', '3po 3.5po', 19.5, null, null, 3, 4],
   ['t-motor-f1203-7000kv', '2po 2.5po 3po', 5.25, 10.85, 9, 2, 3],
   ['t-motor-f1204-5000kv', '2.5po 3po', 6.9, 6, null, 2, 3],
   ['t-motor-f1204-6500kv', '2.5po 3po', 6.9, null, null, 2, 3],
@@ -95,21 +95,12 @@ it.each<Ligne>([
   if (entraxe === null) expect(niveaux(build)).toMatchObject({ entraxe_moteur: 'non_verifie' });
 });
 
-it('F2203.5 3550KV : essais D90 en 3S et 4S, courant annoncé sous l’essai donc absent', () => {
+// Ses tableaux publiés sont calculés par le fabricant à partir d'un autre essai : ils ne doivent pas revenir.
+it('F2203.5 3550KV : essais non mesurés, donc ni tableau, ni courant, ni hélice rapprochée', () => {
+  const { classes, source } = piece('moteur-t-motor-f2203-5-3550kv');
   const c = moteur('t-motor-f2203-5-3550kv').caracteristiques;
-  const essais = c.poussee ?? [];
-  expect(essais.map((e) => [e.s, e.points.length])).toEqual([[3, 11], [4, 11]]);
-  essais.forEach((e) => expect(e.helice).toEqual({ diametre_po: 3.5, pas_po: 3, pales: 3 }));
-  expect(somme(essais[0].points.map((p) => p.poussee_g))).toBeCloseTo(3957.18, 6);
-  expect(somme(essais[0].points.map((p) => p.courant_a))).toBeCloseTo(110.64, 6);
-  expect(somme(essais[1].points.map((p) => p.poussee_g))).toBeCloseTo(5274.9, 6);
-  expect(somme(essais[1].points.map((p) => p.courant_a))).toBeCloseTo(147.12, 6);
-  expect(c.courant_max_a).toBeUndefined();
-
-  const build = quad('t-motor-f2203-5-3550kv');
-  const total_g = somme(AUTRES_PIECES.map((id) => piece(id).poids_g)) + 4 * (19.5 + piece(GF_D90).poids_g);
-  expect(rapportPousseePoids(build)).toMatchObject({ qualite: 'exacte', manquants: [] });
-  expect(rapportPousseePoids(build).valeur).toBeCloseTo((4 * 814.26) / total_g, 4);
+  expect(classes).toEqual(['3po', '3.5po']);
+  expect([c.poussee, c.courant_max_a, source?.reserves]).toEqual([undefined, undefined, undefined]);
 });
 
 it.each(['geprc-speedx2-1002-25000kv', 'geprc-speedx2-1002-18000kv', 'geprc-speedx2-1003-14800kv', 'sub250-m2-1002-14000kv', 'sub250-m2-1002-21000kv'])(
@@ -124,9 +115,9 @@ it.each([['geprc-speedx2-1404-3000kv', 10], ['geprc-speedx2-1404-4600kv', 14.3]]
 
 /*
  * Deux vrais essais d'un moteur ne sont jamais proportionnels à chaque point : l'un serait calculé, pas mesuré.
- * Revue 041-13 : les deux essais du F2203.5 3550KV le sont (× 1,333). Retirer « failing » une fois corrigé.
+ * Revue 041-13 : les deux essais D90 du F2203.5 3550KV l'étaient (× 1,333) ; ils ont été retirés.
  */
-it.failing('aucun essai du catalogue n’est la copie d’un autre à un facteur près', () => {
+it('aucun essai du catalogue n’est la copie d’un autre à un facteur près', () => {
   const essais = chargerCatalogue().pieces.flatMap((p) =>
     p.categorie === 'moteur' ? (p.caracteristiques.poussee ?? []).map((e) => ({ nom: `${p.nom} ${e.s}S`, points: new Map(e.points.map((q) => [q.gaz_pct, q.poussee_g])) })) : [],
   );

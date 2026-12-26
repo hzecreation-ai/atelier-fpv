@@ -3,13 +3,13 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11 et 041-9, fusionnés.
 - Branche : `feature/041-13-2-3-pouces`
-- Statut : **à corriger** (2026-12-26) : revue + QA rouge, un point bloquant
+- Statut : **en revue** (2026-12-26) : point bloquant B1 corrigé, à recontrôler
 
 ## But
 Ajouter des moteurs pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Châssis, hélices, batteries et VTX de ces tailles : 041-12.
 
 ## Réalisation (2026-12-26)
-**49 moteurs ajoutés, 223 au total** (174 avant), dont **1 avec tableau** (2 tableaux, 22 points). `versionCatalogue` inchangée.
+**49 moteurs ajoutés, 223 au total** (174 avant), **aucun avec tableau**. `versionCatalogue` inchangée.
 
 | Marque | Moteurs | Modèles |
 |---|---|---|
@@ -21,10 +21,10 @@ Ajouter des moteurs pour quads de 2, 2,5 et 3 pouces. Règles et critères : fic
 | Sub250 | 2 | 1304, 1404 |
 | Skystars, BrotherHobby, RCinPower, FlyFish RC | 1 chacun | KOKO 1404 4600KV, TC 1404 3800KV, GTS V3 1304 8000KV, Flash 1303.5 |
 
-**Pourquoi un seul tableau** : le catalogue n'a encore aucune hélice de 2 à 3 pouces, et un tableau sans hélice du catalogue est refusé. Voir « Tableaux à saisir après le 041-12 ».
+**Pourquoi aucun tableau** : le catalogue n'a encore aucune hélice de 2 à 3 pouces, et un tableau sans hélice du catalogue est refusé. Les deux tableaux du F2203.5 3550KV, saisis au départ, sont retirés (B1). Voir « Tableaux à saisir après le 041-12 ».
 
 ### Classes
-Règle du PO (041-9) : la taille annoncée pour un KV précis passe avant la plage générale de la page.
+Règle du PO (041-9) : la taille annoncée pour un KV précis passe avant la plage générale de la page. Complétée ici, texte entier dans la fiche 041 : sans essai valable, on garde les tailles de la plage que confirment un moteur voisin et le repère KV.
 
 | Moteur | Texte de la page | Classes |
 |---|---|---|
@@ -32,7 +32,7 @@ Règle du PO (041-9) : la taille annoncée pour un KV précis passe avant la pla
 | F2004 3000KV | « 3000KV for 3" cinewhoop, 4-5" toothpick/ultralight drone » | 3 et 5 pouces |
 | [F2203.5](https://www.ligpower.com/product/f2203_5-fpv-motor.html) 1500KV | « 1500KV suitable for 5" long range build » | 5 pouces |
 | F2203.5 2850KV | « 2850KV suitable for 3" Cinewhoop/Racewhoop » | 3 pouces |
-| F2203.5 3550KV | « Matching Frame: 3-5 Inch », essais D90 en 3S et 4S | 3 et 3,5 pouces |
+| F2203.5 3550KV | « Matching Frame: 3-5 Inch », sans taille pour ce KV ; confirmé par le KV et par les Spark 1805.4 3850KV et C224 3500KV ; 5 pouces non ajouté, KV trop haut | 3 et 3,5 pouces |
 | [EX1404](https://www.rotorama.com/product/happymodel-ex1404-3500kv-2) | « designed primarily for 3-4" drones » | 3 et 3,5 pouces |
 | [EX1103](https://www.rotorama.com/product/happymodel-ex1103-kv11000-2), [SPEEDX2 1102](https://geprc.com/product/geprc-speedx2-1102-10000kv/) | « 40mm - 2" propeller », « 1.6 inch -2 inch » | whoop 75 mm et 2 pouces |
 | VYRO 1202 | aucune taille | 2 pouces, comme les 1202 et 1203 en 2S |
@@ -42,13 +42,14 @@ Règle du PO (041-9) : la taille annoncée pour un KV précis passe avant la pla
 - **SPEEDX2 1404 3000KV** (PO, 2026-12-26) : « 10A/3″ » lu comme 3 secondes. Réserve `courant_bref` à la place de `courant_autre_essai`, remarque du PO, courant inchangé (10 A). Même lecture pour le 4600KV (« 14.3A/3″ »). Compte des réserves et point M1 mis à jour dans la fiche 041-9.
 
 ### Contrôle
-- Poids, KV, courants, entraxes et 22 points relevés, puis retrouvés dans le texte de chaque page par un second script : aucun écart. Il ne vérifie ni les tailles, ni les S, ni le rattachement d'une valeur au bon KV quand la page en décrit plusieurs.
+- Poids, KV, courants et entraxes relevés, puis retrouvés dans le texte de chaque page par un second script : aucun écart. Il ne vérifie ni les tailles, ni les S, ni le rattachement d'une valeur au bon KV quand la page en décrit plusieurs.
 - Courant annoncé comparé à tous les essais du même KV, même non saisis.
 
 ### Données absentes
 | Donnée | Pièces | Raison |
 |---|---|---|
-| Courant maximal | F2004 (2), F2203.5 3550KV, F1204 6500KV | annoncé sous l'essai (21,2 pour 21,27 A ; 30,1 pour 30,12 ; 26,8 pour 26,87 ; 7 pour 7,04) |
+| Courant maximal | F2004 (2), F1204 6500KV | annoncé sous l'essai (21,2 pour 21,27 A ; 30,1 pour 30,12 ; 7 pour 7,04) |
+| | F2203.5 3550KV | 26,8 A annoncés, 26,87 A dans un tableau calculé |
 | | GR1408 (2) | « Max Current(180S) 22.3A » identique sur les pages des 2500 et 3750KV |
 | | VYRO 1202 | « 44.63A » pour un moteur de 4,5 g : invraisemblable |
 | | Spark 1507.2 3900KV | 23,5 A à l'essai, sans maximum annoncé |
@@ -57,10 +58,10 @@ Règle du PO (041-9) : la taille annoncée pour un KV précis passe avant la pla
 | | EX1103, GR1408 | non publié en texte |
 
 ### Réserves
-33 pièces en portent au moins une : `s_max_deduit` 23, `courant_bref` 7, `courant_gamme` et `poids_sans_cable` 2 (les GR1408), `helice_rapprochee` 1.
+32 pièces en portent au moins une : `s_max_deduit` 23, `courant_bref` 7, `courant_gamme` et `poids_sans_cable` 2 (les GR1408).
 
 ### Points d'attention pour la revue
-- **F2203.5 3550KV** : la page écrit « GEMFAN D90 », sans nombre de pales. Rapprochée de la D90-3, avec `helice_rapprochee`.
+- **F2203.5 3550KV** : 26,8 A annoncés, 26,87 A dans un tableau calculé. Courant laissé absent.
 - **Neuf poids sans précision sur les fils** : SPEEDX2 1104 et 1202.5 (2), EX1103, EX1202.5 (2), Sub250 1304 et 1404, KOKO 1404. L'écart publié sur le F1203 est de 0,8 g par moteur. Question au PO.
 - **KOKO 1404** : vendu par deux, « Weight: 9g » lu comme le poids d'un moteur, comme les autres 1404.
 - **Spark 1103 à 1206** : vendus par deux ; la page donne le poids d'un moteur.
@@ -90,6 +91,10 @@ Tous sont en texte, dans des pages déjà lues. Il faut l'hélice au catalogue, 
 | F2203.5 2850KV | GF D76, HQ Duct 75MM*6 |
 | Déjà au catalogue : F1404, F1408-II, P1804 | GF 3016 et 3028-3, HQ 3*3*3, T-Hobby 76s-3, GF76-5 |
 
+**À ne pas saisir** : aucun essai du F2203.5 3550KV (D90, 4023 et 5125). Ils sont proportionnels, aux 11 points, à des essais du 2850KV en 4S : D90 à partir de la D76 (× 1,0254 et × 0,7692), 4023 à partir de la 4023 (× 0,9318 et × 0,7575), 5125 à partir de la 5125 (× 0,7468). La remarque de la pièce, écrite par le PO, cite la D76 pour les trois : raccourci sans effet, jamais affiché.
+
+Tous les tableaux T-Motor en attente ci-dessus, lus dans les copies, ont été comparés deux à deux : aucun autre n'est proportionnel à un autre.
+
 ### À lire par le porteur (7)
 | Où | À relever |
 |---|---|
@@ -110,13 +115,13 @@ Tous sont en texte, dans des pages déjà lues. Il faut l'hélice au catalogue, 
 4. **XING 1303 et GTS V3 1404.6**. Proposition : les joindre au ticket 050.
 
 ### Tests
-`tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` : 56 tests. Aucune règle ni aucun test existant modifié.
+`tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` : 58 tests après la correction. Aucune règle ni aucun test existant modifié.
 
 ### Comment tester
 `npm ci`, `npx jest src/catalogue tests/domaine`, puis `npm run verifier`.
 
 ### Résultats
-Types et lint (`npx expo lint --no-cache`) sans erreur, export Android et iOS réussi, **115 suites, 5 282 tests verts** (`--maxWorkers=2`). `expo-doctor` non lancé.
+Avant la revue (voir « Correction de B1 » pour les derniers). Types et lint (`npx expo lint --no-cache`) sans erreur, export Android et iOS réussi, **115 suites, 5 282 tests verts** (`--maxWorkers=2`). `expo-doctor` non lancé.
 
 Non vérifié sur appareil : aucun écran dans ce ticket, mais les tailles 2, 2,5 et 3 pouces apparaissent maintenant dans le filtre du catalogue. CI non exécutée.
 
@@ -185,3 +190,8 @@ Journal comparé aux `robots.txt` : aucune adresse interdite, aucune image, aucu
 
 ### Non vérifié
 Poids réels, plans et essais publiés en image, filtre sur appareil et CI.
+
+## Correction de B1 (2026-12-26)
+- **F2203.5 3550KV** : deux tableaux, `helice_rapprochee` et adresse de la D90 retirés ; courant toujours absent ; remarque du PO recopiée. Classes 3 et 3,5 pouces gardées. 1500 et 2850KV inchangés. Critères du PO remplis.
+- **Tests** : celui des 22 points est remplacé par un test qui refuse leur retour ; le test de la QA sur les essais proportionnels est actif. Avec une D90-3, le moteur donne maintenant « donnée manquante » et le temps de vol par le repli.
+- Résultats : 117 suites, 5 353 tests verts ; types, lint sans cache et export Android et iOS réussis. Non vérifié sur appareil.
