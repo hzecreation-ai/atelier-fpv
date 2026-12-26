@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : SAV-1, SAV-2, SAV-3
 - Dépend de : 019, 023, 030, 031, 032.
 - Branche : `feature/060-sauvegarde-visible`
-- Statut : **revue + QA verte** (2026-12-26) — **Non vérifié sur appareil** : essai avec le premier APK
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Dans une version diffusée, le pilote sauvegarde ses données et les importe sur un autre téléphone. Le porteur s'en sert dès le premier APK pour y faire passer ses données d'Expo Go (accord du porteur, 2026-12-26).
