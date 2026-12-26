@@ -5,6 +5,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { trierBatteries, type TriBatteries } from '@/domaine/batteries/liste';
 import { LigneBatterie, LigneIllisible } from '@/ui/batteries/LigneBatterie';
+import { lienBatterie, lienEtat } from '@/ui/batteries/navigation';
 import { OutilsListe } from '@/ui/batteries/OutilsListe';
 import { enregistrerTri, lireTri } from '@/ui/batteries/tri';
 import { useBatteries } from '@/ui/batteries/useBatteries';
@@ -17,7 +18,7 @@ import { Texte } from '@/ui/composants/Texte';
 import { ICONE_ONGLET } from '@/ui/onglets';
 import { ESPACES } from '@/ui/theme';
 
-/** « Mes batteries » (BAT-1, BAT-4, BAT-7). La fiche, « Scanner » et le menu arrivent avec 024b à 027. */
+/** « Mes batteries » (BAT-1, BAT-4, BAT-7). « Scanner » et le menu arrivent avec 025 à 027. */
 export default function Batteries() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -48,9 +49,9 @@ export default function Batteries() {
           keyExtractor={({ id }) => id}
           renderItem={({ item, index }) =>
             'colonne' in item ? (
-              <LigneIllisible batterie={item} maintenant={lues.lueLe} filet={index > 0} />
+              <LigneIllisible batterie={item} maintenant={lues.lueLe} filet={index > 0} onPress={() => router.push(lienEtat(item.id))} />
             ) : (
-              <LigneBatterie batterie={item} maintenant={lues.lueLe} filet={index > 0} />
+              <LigneBatterie batterie={item} maintenant={lues.lueLe} filet={index > 0} onPress={() => router.push(lienBatterie(item.id))} />
             )
           }
           extraData={lues.lueLe}

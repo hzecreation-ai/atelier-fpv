@@ -5,12 +5,14 @@
 import { z } from 'zod';
 
 import type { ModeleBatterie } from '@/batteries/ajout';
-import type { LectureBatteries } from '@/donnees/depots/batteries';
+import { estPeuPlausible } from '@/catalogue/verification';
+import type { BatterieAvecCycles, LectureBatteries } from '@/donnees/depots/batteries';
 import { debutPropose, numeroterSerie } from '@/domaine/batteries/numeros';
 import { CHIMIES_BATTERIE } from '@/domaine/modele/batterie';
 import { BATTERIES_PAR_AJOUT_MAX } from '@/domaine/parametres';
 
-import { ecrireJour, lireNombre } from '../nombres';
+import { ecrireJour, ecrirePrix, ecrireSaisie, lireNombre } from '../nombres';
+import type { Brouillon } from '../brouillon';
 import { LIMITES, lireMesure, lirePrix, vide, type Lecture } from '../pieces/saisie';
 
 /** Forme gardée dans un brouillon : la changer demande d'augmenter `VERSION` dans `brouillon.ts`. */
@@ -39,6 +41,32 @@ export function saisieDeDepart(batteries: LectureBatteries): Saisie {
   return { nombre: 1, numero, debut, s: '', capacite: '', chimie: null, nom: '', c: '', marque: '', achat: '', prix: '', poids: '' };
 }
 
+/** Valeurs d'une batterie enregistrée, telles que le pilote les taperait. */
+export function saisieDe({ numero, s, capacite_mah, chimie, nom, c, marque, date_achat, prix_centimes, poids_g }: BatterieAvecCycles): Saisie {
+  const nombre = (valeur: number | null) => (valeur === null ? '' : ecrireSaisie(valeur));
+  return {
+    nombre: 1,
+    numero,
+    debut: '',
+    s: nombre(s),
+    capacite: nombre(capacite_mah),
+    chimie,
+    nom: nom ?? '',
+    c: nombre(c),
+    marque: marque ?? '',
+    achat: date_achat ?? '',
+    prix: prix_centimes === null ? '' : ecrirePrix(prix_centimes),
+    poids: nombre(poids_g),
+  };
+}
+
+/** Brouillon d'une batterie qui a pu changer depuis (import) : seul ce que le pilote avait touché est gardé. */
+export function reprendreSaisie({ saisie, depart }: Brouillon<Saisie>, actuelle: Saisie): Saisie {
+  if (!depart) return saisie;
+  const touchees = Object.entries(saisie).filter(([champ, valeur]) => valeur !== depart[champ as keyof Saisie]);
+  return { ...actuelle, ...Object.fromEntries(touchees) };
+}
+
 /** Retirées et illisibles comprises : leur étiquette existe encore. */
 const toutes = ({ lignes, illisibles }: LectureBatteries) => [...lignes, ...illisibles.map((b) => ({ ...b, etat: null }))];
 const numerosDe = (batteries: LectureBatteries) => toutes(batteries).map(({ numero }) => numero);
@@ -54,6 +82,8 @@ type CleErreur =
 export interface Controle {
   /** Dans l'ordre de l'écran. */
   erreurs: readonly { champ: Champ; texte: CleErreur }[];
+  /** Valeurs acceptées mais peu plausibles : à signaler, sans bloquer. */
+  inhabituels: readonly Champ[];
   /** Numéros qui seront créés, exactement. */
   numeros: readonly string[];
   /** À n'enregistrer que sans erreur. */
@@ -85,7 +115,11 @@ export function controler(saisie: Saisie, batteries: LectureBatteries, maintenan
     ['prix', prix.erreur],
     ['poids', poids.erreur],
   ];
+  const inhabituels: Champ[] = [];
+  if (s.valeur !== undefined && estPeuPlausible('batterie', 's', s.valeur)) inhabituels.push('s');
+  if (capacite.valeur !== undefined && estPeuPlausible('batterie', 'capacite_mah', capacite.valeur)) inhabituels.push('capacite');
   return {
+    inhabituels,
     erreurs: textes.flatMap(([champ, texte]) => (texte ? [{ champ, texte }] : [])),
     numeros: seule ? [saisie.numero.trim()] : numeroterSerie(saisie.debut, saisie.nombre, numerosDe(batteries)),
     modele: {

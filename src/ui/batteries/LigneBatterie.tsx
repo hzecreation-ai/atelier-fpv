@@ -11,24 +11,21 @@ import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 import { ETATS, MentionChargee, MentionEtat, MentionIllisible, texteChargee } from '../composants/MentionEtat';
 import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
-import { formaterNombre, formaterUnite } from '../nombres';
-
-/** Nombre à lire et forme du pluriel. */
-const compter = (nombre: number) => ({ count: nombre, n: formaterNombre(nombre) });
+import { formaterNombre } from '../nombres';
+import { compter, ecrireCaracteristiques, lireCaracteristiques } from './caracteristiques';
 
 /**
  * « Batterie B-05, Bonne, Chargée aujourd'hui, Verte, 6 éléments, … » : tout ce que la ligne affiche, l'état et la
  * charge d'abord. Une partie absente disparaît avec sa virgule.
  */
-function lireBatterie(t: TFunction, { numero, nom, s, capacite_mah, c, nombre_cycles }: BatterieAvecCycles, etat: string, charge?: string) {
+function lireBatterie(t: TFunction, batterie: BatterieAvecCycles, etat: string, charge?: string) {
+  const { numero, nom, nombre_cycles } = batterie;
   return [
     t('bat.liste.ligne.a11y', { numero }),
     etat,
     charge,
     nom,
-    t('bat.liste.ligne.elements.a11y', compter(s)),
-    t('bat.liste.ligne.capacite.a11y', compter(capacite_mah)),
-    c !== null && t('bat.liste.ligne.taux.a11y', { n: formaterNombre(c) }),
+    lireCaracteristiques(t, batterie),
     t('bat.liste.ligne.cycles.a11y', compter(nombre_cycles)),
   ]
     .filter(Boolean)
@@ -39,29 +36,30 @@ interface Props {
   batterie: BatterieAvecCycles;
   maintenant: Date;
   filet: boolean;
+  onPress: () => void;
 }
 
 /** Une batterie : numéro, caractéristiques, état et charge à gauche ; cycles à droite, dessous si la police est agrandie. */
-export function LigneBatterie({ batterie, maintenant, filet }: Props) {
+export function LigneBatterie({ batterie, maintenant, filet, onPress }: Props) {
   const { t } = useTranslation();
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
-  const { numero, nom, s, capacite_mah, c, nombre_cycles } = batterie;
+  const { numero, nom, nombre_cycles } = batterie;
   const etat = `batterie_${batterie.etat}` as const;
   const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
   const cycles = formaterNombre(nombre_cycles);
   const mot = t('bat.liste.cycles', { count: nombre_cycles });
-  const caracteristiques = [`${s}S`, formaterUnite(capacite_mah, 'mAh'), c !== null && `${formaterNombre(c)}C`];
   return (
     <Rang
       haut
       filet={filet}
+      onPress={onPress}
       lecture={lireBatterie(t, batterie, t(ETATS[etat].cle), charge ? texteChargee(t, charge.jours) : undefined)}
       gauche={
         <>
           <Texte variante="valeur">{numero}</Texte>
           {nom !== null && <Texte numberOfLines={2}>{nom}</Texte>}
           <Texte variante="petit" couleur="texte2">
-            {caracteristiques.filter(Boolean).join(' · ')}
+            {ecrireCaracteristiques(batterie)}
           </Texte>
           <Mentions>
             <MentionEtat etat={etat} />
@@ -87,8 +85,8 @@ export function LigneBatterie({ batterie, maintenant, filet }: Props) {
   );
 }
 
-/** Batterie dont l'état ne se lit plus : encore chargée ou non, et qu'il faut la regarder. Rien d'autre n'est affirmé. */
-export function LigneIllisible({ batterie, maintenant, filet }: Omit<Props, 'batterie'> & { batterie: BatterieIllisible }) {
+/** Batterie dont l'état ne se lit plus : encore chargée ou non, et qu'il faut la regarder. Rien d'autre n'est affirmé ; un appui ouvre le choix de l'état. */
+export function LigneIllisible({ batterie, maintenant, filet, onPress }: Omit<Props, 'batterie'> & { batterie: BatterieIllisible }) {
   const { t } = useTranslation();
   const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
   const lecture = [
@@ -101,6 +99,7 @@ export function LigneIllisible({ batterie, maintenant, filet }: Omit<Props, 'bat
     <Rang
       haut
       filet={filet}
+      onPress={onPress}
       lecture={`${lecture.filter(Boolean).join(', ')}. ${texte}`}
       gauche={
         <>

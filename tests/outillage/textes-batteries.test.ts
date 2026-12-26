@@ -19,7 +19,17 @@ function aplatir(noeud: object, prefixe: string): [string, string][] {
 
 /** Textes sans consigne de sécurité ; ceux du 024a sont comparés à la maquette par `tests/i18n/textes-batteries.test.ts`. */
 const TEXTES_D_ECRAN = [
+  'bat.etat.changer',
+  'bat.etat.echec',
+  'bat.etat.echec_illisible',
+  'bat.etat.garder_gonflee',
+  'bat.etat.titre',
+  'bat.etat.titre_batterie',
   'bat.fiche.bouton_cycle',
+  'bat.fiche.caracteristiques',
+  'bat.fiche.cycles',
+  'bat.fiche.menu.a11y',
+  'bat.fiche.section',
   'bat.fiche.tension_repos',
   'bat.fiche.tension_repos.erreur',
   'bat.fiche.tension_repos.unite',
@@ -44,7 +54,19 @@ const TEXTES_D_ECRAN = [
   'bat.liste.tri.cycles',
   'bat.liste.tri.etat',
   'bat.liste.vide',
+  'bat.modifier',
+  'bat.modifier.numero_aide',
   'bat.rappel.canal',
+  'bat.scan.gonflee.lien',
+  'bat.supprimer',
+  'bat.supprimer.echec',
+  'bat.supprimer.question',
+  'bat.supprimer.refusee',
+  'bat.supprimer.refusee_aide',
+  'bat.supprimer.retirer',
+  // Consignes de sécurité d'`identite.md` §8, hors du tableau : comparées par `tests/i18n/textes-batteries.test.ts`.
+  'bat.scan.gonflee.resume',
+  'bat.scan.retiree.resume',
 ];
 /** Formulaire d'ajout : aucun de ses textes ne parle de sécurité. */
 const BLOCS_D_ECRAN = /^bat\.(ajout|chimie)\./;
@@ -55,7 +77,12 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   const tableau = [...section.matchAll(/^\| `(bat\.[^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(
     ([, cle, texte]) => [cle, texte.replace(/\{(\w+)\}/g, '{{$1}}')],
   );
-  expect(tableau).toHaveLength(27);
+  expect(tableau).toHaveLength(33);
   const textes = aplatir(fr.bat, 'bat').filter(([cle]) => !TEXTES_D_ECRAN.includes(cle) && !BLOCS_D_ECRAN.test(cle));
   expect(Object.fromEntries(textes)).toEqual(Object.fromEntries(tableau));
+});
+
+it('glossaire de la batterie gonflée = tableau §6.6', () => {
+  const [, texte] = /^\| `glossaire\.batterie_gonflee` \| [^|]* \| ([^|]*) \|\r?$/m.exec(readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8'))!;
+  expect(fr.glossaire.batterie_gonflee).toBe(texte);
 });

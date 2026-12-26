@@ -22,13 +22,23 @@ function tenter<T>(operation: () => T): T | undefined {
 
 const effacer = (cle: string) => tenter(() => Storage.removeItemSync(cle));
 
-/** Début de la clé de toute saisie de pièce, ajout ou modification. */
-const PREFIXE_PIECE = 'brouillon.piece.';
-const clesPieces = () => (tenter(() => Storage.getAllKeysSync()) ?? []).filter((cle) => cle.startsWith(PREFIXE_PIECE));
+const PREFIXE = 'brouillon.';
+/** Une clé par formulaire : l'ajout, ou l'élément modifié. */
+const PREFIXES = { batteries: `${PREFIXE}batterie.`, pieces: `${PREFIXE}piece.` } as const;
+const clesDe = (prefixe: string) => (tenter(() => Storage.getAllKeysSync()) ?? []).filter((cle) => cle.startsWith(prefixe));
 
-export const aBrouillonDePiece = () => clesPieces().length > 0;
-/** Après un import : la saisie peut porter sur une pièce qui n'existe plus. */
-export const effacerBrouillonsDePiece = () => clesPieces().forEach(effacer);
+export const cleBrouillonBatterie = (id: string) => PREFIXES.batteries + id;
+/** Après une suppression réussie. */
+export const effacerBrouillonBatterie = (id: string) => effacer(cleBrouillonBatterie(id));
+
+/** Saisies en cours, à annoncer avant un import. Un nouveau formulaire doit y ajouter sa sorte. */
+export type NombreBrouillons = Record<keyof typeof PREFIXES, number>;
+export const compterBrouillons = (): NombreBrouillons => ({
+  batteries: clesDe(PREFIXES.batteries).length,
+  pieces: clesDe(PREFIXES.pieces).length,
+});
+/** Après un import réussi : une saisie peut porter sur un élément qui n'existe plus. */
+export const effacerBrouillons = () => clesDe(PREFIXE).forEach(effacer);
 
 export interface Brouillon<S> {
   saisie: S;

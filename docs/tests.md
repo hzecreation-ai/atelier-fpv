@@ -153,6 +153,7 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/jeux/sauvegardeV1.ts` | résultat attendu de l'import d'un fichier v1, écrit sans le code de conversion |
 | `tests/sauvegarde/revue-robustesse.test.ts` | tests de la revue : 150 bases au hasard remplies en SQL direct (aller-retour, puis mêmes actions et mêmes rappels des deux côtés), chaque champ de chaque ligne avec 24 valeurs abîmées, 500 fichiers à plusieurs défauts (base relue après chaque import), panne à chaque étape de l'import, fichiers hostiles, valeurs figées de la version 1 (catégories, caractéristiques, rôles, styles, états) : **ne jamais en retirer** ; remarques I1 et M1 de la revue, corrigées par BUG-004 |
 | `tests/sauvegarde/etats-prudents.test.ts` | 031b : les 16 cas d'état par identifiant et par code de QR, deux batteries pour une, état illisible, gonflée dans le fichier, gonflée ou illisible disparue, historique, date de sauvegarde effacée, import répété, changement de dernière minute, panne à chaque étape, base illisible |
+| `tests/sauvegarde/historique-gonflee.test.ts` | BUG-020 : après un import, la question « a déjà été notée gonflée » reste posée ; date, ordre et absence de doublon de la trace, charge et cycles inchangés, panne. 024b, m1 : `changerEtat` rend la question sans rien écrire |
 | `tests/sauvegarde/comparaison.test.ts` | 031b : pertes nommées, cycles, chaque champ modifié un par un, photo, téléphone vide, aucune perte ou base illisible |
 | `tests/sauvegarde/comparaison-revue.test.ts` | revue du 031b : 1 200 imports au hasard comparés à la base avant et après (états, pertes, date), doublons contradictoires, retirée puis « Bonne », panne à chaque étape avec un état gardé |
 | `tests/sauvegarde/fichiers.test.ts` | ticket 031a, faux téléphone en mémoire : export préparé, partagé une ou plusieurs fois ou abandonné, puis relu et importé, limite en octets, délai avant effacement, pannes, choix annulé ou refusé, restes d'un arrêt brutal, une seule opération à la fois |
@@ -242,7 +243,14 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `src/domaine/batteries/numeros.test.ts` | complété : début de numéro proposé, numéro d'une batterie à l'état illisible |
 | `tests/donnees/charge.test.ts` | complété : une batterie illisible garde son numéro, son code, sa charge et ses cycles |
 | `tests/i18n/textes-batteries.test.ts` | textes d'écran mot pour mot : maquette 024 à 028 §8.3 et `identite.md` §8 |
-| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge (illisible comprise), lecture d'écran mot pour mot, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat choisie puis effacée, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée |
+| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge (illisible comprise), lecture d'écran mot pour mot, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat choisie puis effacée, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée; valeur inhabituelle signalée sans bloquer |
+
+### Fiche d'une batterie (ticket 024b)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/etats.test.ts` | complété : quand demander confirmation avant un changement d'état |
+| `src/ui/batteries/question.test.ts` | question coupée après sa première phrase, même si le numéro contient un point |
+| `tests/ui/fiche-batterie.test.tsx` | dans la vraie appli : fiche bonne, gonflée, retirée ; choix de l'état, confirmations, échec, rappels ; état illisible réparé ; modification, numéro, type, date effacée, brouillon ; suppression, refus ; version diffusée ; appuis rapides, panne au milieu de l'écriture, fenêtre qui défile; panne selon le choix tenté, message ramené à l'écran, gonflée encore chargée, refus propre à une gonflée |
 
 Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord un texte (la confirmation), puis lire.
 

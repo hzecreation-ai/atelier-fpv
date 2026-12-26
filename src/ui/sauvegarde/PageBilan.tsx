@@ -17,7 +17,7 @@ import type { Bilan } from './useImport';
 /** « Import terminé » : les nombres, puis seulement ce qui demande une action (maquettes 031 à 033, §4.4). */
 export function PageBilan({ bilan, onTermine }: { bilan: Bilan; onTermine: () => void }) {
   const { t } = useTranslation();
-  const { fichier, etats, photosPerdues, chargee } = bilan;
+  const { fichier, etats, infosGardees, photosPerdues, chargee } = bilan;
   const lignes = etats && lignesApres(etats, t);
   return (
     <Page sansOnglets titre={t('sauvegarde.apres.titre')}>
@@ -25,7 +25,7 @@ export function PageBilan({ bilan, onTermine }: { bilan: Bilan; onTermine: () =>
         {COMPTES.map((compte) => t(`sauvegarde.apres.compte.${compte}`, { count: fichier.fichier[compte] })).join(', ')}
       </Texte>
       {lignes && lignes.presentes.length > 0 && <Batteries lignes={lignes.presentes} />}
-      {etats && etats.gardes.length > 0 && <Texte>{t('sauvegarde.apres.refaire')}</Texte>}
+      {infosGardees && <Texte>{t('sauvegarde.apres.refaire')}</Texte>}
       {lignes && lignes.disparues.length > 0 && <Batteries lignes={lignes.disparues} />}
       <ManquesApres analyse={fichier.analyse} />
       {photosPerdues > 0 && <Texte>{t('sauvegarde.apres.photos', { count: photosPerdues })}</Texte>}

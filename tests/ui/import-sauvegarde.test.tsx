@@ -263,7 +263,7 @@ describe('confirmation', () => {
       'Batterie B-001',
       'Batterie B-12',
       remplir(perte.builds_one, { noms: 'Hibou' }),
-      perte.brouillon,
+      perte.brouillon_one,
       perte.autres,
     ];
     const affiches = screen.getAllByText(/./).map((e) => textePlein(e));
@@ -311,9 +311,26 @@ describe('confirmation', () => {
     mockStockage.set(BROUILLON, 'x');
     choisira();
     await choisirFichier();
-    expect(screen.getByText(perte.brouillon)).toBeTruthy();
+    expect(screen.getByText(perte.brouillon_one)).toBeTruthy();
     expect(screen.queryByText(perte.telephone_vide)).toBeNull();
     expect(screen.queryByRole('button', { name: imp.sauver_avant })).toBeNull();
+  });
+
+  it.each<[string, string[], string[]]>([
+    ['une batterie', ['batterie.ajout'], ['Ta saisie de batterie en cours']],
+    ['deux batteries', ['batterie.ajout', 'batterie.id-16'], ['Tes 2 saisies de batterie en cours']],
+    ['une de chaque', ['piece.ajout', 'batterie.ajout'], ['Ta saisie de batterie en cours', 'Ta saisie de pièce en cours']],
+    ['deux pièces', ['piece.ajout', 'piece.x'], ['Tes 2 saisies de pièce en cours']],
+  ])('saisies perdues, %s : textes exacts, batterie puis pièce, « Importer » seul ; « Fermer » les garde', async (_, cles, attendus) => {
+    cles.forEach((cle) => mockStockage.set(`brouillon.${cle}`, 'x'));
+    choisira();
+    await choisirFichier();
+    expect(screen.getAllByText(/en cours$/).map((e) => enEspacesSimples(textePlein(e)))).toEqual(attendus);
+    for (const texte of [perte.rien, perte.telephone_vide]) expect(screen.queryByText(texte)).toBeNull();
+    expect(screen.queryByRole('button', { name: imp.sauver_avant })).toBeNull();
+    await appuyer(commun.fermer);
+    await titre(textes.titre);
+    expect([...mockStockage.keys()].filter((cle) => cle.startsWith('brouillon.'))).toHaveLength(cles.length);
   });
 
   it('fichier sans aucune donnée, et daté du futur : dit avant le tableau', async () => {
@@ -445,6 +462,27 @@ describe('états de batterie', () => {
     choisira();
     await choisirFichier();
     expect(screen.getByText('Batterie B')).toBeTruthy();
+  });
+
+  it('trace « gonflée » d’ici seule : la phrase, aucune batterie nommée, date effacée ; avec un état gardé, une seule fois', async () => {
+    const trace = `INSERT INTO evenement_batterie (id, batterie_id, date, type, valeur) VALUES ('g', '${B.id}', '2026-12-10T09:00:00.000Z', 'etat', 'gonflee')`;
+    const muet = (etat: EtatBatterie) => avecEtat(etat, (d) => void (d.evenementsBatteries = d.evenementsBatteries.filter((e) => e.batterie_id !== B.id)));
+    await telephoneRempli(mettreEtat('retiree'), trace);
+    choisira(muet('retiree'));
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect(screen.getAllByText(apres.refaire)).toHaveLength(1);
+    expect(screen.queryByText(/^Batterie /)).toBeNull();
+    expect(await donnees.depots.reglages.lire('derniere_sauvegarde')).toBeNull();
+    await screen.unmount();
+
+    choisira(muet('bonne'));
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect(screen.getAllByText(apres.refaire)).toHaveLength(1);
+    expect(screen.getByText(remplir(apres.etat_autre, { nom, etat: bat.etat.bonne, avant: bat.etat.retiree }))).toBeTruthy();
   });
 
   it('retirée ici, « À surveiller » dans le fichier', async () => {
@@ -579,10 +617,19 @@ describe('import', () => {
     expect(await screen.findByText(/^Dernière sauvegarde : 25\s+décembre\s+2026/)).toBeTruthy();
   });
 
+  it('réussi : les brouillons de batterie sont effacés aussi (ADR 0013)', async () => {
+    mockStockage.set('brouillon.batterie.ajout', 'x').set('brouillon.batterie.id-16', 'x');
+    choisira();
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect([...mockStockage]).toEqual([]);
+  });
+
   it('en panne au milieu : base et brouillons d’avant ; « Réessayer » reprend le même fichier', async () => {
     await telephoneRempli();
     const avant = await contenuBase();
-    mockStockage.set(BROUILLON, 'x');
+    mockStockage.set(BROUILLON, 'x').set('brouillon.batterie.id-16', 'x');
     choisira((d) => retirerBatterie(d, B.id));
     await choisirFichier();
     await donnees.base.executerScript(
@@ -593,7 +640,7 @@ describe('import', () => {
     expect(screen.getByText(imp.echec)).toBeTruthy();
     expect(screen.queryByText(/disque plein/)).toBeNull();
     expect(await contenuBase()).toEqual(avant);
-    expect(mockStockage.has(BROUILLON)).toBe(true);
+    expect([mockStockage.has(BROUILLON), mockStockage.has('brouillon.batterie.id-16')]).toEqual([true, true]);
     expect(replanifierRappels).not.toHaveBeenCalled();
     await donnees.base.executerScript('DROP TRIGGER panne');
     const choix = telephone.choisir.mock.calls.length;

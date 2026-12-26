@@ -29,6 +29,8 @@ interface Props {
   brouillon?: Saisie;
   cleBrouillon: string;
   batteries: LectureBatteries;
+  /** Batterie déjà enregistrée à modifier ; absente : un ajout, d'une ou de plusieurs batteries. */
+  modifiee?: string;
   /** Enregistre et rend ce qu'il reste à faire ensuite ; une erreur garde la saisie. */
   onEnregistrer: (controle: Controle) => Promise<() => void>;
   onAbandon: () => void;
@@ -38,8 +40,8 @@ interface Props {
 const FACULTATIFS: readonly NomChamp[] = ['nom', 'c', 'marque', 'achat', 'prix', 'poids'];
 const UNITES = { s: 'S', capacite: 'mAh', prix: '€', poids: 'g' } as const;
 
-/** Ajout d'une batterie, ou d'une série de batteries identiques (maquette 024 à 028, §3). */
-export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnregistrer, onAbandon }: Props) {
+/** Ajout d'une batterie ou d'une série de batteries identiques, ou modification d'une seule (maquette 024 à 028, §3). */
+export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifiee: batterieId, onEnregistrer, onAbandon }: Props) {
   const { t } = useTranslation();
   const [saisie, setSaisie] = useState(brouillon ?? depart);
   const [ouverts, setOuverts] = useState<readonly NomChamp[]>([]);
@@ -61,7 +63,8 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
     controle.erreurs.filter(({ champ }) => tentative || champ === 'achat').map(({ champ, texte }) => [champ, t(texte)]),
   );
   const serie = saisie.nombre > 1;
-  const alerte = serie ? null : verifierNumero(saisie.numero, toutesLesBatteries(batteries));
+  const alerte = serie ? null : verifierNumero(saisie.numero, toutesLesBatteries(batteries), batterieId);
+  const renumerotee = batterieId !== undefined && saisie.numero.trim() !== depart.numero.trim();
   const changer = (changement: Partial<Saisie>) => setSaisie({ ...saisie, ...changement });
 
   const annuler = () => {
@@ -122,6 +125,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
       valeur={saisie[nom]}
       onChangeValeur={(valeur) => changer({ [nom]: valeur })}
       erreur={erreurs.get(nom)}
+      avertissement={controle.inhabituels.includes(nom) ? t('bat.ajout.valeur_inhabituelle') : undefined}
       actifAuDepart={touche === nom}
     />
   );
@@ -161,21 +165,23 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
     >
       <View>
         <Texte variante="titre" accessibilityRole="header">
-          {t('bat.ajout.titre')}
+          {t(batterieId === undefined ? 'bat.ajout.titre' : 'bat.fiche.caracteristiques')}
         </Texte>
         {brouillon && <Texte style={styles.note}>{t('perso.brouillon')}</Texte>}
 
-        <View style={styles.bloc}>
-          <Compteur
-            libelle={t('bat.ajout.nombre')}
-            valeur={saisie.nombre}
-            min={1}
-            max={BATTERIES_PAR_AJOUT_MAX}
-            onChange={(nombre) => changer({ nombre })}
-            lectureMoins={t('bat.ajout.moins.a11y')}
-            lecturePlus={t('bat.ajout.plus.a11y')}
-          />
-        </View>
+        {batterieId === undefined && (
+          <View style={styles.bloc}>
+            <Compteur
+              libelle={t('bat.ajout.nombre')}
+              valeur={saisie.nombre}
+              min={1}
+              max={BATTERIES_PAR_AJOUT_MAX}
+              onChange={(nombre) => changer({ nombre })}
+              lectureMoins={t('bat.ajout.moins.a11y')}
+              lecturePlus={t('bat.ajout.plus.a11y')}
+            />
+          </View>
+        )}
         {bloc(
           'numero',
           serie ? (
@@ -190,6 +196,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
               valeur={saisie.numero}
               onChangeValeur={(numero) => changer({ numero })}
               erreur={erreurs.get('numero')}
+              aide={renumerotee ? t('bat.modifier.numero_aide') : undefined}
               avertissement={alerte ? t(alerte.cle, alerte.valeurs) : undefined}
             />
           ),

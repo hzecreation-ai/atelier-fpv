@@ -63,12 +63,16 @@ describe.each([
     );
     const dates = (d: Donnees) => d.reglages.filter((r) => r.cle === 'derniere_sauvegarde').map((r) => r.valeur);
     expect(dates(attendu)).toEqual([reference.exporteLe]);
-    expect(dates(obtenu)).toEqual(apres === fichier ? [reference.exporteLe] : []);
+    // Gonflée ici : l'état gardé, ou sa trace (BUG-020), n'est pas dans le fichier.
+    expect(dates(obtenu)).toEqual(apres === fichier && ici !== 'gonflee' ? [reference.exporteLe] : []);
 
     if (apres === fichier) {
-      // État du fichier : rien d'ajouté ni de modifié.
+      // État du fichier : rien d'ajouté ni de modifié, sauf la trace d'un gonflement.
       expect(etats.gardes).toEqual([]);
-      expect(obtenu).toEqual(attendu);
+      const autres = (d: Donnees) => ({ ...d, reglages: [], evenementsBatteries: d.evenementsBatteries.filter((e) => e.valeur !== 'gonflee') });
+      expect(autres(obtenu)).toEqual(autres(attendu));
+      const traces = obtenu.evenementsBatteries.filter((e) => e.batterie_id === B.id && e.valeur === 'gonflee');
+      expect(traces).toHaveLength(ici === 'gonflee' || fichier === 'gonflee' ? 1 : 0);
       return;
     }
     expect(etats.gardes).toEqual([{ id: B.id, nom: B.numero, nomIci: B.numero, ici, fichier }]);
@@ -249,9 +253,31 @@ describe('lecture des états impossible', () => {
     const telephone = await creerTelephone(avecEtat('gonflee'));
     const analyse = avecEtat('bonne');
     telephone.enPanne(/FROM batterie/);
-    expect(await importer(telephone, analyse, { piloteAvertiBaseIllisible: true })).toEqual({ etats: null });
+    expect(await importer(telephone, analyse, { piloteAvertiBaseIllisible: true })).toEqual({
+      etats: null,
+      infosGardees: true,
+    });
     telephone.enPanne(null);
-    expect(await vider(telephone.base)).toEqual(await fichierSeul(analyse));
+    // L'historique d'ici, lui, se lisait : le gonflement reste dit.
+    const seul = await fichierSeul(analyse);
+    const apres = await vider(telephone.base);
+    const trace = { batterie_id: B.id, type: 'etat', valeur: 'gonflee' };
+    expect(apres.evenementsBatteries).toEqual([...seul.evenementsBatteries, expect.objectContaining(trace)]);
+    expect(apres.batteries).toEqual(seul.batteries);
+  });
+
+  it('historique illisible : échec par défaut ; pilote averti, l’état « Gonflée » est gardé', async () => {
+    const telephone = await creerTelephone(avecEtat('gonflee'));
+    const avant = await vider(telephone.base);
+    telephone.enPanne(/FROM evenement_batterie/);
+    await expect(importer(telephone, avecEtat('bonne'))).rejects.toThrow('base illisible');
+    telephone.enPanne(null);
+    expect(await vider(telephone.base)).toEqual(avant);
+    telephone.enPanne(/FROM evenement_batterie/);
+    const { etats } = await importer(telephone, avecEtat('bonne'), { piloteAvertiBaseIllisible: true });
+    expect(etats?.gardes).toHaveLength(1);
+    telephone.enPanne(null);
+    expect((await vider(telephone.base)).batteries[0].etat).toBe('gonflee');
   });
 
   it('pilote averti, mais base finalement lisible : la règle s’applique quand même', async () => {

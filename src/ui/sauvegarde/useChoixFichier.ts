@@ -7,7 +7,7 @@ import { compter, estVide } from '@/sauvegarde/comptes';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 import type { AnalyseValide } from '@/sauvegarde/import';
 
-import { aBrouillonDePiece } from '../brouillon';
+import { compterBrouillons } from '../brouillon';
 import type { FichierChoisi, FichierLu } from './fichierChoisi';
 
 /** Base illisible : `null`, le pilote en sera averti. */
@@ -30,7 +30,7 @@ async function comparer(analyse: AnalyseValide): Promise<FichierLu> {
     fichier: compter(donnees),
     vide: estVide(donnees),
     dateFuture: Date.parse(exporteLe) > Date.now(),
-    brouillon: aBrouillonDePiece(),
+    brouillons: compterBrouillons(),
   };
 }
 
