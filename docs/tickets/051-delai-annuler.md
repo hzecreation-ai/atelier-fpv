@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non (aucun écran nouveau) — US : socle, QUAD-3.
 - Dépend de : 026. **À faire avant le 022.** Si le 022 part avant, il demande le délai lui-même.
-- Statut : en revue. Demandé par le PO le 2026-12-26 (026, point B).
+- Statut : revue et QA vertes ; essai sur appareil à faire. Demandé par le PO le 2026-12-26 (026, point B).
 
 ## But
 Un double appui rapide ne doit pas défaire sans le dire ce que le pilote vient de faire, quand « Annuler » s'ouvre sous son doigt.
@@ -40,3 +40,21 @@ Essayé pendant le 026 : le délai par défaut fait échouer une vingtaine de te
 - Ajouté : `tests/ui/delai-annuler.test.tsx`, un cas par geste existant du tableau. « Cycle noté » est déjà dans `quads-cycles-revue.test.tsx`.
 - Critère du double appui reporté dans le 022. La photo du quad (021) aura le délai sans rien demander.
 - Contre-épreuve : délai retiré, confirmation fermée par l'appui trop tôt, délai trop long, heure reculée : un test échoue à chaque fois.
+
+## Revue + QA (2026-12-26, avec BUG-025, sur 9657054)
+**Verdict : vert.** Rien de bloquant ni d'important. **Non vérifié sur appareil** : le double appui sur « Retirer » reste à essayer sur le Galaxy.
+
+- **Test de la validation renommé** : accord avec la fiche, pas un affaiblissement. L'ancien vérifiait « immédiat », ce que ce ticket change. Le nouveau vérifie 999 ms, puis 1 000 ms, et échoue si le délai est retiré.
+- **Les 23 `passerDelaiAnnuler`** : relus un par un, ils ne cachent rien. Chacun précède seulement un « Annuler », une fois la confirmation affichée ; aucune vérification n'est retirée. Les minuteries n'avancent pas.
+- **Essayé** : appui à 999 ms puis 1 000 ms ; trop tôt, puis juste après ; deux messages qui se suivent (le second repart pour une seconde et n'annule que le sien), y compris dans la même milliseconde ; lecteur d'écran.
+- **Heure changée pendant la première seconde** : si elle avance, « Annuler » peut répondre plus tôt. Si elle recule de moins d'une seconde, l'attente atteint 2 s au plus. Sans gravité.
+
+### Mineur
+- Deux appuis reçus avant que l'écran se redessine lancent deux fois l'annulation. Vu seulement en forçant le cas dans un test ; déjà vrai avant ce ticket, et sans effet dans un build, où remettre deux fois donne le même résultat. À prévoir dans le 022, qui touche aussi l'historique.
+
+### Vérifications
+- Suite complète en trois parts : 188 suites, 7 715 tests verts. Types, lint, expo-doctor 20/20, export Android + iOS verts.
+- Contre-épreuves, toutes annulées : sans délai, heure reculée non gérée, délai non relancé au second message, hauteur du bouton non rendue au retour, hauteur gardée derrière. Un test échoue à chaque fois.
+- Critère en double retiré du 022.
+
+Test ajouté : `tests/ui/confirmation-revue.test.tsx` (15, avec BUG-025).
