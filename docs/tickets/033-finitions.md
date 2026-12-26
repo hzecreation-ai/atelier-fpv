@@ -237,6 +237,9 @@ Aucun.
 ### Contre-épreuves
 Six, toutes détectées, code restauré : écran retiré du registre, titre sans rôle, zone tactile à 40, texte secondaire trop pâle, icône lue, état qui ouvre un autre écran.
 
+### Tests
+Tests ciblés : 28 suites, 993 tests verts, dont 248 pour l'accessibilité (7 reproducteurs `it.failing`, essayés avec une correction temporaire : tous le signalent). Types et lint : 0 erreur. **Suite complète, export et `expo-doctor` non lancés.**
+
 ### Limites du contrôle automatique
 Jest ne calcule pas la mise en page : largeurs, écarts, chevauchements et mots coupés viennent des captures dans un navigateur, à refaire à la main. L'ordre de lecture et le retour du focus après une fenêtre ne sont vérifiés qu'au téléphone.
 
