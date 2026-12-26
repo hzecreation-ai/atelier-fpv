@@ -14,6 +14,12 @@ export function tailleHelice_mm(diametre_po: number): number {
   );
 }
 
+/** Taille exacte en mm, sans la ramener à une taille vendue. */
+export const tailleReelle_mm = (diametre_po: number): number => sansBruit(diametre_po * MM_PAR_POUCE);
+
+/** Taille réelle à écrire : au dixième de mm. */
+export const auDixieme = (taille_mm: number): number => Math.round(taille_mm * 10) / 10;
+
 export const enMm = (taille: number): Explication => ({ cle: 'cal.taille_helice.mm', parametres: { taille } });
 
 export const enPouces = (taille: number): Explication => ({ cle: 'cal.taille_helice.po', parametres: { taille } });
