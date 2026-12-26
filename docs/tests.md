@@ -506,6 +506,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/ui/quads.test.tsx` | vraie appli : validation (alertes, build vide, pièces introuvables, nom, date, double appui, pannes), fiche inchangée quand le catalogue ou le build change, pièces illisibles sans total, notes, renommer, date, suppression, liste, version diffusée, zones tactiles |
 | `tests/quads/supprimer-quad.test.ts` | suppression réelle, en base et dans une nouvelle sauvegarde ; cycles gardés sans quad ; une panne à chaque écriture n'efface rien |
 | `tests/i18n/textes-quads.test.ts` | textes `quad.*` du PO, mot pour mot |
+| `tests/ui/quads-revue.test.tsx` | revue : totaux de builds au hasard recalculés à part, fiche figée, export et import, gestes rapides, suppression pendant un renommage, pièce devenue illisible, noms et dates limites, 60 quads |
+| `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
+| `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 en `it.failing` |
 
 ### Scanner et cycles (ticket 026)
 | Fichier | Ce qui est vérifié |

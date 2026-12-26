@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : CAL-7, QUAD-1 (parent P2)
 - Dépend de : **020a** (build vers quad, sans écran, en développement), 015. « Voir les alertes » demande le 017.
-- Statut : en revue
+- Statut : revue et QA vertes ; essai sur appareil et accord du porteur à faire
 
 ## But
 Passer du projet au vrai quad sans ressaisir, puis retrouver ses pièces, son poids et son prix.
@@ -40,23 +40,23 @@ Ceux du §7 de la maquette, mot pour mot. Dans ce ticket, `quad.prix.manquant` s
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
-- [ ] Build avec des alertes rouges, build incomplet, build vide : la fiche se crée en un appui.
-- [ ] Le nombre de contrôles rouges, orange et non vérifiés est visible avant la création, sans dépliage. `cal.resume.ok` seulement si les 8 sont OK.
-- [ ] Une alerte : `quad.valider.alertes`. Aucune alerte mais du non vérifié : `quad.valider.non_verifie`. 8 OK : aucun des deux.
-- [ ] Deux pièces introuvables : les deux sont nommées, « Créer la fiche quad » ne crée rien. Une choisie, l'autre retirée : la fiche se crée sans tout recommencer.
-- [ ] ESC introuvable et FC avec ESC intégré : aucune fiche tant que l'ESC n'est pas réglé ; poids « Donnée manquante », aucun contrôle OK grâce à l'ESC de la carte.
-- [ ] Caméra introuvable et moteurs trop limités pour la batterie : l'alerte rouge reste comptée. Caméra introuvable et 8 contrôles OK : pas de `cal.resume.ok`. Batterie introuvable : le poids sans batterie reste affiché.
-- [ ] Panne pendant la création : aucun quad, aucune pièce, `commun.erreur_enregistrement`. Double appui : une seule fiche.
-- [ ] Corriger le poids d'un moteur dans le catalogue, puis supprimer le build : poids et prix de la fiche inchangés.
-- [ ] Exemple de la planche : 494,2 g sans batterie, 697,2 g avec ; moteurs et hélices comptent × 4.
-- [ ] Nom déjà pris : « (2) » proposé. Nom vide : `quad.nom_manquant`. Date future : refusée. Date effacée : « Date non renseignée ».
-- [ ] Poids d'une pièce inconnu : « Donnée manquante » et la pièce citée. Récepteur absent : cité « Non compté ».
-- [ ] Pièce illisible sur une fiche : la fiche et les autres pièces s'affichent, sans total de poids ni de prix.
-- [ ] Notes retrouvées après fermeture de l'appli.
-- [ ] Supprimer un quad lié à une batterie et à deux cycles : quad, pièces, historique et lien absents de la base et d'une nouvelle sauvegarde ; la batterie garde ses deux cycles, sans quad. Panne au milieu : rien n'est effacé.
-- [ ] Aucun rapport poussée/poids ni temps de vol dans l'onglet Atelier.
-- [ ] Erreur de lecture : `quad.erreur` et « Réessayer ». Aucun quad : `atelier.liste.vide` et « Voir mes builds ».
-- [ ] Une ligne de pièce est lue d'un bloc par le lecteur d'écran. Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Build avec des alertes rouges, build incomplet, build vide : la fiche se crée en un appui.
+- [x] Le nombre de contrôles rouges, orange et non vérifiés est visible avant la création, sans dépliage. `cal.resume.ok` seulement si les 8 sont OK.
+- [x] Une alerte : `quad.valider.alertes`. Aucune alerte mais du non vérifié : `quad.valider.non_verifie`. 8 OK : aucun des deux.
+- [x] Deux pièces introuvables : les deux sont nommées, « Créer la fiche quad » ne crée rien. Une choisie, l'autre retirée : la fiche se crée sans tout recommencer.
+- [x] ESC introuvable et FC avec ESC intégré : aucune fiche tant que l'ESC n'est pas réglé ; poids « Donnée manquante », aucun contrôle OK grâce à l'ESC de la carte.
+- [x] Caméra introuvable et moteurs trop limités pour la batterie : l'alerte rouge reste comptée. Caméra introuvable et 8 contrôles OK : pas de `cal.resume.ok`. Batterie introuvable : le poids sans batterie reste affiché.
+- [x] Panne pendant la création : aucun quad, aucune pièce, `commun.erreur_enregistrement`. Double appui : une seule fiche.
+- [x] Corriger le poids d'un moteur dans le catalogue, puis supprimer le build : poids et prix de la fiche inchangés.
+- [x] Exemple de la planche : 494,2 g sans batterie, 697,2 g avec ; moteurs et hélices comptent × 4.
+- [x] Nom déjà pris : « (2) » proposé. Nom vide : `quad.nom_manquant`. Date future : refusée. Date effacée : « Date non renseignée ».
+- [x] Poids d'une pièce inconnu : « Donnée manquante » et la pièce citée. Récepteur absent : cité « Non compté ».
+- [x] Pièce illisible sur une fiche : la fiche et les autres pièces s'affichent, sans total de poids ni de prix.
+- [x] Notes retrouvées après fermeture de l'appli.
+- [x] Supprimer un quad lié à une batterie et à deux cycles : quad, pièces, historique et lien absents de la base et d'une nouvelle sauvegarde ; la batterie garde ses deux cycles, sans quad. Panne au milieu : rien n'est effacé.
+- [x] Aucun rapport poussée/poids ni temps de vol dans l'onglet Atelier.
+- [x] Erreur de lecture : `quad.erreur` et « Réessayer ». Aucun quad : `atelier.liste.vide` et « Voir mes builds ».
+- [x] Une ligne de pièce est lue d'un bloc par le lecteur d'écran. Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Composer un build, le valider, retrouver la fiche dans l'atelier après redémarrage.
@@ -152,3 +152,29 @@ Tests : `tests/ui/quads-revue.test.tsx` (25, dont 4 échouent sur les défauts c
 5. **Trouvé en regardant les captures** : à 320, police × 2, la confirmation d'une pièce retirée cachait la moitié de « Créer la fiche quad ». Elle se pose maintenant au-dessus.
 
 **Vérifications** : 171 suites, 7 131 tests verts, dont les 4 qui échouaient ; types, lint, export Android + iOS verts. Contre-épreuves : 7 pour les réponses du PO, 7 pour ces corrections, un test échoue à chaque fois. Planches de terrain refaites à 412, 360, 320, et police × 2 à 412 et 320, avec mesure : seuls les noms des onglets (« Batteries », et « Atelier » à 320) dépassent à police × 2, comme avant ce ticket.
+
+## Revue + QA, seconde passe (2026-12-26, sur dc71dc2)
+**Verdict : vert.** Aucun défaut bloquant ou important. **Non vérifié sur appareil.**
+
+### Les quatre défauts sont corrigés
+Suppression pendant un renommage, pièce devenue illisible sous l'écran, date « hier », date avec une heure : les quatre tests qui échouaient passent, sans avoir été modifiés. Les réponses du PO sont appliquées, textes au mot près.
+
+### Réunion avec le 026
+- « Cycle noté » : « Annuler » ne répond qu'après une seconde. Ailleurs, il répond tout de suite.
+- Pièce retirée : lu « Annuler le retrait », visible 6 s même après « Annuler » du haut, et la pièce revient.
+- Quad créé à l'écran, choisi comme « Quad utilisé », puis supprimé : le cycle reste compté, sans quad. Supprimé pendant que la fiche batterie est ouverte : le choix échoue et le dit, le cycle reste.
+- Quad, pièces, batterie et cycle exportés puis importés dans une base vide : mêmes données, mêmes liens.
+
+### Mineur
+- **BUG-025** : au retour de « Choisir », la confirmation peut couvrir le haut de « Créer la fiche quad » s'il tient sur deux lignes. Le mécanisme est commun à l'appli : fiche à part, ne bloque pas le 020.
+
+### Vérifications
+- 185 suites, 7 690 tests verts, dont deux `it.failing` (défauts connus, BUG-025 compris) ; types, lint, expo-doctor 20/20, export Android + iOS verts.
+- Contre-épreuves, toutes annulées : délai ignoré, délai mis partout, lecture perdue, confirmation fermée en quittant, nom gardé après effacement, pièces non relues, « Voir les contrôles » malgré une alerte. Un test échoue à chaque fois.
+- Planches regardées : terrain à 412 et à 320 police × 2 (écrans), retrait en terrain à 320 police × 2 et en nuit à 412. Rien de coupé, sauf un nom long dans son champ de saisie, qui défile. Les autres planches n'ont pas été rouvertes.
+
+### Reste à faire
+- Galaxy S25 Ultra : les quatre critères ci-dessus, plus TalkBack, clavier et calendrier réels.
+- Porteur : « Annuler » en bleu dans la question de suppression, date en ligne, écran des notes, « Voir les contrôles ».
+
+Tests ajoutés : `tests/ui/quads-cycles-revue.test.tsx` (6, dont celui de BUG-025).
