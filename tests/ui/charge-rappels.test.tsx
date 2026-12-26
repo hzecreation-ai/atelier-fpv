@@ -283,6 +283,24 @@ describe('bouton de charge', () => {
     expect(prevues('stockage')).toHaveLength(0);
   });
 
+  it.each(['gonflee', 'retiree'] as const)('%s depuis « État », base illisible aussitôt après : les rappels en place ne comptent plus que l’autre (052)', async (etat) => {
+    const autre = await creer(undefined, ilYA(0));
+    const id = await creer(undefined, ilYA(0));
+    await ouvrirEcran(`/batteries/${id}`);
+    await waitFor(() => expect(prevues('stockage')[0]?.body).toMatch(/^2 batteries/));
+    await appuyer(/^État, /);
+    const choix = await screen.findByRole('radio', { name: bat.etat[etat] });
+    jest.spyOn(donnees.depots.batteries, 'lister').mockRejectedValue(new Error('base illisible'));
+    await fireEvent.press(choix);
+    await laisserFaire();
+    expect((await donnees.depots.batteries.lire(id))!.etat).toBe(etat);
+    expect(new Set(prevues('stockage').map(({ body }) => body))).toEqual(new Set([stockage.notif.une_sans_date]));
+    expect(prevues('stockage')).toHaveLength(7);
+    expect([...mockTelephone.prevues.values()].map(({ content }) => (content as { data?: unknown }).data)).toEqual(
+      Array.from({ length: 7 }, () => ({ batteries: [autre] })),
+    );
+  });
+
   it('suppression d’une batterie chargée : ses rappels partent', async () => {
     await ouvrirEcran(`/batteries/${await creer(undefined, ilYA(0))}`);
     await waitFor(() => expect(prevues('stockage')).toHaveLength(7));

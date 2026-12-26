@@ -313,6 +313,7 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
 | `tests/rappels/heure-hiver-revue.test.ts` | revue du 027b : passage à l'heure d'hiver, téléphone avancé puis corrigé, sans doublon |
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
+| `tests/rappels/ecartees.test.ts` | ticket 052 : batterie écartée retirée des anciens rappels avant de lire la base ; refus ou silence à chaque étape ; écriture en retard ; arrêt après chaque opération ; rappels sans liste ; import ; 840 gestes au hasard avec pannes et arrêts |
 
 Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
 

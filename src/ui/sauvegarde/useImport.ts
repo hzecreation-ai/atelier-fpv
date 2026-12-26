@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
-import { replanifierRappels } from '@/rappels';
+import { noterImport, replanifierRappels } from '@/rappels';
 import type { EtatsCompares } from '@/sauvegarde/etats';
 import { importerSauvegarde } from '@/sauvegarde/import';
 
@@ -41,17 +41,18 @@ async function remplacer(fichier: FichierLu): Promise<Bilan> {
   });
   // Après la réussite seulement, et même si la page a été fermée entre-temps.
   effacerBrouillons();
+  const gardes = new Map(etats?.gardes.map(({ id, ici }) => [id, ici]));
+  // État d'après l'import : celui de ce téléphone quand il est plus grave que celui du fichier.
+  const batteries = donnees.batteries.map(({ id, etat, chargee_depuis }) => ({ id, etat: gardes.get(id) ?? etat, chargee_depuis }));
+  noterImport(batteries);
   // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.
   void replanifierRappels().catch(() => {});
-  const gardes = new Map(etats?.gardes.map(({ id, ici }) => [id, ici]));
   return {
     fichier,
     etats,
     infosGardees,
     photosPerdues: cheminsPhotos.size,
-    chargee: donnees.batteries.some(
-      ({ id, etat, chargee_depuis }) => chargee_depuis !== null && (gardes.get(id) ?? etat) !== 'retiree',
-    ),
+    chargee: batteries.some(({ etat, chargee_depuis }) => chargee_depuis !== null && etat !== 'retiree'),
   };
 }
 

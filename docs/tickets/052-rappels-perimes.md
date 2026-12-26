@@ -2,7 +2,7 @@
 
 - Taille : M (S avant l'ajout de l'import et du nouvel ordre) — Écran : non — US : BAT-5 (parent P3)
 - Dépend de : 027b. **À terminer avant de donner l'appli à qui que ce soit d'autre que le porteur**, même un seul pilote, même par Expo Go. Ne bloque ni le 027b ni le 027c.
-- Statut : à faire. Demandé par le PO le 2026-12-26, revu le même jour après la réponse de l'architecte.
+- Statut : en revue (2026-12-26), **Non vérifié sur appareil**. Demandé par le PO le 2026-12-26, revu le même jour après la réponse de l'architecte.
 
 ## But
 Un ancien rappel de stockage ne doit plus compter une batterie devenue « Gonflée » ou « Retirée », même si la mise à jour des rappels échoue : la mettre en stockage passe par le chargeur.
@@ -63,7 +63,7 @@ Dans tous ces cas, si la mise à jour a échoué, l'échec est dit comme au 027b
 - Si la base est illisible aussi à cette ouverture, l'appli ne sait plus quelle batterie était écartée. L'ancien rappel peut sonner, et la liste, illisible elle aussi, n'affiche pas l'avertissement du 027b.
 - Un arrêt brutal juste après une correction peut, sur Android, rendre l'ancien texte.
 
-Accepté parce qu'il faut deux pannes de suite, et que garder une copie sur le disque ajouterait une donnée à tenir à jour. La seule protection qui reste alors est le texte du rappel lui-même : c'est la raison d'y ajouter « si elle n'est pas gonflée » (choix du porteur, en attente).
+Accepté parce qu'il faut deux pannes de suite, et que garder une copie sur le disque ajouterait une donnée à tenir à jour. La seule protection qui reste alors est le texte du rappel lui-même : c'est la raison d'y ajouter « si elle n'est pas gonflée » (choix du porteur, D37).
 
 ## Rappels planifiés avant ce ticket
 Le 052 passe avant toute diffusion : seuls les téléphones d'essai du porteur peuvent avoir des rappels sans liste. La règle 4 suffit, sans texte neutre à écrire, à deux conditions :
@@ -79,40 +79,40 @@ Aucun nouveau. Les textes « sans date » disent déjà « si elle n'est pas gon
 
 ### Vérifiés par des tests
 Correction :
-- [ ] B-03 et B-07 dans les mêmes rappels, B-03 passe « Gonflée », base illisible ensuite : tous les rappels de stockage en place comptent 1 batterie, sans durée, aux mêmes moments et avec les mêmes identifiants de rappel. Même chose pour « Retirée ».
-- [ ] La correction est faite **avant** la première lecture de la base : base qui ne répond pas, rappels déjà corrigés.
-- [ ] B-03 seule : plus aucun rappel de stockage.
-- [ ] Trois batteries, une écartée : le texte au pluriel compte 2.
-- [ ] Rappel fautif à l'heure déjà passée : annulé, jamais replanifié dans le passé ; les jours suivants sont corrigés.
-- [ ] Deux batteries écartées de suite, base toujours illisible : aucune des deux n'est comptée.
-- [ ] Batterie écartée pendant une mise à jour en cours : elle n'est pas oubliée quand celle-ci réussit.
-- [ ] Batterie redevenue « Bonne » avant l'étape 1 : rien n'est corrigé. Redevenue « Bonne » avant l'échec : aucun rappel annulé à cause d'elle à l'étape 3.
-- [ ] Délai illisible en base (panne de lecture) : mêmes résultats que base illisible.
+- [x] B-03 et B-07 dans les mêmes rappels, B-03 passe « Gonflée », base illisible ensuite : tous les rappels de stockage en place comptent 1 batterie, sans durée, aux mêmes moments et avec les mêmes identifiants de rappel. Même chose pour « Retirée ».
+- [x] La correction est faite **avant** la première lecture de la base : base qui ne répond pas, rappels déjà corrigés.
+- [x] B-03 seule : plus aucun rappel de stockage.
+- [x] Trois batteries, une écartée : le texte au pluriel compte 2.
+- [x] Rappel fautif à l'heure déjà passée : annulé, jamais replanifié dans le passé ; les jours suivants sont corrigés.
+- [x] Deux batteries écartées de suite, base toujours illisible : aucune des deux n'est comptée.
+- [x] Batterie écartée pendant une mise à jour en cours : elle n'est pas oubliée quand celle-ci réussit.
+- [x] Batterie redevenue « Bonne » avant l'étape 1 : rien n'est corrigé. Redevenue « Bonne » avant l'échec : aucun rappel annulé à cause d'elle à l'étape 3.
+- [x] Délai illisible en base (panne de lecture) : mêmes résultats que base illisible.
 
 Refus et pannes du téléphone :
-- [ ] Remplacement refusé, puis base illisible : le rappel est annulé. Annulation refusée aussi : l'avertissement du 027b est affiché.
-- [ ] Remplacement refusé, puis mise à jour réussie : rappels exacts, rien d'annulé à tort.
-- [ ] Le téléphone ne répond pas quand on lui demande ses rappels : rien n'est modifié, l'avertissement est affiché.
-- [ ] Écriture des étapes 1 et 3 qui aboutit en retard : une nouvelle mise à jour est lancée, comme pour l'étape 2.
-- [ ] Arrêt après chaque opération de l'étape 1 : chaque rappel est l'ancien ou le corrigé, aucun rappel à venir d'une bonne batterie n'est perdu.
+- [x] Remplacement refusé, puis base illisible : le rappel est annulé. Annulation refusée aussi : l'avertissement du 027b est affiché.
+- [x] Remplacement refusé, puis mise à jour réussie : rappels exacts, rien d'annulé à tort.
+- [x] Le téléphone ne répond pas quand on lui demande ses rappels : rien n'est modifié, l'avertissement est affiché.
+- [x] Écriture des étapes 1 et 3 qui aboutit en retard : une nouvelle mise à jour est lancée, comme pour l'étape 2.
+- [x] Arrêt après chaque opération de l'étape 1 : chaque rappel est l'ancien ou le corrigé, aucun rappel à venir d'une bonne batterie n'est perdu.
 
 Rappels sans liste :
-- [ ] Liste absente, vide ou mal formée : gardé si la mise à jour échoue sans batterie écartée ; annulé si elle échoue avec une batterie écartée ; réécrit avec sa liste si elle réussit.
+- [x] Liste absente, vide ou mal formée : gardé si la mise à jour échoue sans batterie écartée ; annulé si elle échoue avec une batterie écartée ; réécrit avec sa liste si elle réussit.
 
 Import, base illisible juste après :
-- [ ] Batterie gonflée ou retirée dans le fichier : elle n'est plus comptée.
-- [ ] Batterie gonflée sur ce téléphone et « Bonne » dans le fichier : l'état gardé vaut, elle n'est pas comptée.
-- [ ] Même code de QR, autre identifiant, gonflée dans le fichier : l'ancien identifiant n'est plus compté.
-- [ ] Bonne batterie de même identifiant : toujours comptée.
-- [ ] Batterie écartée avant l'import, « Bonne » après : plus écartée.
-- [ ] Import échoué : aucun rappel modifié.
+- [x] Batterie gonflée ou retirée dans le fichier : elle n'est plus comptée.
+- [x] Batterie gonflée sur ce téléphone et « Bonne » dans le fichier : l'état gardé vaut, elle n'est pas comptée.
+- [x] Même code de QR, autre identifiant, gonflée dans le fichier : l'ancien identifiant n'est plus compté.
+- [x] Bonne batterie de même identifiant : toujours comptée.
+- [x] Batterie écartée avant l'import, « Bonne » après : plus écartée.
+- [x] Import échoué : aucun rappel modifié.
 
 Reste :
-- [ ] Autorisation illisible (refus et absence de réponse), base lue : rappels périmés annulés, nouveaux planifiés, aucun avertissement d'échec. Avec un refus de planifier : avertissement.
-- [ ] Échec sans batterie écartée : tous les rappels en place sont gardés, comme avant.
-- [ ] Rappels des gonflées déjà en place : inchangés aux étapes 1 et 3.
-- [ ] Mise à jour réussie ensuite : rappels identiques à ceux d'une planification normale, sans doublon.
-- [ ] Aucun numéro ni nom de batterie dans la liste gardée.
+- [x] Autorisation illisible (refus et absence de réponse), base lue : rappels périmés annulés, nouveaux planifiés, aucun avertissement d'échec. Avec un refus de planifier : avertissement.
+- [x] Échec sans batterie écartée : tous les rappels en place sont gardés, comme avant.
+- [x] Rappels des gonflées déjà en place : inchangés aux étapes 1 et 3.
+- [x] Mise à jour réussie ensuite : rappels identiques à ceux d'une planification normale, sans doublon.
+- [x] Aucun numéro ni nom de batterie dans la liste gardée.
 - [ ] `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra
@@ -154,11 +154,33 @@ Une batterie ajoutée après l'import n'est donc pas écartée : la lecture pré
 - Import fait alors que la base de ce téléphone était illisible : aucun état gardé, celui du fichier vaut. Une gonflée notée « Bonne » dans le fichier redevient comptée, comme dans la base elle-même. Le 052 ne corrige pas ce cas ; le pilote a été averti avant l'import.
 
 **Tests à ajouter** :
-- [ ] Import, première mise à jour en échec après avoir écrit une partie des rappels, avec une batterie ajoutée et chargée depuis l'import : ni l'étape 3 ni la mise à jour suivante ne l'écarte.
-- [ ] Import pendant une mise à jour en cours : c'est la suivante qui écarte les identifiants disparus.
-- [ ] Liste du téléphone refusée à l'étape 1, rendue à l'étape 2 ou 3 : les identifiants disparus sont écartés à ce moment-là.
-- [ ] Batterie importée « Gonflée », remise « Bonne » avant la première lecture de la liste : pas écartée.
-- [ ] Téléphone muet à l'étape 2 : pas d'étape 3. Base muette : étape 3 faite.
+- [x] Import, première mise à jour en échec après avoir écrit une partie des rappels, avec une batterie ajoutée et chargée depuis l'import : ni l'étape 3 ni la mise à jour suivante ne l'écarte.
+- [x] Import pendant une mise à jour en cours : c'est la suivante qui écarte les identifiants disparus.
+- [x] Liste du téléphone refusée à l'étape 1, rendue à l'étape 2 ou 3 : les identifiants disparus sont écartés à ce moment-là.
+- [x] Batterie importée « Gonflée », remise « Bonne » avant la première lecture de la liste : pas écartée.
+- [x] Téléphone muet à l'étape 2 : pas d'étape 3. Base muette : étape 3 faite.
 
 ## Hors périmètre
 Règles et heures des rappels (010, 037), planifier le rappel d'une gonflée sans avoir lu la base, écran ouvert par la notification (027c), message immédiat d'échec après un import, bonne batterie supprimée que l'ancien rappel compte encore (nombre faux, sans danger).
+
+## Réalisation (2026-12-26)
+**Non vérifié sur appareil.** Aucun écran, texte ni bibliothèque ne change.
+
+- `src/rappels/ecartees.ts` : mémoire des batteries écartées et de l'import en attente.
+- `src/rappels/replanification.ts` : les trois étapes. `ErreurSansReponse` dit si c'est la base ou le téléphone.
+- `src/rappels/planificateurExpo.ts` : liste gardée dans `content.data`, contrôlée à la lecture.
+- `src/ui/batteries/enregistrerEtat.ts` et `src/ui/sauvegarde/useImport.ts` : appellent `noterEtat` et `noterImport`.
+
+Comment tester : `npm test -- tests/rappels charge-rappels import-sauvegarde`.
+
+### Ajouts à la fiche, à valider en revue
+La règle « aucun rappel ne conseille de stocker une gonflée » n'était pas tenue dans quatre cas :
+1. **Notifications coupées et rappel refusé par le téléphone** : ce n'est pas un échec (027a), mais l'ancien rappel restait et sonnait une fois l'autorisation rendue. L'étape 3 a lieu aussi dans ce cas.
+2. **Appli arrêtée avant l'étape 1, puis ouverture qui lit la base mais échoue ensuite** (délai illisible, rappel refusé) : la mémoire était vide. Les gonflées et les retirées lues en base sont maintenant écartées.
+3. **Même arrêt après un import** : jusqu'à la première réussite depuis l'ouverture, un identifiant compté et absent des « Bonne » et « À surveiller » de la base est écarté. Ensuite, une bonne batterie supprimée ne fait plus rien annuler.
+4. **Écriture abandonnée qui aboutit après une réussite** : tant qu'elle peut encore aboutir, les écartées ne sont pas oubliées, et l'import tient compte des batteries qu'elle contient.
+
+### Points d'attention pour la revue
+- Deux imports de suite, le second pendant la mise à jour du premier : seul le dernier est comparé, par la mise à jour suivante.
+- Batterie ajoutée et chargée juste après un import, alors qu'une mise à jour commencée avant l'import lit la base : elle peut être écartée à tort jusqu'à la réussite suivante. Un rappel perdu, jamais un mauvais conseil.
+- Le test `telephone.test.ts` « création du canal refusée » change d'attente : règle 8.
