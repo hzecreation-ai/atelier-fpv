@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : CAL-6 (parent P1)
 - Dépend de : 016. De préférence après 017 ; avant lui, la bande « Compatibilité » est absente et s'ajoute au 017.
-- Statut : en revue (défaut de la QA corrigé, 2026-12-26)
+- Statut : revue + QA verte (2026-12-26) ; reste l'essai sur le Galaxy et l'accord du porteur
 
 ## But
 Choisir entre deux builds en les lisant côte à côte, sur un écran étroit.
@@ -163,3 +163,23 @@ Contre-épreuve : neuf défauts, huit détectés, code rétabli. Réserve non lu
 **À relire** : « Non comptés… » est 4 points plus près de la qualité qu'avant, comme « À choisir » sous le prix.
 
 **Non vérifié sur appareil**, TalkBack compris.
+
+## Relecture de la correction (2026-12-26)
+
+**Verdict : vert.** Relu : `78e5517...3f65d43`. Suite lancée sur la réunion avec `develop` (catalogue .22). Les critères du PO sont tenus.
+
+| Contrôle | Résultat |
+|---|---|
+| Tests | 160 suites, 6 879 tests verts, dont 1 ajouté |
+| Types, lint, export Android + iOS | verts |
+
+- **Réserve présente si et seulement si les résultats montrent leur avis à côté d'un rapport** : le tirage au hasard (40 paires) change maintenant une pièce après la saisie, et compare les résultats, la comparaison et le résumé sous les pièces.
+- **« La garder »**, touché dans les résultats : la réserve quitte la comparaison, puis le résumé (test ajouté, il manquait).
+- **Lecture** : la réserve et « Non comptés… » une seule fois, avec le nom du build.
+- **Test au hasard** : attente du développeur plus stricte qu'avant, pas affaiblie.
+- **Planches** 412 et 320 × 2, nuit et terrain : ni coupure ni superposition.
+- **Contre-épreuves** : 3, chacune suivie d'un échec, code rétabli. Réserve absente de la comparaison, toujours là dans le résumé, écrite mais non lue.
+
+**Corrigé dans la passe** (commit séparé) : quand le poids tombait entre deux dixièmes, l'écran montrait « 403 g » et le lecteur d'écran disait « 402,9 grammes ». Il lit maintenant le nombre affiché. Défaut du 018, manqué à la première passe.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra, TalkBack, défilement de la liste retrouvé après « Builds ».
