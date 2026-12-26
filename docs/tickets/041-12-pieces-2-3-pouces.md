@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`
-- Statut : **premier lot en revue** (2026-12-26) : batteries, VTX et tailles des pièces déjà présentes. **Second lot en attente de lecture des sites** : hélices et châssis — **Non vérifié sur appareil**
+- Statut : **premier lot : revue + QA rouge** (2026-12-26), deux tailles à corriger : batteries, VTX et tailles des pièces déjà présentes. **Second lot en attente de lecture des sites** : hélices et châssis — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
@@ -147,3 +147,45 @@ La lecture a été refusée par le contrôle automatique de l'outil de travail a
 
 ### Résultats
 Le 2026-12-26, avec develop (BUG-019) : 135 suites, 6 019 tests verts ; types, lint et export Android et iPhone sans erreur. Comparé à develop : 25 ajouts, et seules les classes changent sur les 28 pièces existantes. Aucun essai sur appareil.
+
+## Revue + QA (2026-12-26)
+**Verdict : ROUGE.** Deux tailles viennent d'une phrase qui décrit une autre pièce. Tout le reste est conforme. Relu sur les copies de pages, aucun site contacté.
+
+### À corriger (important)
+**I1. BETAFPV A03 400mW : retirer `3po`.** « 3-5 inch Drones » est la colonne du **M02** dans le tableau de comparaison :
+
+| | A03 | M02 | M03 | A02 |
+|---|---|---|---|---|
+| Compatible Drones | Whoop & Toothpick Drones | 3-5 inch Drones | 65-85mm Whoop Drones | Whoop & Toothpick Drones |
+
+La page de l'A03 ne donne aucune taille en pouces, seulement des noms de quads (Beta85X/95X, X-Knight, TWIG, Pavo25, 30 et 35).
+**Le 041-17 est touché aussi** : le PO y a accepté 5 pouces, 65 et 75 mm pour l'A03 d'après ces mêmes cellules (65-85 mm est la colonne du M03). À lui redemander.
+
+**I2. Flywoo O4 Wide Air Unit Pro : retirer `2po`.** La phrase complète est « At 13g including the camera, it is made for 2-inch and smaller micro FPV drones ». Elle décrit la version normale (13 g). La Pro du catalogue pèse 19 g, avec coque et câble de 150 mm ; Rotorama la donne pour 5 pouces. La taille irait plutôt à `vtx-dji-o4-wide-air-unit` (13,3 g, 75 mm seulement aujourd'hui) : au PO de dire.
+
+Tests à changer en même temps : ces deux lignes sont figées dans `catalogue-2-3-pouces-041-12.test.ts`.
+
+### Vérifié
+- **25 pièces ajoutées** : S, capacité, taux continu, poids d'une seule batterie, LiPo ou LiHV, prise et marge conformes à leur copie, y compris les lots de 2 ou 3. Ape : 3,5 g, 5 V, « 2-3" ».
+- **28 pièces reclassées** : 26 citations retrouvées, hors menus, avis et produits voisins, et pour la bonne pièce. SuperX : la colonne « 2''- 5'' » est bien celle du Mono. 2 fausses : I1 et I2.
+- **Données** : seules les classes changent sur les 28 pièces ; rien de retiré, aucun doublon de marque et de nom, `versionCatalogue` inchangée.
+- **Voisines** : toutes au catalogue, même nombre de S, capacité et poids proches (voir m1).
+- **Calculs** : 24 batteries neuves avec tous les moteurs de 2 à 3 pouces et 7 tailles d'hélice (8 736 montages), comparées à une règle réécrite à part : aucun faux « ok » en éléments, KV, décharge, ESC ou entraxe ; rapport toujours « donnée manquante », temps de vol toujours « très approximatif ». Ape avec les 236 batteries : toujours une alerte.
+- **Filtre** : 2, 2,5 et 3 pouces sur le vrai catalogue, batteries et VTX.
+
+### Mineur
+- **m1.** Les Tattu 2S HV 650 et 750 sont « classées comme la Tattu R-Line 2S HV 550 », mais celle-ci est en 75 mm et 3 pouces, sans 2 ni 2,5. Le PO l'a décidé ainsi, avec la catégorie comme indice. Le filtre « 2 pouces » montre donc la 650 et pas la 550. Question au PO : ajouter 2 et 2,5 aux deux 550 ?
+- **m2.** L'ordre des classes varie d'une pièce à l'autre. Sans effet à l'écran.
+
+### Ajouté ou corrigé par la QA
+- Test « Ape jamais ok » : il ne pouvait pas échouer, car sans moteur rien n'est « ok ». Il exige maintenant une alerte, et couvre aussi un build avec moteur.
+- Quatre cas de filtre dans `tests/ui/catalogue.test.tsx`.
+- **Contre-épreuves**, 6 sur 6 en échec comme attendu puis annulées : poids du lot, voisine effacée, taille remise à 3,5 pouces, taux de pointe, Ape acceptant 26 V (vert avant la correction du test), filtre de taille désactivé.
+
+### Tests
+135 suites, 6 046 tests verts ; types, lint, export Android et iPhone et `expo-doctor` (20/20) sans erreur.
+
+### Non vérifié
+- Aucun essai sur appareil.
+- Pages en ligne : seules les copies du 2026-12-25 ont été lues.
+- Les 152 pièces sans copie rattachée, et les tailles écrites seulement dans des images.
