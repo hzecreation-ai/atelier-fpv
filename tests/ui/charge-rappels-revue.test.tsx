@@ -352,14 +352,24 @@ it('gestes au hasard, export et import compris : jamais une gonflée ni une reti
 
       const { lignes } = await donnees.depots.batteries.lister();
       const chargees = lignes.filter(({ chargee_depuis }) => chargee_depuis !== null);
-      const bonnes = chargees.filter(({ etat: e }) => e === 'bonne' || e === 'a_surveiller').length;
-      const gonflees = chargees.filter(({ etat: e }) => e === 'gonflee').length;
+      const rappelees = chargees.filter(({ etat: e }) => e === 'bonne' || e === 'a_surveiller');
+      const enflees = chargees.filter(({ etat: e }) => e === 'gonflee');
+      const [bonnes, gonflees] = [rappelees.length, enflees.length];
+      /** Sept jours de rappel : une batterie chargée bien après la première peut n'y être comptée qu'à la mise à jour suivante. */
+      const proches = (groupe: typeof chargees) => {
+        const charges = groupe.map(({ chargee_depuis }) => Date.parse(chargee_depuis!));
+        return Math.max(...charges) - Math.min(...charges) <= 5 * JOUR_MS;
+      };
       const nombre = ({ body }: { body: string }) => Number(/^\d+/.exec(body)![0]);
       const [auStockage, enGonflee] = [prevues('stockage'), prevues('gonflee')];
       expect(auStockage).toHaveLength(bonnes ? 7 : 0);
       expect(enGonflee).toHaveLength(gonflees ? 7 : 0);
-      if (bonnes) expect(Math.max(...auStockage.map(nombre))).toBe(bonnes);
-      if (gonflees) expect(Math.max(...enGonflee.map(nombre))).toBe(gonflees);
+      for (const [prevus, groupe] of [[auStockage, rappelees], [enGonflee, enflees]] as const) {
+        if (groupe.length === 0) continue;
+        const compte = Math.max(...prevus.map(nombre));
+        expect(compte).toBeLessThanOrEqual(groupe.length);
+        if (proches(groupe)) expect(compte).toBe(groupe.length);
+      }
       for (const { body } of enGonflee) expect(body).not.toMatch(/stockage|3,8/);
       const jours = [...mockTelephone.prevues.keys()].map((cle) => cle.slice(0, cle.indexOf('T')));
       expect(new Set(jours).size).toBe(jours.length);
