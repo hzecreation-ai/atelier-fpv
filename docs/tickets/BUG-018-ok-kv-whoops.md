@@ -27,6 +27,8 @@ La ligne 32 à 35 mm remplace l'attendu « ok » du BUG-016 pour les moteurs de 
 
 **C. Gros moteur avec une petite hélice** : « ok » gardé, il est vrai pour le KV.
 
+**D. Hélice de 31 à 35 mm en 2S ou 3S, KV très élevé** (ajout du PO, même jour) : orange au-dessus du seuil rouge des 40 mm pour la même tension, soit 17 500 KV en 2S et 13 800 en 3S. Sinon « non vérifié ». Jamais « ok », jamais rouge : aucun repère n'est publié, c'est une déduction. Origine : la QA du BUG-016 a vu qu'un moteur sans nombre de S publié (Flow 0702 29000KV) n'avait plus aucune alerte en 2S.
+
 Textes exacts : `docs/besoins.md` §7 bis.
 
 ## Critères
@@ -37,21 +39,26 @@ Textes exacts : `docs/besoins.md` §7 bis.
 - [x] 40 mm en 1S : 0702 Pro DB 23000KV et M0703 19000KV « non vérifié » ; EX0802 19000KV « ok ».
 - [x] 31 et 40 mm avec un 08xx ou plus gros, et toutes les tailles à partir de 1,9 pouce : inchangés.
 - [x] Aucun texte n'annonce un repère de 35 ou 45 mm.
+- [x] Flow 0702 29000KV et Flow 0802 27000KV, hélice de 31 ou 35 mm, en 2S et 3S : orange. 1,2 comme 1,22 pouce, 1,4 comme 1,38.
+- [x] 31 à 35 mm : 17 500 non vérifié et 17 501 orange en 2S ; 13 800 non vérifié et 13 801 orange en 3S.
+- [x] GTS V3 1002 14000KV et 1003 10000KV en 2S avec une 35 mm : « non vérifié ».
+- [x] Moteur annoncé 1S en 2S : le contrôle des éléments reste rouge.
+- [x] Seuils de la décision D lus sur la ligne des 40 mm.
 - [x] Tous les changements sur le catalogue sont listés ; aucune alerte ne disparaît.
 - [x] `besoins.md` §7 bis et `sources.md` à jour.
 
 ## Réalisation
 - `src/domaine/parametres.ts` : `taille_publiee_mm` dans `REPERES_KV`, et `PETIT_MOTEUR_KV`.
 - `src/domaine/compatibilite/electrique.ts` : `comparerKv` et `estTropPetit`.
-- `src/i18n/fr.json` : les cinq textes du PO, mot pour mot (vérifié par `textes-compatibilite.test.ts`).
+- `src/i18n/fr.json` : les six textes du PO, mot pour mot (vérifié par `textes-compatibilite.test.ts`).
 - Tests : `electrique.test.ts`, `catalogue-whoops-041-10.test.ts`, `textes-compatibilite.test.ts`.
-- **Tests existants modifiés**, car la règle change : bornes à 1,38 et 1,77 pouce, trois attendus « ok » du BUG-016, et 7 lignes sur 270 de `reference-avant-041-11.json` (KV de 1,38 pouce en 1S, de 1,77 et 1,8 pouce en 1S, 2S et 3S).
+- **Tests existants modifiés**, car la règle change : bornes à 1,38 et 1,77 pouce, trois attendus « ok » du BUG-016, le build témoin de 45 mm en 2S (`catalogue-builds.test.ts`), deux tests de revue du BUG-016 (`kv-whoops-revue.test.ts`) et 11 lignes sur 270 de `reference-avant-041-11.json` (KV de 1,2 pouce en 2S et 3S, de 1,38, 1,77 et 1,8 pouce en 1S, 2S et 3S).
 
 **Taille du moteur** : lue dans le champ `taille`, dont le schéma impose la forme (« 0702 »), pas dans le nom. Dans le catalogue, il manque à cinq moteurs, tous de 5 pouces. Dans « Mes pièces », il est facultatif : un 0702 saisi sans taille garde son « ok » avec une 40 mm.
 
 Comment tester : `npx jest src/domaine/compatibilite tests/domaine/catalogue-whoops tests/i18n/textes-compatibilite`.
 
-Résultats : RESULTATS.
+Résultats : 115 suites, 5 226 tests verts ; types, lint et export Android et iPhone sans erreur.
 
 ### Avant et après sur tout le catalogue
 174 moteurs, dont ceux du 041-9, avec 146 hélices, en 1S à 6S et 8S : 177 828 cas, catalogue 2026.12.17.
@@ -60,11 +67,12 @@ Résultats : RESULTATS.
 |---|---|---|
 | rouge | rouge | 15 276 (tous) |
 | orange | orange | 3 524 (tous) |
-| non vérifié | non vérifié | 129 042 (tous) |
+| non vérifié | non vérifié | 127 002 |
+| non vérifié | orange | 2 040 (décision D) |
 | ok | ok | 26 920 |
 | ok | non vérifié | 3 066 |
 
-Aucune alerte ne disparaît, aucune n'apparaît. Les 3 066 changements, par taille d'hélice :
+Aucune alerte ne disparaît, et aucun résultat ne devient « ok ». Les 3 066 « ok » retirés, par taille d'hélice :
 
 | Hélices | Batterie | Moteurs qui passent de « ok » à « non vérifié » |
 |---|---|---|
@@ -76,6 +84,10 @@ Aucune alerte ne disparaît, aucune n'apparaît. Les 3 066 changements, par tail
 
 - Liste A : VCI 0802 Pro 25666KV, 0702 Pro DB 27000 et 30000KV ; Happymodel SE0702 26000KV ; NewBeeDrone Flow 0802 27000KV et 0702 29000KV ; RCinPower GTS V3 0802 27000KV ; T-Motor M0802 27000KV ; BETAFPV 0802 Champion 2026 28000KV, 0702 II 30000KV, 0702 Racing 2026 30000KV.
 - Liste B : RCinPower GTS V3 1003 10000, 18000 et 22000KV, GTS V3 1002 14000, 19000 et 22000KV, GTS V3 0802 22000 et 25000KV, EVO 0802 25000KV ; GEPRC SPEEDX2 0803 11000KV, 0802 17000 et 22000KV, 1003 14800KV, 1002 18000 et 25000KV ; Sub250 M1 0803 19000KV, M2 1002 14000 et 21000KV ; iFlight XING NANO 0803 17000 et 22000KV, XING 1002 19000 et 22000KV ; T-Motor M1002 18000KV, M0703 19000KV, M0802 V2 22000KV, M0803 22000KV ; Happymodel EX0802 19000KV, RS0802 20000KV, EX1002 20000KV, SE0802 25000KV ; BETAFPV 1102 Freestyle 2026 21000KV, 0802 Freestyle 2026 22000KV, 0702 Freestyle 2026 25000KV, 0802 Racing 2026 25000KV ; VCI 0702 Pro DB 23000KV.
+
+Les 2 040 alertes orange ajoutées par la décision D touchent les 24 hélices de 31 et 35 mm. Le catalogue a 47 moteurs whoop :
+- **en 2S, 40 moteurs** : tous sauf RCinPower GTS V3 1003 10000KV et 1002 14000KV, Sub250 M2 1002 14000KV, GEPRC SPEEDX2 0803 11000KV, 1003 14800KV et 0802 17000KV, iFlight XING NANO 0803 17000KV ;
+- **en 3S, 45 moteurs** : tous sauf RCinPower GTS V3 1003 10000KV et GEPRC SPEEDX2 0803 11000KV.
 
 Le contrôle hélice et châssis ne change pas (tous les couples comparés).
 

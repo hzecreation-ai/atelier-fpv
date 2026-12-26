@@ -28,8 +28,10 @@ it('au centième de pouce, de 0,5 à 8 : seuls 1,4 et 1,8 changent de ligne par 
     const tailles = { mm: Math.round(po * 25.4), po };
     const ligne = REPERES_KV.find((r) => tailles[r.unite] >= r.diametre_min && tailles[r.unite] <= r.diametre_max);
     for (const s of [1, 2, 3, 4, 5, 6]) {
-      const min = ligne?.reperes.find((r) => r.s === s)?.kv_min;
-      if (controlerKv(build(HELICE(po), s, 1000)).message.parametres.min !== min) changees.add(po);
+      const repere = ligne?.reperes.find((r) => r.s === s);
+      const min = repere?.kv_min;
+      // Au-dessus du rouge, le message cite toujours la ligne de l'hélice (BUG-018).
+      if (controlerKv(build(HELICE(po), s, (repere?.kv_rouge ?? 0) + 1)).message.parametres.min !== min) changees.add(po);
     }
   }
   expect([...changees]).toEqual([1.4, 1.8]);
@@ -44,8 +46,8 @@ describe('hélice du pilote, du formulaire au contrôle', () => {
     });
 
   it.each([
-    [['1,4', '1,38'], [['ok', 35], ['orange', 35], ['non_verifie', 35], ['non_verifie', 35]]],
-    [['1,8', '1,77'], [['orange', 45], ['rouge', 45], ['ok', 45], ['rouge', 45]]],
+    [['1,4', '1,38'], [['non_verifie', 35], ['orange', 35], ['non_verifie', 35], ['orange', 35]]],
+    [['1,8', '1,77'], [['orange', 45], ['rouge', 45], ['non_verifie', 45], ['rouge', 45]]],
   ])('ajoutée en %j pouce : même résultat', async (textes, attendu) => {
     const { depots } = await creerDepotsDeTest();
     for (const texte of textes) {

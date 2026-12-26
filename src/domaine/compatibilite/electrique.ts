@@ -12,6 +12,7 @@ import {
   NIVEAUX_COMPATIBILITE,
   NOMBRE_MOTEURS,
   PETIT_MOTEUR_KV,
+  type RepereKv,
   REPERES_KV,
   TAILLES_WHOOP_MM,
   TENSION_NOMINALE_ELEMENT_V,
@@ -349,11 +350,7 @@ function comparerKv(build: BuildResolu): Verdict {
     ({ unite, diametre_min, diametre_max }) => diametres[unite] >= diametre_min && diametres[unite] <= diametre_max,
   );
   const repere = categorie?.reperes.find((r) => r.s === s);
-  if (!repere) {
-    return { niveau: 'non_verifie', message: message('cal.kv.non_verifie', { s }, { taille: [taille] }) };
-  }
-
-  const rendre = (niveau: Verdict['niveau'], cas: string, { kv_min, kv_max } = repere, voisine_mm?: number): Verdict => ({
+  const rendre = (niveau: Verdict['niveau'], cas: string, { kv_min, kv_max }: RepereKv, voisine_mm?: number): Verdict => ({
     niveau,
     message: message(
       `cal.kv.${cas}`,
@@ -361,6 +358,17 @@ function comparerKv(build: BuildResolu): Verdict {
       { taille: [taille], ...(voisine_mm ? { voisine: [enMm(voisine_mm)] } : {}) },
     ),
   });
+  // Taille de whoop publiée juste au-dessus : 31 mm avant 31, 40 mm de 31 à 39, aucune ensuite.
+  const plusGrande = REPERES_KV.find(({ taille_publiee_mm = 0 }) => taille_publiee_mm > diametre_mm);
+  const repereAuDessus = plusGrande?.reperes.find((r) => r.s === s);
+
+  if (!repere) {
+    // 31 à 35 mm en 2S et 3S : au-delà du rouge des 40 mm, une hélice plus petite ne compense plus (PO, BUG-018).
+    return repereAuDessus && kv > repereAuDessus.kv_rouge
+      ? rendre('orange', 'orange_sans_repere', repereAuDessus, plusGrande?.taille_publiee_mm)
+      : { niveau: 'non_verifie', message: message('cal.kv.non_verifie', { s }, { taille: [taille] }) };
+  }
+
   const niveau = kv > repere.kv_rouge ? 'rouge' : kv > repere.kv_max ? 'orange' : 'ok';
   const publiee_mm = categorie?.taille_publiee_mm;
 
@@ -369,15 +377,13 @@ function comparerKv(build: BuildResolu): Verdict {
     if (niveau !== 'ok') {
       return rendre(niveau, `${niveau}_plus_petite`, repere, publiee_mm);
     }
-    const plusGrande = REPERES_KV.find(({ taille_publiee_mm = 0 }) => taille_publiee_mm > diametre_mm);
-    const sonRepere = plusGrande?.reperes.find((r) => r.s === s);
-    return sonRepere && kv <= sonRepere.kv_max
-      ? rendre('ok', 'ok_plus_grande', sonRepere, plusGrande?.taille_publiee_mm)
+    return repereAuDessus && kv <= repereAuDessus.kv_max
+      ? rendre('ok', 'ok_plus_grande', repereAuDessus, plusGrande?.taille_publiee_mm)
       : rendre('non_verifie', 'non_verifie_plus_petite', repere, publiee_mm);
   }
   return niveau === 'ok' && estTropPetit(moteur?.caracteristiques.taille, diametre_mm)
-    ? rendre('non_verifie', 'non_verifie_petit_moteur')
-    : rendre(niveau, niveau);
+    ? rendre('non_verifie', 'non_verifie_petit_moteur', repere)
+    : rendre(niveau, niveau, repere);
 }
 
 /** Contrôle 8 : courant que la batterie annonce (capacité × C) et courant maximal des moteurs. */

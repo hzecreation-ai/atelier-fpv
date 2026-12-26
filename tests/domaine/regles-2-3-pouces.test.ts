@@ -12,7 +12,7 @@ import { i18n } from '@/i18n';
 import { quadTaille, resultatsTaillesActuelles } from '../jeux/tailles-actuelles';
 import avant from './reference-avant-041-11.json';
 
-// Seules lignes changées depuis (règles du PO) : KV de 1,8 pouce, lu 45 mm (BUG-016) ; KV de 1,38, 1,77 et 1,8 pouce (BUG-018).
+// Seules lignes changées depuis (règles du PO) : KV de 1,8 pouce, lu 45 mm (BUG-016) ; KV de 1,2, 1,38, 1,77 et 1,8 pouce (BUG-018).
 it('whoops, 3,5 pouces, 5 pouces et diamètre inconnu : mêmes résultats qu’avant ce lot', () => {
   expect(avant).toHaveLength(270);
   expect(resultatsTaillesActuelles()).toEqual(avant);

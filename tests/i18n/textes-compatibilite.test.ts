@@ -66,6 +66,7 @@ const BUILDS = {
   kv45: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 21000 } }),
   kv45Orange: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 27000 } }),
   kv45Rouge: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 36000 } }),
+  kv35En2S: buildCompatible({ helice: { diametre_po: 1.4 }, batterie: { s: 2 }, moteur: { kv: 27000 } }),
   kvPetitMoteur: buildCompatible({ helice: { diametre_po: 1.6 }, batterie: { s: 1 }, moteur: { kv: 23000, taille: '0702' } }),
 };
 
@@ -119,6 +120,9 @@ describe('messages des contrôles', () => {
       ['KV élevé pour des hélices de 45 mm en 1S : il dépasse déjà le repère courant des hélices de 40 mm, plus petites (20 000–25 000 KV)'],
       ['KV très élevé pour des hélices de 45 mm en 1S : il dépasse largement le repère courant des hélices de 40 mm, plus petites (20 000–25 000 KV)'],
     ]);
+    expect(textesDe('kv35En2S').find((t) => t.startsWith('KV très élevé pour du 2S.'))).toContain(
+      'Il n\'y a pas de repère publié pour des hélices de 35 mm en 2S, mais ton KV dépasse de plus de 25 % celui des hélices de 40 mm (12 000–14 000 KV).',
+    );
     expect(textesDe('kvPetitMoteur')).toContain(
       "Ton KV ne dépasse pas le repère courant pour des hélices de 40 mm en 1S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié.",
     );
@@ -138,8 +142,8 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
   const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
 
-  it('les 21 textes fixés sont tous trouvés', () => {
-    expect(textes).toHaveLength(21);
+  it('les 22 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(22);
   });
 
   it.each(textes)('%s : repris mot pour mot', (cle, texte) => {

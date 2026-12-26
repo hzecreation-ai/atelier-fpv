@@ -250,7 +250,7 @@ describe('contrôle 6 : KV', () => {
   });
 
   it('écrit la taille d’un whoop en mm, les autres en pouces', () => {
-    expect(controler(1.22, 2, 20000).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.mm', parametres: { taille: 31 } }] });
+    expect(controler(1.22, 2, 10000).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.mm', parametres: { taille: 31 } }] });
     expect(controler(5.1, 6, 1950).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.po', parametres: { taille: 5.1 } }] });
   });
 
@@ -273,9 +273,9 @@ describe('contrôle 6 : KV', () => {
     expect(controler(45.81 / 25.4, 1, 20000).niveau).toBe('non_verifie');
   });
 
-  it('1,8 pouce suit la ligne des 40 mm en 1S, 2S et 3S ; 1,4 pouce celle des 31 mm, sans repère en 2S', () => {
+  it('1,8 pouce suit la ligne des 40 mm en 1S, 2S et 3S ; 1,4 pouce celle des 31 mm en 1S', () => {
     expect([1, 2, 3, 4].map((s) => controler(1.8, s, 1000).message.parametres.min)).toEqual([20000, 12000, 8000, undefined]);
-    expect([1, 2, 3].map((s) => controler(1.4, s, 30000).message.parametres.min)).toEqual([23000, undefined, undefined]);
+    expect(controler(1.4, 1, 30000).message.parametres.min).toBe(23000);
   });
 
   // BUG-018 : le repère d'une hélice plus petite ne permet jamais « ok ». Bornes de 32 à 35 et de 41 à 45 mm comprises.
@@ -307,6 +307,27 @@ describe('contrôle 6 : KV', () => {
         expect(verdict.message.textes?.voisine).toEqual([{ cle: 'cal.taille_helice.mm', parametres: { taille: voisine } }]);
       }
     }
+  });
+
+  it('BUG-018, 31 à 35 mm en 2S et 3S : orange au-delà du rouge des 40 mm, sinon non vérifié ; jamais « ok » ni rouge', () => {
+    for (const diametre of [1.2, 1.22, 1.26, 1.38, 1.4]) {
+      for (const [s, seuil, min, max] of [[2, 17500, 12000, 14000], [3, 13800, 8000, 11000]]) {
+        expect([1000, max, seuil].map((kv) => controler(diametre, s, kv).message.cle)).toEqual(Array(3).fill('cal.kv.non_verifie'));
+        for (const kv of [seuil + 1, 36000, 90000]) {
+          expect(controler(diametre, s, kv)).toMatchObject({
+            niveau: 'orange',
+            message: {
+              cle: 'cal.kv.orange_sans_repere', parametres: { s, min, max },
+              textes: { voisine: [{ cle: 'cal.taille_helice.mm', parametres: { taille: 40 } }] },
+            },
+          });
+        }
+      }
+      // À partir de 4S, aucune hélice de whoop n'a de repère.
+      expect([4, 5, 6].map((s) => controler(diametre, s, 90000).niveau)).toEqual(Array(3).fill('non_verifie'));
+    }
+    // Sous 31 mm : la décision ne s'applique pas.
+    expect(controler(1.18, 2, 90000).message.cle).toBe('cal.kv.non_verifie');
   });
 
   it('BUG-018, moteur 06xx ou 07xx avec une hélice de 36 à 40 mm : jamais « ok », alertes gardées', () => {

@@ -115,12 +115,24 @@ it('BUG-018 : chaque moteur 06xx ou 07xx du catalogue a sa taille, sans laquelle
   expect(moteurs.filter((m) => !m.caracteristiques.taille).map((m) => m.id)).toEqual([]);
 });
 
-it('hélice de 35 mm en 2S, sans repère KV : un moteur annoncé 1S reste signalé par le contrôle des éléments', () => {
+it.each(['moteur-newbeedrone-flow-0702-29000kv', 'moteur-newbeedrone-flow-0802-27000kv'])(
+  'BUG-018, %s, sans nombre de S publié : orange en 2S avec une 31 ou une 35 mm, écrites des deux façons',
+  (moteur) => {
+    const helices = WHOOPS.filter((p): p is PieceCatalogueDe<'helice'> => p.categorie === 'helice')
+      .filter((h) => [1.2, 1.22, 1.38, 1.4].includes(h.caracteristiques.diametre_po ?? 0));
+    expect(new Set(helices.map((h) => h.caracteristiques.diametre_po)).size).toBe(4);
+    for (const { id } of helices) {
+      expect([id, niveauKv(moteur, id, 'batterie-tattu-2s-hv-300-75c')]).toEqual([id, 'orange']);
+    }
+  },
+);
+
+it('hélice de 35 mm en 2S, jamais « ok » : un moteur annoncé 1S reste en rouge au contrôle des éléments', () => {
   const moteurs = WHOOPS.filter((p): p is PieceCatalogueDe<'moteur'> => p.categorie === 'moteur' && p.caracteristiques.s_max === 1);
   expect(moteurs.length).toBeGreaterThan(20);
-  for (const { id } of moteurs) {
+  for (const { id, caracteristiques } of moteurs) {
     const { kv, elements } = niveaux(id, 'helice-gemfan-35mm-3', 'batterie-tattu-2s-hv-300-75c');
-    expect([id, kv, elements]).toEqual([id, 'non_verifie', 'rouge']);
+    expect([id, kv, elements]).toEqual([id, (caracteristiques.kv ?? 0) > 17500 ? 'orange' : 'non_verifie', 'rouge']);
   }
 });
 
