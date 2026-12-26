@@ -44,7 +44,7 @@ export default function Sauvegarde() {
 
   if (etape.nom === 'incomplet') {
     return (
-      <Page titre={t('sauvegarde.titre')} retour={<BoutonFermer onPress={() => quitter()} />}>
+      <Page key="incomplet" titre={t('sauvegarde.titre')} retour={<BoutonFermer onPress={() => quitter()} />}>
         <View style={styles.serre}>
           <MentionEtat etat="controle_orange" />
           <Texte>{t('sauvegarde.export.incomplet')}</Texte>
@@ -93,7 +93,7 @@ export default function Sauvegarde() {
 
 function Page({ titre, retour, children }: { titre: string; retour: ReactNode; children: ReactNode }) {
   return (
-    // `key` : chaque page commence en haut, sans garder le défilement de la précédente.
+    // `key` : chaque page commence en haut, sans garder le défilement de la précédente. Même titre : la clé est sur `Page`.
     <Ecran key={titre} retour={retour}>
       <View style={styles.page}>
         <Texte variante="titre" accessibilityRole="header">
