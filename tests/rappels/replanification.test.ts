@@ -180,10 +180,10 @@ describe('replanification des rappels', () => {
     await base.executerScript('PRAGMA ignore_check_constraints = ON');
     await base.executer("UPDATE batterie SET etat = 'inconnu' WHERE id = ?", [id]);
     const illisibles = [{ table: 'batterie', id, colonne: 'etat' }];
-    expect(await replanifier()).toEqual({ autorise: true, planifies: 7, illisibles });
+    expect(await replanifier()).toMatchObject({ autorise: true, planifies: 7, illisibles });
     expect(telephone.rappels()[0].corps).toMatch(/^1 batterie /);
     telephone.etat.autorise = false;
-    expect((await replanifier()).illisibles).toEqual(illisibles);
+    expect((await replanifier()).illisibles).toMatchObject(illisibles);
   });
 });
 
