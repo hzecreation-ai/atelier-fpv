@@ -5,14 +5,12 @@ import { noterCycle, retirerCycle } from '@/batteries/cycles';
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { LigneQuad } from '@/donnees/types';
+import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 
 import { useConfirmation } from '../Confirmation';
 import { vibrer } from '../vibrer';
 import { suivreRappels } from './enregistrerEtat';
 import type { PoigneeFacultatives } from './LignesFacultatives';
-
-/** Avec des gants, un appui en fait facilement deux. */
-const DELAI_APPUI_MS = 1000;
 
 export interface CycleOuvert {
   id: string;
@@ -37,7 +35,7 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
   /** Une seule écriture à la fois, et un seul appui par seconde ; un échec permet de réessayer aussitôt. */
   const unAppui = (geste: 'ajout' | 'retrait', operation: () => Promise<void>, echec: string) => {
     // Valeur absolue : l'heure du téléphone a pu reculer.
-    if (Math.abs(Date.now() - derniers.current[geste]) < DELAI_APPUI_MS) return;
+    if (Math.abs(Date.now() - derniers.current[geste]) < DELAI_DOUBLE_APPUI_MS) return;
     void ecrire(async () => {
       derniers.current[geste] = Date.now();
       try {
@@ -61,8 +59,10 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
     unAppui(
       'ajout',
       async () => {
-        // Ce qui est tapé va dans le cycle d'avant. Une valeur refusée s'affiche : rien ne se perd en silence.
-        if (facultatives.current && !(await facultatives.current.terminer())) {
+        // Ce qui est tapé va dans le cycle d'avant. Une valeur refusée ne retient pas le « +1 » : le pilote
+        // croirait son vol noté. La confirmation dit qu'elle est perdue.
+        const issue = await facultatives.current?.terminer({ malgreRefus: true });
+        if (issue === 'echec') {
           derniers.current.ajout = -Infinity;
           return;
         }
@@ -74,13 +74,17 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
         const quads = await depots.quads.lister().catch(() => []);
         await recharger();
         setNote({ id: cycle.id, n: cycle.n, quads });
-        confirmer(t(cycle.dechargee ? 'bat.fiche.cycle_note_plus_chargee' : 'bat.fiche.cycle_note', { n: cycle.n }), async () => {
+        const texte =
+          issue === 'refusee' && note
+            ? t(cycle.dechargee ? 'bat.fiche.cycle_note_refus_plus_chargee' : 'bat.fiche.cycle_note_refus', { n: cycle.n, precedent: note.n })
+            : t(cycle.dechargee ? 'bat.fiche.cycle_note_plus_chargee' : 'bat.fiche.cycle_note', { n: cycle.n });
+        confirmer(texte, async () => {
           try {
             await retirer(batterie.id, cycle.id);
           } catch {
             confirmer(t('bat.fiche.erreur_retrait'));
           }
-        });
+        }, DELAI_DOUBLE_APPUI_MS);
       },
       t('bat.fiche.erreur_cycle'),
     );

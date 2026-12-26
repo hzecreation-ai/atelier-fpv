@@ -156,6 +156,12 @@ export const DEBUT_NUMERO_BATTERIE = 'B-';
 /** Nombre maximal de batteries ajoutées en une fois [P] (BAT-1) : au-delà, on ajoute une autre série. */
 export const BATTERIES_PAR_AJOUT_MAX = 20;
 
+/**
+ * Un deuxième appui plus rapproché est ignoré [P] (BAT-3) : avec des gants, un appui en fait facilement deux.
+ * Vaut pour « +1 cycle », « -1 » et « Annuler » qui suit un cycle : il s'ouvre parfois sous le doigt.
+ */
+export const DELAI_DOUBLE_APPUI_MS = 1000;
+
 /** Tension au repos d'un élément la plus haute acceptée [P] (BAT-3) : au-dessus, c'est celle de toute la batterie. */
 export const TENSION_REPOS_ELEMENT_MAX_V = 4.5;
 

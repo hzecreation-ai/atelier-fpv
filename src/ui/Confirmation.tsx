@@ -20,11 +20,17 @@ interface Message {
   texte: string;
   annuler?: Annulation;
   ouvertLe: number;
+  /** « Annuler » ne répond pas avant ce délai. */
+  delaiAnnuler: number;
 }
+type Confirmer = (texte: string, annuler?: Annulation, delaiAnnuler?: number) => void;
 
-const Contexte = createContext<(texte: string, annuler?: Annulation) => void>(() => {});
+const Contexte = createContext<Confirmer>(() => {});
 
-/** `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5). */
+/**
+ * `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5).
+ * `delaiAnnuler`, en ms : à donner si le bandeau s'ouvre sous le doigt, un double appui annulerait ce qui vient d'être fait.
+ */
 export const useConfirmation = () => use(Contexte);
 
 const ContextePied = createContext<(hauteur: number) => void>(() => {});
@@ -37,8 +43,8 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [message, setMessage] = useState<Message | null>(null);
   const [hauteurPied, setHauteurPied] = useState(0);
-  const confirmer = useCallback((texte: string, annuler?: Annulation) => {
-    setMessage({ texte, annuler, ouvertLe: Date.now() });
+  const confirmer = useCallback<Confirmer>((texte, annuler, delaiAnnuler = 0) => {
+    setMessage({ texte, annuler, ouvertLe: Date.now(), delaiAnnuler });
   }, []);
 
   const annuler = async (operation: Annulation) => {
@@ -46,7 +52,7 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
     try {
       await operation();
     } catch {
-      setMessage({ texte: t('commun.erreur_enregistrement'), ouvertLe: Date.now() });
+      setMessage({ texte: t('commun.erreur_enregistrement'), ouvertLe: Date.now(), delaiAnnuler: 0 });
     }
   };
 
@@ -75,7 +81,7 @@ interface PropsBandeau {
   onFermer: () => void;
 }
 
-function Bandeau({ message: { texte, annuler, ouvertLe }, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
+function Bandeau({ message: { texte, annuler, ouvertLe, delaiAnnuler }, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { t } = useTranslation();
   const bandeau = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
@@ -124,7 +130,10 @@ function Bandeau({ message: { texte, annuler, ouvertLe }, hauteurPied, onAnnuler
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('commun.annuler')}
-          onPress={() => onAnnuler(annuler)}
+          onPress={() => {
+            // Valeur absolue : l'heure du téléphone a pu reculer.
+            if (Math.abs(Date.now() - ouvertLe) >= delaiAnnuler) onAnnuler(annuler);
+          }}
           style={bandeau.annuler}
         >
           <Texte fort couleur="fond" style={bandeau.souligne}>
@@ -151,13 +160,13 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       // Sans « Annuler », le texte seul est moins haut que la bande.
       alignContent: 'center',
       justifyContent: 'space-between',
-      columnGap: ESPACES.esp2,
       padding: ESPACES.esp1,
       paddingLeft: ESPACES.esp4,
       backgroundColor: couleurs.texte,
       borderRadius: RAYONS.commande,
     },
-    texte: { flexShrink: 1 },
+    // Avec la marge de la bande, autant à droite qu'à gauche.
+    texte: { flexShrink: 1, marginRight: ESPACES.esp3, paddingVertical: ESPACES.esp2 },
     annuler: {
       minWidth: HAUTEURS.zoneTactile * 2,
       // À droite, même seul sur sa ligne ; le mot agrandi ne touche pas le bord.

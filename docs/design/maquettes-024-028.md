@@ -358,10 +358,13 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.fiche.cycle_retire` | après « -1 » | Cycle retiré |
 | `bat.fiche.cycle_retire_chargee` | même endroit | Cycle retiré. La batterie est de nouveau marquée chargée. |
 | `bat.fiche.moins_un.aucun` | « -1 » désactivé | Aucun cycle à retirer. |
-| `bat.fiche.erreur_retrait` | confirmation, échec de « -1 » ou « Annuler » (proposé au 026, à relire par le PO) | Le cycle n'a pas été retiré. Réessaie. |
-| `bat.fiche.dernier_cycle_aujourdhui` / `.dernier_cycle_hier` | sous le compteur, comme la planche (proposé au 026, à relire par le PO) | Dernier cycle : aujourd'hui, {heure} / Dernier cycle : hier, {heure} |
-| `bat.fiche.duree.minutes` / `.secondes` | champs de la durée (proposé au 026, à relire par le PO) | Minutes / Secondes |
-| `bat.fiche.duree.erreur` | sous la durée (proposé au 026, à relire par le PO) | Entre une durée en nombres entiers, plus grande que 0, avec 59 secondes au plus. |
+| `bat.fiche.erreur_retrait` | confirmation, échec de « -1 » ou « Annuler » (PO, 2026-12-26) | Le cycle n'a pas été retiré. Réessaie. |
+| `bat.fiche.cycle_note_refus` | confirmation du « +1 cycle », durée ou tension refusée au cycle d'avant (PO, 2026-12-26) | Cycle {n} noté. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
+| `bat.fiche.cycle_note_refus_plus_chargee` | la même, si la batterie était marquée « chargée » (PO, 2026-12-26) | Cycle {n} noté. La batterie n'est plus marquée chargée. Au cycle {precedent}, la valeur refusée n'a pas été enregistrée. |
+| `bat.fiche.quad.aucun` | en tête de la liste des quads (PO, 2026-12-26) | Aucun |
+| `bat.fiche.dernier_cycle_aujourdhui` / `.dernier_cycle_hier` | sous le compteur, comme la planche (PO, 2026-12-26) | Dernier cycle : aujourd'hui, {heure} / Dernier cycle : hier, {heure} |
+| `bat.fiche.duree.minutes` / `.secondes` | champs de la durée (PO, 2026-12-26) | Minutes / Secondes |
+| `bat.fiche.duree.erreur` | sous la durée (PO, 2026-12-26) | Entre une durée en nombres entiers, plus grande que 0, avec 59 secondes au plus. |
 
 **Charge et rappel (027)**
 

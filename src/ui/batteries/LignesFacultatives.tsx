@@ -14,12 +14,16 @@ import { RangFerme } from '../composants/RangFerme';
 import { Texte } from '../composants/Texte';
 import { controlerFacultatifs, SAISIE_VIDE, type ChampFacultatif, type SaisieFacultative } from './facultatifs';
 
+/** `echec` : une valeur valable n'a pas pu être écrite. Il l'emporte sur `refusee`. */
+export type IssueFacultatives = 'fait' | 'refusee' | 'echec';
+
 export interface PoigneeFacultatives {
   /**
-   * À appeler avant de quitter la fiche : enregistre ce qui est tapé. Rend `false` si une valeur est refusée ou
-   * si l'enregistrement échoue ; le message est alors affiché et la fiche doit rester ouverte.
+   * Enregistre ce qui est tapé et valable, avant de quitter la fiche ou de noter un autre cycle. Si tout n'est pas
+   * `fait`, le message est affiché et amené à l'écran ; `malgreRefus` : une valeur refusée n'est pas montrée,
+   * l'appelant le dit lui-même.
    */
-  terminer: () => Promise<boolean>;
+  terminer: (options?: { malgreRefus?: boolean }) => Promise<IssueFacultatives>;
 }
 
 interface Props {
@@ -72,24 +76,25 @@ export function LignesFacultatives({ ref, cycle, quads, onMontrer }: Props) {
     });
     return file.current;
   };
-  const tout = quad === undefined ? details : { ...details, quad_id: quad };
+  const tout = { ...details, quad_id: quad ?? null };
   const finir = (champ: ChampFacultatif) => {
     setFinis((avant) => (avant.includes(champ) ? avant : [...avant, champ]));
     void ecrire(tout);
   };
 
-  const terminer = async () => {
-    setFinis(['duree', 'tension']);
+  const terminer: PoigneeFacultatives['terminer'] = async ({ malgreRefus = false } = {}) => {
+    if (!malgreRefus) setFinis(['duree', 'tension']);
     const enregistre = await ecrire(tout);
     const refuse = (['duree', 'tension'] as const).find((champ) => erreurs[champ]);
-    if (refuse) {
+    if (refuse && !malgreRefus) {
       onMontrer((positions.current.section ?? 0) + (positions.current[refuse] ?? 0));
       AccessibilityInfo.announceForAccessibility(t(erreurs[refuse]!));
     } else if (!enregistre) {
       onMontrer(positions.current.section ?? 0);
       AccessibilityInfo.announceForAccessibility(t('commun.erreur_enregistrement'));
     }
-    return enregistre && !refuse;
+    if (!enregistre) return 'echec';
+    return refuse ? 'refusee' : 'fait';
   };
   useImperativeHandle(ref, () => ({ terminer }));
   // Le téléphone peut fermer l'appli en arrière-plan sans prévenir.
@@ -120,16 +125,16 @@ export function LignesFacultatives({ ref, cycle, quads, onMontrer }: Props) {
           />
           {ouverts.includes('quad') && (
             <View accessibilityRole="radiogroup">
-              {quads.map(({ id, nom }) => (
+              {[{ id: undefined, nom: t('bat.fiche.quad.aucun') }, ...quads].map(({ id, nom }) => (
                 <LigneChoix
-                  key={id}
+                  key={id ?? 'aucun'}
                   filet
                   libelle={nom}
                   choisie={id === quad}
                   onPress={() => {
                     setQuad(id);
                     fermer('quad');
-                    void ecrire({ quad_id: id });
+                    void ecrire({ quad_id: id ?? null });
                   }}
                 />
               ))}

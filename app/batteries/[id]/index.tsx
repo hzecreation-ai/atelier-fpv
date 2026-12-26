@@ -7,6 +7,7 @@ import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { fuseauDuTelephone } from '@/domaine/batteries/fuseau';
 import { dureeDeCharge } from '@/domaine/batteries/liste';
+import { couperAuMilieu, estCoupe } from '@/qr/numero';
 import { BlocCycles } from '@/ui/batteries/BlocCycles';
 import { BlocEtat } from '@/ui/batteries/BlocEtat';
 import { ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
@@ -29,7 +30,7 @@ import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
-import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE } from '@/ui/theme';
+import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
 /** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. Le bouton de charge arrive avec 027, la résistance avec 028. */
@@ -55,9 +56,9 @@ export default function FicheBatterie() {
     if (!facultatives.current) return partir();
     if (enDepart.current) return;
     enDepart.current = true;
-    void facultatives.current.terminer().then((termine) => {
+    void facultatives.current.terminer().then((issue) => {
       enDepart.current = false;
-      if (termine && encoreOuvert()) partir();
+      if (issue === 'fait' && encoreOuvert()) partir();
     });
   };
   useEffect(() => {
@@ -175,7 +176,8 @@ interface PropsContenu {
 
 function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrir, children }: PropsContenu) {
   const { t } = useTranslation();
-  const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
+  const { width, fontScale } = useWindowDimensions();
+  const agrandie = fontScale >= POLICE_AGRANDIE;
   const { id, numero, nom, etat, chimie } = batterie;
   const charge = dureeDeCharge(batterie.chargee_depuis, maintenant, fuseauDuTelephone);
   const aEcarter = etat === 'gonflee' || etat === 'retiree';
@@ -191,6 +193,9 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
   );
   // Police agrandie : « +1 cycle » doit être visible sans défiler, le nom et les caractéristiques passent dessous.
   const dessous = agrandie && !aEcarter;
+  // Un numéro sur plusieurs lignes le repousserait aussi. Gonflée ou retirée : entier, aucun doute sur laquelle.
+  const place = (width - 2 * MARGE_ECRAN) / (TYPOGRAPHIE.titre.fontSize * fontScale);
+  const coupe = dessous && estCoupe(numero, place);
   return (
     <>
       {/* Avant le numéro, à l'écran comme au lecteur d'écran. */}
@@ -203,8 +208,13 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
       <View style={styles.entete}>
         <View style={[styles.identite, agrandie && styles.empile]}>
           <View style={!agrandie && styles.noms}>
-            <Texte variante="titre" accessibilityRole="header">
-              {numero}
+            <Texte
+              variante="titre"
+              accessibilityRole="header"
+              accessibilityLabel={numero}
+              {...(dessous && { numberOfLines: 1, ellipsizeMode: 'middle' })}
+            >
+              {coupe ? couperAuMilieu(numero, place) : numero}
             </Texte>
             {!dessous && description}
           </View>
@@ -218,7 +228,17 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
         {charge && etat === 'gonflee' && <Texte>{t('bat.fiche.charge_gonflee.aide')}</Texte>}
       </View>
       <BlocCycles batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle} />
-      {dessous && <View>{description}</View>}
+      {dessous && (
+        <View>
+          {coupe && (
+            // Déjà lu en entier en haut par le lecteur d'écran.
+            <Texte fort importantForAccessibility="no" accessibilityElementsHidden>
+              {numero}
+            </Texte>
+          )}
+          {description}
+        </View>
+      )}
       {children}
       <View>
         <Texte variante="petit" couleur="texte2" accessibilityRole="header">

@@ -100,6 +100,7 @@ describe('« +1 cycle »', () => {
     expect(screen.getByRole('header', { name: texte(fiche.cycle_facultatif, 43) })).toBeTruthy();
     expect(mockVibrer).toHaveBeenCalledTimes(1);
 
+    passer(1000);
     await appuyer(retour === 'Annuler' ? commun.annuler : MOINS);
     expect(await screen.findByText(fiche.cycle_retire_chargee)).toBeTruthy();
     expect(screen.getByLabelText('42 cycles')).toBeTruthy();
@@ -125,6 +126,22 @@ describe('« +1 cycle »', () => {
     await appuyer(PLUS);
     expect(await screen.findByText(texte(fiche.cycle_note, 2))).toBeTruthy();
     expect((await lire(id)).nombre_cycles).toBe(2);
+  });
+
+  it('double appui à l’endroit d’« Annuler » : le cycle et la confirmation restent ; après une seconde, « Annuler » marche', async () => {
+    const id = await creer();
+    await ouvrir(id);
+    await appuyer(PLUS);
+    await screen.findByText(texte(fiche.cycle_note, 1));
+    passer(999);
+    await appuyer(commun.annuler);
+    await laisserEcrire();
+    expect(screen.getByText(texte(fiche.cycle_note, 1))).toBeTruthy();
+    expect((await lire(id)).nombre_cycles).toBe(1);
+    passer(1);
+    await appuyer(commun.annuler);
+    expect(await screen.findByText(fiche.cycle_retire)).toBeTruthy();
+    expect((await lire(id)).nombre_cycles).toBe(0);
   });
 
   it('heure du téléphone reculée : le bouton répond encore', async () => {
@@ -173,6 +190,44 @@ describe('« +1 cycle »', () => {
     const ordre = JSON.stringify(rendu.toJSON());
     expect(ordre.indexOf('+1 cycle')).toBeLessThan(ordre.indexOf('Verte'));
     await rendu.unmount();
+  });
+});
+
+describe('numéro long', () => {
+  const LONG = 'Grande batterie longue distance 01';
+  const titre = () => screen.getAllByRole('header')[0];
+  const petitEcran = () => Dimensions.set({ window: { width: 320, height: 640, scale: 2, fontScale: 2 } });
+
+  it('police × 2 à 320 : une ligne, coupée au milieu ; entier au lecteur d’écran et sous les boutons', async () => {
+    petitEcran();
+    const rendu = await ouvrir(await creer('a_surveiller', { numero: LONG }));
+    expect(titre().props).toMatchObject({ numberOfLines: 1, accessibilityLabel: LONG });
+    expect(enEspacesSimples(titre().props.children)).toMatch(/^G.*…\s?.*01$/);
+    const ordre = JSON.stringify(rendu.toJSON()).replace(`"accessibilityLabel":"${LONG}"`, '');
+    expect(ordre.lastIndexOf(LONG)).toBeGreaterThan(ordre.indexOf('+1 cycle'));
+    expect(screen.queryByText(LONG)).toBeNull();
+    expect(screen.getByText(LONG, { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('police × 2, « B-07 » : pas coupé, pas répété', async () => {
+    petitEcran();
+    await ouvrir(await creer());
+    expect(screen.getAllByText('B-07', { includeHiddenElements: true })).toHaveLength(1);
+  });
+
+  it.each(['gonflee', 'retiree'] as const)('police × 2, %s : entier en haut, sans coupure', async (etat) => {
+    petitEcran();
+    await ouvrir(await creer(etat, { numero: LONG }));
+    const numero = screen.getAllByText(LONG, { includeHiddenElements: true });
+    expect(numero).toHaveLength(1);
+    expect(numero[0].props.accessibilityRole).toBe('header');
+    expect(numero[0].props.numberOfLines).toBeUndefined();
+  });
+
+  it('police normale : entier', async () => {
+    await ouvrir(await creer(undefined, { numero: LONG }));
+    expect(titre().props.children).toBe(LONG);
+    expect(titre().props.numberOfLines).toBeUndefined();
   });
 });
 
@@ -228,6 +283,7 @@ describe('gonflée ou retirée', () => {
       expect(await screen.findByText(texte(fiche.cycle_note_plus_chargee, 1))).toBeTruthy();
       expect(screen.queryByText(fiche.duree)).toBeNull();
       expect(await lire(id)).toMatchObject({ etat, nombre_cycles: 1, chargee_depuis: null });
+      passer(1000);
       await appuyer(commun.annuler);
       expect(await screen.findByText(fiche.cycle_retire_chargee)).toBeTruthy();
       expect(await lire(id)).toMatchObject({ etat, nombre_cycles: 0, chargee_depuis: HIER });
@@ -283,6 +339,79 @@ describe('lignes facultatives', () => {
     await appuyer(bat.scan.suivante);
     expect(await screen.findByText(bat.scan.viser)).toBeTruthy();
     expect((await dernier(id)).tension_repos_mv_par_element).toBe(4500);
+  });
+
+  describe('« +1 cycle » avec une valeur refusée', () => {
+    const refus = (modele: string, n: number) => texte(modele, n).replace('{{precedent}}', String(n - 1));
+    /** Cycle 43, durée 4 min 75. « 4 » s'enregistre en passant aux secondes, comme sur le téléphone. */
+    const taperDureeRefusee = async () => {
+      const id = await creer();
+      await ajouterCycles(id, 42);
+      await ouvrir(id);
+      await noter();
+      const cycle43 = (await dernier(id)).id;
+      await ouvrirLigne(fiche.duree);
+      await taper(MINUTES, '4');
+      await fireEvent(screen.getByLabelText(MINUTES), 'blur');
+      await laisserEcrire();
+      expect((await dernier(id)).duree_vol_s).toBe(240);
+      await taper(SECONDES, '75');
+      const lireCycle43 = async () => (await donnees.depots.cycles.lister(id)).find((c) => c.id === cycle43)!;
+      return { id, lireCycle43 };
+    };
+
+    it('le cycle passe, la confirmation dit ce qui manque, « Annuler » garde la tension du cycle 43', async () => {
+      const { id, lireCycle43 } = await taperDureeRefusee();
+      await ouvrirLigne(fiche.tension_repos);
+      await taper(TENSION, '3,8');
+      mockVibrer.mockClear();
+      await appuyer(PLUS);
+      expect(await screen.findByText(refus(fiche.cycle_note_refus, 44))).toBeTruthy();
+      expect(screen.getByLabelText('44 cycles')).toBeTruthy();
+      expect(mockVibrer).toHaveBeenCalledTimes(1);
+      expect(await bouton(`${fiche.duree}, ${commun.ajouter}`)).toBeTruthy();
+      expect(await bouton(`${fiche.tension_repos}, ${commun.ajouter}`)).toBeTruthy();
+      expect(await lireCycle43()).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
+      expect((await donnees.depots.cycles.lister(id)).filter((c) => c.duree_vol_s !== null)).toEqual([]);
+      passer(1000);
+      await appuyer(commun.annuler);
+      expect(await screen.findByText(fiche.cycle_retire)).toBeTruthy();
+      expect(screen.getByLabelText('43 cycles')).toBeTruthy();
+      expect(await lireCycle43()).toMatchObject({ annule: 0, tension_repos_mv_par_element: 3800 });
+    });
+
+    it('rechargée entre-temps : le texte dit aussi qu’elle n’est plus marquée chargée', async () => {
+      const { id } = await taperDureeRefusee();
+      await donnees.depots.batteries.marquerChargee(id);
+      await appuyer(PLUS);
+      expect(await screen.findByText(refus(fiche.cycle_note_refus_plus_chargee, 44))).toBeTruthy();
+    });
+
+    it('« Scanner la suivante » reste bloqué ; champs vidés, il s’ouvre', async () => {
+      await taperDureeRefusee();
+      await appuyer(bat.scan.suivante);
+      expect(await screen.findByText(fiche['duree.erreur'])).toBeTruthy();
+      expect(screen.getByRole('header', { name: 'B-07' })).toBeTruthy();
+      await taper(MINUTES, '');
+      await taper(SECONDES, '');
+      await appuyer(bat.scan.suivante);
+      expect(await screen.findByText(bat.scan.viser)).toBeTruthy();
+    });
+
+    it('valeur valable impossible à écrire : aucun cycle, saisie gardée', async () => {
+      const { id } = await taperDureeRefusee();
+      await ouvrirLigne(fiche.tension_repos);
+      await taper(TENSION, '3,8');
+      const completer = jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));
+      await appuyer(PLUS);
+      expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+      expect((await lire(id)).nombre_cycles).toBe(43);
+      expect(screen.getByLabelText(TENSION).props.value).toBe('3,8');
+      expect(screen.getByLabelText(SECONDES).props.value).toBe('75');
+      completer.mockRestore();
+      await appuyer(PLUS);
+      expect(await screen.findByText(refus(fiche.cycle_note_refus, 44))).toBeTruthy();
+    });
   });
 
   it('tension basse : enregistrée en quittant le champ, sans aucun message', async () => {
@@ -344,6 +473,31 @@ describe('lignes facultatives', () => {
     expect(await bouton(`${fiche.quad}, Vapor`)).toBeTruthy();
     await laisserEcrire();
     expect((await dernier(id)).quad_id).toBe((quad as { id: string }).id);
+  });
+
+  it('« Aucun » : en tête, coché au départ ; enlève le quad sans toucher à la durée', async () => {
+    const id = await creer();
+    await donnees.depots.quads.creer({ nom: 'Vapor' }, []);
+    await ouvrir(id);
+    await noter();
+    await ouvrirLigne(fiche.duree);
+    await taper(MINUTES, '4');
+    await ouvrirLigne(fiche.quad);
+    const choix = await screen.findAllByRole('radio');
+    expect(choix.map((c) => c.props.accessibilityLabel)).toEqual([fiche['quad.aucun'], 'Vapor']);
+    expect(choix[0]).toBeChecked();
+    await fireEvent.press(choix[0]);
+    expect(screen.queryAllByRole('radio')).toEqual([]);
+    await ouvrirLigne(fiche.quad);
+    await fireEvent.press(await screen.findByRole('radio', { name: 'Vapor' }));
+    await fireEvent(screen.getByLabelText(MINUTES), 'blur');
+    await laisserEcrire();
+    expect(await dernier(id)).toMatchObject({ quad_id: expect.any(String), duree_vol_s: 240 });
+    await appuyer(`${fiche.quad}, Vapor`);
+    await fireEvent.press(await screen.findByRole('radio', { name: fiche['quad.aucun'] }));
+    await laisserEcrire();
+    expect(await bouton(`${fiche.quad}, ${commun.ajouter}`)).toBeTruthy();
+    expect(await dernier(id)).toMatchObject({ quad_id: null, duree_vol_s: 240 });
   });
 
   it('aucun quad : pas de ligne « Quad utilisé »', async () => {

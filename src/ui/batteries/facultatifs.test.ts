@@ -16,7 +16,7 @@ it.each([
 it.each([['0', '0'], ['4', '60'], ['4,5', ''], ['-1', ''], ['abc', '10'], ['', '1e3']])('durée « %s » min « %s » s : refusée', (minutes, secondes) => {
   const { details, erreurs } = duree(minutes, secondes);
   expect(erreurs).toEqual({ duree: 'bat.fiche.duree.erreur' });
-  expect(details).not.toHaveProperty('duree_vol_s');
+  expect(details.duree_vol_s).toBeNull();
 });
 
 it('durée absurde : refusée avant la base', () => {
@@ -37,5 +37,5 @@ it.each([
 ])('tension « %s » : refusée, jamais convertie', (texte, erreur) => {
   const { details, erreurs } = tension(texte);
   expect(erreurs).toEqual({ tension: erreur });
-  expect(details).not.toHaveProperty('tension_repos_mv_par_element');
+  expect(details.tension_repos_mv_par_element).toBeNull();
 });

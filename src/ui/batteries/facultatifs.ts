@@ -16,8 +16,11 @@ export type ChampFacultatif = 'duree' | 'tension';
 type CleErreur = 'bat.fiche.duree.erreur' | 'bat.fiche.tension_repos.erreur' | 'perso.valeur.invalide' | 'perso.valeur.hors_limites';
 
 export interface ControleFacultatif {
-  /** Seulement ce qui est valable, `null` pour un champ vidé : le reste ne touche pas à ce qui est enregistré. */
-  details: DetailsCycle;
+  /**
+   * `null` pour un champ vidé ou refusé. « 4 » minutes s'enregistre en passant aux secondes : si « 75 » est
+   * ensuite refusé, garder 4 min laisserait une durée fausse.
+   */
+  details: Pick<DetailsCycle, 'duree_vol_s' | 'tension_repos_mv_par_element'>;
   erreurs: Partial<Record<ChampFacultatif, CleErreur>>;
 }
 
@@ -45,8 +48,8 @@ export function controlerFacultatifs({ minutes, secondes, tension }: SaisieFacul
   const repos = lireTension(tension);
   return {
     details: {
-      ...('valeur' in duree && { duree_vol_s: duree.valeur }),
-      ...('valeur' in repos && { tension_repos_mv_par_element: repos.valeur }),
+      duree_vol_s: 'valeur' in duree ? duree.valeur : null,
+      tension_repos_mv_par_element: 'valeur' in repos ? repos.valeur : null,
     },
     erreurs: {
       ...('erreur' in duree && { duree: duree.erreur }),
