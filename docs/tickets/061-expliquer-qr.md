@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — Priorité : **avant de donner l'appli à d'autres pilotes**
 - US : BAT-2, BAT-3. Dépend de : 024a, 025, 026, 057 (faits), maquette.
 - Branche : `feature/061-premier-apk-retours`
-- Statut : **en revue** (2026-12-26) — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Retour du porteur (2026-12-26, premier APK installé)
 « c'est quoi le scanner? », puis « j'ai pas ouvert le scanner car ya pas l'option pour l'ouvrir quand j'appuie pour ajouter une batterie ».
