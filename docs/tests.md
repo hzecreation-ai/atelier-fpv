@@ -261,6 +261,17 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 
 Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord un texte (la confirmation), puis lire.
 
+### Planche de QR codes (ticket 025)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/qr/planche.test.ts` | chaque code du HTML relu par `jsqr` (`lirePlanche.ts`), son numéro dessous, 90 par page, cotes de la maquette, signes du HTML, ordre par numéro |
+| `tests/qr/numero.test.ts` | numéro long coupé au milieu, fin gardée, signes composés entiers, emojis à leur largeur ; textes en double annoncés, jamais à tort |
+| `tests/qr/pdf-expo.test.ts` | création, partage et impression par Expo, annulation, fichier temporaire |
+| `tests/ui/planche-qr.test.tsx` | dans la vraie appli : après une série, choix, aperçu, avertissement, échecs et leurs messages, double appui |
+| `tests/ui/planche-revue.test.tsx` | revue : bords du parcours, batterie supprimée ou changée entre le choix et le PDF, retour arrière |
+
+Ces tests ne voient pas la mise en page réelle. Après un changement du HTML : l'imprimer en PDF avec un navigateur, relire les codes et mesurer le trait.
+
 ### Raccord de la marque « chargée » (ticket 035)
 Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 

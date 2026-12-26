@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui (écran et mise en page du PDF) — US : BAT-2 (parent P3)
 - Dépend de : 024. Livre la **liste à cocher** réutilisée par le 027c : ne pas lancer les deux en même temps.
-- Statut : en revue
+- Statut : revue + QA verte (2026-12-26) ; attend la validation de la consigne de découpe et les essais du porteur
 
 ## But
 Passer d'une série de batteries à des étiquettes collées, dont chaque code se lit du premier coup.
@@ -99,3 +99,30 @@ Imprimante d'étiquettes, choix de la taille du code (à ouvrir si l'essai 1S é
 - La planche `maquettes-024-028.html` garde l'ancienne consigne ; le texte à jour est au §8.3 de la maquette.
 
 **Limite connue, base abîmée seulement, à reprendre après le MVP** (revue, M1) : si le code d'une batterie est abîmé dans la base, toute la planche échoue sans dire quelle batterie décocher.
+
+## Revue + QA (2026-12-26) — **vert**
+
+Deux passes : la première version (7d5a37c), puis la version corrigée d'après le PO (abed380). Rien de bloquant ni d'important.
+
+**Contrôles de la version corrigée**
+- Vrai PDF fait avec Edge, relu par un décodage séparé : 192 étiquettes sur 3 pages, dont la dernière incomplète. 192 codes sur 192 redonnent la bonne batterie, avec le bon texte dessous. Séries longues, « WWW… », chiffres seuls, emojis, accents, signes du HTML et 90 numéros au hasard.
+- 100 000 numéros au hasard : le début et la fin sont toujours ceux du numéro, et une fin de 8 chiffres au plus est toujours gardée en entier.
+- Avertissement : sur ces 192 étiquettes, les textes lus en double dans le PDF sont exactement ceux annoncés.
+- Cotes inchangées : code de 14,99 à 15,07 mm, trait 49,95 mm. Consigne exacte, entière, sur une ligne : elle finit à 18 mm du haut (grille à 24) et à 9,6 mm du trait. L'en-tête à 3,2 mm (9 points) se lit bien sur l'image du PDF.
+- Partage ou impression en panne : le bon message, « Réessayer » refait la même action, l'autre bouton l'efface. Captures regardées : 320 police × 2 et 412, sans débord.
+- Contre-épreuves : 7 sur 7 à la première passe, 11 sur 11 à la seconde.
+- Suite complète : 170 suites, 7 328 tests réussis. Types, lint, expo-doctor et export Android + iOS réussis.
+
+**Corrigé pendant la revue (mineur, commit séparé)**
+- Emojis et touches comme « 1️⃣ » comptés trop étroits : la page recoupait le texte une seconde fois, sans que l'avertissement le sache.
+- La césure invisible distinguait deux numéros imprimés pareil : elle est maintenant ignorée.
+
+**Remarques mineures, sans correction demandée**
+- M1, code abîmé dans la base : accepté pour le MVP, voir la limite connue.
+- M2, numéro qui change au milieu (« Tattu R-Line 01 6S 1300 ») : étiquettes au même texte. L'appli prévient, comme voulu par le PO.
+- M3, `maquettes-024-028.html` laissée telle quelle : la consigne n'y est pas seule à changer, le retour de l'aperçu y est encore « Choix ». À reprendre une fois la consigne validée.
+- M4, police très large (Verdana) : le début peut être recoupé par la page, jamais les 4 derniers signes ; un doublon créé ainsi ne serait pas annoncé.
+
+**Attend le porteur** : la nouvelle consigne de découpe remplace un texte qu'il avait validé.
+
+**Non vérifié sur appareil** : conversion en PDF par Android et par l'iPhone, échelle à mesurer sur chacun, partage, impression, mode avion, lecture sur papier (dont une étiquette au numéro long), lecteur d'écran.
