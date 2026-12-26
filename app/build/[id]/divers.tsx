@@ -1,7 +1,7 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { LigneBuildPiece } from '@/donnees/types';
@@ -21,6 +21,7 @@ import { ecrireSaisie } from '@/ui/nombres';
 import { controler, SAISIE_VIDE } from '@/ui/pieces/saisie';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
+import { useRetourTelephone } from '@/ui/useRetourTelephone';
 
 const GRAMME = 'g';
 
@@ -68,13 +69,7 @@ function Contenu({ retourner, attendue, ligne: actuelle }: Props) {
     if (nom !== depart.nom || poids !== depart.poids) setQuestion(true);
     else retourner();
   };
-  useEffect(() => {
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      annuler();
-      return true;
-    });
-    return () => ecoute.remove();
-  });
+  useRetourTelephone(annuler);
   if (attendue && !ligne) return <Redirect href={lienBuild(id)} />;
 
   const nomManquant = nom.trim() === '';

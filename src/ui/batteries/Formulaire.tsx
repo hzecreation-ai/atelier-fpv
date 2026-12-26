@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, BackHandler, type ScrollView, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, type ScrollView, StyleSheet, View } from 'react-native';
 
 import type { LectureBatteries } from '@/donnees/depots/batteries';
 import { verifierNumero } from '@/domaine/batteries/numeros';
@@ -19,6 +19,7 @@ import { MessageChamp } from '../composants/MessageChamp';
 import { RangFerme } from '../composants/RangFerme';
 import { Texte } from '../composants/Texte';
 import { formaterPrix, formaterUnite } from '../nombres';
+import { useRetourTelephone } from '../useRetourTelephone';
 import { ChoixType } from './ChoixType';
 import { controler, toutesLesBatteries, type Champ as NomChamp, type Controle, type Saisie } from './saisie';
 
@@ -74,13 +75,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifie
     if (modifiee) setQuestion(true);
     else onAbandon();
   };
-  useEffect(() => {
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      annuler();
-      return true;
-    });
-    return () => ecoute.remove();
-  });
+  useRetourTelephone(annuler);
 
   const enregistrer = async () => {
     if (enCours.current) return;

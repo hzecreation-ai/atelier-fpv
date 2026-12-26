@@ -1,4 +1,5 @@
 import { confirmationEtat, type CleConfirmationEtat } from '@/domaine/batteries/etats';
+import { estAMarquer, type SensLot } from '@/domaine/batteries/lot';
 import { ETATS_BATTERIE, type Batterie, type EtatBatterie, type EvenementBatterie } from '@/domaine/modele/batterie';
 
 import type { BaseSql, ValeurSql } from '../base';
@@ -33,6 +34,21 @@ export interface LectureBatteries {
   illisibles: BatterieIllisible[];
 }
 
+/** Marquage d'un lot, de quoi le défaire. */
+export interface MarquageAnnulable {
+  evenement: EvenementBatterie;
+  /** `chargee_depuis` avant lui. */
+  avant: string | null;
+}
+
+/** Une batterie du lot n'est plus à marquer (gonflée, déjà marquée, supprimée…) : rien n'est écrit. */
+export class ErreurLotPerime extends Error {
+  constructor(id: string) {
+    super(`Batterie à ne plus marquer : ${id}`);
+    this.name = 'ErreurLotPerime';
+  }
+}
+
 const lireEvenements = (base: BaseSql, id: string) =>
   lireLignes(base, TABLES.evenementBatterie, 'WHERE batterie_id = ? ORDER BY date, rowid', [id]);
 
@@ -53,19 +69,21 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
    * Note un marquage et en déduit `chargee_depuis`, ensemble ou pas du tout.
    * Sans `dateChoisie`, le marquage est fait maintenant : il l'emporte sur toute action passée.
    */
-  function marquer(
+  async function marquerDans(
+    tx: BaseSql,
     id: string,
     type: Exclude<EvenementBatterie['type'], 'etat'>,
     dateChoisie?: string,
-  ): Promise<void> {
-    return base.transaction(async (tx) => {
-      const modifie_le = maintenant();
-      await modifierLigne(tx, TABLE, id, { modifie_le });
-      const date = dateChoisie ?? (await daterAction(tx, id, modifie_le));
-      await inserer(tx, TABLES.evenementBatterie, { id: nouvelId(), batterie_id: id, type, date });
-      await recalculerCharge(tx, id, modifie_le);
-    });
+  ): Promise<EvenementBatterie> {
+    const modifie_le = maintenant();
+    await modifierLigne(tx, TABLE, id, { modifie_le });
+    const date = dateChoisie ?? (await daterAction(tx, id, modifie_le));
+    const evenement = await inserer(tx, TABLES.evenementBatterie, { id: nouvelId(), batterie_id: id, type, date });
+    await recalculerCharge(tx, id, modifie_le);
+    return evenement;
   }
+  const marquer = (id: string, type: Exclude<EvenementBatterie['type'], 'etat'>, dateChoisie?: string): Promise<void> =>
+    base.transaction(async (tx) => void (await marquerDans(tx, id, type, dateChoisie)));
 
   return {
     creer: (batterie: NouvelleBatterie) => creerDans(base, batterie),
@@ -137,6 +155,41 @@ export function depotBatteries({ base, nouvelId, maintenant }: Contexte) {
     marquerChargee: async (id: string, depuis?: string): Promise<void> =>
       marquer(id, 'chargee', depuis === undefined ? undefined : new Date(depuis).toISOString()),
     marquerEnStockage: (id: string) => marquer(id, 'stockage'),
+    /**
+     * Marque toutes ces batteries, ou aucune (D30). Chacune est relue ici : une batterie devenue gonflée ou déjà
+     * marquée depuis l'affichage refuse le lot entier (`ErreurLotPerime`).
+     */
+    marquerLot: (ids: Iterable<string>, sens: SensLot): Promise<MarquageAnnulable[]> =>
+      base.transaction(async (tx) => {
+        const marquages: MarquageAnnulable[] = [];
+        for (const id of ids) {
+          const batterie = await lireParId(tx, TABLE, id);
+          if (!batterie || !estAMarquer(batterie, sens)) throw new ErreurLotPerime(id);
+          const evenement = await marquerDans(tx, id, sens === 'charger' ? 'chargee' : 'stockage');
+          marquages.push({ evenement, avant: batterie.chargee_depuis });
+        }
+        return marquages;
+      }),
+    /**
+     * « Annuler » après un lot : retire ces marquages, tous ou aucun. Sans effet sur ceux déjà retirés. Un vol ou un
+     * marquage noté depuis sur l'une d'elles garde sa valeur.
+     */
+    annulerLot: (marquages: readonly MarquageAnnulable[]): Promise<void> =>
+      base.transaction(async (tx) => {
+        for (const { evenement, avant } of marquages) {
+          const { id, batterie_id, date } = evenement;
+          if ((await lireLignes(tx, TABLES.evenementBatterie, 'WHERE id = ?', [id])).length === 0) continue;
+          const suite = await tx.lire(
+            `SELECT 1 FROM evenement_batterie WHERE batterie_id = ? AND type <> 'etat' AND date > ?
+             UNION ALL SELECT 1 FROM cycle WHERE batterie_id = ? AND annule = 0 AND date > ? LIMIT 1`,
+            [batterie_id, date, batterie_id, date],
+          );
+          await tx.executer('DELETE FROM evenement_batterie WHERE id = ?', [id]);
+          // Rien depuis : la valeur d'avant telle quelle, même si l'historique ne la donne pas (batterie importée).
+          if (suite.length === 0) await modifierLigne(tx, TABLE, batterie_id, { chargee_depuis: avant, modifie_le: maintenant() });
+          else await recalculerCharge(tx, batterie_id, maintenant());
+        }
+      }),
     /** Du plus ancien au plus récent (ordre des fonctions du domaine). */
     listerEvenements: (id: string) => lireEvenements(base, id),
     /**
