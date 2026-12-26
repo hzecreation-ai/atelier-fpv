@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Textes des quads (020) : mot pour mot ceux du PO, `docs/design/maquettes-020-022-029.md`, §7.
+ * Textes des quads (020, 022) : mot pour mot ceux du PO, `docs/design/maquettes-020-022-029.md`, §7.
  */
 import fr from '@/i18n/fr.json';
 
@@ -27,8 +27,17 @@ const aplatir = (noeud: object, prefixe: string): [string, string][] =>
   );
 
 const attendus = textesDuPo();
-/** La suite, « Tu peux l'ajouter en touchant une pièce. », arrive avec l'action, au 022. */
-attendus['quad.prix.manquant'] = ['Aucun prix connu pour ce quad.'];
+/** Phrase que le 022 ajoute ; le tableau la donne à côté de la clé. */
+const SUITE_ILLISIBLES = ['Remplace-la pour les retrouver.', 'Remplace-les pour les retrouver.'];
+attendus['quad.pieces.illisibles.aide'] = attendus['quad.pieces.illisibles.aide'].map((texte, i) => `${texte} ${SUITE_ILLISIBLES[i]}`);
+/** Clés en `.*` : une phrase par rôle, dans l'ordre du tableau. */
+const ROLES = ['chassis', 'moteur', 'helice', 'fc', 'esc', 'batterie', 'camera', 'vtx', 'recepteur', 'divers'];
+for (const [cle, verbe] of [['remplacer', 'Remplacer '], ['pose', '']]) {
+  const [premier, ...suite] = attendus[`quad.${cle}.*`];
+  ROLES.forEach((role, i) => (attendus[`quad.${cle}.${role}`] = [i === 0 ? premier : verbe + suite[i - 1]]));
+}
+/** Écrit sur la planche (« Pièces particulières »), absent du tableau. */
+attendus['quad.remplacer.court'] = ['Remplacer'];
 
 it.each(aplatir(fr.quad, 'quad'))('%s', (cle, texte) => {
   const [, base, forme] = /^(.*?)(_one|_other)?$/.exec(cle)!;

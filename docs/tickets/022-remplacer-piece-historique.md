@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : QUAD-3 (parent P2)
 - Dépend de : 020, **049**. Parallèle avec 021. Le **051** passe avant ; sinon, demander ici le délai d'une seconde sur « Annuler ».
-- Statut : à faire
+- Statut : en revue
 
 ## But
 Après une casse, garder une fiche vraie en deux appuis, et savoir ce qui a été changé.
@@ -36,21 +36,22 @@ Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie
 ## Critères d'acceptation
 
 ### Vérifiés par des tests
-- [ ] Moteurs 4 × 31,6 g remplacés par 4 × 32,5 g : 494,2 devient 497,8 g, une ligne d'historique.
-- [ ] Double appui sur la nouvelle pièce ou sur « Retirer de ce quad » : le changement et sa ligne d'historique restent (051, délai par défaut).
-- [ ] « Annuler » : pièce, poids, prix et historique exactement comme avant.
-- [ ] Même pièce choisie : acceptée, avec sa ligne.
-- [ ] Rôle vide rempli : « posé », « Après » seul. Pièce retirée : « retiré », « Avant » seul.
-- [ ] Poids corrigé ici : seule cette fiche change ; aucune ligne d'historique.
-- [ ] Pièce corrigée dans le catalogue, puis posée : la fiche prend la valeur corrigée. La corriger ensuite dans le catalogue ne change rien ici.
-- [ ] FC simple remplacé par un FC avec ESC : les deux ESC comptent, la note le dit. Sens inverse : « Choisir » sur l'ESC.
-- [ ] Pièce illisible : remplacée ou retirée sans erreur ; « Avant : pièce illisible ».
-- [ ] Panne à chaque écriture : tout est fait, ou rien.
-- [ ] Les 9 rôles et les divers ont des phrases bien accordées.
-- [ ] 200 changements : la fiche n'en lit que ce qu'elle affiche ; la page est rangée par année.
-- [ ] Une, puis deux pièces illisibles : l'avis finit par « Remplace-la… », « Remplace-les pour les retrouver. »
-- [ ] Ligne d'historique illisible : comptée en fin de liste, les autres s'affichent.
-- [ ] Lecture : date, changement, avant, après. Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Moteurs 4 × 31,6 g remplacés par 4 × 32,5 g : 494,2 devient 497,8 g, une ligne d'historique.
+- [x] Double appui sur la nouvelle pièce ou sur « Retirer de ce quad » : le changement et sa ligne d'historique restent (051, délai par défaut).
+- [x] « Annuler » : pièce, poids, prix et historique exactement comme avant.
+- [x] Deux appuis sur « Annuler » reçus avant que l'écran se redessine : une seule annulation (reporté du 051). En base, annuler deux fois est sans effet.
+- [x] Même pièce choisie : acceptée, avec sa ligne.
+- [x] Rôle vide rempli : « posé », « Après » seul. Pièce retirée : « retiré », « Avant » seul.
+- [x] Poids corrigé ici : seule cette fiche change ; aucune ligne d'historique.
+- [x] Pièce corrigée dans le catalogue, puis posée : la fiche prend la valeur corrigée. La corriger ensuite dans le catalogue ne change rien ici.
+- [x] FC simple remplacé par un FC avec ESC : les deux ESC comptent, la note le dit. Sens inverse : « Choisir » sur l'ESC.
+- [x] Pièce illisible : remplacée ou retirée sans erreur ; « Avant : pièce illisible ».
+- [x] Panne à chaque écriture : tout est fait, ou rien.
+- [x] Les 9 rôles et les divers ont des phrases bien accordées.
+- [x] 200 changements : la fiche n'en lit que ce qu'elle affiche ; la page est rangée par année.
+- [x] Une, puis deux pièces illisibles : l'avis finit par « Remplace-la… », « Remplace-les pour les retrouver. »
+- [x] Ligne d'historique illisible : comptée en fin de liste, les autres s'affichent.
+- [x] Lecture : date, changement, avant, après. Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Remplacer un moteur, annuler, recommencer, fermer l'appli de force : fiche et historique justes.
@@ -59,3 +60,38 @@ Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie
 
 ## Hors périmètre
 Raison ou coût d'un remplacement, journal des crashs et pièces de rechange (V2), contrôle de compatibilité, modifier ou effacer une ligne d'historique, changer un seul moteur sur quatre.
+
+## Réalisation (2026-12-26)
+**Non vérifié sur appareil.**
+
+- **Écrans** (`app/quad/[id]/`) : pièce montée, choix, fiche d'une pièce proposée, ajout d'une pièce, divers, correction, historique complet. Fiche quad : pièces touchables, note de doublon, 3 derniers changements.
+- **Règles** : `src/quads/changements.ts`. La copie est faite dans la transaction, d'après la base. Un rôle n'a qu'une pièce : celle en place est remplacée. Un divers sans nom s'enregistre sans nom, jamais « » vide.
+- **Historique** : par date, puis par ordre d'écriture le même jour. Date illisible : en fin de liste, « Date non renseignée ».
+- **`Confirmation.tsx`** : une seule annulation par message.
+- **Partagé avec le build**, sans changement pour lui : `src/ui/builds/ListeChoix.tsx`, `src/ui/pieces/AjoutPendantChoix.tsx`.
+- Ni pesée ni photo (021). Aucune nouvelle bibliothèque.
+
+### Comment tester
+Atelier, un quad, « Moteurs », « Remplacer les moteurs », choisir : retour à la fiche, « Moteurs remplacés », ligne d'historique. « Annuler » après une seconde : tout revient. Tests : `npx jest tests/ui/remplacer-piece tests/quads/changements`.
+
+### Textes à valider par le PO
+| Manque ou contradiction | Fait en attendant |
+|---|---|
+| « Remplacer », sur la ligne d'une pièce illisible : sur la planche, absent du §7 | clé `quad.remplacer.court`, « Remplacer » |
+| Titre et bouton quand le rôle est vide | textes du build : « Choisir les moteurs »… (`build.choix.titre.*`), « Choisir ». Pour la batterie : « Choisir la batterie », sans « prévue » |
+| Bouton de la fiche d'une pièce proposée : « Choisir pour ce build » serait faux | « Remplacer… » ou « Choisir… » selon le rôle |
+| Corriger un divers : son nom se corrige aussi | « Modifier ce divers » (`build.divers.modifier`) |
+| Poids d'un divers laissé vide : le texte du build parle du build | « Entre un poids en grammes, plus grand que 0. » |
+| Divers sans nom dans l'historique | « Divers » |
+
+### Points d'attention pour la revue
+- « Corriger ici » n'a pas d'« Annuler » : la maquette n'en demande pas.
+- Divers à la copie vidée (`{}`) : se corrige. Copie abîmée : se remplace ou se retire seulement.
+- Si le rôle lui-même est illisible, la ligne n'a pas d'action.
+- Si le téléphone recule d'heure, un changement récent peut se ranger plus bas (accepté au 049).
+- Une ligne illisible parmi les 3 dernières compte dans les 3.
+- Contre-épreuve : 18 règles cassées une à une, un test échoue à chaque fois. « Fiche relue après l'écriture » passait d'abord : test renforcé.
+- Captures regardées à 320, 360, 412 et 320 avec police × 2, nuit et terrain, dans un navigateur. Restent à valider par le porteur.
+
+### Vérifications
+Suite complète passée une fois : 190 suites, 7 823 tests verts sur 7 825. Les 2 échecs : unités « g » et « € » écrites en dur dans deux écrans (`regles-interface`). Corrigés, puis outillage, textes, quads et écrans du 022 rejoués : 23 suites, 955 tests verts. La suite complète n'a pas été relancée après cette correction. Types, lint, expo-doctor 20/20 et export Android + iOS verts.

@@ -133,6 +133,8 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const avecOnglets = useSegments()[0] === '(onglets)';
   const adresse = usePathname();
   const adresseDepart = useRef(adresse);
+  /** Message déjà annulé : un second appui peut arriver avant que le bandeau disparaisse. */
+  const annule = useRef<Message>(undefined);
   const fermer = useRef(onFermer);
   useEffect(() => {
     fermer.current = onFermer;
@@ -178,7 +180,9 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
           onPress={() => {
             // Le bandeau s'ouvre parfois sous le doigt : un double appui annulerait ce qui vient d'être fait.
             // Valeur absolue : l'heure du téléphone a pu reculer.
-            if (Math.abs(Date.now() - ouvertLe) >= DELAI_DOUBLE_APPUI_MS) onAnnuler(annuler);
+            if (Math.abs(Date.now() - ouvertLe) < DELAI_DOUBLE_APPUI_MS || annule.current === message) return;
+            annule.current = message;
+            onAnnuler(annuler);
           }}
           style={bandeau.annuler}
         >
