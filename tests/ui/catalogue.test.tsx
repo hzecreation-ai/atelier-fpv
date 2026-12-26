@@ -202,6 +202,9 @@ describe('catégorie', () => {
     ['batterie', '2,5 pouces', '2.5po', 'Pizza 4S 600', 'TheFPV'],
     ['batterie', '2 pouces', '2po', 'Graphene 4S 380', 'Lightning 4S LiHV 750'],
     ['vtx', '2,5 pouces', '2.5po', 'Ape 600mW', 'O4 Air Unit Pro'],
+    ['helice', '3 pouces', '3po', 'Hurricane 3020-3', 'Hurricane 2520-3'],
+    ['helice', '2,5 pouces', '2.5po', 'Hurricane 2520-3', 'Hurricane 2009-3'],
+    ['helice', '2 pouces', '2po', 'Hurricane 2009-3', 'Hurricane 3020-3'],
   ])('vrai catalogue, %s, %s : seulement les pièces de cette taille (041-12)', async (categorie, libelle, classe, present, absent) => {
     await ouvrirEcran(`/catalogue/${categorie}`);
     await appuyer('Quad : toutes tailles');
