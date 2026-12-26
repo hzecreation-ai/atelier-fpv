@@ -6,11 +6,13 @@
  */
 import { i18n } from '@/i18n';
 
+import { enEspacesSimples } from '../jeux/textes';
+
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
 
 const lire = (chemin: string) => readFileSync(`${process.cwd()}/${chemin}`, 'utf8');
-const texte = (cle: string) => i18n.t(cle as never) as unknown as string;
+const texte = (cle: string) => enEspacesSimples(i18n.t(cle as never) as unknown as string);
 
 const TICKET = [...lire('docs/tickets/012-coquille.md').matchAll(/^\| `([\w.]+)` \| [^|]+ \| ([^|]+) \| (?:nouveau|existe) \|\r?$/gm)];
 const IDENTITE = new Map(
@@ -39,5 +41,5 @@ it.each([
 
 it('bat.liste.chargee_depuis : singulier et pluriel de l’identité visuelle', () => {
   const formes = [1, 2].map((jours) => i18n.t('bat.liste.chargee_depuis', { count: jours, jours: '{jours}' }));
-  expect(formes.join(' / ')).toBe(IDENTITE.get('bat.liste.chargee_depuis'));
+  expect(enEspacesSimples(formes.join(' / '))).toBe(IDENTITE.get('bat.liste.chargee_depuis'));
 });

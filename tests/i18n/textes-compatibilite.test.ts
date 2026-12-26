@@ -10,6 +10,7 @@ import fr from '@/i18n/fr.json';
 import { traduireMessage } from '@/i18n/messages';
 
 import { buildComplet, tableau } from '../jeux/builds';
+import { enEspacesSimples } from '../jeux/textes';
 import { avecBatteries, buildCompatible } from '../jeux/compatibilite';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -193,7 +194,7 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     const fiche = readFileSync(`${process.cwd()}/docs/tickets/048-helices-vol-3d.md`, 'utf8');
     const textes = [...fiche.matchAll(/^\| `((?:cal|cat)\.[\w.]+)` \| (.*) \|\r?$/gm)].map(([, cle, texte]) => [cle, texte]);
     expect(textes).toHaveLength(4);
-    expect(textes.map(([cle]) => [cle, i18n.t(cle as never)])).toEqual(textes);
+    expect(textes.map(([cle]) => [cle, enEspacesSimples(i18n.t(cle as never))])).toEqual(textes);
   });
 
   // Textes « gardés sans changement » par le PO : ceux du premier tableau, sauf les 12 réécrits.

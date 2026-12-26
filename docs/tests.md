@@ -28,6 +28,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/domaine/parametres.test.ts` | valeurs initiales de `parametres.ts` (capacité utilisable 80 %, facteurs de style A6) |
 | `src/fonctions.test.ts` | fonctions visibles en développement, cachées en version diffusée tant que leur ticket « rendre visible » n'est pas fusionné |
 | `src/i18n/langue.test.ts` | choix de la langue du téléphone, repli sur le français |
+| `src/i18n/insecables.test.ts` | BUG-012 : espaces insécables devant les signes et les unités ; valeurs insérées, heures et adresses inchangées ; nombres au-delà de mille sans espace double |
+| `src/i18n/insecables-revue.test.ts` | revue du BUG-012 : clés et emplacements de chaque texte intacts, valeur piégée rendue telle quelle, noms de builds enregistrés sans insécable |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | `tests/outillage/sauvegarde-systeme.test.ts` | BUG-001 : sauvegarde automatique d'Android coupée dans la configuration et le manifeste calculés par Expo |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
@@ -44,6 +46,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/ui/nombres.test.ts` | virgule et point acceptés, saisies refusées, format français |
 | `tests/outillage/regles-interface.test.ts` | `app` et `src/ui` : ni couleur, ni taille, ni texte en dur hors du thème, pas de capitales par style ; chaque détection a son cas fautif |
 | `tests/i18n/textes-coquille.test.ts` | textes mot pour mot ceux de la fiche 012 et de `identite.md` §8 |
+
+Les textes affichés ont des espaces insécables, `fr.json` non (BUG-012). Pour comparer mot pour mot `i18n.t(…)` ou un `accessibilityLabel`, passer par `enEspacesSimples` (`tests/jeux/textes.ts`) ; `getByText` et `getByRole` acceptent les deux.
 
 Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 

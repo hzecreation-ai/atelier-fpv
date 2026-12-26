@@ -22,9 +22,9 @@ interface Props {
   filet: boolean;
 }
 
-/** « pouces » n'a pas de clé seule : c'est le mot qui suit le nombre dans « 5 pouces ». */
+/** « pouces » n'a pas de clé seule : c'est le mot qui suit le nombre dans « 5 pouces », après une espace insécable. */
 const texteUnite = (unite: Unite, t: TFunction) =>
-  unite === 'po' ? t('cal.taille_helice.po', { taille: 2 }).split(' ').slice(1).join(' ') : unite;
+  unite === 'po' ? t('cal.taille_helice.po', { taille: 2 }).split(/\s/).slice(1).join(' ') : unite;
 
 /** Champs d'une caractéristique, selon sa nature. */
 export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart, filet }: Props) {

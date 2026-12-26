@@ -10,6 +10,7 @@ import type { Role } from '@/donnees/types';
 import fr from '@/i18n/fr.json';
 import { ajouterPiece, corrigerPiece, retirerPieceAjoutee } from '@/pieces';
 
+import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
@@ -106,7 +107,7 @@ describe('liste', () => {
     await donnees.depots.builds.modifier(quatre, { notes: 'x' });
     await ouvrirEcran('/builds');
     await bouton(/^Complet/);
-    const rangs = screen.getAllByRole('button').map((b) => b.props.accessibilityLabel as string).slice(0, 3);
+    const rangs = screen.getAllByRole('button').map((b) => enEspacesSimples(b.props.accessibilityLabel)).slice(0, 3);
     expect(rangs[0]).toMatch(/^Quatre, Modifié le .*, À choisir : batterie, caméra, VTX, récepteur$/);
     expect(rangs[1]).toMatch(/^Complet, .*, Toutes les pièces sont choisies$/);
     expect(rangs[2]).toMatch(/^Cinq, .*, À choisir : 5.pièces$/);
