@@ -143,7 +143,7 @@ Date et heure **du téléphone** : `atelier-fpv-2026-12-25-2115.atelierfpv.json`
 - Une photo que le téléphone n'arrive pas à ranger (`null` dans `cheminsPhotos`) n'est pas un manque du fichier : à dire à part.
 - Ne pas filtrer les fichiers sur leur extension : un partage peut les renommer.
 - Conseiller d'exporter avant d'importer si le téléphone contient déjà des données (architecture, risques).
-- Afficher les manques, après l'export comme avant la confirmation de l'import. Au-delà de 10 lignes, les 10 premières puis `sauvegarde.manque.autres`. Une ligne par quad ou batterie, pas une par cycle. Les batteries d'abord.
+- Afficher les manques, après l'export comme avant la confirmation de l'import. Nombre de lignes et ordre : `docs/design/maquettes-031-033.md` §5, qui fait foi (PO, 2026-12-26).
 - Replanifier les rappels de stockage après un import.
 
 Textes exacts (PO, 2026-12-25) :
@@ -175,7 +175,7 @@ Textes exacts (PO, 2026-12-25) :
 
 Choix de la ligne pour une batterie :
 - ligne écartée, et son identifiant est absent des batteries gardées → `batterie` ; présent → `batterie_double` ;
-- une seule ligne par batterie, la première qui s'applique : `batterie`, `historique_batterie`, `charge`, `batterie_double`, `mesure_batterie`, `champ`.
+- ordre et nombre de lignes : règle remplacée le 2026-12-26, voir `docs/design/maquettes-031-033.md` §5.
 
 ## Non vérifié
 - **Non vérifié sur appareil** : `expo-sqlite` réel, durée et mémoire d'un gros fichier sur téléphone ; à essayer avec le 031.

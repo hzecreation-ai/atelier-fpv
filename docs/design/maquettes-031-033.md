@@ -239,6 +239,9 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.export.repartager` | bouton | Partager à nouveau |
 | `sauvegarde.export.plus_tard` | lien | Je vérifierai plus tard |
 | `sauvegarde.export.notee` | confirmation | Sauvegarde notée |
+| `sauvegarde.deja_en_cours` | sous le bouton (PO, ajout du 2026-12-26) | Une sauvegarde ou un import est déjà en cours. Attends un instant, puis réessaie. Si ça recommence, ferme complètement l'appli et rouvre-la. |
+| `sauvegarde.export.repartage_impossible` | « Ton fichier est bien arrivé ? » (PO, ajout du 2026-12-26) | Ton téléphone n'arrive pas à rouvrir le partage. Vérifie si ton fichier est déjà arrivé, ou réessaie. |
+| `sauvegarde.export.date_non_notee` | même page (PO, ajout du 2026-12-26) | La date de cette sauvegarde n'a pas pu être notée. Ton fichier n'a pas changé. Réessaie. |
 | `sauvegarde.import.section` | écran Sauvegarde | Changer de téléphone |
 | `sauvegarde.import.section_aide` | même endroit | Importe ici le fichier de ton ancien téléphone. Tu verras ce qui change avant de confirmer. |
 | `sauvegarde.import.choisir` | bouton | Importer une sauvegarde |
