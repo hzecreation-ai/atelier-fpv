@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : SAV-3
 - Dépend de : 031, 027
-- Statut : revue + QA verte ; essais sur appareil à faire
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Penser à sauvegarder une fois par mois, sans être harcelé.
