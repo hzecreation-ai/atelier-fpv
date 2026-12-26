@@ -158,7 +158,7 @@ export const BATTERIES_PAR_AJOUT_MAX = 20;
 
 /**
  * Un deuxième appui plus rapproché est ignoré [P] (BAT-3) : avec des gants, un appui en fait facilement deux.
- * Vaut pour « +1 cycle », « -1 » et « Annuler » qui suit un cycle : il s'ouvre parfois sous le doigt.
+ * Vaut pour « +1 cycle », « -1 » et tout « Annuler » de la confirmation : il s'ouvre parfois sous le doigt.
  */
 export const DELAI_DOUBLE_APPUI_MS = 1000;
 
@@ -350,3 +350,11 @@ export const PLANCHE_QR = {
   trait_coupe_mm: 0.2,
   trait_controle_mm: 50,
 } as const;
+
+// --- Résistance interne (ticket 028, BAT-6) ---
+
+/** Mesures et jours différents à partir desquels la courbe s'affiche (maquette 024 à 028, §7) [P]. */
+export const COURBE_RESISTANCE = { mesures_min: 3, jours_min: 2 } as const;
+
+/** Au-delà, une batterie n'est plus réelle : autant de champs bloqueraient l'écran. Seul le total reste proposé. */
+export const ELEMENTS_A_SAISIR_MAX = 24;

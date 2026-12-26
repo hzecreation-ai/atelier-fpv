@@ -1,9 +1,10 @@
-import { usePathname, useSegments } from 'expo-router';
+import { useFocusEffect, usePathname, useSegments } from 'expo-router';
 import { createContext, use, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 import { ESPACES, HAUTEURS, MARGE_ECRAN, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
 import { Texte } from './composants/Texte';
@@ -21,8 +22,6 @@ interface Options {
   lecture?: string;
   /** Reste ses 6 s même si l'écran change : le pilote peut l'avoir quitté en croyant annuler. */
   resteEnQuittant?: boolean;
-  /** « Annuler » ne répond pas avant ce délai, en ms : à donner si le bandeau s'ouvre sous le doigt, un double appui annulerait ce qui vient d'être fait. */
-  delaiAnnuler?: number;
 }
 interface Message extends Options {
   texte: string;
@@ -35,21 +34,61 @@ const Contexte = createContext<Confirmer>(() => {});
 
 /**
  * `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5).
+ * « Annuler » ne répond pas pendant la première seconde, sur tous les écrans.
  */
 export const useConfirmation = () => use(Contexte);
 
-const ContextePied = createContext<(hauteur: number) => void>(() => {});
+/** `hauteur` absente : ce pied n'est plus à l'écran. */
+type DeclarerPied = (pied: object, hauteur?: number) => void;
+const ContextePied = createContext<DeclarerPied>(() => {});
 
-/** Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. */
-export const useDeclarerPied = () => use(ContextePied);
+/**
+ * Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. Rend la
+ * fonction à appeler quand il est mesuré. Elle ne vaut que si l'écran est au premier plan, et elle est redonnée quand
+ * il y revient : il est resté monté sous l'autre, sa taille n'est pas mesurée de nouveau.
+ */
+export function useDeclarerPied(): (hauteur: number) => void {
+  const declarer = use(ContextePied);
+  const [pied] = useState(() => ({}));
+  const hauteur = useRef<number>(undefined);
+  const devant = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      devant.current = true;
+      declarer(pied, hauteur.current);
+      return () => {
+        devant.current = false;
+        declarer(pied);
+      };
+    }, [declarer, pied]),
+  );
+  return useCallback(
+    (mesuree) => {
+      hauteur.current = mesuree;
+      if (devant.current) declarer(pied, mesuree);
+    },
+    [declarer, pied],
+  );
+}
 
 /** À placer autour de la navigation : la confirmation survit au changement d'écran. */
 export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [message, setMessage] = useState<Message | null>(null);
-  const [hauteurPied, setHauteurPied] = useState(0);
+  // Par pied : celui d'un écran qui se ferme n'efface pas celui de l'écran qui revient.
+  const [pieds, setPieds] = useState<ReadonlyMap<object, number>>(new Map());
   const confirmer = useCallback<Confirmer>((texte, annuler, options) => {
     setMessage({ ...options, texte, annuler, ouvertLe: Date.now() });
+  }, []);
+
+  const declarerPied = useCallback<DeclarerPied>((pied, hauteur) => {
+    setPieds((avant) => {
+      if (avant.get(pied) === hauteur) return avant;
+      const apres = new Map(avant);
+      if (hauteur === undefined) apres.delete(pied);
+      else apres.set(pied, hauteur);
+      return apres;
+    });
   }, []);
 
   const annuler = async (operation: Annulation) => {
@@ -64,12 +103,12 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   return (
     <Contexte value={confirmer}>
       <View style={styles.tout}>
-        <ContextePied value={setHauteurPied}>{children}</ContextePied>
+        <ContextePied value={declarerPied}>{children}</ContextePied>
         {message && (
           <Bandeau
             key={message.ouvertLe}
             message={message}
-            hauteurPied={hauteurPied}
+            hauteurPied={Math.max(0, ...pieds.values())}
             onAnnuler={annuler}
             onFermer={() => setMessage(null)}
           />
@@ -88,7 +127,7 @@ interface PropsBandeau {
 
 function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { t } = useTranslation();
-  const { texte, annuler, ouvertLe, resteEnQuittant = false, delaiAnnuler = 0 } = message;
+  const { texte, annuler, ouvertLe, resteEnQuittant = false } = message;
   const bandeau = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
   const avecOnglets = useSegments()[0] === '(onglets)';
@@ -137,8 +176,9 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
           accessibilityRole="button"
           accessibilityLabel={message.lecture ?? t('commun.annuler')}
           onPress={() => {
+            // Le bandeau s'ouvre parfois sous le doigt : un double appui annulerait ce qui vient d'être fait.
             // Valeur absolue : l'heure du téléphone a pu reculer.
-            if (Math.abs(Date.now() - ouvertLe) >= delaiAnnuler) onAnnuler(annuler);
+            if (Math.abs(Date.now() - ouvertLe) >= DELAI_DOUBLE_APPUI_MS) onAnnuler(annuler);
           }}
           style={bandeau.annuler}
         >

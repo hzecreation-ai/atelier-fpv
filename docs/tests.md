@@ -508,7 +508,10 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/i18n/textes-quads.test.ts` | textes `quad.*` du PO, mot pour mot |
 | `tests/ui/quads-revue.test.tsx` | revue : totaux de builds au hasard recalculés à part, fiche figée, export et import, gestes rapides, suppression pendant un renommage, pièce devenue illisible, noms et dates limites, 60 quads |
 | `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
-| `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 en `it.failing` |
+| `tests/ui/delai-annuler.test.tsx` | 051 : pour chaque geste qui a un « Annuler », appui ignoré avant une seconde sans fermer la confirmation, tout revient après ; 6 s inchangées ; heure du téléphone reculée. Les autres tests passent la seconde par `passerDelaiAnnuler` (`lancer-appli.tsx`) |
+| `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 |
+| `tests/ui/confirmation-pied.test.tsx` | BUG-025 : la confirmation au-dessus du bouton fixe de l'écran visible, au retour d'un autre et après plusieurs allers-retours ; place par défaut sans bouton |
+| `tests/ui/confirmation-revue.test.tsx` | revue du 051 et de BUG-025 : place de la confirmation sur chaque écran à bouton fixe et dans les onglets ; « Annuler » avec deux messages qui se suivent, l'heure du téléphone changée, un lecteur d'écran |
 
 ### Scanner et cycles (ticket 026)
 | Fichier | Ce qui est vérifié |
@@ -520,3 +523,9 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `src/ui/batteries/facultatifs.test.ts`, `dernierCycle.test.ts` | durée et tension lues ou refusées ; date du dernier cycle |
 | `tests/ui/chaine-qr.test.tsx` | de la planche (025) à la fiche : chaque code imprimé, relu par `jsqr`, ouvre la bonne batterie ; gonflée, supprimée ; créée depuis une étiquette, puis réimprimée |
 | `src/qr/couper-au-milieu.test.ts` | numéro long en tête de la fiche : début et derniers chiffres gardés |
+
+### Résistance interne (ticket 028)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
+| `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |

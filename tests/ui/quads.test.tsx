@@ -12,7 +12,7 @@ import { ecrireJour } from '@/ui/nombres';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
+import { ouvrirEcran, passerDelaiAnnuler, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 jest.mock('expo-sqlite/kv-store', () => ({
@@ -285,6 +285,7 @@ describe('pièces introuvables', () => {
     expect(screen.getByText(build.retire.camera)).toBeTruthy();
     // La croix de l'écran montre le même mot, mais ne se lit pas pareil.
     expect(screen.getAllByRole('button', { name: commun.annuler })).toHaveLength(1);
+    passerDelaiAnnuler();
     await appuyer(build.retire['annuler.a11y']);
     expect(await screen.findByText(textes.valider['introuvable.titre'])).toBeTruthy();
     await appuyer(build.choix.retirer.camera);
