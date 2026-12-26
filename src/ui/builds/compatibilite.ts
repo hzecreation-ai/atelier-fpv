@@ -124,6 +124,7 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.camera.non_verifie_camera': 1,
   'cal.decharge.ok': ENTIER,
   'cal.decharge.insuffisante': ENTIER, // sécurité de la batterie : jamais repliée
+  'cal.decharge.insuffisante_li_ion': ENTIER, // de même
   'cal.decharge.non_verifie': 1,
   'cal.decharge.non_verifie_helice': 1,
 };

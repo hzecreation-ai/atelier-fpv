@@ -19,6 +19,10 @@ export const formaterUnite = (valeur: number, unite: 'g' | 'A' | 'mAh') => `${fo
 /** « 494,2 » : résultat d'un calcul, arrondi au dixième. */
 export const formaterDixieme = (valeur: number) => formater(valeur, { maximumFractionDigits: 1 });
 
+/** Même arrondi, en nombre, pour un texte lu : `toFixed` donnerait 173,3 là où l'écran écrit 173,4 (173,35). */
+export const arrondirDixieme = (valeur: number) =>
+  Number(new Intl.NumberFormat('en', { maximumFractionDigits: 1, useGrouping: false }).format(valeur));
+
 /** « 1 250 g » : résultat d'un calcul, arrondi au dixième. */
 export const formaterGrammes = (grammes: number) => `${formaterDixieme(grammes)}${INSECABLE}g`;
 

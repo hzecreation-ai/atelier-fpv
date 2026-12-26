@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; c à faire
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; partie c **en revue** (2026-12-26)
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -247,13 +247,31 @@ Règle confirmée par le PO. M1 accepté, rien de changé.
 `cat.champ.chimie` sert à la fiche, `bat.chimie.libelle` au formulaire.
 
 ### Critères d'acceptation
-- [ ] Nouvelle batterie sans toucher au type : enregistrée, champ absent.
-- [ ] Li-ion choisi, puis « Je ne sais pas » : champ retiré, calculs d'avant.
-- [ ] Type corrigé sur une batterie du catalogue : un build qui l'utilise change de résultat ; une fiche quad ne change pas.
-- [ ] Type retrouvé après fermeture, puis après export et import.
-- [ ] Le champ n'apparaît que pour une batterie.
-- [ ] Choix lu avec son état par le lecteur d'écran ; zones tactiles ≥ 48 × 48 ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Nouvelle batterie sans toucher au type : enregistrée, champ absent.
+- [x] Li-ion choisi, puis « Je ne sais pas » : champ retiré, calculs d'avant.
+- [x] Type corrigé sur une batterie du catalogue : un build qui l'utilise change de résultat ; une fiche quad ne change pas.
+- [x] Type retrouvé après fermeture, puis après export et import.
+- [x] Le champ n'apparaît que pour une batterie.
+- [x] Choix lu avec son état par le lecteur d'écran ; zones tactiles ≥ 48 × 48 ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
 - [ ] Galaxy S25 Ultra, avant la PR : formulaire et fiche, police au maximum ; captures nuit et terrain pour le porteur.
+
+### Réalisation de la partie c (2026-12-26)
+- Branche `feature/041-14c-type-batterie-ecran`. Statut : **en revue**.
+- **Formulaire** : le choix du 024 (`ChoixType`, textes `bat.chimie.*`) sert tel quel à l'ajout et à la correction d'une pièce batterie. Nouveau mode de saisie `chimie` dans `caracteristiques.ts` ; la ligne se déplie seule. Aucune donnée ni forme de brouillon nouvelle.
+- **Fiche** : `cat.champ.chimie`, en dernier, après le C. La ligne courte des listes (« 6S · 1 300 mAh ») ne change pas.
+- **Correction d'une batterie dont le catalogue connaît le type** (aucune aujourd'hui, prévu au 041-16) : « Je ne sais pas » remontre le type du catalogue. Vider un champ rétablit le catalogue (014) : afficher « Je ne sais pas » cacherait le type qui sert aux calculs.
+- **Notes de la poussée** : `origine.tsx` les montre comme celles du temps, sous leur explication. `cal.poussee.note_li_ion` n'était visible nulle part. Un test vérifie que chaque `note_*` de `cal` a sa place.
+- **Effet vérifié dans l'appli** : Li-ion sur le build 5 pouces 6S : mêmes chiffres, poussée/poids « estimation approchée », deux notes de plus, comparaison changée du seul côté concerné ; VTX 20 à 26 V et décharge : alertes et textes de la Li-ion ; retour à « Je ne sais pas » : écrans identiques au départ. Un quad déjà créé garde sa copie.
+- **Deux défauts trouvés par la suite complète, hors du périmètre, corrigés ici** (présents sans ce ticket, dès la réunion des branches) :
+  1. l'alerte de décharge de la Li-ion n'avait pas de découpage prévu (017 et 041-14b écrits séparément) : entière, jamais repliée, comme celle de la lipo ;
+  2. comparaison (018) : le poids lu pouvait différer d'un dixième du poids écrit (173,35 g : lu 173,3, écrit 173,4). Un seul arrondi désormais, `arrondirDixieme`. À reporter sur la branche du 018 si elle est fusionnée avant.
+- **À trancher par le PO**
+  1. `bat.chimie.libelle` : la fiche dit « Type de batterie (facultatif) », l'appli « Type de batterie » depuis le 024, sous le titre « Facultatif ». Proposition : garder le texte du 024.
+  2. « Rien n'est présélectionné » : le choix du 024 coche « Je ne sais pas » au départ. Le champ reste absent et aucun type n'est supposé. Proposition : garder, comme pour les batteries du pilote.
+  3. Fiche des batteries du catalogue : toutes affichent « Type de batterie : Donnée manquante » jusqu'au 041-16. C'est la règle écrite ci-dessus. Proposition : garder.
+  4. Les notes Li-ion ne se lisent que dans « D'où viennent ces chiffres ? ». Proposition : garder, comme la note des 2 à 3 pouces ; l'alerte de décharge, elle, est visible dans les résultats.
+- Vérifié : 162 suites, 6 933 tests ; types, lint, export Android et iOS. Sept contre-épreuves, toutes détectées. Captures web nuit et terrain à 412, 360 et 320, police × 2 à 412 et 320 : aucun débord, aucune petite cible
+- **Non vérifié sur appareil** : à essayer sur le Galaxy S25 Ultra avant la PR (formulaire, fiche, page « D'où viennent ces chiffres ? », police au maximum, TalkBack).
 
 ---
 

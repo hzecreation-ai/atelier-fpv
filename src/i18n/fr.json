@@ -552,7 +552,8 @@
       "tension": "Alimentation",
       "s": "Nombre d'éléments (S)",
       "capacite_mah": "Capacité",
-      "c": "Taux de décharge (C)"
+      "c": "Taux de décharge (C)",
+      "chimie": "Type de batterie"
     },
     "fiche": {
       "poussee": "Tableau de poussée",

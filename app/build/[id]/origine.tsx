@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { courantStationnaire } from '@/domaine/calcul/courant';
-import type { Explication } from '@/domaine/modele/estimation';
+import type { Estimation, Explication } from '@/domaine/modele/estimation';
 import { NonComptes } from '@/ui/builds/BlocTotal';
 import { EcranBuild } from '@/ui/builds/EcranBuild';
 import { ListeManques } from '@/ui/builds/Manques';
@@ -37,6 +37,15 @@ function Contenu({ pret, retour }: BuildOuvert & { retour: ReactNode }) {
   const { rapport, poussee, poids, prix, temps, affichageTemps, manques, pousseeInconnue, saisie_g, saisiePossible } = resultats;
   const { avecBatterie } = poids;
   const explique = (explication: Explication) => <Texte>{texteExplication(t, explication)}</Texte>;
+  /** Explication d'une estimation, puis ses notes : aucun autre écran ne les montre. */
+  const expliqueTout = ({ explication, notes = [] }: Estimation) => (
+    <>
+      {explique(explication)}
+      {notes.map((note) => (
+        <Texte key={note.cle}>{texteExplication(t, note)}</Texte>
+      ))}
+    </>
+  );
   return (
     <Ecran sansOnglets retour={retour}>
       <Texte variante="titre" accessibilityRole="header">
@@ -49,7 +58,7 @@ function Contenu({ pret, retour }: BuildOuvert & { retour: ReactNode }) {
       >
         {!pousseeInconnue && explique(rapport.explication)}
         {!pousseeInconnue && <ListeManques titre={rapport.valeur !== undefined} manques={manques} />}
-        {(pousseeInconnue || poussee.valeur !== undefined) && explique(poussee.explication)}
+        {(pousseeInconnue || poussee.valeur !== undefined) && expliqueTout(poussee)}
         {pousseeInconnue && <ListeManques titre manques={manques.filter(({ donnee }) => donnee !== 'poussee')} />}
         {saisiePossible && (
           <Lien
@@ -68,10 +77,7 @@ function Contenu({ pret, retour }: BuildOuvert & { retour: ReactNode }) {
       >
         {affichageTemps.cas === 'fourchette' && (
           <>
-            {explique(temps.explication)}
-            {temps.notes?.map((note) => (
-              <Texte key={note.cle}>{texteExplication(t, note)}</Texte>
-            ))}
+            {expliqueTout(temps)}
             {TEMPS_DU_TABLEAU.includes(temps.explication.cle) && explique(courantStationnaire(pret.build).explication)}
             <ListeManques titre manques={affichageTemps.manques} />
             <Texte>{t('cal.temps_vol.securite')}</Texte>

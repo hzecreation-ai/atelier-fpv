@@ -113,7 +113,7 @@ Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026
 |---|---|---|
 | `cal.entraxe_moteur.different`, `cal.entraxe_pile.different`, `cal.entraxe_pile.cartes_differentes`, `cal.elements.trop`, `.pas_assez`, `.limite`, `.vtx_trop`, `.vtx_pas_assez`, `.moteur_pas_assez` | deux premières phrases | dernière phrase |
 | `cal.helice.non_verifie_conseillee` | deux premières phrases : « vérifie qu'elles ne touchent rien » reste visible | dernière phrase |
-| `cal.entraxe_moteur.proche`, `cal.decharge.insuffisante` (sécurité de la batterie, jamais repliée) | texte entier | aucun |
+| `cal.entraxe_moteur.proche`, `cal.decharge.insuffisante`, `cal.decharge.insuffisante_li_ion` (sécurité de la batterie, jamais repliée) | texte entier | aucun |
 | `cal.helice.non_comparable` (PO, 2026-12-26) | deux premières phrases : la seconde dit la raison du doute | dernière phrase |
 | `cal.camera.serree` (PO, 2026-12-26) | texte entier : risque et conseil dans la même phrase | aucun |
 | Autres `non_verifie*`, `a_choisir`, `donnee_manquante` | première phrase | le reste |

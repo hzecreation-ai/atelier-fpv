@@ -41,11 +41,10 @@ const telle = (catalogue: PieceCatalogue) => ({
   caracteristiquesRefusees: false,
 });
 
-it.each(CATEGORIES)('%s : chaque champ du schéma se saisit, sauf les rôles, le tableau de poussée et le type de batterie', (categorie) => {
+it.each(CATEGORIES)('%s : chaque champ du schéma se saisit, sauf les rôles et le tableau de poussée', (categorie) => {
   const saisis = CARACTERISTIQUES[categorie].flatMap(({ saisie }) => champsDeSaisie(saisie));
   const attendus = Object.keys(schemasCaracteristiques[categorie].shape).filter(
-    // `chimie` : sa saisie arrive au ticket 041-14c.
-    (champ) => !['roles_integres', 'poussee', 'chimie'].includes(champ),
+    (champ) => !['roles_integres', 'poussee'].includes(champ),
   );
   expect([...new Set(saisis)].sort()).toEqual(attendus.sort());
 });
@@ -186,10 +185,12 @@ describe('relire une pièce', () => {
     expect(pieceAjoutee(saisie, controler(saisie)).caracteristiques).toEqual(caracteristiques);
   });
 
-  it('un type de batterie, que le formulaire ne montre pas encore, est gardé', () => {
+  it('type de batterie : gardé, retiré par « Je ne sais pas », inconnu ignoré (ticket 041-14c)', () => {
     const prete = telle(duCatalogue('batterie', { s: 6, chimie: 'li_ion' }));
-    const saisie = saisieDe(prete);
-    expect(pieceAjoutee(saisie, controler(saisie), prete).caracteristiques).toEqual({ s: 6, chimie: 'li_ion' });
+    const lu = (saisie: Saisie) => pieceAjoutee(saisie, controler(saisie), prete).caracteristiques;
+    expect(lu(saisieDe(prete))).toEqual({ s: 6, chimie: 'li_ion' });
+    expect(lu(changerLigne(saisieDe(prete), 'cat.champ.chimie', []))).toEqual({ s: 6 });
+    expect(lu(changerLigne(saisieDe(prete), 'cat.champ.chimie', ['nimh']))).toEqual({ s: 6 });
   });
 
   it('un tableau de poussée, que le formulaire ne montre pas, est gardé', () => {

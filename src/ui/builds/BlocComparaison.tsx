@@ -9,7 +9,7 @@ import { Icone } from '../composants/Icone';
 import { Lien } from '../composants/Lien';
 import { ETATS } from '../composants/MentionEtat';
 import { Texte } from '../composants/Texte';
-import { formaterGrammes, formaterPrix, insecable } from '../nombres';
+import { arrondirDixieme, formaterGrammes, formaterPrix, insecable } from '../nombres';
 import { ChoixStyle, lectureTemps } from './BlocTemps';
 import { nombreSansPrix, texteNonComptes } from './BlocTotal';
 import { estNonCalcule, styleManque, type Compare, type CompteControles } from './comparaison';
@@ -128,7 +128,7 @@ export function Bandes({ colonnes, style, onChangeStyle, onVoir }: Props) {
         {({ resultats: { poids } }) => {
           const { valeur, qualite } = poids.avecBatterie;
           if (valeur === undefined) return undefined;
-          const lu = t('cat.poids.a11y', { count: Number(valeur.toFixed(1)) });
+          const lu = t('cat.poids.a11y', { count: arrondirDixieme(valeur) });
           return { valeur: formaterGrammes(valeur), qualite: t(`cal.qualite.${qualite}`), reserve: texteNonComptes(t, poids), lu };
         }}
       </Bande>
