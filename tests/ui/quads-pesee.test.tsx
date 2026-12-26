@@ -108,9 +108,35 @@ it.each([
   await saisir(saisie);
   expect(visible(AVERTISSEMENT)).toBe(attendu);
   expect(visible(A_VERIFIER)).toBe(attendu);
+  // L'un ou l'autre : l'écart serait surtout le poids de la batterie.
+  expect(screen.queryAllByText(/le calcul$/)).toHaveLength(attendu ? 0 : 1);
   await appuyer(textes.pesee.enregistrer);
   await bouton(textes.poids.modifier);
   expect((await quad())!.poids_pese_g).toBe(Number(saisie));
+});
+
+it('715 g sans récepteur : ni écart ni « Non compté » pendant la saisie, seul l’avertissement est annoncé ; la fiche montre l’écart', async () => {
+  await creer({ recepteur: null });
+  await ouvrirPesee();
+  await saisir('799');
+  expect(visible('Non compté : récepteur')).toBe(true);
+  await saisir('715');
+  expect(screen.queryByText(/^Non compté|le calcul$/)).toBeNull();
+  const annonces = screen.getAllByText(/./).filter((e) => e.props.accessibilityLiveRegion === 'polite');
+  expect(annonces.map((e) => enEspacesSimples(String(e.props.children)))).toEqual([textes.pesee.avec_batterie.replace('{{poids}}', '696,6')]);
+  await saisir('595');
+  expect(screen.getAllByText(/^Non compté|le calcul$/)).toHaveLength(2);
+  await saisir('715');
+  await appuyer(textes.pesee.enregistrer);
+  await bouton(textes.poids.modifier);
+  expect(visible('221,4 g de plus que le calcul')).toBe(true);
+});
+
+it('715 g enregistrés pour 494,2 : la fiche montre « 220,8 g de plus que le calcul »', async () => {
+  await creer();
+  await donnees.depots.quads.peser(id, 715);
+  await ouvrirFiche();
+  expect(visible('220,8 g de plus que le calcul')).toBe(true);
 });
 
 it.each([

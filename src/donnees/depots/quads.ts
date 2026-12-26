@@ -314,8 +314,11 @@ export function depotQuads({ base, nouvelId, maintenant }: Contexte) {
       });
       return new Set(depassees.map(({ id }) => id));
     },
-    /** Le changement le plus récent d'abord. */
-    listerHistorique: (quadId: string) =>
-      lireAvecIllisibles(base, TABLES.quadHistorique, 'WHERE quad_id = ? ORDER BY date DESC, rowid DESC', [quadId]),
+    /** Le changement le plus récent d'abord ; à la même date, le dernier écrit d'abord. `limite` : les premiers seulement. */
+    listerHistorique: (quadId: string, limite?: number) =>
+      lireAvecIllisibles(base, TABLES.quadHistorique, 'WHERE quad_id = ? ORDER BY date DESC, rowid DESC LIMIT ?', [quadId, limite ?? -1]),
+    /** Lignes illisibles comprises. */
+    compterHistorique: async (quadId: string): Promise<number> =>
+      (await base.lire<{ nombre: number }>('SELECT COUNT(*) AS nombre FROM quad_historique WHERE quad_id = ?', [quadId]))[0].nombre,
   };
 }

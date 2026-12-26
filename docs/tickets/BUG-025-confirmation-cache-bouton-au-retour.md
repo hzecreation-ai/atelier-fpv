@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, pendant la seconde passe du 020.
 - Gravité : mineure. **Priorité basse.** Six secondes, et seulement si le bouton tient sur deux lignes (petit écran, police très agrandie). Le geste marche toujours.
-- Statut : revue et QA vertes ; essai sur appareil à faire
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## Reproduire
 Écran de 320, police × 2, build avec deux pièces introuvables.

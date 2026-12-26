@@ -53,7 +53,8 @@ function Saisie({ quad, lecture, retourner }: QuadAvecPieces & { retourner: () =
   const { valeur, erreur } = lirePesee(texte);
   const poids = preparerFiche(quad, lecture).totaux?.poids;
   const calcule_g = poids?.sansBatterie.valeur;
-  const avecBatterie_g = poids?.avecBatterie.valeur;
+  /** Proche du calculé avec batterie : l'écart serait surtout le poids de la batterie, il n'est donc pas montré. */
+  const suspecte = poids !== undefined && valeur !== undefined && semblePeseAvecBatterie(valeur, poids);
 
   const fermer = () => {
     if (encoreOuvert()) retourner();
@@ -93,7 +94,7 @@ function Saisie({ quad, lecture, retourner }: QuadAvecPieces & { retourner: () =
           erreur={refusee && erreur !== undefined ? t(erreur) : undefined}
           actifAuDepart
         />
-        {poids !== undefined && valeur !== undefined && calcule_g !== undefined && (
+        {!suspecte && poids !== undefined && valeur !== undefined && calcule_g !== undefined && (
           <>
             <NonComptes roles={poids.rolesNonComptes} />
             <Texte fort accessibilityLiveRegion="polite">
@@ -101,10 +102,12 @@ function Saisie({ quad, lecture, retourner }: QuadAvecPieces & { retourner: () =
             </Texte>
           </>
         )}
-        {poids !== undefined && valeur !== undefined && avecBatterie_g !== undefined && semblePeseAvecBatterie(valeur, poids) && (
-          <View accessibilityLiveRegion="polite" style={styles.avis}>
+        {suspecte && poids.avecBatterie.valeur !== undefined && (
+          <View style={styles.avis}>
             <MentionEtat etat="controle_orange" />
-            <Texte>{t('quad.pesee.avec_batterie', { poids: formaterDixieme(avecBatterie_g) })}</Texte>
+            <Texte accessibilityLiveRegion="polite">
+              {t('quad.pesee.avec_batterie', { poids: formaterDixieme(poids.avecBatterie.valeur) })}
+            </Texte>
           </View>
         )}
         <Texte variante="petit" couleur="texte2">

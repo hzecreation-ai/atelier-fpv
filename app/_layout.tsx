@@ -82,6 +82,14 @@ function Navigation() {
           <Stack.Screen name="quad/[id]/pesee" />
           {/* Un glissement quitterait les notes avant la fin de leur enregistrement. */}
           <Stack.Screen name="quad/[id]/notes" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="quad/[id]/historique" />
+          <Stack.Screen name="quad/[id]/piece/[piece]" />
+          <Stack.Screen name="quad/[id]/choisir/[role]" />
+          <Stack.Screen name="quad/[id]/voir/[voir]" />
+          {/* Un glissement fermerait ces saisies sans demander. */}
+          <Stack.Screen name="quad/[id]/ajouter/[role]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="quad/[id]/corriger/[piece]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="quad/[id]/divers" options={{ gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={estVisible('batteries')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="batteries/ajouter" options={{ gestureEnabled: false }} />
@@ -90,6 +98,8 @@ function Navigation() {
           <Stack.Screen name="batteries/planche/apercu" />
           <Stack.Screen name="batteries/[id]/index" />
           <Stack.Screen name="batteries/[id]/etat" />
+          <Stack.Screen name="batteries/[id]/resistance/index" />
+          <Stack.Screen name="batteries/[id]/resistance/ajouter" options={{ gestureEnabled: false }} />
           <Stack.Screen name="batteries/[id]/modifier" options={{ gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={estVisible('sauvegarde')} redirectTo={PAGE_PLUS}>

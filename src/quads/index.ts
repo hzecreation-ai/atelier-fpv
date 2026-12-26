@@ -4,11 +4,12 @@
  * Un quad garde une copie de chaque pièce, corrections du pilote comprises. Ni une correction faite
  * ensuite (D18), ni une mise à jour du catalogue ne la change : la relecture ne consulte que la copie.
  */
+import type { CategoriePiece } from '@/catalogue/schema';
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 import { estCopieLisible, type NouvellePieceQuad } from '@/donnees/depots/quads';
 import type { Lecture, LigneIllisible } from '@/donnees/tables';
 import type { LigneQuad, LigneQuadPiece, Role } from '@/donnees/types';
-import type { BuildPret } from '@/pieces';
+import type { BuildPret, PiecePrete } from '@/pieces';
 
 /** Pièce du build introuvable ou illisible : à remplacer ou à retirer. */
 export interface PieceARegler {
@@ -21,6 +22,15 @@ export interface PieceARegler {
 export type PiecesDuQuad =
   | { complet: true; pieces: NouvellePieceQuad[] }
   | { complet: false; aRegler: PieceARegler[] };
+
+/** Copie complète d'une pièce, corrections du pilote comprises (D18), pour la monter sur un quad. */
+export const copierPiece = (role: CategoriePiece, quantite: number, { piece, reference }: PiecePrete): NouvellePieceQuad => ({
+  role,
+  quantite,
+  // Celle du catalogue pour une pièce corrigée ; le dépôt refuse une correction (ADR 0012).
+  ...reference,
+  instantane: { ...piece },
+});
 
 /**
  * Copie les pièces d'un build, dans le même ordre. Un rôle vide est accepté ; une pièce introuvable ne
@@ -39,8 +49,7 @@ export function copierPieces({ lignes }: Pick<BuildPret, 'lignes'>): PiecesDuQua
       };
       pieces.push({ role, quantite, instantane });
     } else if (prete) {
-      // `reference` : celle du catalogue pour une pièce corrigée ; le dépôt refuse une correction (ADR 0012).
-      pieces.push({ role, quantite, ...prete.reference, instantane: { ...prete.piece } });
+      pieces.push(copierPiece(role, quantite, prete));
     } else {
       aRegler.push({ ligneId: ligne.id, role });
     }

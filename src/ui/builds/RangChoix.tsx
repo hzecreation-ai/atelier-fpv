@@ -14,13 +14,14 @@ import { MentionOrigine, mentionDe } from '../pieces/MentionOrigine';
 interface Props {
   prete: PiecePrete;
   filet: boolean;
-  dansCeBuild: boolean;
+  /** « Dans ce build », « Sur ce quad » : la pièce déjà en place. */
+  mention?: string;
   onChoisir: (prete: PiecePrete) => void;
   onVoir: (prete: PiecePrete) => void;
 }
 
 /** Une pièce à choisir. Deux zones côte à côte : la ligne choisit, le « i » ouvre la fiche. */
-export const RangChoix = memo(function RangChoix({ prete, filet, dansCeBuild, onChoisir, onVoir }: Props) {
+export const RangChoix = memo(function RangChoix({ prete, filet, mention: enPlace, onChoisir, onVoir }: Props) {
   const { t } = useTranslation();
   const styles = useStyles(STYLES);
   const { piece } = prete;
@@ -33,14 +34,14 @@ export const RangChoix = memo(function RangChoix({ prete, filet, dansCeBuild, on
     ...details,
     ...(mention ? [t(mention.cle)] : []),
     poids_g === undefined ? manque : t('cat.poids.a11y', { count: poids_g }),
-    ...(dansCeBuild ? [t('build.choix.dans_ce_build')] : []),
+    ...(enPlace === undefined ? [] : [enPlace]),
   ];
   return (
     <View style={[styles.rang, filet && styles.filet]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={lecture.join(', ')}
-        accessibilityState={{ selected: dansCeBuild }}
+        accessibilityState={{ selected: enPlace !== undefined }}
         onPress={() => onChoisir(prete)}
         style={({ pressed }) => [styles.choisir, pressed && styles.appui]}
       >
@@ -51,11 +52,11 @@ export const RangChoix = memo(function RangChoix({ prete, filet, dansCeBuild, on
           {[...details, poids_g === undefined ? manque : formaterUnite(poids_g, 'g')].join(' · ')}
         </Texte>
         <MentionOrigine prete={prete} />
-        {dansCeBuild && (
+        {enPlace !== undefined && (
           <View style={styles.mention}>
             <Icone nom="check-circle-outline" />
             <Texte variante="petit" fort style={styles.mot}>
-              {t('build.choix.dans_ce_build')}
+              {enPlace}
             </Texte>
           </View>
         )}
