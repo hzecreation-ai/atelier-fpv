@@ -533,3 +533,12 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
 | `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |
+
+### Poids pesé et photo d'un quad (ticket 021)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/pesee.test.ts`, `tests/ui/quads-pesee.test.tsx` | écart, avertissement « avec batterie », « À vérifier », saisies refusées, liste |
+| `tests/photos/photos.test.ts`, `jpeg.test.ts`, `tests/ui/quads-photo.test.tsx` | copie sans métadonnées, retrait et « Annuler », nettoyage, autorisations, pannes |
+| `tests/ui/quads-pesee-remplacement.test.tsx` | avec le 022 : chaque changement de pièce et son « Annuler », ordre de la fiche, suppression, sauvegarde |
+| `tests/photos/photos-revue.test.ts` | revue : import en panne à chaque écriture, appli tuée, téléphone plein, fichiers hostiles, 20 photos, gestes au hasard, métadonnées |
+| `tests/quads/pesee-revue.test.ts` | revue : écart et avertissement recalculés à part, « À vérifier » comparé à un modèle, export et import |
