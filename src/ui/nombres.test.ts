@@ -1,4 +1,12 @@
-import { formaterDate, formaterGrammes, formaterRapport, insecable, lireNombre } from './nombres';
+import { arrondirDixieme, formaterDate, formaterDixieme, formaterGrammes, insecable, lireNombre } from './nombres';
+
+it('arrondi lu = arrondi écrit, même sur un demi-dixième (173,35)', () => {
+  expect(arrondirDixieme(173.35)).toBe(173.4);
+  for (let i = 0; i < 20_000; i += 1) {
+    const valeur = i / 20;
+    expect(lireNombre(formaterDixieme(valeur))).toBe(arrondirDixieme(valeur));
+  }
+});
 
 describe('lireNombre', () => {
   it.each([
@@ -18,8 +26,6 @@ describe('lireNombre', () => {
 
 it('format français : espace fine pour les milliers, virgule décimale', () => {
   expect(formaterGrammes(1250)).toBe('1\u202F250\u00A0g');
-  expect(formaterRapport(7.4)).toBe('7,4:1');
-  expect(formaterRapport(7)).toBe('7,0:1');
 });
 
 it('un nombre ne se sépare pas de ce qui le suit', () => {

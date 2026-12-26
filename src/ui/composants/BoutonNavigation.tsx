@@ -9,10 +9,12 @@ interface Props {
   icone: NomIcone;
   texte: string;
   onPress: () => void;
+  /** Police agrandie : l'icône seule, pour que la barre tienne sur une ligne. */
+  iconeSeule?: boolean;
 }
 
 /** Icône et mot, à gauche de la barre du haut : fermer, ou revenir à l'écran nommé. */
-export function BoutonNavigation({ icone, texte, onPress }: Props) {
+export function BoutonNavigation({ icone, texte, onPress, iconeSeule = false }: Props) {
   const styles = useStyles(STYLES);
   return (
     <Pressable
@@ -22,7 +24,7 @@ export function BoutonNavigation({ icone, texte, onPress }: Props) {
       style={({ pressed }) => [styles.bouton, icone === 'chevron-left' && styles.retour, pressed && styles.appui]}
     >
       <Icone nom={icone} taille="barre" />
-      <Texte style={styles.texte}>{texte}</Texte>
+      {!iconeSeule && <Texte style={styles.texte}>{texte}</Texte>}
     </Pressable>
   );
 }
@@ -31,6 +33,7 @@ const STYLES = stylesParApparence(({ couleurs }) =>
   StyleSheet.create({
     bouton: {
       minHeight: HAUTEURS.zoneTactile,
+      minWidth: HAUTEURS.zoneTactile,
       flexShrink: 1,
       flexDirection: 'row',
       alignItems: 'center',

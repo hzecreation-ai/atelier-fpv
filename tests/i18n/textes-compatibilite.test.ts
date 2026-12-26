@@ -8,10 +8,11 @@ import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import { i18n } from '@/i18n';
 import fr from '@/i18n/fr.json';
 import { traduireMessage } from '@/i18n/messages';
+import { decouperMessage, parlePieceChoisie, PHRASES_VISIBLES, preparerCompatibilite } from '@/ui/builds/compatibilite';
 
 import { buildComplet, tableau } from '../jeux/builds';
 import { enEspacesSimples } from '../jeux/textes';
-import { avecBatteries, buildCompatible } from '../jeux/compatibilite';
+import { avecBatteries, avecTailles, buildCompatible } from '../jeux/compatibilite';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
@@ -49,6 +50,8 @@ const BUILDS = {
     moteur: { poussee: [tableau(5.1, 3.6, 3, 6, null)], courant_max_a: undefined }, esc: { courant_continu_a: 8 },
   }),
   helicePlusGourmande: buildCompatible({ helice: { pales: 4 }, moteur: { courant_max_a: 40 }, esc: { courant_continu_a: 50 }, batterie: { c: 130 } }),
+  heliceTropGrande: avecTailles(buildCompatible({ moteur: { courant_max_a: 40, poussee: undefined } }), { moteur: ['3po', '3.5po'] }),
+  moteurSansTaille: buildCompatible({ moteur: { courant_max_a: 40, poussee: undefined } }),
   sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
   helice3d: buildCompatible({ helice: { profil_3d: true } }),
@@ -144,6 +147,85 @@ describe('messages des contrôles', () => {
   });
 });
 
+describe('découpage : visible, puis au dépliage (ticket 017)', () => {
+  const parties = new Map(messages.map((m) => [m.cle, decouperMessage(i18n.t, m)]));
+  const { visible, replie } = {
+    visible: (cle: string) => lisible(parties.get(cle)!.court),
+    replie: (cle: string) => lisible(parties.get(cle)!.detail ?? ''),
+  };
+
+  it('chaque texte du moteur a un découpage prévu, et aucun n’est prévu pour rien', () => {
+    expect(Object.keys(PHRASES_VISIBLES).sort()).toEqual([...clesMessages].sort());
+  });
+
+  it('visible + replié = texte exact ; un découpage prévu a toujours lieu', () => {
+    for (const message of messages) {
+      const { court, detail } = decouperMessage(i18n.t, message);
+      expect([court, ...(detail === undefined ? [] : [detail])].join(' ')).toBe(traduireMessage(i18n.t, message));
+      expect([message.cle, detail === undefined]).toEqual([message.cle, PHRASES_VISIBLES[message.cle] === Infinity]);
+    }
+  });
+
+  it('un nouveau texte, sans découpage prévu, reste entier et visible', () => {
+    const { court, detail } = decouperMessage(((cle: string) => cle) as never, { cle: 'Une. Deux. Trois.', parametres: {} });
+    expect([court, detail]).toEqual(['Une. Deux. Trois.', undefined]);
+  });
+
+  it('un nom de pièce avec des points ne décale pas la coupure', () => {
+    const [piece, plage] = ['Dr. Quad n. 2. Ultra', { cle: 'cal.plage.s_max', parametres: { max: 4 } }];
+    const { court, detail } = decouperMessage(i18n.t, { cle: 'cal.elements.trop', parametres: { s: 6, piece }, textes: { plage: [plage] } });
+    expect(lisible(court)).toBe('Ta batterie 6S dépasse ce que « Dr. Quad n. 2. Ultra » accepte (jusqu\'à 4S). Risque de surchauffe ou de casse.');
+    expect(lisible(detail!)).toBe("Choisis une batterie avec moins d'éléments ou une autre pièce.");
+  });
+
+  it('le risque d’une alerte n’est jamais seulement au dépliage', () => {
+    for (const { niveau, message } of resultats) {
+      if (niveau === 'ok') continue;
+      expect([message.cle, replie(message.cle)]).toEqual([message.cle, expect.not.stringMatching(/risque|surchauff|chauffer|gonfler|casser|toucher|ne pas entrer|ne peut pas dire/i)]);
+    }
+  });
+
+  it.each([
+    ['cal.esc.rouge', /casse de l'ESC\.$/, /^Choisis un ESC/],
+    ['cal.esc.non_verifie_helice_grande', /Le moteur peut aussi trop chauffer\.$/, /^L'ESC .*avec la tienne\.$/],
+    ['cal.decharge.non_verifie_helice_grande', /Ta batterie risque alors de trop chauffer\.$/, /^Elle annonce environ .*avec la tienne\.$/],
+    ['cal.esc.source_fiche_sans_taille', /^Courant moteur .*demande plus de courant\.$/, /^$/],
+    ['cal.kv.orange', /moteur ou de l'ESC\.$/, /^Vérifie/],
+    ['cal.kv.orange_plus_petite', /Risque de surchauffe du moteur ou de l'ESC\.$/, /^Vérifie/],
+    ['cal.kv.rouge_plus_petite', /casse du moteur ou de l'ESC\.$/, /^Ce moteur/],
+    ['cal.kv.orange_sans_repere', /Risque de surchauffe du moteur ou de l'ESC\.$/, /^Vérifie/],
+    ['cal.kv.non_verifie_plus_petite', /forcent plus sur le moteur\.$/, /^Regarde sur la fiche/],
+    ['cal.kv.non_verifie_petit_moteur', /très petit pour cette taille\.$/, /^Regarde sur sa fiche/],
+    ['cal.kv.non_verifie_taille_moteur', /peut surchauffer avec ces hélices\.$/, /^Regarde sur sa fiche/],
+    ['cal.kv.ok_plus_grande', /forcent moins sur le moteur\.$/, /^$/],
+    ['cal.helice.non_comparable_3d', /servi à mesurer ton moteur\.$/, /^$/],
+    ['cal.helice.non_comparable', /servi à mesurer ton moteur\.$/, /^Cherche cette dimension/],
+    ['cal.camera.serree', /Elle peut ne pas entrer : vérifie .*châssis\.$/, /^$/],
+    ['cal.helice.non_verifie_conseillee', /vérifie qu'elles ne touchent rien\.$/, /^Contrôle non vérifié\.$/],
+    ['cal.decharge.insuffisante', /suis les consignes du fabricant\.$/, /^$/],
+  ])('%s', (cle, fin, debut) => {
+    expect(visible(cle)).toMatch(fin);
+    expect(replie(cle)).toMatch(debut);
+  });
+});
+
+it('contrôle en attente : seul `cal.camera.non_verifie` est tu, quelles que soient les pièces retirées', () => {
+  const tus = new Set<string>();
+  const montres = new Set<string>();
+  for (const build of Object.values(BUILDS)) {
+    const roles = [...new Set(build.lignes.map(({ role }) => role))];
+    for (let retrait = 0; retrait < 2 ** roles.length; retrait += 1) {
+      const lignes = build.lignes.filter(({ role }) => !(retrait & (1 << roles.indexOf(role))));
+      for (const { complements } of preparerCompatibilite({ build: { ...build, lignes }, introuvables: [] }).enAttente) {
+        for (const complement of complements) (parlePieceChoisie(complement) ? montres : tus).add(complement.cle);
+      }
+    }
+  }
+  // Un futur complément sans valeur serait caché sans bruit : il doit échouer ici.
+  expect([...tus]).toEqual(['cal.camera.non_verifie']);
+  expect([...montres]).toEqual(expect.arrayContaining(['cal.entraxe_pile.vtx_different', 'cal.elements.lihv']));
+});
+
 describe('textes du product-owner (docs/besoins.md)', () => {
   const besoins = readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8');
   const tableaux = [...besoins.matchAll(/^\| `(cal\.(?:helice|camera|kv)\.\w+)` \| ([^|]*) \|\r?$/gm)];
@@ -193,6 +275,15 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     }
     for (const dimension of ['diametre_po', 'pas_po', 'pales'] as const) {
       expect(fr.cal.donnee[dimension]).toBe(fr.cal.manquant[dimension]);
+    }
+  });
+
+  it('les 3 textes du BUG-023 sont repris mot pour mot', () => {
+    const bug = readFileSync(`${process.cwd()}/docs/tickets/BUG-023-helice-trop-grande-sans-essai.md`, 'utf8');
+    const nouveaux = [...bug.matchAll(/^\| `cal\.(\w+)\.(\w+)` \| (.*) \|\r?$/gm)];
+    expect(nouveaux).toHaveLength(3);
+    for (const [, bloc, nom, texte] of nouveaux) {
+      expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
     }
   });
 

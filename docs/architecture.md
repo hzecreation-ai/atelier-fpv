@@ -140,7 +140,7 @@ Points de conception :
 - **Instantanés dans les quads** : une fiche quad garde la copie exacte des pièces posées, corrections comprises ; ni une mise à jour du catalogue ni une correction ne modifie un quad déjà construit.
 - **Cycles** : comptés par `COUNT` des cycles non annulés ; « -1 » marque le dernier cycle comme annulé (rien n'est effacé).
 - **Cartes tout-en-un** (ADR 0011) : une pièce physique = une seule ligne, dans son rôle hôte (`fc` ou `vtx`). Les autres rôles assurés sont dans `roles_integres`, dans le JSON `caracteristiques` (et donc dans `instantane`) : aucune table ni migration en plus.
-- Suppression : les quads et pièces perso sont **archivés** (pas effacés) quand d'autres données y renvoient.
+- Suppression : une pièce perso est **archivée** (pas effacée) quand un build ou un quad y renvoie. Un quad est **effacé pour de bon**, avec ses pièces, son historique et ses liens avec les batteries (D28) ; ses cycles restent, avec `quad_id` vide.
 
 ### Préparer la V2 sans la construire
 - **Heures de vol (VOL-1)** : `cycle` a déjà `quad_id` et `duree_vol_s` ; les heures de vol se déduiront des cycles.
@@ -246,7 +246,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
   1. lecture et **tri complets** (zod) **avant** toute écriture ; autre appli ou fichier illisible dans son ensemble → refus avec un message clair, rien n'est touché. Quelques données abîmées → **import partiel** : champ facultatif vidé, sinon ligne écartée avec celles qui en dépendent, rien de deviné (ticket 011) ; copie illisible d'une pièce de quad vidée, la ligne reste et le poids manque (BUG-013) ;
   2. `versionFormat` plus ancien → convertie par des fonctions de migration pures ; plus récent → refus (« mets l'appli à jour ») ;
   3. confirmation : ce qui manque dans le fichier, les nombres des deux côtés, les états de batterie différents, puis ce qui sera perdu, avec les noms (ticket 031) ;
-  4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant. `derniere_sauvegarde` prend la date du fichier, ou est effacée s'il est incomplet ou si un état du téléphone est gardé. L'état de chaque batterie est le plus prudent du téléphone et du fichier, relu dans cette transaction (ticket 031b).
+  4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant. `derniere_sauvegarde` prend la date du fichier, ou est effacée s'il est incomplet ou si un état ou une trace « gonflée » du téléphone est gardé (BUG-020). L'état de chaque batterie est le plus prudent du téléphone et du fichier, relu dans cette transaction (ticket 031b).
 - MVP : import = **remplacement complet** (pas de fusion). Les identifiants étant conservés, les QR codes déjà collés restent valables après un changement de téléphone.
 - Tests : aller-retour export → import → données identiques ; fichiers abîmés ; ancienne version de format.
 

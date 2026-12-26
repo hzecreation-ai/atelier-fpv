@@ -11,9 +11,10 @@ import {
   RAYONS,
   stylesParApparence,
   useStyles,
+  type Couleur,
 } from '@/ui/theme';
 
-import { Icone } from './Icone';
+import { Icone, type NomIcone } from './Icone';
 import { Texte } from './Texte';
 
 interface PropsCommunes {
@@ -60,11 +61,13 @@ export function Ligne({ libelle, valeur, filet, onPress }: PropsLigne) {
 
 interface PropsLigneChoix extends PropsCommunes {
   choisie: boolean;
+  /** Icône devant le mot, et leur couleur commune (état d'une batterie). */
+  mention?: { icone: NomIcone; couleur: Couleur };
   onPress: () => void;
 }
 
 /** Un choix parmi plusieurs, en pleine largeur. Le choix actif porte une coche, pas seulement une couleur. */
-export function LigneChoix({ libelle, filet, choisie, onPress }: PropsLigneChoix) {
+export function LigneChoix({ libelle, filet, choisie, mention, onPress }: PropsLigneChoix) {
   const styles = useStyles(STYLES);
   return (
     <Pressable
@@ -74,32 +77,60 @@ export function LigneChoix({ libelle, filet, choisie, onPress }: PropsLigneChoix
       onPress={onPress}
       style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
     >
-      <Texte fort={choisie} style={styles.libelle}>
-        {libelle}
-      </Texte>
+      {mention ? (
+        <View style={styles.mention}>
+          <Icone nom={mention.icone} couleur={mention.couleur} />
+          <Texte fort couleur={mention.couleur} style={styles.libelle}>
+            {libelle}
+          </Texte>
+        </View>
+      ) : (
+        <Texte fort={choisie} style={styles.libelle}>
+          {libelle}
+        </Texte>
+      )}
       <View style={styles.coche}>{choisie && <Icone nom="check" taille="barre" />}</View>
     </Pressable>
   );
 }
 
 interface PropsLigneCase extends PropsCommunes {
+  /** Seconde ligne, plus discrète. La case passe à gauche : elle se repère mieux dans une longue liste. */
+  detail?: string;
+  /** Ce que lit le lecteur d'écran, si le libellé seul ne suffit pas. */
+  lecture?: string;
   cochee: boolean;
   onChange: (cochee: boolean) => void;
 }
 
 /** Case à cocher en pleine largeur : plusieurs choix possibles. */
-export function LigneCase({ libelle, filet, cochee, onChange }: PropsLigneCase) {
+export function LigneCase({ libelle, detail, lecture = libelle, filet, cochee, onChange }: PropsLigneCase) {
   const styles = useStyles(STYLES);
+  const laCase = <View style={[styles.case, cochee && styles.caseCochee]}>{cochee && <Icone nom="check" couleur="fond" />}</View>;
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityLabel={libelle}
+      accessibilityLabel={lecture}
       accessibilityState={{ checked: cochee }}
       onPress={() => onChange(!cochee)}
       style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
     >
-      <Texte style={styles.libelle}>{libelle}</Texte>
-      <View style={[styles.case, cochee && styles.caseCochee]}>{cochee && <Icone nom="check" couleur="fond" />}</View>
+      {detail === undefined ? (
+        <>
+          <Texte style={styles.libelle}>{libelle}</Texte>
+          {laCase}
+        </>
+      ) : (
+        <>
+          {laCase}
+          <View style={styles.libelleEtDetail}>
+            <Texte fort>{libelle}</Texte>
+            <Texte variante="petit" couleur="texte2">
+              {detail}
+            </Texte>
+          </View>
+        </>
+      )}
     </Pressable>
   );
 }
@@ -125,6 +156,8 @@ const STYLES = stylesParApparence(({ couleurs }) =>
     },
     textesEmpiles: { flexDirection: 'column', alignItems: 'stretch', gap: ESPACES.esp1 },
     libelle: { flexShrink: 1 },
+    libelleEtDetail: { flex: 1 },
+    mention: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: ESPACES.esp2 },
     valeur: { flexShrink: 1, textAlign: 'right' },
     valeurEmpilee: { textAlign: 'left' },
     // Place réservée : le texte ne bouge pas quand la coche change de ligne.

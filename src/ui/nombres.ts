@@ -16,8 +16,15 @@ export const formaterNombre = (valeur: number) => formater(valeur);
 /** « 36,21 A », « 1 300 mAh », « 0,16 g » : valeur d'une fiche avec son unité. */
 export const formaterUnite = (valeur: number, unite: 'g' | 'A' | 'mAh') => `${formater(valeur)}${INSECABLE}${unite}`;
 
+/** « 494,2 » : résultat d'un calcul, arrondi au dixième. */
+export const formaterDixieme = (valeur: number) => formater(valeur, { maximumFractionDigits: 1 });
+
+/** Même arrondi, en nombre, pour un texte lu : `toFixed` donnerait 173,3 là où l'écran écrit 173,4 (173,35). */
+export const arrondirDixieme = (valeur: number) =>
+  Number(new Intl.NumberFormat('en', { maximumFractionDigits: 1, useGrouping: false }).format(valeur));
+
 /** « 1 250 g » : résultat d'un calcul, arrondi au dixième. */
-export const formaterGrammes = (grammes: number) => `${formater(grammes, { maximumFractionDigits: 1 })}${INSECABLE}g`;
+export const formaterGrammes = (grammes: number) => `${formaterDixieme(grammes)}${INSECABLE}g`;
 
 /** « 21,90 € » */
 export const formaterPrix = (centimes: number) => formater(centimes / 100, { style: 'currency', currency: 'EUR' });
@@ -27,9 +34,9 @@ export const ecrireSaisie = (valeur: number) => String(valeur).replace('.', ',')
 export const ecrirePrix = (centimes: number) =>
   (centimes / 100).toFixed(centimes % 100 === 0 ? 0 : 2).replace('.', ',');
 
-/** « 7,4:1 » */
-export const formaterRapport = (rapport: number) =>
-  `${formater(rapport, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:1`;
+/** « 7,4 », ou « 1,96 » avec deux décimales. */
+export const formaterDecimales = (valeur: number, decimales: number) =>
+  formater(valeur, { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
 
 /**
  * Nombre saisi par le pilote : virgule ou point comme séparateur décimal, espaces ignorées.
@@ -40,9 +47,15 @@ export function lireNombre(saisie: string): number | null {
   return /^(\d+\.?\d*|\.\d+)$/.test(texte) ? Number(texte) : null;
 }
 
-/** « 25 décembre 2026 », le jour du téléphone à cet instant (ISO 8601). */
+/** « 25 décembre 2026 », « 1er mai 2027 » : le jour du téléphone à cet instant (ISO 8601). */
 export const formaterDateDuTelephone = (instant: string) =>
-  insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(new Date(instant)));
+  insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(new Date(instant)).replace(/^1(?=\s)/, '1er'));
+
+/** « 21 h 15 », l'heure du téléphone à cet instant (ISO 8601). */
+export function formaterHeureDuTelephone(instant: string): string {
+  const date = new Date(instant);
+  return `${date.getHours()}${INSECABLE}h${INSECABLE}${String(date.getMinutes()).padStart(2, '0')}`;
+}
 
 /** « 3 déc. », avec l'année si ce n'est pas celle en cours. */
 export function formaterDateCourte(instant: string): string {
@@ -54,3 +67,32 @@ export function formaterDateCourte(instant: string): string {
 /** « 25 décembre 2026 », d'après une date AAAA-MM-JJ : le jour écrit, quel que soit le fuseau. */
 export const formaterDate = (jour: string) =>
   insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(jour)));
+
+/**
+ * Jour AAAA-MM-JJ d'une date en base, qui peut porter une heure après un import ; `undefined` si elle est illisible.
+ * Le même jour partout : celui que la fiche montre est celui que le calendrier ouvre.
+ */
+export function lireDateEnBase(texte: string): string | undefined {
+  const date = new Date(texte);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(texte) || Number.isNaN(date.getTime())) return undefined;
+  return date.toISOString().slice(0, 10);
+}
+
+/** « 25 déc. 2026 », d'après une date en base ; `undefined` si elle est illisible. */
+export function formaterDateAbregee(texteEnBase: string): string | undefined {
+  const jour = lireDateEnBase(texteEnBase);
+  if (jour === undefined) return undefined;
+  const date = new Date(jour);
+  const options = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' } as const;
+  const texte = new Intl.DateTimeFormat(i18n.language, options).format(date).replace(/^1(?=\s)/, '1er');
+  // Assez courte pour ne jamais être coupée.
+  return texte.replace(/\s/g, '\u00A0');
+}
+
+/** Jour du calendrier du téléphone, en AAAA-MM-JJ, et l'inverse. */
+export const ecrireJour = (date: Date) =>
+  [String(date.getFullYear()).padStart(4, '0'), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+export function lireJour(jour: string): Date {
+  const [annee, mois, numero] = jour.split('-').map(Number);
+  return new Date(annee, mois - 1, numero);
+}

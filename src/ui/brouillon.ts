@@ -22,6 +22,24 @@ function tenter<T>(operation: () => T): T | undefined {
 
 const effacer = (cle: string) => tenter(() => Storage.removeItemSync(cle));
 
+const PREFIXE = 'brouillon.';
+/** Une clé par formulaire : l'ajout, ou l'élément modifié. */
+const PREFIXES = { batteries: `${PREFIXE}batterie.`, pieces: `${PREFIXE}piece.` } as const;
+const clesDe = (prefixe: string) => (tenter(() => Storage.getAllKeysSync()) ?? []).filter((cle) => cle.startsWith(prefixe));
+
+export const cleBrouillonBatterie = (id: string) => PREFIXES.batteries + id;
+/** Après une suppression réussie. */
+export const effacerBrouillonBatterie = (id: string) => effacer(cleBrouillonBatterie(id));
+
+/** Saisies en cours, à annoncer avant un import. Un nouveau formulaire doit y ajouter sa sorte. */
+export type NombreBrouillons = Record<keyof typeof PREFIXES, number>;
+export const compterBrouillons = (): NombreBrouillons => ({
+  batteries: clesDe(PREFIXES.batteries).length,
+  pieces: clesDe(PREFIXES.pieces).length,
+});
+/** Après un import réussi : une saisie peut porter sur un élément qui n'existe plus. */
+export const effacerBrouillons = () => clesDe(PREFIXE).forEach(effacer);
+
 export interface Brouillon<S> {
   saisie: S;
   /** Ce que montrait le formulaire avant toute saisie ; absent des brouillons écrits avant cet ajout. */

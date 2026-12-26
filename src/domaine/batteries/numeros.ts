@@ -2,8 +2,8 @@
  * Numéros affichés des batteries (BAT-1, réponse 6 du PO au ticket 010).
  * Un doublon est signalé, jamais refusé : seul le code du QR est unique.
  */
-import type { Batterie } from '../modele/batterie';
-import { CHIFFRES_NUMERO_BATTERIE } from '../parametres';
+import type { Batterie, EtatBatterie } from '../modele/batterie';
+import { CHIFFRES_NUMERO_BATTERIE, DEBUT_NUMERO_BATTERIE } from '../parametres';
 
 export type AlerteNumero =
   | { cle: 'bat.numero.deja_pris'; valeurs: { numero: string; libre: string } }
@@ -23,6 +23,19 @@ function suffixesChiffres(prefixe: string, numeros: readonly string[]): string[]
     .map((numero) => numero.slice(debut.length))
     // Au-delà de 9 chiffres, c'est un numéro de série et non un rang.
     .filter((suffixe) => /^\d{1,9}$/.test(suffixe));
+}
+
+/**
+ * Début de numéro à proposer pour un ajout : celui de la batterie ajoutée en dernier (« B-07 » donne
+ * « B- »), ou « B- » si elle n'a pas de rang ou s'il n'y a encore aucune batterie.
+ */
+export function debutPropose(batteries: readonly Pick<Batterie, 'numero' | 'cree_le'>[]): string {
+  const derniere = batteries.reduce<Pick<Batterie, 'numero' | 'cree_le'> | null>(
+    (choisie, batterie) => (choisie === null || batterie.cree_le >= choisie.cree_le ? batterie : choisie),
+    null,
+  );
+  const [, debut] = /^(.*?)\d+$/s.exec(derniere?.numero.trim() ?? '') ?? [];
+  return debut ?? DEBUT_NUMERO_BATTERIE;
 }
 
 /**
@@ -58,11 +71,12 @@ function premierNumeroLibre(numero: string, numerosExistants: readonly string[])
 
 /**
  * Avertissement à afficher sous le champ du numéro, ou `null` si le numéro n'est pas pris.
+ * `etat` à `null` : état illisible, la batterie est peut-être encore utilisée.
  * `batterieId` : batterie en cours de modification, qui n'est pas son propre doublon.
  */
 export function verifierNumero(
   saisie: string,
-  batteries: readonly Pick<Batterie, 'id' | 'numero' | 'etat'>[],
+  batteries: readonly (Pick<Batterie, 'id' | 'numero'> & { etat: EtatBatterie | null })[],
   batterieId: string | null = null,
 ): AlerteNumero | null {
   const autres = batteries.filter((batterie) => batterie.id !== batterieId);

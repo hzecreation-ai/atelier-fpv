@@ -4,6 +4,8 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
 
+import { CHIMIES_BATTERIE } from '@/domaine/modele/batterie';
+import { ChoixType } from '../batteries/ChoixType';
 import type { Caracteristique, Unite } from '../catalogue/caracteristiques';
 import { Champ } from '../composants/Champ';
 import { LigneCase, LigneChoix } from '../composants/Ligne';
@@ -18,8 +20,12 @@ interface Props {
   onChange: (valeurs: string[]) => void;
   enErreur: boolean;
   actifAuDepart: boolean;
-  /** Trait au-dessus d'une case à cocher : elle se présente comme les lignes repliées. */
+  /** Trait au-dessus d'une case à cocher ou du type de batterie : ils se présentent comme les lignes repliées. */
   filet: boolean;
+  /** Correction d'une pièce du catalogue : voir `RangFerme`. */
+  discret: boolean;
+  /** Correction : le catalogue a une valeur pour cette ligne. */
+  connue: boolean;
 }
 
 /** « pouces » n'a pas de clé seule : c'est le mot qui suit le nombre dans « 5 pouces », après une espace insécable. */
@@ -27,7 +33,7 @@ const texteUnite = (unite: Unite, t: TFunction) =>
   unite === 'po' ? t('cal.taille_helice.po', { taille: 2 }).split(/\s/).slice(1).join(' ') : unite;
 
 /** Champs d'une caractéristique, selon sa nature. */
-export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart, filet }: Props) {
+export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart, filet, discret, connue }: Props) {
   const { t } = useTranslation();
   const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const { saisie } = ligne;
@@ -54,6 +60,16 @@ export function SaisieLigne({ ligne, valeurs, onChange, enErreur, actifAuDepart,
           filet={filet}
           cochee={valeurs[0] === COCHEE}
           onChange={(cochee) => onChange(cochee ? [COCHEE] : [])}
+        />
+      );
+    case 'chimie':
+      return (
+        <ChoixType
+          filet={filet}
+          discret={discret}
+          connu={connue}
+          chimie={CHIMIES_BATTERIE.find((chimie) => chimie === valeurs[0]) ?? null}
+          onChange={(chimie) => onChange(chimie ? [chimie] : [])}
         />
       );
     case 'plage': {

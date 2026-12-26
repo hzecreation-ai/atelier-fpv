@@ -4,7 +4,7 @@
 
 - Taille : L, donc fiche parent et quatre sous-tickets — Écran : oui — US : SAV-1, SAV-2
 - Dépend de : 011, 012, BUG-004. Le format passe en version 2 avec le 047 : fusionner le 047 avant 031d, ou rejouer ses tests ensuite.
-- Statut : 031a et 031b terminés ; 031c en revue (`031c-ecran-sauvegarde.md`) ; 031d à faire
+- Statut : 031a et 031b terminés ; 031c terminé, revue + QA verte (`031c-ecran-sauvegarde.md`) ; 031d terminé, revue + QA verte, fusion acceptée par le porteur (`031d-ecran-import.md`)
 
 ## But
 Mettre ses données à l'abri dans un fichier, et les retrouver, sans perdre une donnée ni oublier une batterie dangereuse par surprise.
@@ -18,7 +18,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 | 031a | Écrire, partager, choisir et lire le fichier | S | non | 011 |
 | 031b | Comparer le téléphone et le fichier ; garder l'état prudent | S | non | 011 |
 | 031c | Écran Sauvegarde et export | S | oui | 031a, 012 |
-| 031d | Import : refus, confirmation, bilan (rend l'ensemble visible) | M | oui | 031b, 031c |
+| 031d | Import : refus, confirmation, bilan | M | oui | 031b, 031c |
 
 031a et 031b avancent en parallèle. Détail de 031b : `031b-comparaison-import.md`, qui fait foi pour ce sous-ticket.
 
@@ -51,21 +51,21 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - **Pertes** : comparées au fichier **après** son tri, avec les noms (§4.3 de la maquette).
 - **`sauvegarde.perte.rien`** seulement si rien de ce téléphone n'est absent ou différent dans le fichier. Ce que le fichier a en plus n'est pas une perte.
 - **« Sauvegarder d'abord ce téléphone »** garde le fichier choisi : après la sauvegarde, retour à la confirmation avec « Importer » en bouton principal.
-- **Après réussite seulement** : brouillons de pièce effacés, rappels replanifiés, anciennes photos effacées. Les préférences du téléphone restent (ADR 0013).
+- **Après réussite seulement** : brouillons de pièce et de batterie effacés, rappels replanifiés, anciennes photos effacées. Les préférences du téléphone restent (ADR 0013).
 - **Liste des manques** : la même avant et après, et la même qu'à l'export. Le 031d reprend `ListeManques` et `resumerManques` (031c) : une ligne par sorte de perte et par élément (maquette §5).
 
 ## Textes
 - Nouveaux et corrigés : §7.3 de la maquette, clés `sauvegarde.*` hors `sauvegarde.rappel.*` et `sauvegarde.ligne.*` (032), mot pour mot.
 - Déjà rédigés : fiche 011, « Pour le ticket 031 ».
 - `sauvegarde.manque.pieces_build` remplace celui de la fiche 011 : « Build {nom} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce. »
-- `sauvegarde.manque.pieces_quad` s'affiche aussi quand `quadPieces.instantane` est vidé (`champ_vide`, BUG-013). Texte du PO (2026-12-26), qui remplace celui de la fiche 011 : « Quad {nom} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux. Ouvre sa fiche et vérifie chaque pièce. »
+- `sauvegarde.manque.pieces_quad` s'affiche aussi quand `quadPieces.instantane` est vidé (`champ_vide`, BUG-013). Texte du PO (2026-12-26), qui dit aussi quoi faire : fiche 031d.
 
 ## Critères d'acceptation
 
 ### 031b, vérifiés par des tests
 - [ ] Les 16 cas du tableau, par identifiant et par code de QR.
 - [ ] Deux batteries d'ici, « À surveiller » et « Gonflée », pour une seule « Bonne » du fichier : « Gonflée ».
-- [ ] État gardé : un événement `etat` de plus, daté de l'import ; cycles, charge et caractéristiques sont ceux du fichier. État du fichier pris : aucun événement ajouté.
+- [ ] État gardé : un événement `etat` de plus, daté de l'import ; cycles, charge et caractéristiques sont ceux du fichier. État du fichier pris : aucun événement ajouté, sauf la trace « gonflée » manquante (BUG-020).
 - [ ] B-07 passée « Gonflée » entre la confirmation et l'import : elle reste « Gonflée » et figure au bilan.
 - [ ] Erreur au milieu de l'import : base identique à avant, sans événement ajouté.
 - [ ] Batterie, quad, build et pièce présents ici et absents du fichier trié : tous nommés. Une batterie écartée au tri mais présente ici est dans les manques et dans les pertes.
@@ -80,26 +80,26 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - [x] Sauvegarde incomplète : la liste est affichée avant l'ouverture du partage.
 - [x] « Je vérifierai plus tard », retour du téléphone ou appli fermée : la date ne change pas. « Oui, il est enregistré » : elle vaut `exporteLe`.
 - [x] Rien à sauvegarder : bouton désactivé, raison écrite.
-- [ ] Rien à sauvegarder : import possible. Reporté au 031d, avec la section Import.
+- [x] Rien à sauvegarder : import possible (fait au 031d).
 - [x] Données trop grosses, partage indisponible, échec : chacun son texte, et le bouton redevient actif. Jamais de message technique.
 - [x] Sans date : « Aucune sauvegarde notée sur ce téléphone. » Date future : « date à vérifier ».
 
 ### 031d, vérifiés par des tests
-- [ ] Les quatre refus et le fichier impossible à ouvrir : texte exact, base inchangée. Choix annulé : retour sans message.
-- [ ] B-07 « Gonflée » ici, « Bonne » dans le fichier : `etat_gonflee` avant, « Gonflée » en base, `apres.etat_gonflee` et `apres.refaire` après. Aucun état gardé : pas de `apres.refaire`.
-- [ ] Batterie « Gonflée » dans le fichier, « Bonne » puis illisible ici : `import.etat_gonflee_fichier` avant, `apres.etat_gonflee_fichier` après, jamais `etat_illisible`.
-- [ ] Batterie à l'état illisible ici et absente du fichier : `perte.batterie_illisible` avant, `apres.batterie_illisible` après, et absente de `perte.batteries`.
-- [ ] Batterie gonflée absente du fichier : nommée avant et au bilan, jamais repliée dans « Tout voir ».
-- [ ] « Fermer » et retour du téléphone sur la confirmation : base, brouillons et rappels inchangés.
-- [ ] Ordre des boutons selon les trois cas du §4.2, et `deja_sauve_incomplet` si la sauvegarde faite dans ce parcours a des manques.
-- [ ] Échec : données **et photos** d'avant intactes, brouillons gardés ; « Réessayer » reprend le même fichier.
-- [ ] Réussite : brouillons effacés, rappels replanifiés, préférences gardées.
-- [ ] Pièce d'un quad écartée (`ligne_ecartee`) ou à la copie vidée (`champ_vide`) : `sauvegarde.manque.pieces_quad`, avec le nom du quad, avant l'import et au bilan (BUG-013, BUG-014).
-- [ ] Mêmes manques avant et après. 11 manques : 10 lignes, « et 1 autre », puis « Tout voir » les montre tous.
-- [ ] Import d'au moins une batterie, même sur un téléphone vide : `sauvegarde.apres.charge` au bilan.
-- [ ] `reference-v1.json` s'importe depuis l'écran après le passage du format en version 2.
-- [ ] Lecteur d'écran : chaque ligne du tableau dit l'origine de ses deux nombres.
-- [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Les quatre refus et le fichier impossible à ouvrir : texte exact, base inchangée. Choix annulé : retour sans message.
+- [x] B-07 « Gonflée » ici, « Bonne » dans le fichier : `etat_gonflee` avant, « Gonflée » en base, `apres.etat_gonflee` et `apres.refaire` après. Aucun état gardé : pas de `apres.refaire`.
+- [x] Batterie « Gonflée » dans le fichier, « Bonne » puis illisible ici : `import.etat_gonflee_fichier` avant, `apres.etat_gonflee_fichier` après, jamais `etat_illisible`.
+- [x] Batterie à l'état illisible ici et absente du fichier : `perte.batterie_illisible` avant, `apres.batterie_illisible` après, et absente de `perte.batteries`.
+- [x] Batterie gonflée absente du fichier : nommée avant et au bilan, jamais repliée dans « Tout voir ».
+- [x] « Fermer » et retour du téléphone sur la confirmation : base, brouillons et rappels inchangés. « Fermer » est testé ; le retour du téléphone reste à essayer sur l'appareil.
+- [x] Ordre des boutons selon les trois cas du §4.2, et `deja_sauve_incomplet` si la sauvegarde faite dans ce parcours a des manques.
+- [x] Échec : données **et photos** d'avant intactes, brouillons gardés ; « Réessayer » reprend le même fichier. Photos : à vérifier au 021, aucune n'est encore rangée sur le téléphone.
+- [x] Réussite : brouillons effacés, rappels replanifiés, préférences gardées.
+- [x] Pièce d'un quad écartée (`ligne_ecartee`) ou à la copie vidée (`champ_vide`) : `sauvegarde.manque.pieces_quad`, avec le nom du quad, avant l'import et au bilan (BUG-013, BUG-014).
+- [x] Mêmes manques avant et après. 11 manques : 10 lignes, « et 1 autre », puis « Tout voir » les montre tous.
+- [x] Import d'au moins une batterie, même sur un téléphone vide : `sauvegarde.apres.charge` au bilan.
+- [x] `reference-v1.json` s'importe depuis l'écran après le passage du format en version 2.
+- [x] Lecteur d'écran : chaque ligne du tableau dit l'origine de ses deux nombres.
+- [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Sauvegarder vers les fichiers du téléphone et vers un cloud, puis relire chaque fichier.
@@ -109,6 +109,13 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - [ ] Un QR déjà collé ouvre la bonne batterie après l'import (si le 026 est passé).
 - [ ] Un gros fichier avec photos : durée notée, l'appli ne se ferme pas.
 - [ ] Police au maximum et 320 de large : aucun texte coupé, et « Importer cette sauvegarde ? » ne se coupe pas au milieu d'un mot. Captures nuit et terrain jointes pour le porteur.
+
+## Rendre l'écran visible (PO, 2026-12-26)
+Le 031d est complet, mais l'écran reste caché en version diffusée. `sauvegarde` passe à `true` dans `fonctions.ts` quand :
+- [ ] les essais 1 à 8 de la fiche 031d sont faits sur le S25, et leurs résultats notés ;
+- [ ] le porteur a donné son accord.
+
+Au plus tard avec la première fonction rendue visible qui enregistre des données (019, 023 ou 030) : un pilote ne doit pas saisir ses données sans pouvoir les sauvegarder.
 
 ## Hors périmètre
 Fusionner deux téléphones, choisir quoi importer, mot de passe sur le fichier, envoi automatique, synchronisation, historique des sauvegardes, rappel mensuel (032).

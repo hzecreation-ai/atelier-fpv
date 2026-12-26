@@ -134,6 +134,8 @@ function controler(controle: Controle, modifs: Modifs) {
   return resultat;
 }
 const FICHE = [{ cle: 'cal.esc.source_fiche' }];
+/** « ok » d'un moteur sans essai utilisable ni taille annoncée (BUG-023). */
+const SANS_TAILLE = 'cal.esc.source_fiche_sans_taille';
 
 describe('règle 3 : S de la batterie inconnu', () => {
   const fiche = (courant_max_a: number, esc_a: number, batterie: object | null, s_max = 6): Modifs => ({
@@ -153,7 +155,7 @@ describe('règle 3 : S de la batterie inconnu', () => {
     expect(controler('esc', fiche(40, 60, null, 4))).toMatchObject({
       niveau: 'non_verifie', message: { cle: 'cal.esc.non_verifie_s' }, manquants: [{ role: 'batterie', donnee: 'piece' }],
     });
-    expect(controler('esc', fiche(40, 60, { s: 4 }, 4))).toMatchObject({ niveau: 'ok', complements: FICHE });
+    expect(controler('esc', fiche(40, 60, { s: 4 }, 4))).toMatchObject({ niveau: 'ok', complements: [{ cle: SANS_TAILLE }] });
   });
 
   it('contrôle 8, fiche 30 A', () => {
@@ -215,8 +217,8 @@ describe('règle 7 : essai au S illisible, build 6S, contrôle 4', () => {
   it.each<[string, object[], number | undefined, number, string, string[]]>([
     ['45 A, même hélice', [essai(undefined, 45)], 45, 60, 'non_verifie', []],
     ['45 A, même hélice', [essai(undefined, 45)], 45, 50, 'orange', ['cal.esc.source_fiche']],
-    ['44 A, même hélice', [essai(undefined, 44)], 45, 60, 'ok', ['cal.esc.source_fiche']],
-    ['45 A, autre hélice', [essai(undefined, 45, 4)], 45, 60, 'ok', ['cal.esc.source_fiche']],
+    ['44 A, même hélice', [essai(undefined, 44)], 45, 60, 'ok', [SANS_TAILLE]],
+    ['45 A, autre hélice', [essai(undefined, 45, 4)], 45, 60, 'ok', [SANS_TAILLE]],
     ['45 A, tableau exact 45 A', [essai(6, 45), essai(undefined, 45)], undefined, 60, 'ok', []],
   ])('%s, fiche ou tableau, ESC : %#', (_cas, poussee, courant_max_a, courant_continu_a, niveau, complements) => {
     const obtenu = controler('esc', { moteur: { poussee, courant_max_a }, esc: { courant_continu_a } });

@@ -1,0 +1,104 @@
+/** Hélice trop grande pour un moteur sans essai, et moteur du pilote sans taille (BUG-023), dans la vraie appli. */
+import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { Dimensions } from 'react-native';
+
+import { chargerCatalogue } from '@/catalogue/chargeur';
+import type { Role } from '@/donnees/types';
+import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
+import fr from '@/i18n/fr.json';
+import { chargerPieces, corrigerPiece, lireBuildPret } from '@/pieces';
+
+import { enEspacesSimples } from '../jeux/textes';
+import { nouvelleBase } from './donnees-appli';
+import { ouvrirEcran, prechargerAppli } from './lancer-appli';
+
+jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
+jest.mock('expo-sqlite/kv-store', () => ({
+  __esModule: true,
+  default: { getItemSync: () => null, setItemSync: () => undefined, removeItemSync: () => undefined },
+}));
+
+const { cal, build: textes } = fr;
+const VYRO = 'moteur-iflight-vyro-2006-2500kv'; // 3,5 pouces, 44,44 A annoncés, aucun essai
+const COMMUN: Partial<Record<Role, string>> = {
+  helice: 'helice-gemfan-hurricane-mck-51466-3', fc: 'fc-speedybee-f405-v4-30x30', esc: 'esc-speedybee-bls-55a-30x30',
+  batterie: 'batterie-tattu-r-line-v5-4s-1300-150c',
+};
+const RISQUES = {
+  esc: 'et demande peut-être plus de courant que le chiffre annoncé. Le moteur peut aussi trop chauffer.',
+  decharge: 'et demande peut-être plus de courant que le chiffre annoncé. Ta batterie risque alors de trop chauffer.',
+};
+const CONSEIL = 'Choisis une hélice prévue pour ton moteur, ou cherche un essai de ce moteur avec la tienne.';
+
+let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
+const texteDe = (noeud: unknown): string =>
+  typeof noeud === 'string' ? noeud : Array.isArray(noeud) ? noeud.map(texteDe).join('') : texteDe((noeud as { children?: unknown })?.children ?? '');
+const lu = () => screen.queryAllByText(/./).map((e) => enEspacesSimples(texteDe(e.children))).join('\n');
+const compter = (texte: string) => lu().split(texte).length - 1;
+
+async function creer(moteur: string, ref_type: 'catalogue' | 'perso' = 'catalogue') {
+  const { id } = await donnees.depots.builds.creer({ nom: 'Essai', style_vol: 'freestyle' });
+  for (const [role, ref_id] of Object.entries(COMMUN)) await donnees.depots.builds.poserPiece(id, { role: role as Role, ref_type: 'catalogue', ref_id, quantite: 1 });
+  await donnees.depots.builds.poserPiece(id, { role: 'moteur', ref_type, ref_id: moteur, quantite: 4 });
+  return id;
+}
+const moteurMaison = async (courant_max_a: number) =>
+  (await donnees.depots.piecesPerso.creer({
+    id_catalogue_origine: null, categorie: 'moteur', nom: 'Moteur maison', marque: null, poids_g: 30, prix_centimes: null,
+    caracteristiques: { kv: 2400, courant_max_a, s_max: 6 },
+  })).id;
+
+prechargerAppli('/builds');
+beforeEach(async () => {
+  donnees = await nouvelleBase();
+  Dimensions.set({ window: { width: 412, height: 915, scale: 2, fontScale: 1 } });
+});
+
+it('hélice trop grande : le risque se lit sans appui, le conseil et les chiffres au dépliage', async () => {
+  await ouvrirEcran(`/build/${await creer(VYRO)}/resultats`);
+  await screen.findByText(cal.alertes.titre);
+  expect([compter(RISQUES.esc), compter(RISQUES.decharge), compter(CONSEIL), compter('44,44 A')]).toEqual([1, 1, 0, 0]);
+  const lignes = screen.getAllByRole('button').filter((e) => /^Non vérifié, (ESC et moteurs|Courant de la batterie)/.test(enEspacesSimples(String(e.props.accessibilityLabel))));
+  // Lecteur d'écran : le risque est annoncé avec la ligne repliée.
+  expect(lignes.map((e) => [e.props.accessibilityState.expanded, enEspacesSimples(String(e.props.accessibilityLabel)).replace(/^.* : ton hélice est plus grande que celles prévues pour ton moteur, /, '')])).toEqual([
+    [false, RISQUES.esc], [false, RISQUES.decharge],
+  ]);
+  for (const ligne of lignes) {
+    await fireEvent.press(ligne);
+  }
+  expect([compter(CONSEIL), compter("L'ESC (55 A) convient au courant annoncé (44,44 A)"), compter('Elle annonce environ 195 A')]).toEqual([2, 1, 1]);
+});
+
+it('moteur du pilote : remarque sous les OK, sans appui et une seule fois ; en rouge, l’ancien texte', async () => {
+  const remarque = enEspacesSimples(cal.esc.source_fiche_sans_taille);
+  const premier = await ouvrirEcran(`/build/${await creer(await moteurMaison(40), 'perso')}/resultats`);
+  await screen.findByText(cal.alertes.titre);
+  expect([compter(remarque), compter(cal.esc.source_fiche)]).toEqual([1, 0]);
+  const lues = screen.getAllByLabelText(/taille d.hélice ce moteur est prévu/).map((e) => enEspacesSimples(String(e.props.accessibilityLabel)));
+  expect(lues).toEqual([`Remarque : ESC et moteurs, Courant de la batterie. ${remarque}`]);
+  await premier.unmount();
+  await ouvrirEcran(`/build/${await creer(await moteurMaison(60), 'perso')}/resultats`);
+  await screen.findByText(cal.alertes.titre);
+  expect([compter(remarque), compter(cal.esc.source_fiche)]).toEqual([0, 2]);
+});
+
+it('pièce du catalogue corrigée par le pilote : elle garde sa taille, la règle s’applique', async () => {
+  await corrigerPiece(donnees.depots, VYRO, { caracteristiques: { courant_max_a: 40 } });
+  const id = await creer(VYRO);
+  const pieces = await chargerPieces(donnees.depots, chargerCatalogue());
+  expect(pieces.lire('catalogue', VYRO)!.piece).toMatchObject({ classes: ['3.5po'], caracteristiques: { courant_max_a: 40 } });
+  const { build } = (await lireBuildPret(donnees.depots, id))!;
+  expect(controlerCompatibilite(build).filter((r) => r.controle === 'esc' || r.controle === 'decharge').map((r) => r.message.cle)).toEqual([
+    'cal.esc.non_verifie_helice_grande', 'cal.decharge.non_verifie_helice_grande',
+  ]);
+});
+
+it('comparaison : les deux contrôles comptent dans les non vérifiés', async () => {
+  const [refuse, garde] = [await creer(VYRO), await creer(await moteurMaison(40), 'perso')];
+  await renderRouter('./app', { initialUrl: `/build/${refuse}/comparer/${garde}` });
+  await screen.findByRole('header', { name: textes['comparer.titre'] });
+  const nonVerifies = [...lu().matchAll(/(\d+) non vérifiés?/g)].map((m) => Number(m[1]));
+  // Mêmes pièces hors moteur : seuls l'ESC et la décharge les séparent.
+  expect(nonVerifies).toHaveLength(2);
+  expect(nonVerifies[0]! - nonVerifies[1]!).toBe(2);
+});

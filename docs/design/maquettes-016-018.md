@@ -11,7 +11,7 @@ Les pièces, poids et mesures de la planche viennent de `src/catalogue/donnees` 
 
 1. **Composer** (015) : le bas de l'écran montre un résumé qui suit chaque changement de pièce, puis « Voir les résultats ».
 2. **Résultats** (016) : écran à part. « Pièces », en haut, ramène à la liste. Il contient aussi **Compatibilité** (017).
-3. **Comparer** (018) : depuis les résultats ou le menu « … » du build.
+3. **Comparer** (018) : depuis les résultats ou le menu « … » de la liste des pièces.
 
 Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est à jour dès le retour à la liste, sans ouvrir les résultats (CAL-4).
 
@@ -35,6 +35,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 **Résumé de composition** (en bas de l'écran 015)
 - Rapport poussée/poids et poids avec batterie, le mot « estimation », le bouton.
 - Tant qu'une pièce reste à choisir : la ligne « À choisir : … » de la maquette 015 reste au-dessus. Les chiffres s'ajoutent dès qu'ils existent. Une valeur absente n'est pas affichée ici : l'écran des résultats dit pourquoi.
+- Poussée saisie pour d'autres pièces : `cal.poussee.saisie_a_verifier_court` sous la mention de qualité, comme dans la comparaison (§5) ; seulement avec un rapport affiché (PO, 2026-12-26).
 - Rappel au-dessus (ticket 017) : le niveau le plus grave et son nombre. Rouge ou orange d'abord ; sinon, en gris, `cal.resume.non_verifie`, qui compte tout contrôle non vérifié hors de la ligne « en attente de pièces » (§4). Ceux de cette ligne n'y sont pas comptés : « À choisir : … » le dit déjà. Aucun rappel vert.
 
 **Écran des résultats**, de haut en bas
@@ -44,8 +45,10 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 4. « D'où viennent ces chiffres ? ».
 5. Compatibilité (017), puis « Comparer avec un autre build » (018). « Valider en quad » arrive avec le 020 et devient le bouton principal.
 
+Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026-12-26).
+
 **Règles d'affichage**
-- **Rapport** : une décimale. Si l'arrondi fait changer d'étiquette, ajouter une décimale : 1,96 s'écrit « 1,96:1 », avec « Insuffisant », et non « 2,0:1 ».
+- **Rapport** : une décimale. Si l'arrondi fait changer d'étiquette, ajouter une décimale : 1,96 s'écrit « 1,96:1 », avec « Insuffisant », et non « 2,0:1 ». Sous 1 : deux décimales, jamais plus de « 0,99:1 » (PO, 2026-12-26).
 - **Temps** : bas **et** haut arrondis aux 10 secondes **inférieures** (sous 1 minute, à la seconde inférieure). L'appli n'annonce jamais plus que le calcul. La valeur centrale n'est pas affichée.
 - **Poids** : au dixième de gramme. Rôles vides non comptés (`rolesNonComptes`) : `cal.poids.non_comptes` et la liste, sous le poids, sans dépliage.
 - **Prix** : pas de mot de qualité. Prix incomplet : `cal.prix.sans_prix`.
@@ -65,6 +68,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 |---|---|
 | Build vide | `cal.vide` et « Choisir les pièces ». Ni groupe ni graduation |
 | Pièces manquantes | « Donnée manquante », liste de ce qui manque **une seule fois**, en haut ; « Donnée manquante » seul sur les autres lignes. Une pièce non choisie n'est citée que pour elle-même, sans ses données |
+| Pièce introuvable | Même forme : « caméra : pièce introuvable », avec « Choisir les pièces » |
 | Poids inconnu d'une pièce | Même forme : « moteurs « XING2 2306 » : poids » |
 | Poussée inconnue | `cal.poussee.manquante` et « Saisir la poussée ». Le temps de vol reste affiché, « estimation très approximative » |
 | Résultat approché avec une donnée absente (pas de l'hélice, pales) | Le chiffre, sa qualité, puis « Il manque : … » sous la qualité |
@@ -95,8 +99,9 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 - **Ordre** : celui du moteur (rouge, orange, non vérifié, ok). Aucun nouveau tri.
 - **Une alerte** : icône et niveau, sujet (`cal.sujet.*`), constat et risque visibles ; le conseil au dépliage. Rouge ouverte à chaque ouverture de l'écran.
 - **Contrôles OK** : une seule ligne repliée, « 4 contrôles OK ». Dépliée : chaque sujet et son texte.
+- **Remarque sur un contrôle en attente** (PO, 2026-12-26) : même forme que sous les OK, juste sous la ligne grise et son aide, ou sous la liste des pièces si elle est dépliée ; toujours visible, avant les OK. Ni les comptes ni le rappel ne changent. Un complément sans valeur à insérer n'y est pas montré : il répète la pièce à choisir (`cal.camera.non_verifie`).
 - **Remarque sur un contrôle OK** : juste sous cette ligne, toujours visible, « Remarque : » et le sujet. Deux remarques identiques n'en font qu'une, avec les deux sujets. Elle ne change ni le compte ni la couleur.
-- **Complément sur une alerte** : visible sous le constat, sans dépliage ; il peut annoncer une seconde pièce en cause.
+- **Complément sur une alerte** : visible sous le constat, sans dépliage ; il peut annoncer une seconde pièce en cause. Il reste entier, conseil compris, sauf si ce conseil est identique à celui de l'alerte : il n'est alors lu qu'une fois, au dépliage (PO, 2026-12-26).
 - **Contrôles non vérifiés faute de pièce** : s'il manque quelque chose à un contrôle et que ce ne sont que des pièces non choisies, il rejoint une ligne grise unique, « 5 contrôles non vérifiés ». Tout autre contrôle non vérifié garde sa propre ligne, même sans manque cité par le moteur (`cal.helice.non_verifie_conseillee`). Aucun n'est compté comme OK.
 - **Données absentes** (`manquants`) : au dépliage, « batterie « Storm2.0 6S 850 mAh » : taux de décharge (C) ».
 - **Plusieurs entraxes** (045) : le texte les cite tous, séparés par une virgule. Un seul entraxe commun accepté suffit pour OK ; l'écran n'ajoute rien.
@@ -108,9 +113,23 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 |---|---|---|
 | `cal.entraxe_moteur.different`, `cal.entraxe_pile.different`, `cal.entraxe_pile.cartes_differentes`, `cal.elements.trop`, `.pas_assez`, `.limite`, `.vtx_trop`, `.vtx_pas_assez`, `.moteur_pas_assez` | deux premières phrases | dernière phrase |
 | `cal.helice.non_verifie_conseillee` | deux premières phrases : « vérifie qu'elles ne touchent rien » reste visible | dernière phrase |
-| `cal.entraxe_moteur.proche`, `cal.decharge.insuffisante` (sécurité de la batterie, jamais repliée) | texte entier | aucun |
-| Autres `non_verifie*`, `a_choisir`, `non_comparable`, `donnee_manquante` | première phrase | le reste |
-| Textes ok et compléments | texte entier | aucun |
+| `cal.entraxe_moteur.proche`, `cal.decharge.insuffisante`, `cal.decharge.insuffisante_li_ion` (sécurité de la batterie, jamais repliée) | texte entier | aucun |
+| `cal.helice.non_comparable` (PO, 2026-12-26) | deux premières phrases : la seconde dit la raison du doute | dernière phrase |
+| `cal.camera.serree` (PO, 2026-12-26) | texte entier : risque et conseil dans la même phrase | aucun |
+| Autres `non_verifie*`, `a_choisir`, `donnee_manquante` | première phrase | le reste |
+| Textes ok et compléments | texte entier (complément : voir la règle plus haut) | aucun |
+
+Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2026-12-26 :
+
+| Clé | `.court` | `.detail` |
+|---|---|---|
+| `cal.kv.ok_plus_grande` | texte entier (texte ok) | aucun |
+| `cal.kv.orange_plus_petite`, `cal.kv.rouge_plus_petite` | deux phrases, jusqu'au risque | dernière phrase |
+| `cal.kv.orange_sans_repere` | quatre phrases, jusqu'à « Risque de surchauffe du moteur ou de l'ESC. » | dernière phrase |
+| `cal.kv.non_verifie_plus_petite` | deux phrases, jusqu'à « forcent plus sur le moteur. » | le reste |
+| `cal.kv.non_verifie_taille_moteur` | deux phrases, jusqu'à « peut surchauffer avec ces hélices. » | le reste |
+| `cal.kv.non_verifie_petit_moteur` | première phrase | le reste |
+| `cal.helice.non_comparable_3d` | texte entier : la seconde phrase dit la raison du doute | aucun |
 
 | État | Affichage |
 |---|---|
@@ -140,10 +159,14 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 - **Pas de gagnant**, ni couleur, ni flèche, ni écart calculé : les fourchettes se recouvrent souvent, et plus nerveux ou plus léger n'est pas toujours mieux. Pas de graduation : une seule par écran.
 - **Compatibilité**, ajoutée aux quatre critères de CAL-6 : niveau le plus grave et son nombre, puis le nombre de contrôles non vérifiés s'il y en a, quelle qu'en soit la cause. Sans elle, un build peut paraître meilleur alors qu'il ne se monte pas. Avant l'arrivée du 017, la bande est absente.
 - **Noms visibles** en haut pendant le défilement, à partir de 360 de large en police normale.
-- **Police ≥ 130 %** : une colonne ; le nom du build est répété au-dessus de chaque valeur.
+- **Police ≥ 130 %** : une colonne ; le nom du build est répété au-dessus de chaque valeur. Les noms en tête restent, l'un sous l'autre et non fixes, pour changer de build (PO, 2026-12-26).
 
 | État | Affichage |
 |---|---|
+| Rôle vide non compté (PO, 2026-12-26) | « Non comptés dans le poids… : récepteur » sous le poids, comme dans les résultats |
+| Prix affiché, pièces à choisir (PO, 2026-12-26) | « À choisir : … » sous le prix, après « Prix incomplet… » s'il y est ; même texte et même règle que la liste des builds. Les résultats ne changent pas |
+| Poussée saisie pour d'autres pièces (PO, 2026-12-26) | `cal.poussee.saisie_a_verifier_court` sous « estimation d'après ta saisie », quand les résultats montrent leur avis. Petit, couleur de texte normale, sans icône ni orange : d'un seul côté, la couleur se lirait comme un moins bon résultat. Sans bouton : « Voir ce build » mène aux résultats. Même ligne dans le résumé sous les pièces, sous la mention de qualité |
+| Aucun temps des deux côtés, style connu | Choix du style masqué, comme dans les résultats |
 | Un seul build | `build.comparer.vide` et « Dupliquer ce build » : on change ensuite une pièce de la copie |
 | Un build incomplet | Proposé dans la liste ; « Donnée manquante » dans sa colonne, « Voir ce build » pour le détail |
 | Temps non calculé, sans donnée manquante | « Non calculé » ; la raison est dans les résultats du build |
@@ -152,7 +175,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 | Noms identiques ou longs | 3 lignes puis « … » |
 | Build supprimé entre-temps | Retour à la liste |
 
-**Accessibilité** : lecture par bande, puis par colonne : « Poids total, Freestyle 5 pouces 6S, 697,2 grammes, estimation ».
+**Accessibilité** : lecture par bande, puis par colonne : « Poids total, Freestyle 5 pouces 6S, 697,2 grammes, estimation ». Toute réserve sous une valeur (poussée à vérifier, « Non comptés… », « À choisir… ») se lit à la fin, dans la même lecture.
 
 **Critères d'acceptation**
 - [ ] À 360 et 320, police normale : aucune valeur coupée ni superposée.
@@ -182,6 +205,8 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 | `cal.bouton.choisir_pieces` | build incomplet | Choisir les pièces |
 | `cal.manquant.ligne` | liste de ce qui manque | {role} : {donnee} |
 | `cal.manquant.ligne_nom` | même liste, pièce choisie | {role} « {nom} » : {donnee} |
+| `cal.manquant.piece_introuvable` (ajout du PO) | même liste, pièce introuvable | pièce introuvable |
+| `cal.style_vol.a11y` (ajout du PO) | lecteur d'écran, groupe des trois styles | Style de vol |
 | `cal.manquant.titre` | sous une valeur approchée | Il manque : |
 | `cal.prix.aide` | aucun prix | Le prix payé s'ajoute dans la fiche de chaque pièce. |
 | `cal.origine.section` | page des explications | {resultat} : {valeur} |
@@ -191,6 +216,7 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 | `cal.poussee.utiliser` | bouton | Utiliser cette poussée |
 | `cal.poussee.retirer` | lien, dans la saisie | Retirer ma valeur |
 | `cal.poussee.saisie_rappel` | poussée à vérifier | Ta saisie : {poussee_g} g par moteur |
+| `cal.poussee.saisie_a_verifier_court` (ajout du PO) | comparaison et résumé de composition, poussée à vérifier | À vérifier : poussée saisie pour d'autres pièces |
 | `cal.poussee.garder` / `.changer` | boutons | La garder / La changer |
 | `cal.sujet.kv_inconnu` | KV absent ou illisible | KV des moteurs |
 | `cal.resume.en_attente` | ligne grise groupée | {n} contrôle non vérifié / {n} contrôles non vérifiés |
@@ -206,6 +232,8 @@ Changer de batterie pour comparer : Pièces, Batterie, choisir. Le résumé est 
 | `build.comparer.voir.a11y` | lecteur d'écran | Voir les résultats de {nom} |
 | `build.comparer.vide` | un seul build | Il te faut un deuxième build pour comparer. Duplique celui-ci, puis change une pièce de la copie. |
 | `build.comparer.dupliquer` | bouton | Dupliquer ce build |
+| `build.comparer.changer.a11y` (ajout accepté par le PO) | lecteur d'écran, nom en tête | {nom}, changer de build |
+| `cal.nav.retour` | retour, en haut de la comparaison | Retour |
 | `cal.rapport.a11y` | lecteur d'écran | Poussée sur poids : {valeur} pour 1, {etiquette}, {qualite} |
 | `cal.temps.a11y` (ajout du PO) | lecteur d'écran | Temps de vol : de {min} à {max}, {qualite} |
 | `cal.poussee.douteuse` (ajout du PO) | sous le champ, avertissement | Cette poussée paraît élevée pour ton build. Vérifie que c'est bien celle d'un seul moteur, et non le total des quatre. |

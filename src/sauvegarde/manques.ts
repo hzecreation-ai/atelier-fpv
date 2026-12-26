@@ -108,7 +108,10 @@ export function resumerManques(
     if (enfant) groupe.enfants.push(cle);
     else {
       const identifiant = id ?? `illisible ${position}`;
-      groupe.propres.set(identifiant, [...(groupe.propres.get(identifiant) ?? []), cle]);
+      const cles = groupe.propres.get(identifiant);
+      // Ajout sur place : un fichier peut répéter le même élément des milliers de fois.
+      if (cles) cles.push(cle);
+      else groupe.propres.set(identifiant, [cle]);
     }
   });
 

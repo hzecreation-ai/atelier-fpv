@@ -46,7 +46,7 @@ Si la lecture des états échoue dans la transaction, l'import échoue et rien n
 - [x] Deux batteries d'ici, « À surveiller » par l'identifiant et « Gonflée » par le code, pour une « Bonne » du fichier : « Gonflée ».
 - [x] **État illisible** ici : état du fichier, batterie signalée, import réussi. Avec une seconde correspondance « Gonflée » : « Gonflée ».
 - [x] **Gonflée absente du fichier** : signalée par la comparaison et par le résultat de l'import. Même résultat si le tri l'a écartée.
-- [x] **Historique** : état gardé, un seul événement `etat` en plus, daté de l'import ; cycles, mesures, charge et autres événements identiques au fichier. État du fichier pris : aucun événement ajouté.
+- [x] **Historique** : état gardé, un seul événement `etat` en plus, daté de l'import ; cycles, mesures, charge et autres événements identiques au fichier. État du fichier pris : aucun événement ajouté, **sauf la trace « gonflée » manquante** (BUG-020).
 - [x] Importer deux fois le même fichier : l'état reste gardé.
 - [x] Batterie passée « Gonflée » entre la comparaison et l'import : elle le reste et figure dans le résultat.
 - [x] **Tout ou rien** : erreur provoquée pendant l'effacement, l'insertion et l'écriture de l'état gardé ; à chaque fois la base est identique à avant.
@@ -75,7 +75,7 @@ Si la lecture des états échoue dans la transaction, l'import échoue et rien n
 - `etats` à `null` dans le résultat de l'import : rien n'a pu être comparé.
 - Chaque état annoncé porte `nom` (numéro du fichier, donc d'après l'import) et `nomIci` (numéro sur ce téléphone). S'ils diffèrent, montrer `nomIci` avant l'import : c'est celui que le pilote connaît.
 - `pertes.batteries` ne contient ni les gonflées ni les illisibles : elles sont dans `etats.gonfleesDisparues` et `etats.illisiblesDisparues`.
-- `sauvegarde.apres.refaire` : à afficher si `etats.gardes` n'est pas vide.
+- `sauvegarde.apres.refaire` : à afficher si `infosGardees` est vrai (BUG-020).
 - Les listes suivent l'ordre d'enregistrement ; l'écran les trie comme celles de l'appli.
 
 ### Réponses du PO (2026-12-25) [P]
@@ -98,7 +98,13 @@ Textes pour 031d, **pas encore dans `fr.json`**. Ces lignes ne sont jamais repli
 | `sauvegarde.apres.etat_gonflee_fichier` | bilan | Batterie {nom} : notée « Gonflée », comme dans le fichier. Ne la recharge pas. |
 | `sauvegarde.perte.batterie_illisible` | pertes, après les gonflées | Batterie {nom}, avec son historique. L'appli n'arrive pas à lire son état : vérifie-la avant de la recharger. |
 | `sauvegarde.apres.batterie_illisible` | bilan | Batterie {nom} : elle n'est pas dans le fichier, et l'appli n'arrivait pas à lire son état. Vérifie-la avant de la recharger. |
-| `sauvegarde.apres.refaire` | bilan, après les états gardés | Fais une nouvelle sauvegarde : celle que tu viens d'importer ne contient pas les états gardés. |
+| `sauvegarde.apres.refaire` | bilan, après les états gardés | Fais une nouvelle sauvegarde : l'appli a gardé des informations sur tes batteries qui ne sont pas dans le fichier importé. (texte du BUG-020) |
+
+### Limite connue, acceptée par le PO (2026-12-25)
+Une batterie gonflée absente d'un premier fichier est signalée, puis oubliée. Si un **second** fichier, plus ancien, la contient « Bonne », elle revient « Bonne » et l'appli ne le signale pas : elle ne la connaît plus.
+- Pas de règle de plus : garder la batterie ne serait plus un remplacement complet ; une liste cachée des gonflées ne suivrait pas le pilote sur un autre téléphone.
+- La protection est dans les textes du premier import : la mettre à part, ne plus la recharger ni voler avec, choisir de nouveau « Gonflée » si elle revient (031d). `sauvegarde.apres.charge` reste affiché après chaque import.
+- Fixée par un test dans `etats-prudents.test.ts`. À rouvrir si une fusion de sauvegardes est ajoutée, ou si le pilote qui relit les textes de sécurité juge la limite trop risquée.
 
 ### Comment tester
 `npx jest tests/sauvegarde`

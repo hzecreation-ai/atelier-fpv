@@ -15,7 +15,7 @@ import { Ecran } from '../composants/Ecran';
 import { Lien } from '../composants/Lien';
 import { LigneCase } from '../composants/Ligne';
 import { MessageChamp } from '../composants/MessageChamp';
-import { Rang } from '../composants/Rang';
+import { RangFerme } from '../composants/RangFerme';
 import { Texte } from '../composants/Texte';
 import { ecrireSaisie, formaterPrix, formaterUnite, insecable } from '../nombres';
 import { ChoixCategorie } from './ChoixCategorie';
@@ -276,16 +276,19 @@ export function Formulaire(props: Props) {
         {lignesDe(saisie).map((ligne) => {
           const cle = ligne.libelle;
           const lue = lireLigne(saisie, ligne, corrigee);
+          const { type } = ligne.saisie;
           const changer = (textes: string[]) => setSaisie(changerLigne(saisie, cle, textes));
-          const estCase = ligne.saisie.type === 'case'; // toujours visible : la déplier ferait un appui de trop
+          const duCatalogue = corrigee ? textesDe(ligne, corrigee.caracteristiques) : [];
+          // Toujours visible : la déplier ferait un appui de trop.
+          const directe = type === 'case' || type === 'chimie';
           const origine = corrigee && lue.corrigee && (
             <ValeurOrigine
               libelle={t(cle)}
               valeur={lireValeur(ligne, corrigee.caracteristiques, t) ?? t('commun.donnee_manquante')}
-              onRetablir={() => changer(textesDe(ligne, corrigee.caracteristiques))}
+              onRetablir={() => changer(duCatalogue)}
             />
           );
-          if (!estCase && !ouvertes.includes(cle)) {
+          if (!directe && !ouvertes.includes(cle)) {
             const valeur = lireValeur(ligne, lue.valeurs ?? {}, t);
             const discret = corrigee !== undefined;
             return bloc(
@@ -301,15 +304,18 @@ export function Formulaire(props: Props) {
             cle,
             <ChampLigne
               ligne={ligne}
-              valeurs={saisie.lignes[cle] ?? []}
+              // Type vidé dans un ancien brouillon : celui du catalogue sert aux calculs, c'est lui qu'on montre.
+              valeurs={saisie.lignes[cle] ?? (type === 'chimie' ? duCatalogue : [])}
               onChange={changer}
               erreur={erreurs.get(cle)}
               avertissement={lue.douteuse ? douteuse : undefined}
               actifAuDepart={touchee === cle}
               filet={apresLigne(cle)}
+              discret={corrigee !== undefined}
+              connue={duCatalogue.length > 0}
               origine={origine}
             />,
-            estCase,
+            directe,
           );
         })}
         {!corrigee &&
@@ -363,38 +369,6 @@ export function Formulaire(props: Props) {
 const GRAMME = 'g';
 const EURO = '€';
 
-interface PropsRangFerme {
-  libelle: string;
-  /** Absente : « Ajouter ». */
-  valeur?: string;
-  filet?: boolean;
-  /** Libellé en second plan : la valeur compte plus que lui. */
-  discret?: boolean;
-  onPress?: () => void;
-}
-
-/** Ligne facultative repliée : un appui ouvre son champ sur place. */
-function RangFerme({ libelle, valeur, filet, discret = false, onPress }: PropsRangFerme) {
-  const { t } = useTranslation();
-  return (
-    <Rang
-      filet={filet}
-      lecture={`${libelle}, ${valeur ?? t('commun.ajouter')}`}
-      onPress={onPress}
-      gauche={<Texte couleur={discret ? 'texte2' : 'texte'}>{libelle}</Texte>}
-      droite={
-        valeur === undefined ? (
-          <Texte fort couleur="accent">
-            {t('commun.ajouter')}
-          </Texte>
-        ) : (
-          <Texte>{valeur}</Texte>
-        )
-      }
-    />
-  );
-}
-
 /** Sous une valeur corrigée : celle du catalogue, et le moyen d'y revenir. */
 function ValeurOrigine({ libelle, valeur, onRetablir }: { libelle: string; valeur: string; onRetablir: () => void }) {
   const { t } = useTranslation();
@@ -417,11 +391,13 @@ interface PropsChampLigne {
   avertissement?: string;
   actifAuDepart: boolean;
   filet: boolean;
+  discret: boolean;
+  connue: boolean;
   origine: ReactNode;
 }
 
 /** Caractéristique dépliée : ses champs, la valeur du catalogue, l'aide et un seul message. */
-function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDepart, filet, origine }: PropsChampLigne) {
+function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDepart, filet, discret, connue, origine }: PropsChampLigne) {
   const { t } = useTranslation();
   const message = erreur ?? avertissement;
   return (
@@ -433,6 +409,8 @@ function ChampLigne({ ligne, valeurs, onChange, erreur, avertissement, actifAuDe
         enErreur={erreur !== undefined}
         actifAuDepart={actifAuDepart}
         filet={filet}
+        discret={discret}
+        connue={connue}
       />
       {origine}
       {ligne.aide && (

@@ -31,6 +31,14 @@ export type DonneesPilote = { [N in NomTable]: LigneDe<(typeof TABLES_PILOTE)[N]
 /** Ligne non validée : une colonne JSON abîmée vaut `undefined`, les autres colonnes restent lisibles. */
 export type LigneBrute = Record<string, unknown>;
 
+/** Ce que l'import doit savoir de ce téléphone avant de tout effacer. */
+export interface BatteriesEnPlace {
+  /** `null` : illisibles. */
+  batteries: LigneBrute[] | null;
+  /** Dates où une batterie a été notée « Gonflée ». Vide si l'historique est illisible. */
+  gonflements: { batterie_id: unknown; date: unknown }[];
+}
+
 /**
  * Lecture et remplacement de toute la base, pour l'export et l'import (SAV-1, SAV-2).
  *
@@ -63,22 +71,27 @@ export function depotSauvegarde({ base, nouvelId }: Contexte) {
      * être validées ; les contraintes de la base restent le dernier rempart.
      *
      * `composer` reçoit les batteries en place, lues **dans la transaction** : aucun changement d'état
-     * ne peut se glisser entre cette lecture et le remplacement. Si elles sont illisibles, rien n'est
-     * remplacé, sauf avec `tolererIllisible` : `composer` reçoit alors `null`.
+     * ne peut se glisser entre cette lecture et le remplacement. Si une lecture échoue, rien n'est
+     * remplacé, sauf avec `tolererIllisible` : `composer` reçoit alors ce qui a pu être lu.
      */
     remplacerTout: (
-      composer: (batteries: LigneBrute[] | null, nouvelId: () => string) => DonneesPilote,
+      composer: (enPlace: BatteriesEnPlace, nouvelId: () => string) => DonneesPilote,
       { tolererIllisible = false } = {},
     ): Promise<void> =>
       base.transaction(async (tx) => {
-        let batteries: LigneBrute[] | null;
-        try {
-          batteries = await tx.lire<LigneBrute>('SELECT id, code, numero, etat FROM batterie ORDER BY rowid');
-        } catch (erreur) {
-          if (!tolererIllisible) throw erreur;
-          batteries = null;
-        }
-        const donnees = composer(batteries, nouvelId);
+        const lire = async <T>(sql: string): Promise<T[] | null> => {
+          try {
+            return await tx.lire<T>(sql);
+          } catch (erreur) {
+            if (!tolererIllisible) throw erreur;
+            return null;
+          }
+        };
+        const batteries = await lire<LigneBrute>('SELECT id, code, numero, etat FROM batterie ORDER BY rowid');
+        const gonflements = await lire<BatteriesEnPlace['gonflements'][number]>(
+          "SELECT batterie_id, date FROM evenement_batterie WHERE type = 'etat' AND valeur = 'gonflee'",
+        );
+        const donnees = composer({ batteries, gonflements: gonflements ?? [] }, nouvelId);
         for (const nom of [...NOMS_TABLES].reverse()) {
           await tx.executer(`DELETE FROM ${TABLES_PILOTE[nom].nom}`);
         }

@@ -105,6 +105,12 @@ export const SEUILS_POUSSEE_POIDS = {
 } as const;
 
 /**
+ * Poussée saisie peu plausible (PO, 2026-12-25, maquettes 016-018 §8) [P] : simple avertissement, limites exclues.
+ * Sans tableau pour ce build, le rapport poussée/poids ou la poussée d'un seul moteur suffit à le donner.
+ */
+export const POUSSEE_DOUTEUSE = { fois_tableau: 2, rapport_max: 15, sans_tableau_g: 4000 } as const;
+
+/**
  * Écart maximal entre l'hélice du build et celle d'un tableau de poussée pour une valeur
  * « approchée », en part de la dimension de l'hélice du build, limite comprise (besoins §7,
  * « Limites de la poussée approchée », PO 2026-12-25 ; choix du projet [P]).
@@ -143,6 +149,21 @@ export const JOURS_CHARGE_AFFICHES_MAX = 60;
 
 /** Nombre minimal de chiffres d'un numéro de batterie créé en série [P] : « B-01 ». */
 export const CHIFFRES_NUMERO_BATTERIE = 2;
+
+/** Début de numéro proposé quand aucune batterie n'en donne un [P] (BAT-1). */
+export const DEBUT_NUMERO_BATTERIE = 'B-';
+
+/** Nombre maximal de batteries ajoutées en une fois [P] (BAT-1) : au-delà, on ajoute une autre série. */
+export const BATTERIES_PAR_AJOUT_MAX = 20;
+
+/**
+ * Un deuxième appui plus rapproché est ignoré [P] (BAT-3) : avec des gants, un appui en fait facilement deux.
+ * Vaut pour « +1 cycle », « -1 » et « Annuler » qui suit un cycle : il s'ouvre parfois sous le doigt.
+ */
+export const DELAI_DOUBLE_APPUI_MS = 1000;
+
+/** Tension au repos d'un élément la plus haute acceptée [P] (BAT-3) : au-dessus, c'est celle de toute la batterie. */
+export const TENSION_REPOS_ELEMENT_MAX_V = 4.5;
 
 // --- Compatibilité (ticket 004, besoins CAL-5) ---
 
@@ -189,6 +210,22 @@ export const COURANT_PRUDENT = {
   /** Moteur sans aucun essai : sa fiche est supposée valoir jusqu'à ce nombre de pales. */
   pales_sans_essai: 3,
 } as const;
+
+/**
+ * Moteur sans essai utilisable : plus grand diamètre d'hélice, compris, pour lequel le courant de sa fiche suffit à
+ * dire « ok », selon sa plus grande taille annoncée (PO, 2026-12-26, BUG-023) [P]. Le courant monte avec le cube du
+ * diamètre : 6 % de plus en demande 19 %, ce que couvre la marge de l'ESC. Whoops : plus grandes tailles vendues.
+ * Une taille ajoutée au catalogue doit avoir sa valeur ici : un test le vérifie.
+ */
+export const DIAMETRE_MAX_PAR_TAILLE_PO: Readonly<Partial<Record<string, number>>> = {
+  '65mm': 1.4,
+  '75mm': 1.8,
+  '2po': 2.1,
+  '2.5po': 2.6,
+  '3po': 3.1,
+  '3.5po': 3.7,
+  '5po': 5.3,
+};
 
 /** Contrôle 7 : largeur nominale des formats de caméra, entre trous de fixation (besoins CAL-5) [F]. */
 export const LARGEURS_CAMERA_MM = { nano: 14, micro: 19, '20mm': 20, mini: 21, standard: 28 } as const;
@@ -292,3 +329,24 @@ export const TOLERANCE_TAILLE_WHOOP_MM = 0.8;
  * taille lisible n'a pas de « ok » non plus (BUG-019).
  */
 export const PETIT_MOTEUR_KV = { stators_mm: [6, 7], helice_min_mm: 36, helice_max_mm: 40 } as const;
+
+// --- Planche de QR codes (ticket 025, BAT-2, D14) ---
+
+/**
+ * Cotes de la planche A4 et de ses étiquettes, en millimètres (maquette 024 à 028, §4).
+ * Le code fait 21 modules : sa marge blanche de 3 mm en vaut un peu plus de 4, le minimum de la norme QR.
+ */
+export const PLANCHE_QR = {
+  page: { largeur_mm: 210, hauteur_mm: 297 },
+  marge_gauche_mm: 10.5,
+  /** Marge de 10 et en-tête de 14. */
+  grille_haut_mm: 24,
+  colonnes: 9,
+  rangees: 10,
+  etiquette: { largeur_mm: 21, hauteur_mm: 26 },
+  code: { cote_mm: 15, marge_mm: 3 },
+  /** Chiffres d'environ 3 mm de haut ; un numéro long descend jusqu'à 2, puis est coupé par « … ». */
+  numero: { chiffres_mm: 3, chiffres_min_mm: 2, marge_mm: 1 },
+  trait_coupe_mm: 0.2,
+  trait_controle_mm: 50,
+} as const;

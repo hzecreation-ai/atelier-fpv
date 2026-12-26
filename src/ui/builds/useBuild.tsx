@@ -20,7 +20,7 @@ interface Lu {
 export interface BuildOuvert {
   pieces: Pieces;
   ligneBuild: LigneBuild;
-  /** Résolu une seule fois par changement : le résumé et les résultats du 016 s'en serviront aussi. */
+  /** Résolu une seule fois par changement ; le résumé et les résultats s'en servent aussi. */
   pret: BuildPret;
 }
 
@@ -139,6 +139,7 @@ export function useGestesBuild() {
     },
     /** À appeler une fois l'écran fermé : la confirmation se pose sur le build. */
     direRemplacee: (role: CategoriePiece, ancienne: LigneBuildPiece) => confirmer(t(`build.remplace.${role}`), remettre(ancienne)),
-    direRetiree: (ligne: LigneBuildPiece) => confirmer(t(`build.retire.${ligne.role}`), remettre(ligne)),
+    direRetiree: (ligne: LigneBuildPiece, { resteEnQuittant = false } = {}) =>
+      confirmer(t(`build.retire.${ligne.role}`), remettre(ligne), { lecture: t('build.retire.annuler.a11y'), resteEnQuittant }),
   };
 }

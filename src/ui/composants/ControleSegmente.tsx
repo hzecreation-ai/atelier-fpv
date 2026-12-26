@@ -6,16 +6,23 @@ import { Texte } from './Texte';
 
 interface Props<V extends string> {
   choix: readonly { valeur: V; texte: string }[];
-  valeur: V;
+  /** Nom du groupe pour le lecteur d'écran, si rien à l'écran ne dit de quoi il s'agit. */
+  libelle?: string;
+  /** Absente : aucun choix encore fait. */
+  valeur?: V;
   onChangeValeur: (valeur: V) => void;
 }
 
 /** Deux à quatre choix courts, côte à côte ; empilés quand la police est agrandie. */
-export function ControleSegmente<V extends string>({ choix, valeur, onChangeValeur }: Props<V>) {
+export function ControleSegmente<V extends string>({ choix, libelle, valeur, onChangeValeur }: Props<V>) {
   const styles = useStyles(STYLES);
   const empile = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   return (
-    <View accessibilityRole="radiogroup" style={[styles.controle, empile && styles.empile]}>
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={libelle}
+      style={[styles.controle, empile && styles.empile]}
+    >
       {choix.map((segment) => {
         const actif = segment.valeur === valeur;
         return (

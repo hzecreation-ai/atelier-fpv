@@ -146,7 +146,7 @@ export function RangAjouterDivers({ premier, filet, onPress }: { premier: boolea
   );
 }
 
-const Libelle = ({ texte }: { texte: string }) => (
+export const Libelle = ({ texte }: { texte: string }) => (
   <Texte variante="petit" couleur="texte2">
     {texte}
   </Texte>
@@ -158,7 +158,7 @@ const Action = ({ texte }: { texte: string }) => (
   </Texte>
 );
 
-function Poids({ poids_g, fois = '' }: { poids_g?: number; fois?: string }) {
+export function Poids({ poids_g, fois = '' }: { poids_g?: number; fois?: string }) {
   const { t } = useTranslation();
   if (poids_g === undefined) return <Texte couleur="gris">{t('commun.donnee_manquante')}</Texte>;
   return <Texte>{insecable(fois + formaterUnite(poids_g, 'g'))}</Texte>;

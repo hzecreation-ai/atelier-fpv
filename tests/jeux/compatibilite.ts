@@ -42,6 +42,14 @@ export function buildCompatible(modifs: Modifs = {}): BuildResolu {
   return buildComplet({ lignes });
 }
 
+/** Le même build avec les tailles annoncées de son moteur et de son hélice ; sans elles, ce sont des pièces du pilote. */
+export function avecTailles(build: BuildResolu, tailles: { moteur?: readonly string[]; helice?: readonly string[] }): BuildResolu {
+  const lignes = build.lignes.map((l) =>
+    l.role === 'moteur' || l.role === 'helice' ? ({ ...l, piece: { ...l.piece, classes: tailles[l.role] } } as LigneBuild) : l,
+  );
+  return { ...build, lignes };
+}
+
 /** Le même build avec une autre quantité de batteries, éventuellement illisible. */
 export function avecBatteries(quantite: unknown, modifs?: Modifs): BuildResolu {
   const { lignes, ...reste } = buildCompatible(modifs);

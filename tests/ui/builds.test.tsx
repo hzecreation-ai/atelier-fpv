@@ -342,7 +342,7 @@ describe('choisir une pièce', () => {
     expect(await screen.findByText(textes.retire[role])).toBeTruthy();
     await choisirRole(role);
     expect(await lignesDe(id)).toEqual([]);
-    await appuyer(commun.annuler);
+    await appuyer(textes.retire['annuler.a11y']);
     await bouton(ligne);
     expect(await donnees.depots.builds.listerPieces(id)).toEqual([avant]);
   });
@@ -530,7 +530,7 @@ describe('une pièce, plusieurs rôles', () => {
     expect(screen.queryByText(note)).toBeNull();
     expect(await lignesDe(id)).toEqual(['fc aio']);
     expect(screen.getByText(textes.retire.recepteur)).toBeTruthy();
-    await appuyer(commun.annuler);
+    await appuyer(textes.retire['annuler.a11y']);
     await bouton('Récepteur, Nano, 5 grammes');
   });
 
@@ -584,7 +584,7 @@ describe('divers', () => {
     await appuyer(textes.divers.retirer);
     expect(await screen.findByText(textes.retire.divers)).toBeTruthy();
     expect(await lignesDe(id)).toEqual(['divers Vis']);
-    await appuyer(commun.annuler);
+    await appuyer(textes.retire['annuler.a11y']);
     await bouton('Divers, Sangle, 8 grammes');
     expect(await lignesDe(id)).toHaveLength(2);
   });
@@ -601,7 +601,7 @@ describe('pièces introuvables, retirées ou non lues', () => {
     await appuyer(ligne);
     await appuyer(textes.choix.retirer.esc);
     expect(await bouton('ESC, Intégré à « AIO »')).toBeTruthy();
-    await appuyer(commun.annuler);
+    await appuyer(textes.retire['annuler.a11y']);
     expect(await bouton(ligne)).toBeTruthy();
   });
 
