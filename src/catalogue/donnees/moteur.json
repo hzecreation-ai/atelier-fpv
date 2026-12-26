@@ -1356,13 +1356,27 @@
         "kv": 1750,
         "entraxe_mm": [16, 16],
         "courant_max_a": 34.6,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.6,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 177.1, "courant_a": 2.2 },
+              { "gaz_pct": 40, "poussee_g": 451, "courant_a": 6.7 },
+              { "gaz_pct": 60, "poussee_g": 691, "courant_a": 11.7 },
+              { "gaz_pct": 80, "poussee_g": 970.4, "courant_a": 18.1 },
+              { "gaz_pct": 100, "poussee_g": 1352.5, "courant_a": 30.4 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "boutique",
         "url": "https://pyrodrone.com/products/t-motor-velox-v3-2207-1750kv-motor",
-        "urls_complementaires": ["https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html", "https://www.ligpower.com/images/202408/121723456442868934.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page du fabricant.",
+        "urls_complementaires": ["https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html", "https://www.ligpower.com/images/202408/121723456442868934.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page du fabricant. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -3532,15 +3546,27 @@
               { "gaz_pct": 80, "poussee_g": 1548.4, "courant_a": 27.8 },
               { "gaz_pct": 100, "poussee_g": 1995.8, "courant_a": 45.6 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 257, "courant_a": 2.4 },
+              { "gaz_pct": 40, "poussee_g": 633.3, "courant_a": 8.2 },
+              { "gaz_pct": 60, "poussee_g": 969.4, "courant_a": 16 },
+              { "gaz_pct": 80, "poussee_g": 1375.9, "courant_a": 27.3 },
+              { "gaz_pct": 100, "poussee_g": 1876.8, "courant_a": 45.4 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f60prov-lv-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essais T5146-3, T5147-3 et HQ R35-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
-        "reserves": ["courant_bref"],
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html", "https://hqprop.com/hq-racing-prop-r35v2-2cw2ccw-poly-carbonate-p0399.html"],
+        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. « HQR 35-3 » rapprochée de la HQProp Racing R35 V2 5.1x3.5x3. Essais T5146-3 et T5147-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3568,15 +3594,27 @@
               { "gaz_pct": 80, "poussee_g": 1618.5, "courant_a": 31.4 },
               { "gaz_pct": 100, "poussee_g": 2063, "courant_a": 50.9 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 269.4, "courant_a": 2.6 },
+              { "gaz_pct": 40, "poussee_g": 667.8, "courant_a": 9.3 },
+              { "gaz_pct": 60, "poussee_g": 1028.3, "courant_a": 17.1 },
+              { "gaz_pct": 80, "poussee_g": 1443.7, "courant_a": 30.7 },
+              { "gaz_pct": 100, "poussee_g": 1921.2, "courant_a": 50.7 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f60prov-lv-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essais T5146-3, T5147-3 et HQ R35-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
-        "reserves": ["courant_bref"],
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/091723191599273637.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html", "https://hqprop.com/hq-racing-prop-r35v2-2cw2ccw-poly-carbonate-p0399.html"],
+        "remarque": "Taille du stator non publiée sur la page. Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. « HQR 35-3 » rapprochée de la HQProp Racing R35 V2 5.1x3.5x3. Essais T5146-3 et T5147-3 non saisis : dimensions de l'hélice non trouvées. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref", "helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3605,14 +3643,26 @@
               { "gaz_pct": 80, "poussee_g": 1554.9, "courant_a": 31 },
               { "gaz_pct": 100, "poussee_g": 1924.6, "courant_a": 52.6 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.5,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 242.8, "courant_a": 2.7 },
+              { "gaz_pct": 40, "poussee_g": 588.9, "courant_a": 8.9 },
+              { "gaz_pct": 60, "poussee_g": 926.5, "courant_a": 16 },
+              { "gaz_pct": 80, "poussee_g": 1355, "courant_a": 29.3 },
+              { "gaz_pct": 100, "poussee_g": 1845.5, "courant_a": 50.4 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f40pro-5-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/141723604941390731.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/141723604941390731.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -3642,14 +3692,26 @@
               { "gaz_pct": 80, "poussee_g": 1641, "courant_a": 37.7 },
               { "gaz_pct": 100, "poussee_g": 2026.4, "courant_a": 63 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.3,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 270, "courant_a": 3.5 },
+              { "gaz_pct": 40, "poussee_g": 672.6, "courant_a": 11.5 },
+              { "gaz_pct": 60, "poussee_g": 1058.4, "courant_a": 19.3 },
+              { "gaz_pct": 80, "poussee_g": 1504.7, "courant_a": 36.1 },
+              { "gaz_pct": 100, "poussee_g": 1966.5, "courant_a": 60.5 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f40pro-5-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/141723604941390731.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/141723604941390731.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -3679,14 +3741,26 @@
               { "gaz_pct": 80, "poussee_g": 1244.4, "courant_a": 23.8 },
               { "gaz_pct": 100, "poussee_g": 1468.9, "courant_a": 34.6 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 148, "courant_a": 1.7 },
+              { "gaz_pct": 40, "poussee_g": 445.3, "courant_a": 6 },
+              { "gaz_pct": 60, "poussee_g": 756.4, "courant_a": 11.9 },
+              { "gaz_pct": 80, "poussee_g": 1191.8, "courant_a": 23.8 },
+              { "gaz_pct": 100, "poussee_g": 1463, "courant_a": 34.7 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/slattfpv-2306_3-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723513502973678.jpg", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html"],
-        "remarque": "s_max déduit de « Voltage 25.2V ». Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Hélice « HQ J37-3 » : HQProp Juicy J37 4.9x3.7x3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723513502973678.jpg", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "s_max déduit de « Voltage 25.2V ». Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Hélice « HQ J37-3 » : HQProp Juicy J37 4.9x3.7x3. tension_v : tension relevée au point 100 %.",
         "reserves": ["s_max_deduit", "courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -3715,14 +3789,26 @@
               { "gaz_pct": 80, "poussee_g": 1017.2, "courant_a": 26.1 },
               { "gaz_pct": 100, "poussee_g": 1280.8, "courant_a": 38.7 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.3,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 127.2, "courant_a": 2.1 },
+              { "gaz_pct": 40, "poussee_g": 377.5, "courant_a": 7.4 },
+              { "gaz_pct": 60, "poussee_g": 612.2, "courant_a": 13.6 },
+              { "gaz_pct": 80, "poussee_g": 977.1, "courant_a": 26.1 },
+              { "gaz_pct": 100, "poussee_g": 1233.7, "courant_a": 38.6 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/slattfpv-2306_3-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723513502973678.jpg", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html"],
-        "remarque": "s_max absent : la fiche annonce 25.2V, mais les essais de ce KV sont faits à 16.8V (4S). Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Hélice « HQ J37-3 » : HQProp Juicy J37 4.9x3.7x3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723513502973678.jpg", "https://hqprop.com/hq-juicy-prop-j37-2cw2ccw-poly-carbonate-p0326.html", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "s_max absent : la fiche annonce 25.2V, mais les essais de ce KV sont faits à 16.8V (4S). Courant maximal annoncé pour 10 s. Entraxe lu sur le plan de la page. Hélice « HQ J37-3 » : HQProp Juicy J37 4.9x3.7x3. tension_v : tension relevée au point 100 %.",
         "reserves": ["s_max_ambigu", "courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -3811,14 +3897,30 @@
               { "gaz_pct": 90, "poussee_g": 1481, "courant_a": 31.6 },
               { "gaz_pct": 100, "poussee_g": 1636, "courant_a": 37.9 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 100, "courant_a": 1 },
+              { "gaz_pct": 30, "poussee_g": 235, "courant_a": 2.6 },
+              { "gaz_pct": 40, "poussee_g": 404, "courant_a": 5 },
+              { "gaz_pct": 50, "poussee_g": 590, "courant_a": 8.4 },
+              { "gaz_pct": 60, "poussee_g": 790, "courant_a": 12.7 },
+              { "gaz_pct": 70, "poussee_g": 1000, "courant_a": 18.1 },
+              { "gaz_pct": 80, "poussee_g": 1210, "courant_a": 24.6 },
+              { "gaz_pct": 90, "poussee_g": 1402, "courant_a": 32 },
+              { "gaz_pct": 100, "poussee_g": 1539, "courant_a": 38.4 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p22-6-7-kv1880-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202512/p22.6-7-draw.png.jpg", "https://www.gfprops.com/products/gemfanhurricane5127-3.html"],
-        "remarque": "Stator de 22,6 x 7 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Entraxe lu sur le plan de la page. « HQ 5.1x2.9x3 » : dimensions reprises telles quelles. « GF 5127 » rapprochée de la Gemfan Hurricane 5127-3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202512/p22.6-7-draw.png.jpg", "https://www.gfprops.com/products/gemfanhurricane5127-3.html", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Stator de 22,6 x 7 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Entraxe lu sur le plan de la page. « HQ 5.1x2.9x3 » : dimensions reprises telles quelles. « GF 5127 » rapprochée de la Gemfan Hurricane 5127-3. tension_v : tension relevée au point 100 %.",
         "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
@@ -3867,14 +3969,30 @@
               { "gaz_pct": 90, "poussee_g": 1557, "courant_a": 35.3 },
               { "gaz_pct": 100, "poussee_g": 1727, "courant_a": 42 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 22.9,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 110, "courant_a": 1.2 },
+              { "gaz_pct": 30, "poussee_g": 255, "courant_a": 3 },
+              { "gaz_pct": 40, "poussee_g": 428, "courant_a": 5.5 },
+              { "gaz_pct": 50, "poussee_g": 621, "courant_a": 9.3 },
+              { "gaz_pct": 60, "poussee_g": 839, "courant_a": 14.1 },
+              { "gaz_pct": 70, "poussee_g": 1062, "courant_a": 20.1 },
+              { "gaz_pct": 80, "poussee_g": 1279, "courant_a": 27.2 },
+              { "gaz_pct": 90, "poussee_g": 1476, "courant_a": 35.7 },
+              { "gaz_pct": 100, "poussee_g": 1616, "courant_a": 42.3 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p22-6-7-kv1880-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202512/p22.6-7-draw.png.jpg", "https://www.gfprops.com/products/gemfanhurricane5127-3.html"],
-        "remarque": "Stator de 22,6 x 7 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Entraxe lu sur le plan de la page. « HQ 5.1x2.9x3 » : dimensions reprises telles quelles. « GF 5127 » rapprochée de la Gemfan Hurricane 5127-3. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202512/p22.6-7-draw.png.jpg", "https://www.gfprops.com/products/gemfanhurricane5127-3.html", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Stator de 22,6 x 7 mm : le champ taille ne sait pas l'écrire, il est dans le nom. Entraxe lu sur le plan de la page. « HQ 5.1x2.9x3 » : dimensions reprises telles quelles. « GF 5127 » rapprochée de la Gemfan Hurricane 5127-3. tension_v : tension relevée au point 100 %.",
         "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
@@ -3891,13 +4009,27 @@
         "kv": 1750,
         "entraxe_mm": [16, 16],
         "courant_max_a": 38.4,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.8,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 223.8, "courant_a": 2.4 },
+              { "gaz_pct": 40, "poussee_g": 566.2, "courant_a": 7.7 },
+              { "gaz_pct": 60, "poussee_g": 849.7, "courant_a": 14.4 },
+              { "gaz_pct": 80, "poussee_g": 1285.7, "courant_a": 23.5 },
+              { "gaz_pct": 100, "poussee_g": 1677.2, "courant_a": 38.4 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai P49436-3 non saisi : pas de l'hélice non trouvé. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -3913,13 +4045,27 @@
         "taille": "2207",
         "kv": 1950,
         "entraxe_mm": [16, 16],
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 249.8, "courant_a": 2.7 },
+              { "gaz_pct": 40, "poussee_g": 618.9, "courant_a": 9.3 },
+              { "gaz_pct": 60, "poussee_g": 928.4, "courant_a": 16.8 },
+              { "gaz_pct": 80, "poussee_g": 1376.3, "courant_a": 28.3 },
+              { "gaz_pct": 100, "poussee_g": 1815.3, "courant_a": 45.1 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
-        "remarque": "Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé. Courant maximal non saisi : 44 A annoncés, 45,1 A à l'essai.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Entraxe lu sur le plan de la page. Essai P49436-3 non saisi : pas de l'hélice non trouvé. Courant maximal non saisi : 44 A annoncés, 45,1 A à l'essai. tension_v : tension relevée au point 100 %.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -3935,13 +4081,27 @@
         "kv": 2080,
         "entraxe_mm": [16, 16],
         "courant_max_a": 44,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.5,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 233.4, "courant_a": 2.7 },
+              { "gaz_pct": 40, "poussee_g": 592.1, "courant_a": 9.4 },
+              { "gaz_pct": 60, "poussee_g": 872.3, "courant_a": 17.5 },
+              { "gaz_pct": 80, "poussee_g": 1320.6, "courant_a": 28 },
+              { "gaz_pct": 100, "poussee_g": 1668.3, "courant_a": 44 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai P49436-3 non saisi : pas de l'hélice non trouvé. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -3957,13 +4117,27 @@
         "taille": "2207",
         "kv": 2550,
         "entraxe_mm": [16, 16],
-        "s_max": 4
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.3,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 176.1, "courant_a": 3 },
+              { "gaz_pct": 40, "poussee_g": 470.2, "courant_a": 9.3 },
+              { "gaz_pct": 60, "poussee_g": 696.3, "courant_a": 16.7 },
+              { "gaz_pct": 80, "poussee_g": 1026.7, "courant_a": 27.4 },
+              { "gaz_pct": 100, "poussee_g": 1372.5, "courant_a": 43.7 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p2207-v3-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg"],
-        "remarque": "Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essai P49436-3 non saisi : pas de l'hélice non trouvé. Courant maximal non saisi : 43,6 A annoncés, 43,7 A à l'essai.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723449817841869.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Entraxe lu sur le plan de la page. Essai P49436-3 non saisi : pas de l'hélice non trouvé. Courant maximal non saisi : 43,6 A annoncés, 43,7 A à l'essai. tension_v : tension relevée au point 100 %.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -3979,13 +4153,27 @@
         "kv": 1950,
         "entraxe_mm": [16, 16],
         "courant_max_a": 45,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.4,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 224.2, "courant_a": 2.7 },
+              { "gaz_pct": 40, "poussee_g": 530.6, "courant_a": 8.6 },
+              { "gaz_pct": 60, "poussee_g": 802.9, "courant_a": 15 },
+              { "gaz_pct": 80, "poussee_g": 1141.7, "courant_a": 23.9 },
+              { "gaz_pct": 100, "poussee_g": 1572.5, "courant_a": 39.9 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -4002,13 +4190,27 @@
         "kv": 2050,
         "entraxe_mm": [16, 16],
         "courant_max_a": 49.5,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.4,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 230, "courant_a": 3.2 },
+              { "gaz_pct": 40, "poussee_g": 557, "courant_a": 9.9 },
+              { "gaz_pct": 60, "poussee_g": 837.4, "courant_a": 16.5 },
+              { "gaz_pct": 80, "poussee_g": 1197, "courant_a": 27 },
+              { "gaz_pct": 100, "poussee_g": 1614.9, "courant_a": 44.8 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -4025,13 +4227,27 @@
         "kv": 2550,
         "entraxe_mm": [16, 16],
         "courant_max_a": 41.8,
-        "s_max": 4
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.4,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 148.3, "courant_a": 2.9 },
+              { "gaz_pct": 40, "poussee_g": 390, "courant_a": 8.8 },
+              { "gaz_pct": 60, "poussee_g": 599.2, "courant_a": 15.4 },
+              { "gaz_pct": 80, "poussee_g": 841.5, "courant_a": 23.5 },
+              { "gaz_pct": 100, "poussee_g": 1178.9, "courant_a": 38.4 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/v2207-v3-kv1750-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/121723456442868934.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -4048,13 +4264,27 @@
         "kv": 1750,
         "entraxe_mm": [16, 16],
         "courant_max_a": 34.9,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.6,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 167.1, "courant_a": 1.9 },
+              { "gaz_pct": 40, "poussee_g": 426.8, "courant_a": 6 },
+              { "gaz_pct": 60, "poussee_g": 659.1, "courant_a": 10.8 },
+              { "gaz_pct": 80, "poussee_g": 961.5, "courant_a": 17.9 },
+              { "gaz_pct": 100, "poussee_g": 1356.8, "courant_a": 30.3 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/v2306-v3-kv1750-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -4071,13 +4301,27 @@
         "kv": 1950,
         "entraxe_mm": [16, 16],
         "courant_max_a": 41.7,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.5,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 191.9, "courant_a": 2.3 },
+              { "gaz_pct": 40, "poussee_g": 477.6, "courant_a": 7.4 },
+              { "gaz_pct": 60, "poussee_g": 743.7, "courant_a": 13.4 },
+              { "gaz_pct": 80, "poussee_g": 1070.7, "courant_a": 22.2 },
+              { "gaz_pct": 100, "poussee_g": 1481.3, "courant_a": 37.1 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/v2306-v3-kv1750-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -4094,13 +4338,27 @@
         "kv": 2550,
         "entraxe_mm": [16, 16],
         "courant_max_a": 34.5,
-        "s_max": 4
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.5,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 126.7, "courant_a": 2.3 },
+              { "gaz_pct": 40, "poussee_g": 330.3, "courant_a": 6.8 },
+              { "gaz_pct": 60, "poussee_g": 521.8, "courant_a": 12.5 },
+              { "gaz_pct": 80, "poussee_g": 762.9, "courant_a": 19.8 },
+              { "gaz_pct": 100, "poussee_g": 1091.2, "courant_a": 32.8 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/v2306-v3-kv1750-fpv-motor.html",
-        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg"],
-        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essai T5143S-3 non saisi : aucune hélice de 5,1 x 4,3 pouces à 3 pales au catalogue. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées.",
+        "urls_complementaires": ["https://www.ligpower.com/images/202408/131723511205978758.jpg", "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller"],
+        "remarque": "Courant maximal annoncé pour 60 s. Entraxe lu sur le plan de la page. Essais P49436-3 et T5147-3 non saisis : dimensions des hélices non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
         "verifie_le": "2026-12-25"
       }
@@ -4331,12 +4589,60 @@
         "entraxe_mm": [16, 16],
         "courant_max_a": 52,
         "s_min": 3,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 300, "courant_a": 3.14 },
+              { "gaz_pct": 40, "poussee_g": 505, "courant_a": 5.98 },
+              { "gaz_pct": 50, "poussee_g": 740, "courant_a": 9.94 },
+              { "gaz_pct": 60, "poussee_g": 990, "courant_a": 14.7 },
+              { "gaz_pct": 70, "poussee_g": 1260, "courant_a": 21.1 },
+              { "gaz_pct": 80, "poussee_g": 1500, "courant_a": 27.4 },
+              { "gaz_pct": 90, "poussee_g": 1760, "courant_a": 35.1 },
+              { "gaz_pct": 100, "poussee_g": 2050, "courant_a": 45.7 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 340, "courant_a": 3.5 },
+              { "gaz_pct": 40, "poussee_g": 556, "courant_a": 6.68 },
+              { "gaz_pct": 50, "poussee_g": 800, "courant_a": 10.6 },
+              { "gaz_pct": 60, "poussee_g": 1060, "courant_a": 16.1 },
+              { "gaz_pct": 70, "poussee_g": 1350, "courant_a": 23.6 },
+              { "gaz_pct": 80, "poussee_g": 1570, "courant_a": 30.4 },
+              { "gaz_pct": 90, "poussee_g": 1800, "courant_a": 38.1 },
+              { "gaz_pct": 100, "poussee_g": 2140, "courant_a": 51.6 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.2,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 330, "courant_a": 3.4 },
+              { "gaz_pct": 40, "poussee_g": 550, "courant_a": 6.57 },
+              { "gaz_pct": 50, "poussee_g": 790, "courant_a": 10.5 },
+              { "gaz_pct": 60, "poussee_g": 1050, "courant_a": 16.1 },
+              { "gaz_pct": 70, "poussee_g": 1340, "courant_a": 23.7 },
+              { "gaz_pct": 80, "poussee_g": 1530, "courant_a": 30.8 },
+              { "gaz_pct": 90, "poussee_g": 1650, "courant_a": 38.2 },
+              { "gaz_pct": 100, "poussee_g": 1980, "courant_a": 51.8 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.emax-usa.com/products/e3-series-2207-brushless-motor-choose-kv",
-        "remarque": "Poids sans câble. Essais AVAN5026, GF F3S, GF F4S, HQ MCK, HQ R36 et T5143 non saisis : hélices sans dimensions publiées.",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-freestyle-3s.html", "https://www.gfprops.com/products/gemfan-freestyle-4s.html", "https://hqprop.com/hq-racing-prop-r36-2cw2ccw-poly-carbonate-p0378.html"],
+        "remarque": "Poids sans câble. « GF F3S » et « GF F4S » : Gemfan Freestyle 3S et 4S ; « HQ R36 » : HQProp Racing R36. Essais AVAN5026, HQ MCK et T5143 non saisis : dimensions des hélices non trouvées. tension_v : tension relevée au point 100 %.",
         "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
@@ -4784,14 +5090,45 @@
               { "gaz_pct": 90, "poussee_g": 1437, "courant_a": 32.1 },
               { "gaz_pct": 100, "poussee_g": 1574, "courant_a": 41.24 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 24,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 312, "courant_a": 3 },
+              { "gaz_pct": 40, "poussee_g": 446, "courant_a": 5 },
+              { "gaz_pct": 50, "poussee_g": 553, "courant_a": 7.48 },
+              { "gaz_pct": 60, "poussee_g": 690, "courant_a": 10.87 },
+              { "gaz_pct": 70, "poussee_g": 929, "courant_a": 15.52 },
+              { "gaz_pct": 80, "poussee_g": 1235, "courant_a": 21.31 },
+              { "gaz_pct": 90, "poussee_g": 1436, "courant_a": 28.42 },
+              { "gaz_pct": 100, "poussee_g": 1717, "courant_a": 37.02 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 5.1, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 284, "courant_a": 3.08 },
+              { "gaz_pct": 40, "poussee_g": 403, "courant_a": 5.11 },
+              { "gaz_pct": 50, "poussee_g": 560, "courant_a": 7.84 },
+              { "gaz_pct": 60, "poussee_g": 823, "courant_a": 11.62 },
+              { "gaz_pct": 70, "poussee_g": 1056, "courant_a": 16.65 },
+              { "gaz_pct": 80, "poussee_g": 1240, "courant_a": 23.4 },
+              { "gaz_pct": 90, "poussee_g": 1480, "courant_a": 31.04 },
+              { "gaz_pct": 100, "poussee_g": 1742, "courant_a": 40.17 }
+            ]
           }
         ]
       },
       "source": {
         "type": "boutique",
         "url": "https://www.rotorama.com/product/vci-spark-2306-5-1950kv",
-        "urls_complementaires": ["https://www.rotorama.com/assets/images/f2b870a33e62611f2466ecb3eca34b1d/47336-800_1791.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html"],
-        "remarque": "Essais lus sur l'image de la fiche en boutique. Essais GF F3-3 et GF F4-3 non saisis : hélices absentes du catalogue. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": ["https://www.rotorama.com/assets/images/f2b870a33e62611f2466ecb3eca34b1d/47336-800_1791.jpg", "https://www.gfprops.com/products/gemfan-hurricane-mck-51466-3.html", "https://www.gfprops.com/products/gemfan-freestyle-3s.html", "https://www.gfprops.com/products/gemfan-freestyle-4s.html"],
+        "remarque": "Essais lus sur l'image de la fiche en boutique. « GF F3-3 » et « GF F4-3 » rapprochées des Gemfan Freestyle 3S et 4S, gravées F3S-3 et F4S-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -7134,6 +7471,138 @@
         "remarque": "Annoncé pour 2 à 3 pouces. s_max déduit de la batterie conseillée (3S). Poids avec câble. Courant maximal et essais non publiés.",
         "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-foxeer-datura-2105-5-3650kv",
+      "categorie": "moteur",
+      "nom": "Datura 2105.5 3650KV",
+      "marque": "Foxeer",
+      "classes": ["3po", "3.5po", "5po"],
+      "poids_g": 20,
+      "caracteristiques": {
+        "taille": "2105.5",
+        "kv": 3650,
+        "entraxe_mm": [12, 12]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/foxeer-datura-2105-5-3650kv",
+        "remarque": "Annoncé pour les cinewhoops de 3 à 3,5 pouces et les quads ultra-légers de 5 pouces. Poids « avec des câbles courts », longueur non chiffrée. Plage S, courant maximal et essais non publiés.",
+        "reserves": ["poids_fil_court"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-aos-supernova-1404-4000kv",
+      "categorie": "moteur",
+      "nom": "AOS Supernova 1404 4000KV",
+      "marque": "RCinPower",
+      "classes": ["2.5po", "3po", "3.5po"],
+      "poids_g": 10.2,
+      "caracteristiques": {
+        "kv": 4000,
+        "entraxe_mm": [9, 9],
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/rcinpower-aos-supernova-1404-4000kv",
+        "remarque": "Annoncé pour des hélices de 2,5 à 4 pouces. Poids avec 3 cm de fil. Taille du stator non saisie : 1404 dans le nom, 1404.5 dans la fiche. Courant maximal et essais non publiés.",
+        "reserves": ["poids_fil_court"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-1303-5000kv",
+      "categorie": "moteur",
+      "nom": "XING 1303 5000KV",
+      "marque": "iFlight",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 6.5,
+      "caracteristiques": {
+        "taille": "1303",
+        "kv": 5000,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 6.13,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing-1303-5000kv-fpv-micro-motor-pro1292",
+        "remarque": "Poids avec des fils courts, longueur non chiffrée. Taille de quad non annoncée (« 3~4S brushless whoop drone ») : classé comme le Flash 1303.5 et le Sub250 1304. Essais publiés seulement en image.",
+        "reserves": ["poids_fil_court"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1404-6-plus-3850kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1404.6 Plus 3850KV",
+      "marque": "RCinPower",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 9,
+      "caracteristiques": {
+        "taille": "1404.6",
+        "kv": 3850,
+        "entraxe_mm": [9, 9],
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/rcinpower-gts-v3-1404-6-3850kv-red-black",
+        "remarque": "Annoncé pour 2,5 à 3 pouces en 4S, et 4 pouces en 3S. Poids avec 3 cm de fil. Plage S déduite des montages conseillés. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit", "poids_fil_court"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-aos-supernova-2207-1980kv",
+      "categorie": "moteur",
+      "nom": "AOS Supernova 2207 1980KV",
+      "marque": "RCinPower",
+      "classes": ["5po"],
+      "poids_g": 31,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 1980,
+        "entraxe_mm": [16, 16],
+        "s_min": 5,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/rcinpower-aos-supernova-2207-1980kv",
+        "urls_complementaires": ["https://www.rcinpower.com/upload/2023-12/27/AOSSupernova2207chanpinyemian501.jpg"],
+        "remarque": "Taille de quad non annoncée : classé comme les autres 2207. Poids avec 2 cm de fil, chez le fabricant comme en boutique. Essais et courant maximal non saisis : les essais publiés pour ce moteur et pour la Vanover V3 2060KV sont proportionnels à 19 points sur 20 (× 1,02), donc un des deux au moins est calculé.",
+        "reserves": ["poids_fil_court"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-vanover-v3-2207-2060kv",
+      "categorie": "moteur",
+      "nom": "Vanover V3 2207 2060KV",
+      "marque": "RCinPower",
+      "classes": ["5po"],
+      "poids_g": 31,
+      "caracteristiques": {
+        "taille": "2207",
+        "kv": 2060,
+        "entraxe_mm": [16, 16],
+        "s_min": 5,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/rcinpower-vanover-v3-2207-2060kv",
+        "urls_complementaires": ["https://www.rotorama.cz/cms/assets/docs/a369e37aa11b64fbba980ae30eaca139/23581-0/2-vanover-v3-2207-2060-241231-160304.jpg"],
+        "remarque": "Taille de quad non annoncée : classé comme les autres 2207. Poids avec 2 cm de fil, chez le fabricant comme en boutique. Essais et courant maximal non saisis : les essais publiés pour ce moteur et pour l'AOS Supernova 1980KV sont proportionnels à 19 points sur 20 (× 1,02), donc un des deux au moins est calculé.",
+        "reserves": ["poids_fil_court"],
+        "verifie_le": "2026-12-25"
       }
     }
   ]

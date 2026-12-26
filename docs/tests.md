@@ -383,6 +383,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
 | `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries annoncées pour 3 à 5 pouces : filtre, résultats identiques à ceux d'avant |
 
+### Hélices des essais et fils courts (ticket 050)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-helices-fil-court-050.test.ts` | T5143S et ses 17 essais ; rapport et courant calculés à la main ; essai le plus faible retenu entre hélices de mêmes dimensions ; six moteurs pesés avec des fils courts : valeurs, réserve, données volontairement absentes |
+
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
 |---|---|

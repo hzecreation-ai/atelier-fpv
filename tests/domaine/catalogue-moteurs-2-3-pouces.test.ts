@@ -116,15 +116,21 @@ it.each([['geprc-speedx2-1404-3000kv', 10], ['geprc-speedx2-1404-4600kv', 14.3]]
 /*
  * Deux vrais essais d'un moteur ne sont jamais proportionnels à chaque point : l'un serait calculé, pas mesuré.
  * Revue 041-13 : les deux essais D90 du F2203.5 3550KV l'étaient (× 1,333) ; ils ont été retirés.
+ * Il faut la poussée ET le courant : sur 4 points, une seule des deux peut l'être par hasard (P2207 V3 1750KV et C206 V1).
  */
 it('aucun essai du catalogue n’est la copie d’un autre à un facteur près', () => {
   const essais = chargerCatalogue().pieces.flatMap((p) =>
-    p.categorie === 'moteur' ? (p.caracteristiques.poussee ?? []).map((e) => ({ nom: `${p.nom} ${e.s}S`, points: new Map(e.points.map((q) => [q.gaz_pct, q.poussee_g])) })) : [],
+    p.categorie === 'moteur' ? (p.caracteristiques.poussee ?? []).map((e) => ({ nom: `${p.nom} ${e.s}S`, points: new Map(e.points.map((q) => [q.gaz_pct, q])) })) : [],
   );
   const copies = essais.flatMap((a, i) =>
     essais.slice(i + 1).flatMap((b) => {
-      const rapports = [...a.points].flatMap(([gaz, g]) => (g > 0 && b.points.has(gaz) ? [b.points.get(gaz)! / g] : []));
-      return rapports.length >= 4 && Math.max(...rapports) / Math.min(...rapports) < 1.005 ? [`${a.nom} / ${b.nom}`] : [];
+      const communs = [...a.points.values()].flatMap((p) => {
+        const autre = b.points.get(p.gaz_pct);
+        return autre && p.poussee_g > 0 && p.courant_a > 0 ? [{ g: autre.poussee_g / p.poussee_g, a: autre.courant_a / p.courant_a }] : [];
+      });
+      const ecart = (rapports: number[]) => Math.max(...rapports) / Math.min(...rapports);
+      const copie = communs.length >= 4 && ecart(communs.map((c) => c.g)) < 1.005 && ecart(communs.map((c) => c.a)) < 1.03;
+      return copie ? [`${a.nom} / ${b.nom}`] : [];
     }),
   );
   expect(copies).toEqual([]);

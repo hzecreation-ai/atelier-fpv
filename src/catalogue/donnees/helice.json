@@ -2776,6 +2776,21 @@
         "remarque": "Diamètre converti de 40 mm (1,57 pouce). Pas converti de 31 mm (1,22 pouce).",
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "helice-t-motor-t5143s",
+      "categorie": "helice",
+      "nom": "T5143S",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 4.1,
+      "caracteristiques": { "diametre_po": 5.1, "pas_po": 4.3, "pales": 3 },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/t-motor-t5143s-fpv-propeller",
+        "remarque": "Nombre de pales : étiquette « 3 Blades » de la page, et « T5143S-3 » dans les essais T-Motor.",
+        "verifie_le": "2026-12-25"
+      }
     }
   ]
 }

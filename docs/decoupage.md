@@ -129,6 +129,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-12, 041-13 | Données 2 à 3 pouces | 041-11, 041-9, 041-10 |
 | 041-14 | Règles 7 pouces, dont Li-ion | 040, 013 (filtre), avis de l'architecte |
 | 041-15, 041-16 | Données 7 pouces et batteries longue distance | 041-14, 041-12, 041-13 |
+| 050 | Hélices des essais et moteurs à fil court | 041-6, 041-8, 041-9, 041-13 |
 
 ### Étape 3 — Catalogue
 
