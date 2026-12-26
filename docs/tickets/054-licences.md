@@ -94,7 +94,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
 
-- **Relevé** : 70 paquets et 2 polices, 57 textes différents. 69 paquets MIT, dont `zod` aussi sous Apache 2.0, et 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
+- **Relevé** : 70 paquets et 2 polices, 58 textes différents. 69 paquets MIT, dont `zod` aussi sous Apache 2.0, et 1 ISC. Les 68 du 033a dataient d'avant les derniers ajouts.
 - **Taille ajoutée à l'export** : 73 Ko par plateforme (Android 5 008 776 → 5 081 388 octets, iOS 5 004 236 → 5 076 696), écrans compris, avant l'ajout des auteurs cités en commentaire (18 Ko de plus).
 - **Script** `scripts/licences.mjs`, compléments `scripts/licences-complements.json`, résultat `src/licences/licences.json`. CI : étape « Licences » après la construction.
 - **Écrans** `app/(onglets)/plus/licences/index.tsx` et `[cle].tsx` ; paragraphes recomposés par `src/licences/paragraphes.ts`.
@@ -132,10 +132,15 @@ L'export retire les commentaires, mais la licence demande de garder la mention. 
 
 **Écartés, absents de l'export** : `@babel/runtime` `regenerator`, `ExceptionsManager` de `@expo/metro-runtime`, `css` de `react-native-svg`, `sha1` d'`expo-modules-core`, `aria-hidden` et `dom` de `@radix-ui/utils`.
 
-**Limite** : un « repris de » sans auteur ni licence n'est pas détecté. À chercher à la main à chaque montée de version d'Expo. Cette recherche a trouvé quatre extraits **non affichés**, à trancher par l'architecte :
-- `expo-sqlite` `queryUtils.js` : réécriture d'un analyseur de Bun, dont la licence (MIT) ne donne pas de ligne de copyright pour ce code ;
-- `expo-sqlite` `hooks.js` : fonction `use`, d'après la documentation de React ;
-- `react-native` `BlobManager.js` et `zod` `regexes.js` : courts extraits d'après Stack Overflow.
+**Limite** : un « repris de » sans auteur ni licence n'est pas détecté. À chercher à la main à chaque montée de version d'Expo. Quatre extraits trouvés ainsi, tranchés par l'architecte le 2026-12-26 :
+- `expo-sqlite` `hooks.js`, fonction `use` : **affiché**. Elle vient de la documentation de React, sous CC BY 4.0. Licence admise pour ce seul extrait, refusée partout ailleurs ; le paquet reste étiqueté MIT. Le texte affiché est écrit par nous, sans ligne de copyright.
+- `expo-sqlite` `queryUtils.js` : rien à ajouter. Réécriture par une autre méthode, sans copie visible ; Bun ne donne pas de ligne de copyright pour lui-même.
+- `react-native` `BlobManager.js` (`uuidv4`) : rien à ajouter. 5 lignes dictées par le format UUID v4.
+- `zod` `regexes.js` : rien à ajouter. Une dizaine de lignes dictées par le format RFC 3339.
+
+Limites de cette décision : les pages Stack Overflow n'ont pas pu être lues, et « trop court pour être protégé » est une appréciation juridique, pas un fait.
+
+**À voir par le PO** : « Texte d'origine, en anglais. » n'est pas exact pour l'extrait d'`expo-sqlite`, écrit par nous. La phrase n'a pas été changée.
 
 ### Comment tester
 - `npm run licences` : `licences.json` ne change pas. `npm run licences:publication` : échoue, c'est voulu.

@@ -53,6 +53,7 @@ describe('licences.json', () => {
     ['zod', 'MIT, Apache 2.0', 'Copyright 2024, Jaen - https://github.com/jaens'],
     ['zod', 'MIT, Apache 2.0', 'Copyright (c) Fabian Hiller'],
     ['stacktrace-parser', 'MIT', 'Onur Can Cakmak'],
+    ['expo-sqlite', 'MIT', 'https://creativecommons.org/licenses/by/4.0/legalcode'],
     ['dijkstrajs', 'MIT', 'Wyatt Baldwin'],
   ])('%s : %s, « %s »', (nom, licence, extrait) => {
     expect(nommerLicences(entree(nom))).toBe(licence);

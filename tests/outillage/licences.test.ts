@@ -7,6 +7,7 @@
 import { MIT, creerProjet, type Projet } from '../jeux/licences';
 
 const CITE = 'Repris de Cerise\nCopyright (c) 2015 Auteur Cité\nLicensed under the MIT license: https://exemple.test/mit/';
+const CC_BY = ['Licensed under the Creative Commons Attribution 4.0 International Public License (CC BY 4.0):', 'https://creativecommons.org/licenses/by/4.0/legalcode'];
 const BETA = 'node_modules/beta/lib/index.js';
 const DATTE = 'node_modules/sans-fichier/index.js';
 const ajouterLigne = (p: Projet, chemin: string, ligne: string) => p.ecrire(chemin, `${p.lire(chemin)}\n${ligne}`);
@@ -66,6 +67,8 @@ describe('échecs, un essai par cas', () => {
     ['paquet sans licence', (p) => p.effacer('node_modules/alpha/LICENSE'), /^paquet sans licence : alpha 1\.0\.0$/],
     ['licence déclarée sans son texte', (p) => p.paquet('node_modules/alpha', { name: 'alpha', version: '1.0.0', license: 'MIT AND ISC' }), /^paquet sans licence : alpha 1\.0\.0 déclare ISC, sans son texte$/],
     ['licence déclarée inconnue', (p) => p.paquet('node_modules/alpha', { name: 'alpha', version: '1.0.0', license: 'GPL-3.0' }), /^licence inconnue : alpha 1\.0\.0 déclare "GPL-3\.0"$/],
+    ['paquet sous CC BY 4.0', (p) => p.paquet('node_modules/alpha', { name: 'alpha', version: '1.0.0', license: 'CC-BY-4.0' }), /^licence inconnue : alpha 1\.0\.0 déclare "CC-BY-4\.0"$/],
+    ['complément sous CC BY 4.0, admis pour un seul extrait d’expo-sqlite', (p) => p.complements((c) => { delete c.paquets[1].licence; c.paquets[1].texte = CC_BY; }), /^licence inconnue : Beta 3\.0\.0, texte de son complément$/],
     ['aucune licence déclarée', (p) => p.paquet('node_modules/alpha', { name: 'alpha', version: '1.0.0' }), /^licence inconnue : alpha 1\.0\.0 déclare undefined$/],
     ['texte de licence inconnu', (p) => p.ecrire('node_modules/beta/lib/copie/LICENSE', 'Copyright (c) 2010 Code Copie\n\nAsk me first.'), /^licence inconnue : Beta 3\.0\.0, texte de lib\/copie\/LICENSE$/],
     ['texte MIT suivi d’une licence refusée', (p) => p.ecrire('node_modules/alpha/LICENSE', `${MIT('Copyright (c) 2019 Alpha')}\n\nGNU General Public License`), /^licence inconnue : alpha 1\.0\.0, texte de LICENSE$/],

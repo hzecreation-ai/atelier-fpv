@@ -521,6 +521,22 @@
       "lu_le": "2026-12-26"
     },
     {
+      "paquet": "expo-sqlite",
+      "version": "58.0.20",
+      "fichiers": [
+        "build/hooks.js"
+      ],
+      "repere": "Referenced from https://github.com/reactjs/react.dev/blob/6570e6cd79a16ac3b1a2902632eddab7e6abb9ad/src/content/reference/react/Suspense.md",
+      "texte": [
+        "The \"use\" function in build/hooks.js is adapted from the React documentation (react.dev), \"Suspense\" page, and was modified by the authors of expo-sqlite.",
+        "Source: https://github.com/reactjs/react.dev/blob/6570e6cd79a16ac3b1a2902632eddab7e6abb9ad/src/content/reference/react/Suspense.md",
+        "Licensed under the Creative Commons Attribution 4.0 International Public License (CC BY 4.0):",
+        "https://creativecommons.org/licenses/by/4.0/legalcode"
+      ],
+      "source": "https://raw.githubusercontent.com/reactjs/react.dev/6570e6cd79a16ac3b1a2902632eddab7e6abb9ad/LICENSE-DOCS.md",
+      "lu_le": "2026-12-26"
+    },
+    {
       "paquet": "qrcode",
       "version": "1.5.4",
       "fichiers": [
