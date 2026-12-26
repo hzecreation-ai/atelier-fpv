@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 import { ESPACES, HAUTEURS, MARGE_ECRAN, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
 import { Texte } from './composants/Texte';
@@ -21,8 +22,6 @@ interface Options {
   lecture?: string;
   /** Reste ses 6 s même si l'écran change : le pilote peut l'avoir quitté en croyant annuler. */
   resteEnQuittant?: boolean;
-  /** « Annuler » ne répond pas avant ce délai, en ms : à donner si le bandeau s'ouvre sous le doigt, un double appui annulerait ce qui vient d'être fait. */
-  delaiAnnuler?: number;
 }
 interface Message extends Options {
   texte: string;
@@ -35,6 +34,7 @@ const Contexte = createContext<Confirmer>(() => {});
 
 /**
  * `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5).
+ * « Annuler » ne répond pas pendant la première seconde, sur tous les écrans.
  */
 export const useConfirmation = () => use(Contexte);
 
@@ -88,7 +88,7 @@ interface PropsBandeau {
 
 function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
   const { t } = useTranslation();
-  const { texte, annuler, ouvertLe, resteEnQuittant = false, delaiAnnuler = 0 } = message;
+  const { texte, annuler, ouvertLe, resteEnQuittant = false } = message;
   const bandeau = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
   const avecOnglets = useSegments()[0] === '(onglets)';
@@ -137,8 +137,9 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
           accessibilityRole="button"
           accessibilityLabel={message.lecture ?? t('commun.annuler')}
           onPress={() => {
+            // Le bandeau s'ouvre parfois sous le doigt : un double appui annulerait ce qui vient d'être fait.
             // Valeur absolue : l'heure du téléphone a pu reculer.
-            if (Math.abs(Date.now() - ouvertLe) >= delaiAnnuler) onAnnuler(annuler);
+            if (Math.abs(Date.now() - ouvertLe) >= DELAI_DOUBLE_APPUI_MS) onAnnuler(annuler);
           }}
           style={bandeau.annuler}
         >

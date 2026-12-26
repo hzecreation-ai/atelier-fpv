@@ -92,16 +92,19 @@ describe('« Annuler » de la confirmation', () => {
     expect(await cycles(id)).toHaveLength(0);
   });
 
-  it('pièce retirée depuis la validation : lu « Annuler le retrait », immédiat', async () => {
+  it('pièce retirée depuis la validation : lu « Annuler le retrait », sans effet avant une seconde', async () => {
     const id = await creerBuild({ camera: 'disparue' });
     await ouvrirEcran(`/build/${id}/valider`);
     await appuyer(build.choix.retirer.camera);
     await screen.findByText(build.retire.camera);
     expect(await roles(id)).toEqual([]);
-    const instant = Date.now();
+    passer(999);
+    await appuyer('Annuler le retrait');
+    expect(await roles(id)).toEqual([]);
+    expect(screen.getByText(build.retire.camera)).toBeTruthy();
+    passer(1);
     await appuyer('Annuler le retrait');
     await screen.findByText(textes.valider['introuvable.titre']);
-    expect(Date.now()).toBe(instant);
     expect(await roles(id)).toEqual(['camera']);
   });
 });

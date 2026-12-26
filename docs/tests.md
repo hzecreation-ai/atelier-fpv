@@ -508,6 +508,7 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | `tests/i18n/textes-quads.test.ts` | textes `quad.*` du PO, mot pour mot |
 | `tests/ui/quads-revue.test.tsx` | revue : totaux de builds au hasard recalculés à part, fiche figée, export et import, gestes rapides, suppression pendant un renommage, pièce devenue illisible, noms et dates limites, 60 quads |
 | `tests/quads/valider-revue.test.ts` | revue : une panne à chaque écriture de la création ne laisse rien ; build changé pendant la validation |
+| `tests/ui/delai-annuler.test.tsx` | 051 : pour chaque geste qui a un « Annuler », appui ignoré avant une seconde sans fermer la confirmation, tout revient après ; 6 s inchangées ; heure du téléphone reculée. Les autres tests passent la seconde par `passerDelaiAnnuler` (`lancer-appli.tsx`) |
 | `tests/ui/quads-cycles-revue.test.tsx` | revue, avec le 026 : délai et lecture d’« Annuler » dans la confirmation ; quad créé, utilisé dans un cycle, supprimé, exporté et importé ; BUG-025 en `it.failing` |
 
 ### Scanner et cycles (ticket 026)

@@ -84,7 +84,7 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
           } catch {
             confirmer(t('bat.fiche.erreur_retrait'));
           }
-        }, { delaiAnnuler: DELAI_DOUBLE_APPUI_MS });
+        });
       },
       t('bat.fiche.erreur_cycle'),
     );
