@@ -15,7 +15,7 @@ Après « +1 cycle », une durée ou une tension refusée gardait la fiche ouver
 - [x] Durée refusée, tension valable : « État » s'ouvre, la tension est enregistrée, pas la durée.
 - [x] Retour « Gonflée » ou « Retirée » : bandeau avec le numéro du cycle, une seule fois, sans « Annuler ».
 - [x] Retour sans changement, ou « À surveiller » : saisie et erreur toujours là, aucun bandeau, rien d'enregistré à tort. La valeur corrigée ensuite est enregistrée.
-- [x] Enregistrement en panne : « État » s'ouvre quand même. Au retour, saisie toujours là, ou nouvel essai si la batterie est écartée ; s'il échoue encore, `commun.erreur_enregistrement`.
+- [x] Enregistrement en panne : « État » s'ouvre quand même. Au retour, saisie toujours là, ou nouvel essai si la batterie est écartée ; s'il échoue encore, `bat.fiche.valeurs_non_enregistrees`, une seule fois ; s'il réussit et que rien n'est refusé, aucun bandeau.
 - [x] Cycle retiré par « -1 » avant le changement d'état : aucun bandeau.
 - [x] « Caractéristiques » reste bloqué par une valeur refusée.
 - [ ] Sur le Galaxy S25 Ultra : durée 4 min 75, « État », « Gonflée », retour.
@@ -27,5 +27,7 @@ Après « +1 cycle », une durée ou une tension refusée gardait la fiche ouver
 - Tests : `tests/ui/cycle-batterie.test.tsx`, « État » s'ouvre toujours.
 
 ## Pour la revue
-- `commun.erreur_enregistrement` au retour est un texte existant : le PO n'a pas prévu ce cas.
-- À 320 × 640 en police × 2, le bandeau couvre pendant 6 s la fin du titre « Gonflée : ne plus utiliser ».
+Réponses du PO (2026-12-26, complément 2) :
+- `commun.erreur_enregistrement` refusé au retour : « Tes saisies sont toujours là » y est faux, les lignes ont disparu. Remplacé par `bat.fiche.valeurs_non_enregistrees`.
+- Lignes facultatives qui ne reviennent pas une fois la batterie écartée : **accepté**. Ce qui est enregistré reste dans le cycle ; le cycle suivant a ses lignes, vides.
+- `bat.fiche.valeur_refusee_perdue` raccourci en « Cycle {n} : valeur refusée non enregistrée. » pour dégager « Gonflée : ne plus utiliser » à 320 × 640 en police × 2. **Ne suffit pas** : voir la revue.

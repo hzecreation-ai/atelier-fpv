@@ -182,6 +182,8 @@ Huit conflits réglés à la main (`8881766`) :
 Écarter la batterie compte plus qu'une durée : le passage se fait, puis `bat.fiche.valeur_refusee_perdue` le dit, dans le bandeau de 6 s, sans « Annuler ».
 
 - [x] Cycle 43, durée 4 min 75, tension 3,8 : bloc gris en tête, bandeau avec 43. La tension est dans le cycle, pas la durée.
+- Texte raccourci par le PO le 2026-12-26 (complément 2) : « Cycle {n} : valeur refusée non enregistrée. »
+- Lignes facultatives qui ne reviennent pas une fois la batterie écartée : accepté par le PO le 2026-12-26.
 - [x] Rien de refusé (champs vides ou valables) : aucun bandeau.
 - [x] Passage en échec : `bat.etat.echec` seul, saisie toujours là.
 - [x] « Cycle 43 noté » encore affiché : remplacé. « -1 » retire toujours le cycle.

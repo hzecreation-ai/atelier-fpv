@@ -72,7 +72,7 @@ export default function FicheBatterie() {
     void saisie.enregistrer().then((issue) => {
       setClose(note.id);
       if (issue === 'refusee') confirmer(t('bat.fiche.valeur_refusee_perdue', { n: note.n }));
-      else if (issue === 'echec') confirmer(t('commun.erreur_enregistrement'));
+      else if (issue === 'echec') confirmer(t('bat.fiche.valeurs_non_enregistrees', { n: note.n }));
     });
   }, [note, ecartee, confirmer, t]);
   // Le bloc de sécurité vient d'apparaître en tête : une fiche défilée jusqu'à la saisie le laisserait hors de l'écran.
