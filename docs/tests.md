@@ -571,4 +571,5 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/version-diffusee.test.tsx` | `__DEV__` faux et vrais interrupteurs, pour les quatre combinaisons à venir : toutes les adresses de `app`, onglets, rappels au lancement, textes des écrans, menus et questions ; parcours complet du calculateur. Un nouveau texte partagé qui parle d'une fonction cachée doit être ajouté à sa liste |
 | `tests/ui/parcours-atelier.test.tsx` | ticket 023, `__DEV__` faux : build validé, fiche complétée, remplacement et « Annuler », pesée, photo, notes, relances, suppression ; batteries cachées puis visibles |
-| `src/fonctions.test.ts` | fonctions visibles dans une version diffusée : le calculateur et l'atelier |
+| `tests/ui/parcours-batteries.test.tsx` | ticket 030, `__DEV__` faux : série, planche relue par un décodeur, scan, cycles, charge, lot, rappel touché, gonflée, retirée, quad associé, relances |
+| `src/fonctions.test.ts` | fonctions visibles dans une version diffusée : toutes, sauf la sauvegarde |

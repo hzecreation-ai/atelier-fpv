@@ -242,7 +242,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **029 — Batteries d'un quad** (S) — Écran : oui
 - US : QUAD-4. Dépend de : 024, 020, 004 ; de préférence après 022. Fiche : `docs/tickets/029-batteries-quad.md`.
 
-**030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029.
+**030 — Rendre visible les batteries** (S) — Dépend de : 025 à 029. Fiche : `docs/tickets/030-batteries-visibles.md`.
 
 ### Étape 9 — Sauvegarde
 

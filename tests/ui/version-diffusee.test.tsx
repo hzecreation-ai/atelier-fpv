@@ -38,7 +38,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
   default: { getItemSync: () => null, setItemSync: () => {}, removeItemSync: () => {} },
 }));
 
-const { build, cal, cat, perso, quad, apropos, commun } = fr;
+const { bat, build, cal, cat, perso, quad, apropos, commun } = fr;
 const TOUTES = Object.keys(VISIBLE_EN_VERSION_DIFFUSEE) as Fonction[];
 /** Dans l'ordre où elles arriveront : 019, 023, 030, puis la sauvegarde. */
 const COMBINAISONS: Fonction[][] = [
@@ -179,7 +179,7 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
     ];
     expect(onglets()).toEqual(attendus);
     expect(screen.getByRole('tab', { name: attendus[0] })).toBeSelected();
-    if (visibles.includes('batteries')) await waitFor(() => expect(mockRappels.length).toBeGreaterThan(0));
+    if (visibles.includes('batteries')) await waitFor(() => expect(mockRappels).toContain('lister')); // la liste des batteries, elle, ne demande que l’autorisation
     else {
       await attendre();
       expect(mockRappels).toEqual([]);
@@ -241,8 +241,8 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
   });
 });
 
-it('réglage réel de la version diffusée : le calculateur et l’atelier', () => {
-  expect(TOUTES.filter((fonction) => VISIBLE_EN_VERSION_DIFFUSEE[fonction])).toEqual(['calculateur', 'atelier']);
+it('réglage réel de la version diffusée : tout, sauf la sauvegarde', () => {
+  expect(TOUTES.filter((fonction) => VISIBLE_EN_VERSION_DIFFUSEE[fonction])).toEqual(['calculateur', 'atelier', 'batteries']);
 });
 
 /** Un texte ajouté plus tard dans une partie visible, et qui parle d'une fonction encore cachée, doit être vu ici. */
@@ -278,6 +278,10 @@ describe('textes d’une partie visible qui parlent d’une autre fonction : tou
       'quad.photo.aide', // variante sans sauvegarde
       'quad.supprimer.question', // variante sans batterie
     ]);
+  });
+
+  it('batteries', () => {
+    expect(quiParlentDe({ bat }, ['sauvegarde'])).toEqual(['bat.scan.inconnu.aide']); // absent sans la sauvegarde
   });
 });
 
