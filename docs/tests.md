@@ -315,6 +315,8 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
 | `tests/rappels/heure-hiver-revue.test.ts` | revue du 027b : passage à l'heure d'hiver, téléphone avancé puis corrigé, sans doublon |
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
+| `tests/rappels/ecartees.test.ts` | ticket 052 : batterie écartée retirée des anciens rappels avant de lire la base ; refus ou silence à chaque étape ; écriture en retard ; arrêt après chaque opération ; rappels sans liste ; import ; 840 gestes au hasard avec pannes et arrêts |
+| `tests/rappels/ecartees-revue.test.ts` | revue du 052 : 400 suites au hasard, départ fixe, avec refus, silence, retard ou arrêt à chaque lecture et écriture, import et notifications coupées ; batterie ajoutée pendant un import, durée de la perte ; ouverture sur une base illisible |
 
 Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
 
@@ -542,6 +544,12 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `tests/ui/resistance-interne.test.tsx` | vraie appli : saisie, total, dates, historique, courbe, suppression et « Annuler », pannes, gonflée et retirée, ligne de la fiche, retour en un appui |
 | `tests/ui/resistance-revue.test.tsx` | revue : gestes rapides, état changé pendant la saisie, aucun jugement sur la valeur ; atelier entier exporté puis importé, avec quads, cycles et résistances |
+
+### À propos (ticket 033a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/ui/a-propos.test.tsx` | vraie appli : ouvert depuis Plus, textes mot pour mot et dans l'ordre, sans appui ; nom et version de l'appli ; somme écrite par source égale au total ; pièces mesurées ; catalogue illisible ; iPhone sans promesse sur les données (BUG-001) ; ni prix ni site ; zones tactiles |
+| `src/catalogue/sources.test.ts` | comptes par source, catalogue réel et d'essai, pièces retirées écartées |
 
 ### Poids pesé et photo d'un quad (ticket 021)
 | Fichier | Ce qui est vérifié |

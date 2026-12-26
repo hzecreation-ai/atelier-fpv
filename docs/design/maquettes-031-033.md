@@ -318,7 +318,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `apropos.batteries.titre` | section | Batteries |
 | `apropos.batteries.rappels` | section, avant `glossaire.batterie_gonflee` (PO, ajout) | Les rappels de l'appli t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur. |
 | `apropos.catalogue.titre` | section | Sources du catalogue |
-| `apropos.catalogue.texte` | section | Chaque pièce a sa source, avec la date où elle a été consultée : ouvre sa fiche pour la voir. Un chiffre non publié reste « Donnée manquante ». |
+| `apropos.catalogue.texte` | section | Chaque pièce a sa source, avec la date où elle a été consultée : ouvre sa fiche pour la voir. Un chiffre non publié reste « Donnée manquante » ; s'il est déduit, la fiche le dit. |
 | `apropos.catalogue.nombres` | section | {n} pièces : {fabricant} d'après la fiche du fabricant, {boutique} d'après la page d'une boutique. Catalogue {version}. |
 | `apropos.catalogue.mesurees` | à la suite, seulement s'il y en a (PO, ajout) | {n} pièce mesurée par l'équipe d'Atelier FPV. / {n} pièces mesurées par l'équipe d'Atelier FPV. |
 | `apropos.catalogue.voir` | lien | Voir le catalogue |

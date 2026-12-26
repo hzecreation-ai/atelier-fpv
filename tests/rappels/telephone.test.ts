@@ -41,19 +41,36 @@ describe('planificateurExpo', () => {
 
   it('planifie à une date précise, liste et annule par identifiant', async () => {
     const moment = new Date('2026-01-03T18:00:00Z');
-    await planificateurExpo.planifier({ id: 'a', titre: 'T', corps: 'C', moment });
+    await planificateurExpo.planifier({ id: 'a', titre: 'T', corps: 'C', moment, batteries: ['b1', 'b2'] });
     expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
       identifier: 'a',
-      content: { title: 'T', body: 'C' },
+      content: { title: 'T', body: 'C', data: { batteries: ['b1', 'b2'] } },
       trigger: { type: 'date', date: moment, channelId: CANAL_RAPPELS },
     });
     jest
       .mocked(Notifications.getAllScheduledNotificationsAsync)
-      .mockResolvedValueOnce([{ identifier: 'a' }] as Notifications.NotificationRequest[]);
-    expect(await planificateurExpo.lister()).toEqual(['a']);
+      .mockResolvedValueOnce([{ identifier: 'a', content: { data: { batteries: ['b1', 'b2'] } } }] as unknown as Notifications.NotificationRequest[]);
+    expect(await planificateurExpo.lister()).toEqual([{ id: 'a', batteries: ['b1', 'b2'] }]);
     await planificateurExpo.annuler('a');
     expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('a');
   });
+});
+
+it.each([
+  [undefined],
+  [{}],
+  [{ data: null }],
+  [{ data: {} }],
+  [{ data: { batteries: [] } }],
+  [{ data: { batteries: 'b1' } }],
+  [{ data: { batteries: { 0: 'b1' } } }],
+  [{ data: { batteries: ['b1', 2] } }],
+  [{ data: { batteries: ['b1', ''] } }],
+])('contenu %j : notification sans liste, jamais « aucune batterie » (052)', async (content) => {
+  jest
+    .mocked(Notifications.getAllScheduledNotificationsAsync)
+    .mockResolvedValueOnce([{ identifier: 'a', content }] as unknown as Notifications.NotificationRequest[]);
+  expect(await planificateurExpo.lister()).toEqual([{ id: 'a', batteries: null }]);
 });
 
 describe('canal Android', () => {
@@ -129,7 +146,7 @@ describe('canal Android', () => {
     expect(enAttente.has('rappel-sauvegarde:x')).toBe(true);
   });
 
-  it('création du canal refusée : erreur rendue, les rappels en place restent (027a, M2)', async () => {
+  it('création du canal refusée : autorisation non vérifiée, les rappels sont tenus à jour quand même (052)', async () => {
     const { depots } = await creerDepotsDeTest();
     jest.mocked(ouvrirDonnees).mockResolvedValue(depots);
     jest.mocked(Notifications.setNotificationChannelAsync).mockRejectedValue(new Error('canal refusé'));
@@ -137,8 +154,8 @@ describe('canal Android', () => {
     jest
       .mocked(Notifications.getAllScheduledNotificationsAsync)
       .mockResolvedValue([{ identifier: 'rappel-batterie:x' }] as Notifications.NotificationRequest[]);
-    await expect(replanifierRappels()).rejects.toThrow('canal refusé');
-    expect(Notifications.cancelScheduledNotificationAsync).not.toHaveBeenCalled();
+    expect(await replanifierRappels()).toEqual({ autorise: null, planifies: 0, illisibles: [] });
+    expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('rappel-batterie:x');
   });
 
   it('iPhone : aucun canal', async () => {

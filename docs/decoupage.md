@@ -112,6 +112,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **041 — Élargir le catalogue** (parent, lots M au plus) — Écran : non — **ne bloque aucun écran**
 - But : passer d'environ 450 à 950 pièces dans les tailles actuelles, puis ajouter les 2 à 3 pouces et le 7 pouces. Détail et règles : `docs/tickets/041-elargir-catalogue.md`.
 - US : CAT-1. Dépend de : 007, 008, 043.
+- 041-18 (M) : tableaux de poussée des moteurs de 2 à 3 pouces, après l’accord du porteur sur les sites. Fiche : `docs/tickets/041-18-poussee-2-3-pouces.md`.
 
 | Lot | Contenu | Attend |
 |---|---|---|
@@ -263,6 +264,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **033 — Finitions du MVP** (M) — Écran : oui
 - But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
 - Dépend de : 019, 023, 030, 031, 032, BUG-001 (contrôle sur le premier build).
+
+**054 — Afficher les licences des bibliothèques** (S) — Écran : oui — **avant toute publication**
+- Dépend de : 033a, premier build. Fiche : `docs/tickets/054-licences.md`.
 
 Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** (044) ; **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
 

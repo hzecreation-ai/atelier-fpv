@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { importerPhotos } from '@/photos';
-import { replanifierRappels } from '@/rappels';
+import { noterImport, replanifierRappels } from '@/rappels';
 import type { EtatsCompares } from '@/sauvegarde/etats';
 import { importerSauvegarde } from '@/sauvegarde/import';
 
@@ -34,28 +34,27 @@ async function remplacer(fichier: FichierLu): Promise<Bilan> {
   const { analyse, comparaison } = fichier;
   const { photos, donnees } = analyse.sauvegarde;
   let photosPerdues = 0;
+  let chargee = false;
   const { etats, infosGardees } = await importerPhotos(photos, async (cheminsPhotos) => {
     photosPerdues = [...cheminsPhotos.values()].filter((chemin) => chemin === null).length;
-    return importerSauvegarde(await ouvrirDonnees(), analyse, {
+    const importees = await importerSauvegarde(await ouvrirDonnees(), analyse, {
       cheminsPhotos,
       maintenant: new Date().toISOString(),
       piloteAvertiBaseIllisible: comparaison.situation === 'base_illisible',
     });
+    const gardes = new Map(importees.etats?.gardes.map(({ id, ici }) => [id, ici]));
+    // État d'après l'import : celui de ce téléphone quand il est plus grave que celui du fichier.
+    const batteries = donnees.batteries.map(({ id, etat, chargee_depuis }) => ({ id, etat: gardes.get(id) ?? etat, chargee_depuis }));
+    chargee = batteries.some(({ etat, chargee_depuis }) => chargee_depuis !== null && etat !== 'retiree');
+    // Dès que la base est écrite, sans attendre le rangement des photos (ticket 052).
+    noterImport(batteries);
+    // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.
+    void replanifierRappels().catch(() => {});
+    return importees;
   });
   // Après la réussite seulement, et même si la page a été fermée entre-temps.
   effacerBrouillons();
-  // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.
-  void replanifierRappels().catch(() => {});
-  const gardes = new Map(etats?.gardes.map(({ id, ici }) => [id, ici]));
-  return {
-    fichier,
-    etats,
-    infosGardees,
-    photosPerdues,
-    chargee: donnees.batteries.some(
-      ({ id, etat, chargee_depuis }) => chargee_depuis !== null && (gardes.get(id) ?? etat) !== 'retiree',
-    ),
-  };
+  return { fichier, etats, infosGardees, photosPerdues, chargee };
 }
 
 /** Déroulé de l'import : confirmer, remplacer, puis dire ce qui s'est passé. `null` : aucun fichier choisi. */
