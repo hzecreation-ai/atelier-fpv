@@ -9,6 +9,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { estVisible } from '@/fonctions';
+import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 import { FournisseurConfirmation } from '@/ui/Confirmation';
 import { FournisseurPieces } from '@/ui/pieces/usePieces';
 import { ThemeAtelier, useThemeAtelier } from '@/ui/theme';
@@ -45,6 +46,8 @@ function Navigation() {
   useEffect(() => {
     SplashScreen.hideAsync().catch(() => {});
   }, []);
+  // Sauvegardes laissées par un arrêt brutal de l'appli.
+  useEffect(() => fichiersSauvegarde.nettoyer(), []);
   useEffect(() => {
     // Fond de la fenêtre, visible un instant derrière les écrans (clavier, changement d'écran).
     SystemUI.setBackgroundColorAsync(couleurs.fond).catch(() => {});

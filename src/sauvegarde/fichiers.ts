@@ -60,6 +60,7 @@ type Echec = { etat: 'echec'; erreur: unknown };
 export interface Preparation {
   readonly dossier: string;
   readonly uri: string;
+  readonly nomFichier: string;
   /** En octets. */
   readonly taille: number;
   readonly manques: readonly Manque[];
@@ -169,7 +170,7 @@ export function creerFichiersSauvegarde(
       const { nomFichier, contenu, manques } = await exporterSauvegarde(depots, options, { tailleMax: limite });
       const { uri, taille } = await telephone.ecrireExport(dossier, nomFichier, contenu);
       if (taille !== compterOctets(contenu)) throw new Error('Fichier de sauvegarde écrit en partie.');
-      if (taille <= tailleMax) return { uri, taille, manques };
+      if (taille <= tailleMax) return { uri, nomFichier, taille, manques };
       limite = contenu.length - (taille - tailleMax);
     }
   }
