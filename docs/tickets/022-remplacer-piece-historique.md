@@ -4,7 +4,7 @@
 
 - Taille : M — Écran : oui — US : QUAD-3 (parent P2)
 - Dépend de : 020, **049**. Parallèle avec 021. Le **051** passe avant ; sinon, demander ici le délai d'une seconde sur « Annuler ».
-- Statut : revue + QA verte (2026-12-26) ; essai sur le Galaxy à faire avant la PR
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur sur captures — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Après une casse, garder une fiche vraie en deux appuis, et savoir ce qui a été changé.
