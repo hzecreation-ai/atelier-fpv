@@ -60,6 +60,31 @@ it.each<[string, number, [number, number, number, number][]]>([
   });
 });
 
+// Relevé sur les pages : S et hélice de chaque essai, puis courant maximal, entraxe et S maximal ; null : absent.
+it.each<[string, string[], number | null, number | null, number]>([
+  ['t-motor-m0802-27000kv', ['1S 1.2x1.9x3'], 5.65, null, 1],
+  ['t-motor-m0803-22000kv', ['1S 1.22x2x3', '1S 1.22x2x4', '1S 1.4x0.6x3', '1S 1.4x0.6x4'], 5.46, null, 1],
+  ['t-motor-f1404-2900kv', ['4S 3.5x2x3', '5S 3.5x2x3'], null, null, 6],
+  ['t-motor-f1408-ii-2800kv', ['4S 3.5x2x3'], null, 12, 6],
+  ['t-motor-f1408-ii-3950kv', ['3S 3.5x3x3', '3S 3.5x2x3', '4S 3.5x2x3'], null, 12, 4],
+  ['t-motor-pacer-p1604-2850kv', ['6S 3.5x2x3'], 15.8, 9, 6],
+  ['t-motor-pacer-p1604-3800kv', ['4S 3.5x2x3'], 16.8, 9, 4],
+  ['t-motor-its-1604-5-3650kv', ['4S 3.5x2.5x3'], 19, 12, 4],
+  ['t-motor-pacer-p1804-2400kv', ['6S 3.5x3x3'], 16, null, 6],
+  ['t-motor-pacer-p1804-3400kv', ['4S 3.5x3x3'], null, null, 4],
+])('%s : hélices des essais, courant, entraxe et S publiés', (nom, essais, courant, entraxe, sMax) => {
+  const c = moteur(nom).caracteristiques;
+  expect((c.poussee ?? []).map(({ s, helice: h }) => `${s}S ${h.diametre_po}x${h.pas_po}x${h.pales}`)).toEqual(essais);
+  expect([c.courant_max_a ?? null, c.entraxe_mm ?? null, c.s_max ?? null]).toEqual([courant, entraxe && [entraxe, entraxe], sMax]);
+});
+
+it('un KV saisi est celui du nom et de l’identifiant, pour tous les moteurs du catalogue', () => {
+  const moteurs = chargerCatalogue().pieces.filter((p): p is PieceMoteur & typeof p => p.categorie === 'moteur' && p.caracteristiques.kv !== undefined);
+  expect(moteurs.length).toBeGreaterThan(0);
+  const ecarts = moteurs.filter(({ id, nom, caracteristiques: { kv } }) => !id.includes(`${kv}kv`) || !nom.includes(`${kv}KV`));
+  expect(ecarts.map((p) => p.id)).toEqual([]);
+});
+
 // Poids, courant maximal, entraxe et S maximal publiés ; null : donnée volontairement absente.
 it.each<[string, number, number | null, number | null, number | null]>([
   ['geprc-speedx2-0802-17000kv', 2, null, null, 1],

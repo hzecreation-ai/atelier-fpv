@@ -331,7 +331,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Moteurs 3,5 pouces et whoops (ticket 041-9)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-moteurs-35-whoops.test.ts` | poids, S et sommes de chaque tableau de poussée ; moteurs sans tableau : valeurs publiées, données volontairement absentes (courant, entraxe, S) et contrôles « non vérifiés » ; points et fiche écartés ; un rapport en 3,5 pouces et un en whoop |
+| `tests/domaine/catalogue-moteurs-35-whoops.test.ts` | poids, S, hélice et sommes de chaque tableau de poussée ; courant, entraxe et S de ces moteurs ; KV égal à celui du nom, pour tout le catalogue ; moteurs sans tableau : valeurs publiées, données volontairement absentes (courant, entraxe, S) et contrôles « non vérifiés » ; points et fiche écartés ; un rapport en 3,5 pouces et un en whoop |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
