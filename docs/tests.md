@@ -49,6 +49,8 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 
 Les textes affichés ont des espaces insécables, `fr.json` non (BUG-012). Pour comparer mot pour mot `i18n.t(…)` ou un `accessibilityLabel`, passer par `enEspacesSimples` (`tests/jeux/textes.ts`) ; `getByText` et `getByRole` acceptent les deux.
 
+Un numéro de batterie affiché contient un signe invisible, U+2060 (BUG-035). `tests/preparer.ts` le retire dans `getByText` et `getByRole`, et `enEspacesSimples` aussi : chercher « B-07 » normalement. L'audit signale ce signe dans un texte lu ou une saisie.
+
 Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, régler `Dimensions.set`.
 
 Panne pendant un rendu : la simuler à **chaque** appel (`mockImplementation`), jamais une seule fois. React refait un rendu qui échoue, et le test réussirait sans protection.
@@ -563,6 +565,8 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/accessibilite.test.tsx` | chaque écran de `app/` et ses états utiles, vraie appli, en nuit police × 1 et en terrain police × 2 : contrastes, zones de 48, noms, rôles et états, icônes muettes, titre, texte tronqué lu en entier, couleur jamais seule. `it.failing` : BUG-034 et BUG-036 |
+| `tests/ui/numero-insecable.test.tsx`, `src/ui/textes.test.ts` | BUG-035 : numéro insécable à l'écran ; ordinaire dans ce qui est lu, tapé, enregistré, exporté et imprimé ; loupe absente d'un petit écran en police agrandie |
+| `src/ui/theme/agrandissement.test.ts` | BUG-035 : plafond des titres, ordre des tailles de × 1 à × 3,5 |
 | `tests/ui/audit-accessibilite.ts` | les règles elles-mêmes, `auditer(racine, apparence)`, utilisables dans un autre test |
 | `tests/jeux/ecrans.ts`, `atelier-complet.ts` | registre des écrans et téléphone rempli |
 

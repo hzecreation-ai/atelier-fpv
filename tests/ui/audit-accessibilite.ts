@@ -4,9 +4,10 @@
  * Ce qui dépend de la mise en page réelle (largeurs, chevauchements, défilement) se vérifie sur captures ou sur le téléphone.
  */
 import type { screen } from 'expo-router/testing-library';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 
-import { AGRANDISSEMENT_MAX, JETONS, TYPOGRAPHIE, type Apparence } from '@/ui/theme/jetons';
+import { sansLiant } from '@/ui/textes';
+import { agrandissementMax, JETONS, TYPOGRAPHIE, type Apparence, type VarianteTexte } from '@/ui/theme/jetons';
 
 import { contraste } from './contraste';
 
@@ -18,6 +19,8 @@ const ZONE = 48;
 export const SANS_TITRE = 'écran sans titre';
 /** Grand texte au sens des WCAG : 24 px, ou 18,66 px en gras. */
 const GRAND = 24;
+/** Très gros chiffres : les seuls à pouvoir être réduits ou coupés. */
+const GROS: readonly VarianteTexte[] = ['compteur', 'rapport', 'rapportPetitEcran', 'boutonCycle'];
 const MOT = /[\p{L}\p{N}]/u;
 /** Glyphes des jeux d'icônes, rangés dans la zone à usage privé. */
 const GLYPHE = /^[\u{E000}-\u{F8FF}\u{F0000}-\u{10FFFF}]$/u;
@@ -33,7 +36,7 @@ const textes = (e: Element): string => e.children.map((enfant) => (typeof enfant
 const tous = (e: Element): Element[] => [e, ...enfants(e).flatMap(tous)];
 const muet = (e: Element) => e.props.importantForAccessibility === 'no-hide-descendants' && e.props.accessibilityElementsHidden === true;
 const role = (e: Element) => e.props.accessibilityRole ?? e.props.role;
-const simple = (texte: string) => texte.replace(/\s/g, ' ').trim();
+const simple = (texte: string) => sansLiant(texte).replace(/\s/g, ' ').trim();
 const estLu = (e: Element) => e.props.accessible === true;
 
 /** Défauts d'un écran rendu, un par ligne ; vide si tout est conforme. */
@@ -77,6 +80,14 @@ export function auditer(racine: Element, apparence: Apparence): string[] {
       signaler('image sans nom');
     }
 
+    // Un numéro insécable a un signe invisible, à l'écran seulement (BUG-035).
+    const dit = (p: Element) => p.props.accessibilityLabel as string | undefined;
+    const invisible = (texte = '') => sansLiant(texte) !== texte;
+    if (invisible(dit(e)) || (e.type === 'Text' && invisible(textes(e)) && ![e, ...parents(e)].some((p) => dit(p) !== undefined))) {
+      signaler('signe invisible dans un texte lu');
+    }
+    if (e.type === 'TextInput' && invisible(String(e.props.value ?? ''))) signaler('signe invisible dans une saisie');
+
     if (e.type !== 'Text' && e.type !== 'TextInput') continue;
     const couleur = String(s.color ?? couleurs.texte);
     const contenu = simple(textes(e));
@@ -93,8 +104,12 @@ export function auditer(racine: Element, apparence: Apparence): string[] {
 
     if (e.props.allowFontScaling === false) signaler('ne suit pas la police du téléphone');
     const plafond = e.props.maxFontSizeMultiplier;
-    const gros = Object.keys(AGRANDISSEMENT_MAX).some((v) => TYPOGRAPHIE[v as keyof typeof TYPOGRAPHIE].fontSize === s.fontSize);
-    if (plafond != null && !gros) signaler('police agrandie plafonnée');
+    const gros = GROS.some((v) => TYPOGRAPHIE[v].fontSize === s.fontSize);
+    // Seuls plafonds admis : ceux du thème, pour cette taille de texte.
+    const admis = (Object.keys(TYPOGRAPHIE) as VarianteTexte[])
+      .filter((v) => TYPOGRAPHIE[v].fontSize === s.fontSize)
+      .map((v) => agrandissementMax(v, Dimensions.get('window').fontScale));
+    if (plafond != null && !admis.includes(plafond)) signaler('police agrandie plafonnée');
     // Une hauteur fixe coupe le texte dès que la police grandit.
     if (!cache && parents(e).some((p) => typeof style(p).height === 'number')) signaler('texte dans une hauteur fixe');
     if (e.props.numberOfLines !== undefined && !cache && !gros) {

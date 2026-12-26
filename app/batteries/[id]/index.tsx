@@ -35,7 +35,8 @@ import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
 import { useEchecEnPlace } from '@/ui/rappels/useEchecEnPlace';
-import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
+import { numeroInsecable } from '@/ui/textes';
+import { agrandissementMax, ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
 /** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. */
@@ -143,8 +144,8 @@ export default function FicheBatterie() {
 
   const texteEchec = ({ numero, etat }: BatterieAvecCycles) =>
     tentee === 'retrait'
-      ? t('bat.etat.echec', { numero, etat: t(`bat.etat.${etat}`) })
-      : t('bat.supprimer.echec', { numero });
+      ? t('bat.etat.echec', { numero: numeroInsecable(numero), etat: t(`bat.etat.${etat}`) })
+      : t('bat.supprimer.echec', { numero: numeroInsecable(numero) });
 
   return (
     <Ecran
@@ -262,7 +263,8 @@ function Contenu({
   // Elle parle de stockage : jamais pour une gonflée ni une retirée.
   const aideDate = charge?.jours === null && !aEcarter && <Texte>{t('bat.fiche.charge_sans_date.aide')}</Texte>;
   // Un numéro sur plusieurs lignes le repousserait aussi. Gonflée ou retirée : entier, aucun doute sur laquelle.
-  const place = (width - 2 * MARGE_ECRAN) / (TYPOGRAPHIE.titre.fontSize * fontScale);
+  const agrandissement = Math.min(fontScale, agrandissementMax('titre', fontScale) ?? fontScale);
+  const place = (width - 2 * MARGE_ECRAN) / (TYPOGRAPHIE.titre.fontSize * agrandissement);
   const coupe = dessous && estCoupe(numero, place);
   return (
     <>
@@ -284,7 +286,7 @@ function Contenu({
               accessibilityLabel={numero}
               {...(dessous && { numberOfLines: 1, ellipsizeMode: 'middle' })}
             >
-              {coupe ? couperAuMilieu(numero, place) : numero}
+              {coupe ? couperAuMilieu(numero, place) : numeroInsecable(numero)}
             </Texte>
             {!dessous && description}
           </View>
@@ -307,7 +309,7 @@ function Contenu({
           {coupe && (
             // Déjà lu en entier en haut par le lecteur d'écran.
             <Texte fort importantForAccessibility="no" accessibilityElementsHidden>
-              {numero}
+              {numeroInsecable(numero)}
             </Texte>
           )}
           {description}

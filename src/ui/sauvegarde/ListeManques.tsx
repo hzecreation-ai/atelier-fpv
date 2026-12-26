@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import type { Manque } from '@/sauvegarde/format';
 import { resumerManques } from '@/sauvegarde/manques';
-import { enDebutDeLigne, nomSurUneLigne } from '@/ui/textes';
+import { enDebutDeLigne, nomSurUneLigne, numeroInsecable } from '@/ui/textes';
 
 import { Lien } from '../composants/Lien';
 import { Texte } from '../composants/Texte';
@@ -26,7 +26,7 @@ export function ListeManques({ manques, batteriesGardees }: Props) {
       <LignesFiletees>
         {visibles.map(({ cle, nom }, position) => (
           <Texte key={position}>
-            {enDebutDeLigne(t(cle, { nom: nom === null ? t('sauvegarde.manque.sans_nom') : nomSurUneLigne(nom) }))}
+            {enDebutDeLigne(t(cle, { nom: nom === null ? t('sauvegarde.manque.sans_nom') : numeroInsecable(nomSurUneLigne(nom)) }))}
           </Texte>
         ))}
       </LignesFiletees>

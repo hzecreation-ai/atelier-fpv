@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next';
 
 import type { EtatsCompares, LigneNommee } from '@/sauvegarde/etats';
 
-import { nomSurUneLigne } from '../textes';
+import { nomSurUneLigne, numeroInsecable } from '../textes';
 import { trierNoms } from './noms';
 
 export interface LigneBatterie {
@@ -12,8 +12,9 @@ export interface LigneBatterie {
   nom: string;
 }
 
+/** Nom à afficher : un numéro court ne se coupe pas. */
 export function creerNommage(t: TFunction) {
-  return (nom: string | null) => (nom === null ? t('sauvegarde.manque.sans_nom') : nomSurUneLigne(nom));
+  return (nom: string | null) => (nom === null ? t('sauvegarde.manque.sans_nom') : numeroInsecable(nomSurUneLigne(nom)));
 }
 
 const parEtat = ({ gardes }: EtatsCompares) => ({

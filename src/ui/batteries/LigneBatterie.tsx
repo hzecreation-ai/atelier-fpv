@@ -12,6 +12,7 @@ import { ETATS, MentionChargee, MentionEtat, MentionIllisible, texteChargee } fr
 import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
 import { formaterNombre } from '../nombres';
+import { numeroInsecable } from '../textes';
 import { compter, ecrireCaracteristiques, lireCaracteristiques } from './caracteristiques';
 
 /**
@@ -56,7 +57,7 @@ export function LigneBatterie({ batterie, maintenant, filet, onPress }: Props) {
       lecture={lireBatterie(t, batterie, t(ETATS[etat].cle), charge ? texteChargee(t, charge.jours) : undefined)}
       gauche={
         <>
-          <Texte variante="valeur">{numero}</Texte>
+          <Texte variante="valeur">{numeroInsecable(numero)}</Texte>
           {nom !== null && <Texte numberOfLines={2}>{nom}</Texte>}
           <Texte variante="petit" couleur="texte2">
             {ecrireCaracteristiques(batterie)}
@@ -103,7 +104,7 @@ export function LigneIllisible({ batterie, maintenant, filet, onPress }: Omit<Pr
       lecture={`${lecture.filter(Boolean).join(', ')}. ${texte}`}
       gauche={
         <>
-          <Texte variante="valeur">{batterie.numero}</Texte>
+          <Texte variante="valeur">{numeroInsecable(batterie.numero)}</Texte>
           <Mentions>
             <MentionIllisible />
             {charge && <MentionChargee jours={charge.jours} />}

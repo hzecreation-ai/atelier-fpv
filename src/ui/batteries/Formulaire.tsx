@@ -19,6 +19,7 @@ import { MessageChamp } from '../composants/MessageChamp';
 import { RangFerme } from '../composants/RangFerme';
 import { Texte } from '../composants/Texte';
 import { formaterPrix, formaterUnite } from '../nombres';
+import { numeroInsecable } from '../textes';
 import { useRetourTelephone } from '../useRetourTelephone';
 import { ChoixType } from './ChoixType';
 import { controler, toutesLesBatteries, type Champ as NomChamp, type Controle, type Saisie } from './saisie';
@@ -42,6 +43,10 @@ interface Props {
 /** Lignes facultatives sous le type, dans l'ordre de l'écran. */
 const FACULTATIFS: readonly NomChamp[] = ['nom', 'c', 'marque', 'achat', 'prix', 'poids'];
 const UNITES = { s: 'S', capacite: 'mAh', prix: '€', poids: 'g' } as const;
+
+/** Mêmes numéros, insécables. */
+const lier = <V extends object>(valeurs: V) =>
+  Object.fromEntries(Object.entries(valeurs).map(([cle, numero]) => [cle, numeroInsecable(String(numero))])) as V;
 
 /** Ajout d'une batterie ou d'une série de batteries identiques, ou modification d'une seule (maquette 024 à 028, §3). */
 export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifiee: batterieId, etiquette = false, onEnregistrer, onAbandon }: Props) {
@@ -184,7 +189,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifie
           serie ? (
             <Champ libelle={t('bat.ajout.prefixe')} valeur={saisie.debut} onChangeValeur={(debut) => changer({ debut })}>
               <Texte variante="petit" accessibilityLiveRegion="polite">
-                {t('bat.ajout.apercu', { premier: controle.numeros[0], dernier: controle.numeros.at(-1) })}
+                {t('bat.ajout.apercu', { premier: numeroInsecable(controle.numeros[0]), dernier: numeroInsecable(controle.numeros.at(-1)!) })}
               </Texte>
             </Champ>
           ) : (
@@ -194,7 +199,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifie
               onChangeValeur={(numero) => changer({ numero })}
               erreur={erreurs.get('numero')}
               aide={etiquette ? t('bat.ajout.numero_etiquette') : renumerotee ? t('bat.modifier.numero_aide') : undefined}
-              avertissement={alerte ? t(alerte.cle, alerte.valeurs) : undefined}
+              avertissement={alerte ? t(alerte.cle, lier(alerte.valeurs)) : undefined}
             />
           ),
         )}

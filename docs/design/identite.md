@@ -146,7 +146,7 @@ Règles :
 - **Aucun texte en capitales** par style ; les sigles (ESC, KV) et les unités gardent leur écriture.
 - Nombres : virgule décimale, espace fine insécable pour les milliers (« 1 250 g »), formatés par `Intl` (architecture §11).
 - Police agrandie du téléphone respectée partout, sauf pour ce qui est déjà grand. `compteur`, `rapport` et `boutonCycle` sont plafonnés à × 1,3. Les titres aussi, pour ne pas couper un mot sur un petit écran (BUG-035, 2026-12-26) : `titre` au plus grand de 1,3 et 0,65 × l'agrandissement du téléphone, `titreSection` au plus grand de 1,75 et 0,875 × cet agrandissement. L'ordre `titre` > `titreSection` > `corps` est ainsi gardé à toutes les tailles. `valeur`, `corps` et `petit` n'ont pas de plafond.
-- Un numéro de batterie de 10 signes au plus ne se coupe pas : trait d'union insécable **à l'affichage seulement** (BUG-035).
+- Un numéro de batterie de 10 signes au plus ne se coupe pas : un signe invisible (U+2060) entoure son trait d'union, **à l'affichage seulement** (BUG-035). Figtree n'a pas le trait d'union insécable U+2011.
 
 ### 3.4 Espacements, rayons, tailles
 

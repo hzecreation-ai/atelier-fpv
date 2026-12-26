@@ -9,6 +9,7 @@ import { CONTENU_ECRAN } from '../composants/Ecran';
 import { Lien } from '../composants/Lien';
 import { LigneCase } from '../composants/Ligne';
 import { Texte } from '../composants/Texte';
+import { numeroInsecable } from '../textes';
 import { compter, ecrireCaracteristiques, lireCaracteristiques } from './caracteristiques';
 
 interface Props {
@@ -48,7 +49,7 @@ export function ListeACocher({ titre, batteries, cochees, onChange, aide, detail
       renderItem={({ item, index }) => (
         <LigneCase
           filet={index > 0}
-          libelle={item.numero}
+          libelle={numeroInsecable(item.numero)}
           detail={detail ? detail(item) : ecrireCaracteristiques(item)}
           lecture={`${t('bat.liste.ligne.a11y', { numero: item.numero })}, ${detail ? detail(item) : lireCaracteristiques(t, item)}`}
           cochee={cochees.has(item.id)}

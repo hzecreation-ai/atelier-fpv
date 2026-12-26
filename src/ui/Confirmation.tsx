@@ -8,6 +8,7 @@ import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 import { ESPACES, HAUTEURS, MARGE_ECRAN, POLICE_AGRANDIE, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
 
 import { Texte } from './composants/Texte';
+import { sansLiant } from './textes';
 
 const DUREE_MS = 6000;
 /** Un geste ouvre souvent un autre écran juste après : ce changement-là ne ferme pas la confirmation. */
@@ -204,7 +205,7 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
     AccessibilityInfo.isScreenReaderEnabled().then((lu) => {
       if (!lu) return compter();
       if (actif) setLecteur(true);
-      AccessibilityInfo.announceForAccessibility(texte);
+      AccessibilityInfo.announceForAccessibility(sansLiant(texte));
     }, compter);
     return () => {
       actif = false;
@@ -227,7 +228,7 @@ function Bandeau({ message, hauteurPied, onAnnuler, onFermer }: PropsBandeau) {
         fort
         couleur="fond"
         accessibilityLiveRegion="polite"
-        accessibilityLabel={texte}
+        accessibilityLabel={sansLiant(texte)}
         // Avec un lecteur d'écran, il ne part pas seul : il cacherait le bouton fixe sans fin.
         {...(lecteur && {
           accessibilityRole: 'button',

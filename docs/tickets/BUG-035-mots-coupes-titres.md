@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033. Même famille que BUG-027 et BUG-031.
 - Gravité : **mineure**. Tout reste lisible, et le lecteur d'écran lit le mot entier.
-- Statut : à vérifier sur le Galaxy S25 Ultra, police et affichage au maximum.
+- Statut : en revue (2026-12-26). Non vérifié sur appareil.
 
 ## Reproduire
 Navigateur, 320 de large, police × 2.
@@ -22,8 +22,8 @@ Les noms longs finissent par « … » dans les listes : voulu, le nom entier es
 - Numéros : trait d'union insécable à l'affichage, jamais dans la donnée ni dans le QR code.
 
 ## Critères
-- [ ] Aucun mot ni numéro du tableau n'est coupé à 320 et police × 2.
-- [ ] Rien ne change en police normale.
+- [x] Aucun mot ni numéro du tableau n'est coupé à 320 et police × 2.
+- [x] Rien ne change en police normale.
 
 Pas de test reproducteur : Jest ne mesure pas les textes.
 
@@ -60,10 +60,33 @@ Deux variantes seulement, `titre` et `titreSection` :
 - La loupe ne revient pas pendant la saisie : rien ne bouge.
 
 ### Critères ajoutés
-- [ ] 320, police × 2 : « Caractéristiques » et « Sauvegarde » tiennent sur une ligne, « sauvegarde ? » reste entier, « B-07 » et « B-03 » ne sont jamais séparés.
-- [ ] 320, police × 2 : « Nom ou marque » est entier dans Catalogue et dans Choisir une pièce.
-- [ ] Test unitaire de `agrandissementMax` : pour `fontScale` de 1 à 3,5, `titre` > `titreSection` > `corps`.
-- [ ] Test unitaire de `numeroInsecable` : « B-07 » changé, numéro de 11 signes inchangé.
-- [ ] Le QR code et l'export d'une batterie « B-07 » contiennent le trait d'union ordinaire.
+- [x] 320, police × 2 : « Caractéristiques » et « Sauvegarde » tiennent sur une ligne, « sauvegarde ? » reste entier, « B-07 » et « B-03 » ne sont jamais séparés.
+- [x] 320, police × 2 : « Nom ou marque » est entier dans Catalogue et dans Choisir une pièce.
+- [x] Test unitaire de `agrandissementMax` : pour `fontScale` de 1 à 3,5, `titre` > `titreSection` > `corps`.
+- [x] Test unitaire de `numeroInsecable` : « B-07 » changé, numéro de 11 signes inchangé.
+- [x] Le QR code et l'export d'une batterie « B-07 » contiennent le trait d'union ordinaire.
 
 « Caractéristiques » tient avec 7 de marge seulement, d'après un calcul : à confirmer par capture, puis sur l'appareil. S'il est encore coupé, prendre pour `titre` 1,28 et 0,64 × `fontScale` (35,8 à police × 2), pas en dessous : `titreSection` est à 35. Reporter alors les deux valeurs dans `identite.md` §3.3.
+
+## Réalisation (2026-12-26)
+**Fait**
+- `agrandissementMax(variante, fontScale)` dans le thème, appelée par `Texte`. La place du numéro en tête de la fiche en tient compte.
+- `numeroInsecable(numero)` dans `src/ui/textes.ts`, pour chaque numéro affiché : listes, titres, retours, questions, messages, sauvegarde. Dans la sauvegarde, les noms courts de quads, builds et pièces en profitent aussi.
+- `Texte` donne au lecteur d'écran le trait d'union ordinaire. La base, les champs, la recherche, l'export, le QR code et l'étiquette ne changent pas.
+- Loupe absente sous 346 de large à partir de × 1,3.
+
+**Police contrôlée** : `Figtree_500Medium` et `Figtree_600SemiBold` n'ont pas U+2011. Le repli de la décision est donc utilisé : « - » entouré de U+2060. Ce signe n'est pas non plus dans la police, mais il n'a pas de dessin : dans le navigateur, « B-07 » s'affiche comme avant. **À confirmer sur l'appareil.**
+
+**Mesuré dans un navigateur**, à 320 en police × 2
+- « Caractéristiques » : 273 environ sur 280, une ligne. **1,3 est gardé.** « Sauvegarde » : 197.
+- « Nom ou marque » entier dans Catalogue et dans Choisir une pièce ; plus aucun numéro coupé.
+- Restent coupés à leur trait d'union : « Regarde-la », « tout-en-un », des références comme « GEP-F722-45A ». Voulu.
+
+**Tests**
+- `tests/ui/numero-insecable.test.tsx`, `src/ui/textes.test.ts`, `src/ui/theme/agrandissement.test.ts`. Contre-épreuve : quatre défauts remis, tous détectés.
+- `tests/preparer.ts` (nouveau, dans `jest.config.js`) : `getByText` ignore le signe invisible. Sans lui, `queryByText('B-07')` ne trouverait jamais rien et un test « absent » réussirait toujours. Il remplace un module interne de la bibliothèque de test : à revoir à sa prochaine mise à jour.
+- L'audit refuse maintenant le signe invisible dans un texte lu ou une saisie, sur tous les écrans.
+
+**Pour la revue** : `Texte` lit maintenant la taille de l'écran à chaque affichage, dans toute l'appli.
+
+**À essayer sur le téléphone** : police au maximum ; « B-07 » sans carré ni espace, en tête de la fiche et dans la liste ; TalkBack le dit comme avant.

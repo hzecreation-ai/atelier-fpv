@@ -1,8 +1,10 @@
 import type { ComponentRef, Ref } from 'react';
-import { Text, type TextProps } from 'react-native';
+import { Text, useWindowDimensions, type TextProps } from 'react-native';
 
-import { AGRANDISSEMENT_MAX, TYPOGRAPHIE, useThemeAtelier, type Couleur, type VarianteTexte } from '@/ui/theme';
+import { agrandissementMax, TYPOGRAPHIE, useThemeAtelier, type Couleur, type VarianteTexte } from '@/ui/theme';
 import { POLICE_SEMIBOLD } from '@/ui/theme/noms-polices';
+
+import { sansLiant } from '../textes';
 
 export interface PropsTexte extends TextProps {
   /** Pour y placer le lecteur d'écran. */
@@ -16,9 +18,13 @@ export interface PropsTexte extends TextProps {
 /** Tout texte de l'appli : police, taille, couleur du thème et chiffres à largeur fixe. */
 export function Texte({ variante = 'corps', couleur = 'texte', fort = false, style, ...props }: PropsTexte) {
   const { couleurs } = useThemeAtelier();
+  const { fontScale } = useWindowDimensions();
+  const { children } = props;
   return (
     <Text
-      maxFontSizeMultiplier={AGRANDISSEMENT_MAX[variante]}
+      maxFontSizeMultiplier={agrandissementMax(variante, fontScale)}
+      // Un numéro insécable est lu avec son trait d'union ordinaire.
+      accessibilityLabel={typeof children === 'string' && sansLiant(children) !== children ? sansLiant(children) : undefined}
       {...props}
       style={[
         TYPOGRAPHIE[variante],

@@ -6,6 +6,7 @@ import type { NouvelleBatterie } from '@/donnees/depots/batteries';
 import type { EtatBatterie } from '@/domaine/modele/batterie';
 import fr from '@/i18n/fr.json';
 import * as rappels from '@/rappels';
+import { numeroInsecable } from '@/ui/textes';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
@@ -451,7 +452,7 @@ describe('lignes facultatives', () => {
       const ordre = screen.getAllByText(/./).map(({ props }) => props.children);
       const rang = ordre.indexOf(perdue.props.children);
       expect(rang).toBeGreaterThan(ordre.indexOf(bat.scan.retiree.resume));
-      expect(rang).toBeLessThan(ordre.indexOf('B-07'));
+      expect(rang).toBeLessThan(ordre.indexOf(numeroInsecable('B-07')));
       await act(async () => jest.advanceTimersByTime(10_000));
       expect(screen.queryByText(texte(fiche.cycle_note, 43))).toBeNull();
       expect(screen.getByText(texte(fiche.valeur_refusee_perdue, 43))).toBeTruthy();
