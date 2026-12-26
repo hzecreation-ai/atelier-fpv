@@ -171,3 +171,11 @@ Résultat, réponses du PO comprises : 120 suites, 5 157 tests réussis ; types 
 **À vérifier à la fusion du 048** : hélice 3D et essai classique, l'écran doit montrer `cal.poussee.manquante_3d`. Aucun test ne le couvre ici, la clé n'existe pas encore sur cette branche.
 
 **Non vérifié** : Galaxy S25 Ultra (tous les critères de la liste ci-dessus), TalkBack, clavier ouvert, plein soleil, CI. Captures : deux planches sur quatre regardées par la QA, avant les réponses du PO, sans défaut vu.
+
+### Relecture de la retouche (2026-12-26)
+
+**Verdict : vert.** Relu : 02ffa35, réuni avec `develop` (BUG-016 à 018 compris). 125 suites, 5 480 tests verts ; types, lint et export Android + iOS verts. `expo-doctor` pas relancé : aucune dépendance changée.
+- La remarque mineure sur « 1,0:1 » est levée : sous 1, deux décimales, jamais plus de « 0,99:1 », aux quatre endroits.
+- Les deux masses de « ne pourrait pas décoller » se distinguent toujours à l'écran ; les textes du tableau gardent la même règle, sans changement.
+- `formaterRapport` n'est plus utilisé nulle part. Limite au millionième acceptée.
+- Pas de nouvelle contre-épreuve. Rien d'autre à signaler ; « Non vérifié » ci-dessus reste valable.
