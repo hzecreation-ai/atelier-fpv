@@ -10,7 +10,7 @@ import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { lienModifier } from '@/ui/pieces/navigation';
-import { AvecPieces, useMonter } from '@/ui/quads/AvecPieces';
+import { AvecPieces, cleChoix, useMonter } from '@/ui/quads/AvecPieces';
 import { lienQuad } from '@/ui/quads/navigation';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
@@ -47,7 +47,7 @@ function Contenu({ id, prete, montee, retour }: { id: string; prete: PiecePrete;
           <View style={styles.pied}>
             {echec && <MessageChamp texte={t('commun.erreur_enregistrement')} />}
             <Bouton
-              texte={t(montee === undefined ? `build.choix.titre.${categorie}` : `quad.remplacer.${categorie}`)}
+              texte={t(cleChoix(categorie, montee !== undefined))}
               onPress={() => monter(prete)}
             />
           </View>

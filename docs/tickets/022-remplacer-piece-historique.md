@@ -52,6 +52,11 @@ Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie
 - [x] Une, puis deux pièces illisibles : l'avis finit par « Remplace-la… », « Remplace-les pour les retrouver. »
 - [x] Ligne d'historique illisible : comptée en fin de liste, les autres s'affichent.
 - [x] Lecture : date, changement, avant, après. Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Batterie prévue absente : la liste s'intitule « Choisir la batterie prévue » ; la fiche d'une batterie proposée a le même texte sur son bouton. Dans un build : toujours « Choisir la batterie ».
+- [x] Batterie prévue présente : « Remplacer la batterie prévue » aux deux endroits.
+- [x] Divers : poids vide refusé à l'ajout et au remplacement ; accepté en correction, le poids total devient « Donnée manquante ».
+- [x] « Corriger ici », valeur changée puis croix ou retour Android : question posée ; « Abandonner » ne change rien.
+- [ ] Suite complète relancée après la correction (la dernière complète avait 2 échecs, corrigés depuis).
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Remplacer un moteur, annuler, recommencer, fermer l'appli de force : fiche et historique justes.
@@ -74,20 +79,23 @@ Raison ou coût d'un remplacement, journal des crashs et pièces de rechange (V2
 ### Comment tester
 Atelier, un quad, « Moteurs », « Remplacer les moteurs », choisir : retour à la fiche, « Moteurs remplacés », ligne d'historique. « Annuler » après une seconde : tout revient. Tests : `npx jest tests/ui/remplacer-piece tests/quads/changements`.
 
-### Textes à valider par le PO
-| Manque ou contradiction | Fait en attendant |
+### Réponses du PO (2026-12-26)
+| Sujet | Décision |
 |---|---|
-| « Remplacer », sur la ligne d'une pièce illisible : sur la planche, absent du §7 | clé `quad.remplacer.court`, « Remplacer » |
-| Titre et bouton quand le rôle est vide | textes du build : « Choisir les moteurs »… (`build.choix.titre.*`), « Choisir ». Pour la batterie : « Choisir la batterie », sans « prévue » |
-| Bouton de la fiche d'une pièce proposée : « Choisir pour ce build » serait faux | « Remplacer… » ou « Choisir… » selon le rôle |
-| Corriger un divers : son nom se corrige aussi | « Modifier ce divers » (`build.divers.modifier`) |
-| Poids d'un divers laissé vide : le texte du build parle du build | « Entre un poids en grammes, plus grand que 0. » |
-| Divers sans nom dans l'historique | « Divers » |
+| Ligne d'une pièce illisible | « Remplacer » (`quad.remplacer.court`). L'appui ouvre la page de la pièce, où « Retirer de ce quad » est aussi proposé : voulu |
+| Rôle vide | « Choisir » et `build.choix.titre.*`, **sauf la batterie** : « Choisir la batterie prévue » (`quad.choisir.batterie`), titre de la liste et bouton de la fiche. Le build garde « Choisir la batterie » |
+| Fiche d'une pièce proposée | « Remplacer… » ou « Choisir… » selon le rôle |
+| Corriger un divers | « Modifier ce divers » (`build.divers.modifier`) |
+| Poids d'un divers vide | « Entre un poids en grammes, plus grand que 0. », à l'ajout et au remplacement. En correction, vider reste permis : « Donnée manquante » |
+| Divers sans nom, historique | « Divers ». Une copie vide reste « pièce illisible » |
+| « Corriger ici » sans « Annuler » | Confirmé. L'ancienne valeur n'est pas gardée |
+| Rôle illisible | Confirmé, sans code à ajouter. « Remplacée ou retirée sans erreur » vaut pour toute pièce dont le rôle est connu |
+
+Écarts avec la planche : acceptés, `maquettes-020-022-029.md` §9.
 
 ### Points d'attention pour la revue
-- « Corriger ici » n'a pas d'« Annuler » : la maquette n'en demande pas.
 - Divers à la copie vidée (`{}`) : se corrige. Copie abîmée : se remplace ou se retire seulement.
-- Si le rôle lui-même est illisible, la ligne n'a pas d'action.
+- Rôle illisible : la base le refuse, le cas n'est pas atteignable. La ligne n'a pas d'action.
 - Si le téléphone recule d'heure, un changement récent peut se ranger plus bas (accepté au 049).
 - Une ligne illisible parmi les 3 dernières compte dans les 3.
 - Contre-épreuve : 18 règles cassées une à une, un test échoue à chaque fois. « Fiche relue après l'écriture » passait d'abord : test renforcé.
@@ -95,3 +103,5 @@ Atelier, un quad, « Moteurs », « Remplacer les moteurs », choisir : retour �
 
 ### Vérifications
 Suite complète passée une fois : 190 suites, 7 823 tests verts sur 7 825. Les 2 échecs : unités « g » et « € » écrites en dur dans deux écrans (`regles-interface`). Corrigés, puis outillage, textes, quads et écrans du 022 rejoués : 23 suites, 955 tests verts. La suite complète n'a pas été relancée après cette correction. Types, lint, expo-doctor 20/20 et export Android + iOS verts.
+
+Après les réponses du PO : écrans du 022, textes, outillage et builds rejoués, 855 tests verts ; types et lint verts. Contre-épreuve de « Choisir la batterie prévue » : 5 cassures, un test échoue à chaque fois.
