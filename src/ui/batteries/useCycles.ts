@@ -32,16 +32,18 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
   const [note, setNote] = useState<CycleOuvert>();
   const derniers = useRef({ ajout: -Infinity, retrait: -Infinity });
 
-  /** Une seule écriture à la fois, et un seul appui par seconde ; un échec permet de réessayer aussitôt. */
-  const unAppui = (geste: 'ajout' | 'retrait', operation: () => Promise<void>, echec: string) => {
+  /**
+   * Une seule écriture à la fois, puis une seconde sans effet. Un échec, ou `false` si la saisie du cycle d'avant
+   * n'est pas écrite, permet de réessayer aussitôt.
+   */
+  const unAppui = (geste: 'ajout' | 'retrait', operation: () => Promise<void | false>, echec: string) => {
     // Valeur absolue : l'heure du téléphone a pu reculer.
     if (Math.abs(Date.now() - derniers.current[geste]) < DELAI_DOUBLE_APPUI_MS) return;
     void ecrire(async () => {
-      derniers.current[geste] = Date.now();
       try {
-        await operation();
+        // Depuis la confirmation, pas depuis l'appui : l'écriture a pu durer (BUG-028).
+        if ((await operation()) !== false) derniers.current[geste] = Date.now();
       } catch {
-        derniers.current[geste] = -Infinity;
         confirmer(echec);
       }
     });
@@ -62,10 +64,7 @@ export function useCycles({ ecrire, recharger, facultatives }: Options) {
         // Ce qui est tapé va dans le cycle d'avant. Une valeur refusée ne retient pas le « +1 » : le pilote
         // croirait son vol noté. La confirmation dit qu'elle est perdue.
         const issue = await facultatives.current?.terminer({ malgreRefus: true });
-        if (issue === 'echec') {
-          derniers.current.ajout = -Infinity;
-          return;
-        }
+        if (issue === 'echec') return false;
         const depots = await ouvrirDonnees();
         const cycle = await noterCycle(depots, batterie);
         if (!cycle) return recharger();
