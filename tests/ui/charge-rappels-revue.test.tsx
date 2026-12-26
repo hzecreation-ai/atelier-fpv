@@ -223,6 +223,32 @@ describe('bouton de charge, base et écriture', () => {
   });
 });
 
+// BUG-028 : la seconde part de l'appui, pas de la fin de l'écriture. Remettre `it.each` une fois corrigé.
+describe('« +1 cycle » et « -1 », écriture lente (BUG-028)', () => {
+  it.failing.each([
+    [PLUS, 'ajouter', 3],
+    [/^Retirer un cycle/, 'annulerDernier', 1],
+  ] as const)('%s : un second appui juste après la confirmation ne compte pas', async (nom, ecriture, attendu) => {
+    mockTelephone.granted = true;
+    const id = await creer();
+    await donnees.depots.cycles.ajouter(id);
+    await donnees.depots.cycles.ajouter(id);
+    await ouvrirEcran(`/batteries/${id}`);
+    const { cycles } = donnees.depots;
+    const vraie = cycles[ecriture] as (batterieId: string) => Promise<unknown>;
+    jest.spyOn(cycles, ecriture).mockImplementation((async (batterieId: string) => {
+      passer(1200);
+      return vraie(batterieId);
+    }) as never);
+    await appuyer(nom);
+    await screen.findByText(attendu === 3 ? 'Cycle 3 noté' : bat.fiche.cycle_retire);
+    await laisserFaire();
+    await appuyer(nom);
+    await laisserFaire();
+    expect(await cycles.compter(id)).toBe(attendu);
+  });
+});
+
 describe('délai, une batterie chargée', () => {
   beforeEach(() => void (mockTelephone.granted = true));
   const plus = () => screen.getByRole('button', { name: rappel['reglage.plus.a11y'] });
