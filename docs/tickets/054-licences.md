@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b à faire** au premier build Android. Suivi de l'avis de l'architecte du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b : contre-vérification verte** (2026-12-26), à fusionner, branches `qa/054b-licences-android` et `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -36,7 +36,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 2. Chaque entrée : nom, version, licence, mention de copyright, texte complet d'origine, non traduit.
 3. Tous les fichiers de licence du paquet comptent, y compris ceux du code copié dedans, et les mentions portées en commentaire par les fichiers embarqués.
 4. Paquet sans fichier de licence : complément avec adresse source, date de lecture et version. Aucune mention de copyright inventée.
-5. Police sans entrée connue, source non reconnue ou licence hors liste acceptée (MIT, ISC, BSD 2 et 3 clauses, 0BSD, Apache 2.0, OFL 1.1) : la vérification échoue.
+5. Police sans entrée connue, source non reconnue ou licence hors liste acceptée (MIT, ISC, BSD 2 et 3 clauses, 0BSD, Apache 2.0, OFL 1.1) : la vérification échoue. Parties Android (054b), en plus : Apache 2.0 avec l'exception LLVM, Boost 1.0, zlib, IJG, dtoa, Unlicense, SQLite Blessing et les conditions de Google.
 6. Aucune nouvelle bibliothèque, ni dans l'appli ni en développement.
 7. Parties Android non relevées : le groupe est absent de l'écran, sans message, et le contrôle avant distribution échoue.
 
@@ -85,11 +85,123 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 - [ ] Captures nuit et terrain pour le porteur.
 
 ## 054b, au premier build Android
-- [ ] Dépendances de la version release relevées, avec licence et version ; code C++ de React Native, Hermes et SQLite ajouté avec sa source.
-- [ ] Fichiers NOTICE repris, y compris ceux des fichiers AAR.
-- [ ] ML Kit et Play services : conditions de Google citées, et licences libres qu'ils contiennent. ML Kit n'est pas sous licence libre [7].
-- [ ] Groupe « Parties Android » visible, `licences:publication` passe.
+- [x] Dépendances de la version release relevées, avec licence et version ; code C++ de React Native, Hermes et SQLite ajouté avec sa source.
+- [x] Fichiers NOTICE repris, y compris ceux des fichiers AAR.
+- [x] ML Kit et Play services : conditions de Google citées, et licences libres qu'ils contiennent. ML Kit n'est pas sous licence libre [7].
+- [x] Groupe « Parties Android » visible, `licences:publication` passe.
 - [ ] `licences:publication` est lancé avant de donner tout APK ou AAB à quelqu'un.
+
+## Réalisation du 054b (2026-12-26)
+
+**Relevé** : `npm run licences:android` lit l'arbre des dépendances `release`, les POM et AAR du cache Gradle, et l'APK. Il échoue sur tout ce qu'il ne connaît pas : module sans licence, licence nouvelle, texte changé à sa source, bibliothèque native ou code C++ inattendu, NOTICE de l'APK non repris. Rien n'est écrit dans ce cas.
+
+**Résultat** : 249 modules Android et les paquets npm natifs, regroupés en **136 lignes**. **17** sont sous les conditions de Google (ML Kit, Play services, une partie de Firebase, Install Referrer) ; elles ont chacune leur ligne, jamais mêlées à une licence libre, et les licences libres qu'elles contiennent sont reprises.
+- Code C++ : React Native, Hermes, SQLite, Folly, fmt, Boost, double-conversion, libc++, libyuv, libjpeg-turbo, libwebp, giflib et leurs propres emprunts.
+- `scripts/licences-android-complements.json` : ce que les fichiers ne disent pas. Chaque texte a sa source, sa date et son empreinte ; chaque composant C++ a sa trace dans l'APK, ou la raison pour laquelle il n'y en a pas (Boost, fmt).
+
+**Écran** : troisième groupe, sur Android seulement. Le texte d'une licence est maintenant une liste, car celui de ML Kit dépasse 1 500 paragraphes : les 200 premiers tout de suite, la suite au défilement.
+
+**`licences:publication`** passe. Il échoue de nouveau si le relevé est absent, incomplet ou retouché, ou si un paquet npm natif est ajouté, retiré ou mis à jour.
+
+**Autorisations** : 19 retirées, `ACCESS_NETWORK_STATE` et `RECEIVE_BOOT_COMPLETED` gardées. Tableau et preuves : `docs/premier-build-android.md`, §7. `INTERNET` : inchangé.
+
+**Poids** : `licences-android.json` pèse environ 600 Ko avant compression. Absent du paquet iPhone, vérifié par un export.
+
+**Tests** : `tests/outillage/licences-android.test.ts` (22 cas d'échec du relevé, 7 refus de publication), `src/licences/licences.test.ts`, `tests/ui/licences.test.tsx`, `tests/outillage/premier-build-revue.test.ts`. Contre-épreuves : 9 défauts, 9 détectés. Suite complète non lancée.
+
+### Comment tester
+Sur l'appareil : Plus, « À propos », « Licences », puis le groupe « Parties Android » en bas de liste ; ouvrir `com.google.mlkit:barcode-scanning` et défiler. Contrôles des autorisations : §7 du document de build.
+
+### Points d'attention pour la revue
+- Noms de licence affichés sans texte du PO : « Apache 2.0 LLVM », « Boost 1.0 », « zlib », « IJG », « dtoa », « Unlicense », « SQLite Blessing ». **À valider par le PO.**
+- Le relevé porte sur l'APK arm64. L'AAB aura d'autres architectures : à refaire à ce moment-là.
+- `licences:publication` ne lit pas l'APK donné : une bibliothèque Android qui change sans qu'un paquet npm change lui échappe.
+- Certains textes viennent de la branche principale du projet d'origine, et non de la version exacte. Leur empreinte signale tout changement.
+- Une partie de ce code C++ est aussi dans la version iPhone. Son relevé reste à faire au premier build iOS.
+
+### Demande un avis juridique
+Ce relevé n'est pas un avis juridique.
+1. Conditions de ML Kit et du SDK Android : citées par leur adresse, texte ni reproduit ni analysé.
+2. Les textes tiers fournis par Google citent des licences à obligations particulières : MPL (Eigen), NPL, GPL avec exception GCC. Repris tels quels.
+3. Liste des suffixes publics d'OkHttp, sous MPL 2.0 : son NOTICE est repris.
+4. `react-native-svg`, `TSpanView.visualToLogical` : signé « Nesterovsky bros », licence introuvable. **Non affiché.**
+5. `jsr305` : Apache 2.0 selon son POM, BSD selon les textes de Google.
+6. Extraits courts écartés : exemples de Stack Overflow, `Uri.fromFile` d'`expo-print`, liste de polices d'`expo-constants`.
+
+## Revue + QA du 054b (2026-12-26)
+**Verdict : rouge.** Ce qui est livré est exact et les autorisations retirées le sont sans risque trouvé. Mais le relevé accepte sans rien dire deux cas qu'il doit refuser.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | **Important** | **Arbre plus ancien que l'APK accepté.** Une ligne d'`androidx.exifinterface` retirée de l'arbre réel : « 135 lignes », aucune erreur, alors que l'APK contient ce module. Son relevé serait ensuite accepté par `licences:publication`. L'APK donne pourtant la version de 76 modules, dans `META-INF/*.version` : les comparer à l'arbre suffit pour ceux-là. |
+| 2 | **Important** | **Module sans licence accepté si son groupe en a déjà une**, dans la même version : le contrôle porte sur la ligne, pas sur le module. Aucun module actuel n'est dans ce cas. |
+| 3 | Mineur | Page de ML Kit : les noms des 47 textes repris (« Abseil », « Eigen 3 »…) ne sont pas des titres pour le lecteur d'écran. La page a plus de 1 800 arrêts, sans repère pour passer d'un texte au suivant. |
+| 4 | Mineur | Deux paragraphes très longs dans cette page, lus d'un seul tenant : 28 061 caractères (liste de fichiers d'Eigen 3) et 10 457 (ICU4C). |
+
+Reproduire 1 et 2 : `it.failing` de `tests/outillage/licences-android.test.ts`, à passer en `it` une fois corrigés.
+
+**Point ouvert avant publication**
+- [ ] `react-native-svg`, `TSpanView.visualToLogical`, signé « Nesterovsky bros » : ce code **est dans l'APK**, sa licence est introuvable, et **ni l'écran ni `licences:publication` ne le signalent**. À trancher avant de donner l'appli à quelqu'un : demander à l'auteur, retirer ce code, ou accepter le risque après un avis juridique.
+
+**Hors périmètre, à traiter aussi avant publication** : BUG-038, le nom de session Windows du poste est écrit dans l'APK.
+
+### Autorisations, vérifiées dans le code de l'APK, son manifeste et les sources
+| Autorisation | Conclusion |
+|---|---|
+| `WAKE_LOCK` | **Retrait accepté.** Trois classes seulement prennent un verrou : `SyncTask` et `TopicsSyncTask` de Firebase Messaging, et `WakeLock` de Play services, appelée seulement par la réception de messages Firebase. Toutes demandent un jeton ou un message d'un serveur ; sans `google_app_id`, Firebase ne démarre pas. Les rappels passent par `AlarmManager` puis un récepteur (`goAsync`) : pendant ce temps, c'est Android qui tient le téléphone éveillé. Même chemin après un redémarrage. Pas de WorkManager. L'envoi de mesures passe par `JobScheduler`, sans verrou. |
+| `c2dm.permission.RECEIVE` | **Retrait accepté.** Sert seulement à recevoir les messages d'un serveur. |
+| `BIND_GET_INSTALL_REFERRER_SERVICE` | **Retrait accepté.** Un seul appelant, `getInstallReferrerAsync`, que ni l'appli ni `expo-notifications` n'appellent. |
+| 16 autorisations de pastille | **Retrait accepté.** Un seul appelant, `setBadgeCountAsync`, jamais appelé. |
+| `SYSTEM_ALERT_WINDOW` | **Retrait accepté**, outil de développement. |
+| `ACCESS_NETWORK_STATE` | **À garder**, comme écrit : l'envoi de mesures la demande. |
+
+Lecture du code, pas un essai : les contrôles du §7 de `docs/premier-build-android.md` restent obligatoires au prochain build.
+
+### Vérifié
+- **Relevé refait** de zéro, textes téléchargés de nouveau : fichiers identiques à ceux livrés.
+- **Exhaustivité**, par un autre script : chaque module de l'arbre a sa ligne, ou n'embarque rien (renvoi, « bom »), ou est un paquet npm affiché. Chaque groupe de classes de l'APK et chacune des 30 bibliothèques natives a son origine. Les versions écrites dans l'APK sont celles du relevé.
+- **Textes** : 12 licences comparées à leur source, identiques. Les 51 fichiers LICENSE et NOTICE des modules sont affichés. Les textes tiers des 17 composants de Google sont tous repris.
+- **`licences:publication`** refuse : relevé absent, tronqué, fichier affiché absent, une lettre changée, paquet plus récent ou manquant. **`licences:android`** refuse : module inconnu, version absente du cache, bibliothèque native inconnue.
+- **Écran**, rendu web à 412 et à 320 police × 2, nuit et terrain : liste, ML Kit, Hermes, SQLite lisibles, rien de tronqué ; ML Kit défile sans saccade jusqu'au bout. Groupe forcé, le web n'étant pas Android. iPhone : groupe absent de l'écran et données absentes du paquet.
+- **Données personnelles** : aucune dans les fichiers versionnés.
+
+### Tests
+- **Suite complète** : 259 suites, 9 786 tests, tous verts. Types, lint, expo-doctor (20/20), export Android et iOS, `licences:verifier` et `licences:publication` réussis.
+- **Ajoutés** : liste exacte des autorisations retirées ; aucun verrou d'éveil dans la partie Android d'`expo-notifications` ; deux `it.failing` pour les remarques 1 et 2.
+- **Contre-épreuves**, 7 défauts, 7 détectés, fichiers restaurés : `RECEIVE_BOOT_COMPLETED` retirée ; autorisation retirée sans preuve ; verrou ajouté à `expo-notifications` ; groupe Android sur iPhone ; ML Kit dessiné d'un coup ; empreinte non comparée ; bibliothèque native inconnue acceptée.
+
+**Non vérifié** : appareil, TalkBack, fluidité sur téléphone ; rappel écran éteint et après un redémarrage sans `WAKE_LOCK` ; APK construit avec ces retraits ; valeur juridique du relevé ; AAB et autres architectures.
+
+### Corrections du développeur après la QA du 054b (2026-12-26)
+| N° | Suite donnée |
+|---|---|
+| 1 | **Corrigé.** Le relevé échoue si l'arbre et l'APK ne concordent pas. APK vers arbre : chaque fichier de ressources Java doit venir, à l'identique, d'un module de l'arbre, dont les `META-INF/*.version` et les `*.properties` de Google ; chaque dossier de classes gardé sous son nom doit appartenir à un module, à un paquet npm ou à l'appli. Arbre vers APK : fichiers de version et bibliothèques natives présents, ces dernières avec le même numéro de construction. |
+| 2 | **Corrigé.** Chaque module doit avoir sa propre licence, dans son POM ou ses fichiers. Exception : `licence_absente` dans les compléments, avec la raison, pour un module nommé en entier ; refusée si elle vise un groupe ou ne sert plus. Aucune exception aujourd'hui. |
+| 3 | **Corrigé.** Le nom de chaque code repris est un titre pour le lecteur d'écran. Aspect inchangé. |
+| 4 | **Corrigé.** À l'affichage seulement, un paragraphe de plus de 2 000 caractères est coupé à ses propres retours à la ligne, sans espace ajouté. |
+
+**Ce que la comparaison ne peut pas voir.** R8 renomme les classes, et tous les modules ne laissent pas de trace. Sur les 225 modules avec un binaire :
+- **142** sont signalés s'ils manquent dans l'arbre.
+- **83** passent inaperçus (mesuré à la contre-vérification). Exemples : Install Referrer, `commons-io`, Guava, une grande partie de Fresco.
+- **104** donnent leur version. Pour les autres, une version différente n'est vue que si un de leurs fichiers a changé : OkHttp ou Glide, par exemple.
+
+La comparaison est donc un filet, pas une preuve : **l'arbre et l'APK se font l'un après l'autre, sur le même code et sans rien installer entre les deux.**
+
+**Relevé réel refait** sur les mêmes entrées : 136 lignes, fichiers identiques. `androidx.exifinterface` retiré de l'arbre : refusé.
+**Tests** : les deux `it.failing` sont passés en `it`, 7 cas de refus et un cas accepté ajoutés. Contre-épreuves des points 1 et 2 : 4 défauts, 4 détectés. Suite complète non relancée ; TalkBack non vérifié.
+
+### Contre-vérification du 054b (2026-12-26)
+**Verdict : vert.** Les quatre remarques sont corrigées. Le point ouvert « Nesterovsky bros » reste à trancher avant publication.
+
+- **Remarque 1**, vraies données : `androidx.exifinterface` retiré de l'arbre, refusé. Variante, `lifecycle-process` retiré : refusé.
+- **Remarque 2**, vrais modules dans une copie du cache, licence retirée du POM : `fresco:urimod` et, en variante, `firebase-encoders` sont refusés, alors que leur groupe a une licence.
+- **Relevé réel** rejoué : 136 lignes, fichiers identiques.
+- **Textes** : les 534 textes de l'écran gardent tous leurs caractères, hors espaces et retours à la ligne déjà réunis par la règle du 054a. La coupe elle-même ne change aucun caractère : 13 paragraphes coupés, 2 000 caractères au plus. 281 noms de code repris annoncés comme titres.
+- **Limite, mesurée** en retirant les 225 modules un par un : **83 passent inaperçus**, et non 76 ; 126 sont refusés par la comparaison avec l'APK et 16 par un autre contrôle. Sur les 83, 22 sont des modules d'Expo, affichés de toute façon par leur paquet npm. Pour les autres, une ligne entière peut manquer : Guava retiré, 135 lignes et aucune erreur.
+- **La consigne suffit** : même code, mêmes `node_modules`, rien d'installé entre l'APK et l'arbre, et Gradle retient les mêmes modules. Mais rien ne vérifie qu'elle a été suivie. Plus sûr, sans urgence : produire l'arbre dans la même commande Gradle que l'APK.
+- **Contrôles** : 721 tests ciblés, types, lint, export, `licences:verifier` et `licences:publication` réussis. Suite complète non relancée.
+
+**Non vérifié** : appareil, TalkBack, et les essais de rappels du §7 de `docs/premier-build-android.md`.
 
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.

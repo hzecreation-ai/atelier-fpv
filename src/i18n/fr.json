@@ -1229,12 +1229,14 @@
     "intro": "L'appli utilise le travail d'autres personnes. Touche une ligne pour lire sa licence.",
     "groupe": {
       "police_icones": "Police et icônes",
-      "bibliotheques": "Bibliothèques"
+      "bibliotheques": "Bibliothèques",
+      "android": "Parties Android"
     },
     "ligne": "Version {{version}} · {{licence}}",
     "ligne.a11y": "{{nom}}, version {{version}}, licence {{licence}}",
     "origine": "Texte en anglais, non traduit.",
-    "sans_copyright": "Mention de copyright non fournie par l'auteur."
+    "sans_copyright": "Mention de copyright non fournie par l'auteur.",
+    "conditions_google": "Conditions de Google"
   },
   "reglages": {
     "titre": "Réglages",

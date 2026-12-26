@@ -10,7 +10,7 @@ import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { Role } from '@/donnees/types';
 import { VISIBLE_EN_VERSION_DIFFUSEE, type Fonction } from '@/fonctions';
 import fr from '@/i18n/fr.json';
-import { cleLicence, GROUPES_LICENCES } from '@/licences';
+import { cleLicence, groupesLicences } from '@/licences';
 import { ajouterPiece } from '@/pieces';
 import { validerBuild } from '@/quads/validation';
 
@@ -143,7 +143,7 @@ function adresses(): string[] {
         .replace('[role]', role)
         .replace('[sens]', 'stocker')
         .replace('[categorie]', 'moteur')
-        .replace('[cle]', encodeURIComponent(cleLicence(GROUPES_LICENCES[0].data[0])))
+        .replace('[cle]', encodeURIComponent(cleLicence(groupesLicences()[0].data[0])))
         .replace('[autre]', ids.autre)
         .replace('[voir]', PIECES.camera!)
         .replace('[piece]', chemin.startsWith('/quad') ? ids.montee : PIECES.camera!);

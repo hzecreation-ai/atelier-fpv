@@ -81,6 +81,13 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - la requête vient du composant d'envoi des mesures de Google (`com.google.android.datatransport`). Contenu non lu : il est chiffré ;
 - reste à faire : le lendemain, et les services Google Play, comptés à part.
 
+**Version sans Internet, même jour, même téléphone** (APK sans `android.permission.INTERNET`, manifeste contrôlé) :
+- QR code créé par l'appli, partagé en PDF et scanné : le porteur confirme que ça fonctionne ;
+- ML Kit démarre à 22:25:13. À 22:26:29, il tente la même requête : Android la refuse (« missing INTERNET permission »). L'erreur est attrapée par le composant de Google, l'appli continue, aucun plantage ;
+- compteurs réseau de l'appli inchangés : rien n'est parti par elle ;
+- Android garde une tâche d'envoi en attente, relancée quand le téléphone est au repos. **À revoir le lendemain** : pas de plantage, pas d'envoi ;
+- reste à essayer sans Internet : photo, « Voir la source », sauvegarde et import. Reportés par le porteur.
+
 | Résultat | Suite |
 |---|---|
 | Rien ne casse et aucun envoi mesuré | Garder l'autorisation retirée. Le PO revoit la phrase, la politique et la déclaration |

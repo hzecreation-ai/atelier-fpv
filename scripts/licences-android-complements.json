@@ -1,0 +1,1133 @@
+{
+  "modules": [
+    {
+      "module": [
+        "androidx.*",
+        "com.google.android.material",
+        "com.google.android.datatransport",
+        "com.google.firebase:firebase-annotations",
+        "com.google.firebase:firebase-common",
+        "com.google.firebase:firebase-components",
+        "com.google.firebase:firebase-datatransport",
+        "com.google.firebase:firebase-encoders*",
+        "com.google.firebase:firebase-installations*",
+        "com.google.firebase:firebase-messaging",
+        "com.google.auto.value",
+        "com.google.code.findbugs",
+        "com.google.errorprone",
+        "com.google.guava",
+        "com.facebook.soloader",
+        "javax.inject",
+        "org.jspecify",
+        "org.jetbrains.kotlinx:kotlinx-serialization*"
+      ],
+      "lu_le": "2026-12-26",
+      "sans_copyright": true,
+      "textes": [
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "androidx.camera:camera-core",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "titre": "libyuv",
+          "source": "https://chromium.googlesource.com/libyuv/libyuv/+/refs/heads/main/LICENSE?format=TEXT",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "0e82ab484ee60076a78e87678f415c5973cb4f888eaee63074ee1cfda33cb244"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "androidx.datastore:datastore-preferences-external-protobuf",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "titre": "Protocol Buffers",
+          "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v3.21.12/LICENSE",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "95bc0839fe9ffb3baf1b5ad8f5c347b58a07196387b3939c9f121d48461443dc"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.facebook.fbjni",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/facebookincubator/fbjni/v{version}/LICENSE",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "913477c54741aca7a90c77800c66887edb7db8f5bbe72753b0098999f875d644"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.facebook.fresco",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/facebook/fresco/v{version}/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+          ]
+        },
+        {
+          "titre": "Guava",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/facebook/fresco/v{version}/fbcore/src/main/java/com/facebook/common/internal/Preconditions.java",
+            "Copyright (C) 2007 The Guava Authors"
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        },
+        {
+          "titre": "libjpeg-turbo 2.1.5.1",
+          "source": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/2.1.5.1/LICENSE.md",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "12f4061b2a52a33dbcc4881a3006404a0fa714a84db392c779f766e8258f86cb"
+          ]
+        },
+        {
+          "titre": "libjpeg-turbo 2.1.5.1",
+          "source": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/2.1.5.1/README.ijg",
+          "licence": "IJG",
+          "empreintes": [
+            "36c73cf8d1cd86fce9bf2ff3e40f4e991a2a5c25ad361fb437a572f9252407fd"
+          ]
+        },
+        {
+          "titre": "libjpeg-turbo 2.1.5.1 (SIMD)",
+          "source": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/2.1.5.1/simd/arm/aarch64/jsimd_neon.S",
+          "licence": "Zlib",
+          "extrait": [
+            "/*",
+            " 3. This notice may not be removed or altered from any source distribution."
+          ],
+          "empreintes": [
+            "f38de40234989f90d6723e19c2264d8fd63b400a9e597f6f1b8fd92fd1ab546c"
+          ]
+        },
+        {
+          "titre": "libwebp 1.3.2",
+          "source": "https://raw.githubusercontent.com/webmproject/libwebp/v1.3.2/COPYING",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "5fc4a917a185fc4ff0411ee2b8febb48031f83286beade2a1e3602df71e784a3"
+          ]
+        },
+        {
+          "titre": "giflib 5.2.1",
+          "source": "https://sourceforge.net/p/giflib/code/ci/5.2.1/tree/COPYING?format=raw",
+          "licence": "MIT",
+          "empreintes": [
+            "f655f34dd99e35b9bb9d37a480287b161022c6c0a7ab07fe25902150361195fe"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.facebook.hermes",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+          ]
+        },
+        {
+          "titre": "LLVM",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/llvh/LICENSE.txt",
+          "licence": "Apache-2.0 WITH LLVM-exception",
+          "empreintes": [
+            "d0ab4eac01e8eaf343ff7452418b0dd6d46c4828ac5a0da8acd45ce3ff0f0f5d"
+          ]
+        },
+        {
+          "titre": "LLVM System Interface Library",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/llvh/include/llvh/Support/LICENSE.TXT",
+          "empreintes": [
+            "a968e49792b9df153568aecbdd257afcd65b79e6576f87d51e0245619e20c384"
+          ]
+        },
+        {
+          "titre": "OpenBSD regex",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/llvh/lib/Support/regcomp.c",
+          "licence": "BSD-3-Clause",
+          "extrait": [
+            "/*-",
+            " * SUCH DAMAGE."
+          ],
+          "empreintes": [
+            "439abf8feac2d120de5b4c8ecf230319ce7f11b36c5d55ea91141050a230ab51"
+          ]
+        },
+        {
+          "titre": "OpenBSD strlcpy",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/llvh/lib/Support/regstrlcpy.c",
+          "licence": "ISC",
+          "extrait": [
+            "/*",
+            " PERFORMANCE OF THIS SOFTWARE."
+          ],
+          "empreintes": [
+            "76f1864b7d5263c87f352e31b7af83ac260cb6bcd89f57877618cfe47c9293a1"
+          ]
+        },
+        {
+          "titre": "ConvertUTF",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/llvh/lib/Support/ConvertUTF.cpp",
+          "extrait": [
+            " * Copyright 2001-2004 Unicode, Inc.",
+            " * remains attached."
+          ],
+          "empreintes": [
+            "e18988d1f3baaf79c17585bc521a53da625b3264e6499260eeaadca345b38e85"
+          ]
+        },
+        {
+          "titre": "MD5",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/llvh/lib/Support/MD5.cpp",
+          "extrait": [
+            " * This code is derived from",
+            " * (This is a heavily cut-down \"BSD license\".)"
+          ],
+          "empreintes": [
+            "7f583df13933f62f7245c69901408bbc5d0e5eaaf922bdf8cfedb2476b03f484"
+          ]
+        },
+        {
+          "titre": "xxHash",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/llvh/include/llvh/Support/xxhash.h",
+          "licence": "BSD-2-Clause",
+          "extrait": [
+            "   xxHash - Extremely Fast",
+            "   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+          ],
+          "empreintes": [
+            "75eb9a7afdeb37bb2588cd2e0d14a2e9a6564800454b69d4b73eb711e78cab55"
+          ]
+        },
+        {
+          "titre": "libc++ (regex)",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/include/hermes/Regex/LICENSE.TXT",
+          "licence": "MIT",
+          "empreintes": [
+            "eb22757bac8164148a280af0406d73b21d2f4f00d2edde0bfed57c5488db2fea"
+          ]
+        },
+        {
+          "titre": "iterator-helpers 1.2.2",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/lib/InternalJavaScript/07-IteratorHelperPrototype.js",
+          "licence": "MIT",
+          "extrait": [
+            " * MIT License",
+            " * SOFTWARE."
+          ],
+          "empreintes": [
+            "a1864c2189233749772bc52ed2bfe2df857df3f35ff0f3ebcfba9c159021e980"
+          ]
+        },
+        {
+          "titre": "Lodash 4.17.15",
+          "source": "https://raw.githubusercontent.com/lodash/lodash/4.17.15/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "2314aa0e2bae2fcbc099b29c8815e26688cef6c2cf76226927a3f24f091f7114"
+          ]
+        },
+        {
+          "titre": "Math.sumPrecise",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/lib/InternalJavaScript/20-MathPrototypeSumPrecise.js",
+          "licence": "BSD-3-Clause",
+          "extrait": [
+            " * BSD 3-Clause License",
+            "//   Portions derived from Python - Copyright (c) 2001 Python Software Foundation; All Rights Reserved"
+          ],
+          "empreintes": [
+            "04b83e5cd93cbe8fcc3bad3a1c704d9dd4911bf8b863735234c01cc37b6828dc"
+          ]
+        },
+        {
+          "titre": "Python",
+          "source": "https://raw.githubusercontent.com/python/cpython/48dfd74a9db9d4aa9c6f23b4a67b461e5d977173/LICENSE",
+          "empreintes": [
+            "0e700f6605c5b82ecda8eba25e24577f7ea7a9842266777093f8756216cabe1e"
+          ]
+        },
+        {
+          "titre": "Boost 1.86.0",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/boost/boost_1_86_0/LICENSE_1_0.txt",
+          "licence": "BSL-1.0",
+          "empreintes": [
+            "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+          ]
+        },
+        {
+          "titre": "Dragonbox",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/dragonbox/dragonbox/dragonbox.h",
+          "extrait": [
+            "// Copyright 2020-2025 Junekey Jeon",
+            "// KIND, either express or implied."
+          ],
+          "empreintes": [
+            "bdf4b9b6570675f9cd835ad4b3958b8814a4244852318e7e6a4faed93fe6197c"
+          ]
+        },
+        {
+          "titre": "dtoa",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/dtoa/dtoa.c",
+          "licence": "dtoa",
+          "extrait": [
+            " * The author of this software is David M. Gay.",
+            " * OF THIS SOFTWARE OR ITS FITNESS FOR ANY PARTICULAR PURPOSE."
+          ],
+          "empreintes": [
+            "990ae153099e25cc36881d5b6a22fe1bfc23455b95c5fe044a3af76eb39b189a"
+          ]
+        },
+        {
+          "titre": "fast_float 8.1.0",
+          "source": "https://raw.githubusercontent.com/fastfloat/fast_float/v8.1.0/LICENSE-MIT",
+          "licence": "MIT",
+          "empreintes": [
+            "f969086056bf8d196df89d0c08a1f10027794b9e98571b556764311c2fd36224"
+          ]
+        },
+        {
+          "titre": "zip, miniz",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/zip/UNLICENSE",
+          "licence": "Unlicense",
+          "empreintes": [
+            "c270bc9bd29fe5110c2a28766ba2bcc019f3f8cfdc760bc1a9802ffb8f2a2f94"
+          ]
+        },
+        {
+          "titre": "AsmJit",
+          "source": "https://raw.githubusercontent.com/facebook/hermes/hermes-v{version}/external/asmjit/asmjit/LICENSE.md",
+          "licence": "Zlib",
+          "empreintes": [
+            "bfdf77bc340e3681f91df1440ebed8a38ba4839fdf566d83321d8912deb1d9b1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.facebook.infer.annotation",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/facebook/infer/main/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "a80c79b8f80e824c8ea0612b7abadb9c92c48673cf0adc20b2a7f43e2b19faa0"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.facebook.react",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "react-native/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.facebook.yoga",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/facebook/yoga/v{version}/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "a80c79b8f80e824c8ea0612b7abadb9c92c48673cf0adc20b2a7f43e2b19faa0"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.github.bumptech.glide",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/bumptech/glide/v{version}/LICENSE",
+          "licence": "BSD-2-Clause",
+          "empreintes": [
+            "0b31647fbd110c9674b695226715f77f98de0dd3b4127a1b9f739604fe0ca9ec"
+          ]
+        },
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.google.code.gson",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/google/gson/gson-parent-{version}/README.md",
+            "Copyright 2008 Google Inc."
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.google.dagger",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/google/dagger/dagger-{version}/README.md",
+            "Copyright 2012 The Dagger Authors"
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "jakarta.inject",
+      "lu_le": "2026-12-26",
+      "sans_copyright": true,
+      "textes": []
+    },
+    {
+      "module": "com.parse.bolts",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/BoltsFramework/Bolts-Android/{version}/LICENSE",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "9e69750c616877af2dec86f961a53e39324c3655e25b1d6ceed06e9661ec072b"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.squareup.okhttp3",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/square/okhttp/parent-{version}/README.md",
+            "Copyright 2019 Square, Inc."
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.squareup.okio",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/square/okio/parent-{version}/README.md",
+            "Copyright 2013 Square, Inc."
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.squareup.zstd",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/square/zstd-kmp/parent-{version}/README.md",
+            "Copyright 2025 Square, Inc."
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        },
+        {
+          "titre": "Zstandard",
+          "source": "https://raw.githubusercontent.com/facebook/zstd/v1.5.7/LICENSE",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "2caa041c7859b01cfe525cdbf729bdc440b2e07e1a5273b2d01d4ef13c62ac69"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "com.vanniktech",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/CanHub/Android-Image-Cropper/{version}/LICENSE.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "2b6147e01a15739eb62231e16d8d66608b244b11aaee46e50d6a825fb8a58d97"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "io.github.expo.kolibri",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/expo/kolibri/v{version}/LICENSE.txt",
+          "licence": "MIT",
+          "empreintes": [
+            "371567d5d8999eeffba61ddbcb60ffbe4f25c3f165f1772e2c66befd0251bffa"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "io.github.expo.pika",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/expo/pika/v{version}/LICENSE.txt",
+          "licence": "MIT",
+          "empreintes": [
+            "46990dba815ece66838e5615c65911b1e7a5106d135e3a6c801ed85006792e30"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "io.github.expo:expo-modules-v2-react",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/expo/expo-modules-v2-android/v{version}/LICENSE.txt",
+          "licence": "MIT",
+          "empreintes": [
+            "1394ea8f11bbf9a878c90d5987aceb320c9cac7c0f2cbe622259b563bff0e603"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "me.leolin",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/leolin310148/ShortcutBadger/master/LICENSE",
+          "empreintes": [
+            "602b8de1d19fab22e039e9db4c878ac54db82b60746f5fcb2cb4c301933da331"
+          ]
+        },
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "org.brotli",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/google/brotli/v1.0.0/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "2a57418d6b10947fe0dfbec3a600269e2745136c125cbf15b256e5ae18af23cb"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "org.jetbrains:annotations",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/JetBrains/java-annotations/{version}/LICENSE.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "8c58143d7efd2cad34d9521f2b6a7c087920a9ac7d67323d4eaf565269d16731"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "org.jetbrains.kotlin",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/JetBrains/kotlin/v{version}/license/NOTICE.txt",
+          "empreintes": [
+            "11caf11b5b9c526e271730b68234d36bc9f06946ff16b747bedb0ae78b9e1cd6",
+            "6cae10f6f6c7f2418b683c3387248e3bf2212cebcec9db3c7d1008e6150717f6",
+            "c3b198cc6486ad3351f7151b2d1c25bfbbd1b28584d0074ec88f245ef6b97bb2"
+          ]
+        },
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": [
+        "org.jetbrains.kotlin:kotlin-stdlib",
+        "org.jetbrains.kotlin:kotlin-reflect"
+      ],
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "titre": "ThreeTen",
+          "source": "https://raw.githubusercontent.com/JetBrains/kotlin/v{version}/license/third_party/threetenbp_license.txt",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "e9cb92944c765eedfdfb52be7fc8020fa4dcbf66d8272b33165c3d7b70978ac6"
+          ]
+        },
+        {
+          "titre": "Boost",
+          "source": "https://raw.githubusercontent.com/JetBrains/kotlin/v{version}/license/third_party/boost_LICENSE.txt",
+          "licence": "BSL-1.0",
+          "empreintes": [
+            "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+          ]
+        },
+        {
+          "titre": "Protocol Buffers",
+          "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v3.21.12/LICENSE",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "95bc0839fe9ffb3baf1b5ad8f5c347b58a07196387b3939c9f121d48461443dc"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "org.jetbrains.kotlinx:kotlinx-coroutines*",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/{version}/LICENSE.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "c83f13657aade7a4da37de0fe669fb317365e93c1e94e1387f2535b0a4ae7911"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "org.jetbrains.kotlinx:atomicfu*",
+      "lu_le": "2026-12-26",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/Kotlin/kotlinx-atomicfu/{version}/LICENSE.txt",
+          "empreintes": [
+            "e99a014dff92c2ecb447815163a244f02c9fb05e2598dc4ae6ed61241e85460f"
+          ]
+        },
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    }
+  ],
+  "paquets": [
+    {
+      "paquet": "expo",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "android/src/main/java/expo/modules/fetch/TransparentCompressionInterceptor.kt": "Copyright (C) 2025 Square, Inc."
+      },
+      "textes": [
+        {
+          "titre": "OkHttp",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/square/okhttp/master/okhttp-zstd/src/main/kotlin/okhttp3/zstd/Zstd.kt",
+            "Copyright (C) 2025 Square, Inc."
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "expo-file-system",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "android/src/main/java/expo/modules/filesystem/legacy/FileSystemLegacyModule.kt": "Concatenated copy of org.apache.commons.io@1.4.0#FileUtils#forceDelete"
+      },
+      "textes": [
+        {
+          "titre": "Apache Commons IO 1.4",
+          "source": "https://raw.githubusercontent.com/apache/commons-io/commons-io-1.4/NOTICE.txt",
+          "empreintes": [
+            "2180a3969e69f9e931d8e58da7bae5e604d6bec34fc5a4f40535505eed37c61e"
+          ]
+        },
+        {
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "expo-image-loader",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "android/src/main/java/expo/modules/imageloader/SimpleSettableFuture.java": "Copied from React Native"
+      },
+      "textes": [
+        {
+          "titre": "React Native",
+          "source": "react-native/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "expo-modules-core",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "android/src/main/java/expo/modules/core/utilities/EmulatorUtilities.kt": "Adapted from https://github.com/react-native-device-info/react-native-device-info/blob/ea9f868a80acaec68583094c891098a03ecb411a/android/src/main/java/com/learnium/RNDeviceInfo/RNDeviceModule.java#L225",
+        "android/src/main/java/expo/modules/kotlin/allocators/ObjectConstructorFactory.kt": "This class was created based on https://github.com/google/gson/blob/master/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java."
+      },
+      "textes": [
+        {
+          "titre": "react-native-device-info",
+          "source": "https://raw.githubusercontent.com/react-native-device-info/react-native-device-info/ea9f868a80acaec68583094c891098a03ecb411a/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "83907531483d98baea2ebbf5faecf427aee8ebbbdb9c57e7587e994476c14e1c"
+          ]
+        },
+        {
+          "titre": "Gson",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://raw.githubusercontent.com/google/gson/main/gson/src/main/java/com/google/gson/internal/ConstructorConstructor.java",
+            "Copyright (C) 2011 Google Inc."
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "react-native",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "ReactCommon/jserrorhandler/StackTraceParser.cpp": "Port of https://github.com/errwischt/stacktrace-parser",
+        "ReactCommon/react/debug/redbox/JscSafeUrl.h": "introduced in iOS 16.4. This is a direct port of https://www.npmjs.com/package/jsc-safe-url.",
+        "ReactCommon/react/renderer/animated/drivers/AnimationDriver.cpp": "Adapted from react-native-windows under the MIT license.",
+        "ReactAndroid/src/main/java/com/facebook/react/animated/SpringAnimation.kt": "has been copied from android implementation of Rebound library (see",
+        "ReactAndroid/src/main/java/com/facebook/react/views/view/CanvasUtil.kt": "[ Compose canvas utils ](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/ui/ui-graphics/src/androidMain/kotlin/androidx/compose/ui/graphics/CanvasUtils.android.kt;drc=3b2dde134afab8d58b9c39ad4820eaf9a6e014a9)",
+        "ReactAndroid/src/main/jni/first-party/yogajni/jni/ScopedLocalRef.h": "This is a modified version of Android's ScopedLocalRef class that can be"
+      },
+      "textes": [
+        {
+          "titre": "stacktrace-parser",
+          "source": "https://raw.githubusercontent.com/errwischt/stacktrace-parser/master/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "df27f808e75066c55014a602ad2050a010d9ce8eb64a660c1d84d077800084e3"
+          ]
+        },
+        {
+          "titre": "jsc-safe-url",
+          "source": "jsc-safe-url/LICENSE",
+          "licence": "0BSD",
+          "empreintes": [
+            "096ff3c9ceea6df46491b0d04e4a9dca7b4be87b1b7f0b7c08a8aea08a0ffb40"
+          ]
+        },
+        {
+          "titre": "react-native-windows",
+          "source": "https://raw.githubusercontent.com/microsoft/react-native-windows/main/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "239ec076259282edbe24b921bf12ca9cef21a934ea83ea611175bedf15c7ab53"
+          ]
+        },
+        {
+          "titre": "Rebound",
+          "source": "https://raw.githubusercontent.com/facebookarchive/rebound/master/LICENSE",
+          "licence": "BSD-2-Clause",
+          "empreintes": [
+            "a5c6976f33b2ff7c07c98aab44e53a5e2c854d26b6e052ffdbcd8504190f4cc0"
+          ]
+        },
+        {
+          "titre": "Android ScopedLocalRef, Compose CanvasUtils",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://android.googlesource.com/platform/libnativehelper/+/refs/heads/main/include/nativehelper/ScopedLocalRef.h?format=TEXT",
+            "Copyright (C) 2010 The Android Open Source Project"
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "react-native-gesture-handler",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "android/src/main/java/com/swmansion/gesturehandler/core/ScaleGestureDetector.java": "Copyright (C) 2010 The Android Open Source Project"
+      },
+      "textes": [
+        {
+          "titre": "Android ScaleGestureDetector",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "licence": "Apache-2.0",
+          "mention": [
+            "https://android.googlesource.com/platform/frameworks/base/+/master/core/java/android/view/ScaleGestureDetector.java?format=TEXT",
+            "Copyright (C) 2010 The Android Open Source Project"
+          ],
+          "empreintes": [
+            "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "react-native-reanimated",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "Common/cpp/reanimated/LayoutAnimations/SharedTransitionValuesFactory.cpp": "https://github.com/facebook/react-native/blob/v0.80.0-rc.5/packages/react-native/ReactCommon/react/renderer/core/graphicsConversions.h#L47"
+      },
+      "textes": [
+        {
+          "titre": "React Native",
+          "source": "react-native/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "react-native-screens",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "android/src/main/java/com/swmansion/rnscreens/gamma/helpers/ImageLoader.kt": "Adapted from https://github.com/callstackincubator/react-native-bottom-tabs/blob/main/packages/react-native-bottom-tabs/android/src/main/java/com/rcttabview/ImageSource.kt",
+        "android/src/main/java/com/swmansion/rnscreens/safearea/SafeAreaView.kt": "Implementation adapted from `react-native-safe-area-context`:",
+        "android/src/main/java/com/swmansion/rnscreens/gamma/modals/formsheet/FormSheetSyncFlushEvent.kt": "Implementation adapted from `expo`: https://github.com/expo/expo/pull/45775"
+      },
+      "textes": [
+        {
+          "titre": "react-native-bottom-tabs",
+          "source": "https://raw.githubusercontent.com/callstackincubator/react-native-bottom-tabs/main/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "5d9a90c59fb955a2e28062db590210c3b7de41e11d29f7415365280eb9b9c868"
+          ]
+        },
+        {
+          "titre": "react-native-safe-area-context 5.6.1",
+          "source": "https://raw.githubusercontent.com/AppAndFlow/react-native-safe-area-context/v5.6.1/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "cc30a121cf37246721684906022ebd5bf36975c10b7737017188340a6ca9a47b"
+          ]
+        },
+        {
+          "titre": "Expo",
+          "source": "expo/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "371567d5d8999eeffba61ddbcb60ffbe4f25c3f165f1772e2c66befd0251bffa"
+          ]
+        }
+      ]
+    },
+    {
+      "paquet": "react-native-worklets",
+      "lu_le": "2026-12-26",
+      "fichiers": {
+        "Common/cpp/worklets/Tools/ThreadSafeQueue.h": "Copyright (c) 2013 Juan Palacios juan.palacios.puyana@gmail.com",
+        "Common/cpp/worklets/WorkletRuntime/WorkletHermesRuntime.h": "ReentrancyCheck is copied from React Native"
+      },
+      "textes": [
+        {
+          "titre": "ThreadSafeQueue",
+          "source": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/BSD-2-Clause.txt",
+          "licence": "BSD-2-Clause",
+          "extrait": [
+            "Redistribution and use",
+            "POSSIBILITY OF SUCH DAMAGE."
+          ],
+          "mention": [
+            "react-native-worklets/Common/cpp/worklets/Tools/ThreadSafeQueue.h",
+            "Copyright (c) 2013 Juan Palacios juan.palacios.puyana@gmail.com"
+          ],
+          "empreintes": [
+            "a047c72689f7073bd875025d5bbda6279563c0ef9c47af1bb39973c04547dc88"
+          ]
+        },
+        {
+          "titre": "React Native",
+          "source": "react-native/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+          ]
+        }
+      ]
+    }
+  ],
+  "compilees": {
+    "libappmodules.so": "react-native",
+    "libexpo-modules-core.so": "expo-modules-core",
+    "libexpo-modules-jsi.so": "expo-modules-core",
+    "libexpo-modules-v2.so": "expo-modules-core",
+    "libexpo-modules-worklets.so": "expo-modules-core",
+    "libgesturehandler.so": "react-native-gesture-handler",
+    "libreact_codegen_rngesturehandler_codegen.so": "react-native-gesture-handler",
+    "libreact_codegen_rnscreens.so": "react-native-screens",
+    "libreact_codegen_rnsvg.so": "react-native-svg",
+    "libreact_codegen_safeareacontext.so": "react-native-safe-area-context",
+    "libreanimated.so": "react-native-reanimated",
+    "librnscreens.so": "react-native-screens",
+    "libworklets.so": "react-native-worklets",
+    "libc++_shared.so": "ndk"
+  },
+  "composants": [
+    {
+      "nom": "Boost C++",
+      "version": "1.83.0",
+      "version_react_native": "boost",
+      "raison": "Lié à Folly dans ReactAndroid/src/main/jni/third-party/folly/CMakeLists.txt ; aucun nom dans le binaire.",
+      "sans_copyright": true,
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/boostorg/boost/boost-{version}/LICENSE_1_0.txt",
+          "licence": "BSL-1.0",
+          "empreintes": [
+            "8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "double-conversion",
+      "version": "1.1.6",
+      "version_react_native": "doubleconversion",
+      "preuve": [
+        "libreactnative.so",
+        "double_conversion"
+      ],
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/google/double-conversion/v{version}/LICENSE",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "d94b380e51facbf323d9311a0ddde3b1327610ee8ec21a050288123246f9b1ca"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "fast_float",
+      "version": "8.0.0",
+      "version_react_native": "fastFloat",
+      "preuve": [
+        "libreactnative.so",
+        "fast_float"
+      ],
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/fastfloat/fast_float/v{version}/LICENSE-MIT",
+          "licence": "MIT",
+          "empreintes": [
+            "f969086056bf8d196df89d0c08a1f10027794b9e98571b556764311c2fd36224"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "{fmt}",
+      "version": "12.1.0",
+      "version_react_native": "fmt",
+      "raison": "Lié à Folly dans ReactAndroid/src/main/jni/third-party/folly/CMakeLists.txt ; aucun nom dans le binaire.",
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/fmtlib/fmt/{version}/LICENSE",
+          "licence": "MIT",
+          "empreintes": [
+            "1cfe44ac3dc040f71caf614ec14a79f63e3ec67c979b5d1e03184c419848c6cd"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "Folly",
+      "version": "2024.11.18.00",
+      "version_react_native": "folly",
+      "preuve": [
+        "libreactnative.so",
+        "folly"
+      ],
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/facebook/folly/v{version}/LICENSE",
+          "licence": "Apache-2.0",
+          "empreintes": [
+            "337593486b24bfe20aa8a76d1a15558b7202dea693e2945d7c5afdc974198e5d"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "glog",
+      "version": "0.3.5",
+      "version_react_native": "glog",
+      "preuve": [
+        "libreactnative.so",
+        "google::Log|InitGoogleLogging"
+      ],
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/google/glog/v{version}/COPYING",
+          "licence": "BSD-3-Clause",
+          "empreintes": [
+            "7d8858eeadf4256012934e0d1263cb419c692031d3029e885a4ad5bad4f862c3"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "libc++ (Android NDK)",
+      "version": "27.1.12297006",
+      "version_react_native": "ndkVersion",
+      "preuve": [
+        "libc++_shared.so",
+        "__ndk1"
+      ],
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/llvm/llvm-project/release/18.x/libcxx/LICENSE.TXT",
+          "licence": "Apache-2.0 WITH LLVM-exception",
+          "empreintes": [
+            "9dc39e557a5399be6fdaef806b32fb027eadf125e24e12cd4f1aaf3bf2b07784"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "SQLite",
+      "version": "3.53.3",
+      "preuve": [
+        "libexpo-sqlite.so",
+        "3\\.53\\.3"
+      ],
+      "sans_copyright": true,
+      "textes": [
+        {
+          "source": "https://raw.githubusercontent.com/sqlite/sqlite/master/LICENSE.md",
+          "licence": "blessing",
+          "empreintes": [
+            "bb7cf3659d327f88f086317a04b8a9e5f2bafbeac28f78de9aabcff4c9b5d892"
+          ]
+        }
+      ]
+    }
+  ],
+  "traces": {
+    "OpenSSL|BoringSSL": [],
+    "sqlcipher": [],
+    "Eigen": [],
+    "nlohmann": [],
+    "gflags": [],
+    "libpng|png_": [],
+    "simdjson|simdutf": [],
+    "[Bb]rotli": [],
+    "perfetto": [],
+    "tflite": [
+      "libbarhopper_v3.so"
+    ],
+    "protobuf": [
+      "libbarhopper_v3.so"
+    ],
+    "ZSTD_": [
+      "libzstd-kmp.so"
+    ],
+    "WebP": [
+      "libstatic-webp.so"
+    ],
+    "DGif": [
+      "libgifimage.so"
+    ],
+    "libjpeg": [
+      "libnative-imagetranscoder.so"
+    ]
+  }
+}

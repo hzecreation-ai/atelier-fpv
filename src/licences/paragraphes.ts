@@ -20,3 +20,17 @@ export function recomposer(texte: string): string[] {
     })
     .filter((paragraphe) => paragraphe !== '');
 }
+
+/** Au-delà, un paragraphe est lu en plusieurs arrêts : une liste de fichiers de ML Kit fait 28 000 caractères. */
+export const LONGUEUR_MAX = 2000;
+
+/** Paragraphe coupé à ses propres retours à la ligne, pour l'affichage : réunis par `\n`, les morceaux le redonnent. */
+export function couper(paragraphe: string): string[] {
+  const morceaux: string[] = [];
+  for (const ligne of paragraphe.split('\n')) {
+    const dernier = morceaux.at(-1);
+    if (dernier !== undefined && dernier.length + 1 + ligne.length <= LONGUEUR_MAX) morceaux[morceaux.length - 1] = `${dernier}\n${ligne}`;
+    else morceaux.push(ligne);
+  }
+  return morceaux;
+}

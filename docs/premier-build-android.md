@@ -141,7 +141,7 @@ Trois builds en tout : A (normal), B (sans Internet), C (final, avec les correct
 - [ ] **Autorisations** : `aapt2 dump permissions <apk>`, comparées au §7. Toute ligne en plus est notée et expliquée.
 - [ ] **059b, Firebase** : aucun `google-services.json` dans le projet, aucune valeur `google_app_id` dans l'APK.
 - [ ] **Signature** : `apksigner verify --print-certs <apk>` montre la clé de debug.
-- [ ] **054b, relevé** : `.\gradlew.bat app:dependencies --configuration releaseRuntimeClasspath`, sortie gardée hors du dépôt. Relever licences et versions, fichiers NOTICE des AAR, code C++ (React Native, Hermes, SQLite), conditions de ML Kit et de Play services. Ce travail avance pendant les essais ; il entre dans le build C.
+- [ ] **054b, relevé** : `.\gradlew.bat app:dependencies --configuration releaseRuntimeClasspath`, sortie gardée hors du dépôt, puis à la racine du projet `npm run licences:android -- --arbre <sortie> --apk <apk> --travail <dossier hors du dépôt>`. L'arbre se fait **juste après l'APK, sans rien installer entre les deux** : le script refuse un écart visible, mais ne les voit pas tous (fiche 054). À refaire **après tout build où une dépendance change** : `licences:publication` voit un paquet npm natif changé, pas une bibliothèque Android changée seule.
 
 ### Partie 2 — Build A, réseau d'abord (059b)
 À faire **avant** d'ouvrir le scanner : après, la première mesure n'est plus possible sans réinstaller.
@@ -178,7 +178,7 @@ Contient : décision sur Internet, texte ML Kit si besoin, groupe « Parties And
 
 ## 7. Configuration
 
-Autorisations lues dans la configuration calculée et dans les manifestes des bibliothèques Expo installées. Celles de Firebase, ML Kit et Play services s'ajoutent au build : non relevées, car leurs fichiers ne sont pas sur le poste.
+Autorisations lues dans l'APK du premier build et dans les manifestes de ses bibliothèques (054b, 2026-12-26).
 
 | Autorisation | Utile | Raison |
 |---|---|---|
@@ -189,6 +189,23 @@ Autorisations lues dans la configuration calculée et dans les manifestes des bi
 | `READ_` et `WRITE_EXTERNAL_STORAGE` | sans effet sur le téléphone de test | limitées à Android 12L et avant ; gardées pour les anciens téléphones |
 | `RECORD_AUDIO` | non | déjà retirée |
 | `SYSTEM_ALERT_WINDOW` | non | affichage par-dessus les autres applis, outil de développement : **retirée** |
+| `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | oui | créée par `androidx.core` pour protéger l'appli, propre à elle |
+
+### Ajoutées par les bibliothèques, et que l'appli n'utilise pas (054b)
+Preuves lues dans le code de l'APK et dans les sources. **Le retrait n'est pas encore essayé sur l'appareil.**
+
+| Autorisation | Ajoutée par | À quoi elle sert | Décision |
+|---|---|---|---|
+| 16 autorisations de pastille (Samsung, HTC, Sony, Huawei, Oppo, Anddoes, Majeur, Everything, `READ_APP_BADGE`) | ShortcutBadger 1.1.22, par `expo-notifications` | nombre sur l'icône de l'appli | **retirées** : un seul appelant, `setBadgeCountAsync`, jamais appelé par l'appli |
+| `com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE` | Install Referrer 2.2, par `expo-application` | savoir d'où vient l'installation | **retirée** : un seul appelant, `getInstallReferrerAsync`, jamais appelé |
+| `com.google.android.c2dm.permission.RECEIVE` | `firebase-messaging` 25.0.1, `play-services-cloud-messaging` | recevoir les messages d'un serveur | **retirée** : aucun serveur, et Firebase ne démarre pas (pas de `google_app_id`). Les rappels locaux passent par `AlarmManager` |
+| `android.permission.WAKE_LOCK` | les deux mêmes | garder le téléphone éveillé pendant la réception d'un message ou la demande d'un jeton | **retirée** : dans l'APK, seul Firebase Messaging prend un tel verrou. Ni les rappels, ni leur remise en place au redémarrage, ni la caméra n'en prennent |
+| `android.permission.ACCESS_NETWORK_STATE` | Firebase, `play-services-cloud-messaging`, Media3, transport de mesures de ML Kit | savoir si le réseau est là | **gardée** : le transport de ML Kit la lit sans vérifier qu'il l'a ; sans elle, une erreur est possible. À revoir avec la décision sur `INTERNET` |
+| `RECEIVE_BOOT_COMPLETED` | `expo-notifications` | remettre les rappels après un redémarrage | **gardée** |
+
+Si l'appli affiche un jour une pastille ou reçoit des notifications d'un serveur, remettre l'autorisation correspondante. Un test échoue si notre code appelle ces fonctions (`tests/outillage/premier-build-revue.test.ts`).
+
+**À contrôler au prochain build** : `aapt2 dump permissions` ne montre plus ces 19 lignes ; rappel reçu écran éteint ; rappel reçu après un redémarrage ; scan d'un QR code.
 
 Changé dans cette branche, sans rien figer :
 - `SYSTEM_ALERT_WINDOW` retirée (`android.blockedPermissions`).

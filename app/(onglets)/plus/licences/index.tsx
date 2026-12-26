@@ -2,14 +2,14 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { SectionList, StyleSheet, View } from 'react-native';
 
-import { cleLicence, GROUPES_LICENCES, nommerLicences, type EntreeLicence } from '@/licences';
+import { cleLicence, groupesLicences, nommerLicences, type EntreeLicence } from '@/licences';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { CONTENU_ECRAN, Ecran } from '@/ui/composants/Ecran';
 import { Rang } from '@/ui/composants/Rang';
 import { Texte } from '@/ui/composants/Texte';
 import { ESPACES } from '@/ui/theme';
 
-/** Tout ce que l'appli embarque d'autres auteurs (054a). Contenu embarqué : ni attente, ni erreur, ni réseau. */
+/** Tout ce que l'appli embarque d'autres auteurs (054). Contenu embarqué : ni attente, ni erreur, ni réseau. */
 export default function Licences() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -19,7 +19,7 @@ export default function Licences() {
       retour={<BoutonNavigation icone="chevron-left" texte={t('apropos.titre')} onPress={() => router.dismissTo('/plus/a-propos')} />}
     >
       <SectionList
-        sections={GROUPES_LICENCES}
+        sections={groupesLicences()}
         keyExtractor={cleLicence}
         renderSectionHeader={({ section }) => (
           <Texte variante="titreSection" accessibilityRole="header" style={styles.groupe}>
@@ -47,7 +47,7 @@ function RangLicence({ entree, filet }: { entree: EntreeLicence; filet: boolean 
   const { t } = useTranslation();
   const router = useRouter();
   const { nom, version } = entree;
-  const licence = nommerLicences(entree);
+  const licence = nommerLicences(entree, t('licences.conditions_google'));
   return (
     <Rang
       filet={filet}
