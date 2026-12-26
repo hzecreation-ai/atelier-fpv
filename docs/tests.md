@@ -464,4 +464,5 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 |---|---|
 | `src/ui/builds/comparaison.test.ts` | compte des contrôles (le plus grave, puis tous les non vérifiés), style imposé sans toucher au build, « Non calculé » |
 | `tests/ui/comparer.test.tsx` | vraie appli : entrées et choix, mêmes valeurs que les résultats dans les trois styles, style commun sans écriture, manques, phrase de sécurité, même dessin des deux côtés, ordre de lecture, noms fixes, zones tactiles, version diffusée |
+| `tests/ui/comparer-revue.test.tsx` | 40 paires de vraies pièces au hasard : tout est identique à l'écran des résultats, base inchangée ; jamais le même build des deux côtés ; build modifié ou supprimé entre-temps ; double appui ; poussée saisie à vérifier (`.failing`, défaut du 018) |
 | `tests/i18n/textes-resultats.test.ts` | textes `build.comparer.*` du PO, mot pour mot |
