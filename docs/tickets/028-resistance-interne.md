@@ -87,3 +87,34 @@ Seuil de remplacement, comparaison entre batteries, lecture automatique du charg
 **Captures** : version web, nuit et terrain, 412, 360, 320, police × 2 à 412 et 320 ; aucun débord, zones tactiles d'au moins 48. À 320 en police × 2, « Caractéristiques » se coupe sur la fiche, comme avant ce ticket.
 
 **Non vérifié sur appareil** : clavier numérique avec six champs, calendrier du téléphone, police au maximum, lecteur d'écran.
+
+## Revue + QA (2026-12-26), première passe sur 824f05d
+
+**Aucun défaut bloquant ni important**, hors des points déjà tranchés par le PO et en cours de correction. Verdict final sur la version corrigée, avec la suite complète et l'export. **Non vérifié sur appareil.**
+
+### À corriger, mineur
+1. **Historique empilé deux fois.** Batterie devenue gonflée ou retirée pendant la saisie : « Enregistrer la mesure » n'écrit rien et montre l'historique, mais par-dessus celui déjà ouvert. Il faut deux retours pour revoir la fiche. Rare. Test en `.failing` dans `tests/ui/resistance-revue.test.tsx`.
+2. **Lecteur d'écran** : « mΩ » reste tel quel dans la ligne de la fiche, les champs, le total et le détail par élément ; seules les mesures disent « milliohms ». À écouter avec TalkBack avant de décider.
+3. **Fiche** : si la lecture des mesures échoue, la ligne ressemble à celle d'une batterie sans mesure ; si la plus récente est abîmée, elle montre la précédente. L'historique, lui, le dit. À trancher par le PO.
+
+À savoir : supprimer une mesure, puis « Annuler », reste possible sur une gonflée ou une retirée. Seul l'ajout est interdit, comme écrit dans les règles.
+
+### Vérifié
+- **Aucun jugement** : écran complet comparé, textes du lecteur d'écran et couleurs compris, pour des valeurs stables, doublées et en baisse. Seuls les nombres et le tracé changent.
+- **État changé pendant la saisie** : gonflée, retirée, illisible, supprimée, aucune écriture.
+- **Sommes** : 2 000 tirages comparés à un calcul en entiers exacts, demi-dixièmes compris.
+- **Courbe** : positions recalculées à part, de 1990 à 2026 et de 0,001 à 1 000 000 mΩ.
+- **Dates** : chaque jour de 2026 et 2027 enregistré à midi le bon jour, fuseaux de Paris, Santiago et Auckland.
+- **Ordre** : mesure du milieu d'un même jour supprimée puis remise, même place et même détail.
+- **Export puis import** : mêmes mesures, même ordre, même détail ; une mesure abîmée est signalée et ne bloque rien.
+- **« Total » et « Par élément »** : valeurs gardées ; un élément refusé n'empêche pas d'enregistrer le total et n'y laisse aucun détail.
+- **Composants partagés** relus, et 37 suites liées, 1 352 tests verts.
+- 26 captures regardées sur 150 : rien de coupé, limite toujours affichée sous la valeur.
+- Suites du ticket : 79 tests verts, dont 2 `.failing`. Types, lint `--no-cache`, expo-doctor (20/20) sans erreur.
+- Critères « Vérifiés par des tests » confirmés, sauf `npm run verifier` et l'export, gardés pour la version corrigée.
+
+### Contre-épreuves
+Huit règles cassées, huit détectées : état relu avant d'écrire, courbe depuis zéro, abscisse selon les dates, ordre du même jour, arrondi, couleur selon la valeur, mesure abîmée mise à part, détail gardé par « Annuler ».
+
+### Non vérifié
+Appareil réel : clavier numérique avec six champs, calendrier, signe Ω, police au maximum, TalkBack. iPhone : rien.
