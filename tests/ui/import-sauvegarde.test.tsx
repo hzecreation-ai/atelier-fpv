@@ -12,7 +12,9 @@ import { fichiersExpo } from '@/sauvegarde/fichiersExpo';
 
 import type { Donnees } from '../jeux/sauvegardes';
 import { retirerBatterie, vider } from '../jeux/sauvegardes';
+import { enEspacesSimples } from '../jeux/textes';
 import referenceV1 from '../sauvegarde/reference-v1.json';
+import referenceV2 from '../sauvegarde/reference-v2.json';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { ouvrirEcran, prechargerAppli, simulerVersionDiffusee } from './lancer-appli';
 
@@ -278,6 +280,16 @@ describe('confirmation', () => {
     expect(replanifierRappels).not.toHaveBeenCalled();
   });
 
+  it('cycles notés ici depuis la sauvegarde, sur une batterie gardée : leur nombre est annoncé, sans les annulés', async () => {
+    const noter = (id: string, annule = 0) =>
+      `INSERT INTO cycle (id, batterie_id, date, annule) VALUES ('${id}', '${B.id}', '2026-12-25T10:00:00.000Z', ${annule})`;
+    await telephoneRempli(noter('n1'), noter('n2'), noter('n3', 1));
+    choisira();
+    await choisirFichier();
+    expect(screen.getByText('2 cycles notés sur les batteries que tu gardes')).toBeTruthy();
+    expect(await bouton(imp.sauver_avant)).toBeTruthy();
+  });
+
   it('plus de 10 noms sur une ligne : « et n autres », puis « Tout voir » ; les gonflées toutes visibles', async () => {
     for (let n = 1; n <= 12; n++) {
       const { id } = await donnees.depots.batteries.creer({ numero: `G-${n}`, code: `ABCDEFG${'23456789ABCD'[n - 1]}`, s: 6, capacite_mah: 1300 });
@@ -369,7 +381,7 @@ describe('confirmation', () => {
       d.quads[0].photo_chemin = 'photos/a.jpg';
     });
     await choisirFichier();
-    const ligne = textePlein(screen.getByText(/: la photo\.$/));
+    const ligne = enEspacesSimples(textePlein(screen.getByText(/: la photo\.$/)));
     expect(ligne).toMatch(/^Quad \$t\(commun\.fermer\) \{\{nom\}\} Import x+ : la photo\.$/);
     expect(ligne.length).toBeLessThan(130);
   });
@@ -428,6 +440,13 @@ describe('états de batterie', () => {
     expect(await donnees.depots.reglages.lire('derniere_sauvegarde')).toBeNull();
   });
 
+  it('batterie numérotée « B » : « Batterie B » en gras, pas la première lettre', async () => {
+    await telephoneRempli(mettreEtat('gonflee'), `UPDATE batterie SET numero = 'B' WHERE id = '${B.id}'`);
+    choisira();
+    await choisirFichier();
+    expect(screen.getByText('Batterie B')).toBeTruthy();
+  });
+
   it('retirée ici, « À surveiller » dans le fichier', async () => {
     await telephoneRempli(mettreEtat('retiree'));
     choisira(avecEtat('a_surveiller'));
@@ -483,7 +502,7 @@ describe('états de batterie', () => {
 });
 
 describe('manques du fichier', () => {
-  const lignesDeManque = () => screen.getAllByText(/^(Quad|Batterie|Build|Pièce) .*[.]$/).map(textePlein);
+  const lignesDeManque = () => screen.getAllByText(/^(Quad|Batterie|Build|Pièce) .*[.]$/).map((e) => enEspacesSimples(textePlein(e)));
 
   it('les mêmes avant et après ; copie de pièce abîmée et pièce écartée au nom du quad ; « Importer le reste »', async () => {
     choisira((d, f) => {
@@ -618,6 +637,22 @@ describe('import', () => {
     await choisirFichier();
     await appuyer(imp.bouton);
     expect(await screen.findByText(apres.photos_one.replace('{{count, number}}', '1'))).toBeTruthy();
+  });
+
+  it('format 2 (migration 002) : chimie, pièces de la poussée, pesée et quads arrivent tels quels en base', async () => {
+    const fichier = structuredClone(referenceV2) as unknown as { donnees: Donnees; photos: object };
+    fichier.photos = {};
+    fichier.donnees.quads.forEach((quad) => (quad.photo_chemin = null));
+    choisira(JSON.stringify(fichier));
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    const { reglages: _, ...base } = await donnees.depots.sauvegarde.lireTout();
+    const { reglages: __, ...attendu } = fichier.donnees;
+    expect(base).toEqual(attendu);
+    expect(new Set(base.batteries.map((b) => b.chimie))).toEqual(new Set(['li_ion', null, 'lipo', 'lihv']));
+    expect(base.builds.some((b) => b.poussee_saisie_pour)).toBe(true);
+    expect(base.quads.some((q) => q.poids_pese_le)).toBe(true);
   });
 
   it('sans batterie : pas de conseil de charge', async () => {
