@@ -401,7 +401,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.lot.chargees` | confirmation (PO) | {n} batterie notée chargée / {n} batteries notées chargées |
 | `bat.lot.stockees` | confirmation (PO) | {n} batterie notée en stockage / {n} batteries notées en stockage |
 | `bat.lot.vide_charger` | rien à cocher | Aucune batterie à marquer chargée. |
-| `bat.lot.vide_stockage` | rien à cocher | Aucune batterie n'est marquée chargée. |
+| `bat.lot.vide_stockage` | rien à cocher | Aucune batterie à mettre en stockage. |
 | `bat.rappel.demande.titre` | panneau | Un rappel si elle reste chargée ? |
 | `bat.rappel.demande.texte` | panneau (PO) | L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jour, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. / L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jours, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. |
 | `bat.rappel.demande.oui` / `.non` | boutons | Autoriser les rappels / Plus tard |

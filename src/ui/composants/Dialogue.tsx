@@ -1,3 +1,4 @@
+import { useIsFocused } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -24,10 +25,14 @@ interface PropsFenetre {
   children: ReactNode;
 }
 
-/** Boîte posée par-dessus l'écran assombri ; elle défile si elle est plus haute que lui. */
+/**
+ * Boîte posée par-dessus l'écran assombri ; elle défile si elle est plus haute que lui.
+ * Cachée tant qu'un autre écran, ouvert par une notification, est posé sur le sien : elle le couvrirait.
+ */
 export function Fenetre({ onFermer, bas = false, children }: PropsFenetre) {
   const styles = useStyles(STYLES);
   const { bottom } = useSafeAreaInsets();
+  if (!useIsFocused()) return null;
   return (
     <Modal transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={onFermer}>
       <ScrollView style={styles.voile} contentContainerStyle={[styles.centre, bas && [styles.bas, { paddingBottom: bottom + MARGE_ECRAN }]]}>

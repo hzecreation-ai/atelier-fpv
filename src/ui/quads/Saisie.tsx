@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ESPACES } from '@/ui/theme';
 
@@ -10,6 +10,7 @@ import { Dialogue } from '../composants/Dialogue';
 import { Ecran } from '../composants/Ecran';
 import { MessageChamp } from '../composants/MessageChamp';
 import { Texte } from '../composants/Texte';
+import { useRetourTelephone } from '../useRetourTelephone';
 
 interface Props {
   titre: string;
@@ -36,13 +37,7 @@ export function Saisie({ titre, aide, bouton, onEnregistrer, retourner, modifiee
     if (modifiee) setQuestion(true);
     else retourner();
   };
-  useEffect(() => {
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      annuler();
-      return true;
-    });
-    return () => ecoute.remove();
-  });
+  useRetourTelephone(annuler);
   return (
     <Ecran sansOnglets retour={<BoutonNavigation icone="close" texte={t('commun.annuler')} onPress={annuler} />}>
       <View style={styles.champs}>
