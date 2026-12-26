@@ -404,6 +404,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` | valeurs publiées et tailles annoncées des pièces ajoutées ou reclassées ; batterie sans taille annoncée : voisine nommée ; énergie de 95 à 185 Wh/kg ; « ok » en éléments seulement avec un moteur annoncé pour ce nombre de S ; KV et décharge jamais « ok » sans hélice ; alerte avec un VTX en 5 V seulement |
+| `tests/domaine/catalogue-helices-2-3-pouces.test.ts` | 46 hélices : valeurs publiées, poids d'une seule hélice, filtre par taille ; nombre de pales pris dans le nom égal au suffixe et signalé ; s'il manquait, jamais de poussée « exacte » ni de « ok » en ESC et décharge |
+| `tests/ui/helices-2-3-pouces.test.tsx` | revue du second lot : build de 3 pouces complet, poids calculé à la main, contrôles et affichage ; « ok » en ESC et décharge comparés à la règle réécrite à part, pour tous les moteurs de 2 à 3 pouces sans essai |
 | `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries et les VTX |
 
 ### Moteurs 5 pouces (ticket 041-8)
