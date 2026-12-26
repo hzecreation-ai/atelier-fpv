@@ -297,6 +297,7 @@ Le scanner est un écran plein, ouvert depuis le bouton de l'onglet Batteries.
 
 - `i18next` + `react-i18next`, langue du téléphone lue par `expo-localization`.
 - Un fichier `src/i18n/fr.json` ; **aucun texte en dur** dans les écrans ni dans les messages du moteur (vérifié en revue).
+- Espaces insécables posées au démarrage par `src/i18n/insecables.ts` (BUG-012) : `fr.json` garde des espaces simples.
 - Clés hiérarchiques (`bat.fiche.bouton_cycle`), pluriels gérés par i18next (« 1 batterie » / « 4 batteries »).
 - Nombres et dates formatés via `Intl` selon la langue (virgule décimale en français).
 - Anglais en V2 : ajouter `en.json`, rien d'autre à changer.
