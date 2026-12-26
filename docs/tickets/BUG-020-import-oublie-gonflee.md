@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 pendant la revue du 024b. Défaut de l'import (031b), pas des écrans du 024b.
 - Gravité : **bloquant** pour le 024b (sécurité). Rare : il faut un import, puis un choix « Bonne » du pilote.
-- Statut : **revue + QA verte** (2026-12-26), avec i1 et m1 de la revue du 024b — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur, avec i1 et m1 de la revue du 024b — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 - Branche : `fix/BUG-020-import-oublie-gonflee`
 
 ## Constat

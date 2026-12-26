@@ -3,7 +3,7 @@
 - Taille : M — Écran : oui — US : SAV-2
 - Dépend de : 031b, 031c. Réuni avec 047, 049, BUG-013 et BUG-014. Suite : 032 (rappel), 021 (photos).
 - Branche : `feature/031d-importer`
-- Statut : **revue + QA verte** (2026-12-26) — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 Règles et critères : fiche parent `031-exporter-importer.md`, qui fait foi. Maquette : `docs/design/maquettes-031-033.md` §4, §5 et §7.3. Fusion prudente : `031b-comparaison-import.md`, inchangée.
 

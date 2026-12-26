@@ -4,7 +4,7 @@
 
 - Taille : **plus de M**, à faire en deux sous-tickets — Écran : oui — US : BAT-1, BAT-4, BAT-7 (parent P3)
 - Dépend de : 009, 010, 012, 035, 037, **047** (colonne `batterie.chimie`). À passer avant 025 à 028.
-- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b, revue et QA vertes (avec BUG-020, i1 et m1), rendu à valider par le porteur
+- Statut : 024a et 024b (avec BUG-020, i1 et m1) **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 | Sous-ticket | Contenu | Taille |
 |---|---|---|

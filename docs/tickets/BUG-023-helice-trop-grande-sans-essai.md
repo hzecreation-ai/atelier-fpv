@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26 pendant la revue + QA du BUG-021 (point B1). Règle à préciser : BUG-007.
 - Gravité : moyenne : faux « ok » de l'ESC et de la décharge. N'empêche jamais d'enregistrer.
 - Branche : `fix/BUG-023-helice-trop-grande` (contient le BUG-021 et les écrans 016, 017, 018, 024b, 031d).
-- Statut : **revue + QA verte** (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## Constat
 Sans essai, la règle du BUG-007 ne regardait que les pales. Un moteur de whoop avec une hélice de 5,1 pouces et une carte de 12 A pouvait être « ok », d'après un courant mesuré avec une petite hélice.

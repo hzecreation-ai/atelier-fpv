@@ -3,7 +3,7 @@
 - Taille : M — Écran : la correction d'une batterie — US : CAT-1, CAT-4. Fiche parent : 041.
 - Dépend de : 041-14c (la branche part de lui).
 - Branche : `feature/041-19-type-batteries-catalogue`
-- Statut : **revue + QA verte** (2026-12-26), PR à faire. — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts
 
 ## But
 Donner leur type (lipo, LiHV, Li-ion) aux 236 batteries du catalogue quand leur page l'écrit, pour que la remarque « LiHV » ne s'affiche plus sur une lipo. Décision du PO : réponses au 041-14c, points 3 et 5 (2026-12-26).
