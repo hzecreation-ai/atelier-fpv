@@ -678,7 +678,7 @@
       "categorie": "batterie",
       "nom": "R-Line V5 6S 1050 mAh 150C",
       "marque": "Tattu",
-      "classes": ["3.5po", "3po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 186,
       "caracteristiques": {
         "s": 6,
@@ -791,7 +791,7 @@
       "categorie": "batterie",
       "nom": "4S LiHV 1100 mAh 110C",
       "marque": "GEPRC",
-      "classes": ["3.5po", "3po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 120,
       "caracteristiques": {
         "s": 4,
@@ -809,7 +809,7 @@
       "categorie": "batterie",
       "nom": "6S LiHV 1100 mAh 60C",
       "marque": "GEPRC",
-      "classes": ["3.5po", "3po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 136.6,
       "caracteristiques": {
         "s": 6,

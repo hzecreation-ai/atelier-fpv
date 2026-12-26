@@ -380,6 +380,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
+| `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries et le VTX A03 : filtre, résultats identiques à ceux d'avant ; A03 en alerte avec chaque batterie 1S, « ok » en 2S |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |

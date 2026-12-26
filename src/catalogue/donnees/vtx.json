@@ -973,7 +973,7 @@
       "categorie": "vtx",
       "nom": "A03 400mW",
       "marque": "BETAFPV",
-      "classes": ["3.5po", "3po"],
+      "classes": ["5po", "3.5po", "3po", "65mm", "75mm"],
       "poids_g": 4.9,
       "caracteristiques": {
         "tension_min_v": 7,
