@@ -88,10 +88,12 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.esc.orange': ENTIER,
   'cal.esc.rouge': 2,
   'cal.esc.source_fiche': ENTIER,
+  'cal.esc.source_fiche_sans_taille': ENTIER,
   'cal.esc.source_partielle': ENTIER,
   'cal.esc.non_verifie': 1,
   'cal.esc.non_verifie_s': 1,
   'cal.esc.non_verifie_helice': 1,
+  'cal.esc.non_verifie_helice_grande': 2, // « le moteur peut aussi trop chauffer » reste visible
   'cal.batteries.alerte': ENTIER,
   'cal.batteries.non_verifie': 1,
   'cal.elements.ok': ENTIER,
@@ -124,8 +126,10 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.camera.non_verifie_camera': 1,
   'cal.decharge.ok': ENTIER,
   'cal.decharge.insuffisante': ENTIER, // sécurité de la batterie : jamais repliée
+  'cal.decharge.insuffisante_li_ion': ENTIER, // idem (041-14b)
   'cal.decharge.non_verifie': 1,
   'cal.decharge.non_verifie_helice': 1,
+  'cal.decharge.non_verifie_helice_grande': 2, // sécurité de la batterie : le risque reste visible
 };
 
 /** Fin d'une phrase : point et espace, insécable ou non. */
