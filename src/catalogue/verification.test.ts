@@ -166,7 +166,9 @@ describe('catalogue livré avec l’appli', () => {
     expect(reservees).toHaveLength(32);
     expect(reservees.every((p) => p.categorie === 'batterie' && p.marque === 'Tattu')).toBe(true);
     // Une remarque « ± 20 g » ajoutée plus tard sans son code doit être vue.
-    expect(pieces.filter((p) => p.source.remarque?.includes('à ± 20 g'))).toEqual(reservees);
+    // Seule exception : la marge démesurée, vérifiée par le test suivant.
+    const annoncees = pieces.filter(({ source: { remarque } }) => remarque?.includes('± 20 g') && !remarque.includes('plus de la moitié du poids'));
+    expect(annoncees).toEqual(reservees);
   });
 
   // Règle du PO (041-10) : « à 20 g près » sur une batterie de 6 g n'aide pas le pilote.
