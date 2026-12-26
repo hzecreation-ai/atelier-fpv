@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : petit ajout (fiche et formulaire d'une hélice) — US : CAT-1, CAL-3, CAL-4, CAL-5
 - Dépend de : 041-6, 014 (formulaire). **Pas en même temps que le 041-14b** : mêmes fichiers de calcul.
-- Statut : revue + QA verte (2026-12-25). « Oui » et « Non » à valider par le PO. Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, validé par le porteur — **Non vérifié sur appareil**
 - Porteur : rien à trancher. Règles et textes [P], à faire relire par un pilote expérimenté avant la publication.
 
 ## But
