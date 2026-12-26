@@ -31,7 +31,7 @@ export function ChampDate({ libelle, jour, onChange, filet, erreur }: Props) {
   // Android l'affiche par-dessus l'écran ; l'iPhone, sous la ligne.
   const ouvrir = () => (Platform.OS === 'android' ? DateTimePickerAndroid.open(reglages) : setOuvert(!ouvert));
   return (
-    <View style={styles.bloc}>
+    <View style={[styles.bloc, (ouvert || erreur !== undefined) && styles.suivi]}>
       <RangFerme filet={filet} libelle={libelle} valeur={jour === '' ? undefined : formaterDate(jour)} onPress={ouvrir} />
       {ouvert && <DateTimePicker {...reglages} display="inline" locale={i18n.language} themeVariant={apparence === 'nuit' ? 'dark' : 'light'} />}
       {erreur !== undefined && <MessageChamp texte={erreur} />}
@@ -39,4 +39,8 @@ export function ChampDate({ libelle, jour, onChange, filet, erreur }: Props) {
   );
 }
 
-const styles = StyleSheet.create({ bloc: { gap: ESPACES.esp2 } });
+const styles = StyleSheet.create({
+  bloc: { gap: ESPACES.esp2 },
+  /** Avant le trait de la ligne suivante. */
+  suivi: { paddingBottom: ESPACES.esp3 },
+});

@@ -148,6 +148,8 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
+      // Avec `flexWrap`, `alignItems` ne centre pas dans la hauteur minimale : un texte seul resterait en haut.
+      alignContent: 'center',
       justifyContent: 'space-between',
       columnGap: ESPACES.esp2,
       padding: ESPACES.esp1,

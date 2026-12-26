@@ -34,6 +34,8 @@ interface Props {
   onAbandon: () => void;
 }
 
+/** Lignes facultatives sous le type, dans l'ordre de l'écran. */
+const FACULTATIFS: readonly NomChamp[] = ['nom', 'c', 'marque', 'achat', 'prix', 'poids'];
 const UNITES = { s: 'S', capacite: 'mAh', prix: '€', poids: 'g' } as const;
 
 /** Ajout d'une batterie, ou d'une série de batteries identiques (maquette 024 à 028, §3). */
@@ -105,6 +107,13 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
     </View>
   );
 
+  /** Trait au-dessus d'une ligne repliée, sauf sous un champ ouvert : il a déjà son contour. */
+  const filet = (nom: NomChamp) => {
+    const precedente = FACULTATIFS[FACULTATIFS.indexOf(nom) - 1];
+    // En série, le nom n'est pas affiché.
+    return precedente === undefined || (serie && precedente === 'nom') || !ouverts.includes(precedente);
+  };
+
   const texte = (nom: 's' | 'capacite' | 'nom' | 'c' | 'marque' | 'prix' | 'poids', libelle: string) => (
     <Champ
       libelle={libelle}
@@ -123,7 +132,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
       : bloc(
           nom,
           <RangFerme
-            filet
+            filet={filet(nom)}
             libelle={libelle}
             valeur={valeur ?? (saisie[nom].trim() || undefined)}
             onPress={() => {
@@ -203,7 +212,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, onEnreg
         {bloc(
           'achat',
           <ChampDate
-            filet
+            filet={filet('achat')}
             libelle={t('bat.ajout.achat')}
             jour={saisie.achat}
             onChange={(achat) => changer({ achat })}

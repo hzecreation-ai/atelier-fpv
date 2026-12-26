@@ -4,7 +4,7 @@
 
 - Taille : **plus de M**, à faire en deux sous-tickets — Écran : oui — US : BAT-1, BAT-4, BAT-7 (parent P3)
 - Dépend de : 009, 010, 012, 035, 037, **047** (colonne `batterie.chimie`). À passer avant 025 à 028.
-- Statut : à faire
+- Statut : 024a en revue ; 024b à faire
 
 | Sous-ticket | Contenu | Taille |
 |---|---|---|
@@ -36,22 +36,22 @@ Références : maquette §2, §3 et §8 ; planche, partie « Mes batteries » ; 
 ## Critères d'acceptation
 
 ### 024a, vérifiés par des tests
-- [ ] B-01 à B-06, et B-07 retirée : une série de 10 annonce « B-08 à B-17 » avant l'enregistrement et crée exactement ces numéros, avec 10 codes différents.
-- [ ] Le compteur s'arrête à 1 et à 20.
-- [ ] Panne au milieu d'une série : aucune batterie créée, la saisie reste, `commun.erreur_enregistrement`.
-- [ ] Numéro déjà pris : `bat.numero.deja_pris` ou `bat.numero.deja_pris_retiree`, et l'enregistrement marche.
-- [ ] S ou capacité vide, 0, « abc » ou 5,5 : `bat.ajout.entier_invalide`, rien d'enregistré. Numéro vide : `bat.ajout.numero_manquant`.
-- [ ] Date d'achat : aujourd'hui acceptée, demain refusée avec `bat.ajout.achat_futur`.
-- [ ] Prix 0 accepté ; prix et poids enregistrés pour une seule batterie.
-- [ ] Sans toucher au type : `NULL` en base, « Je ne sais pas » à l'écran. Li-ion choisi pour une série de 6 : `li_ion` pour les 6. Un type choisi peut revenir à « Je ne sais pas ».
-- [ ] Une batterie nommée « Li-ion 6S » sans type choisi reste à `NULL`.
-- [ ] Nom tapé, puis nombre à 3 : `bat.ajout.nom_serie` ; retour à 1 : le nom est là.
-- [ ] Appli fermée pendant la saisie : elle est retrouvée, avec `perso.brouillon`.
-- [ ] Tri par état : illisible, gonflée, à surveiller, bonne, retirée ; à état égal, le plus de cycles. Par date d'achat : la plus ancienne d'abord, sans date à la fin. Le tri survit à un redémarrage.
-- [ ] Batterie illisible visible dans les trois tris, comptée ni bonne ni gonflée.
-- [ ] Charge du jour, d'hier, de 60 jours, de 61 jours, de demain, illisible : « Chargée aujourd'hui », « depuis 1 jour », « depuis 60 jours », puis trois fois « Chargée, date à vérifier ».
-- [ ] Gonflée et chargée : le badge et la mention.
-- [ ] Liste vide, erreur de lecture : écrans de la maquette.
+- [x] B-01 à B-06, et B-07 retirée : une série de 10 annonce « B-08 à B-17 » avant l'enregistrement et crée exactement ces numéros, avec 10 codes différents.
+- [x] Le compteur s'arrête à 1 et à 20.
+- [x] Panne au milieu d'une série : aucune batterie créée, la saisie reste, `commun.erreur_enregistrement`.
+- [x] Numéro déjà pris : `bat.numero.deja_pris` ou `bat.numero.deja_pris_retiree`, et l'enregistrement marche.
+- [x] S ou capacité vide, 0, « abc » ou 5,5 : `bat.ajout.entier_invalide`, rien d'enregistré. Numéro vide : `bat.ajout.numero_manquant`.
+- [x] Date d'achat : aujourd'hui acceptée, demain refusée avec `bat.ajout.achat_futur`.
+- [x] Prix 0 accepté ; prix et poids enregistrés pour une seule batterie.
+- [x] Sans toucher au type : `NULL` en base, « Je ne sais pas » à l'écran. Li-ion choisi pour une série de 6 : `li_ion` pour les 6. Un type choisi peut revenir à « Je ne sais pas ».
+- [x] Une batterie nommée « Li-ion 6S » sans type choisi reste à `NULL`.
+- [x] Nom tapé, puis nombre à 3 : `bat.ajout.nom_serie` ; retour à 1 : le nom est là.
+- [x] Appli fermée pendant la saisie : elle est retrouvée, avec `perso.brouillon`.
+- [x] Tri par état : illisible, gonflée, à surveiller, bonne, retirée ; à état égal, le plus de cycles. Par date d'achat : la plus ancienne d'abord, sans date à la fin. Le tri survit à un redémarrage.
+- [x] Batterie illisible visible dans les trois tris, comptée ni bonne ni gonflée.
+- [x] Charge du jour, d'hier, de 60 jours, de 61 jours, de demain, illisible : « Chargée aujourd'hui », « depuis 1 jour », « depuis 60 jours », puis trois fois « Chargée, date à vérifier ».
+- [x] Gonflée et chargée : le badge et la mention.
+- [x] Liste vide, erreur de lecture : écrans de la maquette.
 
 ### 024b, vérifiés par des tests
 - [ ] Choisir « Gonflée » : le texte exact du §6.6 est affiché en entier, sans autre appui.
@@ -78,3 +78,56 @@ Références : maquette §2, §3 et §8 ; planche, partie « Mes batteries » ; 
 
 ## Hors périmètre
 « Scanner » et « +1 cycle » (026), planche (025), charge, stockage et rappels (027), résistance interne (028), batteries d'un quad (029), création depuis une pièce du catalogue, modification de plusieurs batteries à la fois.
+
+## Réalisation du 024a (2026-12-25)
+
+### Ce qui est fait
+- **Liste** (`app/(onglets)/batteries.tsx`, `src/ui/batteries/`) : trois tris, dernier tri gardé (`batteries.tri`, préférence du téléphone), illisibles en tête, badge et mention de charge, écrans vide et erreur. Relue à chaque retour sur l'écran et au premier plan : « Chargée aujourd'hui » ne reste pas affiché le lendemain.
+- **Ajout** (`app/batteries/ajouter.tsx`) : un seul formulaire, de 1 à 20 batteries. La saisie est lue et contrôlée sans écran dans `src/ui/batteries/saisie.ts` ; l'enregistrement est dans `src/batteries/ajout.ts`. Brouillon : `brouillon.batterie.ajout`.
+- **Domaine** : `trierBatteries` et `dureeDeCharge` (`src/domaine/batteries/liste.ts`), `debutPropose` (`numeros.ts`), deux valeurs [P] dans `parametres.ts`.
+- **Base** : `batteries.lister()` rend aussi le numéro, le code et les cycles des batteries illisibles. Leur numéro et leur code ne sont jamais repris.
+- **Composants** : `Compteur` et `ChampDate` nouveaux ; `RangFerme` sorti du formulaire des pièces, sans changement ; `Rang` accepte un rang de plusieurs lignes ; `confirmer` accepte une action sans « Annuler ».
+- **Texte de sécurité** `bat.illisible.texte` : ajouté au tableau du §6.6 et à `fr.json`.
+- **Bibliothèque ajoutée** : `@react-native-community/datetimepicker` 9.2.1, par `npx expo install`, incluse dans Expo Go. Elle ajoute une ligne à `app.json`.
+
+### Pas affiché, faute d'écran d'arrivée
+| Élément de la maquette | Ticket |
+|---|---|
+| Appui sur une ligne, choix de l'état | 024b |
+| « Créer la planche », « Plus tard » et la phrase sur le QR code après une série | 025 |
+| « Scanner », en bas de la liste et de la liste vide | 026 |
+| Menu « … » | 025 et 027 |
+
+Après une série, l'appli revient donc à la liste avec « 10 batteries ajoutées ». Les textes `bat.ajout.serie_suite`, `.creer_planche` et `.plus_tard`, et `bat.liste.menu.a11y`, ne sont pas encore dans `fr.json`.
+
+### Points d'attention pour la revue
+- **024a seul ne suffit pas à la sécurité** : `bat.illisible.texte` demande de choisir l'état, ce qui n'est possible qu'au 024b, comme noter une batterie gonflée. L'onglet reste caché en version diffusée.
+- Tri par cycles ou par date : une gonflée n'est plus en tête, seul son badge la signale (règle de la maquette). Une illisible y reste.
+- Une ligne illisible n'affiche ni caractéristiques, ni cycles, ni charge, comme la planche ; le lecteur d'écran dit ses cycles.
+- S, capacité, C, prix et poids au-delà de 1 000 000 : refusés avec `perso.valeur.hors_limites`, comme pour les pièces.
+- Une série peut avoir un début de numéro vide : c'est le cas de batteries numérotées « 1 », « 2 ».
+- iPhone : le calendrier s'ouvre sur aujourd'hui sans l'enregistrer ; pour choisir aujourd'hui, il faudra peut-être toucher un autre jour d'abord. À essayer.
+
+### Questions au PO
+1. **Enlever une date d'achat choisie par erreur** : on peut la changer, pas la vider, faute de texte. Défaut proposé : un bouton « Effacer la date ».
+2. **Après une série, sans la planche** : retour à la liste avec la confirmation. Défaut : oui, jusqu'au 025.
+3. **Nom et caractéristiques au lecteur d'écran** : `bat.liste.ligne.a11y` ne les dit pas. Défaut : laisser, la fiche (024b) les dira.
+4. **Batterie illisible encore marquée chargée** : la mention de charge n'est pas affichée. Défaut : l'afficher, c'est utile si elle est gonflée.
+
+### Rendu
+Vu dans un navigateur, en nuit et en terrain, à 412, 360 et 320, et avec police × 2 à 412 et 320. Captures remises à part, **à valider par le porteur**.
+
+### Résultats
+98 suites, 4 614 tests réussis ; types, lint, expo-doctor (20/20) et export Android + iOS verts. Version diffusée, essayée sur l'export web : `/batteries` et `/batteries/ajouter` mènent à « Plus ».
+
+Défauts trouvés sur les captures et corrigés : le texte d'une confirmation sans « Annuler » n'était pas centré ; un trait touchait le champ ouvert ou le message au-dessus.
+
+### Non vérifié sur appareil
+À regarder sur le S25 Ultra :
+- série de 10 au clavier numérique, bouton « Enregistrer » visible clavier ouvert ;
+- calendrier d'Android : choisir, annuler, couleurs en nuit et en terrain ;
+- appli fermée de force pendant la saisie ;
+- bouton retour du téléphone, avec et sans saisie ;
+- police au maximum ; TalkBack sur la liste et le compteur.
+
+Non vérifié sur iPhone.

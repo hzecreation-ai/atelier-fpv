@@ -188,6 +188,17 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `src/i18n/batteries.test.ts` | textes assemblés, singulier et pluriel, aucune invitation à recharger une gonflée |
 | `tests/outillage/textes-batteries.test.ts` | bloc `bat` de `fr.json` identique au tableau §6.6 des besoins |
 
+### « Mes batteries », liste et ajout (ticket 024a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/domaine/batteries/liste.test.ts` | les trois tris et leurs égalités ; durée de charge en jours du calendrier : 0, 1, 60 et 61 jours, demain, illisible |
+| `src/domaine/batteries/numeros.test.ts` | complété : début de numéro proposé, numéro d'une batterie à l'état illisible |
+| `tests/donnees/charge.test.ts` | complété : une batterie illisible garde son numéro, son code et ses cycles |
+| `tests/i18n/textes-batteries.test.ts` | textes d'écran mot pour mot : maquette 024 à 028 §8.3 et `identite.md` §8 |
+| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge, lecture d'écran, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée |
+
+Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord un texte (la confirmation), puis lire.
+
 ### Raccord de la marque « chargée » (ticket 035)
 Réalisé en local sans dépôt distant, sur décision du porteur du 2026-12-25 ; CI non exécutée.
 
