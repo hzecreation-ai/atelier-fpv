@@ -13,6 +13,7 @@ import {
   MARGE_ESC,
   NIVEAUX_COMPATIBILITE,
   NOMBRE_MOTEURS,
+  PALIER_DECHARGE,
   PETIT_MOTEUR_KV,
   type RepereKv,
   REPERES_KV,
@@ -37,14 +38,14 @@ import {
 import { enMm, enPouces, tailleHelice_mm } from './taille-helice';
 
 /**
- * Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). Un « ok » dit aussi
- * que la taille d'hélice prévue pour le moteur est inconnue (PO, BUG-023).
+ * Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). Un « ok », ou
+ * le palier de la décharge (062), dit aussi que la taille d'hélice prévue pour le moteur est inconnue (PO, BUG-023).
  */
 function sourceCourant(build: BuildResolu, { source, courant_a }: CourantMaxMoteur, niveau: Niveau): MessageControle[] {
   if (source === 'tableau') {
     return [];
   }
-  if (source === 'fiche' && niveau === 'ok' && courantPrudent(build, courant_a).moteurSansTaille) {
+  if (source === 'fiche' && (niveau === 'ok' || niveau === 'non_verifie') && courantPrudent(build, courant_a).moteurSansTaille) {
     return [message('cal.esc.source_fiche_sans_taille')];
   }
   return [message(source === 'fiche' ? 'cal.esc.source_fiche' : 'cal.esc.source_partielle')];
@@ -426,21 +427,30 @@ function comparerDecharge(build: BuildResolu): Verdict {
   }
   const batterie_a = sansBruit((capacite_mah / 1000) * c);
   const moteurs_a = sansBruit(NOMBRE_MOTEURS * courant.courant_a);
-  const convient = (moteur_a: number) => batterie_a >= sansBruit(NOMBRE_MOTEURS * moteur_a);
-  const suffisante = convient(courant.courant_a);
-  const refus = suffisante
-    ? refuserOk(build, courant, { convient, accepterPasSuppose: false }, {
-        courantIncertain: message('cal.decharge.non_verifie'),
-        helice: message('cal.decharge.non_verifie_helice', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
-        heliceGrande: message('cal.decharge.non_verifie_helice_grande', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
-      })
-    : undefined;
-  const insuffisante = chimieDuBuild(build) === 'li_ion' ? 'cal.decharge.insuffisante_li_ion' : 'cal.decharge.insuffisante';
-  return refus ?? {
-    niveau: suffisante ? 'ok' : NIVEAUX_COMPATIBILITE.decharge,
-    message: message(suffisante ? 'cal.decharge.ok' : insuffisante, {
-      batterie_a, moteurs_a, capacite_mah, c, nombre: NOMBRE_MOTEURS,
-    }),
-    complements: sourceCourant(build, courant, suffisante ? 'ok' : 'orange'),
-  };
+  /** La batterie annonce-t-elle au moins cette part du courant de tous les moteurs ? */
+  const annonce = (part: number) => (moteur_a: number) => batterie_a >= sansBruit(part * NOMBRE_MOTEURS * moteur_a);
+  const refuser = (part: number) =>
+    refuserOk(build, courant, { convient: annonce(part), accepterPasSuppose: false }, {
+      courantIncertain: message('cal.decharge.non_verifie'),
+      helice: message('cal.decharge.non_verifie_helice', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
+      heliceGrande: message('cal.decharge.non_verifie_helice_grande', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
+    });
+  const rendre = (niveau: Niveau, cle: string): Verdict => ({
+    niveau,
+    message: message(`cal.decharge.${cle}`, { batterie_a, moteurs_a, capacite_mah, c, nombre: NOMBRE_MOTEURS }),
+    complements: sourceCourant(build, courant, niveau),
+  });
+
+  if (annonce(1)(courant.courant_a)) {
+    return refuser(1) ?? rendre('ok', 'ok');
+  }
+  // Petit écart (ticket 062) : tout ce qu'un « ok » demande, avec `part_min` ; sinon l'orange reste.
+  const { part_min, helice_min_po } = PALIER_DECHARGE;
+  const liIon = chimieDuBuild(build) === 'li_ion';
+  const diametre_po = pieceDuRole(build, 'helice')?.caracteristiques?.diametre_po;
+  const heliceAdmise = estPositif(diametre_po) && sansBruit(diametre_po) >= helice_min_po;
+  if (!liIon && heliceAdmise && annonce(part_min)(courant.courant_a) && !refuser(part_min)) {
+    return rendre('non_verifie', 'proche');
+  }
+  return rendre(NIVEAUX_COMPATIBILITE.decharge, liIon ? 'insuffisante_li_ion' : 'insuffisante');
 }

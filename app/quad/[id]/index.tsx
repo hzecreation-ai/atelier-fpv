@@ -161,6 +161,9 @@ function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, perime,
       </Groupe>
       <View>
         <TitreSection texte={t('quad.pieces.titre')} />
+        <Texte couleur="texte2" style={styles.note}>
+          {t('quad.pieces.sans_controle')}
+        </Texte>
         {illisibles > 0 && (
           <View style={styles.avis}>
             <MessageChamp avertissement texte={t('quad.pieces.illisibles', { count: illisibles })} />
@@ -220,6 +223,7 @@ function useGarderNom(id: string, nom: string, saisie: string | undefined, effac
 
 const styles = StyleSheet.create({
   entete: { gap: ESPACES.esp1 },
+  note: { marginVertical: ESPACES.esp1 },
   pied: { gap: ESPACES.esp2 },
   avis: { gap: ESPACES.esp2, marginVertical: ESPACES.esp2 },
 });

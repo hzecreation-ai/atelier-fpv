@@ -212,6 +212,13 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   expect(Object.fromEntries(textes)).toEqual(Object.fromEntries(tableau));
 });
 
+it('décharge de peu insuffisante (062) = tableau §6.6', () => {
+  const besoins = readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8');
+  const section = besoins.slice(besoins.indexOf('### 6.6'));
+  const lignes = [...section.matchAll(/^\| `cal\.([^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(([, cle, texte]) => [cle, texte]);
+  expect(lignes).toEqual([['decharge.proche', fr.cal.decharge.proche.replace(/\{\{(\w+)(?:, number)?\}\}/g, '{$1}')]]);
+});
+
 it.each(['batterie_gonflee', 'tension_stockage', 'types'] as const)('glossaire, %s = tableau §6.6', (cle) => {
   const [, texte] = new RegExp(`^\\| \`glossaire\\.${cle}\` \\| [^|]* \\| ([^|]*) \\|\\r?$`, 'm').exec(readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8'))!;
   expect(fr.glossaire[cle]).toBe(texte);

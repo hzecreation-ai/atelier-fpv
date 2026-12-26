@@ -69,7 +69,7 @@ it('hélice trop grande : le risque se lit sans appui, le conseil et les chiffre
   expect([compter(CONSEIL), compter("L'ESC (55 A) convient au courant annoncé (44,44 A)"), compter('Elle annonce environ 195 A')]).toEqual([2, 1, 1]);
 });
 
-it('moteur du pilote : remarque sous les OK, sans appui et une seule fois ; en rouge, l’ancien texte', async () => {
+it('moteur du pilote : remarque sous les OK, sans appui et une seule fois ; en rouge, l’ancien texte, et la remarque au palier de la batterie (062)', async () => {
   const remarque = enEspacesSimples(cal.esc.source_fiche_sans_taille);
   const premier = await ouvrirEcran(`/build/${await creer(await moteurMaison(40), 'perso')}/resultats`);
   await screen.findByText(cal.alertes.titre);
@@ -79,7 +79,7 @@ it('moteur du pilote : remarque sous les OK, sans appui et une seule fois ; en r
   await premier.unmount();
   await ouvrirEcran(`/build/${await creer(await moteurMaison(60), 'perso')}/resultats`);
   await screen.findByText(cal.alertes.titre);
-  expect([compter(remarque), compter(cal.esc.source_fiche)]).toEqual([0, 2]);
+  expect([compter(remarque), compter(cal.esc.source_fiche)]).toEqual([1, 1]);
 });
 
 it('pièce du catalogue corrigée par le pilote : elle garde sa taille, la règle s’applique', async () => {

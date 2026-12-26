@@ -94,12 +94,12 @@ async function verifier(pret: BuildPret) {
   for (const bouton of boutons().filter((b) => b.props.accessibilityState?.expanded)) await fireEvent.press(bouton);
   const [replie, lu] = [lignes().join('\n'), lectures().join('\n')];
   for (const { niveau, message, complements } of resultats) {
-    if (niveau !== 'rouge' && niveau !== 'orange') continue;
+    if (niveau !== 'rouge' && niveau !== 'orange' && message.cle !== 'cal.decharge.proche') continue;
     for (const phrase of [message, ...complements].flatMap((m) => phrases(texte(m))).filter((p) => RISQUE.test(p))) {
       expect(replie).toContain(phrase);
       expect(lu).toContain(phrase);
     }
-    if (message.cle === 'cal.decharge.insuffisante') expect(replie).toContain(texte(message));
+    if (message.cle === 'cal.decharge.insuffisante' || message.cle === 'cal.decharge.proche') expect(replie).toContain(texte(message));
   }
 
   // Tout déplié : chaque contrôle une fois, sous son niveau, avec tout son texte.

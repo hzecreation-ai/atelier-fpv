@@ -74,10 +74,10 @@ describe('quads 3,5 pouces complets du catalogue', () => {
     expect(niveaux(FREESTYLE_6S)).toEqual(TOUT_OK);
   });
 
-  it('cinewhoop AIO : seule la batterie est trop juste (68 A pour 79,6 A)', () => {
-    expect(niveaux(CINEWHOOP_AIO)).toEqual({ ...TOUT_OK, decharge: 'orange' });
+  it('cinewhoop AIO : seule la batterie est un peu juste (68 A pour 79,6 A, soit 85 %)', () => {
+    expect(niveaux(CINEWHOOP_AIO)).toEqual({ ...TOUT_OK, decharge: 'non_verifie' }); // orange avant le palier du ticket 062
     const decharge = controlerCompatibilite(CINEWHOOP_AIO).find((r) => r.controle === 'decharge');
-    expect(decharge?.message.parametres).toMatchObject({ batterie_a: 68, moteurs_a: 79.6 });
+    expect(decharge?.message).toMatchObject({ cle: 'cal.decharge.proche', parametres: { batterie_a: 68, moteurs_a: 79.6 } });
   });
 });
 

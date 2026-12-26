@@ -150,9 +150,21 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 5. Nombre d'éléments de la batterie (S) hors de la plage acceptée par l'ESC, le FC, le VTX ou le moteur.
 6. KV trop élevé pour la tension et la taille d'hélice (risque de surchauffe), selon le tableau de repères de la section « 7 bis. Repères KV » (ex. 5 pouces : environ 1700–2100 KV en 6S, 2300–2700 KV en 4S). Sans repère pour la combinaison : « non vérifié ».
 7. Taille de caméra (nano / micro / 20 mm / mini / standard) non prévue par le châssis (règle exacte ci-dessous).
-8. Décharge maximale de la batterie (capacité × C) inférieure au courant maximal total estimé.
+8. Décharge maximale de la batterie (capacité × C) inférieure au courant maximal total estimé (règle exacte ci-dessous).
 - Chaque alerte a un niveau : « bloquant probable » (rouge) ou « à vérifier » (orange). Aucune n'empêche d'enregistrer (principe 4).
 - Si une donnée manque pour un contrôle, le contrôle est marqué « non vérifié » (et pas « OK »).
+
+**Contrôle 8, décharge de la batterie** (PO, 2026-12-26, ticket 062) [P]. On compare capacité × C à 4 × le courant maximal d'un moteur.
+
+| Capacité × C | Résultat |
+|---|---|
+| 100 % ou plus | OK, ou non vérifié si le courant ou l'hélice ne permet pas de dire OK |
+| de 80 % à moins de 100 % | **non vérifié** `cal.decharge.proche` : l'écart est trop petit pour trancher |
+| moins de 80 % | orange `cal.decharge.insuffisante`, jamais rouge |
+
+- Le palier demande tout ce qu'un OK demande, avec 80 % à la place de 100 %. **L'orange reste sous 100 %** pour une Li-ion, une hélice de moins de 2 pouces ou sans diamètre, un courant de moteur trop peu sûr, ou une hélice peut-être trop gourmande pour les 80 %.
+- Plusieurs batteries : toujours non vérifié.
+- Les 80 % sont à valider par le pilote expérimenté avant la publication.
 
 **Contrôle 1, hélice et châssis** (PO, 2026-12-25). Deux données différentes : le **maximum annoncé** par le fabricant (`helice_max_po`) et la **taille conseillée** ou nominale (« 5" », `helice_conseillee_po`). Des châssis vendus comme « 5 pouces » annoncent un maximum de 5,1 pouces [F] ; les seuils sont des choix du projet [P]. Écart = (hélice − taille du châssis) ÷ taille du châssis, limites comprises.
 
@@ -353,6 +365,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.stockage.reglage.aide` | aide du réglage du délai | Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai. |
 | `bat.stockage.marquer` | bouton | Marquer chargée |
 | `bat.stockage.marquee_stockage` | bouton | Marquer en stockage |
+| `cal.decharge.proche` | résultats d'un build, contrôle 8 non vérifié de peu, toujours en entier | Contrôle non vérifié : ta batterie annonce environ {batterie_a} A ({capacite_mah} mAh × {c}C), un peu moins que le courant maximal estimé des {nombre} moteurs ({moteurs_a} A). L'écart est trop petit pour trancher : ces chiffres sont approchés, et le C annoncé est souvent optimiste. Évite les longs pleins gaz. Si ta batterie chauffe plus que d'habitude, choisis-en une avec plus de capacité ou un C plus élevé. Si elle gonfle, ne la recharge plus. |
 | `bat.avertissement.general` | bas de l'écran Batteries | Les rappels de l'appli t'aident à suivre tes batteries. Ils ne remplacent pas les consignes du fabricant de ta batterie et de ton chargeur. |
 | `glossaire.tension_stockage` | glossaire dans l'appli | Tension de stockage : tension à laquelle on range une batterie qu'on n'utilise pas tout de suite, environ 3,8 V par élément pour une lipo (la plupart des chargeurs ont un mode « stockage »). Pour les autres types (LiHV, Li-ion), suis la valeur du fabricant. Une lipo laissée pleine plusieurs jours s'use plus vite et peut gonfler. |
 | `glossaire.types` | glossaire dans l'appli | Lipo, LiHV, Li-ion : types de batterie. Ils n'ont pas les mêmes tensions : règle toujours ton chargeur sur le bon type et suis les consignes du fabricant. |
@@ -364,6 +377,7 @@ Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote ex
 - 025 : `bat.planche.decoupe`, ajouté au tableau ; reformulé par le PO le 2026-12-26, **à valider par le porteur**, qui avait validé la version d'avant.
 - 027 : `bat.fiche.charge_sans_date.aide`, puis (PO, 2026-12-26) `bat.rappel.erreur_ecartee` et `bat.rappel.erreur_liste`, ajoutés au tableau.
 - 028 : `bat.ri.aide`, `bat.ri.limite`, `bat.ri.arret_gonflee`, ajoutés au tableau.
+- 062 : `cal.decharge.proche`, ajouté au tableau.
 - 058 : `glossaire.types`, ajouté au tableau.
 
 **Pas au MVP, décidé par le porteur le 2026-12-25 (D31).** Proposition gardée pour plus tard : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». » Recommandation du PO du 2026-12-25 (choix B3), si le porteur accepte : pas au MVP. Le type de batterie est facultatif : le message manquerait souvent, et son absence pourrait rassurer à tort. S'il est fait un jour, seulement pour une batterie notée « Lipo ».
@@ -431,7 +445,7 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 - **Tension** : 3,7 V par élément (tension nominale d'une lipo). Gardée aussi pour les LiHV, par prudence. Li-ion : 3,6 V (041-14b). Ces 3,6 V servent au repli et au minimum du contrôle 5 ; côté maximum, le seuil du rouge est de 3,7 V pour tous les types, car une Li-ion pleine atteint 4,2 V comme une lipo.
 - **Type de batterie** [P] (ticket 041-14b) : `chimie`, facultatif sur la pièce batterie, donné par le fabricant ou le pilote. Absent ou inconnu : « je ne sais pas », calculs d'une lipo et remarque LiHV gardée ; jamais déduit du nom, de la capacité ou du C. Pour une Li-ion :
   - poussée et temps lus dans un tableau : mêmes chiffres, au mieux « approchée » (donc aussi poussée/poids), avec `cal.poussee.note_li_ion` et `cal.temps_vol.note_li_ion` après l'explication. Les essais sont faits à une tension que la Li-ion ne tient pas à fort courant. Poussée saisie et repli : sans note ;
-  - contrôle 8 : même seuil et même orange, texte `cal.decharge.insuffisante_li_ion` ;
+  - contrôle 8 : orange dès moins de 100 %, sans le palier du ticket 062, texte `cal.decharge.insuffisante_li_ion` ;
   - part utilisable de 80 %, rappels de stockage et règles des batteries du pilote : inchangés.
   - Les 3,0 V par élément ne servent qu'à comparer S à la plage en volts d'une pièce : jamais affichés, ni présentés comme une tension d'atterrissage.
 - **Pourquoi une droite et pas une loi en puissance 1,5** : la théorie (poussée ∝ vitesse², puissance ∝ vitesse³) suppose un rendement constant. Sur les tableaux T-Motor qui descendent à 20 % de gaz [F], la loi en puissance 1,5 donne un courant trop faible de 15 à 55 %, donc un temps trop long. La droite surestime le courant sur un moteur de 5 pouces (+ 33 à + 64 %) et tombe juste à ± 11 % environ sur un moteur de whoop.
