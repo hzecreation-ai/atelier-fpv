@@ -7,6 +7,7 @@ import { ouvrirDonnees } from '@/donnees/ouverture';
 import type { DelaiRappel } from '@/domaine/batteries/rappels';
 import { JOURS_AVANT_RAPPEL_STOCKAGE_MAX } from '@/domaine/parametres';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { Bouton } from '@/ui/composants/Bouton';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Compteur } from '@/ui/composants/Compteur';
 import { Ecran } from '@/ui/composants/Ecran';
@@ -68,7 +69,16 @@ function Reglage({ delai, onChange }: { delai: DelaiRappel; onChange: (delai: De
 
   return (
     <>
-      {delai.illisible && <DelaiNonRelu />}
+      {delai.illisible && (
+        <View style={styles.champ}>
+          <DelaiNonRelu />
+          <Bouton
+            variante="secondaire"
+            texte={t('bat.rappel.reglage.garder', { jours: delai.jours })}
+            onPress={() => void choisir(delai.jours)}
+          />
+        </View>
+      )}
       <View style={styles.champ}>
         <Compteur
           libelle={t('bat.rappel.reglage.delai')}
@@ -80,7 +90,7 @@ function Reglage({ delai, onChange }: { delai: DelaiRappel; onChange: (delai: De
           lectureMoins={t('bat.rappel.reglage.moins.a11y')}
           lecturePlus={t('bat.rappel.reglage.plus.a11y')}
         />
-        {echec && <MessageChamp texte={t('commun.erreur_enregistrement')} />}
+        {echec && <MessageChamp texte={t('bat.rappel.reglage.erreur_ecriture')} />}
       </View>
       <Texte>{t('bat.stockage.reglage.aide')}</Texte>
       <Texte>{t('bat.rappel.reglage.heure')}</Texte>

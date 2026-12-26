@@ -56,7 +56,7 @@ export function BoutonCharge({ batterie, ecrire, recharger }: Props) {
         notee = await noterCharge(await ouvrirDonnees(), batterie);
       } catch {
         dernier.current = -Infinity;
-        confirmer(t('commun.erreur_enregistrement'));
+        confirmer(t(batterie.chargee_depuis === null ? 'bat.charge.erreur' : 'bat.stockage.erreur'));
         return;
       }
       await recharger();

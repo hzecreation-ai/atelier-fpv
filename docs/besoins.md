@@ -343,6 +343,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 | `bat.numero.deja_pris` | sous le champ du numéro, sans bloquer | Tu as déjà une batterie {numero}. Avec deux numéros identiques, tu risques de les confondre. Numéro libre : {libre}. |
 | `bat.numero.deja_pris_retiree` | même endroit, si l'autre batterie est retirée | Une batterie retirée porte déjà le numéro {numero}. Tu peux le réutiliser : pense à enlever l'ancien QR code. |
 | `bat.fiche.charge_sans_date.aide` | fiche, sous « Chargée, date à vérifier », bonne ou à surveiller seulement | L'appli ne sait pas depuis quand : l'heure du téléphone a pu être fausse, ou la charge est très ancienne. Vérifie sa tension. Si elle est pleine et que tu ne voles pas bientôt, mets-la en stockage. |
+| `bat.rappel.erreur_ecartee` | fiche et « État », sous la consigne d'une gonflée ou d'une retirée, tant que la dernière mise à jour des rappels a échoué | Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas celle-ci sur le chargeur. L'appli réessaiera à sa prochaine ouverture. |
 | `bat.stockage.reglage.aide` | aide du réglage du délai | Une lipo laissée chargée plusieurs jours s'use plus vite et peut gonfler. L'appli te le rappelle après ce délai. |
 | `bat.stockage.marquer` | bouton | Marquer chargée |
 | `bat.stockage.marquee_stockage` | bouton | Mise en stockage |
@@ -354,7 +355,7 @@ Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote ex
 - 024a : `bat.illisible.texte`, ajouté au tableau.
 - 024b : `bat.etat.quitter_gonflee`, `bat.etat.a_ete_gonflee`, `bat.supprimer.question_gonflee`, puis (PO, 2026-12-26) `bat.etat.echec_gonflee`, `bat.fiche.charge_gonflee.aide`, `bat.supprimer.refusee_aide_gonflee`, ajoutés au tableau. `glossaire.batterie_gonflee` et les résumés `bat.scan.gonflee.resume` et `.retiree.resume` (`identite.md` §8) sont affichés. Le pilote expérimenté relit aussi le nouveau `bat.scan.retiree.resume`, et une question lui est posée : comment décharger une batterie gonflée encore chargée ? L'appli ne le dit pas, faute de source.
 - 025 : `bat.planche.decoupe`, ajouté au tableau ; reformulé par le PO le 2026-12-26, **à valider par le porteur**, qui avait validé la version d'avant.
-- 027 : `bat.fiche.charge_sans_date.aide`, ajouté au tableau.
+- 027 : `bat.fiche.charge_sans_date.aide`, puis (PO, 2026-12-26) `bat.rappel.erreur_ecartee`, ajoutés au tableau.
 - 028 : `bat.ri.aide`, `bat.ri.limite`, `bat.ri.arret_gonflee`.
 
 **Pas au MVP, décidé par le porteur le 2026-12-25 (D31).** Proposition gardée pour plus tard : si la tension au repos saisie après le vol est inférieure à 3,5 V par élément (lipo), afficher `bat.tension.basse` : « Tension au repos basse (moins de 3,5 V par élément) : la batterie a été trop vidée. Atterris un peu plus tôt la prochaine fois ; si ça se répète, passe-la en « À surveiller ». » Recommandation du PO du 2026-12-25 (choix B3), si le porteur accepte : pas au MVP. Le type de batterie est facultatif : le message manquerait souvent, et son absence pourrait rassurer à tort. S'il est fait un jour, seulement pour une batterie notée « Lipo ».

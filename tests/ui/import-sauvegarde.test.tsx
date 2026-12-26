@@ -721,7 +721,7 @@ describe('notifications au bilan', () => {
 
   it('batterie chargée, jamais demandées : la demande part de l’appui, puis les rappels sont refaits', async () => {
     permission.lireAutorisation.mockResolvedValue('a_demander');
-    permission.demanderAutorisation.mockResolvedValue('accordee');
+    permission.demanderAutorisation.mockImplementation(async () => void permission.lireAutorisation.mockResolvedValue('accordee'));
     await importer();
     expect(await screen.findByText(apres.notifications)).toBeTruthy();
     expect(permission.demanderAutorisation).not.toHaveBeenCalled();

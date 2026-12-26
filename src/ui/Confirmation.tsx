@@ -48,6 +48,11 @@ const ContexteSignal = createContext<(texte: string) => void>(() => {});
 /** `signaler(texte)` : ce qui n'a pas marché après coup. Attend la fin de la confirmation affichée. */
 export const useSignaler = () => use(ContexteSignal);
 
+const ContexteRetrait = createContext<(texte: string) => void>(() => {});
+
+/** `retirer(texte)` : retire ce qui a été signalé, affiché ou en attente ; l'écran le dit désormais lui-même. */
+export const useRetirerSignal = () => use(ContexteRetrait);
+
 const ContextePied = createContext<(hauteur: number) => void>(() => {});
 
 /** Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. */
@@ -71,6 +76,13 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const retirer = useCallback((texte: string) => {
+    setAffiche(({ message, attente }) => {
+      const reste: Affiche = { message, attente: attente === texte ? undefined : attente };
+      return message?.texte === texte ? suivant(reste) : reste;
+    });
+  }, []);
+
   const annuler = async (operation: Annulation) => {
     setAffiche(({ attente }) => ({ message: null, attente })); // un seul appui
     try {
@@ -86,7 +98,9 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
     <Contexte value={confirmer}>
       <View style={styles.tout}>
         <ContexteSignal value={signaler}>
-          <ContextePied value={setHauteurPied}>{children}</ContextePied>
+          <ContexteRetrait value={retirer}>
+            <ContextePied value={setHauteurPied}>{children}</ContextePied>
+          </ContexteRetrait>
         </ContexteSignal>
         {message && (
           <Bandeau

@@ -1,15 +1,15 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { JOURS_AVANT_RAPPEL_STOCKAGE } from '@/domaine/parametres';
-import type { Autorisation } from '@/rappels/autorisation';
 import { ESPACES } from '@/ui/theme';
 
 import { Icone } from '../composants/Icone';
 import { Lien } from '../composants/Lien';
 import { Texte } from '../composants/Texte';
-import { useAutorisation } from './useAutorisation';
+import { type AutorisationLue, useAutorisation } from './useAutorisation';
 import { useDelaiRappel } from './useDelaiRappel';
 
 function Avis({ texte }: { texte: string }) {
@@ -30,17 +30,17 @@ export function DelaiNonRelu() {
 }
 
 interface PropsCoupes {
-  autorisation: Autorisation | null;
+  autorisation: AutorisationLue | null;
   demander: () => Promise<void>;
 }
 
-/** « Rappels coupés », avec le seul bouton qui peut les rétablir : la question du téléphone, ou ses réglages. */
+/** « Rappels coupés », ou « non vérifiés » si le téléphone ne le dit pas, avec le seul bouton qui peut les rétablir : la question du téléphone, ou ses réglages. */
 export function RappelsCoupes({ autorisation, demander }: PropsCoupes) {
   const { t } = useTranslation();
   if (autorisation === null || autorisation === 'accordee') return null;
   return (
     <View>
-      <Avis texte={t('bat.rappel.refuse')} />
+      <Avis texte={t(autorisation === 'inconnue' ? 'bat.rappel.inconnu' : 'bat.rappel.refuse')} />
       {autorisation === 'a_demander' ? (
         <Lien bouton texte={t('bat.rappel.demande.oui')} onPress={() => void demander()} />
       ) : (
@@ -54,11 +54,18 @@ export function RappelsCoupes({ autorisation, demander }: PropsCoupes) {
 export function AvisRappels({ batteries }: { batteries: readonly BatterieAvecCycles[] }) {
   const rappels = useAutorisation();
   const { delai } = useDelaiRappel();
+  const { t } = useTranslation();
+  const router = useRouter();
   // Une retirée n'a pas de rappel. Une gonflée a le sien.
   const attendus = batteries.some(({ etat, chargee_depuis }) => etat !== 'retiree' && chargee_depuis !== null);
   return (
     <>
-      {typeof delai === 'object' && delai.illisible && <DelaiNonRelu />}
+      {typeof delai === 'object' && delai.illisible && (
+        <View>
+          <DelaiNonRelu />
+          <Lien bouton texte={t('bat.rappel.reglage.choisir')} onPress={() => router.push('/plus/rappel')} />
+        </View>
+      )}
       {attendus && <RappelsCoupes {...rappels} />}
     </>
   );

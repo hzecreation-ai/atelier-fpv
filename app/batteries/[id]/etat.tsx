@@ -22,6 +22,7 @@ import { LigneChoix } from '@/ui/composants/Ligne';
 import { ETATS, MentionChargee, MentionIllisible } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
+import { RappelsNonMisAJour } from '@/ui/rappels/RappelsNonMisAJour';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -209,11 +210,14 @@ function Consigne({ etat }: { etat: EtatBatterie }) {
   const cle = CONSIGNES[etat];
   if (cle === null) return null;
   return (
-    <View style={styles.consigne}>{etat === 'gonflee' ? <BlocEtat etat={etat} texte={t(cle)} /> : <Texte>{t(cle)}</Texte>}</View>
+    <View style={styles.consigne}>
+      {etat === 'gonflee' ? <BlocEtat etat={etat} texte={t(cle)} /> : <Texte>{t(cle)}</Texte>}
+      {(etat === 'gonflee' || etat === 'retiree') && <RappelsNonMisAJour />}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   illisible: { gap: ESPACES.esp2 },
-  consigne: { paddingTop: ESPACES.esp1, paddingBottom: ESPACES.esp3 },
+  consigne: { gap: ESPACES.esp3, paddingTop: ESPACES.esp1, paddingBottom: ESPACES.esp3 },
 });

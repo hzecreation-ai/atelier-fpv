@@ -36,13 +36,20 @@ const mockTelephone = {
   accepte: true,
   demandes: 0,
   enPanne: false,
+  /** Le téléphone garde les rappels qu'on lui demande d'annuler. */
+  refuseAnnuler: false,
+  /** Il ne dit pas si les notifications sont autorisées. */
+  autorisationIllisible: false,
   prevues: new Map<string, Prevue>(),
 };
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
   SchedulableTriggerInputTypes: { DATE: 'date' },
-  getPermissionsAsync: async () => ({ granted: mockTelephone.granted, canAskAgain: mockTelephone.canAskAgain }),
+  getPermissionsAsync: async () => {
+    if (mockTelephone.autorisationIllisible) throw new Error('téléphone');
+    return { granted: mockTelephone.granted, canAskAgain: mockTelephone.canAskAgain };
+  },
   requestPermissionsAsync: async () => {
     mockTelephone.demandes += 1;
     mockTelephone.granted = mockTelephone.accepte;
@@ -53,7 +60,10 @@ jest.mock('expo-notifications', () => ({
     if (mockTelephone.enPanne) throw new Error('téléphone');
     return [...mockTelephone.prevues.values()];
   },
-  cancelScheduledNotificationAsync: async (id: string) => void mockTelephone.prevues.delete(id),
+  cancelScheduledNotificationAsync: async (id: string) => {
+    if (mockTelephone.refuseAnnuler) throw new Error('téléphone');
+    mockTelephone.prevues.delete(id);
+  },
   scheduleNotificationAsync: async (prevue: Prevue) => void mockTelephone.prevues.set(prevue.identifier, prevue),
 }));
 
@@ -97,6 +107,7 @@ prechargerAppli('/batteries', '/batteries/x', '/batteries/x/etat', '/plus/rappel
 beforeEach(async () => {
   mockStockage.clear();
   Object.assign(mockTelephone, { granted: false, canAskAgain: true, canalCoupe: false, accepte: true, demandes: 0, enPanne: false });
+  Object.assign(mockTelephone, { refuseAnnuler: false, autorisationIllisible: false });
   mockTelephone.prevues.clear();
   donnees = await nouvelleBase({ vraieHeure: true });
   ecouteurs = [];
@@ -181,11 +192,22 @@ describe('bouton de charge', () => {
     await ouvrirEcran(`/batteries/${id}`);
     const panne = jest.spyOn(donnees.depots.batteries, 'marquerChargee').mockRejectedValue(new Error('panne'));
     await appuyer(stockage.marquer);
-    expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+    expect(await screen.findByText(bat.charge.erreur)).toBeTruthy();
+    expect(visible(bat.liste.chargee_aujourdhui)).toBe(false);
     panne.mockRestore();
     await appuyer(stockage.marquer);
     expect(await screen.findByText(bat.charge.notee)).toBeTruthy();
     expect(await chargeDe(id)).not.toBeNull();
+
+    passer(1000);
+    const panneStockage = jest.spyOn(donnees.depots.batteries, 'marquerEnStockage').mockRejectedValue(new Error('panne'));
+    await appuyer(stockage.marquee_stockage);
+    expect(await screen.findByText(stockage.erreur)).toBeTruthy();
+    expect(visible(bat.liste.chargee_aujourdhui)).toBe(true);
+    panneStockage.mockRestore();
+    await appuyer(stockage.marquee_stockage);
+    expect(await screen.findByText(stockage.note)).toBeTruthy();
+    expect(await chargeDe(id)).toBeNull();
   });
 
   it('téléphone muet : ni la confirmation ni « Mise en stockage » n’attendent les rappels', async () => {
@@ -234,16 +256,16 @@ describe('bouton de charge', () => {
     expect(await screen.findByText(rappel.erreur)).toBeTruthy();
   });
 
-  it.each([['a_surveiller', true], ['gonflee', false], ['retiree', false]] as const)('état %s, rappels en échec : dit, %s', async (etat, dit) => {
+  it('à surveiller, rappels en échec : dit dans le bandeau', async () => {
     const id = await creer(undefined, ilYA(1));
     await ouvrirEcran(`/batteries/${id}/etat`);
     await laisserFaire();
     mockTelephone.enPanne = true;
-    await fireEvent.press(await screen.findByRole('radio', { name: bat.etat[etat] }));
+    await fireEvent.press(await screen.findByRole('radio', { name: bat.etat.a_surveiller }));
     await laisserFaire();
-    expect((await donnees.depots.batteries.lire(id))!.etat).toBe(etat);
-    // Un bandeau cacherait la consigne d'une gonflée ou d'une retirée.
-    expect(visible(rappel.erreur)).toBe(dit);
+    expect((await donnees.depots.batteries.lire(id))!.etat).toBe('a_surveiller');
+    expect(visible(rappel.erreur)).toBe(true);
+    expect(visible(rappel.erreur_ecartee)).toBe(false);
   });
 
   it('« +1 », « Annuler », gonflée, suppression : les rappels suivent', async () => {
@@ -300,6 +322,120 @@ describe('bouton de charge', () => {
   });
 });
 
+describe('écartée, rappels non mis à jour : dit dans la page', () => {
+  beforeEach(() => void (mockTelephone.granted = true));
+  const consigne = (etat: 'gonflee' | 'retiree') => (etat === 'gonflee' ? bat.etat['gonflee.alerte'] : bat.scan.retiree.resume);
+  const choisirEtat = async (etat: EtatBatterie) => fireEvent.press(await screen.findByRole('radio', { name: bat.etat[etat] }));
+  const rangDe = (texte: string) => screen.getAllByText(/./).findIndex(({ props }) => enEspacesSimples(String(props.children)) === texte);
+
+  it.each([
+    ['gonflee', 'enPanne'],
+    ['gonflee', 'refuseAnnuler'],
+    ['retiree', 'enPanne'],
+    ['retiree', 'refuseAnnuler'],
+  ] as const)('%s, %s : sous la consigne de « État », puis dans la fiche ; part au retour réussi', async (etat, panne) => {
+    const id = await creer(undefined, ilYA(0));
+    await ouvrirEcran(`/batteries/${id}`);
+    await waitFor(() => expect(prevues('stockage')).toHaveLength(7));
+    mockTelephone[panne] = true;
+    await appuyer(/^État, /);
+    await choisirEtat(etat);
+    await screen.findByText(rappel.erreur_ecartee);
+    await laisserFaire();
+    expect(rangDe(rappel.erreur_ecartee)).toBe(rangDe(consigne(etat)) + 1);
+    expect(visible(rappel.erreur)).toBe(false);
+    // Le risque dit au pilote : ces rappels parlent encore de stockage.
+    expect(prevues('stockage')).toHaveLength(7);
+
+    await appuyer('B-07');
+    await laisserFaire();
+    const resume = rangDe(bat.scan[etat].resume);
+    expect(resume).toBeGreaterThanOrEqual(0);
+    expect(rangDe(rappel.erreur_ecartee)).toBeGreaterThan(resume);
+    expect(rangDe(rappel.erreur_ecartee)).toBeLessThan(rangDe('B-07'));
+    await act(async () => jest.advanceTimersByTime(10_000));
+    expect(visible(rappel.erreur_ecartee)).toBe(true);
+    expect(visible(rappel.erreur)).toBe(false);
+
+    mockTelephone[panne] = false;
+    await revenirDansLAppli();
+    await waitFor(() => expect(visible(rappel.erreur_ecartee)).toBe(false));
+    expect(prevues('stockage')).toHaveLength(0);
+  });
+
+  it.each(['gonflee', 'retiree'] as const)('%s, « Noter un vol déjà fait » puis « -1 » : la ligne, pas le bandeau', async (etat) => {
+    await ouvrirEcran(`/batteries/${await creer(etat, ilYA(1))}`);
+    await laisserFaire();
+    expect(visible(rappel.erreur_ecartee)).toBe(false);
+    for (const geste of [bat.fiche.vol_deja_fait, /^Retirer un cycle/]) {
+      mockTelephone.enPanne = true;
+      await appuyer(geste);
+      expect(await screen.findByText(rappel.erreur_ecartee)).toBeTruthy();
+      await laisserFaire();
+      await act(async () => jest.advanceTimersByTime(6100));
+      expect(visible(rappel.erreur)).toBe(false);
+      mockTelephone.enPanne = false;
+      await revenirDansLAppli();
+      await waitFor(() => expect(visible(rappel.erreur_ecartee)).toBe(false));
+    }
+  });
+
+  it('« +1 cycle » en échec juste avant « Gonflée » : son bandeau, affiché ou en attente, laisse la place à la ligne', async () => {
+    for (const attente of [true, false]) {
+      mockTelephone.enPanne = false;
+      const ecran = await ouvrirEcran(`/batteries/${await creer(undefined, ilYA(1))}`);
+      await laisserFaire();
+      mockTelephone.enPanne = true;
+      await appuyer(PLUS);
+      await screen.findByText(/^Cycle 1 noté/);
+      await laisserFaire();
+      if (!attente) {
+        await act(async () => jest.advanceTimersByTime(6100));
+        await screen.findByText(rappel.erreur);
+      }
+      await appuyer(/^État, /);
+      await choisirEtat('gonflee');
+      await screen.findByText(rappel.erreur_ecartee);
+      await laisserFaire();
+      expect(visible(rappel.erreur)).toBe(false);
+      await act(async () => jest.advanceTimersByTime(6100));
+      expect(visible(rappel.erreur)).toBe(false);
+      await ecran.unmount();
+    }
+  });
+
+  it('gonflée, puis retour à la liste avant l’échec : pas de bandeau, la fiche le dit à sa réouverture', async () => {
+    await ouvrirEcran(`/batteries/${await creer(undefined, ilYA(1))}`);
+    await laisserFaire();
+    const notifications = jest.requireMock<{ getAllScheduledNotificationsAsync: () => Promise<unknown> }>('expo-notifications');
+    let echouer = (_: Error) => {};
+    const lent = jest.spyOn(notifications, 'getAllScheduledNotificationsAsync').mockReturnValue(new Promise((_, rejeter) => void (echouer = rejeter)));
+    await appuyer(/^État, /);
+    await choisirEtat('gonflee');
+    await screen.findByText(bat.etat['gonflee.alerte']);
+    await appuyer('B-07');
+    await appuyer(bat.liste.titre);
+    await laisserFaire();
+    await act(async () => echouer(new Error('téléphone')));
+    lent.mockRestore();
+    await laisserFaire();
+    expect(visible(rappel.erreur)).toBe(false);
+    await fireEvent.press(await screen.findByLabelText(/B-07, /));
+    expect(await screen.findByText(rappel.erreur_ecartee)).toBeTruthy();
+  });
+
+  it('gonflée supprimée, rappels en échec : la fiche se ferme, le bandeau le dit dans la liste', async () => {
+    await ouvrirEcran(`/batteries/${await creer('gonflee')}`);
+    await laisserFaire();
+    mockTelephone.enPanne = true;
+    await appuyer(bat.fiche['menu.a11y']);
+    await appuyer(bat.supprimer);
+    const oui = await screen.findAllByRole('button', { name: bat.supprimer });
+    await fireEvent.press(oui.at(-1)!);
+    expect(await screen.findByText(rappel.erreur)).toBeTruthy();
+  });
+});
+
 describe('première charge', () => {
   const chargerUneBatterie = async () => {
     const id = await creer();
@@ -312,6 +448,7 @@ describe('première charge', () => {
     await donnees.depots.reglages.ecrire('jours_rappel_stockage', '1');
     const { id } = await chargerUneBatterie();
     expect(await screen.findByText(rappel['demande.titre'])).toBeTruthy();
+    passer(1000);
     expect(visible(rappel['demande.texte_one'].replace('{{jours}}', '1'))).toBe(true);
     expect(await chargeDe(id)).not.toBeNull();
     expect(mockTelephone.demandes).toBe(0);
@@ -327,6 +464,7 @@ describe('première charge', () => {
     mockTelephone.accepte = false;
     const { id, ecran } = await chargerUneBatterie();
     await screen.findByText(rappel['demande.titre']);
+    passer(1000);
     if (choix === 'plus_tard') await appuyer(rappel['demande.non']);
     if (choix === 'refus') await appuyer(rappel['demande.oui']);
     await laisserFaire();
@@ -362,15 +500,32 @@ describe('première charge', () => {
     expect(mockTelephone.demandes).toBe(0);
   });
 
+  it.each(['demande.oui', 'demande.non'] as const)('« %s » : sans effet pendant la première seconde', async (cle) => {
+    await chargerUneBatterie();
+    await screen.findByText(rappel['demande.titre']);
+    passer(900);
+    await appuyer(rappel[cle]);
+    await laisserFaire();
+    expect(visible(rappel['demande.titre'])).toBe(true);
+    expect(mockTelephone.demandes).toBe(0);
+    passer(100);
+    await appuyer(rappel[cle]);
+    await laisserFaire();
+    expect(visible(rappel['demande.titre'])).toBe(false);
+    expect(mockTelephone.demandes).toBe(cle === 'demande.oui' ? 1 : 0);
+  });
+
   it('la question échoue : la charge reste, l’échec est dit', async () => {
     const { id } = await chargerUneBatterie();
     await screen.findByText(rappel['demande.titre']);
+    passer(1000);
     const notifications = jest.requireMock<{ requestPermissionsAsync: () => Promise<unknown> }>('expo-notifications');
     jest.spyOn(notifications, 'requestPermissionsAsync').mockRejectedValue(new Error('téléphone'));
     await appuyer(rappel['demande.oui']);
     await laisserFaire();
     await act(async () => jest.advanceTimersByTime(6100));
-    expect(await screen.findByText(rappel.erreur)).toBeTruthy();
+    expect(await screen.findByText(rappel['demande.erreur'])).toBeTruthy();
+    expect(visible(rappel.erreur)).toBe(false);
     expect(await chargeDe(id)).not.toBeNull();
   });
 });
@@ -436,6 +591,80 @@ describe('« Rappels coupés » dans la liste', () => {
     await revenirDansLAppli();
     await waitFor(() => expect(visible(rappel.refuse)).toBe(false));
     await waitFor(() => expect(prevues('stockage')).toHaveLength(7));
+  });
+
+  it('autorisation illisible : « non vérifiés », puis ce que dit la lecture suivante', async () => {
+    mockTelephone.autorisationIllisible = true;
+    await creer(undefined, ilYA(1));
+    const reglages = jest.spyOn(Linking, 'openSettings').mockClear().mockResolvedValue();
+    await ouvrirListe();
+    expect(await screen.findByText(rappel.inconnu)).toBeTruthy();
+    expect(visible(rappel.refuse)).toBe(false);
+    await appuyer(commun.ouvrir_reglages);
+    expect(reglages).toHaveBeenCalledTimes(1);
+    mockTelephone.autorisationIllisible = false;
+    await revenirDansLAppli();
+    expect(await screen.findByText(rappel.refuse)).toBeTruthy();
+    expect(visible(rappel.inconnu)).toBe(false);
+    // Une lecture réussie ne vaut plus après un échec.
+    mockTelephone.granted = true;
+    await revenirDansLAppli();
+    await waitFor(() => expect(visible(rappel.refuse)).toBe(false));
+    mockTelephone.autorisationIllisible = true;
+    await revenirDansLAppli();
+    expect(await screen.findByText(rappel.inconnu)).toBeTruthy();
+  });
+
+  it.each(['liste', 'réglage'])('autorisation en cours de lecture, %s : rien', async (ecran) => {
+    const notifications = jest.requireMock<{ getPermissionsAsync: () => Promise<unknown> }>('expo-notifications');
+    await creer(undefined, ilYA(1));
+    const muet = jest.spyOn(notifications, 'getPermissionsAsync').mockReturnValue(new Promise(() => {}));
+    // Une seule ouverture : une seconde perdrait la minuterie qui libère la file des rappels.
+    await ouvrirEcran(ecran === 'liste' ? '/batteries' : '/plus/rappel');
+    expect(await screen.findByText(ecran === 'liste' ? 'B-07' : rappel['reglage.heure'])).toBeTruthy();
+    await laisserFaire();
+    expect(visible(rappel.inconnu) || visible(rappel.refuse)).toBe(false);
+    muet.mockRestore();
+    await act(async () => jest.advanceTimersByTime(31_000));
+    await laisserFaire();
+  });
+
+  it('autorisation illisible, aucune batterie chargée : rien dans la liste', async () => {
+    mockTelephone.autorisationIllisible = true;
+    await creer();
+    await ouvrirListe();
+    expect(visible(rappel.inconnu)).toBe(false);
+  });
+
+  it('délai non relu : « Choisir le délai », puis « Garder 2 jours » ; l’avis part des deux écrans', async () => {
+    mockTelephone.granted = true;
+    await donnees.depots.reglages.ecrire('jours_rappel_stockage', 'abc');
+    await creer();
+    await ouvrirListe();
+    const NON_RELU = rappel['reglage.illisible'].replace('{{jours}}', '2');
+    const GARDER = rappel['reglage.garder'].replace('{{jours}}', '2');
+    const lien = await bouton(rappel['reglage.choisir']);
+    expect(styleDe(lien).minHeight).toBeGreaterThanOrEqual(48);
+    await fireEvent.press(lien);
+    const garder = await bouton(GARDER);
+    expect(styleDe(garder).minHeight).toBeGreaterThanOrEqual(48);
+    expect(await delaiEnBase()).toBe('abc');
+
+    const panne = jest.spyOn(donnees.depots.reglages, 'ecrire').mockRejectedValue(new Error('panne'));
+    await fireEvent.press(garder);
+    expect(await screen.findByText(rappel['reglage.erreur_ecriture'])).toBeTruthy();
+    expect(visible(NON_RELU)).toBe(true);
+    expect(await delaiEnBase()).toBe('abc');
+    panne.mockRestore();
+
+    await appuyer(GARDER);
+    await laisserFaire();
+    expect(await delaiEnBase()).toBe('2');
+    expect(visible(NON_RELU)).toBe(false);
+    expect(screen.queryByRole('button', { name: GARDER })).toBeNull();
+    await fireEvent.press(screen.getByRole('tab', { name: fr.onglets.batteries }));
+    await laisserFaire();
+    expect(screen.queryByRole('button', { name: rappel['reglage.choisir'] })).toBeNull();
   });
 
   it('délai non relu : dit en tête, même sans batterie chargée', async () => {
@@ -504,12 +733,12 @@ describe('réglage du délai', () => {
     await attendre('4 jours');
     const panne = jest.spyOn(donnees.depots.reglages, 'ecrire').mockRejectedValue(new Error('panne'));
     await fireEvent.press(plus());
-    expect(await attendre(commun.erreur_enregistrement)).toBeTruthy();
+    expect(await attendre(rappel['reglage.erreur_ecriture'])).toBeTruthy();
     expect(visible('4 jours')).toBe(true);
     panne.mockRestore();
     await fireEvent.press(plus());
     await attendre('5 jours');
-    expect(visible(commun.erreur_enregistrement)).toBe(false);
+    expect(visible(rappel['reglage.erreur_ecriture'])).toBe(false);
     await laisserFaire();
     expect(await delaiEnBase()).toBe('5');
   });

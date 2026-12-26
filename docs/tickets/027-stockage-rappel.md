@@ -27,10 +27,11 @@ Références : maquette §6 et §8 ; planche, partie « Chargée, stockage et ra
 - **Un seul bouton de charge**, qui change de sens au même endroit : un deuxième appui dans la seconde est ignoré, et chaque appui est confirmé par un message.
 - **Enregistrer d'abord**, demander l'autorisation ensuite, à la première charge seulement.
 - **Le choix du pilote n'est jamais perdu en silence** :
-  - délai non enregistré : l'ancienne valeur revient, avec `commun.erreur_enregistrement` ;
-  - délai enregistré mais illisible ou hors de 1 à 7 : 2 jours, et `bat.rappel.reglage.illisible` dans le réglage et en tête de liste jusqu'au nouveau choix. L'appli n'écrit pas 2 à sa place ;
+  - délai non enregistré : l'ancienne valeur revient, avec `bat.rappel.reglage.erreur_ecriture` ; charge ou stockage : `bat.charge.erreur`, `bat.stockage.erreur` ;
+  - délai enregistré mais illisible ou hors de 1 à 7 : 2 jours, et `bat.rappel.reglage.illisible` dans le réglage et en tête de liste jusqu'au nouveau choix, avec « Choisir le délai » et « Garder 2 jours ». L'appli n'écrit pas 2 à sa place ;
   - délai jamais réglé : 2 jours, sans message ;
-  - marquage ou délai enregistré mais replanification en échec : `bat.rappel.erreur`, rien n'est défait ;
+  - marquage ou délai enregistré mais replanification en échec : `bat.rappel.erreur`, rien n'est défait. Gonflée ou retirée : `bat.rappel.erreur_ecartee` dans la page, sans bandeau, tant que la dernière mise à jour a échoué ;
+  - autorisation illisible : `bat.rappel.inconnu`, jamais un silence ;
   - marquer un lot ne change pas la date d'une batterie déjà chargée.
 - **Rappels coupés** : dit dans la liste tant qu'une batterie bonne, à surveiller ou gonflée est chargée, que le pilote ait refusé ou choisi « Plus tard ».
 - **Canal de notifications Android** : un seul pour les rappels de stockage et de batterie gonflée, nommé **« Rappels batteries »** dans les réglages du téléphone (`bat.rappel.canal`, PO, 2026-12-25). Le rappel de sauvegarde (032) aura le sien. Le pilote peut couper ce canal seul : l'appli reste alors « autorisée », mais plus aucun rappel n'arrive. Un canal coupé compte donc comme « Rappels coupés ».
@@ -74,6 +75,12 @@ Besoins §6.6 (`bat.stockage.*`, `bat.gonflee.notif.*`, `glossaire.tension_stock
 - [x] Échec d'écriture du délai : ancienne valeur et message. Échec de la replanification : le délai ou la charge reste, `bat.rappel.erreur`.
 - [x] Charge de 61 jours : l'aide est là pour une bonne, absente pour une gonflée et une retirée.
 - [x] « +1 », « -1 » (026), changement d'état et suppression (024) replanifient.
+- [x] Réponses du PO du 2026-12-26 :
+  - [x] Écartée, lecture en panne ou annulation refusée : ligne sous la consigne dans « État », puis dans la fiche, sans bandeau. Elle part après une mise à jour réussie, et plus aucun rappel de stockage ne compte la batterie. De même après « Noter un vol déjà fait » et « -1 ».
+  - [x] Charge, stockage, délai et question du téléphone en échec : leur propre texte.
+  - [x] Base à « abc » : « Garder 2 jours » écrit 2, l'avis part des deux écrans ; en échec, il reste.
+  - [x] Boutons du panneau sans effet pendant la première seconde.
+  - [x] Autorisation illisible : « Rappels non vérifiés » ; lecture en cours : rien.
 - [x] Bonne et gonflée chargées le même jour : deux notifications, textes exacts du §6.6.
 
 ### 027c, vérifiés par des tests
@@ -111,15 +118,13 @@ Règles et heures des rappels (010, 037), délai par batterie ou par type, rappe
 Comment tester : `npm test -- charge-rappels`.
 
 ### Points d'attention pour la revue
-- **Gonflée ou retirée, rappels en échec : rien n'est dit.** Un bandeau cacherait la consigne de sécurité (complément 3 du PO au 026). La prochaine ouverture réessaie. Écart avec « `bat.rappel.erreur` » des règles ci-dessus, à confirmer par le PO.
+- **Gonflée ou retirée, rappels en échec** : `RappelsNonMisAJour` suit la dernière issue, gardée par `src/rappels`. Tant qu'elle est en place, le bandeau du même échec ne s'affiche pas ; un bandeau déjà affiché ou en attente (« +1 cycle » juste avant) est retiré. Une suppression le garde : la fiche se ferme.
+- Une nouvelle lecture de l'autorisation garde la réponse d'avant à l'écran jusqu'à la suivante. Au bilan d'import, une autorisation illisible ne dit rien, comme avant.
 - `Compteur` accepte une valeur avec son unité ; en police agrandie elle passe au-dessus des boutons. Le formulaire de batterie ne change pas.
 - L'aide « date à vérifier » passe sous les boutons en police agrandie, pour garder « +1 cycle » à l'écran.
 
-### Au PO
-- `bat.rappel.reglage.erreur`, texte proposé : « Impossible de lire ton délai de rappel. Réessaie. »
-- Délai non enregistré : `commun.erreur_enregistrement` dit « Tes saisies sont toujours là », alors que l'ancien délai revient.
-- Délai non relu, dit dans la liste : pas de lien vers le réglage. Garder 2 jours demande deux appuis (3, puis 2).
-- « Plus tard » est un bouton secondaire, pas un lien.
+### Au porteur
+Ajouter « si elle n'est pas gonflée » aux six textes du rappel de stockage ? Recommandé par le PO. Rien n'est changé en attendant son accord.
 
 ### Limite d'Expo Go
 L'autorisation et les réglages ouverts sont ceux d'Expo Go, pas de l'appli. Le nom et l'importance du canal « Rappels batteries » se vérifient sur une version installable.

@@ -14,8 +14,7 @@ export async function lireAutorisation(): Promise<Autorisation> {
   return !granted && canAskAgain ? 'a_demander' : 'bloquee';
 }
 
-/** Affiche la demande du téléphone, puis rend l'autorisation obtenue. */
-export async function demanderAutorisation(): Promise<Autorisation> {
+/** Affiche la demande du téléphone. L'autorisation obtenue est à relire ensuite. */
+export async function demanderAutorisation(): Promise<void> {
   await requestPermissionsAsync();
-  return lireAutorisation();
 }

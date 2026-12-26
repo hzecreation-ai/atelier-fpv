@@ -55,7 +55,7 @@ const livres = [
   ...aplatir(fr.bat.lot, 'bat.lot'),
   ...aplatir(fr.bat.rappel, 'bat.rappel'),
   ...aplatir(fr.bat.charge, 'bat.charge'),
-  ...aplatir({ note: fr.bat.stockage.note }, 'bat.stockage'),
+  ...aplatir({ note: fr.bat.stockage.note, erreur: fr.bat.stockage.erreur }, 'bat.stockage'),
   ...aplatir(fr.bat.planche, 'bat.planche'),
   ...aplatir(fr.bat.illisible, 'bat.illisible'),
   ...aplatir({ ...lecture, 'menu.a11y': fr.bat.liste['menu.a11y'] }, 'bat.liste'),

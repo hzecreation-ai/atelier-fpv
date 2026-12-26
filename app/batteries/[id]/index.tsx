@@ -32,6 +32,7 @@ import { MentionChargee, MentionEtat } from '@/ui/composants/MentionEtat';
 import { MessageChamp } from '@/ui/composants/MessageChamp';
 import { Texte } from '@/ui/composants/Texte';
 import { effacerBrouillonBatterie } from '@/ui/brouillon';
+import { RappelsNonMisAJour } from '@/ui/rappels/RappelsNonMisAJour';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
@@ -122,7 +123,7 @@ export default function FicheBatterie() {
       () => {
         if (refusee) return false;
         effacerBrouillonBatterie(id);
-        suivreRappels();
+        suivreRappels('bandeau');
         if (encoreOuvert()) router.dismissTo(LISTE_BATTERIES);
       },
     );
@@ -255,6 +256,7 @@ function Contenu({ batterie, maintenant, perte, onAjouterCycle, onRetirerCycle, 
         </BlocEtat>
       )}
       {etat === 'retiree' && <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.retiree.resume')} />}
+      {aEcarter && <RappelsNonMisAJour />}
       {perte !== undefined && <Texte>{perte}</Texte>}
       <View style={styles.entete}>
         <View style={[styles.identite, agrandie && styles.empile]}>

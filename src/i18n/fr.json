@@ -459,10 +459,12 @@
       },
       "marquer": "Marquer chargée",
       "marquee_stockage": "Mise en stockage",
-      "note": "Batterie notée en stockage"
+      "note": "Batterie notée en stockage",
+      "erreur": "La mise en stockage n'a pas été notée. Réessaie."
     },
     "charge": {
-      "notee": "Batterie notée chargée"
+      "notee": "Batterie notée chargée",
+      "erreur": "La charge n'a pas été notée. Réessaie."
     },
     "rappel": {
       "canal": "Rappels batteries",
@@ -472,8 +474,13 @@
       "demande.oui": "Autoriser les rappels",
       "demande.non": "Plus tard",
       "refuse": "Rappels coupés : les notifications de l'appli ne sont pas autorisées.",
-      "erreur": "C'est enregistré, mais les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture.",
+      "erreur": "Les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture.",
+      "erreur_ecartee": "Les rappels n'ont pas pu être mis à jour. Si une notification parle de mettre une batterie en stockage, ne remets pas celle-ci sur le chargeur. L'appli réessaiera à sa prochaine ouverture.",
+      "demande.erreur": "L'autorisation n'a pas pu être demandée. Réessaie depuis la liste de tes batteries.",
+      "inconnu": "Rappels non vérifiés : l'appli n'arrive pas à savoir si les notifications sont autorisées.",
       "reglage": "Rappel de stockage",
+      "reglage.choisir": "Choisir le délai",
+      "reglage.garder": "Garder {{jours}} jours",
       "reglage.illisible": "Ton délai de rappel n'a pas pu être relu. En attendant, l'appli compte {{jours}} jours : choisis-le à nouveau.",
       "reglage.delai": "Me le rappeler après",
       "reglage.jours_one": "{{n}} jour",
@@ -481,7 +488,8 @@
       "reglage.moins.a11y": "Un jour de moins",
       "reglage.plus.a11y": "Un jour de plus",
       "reglage.heure": "Le rappel est prévu entre 18 h et 21 h. Le téléphone peut le retarder.",
-      "reglage.erreur": "Impossible de lire ton délai de rappel. Réessaie."
+      "reglage.erreur": "Impossible de lire ton délai de rappel. Réessaie.",
+      "reglage.erreur_ecriture": "Ton délai n'a pas été enregistré. Réessaie."
     },
     "gonflee": {
       "notif": {

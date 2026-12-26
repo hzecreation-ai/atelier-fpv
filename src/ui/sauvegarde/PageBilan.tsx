@@ -57,7 +57,7 @@ function Batteries({ lignes }: { lignes: LigneBatterie[] }) {
 function Notifications() {
   const { t } = useTranslation();
   const { autorisation, demander } = useAutorisation();
-  if (autorisation === null || autorisation === 'accordee') return null;
+  if (autorisation === null || autorisation === 'accordee' || autorisation === 'inconnue') return null;
   return (
     <>
       <Texte>{t('sauvegarde.apres.notifications')}</Texte>
