@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : SAV-3
 - Dépend de : 031, 027
-- Statut : en revue
+- Statut : à corriger (I1 de la revue + QA)
 
 ## But
 Penser à sauvegarder une fois par mois, sans être harcelé.
@@ -47,7 +47,7 @@ Références : `docs/design/maquettes-031-033.md` §6.1, §7.3 et §9 ; ADR 0008
 - [x] Notifications refusées : réglage gardé, `sauvegarde.rappel.refuse`, « À refaire » à l'échéance. Autorisées ensuite dans les réglages du téléphone : l'écran suit au retour dans l'appli.
 - [x] Aucune demande d'autorisation au lancement ni à l'ouverture de l'écran.
 - [x] Replanifier ce rappel laisse ceux des batteries identiques, et inversement.
-- [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
 - [ ] Une notification avancée pour l'essai arrive, appli fermée ; touchée, elle ouvre l'écran Sauvegarde.
@@ -89,3 +89,30 @@ Sauvegarde automatique, autre fréquence, choix de l'heure, relance quotidienne,
 1. Notifications bloquées : « Quand il sera temps, l'onglet Plus te le dira. », juste pour « À faire » comme pour « À refaire ».
 2. `bat.rappel.inconnu` et `commun.erreur_enregistrement` : gardés.
 3. Question du téléphone impossible à poser, depuis l'écran Sauvegarde : `sauvegarde.rappel.demande_erreur`, « L'autorisation n'a pas pu être demandée. Réessaie. » Le texte des batteries ne change pas.
+
+## Revue + QA (2026-12-26) : rouge
+Un seul point à corriger ; le reste est vert.
+
+### Important
+- **I1. Fonction cachée de nouveau : les rappels déjà posés restent**, et sonnent jusqu'à un an. Touchés, ils n'ouvrent pas l'écran Sauvegarde, qui est caché ; le pilote ne peut plus choisir « Jamais ». Cause : `replanifierRappelSauvegarde` (`src/rappels/sauvegarde.ts`) ne fait rien quand la fonction est cachée. Attendu : retirer ses seuls rappels, sans créer le canal ni rien demander. Test prêt dans `tests/ui/rappel-sauvegarde.test.tsx`, marqué `it.failing` : remettre `it` avec la correction.
+
+### Mineur, accepté
+- **Rappel touché pendant une saisie** : elle est gardée. Deux retours du téléphone la ramènent, car le premier passe par l'onglet Batteries, même si le pilote était ailleurs. **Un de plus** que pour un rappel de stockage (un seul retour) ; ce n'est donc pas « pareil ». C'est le retour habituel des onglets de l'appli.
+- **« Jamais » puis « Tous les mois »**, échéance passée : le rappel revient au prochain 18 h, sans attendre 30 jours. C'est un choix du pilote, et la date affichée le dit.
+- **Onglets coupés à 320 en police × 2** : ancien (012), vu seulement dans un navigateur. BUG-031 ouvert, à confirmer sur le Galaxy.
+
+### Vérifié
+- **Rappels de batterie intacts** : 700 vies de l'appli tirées au hasard, avec refus, silences et retards. Chaque sorte fait les mêmes écritures, aux mêmes instants, que si l'autre n'existait pas. `attente.ts` reprend l'ancien code sans changement de comportement.
+- **Dates** : échéance, changements d'heure, date future ou illisible, « À faire » et « À refaire », « Jamais » après redémarrage, import complet et incomplet. Ouvertures au hasard pendant un an, 700 fois : toujours 30 jours entre deux rappels.
+- **Nombre** : 26 avec 200 batteries.
+- **Autorisation** : demandée seulement par le bouton.
+- **Tests d'écran** rejoués à 12 dates et heures de départ, dont 17 h 59, 18 h 01, minuit et les jours de changement d'heure.
+- **Choix à relire** et textes du 6661a62 : d'accord. Les planches montrent encore l'ancien texte des notifications bloquées.
+- **Contre-épreuve** : 18 défauts introduits, 17 détectés. Le dernier ne change rien pour le pilote : le retour passe déjà par Batteries.
+- **Suite complète** : 228 suites, 8 814 tests verts, dont le test I1 qui échoue comme prévu. Types, lint sans cache, expo-doctor et export Android + iOS réussis.
+
+### Fait pendant la passe
+`tests/rappels/sauvegarde-revue.test.ts`, deux tests d'écran (autorisation, I1), un commentaire de test faux corrigé, BUG-031, `docs/tests.md`.
+
+### Non vérifié
+**Non vérifié sur appareil** : les quatre essais Galaxy, l'affichage réel des notifications, les deux canaux Android, l'iPhone et le lecteur d'écran.

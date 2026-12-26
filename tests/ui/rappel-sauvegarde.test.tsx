@@ -352,7 +352,7 @@ describe('rappel touché', () => {
     await toucher(reponse());
     await titre(rappel.titre);
     expect(adresse()).toBe(ADRESSE);
-    // Le retour repasse par l'onglet d'où il vient, comme pour un rappel de batterie.
+    // Le retour passe d'abord par le premier onglet, Batteries : un appui de plus que pour un rappel de stockage.
     await retourTelephone();
     expect(adresse()).toBe('/batteries');
     await retourTelephone();
@@ -377,7 +377,36 @@ describe('rappel touché', () => {
   });
 });
 
+it('autorisation : ni le lancement, ni le réglage, ni un retour, ni un rappel touché ne la demande', async () => {
+  mockTelephone.permission = { granted: false, canAskAgain: true };
+  await creerQuad(100);
+  await ouvrirEcran('/plus');
+  await laisserFaire();
+  await appuyer(new RegExp(`^${textes.titre}`));
+  for (const nom of [rappel.jamais, rappel.mensuel]) {
+    await fireEvent.press(await choix(nom));
+    await laisserFaire();
+  }
+  await revenir();
+  await toucher(reponse());
+  await toucher(reponse('stockage'));
+  expect(mockTelephone.demandes).toBe(0);
+});
+
 describe('version diffusée', () => {
+  // Revue du 032 : les rappels déjà posés sonnent encore jusqu'à un an. Remettre `it` avec la correction.
+  it.failing('fonction cachée de nouveau : ses rappels déjà posés sont retirés', async () => {
+    await creerQuad(100);
+    await ouvrirEcran('/plus');
+    await laisserFaire();
+    const avant = siens().length;
+    await screen.unmount();
+    simulerVersionDiffusee('calculateur', 'batteries');
+    await ouvrirEcran('/plus');
+    await laisserFaire();
+    expect([avant, siens().length]).toEqual([12, 0]);
+  });
+
   it.each([[[]], [['batteries']]] as const)('fonction cachée, visibles %j : rien planifié, rien montré, rappel laissé au téléphone', async (visibles) => {
     simulerVersionDiffusee('calculateur', ...visibles);
     await creerQuad(100);
