@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`
-- Statut : **premier lot : revue + QA verte après corrections** (2026-12-26) : batteries, VTX et tailles des pièces déjà présentes. **Second lot en attente de lecture des sites** : hélices et châssis — **Non vérifié sur appareil**
+- Statut : **premier lot terminé** (2026-12-26), revue + QA verte ; hélices et châssis restent à faire. — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
