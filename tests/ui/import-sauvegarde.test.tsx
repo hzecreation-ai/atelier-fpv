@@ -579,6 +579,16 @@ describe('import', () => {
     expect(await screen.findByText(/^Dernière sauvegarde : 25\s+décembre\s+2026/)).toBeTruthy();
   });
 
+  // Revue du 024b, i1 : à réactiver avec la correction.
+  it.failing('réussi : les brouillons de batterie sont effacés aussi (ADR 0013)', async () => {
+    mockStockage.set('brouillon.batterie.ajout', 'x').set('brouillon.batterie.id-16', 'x');
+    choisira();
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect([...mockStockage]).toEqual([]);
+  });
+
   it('en panne au milieu : base et brouillons d’avant ; « Réessayer » reprend le même fichier', async () => {
     await telephoneRempli();
     const avant = await contenuBase();

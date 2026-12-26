@@ -485,3 +485,97 @@ describe('supprimer', () => {
     expect(await lire(id)).not.toBeNull();
   });
 });
+
+describe('revue : appuis rapides, pannes et brouillon', () => {
+  const evenements = async (id: string) => (await donnees.depots.batteries.listerEvenements(id)).map((e) => e.valeur);
+
+  it('« Gonflée » puis « Bonne » dans la foulée : elle reste gonflée', async () => {
+    const id = await creer();
+    await ouvrirEtat(id);
+    const [gonflee, bonne] = [await radio('gonflee'), await radio('bonne')];
+    await act(async () => {
+      gonflee.props.onClick();
+      bonne.props.onClick();
+      gonflee.props.onClick();
+    });
+    expect(await screen.findByText(ALERTE)).toBeTruthy();
+    expect(await evenements(id)).toEqual(['gonflee']);
+  });
+
+  it('double appui sur « Bonne » d’une gonflée : une question, rien d’écrit avant la réponse, puis un seul changement', async () => {
+    const id = await creer(['gonflee']);
+    await ouvrirEtat(id);
+    const bonne = await radio('bonne');
+    await act(async () => {
+      bonne.props.onClick();
+      bonne.props.onClick();
+    });
+    expect(await screen.findAllByText(QUITTER)).toHaveLength(1);
+    expect(await evenements(id)).toEqual(['gonflee']);
+    const corriger = screen.getByRole('button', { name: bat.etat.changer });
+    await act(async () => {
+      corriger.props.onClick();
+      corriger.props.onClick();
+    });
+    await waitFor(() => expect(screen.queryByText(ALERTE)).toBeNull());
+    expect(await evenements(id)).toEqual(['gonflee', 'bonne']);
+  });
+
+  it('panne au milieu de l’écriture : ni l’état ni l’historique ne changent, à l’écran comme en base', async () => {
+    const id = await creer(['gonflee']);
+    await donnees.base.executerScript(
+      "CREATE TRIGGER panne BEFORE INSERT ON evenement_batterie BEGIN SELECT RAISE(ABORT, 'panne'); END",
+    );
+    await ouvrirEtat(id);
+    await choisir('retiree');
+    expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+    expect(await radio('gonflee')).toBeChecked();
+    expect(screen.getByText(ALERTE)).toBeTruthy();
+    expect((await lire(id))?.etat).toBe('gonflee');
+    expect(replanifier).not.toHaveBeenCalled();
+  });
+
+  it('double appui sur « Supprimer » d’une batterie avec un cycle : le refus reste affiché', async () => {
+    const id = await creer();
+    await ajouterCycle(id);
+    await ouvrirFiche(id);
+    await appuyer(bat.fiche['menu.a11y']);
+    await appuyer(bat.supprimer);
+    const supprimer = await screen.findByRole('button', { name: bat.supprimer });
+    await act(async () => {
+      supprimer.props.onClick();
+      supprimer.props.onClick();
+    });
+    expect(await screen.findByText(bat['supprimer.refusee'])).toBeTruthy();
+    expect(await lire(id)).not.toBeNull();
+  });
+
+  it('deux batteries : chacune son brouillon', async () => {
+    const [une, autre] = [await creer(), await creer([], { numero: 'B-04', code: 'CODEBBBB' })];
+    const premiere = await ouvrirModifier(une);
+    await taper(bat.ajout.numero, 'B-30');
+    await changerEtatAppli('background');
+    await premiere.unmount();
+    const seconde = await ouvrirModifier(autre);
+    expect(screen.queryByText(perso.brouillon)).toBeNull();
+    expect(screen.getByLabelText(bat.ajout.numero).props.value).toBe('B-04');
+    await seconde.unmount();
+    await ouvrirModifier(une);
+    expect(screen.getByLabelText(bat.ajout.numero).props.value).toBe('B-30');
+  });
+
+  // Revue du 024b, i1 : à réactiver avec la correction.
+  it.failing('batterie supprimée : son brouillon aussi', async () => {
+    const id = await creer();
+    const premiere = await ouvrirModifier(id);
+    await taper(bat.ajout.numero, 'B-30');
+    await changerEtatAppli('background');
+    await premiere.unmount();
+    await ouvrirFiche(id);
+    await appuyer(bat.fiche['menu.a11y']);
+    await appuyer(bat.supprimer);
+    await appuyer(bat.supprimer);
+    expect(await screen.findByText(bat.liste.vide)).toBeTruthy();
+    expect(mockStockage.has(`brouillon.batterie.${id}`)).toBe(false);
+  });
+});
