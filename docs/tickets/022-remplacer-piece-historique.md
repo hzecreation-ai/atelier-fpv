@@ -37,8 +37,8 @@ Ceux du §7 de la maquette, mot pour mot. Batterie : « Batterie prévue choisie
 
 ### Vérifiés par des tests
 - [ ] Moteurs 4 × 31,6 g remplacés par 4 × 32,5 g : 494,2 devient 497,8 g, une ligne d'historique.
+- [ ] Double appui sur la nouvelle pièce ou sur « Retirer de ce quad » : le changement et sa ligne d'historique restent (051, délai par défaut).
 - [ ] « Annuler » : pièce, poids, prix et historique exactement comme avant.
-- [ ] Double appui sur la nouvelle pièce ou sur « Retirer de ce quad » : le changement et sa ligne d'historique restent (PO, 2026-12-26).
 - [ ] Même pièce choisie : acceptée, avec sa ligne.
 - [ ] Rôle vide rempli : « posé », « Après » seul. Pièce retirée : « retiré », « Avant » seul.
 - [ ] Poids corrigé ici : seule cette fiche change ; aucune ligne d'historique.

@@ -158,7 +158,7 @@ export const BATTERIES_PAR_AJOUT_MAX = 20;
 
 /**
  * Un deuxième appui plus rapproché est ignoré [P] (BAT-3) : avec des gants, un appui en fait facilement deux.
- * Vaut pour « +1 cycle », « -1 » et « Annuler » qui suit un cycle : il s'ouvre parfois sous le doigt.
+ * Vaut pour « +1 cycle », « -1 » et tout « Annuler » de la confirmation : il s'ouvre parfois sous le doigt.
  */
 export const DELAI_DOUBLE_APPUI_MS = 1000;
 

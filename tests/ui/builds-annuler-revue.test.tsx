@@ -9,7 +9,7 @@ import type { Role } from '@/donnees/types';
 import fr from '@/i18n/fr.json';
 
 import { nouvelleBase } from './donnees-appli';
-import { ouvrirEcran, prechargerAppli } from './lancer-appli';
+import { ouvrirEcran, passerDelaiAnnuler, prechargerAppli } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -114,6 +114,7 @@ describe('« Annuler » après l’effacement d’un build neuf', () => {
     await appuyer(cal.liste.titre);
     await screen.findByText(cal.liste.vide);
     expect(await builds()).toEqual([]);
+    passerDelaiAnnuler();
     await deuxAppuis(textes.retire['annuler.a11y']);
     expect(await builds()).toEqual([{ ...avant, modifie_le: expect.any(String) }]);
     expect(await donnees.depots.builds.listerPieces(avant.id)).toEqual(pieces);
@@ -132,6 +133,7 @@ describe('« Annuler » après l’effacement d’un build neuf', () => {
     await bouton(/^Ajouter un divers/);
     await appuyer(cal.liste.titre);
     await screen.findByText(cal.liste.vide);
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await appuyer(/^Build du /);
     expect(await bouton('Divers, Sangle, 6 grammes')).toBeTruthy();
@@ -142,11 +144,13 @@ describe('« Annuler » après l’effacement d’un build neuf', () => {
     await retirerEsc();
     await appuyer(cal.liste.titre);
     await screen.findByText(cal.liste.vide);
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await appuyer(/^Build du /);
     await retirerEsc();
     await supprimer();
     await screen.findByText(cal.liste.vide);
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await act(async () => {});
     expect(await builds()).toEqual([]);
@@ -159,6 +163,7 @@ describe('« Annuler » après l’effacement d’un build neuf', () => {
     await retirerEsc();
     await supprimer();
     await screen.findByText(cal.liste.vide);
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await act(async () => {});
     expect(await builds()).toEqual([]);
@@ -175,6 +180,7 @@ describe('« Annuler » après l’effacement d’un build neuf', () => {
       router.back();
     });
     await screen.findByText(cal.liste.vide);
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await act(async () => {});
     expect(await builds()).toEqual([]);
@@ -240,6 +246,7 @@ describe('retours pendant une écriture', () => {
     await retour();
     await finir();
     expect(await bouton(textes.nouveau)).toBeTruthy();
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await act(async () => {});
     expect(await lignesDe(id)).toEqual(['esc-1']);
