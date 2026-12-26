@@ -301,8 +301,8 @@ it('ce qui reste s’importe vraiment, même avec une ligne abîmée dans chaque
   expect(await base.lire('PRAGMA foreign_key_check')).toEqual([]);
 });
 
-describe('hélice de vol 3D dans une sauvegarde de version 1 (ticket 048)', () => {
-  /** Pièce de référence changée en hélice : ajoutée par le pilote, ou correction d'une pièce du catalogue. */
+describe('hélice de vol 3D et type de batterie dans une sauvegarde de version 1 (tickets 048 et 041-14b)', () => {
+  /** Pièce de référence changée en hélice ou en batterie : ajoutée par le pilote, ou correction d'une pièce du catalogue. */
   const importee = (categorie: string, origine: string | null, caracteristiques: object) => {
     const { trouves, donnees } = analyserApres((d) => {
       d.buildPieces = d.buildPieces.filter(({ ref_type }) => ref_type !== 'perso');
@@ -322,5 +322,11 @@ describe('hélice de vol 3D dans une sauvegarde de version 1 (ticket 048)', () =
     expect(importee('helice', null, { profil_3d: false })).toEqual(VIDE);
     expect(importee('batterie', 'batterie-x', { profil_3d: false })).toEqual(VIDE);
     expect(importee('helice', 'helice-gemfan-353d', { profil_3d: 'non' })).toEqual(VIDE);
+  });
+
+  it('type de batterie : gardé dans une pièce ajoutée et dans une correction, refusé s’il est inconnu', () => {
+    expect(importee('batterie', null, { chimie: 'li_ion' })).toEqual([{ chimie: 'li_ion' }, []]);
+    expect(importee('batterie', 'batterie-x', { chimie: 'lihv' })).toEqual([{ chimie: 'lihv' }, []]);
+    expect(importee('batterie', null, { chimie: 'nimh' })).toEqual(VIDE);
   });
 });
