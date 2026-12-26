@@ -36,7 +36,6 @@
       "Bash(gh pr list *)"
     ],
     "deny": [
-      "Bash(git push *)",
       "Bash(git stash *)",
       "Bash(git rebase *)",
       "Bash(git reset --hard *)",
