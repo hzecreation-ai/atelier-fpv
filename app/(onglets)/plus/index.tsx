@@ -20,12 +20,11 @@ export default function Plus() {
   const sauvegarde = estVisible('sauvegarde');
   return (
     <Ecran titre={t('plus.titre')}>
-      {(calculateur || sauvegarde) && (
-        <Groupe>
-          {calculateur && <Ligne libelle={t('cat.titre')} onPress={() => router.push('/plus/catalogue')} />}
-          {sauvegarde && <LigneSauvegarde filet={calculateur} />}
-        </Groupe>
-      )}
+      <Groupe>
+        {calculateur && <Ligne libelle={t('cat.titre')} onPress={() => router.push('/plus/catalogue')} />}
+        {sauvegarde && <LigneSauvegarde filet={calculateur} />}
+        <Ligne libelle={t('apropos.titre')} filet={calculateur || sauvegarde} onPress={() => router.push('/plus/a-propos')} />
+      </Groupe>
       <View style={styles.section}>
         <Texte variante="titreSection" accessibilityRole="header">
           {t('reglages.titre')}

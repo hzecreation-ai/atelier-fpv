@@ -26,7 +26,7 @@ function creerFauxTelephone() {
     async lister() {
       etat.lectures++;
       await pause();
-      return [...enAttente.keys()];
+      return [...enAttente].map(([id, n]) => ({ id, batteries: n?.batteries ?? null }));
     },
     async annuler(id) {
       await pause();

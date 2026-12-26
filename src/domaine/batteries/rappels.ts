@@ -135,6 +135,11 @@ function choisirTextes(
   };
 }
 
+/** Rappel de stockage en place dont on retire des batteries : sans relire la base, aucune durée n'est sûre (ticket 052). */
+export function textesSansDuree(n: number): Pick<RappelBatteries, 'cleTitre' | 'cleCorps' | 'valeurs'> {
+  return { ...choisirTextes('stockage', n, null), valeurs: { n, jours: null } };
+}
+
 function planifierType(
   type: TypeRappel,
   echeances: readonly Echeance[],
