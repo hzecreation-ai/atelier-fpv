@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : SAV-3
 - Dépend de : 031, 027
-- Statut : en revue (I1 corrigé)
+- Statut : revue + QA verte ; essais sur appareil à faire
 
 ## But
 Penser à sauvegarder une fois par mois, sans être harcelé.
@@ -123,3 +123,14 @@ Un seul point à corriger ; le reste est vert.
 - **`develop` réuni** (019, 023, 030, 056, BUG-030) : dans `app/_layout.tsx`, les rappels de batterie ne sont suivis que si « batteries » est visible ; ceux de sauvegarde le sont toujours, pour être retirés si besoin. `version-diffusee` et sa revue passent sans changement. `useLecture` ne sert pas à l'écran Sauvegarde, qui a sa propre lecture.
 - **Contre-épreuve** : 8 défauts introduits, tous détectés.
 - Toujours **non vérifié sur appareil**.
+
+## Contrôle final de la revue + QA (2026-12-26) : vert
+- **I1 corrigé** : cachée, la sauvegarde retire ses seuls rappels, sans lire la base, sans canal ni demande. Refus et silence : nouvel essai à l'ouverture suivante. Rendue visible, les 12 rappels reviennent aux mêmes dates.
+- **`app/_layout.tsx`** : les 16 combinaisons d'interrupteurs essayées au lancement, au retour dans l'appli, puis tout visible. Les rappels de batterie ne changent pas ; ils suivent la base seulement si « batteries » est visible.
+- **700 vies au hasard** rejouées, puis 700 autres où la sauvegarde est cachée et rendue visible en cours de route : chaque sorte écrit ce qu'elle écrirait seule.
+- **`version-diffusee`** : le bloc de rappel, la ligne de Plus ou la page montrés par erreur font bien échouer ses tests. En revanche, un rappel de sauvegarde **planifié** par erreur n'était pas vu : le téléphone simulé n'avait pas ce planificateur, et l'erreur était avalée. Corrigé dans le test, commit séparé. La revue voit la ligne et la page, pas le bloc placé dans « À propos », qu'elle ne contrôle pas.
+- **Contre-épreuve** : 8 défauts de rappel introduits, 8 détectés.
+- **Suite complète** : 234 suites, 8 930 tests verts. Types, `npm run lint`, expo-doctor et export Android + iOS réussis.
+- **Mineur, hors ticket** : si « batteries » était cachée de nouveau, ses rappels déjà posés resteraient (7 par sorte au plus). Sans effet aujourd'hui, elle est visible.
+
+**Non vérifié sur appareil** : les quatre essais Galaxy, les canaux Android réels, l'iPhone et le lecteur d'écran.
