@@ -123,7 +123,9 @@ Catalogue fictif (`pieces-de-test.ts`) et vraie base sql.js : rien ne dépend du
 |---|---|
 | `tests/quads/quads.test.ts` | copie entière, corrections comprises, puis figée ; mêmes totaux que le build ; carte tout-en-un comptée une fois ; pièce introuvable dans chacun des 9 rôles : liste complète, aucun quad ; copies abîmées ; export puis import |
 | `tests/quads/quads-revue.test.ts` | revue : chaque pièce livrée copiée à l'identique ; D18 sur poids, prix, plage et entraxes ; pièce du pilote, pièce retirée, unité vidéo ; 7 façons d'abîmer une copie dans 7 rôles ; sauvegarde puis import d'un quad abîmé : poids et prix jamais complets (BUG-013) |
+| `tests/quads/quads-import-abime.test.ts` | revue du BUG-013 : copie abîmée dans 8 rôles, trois aller-retour, perte dite une seule fois ; gestes du 049 sur une copie vide importée ; fichiers de référence v1 et v2 à la copie abîmée |
 | `tests/quads/quads-lignes-perdues.test.ts` | pièce de « Mes pièces » perdue : ligne du quad gardée, poids juste ; quantité, référence ou rôle abîmés : ligne écartée et perte dite, limite acceptée (BUG-014) |
+| `tests/quads/quads-piece-perdue.test.ts` | revue du BUG-014 : quad dont la pièce de « Mes pièces » n'existe plus ; gestes du 049, aller-retour suivants, comparaison du 031b, ligne du build toujours écartée |
 
 ### Format de sauvegarde (ticket 011)
 Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouvelle table ou colonne y est ajoutée.
@@ -340,6 +342,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-moteurs-5-pouces.test.ts` | poids et sommes de chaque tableau de poussée ; moteurs sans tableau : poussée manquante, temps de vol par le repli ; courant maximal refusé (sous l'essai, recopié, à confirmer) : absent, ESC et batterie « non vérifiés » ; un calcul complet et un calcul sur deux points |
+
+### Moteurs 3,5 pouces et whoops (ticket 041-9)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-moteurs-35-whoops.test.ts` | poids, S, hélice et sommes de chaque tableau de poussée ; courant, entraxe et S de ces moteurs ; KV égal à celui du nom, pour tout le catalogue ; moteurs sans tableau : valeurs publiées, données volontairement absentes (courant, entraxe, S) et contrôles « non vérifiés » ; points et fiche écartés ; un rapport en 3,5 pouces et un en whoop |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |

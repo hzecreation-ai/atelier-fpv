@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant la revue du 020a. Défaut du format de sauvegarde (011), pas du 020a.
 - Gravité : important, rare. Il faut une copie déjà abîmée en base ; l'appli n'en écrit pas.
-- Statut : **en revue** (2026-12-26). À fusionner avant l'écran d'un quad (020).
+- Statut : **revue + QA verte avec le BUG-014** (2026-12-26). À fusionner avant l'écran d'un quad (020).
 - Branche : `fix/BUG-013-quad-abime`
 
 ## Constat
@@ -39,3 +39,24 @@ Suite complète avec les tests du BUG-014 : 114 suites, 5 013 tests ; types, lin
 - Un fichier exporté avant cette correction a déjà perdu la ligne : rien ne peut la rendre.
 - Les autres raisons d'écarter une ligne de quad ont le même effet : voir BUG-014.
 - **Non vérifié sur appareil** : aucun écran ne montre encore un quad ni une sauvegarde.
+
+## Revue + QA (2026-12-26)
+**Verdict : rouge une fois réuni avec le 049**, levé par la correction de `src/quads/index.ts` livrée avec le BUG-014. À ne pas fusionner sans lui. **Vert une fois réuni avec le BUG-014** : voir sa fiche.
+
+Vérifié sur 9d1f870 réuni avec le 049 : lint, expo-doctor (20/20) et export verts, types verts ; 5 122 tests réussis, 21 en échec, tous dans `quads-revue.test.ts` (remarque 1). Ajouté : `tests/quads/quads-import-abime.test.ts` (21 tests).
+
+| À vérifier | Résultat |
+|---|---|
+| Jamais complet après l'import | juste pour les 7 rôles essayés, avec une carte tout-en-un, sur trois aller-retour ; faux pour le prix d'un divers (remarque 1) |
+| Gestes du 049 sur une copie `{}` importée | remplacer, annuler, retirer, corriger un divers : justes ; corriger une pièce : refusé |
+| Perte annoncée | une fois à l'export, relue une fois à l'import, plus rien aux tours suivants |
+| 031b | `comparaison.ts` et `etats.ts` inchangés, tests verts |
+| Format et références | `format.ts`, `reference-v1.json` et `reference-v2.json` intacts ; v1 et v2 à la copie abîmée : ligne gardée vide |
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | important | Le 049 compte le prix d'un divers. Sa copie vidée par l'import, le divers passe pour « sans prix » et le prix du quad se dit complet. Les tests du ticket, écrits avant le 049, échouent aussi. |
+
+**Contre-épreuves** (7, code restauré) : toutes détectées. Une huitième, qui bouclait sans fin, n'est pas comptée.
+
+**Non vérifié** : appareil (aucun écran concerné), CI.
