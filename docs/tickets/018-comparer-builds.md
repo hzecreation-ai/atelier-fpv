@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : CAL-6 (parent P1)
 - Dépend de : 016. De préférence après 017 ; avant lui, la bande « Compatibilité » est absente et s'ajoute au 017.
-- Statut : en revue
+- Statut : à corriger (revue + QA rouge, 2026-12-26)
 
 ## But
 Choisir entre deux builds en les lisant côte à côte, sur un écran étroit.
@@ -104,3 +104,34 @@ Critères ajoutés, vérifiés par des tests :
 - `compterControles` : les contrôles en attente d'une pièce comptent parmi les non vérifiés.
 - Le retour depuis la comparaison ne repasse pas par le choix (`dismissTo`).
 - Le style choisi reste quand on change un nom ; sans choix, c'est celui du build de gauche.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : rouge**, pour un seul défaut, important. Tout le reste est vert ; rien n'empêche un essai sur le téléphone. Relu : le 018 seul (f8a3a0f). Suite lancée sur la réunion avec la QA du 017 et `develop` (4378d36).
+
+| Contrôle | Résultat |
+|---|---|
+| Tests | 158 suites, 6 795 tests verts, dont 5 ajoutés par la QA (`tests/ui/comparer-revue.test.tsx`) ; l'un est en `.failing` : il décrit le défaut |
+| Types, lint, export Android + iOS | verts |
+
+### À corriger
+**Important : une poussée saisie pour d'autres pièces n'est pas signalée.** Les résultats écrivent « À vérifier. Tu as changé le moteur, l'hélice ou la tension depuis cette saisie… » sous le rapport ; la comparaison montre le même chiffre sans cette réserve, à l'écran comme au lecteur d'écran. Seul « estimation d'après ta saisie » reste. C'est le parcours que l'écran propose : dupliquer, puis changer une pièce ; la copie garde la poussée saisie. Exemple : build 5 pouces à 1 500 g saisis, copie avec un moteur F1404 : « 13,5:1, Très nerveux » face à « 11,3:1 ».
+
+Proposition : sous la valeur, comme « À choisir » sous le prix, une courte réserve lue avec le nom du build. Texte, couleur (« ni couleur ») et place à fixer par le PO. `pret.pousseeAVerifier` donne déjà l'information. Le résumé sous les pièces (015/016) ne le dit pas non plus : à trancher en même temps. Une fois corrigé, retirer `.failing`.
+
+**Mineur** : « Non comptés dans le poids… » se lit juste après le poids de sa colonne, mais sans le nom du build, contrairement à « À choisir ».
+
+### Vérifié
+- **40 paires de builds de vraies pièces au hasard** (trous, pièces introuvables, deux batteries, lest, prix, poussée saisie), comparées à ce qu'affiche l'écran des résultats au même style : rapport, étiquette, temps, poids, prix, qualités, rôles non comptés et comptes identiques. « Insuffisant », « Non calculé », un seul temps et non vérifiés rencontrés.
+- Phrase de sécurité une fois dès qu'un temps est affiché, absente sinon.
+- Base identique avant et après chaque comparaison, changement de style compris.
+- Même build des deux côtés : jamais proposé, en changeant 12 fois de nom à gauche ou à droite ; un seul retour quitte ensuite la comparaison.
+- Build modifié ou renommé entre-temps : colonne à jour au retour ; supprimé : la liste.
+- Double appui sur un build proposé, « Pièces » et « Builds » : une seule navigation. Allers-retours et pile : tests du développeur relus.
+- Morceaux extraits (`BlocTemps`, `BlocTotal`, `useBuilds`, `Ecran`) : code déplacé sans changement ; `fixe` absent ailleurs ; tests du 015 et du 016 verts.
+- Sans gagnant : aucun mot, aucune couleur ; seule la bande Compatibilité garde ses couleurs d'état.
+- Planches 412, 412 × 2, 360, 320, 320 × 2 et entrées : ni coupure ni superposition (360 et 412 × 2 vues en nuit, 320 × 2 en terrain).
+
+**Contre-épreuves** : 5, chacune suivie d'un échec, code rétabli. Contrôles en attente tus, style propre à chaque build, même build proposé, sécurité seulement avec deux temps, comparaison empilée.
+
+**Non vérifié** : essai sur le Galaxy S25 Ultra, TalkBack, défilement de la liste retrouvé après « Builds ».
