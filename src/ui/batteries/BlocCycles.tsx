@@ -1,5 +1,6 @@
+import type { Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { type HostInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
 import { ESPACES, POLICE_AGRANDIE } from '@/ui/theme';
@@ -11,6 +12,8 @@ import { compter } from './caracteristiques';
 import { texteDernierCycle } from './dernierCycle';
 
 interface Props {
+  /** « +1 cycle », pour y placer le lecteur d'écran. */
+  refAjouter?: Ref<HostInstance>;
   batterie: BatterieAvecCycles;
   maintenant: Date;
   onAjouter: () => void;
@@ -18,7 +21,7 @@ interface Props {
 }
 
 /** Compteur, « +1 cycle » et « -1 ». Gonflée ou retirée : compteur réduit et « Noter un vol déjà fait ». */
-export function BlocCycles({ batterie, maintenant, onAjouter, onRetirer }: Props) {
+export function BlocCycles({ refAjouter, batterie, maintenant, onAjouter, onRetirer }: Props) {
   const { t } = useTranslation();
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const { numero, etat, nombre_cycles, dernier_cycle_le } = batterie;
@@ -53,6 +56,7 @@ export function BlocCycles({ batterie, maintenant, onAjouter, onRetirer }: Props
         </View>
       ) : (
         <Bouton
+          ref={refAjouter}
           variante="cycle"
           texte={t('bat.fiche.bouton_cycle')}
           lecture={t('bat.fiche.bouton_cycle.a11y', { nom: numero, ...nombre })}

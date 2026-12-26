@@ -46,7 +46,8 @@ export default function Batteries() {
           icone="qrcode-scan"
           texte={t('bat.liste.scanner')}
           variante={vide ? 'secondaire' : 'principal'}
-          onPress={() => router.push(SCANNER)}
+          // Pas `push` : deux appuis rapides ouvriraient deux scanners.
+          onPress={() => router.navigate(SCANNER)}
         />
       }
     >

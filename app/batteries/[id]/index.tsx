@@ -15,6 +15,7 @@ import { enregistrerEtat, suivreRappels } from '@/ui/batteries/enregistrerEtat';
 import { LignesFacultatives, type PoigneeFacultatives } from '@/ui/batteries/LignesFacultatives';
 import { MenuBatterie } from '@/ui/batteries/MenuBatterie';
 import { lienEtat, lienModifierBatterie, LISTE_BATTERIES, SCANNER } from '@/ui/batteries/navigation';
+import { useAnnonceScan } from '@/ui/batteries/useAnnonceScan';
 import { useBatterie } from '@/ui/batteries/useBatterie';
 import { useCycles } from '@/ui/batteries/useCycles';
 import { useEcriture } from '@/ui/builds/useBuild';
@@ -93,6 +94,8 @@ export default function FicheBatterie() {
   };
   const retirer = () =>
     void ecrire(async () => {
+      // Une fois retirée, ses lignes facultatives disparaissent. Une valeur refusée n'empêche pas de l'écarter.
+      if ((await facultatives.current?.terminer({ malgreRefus: true })) === 'echec') return;
       setTentee('retrait');
       await enregistrerEtat(id, 'retiree');
       await recharger();
@@ -176,6 +179,7 @@ interface PropsContenu {
 
 function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrir, children }: PropsContenu) {
   const { t } = useTranslation();
+  const cible = useAnnonceScan(batterie, maintenant);
   const { width, fontScale } = useWindowDimensions();
   const agrandie = fontScale >= POLICE_AGRANDIE;
   const { id, numero, nom, etat, chimie } = batterie;
@@ -200,11 +204,11 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
     <>
       {/* Avant le numéro, à l'écran comme au lecteur d'écran. */}
       {etat === 'gonflee' && (
-        <BlocEtat etat={etat} texte={t('bat.scan.gonflee.resume')}>
+        <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.gonflee.resume')}>
           <Lien surPlein texte={t('bat.scan.gonflee.lien')} onPress={ouvrirEtat} />
         </BlocEtat>
       )}
-      {etat === 'retiree' && <BlocEtat etat={etat} texte={t('bat.scan.retiree.resume')} />}
+      {etat === 'retiree' && <BlocEtat refTitre={cible} etat={etat} texte={t('bat.scan.retiree.resume')} />}
       <View style={styles.entete}>
         <View style={[styles.identite, agrandie && styles.empile]}>
           <View style={!agrandie && styles.noms}>
@@ -227,7 +231,7 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
         {charge && <MentionChargee jours={charge.jours} />}
         {charge && etat === 'gonflee' && <Texte>{t('bat.fiche.charge_gonflee.aide')}</Texte>}
       </View>
-      <BlocCycles batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle} />
+      <BlocCycles refAjouter={cible} batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle} />
       {dessous && (
         <View>
           {coupe && (

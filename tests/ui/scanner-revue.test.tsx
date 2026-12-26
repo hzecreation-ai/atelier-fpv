@@ -77,8 +77,7 @@ beforeEach(async () => {
 afterEach(() => jest.restoreAllMocks());
 
 describe('caméra', () => {
-  // Défaut trouvé en revue : `.failing` à retirer avec la correction.
-  it.failing('« Scanner » touché deux fois : une seule caméra, éteinte sur la fiche et sur la liste', async () => {
+  it('« Scanner » touché deux fois : une seule caméra, éteinte sur la fiche et sur la liste', async () => {
     await creer();
     await lancerAppli();
     await doubler(bat.liste.scanner);
@@ -298,8 +297,7 @@ describe('sorties de la fiche', () => {
     expect(screen.queryByText(fiche.duree)).toBeNull();
   });
 
-  // Défaut trouvé en revue : `.failing` à retirer avec la correction.
-  it.failing('« Passer en Retirée » du menu : la durée en cours de saisie est enregistrée', async () => {
+  it('« Passer en Retirée » du menu : la durée en cours de saisie est enregistrée', async () => {
     const id = await saisir('4');
     await appuyer(fiche['menu.a11y']);
     await appuyer(bat.supprimer);

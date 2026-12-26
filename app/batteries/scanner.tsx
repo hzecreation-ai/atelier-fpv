@@ -1,5 +1,5 @@
 import { useCameraPermissions } from 'expo-camera';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, AppState, Linking, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -7,7 +7,7 @@ import { AccessibilityInfo, AppState, Linking, StyleSheet, useWindowDimensions, 
 import { identifierScan } from '@/batteries/scan';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 import { estVisible } from '@/fonctions';
-import { lienAjouterEtiquette, lienBatterie, lienEtat, LISTE_BATTERIES } from '@/ui/batteries/navigation';
+import { lienAjouterEtiquette, lienBatterieScannee, lienEtat, LISTE_BATTERIES } from '@/ui/batteries/navigation';
 import { Viseur } from '@/ui/batteries/Viseur';
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
@@ -34,6 +34,7 @@ export default function Scanner() {
   const retourner = useRetour(LISTE_BATTERIES);
   const encoreOuvert = useEncoreOuvert();
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
+  const auPremierPlan = useIsFocused();
   const [permission, demander, relirePermission] = useCameraPermissions();
   const [etape, setEtape] = useState<Etape>({ type: 'viser' });
   const [etranger, setEtranger] = useState(false);
@@ -74,7 +75,7 @@ export default function Scanner() {
         AccessibilityInfo.announceForAccessibility(t('bat.scan.inconnu'));
       } else {
         vibrer();
-        router.replace(scan.type === 'trouvee' ? lienBatterie(scan.id) : lienEtat(scan.id));
+        router.replace(scan.type === 'trouvee' ? lienBatterieScannee(scan.id) : lienEtat(scan.id));
       }
     } catch {
       setEtape({ type: 'base' });
@@ -123,7 +124,8 @@ export default function Scanner() {
             )}
             {etranger && <MessageChamp avertissement texte={t('bat.scan.autre_code')} />}
           </View>
-          {permission?.granted && (
+          {/* Sous un autre écran, la caméra resterait allumée. */}
+          {permission?.granted && auPremierPlan && (
             <Viseur lampe={lampe} onLecture={(contenu) => void lire(contenu)} onPanne={() => setEtape({ type: 'panne' })} />
           )}
           {agrandie && lienListe}

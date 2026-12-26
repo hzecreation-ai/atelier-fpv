@@ -387,6 +387,46 @@ describe('lignes facultatives', () => {
       expect(await screen.findByText(refus(fiche.cycle_note_refus_plus_chargee, 44))).toBeTruthy();
     });
 
+    const passerEnRetiree = async () => {
+      await appuyer(fiche['menu.a11y']);
+      await appuyer(bat.supprimer);
+      await appuyer(bat.supprimer);
+      await appuyer(bat['supprimer.retirer']);
+    };
+
+    it('« Passer en Retirée » : la tension valable est gardée, la durée refusée ne bloque pas', async () => {
+      const { id } = await taperDureeRefusee();
+      await ouvrirLigne(fiche.tension_repos);
+      await taper(TENSION, '3,8');
+      await passerEnRetiree();
+      expect(await screen.findByText(bat.scan.retiree.resume)).toBeTruthy();
+      expect(await lire(id)).toMatchObject({ etat: 'retiree', nombre_cycles: 43 });
+      expect(await dernier(id)).toMatchObject({ duree_vol_s: null, tension_repos_mv_par_element: 3800 });
+    });
+
+    it('« Passer en Retirée », écriture de la valeur en panne : le dit, l’état ne change pas', async () => {
+      const { id } = await taperDureeRefusee();
+      await ouvrirLigne(fiche.tension_repos);
+      await taper(TENSION, '3,8');
+      jest.spyOn(donnees.depots.cycles, 'completer').mockRejectedValue(new Error('panne'));
+      await passerEnRetiree();
+      expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+      expect((await lire(id)).etat).toBe('bonne');
+      expect(screen.getByLabelText(TENSION).props.value).toBe('3,8');
+    });
+
+    it.each([bat.etat.titre, fiche.caracteristiques])('« %s » : la tension valable est enregistrée avant d’ouvrir', async (libelle) => {
+      const id = await creer();
+      await ouvrir(id);
+      await noter();
+      await ouvrirLigne(fiche.tension_repos);
+      await taper(TENSION, '3,8');
+      await appuyer(new RegExp(`^${libelle}`));
+      await laisserEcrire();
+      expect((await dernier(id)).tension_repos_mv_par_element).toBe(3800);
+      expect(screen.queryByRole('button', { name: PLUS })).toBeNull();
+    });
+
     it('« Scanner la suivante » reste bloqué ; champs vidés, il s’ouvre', async () => {
       await taperDureeRefusee();
       await appuyer(bat.scan.suivante);

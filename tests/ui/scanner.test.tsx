@@ -1,4 +1,5 @@
 /** Scanner une batterie (ticket 026), dans la vraie appli et sur une vraie base ; la caméra est simulée. */
+import { router } from 'expo-router';
 import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
 import { AccessibilityInfo, AppState, Dimensions, Linking, type AppStateStatus } from 'react-native';
 
@@ -157,6 +158,50 @@ it('état illisible : choix de l’état, jamais « inconnu » ni « +1 cycle »
   expect(screen.queryByText(bat.fiche.bouton_cycle)).toBeNull();
 });
 
+describe('lecteur d’écran, à l’ouverture par scan', () => {
+  const ouvrirParScan = async (lu = true) => {
+    jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(lu);
+    const viserElement = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockClear().mockImplementation(() => {});
+    const dire = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear().mockImplementation(() => {});
+    await ouvrirEcran(SCANNER);
+    await scanner('AFPV:B:ABCD2345');
+    await screen.findByRole('header', { name: 'B-03' });
+    await act(async () => void jest.advanceTimersByTime(1000));
+    return {
+      dits: dire.mock.calls.map(([texte]) => enEspacesSimples(texte)),
+      vises: viserElement.mock.calls.map(([element]) => (element as unknown as { props: Record<string, unknown> }).props),
+    };
+  };
+
+  it('bonne : la batterie est dite, le curseur va sur « +1 cycle », une seule fois', async () => {
+    const id = await creer();
+    await donnees.depots.batteries.marquerChargee(id, new Date().toISOString());
+    const { dits, vises } = await ouvrirParScan();
+    expect(dits).toEqual(["Batterie B-03, Bonne, Chargée aujourd'hui, 0 cycle"]);
+    expect(vises.map((props) => props.accessibilityLabel)).toEqual(['Ajouter un cycle. Batterie B-03, 0 cycle.']);
+    await appuyer(/^Ajouter un cycle/);
+    await screen.findByText(/^Cycle 1 noté/);
+    await act(async () => void jest.advanceTimersByTime(1000));
+    expect(AccessibilityInfo.sendAccessibilityEvent).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([['gonflee', bat.etat['gonflee.badge']], ['retiree', bat.etat.retiree]] as const)(
+    '%s : l’avertissement d’abord, curseur dessus',
+    async (etat, titre) => {
+      await creer(etat);
+      const { dits, vises } = await ouvrirParScan();
+      expect(dits).toEqual([enEspacesSimples(`${bat.scan[etat].resume} Batterie B-03, ${titre}, 0 cycle`)]);
+      expect(vises.map((props) => props.children)).toHaveLength(1);
+      expect(enEspacesSimples(vises[0].children as string)).toBe(titre);
+    },
+  );
+
+  it('éteint : rien', async () => {
+    await creer();
+    expect(await ouvrirParScan(false)).toEqual({ dits: [], vises: [] });
+  });
+});
+
 describe('code inconnu', () => {
   it('« Rescanner » relit ; batterie supprimée depuis : inconnue aussi', async () => {
     const id = await creer();
@@ -266,6 +311,15 @@ describe('caméra', () => {
     await viser();
     await act(async () => mockCamera.props!.onMountError());
     await appuyer(commun.reessayer);
+    await viser();
+  });
+
+  it('un écran posé par-dessus : caméra éteinte, rallumée au retour', async () => {
+    await ouvrirEcran(SCANNER);
+    await viser();
+    await act(async () => router.push('/batteries/ajouter'));
+    await waitFor(() => expect(mockCamera.props).toBeUndefined());
+    await act(async () => router.back());
     await viser();
   });
 

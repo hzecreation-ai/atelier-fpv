@@ -1,3 +1,4 @@
+import type { ComponentRef, Ref } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ESPACES, HAUTEURS, RAYONS, stylesParApparence, useStyles } from '@/ui/theme';
@@ -6,6 +7,8 @@ import { Icone, type NomIcone } from './Icone';
 import { Texte } from './Texte';
 
 interface Props {
+  /** Pour y placer le lecteur d'écran. */
+  ref?: Ref<ComponentRef<typeof View>>;
   texte: string;
   onPress: () => void;
   /** Ce que lit le lecteur d'écran, si le texte seul ne suffit pas (« -1 »). */
@@ -21,7 +24,7 @@ interface Props {
   enCours?: boolean;
 }
 
-export function Bouton({ texte, onPress, lecture = texte, icone, scanner = false, variante = 'principal', raisonDesactive, enCours = false }: Props) {
+export function Bouton({ ref, texte, onPress, lecture = texte, icone, scanner = false, variante = 'principal', raisonDesactive, enCours = false }: Props) {
   const styles = useStyles(STYLES);
   const desactive = enCours || raisonDesactive !== undefined;
   const secondaire = variante === 'secondaire';
@@ -29,6 +32,7 @@ export function Bouton({ texte, onPress, lecture = texte, icone, scanner = false
   return (
     <View style={styles.bloc}>
       <Pressable
+        ref={ref}
         accessibilityRole="button"
         accessibilityLabel={lecture}
         accessibilityState={enCours ? { disabled: true, busy: true } : { disabled: desactive }}
