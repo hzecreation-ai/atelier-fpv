@@ -18,6 +18,7 @@ import { EtatVide } from '@/ui/composants/EtatVide';
 import { Texte } from '@/ui/composants/Texte';
 import { ICONE_ONGLET } from '@/ui/onglets';
 import { AvisRappels } from '@/ui/rappels/AvisRappels';
+import { useEchecEnListe } from '@/ui/rappels/useEchecEnListe';
 import { ESPACES } from '@/ui/theme';
 
 /** « Mes batteries » (BAT-1, BAT-4, BAT-7). */
@@ -33,6 +34,7 @@ export default function Batteries() {
   };
 
   const lues = typeof etat === 'object' ? etat : undefined;
+  const echecRappels = useEchecEnListe(lues?.lignes);
   const vide = lues !== undefined && lues.lignes.length + lues.illisibles.length === 0;
   // Une batterie dont on ne sait plus si elle est gonflée passe avant tout, quel que soit le tri.
   const rangs = lues ? [...lues.illisibles, ...trierBatteries(lues.lignes, tri)] : [];
@@ -79,7 +81,7 @@ export default function Batteries() {
           extraData={lues.lueLe}
           ListHeaderComponent={
             <View style={styles.tete}>
-              <AvisRappels batteries={lues.lignes} />
+              <AvisRappels batteries={lues.lignes} echec={echecRappels} />
               <OutilsListe tri={tri} onChangeTri={changerTri} onAjouter={ajouter} />
             </View>
           }

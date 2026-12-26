@@ -30,7 +30,7 @@ Références : maquette §6 et §8 ; planche, partie « Chargée, stockage et ra
   - délai non enregistré : l'ancienne valeur revient, avec `bat.rappel.reglage.erreur_ecriture` ; charge ou stockage : `bat.charge.erreur`, `bat.stockage.erreur` ;
   - délai enregistré mais illisible ou hors de 1 à 7 : 2 jours, et `bat.rappel.reglage.illisible` dans le réglage et en tête de liste jusqu'au nouveau choix, avec « Choisir le délai » et « Garder 2 jours ». L'appli n'écrit pas 2 à sa place ;
   - délai jamais réglé : 2 jours, sans message ;
-  - marquage ou délai enregistré mais replanification en échec : `bat.rappel.erreur`, rien n'est défait. Gonflée ou retirée : `bat.rappel.erreur_ecartee` dans la page, sans bandeau, tant que la dernière mise à jour a échoué ;
+  - marquage ou délai enregistré mais replanification en échec : `bat.rappel.erreur`, rien n'est défait. Gonflée ou retirée : `bat.rappel.erreur_ecartee` dans la page, sans bandeau, tant que la dernière mise à jour a échoué. De même `bat.rappel.erreur_liste` en tête de liste, si elle contient une gonflée ou une retirée ;
   - autorisation illisible : `bat.rappel.inconnu`, jamais un silence ;
   - marquer un lot ne change pas la date d'une batterie déjà chargée.
 - **Rappels coupés** : dit dans la liste tant qu'une batterie bonne, à surveiller ou gonflée est chargée, que le pilote ait refusé ou choisi « Plus tard ».
@@ -77,6 +77,7 @@ Besoins §6.6 (`bat.stockage.*`, `bat.gonflee.notif.*`, `glossaire.tension_stock
 - [x] « +1 », « -1 » (026), changement d'état et suppression (024) replanifient.
 - [x] Réponses du PO du 2026-12-26 :
   - [x] Écartée, lecture en panne ou annulation refusée : ligne sous la consigne dans « État », puis dans la fiche, sans bandeau. Elle part après une mise à jour réussie, et plus aucun rappel de stockage ne compte la batterie. De même après « Noter un vol déjà fait » et « -1 ».
+  - [x] Liste avec une gonflée ou une retirée : `bat.rappel.erreur_liste` en premier, même si l'échec arrive après le retour à la liste, et sans bandeau. Sans gonflée ni retirée : le bandeau. Après un import aussi.
   - [x] Charge, stockage, délai et question du téléphone en échec : leur propre texte.
   - [x] Base à « abc » : « Garder 2 jours » écrit 2, l'avis part des deux écrans ; en échec, il reste.
   - [x] Boutons du panneau sans effet pendant la première seconde.
@@ -119,6 +120,7 @@ Comment tester : `npm test -- charge-rappels`.
 
 ### Points d'attention pour la revue
 - **Gonflée ou retirée, rappels en échec** : `RappelsNonMisAJour` suit la dernière issue, gardée par `src/rappels`. Tant qu'elle est en place, le bandeau du même échec ne s'affiche pas ; un bandeau déjà affiché ou en attente (« +1 cycle » juste avant) est retiré. Une suppression le garde : la fiche se ferme.
+- **Même échec dans la liste** : `useEchecEnListe`. Elle reste montée sous les autres écrans, donc ne remplace le bandeau qu'au premier plan. Si la dernière écartée vient d'en partir, le bandeau est redit.
 - Une nouvelle lecture de l'autorisation garde la réponse d'avant à l'écran jusqu'à la suivante. Au bilan d'import, une autorisation illisible ne dit rien, comme avant.
 - `Compteur` accepte une valeur avec son unité ; en police agrandie elle passe au-dessus des boutons. Le formulaire de batterie ne change pas.
 - L'aide « date à vérifier » passe sous les boutons en police agrandie, pour garder « +1 cycle » à l'écran.

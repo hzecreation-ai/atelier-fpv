@@ -124,7 +124,7 @@ export default function FicheBatterie() {
       () => {
         if (refusee) return false;
         effacerBrouillonBatterie(id);
-        suivreRappels('bandeau');
+        suivreRappels('page_fermee');
         if (encoreOuvert()) router.dismissTo(LISTE_BATTERIES);
       },
     );

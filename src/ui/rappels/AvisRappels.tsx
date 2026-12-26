@@ -50,8 +50,14 @@ export function RappelsCoupes({ autorisation, demander }: PropsCoupes) {
   );
 }
 
-/** En tête de « Mes batteries » : ce qui empêche les rappels d'arriver comme le pilote l'attend. */
-export function AvisRappels({ batteries }: { batteries: readonly BatterieAvecCycles[] }) {
+interface PropsAvis {
+  batteries: readonly BatterieAvecCycles[];
+  /** Rappels non mis à jour, avec une gonflée ou une retirée dans la liste. */
+  echec: boolean;
+}
+
+/** En tête de « Mes batteries » : ce qui empêche les rappels d'arriver comme le pilote l'attend, la sécurité d'abord. */
+export function AvisRappels({ batteries, echec }: PropsAvis) {
   const rappels = useAutorisation();
   const { delai } = useDelaiRappel();
   const { t } = useTranslation();
@@ -60,6 +66,7 @@ export function AvisRappels({ batteries }: { batteries: readonly BatterieAvecCyc
   const attendus = batteries.some(({ etat, chargee_depuis }) => etat !== 'retiree' && chargee_depuis !== null);
   return (
     <>
+      {echec && <Avis texte={t('bat.rappel.erreur_liste')} />}
       {typeof delai === 'object' && delai.illisible && (
         <View>
           <DelaiNonRelu />
