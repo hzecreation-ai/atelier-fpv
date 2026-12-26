@@ -253,6 +253,30 @@ describe('contrôle 6 : KV', () => {
     expect(controler(5.1, 6, 1950).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.po', parametres: { taille: 5.1 } }] });
   });
 
+  // Les fabricants arrondissent les pouces (BUG-016) : « 1,4 pouce » donne 35,56 mm, « 1,8 pouce » 45,72 mm.
+  it.each([
+    [1.2, 31], [1.22, 31], [1.38, 35], [1.4, 35], [1.57, 40], [1.6, 40], [1.77, 45], [1.8, 45], [1.42, 36],
+  ])('hélice de %s pouce : lue %s mm', (diametre, taille) => {
+    // Écrite en 1S comme sans repère (5S).
+    for (const s of [1, 5]) {
+      expect(controler(diametre, s, 20000).message.textes).toEqual({ taille: [{ cle: 'cal.taille_helice.mm', parametres: { taille } }] });
+    }
+  });
+
+  it('0,8 mm d’écart au plus autour de chaque taille vendue ; au-delà, le mm entier', () => {
+    const lue = (mm: number) => controler(mm / 25.4, 1, 20000).message.textes?.taille[0].parametres.taille;
+    for (const taille of [31, 35, 40, 45]) {
+      expect([-0.8, 0.8].map((ecart) => lue(taille + ecart))).toEqual([taille, taille]);
+    }
+    expect([30.19, 31.81, 34.19, 35.81, 39.19, 40.81, 44.19].map(lue)).toEqual([30, 32, 34, 36, 39, 41, 44]);
+    expect(controler(45.81 / 25.4, 1, 20000).niveau).toBe('non_verifie');
+  });
+
+  it('1,8 pouce suit la ligne des 40 mm en 1S, 2S et 3S ; 1,4 pouce celle des 31 mm, sans repère en 2S', () => {
+    expect([1, 2, 3, 4].map((s) => controler(1.8, s, 1000).message.parametres.min)).toEqual([20000, 12000, 8000, undefined]);
+    expect([1, 2, 3].map((s) => controler(1.4, s, 1000).message.parametres.min)).toEqual([23000, undefined, undefined]);
+  });
+
   it.each(NOMBRES_ILLISIBLES)('donnée %s : non vérifié, donnée citée', (_cas, valeur) => {
     const message = { cle: 'cal.kv.donnee_manquante' };
     expect(controler(valeur, 6, 9000)).toMatchObject({ niveau: 'non_verifie', message, manquants: [{ role: 'helice', donnee: 'diametre_po' }] });

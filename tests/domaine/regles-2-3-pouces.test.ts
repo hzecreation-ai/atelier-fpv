@@ -12,6 +12,7 @@ import { i18n } from '@/i18n';
 import { quadTaille, resultatsTaillesActuelles } from '../jeux/tailles-actuelles';
 import avant from './reference-avant-041-11.json';
 
+// Seules lignes changées depuis : 1,8 pouce en 1S, 2S et 3S, lu 45 mm (règle du PO, BUG-016).
 it('whoops, 3,5 pouces, 5 pouces et diamètre inconnu : mêmes résultats qu’avant ce lot', () => {
   expect(avant).toHaveLength(270);
   expect(resultatsTaillesActuelles()).toEqual(avant);

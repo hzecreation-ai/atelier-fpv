@@ -430,6 +430,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 
 **Règles d'application** [P]
 - Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 1,9 à 2,2 pouces → 2 pouces (1,8 pouce est une hélice de whoop) ; 2,3 à 2,7 pouces → 2,5 pouces ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
+- Les hélices de whoop se vendent en 31, 35, 40 et 45 mm. Un diamètre à 0,8 mm au plus d'une de ces tailles est lu comme cette taille : « 1,4 pouce » est une 35 mm, « 1,8 pouce » une 45 mm [P].
 - **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
 - KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
 - La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).

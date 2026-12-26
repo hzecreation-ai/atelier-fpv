@@ -69,17 +69,41 @@ it.each([
   expect(piece(id).caracteristiques).toEqual(caracteristiques);
 });
 
-function niveauKv(...ids: string[]) {
+function niveaux(...ids: string[]) {
   const lignes = ids.map((id) => ({ role: piece(id).categorie, quantite: 1, piece: piece(id) }) as LigneBuild);
-  return controlerCompatibilite({ id: 'whoop', nom: 'whoop', lignes }).find((c) => c.controle === 'kv')?.niveau;
+  const controles = controlerCompatibilite({ id: 'whoop', nom: 'whoop', lignes });
+  return Object.fromEntries(controles.map((c) => [c.controle, c.niveau]));
 }
 
-// 35 mm écrit « 1.4 inch » : arrondi à 36 mm, donc jugé comme une 40 mm.
-it.failing.each([
+const niveauKv = (...ids: string[]) => niveaux(...ids).kv;
+
+// 35 mm écrit « 1.4 inch » : 35,56 mm, à lire 35 mm et non 36.
+it.each([
   ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-ii-30000kv', 'ok'],
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-champion-2026-36000kv', 'orange'],
   ['batterie-tattu-2s-hv-300-75c', 'moteur-rcinpower-gts-v3-1002-14000kv', 'non_verifie'],
 ])('BUG-016, hélice de 35 mm avec %s et %s : %s', (batterie, moteur, attendu) => {
   expect(niveauKv(moteur, 'helice-hqprop-ultralight-whoop-1-4x1-1x3', batterie)).toBe(attendu);
+});
+
+// 45 mm écrit « 1.8 inch » : 45,72 mm, sans repère quand on l'arrondissait à 46.
+it.each([
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-1102-freestyle-2026-21000kv', 'ok'],
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-ii-30000kv', 'orange'],
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-champion-2026-36000kv', 'rouge'],
+  ['batterie-tattu-2s-hv-300-75c', 'moteur-rcinpower-gts-v3-1002-14000kv', 'ok'],
+  ['batterie-tattu-2s-hv-300-75c', 'moteur-t-motor-m1002-18000kv', 'rouge'],
+])('BUG-016, hélice de 45 mm avec %s et %s : %s', (batterie, moteur, attendu) => {
+  expect(niveauKv(moteur, 'helice-hqprop-ultralight-whoop-1-8x1-1x3', batterie)).toBe(attendu);
+});
+
+it('hélice de 35 mm en 2S, sans repère KV : un moteur annoncé 1S reste signalé par le contrôle des éléments', () => {
+  const moteurs = WHOOPS.filter((p): p is PieceCatalogueDe<'moteur'> => p.categorie === 'moteur' && p.caracteristiques.s_max === 1);
+  expect(moteurs.length).toBeGreaterThan(20);
+  for (const { id } of moteurs) {
+    const { kv, elements } = niveaux(id, 'helice-gemfan-35mm-3', 'batterie-tattu-2s-hv-300-75c');
+    expect([id, kv, elements]).toEqual([id, 'non_verifie', 'rouge']);
+  }
 });
 
 it('hélice de 31 mm, moteur de 30000KV en 1S : dans le repère', () => {

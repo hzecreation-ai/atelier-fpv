@@ -112,6 +112,7 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Capacité utilisable (section 7, H4) | 80 % (lipo, LiHV, Li-ion) | [P] | cohérent avec iFlight (atterrir ≈ 3,5 V en charge / 3,7 V au repos) ; Li-ion : Oscar Liang | 003 (CAL-4) | non |
 | Plages KV par taille d'hélice et S (section 7 bis) | voir tableau 7 bis | [F] | Oscar Liang, tableau hélice / moteur / KV / S | à créer (CAL-5) | non |
 | Seuils d'alerte KV | orange au-dessus du haut de la plage ; rouge au-dessus de + 25 % | [P] | choix du projet | à créer (CAL-5) | non |
+| Taille d'une hélice de whoop lue par le contrôle KV | 31, 35, 40 ou 45 mm si le diamètre en est à 0,8 mm au plus ; sinon mm entier | [P] | choix du projet : les pouces publiés sont arrondis (« 1,8 pouce » donne 45,72 mm pour une 45 mm) | BUG-016 (CAL-5) | non |
 | Repères KV en 2 et 2,5 pouces, 4S | 2 pouces : 5 000 à 6 000, rouge au-dessus de 7 500 ; 2,5 pouces : 4 500 à 5 000, rouge au-dessus de 6 300 | [F] plages, [P] seuils, diamètres et application du 2,5 pouces sans conduit | Oscar Liang, même tableau (à relire par une personne) ; la plage de 2,5 pouces est donnée pour un cinewhoop | 041-11 (CAL-5) | non |
 | Tension de stockage affichée | ≈ 3,8 V par élément (lipo), sinon valeur du fabricant | [F] | iFlight, Grepow, HobbyKing | à créer (BAT-5) | non |
 | Délai du rappel de stockage | 2 jours par défaut (D12), réglable de 1 à 7 jours | [P] | décision du porteur (défaut) ; bornes : choix du projet | 010, 027 (BAT-5) | non |

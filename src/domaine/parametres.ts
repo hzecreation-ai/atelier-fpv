@@ -250,3 +250,10 @@ export const REPERES_KV: readonly {
 
 /** Plus grande hélice de whoop, dont la taille se lit en mm (besoins §7 bis). */
 export const DIAMETRE_MAX_WHOOP_MM = 45;
+
+/**
+ * Tailles vendues des hélices de whoop, et écart accepté pour les reconnaître (besoins §7 bis, BUG-016) [P].
+ * Les fabricants arrondissent les pouces : « 1,8 pouce » donne 45,72 mm pour une hélice de 45 mm.
+ */
+export const TAILLES_WHOOP_MM = [31, 35, 40, 45] as const;
+export const TOLERANCE_TAILLE_WHOOP_MM = 0.8;

@@ -12,8 +12,10 @@ import {
   NIVEAUX_COMPATIBILITE,
   NOMBRE_MOTEURS,
   REPERES_KV,
+  TAILLES_WHOOP_MM,
   TENSION_NOMINALE_ELEMENT_V,
   TENSIONS_ELEMENT_V,
+  TOLERANCE_TAILLE_WHOOP_MM,
 } from '../parametres';
 
 import {
@@ -296,6 +298,15 @@ export function controlerKv(build: BuildResolu): Verdict {
   return selonBatteries(build, comparerKv(build));
 }
 
+/** Taille vendue si le diamètre en est proche (« 1,4 pouce » est une 35 mm), sinon le mm entier. */
+function tailleHelice_mm(diametre_po: number): number {
+  const diametre_mm = diametre_po * MM_PAR_POUCE;
+  return (
+    TAILLES_WHOOP_MM.find((taille) => sansBruit(Math.abs(diametre_mm - taille)) <= TOLERANCE_TAILLE_WHOOP_MM) ??
+    Math.round(diametre_mm)
+  );
+}
+
 function comparerKv(build: BuildResolu): Verdict {
   const moteur = pieceDuRole(build, 'moteur');
   const helice = pieceDuRole(build, 'helice');
@@ -316,8 +327,7 @@ function comparerKv(build: BuildResolu): Verdict {
     };
   }
 
-  // Au mm entier : 35 mm s'écrit 1,38 pouce au catalogue, soit 35,05 mm en retour.
-  const diametre_mm = Math.round(diametre_po * MM_PAR_POUCE);
+  const diametre_mm = tailleHelice_mm(diametre_po);
   const diametres = { mm: diametre_mm, po: sansBruit(diametre_po) };
   const repere = REPERES_KV.find(
     ({ unite, diametre_min, diametre_max }) => diametres[unite] >= diametre_min && diametres[unite] <= diametre_max,
