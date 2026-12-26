@@ -268,7 +268,7 @@ Jest ne calcule pas la mise en page : largeurs, écarts, chevauchements et mots 
 **3. Plein soleil, mode terrain, police normale, au doigt, 4 min**
 - [ ] Batteries, une fiche, les résultats d'un build : textes gris et couleurs d'état lisibles.
 - [ ] Scanner une étiquette, puis « +1 cycle », d'une seule main.
-- [ ] Batterie chargée, deux appuis très rapides tout en bas de « +1 cycle », à gauche : le cycle reste-t-il noté ? Défaut attendu, à confirmer (BUG-037).
+- [ ] Batterie chargée, deux appuis très rapides tout en bas de « +1 cycle », à gauche : le cycle reste-t-il noté ? Corrigé par BUG-037, à confirmer.
 - [ ] Toucher « Ajouter », puis la première batterie de la liste : aucun appui ne part à côté (BUG-034).
 
 Seulement s'il reste du temps : TalkBack, Ajouter une batterie, tout vider, Enregistrer : l'erreur est lue. Voice Access : « appuie sur Voir ce build ».

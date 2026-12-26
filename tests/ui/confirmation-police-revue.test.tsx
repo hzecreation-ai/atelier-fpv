@@ -142,8 +142,8 @@ it('texte court : ce qu’il tait se lit sur la fiche', async () => {
   expect(screen.queryByRole('button', { name: fr.bat.stockage.marquee_stockage })).toBeNull();
 });
 
-// À passer en `it` avec la correction. La ligne « Chargée » disparaît, l'écran remonte : « -1 » arrive sous le doigt.
-it.failing('BUG-037 : « -1 » touché juste après « +1 cycle » ne retire pas le vol', async () => {
+// La ligne « Chargée » disparaît, l'écran remonte : « -1 » arrive sous le doigt. Autres cas : double-appui-charge.test.tsx.
+it('BUG-037 : « -1 » touché juste après « +1 cycle » ne retire pas le vol', async () => {
   await depots.batteries.marquerChargee(id);
   await ouvrirEcran(`/batteries/${id}`);
   await appuyer(PLUS);

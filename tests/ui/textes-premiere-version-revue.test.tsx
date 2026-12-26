@@ -158,6 +158,8 @@ describe('fiche d’une batterie chargée : trois gestes séparés', () => {
     await fireEvent.press(charge);
     await calmer();
     expect(await etat()).toEqual([1, false]);
+    // La ligne « Chargée » a disparu : une seconde sans effet (BUG-037).
+    jest.setSystemTime(Date.now() + 1000);
     await fireEvent.press(bouton(bat.fiche['moins_un.a11y']));
     await calmer();
     expect((await etat())[0]).toBe(0);
