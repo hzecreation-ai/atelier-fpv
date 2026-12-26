@@ -782,7 +782,7 @@
       "autres": "D'autres changements faits sur ce téléphone",
       "rien": "Rien : tout ce qui est sur ce téléphone est aussi dans le fichier.",
       "telephone_vide": "Rien : ce téléphone ne contient pas encore de données.",
-      "inconnue": "L'appli n'arrive pas à lire les données de ce téléphone. Elle ne peut dire ni ce que tu vas perdre, ni quelles batteries étaient notées gonflées ici. Après l'import, vérifie chaque batterie avant de la recharger."
+      "inconnue": "L'appli n'arrive pas à lire les données de ce téléphone. Avant d'importer, ferme complètement l'appli, rouvre-la et réessaie. Si ça recommence, tu peux importer, mais l'appli ne peut dire ni ce que tu vas perdre, ni quelles batteries étaient notées gonflées ici. Après l'import, vérifie chaque batterie avant de la recharger."
     },
     "apres": {
       "titre": "Import terminé",

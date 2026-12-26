@@ -274,7 +274,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.perte.autres` | pertes (PO) | D'autres changements faits sur ce téléphone |
 | `sauvegarde.perte.rien` | à la place de la liste | Rien : tout ce qui est sur ce téléphone est aussi dans le fichier. |
 | `sauvegarde.perte.telephone_vide` | à la place de la liste | Rien : ce téléphone ne contient pas encore de données. |
-| `sauvegarde.perte.inconnue` | à la place de la liste (PO) | L'appli n'arrive pas à lire les données de ce téléphone. Elle ne peut dire ni ce que tu vas perdre, ni quelles batteries étaient notées gonflées ici. Après l'import, vérifie chaque batterie avant de la recharger. |
+| `sauvegarde.perte.inconnue` | à la place de la liste (PO) | L'appli n'arrive pas à lire les données de ce téléphone. Avant d'importer, ferme complètement l'appli, rouvre-la et réessaie. Si ça recommence, tu peux importer, mais l'appli ne peut dire ni ce que tu vas perdre, ni quelles batteries étaient notées gonflées ici. Après l'import, vérifie chaque batterie avant de la recharger. |
 | `sauvegarde.import.sauver_avant` | bouton | Sauvegarder d'abord ce téléphone |
 | `sauvegarde.import.deja_sauve` | au-dessus du bouton (PO) | Tu viens de sauvegarder ce téléphone. Garde ce fichier : c'est lui qu'il faudra importer si tu veux retrouver ces données. |
 | `sauvegarde.import.deja_sauve_incomplet` | à la place, si cette sauvegarde a des manques (PO, ajout) | Tu viens de sauvegarder ce téléphone, mais cette sauvegarde est incomplète : ce qui y manque sera perdu. Garde quand même ce fichier. |
