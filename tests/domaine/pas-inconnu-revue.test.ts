@@ -128,3 +128,58 @@ it('moteurs tirés au hasard, hors exception : « ok » au pas inconnu, donc « 
   }
   expect(ok).toBeGreaterThan(500);
 });
+
+/** 8 A à l'essai (3 pales) × 1,2 × 1,25 = 12 A : « ok » dès 14,4 A d'ESC. */
+describe('cas limites, aux deux contrôles', () => {
+  const essai: Essai = { s: 4, helice: { diametre_po: 1.57, pas_po: 0.8, pales: 3 }, points: [{ gaz_pct: 100, courant_a: 8 }] };
+  const moteur = { courant_max_a: 10, s_max: 4, poussee: [essai] };
+  const reponses = (dimensions: object, options: { moteur?: object; esc_a?: number; c?: number; batteries?: number } = {}) => {
+    const build = monter(
+      inventee('moteur', { ...moteur, ...options.moteur }),
+      inventee('helice', dimensions),
+      inventee('esc', { courant_continu_a: options.esc_a ?? 200 }),
+      batterieDe(4, options.c ?? 200),
+    );
+    const batterie = build.lignes.find(({ role }) => role === 'batterie')!;
+    batterie.quantite = options.batteries ?? 1;
+    return [controlerEsc(build), controlerDecharge(build)].map(({ niveau, message, manquants }) =>
+      [niveau, message.cle, ...(manquants ?? []).map(({ donnee }) => donnee)].join(' '),
+    );
+  };
+  const demande = (...donnees: string[]) => ['non_verifie cal.helice.non_comparable', ...donnees].join(' ');
+  const PETITE = { diametre_po: 1.57, pales: 4 };
+
+  it('seul le pas manque : ESC jugé, décharge jamais « ok »', () => {
+    expect(reponses(PETITE, { esc_a: 14.4 })).toEqual(['ok cal.esc.ok', demande('pas_po')]);
+    expect(reponses(PETITE, { esc_a: 14.3 })).toEqual(['non_verifie cal.esc.non_verifie_helice', demande('pas_po')]);
+    expect(reponses({ ...PETITE, diametre_po: 1.99 })).toEqual(['ok cal.esc.ok', demande('pas_po')]);
+  });
+
+  it.each([
+    ['2 pouces pile', { diametre_po: 2, pales: 4 }, ['pas_po']],
+    ['pas et pales', { diametre_po: 1.57 }, ['pas_po', 'pales']],
+    ['pas et diamètre', { pales: 4 }, ['diametre_po', 'pas_po']],
+  ])('%s : tout ce qui manque est cité, aux deux contrôles', (_cas, dimensions, donnees) => {
+    expect(reponses(dimensions)).toEqual([demande(...donnees), demande(...donnees)]);
+  });
+
+  it('moteur sans essai : « ok » gardé, sans demander le pas', () => {
+    expect(reponses(PETITE, { moteur: { poussee: undefined } })).toEqual(['ok cal.esc.ok', 'ok cal.decharge.ok']);
+  });
+
+  it('vol 3D, plusieurs batteries, courant du moteur incertain : une autre raison passe avant le pas', () => {
+    for (const reponse of [
+      ...reponses({ ...PETITE, profil_3d: true }),
+      ...reponses(PETITE, { batteries: 2 }),
+      ...reponses(PETITE, { moteur: { courant_max_a: undefined } }),
+    ]) {
+      expect(reponse).toMatch(/^non_verifie /);
+      expect(reponse).not.toContain('pas_po');
+    }
+  });
+
+  it('orange et rouge : inchangés', () => {
+    expect(reponses(PETITE, { esc_a: 11, c: 39 })).toEqual(['orange cal.esc.orange', 'orange cal.decharge.insuffisante']);
+    expect(reponses(PETITE, { esc_a: 9 })[0]).toBe('rouge cal.esc.rouge');
+  });
+});
