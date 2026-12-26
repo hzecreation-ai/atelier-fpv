@@ -260,6 +260,9 @@ describe('textes d’une partie visible qui parlent d’une autre fonction : tou
     const partage = { build, cal, cat, perso, commun, apropos, plus: fr.plus, reglages: fr.reglages };
     expect(quiParlentDe(partage, ['atelier', 'batteries', 'sauvegarde'])).toEqual([
     'apropos.batteries.rappels', // caché sans les batteries
+    // Android, texte exact du PO (059a) : cite la sauvegarde même cachée. Elle doit être visible avant toute diffusion réelle.
+    'apropos.donnees.texte',
+    'apropos.donnees.mlkit', // toujours dit : ML Kit est embarqué même sans les batteries
     'build.supprimer.question', // variante sans quad
     'cal.batteries.alerte', // les batteries mises dans le build
     'cal.batteries.non_verifie',

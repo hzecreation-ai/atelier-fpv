@@ -558,6 +558,7 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/a-propos.test.tsx` | vraie appli : ouvert depuis Plus, textes mot pour mot et dans l'ordre, sans appui ; nom et version de l'appli ; somme écrite par source égale au total ; pièces mesurées ; catalogue illisible ; iPhone sans promesse sur les données (BUG-001) ; ni prix ni site ; zones tactiles |
+| `tests/ui/a-propos.test.tsx` | complété au 059a : phrase sur ML Kit, Android seulement, même avec les batteries cachées ; « Rien n'en part » n'existe plus |
 | `src/catalogue/sources.test.ts` | comptes par source, catalogue réel et d'essai, pièces retirées écartées |
 
 ### Licences (ticket 054a)

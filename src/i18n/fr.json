@@ -1193,7 +1193,8 @@
     },
     "donnees": {
       "titre": "Tes données",
-      "texte": "Elles restent sur ce téléphone, sans compte. Rien n'en part sans que tu le décides."
+      "texte": "Tes batteries, tes quads, tes builds et tes pièces restent sur ce téléphone, sans compte. Ils n'en sortent que si tu le décides, par exemple avec une sauvegarde.",
+      "mlkit": "Pour lire les QR codes, l'appli utilise ML Kit, un outil de Google. Il envoie à Google des informations techniques, comme le modèle du téléphone, la version de l'appli, la durée des lectures et un identifiant de cette installation. Selon Google, ni l'image ni le contenu du QR code ne sont envoyés."
     }
   },
   "licences": {

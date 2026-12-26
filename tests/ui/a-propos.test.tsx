@@ -24,12 +24,12 @@ jest.mock('expo-constants', () => {
 const { readFileSync } = require('fs') as { readFileSync(chemin: string, format: 'utf8'): string };
 const lire = (chemin: string) => readFileSync(`${process.cwd()}/${chemin}`, 'utf8');
 
-/** Tableau du §7.3 de la maquette, clé → texte. */
-const MAQUETTE = new Map(
-  [...lire('docs/design/maquettes-031-033.md').matchAll(/^\| `(apropos\.[\w.]+)` \| [^|]+ \| ([^|]+?) \|\r?$/gm)].map(
-    ([, cle, texte]) => [cle, texte],
-  ),
-);
+const tableau = (fichier: string, ligne: RegExp) => [...lire(fichier).matchAll(ligne)].map(([, cle, texte]): [string, string] => [cle, texte]);
+/** Tableau du §7.3 de la maquette, puis celui de la fiche 059 (sans la politique, posée au 059b), clé → texte. */
+const MAQUETTE = new Map([
+  ...tableau('docs/design/maquettes-031-033.md', /^\| `(apropos\.[\w.]+)` \| [^|]+ \| ([^|]+?) \|\r?$/gm),
+  ...tableau('docs/tickets/059-ml-kit.md', /^\| `(apropos\.donnees\.(?:titre|texte|mlkit))` \([^)]+\) \| ([^|]+?) \|\r?$/gm),
+]);
 const GONFLEE = /^\| `glossaire\.batterie_gonflee` \| [^|]+ \| ([^|]+?) \|\r?$/m.exec(lire('docs/besoins.md'))![1];
 const maquette = (cle: string) => MAQUETTE.get(`apropos.${cle}`)!;
 
@@ -76,7 +76,7 @@ it('depuis Plus : tout se lit sans appui, mot pour mot, dans l’ordre de la maq
     maquette('estimations.titre'), maquette('estimations.texte'), maquette('estimations.securite'),
     maquette('batteries.titre'), maquette('batteries.rappels'), GONFLEE,
     maquette('catalogue.titre'), maquette('catalogue.texte'), expect.stringMatching(/^[\d ]+ pièces : /), maquette('catalogue.voir'),
-    maquette('donnees.titre'), maquette('donnees.texte'),
+    maquette('donnees.titre'), maquette('donnees.texte'), maquette('donnees.mlkit'),
     fr.licences.titre,
   ];
   expect(lus.slice(debut, debut + attendus.length)).toEqual(attendus);
@@ -142,7 +142,7 @@ it('iPhone, tant que BUG-001 y est ouvert : aucune promesse sur les données', a
   await ouvrirEcran('/plus/a-propos');
   expect(textes()).toContain(maquette('catalogue.texte'));
   expect(textes()).not.toContain(maquette('donnees.titre'));
-  expect(textes().join(' ')).not.toMatch(/sans que tu le décides|restent sur ce téléphone/);
+  expect(textes().join(' ')).not.toMatch(/que si tu le décides|restent sur ce téléphone|ML Kit|Google/);
 });
 
 it('« Voir le catalogue » ouvre le catalogue de l’appli ; ni prix, ni achat, ni lien vers un site', async () => {
@@ -163,6 +163,9 @@ it('version diffusée, calculateur caché : « À propos » reste, sans lien ver
   await fireEvent.press(await screen.findByRole('button', { name: maquette('titre') }));
   await screen.findByText(maquette('catalogue.titre'));
   expect(textes()).toContain(GONFLEE);
+  // Batteries cachées : ML Kit est quand même embarqué (059a).
+  expect(textes()).not.toContain(maquette('batteries.rappels'));
+  expect(textes()).toContain(maquette('donnees.mlkit'));
   expect(screen.queryByRole('button', { name: maquette('catalogue.voir') })).toBeNull();
 });
 
@@ -189,7 +192,7 @@ it('lecteur d’écran : le logo se tait, et rien n’est tronqué', async () =>
     parcourir(children);
   })(screen.toJSON());
   expect(images.map(({ accessible }) => accessible)).toEqual([false]);
-  expect(limites.length).toBeGreaterThanOrEqual(6);
+  expect(limites.length).toBeGreaterThanOrEqual(7);
   expect(limites.filter((limite) => limite !== undefined && limite !== 0)).toEqual([]);
 });
 
@@ -201,6 +204,11 @@ it.each([[412, 1], [320, 1], [320, 2]])('zones tactiles à %i, police × %i', as
     expect(Math.min(Number(minHeight), Number(minWidth))).toBeGreaterThanOrEqual(HAUTEURS.zoneTactile);
   }
   expect(styleDe(screen.getByRole('button', { name: fr.licences.titre })).minHeight).toBeGreaterThanOrEqual(HAUTEURS.commande);
+});
+
+it('« Rien n’en part » n’est plus écrit nulle part ; pas de lien vers une politique qui n’existe pas encore', () => {
+  expect(lire('src/i18n/fr.json')).not.toMatch(/rien n['’]en (part|sort)/i);
+  expect(Object.keys(fr.apropos.donnees)).toEqual(['titre', 'texte', 'mlkit']);
 });
 
 it('chaque texte livré est celui de la maquette, et aucun ne manque', () => {

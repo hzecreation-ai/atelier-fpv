@@ -2,7 +2,7 @@
 
 - Taille : 059a S, 059b M — Écran : oui (« À propos ») — Priorité : **à finir avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a et maquette (059a) ; premier build Android (059b).
-- Statut : à faire. Suite du point M2 du 033a et de l'avis de l'architecte du 2026-12-26.
+- Statut : **059a en revue** (2026-12-26), **Non vérifié sur appareil** ; 059b à faire. Suite du point M2 du 033a et de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -37,14 +37,22 @@ Pourquoi ces mots :
 **Non vérifié** : le moment de l'envoi, et s'il part sans ouvrir le scanner.
 
 ## 059a — Critères
-- [ ] Android : les deux paragraphes sont visibles sans appui, non tronqués, police au maximum comprise.
-- [ ] La phrase sur ML Kit s'affiche même si les batteries sont cachées par l'interrupteur : ML Kit est quand même embarqué.
-- [ ] iPhone : section absente, comme aujourd'hui (BUG-001). À son retour, elle n'aura pas la phrase sur ML Kit.
-- [ ] « Rien n'en part » n'existe plus dans `fr.json` ; un test le vérifie.
-- [ ] Textes identiques au tableau ci-dessus. `apropos.donnees.politique` n'est pas ajouté tant que l'adresse n'existe pas.
+- [x] Android : les deux paragraphes sont visibles sans appui, non tronqués, police au maximum comprise.
+- [x] La phrase sur ML Kit s'affiche même si les batteries sont cachées par l'interrupteur : ML Kit est quand même embarqué.
+- [x] iPhone : section absente, comme aujourd'hui (BUG-001). À son retour, elle n'aura pas la phrase sur ML Kit.
+- [x] « Rien n'en part » n'existe plus dans `fr.json` ; un test le vérifie.
+- [x] Textes identiques au tableau ci-dessus. `apropos.donnees.politique` n'est pas ajouté tant que l'adresse n'existe pas.
 - [ ] Captures nuit et terrain. Essai sur l'appareil, ou « Non vérifié sur appareil ».
 
 Autres textes de `fr.json` relus : aucun autre à changer. « Même sans réseau » (rappels) et « sur ton téléphone » (photo) sont exacts.
+
+### Réalisation du 059a (2026-12-26)
+Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a-propos.tsx`, `src/i18n/fr.json`, tests.
+- Deux paragraphes dans « Tes données », Android seulement, sans interrupteur. Textes comparés mot pour mot à cette fiche par un test.
+- Rendu web en nuit et en terrain, 412 et 320 avec police × 2 : rien de tronqué. La section y a été forcée, le web n'étant pas Android.
+- **Non vérifié sur appareil.**
+
+**À savoir, pour le PO** : `apropos.donnees.texte` cite « une sauvegarde », alors que la sauvegarde est encore cachée en version diffusée. Deux tests l'ont signalé ; le texte exact est gardé et l'exception y est écrite. `src/fonctions.ts` prévoit de la rendre visible avant toute diffusion réelle : si ce n'était pas le cas, ce texte serait à revoir.
 
 ## 059b — Au premier build Android
 

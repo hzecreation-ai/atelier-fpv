@@ -220,14 +220,15 @@ describe('sauvegarde cachée', () => {
     await surEcran(exact('/builds'));
   });
 
-  it('dans fr.json, hors de sa partie : deux textes seulement, tous deux cachés avec elle', () => {
+  // « Tes données » (Android) la cite aussi, texte exact du PO (059a) : elle doit être visible avant toute diffusion réelle.
+  it('dans fr.json, hors de sa partie : deux textes cachés avec elle, et « Tes données »', () => {
     const aplatir = (noeud: object, prefixe: string): [string, string][] =>
       Object.entries(noeud).flatMap(([cle, valeur]) =>
         typeof valeur === 'string' ? [[prefixe + cle, valeur] as [string, string]] : aplatir(valeur, `${prefixe}${cle}.`),
       );
     const { sauvegarde: _, ...reste } = fr;
     const cles = aplatir(reste, '').filter(([, texte]) => /sauvegard|\bimport(e|er|ée?s?)?\b|\bexport/i.test(texte)).map(([cle]) => cle);
-    expect(cles.sort()).toEqual(['bat.scan.inconnu.aide', 'quad.photo.aide']);
+    expect(cles.sort()).toEqual(['apropos.donnees.texte', 'bat.scan.inconnu.aide', 'quad.photo.aide']);
   });
 });
 

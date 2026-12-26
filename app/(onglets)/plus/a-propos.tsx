@@ -51,6 +51,8 @@ export default function APropos() {
       {Platform.OS === 'android' && (
         <Section titre={t('apropos.donnees.titre')}>
           <Texte>{t('apropos.donnees.texte')}</Texte>
+          {/* Même quand les batteries sont cachées : ML Kit est embarqué. Android seulement, l'iPhone lit les codes sans lui (059a). */}
+          <Texte>{t('apropos.donnees.mlkit')}</Texte>
         </Section>
       )}
       <Ligne libelle={t('licences.titre')} filet onPress={() => router.push('/plus/licences')} />
