@@ -162,6 +162,19 @@ Trouvé en corrigeant le point 7 : « 4 » minutes s'enregistrait en passant aux
 - Une seule coupure au milieu, celle du 025, dans `src/qr/numero.ts` : `couperAuMilieu(numero, place)` sert à la fiche et à l'étiquette (`texteImprime`).
 - `tests/ui/chaine-qr.test.tsx` : planche imprimée par l'appli, codes relus par un vrai décodeur, puis scannés. Chacun ouvre sa batterie, même avec deux numéros identiques.
 
+Huit conflits réglés à la main (`8881766`) :
+
+| Fichier | 026 | 025 | Gardé |
+|---|---|---|---|
+| `app/(onglets)/batteries.tsx` | bouton « Scanner » en bas | menu en haut | les deux ; menu seulement s'il y a des batteries |
+| `app/_layout.tsx` | écran du scanner | deux écrans de la planche | les trois |
+| `app/batteries/ajouter.tsx` | code de l'étiquette scannée | planche proposée après une série | les deux ; un brouillon par étiquette |
+| `src/batteries/ajout.ts` | `codeEtiquette` en entrée | batteries créées en sortie | les deux |
+| `src/i18n/fr.json` | `bat.liste.scanner` | `bat.liste.menu.a11y` | les deux clés |
+| `src/qr/numero.ts` | coupure pour la fiche | coupure pour l'étiquette | une seule : largeurs et signes invisibles du 025, place en paramètre du 026 |
+| `tests/outillage/textes-batteries.test.ts` | une clé | une clé | les deux, dans l'ordre |
+| `tests/ui/mes-batteries.test.tsx` | « Scanner » en dernier | menu après le mode | ordre complet des boutons ; zones d'au moins 48 |
+
 ### À savoir pour la revue
 - Le délai sur « Annuler » ne vaut que pour « Cycle noté ». Le PO garde cette limite ici ; le reste de l'appli est au 051.
 
@@ -194,6 +207,7 @@ Onze règles cassées, onze détectées : un seul scanner, caméra au premier pl
 
 ### Remarque mineure
 - État changé ailleurs pendant que la fiche est ouverte, avec une valeur refusée encore tapée : « +1 cycle » recharge la fiche sans dire que la valeur est perdue. Vu à la lecture, non testé, très improbable ; ne retient pas le ticket.
+  - **Réglé** par le complément du PO : devenue « Gonflée » ou « Retirée », même bandeau `bat.fiche.valeur_refusee_perdue`, aucun cycle ajouté. Devenue « À surveiller », la saisie reste. Trois tests dans `tests/ui/cycle-batterie.test.tsx`.
 
 ### Non vérifié
 Appareil réel : caméra, lampe, vibration, ordre des paroles de TalkBack, gants, soleil. iPhone : rien.

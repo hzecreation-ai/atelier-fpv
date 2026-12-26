@@ -442,6 +442,20 @@ describe('lignes facultatives', () => {
       expect((await lire(id)).etat).toBe('bonne');
     });
 
+    it.each(['gonflee', 'retiree', 'a_surveiller'] as const)('état changé ailleurs (%s), puis « +1 cycle » : rien de perdu sans le dire', async (etat) => {
+      const { id } = await taperDureeRefusee();
+      await donnees.depots.batteries.changerEtat(id, etat);
+      passer(1500);
+      await appuyer(PLUS);
+      await laisserEcrire();
+      expect(await lire(id)).toMatchObject({ etat, nombre_cycles: 43 });
+      const perdue = screen.queryByText(texte(fiche.valeur_refusee_perdue, 43));
+      if (etat === 'a_surveiller') {
+        expect(perdue).toBeNull();
+        expect(screen.getByLabelText(SECONDES).props.value).toBe('75');
+      } else expect(perdue).toBeTruthy();
+    });
+
     describe('« État » s’ouvre toujours (BUG-024)', () => {
       const choisirEtat = async (etat: string) => fireEvent.press(await screen.findByRole('radio', { name: etat }));
       const ouvrirEtat = async () => {
