@@ -230,6 +230,8 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 | | dimension de l'hélice inconnue (sans aucun essai : seulement les pales) | non vérifié, `cal.helice.non_comparable` |
 | | aucune hélice choisie | alerte possible, jamais un OK : `cal.helice.a_choisir` |
 | | un essai du moteur, à n'importe quel S, sans aucun courant lisible | alerte possible, jamais un OK |
+| 4 et 8, profil d'hélice différent de celui de l'essai [P] (048) | hélice classique et essai 3D, ou l'inverse | compte comme un essai avec une autre hélice : peut relever le courant de la fiche, jamais donner un OK ; ignoré par le courant prudent |
+| | hélice de vol 3D, courant pris sur la fiche, aucun essai 3D au S du build ou plus | alerte possible, jamais un OK : `cal.helice.non_comparable_3d`, même si une dimension manque |
 
 **CAL-6 (S)** — Je veux **comparer deux builds** côte à côte (poids, poussée/poids, temps de vol, prix), afin de choisir entre deux options.
 - La compatibilité est montrée aussi (PO, 2026-12-25) : sans elle, un build qui ne se monte pas pourrait paraître meilleur.
@@ -354,7 +356,7 @@ Tous les résultats sont des **estimations**. Les outils de référence annoncen
 - Toutes : poids (g), prix (facultatif).
 - Châssis : taille d'hélice maximale (pouces), entraxe moteur, entraxe pile FC/ESC, taille de caméra acceptée.
 - Moteur : taille (ex. 2207), KV, entraxe de fixation (un ou plusieurs), courant maximal, plage de S, **tableau de poussée** (poussée et courant selon hélice et tension, tiré des fiches des fabricants).
-- Hélice : diamètre, pas, nombre de pales.
+- Hélice : diamètre, pas, nombre de pales, hélice de vol 3D ou classique (048).
 - ESC : courant continu maximal, plage de S, entraxe (un ou plusieurs).
 - Batterie : S, capacité (mAh), C, poids.
 - FC, VTX, caméra : plage de tension, entraxe (un ou plusieurs) ou format.
@@ -382,10 +384,12 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 | Diamètre | 4 % du diamètre de l'hélice du build | 5,0 pour 5,1 pouces ; 32 pour 31 mm | 3 pour 3,5 pouces ; 35 pour 31 mm |
 | Pas | 15 % du pas de l'hélice du build | 4,1 pour 3,6 pouces | 4,3 pour 3,6 pouces |
 | Nombre de pales | aucun | 3 pour 3 | 2 pour 3 |
+| Profil (048) | aucun | vol 3D pour vol 3D | classique pour vol 3D, et l'inverse |
 
 - Écarts en pourcentage, et non en pouces, pour valoir aussi bien sur un whoop que sur un 5 pouces. Diamètres en mm convertis en pouces, arrondis à deux décimales (31 mm = 1,22 ; 40 mm = 1,57).
 - Pourquoi si peu sur le diamètre : à vitesse de rotation égale, la poussée varie comme le diamètre puissance 4, avec un coefficient qui dépend du dessin de l'hélice [F] (cours du MIT, voir `docs/sources.md`). 4 % de diamètre représentent donc déjà environ 17 % de poussée. Les seuils eux-mêmes sont un choix du projet [P].
 - Pas ou nombre de pales inconnu pour l'hélice du build : la condition n'est pas vérifiable, le résultat est « approchée » au mieux et la donnée manquante est citée. Diamètre inconnu : poussée « manquante ».
+- **Hélice de vol 3D** [P] (ticket 048) : faite pour pousser dans les deux sens, elle a un autre profil. L'essai d'une hélice classique de mêmes dimensions ne vaut pas pour elle, et aucune mesure trouvée ne chiffre l'écart : aucune correction n'est appliquée. Sans essai 3D, la poussée est « manquante » (`cal.poussee.manquante_3d` si un essai classique aurait servi) et le temps de vol vient du repli. L'appli ne déduit jamais le profil : il vient du fabricant, ou de la case cochée par le pilote. Une hélice sans indication est classique.
 
 **Règles du temps de vol** (PO, 2026-12-25)
 

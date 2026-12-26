@@ -129,7 +129,7 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 |---|---|
 | `tests/sauvegarde/aller-retour.test.ts` | base → fichier → base vide identique, ordre des lignes, marque « chargée » et événements, remplacement complet, erreur au milieu sans effet, base abîmée : manques notés et relus à l'identique, réglage `derniere_sauvegarde`, nom à l'heure locale, photos au-delà de la limite, toutes les tables et colonnes dans le format |
 | `tests/sauvegarde/fichiers-hostiles.test.ts` | refus total : fichiers tronqués, trop gros, étrangers, clés en double, piégés (`__proto__`, imbrication, nombre infini), versions, enveloppe |
-| `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder |
+| `tests/sauvegarde/fichiers-abimes.test.ts` | import partiel : une donnée abîmée dans chaque table, liens cassés en cascade, état de batterie inconnu, doublons, photos, manques déjà notés ou trouvés, plus rien à garder ; `profil_3d` accepté ou refusé selon la pièce (048) |
 | `tests/sauvegarde/doublons-batteries.test.ts` | BUG-004 : batteries en double (identifiant, code, de proche en proche) dans tous les ordres, historique écarté, manques comptés ; identifiants `__proto__`, `constructor`… |
 | `tests/sauvegarde/doublons-revue.test.ts` | revue de BUG-004 : 4 000 fichiers de doublons au hasard comparés à une règle écrite à part, codes presque identiques, `__proto__` dans chaque identifiant et chaque renvoi |
 | `tests/sauvegarde/reference-v1.json` | sauvegarde figée de version 1, qui doit toujours s'importer : **ne jamais la régénérer** |
@@ -350,6 +350,13 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-helices-041-6.test.ts` | vraies hélices du lot : poids d'une seule hélice, compté quatre fois ; poussée exacte, approchée ou manquante selon les dimensions publiées ; contrôle du châssis ; donnée non publiée : jamais « ok » ; Gemfan « 5in » mesurées à 5,1 pouces et Gemfan de 5,3 pouces : niveaux et poussées du tableau du PO ; ces dernières, sans essai à leurs dimensions : jamais « exacte » |
+
+### Hélices de vol 3D (ticket 048)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/helices-vol-3d.test.ts` | poussée selon le profil de l'hélice et de l'essai, et le texte qui l'explique ; temps au repli ; contrôles 4 et 8 : jamais « ok » sans essai 3D, alertes gardées, ordre des refus ; les quatre pièces du catalogue, avec chaque moteur en 4S et 6S ; 200 moteurs tirés au hasard |
+| `tests/ui/helices-vol-3d.test.tsx` | vraie appli : case cochée, décochée, retrouvée après fermeture, puis après export et import ; pièce du catalogue corrigée puis rétablie ; zone tactile |
+| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/pieces/correction.test.ts`, `tests/i18n/` | complétés : `false` refusé au catalogue ; aller-retour du formulaire ; case décochée gardée dans une correction ; textes mot pour mot |
 
 ### Cartes tout-en-un (ticket 034, ADR 0011)
 | Fichier | Ce qui est vérifié |

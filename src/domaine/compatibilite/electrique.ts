@@ -73,8 +73,9 @@ export function controlerEsc(build: BuildResolu): Verdict {
  * 1. S de la batterie inconnu : rien ne dit que le courant du moteur vaut pour ce build (ticket 038, règle 3) ;
  * 2. aucune hélice choisie : le courant des moteurs dépend d'elle ;
  * 3. courant du moteur pas assez sûr ;
- * 4. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais.
- * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication ; 2 et 4 n'y ajoutent rien.
+ * 4. courant pris sur la fiche, et hélice de vol 3D sans essai 3D (ticket 048) ;
+ * 5. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais.
+ * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication ; 2, 4 et 5 n'y ajoutent rien.
  * `convient` : la pièce supporte-t-elle ce courant, pour un moteur ?
  */
 function refuserOk(
@@ -101,7 +102,10 @@ function refuserOk(
   if (!uneBatterie || courant.source !== 'fiche') {
     return undefined;
   }
-  const { courant_a, dimensionsManquantes } = courantPrudent(build, courant.courant_a);
+  const { courant_a, dimensionsManquantes, sansEssai3d } = courantPrudent(build, courant.courant_a);
+  if (sansEssai3d) {
+    return refus(message('cal.helice.non_comparable_3d'));
+  }
   if (dimensionsManquantes.length > 0) {
     return refus(message('cal.helice.non_comparable'), dimensionsManquantes.map((donnee) => manquant('helice', helice, donnee)));
   }

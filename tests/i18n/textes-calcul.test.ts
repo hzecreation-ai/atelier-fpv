@@ -31,6 +31,7 @@ const courantInconnu = (poids_g: number) => {
   const piece = moteur([{ ...tableau(5.1, 3.6, 3, 6, null), points }]);
   return buildComplet({ lignes: lignes.map((l) => (l.role === 'moteur' ? { ...l, piece } : l)) });
 };
+const vol3d = buildAvecPiece('helice', { caracteristiques: { diametre_po: 5.1, pas_po: 3.6, pales: 3, profil_3d: true } });
 const tropLourd = buildComplet({ poussee_saisie_g: 100 });
 const dansLeTableau = buildAvecPiece('moteur', moteur([{ ...tableau(5.1, 3.6, 3, 6, 1650), points: [{ gaz_pct: 10, poussee_g: 100, courant_a: 2 }, { gaz_pct: 100, poussee_g: 1650, courant_a: 40 }] }]));
 
@@ -46,6 +47,7 @@ const estimations: [string, Estimation][] = [
   ['poussée approchée', pousseeMaxDuBuild(approche)],
   ['poussée saisie', pousseeMaxDuBuild(buildComplet({ poussee_saisie_g: 1500 }))],
   ['poussée manquante', pousseeMaxDuBuild(vide)],
+  ['poussée manquante, vol 3D', pousseeMaxDuBuild(vol3d)],
   ['rapport', rapportPousseePoids(buildComplet())],
   ['rapport manquant', rapportPousseePoids(vide)],
   ['courant lu entre deux mesures', courantStationnaire(dansLeTableau)],

@@ -87,6 +87,7 @@ describe('pièce refusée', () => {
     ['plage de S inversée', { s_min: 6, s_max: 4 }],
     ['tableau de poussée vide', { poussee: [] }],
     ['points dans le désordre', { poussee: [tableauFictif({ points: [...tableauFictif().points].reverse() })] }],
+    ['hélice du tableau, profil_3d faux', { poussee: [tableauFictif({ helice: { diametre_po: 5, pas_po: 4, pales: 3, profil_3d: false } })] }],
     ['hélice du tableau sans pas', { poussee: [tableauFictif({ helice: { diametre_po: 5, pales: 3 } })] }],
     ['gaz au-dessus de 100 %', { poussee: [tableauFictif({ points: [{ gaz_pct: 110, poussee_g: 1, courant_a: 1 }] })] }],
   ])('refuse les caractéristiques de moteur : %s', (_cas, caracteristiques) => {
@@ -105,10 +106,20 @@ describe('pièce refusée', () => {
     ['vtx', { tension_min_v: 25, tension_max_v: 5 }],
     ['batterie', { capacite_ah: 1.3 }],
     ['helice', { pales: 1 }],
+    ['helice', { profil_3d: false }],
+    ['helice', { profil_3d: 'oui' }],
+    ['helice', { profil3d: true }],
+    ['moteur', { profil_3d: true }],
     ['recepteur', { kv: 1900 }],
   ])('refuse des caractéristiques de « %s » mal formées : %j', (categorie, caracteristiques) => {
     expect(accepte(pieceMinimale(categorie, { caracteristiques }))).toBe(false);
   });
+});
+
+it('hélice de vol 3D : acceptée sur la pièce et sur l’hélice d’un essai (ticket 048)', () => {
+  const helice = { diametre_po: 5, pas_po: 3.5, pales: 3, profil_3d: true };
+  expect(accepte(pieceMinimale('helice', { caracteristiques: helice }))).toBe(true);
+  expect(accepte(moteurFictif({}, { poussee: [tableauFictif({ helice })] }))).toBe(true);
 });
 
 describe('réserves (ADR 0005)', () => {
