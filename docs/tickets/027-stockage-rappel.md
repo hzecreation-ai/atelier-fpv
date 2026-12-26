@@ -2,7 +2,7 @@
 
 > **Validé par le porteur le 2026-12-25** : maquette, marquage de plusieurs batteries d'un coup (D30). Concerne 027b et 027c ; le 027a n'a pas d'écran.
 
-- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b revue + QA verte (2026-12-26), attend les essais du porteur, 027c à faire
+- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; 027c à faire
 
 | Sous-ticket | Contenu | Taille | Écran | Dépend de |
 |---|---|---|---|---|
