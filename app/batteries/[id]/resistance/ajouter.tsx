@@ -1,7 +1,7 @@
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
-import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useCallback, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, BackHandler, type ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, type ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ajouterMesure, type MesureSaisie } from '@/batteries/resistances';
 import type { BatterieAvecCycles } from '@/donnees/depots/batteries';
@@ -27,6 +27,7 @@ import { Texte } from '@/ui/composants/Texte';
 import { formaterNombre } from '@/ui/nombres';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
+import { useRetourTelephone } from '@/ui/useRetourTelephone';
 
 const UNITE = 'mΩ';
 
@@ -88,13 +89,7 @@ function Formulaire({ batterie: { id, s }, onFin, onRefus }: Props) {
     if (estCommencee(saisie)) setQuestion(true);
     else onFin();
   };
-  useEffect(() => {
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => {
-      annuler();
-      return true;
-    });
-    return () => ecoute.remove();
-  });
+  useRetourTelephone(annuler);
 
   const enregistrer = (mesure: MesureSaisie) => {
     let faite = false;

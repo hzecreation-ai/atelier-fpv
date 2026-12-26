@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, BackHandler } from 'react-native';
+import { AccessibilityInfo } from 'react-native';
 
 import { Bouton } from '@/ui/composants/Bouton';
 import { BoutonFermer } from '@/ui/composants/BoutonFermer';
@@ -15,6 +15,7 @@ import { useChoixFichier } from '@/ui/sauvegarde/useChoixFichier';
 import { useExport } from '@/ui/sauvegarde/useExport';
 import { useImport } from '@/ui/sauvegarde/useImport';
 import { useRetour } from '@/ui/useRetour';
+import { useRetourTelephone } from '@/ui/useRetourTelephone';
 
 const TITRES = {
   refus: 'sauvegarde.import.refus_titre',
@@ -38,10 +39,9 @@ export default function Importer() {
   useEffect(() => {
     if (nom === undefined) return;
     AccessibilityInfo.announceForAccessibility(t(TITRES[nom]));
-    if (nom !== 'import') return;
-    const ecoute = BackHandler.addEventListener('hardwareBackPress', () => true);
-    return () => ecoute.remove();
   }, [nom, t]);
+  // Un import en cours ne se quitte pas.
+  useRetourTelephone(nom === 'import' ? () => {} : undefined);
 
   // Adresse ouverte sans fichier choisi.
   if (etape === null) return <Redirect href="/plus/sauvegarde" />;

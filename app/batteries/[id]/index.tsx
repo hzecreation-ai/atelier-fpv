@@ -20,6 +20,7 @@ import { lienEtat, lienModifierBatterie, lienResistance, LISTE_BATTERIES, SCANNE
 import { useAnnonceScan } from '@/ui/batteries/useAnnonceScan';
 import { useBatterie } from '@/ui/batteries/useBatterie';
 import { useCycles } from '@/ui/batteries/useCycles';
+import { useTexteRetour } from '@/ui/batteries/useTexteRetour';
 import { useEcriture } from '@/ui/builds/useBuild';
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
 import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
@@ -43,6 +44,7 @@ export default function FicheBatterie() {
   const router = useRouter();
   const { id, lues, batterie, illisible, enErreur, recharger } = useBatterie();
   const retourner = useRetour(LISTE_BATTERIES);
+  const texteRetour = useTexteRetour();
   const encoreOuvert = useEncoreOuvert();
   const { echec, ecrire } = useEcriture();
   const [tentee, setTentee] = useState<'suppression' | 'retrait'>();
@@ -148,7 +150,7 @@ export default function FicheBatterie() {
     <Ecran
       sansOnglets
       refDefilement={defilement}
-      retour={<BoutonNavigation icone="chevron-left" texte={t('bat.liste.titre')} iconeSeule={agrandie} onPress={() => quitter(retourner)} />}
+      retour={<BoutonNavigation icone="chevron-left" texte={texteRetour} iconeSeule={agrandie} onPress={() => quitter(retourner)} />}
       action={
         batterie && (
           <View style={styles.actions}>

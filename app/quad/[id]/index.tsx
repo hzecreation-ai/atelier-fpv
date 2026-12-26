@@ -24,6 +24,7 @@ import { lienNotes, LISTE_QUADS } from '@/ui/quads/navigation';
 import { PhotoQuad } from '@/ui/quads/PhotoQuad';
 import { PoidsQuad } from '@/ui/quads/PoidsQuad';
 import { lireFiche, modifierQuad, supprimerQuad, type FicheLue } from '@/ui/quads/quads';
+import { SectionBatteries } from '@/ui/quads/SectionBatteries';
 import { SectionHistorique } from '@/ui/quads/SectionHistorique';
 import { PoidsAvecBatterie, PrixPieces } from '@/ui/quads/Totaux';
 import { useDireChangement } from '@/ui/quads/useGestesQuad';
@@ -31,7 +32,7 @@ import { useLecture } from '@/ui/quads/useLecture';
 import { ESPACES } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
-/** Fiche d'un quad (QUAD-1) : ses propres copies des pièces. Ni poussée/poids, ni temps de vol, ni alertes. */
+/** Fiche d'un quad (QUAD-1) : ses propres copies des pièces. Ni poussée/poids, ni temps de vol ; seule alerte : le nombre d'éléments de ses batteries. */
 export default function FicheQuad() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -55,7 +56,7 @@ interface Props extends FicheLue {
   relire: () => Promise<void>;
 }
 
-function Contenu({ quad, lecture, peseeAVerifier, historique, retour, relire }: Props) {
+function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, retour, relire }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const encoreOuvert = useEncoreOuvert();
@@ -173,6 +174,7 @@ function Contenu({ quad, lecture, peseeAVerifier, historique, retour, relire }: 
           }}
         />
       </View>
+      <SectionBatteries quad={quad} lecture={lecture} batteries={batteries} />
       <View style={styles.entete}>
         <TitreSection texte={t('quad.notes.titre')} />
         {notes !== null && <Texte>{notes}</Texte>}

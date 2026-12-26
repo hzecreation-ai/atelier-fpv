@@ -362,6 +362,9 @@ export const PESEE = { batterie_min_g: 50, part_batterie: 0.5 } as const;
 /** Copie de la photo d'un quad (architecte, 2026-12-26) : grand côté au plus, et qualité du JPEG de 0 à 1. */
 export const PHOTO_QUAD = { cote_max_px: 1200, qualite_jpeg: 0.6 } as const;
 
+/** Batteries du quad (ticket 029, maquette §6) [P] : jusqu'à `max`, toutes dans la fiche ; au-delà, `abrege`. */
+export const BATTERIES_FICHE = { max: 6, abrege: 5 } as const;
+
 // --- Résistance interne (ticket 028, BAT-6) ---
 
 /** Mesures et jours différents à partir desquels la courbe s'affiche (maquette 024 à 028, §7) [P]. */

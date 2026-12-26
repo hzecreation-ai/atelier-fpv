@@ -1,10 +1,11 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 
 import { ecouterQuads } from './quads';
 
 /**
- * Relit quand l'écran s'ouvre ou revient, et après un changement fini pendant qu'il est affiché. `lire` doit être
+ * Relit quand l'écran s'ouvre ou revient, quand l'appli repasse au premier plan (« Chargée aujourd'hui »), et après un changement fini pendant qu'il est affiché. `lire` doit être
  * stable. `chargement` : première lecture, trop brève pour un indicateur.
  */
 export function useLecture<T>(lire: () => Promise<T>) {
@@ -22,7 +23,14 @@ export function useLecture<T>(lire: () => Promise<T>) {
   useFocusEffect(
     useCallback(() => {
       void relire();
-      return ecouterQuads(() => void relire());
+      const oublier = ecouterQuads(() => void relire());
+      const ecoute = AppState.addEventListener('change', (etat) => {
+        if (etat === 'active') void relire();
+      });
+      return () => {
+        oublier();
+        ecoute.remove();
+      };
     }, [relire]),
   );
   return { etat, relire };

@@ -5,6 +5,10 @@ import { AppState } from 'react-native';
 import type { LectureBatteries } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
 
+const ecoutes = new Set<() => void>();
+/** Fait relire les batteries affichées : elles ont changé sans que l'écran s'ouvre (« Annuler » d'un lot). */
+export const prevenirBatteries = () => ecoutes.forEach((ecoute) => ecoute());
+
 /** `chargement` : première lecture, trop brève pour un indicateur. */
 export type EtatBatteries = 'chargement' | 'erreur' | (LectureBatteries & { lueLe: Date });
 
@@ -29,6 +33,11 @@ export function useBatteries(): { etat: EtatBatteries; recharger: () => Promise<
       void recharger();
     }, [recharger]),
   );
+  useEffect(() => {
+    const relire = () => void recharger();
+    ecoutes.add(relire);
+    return () => void ecoutes.delete(relire);
+  }, [recharger]);
   useEffect(() => {
     const ecoute = AppState.addEventListener('change', (nouvel) => {
       if (nouvel === 'active') void recharger();
