@@ -9,6 +9,8 @@
     "fermer": "Fermer",
     "annuler": "Annuler",
     "ajouter": "Ajouter",
+    "oui": "Oui",
+    "non": "Non",
     "reessayer": "Réessayer",
     "donnee_manquante": "Donnée manquante",
     "pas_encore_disponible": "Cette partie n'est pas encore disponible.",
@@ -32,6 +34,7 @@
       "approchee": "{{nombre}} × {{poussee_g, number}} g : valeur approchée. Ton hélice n'a pas pu être retrouvée exactement dans le tableau du moteur en {{s}}S : l'appli prend la plus proche ({{diametre_po, number}} × {{pas_po, number}} pouces, {{pales}} pales). La vraie poussée peut être nettement différente.",
       "saisie": "{{nombre}} × {{poussee_g, number}} g : poussée d'un seul moteur, que tu as saisie.",
       "manquante": "Poussée inconnue pour cette combinaison moteur, hélice et batterie. Tu peux saisir la poussée à plein gaz d'un seul moteur, lue sur la fiche du fabricant avec la même hélice et la même tension.",
+      "manquante_3d": "Poussée inconnue : ton hélice est faite pour le vol 3D, et les essais de ce moteur utilisent des hélices classiques. Si tu trouves un essai avec ton hélice et ta tension, tu peux saisir la poussée à plein gaz d'un seul moteur.",
       "saisie_libelle": "Poussée maximale d'un seul moteur",
       "saisie_aide": "À plein gaz, avec ton hélice et ta tension de batterie. N'entre pas le total des quatre moteurs : l'appli multiplie déjà par {{nombre}}.",
       "saisie_total": "Soit {{total_g, number}} g pour les {{nombre}} moteurs.",
@@ -115,7 +118,8 @@
       "rouge_conseillee": "Tes hélices ({{helice}}) sont bien plus grandes que la taille annoncée pour ce châssis ({{chassis}}). Elles risquent de toucher le châssis ou de se toucher entre elles. Choisis des hélices plus petites ou un autre châssis.",
       "non_verifie": "Donnée manquante : taille d'hélice acceptée par le châssis ou diamètre de l'hélice. Contrôle non vérifié.",
       "a_choisir": "Contrôle non vérifié : choisis d'abord tes hélices. Le courant que demandent tes moteurs dépend de leur taille.",
-      "non_comparable": "Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice."
+      "non_comparable": "Contrôle non vérifié : une dimension de ton hélice manque (diamètre, pas ou nombre de pales). L'appli ne peut pas dire si elle demande plus de courant que celle qui a servi à mesurer ton moteur. Cherche cette dimension sur la fiche du fabricant de l'hélice.",
+      "non_comparable_3d": "Contrôle non vérifié : ton hélice est faite pour le vol 3D. L'appli ne peut pas dire si elle demande plus de courant que l'hélice classique qui a servi à mesurer ton moteur."
     },
     "entraxe_moteur": {
       "ok": "Les trous de tes moteurs ({{moteur}}) correspondent à un entraxe annoncé pour les bras de ce châssis.",
@@ -372,6 +376,8 @@
       "diametre_po": "Diamètre",
       "pas_po": "Pas",
       "pales": "Nombre de pales",
+      "profil_3d": "Hélice de vol 3D",
+      "profil_3d.aide": "Faite pour pousser dans les deux sens, pour voler sur le dos. Coche seulement si le fabricant le dit.",
       "courant_continu_a": "Courant continu par moteur",
       "entraxe_mm": "Entraxe de fixation",
       "plage_s": "Batteries acceptées",
@@ -663,6 +669,12 @@
     "nuit.a11y": "Passer en mode nuit, sombre"
   },
   "sauvegarde": {
+    "titre": "Sauvegarde",
+    "derniere": "Dernière sauvegarde : {{date}}",
+    "derniere_a_verifier": "Dernière sauvegarde : {{date}}, date à vérifier",
+    "aucune": "Aucune sauvegarde notée sur ce téléphone.",
+    "contenu": "Un seul fichier avec tes batteries et tes quads, leur historique, les photos de tes quads, tes builds, tes pièces et tes réglages de rappel.",
+    "deja_en_cours": "Une sauvegarde ou un import est déjà en cours. Attends un instant, puis réessaie. Si ça recommence, ferme complètement l'appli et rouvre-la.",
     "refus": {
       "trop_gros": "Ce fichier est trop gros pour que l'appli puisse le lire. Tes données n'ont pas changé.",
       "illisible": "Ce fichier est abîmé ou incomplet : l'appli ne peut pas le lire. Si tu as une autre copie de ta sauvegarde, essaie-la. Tes données n'ont pas changé.",
@@ -670,7 +682,44 @@
       "version_recente": "Cette sauvegarde vient d'une version plus récente de l'appli. Mets l'appli à jour, puis réessaie. Tes données n'ont pas changé."
     },
     "export": {
-      "trop_gros": "Sauvegarde impossible : tes données dépassent la taille maximale du fichier. Rien n'a été effacé."
+      "trop_gros": "Sauvegarde impossible : tes données dépassent la taille maximale du fichier. Rien n'a été effacé.",
+      "incomplet": "Ta sauvegarde est créée, mais elle est incomplète. Il y manque :",
+      "bouton": "Sauvegarder mes données",
+      "aide": "Tu choisis où l'envoyer. Garde-le ailleurs que sur ce téléphone. Il n'a pas de mot de passe : toute personne qui l'a peut le lire.",
+      "rien": "Rien à sauvegarder pour l'instant : ajoute d'abord une batterie, un build ou une pièce.",
+      "en_cours": "Préparation de ta sauvegarde…",
+      "echec": "La sauvegarde n'a pas pu être créée. Tes données n'ont pas changé. Réessaie. Si ça recommence, vérifie qu'il reste de la place sur ton téléphone.",
+      "partage_impossible": "Ton téléphone n'arrive pas à ouvrir le partage. La sauvegarde n'est pas sortie de l'appli.",
+      "partager": "Partager le fichier",
+      "arrivee_titre": "Ton fichier est bien arrivé ?",
+      "arrivee_texte": "L'appli ne peut pas le savoir. Ouvre tes mails, ton cloud ou tes fichiers et vérifie qu'il y est.",
+      "arrivee_oui": "Oui, il est enregistré",
+      "repartager": "Partager à nouveau",
+      "repartage_impossible": "Ton téléphone n'arrive pas à rouvrir le partage. Vérifie si ton fichier est déjà arrivé, ou réessaie.",
+      "plus_tard": "Je vérifierai plus tard",
+      "notee": "Sauvegarde notée",
+      "date_non_notee": "La date de cette sauvegarde n'a pas pu être notée. Ton fichier n'a pas changé. Réessaie."
+    },
+    "manque": {
+      "batterie": "Batterie {{nom}}, avec son historique. Avant de la recréer, vérifie son état : si elle est gonflée, ne la recharge pas.",
+      "charge": "Batterie {{nom}} : l'appli ne sait plus si elle est chargée. Vérifie-la, et marque-la chargée si c'est le cas.",
+      "batterie_double": "Batterie {{nom}} : elle était en double dans le fichier, une seule est gardée. Vérifie sa fiche et son état.",
+      "historique_batterie": "Batterie {{nom}} : une partie de l'historique. Son nombre de cycles peut être trop bas, et l'appli peut se tromper en la disant chargée ou non. Vérifie sa tension, puis marque-la chargée ou mise en stockage.",
+      "mesure_batterie": "Batterie {{nom}} : une partie des mesures de résistance interne.",
+      "lien_quad": "Batterie {{nom}} : un des quads qui vont avec.",
+      "quad": "Quad {{nom}}, avec ses pièces et son historique.",
+      "pieces_quad": "Quad {{nom}} : une partie des pièces ou de l'historique. Son poids et son prix peuvent être faux.",
+      "photo": "Quad {{nom}} : la photo.",
+      "build": "Build {{nom}}.",
+      "pieces_build": "Build {{nom}} : une partie des pièces. Ses résultats et ses alertes peuvent être faux. Ouvre-le et vérifie chaque pièce.",
+      "piece": "Pièce {{nom}}.",
+      "champ": "{{nom}} : une information.",
+      "reglage": "Un réglage de l'appli, remis à sa valeur de départ.",
+      "inconnu": "Une donnée que l'appli n'arrive pas à identifier.",
+      "sans_nom": "sans nom",
+      "autres_one": "et {{count, number}} autre",
+      "autres_other": "et {{count, number}} autres",
+      "tout_voir": "Tout voir"
     }
   }
 }

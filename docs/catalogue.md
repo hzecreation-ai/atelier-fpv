@@ -32,7 +32,7 @@ Pas de prix : il est saisi par le pilote (D15).
 |---|---|---|
 | `chassis` | `helice_max_po`, `helice_conseillee_po`, `entraxe_moteur_mm`, `autres_entraxes_moteur_mm`, `entraxes_pile_mm`, `formats_camera` | 1, 2, 3, 7 |
 | `moteur` | `taille`, `kv`, `entraxe_mm`, `autres_entraxes_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
-| `helice` | `diametre_po`, `pas_po`, `pales` | 1, 6 |
+| `helice` | `diametre_po`, `pas_po`, `pales`, `profil_3d` | 1, 4, 6, 8 |
 | `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm` | 3, 4, 5 |
 | `fc` | `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
 | `batterie` | `s`, `capacite_mah`, `c` | 5, 6, 8 |
@@ -57,6 +57,9 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
 - **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket, avec le code `s_max_deduit`.
+- **Hélice de vol 3D** (`profil_3d`, ticket 048) [P] : `true` si la page du fabricant dit que l'hélice est faite pour le vol 3D (elle pousse dans les deux sens). Sinon, pas de champ : `false` est refusé.
+  - Ne pas confondre avec une hélice « 3 pales » ou une « D90S » : un « D » ou un « 3 » dans le nom ne suffit pas. Seule exception, décidée par le PO : la Gemfan 513D-3, comme les 353D et 493D, avec une remarque.
+  - Le même champ existe dans `poussee[].helice` : le remplir si l'essai a été fait avec une hélice 3D. Oublié, l'essai servirait à tort aux hélices classiques.
 - **Tableau de poussée** : valeurs pour **un** moteur, points rangés par gaz croissants, avec le point à 100 % s'il est publié. Diamètre, pas et pales de l'hélice d'essai sont obligatoires : si l'un d'eux n'est publié nulle part, ne pas saisir le tableau. Un nom d'hélice sans marque (« 5140 ») ne prouve rien. Rapprochement avec une réserve (version, variante) : la noter dans `source.remarque`, avec le code `helice_rapprochee`.
 - **Exception « 51466 »** (PO, 2026-12-25, ticket 039) [P] : ce code sans marque, avec ou sans « V2 », est accepté comme la Gemfan 51466-3 (5,1 x 3,6, 3 pales), **seulement si** la page du moteur ne cite pas une autre marque pour cette hélice. Remarque : « Hélice notée « 51466 » sans marque, rapprochée de la Gemfan 51466-3. », avec le code `helice_rapprochee`. Aucun autre code n'est concerné : « 5140 », « 51366 » et « BB4943.5 » restent refusés.
 - **Mesures répétées** : un fabricant recopie parfois le tableau d'un moteur sur la page d'un autre. Comparer avec ses autres moteurs ; ne pas saisir le tableau qui ne suit pas sa propre fiche ou sa propre courbe.

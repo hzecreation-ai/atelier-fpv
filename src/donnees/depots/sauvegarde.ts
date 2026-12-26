@@ -51,6 +51,13 @@ export function depotSauvegarde({ base, nouvelId }: Contexte) {
         }
         return tout;
       }),
+    /** Ni pièce, ni build, ni quad, ni batterie, même archivés : rien à sauvegarder. */
+    async estVide(): Promise<boolean> {
+      const tables = [TABLES.piecePerso, TABLES.build, TABLES.quad, TABLES.batterie];
+      const existe = tables.map(({ nom }) => `EXISTS (SELECT 1 FROM ${nom})`).join(' OR ');
+      const [ligne] = await base.lire<{ existe: number }>(`SELECT ${existe} AS existe`);
+      return ligne.existe === 0;
+    },
     /**
      * Efface tout puis insère les données rendues par `composer`, tout ou rien. Elles doivent déjà
      * être validées ; les contraintes de la base restent le dernier rempart.

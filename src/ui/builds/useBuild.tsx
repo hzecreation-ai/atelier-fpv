@@ -9,6 +9,7 @@ import type { BuildPret, PiecePrete, Pieces } from '@/pieces';
 
 import { useConfirmation } from '../Confirmation';
 import { usePieces } from '../pieces/usePieces';
+import { remettreLigne } from './liste';
 import { quantiteDe } from './roles';
 
 interface Lu {
@@ -96,8 +97,11 @@ export function FournisseurBuild({ id, children }: { id: string; children: React
 export function useEcriture() {
   const [echec, setEchec] = useState(false);
   const enCours = useRef(false);
-  /** `ensuite` : ferme l'écran. Un second appui est alors sans effet : il ferait deux retours en arrière. */
-  const ecrire = useCallback(async (operation: () => Promise<void>, ensuite?: () => void) => {
+  /**
+   * `ensuite` : ferme l'écran. Un second appui est alors sans effet : il ferait deux retours en arrière.
+   * Elle rend `false` si l'écran reste.
+   */
+  const ecrire = useCallback(async (operation: () => Promise<void>, ensuite?: () => void | false) => {
     if (enCours.current) return;
     enCours.current = true;
     setEchec(false);
@@ -108,10 +112,9 @@ export function useEcriture() {
       enCours.current = false;
       return;
     }
-    if (ensuite) ensuite();
-    else enCours.current = false;
+    if (!ensuite || ensuite() === false) enCours.current = false;
   }, []);
-  return { echec, ecrire };
+  return { echec, ecrire, enCours: useCallback(() => enCours.current, []) };
 }
 
 /** Pose et retrait d'une pièce, avec « Annuler » (D19 : chaque geste est écrit aussitôt). */
@@ -121,7 +124,7 @@ export function useGestesBuild() {
   const confirmer = useConfirmation();
 
   const remettre = (ligne: LigneBuildPiece) => async () => {
-    await (await ouvrirDonnees()).builds.remettrePiece(ligne);
+    await remettreLigne(ligne);
     await relire();
   };
   return {

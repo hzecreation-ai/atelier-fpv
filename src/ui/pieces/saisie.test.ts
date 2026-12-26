@@ -7,6 +7,7 @@ import {
   changerCategorie,
   changerLigne,
   changerRole,
+  COCHEE,
   controler,
   lireLigne,
   pieceAjoutee,
@@ -177,6 +178,8 @@ describe('relire une pièce', () => {
     ['fc', { roles_integres: ['esc', 'vtx'], courant_continu_a: 45, s_min: 3 }],
     ['vtx', { roles_integres: ['camera'], format: 'nano', tension_min_v: 7 }],
     ['batterie', { s: 6, capacite_mah: 1300, c: 150 }],
+    ['helice', { diametre_po: 5, pas_po: 3.5, pales: 3, profil_3d: true }],
+    ['helice', { diametre_po: 5 }],
   ])('%s : les mêmes valeurs après un aller-retour', (categorie, caracteristiques) => {
     const saisie = saisieDe({ piece: duCatalogue(categorie, caracteristiques) });
     expect(pieceAjoutee(saisie, controler(saisie)).caracteristiques).toEqual(caracteristiques);
@@ -212,6 +215,34 @@ describe('correction', () => {
     const { controle, valeurs } = corriger(moteur, { poids: '', ...ligne('plage_s', '4', '') });
     expect(controle.erreurs).toEqual([]);
     expect(valeurs).toEqual({ poids_g: null, prix_centimes: null, caracteristiques: { s_min: 4, kv: 1900 } });
+  });
+});
+
+describe('case « Hélice de vol 3D » (ticket 048)', () => {
+  const CASE = 'cat.champ.profil_3d';
+  const vol3d = duCatalogue('helice', { diametre_po: 5, profil_3d: true });
+  const classique = duCatalogue('helice', { diametre_po: 5 });
+  const valeurs = (piece: PieceCatalogue, textes: string[]) =>
+    valeursCorrigees(controler(changerLigne(saisieDe({ piece }), CASE, textes), piece), telle(piece)).caracteristiques;
+
+  it('cochée puis décochée : la même saisie qu’au départ', () => {
+    const depart = saisieDe({ piece: classique });
+    const cochee = changerLigne(depart, CASE, [COCHEE]);
+    expect(pieceAjoutee(cochee, controler(cochee)).caracteristiques).toEqual({ diametre_po: 5, profil_3d: true });
+    expect(changerLigne(cochee, CASE, [])).toEqual(depart);
+  });
+
+  it('pièce du catalogue : décocher corrige, cocher aussi ; sans changement, rien', () => {
+    expect(valeurs(vol3d, [])).toEqual({ diametre_po: 5, profil_3d: false });
+    expect(valeurs(vol3d, [COCHEE])).toEqual({ diametre_po: 5, profil_3d: true });
+    expect(valeurs(classique, [COCHEE])).toEqual({ diametre_po: 5, profil_3d: true });
+    expect(valeurs(classique, [])).toEqual({ diametre_po: 5 });
+  });
+
+  it('brouillon d’une case décochée, repris après une mise à jour du catalogue : reste décochée', () => {
+    const depart = saisieDe({ piece: vol3d });
+    const saisie = changerLigne(depart, CASE, []);
+    expect(reprendreSaisie({ saisie, depart }, depart).lignes).toEqual(saisie.lignes);
   });
 });
 

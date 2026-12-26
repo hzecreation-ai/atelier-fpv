@@ -5,7 +5,7 @@ import { FlatList, useWindowDimensions, View } from 'react-native';
 
 import type { Pieces } from '@/pieces';
 import { texteModifie } from '@/ui/builds/dates';
-import { creerBuild, lireBuilds, type BuildAvecLignes } from '@/ui/builds/liste';
+import { creerBuild, ecouterBuilds, lireBuilds, type BuildAvecLignes } from '@/ui/builds/liste';
 import { lienBuild } from '@/ui/builds/navigation';
 import { TexteAChoisir, texteAChoisir } from '@/ui/builds/TexteAChoisir';
 import { useEcriture } from '@/ui/builds/useBuild';
@@ -109,15 +109,15 @@ function Liste({ builds, pieces }: { builds: readonly BuildAvecLignes[]; pieces:
   );
 }
 
-/** Relue chaque fois que l'écran s'ouvre ou revient. */
+/** Relue chaque fois que l'écran s'ouvre ou revient, et après un changement fini pendant qu'il est affiché. */
 function useBuilds() {
   const [builds, setBuilds] = useState<readonly BuildAvecLignes[] | 'chargement' | 'erreur'>('chargement');
   const derniere = useRef(0);
-  const relire = useCallback(async () => {
+  const relire = useCallback(async (effacerVides = true) => {
     const numero = ++derniere.current;
     let lus: typeof builds;
     try {
-      lus = await lireBuilds();
+      lus = await lireBuilds(effacerVides);
     } catch {
       lus = 'erreur';
     }
@@ -126,6 +126,8 @@ function useBuilds() {
   useFocusEffect(
     useCallback(() => {
       void relire();
+      // Sans effacer les builds vides : il peut y en avoir un tout neuf, en train de s'ouvrir.
+      return ecouterBuilds(() => void relire(false));
     }, [relire]),
   );
   return { builds, relire };

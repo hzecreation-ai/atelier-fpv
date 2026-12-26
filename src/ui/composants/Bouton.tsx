@@ -11,11 +11,13 @@ interface Props {
   variante?: 'principal' | 'secondaire' | 'cycle';
   /** Raison affichée sous le bouton. La donner désactive le bouton : jamais de désactivation sans explication. */
   raisonDesactive?: string;
+  /** Action en cours, dite par le texte du bouton : il ne répond plus jusqu'à la fin. */
+  enCours?: boolean;
 }
 
-export function Bouton({ texte, onPress, variante = 'principal', raisonDesactive }: Props) {
+export function Bouton({ texte, onPress, variante = 'principal', raisonDesactive, enCours = false }: Props) {
   const styles = useStyles(STYLES);
-  const desactive = raisonDesactive !== undefined;
+  const desactive = enCours || raisonDesactive !== undefined;
   const secondaire = variante === 'secondaire';
   const couleur = desactive ? 'texte2' : secondaire ? 'texte' : 'surAccent';
   return (
@@ -23,7 +25,7 @@ export function Bouton({ texte, onPress, variante = 'principal', raisonDesactive
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={texte}
-        accessibilityState={{ disabled: desactive }}
+        accessibilityState={enCours ? { disabled: true, busy: true } : { disabled: desactive }}
         disabled={desactive}
         onPress={onPress}
         style={({ pressed }) => [
@@ -40,7 +42,7 @@ export function Bouton({ texte, onPress, variante = 'principal', raisonDesactive
           {texte}
         </Texte>
       </Pressable>
-      {desactive && (
+      {raisonDesactive !== undefined && (
         <Texte variante="petit" couleur="texte2">
           {raisonDesactive}
         </Texte>
