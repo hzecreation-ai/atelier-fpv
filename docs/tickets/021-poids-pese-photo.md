@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : QUAD-2, QUAD-1 pour la photo (parent P2)
 - Dépend de : 020, **047** (colonne `quad.poids_pese_le`, migration 002 et format v2), **049** (pesée et avis « à vérifier »)
-- Statut : en revue
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Noter ce que dit la balance, comprendre l'écart avec le calcul, et reconnaître son quad d'un coup d'œil.
