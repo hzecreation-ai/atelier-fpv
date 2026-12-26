@@ -39,7 +39,7 @@ export function SectionBatteries({ quad, lecture, batteries }: Pick<FicheLue, 'q
         <LigneBatterieQuad key={cleAssociee(ligne)} ligne={ligne} maintenant={batteries.lueLe} filet={index > 0} />
       ))}
       {visibles.length < lignes.length && (
-        <Lien bouton texte={t('quad.batteries.toutes', { n: formaterNombre(lignes.length) })} onPress={() => router.push(lienBatteriesQuad(quad.id))} />
+        <Lien bouton texte={t('quad.batteries.toutes', { n: formaterNombre(lignes.length) })} onPress={() => router.navigate(lienBatteriesQuad(quad.id))} />
       )}
       {nombreBatteries(batteries) === 0 ? <AucuneBatterie /> : <SuiteBatteries id={quad.id} associees={lignes.length > 0} />}
     </View>

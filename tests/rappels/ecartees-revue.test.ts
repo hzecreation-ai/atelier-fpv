@@ -42,12 +42,10 @@ function creerMonde() {
   const enPlace = new Map<string, Rappel>();
   /** Identifiants que seul un ancien rappel peut encore citer : partis avec un import. */
   const partis = new Set<string>();
-  /** Ceux d'avant la dernière ouverture : l'appli ne les reconnaît qu'en comparant la base et la liste du téléphone. */
-  const oublies = new Set<string>();
   const horloge = { ms: DEPART_MS };
   /** Issue de chaque opération, et ce qui arrive pendant qu'elle a lieu. */
   const reglages = { issue: (_: Op): Issue => 'ok', autorise: true, pendant: async (_: Op): Promise<void> => {} };
-  const passage = { ops: [] as { op: Op; id?: string; issue: Issue }[], reussie: true, /** Depuis l'ouverture de l'appli. */ baseLue: false, echecs: 0 };
+  const passage = { ops: [] as { op: Op; id?: string; issue: Issue }[], reussie: true, /** Depuis l'ouverture de l'appli. */ baseLue: false };
   let enRetard: (() => void)[] = [];
   let appli = { vivante: true };
   let compteur = 0;
@@ -72,9 +70,6 @@ function creerMonde() {
   const demarrer = () => {
     appli.vivante = false;
     passage.baseLue = false;
-    passage.echecs = 0;
-    oublies.clear();
-    partis.forEach((id) => oublies.add(id));
     enRetard = [];
     const moi = (appli = { vivante: true });
     const memoire = creerEcartees();
@@ -93,7 +88,7 @@ function creerMonde() {
     let enCours = 0;
     const replanifier = creerReplanification(
       { ouvrirDonnees: () => operer(moi, 'ouvrir', () => depots), planificateur, maintenant: () => new Date(horloge.ms), fuseau: UTC },
-      (reussie) => void (moi.vivante && ((passage.reussie = reussie) ? oublies.clear() : passage.echecs++)),
+      (reussie) => void (moi.vivante && (passage.reussie = reussie)),
       ecartees,
     );
     return {
@@ -112,7 +107,7 @@ function creerMonde() {
   const de = (prefixe: string) => [...enPlace.values()].filter((r) => r.id.startsWith(prefixe) && r.moment.getTime() > horloge.ms);
   const ecartee = (id: string) => partis.has(id) || (base.has(id) && !estProposable(base.get(id)!.etat));
   return {
-    base, enPlace, partis, oublies, horloge, reglages, passage, voulus, de, ecartee,
+    base, enPlace, partis, horloge, reglages, passage, voulus, de, ecartee,
     get appli() { return courante; },
     rouvrir: () => { courante = demarrer(); courante.replanifier(); },
     fermer: () => { appli.vivante = false; },
@@ -245,7 +240,6 @@ async function essayer(graine: number, bilan: Record<string, number>) {
       else if (ops.some((o) => o.op === 'annuler' && o.id === r.id && o.issue === 'refus')) noter('fautif : annulation refusée, échec dit');
       else if (panne('lister')) noter('fautif : liste refusée, échec dit');
       else if (!m.passage.baseLue) noter('fautif : arrêt puis base illisible, échec dit');
-      else if (m.passage.echecs > 1 && r.batteries.filter(m.ecartee).every((id) => m.oublies.has(id))) noter('fautif : import, arrêt, puis deux échecs de suite');
       else ecarts.push(`${graine}/${tour} rappel fautif sans excuse : ${r.id} ${JSON.stringify(ops)}`);
     }
     // 2. Le rappel propre à une gonflée ne disparaît pas.
@@ -355,8 +349,7 @@ it('appli ouverte sur une base illisible, sans rien savoir d’avant : les rappe
   }
 });
 
-// BUG-029 : remettre `it` une fois corrigé.
-it.failing('BUG-029 : import, appli fermée, base lue sans la liste du téléphone, puis l’inverse : l’identifiant disparu n’est plus compté', async () => {
+it('BUG-029 : import, appli fermée, base lue sans la liste du téléphone, puis l’inverse : l’identifiant disparu n’est plus compté', async () => {
   const m = creerMonde();
   const [reste, disparue] = [m.ajouter(), m.ajouter()];
   m.appli.replanifier();
@@ -369,7 +362,78 @@ it.failing('BUG-029 : import, appli fermée, base lue sans la liste du télépho
   m.reglages.issue = (op) => (op === 'batteries' ? 'refus' : 'ok');
   m.appli.replanifier();
   await calmer(m);
-  // Seule la dernière ligne échoue aujourd'hui.
-  if (m.passage.reussie || !m.passage.baseLue || !m.base.has(reste)) return;
+  expect([m.passage.reussie, m.passage.baseLue]).toEqual([false, true]);
   expect(m.fautifs()).toEqual([]);
+  // L'autre batterie garde ses rappels.
+  expect(new Set(m.de(STOCKAGE).flatMap(({ batteries }) => batteries))).toEqual(new Set([reste]));
+});
+
+describe('BUG-029 : base lue sans la liste du téléphone, puis l’inverse', () => {
+  /** Rappels de stockage qui comptent cette batterie. */
+  const comptee = (m: Monde, id: string) => m.de(STOCKAGE).filter(({ batteries }) => batteries.includes(id)).length;
+  const refuser = async (m: Monde, refusee: Op) => {
+    m.reglages.issue = (op) => (op === refusee ? 'refus' : 'ok');
+    m.appli.replanifier();
+    await calmer(m);
+    expect(m.passage.reussie).toBe(false);
+  };
+  const preparer = async (etat?: EtatBatterie) => {
+    const m = creerMonde();
+    const ancienne = m.ajouter();
+    m.appli.replanifier();
+    await calmer(m);
+    if (etat) m.base.get(ancienne)!.etat = etat;
+    m.reglages.issue = (op) => (op === 'lister' ? 'refus' : 'ok');
+    m.rouvrir();
+    await calmer(m);
+    return { m, ancienne };
+  };
+
+  it('batterie ajoutée et chargée entre-temps, puis comptée par une mise à jour incomplète : elle le reste', async () => {
+    const { m, ancienne } = await preparer();
+    const neuve = m.ajouter();
+    // Tout est écrit, sauf un rappel : la mise à jour échoue après avoir compté la nouvelle batterie.
+    let ecrits = 0;
+    m.reglages.issue = (op) => (op === 'planifier' && ++ecrits === 1 ? 'refus' : 'ok');
+    m.appli.replanifier();
+    await calmer(m);
+    expect(m.passage.reussie).toBe(false);
+    const avant = comptee(m, neuve);
+    expect(avant).toBeGreaterThan(0);
+    for (const op of ['batteries', 'ouvrir', 'lister', 'batteries'] as const) {
+      await refuser(m, op);
+      expect([comptee(m, neuve), comptee(m, ancienne)]).toEqual([avant, 7]);
+    }
+  });
+
+  it('batterie ajoutée et chargée entre-temps, base illisible ensuite : comptée dès que la base se lit', async () => {
+    const { m, ancienne } = await preparer();
+    const neuve = m.ajouter();
+    await refuser(m, 'batteries');
+    expect(comptee(m, ancienne)).toBe(7);
+    sain(m);
+    m.appli.replanifier();
+    await calmer(m);
+    expect(m.passage.reussie).toBe(true);
+    expect([comptee(m, neuve), comptee(m, ancienne)]).toEqual([7, 7]);
+  });
+
+  it('gonflée en base, remise « Bonne » entre-temps : ses rappels restent', async () => {
+    const { m, ancienne } = await preparer('gonflee');
+    m.base.get(ancienne)!.etat = 'bonne';
+    m.appli.ecartees.noterEtat(ancienne, 'bonne');
+    await refuser(m, 'batteries');
+    expect(comptee(m, ancienne)).toBe(7);
+  });
+
+  it('batterie revenue par un import entre-temps : ses rappels restent', async () => {
+    const { m, ancienne } = await preparer();
+    const ligne = m.base.get(ancienne)!;
+    m.base.delete(ancienne);
+    await refuser(m, 'lister');
+    m.base.set(ancienne, ligne);
+    m.appli.ecartees.noterImport([ligne]);
+    await refuser(m, 'batteries');
+    expect(comptee(m, ancienne)).toBe(7);
+  });
 });

@@ -45,7 +45,7 @@ function Liste({ quads, onAjouter }: { quads: readonly QuadAvecPieces[]; onAjout
       data={quads}
       keyExtractor={({ quad }) => quad.id}
       renderItem={({ item, index }) => (
-        <LigneQuad {...item} filet={index > 0} onPress={() => router.push(lienQuad(item.quad.id))} />
+        <LigneQuad {...item} filet={index > 0} onPress={() => router.navigate(lienQuad(item.quad.id))} />
       )}
       ListHeaderComponent={
         <Texte variante="petit" couleur="texte2">

@@ -8,7 +8,7 @@ import { traduireMessage } from '@/i18n/messages';
 import { ESPACES } from '@/ui/theme';
 
 import { LigneBatterie } from '../batteries/LigneBatterie';
-import { lienBatterie } from '../batteries/navigation';
+import { lienBatterie, lienEtat } from '../batteries/navigation';
 import { texteManqueControle } from '../builds/compatibilite';
 import { ETATS, MentionEtat } from '../composants/MentionEtat';
 import { Rang } from '../composants/Rang';
@@ -34,7 +34,8 @@ export function LigneBatterieQuad({ ligne, maintenant, filet }: Props) {
       <Rang
         haut
         filet={filet}
-        onPress={() => router.push(lienBatterie(id))}
+        // Directement : la fiche renverrait au choix de l'état, et un second appui rapide l'ouvrirait encore (BUG-032).
+        onPress={() => router.navigate(lienEtat(id))}
         lecture={`${t('bat.liste.ligne.a11y', { numero })}, ${t(ETATS.controle_orange.cle)}. ${texte}`}
         gauche={
           <View style={styles.textes}>
@@ -49,7 +50,7 @@ export function LigneBatterieQuad({ ligne, maintenant, filet }: Props) {
   const { batterie } = ligne;
   return (
     <View>
-      <LigneBatterie batterie={batterie} maintenant={maintenant} filet={filet} onPress={() => router.push(lienBatterie(batterie.id))} />
+      <LigneBatterie batterie={batterie} maintenant={maintenant} filet={filet} onPress={() => router.navigate(lienBatterie(batterie.id))} />
       <Controle {...ligne} />
     </View>
   );

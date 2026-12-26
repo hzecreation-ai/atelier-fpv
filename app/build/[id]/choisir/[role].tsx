@@ -30,7 +30,7 @@ function Contenu({ pieces, pret, role, retour }: BuildOuvert & { role: Categorie
   const router = useRouter();
   const { actuelle, choisir, retirer, echec } = useChoix(pret, role);
   const { id } = pret.build;
-  const voir = useCallback((prete: PiecePrete) => router.push(lienFicheBuild(id, prete.piece.id)), [router, id]);
+  const voir = useCallback((prete: PiecePrete) => router.navigate(lienFicheBuild(id, prete.piece.id)), [router, id]);
   const posee = actuelle?.prete;
   return (
     <ListeChoix
@@ -45,7 +45,7 @@ function Contenu({ pieces, pret, role, retour }: BuildOuvert & { role: Categorie
       retiree={posee?.piece.retiree ? posee : undefined}
       onChoisir={choisir}
       onVoir={voir}
-      onAjouter={(recherche) => router.push(lienAjouterAuBuild(id, role, recherche))}
+      onAjouter={(recherche) => router.navigate(lienAjouterAuBuild(id, role, recherche))}
       boutonRetirer={
         actuelle && <Bouton variante="secondaire" texte={t(`build.choix.retirer.${role}`)} onPress={retirer} />
       }

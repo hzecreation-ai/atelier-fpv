@@ -58,7 +58,7 @@ export function PoidsQuad({ quad, poids, aVerifier }: Props) {
       <Lien
         bouton
         texte={t(pese_g === null ? 'quad.poids.entrer' : 'quad.poids.modifier')}
-        onPress={() => router.push(lienPesee(quad.id))}
+        onPress={() => router.navigate(lienPesee(quad.id))}
       />
     </View>
   );

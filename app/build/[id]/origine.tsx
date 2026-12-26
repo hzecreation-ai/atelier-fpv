@@ -64,7 +64,7 @@ function Contenu({ pret, retour }: BuildOuvert & { retour: ReactNode }) {
           <Lien
             bouton
             texte={t(saisie_g === undefined ? 'cal.poussee.lien_saisir' : 'cal.poussee.lien_changer')}
-            onPress={() => router.push(lienPoussee(id))}
+            onPress={() => router.navigate(lienPoussee(id))}
           />
         )}
       </Section>

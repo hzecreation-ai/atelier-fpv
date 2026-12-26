@@ -187,7 +187,7 @@ function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, perime,
         <Lien
           bouton
           texte={t(notes === null ? 'quad.notes.ajouter' : 'quad.notes.modifier')}
-          onPress={() => router.push(lienNotes(id))}
+          onPress={() => router.navigate(lienNotes(id))}
         />
       </View>
       <SectionHistorique id={id} historique={historique} />
