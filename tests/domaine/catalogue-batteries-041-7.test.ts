@@ -54,8 +54,10 @@ it('écrit LiHV ou HV dans le nom des seules batteries du lot vendues comme tell
   const lot = BATTERIES.filter((p) => ['BETAFPV', 'BosLipo', 'CNHL', 'Flywoo', 'GNB', 'Zeee', 'TheFPV', 'SLS', 'SMC'].includes(String(p.marque)));
   expect(lot.filter((p) => /HV/.test(p.nom)).map((p) => p.id).sort()).toEqual([
     'batterie-cnhl-lightning-4s-lihv-750-120c',
+    'batterie-cnhl-ministar-4s-lihv-550-70c',
     'batterie-flywoo-explorer-4s-hv-900-80c',
     'batterie-gnb-4s-lihv-650-120c',
+    'batterie-gnb-4s-lihv-720-100c',
     'batterie-gnb-4s-lihv-850-120c',
     'batterie-gnb-6s-lihv-1300-120c',
     'batterie-gnb-6s-lihv-1500-120c',

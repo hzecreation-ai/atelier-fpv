@@ -90,13 +90,13 @@ describe('catalogue livré avec l’appli', () => {
     expect(livre.versionCatalogue).toMatch(/^\d{4}\.\d+\.\d+$/);
   });
 
-  // Décision du PO (043) : GEPRC la destine aux 1,6 à 2,2 pouces.
-  it('propose la TAKER F405 20A aux whoops de 75 mm, pas aux 3,5 pouces', () => {
-    const trouvee = (classe: '75mm' | '3.5po') =>
+  // Décision du PO (043) : GEPRC la destine aux 1,6 à 2,2 pouces ; 2 pouces ajouté au 041-12.
+  it('propose la TAKER F405 20A aux whoops de 75 mm et aux 2 pouces, pas aux 3,5 pouces', () => {
+    const trouvee = (classe: '75mm' | '2po' | '3.5po') =>
       chargerCatalogue()
         .rechercher('', { categorie: 'fc', classe })
         .some((p) => p.id === 'fc-geprc-taker-f405-20a-elrs');
-    expect([trouvee('75mm'), trouvee('3.5po')]).toEqual([true, false]);
+    expect([trouvee('75mm'), trouvee('2po'), trouvee('3.5po')]).toEqual([true, true, false]);
   });
 
   it('n’est lu qu’une fois', () => {

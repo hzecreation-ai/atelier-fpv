@@ -1048,7 +1048,7 @@
       "categorie": "fc",
       "nom": "TAKER F405 20A ELRS",
       "marque": "GEPRC",
-      "classes": ["75mm"],
+      "classes": ["75mm", "2po"],
       "poids_g": 7,
       "caracteristiques": {
         "s_min": 2,

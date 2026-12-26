@@ -1334,7 +1334,7 @@
       "categorie": "batterie",
       "nom": "R-Line V5 4S 850 mAh 150C",
       "marque": "Tattu",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 100,
       "caracteristiques": {
         "s": 4,
@@ -2248,7 +2248,7 @@
       "categorie": "batterie",
       "nom": "MiniStar 4S 850 mAh 150C XT30",
       "marque": "CNHL",
-      "classes": ["3.5po"],
+      "classes": ["2.5po"],
       "poids_g": 96,
       "caracteristiques": {
         "s": 4,
@@ -2288,7 +2288,7 @@
       "categorie": "batterie",
       "nom": "Lightning 4S LiHV 750 mAh 120C",
       "marque": "CNHL",
-      "classes": ["3.5po"],
+      "classes": ["2.5po", "3po"],
       "poids_g": 79,
       "caracteristiques": {
         "s": 4,
@@ -3071,7 +3071,7 @@
       "categorie": "batterie",
       "nom": "4S 930 mAh 120C",
       "marque": "GNB",
-      "classes": ["3.5po"],
+      "classes": ["2.5po", "3po", "3.5po"],
       "poids_g": 100,
       "caracteristiques": {
         "s": 4,
@@ -3090,7 +3090,7 @@
       "categorie": "batterie",
       "nom": "4S LiHV 850 mAh 120C",
       "marque": "GNB",
-      "classes": ["3.5po"],
+      "classes": ["2.5po", "3po", "3.5po"],
       "poids_g": 88,
       "caracteristiques": {
         "s": 4,
@@ -3206,7 +3206,7 @@
       "categorie": "batterie",
       "nom": "P7 4S 850 mAh 95C",
       "marque": "BosLipo",
-      "classes": ["3.5po"],
+      "classes": ["3po", "3.5po"],
       "poids_g": 91,
       "caracteristiques": {
         "s": 4,
@@ -4099,6 +4099,224 @@
         "type": "boutique",
         "url": "https://pyrodrone.com/products/pyrodrone-hyperjuice-300mah-3-8v-1s-60c-hv-a30-cabled",
         "remarque": "Poids annoncé à ± 0,5 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-650-150c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 650 mAh 150C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 80,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 150
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/2-packs-cnhl-ministar-650mah-4s-150c-lipo-xt30",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-650-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S 650 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 87,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 650,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-650mah-14-8v-4s-70c-lipo-battery-with-xt30-plug",
+        "remarque": "Poids approximatif annoncé par le fabricant.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-pizza-4s-600-120c",
+      "categorie": "batterie",
+      "nom": "Pizza 4S 600 mAh 120C",
+      "marque": "CNHL",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 75,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 600,
+        "c": 120
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-pizza-series-600mah-14-8v-4s-120c-lipo-battery-with-xt60",
+        "remarque": "Poids approximatif annoncé par le fabricant. Prise XT30, même si l’adresse de la page dit XT60.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-cnhl-ministar-4s-lihv-550-70c",
+      "categorie": "batterie",
+      "nom": "MiniStar 4S LiHV 550 mAh 70C",
+      "marque": "CNHL",
+      "classes": ["75mm", "2po", "2.5po"],
+      "poids_g": 58,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 550,
+        "c": 70
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://chinahobbyline.com/products/cnhl-ministar-series-550mah-15-2v-4s-70c-hv-lipo-battery-with-xt30-plug-3-packs",
+        "remarque": "Poids approximatif annoncé par le fabricant. Annoncée pour des hélices de 1,6 à 2,5 pouces.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-4s-lihv-530-90c",
+      "categorie": "batterie",
+      "nom": "4S LiHV 530 mAh 90C",
+      "marque": "GEPRC",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 51.2,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 530,
+        "c": 90
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-4s-530mah-90-180c-hv-3-8v-4-35v-lihv-battery/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-geprc-4s-lihv-660-90c",
+      "categorie": "batterie",
+      "nom": "4S LiHV 660 mAh 90C",
+      "marque": "GEPRC",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 64.1,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 660,
+        "c": 90
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-4s-660mah-90-180c-hv-3-8v-4-35v-lihv-battery/",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-gnb-4s-lihv-720-100c",
+      "categorie": "batterie",
+      "nom": "4S LiHV 720 mAh 100C",
+      "marque": "GNB",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 72,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 720,
+        "c": 100
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://phaserfpv.com.au/products/gaoneng-gnb-lihv-4s-152v-720mah-100c-xt30-lipo-battery-long-type-dg",
+        "remarque": "Poids net annoncé à ± 2 g.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-2s-hv-650-95c",
+      "categorie": "batterie",
+      "nom": "2S HV 650 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 33,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 650,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-650mah-2s-95c-7-6v-hv-lipo-battery-long-pack-with-xt30-plug/",
+        "urls_complementaires": ["https://genstattu.com/2-3-inch-quad-batteries/"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-2s-hv-750-95c",
+      "categorie": "batterie",
+      "nom": "2S HV 750 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 37,
+      "caracteristiques": {
+        "s": 2,
+        "capacite_mah": 750,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-750mah-2s-95c-7-6v-hv-lipo-battery-xt30-plug-fpv-classic/",
+        "urls_complementaires": ["https://genstattu.com/2-3-inch-quad-batteries/"],
+        "remarque": "Marge publiée : ± 20 g, plus de la moitié du poids.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-tattu-4s-hv-450-95c",
+      "categorie": "batterie",
+      "nom": "4S LiHV 450 mAh 95C",
+      "marque": "Tattu",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 49,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 450,
+        "c": 95
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://genstattu.com/tattu-450mah-4s-95c-15-2v-hv-lipo-battery-pack-with-xt30-plug-long-size/",
+        "urls_complementaires": ["https://genstattu.com/2-3-inch-quad-batteries/"],
+        "remarque": "Poids net annoncé à ± 20 g.",
+        "reserves": ["poids_a_20g"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "batterie-thefpv-4s-850-120c",
+      "categorie": "batterie",
+      "nom": "4S 850 mAh 120C",
+      "marque": "TheFPV",
+      "classes": ["3po"],
+      "poids_g": 110,
+      "caracteristiques": {
+        "s": 4,
+        "capacite_mah": 850,
+        "c": 120
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.unmannedtechshop.co.uk/products/thefpv-battery-850mah-4s-14-8v-120c",
+        "remarque": "Poids annoncé à ± 10 g.",
+        "reserves": ["poids_a_10g"],
         "verifie_le": "2026-12-25"
       }
     }
