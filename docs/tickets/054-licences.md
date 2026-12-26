@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b en revue, remarques de la QA corrigées** (2026-12-26), à corriger, branche `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b en revue, remarques de la QA corrigées** (2026-12-26), branches `qa/054b-licences-android` et `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -188,7 +188,7 @@ Lecture du code, pas un essai : les contrôles du §7 de `docs/premier-build-and
 La comparaison est donc un filet, pas une preuve : **l'arbre et l'APK se font l'un après l'autre, sur le même code et sans rien installer entre les deux.**
 
 **Relevé réel refait** sur les mêmes entrées : 136 lignes, fichiers identiques. `androidx.exifinterface` retiré de l'arbre : refusé.
-**Tests** : les deux `it.failing` sont passés en `it`, 8 cas et une exception acceptée ajoutés. Contre-épreuves des points 1 et 2 : 4 défauts, 4 détectés. Suite complète non relancée ; TalkBack non vérifié.
+**Tests** : les deux `it.failing` sont passés en `it`, 7 cas de refus et un cas accepté ajoutés. Contre-épreuves des points 1 et 2 : 4 défauts, 4 détectés. Suite complète non relancée ; TalkBack non vérifié.
 
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
