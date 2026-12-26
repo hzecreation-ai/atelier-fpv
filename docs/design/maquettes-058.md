@@ -56,7 +56,7 @@ Pourquoi pas deux clés : `batterie_gonflee` et `tension_stockage` sont affiché
 | `glossaire.section.pieces` | Les pièces |
 | `glossaire.build` | Build : la liste des pièces d'un quad, avant ou après l'avoir monté. |
 | `glossaire.fc` | FC : contrôleur de vol, le cerveau du quad. Il lit tes commandes et stabilise le vol. |
-| `glossaire.esc` | ESC : variateur. Il alimente les moteurs et règle leur vitesse. Il doit supporter le courant de tes moteurs et la tension de ta batterie. |
+| `glossaire.esc` | ESC : variateur. Il alimente les moteurs et règle leur vitesse. Il doit supporter le courant de chaque moteur et la tension de ta batterie. |
 | `glossaire.vtx` | VTX : émetteur vidéo. Il envoie l'image de la caméra à tes lunettes. |
 | `glossaire.pile` | Pile FC/ESC : le FC et l'ESC montés l'un sur l'autre. Rien à voir avec une batterie. |
 | `glossaire.entraxe` | Entraxe : distance entre les trous de fixation, en millimètres. Il doit être le même sur la pièce et sur le châssis. |
@@ -67,7 +67,7 @@ Pourquoi pas deux clés : `batterie_gonflee` et `tension_stockage` sont affiché
 | `glossaire.tableau_poussee` | Tableau de poussée, ou essai : poussée et courant d'un moteur mesurés sur un banc, avec une hélice et une tension précises. |
 | `glossaire.section.batteries` | Les batteries |
 | `glossaire.s` | S : nombre d'éléments d'une batterie, branchés en série. Une lipo 6S a six éléments, soit environ 22,2 V. |
-| `glossaire.mah` | mAh : capacité de la batterie. À poids égal, plus elle est grande, plus tu voles longtemps. |
+| `glossaire.mah` | mAh : capacité de la batterie. À poids et nombre d'éléments égaux, plus elle est grande, plus tu voles longtemps. |
 | `glossaire.c` | C : taux de décharge. Le courant annoncé est la capacité multipliée par le C : 1100 mAh à 100C, soit 1,1 × 100 = 110 A. Ce chiffre est souvent optimiste. |
 | `glossaire.types` | Lipo, LiHV, Li-ion : types de batterie. Ils n'ont pas les mêmes tensions : règle toujours ton chargeur sur le bon type et suis les consignes du fabricant. |
 | `glossaire.cycle` | Cycle : une utilisation de la batterie, soit un vol puis une recharge. Dans l'appli, note-le au retour du vol avec « +1 cycle ». |

@@ -1,4 +1,4 @@
-/** « Marquer chargée » et « Mise en stockage » de la fiche (BAT-5). */
+/** « Marquer chargée » et « Marquer en stockage » de la fiche (BAT-5). */
 import type { Depots } from '@/donnees/depots';
 import type { Batterie } from '@/domaine/modele/batterie';
 import { estProposable } from '@/domaine/batteries/etats';

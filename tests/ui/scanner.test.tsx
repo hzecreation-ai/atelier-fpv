@@ -7,6 +7,7 @@ import type { NouvelleBatterie } from '@/donnees/depots/batteries';
 import type { EtatBatterie } from '@/domaine/modele/batterie';
 import fr from '@/i18n/fr.json';
 import * as rappels from '@/rappels';
+import { JETONS } from '@/ui/theme';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
@@ -107,10 +108,72 @@ it('depuis la liste : « Scanner », le code, la fiche ; le retour mène à la l
   expect(await screen.findByText(bat.avertissement.general)).toBeTruthy();
 });
 
-it('aucune batterie : « Scanner » reste, en second', async () => {
-  await lancerAppli();
-  await screen.findByText(bat.liste.vide);
-  expect(boutons()).toEqual(expect.arrayContaining([commun.ajouter, bat.liste.scanner]));
+describe('« Scanner » dans la liste (057)', () => {
+  const leScanner = () => screen.queryByRole('button', { name: bat.liste.scanner });
+  /** Écrit ce que l'appli n'écrirait pas. */
+  const rendreIllisible = async (id: string) => {
+    await donnees.base.executerScript('PRAGMA ignore_check_constraints = ON');
+    await donnees.base.executer("UPDATE batterie SET etat = 'fondue' WHERE id = ?", [id]);
+  };
+
+  it('aucune batterie : absent, sa place reste vide, et la caméra n’est pas demandée', async () => {
+    Object.assign(mockCamera, { permission: JAMAIS });
+    await lancerAppli();
+    await screen.findByText(bat.liste.vide);
+    expect(leScanner()).toBeNull();
+    expect(screen.getByRole('button', { name: commun.ajouter })).toBeTruthy();
+    expect(styleDe(screen.getByTestId('place-scanner')).height).toBe(64);
+    expect(mockCamera.demandes).toBe(0);
+  });
+
+  it('aucune batterie, police agrandie : un seul « Ajouter », fixe en bas, hors de ce qui défile', async () => {
+    Dimensions.set({ window: { width: 320, height: 640, scale: 2, fontScale: 2 } });
+    await lancerAppli();
+    const phrase = await screen.findByText(bat.liste.vide);
+    const [ajouter, ...autres] = screen.getAllByRole('button', { name: commun.ajouter });
+    expect(autres).toEqual([]);
+    const defile = (element: typeof phrase | null): boolean => element !== null && (element.type === 'RCTScrollView' || defile(element.parent));
+    expect([defile(phrase), defile(ajouter)]).toEqual([true, false]);
+    expect(leScanner()).toBeNull();
+    expect(screen.queryByTestId('place-scanner')).toBeNull();
+    await fireEvent.press(ajouter);
+    expect(await screen.findByRole('header', { name: bat.ajout.titre })).toBeTruthy();
+  });
+
+  it.each([undefined, 'a_surveiller', 'gonflee', 'retiree', 'illisible'] as const)('une seule batterie, %s : là, en bouton principal', async (etat) => {
+    const id = await creer(etat === 'illisible' ? undefined : etat);
+    if (etat === 'illisible') await rendreIllisible(id);
+    await lancerAppli();
+    await screen.findByText(bat.avertissement.general);
+    const principal = styleDe(screen.getByRole('button', { name: bat.liste.scanner })).backgroundColor;
+    expect(principal).toBe(JETONS.nuit.couleurs.accent);
+    expect(screen.queryByTestId('place-scanner')).toBeNull();
+  });
+
+  it('pendant la lecture, puis après une erreur : là', async () => {
+    const echouer: (() => void)[] = [];
+    jest.spyOn(donnees.depots.batteries, 'lister').mockImplementation(() => new Promise((_, ko) => echouer.push(() => ko(new Error('panne')))));
+    await lancerAppli();
+    expect(await screen.findByRole('button', { name: bat.liste.scanner })).toBeTruthy();
+    expect(screen.queryByText(bat.liste.vide)).toBeNull();
+    await act(async () => echouer.forEach((echec) => echec()));
+    expect(await screen.findByText(bat.liste.erreur)).toBeTruthy();
+    expect(leScanner()).toBeTruthy();
+  });
+
+  it('dernière batterie supprimée, puis une nouvelle : il part, puis revient', async () => {
+    const id = await creer();
+    await lancerAppli();
+    await screen.findByText(bat.avertissement.general);
+    await donnees.depots.batteries.supprimer(id);
+    await revenir();
+    expect(await screen.findByText(bat.liste.vide)).toBeTruthy();
+    expect(leScanner()).toBeNull();
+    await creer();
+    await revenir();
+    expect(await screen.findByText(bat.avertissement.general)).toBeTruthy();
+    expect(leScanner()).toBeTruthy();
+  });
 });
 
 it.each(['https://example.com/AFPV:B:ABCD2345', 'AFPV:B:ABCD234', 'AFPV:B:abcd2345', 'ABCD2345'])(
@@ -271,8 +334,9 @@ it('base en panne : le dit, « Réessayer » relit ; jamais « inconnu »', asyn
 describe('caméra', () => {
   it('jamais demandée : question posée à l’ouverture, une seule fois', async () => {
     Object.assign(mockCamera, { permission: JAMAIS });
+    await creer();
     await lancerAppli();
-    await screen.findByText(bat.liste.vide);
+    await screen.findByText(bat.avertissement.general);
     expect(mockCamera.demandes).toBe(0);
     await appuyer(bat.liste.scanner);
     await viser();

@@ -318,6 +318,10 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
 | `tests/rappels/ecartees.test.ts` | ticket 052 : batterie écartée retirée des anciens rappels avant de lire la base ; refus ou silence à chaque étape ; écriture en retard ; arrêt après chaque opération ; rappels sans liste ; import ; 840 gestes au hasard avec pannes et arrêts |
 | `tests/rappels/ecartees-revue.test.ts` | revue du 052 : 400 suites au hasard, départ fixe, avec refus, silence, retard ou arrêt à chaque lecture et écriture, import et notifications coupées ; batterie ajoutée pendant un import, durée de la perte ; ouverture sur une base illisible |
+| `src/domaine/sauvegarde/rappel.test.ts` | ticket 032 : échéance, changements d'heure, avant et après 18 h, date absente, future ou illisible, pas de relance entre deux, « À faire » et « À refaire » |
+| `tests/rappels/sauvegarde.test.ts` | ticket 032 : de la base au téléphone simulé, à côté des rappels de batteries sans jamais y toucher ; nombre total ; refus, silence, écriture en retard |
+| `tests/rappels/sauvegarde-revue.test.ts` | revue du 032 : refus, silences et retards au hasard, chaque sorte de rappel comparée à elle-même sans l'autre ; 26 rappels au plus avec 200 batteries ; ouvertures au hasard pendant un an, toujours 30 jours entre deux rappels. `QA_ESSAIS=700` pour plus d'essais |
+| `tests/ui/rappel-sauvegarde.test.tsx` | ticket 032, dans la vraie appli : réglage, autorisation, redémarrage, onglet Plus, rappel touché, version diffusée |
 
 Aucun test ne prouve qu'une notification s'affiche : liste des essais sur le téléphone dans la fiche 027a.
 
@@ -539,7 +543,8 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/donnees/cycles-batterie.test.ts` | « +1 », « -1 » et « Annuler » sur une vraie base : bon cycle, charge remise, rien si l'état a changé ; ce que vaut chaque QR code |
-| `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette |
+| `tests/ui/scanner.test.tsx` | vraie appli, caméra simulée : code trouvé, étranger, inconnu, gonflée, illisible, autorisation, panne, lampe, ajout depuis une étiquette ; « Scanner » absent d'une liste vide, là dans tous les autres cas (057) |
+| `tests/ui/textes-premiere-version-revue.test.tsx` | revue du 057 : D37 dans tous les textes qui parlent de stockage, « Scanner » qui suit la liste après un import ou une panne, taille et écart des trois boutons d'une batterie chargée. `it.failing` : remarque 1 du 057 |
 | `tests/ui/cycle-batterie.test.tsx` | vraie appli : un appui un cycle, échecs, gonflée et retirée, lignes facultatives et sorties de la fiche ; BUG-028 : écriture lente, réussie ou en échec. `renderRouter` fige l'heure : l'avancer avec `jest.setSystemTime` |
 | `tests/ui/ecriture-lente-revue.test.tsx` | revue de BUG-028, sur « +1 cycle » et « Noter un vol déjà fait » : écriture lente ou en échec, double appui, « -1 », « Annuler », heure changée, batterie supprimée ou devenue gonflée, valeur facultative refusée ou non écrite |
 | `tests/ui/scanner-revue.test.tsx` | revue : gestes rapides, une seule caméra, lectures croisées, QR étrangers, 300 gestes au hasard, sorties de la fiche, index de la liste ; « Annuler » avec un lecteur d'écran, valeur refusée dite une seule fois, menu et « Scanner » ensemble ; « État » avec une valeur refusée ou une base en panne (BUG-024) |

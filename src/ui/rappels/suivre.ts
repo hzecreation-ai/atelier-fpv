@@ -1,4 +1,5 @@
 import { replanifierRappels } from '@/rappels';
+import { replanifierRappelSauvegarde } from '@/rappels/sauvegarde';
 
 let dire: (() => void) | undefined;
 /** Avis « rappels non mis à jour » au premier plan : page d'une batterie écartée, ou liste. */
@@ -25,3 +26,6 @@ export const suivreRappels = (annonce: Annonce = 'selon_ecran') =>
     if (annonce === 'page' || avisEnPlace.liste > 0) return;
     if (annonce === 'page_fermee' || avisEnPlace.page === 0) dire?.();
   });
+
+/** Même chose pour le rappel de sauvegarde. */
+export const suivreRappelSauvegarde = () => void replanifierRappelSauvegarde().catch(direEchecRappels);

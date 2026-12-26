@@ -62,17 +62,18 @@ export default function Plus() {
   );
 }
 
-/** À droite, la date de la dernière sauvegarde, s'il y en a une. */
+/** À droite, « À faire » ou « À refaire » à l'échéance ; sinon la date de la dernière sauvegarde, s'il y en a une. */
 function LigneSauvegarde({ filet }: { filet: boolean }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { etat } = useDerniereSauvegarde();
-  const derniere = etat === undefined || etat === 'erreur' ? null : etat.derniere;
+  const lu = etat === undefined || etat === 'erreur' ? undefined : etat;
+  const date = lu?.derniere ? formaterDateCourte(lu.derniere) : undefined;
   return (
     <Ligne
       libelle={t('sauvegarde.titre')}
       filet={filet}
-      valeur={derniere === null ? undefined : formaterDateCourte(derniere)}
+      valeur={lu?.rappel.repere ? t(`sauvegarde.ligne.${lu.rappel.repere}`) : date}
       onPress={() => router.push('/plus/sauvegarde')}
     />
   );

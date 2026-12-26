@@ -36,7 +36,8 @@ function Contenu({ pieces, pret, role, retour }: BuildOuvert & { role: Categorie
     <ListeChoix
       retour={retour}
       titre={t(`build.choix.titre.${role}`)}
-      rappel={estIntegrable(role) ? t(`build.choix.rappel_${role}`) : undefined}
+      // Châssis, moteurs, hélices et batterie : aucun sigle à expliquer.
+      rappel={role === 'fc' || estIntegrable(role) ? t(`build.choix.rappel_${role}`) : undefined}
       pieces={pieces}
       role={role}
       actuelle={posee && { ref_id: posee.piece.id, mention: t('build.choix.dans_ce_build') }}

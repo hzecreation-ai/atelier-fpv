@@ -271,6 +271,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
 - Dépend de : 019, 023, 030, 031, 032, BUG-001 (contrôle sur le premier build).
 
+**057 — Corrections de textes avant la première version** (S) — Écran : oui — **avant la première version**
+- US : 033, point 2 (relecture du PO). Dépend de : 019, 023, 030. Fiche : `docs/tickets/057-textes-premiere-version.md`.
+
 **058 — Glossaire** (S) — Écran : oui — **obligatoire avant la première version**
 - But : une page qui explique les sigles, ouverte depuis Plus et depuis la liste des pièces d'un build.
 - Dépend de : 015, 016, 033a. Fiche : `docs/tickets/058-glossaire.md`.

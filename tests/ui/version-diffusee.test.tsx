@@ -21,15 +21,21 @@ const { readdirSync } = require('fs') as { readdirSync(chemin: string, options: 
 
 /** Ce que l'appli demande au téléphone pour ses rappels. */
 const mockRappels: string[] = [];
+/** Pareil pour le rappel de sauvegarde, planifié à part (032). */
+const mockRappelSauvegarde: string[] = [];
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
 jest.mock('@/rappels/planificateurExpo', () => {
-  const noter = (nom: string, reponse: unknown) => async () => {
-    mockRappels.push(nom);
-    return reponse;
+  const creer = (journal: string[]) => {
+    const noter = (nom: string, reponse: unknown) => async () => {
+      journal.push(nom);
+      return reponse;
+    };
+    return { estAutorise: noter('estAutorise', true), lister: noter('lister', []), annuler: noter('annuler', undefined), planifier: noter('planifier', undefined) };
   };
   return {
     CANAL_RAPPELS: 'rappels',
-    planificateurExpo: { estAutorise: noter('estAutorise', true), lister: noter('lister', []), annuler: noter('annuler', undefined), planifier: noter('planifier', undefined) },
+    planificateurExpo: creer(mockRappels),
+    planificateurSauvegarde: creer(mockRappelSauvegarde),
   };
 });
 jest.mock('expo-camera', () => ({ CameraView: () => null, useCameraPermissions: () => [{ granted: true }, async () => {}, async () => {}] }));
@@ -136,6 +142,7 @@ prechargerAppli('/builds', '/plus/catalogue');
 beforeEach(async () => {
   donnees = await nouvelleBase();
   mockRappels.length = 0;
+  mockRappelSauvegarde.length = 0;
 });
 afterEach(() => jest.restoreAllMocks());
 
@@ -185,6 +192,12 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
     else {
       await attendre();
       expect(mockRappels).toEqual([]);
+    }
+    // Cachée, elle cherche seulement ses anciens rappels à retirer : ni canal, ni planification.
+    if (visibles.includes('sauvegarde')) await waitFor(() => expect(mockRappelSauvegarde).toContain('planifier'));
+    else {
+      await attendre();
+      expect(mockRappelSauvegarde).toEqual(['lister']);
     }
   });
 

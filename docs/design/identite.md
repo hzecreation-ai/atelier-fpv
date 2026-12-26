@@ -239,7 +239,7 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 - **Proposition** : plein écran sans onglets ; numéro et état ; compteur en très grand, sans carte ; « +1 cycle » de 112 ; « -1 » et « Marquer chargée » ; puis les lignes facultatives. Bouton de mode en haut à droite. La mention « QR scanné » est supprimée : l'ouverture de la fiche suffit.
 - **Après l'appui** : compteur à 43, vibration courte, « Cycle 43 noté — Annuler » pendant 6 s. Un deuxième appui dans la seconde est ignoré.
 - **États** :
-  - Gonflée : bloc rouge en tête, avant le numéro (`bat.etat.gonflee.badge` en titre, `bat.scan.gonflee.resume`, lien vers le texte complet `bat.etat.gonflee.alerte`) ; compteur réduit à la taille `titre` ; le bouton devient secondaire, 56, « Noter un vol déjà fait », avec sa ligne d'aide `bat.fiche.vol_deja_fait.aide_gonflee` ; « Marquer chargée », « Mise en stockage » et les champs facultatifs disparaissent (Q-PO-1, recommandation à valider par le porteur).
+  - Gonflée : bloc rouge en tête, avant le numéro (`bat.etat.gonflee.badge` en titre, `bat.scan.gonflee.resume`, lien vers le texte complet `bat.etat.gonflee.alerte`) ; compteur réduit à la taille `titre` ; le bouton devient secondaire, 56, « Noter un vol déjà fait », avec sa ligne d'aide `bat.fiche.vol_deja_fait.aide_gonflee` ; « Marquer chargée », « Marquer en stockage » et les champs facultatifs disparaissent (Q-PO-1, recommandation à valider par le porteur).
   - Retirée : même structure en gris, avec `bat.scan.retiree.resume` et `bat.fiche.vol_deja_fait.aide_retiree`.
   - Chargement : la fiche s'ouvre avec ses données locales ; pas d'indicateur.
   - Erreur d'enregistrement : le compteur revient à sa valeur, `bat.fiche.erreur_cycle`.
@@ -255,7 +255,7 @@ Elles servent à juger l'identité. Les maquettes complètes viennent avant chaq
 - **Problème** : ouvrir le scanner tout de suite, et repérer d'un coup d'œil une batterie à ne plus utiliser.
 - **Proposition** : une liste simple, sans cartes. À gauche numéro, caractéristiques et état ; à droite les cycles. « Scanner » fixe en bas. Tri par état au départ : gonflée, à surveiller, bonne, retirée ; à état égal, le plus de cycles d'abord. `bat.avertissement.general` en fin de liste.
 - **États** :
-  - Vide : `bat.liste.vide` et « Ajouter » en bouton principal ; « Scanner » reste, en secondaire.
+  - Vide : `bat.liste.vide` et « Ajouter » en bouton principal ; pas de « Scanner » tant qu'il n'y a aucune batterie, sa place reste vide (PO, 2026-12-26).
   - Chargement : données locales ; aucun indicateur sous 300 ms, puis lignes grises sans animation.
   - Erreur de lecture : `bat.liste.erreur` et « Réessayer ».
   - Valeurs longues : nom sur 2 lignes puis « … » ; les cycles restent alignés à droite.
@@ -385,7 +385,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.liste.chargee_aujourdhui` | ligne d'une batterie, 0 jour | Chargée aujourd'hui |
 | `bat.liste.chargee_depuis` | ligne d'une batterie, 1 jour ou plus | Chargée depuis {jours} jour / Chargée depuis {jours} jours |
 | `bat.liste.chargee_sans_date` | ligne d'une batterie, date de charge illisible ou dans le futur | Chargée, date à vérifier |
-| `bat.liste.vide` | liste vide | Ajoute ta première batterie pour suivre ses cycles et son état. |
+| `bat.liste.vide` | liste vide | Ajoute ta première batterie pour compter ses cycles (un vol, puis une recharge) et suivre son état. |
 | `bat.liste.erreur` | erreur de lecture | Impossible d'afficher tes batteries. Réessaie. |
 
 Relecture du PO : les 9 textes sont gardés, deux sont ajoutés pour ne jamais afficher « depuis 0 jours » ni une durée fausse. `{jours}` se compte comme dans la notification : jours du calendrier du téléphone. Une batterie gonflée encore chargée affiche son badge **et** la mention « Chargée… ».

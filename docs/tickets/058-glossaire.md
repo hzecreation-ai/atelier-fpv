@@ -107,3 +107,5 @@ Proposition, à valider par le PO : « mAh : capacité de la batterie. À poids 
 **`glossaire.cycle_sans_batterie`** : accepté (chef de projet, 2026-12-26).
 
 **Non vérifié** : appareil, TalkBack, plein soleil, vrai bouton de retour du téléphone ; relecture des définitions par un pilote expérimenté.
+
+**Remarques 1 et 3 corrigées (chef de projet, 2026-12-26)** : textes proposés par la revue appliqués dans `fr.json` et la maquette. Le double appui des autres lignes de Plus est suivi dans BUG-032.
