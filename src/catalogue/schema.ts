@@ -208,6 +208,7 @@ export const CODES_RESERVE = [
   'poids_sans_antenne',
   'poids_avec_antenne',
   'poids_sans_cable',
+  'poids_fil_court',
   'poids_recepteur_seul',
   'poids_avec_tpu',
   'poids_sans_tpu',

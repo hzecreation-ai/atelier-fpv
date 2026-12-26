@@ -123,6 +123,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `poids_approche` | toutes | – |
 | `poids_sans_antenne` ou `poids_avec_antenne` | FC, VTX, récepteur | jamais les deux |
 | `poids_sans_cable` | moteur, ESC, FC, caméra, VTX, récepteur | – |
+| `poids_fil_court` | moteur, si aucun poids avec les fils complets n'est publié | jamais avec `poids_sans_cable` |
 | `poids_recepteur_seul` | récepteur | – |
 | `poids_avec_tpu` ou `poids_sans_tpu` | châssis | jamais les deux |
 | `poids_avec_dissipateur` | ESC, FC, VTX | – |

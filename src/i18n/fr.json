@@ -433,6 +433,7 @@
       "poids_sans_antenne": "Poids sans antenne.",
       "poids_avec_antenne": "Poids avec antenne.",
       "poids_sans_cable": "Poids sans câble.",
+      "poids_fil_court": "Poids publié avec des fils courts. Avec des fils plus longs, chaque moteur pèsera un peu plus.",
       "poids_recepteur_seul": "Poids du récepteur seul.",
       "poids_avec_tpu": "Poids avec les pièces en TPU.",
       "poids_sans_tpu": "Poids sans les pièces en TPU ou imprimées.",
