@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : oui — Priorité : **obligatoire avant la première version** (PO, 2026-12-26)
 - Dépend de : 015, 016, 033a.
-- Statut : **en revue** (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **à corriger** (revue + QA rouge, 2026-12-26 : une définition). **Non vérifié sur appareil.**
 
 ## But
 Un débutant comprend les sigles sans quitter l'appli. `docs/besoins.md` §3 promet un premier build « sans connaître tous les termes ».
@@ -60,7 +60,7 @@ Recherche, index, mots soulignés ou bulles dans les autres écrans. Autres text
 - **Retour au build** : `useFermer`, comme les choix de pièces. Le build reste ouvert dessous, avec un nom en cours de saisie et un build neuf encore vide.
 - **Textes** : les 21 clés de la maquette. `glossaire.types` est aussi au §6.6 de `docs/besoins.md` ; le test des textes de sécurité en attend 43 et ouvre le glossaire.
 
-### Texte à confirmer par le PO
+### Texte ajouté, accepté le 2026-12-26
 `glossaire.cycle` cite « +1 cycle », un bouton absent si les batteries sont cachées. Dans ce cas seulement, l'écran affiche `glossaire.cycle_sans_batterie` : « Cycle : une utilisation de la batterie, soit un vol puis une recharge. » C'est le texte validé, moins sa dernière phrase. À retirer avec les autres variantes du 019, une fois toutes les fonctions visibles.
 
 ### Comment tester
@@ -71,3 +71,39 @@ Contre-épreuve : douze défauts introduits un par un, tous détectés (dont un,
 Captures dans un navigateur, nuit et terrain, à 412 et à 320 police × 2 : page, Plus, bas d'un build. Rien de coupé dans la page.
 
 Suite complète et export : à faire par la QA.
+
+## Revue + QA (2026-12-26)
+**Verdict : rouge, pour une seule phrase.** La définition de « mAh » est fausse dans un cas courant. Le reste est vert.
+
+**À corriger**
+`glossaire.mah` : « À poids égal, plus elle est grande, plus tu voles longtemps. » C'est faux si le nombre d'éléments change. Calcul de l'appli, même quad (XING2 2207, sans tableau de poussée), deux batteries de 210 g : 4S 1800 mAh, 4,7 min ; 6S 1300 mAh, 5,1 min. Un débutant qui compare une 4S et une 6S choisirait mal.
+Proposition, à valider par le PO : « mAh : capacité de la batterie. À poids et nombre d'éléments égaux, plus elle est grande, plus tu voles longtemps. » À changer dans `fr.json` et dans `maquettes-058.md` §3 ; aucun test à modifier.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | **Important**, au PO puis au développeur | `glossaire.mah`, ci-dessus. |
+| 2 | Mineur, corrigé | Deux appuis rapides sur « Glossaire » dans Plus ouvraient deux pages : il fallait deux retours du téléphone. Commit séparé, avec son test. |
+| 3 | Mineur, au PO | `glossaire.esc` : « le courant de tes moteurs ». L'appli compare l'ESC au courant d'**un** moteur ; un débutant peut additionner les quatre. « Le courant de chaque moteur » serait plus clair. |
+| 4 | Mineur, hors ticket | « Catalogue », « À propos » et « Rappel de stockage » utilisent le même `push` dans Plus : même double ouverture probable, non essayée. |
+| 5 | Mineur, au choix | Police × 2 à 320 : « 1,1 × / 100 » et « Li- / ion » se coupent en fin de ligne. Lisible. |
+
+**Définitions, confrontées à `besoins.md` §5, à `sources.md` et au code**
+- Les 17 autres sont justes. KV : les repères de l'appli baissent bien avec le nombre d'éléments et la taille d'hélice. C : même calcul que le contrôle de décharge. S : 6 × 3,7 V = 22,2 V. Poussée / poids : poids avec batterie, comme dans l'appli. Pas : « en général » est nécessaire, un essai du catalogue montre l'inverse.
+- Entraxe : « doit être le même » simplifie. L'appli tolère 0,5 mm et parle d'adaptateur. Prudent, gardé.
+- Aucune promesse. Les textes de sécurité renvoient au fabricant.
+
+**Vérifié**
+- 18 textes mot pour mot, coupés au premier « : », majuscule à l'affichage, texte complet pour le lecteur d'écran.
+- « Batterie gonflée » entière, seule surface et seul rouge de la page, dans les deux modes. 43 textes de sécurité.
+- Depuis un build : retour par le bouton et par le téléphone, build intact, nom en cours de saisie gardé, une seule page après deux appuis. Le résumé n'est jamais recouvert.
+- Par adresse : depuis Plus, depuis un build, depuis un build disparu (le retour mène aux builds), et calculateur caché (renvoi à Plus). Développement, version diffusée actuelle et autres combinaisons.
+- **Les 24 captures regardées**, 412 et 320 en police × 2, nuit et terrain : rien de coupé ni de recouvert dans la page et le build.
+- Suite complète : 231 suites, 8872 tests verts. Types, lint, expo-doctor (20/20) et construction verts.
+
+**Ajouté** : 2 tests dans `tests/ui/glossaire.test.tsx` (double appui dans Plus, build disparu).
+
+**Contre-épreuves** (code remis ensuite) : dix défauts, dix détectés. Coupure au dernier « : », minuscule gardée, lecture sans le mot, gonflée tronquée, gonflée sans rouge, « +1 cycle » cité à tort, page ouverte deux fois depuis le build puis depuis Plus, lien absent d'un build vide, consigne du fabricant retirée.
+
+**`glossaire.cycle_sans_batterie`** : accepté (chef de projet, 2026-12-26).
+
+**Non vérifié** : appareil, TalkBack, plein soleil, vrai bouton de retour du téléphone ; relecture des définitions par un pilote expérimenté.
