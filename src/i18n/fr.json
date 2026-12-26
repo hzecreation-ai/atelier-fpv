@@ -161,6 +161,11 @@
       "orange": "KV élevé pour des hélices de {{taille}} en {{s}}S : le repère courant est {{min, number}}–{{max, number}} KV. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension.",
       "rouge": "KV très élevé pour des hélices de {{taille}} en {{s}}S (repère courant : {{min, number}}–{{max, number}} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche.",
       "non_verifie": "Pas de repère KV pour des hélices de {{taille}} en {{s}}S : contrôle non vérifié.",
+      "ok_plus_grande": "Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de {{voisine}} en {{s}}S ({{min, number}}–{{max, number}} KV). Les tiennes sont plus petites ({{taille}}) et forcent moins sur le moteur.",
+      "non_verifie_plus_petite": "Pas de repère KV pour des hélices de {{taille}} en {{s}}S. Ton KV ne dépasse pas celui des hélices de {{voisine}} ({{min, number}}–{{max, number}} KV), mais les tiennes sont plus grandes et forcent plus sur le moteur. Regarde sur la fiche du moteur s'il est prévu pour cette taille. Contrôle non vérifié.",
+      "orange_plus_petite": "KV élevé pour des hélices de {{taille}} en {{s}}S : il dépasse déjà le repère courant des hélices de {{voisine}}, plus petites ({{min, number}}–{{max, number}} KV). Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension et cette taille d'hélice.",
+      "rouge_plus_petite": "KV très élevé pour des hélices de {{taille}} en {{s}}S : il dépasse largement le repère courant des hélices de {{voisine}}, plus petites ({{min, number}}–{{max, number}} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche.",
+      "non_verifie_petit_moteur": "Ton KV ne dépasse pas le repère courant pour des hélices de {{taille}} en {{s}}S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié.",
       "donnee_manquante": "Donnée manquante : KV du moteur, diamètre de l'hélice ou nombre d'éléments de la batterie. Contrôle non vérifié."
     },
     "camera": {

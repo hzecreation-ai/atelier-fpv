@@ -79,22 +79,40 @@ const niveauKv = (...ids: string[]) => niveaux(...ids).kv;
 
 // 35 mm écrit « 1.4 inch » : 35,56 mm, à lire 35 mm et non 36.
 it.each([
-  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-ii-30000kv', 'ok'],
+  // « ok » au BUG-016, corrigé au BUG-018 : au-dessus du repère des 40 mm, celui des 31 mm ne suffit pas.
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-ii-30000kv', 'non_verifie'],
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-freestyle-2026-25000kv', 'ok'],
   ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-champion-2026-36000kv', 'orange'],
   ['batterie-tattu-2s-hv-300-75c', 'moteur-rcinpower-gts-v3-1002-14000kv', 'non_verifie'],
 ])('BUG-016, hélice de 35 mm avec %s et %s : %s', (batterie, moteur, attendu) => {
   expect(niveauKv(moteur, 'helice-hqprop-ultralight-whoop-1-4x1-1x3', batterie)).toBe(attendu);
 });
 
-// 45 mm écrit « 1.8 inch » : 45,72 mm, sans repère quand on l'arrondissait à 46.
+// 45 mm écrit « 1.8 inch » : 45,72 mm. Alertes du repère des 40 mm, sans jamais « ok » (BUG-018).
 it.each([
-  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-1102-freestyle-2026-21000kv', 'ok'],
+  ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-1102-freestyle-2026-21000kv', 'non_verifie'],
+  ...['moteur-vci-0702-pro-db-23000kv', 'moteur-betafpv-0702-freestyle-2026-25000kv', 'moteur-t-motor-m0703-19000kv', 'moteur-happymodel-ex0802-19000kv']
+    .map((moteur) => ['batterie-dogcom-1s-300-75c', moteur, 'non_verifie']),
   ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-ii-30000kv', 'orange'],
   ['batterie-dogcom-1s-300-75c', 'moteur-betafpv-0702-champion-2026-36000kv', 'rouge'],
-  ['batterie-tattu-2s-hv-300-75c', 'moteur-rcinpower-gts-v3-1002-14000kv', 'ok'],
+  ['batterie-tattu-2s-hv-300-75c', 'moteur-rcinpower-gts-v3-1002-14000kv', 'non_verifie'],
+  ['batterie-tattu-2s-hv-300-75c', 'moteur-rcinpower-gts-v3-1003-10000kv', 'non_verifie'],
   ['batterie-tattu-2s-hv-300-75c', 'moteur-t-motor-m1002-18000kv', 'rouge'],
 ])('BUG-016, hélice de 45 mm avec %s et %s : %s', (batterie, moteur, attendu) => {
   expect(niveauKv(moteur, 'helice-hqprop-ultralight-whoop-1-8x1-1x3', batterie)).toBe(attendu);
+});
+
+it.each([
+  ['moteur-vci-0702-pro-db-23000kv', 'non_verifie'],
+  ['moteur-t-motor-m0703-19000kv', 'non_verifie'],
+  ['moteur-happymodel-ex0802-19000kv', 'ok'],
+])('BUG-018, hélice de 40 mm en 1S avec %s : %s', (moteur, attendu) => {
+  expect(niveauKv(moteur, 'helice-hqprop-ultralight-whoop-40mm-x3', 'batterie-dogcom-1s-300-75c')).toBe(attendu);
+});
+
+it('BUG-018 : chaque moteur 06xx ou 07xx du catalogue a sa taille, sans laquelle le contrôle KV ne le reconnaît pas', () => {
+  const moteurs = WHOOPS.filter((p): p is PieceCatalogueDe<'moteur'> => p.categorie === 'moteur');
+  expect(moteurs.filter((m) => !m.caracteristiques.taille).map((m) => m.id)).toEqual([]);
 });
 
 it('hélice de 35 mm en 2S, sans repère KV : un moteur annoncé 1S reste signalé par le contrôle des éléments', () => {

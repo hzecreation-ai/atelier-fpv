@@ -429,8 +429,12 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | Toute autre combinaison (ex. 2 ou 2,5 pouces hors 4S, 5 pouces en 3S ou 5S, whoop 65 mm en 2S, 4 pouces, 6 pouces et plus) | – | pas de repère | – | – (contrôle « non vérifié ») |
 
 **Règles d'application** [P]
-- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm ; 1,9 à 2,2 pouces → 2 pouces (1,8 pouce est une hélice de whoop) ; 2,3 à 2,7 pouces → 2,5 pouces ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
+- Catégorie choisie d'après le **diamètre de l'hélice** du build : jusqu'à 35 mm → ligne 31 mm ; 36 à 45 mm → ligne 40 mm (voir « Tailles voisines ») ; 1,9 à 2,2 pouces → 2 pouces (1,8 pouce est une hélice de whoop) ; 2,3 à 2,7 pouces → 2,5 pouces ; 2,8 à 3,2 pouces → 3 pouces ; 3,3 à 3,7 pouces → 3,5 pouces ; 4,8 à 5,2 pouces → 5 pouces ; sinon pas de repère.
 - Les hélices de whoop se vendent en 31, 35, 40 et 45 mm. Un diamètre à 0,8 mm au plus d'une de ces tailles est lu comme cette taille : « 1,4 pouce » est une 35 mm, « 1,8 pouce » une 45 mm [P].
+- **Tailles voisines** (PO, 2026-12-26, BUG-018). Les plages publiées [F] ne couvrent que 31 et 40 mm. Les appliquer à 32–35 et 41–45 mm est un choix du projet [P] : un KV trop haut pour une petite hélice l'est aussi pour une plus grande, mais un KV correct pour la petite ne l'est pas forcément pour la grande.
+  - 41 à 45 mm, en 1S, 2S et 3S : jusqu'au haut de la plage des 40 mm, « non vérifié », jamais « ok ». Au-dessus, mêmes seuils orange et rouge.
+  - 32 à 35 mm en 1S : « ok » jusqu'à 25 000 KV, permis même en 40 mm ; « non vérifié » de 25 001 à 30 000 KV. Au-dessus, mêmes seuils.
+- **Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm** : « non vérifié » au lieu de « ok », alertes inchangées [P] (BUG-018). La taille du moteur fait foi, pas la classe. Taille absente ou illisible : résultat inchangé.
 - **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
 - KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
 - La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).
@@ -441,6 +445,11 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | `cal.kv.orange` | KV élevé pour des hélices de {taille} en {s}S : le repère courant est {min}–{max} KV. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension. |
 | `cal.kv.rouge` | KV très élevé pour des hélices de {taille} en {s}S (repère courant : {min}–{max} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche. |
 | `cal.kv.non_verifie` | Pas de repère KV pour des hélices de {taille} en {s}S : contrôle non vérifié. |
+| `cal.kv.ok_plus_grande` | Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de {voisine} en {s}S ({min}–{max} KV). Les tiennes sont plus petites ({taille}) et forcent moins sur le moteur. |
+| `cal.kv.non_verifie_plus_petite` | Pas de repère KV pour des hélices de {taille} en {s}S. Ton KV ne dépasse pas celui des hélices de {voisine} ({min}–{max} KV), mais les tiennes sont plus grandes et forcent plus sur le moteur. Regarde sur la fiche du moteur s'il est prévu pour cette taille. Contrôle non vérifié. |
+| `cal.kv.orange_plus_petite` | KV élevé pour des hélices de {taille} en {s}S : il dépasse déjà le repère courant des hélices de {voisine}, plus petites ({min}–{max} KV). Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour cette tension et cette taille d'hélice. |
+| `cal.kv.rouge_plus_petite` | KV très élevé pour des hélices de {taille} en {s}S : il dépasse largement le repère courant des hélices de {voisine}, plus petites ({min}–{max} KV). Risque important de surchauffe ou de casse du moteur ou de l'ESC. Ce moteur est peut-être prévu pour une tension plus basse : vérifie sa fiche. |
+| `cal.kv.non_verifie_petit_moteur` | Ton KV ne dépasse pas le repère courant pour des hélices de {taille} en {s}S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié. |
 
 ## 8. Exigences non fonctionnelles
 

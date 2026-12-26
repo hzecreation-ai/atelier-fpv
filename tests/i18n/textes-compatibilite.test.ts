@@ -61,6 +61,12 @@ const BUILDS = {
     esc: { s_min: undefined, s_max: undefined, tension_min_v: 7 },
     fc: { s_min: undefined, s_max: undefined, tension_max_v: 3 },
   }),
+  // Messages KV du BUG-018, dans l'ordre du ticket.
+  kv35: buildCompatible({ helice: { diametre_po: 1.4 }, batterie: { s: 1 }, moteur: { kv: 25000 } }),
+  kv45: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 21000 } }),
+  kv45Orange: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 27000 } }),
+  kv45Rouge: buildCompatible({ helice: { diametre_po: 1.8 }, batterie: { s: 1 }, moteur: { kv: 36000 } }),
+  kvPetitMoteur: buildCompatible({ helice: { diametre_po: 1.6 }, batterie: { s: 1 }, moteur: { kv: 23000, taille: '0702' } }),
 };
 
 const resultats = Object.values(BUILDS).flatMap((build) => controlerCompatibilite(build));
@@ -103,6 +109,21 @@ describe('messages des contrôles', () => {
     expect(textesDe('rouge').find((t) => t.startsWith('Les trous de « FC »'))).toContain('(25,5 × 25,5 mm)');
   });
 
+  it('KV des whoops (BUG-018) : seuls les repères publiés, 31 et 40 mm, sont annoncés', () => {
+    const debuts = (['kv35', 'kv45', 'kv45Orange', 'kv45Rouge', 'kvPetitMoteur'] as const).map((nom) =>
+      textesDe(nom).filter((t) => t.includes('KV') && t.includes(' mm')).map((t) => t.slice(0, t.indexOf(' KV)') + 4)),
+    );
+    expect(debuts.slice(0, 4)).toEqual([
+      ['Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de 40 mm en 1S (20 000–25 000 KV)'],
+      ['Pas de repère KV pour des hélices de 45 mm en 1S. Ton KV ne dépasse pas celui des hélices de 40 mm (20 000–25 000 KV)'],
+      ['KV élevé pour des hélices de 45 mm en 1S : il dépasse déjà le repère courant des hélices de 40 mm, plus petites (20 000–25 000 KV)'],
+      ['KV très élevé pour des hélices de 45 mm en 1S : il dépasse largement le repère courant des hélices de 40 mm, plus petites (20 000–25 000 KV)'],
+    ]);
+    expect(textesDe('kvPetitMoteur')).toContain(
+      "Ton KV ne dépasse pas le repère courant pour des hélices de 40 mm en 1S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié.",
+    );
+  });
+
   it('aucune promesse ni point d’exclamation dans les textes ajoutés', () => {
     for (const texte of BLOCS.flatMap((bloc) => Object.values(fr.cal[bloc]))) {
       // « n'est pas sûre » (PO, BUG-007) prévient : seule l'affirmation est interdite.
@@ -117,8 +138,8 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
   const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
 
-  it('les 16 textes fixés sont tous trouvés', () => {
-    expect(textes).toHaveLength(16);
+  it('les 21 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(21);
   });
 
   it.each(textes)('%s : repris mot pour mot', (cle, texte) => {

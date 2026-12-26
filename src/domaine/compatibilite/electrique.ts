@@ -11,6 +11,7 @@ import {
   MARGE_ESC,
   NIVEAUX_COMPATIBILITE,
   NOMBRE_MOTEURS,
+  PETIT_MOTEUR_KV,
   REPERES_KV,
   TAILLES_WHOOP_MM,
   TENSION_NOMINALE_ELEMENT_V,
@@ -307,6 +308,17 @@ function tailleHelice_mm(diametre_po: number): number {
   );
 }
 
+const enMm = (taille_mm: number): Explication => ({ cle: 'cal.taille_helice.mm', parametres: { taille: taille_mm } });
+
+/** Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm. Taille du moteur absente ou illisible : `false` (PO, BUG-018). */
+function estTropPetit(taille: unknown, diametre_mm: number): boolean {
+  const { stators_mm, helice_min_mm, helice_max_mm } = PETIT_MOTEUR_KV;
+  const stator = typeof taille === 'string' ? /^(\d\d)\d\d/.exec(taille)?.[1] : undefined;
+  return (
+    diametre_mm >= helice_min_mm && diametre_mm <= helice_max_mm && stators_mm.some((stator_mm) => stator_mm === Number(stator))
+  );
+}
+
 function comparerKv(build: BuildResolu): Verdict {
   const moteur = pieceDuRole(build, 'moteur');
   const helice = pieceDuRole(build, 'helice');
@@ -329,22 +341,43 @@ function comparerKv(build: BuildResolu): Verdict {
 
   const diametre_mm = tailleHelice_mm(diametre_po);
   const diametres = { mm: diametre_mm, po: sansBruit(diametre_po) };
-  const repere = REPERES_KV.find(
-    ({ unite, diametre_min, diametre_max }) => diametres[unite] >= diametre_min && diametres[unite] <= diametre_max,
-  )?.reperes.find((r) => r.s === s);
   const taille: Explication =
     diametre_mm <= DIAMETRE_MAX_WHOOP_MM
-      ? { cle: 'cal.taille_helice.mm', parametres: { taille: diametre_mm } }
+      ? enMm(diametre_mm)
       : { cle: 'cal.taille_helice.po', parametres: { taille: diametre_po } };
-
+  const categorie = REPERES_KV.find(
+    ({ unite, diametre_min, diametre_max }) => diametres[unite] >= diametre_min && diametres[unite] <= diametre_max,
+  );
+  const repere = categorie?.reperes.find((r) => r.s === s);
   if (!repere) {
     return { niveau: 'non_verifie', message: message('cal.kv.non_verifie', { s }, { taille: [taille] }) };
   }
-  const niveau = kv > repere.kv_rouge ? 'rouge' : kv > repere.kv_max ? 'orange' : 'ok';
-  return {
+
+  const rendre = (niveau: Verdict['niveau'], cas: string, { kv_min, kv_max } = repere, voisine_mm?: number): Verdict => ({
     niveau,
-    message: message(`cal.kv.${niveau}`, { s, min: repere.kv_min, max: repere.kv_max }, { taille: [taille] }),
-  };
+    message: message(
+      `cal.kv.${cas}`,
+      { s, min: kv_min, max: kv_max },
+      { taille: [taille], ...(voisine_mm ? { voisine: [enMm(voisine_mm)] } : {}) },
+    ),
+  });
+  const niveau = kv > repere.kv_rouge ? 'rouge' : kv > repere.kv_max ? 'orange' : 'ok';
+  const publiee_mm = categorie?.taille_publiee_mm;
+
+  // Hélice plus grande que celle du repère : une alerte reste vraie, un « ok » non (PO, BUG-018).
+  if (publiee_mm && diametre_mm > publiee_mm) {
+    if (niveau !== 'ok') {
+      return rendre(niveau, `${niveau}_plus_petite`, repere, publiee_mm);
+    }
+    const plusGrande = REPERES_KV.find(({ taille_publiee_mm = 0 }) => taille_publiee_mm > diametre_mm);
+    const sonRepere = plusGrande?.reperes.find((r) => r.s === s);
+    return sonRepere && kv <= sonRepere.kv_max
+      ? rendre('ok', 'ok_plus_grande', sonRepere, plusGrande?.taille_publiee_mm)
+      : rendre('non_verifie', 'non_verifie_plus_petite', repere, publiee_mm);
+  }
+  return niveau === 'ok' && estTropPetit(moteur?.caracteristiques.taille, diametre_mm)
+    ? rendre('non_verifie', 'non_verifie_petit_moteur')
+    : rendre(niveau, niveau);
 }
 
 /** Contrôle 8 : courant que la batterie annonce (capacité × C) et courant maximal des moteurs. */
