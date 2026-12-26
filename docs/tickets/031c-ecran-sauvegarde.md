@@ -39,7 +39,7 @@ Fichiers communs modifiés :
 ## Vérifications
 - Contre-épreuves : 10 défauts introduits un par un (date notée sans « Oui », partage avant la liste, fichier non effacé, double appui…), tous détectés.
 - Captures web, avec un partage simulé : nuit et terrain, 412, 360 et 320 de large, police × 2 en 412 et 320. Pas de texte coupé dans l'écran, zones tactiles d'au moins 48. En police × 2, « Batteries » et « Atelier » sont abrégés dans la barre d'onglets (existant), et le titre « Sauvegarde » se coupe en fin de mot à 320.
-@@SUITE@@
+- `develop` intégré, puis suite complète : 115 suites, 5 063 tests réussis ; types, lint, export Android + iOS et expo-doctor verts. Captures faites avant cette intégration.
 
 ## À essayer sur le Galaxy S25 Ultra
 1. Plus, Sauvegarde, « Sauvegarder mes données » : vers les fichiers du téléphone, puis vers un cloud. Ouvrir chaque fichier.
