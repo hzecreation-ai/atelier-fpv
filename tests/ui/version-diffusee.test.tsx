@@ -108,6 +108,8 @@ const SANS_VARIANTE = [
 ];
 /** Entier, ou coupé en morceaux par l'écran : mot du glossaire et sa définition, question de suppression. */
 const estSansVariante = (texte: string) =>
+  // Un mot seul, comme « Batteries », n'est pas un morceau de phrase : ce serait un titre ou un bouton.
+  (texte.includes(' ') || texte === 'Cycle') &&
   SANS_VARIANTE.some((modele) => {
     const fixes = modele.split(/\{\{[^}]+\}\}/);
     const entier = new RegExp(`^${fixes.map((fixe) => fixe.replace(/[.*+?^$()|[\]\\]/g, '\\$&')).join('.+')}$`);

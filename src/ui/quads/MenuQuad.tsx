@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-
 import { couperQuestion } from '../batteries/question';
 import { Bouton } from '../composants/Bouton';
 import { ChampDate } from '../composants/ChampDate';

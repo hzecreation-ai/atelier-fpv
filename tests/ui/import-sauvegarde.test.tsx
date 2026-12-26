@@ -233,7 +233,7 @@ describe('choix du fichier', () => {
     expect(await titre(textes.titre)).toBeTruthy();
   });
 
-  it('version diffusée : la page d’import n’existe pas', async () => {
+  it('sauvegarde cachée de nouveau : la page d’import n’existe pas', async () => {
     simulerVersionDiffusee('batteries');
     await ouvrirEcran('/sauvegarde/importer');
     expect(screen.queryByText(imp.titre)).toBeNull();

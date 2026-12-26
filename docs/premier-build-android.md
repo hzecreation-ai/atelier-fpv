@@ -9,7 +9,7 @@ Couvre : BUG-001, 054b, 059b, et les essais du 033 qui demandent une version ins
 |---|---|---|
 | 1 | Voie de construction | **Build local**, sur le PC (§2) |
 | 2 | Identifiant d'application | **`fr.atelierfpv.app`**. Définitif une fois publié sur le Play Store ; modifiable avant, mais le téléphone y voit alors une autre appli. L'usage est de partir d'un nom de domaine à soi : si tu en as un, le prendre |
-| 3 | Sauvegarde visible dans la version installée | **Oui, avant le build.** `src/fonctions.ts` la cache encore hors développement : sans elle, impossible de reprendre les données d'Expo Go. Petit ticket à part, avec sa revue + QA |
+| 3 | Sauvegarde visible dans la version installée | **Oui, avant le build.** Fait au ticket 060 : sans elle, impossible de reprendre les données d'Expo Go |
 | 4 | Icône des rappels | **Le logo en blanc**, tiré de l'icône monochrome déjà validée (`assets/images/notification-icon.png`). À voir sur le téléphone |
 | 5 | Outil de mesure du réseau (059b) | `adb` pour les volumes. Pour les adresses contactées, une appli de capture est nécessaire, à choisir et installer par toi |
 | 6 | Transfert direct vers un nouveau téléphone (BUG-001) | **Accepté** : lancé à la main, vers son propre téléphone |
