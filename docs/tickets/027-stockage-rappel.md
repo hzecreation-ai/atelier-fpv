@@ -2,7 +2,7 @@
 
 > **Validé par le porteur le 2026-12-25** : maquette, marquage de plusieurs batteries d'un coup (D30). Concerne 027b et 027c ; le 027a n'a pas d'écran.
 
-- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; 027c à faire
+- US : BAT-5 (parent P3) — Statut : 027a terminé, 027b **terminé** (2026-12-26), revue + QA verte, fusion acceptée par le porteur — **Résultat de l'essai sur Galaxy S25 non précisé** : critères d'appareil encore ouverts ; 027c **en revue** (2026-12-26), **non vérifié sur appareil**
 
 | Sous-ticket | Contenu | Taille | Écran | Dépend de |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ Références : maquette §6 et §8 ; planche, partie « Chargée, stockage et ra
 - Heure du téléphone corrigée sans rouvrir l'appli : les rappels gardent leur mauvaise date jusqu'à la prochaine ouverture (037).
 - Le téléphone peut retarder ou bloquer une notification.
 - 7 jours de rappels au plus sans rouvrir l'appli (ADR 0008).
-- « Marquer chargée » et « Mise en stockage » n'ont pas d'« Annuler ». Une mise en stockage par erreur se corrige par « Marquer chargée », mais la date repart d'aujourd'hui.
+- Dans la fiche, « Marquer chargée » et « Mise en stockage » n'ont pas d'« Annuler » (un lot en a un, 027c). Une mise en stockage par erreur se corrige par « Marquer chargée », mais la date repart d'aujourd'hui.
 
 ## Textes
 Besoins §6.6 (`bat.stockage.*`, `bat.gonflee.notif.*`, `glossaire.tension_stockage`) et maquette §8.3, partie 027, mot pour mot. `bat.fiche.charge_sans_date.aide` va aussi dans le tableau du §6.6.
@@ -85,11 +85,11 @@ Besoins §6.6 (`bat.stockage.*`, `bat.gonflee.notif.*`, `glossaire.tension_stock
 - [x] Bonne et gonflée chargées le même jour : deux notifications, textes exacts du §6.6.
 
 ### 027c, vérifiés par des tests
-- [ ] « Marquer chargées » liste les bonnes et à surveiller non chargées ; « Marquer en stockage », celles qui sont chargées. Jamais une gonflée, une retirée ni une illisible ; les notes disent qui manque.
-- [ ] Six cochées : six marquages, ou aucun si l'un échoue ; les cases restent cochées, avec un message. Une seule replanification.
-- [ ] Rien de coché : bouton désactivé et une phrase dessous. Liste vide : `bat.lot.vide_charger` ou `bat.lot.vide_stockage`.
-- [ ] Notification de stockage touchée : « Marquer en stockage », rien de coché. Notification gonflée : sa fiche, ou la liste triée par état s'il y en a plusieurs. Même chose appli fermée.
-- [ ] Batterie du rappel déjà traitée entre-temps : la liste à jour, sans erreur.
+- [x] « Marquer chargées » liste les bonnes et à surveiller non chargées ; « Marquer en stockage », celles qui sont chargées. Jamais une gonflée, une retirée ni une illisible ; les notes disent qui manque.
+- [x] Six cochées : six marquages, ou aucun si l'un échoue ; les cases restent cochées, avec un message. Une seule replanification.
+- [x] Rien de coché : bouton désactivé et une phrase dessous. Liste vide : `bat.lot.vide_charger` ou `bat.lot.vide_stockage`.
+- [x] Notification de stockage touchée : « Marquer en stockage », rien de coché. Notification gonflée : sa fiche, ou la liste triée par état s'il y en a plusieurs. Même chose appli fermée.
+- [x] Batterie du rappel déjà traitée entre-temps : la liste à jour, sans erreur.
 
 ### Les deux
 - [ ] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
@@ -130,6 +130,32 @@ Les six textes du rappel de stockage disent « si elle n'est pas gonflée », av
 
 ### Limite d'Expo Go
 L'autorisation et les réglages ouverts sont ceux d'Expo Go, pas de l'appli. Le nom et l'importance du canal « Rappels batteries » se vérifient sur une version installable.
+
+## Réalisation du 027c (2026-12-26)
+**Non vérifié sur appareil.** Rendu contrôlé dans un navigateur : 412 nuit et terrain, 320 avec police × 2. Suite complète et export Android + iOS : à faire par la QA.
+
+- **Règle** : `src/domaine/batteries/lot.ts`, une seule fonction pour la liste et pour l'écriture. Jamais une gonflée, une retirée ni une illisible.
+- **Base** : `marquerLot` relit chaque batterie dans la transaction ; une seule qui n'est plus à marquer refuse le lot entier. `annulerLot` défait tout ou rien, et rend la date de charge d'avant.
+- **Écran** : `app/batteries/marquer/[sens].tsx`, ouvert par le menu « … » de la liste. Rappels refaits une fois par lot, une fois par « Annuler ».
+- **Rappel touché** : `src/rappels/ouvertures.ts` (nouveau, seul ajout dans ce dossier) dit quel rappel, une seule fois ; `src/ui/rappels/OuvertureParRappel.tsx` choisit l'écran d'après la base.
+- **Écrans restés dessous** : `useRetourTelephone` rend le bouton retour à l'écran du dessus, et `Fenetre` se cache tant que son écran est couvert. Sans cela, une saisie ou un menu ouvert prendrait le retour ou couvrirait l'écran du rappel. D'où les fichiers touchés hors batteries : pièce, quad, notes, divers, import. Au premier plan, rien ne change pour eux.
+
+Comment tester : `npm test -- marquer-lot lot-batteries`.
+
+### Choix faits, à défaut de consigne (2026-12-26)
+- **« Annuler »** après un lot : une erreur touche plusieurs batteries. Un vol ou une charge notés entre-temps gardent leur effet.
+- **Batterie changée pendant que l'écran est ouvert** : rien n'est marqué, la liste est relue, les autres restent cochées, avec `commun.erreur_enregistrement`.
+- **Rien de coché** : le bouton reprend le titre (« Marquer 0 batterie » ne dirait rien), avec `bat.planche.aucune` dessous.
+- **Pas de panneau d'autorisation après un lot** : il couvrirait « Annuler ». La ligne « Rappels coupés » de la liste le dit.
+- **Plusieurs gonflées, ou aucune, ou base illisible** : la liste, triée par état sans changer le tri gardé.
+- **Écran déjà ouvert** : il passe devant, sans doublon ; ce que le pilote a coché reste. Une saisie en cours reste dessous, et le bouton du haut dit alors « Retour ».
+- **Appui déjà traité** : gardé dans `rappels.ouvert`, car le téléphone peut le redonner à l'ouverture suivante.
+
+### Question pour le PO, non bloquante
+Seule une gonflée est notée chargée : l'écran dit « Aucune batterie n'est marquée chargée. », puis « Les batteries gonflées ou retirées ne sont plus proposées. » La première phrase n'est pas tout à fait vraie dans ce cas.
+
+### À vérifier sur l'appareil
+Les tests simulent la réponse du téléphone. Restent à essayer : appui sur un vrai rappel, appli fermée, en arrière-plan et ouverte ; deux appuis de suite ; ancien rappel resté dans le volet ; bouton retour ensuite. Dans Expo Go, l'appli fermée rouvre d'abord Expo Go : ce cas se vérifie sur une version installable.
 
 ## Revue + QA du 027b (2026-12-26), provisoire — **rouge**
 
