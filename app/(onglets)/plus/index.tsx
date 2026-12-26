@@ -7,17 +7,22 @@ import { Ecran } from '@/ui/composants/Ecran';
 import { Groupe } from '@/ui/composants/Groupe';
 import { Ligne, LigneChoix } from '@/ui/composants/Ligne';
 import { Texte } from '@/ui/composants/Texte';
+import { formaterDateCourte } from '@/ui/nombres';
+import { useDerniereSauvegarde } from '@/ui/sauvegarde/useDerniereSauvegarde';
 import { APPARENCES, ESPACES, useThemeAtelier } from '@/ui/theme';
 
 export default function Plus() {
   const { t } = useTranslation();
   const router = useRouter();
   const { apparence, changerApparence } = useThemeAtelier();
+  const calculateur = estVisible('calculateur');
+  const sauvegarde = estVisible('sauvegarde');
   return (
     <Ecran titre={t('plus.titre')}>
-      {estVisible('calculateur') && (
+      {(calculateur || sauvegarde) && (
         <Groupe>
-          <Ligne libelle={t('cat.titre')} onPress={() => router.push('/plus/catalogue')} />
+          {calculateur && <Ligne libelle={t('cat.titre')} onPress={() => router.push('/plus/catalogue')} />}
+          {sauvegarde && <LigneSauvegarde filet={calculateur} />}
         </Groupe>
       )}
       <View style={styles.section}>
@@ -47,6 +52,22 @@ export default function Plus() {
         </Groupe>
       )}
     </Ecran>
+  );
+}
+
+/** À droite, la date de la dernière sauvegarde, s'il y en a une. */
+function LigneSauvegarde({ filet }: { filet: boolean }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { etat } = useDerniereSauvegarde();
+  const derniere = etat === undefined || etat === 'erreur' ? null : etat.derniere;
+  return (
+    <Ligne
+      libelle={t('sauvegarde.titre')}
+      filet={filet}
+      valeur={derniere === null ? undefined : formaterDateCourte(derniere)}
+      onPress={() => router.push('/plus/sauvegarde')}
+    />
   );
 }
 

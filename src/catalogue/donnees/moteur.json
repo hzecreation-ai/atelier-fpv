@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.15",
+  "versionCatalogue": "2026.12.19",
   "pieces": [
     {
       "id": "moteur-iflight-xing2-2207-1855kv",
@@ -4912,6 +4912,2228 @@
         "url": "https://geprc.com/product/geprc-speedx2-2407e-motor/",
         "remarque": "Courant maximal non saisi : 49 A dans le texte de la page, valeur à confirmer.",
         "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-m0802-27000kv",
+      "categorie": "moteur",
+      "nom": "M0802 27000KV",
+      "marque": "T-Motor",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.78,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 27000,
+        "courant_max_a": 5.65,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.2, "pas_po": 1.9, "pales": 3 },
+            "s": 1,
+            "tension_v": 3.6,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 6, "courant_a": 1.2 },
+              { "gaz_pct": 40, "poussee_g": 9.6, "courant_a": 1.7 },
+              { "gaz_pct": 50, "poussee_g": 13, "courant_a": 2.2 },
+              { "gaz_pct": 60, "poussee_g": 17.3, "courant_a": 2.8 },
+              { "gaz_pct": 70, "poussee_g": 20.8, "courant_a": 3.2 },
+              { "gaz_pct": 80, "poussee_g": 23.3, "courant_a": 3.6 },
+              { "gaz_pct": 90, "poussee_g": 25.9, "courant_a": 4.2 },
+              { "gaz_pct": 100, "poussee_g": 30.7, "courant_a": 5.1 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/m0802-kv27000-fpv-motor.html",
+        "urls_complementaires": ["https://pyrodrone.com/products/t-motor-m12199-1-2-31mm-tri-blade-fpv-whoop-drone-propeller-2cw-2ccw-choose-color"],
+        "remarque": "Points à 10 et 20 % de l'essai non saisis : rendement imprimé trop bas pour être plausible. Poids avec câble. Courant maximal annoncé pour 10 s. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-m0803-22000kv",
+      "categorie": "moteur",
+      "nom": "M0803 22000KV",
+      "marque": "T-Motor",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2.47,
+      "caracteristiques": {
+        "taille": "0803",
+        "kv": 22000,
+        "courant_max_a": 5.46,
+        "s_max": 1,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 3 },
+            "s": 1,
+            "tension_v": 4.16,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 17.3, "courant_a": 2.37 },
+              { "gaz_pct": 55, "poussee_g": 19.06, "courant_a": 2.6 },
+              { "gaz_pct": 60, "poussee_g": 20.79, "courant_a": 2.8 },
+              { "gaz_pct": 65, "poussee_g": 22.5, "courant_a": 2.99 },
+              { "gaz_pct": 70, "poussee_g": 24.21, "courant_a": 3.2 },
+              { "gaz_pct": 75, "poussee_g": 25.68, "courant_a": 3.37 },
+              { "gaz_pct": 80, "poussee_g": 27.18, "courant_a": 3.55 },
+              { "gaz_pct": 85, "poussee_g": 28.49, "courant_a": 3.7 },
+              { "gaz_pct": 90, "poussee_g": 30.13, "courant_a": 3.89 },
+              { "gaz_pct": 95, "poussee_g": 32.14, "courant_a": 4.11 },
+              { "gaz_pct": 100, "poussee_g": 35.07, "courant_a": 4.56 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.22, "pas_po": 2, "pales": 4 },
+            "s": 1,
+            "tension_v": 4.16,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 12.27, "courant_a": 2.38 },
+              { "gaz_pct": 55, "poussee_g": 14.6, "courant_a": 2.62 },
+              { "gaz_pct": 60, "poussee_g": 16.25, "courant_a": 2.85 },
+              { "gaz_pct": 65, "poussee_g": 18.29, "courant_a": 3.07 },
+              { "gaz_pct": 70, "poussee_g": 19.72, "courant_a": 3.29 },
+              { "gaz_pct": 75, "poussee_g": 21.17, "courant_a": 3.48 },
+              { "gaz_pct": 80, "poussee_g": 22.78, "courant_a": 3.67 },
+              { "gaz_pct": 85, "poussee_g": 24.28, "courant_a": 3.85 },
+              { "gaz_pct": 90, "poussee_g": 26, "courant_a": 4.04 },
+              { "gaz_pct": 95, "poussee_g": 28.57, "courant_a": 4.35 },
+              { "gaz_pct": 100, "poussee_g": 31.4, "courant_a": 4.75 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.4, "pas_po": 0.6, "pales": 3 },
+            "s": 1,
+            "tension_v": 4.16,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 19.06, "courant_a": 2.63 },
+              { "gaz_pct": 55, "poussee_g": 22.22, "courant_a": 2.88 },
+              { "gaz_pct": 60, "poussee_g": 24.18, "courant_a": 3.11 },
+              { "gaz_pct": 65, "poussee_g": 26.56, "courant_a": 3.35 },
+              { "gaz_pct": 70, "poussee_g": 28.88, "courant_a": 3.55 },
+              { "gaz_pct": 75, "poussee_g": 30.7, "courant_a": 3.76 },
+              { "gaz_pct": 80, "poussee_g": 32.87, "courant_a": 3.99 },
+              { "gaz_pct": 85, "poussee_g": 34.31, "courant_a": 4.2 },
+              { "gaz_pct": 90, "poussee_g": 36.64, "courant_a": 4.45 },
+              { "gaz_pct": 95, "poussee_g": 39.18, "courant_a": 4.79 },
+              { "gaz_pct": 100, "poussee_g": 41.42, "courant_a": 5.28 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.4, "pas_po": 0.6, "pales": 4 },
+            "s": 1,
+            "tension_v": 4.15,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 19.93, "courant_a": 2.69 },
+              { "gaz_pct": 55, "poussee_g": 23.15, "courant_a": 2.91 },
+              { "gaz_pct": 60, "poussee_g": 25.44, "courant_a": 3.18 },
+              { "gaz_pct": 65, "poussee_g": 27.53, "courant_a": 3.41 },
+              { "gaz_pct": 70, "poussee_g": 29.48, "courant_a": 3.64 },
+              { "gaz_pct": 75, "poussee_g": 31.01, "courant_a": 3.88 },
+              { "gaz_pct": 80, "poussee_g": 32.63, "courant_a": 4.1 },
+              { "gaz_pct": 85, "poussee_g": 34.37, "courant_a": 4.33 },
+              { "gaz_pct": 90, "poussee_g": 36.31, "courant_a": 4.57 },
+              { "gaz_pct": 95, "poussee_g": 39.42, "courant_a": 4.93 },
+              { "gaz_pct": 100, "poussee_g": 42.46, "courant_a": 5.46 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/m0803-kv22000-fpv-motor.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-31mm-1219-3-0-8-1-0mm-hole.html", "https://www.gfprops.com/products/gemfan-31mm-1220-4-0-8-1-0mm-hole.html", "https://www.gfprops.com/products/gemfan-micro-whoop-35.html", "https://www.gfprops.com/products/gemfan-35mm-1mm-shaft-diameter-4-blades.html"],
+        "remarque": "Poids avec câble de la fiche technique (2,24 g sans câble) ; le texte de la page annonce 1,8 g avec câble pour toute la gamme. Courant maximal annoncé pour 60 s. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref", "poids_approche"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-0802-17000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 0802 17000KV",
+      "marque": "GEPRC",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 17000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-0802-brushless-motor-17000kv-22000kv/",
+        "remarque": "s_max déduit de la batterie conseillée (1S). La page ne dit pas si le poids comprend les fils. Courant maximal, entraxe et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-0802-22000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 0802 22000KV",
+      "marque": "GEPRC",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 22000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-0802-brushless-motor-17000kv-22000kv/",
+        "remarque": "s_max déduit de la batterie conseillée (1S). La page ne dit pas si le poids comprend les fils. Courant maximal, entraxe et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-0803-11000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 0803 11000KV",
+      "marque": "GEPRC",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2.4,
+      "caracteristiques": {
+        "taille": "0803",
+        "kv": 11000,
+        "s_max": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-0803-brushless-motor-11000kv/",
+        "remarque": "s_max déduit de la batterie conseillée (2S). La page ne dit pas si le poids comprend les fils. Courant maximal, entraxe et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1002-25000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1002 25000KV",
+      "marque": "GEPRC",
+      "classes": ["75mm", "2po"],
+      "poids_g": 2.5,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 25000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 15.9,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1002-25000kv-18000kv-motor/",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. Poids avec 50 mm de fil. Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1002-18000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1002 18000KV",
+      "marque": "GEPRC",
+      "classes": ["75mm", "2po"],
+      "poids_g": 2.5,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 18000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 11.1,
+        "s_min": 1,
+        "s_max": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1002-25000kv-18000kv-motor/",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. Poids avec 50 mm de fil. Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1003-14800kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1003 14800KV",
+      "marque": "GEPRC",
+      "classes": ["75mm", "2po"],
+      "poids_g": 3.2,
+      "caracteristiques": {
+        "taille": "1003",
+        "kv": 14800,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 10.6,
+        "s_max": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1003-14800kv-motor/",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. Poids avec fils, à ± 0,2 g. « Peak current: 10.6A（3S） » lu comme 3 secondes : la puissance publiée, 78,4 W, donne 7,4 V. Essais non publiés en texte.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-nano-0803-17000kv",
+      "categorie": "moteur",
+      "nom": "XING NANO 0803 17000KV",
+      "marque": "iFlight",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2.1,
+      "caracteristiques": {
+        "taille": "0803",
+        "kv": 17000,
+        "courant_max_a": 4.11,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING-NANO-0803-FPV-NextGen-Motor-with-Plug-Pro1661",
+        "remarque": "Poids avec fils. Entraxe non saisi : « 6*6 », à vérifier, car les moteurs de cette taille ont 6,6 mm. Essais publiés seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-nano-0803-22000kv",
+      "categorie": "moteur",
+      "nom": "XING NANO 0803 22000KV",
+      "marque": "iFlight",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2.1,
+      "caracteristiques": {
+        "taille": "0803",
+        "kv": 22000,
+        "courant_max_a": 5.81,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING-NANO-0803-FPV-NextGen-Motor-with-Plug-Pro1661",
+        "remarque": "Poids avec fils. Entraxe non saisi : « 6*6 », à vérifier, car les moteurs de cette taille ont 6,6 mm. Essais publiés seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-1002-19000kv",
+      "categorie": "moteur",
+      "nom": "XING 1002 19000KV",
+      "marque": "iFlight",
+      "classes": ["75mm"],
+      "poids_g": 2.4,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 19000,
+        "courant_max_a": 5.3,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING-1002-FPV-Motor-Pro1979",
+        "remarque": "s_max déduit de « Input Volts: 4V ». Poids avec fils. Entraxe non saisi : « 3*3 φ1.4mm » ne donne pas une distance utilisable. Essais publiés seulement en image.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-1002-22000kv",
+      "categorie": "moteur",
+      "nom": "XING 1002 22000KV",
+      "marque": "iFlight",
+      "classes": ["75mm"],
+      "poids_g": 2.4,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 22000,
+        "courant_max_a": 7.8,
+        "s_max": 1
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING-1002-FPV-Motor-Pro1979",
+        "remarque": "s_max déduit de « Input Volts: 4V ». Poids avec fils. Entraxe non saisi : « 3*3 φ1.4mm » ne donne pas une distance utilisable. Essais publiés seulement en image.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-newbeedrone-flow-0802-27000kv",
+      "categorie": "moteur",
+      "nom": "Flow 0802 27000KV",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 2.15,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 27000
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-flow-0802-dual-ball-bearing-whoop-motor-27000kv-set-of-4",
+        "remarque": "Poids avec câble et connecteur (1,95 g sans câble). Nombre de S, courant maximal, entraxe et essais non publiés.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-newbeedrone-flow-0702-29000kv",
+      "categorie": "moteur",
+      "nom": "Flow 0702 29000KV",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 1.58,
+      "caracteristiques": {
+        "taille": "0702",
+        "kv": 29000
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://newbeedrone.com/products/newbeedrone-flow-0702-dual-ball-bearing-whoop-motor-29000kv-4pack",
+        "remarque": "Poids avec câbles et connecteurs (1,38 g sans câble). Nombre de S, courant maximal, entraxe et essais non publiés.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-evo-0802-25000kv",
+      "categorie": "moteur",
+      "nom": "EVO 0802 25000KV",
+      "marque": "RCinPower",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.85,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 25000,
+        "entraxe_mm": [6.6, 6.6],
+        "s_max": 1
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/rcinpower-evo-0802-25000kv",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. s_max déduit de la batterie conseillée (1S). La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-happymodel-se0802-25000kv",
+      "categorie": "moteur",
+      "nom": "SE0802 25000KV",
+      "marque": "Happymodel",
+      "classes": ["65mm", "75mm"],
+      "poids_g": 1.9,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 25000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/happymodel-se0802-25000kv-2",
+        "remarque": "s_max déduit de la batterie conseillée (1S). La page ne dit pas si le poids comprend les fils. Courant maximal, entraxe et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-sub250-m1-0803-19000kv",
+      "categorie": "moteur",
+      "nom": "M1 0803 19000KV",
+      "marque": "Sub250",
+      "classes": ["75mm"],
+      "poids_g": 2.2,
+      "caracteristiques": {
+        "taille": "0803",
+        "kv": 19000,
+        "s_max": 1
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/sub250-m1-0803-19000kv",
+        "remarque": "s_max déduit de la batterie conseillée (1S). La page ne dit pas si le poids comprend les fils. Courant maximal, entraxe et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-sub250-m2-1002-14000kv",
+      "categorie": "moteur",
+      "nom": "M2 1002 14000KV",
+      "marque": "Sub250",
+      "classes": ["75mm", "2po"],
+      "poids_g": 2.6,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 14000,
+        "entraxe_mm": [6.6, 6.6],
+        "s_max": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/sub250-m2-1002-14000kv",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. s_max déduit de la batterie conseillée (2S). Poids avec câble. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-sub250-m2-1002-21000kv",
+      "categorie": "moteur",
+      "nom": "M2 1002 21000KV",
+      "marque": "Sub250",
+      "classes": ["75mm", "2po"],
+      "poids_g": 2.6,
+      "caracteristiques": {
+        "taille": "1002",
+        "kv": 21000,
+        "entraxe_mm": [6.6, 6.6],
+        "s_max": 1
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/sub250-m2-1002-21000kv",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. s_max déduit de la batterie conseillée (1S). Poids avec câble. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-0802-pro-25666kv",
+      "categorie": "moteur",
+      "nom": "0802 Pro 25666KV",
+      "marque": "VCI",
+      "classes": ["75mm"],
+      "poids_g": 1.8,
+      "caracteristiques": {
+        "taille": "0802",
+        "kv": 25666,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 7.24,
+        "s_max": 1
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-0802-pro-25666kv-4ks",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. 3 vis M1.6. s_max déduit de la batterie conseillée (1S). Poids d'un moteur avec fils ; vendu par quatre. Essais en texte seulement à plein gaz : non saisis.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1404-2900kv",
+      "categorie": "moteur",
+      "nom": "F1404 2900KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 9.34,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 2900,
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.69,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 137.2, "courant_a": 1.96 },
+              { "gaz_pct": 55, "poussee_g": 158.88, "courant_a": 2.42 },
+              { "gaz_pct": 60, "poussee_g": 181.41, "courant_a": 2.92 },
+              { "gaz_pct": 65, "poussee_g": 201.38, "courant_a": 3.45 },
+              { "gaz_pct": 70, "poussee_g": 225.94, "courant_a": 4.1 },
+              { "gaz_pct": 75, "poussee_g": 250.33, "courant_a": 4.76 },
+              { "gaz_pct": 80, "poussee_g": 272.03, "courant_a": 5.48 },
+              { "gaz_pct": 85, "poussee_g": 291.77, "courant_a": 6.18 },
+              { "gaz_pct": 90, "poussee_g": 310.66, "courant_a": 6.9 },
+              { "gaz_pct": 95, "poussee_g": 332.24, "courant_a": 7.71 },
+              { "gaz_pct": 100, "poussee_g": 350.22, "courant_a": 8.49 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 5,
+            "tension_v": 20.93,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 185.74, "courant_a": 2.67 },
+              { "gaz_pct": 55, "poussee_g": 214.21, "courant_a": 3.29 },
+              { "gaz_pct": 60, "poussee_g": 243.77, "courant_a": 4 },
+              { "gaz_pct": 65, "poussee_g": 274.35, "courant_a": 4.76 },
+              { "gaz_pct": 70, "poussee_g": 301.01, "courant_a": 5.55 },
+              { "gaz_pct": 75, "poussee_g": 322.66, "courant_a": 6.35 },
+              { "gaz_pct": 80, "poussee_g": 345.46, "courant_a": 7.14 },
+              { "gaz_pct": 85, "poussee_g": 368.79, "courant_a": 7.96 },
+              { "gaz_pct": 90, "poussee_g": 388.26, "courant_a": 8.81 },
+              { "gaz_pct": 95, "poussee_g": 408.37, "courant_a": 9.72 },
+              { "gaz_pct": 100, "poussee_g": 421.77, "courant_a": 10.57 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1404-fpv-motor.html",
+        "urls_complementaires": ["https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html"],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 10,45 A annoncés, 10,57 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. Essais avec des hélices de 3 et 4 pouces non saisis. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1404-3800kv",
+      "categorie": "moteur",
+      "nom": "F1404 3800KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 9.34,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3800,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1404-fpv-motor.html",
+        "remarque": "Poids avec câble. Courant maximal non saisi : 19 A annoncés, 19,4 A à l'essai. Essais seulement avec des hélices de 3 pouces, absentes du catalogue. Entraxe absent : plan publié seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1404-4600kv",
+      "categorie": "moteur",
+      "nom": "F1404 4600KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 9.34,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 4600,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1404-fpv-motor.html",
+        "remarque": "Poids avec câble. Courant maximal non saisi : 20 A annoncés, 20,23 A à l'essai. Essais seulement avec des hélices de 3 pouces, absentes du catalogue. Entraxe absent : plan publié seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1408-ii-2800kv",
+      "categorie": "moteur",
+      "nom": "F1408-II 2800KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 14.9,
+      "caracteristiques": {
+        "taille": "1408",
+        "kv": 2800,
+        "entraxe_mm": [12, 12],
+        "s_min": 4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.71,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 177.27, "courant_a": 2.94 },
+              { "gaz_pct": 55, "poussee_g": 208.13, "courant_a": 3.57 },
+              { "gaz_pct": 60, "poussee_g": 241.57, "courant_a": 4.29 },
+              { "gaz_pct": 65, "poussee_g": 276.19, "courant_a": 5.05 },
+              { "gaz_pct": 70, "poussee_g": 309.31, "courant_a": 5.92 },
+              { "gaz_pct": 75, "poussee_g": 340.41, "courant_a": 6.69 },
+              { "gaz_pct": 80, "poussee_g": 369.35, "courant_a": 7.51 },
+              { "gaz_pct": 85, "poussee_g": 407.32, "courant_a": 8.55 },
+              { "gaz_pct": 90, "poussee_g": 448.13, "courant_a": 9.77 },
+              { "gaz_pct": 95, "poussee_g": 488.01, "courant_a": 11.04 },
+              { "gaz_pct": 100, "poussee_g": 530.92, "courant_a": 12.45 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1408-2-fpv-motor.html",
+        "urls_complementaires": ["https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html"],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 15,3 A annoncés, 16,26 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. Essais avec des hélices de 3 et 4 pouces non saisis. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1408-ii-3950kv",
+      "categorie": "moteur",
+      "nom": "F1408-II 3950KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 14.95,
+      "caracteristiques": {
+        "taille": "1408",
+        "kv": 3950,
+        "entraxe_mm": [12, 12],
+        "s_min": 3,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 3,
+            "tension_v": 12.4,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 234.44, "courant_a": 5.81 },
+              { "gaz_pct": 55, "poussee_g": 269.39, "courant_a": 7.07 },
+              { "gaz_pct": 60, "poussee_g": 302.61, "courant_a": 8.39 },
+              { "gaz_pct": 65, "poussee_g": 339.7, "courant_a": 9.89 },
+              { "gaz_pct": 70, "poussee_g": 370.41, "courant_a": 11.3 },
+              { "gaz_pct": 75, "poussee_g": 402.81, "courant_a": 12.8 },
+              { "gaz_pct": 80, "poussee_g": 433.65, "courant_a": 14.39 },
+              { "gaz_pct": 85, "poussee_g": 466.41, "courant_a": 16.19 },
+              { "gaz_pct": 90, "poussee_g": 498.47, "courant_a": 17.92 },
+              { "gaz_pct": 95, "poussee_g": 525.44, "courant_a": 19.73 },
+              { "gaz_pct": 100, "poussee_g": 555.07, "courant_a": 21.8 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 3,
+            "tension_v": 12.47,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 163.82, "courant_a": 3.75 },
+              { "gaz_pct": 55, "poussee_g": 195.76, "courant_a": 4.59 },
+              { "gaz_pct": 60, "poussee_g": 224.86, "courant_a": 5.43 },
+              { "gaz_pct": 65, "poussee_g": 254.44, "courant_a": 6.32 },
+              { "gaz_pct": 70, "poussee_g": 286.47, "courant_a": 7.35 },
+              { "gaz_pct": 75, "poussee_g": 317.4, "courant_a": 8.37 },
+              { "gaz_pct": 80, "poussee_g": 348.33, "courant_a": 9.39 },
+              { "gaz_pct": 85, "poussee_g": 380.78, "courant_a": 10.59 },
+              { "gaz_pct": 90, "poussee_g": 414.34, "courant_a": 11.94 },
+              { "gaz_pct": 95, "poussee_g": 447.12, "courant_a": 13.39 },
+              { "gaz_pct": 100, "poussee_g": 485.65, "courant_a": 15.1 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.55,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 274.53, "courant_a": 5.79 },
+              { "gaz_pct": 55, "poussee_g": 320.31, "courant_a": 7.11 },
+              { "gaz_pct": 60, "poussee_g": 360.43, "courant_a": 8.38 },
+              { "gaz_pct": 65, "poussee_g": 399.25, "courant_a": 9.57 },
+              { "gaz_pct": 70, "poussee_g": 442.97, "courant_a": 10.88 },
+              { "gaz_pct": 75, "poussee_g": 488.57, "courant_a": 12.39 },
+              { "gaz_pct": 80, "poussee_g": 538.8, "courant_a": 14.09 },
+              { "gaz_pct": 85, "poussee_g": 585.61, "courant_a": 15.9 },
+              { "gaz_pct": 90, "poussee_g": 629.15, "courant_a": 17.8 },
+              { "gaz_pct": 95, "poussee_g": 680.29, "courant_a": 19.93 },
+              { "gaz_pct": 100, "poussee_g": 734.72, "courant_a": 22.42 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1408-2-fpv-motor.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/d90.html", "https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html"],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 22,4 A annoncés, 22,42 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. « GFD90-3 » : Gemfan D90-3 ; son point à 50 % est imprimé juste au-dessus du nom du moteur, dans le même tableau. Essais avec des hélices de 3 et 4 pouces non saisis. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-pacer-p1604-2850kv",
+      "categorie": "moteur",
+      "nom": "Pacer P1604 2850KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 11.6,
+      "caracteristiques": {
+        "taille": "1604",
+        "kv": 2850,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 15.8,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.9,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 104.1, "courant_a": 1.4 },
+              { "gaz_pct": 40, "poussee_g": 235.7, "courant_a": 4.2 },
+              { "gaz_pct": 60, "poussee_g": 349.7, "courant_a": 7.2 },
+              { "gaz_pct": 80, "poussee_g": 461.7, "courant_a": 10.4 },
+              { "gaz_pct": 100, "poussee_g": 618.8, "courant_a": 15.8 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p1604-fpv-motor.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfanhurricane3520-3.html"],
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 10 s. « GF 3520-3 » : Gemfan Hurricane 3520-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-pacer-p1604-3800kv",
+      "categorie": "moteur",
+      "nom": "Pacer P1604 3800KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 11.6,
+      "caracteristiques": {
+        "taille": "1604",
+        "kv": 3800,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 16.8,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.5,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 91.2, "courant_a": 1.5 },
+              { "gaz_pct": 40, "poussee_g": 202.2, "courant_a": 4.6 },
+              { "gaz_pct": 60, "poussee_g": 292.4, "courant_a": 7.7 },
+              { "gaz_pct": 80, "poussee_g": 380.5, "courant_a": 11 },
+              { "gaz_pct": 100, "poussee_g": 514.1, "courant_a": 16.8 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p1604-fpv-motor.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfanhurricane3520-3.html"],
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 10 s. « GF 3520-3 » : Gemfan Hurricane 3520-3. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-its-1604-5-3650kv",
+      "categorie": "moteur",
+      "nom": "IT'S 1604.5 3650KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 13.8,
+      "caracteristiques": {
+        "taille": "1604.5",
+        "kv": 3650,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 19,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 2.5, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.3,
+            "points": [
+              { "gaz_pct": 10, "poussee_g": 11, "courant_a": 0.2 },
+              { "gaz_pct": 20, "poussee_g": 49, "courant_a": 0.8 },
+              { "gaz_pct": 30, "poussee_g": 108, "courant_a": 1.7 },
+              { "gaz_pct": 40, "poussee_g": 174, "courant_a": 2.9 },
+              { "gaz_pct": 50, "poussee_g": 240, "courant_a": 4.5 },
+              { "gaz_pct": 60, "poussee_g": 315, "courant_a": 6.6 },
+              { "gaz_pct": 70, "poussee_g": 394, "courant_a": 9.3 },
+              { "gaz_pct": 80, "poussee_g": 469, "courant_a": 12.3 },
+              { "gaz_pct": 90, "poussee_g": 538, "courant_a": 15.7 },
+              { "gaz_pct": 100, "poussee_g": 599, "courant_a": 19 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/its-fpv-1604-5-fpv-motor.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan3525-3.html"],
+        "remarque": "Poids avec câble. « GF3525 » : la page conseille la « Gemfan 3525-3 ». tension_v : tension relevée au point 100 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-pacer-p1804-2400kv",
+      "categorie": "moteur",
+      "nom": "Pacer P1804 2400KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 13.78,
+      "caracteristiques": {
+        "taille": "1804",
+        "kv": 2400,
+        "courant_max_a": 16,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.8,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 90.8, "courant_a": 1 },
+              { "gaz_pct": 40, "poussee_g": 196.3, "courant_a": 3.8 },
+              { "gaz_pct": 60, "poussee_g": 295.7, "courant_a": 8 },
+              { "gaz_pct": 80, "poussee_g": 460.4, "courant_a": 10.1 },
+              { "gaz_pct": 100, "poussee_g": 609.6, "courant_a": 15.3 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p1804-fpv-motor.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/d90.html"],
+        "remarque": "Poids avec câble. Version à axe de 1,5 mm ; celle à axe de 5 mm pèse 14,3 g. Courant maximal annoncé pour 10 s. « 6S » dans la fiche, « 3-4s » dans le texte pour toute la gamme. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_contradictoire", "courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-pacer-p1804-3400kv",
+      "categorie": "moteur",
+      "nom": "Pacer P1804 3400KV",
+      "marque": "T-Motor",
+      "classes": ["3.5po"],
+      "poids_g": 14.3,
+      "caracteristiques": {
+        "taille": "1804",
+        "kv": 3400,
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3.5, "pas_po": 3, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.8,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 74, "courant_a": 1.5 },
+              { "gaz_pct": 40, "poussee_g": 184.7, "courant_a": 4.3 },
+              { "gaz_pct": 80, "poussee_g": 428.4, "courant_a": 14.9 },
+              { "gaz_pct": 100, "poussee_g": 584.5, "courant_a": 22.3 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/p1804-fpv-motor.html",
+        "urls_complementaires": ["https://www.gfprops.com/products/d90.html"],
+        "remarque": "Poids avec câble. Version à axe de 1,5 mm ; celle à axe de 5 mm pèse 14,9 g. Courant maximal non saisi : 20,2 A annoncés, 22,3 A à l'essai. Point à 60 % de la GF D90-3 non saisi : son rendement imprimé ne correspond pas à sa poussée. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1404-3000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1404 3000KV",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 10.5,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3000,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 10,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1404-3000kv-4600kv-motor/",
+        "remarque": "Poids avec fils. Courant maximal annoncé « 10A/3″ », lu comme 3 secondes, comme « 21.56A/3s » sur le SPEEDX2 1505 ; la page ne le précise pas. Essais non publiés en texte.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1505-4300kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1505 4300KV",
+      "marque": "GEPRC",
+      "classes": ["3.5po"],
+      "poids_g": 12.7,
+      "caracteristiques": {
+        "taille": "1505",
+        "kv": 4300,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 21.56,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1505-4300kv-motor/",
+        "remarque": "Poids avec fils. Courant maximal annoncé pour 3 s (« 21.56A/3s »). Essais non publiés en texte.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2004-3000kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2004 3000KV",
+      "marque": "Emax",
+      "classes": ["3.5po"],
+      "poids_g": 16.4,
+      "caracteristiques": {
+        "taille": "2004",
+        "kv": 3000,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 32,
+        "s_min": 3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emax-usa.com/products/eco-ii-2004-brushless-motor-choose-kv",
+        "remarque": "Poids sans câble. Annoncé pour des hélices de 3 à 5 pouces. Essai publié seulement à plein gaz, avec une hélice de 5 pouces : non saisi.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1805-4-3350kv",
+      "categorie": "moteur",
+      "nom": "Spark 1805.4 3350KV",
+      "marque": "VCI",
+      "classes": ["3.5po"],
+      "poids_g": 16.8,
+      "caracteristiques": {
+        "taille": "1805.4",
+        "kv": 3350,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 22.85,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1805-4-3350kv",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-2004-2150kv",
+      "categorie": "moteur",
+      "nom": "Spark 2004 2150KV",
+      "marque": "VCI",
+      "classes": ["3.5po"],
+      "poids_g": 16.45,
+      "caracteristiques": {
+        "taille": "2004",
+        "kv": 2150,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 17.8,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-2004-2150kv",
+        "remarque": "s_max déduit de la batterie conseillée (6S). Poids avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-2004-3000kv",
+      "categorie": "moteur",
+      "nom": "Spark 2004 3000KV",
+      "marque": "VCI",
+      "classes": ["3.5po"],
+      "poids_g": 16.5,
+      "caracteristiques": {
+        "taille": "2004",
+        "kv": 3000,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 23.48,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-2004-3000kv",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-2006-2150kv",
+      "categorie": "moteur",
+      "nom": "Spark 2006 2150KV",
+      "marque": "VCI",
+      "classes": ["3.5po"],
+      "poids_g": 21.4,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 2150,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 21.51,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-2006-2150kv",
+        "remarque": "s_max déduit de la batterie conseillée (6S). Poids avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-2006-3450kv",
+      "categorie": "moteur",
+      "nom": "Spark 2006 3450KV",
+      "marque": "VCI",
+      "classes": ["3.5po"],
+      "poids_g": 21,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 3450,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 34.89,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-2006-3450kv",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-deepspace-aether-1505-4000kv",
+      "categorie": "moteur",
+      "nom": "Aether 1505 4000KV",
+      "marque": "DeepSpace",
+      "classes": ["3.5po"],
+      "poids_g": 12.2,
+      "caracteristiques": {
+        "taille": "1505",
+        "kv": 4000,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/deepspace-aether-1505-4000kv",
+        "urls_complementaires": ["https://newbeedrone.com/products/deepspace-aether-1505-4000kv-4s-brushless-motor-for-2-5-3-5inch-fpv-freestyle-drones"],
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids avec câble. Entraxe non saisi : 12 mm chez Rotorama, 9 x 9 mm chez NewBeeDrone. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-deepspace-aether-2006-2550kv",
+      "categorie": "moteur",
+      "nom": "Aether 2006 2550KV",
+      "marque": "DeepSpace",
+      "classes": ["3.5po"],
+      "poids_g": 23.2,
+      "caracteristiques": {
+        "taille": "2006",
+        "kv": 2550,
+        "entraxe_mm": [12, 12],
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/deepspace-aether-2006-2550kv",
+        "remarque": "s_max déduit de la batterie conseillée (6S). Poids avec câble. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-deepspace-aether-1404-4600kv",
+      "categorie": "moteur",
+      "nom": "Aether 1404 4600KV",
+      "marque": "DeepSpace",
+      "classes": ["3.5po"],
+      "poids_g": 10,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 4600,
+        "entraxe_mm": [9, 9],
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/deepspace-aether-1404-4600kv",
+        "urls_complementaires": ["https://newbeedrone.com/products/deepspace-aether-1404-4600kv-4s-brushless-motor-for-2-5-4inch-toothpick-rc-drone"],
+        "remarque": "s_max déduit de la batterie citée par NewBeeDrone (4S). Poids avec câble. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-1504-3100kv",
+      "categorie": "moteur",
+      "nom": "XING 1504 3100KV",
+      "marque": "iFlight",
+      "classes": ["3.5po"],
+      "poids_g": 12.3,
+      "caracteristiques": {
+        "taille": "1504",
+        "kv": 3100,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 12.44,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING-1504-FPV-Motor-Black-Pro1969",
+        "remarque": "s_max déduit de « Input Volts: 16.8V » ; iFlight confirme « 16.8V, not 6S » dans ses réponses. Poids avec fils. Taille de quad non annoncée : classé comme les 1505 et 1507. Essais publiés seulement en image.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f2004-1700kv",
+      "categorie": "moteur",
+      "nom": "F2004 1700KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 16.4,
+      "caracteristiques": {
+        "taille": "2004",
+        "kv": 1700,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f2004-fpv-motor.html",
+        "remarque": "Taille annoncée pour ce KV : « 4-5\" 6s ultralight drone ». Poids avec câble. Courant maximal non saisi : 21,2 A annoncés, 21,27 A à l'essai. Hélices d'essai GF4023, GT5125 et T4944 absentes du catalogue : tableaux non saisis. Entraxe absent : plan publié seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f2004-3000kv",
+      "categorie": "moteur",
+      "nom": "F2004 3000KV",
+      "marque": "T-Motor",
+      "classes": ["3po", "5po"],
+      "poids_g": 16.4,
+      "caracteristiques": {
+        "taille": "2004",
+        "kv": 3000,
+        "s_min": 4,
+        "s_max": 5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f2004-fpv-motor.html",
+        "remarque": "Taille annoncée pour ce KV : « 3\" cinewhoop, 4-5\" toothpick/ultralight drone ». Poids avec câble. Courant maximal non saisi : 30,1 A annoncés, 30,12 A à l'essai. Hélices d'essai absentes du catalogue : tableaux non saisis. Entraxe absent : plan publié seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f2203-5-1500kv",
+      "categorie": "moteur",
+      "nom": "F2203.5 1500KV",
+      "marque": "T-Motor",
+      "classes": ["5po"],
+      "poids_g": 19.7,
+      "caracteristiques": {
+        "taille": "2203.5",
+        "kv": 1500,
+        "courant_max_a": 19.5,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f2203_5-fpv-motor.html",
+        "remarque": "Taille annoncée pour ce KV : « 5\" long range build ». Poids avec câble. Courant maximal annoncé pour 60 s. Hélices d'essai absentes du catalogue : tableaux non saisis. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f2203-5-2850kv",
+      "categorie": "moteur",
+      "nom": "F2203.5 2850KV",
+      "marque": "T-Motor",
+      "classes": ["3po"],
+      "poids_g": 19.7,
+      "caracteristiques": {
+        "taille": "2203.5",
+        "kv": 2850,
+        "courant_max_a": 31.4,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f2203_5-fpv-motor.html",
+        "remarque": "Taille annoncée pour ce KV : « 3\" Cinewhoop/Racewhoop ». Poids avec câble. Courant maximal annoncé pour 60 s. Hélices d'essai absentes du catalogue : tableaux non saisis. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f2203-5-3550kv",
+      "categorie": "moteur",
+      "nom": "F2203.5 3550KV",
+      "marque": "T-Motor",
+      "classes": ["3po", "3.5po"],
+      "poids_g": 19.5,
+      "caracteristiques": {
+        "taille": "2203.5",
+        "kv": 3550,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f2203_5-fpv-motor.html",
+        "remarque": "Aucune taille annoncée pour ce KV ; classé d'après « Matching Frame: 3-5 Inch », le KV et les moteurs voisins (PO, 041-13). Poids avec câble. Essais D90, 4023 et 5125 non saisis : calculés à partir de l'essai du 2850KV avec une D76 en 4S, ce ne sont pas des mesures. Courant maximal non saisi : 26,8 A annoncés, 26,87 A dans un de ces tableaux. Entraxe absent : plan publié seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1203-7000kv",
+      "categorie": "moteur",
+      "nom": "F1203 7000KV",
+      "marque": "T-Motor",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 5.25,
+      "caracteristiques": {
+        "taille": "1203",
+        "kv": 7000,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 10.85,
+        "s_min": 2,
+        "s_max": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1203-fpv-motor.html",
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. Essais publiés avec des hélices de 2 à 3 pouces, absentes du catalogue : non saisis.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1204-5000kv",
+      "categorie": "moteur",
+      "nom": "F1204 5000KV",
+      "marque": "T-Motor",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 6.9,
+      "caracteristiques": {
+        "taille": "1204",
+        "kv": 5000,
+        "courant_max_a": 6,
+        "s_min": 2,
+        "s_max": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1204-fpv-motor.html",
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. Essais publiés avec des hélices de 2,5 et 3 pouces, absentes du catalogue : non saisis. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1204-6500kv",
+      "categorie": "moteur",
+      "nom": "F1204 6500KV",
+      "marque": "T-Motor",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 6.9,
+      "caracteristiques": {
+        "taille": "1204",
+        "kv": 6500,
+        "s_min": 2,
+        "s_max": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1204-fpv-motor.html",
+        "remarque": "Poids avec câble. Courant maximal non saisi : 7 A annoncés, 7,04 A à l'essai. Essais publiés avec des hélices de 3 pouces, absentes du catalogue : non saisis. Entraxe absent : plan publié seulement en image.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f1303-5000kv",
+      "categorie": "moteur",
+      "nom": "F1303 5000KV",
+      "marque": "T-Motor",
+      "classes": ["3po"],
+      "poids_g": 6.1,
+      "caracteristiques": {
+        "taille": "1303",
+        "kv": 5000,
+        "courant_max_a": 7.45,
+        "s_min": 2,
+        "s_max": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f1303-fpv-motor.html",
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. Essais publiés avec des hélices de 2,5 et 3 pouces, absentes du catalogue : non saisis. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-t-motor-dyh1408-3988kv",
+      "categorie": "moteur",
+      "nom": "DYH1408 3988KV",
+      "marque": "T-Motor",
+      "classes": ["3po"],
+      "poids_g": 15,
+      "caracteristiques": {
+        "taille": "1408",
+        "kv": 3988,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 20.8,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/dyh1408-fpv-motor.html",
+        "remarque": "Drone soccer de 200 mm, hélice conseillée « Gemfan DYH 2828-3 ». Poids avec câble. Courant maximal annoncé pour 1 s. Essais publiés avec des hélices de 2,8 pouces, absentes du catalogue : non saisis.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1102-10000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1102 10000KV",
+      "marque": "GEPRC",
+      "classes": ["75mm", "2po"],
+      "poids_g": 2.83,
+      "caracteristiques": {
+        "taille": "1102",
+        "kv": 10000,
+        "entraxe_mm": [6.6, 6.6],
+        "courant_max_a": 7.45,
+        "s_max": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1102-10000kv/",
+        "remarque": "Fixation sur un cercle de Ø 6,6 mm, saisie [6.6, 6.6]. Annoncé pour 1,6 à 2 pouces. Poids avec fils. Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1303-5-5500kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1303.5 5500KV",
+      "marque": "GEPRC",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 6.5,
+      "caracteristiques": {
+        "taille": "1303.5",
+        "kv": 5500,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 8.7,
+        "s_min": 2,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1303-5-3800kv-5500kv-motor/",
+        "remarque": "Annoncé pour 2 pouces avec protections ou 2,5 pouces. Poids avec 90 mm de fil. Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1303-5-3800kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1303.5 3800KV",
+      "marque": "GEPRC",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 6.5,
+      "caracteristiques": {
+        "taille": "1303.5",
+        "kv": 3800,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 6.3,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1303-5-3800kv-5500kv-motor/",
+        "remarque": "Annoncé pour 2 pouces avec protections ou 2,5 pouces. Poids avec 90 mm de fil. Essais non publiés en texte.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1404-4600kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1404 4600KV",
+      "marque": "GEPRC",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 10.5,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 4600,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 14.3,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-1404-3000kv-4600kv-motor/",
+        "remarque": "Annoncé pour 2 à 3 pouces. Poids avec fils. Courant maximal annoncé « 14.3A/3″ », lu comme 3 secondes, comme « 21.56A/3s » sur le SPEEDX2 1505 ; la page ne le précise pas. Essais non publiés en texte.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1404-3850kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1404 3850KV",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 10.5,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3850,
+        "entraxe_mm": [9, 9],
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/geprc-speedx2-1404-3850kv",
+        "remarque": "Annoncé pour 3 pouces. s_max déduit de la batterie conseillée (4S). Poids avec câble. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1104-7500kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1104 7500KV",
+      "marque": "GEPRC",
+      "classes": ["2po"],
+      "poids_g": 5.2,
+      "caracteristiques": {
+        "taille": "1104",
+        "kv": 7500,
+        "entraxe_mm": [9, 9],
+        "s_min": 2,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/geprc-speedx2-1104-7500kv",
+        "remarque": "Annoncé pour 2 pouces, « 2–3S LiPo battery ». La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1202-5-10000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1202.5 10000KV",
+      "marque": "GEPRC",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 4.53,
+      "caracteristiques": {
+        "taille": "1202.5",
+        "kv": 10000,
+        "entraxe_mm": [9, 9],
+        "s_min": 1,
+        "s_max": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/geprc-speedx2-1202-5-10000kv",
+        "remarque": "Annoncé pour 2 à 3 pouces, « 1–2S LiPo batteries ». La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-1202-5-15000kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 1202.5 15000KV",
+      "marque": "GEPRC",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 4.53,
+      "caracteristiques": {
+        "taille": "1202.5",
+        "kv": 15000,
+        "entraxe_mm": [9, 9],
+        "s_max": 1
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/geprc-speedx2-1202-5-15000kv",
+        "remarque": "Annoncé pour 2 à 3 pouces. s_max déduit de la batterie conseillée (1S). La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-geprc-gr1408-2500kv",
+      "categorie": "moteur",
+      "nom": "GR1408 2500KV",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 15.2,
+      "caracteristiques": {
+        "taille": "1408",
+        "kv": 2500,
+        "s_min": 2,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-gr1408-2500kv-motor/",
+        "remarque": "Annoncé pour 3 pouces. « 15.2g(Not including wire) ». Courant maximal non saisi : 22,3 A publiés à l'identique pour les deux KV lus. Entraxe et essais non publiés en texte.",
+        "reserves": ["courant_gamme", "poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-geprc-gr1408-3750kv",
+      "categorie": "moteur",
+      "nom": "GR1408 3750KV",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 15.2,
+      "caracteristiques": {
+        "taille": "1408",
+        "kv": 3750,
+        "s_min": 2,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-gep-gr1408-3750kv/",
+        "remarque": "Annoncé pour 3 pouces. « 15.2g(Not including wire) ». Courant maximal non saisi : 22,3 A publiés à l'identique pour les deux KV lus. Entraxe et essais non publiés en texte.",
+        "reserves": ["courant_gamme", "poids_sans_cable"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing2-1404-3000kv",
+      "categorie": "moteur",
+      "nom": "XING2 1404 3000KV",
+      "marque": "iFlight",
+      "classes": ["3po"],
+      "poids_g": 9.1,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3000,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 13.8,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing2-1404-toothpick-ultralight-build-unibell-pro1482",
+        "remarque": "Annoncé pour « Super light 3\" builds ». Poids avec fils. Essais publiés seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing2-1404-3800kv",
+      "categorie": "moteur",
+      "nom": "XING2 1404 3800KV",
+      "marque": "iFlight",
+      "classes": ["3po"],
+      "poids_g": 9.1,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3800,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 15.84,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing2-1404-toothpick-ultralight-build-unibell-pro1482",
+        "remarque": "Annoncé pour « Super light 3\" builds ». Poids avec fils. Essais publiés seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing2-1404-4600kv",
+      "categorie": "moteur",
+      "nom": "XING2 1404 4600KV",
+      "marque": "iFlight",
+      "classes": ["3po"],
+      "poids_g": 9.1,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 4600,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 17.99,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing2-1404-toothpick-ultralight-build-unibell-pro1482",
+        "remarque": "Annoncé pour « Super light 3\" builds ». Poids avec fils. Essais publiés seulement en image.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-iflight-vyro-1202-11500kv",
+      "categorie": "moteur",
+      "nom": "VYRO 1202 11500KV",
+      "marque": "iFlight",
+      "classes": ["2po"],
+      "poids_g": 4.5,
+      "caracteristiques": {
+        "taille": "1202",
+        "kv": 11500,
+        "entraxe_mm": [9, 9],
+        "s_max": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/VYRO-1202-11500KV-Pro4086",
+        "remarque": "s_max déduit de « Input Volts: 8V ». Poids avec fils. Taille de quad non annoncée : classé comme les moteurs 1202 et 1203 en 2S. Courant maximal non saisi : « 44.63A » pour un moteur de 4,5 g, invraisemblable. Essais publiés seulement en image.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1103-11000kv",
+      "categorie": "moteur",
+      "nom": "Spark 1103 11000KV",
+      "marque": "VCI",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 4.4,
+      "caracteristiques": {
+        "taille": "1103",
+        "kv": 11000,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 12.1,
+        "s_max": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1103-11000kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (2S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1103-7500kv",
+      "categorie": "moteur",
+      "nom": "Spark 1103 7500KV",
+      "marque": "VCI",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 4.5,
+      "caracteristiques": {
+        "taille": "1103",
+        "kv": 7500,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 8.5,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1103-7500kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (3S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1104-5400kv",
+      "categorie": "moteur",
+      "nom": "Spark 1104 5400KV",
+      "marque": "VCI",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 5.2,
+      "caracteristiques": {
+        "taille": "1104",
+        "kv": 5400,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 8.14,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1104-5400kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (3S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1104-7100kv",
+      "categorie": "moteur",
+      "nom": "Spark 1104 7100KV",
+      "marque": "VCI",
+      "classes": ["3po"],
+      "poids_g": 5.3,
+      "caracteristiques": {
+        "taille": "1104",
+        "kv": 7100,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 9.98,
+        "s_max": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1104-7100kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (2S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1106-4500kv",
+      "categorie": "moteur",
+      "nom": "Spark 1106 4500KV",
+      "marque": "VCI",
+      "classes": ["2.5po"],
+      "poids_g": 6.9,
+      "caracteristiques": {
+        "taille": "1106",
+        "kv": 4500,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 9.11,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1106-4500kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1106-6100kv",
+      "categorie": "moteur",
+      "nom": "Spark 1106 6100KV",
+      "marque": "VCI",
+      "classes": ["2.5po"],
+      "poids_g": 6.8,
+      "caracteristiques": {
+        "taille": "1106",
+        "kv": 6100,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 12.05,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1106-6100kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (3S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1203-10000kv",
+      "categorie": "moteur",
+      "nom": "Spark 1203 10000KV",
+      "marque": "VCI",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 4.8,
+      "caracteristiques": {
+        "taille": "1203",
+        "kv": 10000,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 11.31,
+        "s_max": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1203-10000kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (2S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1204-5600kv",
+      "categorie": "moteur",
+      "nom": "Spark 1204 5600KV",
+      "marque": "VCI",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 5.8,
+      "caracteristiques": {
+        "taille": "1204",
+        "kv": 5600,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 8.45,
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1204-5600kv-2ks",
+        "remarque": "« Recommended battery: 3-4S ». Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1206-4800kv",
+      "categorie": "moteur",
+      "nom": "Spark 1206 4800KV",
+      "marque": "VCI",
+      "classes": ["2.5po"],
+      "poids_g": 7.6,
+      "caracteristiques": {
+        "taille": "1206",
+        "kv": 4800,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 9.75,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1206-4800kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1206-6700kv",
+      "categorie": "moteur",
+      "nom": "Spark 1206 6700KV",
+      "marque": "VCI",
+      "classes": ["2.5po"],
+      "poids_g": 7.4,
+      "caracteristiques": {
+        "taille": "1206",
+        "kv": 6700,
+        "entraxe_mm": [9, 9],
+        "courant_max_a": 12.92,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1206-6700kv-2ks",
+        "remarque": "s_max déduit de la batterie conseillée (3S). Poids d'un moteur avec fils ; vendu par deux. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1408-2750kv",
+      "categorie": "moteur",
+      "nom": "Spark 1408 2750KV",
+      "marque": "VCI",
+      "classes": ["3po"],
+      "poids_g": 16.4,
+      "caracteristiques": {
+        "taille": "1408",
+        "kv": 2750,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 17.2,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1408-2750kv",
+        "remarque": "s_max déduit de la batterie conseillée (6S). Poids d'un moteur avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1408-3900kv",
+      "categorie": "moteur",
+      "nom": "Spark 1408 3900KV",
+      "marque": "VCI",
+      "classes": ["3po"],
+      "poids_g": 16.2,
+      "caracteristiques": {
+        "taille": "1408",
+        "kv": 3900,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 21.92,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1408-3900kv",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids d'un moteur avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1507-2-2600kv",
+      "categorie": "moteur",
+      "nom": "Spark 1507.2 2600KV",
+      "marque": "VCI",
+      "classes": ["3po"],
+      "poids_g": 14.9,
+      "caracteristiques": {
+        "taille": "1507.2",
+        "kv": 2600,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 17.07,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1507-2-2600kv",
+        "remarque": "s_max déduit de la batterie conseillée (6S). Poids d'un moteur avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1507-2-3900kv",
+      "categorie": "moteur",
+      "nom": "Spark 1507.2 3900KV",
+      "marque": "VCI",
+      "classes": ["3po"],
+      "poids_g": 14.8,
+      "caracteristiques": {
+        "taille": "1507.2",
+        "kv": 3900,
+        "entraxe_mm": [12, 12],
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1507-2-3900kv",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids d'un moteur avec fils. Courant maximal non saisi : la page ne donne que 23,5 A à l'essai, sans l'annoncer comme maximum. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "moteur-vci-spark-1805-4-3850kv",
+      "categorie": "moteur",
+      "nom": "Spark 1805.4 3850KV",
+      "marque": "VCI",
+      "classes": ["3po"],
+      "poids_g": 16.8,
+      "caracteristiques": {
+        "taille": "1805.4",
+        "kv": 3850,
+        "entraxe_mm": [12, 12],
+        "courant_max_a": 28.24,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/vci-spark-1805-4-3850kv",
+        "remarque": "s_max déduit de la batterie conseillée (4S). Poids d'un moteur avec fils. Essai en texte seulement à plein gaz : non saisi.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-happymodel-ex1103-11000kv",
+      "categorie": "moteur",
+      "nom": "EX1103 11000KV",
+      "marque": "Happymodel",
+      "classes": ["75mm", "2po"],
+      "poids_g": 3.8,
+      "caracteristiques": {
+        "taille": "1103",
+        "kv": 11000,
+        "s_max": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/happymodel-ex1103-kv11000-2",
+        "remarque": "Annoncé pour des hélices de 40 mm à 2 pouces. s_max déduit de la batterie conseillée (2S). La page ne dit pas si le poids comprend les fils. Entraxe non publié. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-happymodel-ex1202-5-11500kv",
+      "categorie": "moteur",
+      "nom": "EX1202.5 11500KV",
+      "marque": "Happymodel",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 4.4,
+      "caracteristiques": {
+        "taille": "1202.5",
+        "kv": 11500,
+        "entraxe_mm": [9, 9],
+        "s_max": 1
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/happymodel-ex1202-5-11500kv",
+        "remarque": "Annoncé pour des hélices de 2,5 à 3 pouces. s_max déduit de la batterie conseillée (1S). La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-happymodel-ex1202-5-8000kv",
+      "categorie": "moteur",
+      "nom": "EX1202.5 8000KV",
+      "marque": "Happymodel",
+      "classes": ["2po"],
+      "poids_g": 4.4,
+      "caracteristiques": {
+        "taille": "1202.5",
+        "kv": 8000,
+        "entraxe_mm": [9, 9],
+        "s_min": 2,
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/happymodel-ex1202-5-8000kv",
+        "remarque": "Annoncé pour des hélices de 2 pouces, « 2-3S Lipo battery ». La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-happymodel-ex1404-3500kv",
+      "categorie": "moteur",
+      "nom": "EX1404 3500KV",
+      "marque": "Happymodel",
+      "classes": ["3po", "3.5po"],
+      "poids_g": 9,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3500,
+        "entraxe_mm": [9, 9],
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/happymodel-ex1404-3500kv-2",
+        "remarque": "Annoncé pour 3 à 4 pouces, « 3-4S Lipo batteries ». Poids avec câble. Courant maximal et essais non publiés.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-sub250-1304-6000kv",
+      "categorie": "moteur",
+      "nom": "1304 6000KV",
+      "marque": "Sub250",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 8.4,
+      "caracteristiques": {
+        "taille": "1304",
+        "kv": 6000,
+        "entraxe_mm": [9, 9],
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/sub250-1304-6000kv",
+        "remarque": "Annoncé pour 2 à 2,5 pouces en 3–4S, ou 3 pouces en 3S seulement. La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-sub250-1404-4500kv",
+      "categorie": "moteur",
+      "nom": "1404 4500KV",
+      "marque": "Sub250",
+      "classes": ["2.5po", "3po"],
+      "poids_g": 10,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 4500,
+        "entraxe_mm": [9, 9],
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/sub250-1404-4500kv",
+        "remarque": "Annoncé pour 2,5 à 3 pouces. s_max déduit de la batterie conseillée (4S). La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-skystars-koko-1404-4600kv",
+      "categorie": "moteur",
+      "nom": "KOKO 1404 4600KV",
+      "marque": "Skystars",
+      "classes": ["3po"],
+      "poids_g": 9,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 4600,
+        "entraxe_mm": [9, 9],
+        "s_min": 3,
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/skystars-koko-1404-4600kv",
+        "remarque": "Annoncé pour 3 pouces, « 3-4S battery ». Vendu par deux ; 9 g lu comme le poids d'un moteur, comme les autres 1404. La page ne dit pas si le poids comprend les fils. Courant maximal et essais non publiés.",
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-brotherhobby-tc-1404-3800kv",
+      "categorie": "moteur",
+      "nom": "TC 1404 3800KV",
+      "marque": "BrotherHobby",
+      "classes": ["3po"],
+      "poids_g": 8.7,
+      "caracteristiques": {
+        "taille": "1404",
+        "kv": 3800,
+        "entraxe_mm": [9, 9],
+        "s_max": 4
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/brotherhobby-tc-1404-3800kv",
+        "remarque": "Annoncé pour 3 pouces. s_max déduit de la batterie conseillée (4S). Poids avec câble (8,6 g dans le texte de la page). Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-gts-v3-1304-8000kv",
+      "categorie": "moteur",
+      "nom": "GTS V3 1304 8000KV",
+      "marque": "RCinPower",
+      "classes": ["2po", "2.5po"],
+      "poids_g": 7.7,
+      "caracteristiques": {
+        "taille": "1304",
+        "kv": 8000,
+        "entraxe_mm": [9, 9],
+        "s_max": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/rcinpower-gts-1304-8000kv-v3",
+        "remarque": "Annoncé pour 2 à 2,5 pouces. s_max déduit de la batterie conseillée (2S). Poids avec le fil long (6,2 g avec 5 cm). Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
+      }
+    },
+    {
+      "id": "moteur-flyfish-rc-flash-1303-5-5500kv",
+      "categorie": "moteur",
+      "nom": "Flash 1303.5 5500KV",
+      "marque": "FlyFish RC",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 7.5,
+      "caracteristiques": {
+        "taille": "1303.5",
+        "kv": 5500,
+        "entraxe_mm": [9, 9],
+        "s_max": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/flyfish-flash-1303-5-5500kv",
+        "remarque": "Annoncé pour 2 à 3 pouces. s_max déduit de la batterie conseillée (3S). Poids avec câble. Courant maximal et essais non publiés.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-26"
       }
     }
   ]

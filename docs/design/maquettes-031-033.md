@@ -150,8 +150,10 @@ Comparaison par identifiant entre la base et ce qui sera importé, donc **après
 - [ ] 320 de large et police × 2 : aucun texte coupé, les deux nombres portent leur origine.
 
 ## 5. Liste des manques
-- Une ligne par batterie, quad ou build, pas une par cycle. Batteries d'abord, puis quads, builds, pièces, autres champs, réglages. Choix de la ligne d'une batterie : fiche 011.
-- 10 lignes au plus, puis `sauvegarde.manque.autres` et « Tout voir », qui déplie sur place.
+- Une ligne par **sorte de perte** et par élément, jamais une par cycle ou par pièce (PO, 2026-12-26 ; remplace la règle « une ligne par batterie » de la fiche 011). Exemple : un quad qui perd des pièces et sa photo a deux lignes.
+- Batterie, quad, build ou pièce écarté en entier : cette seule ligne, elle couvre le reste. `historique_batterie` couvre `charge`.
+- Batteries d'abord, puis quads, builds, pièces, autres champs, réglages. Les lignes d'un même élément se suivent, sauf « une information » (`champ`), qui reste après les pièces. Ordre pour une batterie : `historique_batterie`, `charge`, `batterie_double`, `mesure_batterie`, `lien_quad` ; pour un quad : `pieces_quad`, `photo`.
+- 10 lignes au plus, tous éléments confondus, puis `sauvegarde.manque.autres` et « Tout voir », qui déplie sur place.
 - Texte en `texte`, sans couleur ; l'icône orange et « À vérifier » sont sur le titre du bloc.
 - `nom` à `null` : `sauvegarde.manque.sans_nom`. Entrée anonyme (`table` à `null`) : `sauvegarde.manque.inconnu`, une seule fois. Lien batterie-quad écarté : `sauvegarde.manque.lien_quad`.
 
@@ -237,6 +239,9 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.export.repartager` | bouton | Partager à nouveau |
 | `sauvegarde.export.plus_tard` | lien | Je vérifierai plus tard |
 | `sauvegarde.export.notee` | confirmation | Sauvegarde notée |
+| `sauvegarde.deja_en_cours` | sous le bouton (PO, ajout du 2026-12-26) | Une sauvegarde ou un import est déjà en cours. Attends un instant, puis réessaie. Si ça recommence, ferme complètement l'appli et rouvre-la. |
+| `sauvegarde.export.repartage_impossible` | « Ton fichier est bien arrivé ? » (PO, ajout du 2026-12-26) | Ton téléphone n'arrive pas à rouvrir le partage. Vérifie si ton fichier est déjà arrivé, ou réessaie. |
+| `sauvegarde.export.date_non_notee` | même page (PO, ajout du 2026-12-26) | La date de cette sauvegarde n'a pas pu être notée. Ton fichier n'a pas changé. Réessaie. |
 | `sauvegarde.import.section` | écran Sauvegarde | Changer de téléphone |
 | `sauvegarde.import.section_aide` | même endroit | Importe ici le fichier de ton ancien téléphone. Tu verras ce qui change avant de confirmer. |
 | `sauvegarde.import.choisir` | bouton | Importer une sauvegarde |

@@ -9,10 +9,12 @@ import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import fr from './fr.json';
+import { rendreInsecables } from './insecables';
 import { choisirLangue, LANGUE_PAR_DEFAUT } from './langue';
 
 export const ressources = {
-  fr: { translation: fr },
+  // Espaces insécables posés ici, une fois pour tous les textes : `fr.json` garde des espaces simples (BUG-012).
+  fr: { translation: rendreInsecables(fr) },
 } as const;
 
 export const i18n = createInstance();

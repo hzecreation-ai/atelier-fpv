@@ -19,6 +19,7 @@ import { traduireMessage } from '@/i18n/messages';
 
 import { tableau } from '../jeux/builds';
 import { buildCompatible } from '../jeux/compatibilite';
+import { enEspacesSimples } from '../jeux/textes';
 
 const ROLES: readonly CategoriePiece[] = ['chassis', 'moteur', 'helice', 'esc', 'fc', 'batterie', 'camera', 'vtx', 'recepteur'];
 /** Tout ce que du JSON valide peut mettre à la place d'un objet ou d'une liste. */
@@ -126,7 +127,7 @@ describe('lignes du build', () => {
 it.each([undefined, null, 7, {}, [], '', ' '])('nom de pièce « %s » : le rôle à la place dans les messages', (nom) => {
   const build = buildCompatible({ esc: { s_max: 4, entraxe_mm: [20, 20] }, vtx: { entraxe_mm: [9, 9] }, fc: { s_min: undefined, s_max: undefined, tension_min_v: 7, tension_max_v: 26 } });
   const abime = { ...build, lignes: build.lignes.map((l) => (l.role === 'divers' ? l : { ...l, piece: { ...l.piece, nom } })) } as unknown as BuildResolu;
-  const textes = controlerCompatibilite(abime).flatMap((r) => [r.message, ...r.complements]).map((m) => traduireMessage(i18n.t, m)).join('\n');
+  const textes = controlerCompatibilite(abime).flatMap((r) => [r.message, ...r.complements]).map((m) => enEspacesSimples(traduireMessage(i18n.t, m))).join('\n');
   expect(textes).toContain('« ESC »');
   expect(textes).toContain('« VTX »');
   expect(textes).toContain('« FC »');

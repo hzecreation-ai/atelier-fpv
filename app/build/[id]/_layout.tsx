@@ -18,7 +18,7 @@ export default function NavigationBuild() {
         <Stack.Screen name="piece/[piece]" />
         {/* Le glissement de retour de l'iPhone fermerait le formulaire sans demander. */}
         <Stack.Screen name="ajouter/[role]" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="divers" />
+        <Stack.Screen name="divers" options={{ gestureEnabled: false }} />
       </Stack>
     </FournisseurBuild>
   );
