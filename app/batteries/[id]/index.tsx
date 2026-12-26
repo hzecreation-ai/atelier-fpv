@@ -13,9 +13,10 @@ import { BlocEtat } from '@/ui/batteries/BlocEtat';
 import { BoutonCharge } from '@/ui/batteries/BoutonCharge';
 import { ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
 import { enregistrerEtat, suivreRappels } from '@/ui/batteries/enregistrerEtat';
+import { LigneResistance } from '@/ui/batteries/LigneResistance';
 import { LignesFacultatives, type PoigneeFacultatives } from '@/ui/batteries/LignesFacultatives';
 import { MenuBatterie } from '@/ui/batteries/MenuBatterie';
-import { lienEtat, lienModifierBatterie, LISTE_BATTERIES, SCANNER } from '@/ui/batteries/navigation';
+import { lienEtat, lienModifierBatterie, lienResistance, LISTE_BATTERIES, SCANNER } from '@/ui/batteries/navigation';
 import { useAnnonceScan } from '@/ui/batteries/useAnnonceScan';
 import { useBatterie } from '@/ui/batteries/useBatterie';
 import { useCycles } from '@/ui/batteries/useCycles';
@@ -36,7 +37,7 @@ import { RappelsNonMisAJour } from '@/ui/rappels/RappelsNonMisAJour';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
-/** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. La résistance arrive avec 028. */
+/** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. */
 export default function FicheBatterie() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -190,6 +191,7 @@ export default function FicheBatterie() {
           onAjouterCycle={() => ajouter(batterie)}
           onRetirerCycle={() => retirerCycle(id)}
           onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)), true)}
+          onOuvrirResistance={() => quitter(() => router.push(lienResistance(id)))}
           onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
           boutonCharge={<BoutonCharge batterie={batterie} ecrire={ecrire} recharger={recharger} />}
         >
@@ -216,6 +218,7 @@ interface PropsContenu {
   onAjouterCycle: () => void;
   onRetirerCycle: () => void;
   onOuvrirEtat: () => void;
+  onOuvrirResistance: () => void;
   onModifier: () => void;
   /** Bonne ou à surveiller seulement. */
   boutonCharge: ReactNode;
@@ -223,7 +226,18 @@ interface PropsContenu {
   children: ReactNode;
 }
 
-function Contenu({ batterie, maintenant, perte, onAjouterCycle, onRetirerCycle, onOuvrirEtat, onModifier, boutonCharge, children }: PropsContenu) {
+function Contenu({
+  batterie,
+  maintenant,
+  perte,
+  onAjouterCycle,
+  onRetirerCycle,
+  onOuvrirEtat,
+  onOuvrirResistance,
+  onModifier,
+  boutonCharge,
+  children,
+}: PropsContenu) {
   const { t } = useTranslation();
   const cible = useAnnonceScan(batterie, maintenant);
   const { width, fontScale } = useWindowDimensions();
@@ -302,6 +316,7 @@ function Contenu({ batterie, maintenant, perte, onAjouterCycle, onRetirerCycle, 
           {t('bat.fiche.section')}
         </Texte>
         <Ligne libelle={t('bat.etat.titre')} valeur={t(`bat.etat.${etat}`)} onPress={onOuvrirEtat} />
+        <LigneResistance batterieId={batterie.id} onPress={onOuvrirResistance} />
         <Ligne filet libelle={t('bat.fiche.caracteristiques')} onPress={onModifier} />
       </View>
     </>

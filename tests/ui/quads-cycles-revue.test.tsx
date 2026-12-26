@@ -92,21 +92,24 @@ describe('« Annuler » de la confirmation', () => {
     expect(await cycles(id)).toHaveLength(0);
   });
 
-  it('pièce retirée depuis la validation : lu « Annuler le retrait », immédiat', async () => {
+  it('pièce retirée depuis la validation : lu « Annuler le retrait », sans effet avant une seconde', async () => {
     const id = await creerBuild({ camera: 'disparue' });
     await ouvrirEcran(`/build/${id}/valider`);
     await appuyer(build.choix.retirer.camera);
     await screen.findByText(build.retire.camera);
     expect(await roles(id)).toEqual([]);
-    const instant = Date.now();
+    passer(999);
+    await appuyer('Annuler le retrait');
+    expect(await roles(id)).toEqual([]);
+    expect(screen.getByText(build.retire.camera)).toBeTruthy();
+    passer(1);
     await appuyer('Annuler le retrait');
     await screen.findByText(textes.valider['introuvable.titre']);
-    expect(Date.now()).toBe(instant);
     expect(await roles(id)).toEqual(['camera']);
   });
 });
 
-it.failing('BUG-025 : au retour de « Choisir », la confirmation reste au-dessus de « Créer la fiche quad » sur deux lignes', async () => {
+it('BUG-025 : au retour de « Choisir », la confirmation reste au-dessus de « Créer la fiche quad » sur deux lignes', async () => {
   await ouvrirEcran(`/build/${await creerBuild({ camera: 'disparue', vtx: 'disparu' })}/valider`);
   await fireEvent((await bouton(textes.valider.creer)).parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 112 } } });
   await fireEvent.press((await screen.findAllByRole('button', { name: /^Choisir/ }))[0]);

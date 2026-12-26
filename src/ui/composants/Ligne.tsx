@@ -25,12 +25,14 @@ interface PropsCommunes {
 
 interface PropsLigne extends PropsCommunes {
   valeur?: string;
+  /** Ce que lit le lecteur d'écran à la place de la valeur, si une unité s'y lit mal (« mΩ »). */
+  lectureValeur?: string;
   /** Toute la ligne devient tactile. */
   onPress?: () => void;
 }
 
 /** Libellé à gauche, valeur à droite ; la valeur passe dessous quand la police est agrandie. */
-export function Ligne({ libelle, valeur, filet, onPress }: PropsLigne) {
+export function Ligne({ libelle, valeur, lectureValeur = valeur, filet, onPress }: PropsLigne) {
   const styles = useStyles(STYLES);
   const empilee = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const contenu: ReactNode = (
@@ -50,7 +52,7 @@ export function Ligne({ libelle, valeur, filet, onPress }: PropsLigne) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={valeur === undefined ? libelle : `${libelle}, ${valeur}`}
+      accessibilityLabel={lectureValeur === undefined ? libelle : `${libelle}, ${lectureValeur}`}
       onPress={onPress}
       style={({ pressed }) => [styles.ligne, filet && styles.filet, pressed && styles.appui]}
     >

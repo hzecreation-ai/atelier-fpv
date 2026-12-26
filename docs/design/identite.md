@@ -187,7 +187,7 @@ Règles :
 - **Bloc « Gonflée »** : fond `rouge`, tout en `surPlein`, icône 40, titre, texte, ligne tactile de 56. Seul grand aplat rouge de l'appli.
 - **État de batterie** : voir §4.
 - **Contrôle segmenté** : fond `surface2`, segments de 48, segment actif en `texte` sur lequel le mot est en `fond`. Pas d'accent.
-- **Confirmation (snackbar)** : fond `texte`, texte `fond`, « Annuler » souligné (zone 48 × 96), 6 s. Avec un lecteur d'écran actif, elle reste jusqu'à l'action suivante.
+- **Confirmation (snackbar)** : fond `texte`, texte `fond`, « Annuler » souligné (zone 48 × 96), sans effet pendant la première seconde (051), 6 s. Avec un lecteur d'écran actif, elle reste jusqu'à l'action suivante.
 - **Bouton de mode** : icône + mot, 48, même style que le bouton secondaire (§2.4).
 - **Graduation poussée/poids** : de 0 à 12, un trait par demi-point en `bordure`, traits hauts aux seuils 2, 3, 5 et 8 avec leur nombre ; plage atteinte en `accent`, repère `texte` à la valeur. Au-delà de 12, le repère reste au bout. La valeur et l'étiquette sont toujours écrites au-dessus ; le lecteur d'écran ignore la graduation.
 

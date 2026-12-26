@@ -2,6 +2,7 @@
 import { renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import { StyleSheet } from 'react-native';
 
+import { DELAI_DOUBLE_APPUI_MS } from '@/domaine/parametres';
 import type { Fonction } from '@/fonctions';
 import * as fonctions from '@/fonctions';
 
@@ -45,6 +46,12 @@ export function simulerVersionDiffusee(...visibles: Fonction[]) {
     .spyOn(fonctions, 'estVisible')
     .mockImplementation((fonction) => visibles.includes(fonction));
 }
+
+/**
+ * « Annuler » de la confirmation ne répond pas pendant la première seconde : avance l'heure, que le lanceur fige,
+ * sans déclencher les minuteries. À appeler une fois la confirmation affichée.
+ */
+export const passerDelaiAnnuler = () => void jest.setSystemTime(Date.now() + DELAI_DOUBLE_APPUI_MS);
 
 type Element = ReturnType<typeof screen.getByRole>;
 

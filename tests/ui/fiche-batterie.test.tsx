@@ -89,7 +89,7 @@ beforeEach(async () => {
 afterEach(() => jest.restoreAllMocks());
 
 describe('fiche', () => {
-  it('ouverte depuis la liste : ce qu’on sait, le bouton de charge, sans résistance', async () => {
+  it('ouverte depuis la liste : ce qu’on sait, le bouton de charge et la résistance', async () => {
     const nom = 'Une batterie au nom vraiment très long '.repeat(4).trim();
     const id = await creer([], { nom, chimie: 'lihv' });
     await ajouterCycle(id);
@@ -105,7 +105,7 @@ describe('fiche', () => {
     expect(boutons()).toEqual([
       bat.liste.titre, fr.apparence['terrain.a11y'], bat.fiche['menu.a11y'],
       'Ajouter un cycle. Batterie B-03, 1 cycle.', bat.fiche['moins_un.a11y'],
-      bat.stockage.marquee_stockage, `${bat.etat.titre}, ${bat.etat.bonne}`, bat.fiche.caracteristiques,
+      bat.stockage.marquee_stockage, `${bat.etat.titre}, ${bat.etat.bonne}`, bat.ri.titre, bat.fiche.caracteristiques,
     ]);
     for (const b of screen.getAllByRole('button')) {
       const { minHeight, height } = styleDe(b);

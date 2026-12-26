@@ -21,6 +21,8 @@ export interface PropsChamp {
   /** Ce que lit le lecteur d'écran, si le libellé seul ne suffit pas (« Minimum »). */
   lecture?: string;
   unite?: string;
+  /** Unité lue par le lecteur d'écran, si son symbole se lit mal (« mΩ »). */
+  lectureUnite?: string;
   /** Clavier à chiffres, avec virgule. */
   numerique?: boolean;
   /** Texte tel que saisi ; un nombre a sa virgule ou son point, à lire avec `lireNombre`. */
@@ -45,6 +47,7 @@ export function Champ({
   libelle,
   lecture = libelle,
   unite,
+  lectureUnite = unite,
   numerique = false,
   valeur,
   onChangeValeur,
@@ -82,7 +85,7 @@ export function Champ({
         <TextInput
           ref={saisie}
           autoFocus={actifAuDepart}
-          accessibilityLabel={unite === undefined ? lecture : `${lecture}, ${unite}`}
+          accessibilityLabel={lectureUnite === undefined ? lecture : `${lecture}, ${lectureUnite}`}
           accessibilityHint={erreur}
           keyboardType={numerique ? 'decimal-pad' : 'default'}
           keyboardAppearance={apparence === 'nuit' ? 'dark' : 'light'}

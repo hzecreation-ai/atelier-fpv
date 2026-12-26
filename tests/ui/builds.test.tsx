@@ -12,7 +12,7 @@ import { ajouterPiece, corrigerPiece, retirerPieceAjoutee } from '@/pieces';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
-import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
+import { lancerAppli, onglets, ouvrirEcran, passerDelaiAnnuler, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
 const mockStockage = new Map<string, string>();
 jest.mock('@/donnees/ouverture', () => jest.requireActual('./donnees-appli'));
@@ -333,6 +333,7 @@ describe('choisir une pièce', () => {
     await appuyer(new RegExp(`^${NOMS[role]} bis, `));
     expect(await screen.findByText(textes.remplace[role])).toBeTruthy();
     expect(await lignesDe(id)).toEqual([`${role} ${role}-2`]);
+    passerDelaiAnnuler();
     await appuyer(commun.annuler);
     await bouton(ligne);
     expect(await donnees.depots.builds.listerPieces(id)).toEqual([avant]);
@@ -342,6 +343,7 @@ describe('choisir une pièce', () => {
     expect(await screen.findByText(textes.retire[role])).toBeTruthy();
     await choisirRole(role);
     expect(await lignesDe(id)).toEqual([]);
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await bouton(ligne);
     expect(await donnees.depots.builds.listerPieces(id)).toEqual([avant]);
@@ -454,6 +456,7 @@ describe('ajouter ma pièce', () => {
     expect(await bouton('ESC, Maison, Ma pièce, 9 grammes')).toBeTruthy();
     expect(await screen.findByText(textes.remplace.esc)).toBeTruthy();
     expect(await donnees.depots.builds.listerPieces(id)).toMatchObject([{ role: 'esc', ref_type: 'perso' }]);
+    passerDelaiAnnuler();
     await appuyer(commun.annuler);
     await bouton(/^ESC, Quatuor/);
     expect(mockStockage.has('brouillon.piece.ajout')).toBe(false);
@@ -530,6 +533,7 @@ describe('une pièce, plusieurs rôles', () => {
     expect(screen.queryByText(note)).toBeNull();
     expect(await lignesDe(id)).toEqual(['fc aio']);
     expect(screen.getByText(textes.retire.recepteur)).toBeTruthy();
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await bouton('Récepteur, Nano, 5 grammes');
   });
@@ -584,6 +588,7 @@ describe('divers', () => {
     await appuyer(textes.divers.retirer);
     expect(await screen.findByText(textes.retire.divers)).toBeTruthy();
     expect(await lignesDe(id)).toEqual(['divers Vis']);
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     await bouton('Divers, Sangle, 8 grammes');
     expect(await lignesDe(id)).toHaveLength(2);
@@ -601,6 +606,7 @@ describe('pièces introuvables, retirées ou non lues', () => {
     await appuyer(ligne);
     await appuyer(textes.choix.retirer.esc);
     expect(await bouton('ESC, Intégré à « AIO »')).toBeTruthy();
+    passerDelaiAnnuler();
     await appuyer(textes.retire['annuler.a11y']);
     expect(await bouton(ligne)).toBeTruthy();
   });
