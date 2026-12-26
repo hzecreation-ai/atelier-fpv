@@ -1,7 +1,4 @@
 /** Revue du BUG-013 : aller-retour répétés, gestes du 049 sur une copie vide venue d'un import, fichier de version 1. */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 import { poidsTotal } from '@/domaine/calcul/poids';
 import { prixTotal } from '@/domaine/calcul/prix';
 import type { NouvellePieceQuad } from '@/donnees/depots/quads';
@@ -11,6 +8,8 @@ import { exporterSauvegarde } from '@/sauvegarde/export';
 import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
+import referenceV1 from '../sauvegarde/reference-v1.json';
+import referenceV2 from '../sauvegarde/reference-v2.json';
 
 type Banc = Awaited<ReturnType<typeof creerDepotsDeTest>>;
 const ROLES = ['chassis', 'moteur', 'helice', 'batterie', 'fc', 'esc', 'vtx', 'divers'] as const satisfies readonly Role[];
@@ -116,8 +115,8 @@ describe('gestes du 049 sur une copie vide importée', () => {
   });
 });
 
-it.each([1, 2])('fichier de référence v%d à la copie abîmée : ligne gardée vide, perte trouvée une fois, poids manquant', async (version) => {
-  const fichier = JSON.parse(readFileSync(join(__dirname, `../sauvegarde/reference-v${version}.json`), 'utf8'));
+it.each<[number, object]>([[1, referenceV1], [2, referenceV2]])('fichier de référence v%d à la copie abîmée : ligne gardée vide, perte trouvée une fois, poids manquant', async (_version, reference) => {
+  const fichier = JSON.parse(JSON.stringify(reference));
   const chassis = fichier.donnees.quadPieces.find((l: { role: string }) => l.role === 'chassis');
   const { quad_id, ...reste } = chassis;
   chassis.instantane = { nom: 'Châssis', poids_g: '120' };
