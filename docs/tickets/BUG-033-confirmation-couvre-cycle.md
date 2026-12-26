@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033.
 - Gravité : **moyenne**. Rien n'est perdu, mais le geste principal est caché juste après son usage.
-- Statut : en revue (2026-12-26). Non vérifié sur appareil.
+- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
 
 ## Reproduire
 Navigateur, 320 × 640, police × 2, nuit ou terrain. Fiche d'une batterie chargée, « +1 cycle ».
@@ -107,3 +107,27 @@ Non vérifié sur appareil : les zones système du S25 Ultra réduisent la haute
 **Pour la revue** : `src/ui/Confirmation.tsx`, `src/ui/batteries/useCycles.ts`, `BoutonCharge.tsx`.
 
 **À essayer sur le téléphone** : police au maximum, batterie chargée, « +1 cycle » puis « Annuler ». Avec TalkBack, double appui sur le texte du message : il se ferme.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Non vérifié sur appareil, ni avec TalkBack.
+
+| Vérifié | Résultat |
+|---|---|
+| Bon cycle | « Annuler » vise le cycle du message, même si un autre est enregistré ensuite ; un seul retrait en double appui |
+| Seconde sans effet | gardée ; changer de police ne la relance pas |
+| Écriture lente finie sur la fiche d'une autre batterie | place habituelle, et « Annuler » retire le cycle de la bonne batterie |
+| Changement d'écran, liste des batteries ouverte comme par un rappel | le message ne se pose jamais sur les onglets ni sur le bouton d'un autre écran |
+| Police changée appli ouverte | texte et place suivent, dans les deux sens |
+| Fiche ouverte par le scanner | même place |
+| Texte court | il tait seulement la fin de « chargée ». La fiche le montre : bouton « Marquer chargée ». À 320 il faut défiler pour le voir, mais la ligne « Chargée » a disparu du haut. Aucune consigne de sécurité raccourcie |
+| Police normale | texte et place inchangés, mesurés à 412 |
+| Captures, nuit et terrain, 412 et 320 | 320 × 640, police × 2 : « +1 cycle » finit à 471, message à partir de 512 |
+
+**Bloquant** : aucun.
+
+**Important, hors ticket** : BUG-037. Batterie chargée, un double appui dans le bas de « +1 cycle » touche ensuite « -1 » et retire le vol. Existait avant, y compris en police normale.
+
+**Mineur** : avec TalkBack, le message est une zone annoncée et il est aussi annoncé par le code : écouter s'il est dit deux fois.
+
+**Tests** : `tests/ui/confirmation-police-revue.test.tsx`, 7 tests et le reproducteur de BUG-037. Contre-épreuves détectées : place gardée sur tous les écrans, « Annuler » sans l'identifiant du cycle. La seconde passait au début ; un test a été ajouté.

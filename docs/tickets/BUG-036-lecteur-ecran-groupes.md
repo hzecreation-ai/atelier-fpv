@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033, à la lecture du rendu.
 - Gravité : **mineure**, à confirmer avec TalkBack. Chaque élément a déjà son nom, son rôle et son état.
-- Statut : en revue (2026-12-26). Non vérifié sur appareil.
+- Statut : revue + QA verte (2026-12-26), point 2 ouvert. Non vérifié sur appareil.
 
 ## Constats
 1. **Groupes de choix sans nom** : tri des batteries, taille du quad, état d'une batterie, catégorie d'une pièce, type de batterie, quad utilisé, rappel de sauvegarde, apparence. On entend « Jamais, non coché » sans savoir de quoi il s'agit si on arrive dessus au doigt. Le texte existe déjà au-dessus : il suffit de le donner au groupe (`accessibilityLabel`). Apparence est dans `app/(onglets)/plus/index.tsx`, en travaux au BUG-032.
@@ -48,3 +48,15 @@ Règle : le nom lu **commence par le texte affiché**, mot pour mot, puis préci
 **Tests** : `BUG-036` passés en `it`, annonce d'un échec, `tests/i18n/textes-lus.test.ts`. L'audit refuse maintenant un groupe sans nom ou lu d'un bloc, sur tous les écrans ; il a trouvé en plus la page de démonstration, corrigée. Contre-épreuve : trois défauts remis, tous détectés.
 
 **À essayer sur le téléphone**, avec TalkBack : Plus, Apparence ; Batteries, « Tri » ; une batterie, « État ». Puis « +1 cycle » et « -1 », et Voice Access.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Non vérifié avec TalkBack, VoiceOver ni Voice Access : les trois critères correspondants restent ouverts.
+
+- Groupes nommés sur tous les écrans, contrôlé par l'audit. Échec d'une lecture annoncé une fois. Noms lus de « +1 cycle », « -1 » et « Voir ce build » : ils commencent par le texte affiché.
+- Un test de BUG-032 cherchait encore « Ajouter un cycle », après la réunion avec `develop` : corrigé.
+- L'arrêt en plus sur le nom du groupe est à écouter sur le téléphone : il est dans la liste d'essais du 033.
+
+**Reste ouvert : point 2**, le nom d'un build est lu comme un titre alors qu'un appui le renomme. Aucune décision prise ; « Renommer » du menu « … » fait la même chose.
+
+**Bloquant, important, mineur** : aucun autre.

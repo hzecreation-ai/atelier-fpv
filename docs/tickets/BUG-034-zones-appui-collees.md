@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033.
 - Gravité : **moyenne** pour les deux premières lignes (actions opposées), mineure pour les autres.
-- Statut : en revue (2026-12-26). Non vérifié sur appareil. Change une mise en page validée : accord du porteur sur captures.
+- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil. Change une mise en page validée : accord du porteur sur captures.
 
 ## Constat
 `identite.md` §3.2 demande 8 au moins entre deux zones. Mesuré dans un navigateur, chaque zone faisant bien 48 de haut :
@@ -75,3 +75,11 @@ Barre du haut et « Tri » : 12. Les lignes d'une liste restent collées.
 **Test** : `BUG-034` de `tests/ui/accessibilite.test.tsx` passé en `it`. Il échoue si l'écart est retiré. Les autres écarts ne sont vérifiés que par capture : Jest ne calcule pas la mise en page.
 
 **À essayer sur le téléphone** : dans Batteries, toucher « Ajouter », puis la première batterie.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert.** Non vérifié sur appareil.
+
+Mesures refaites sur captures, à 412 police normale et à 320 police × 2, nuit et terrain : plus aucun écart inférieur à 8 entre deux zones différentes sur les écrans de cette fiche, pour les trois tris. Les lignes d'une liste restent collées. À 412, seuls les espaces changent.
+
+**Bloquant, important, mineur** : aucun. Limite connue : un seul des huit écarts a un test, Jest ne calcule pas la mise en page.

@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033. Même famille que BUG-027 et BUG-031.
 - Gravité : **mineure**. Tout reste lisible, et le lecteur d'écran lit le mot entier.
-- Statut : en revue (2026-12-26). Non vérifié sur appareil.
+- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
 
 ## Reproduire
 Navigateur, 320 de large, police × 2.
@@ -90,3 +90,30 @@ Deux variantes seulement, `titre` et `titreSection` :
 **Pour la revue** : `Texte` lit maintenant la taille de l'écran à chaque affichage, dans toute l'appli.
 
 **À essayer sur le téléphone** : police au maximum ; « B-07 » sans carré ni espace, en tête de la fiche et dans la liste ; TalkBack le dit comme avant.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert**, après une correction dans les tests. Non vérifié sur appareil : « B-07 » sans carré ni espace reste à confirmer.
+
+**Le signe invisible ne sort pas de l'affichage**
+
+| Sortie | Vérifié par |
+|---|---|
+| base, toutes les tables ; brouillon | parcours « modifier », test ajouté |
+| champ modifié, texte lu | audit de tous les écrans, test ajouté |
+| annonce d'un échec d'état | test ajouté |
+| export, étiquettes imprimées | test du développeur |
+| QR code | il contient le code de la batterie, pas son numéro |
+| notifications | elles ne citent aucun numéro |
+| recherche | elle porte sur les pièces ; les noms affichés n'y entrent pas |
+| texte copié | aucun texte de l'appli n'est sélectionnable ; l'audit refuse maintenant ce signe dans un texte qui le deviendrait |
+
+**`tests/preparer.ts` masquait de vraies fuites, corrigé.** Il retirait le signe de **tout** ce que les tests cherchent, y compris les noms lus et les champs. Il ne le retire plus que du texte **affiché**. Preuve : signe mis exprès dans le nom lu des lignes de Batteries, `mes-batteries` et `parcours-batteries`. Ancienne version, 48 tests verts ; nouvelle, un échec. Il remplace toujours un module interne de la bibliothèque : elle n'a pas de réglage général pour cela. À revoir à sa mise à jour.
+
+**Coût de `Texte`** : 2 000 textes affichés d'un coup sous Jest, 32 ms pour un texte nu, 48 avec la lecture de l'écran, 56 pour `Texte` entier, soit 8 millièmes de ms par texte. Les listes n'affichent que ce qui est proche de l'écran : catégorie Moteurs défilée, 485 abonnés au plus. Rien à changer. Non mesuré sur le téléphone.
+
+**Captures**, nuit et terrain, 412 et 320 : « Caractéristiques », « Sauvegarde », « sauvegarde ? » et « Nom ou marque » entiers ; aucun numéro coupé.
+
+**Bloquant, important** : aucun. **Mineur** : à 320 et police × 2, « Écran de démonstration » est coupé (« démonstratio-n ») dans Plus, ligne réservée au développement.
+
+**Tests** : `tests/ui/numero-insecable-revue.test.tsx`. Contre-épreuves détectées : `Texte` lit le signe, annonce non nettoyée.

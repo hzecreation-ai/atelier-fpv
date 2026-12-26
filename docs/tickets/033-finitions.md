@@ -151,7 +151,7 @@ Appareil Android, TalkBack, iPhone, CI (pas de dépôt distant). Captures faites
 **Verdict : vert, avec réserves.** Aucun défaut bloquant. Contrastes et tailles de zones conformes partout ; quatre fiches ouvertes, deux de gravité moyenne. **Non vérifié sur appareil**, ni avec TalkBack, ni sur iPhone.
 
 ### Écrans et états contrôlés
-50 écrans, 120 états. Hors tableau : les quatre cadres `_layout` et `app/index.tsx`, qui renvoie au premier onglet. Chaque état est contrôlé par un test, et capturé en nuit et en terrain, à 412 police × 1 et à 320 police × 2 : 480 captures.
+52 écrans, 124 états, licences comprises depuis la seconde passe. Hors tableau : les quatre cadres `_layout` et `app/index.tsx`, qui renvoie au premier onglet. Chaque état est contrôlé par un test, et capturé en nuit et en terrain, à 412 police × 1 et à 320 police × 2.
 
 | Fichier de `app/` | États | Lesquels |
 |---|---|---|
@@ -160,6 +160,8 @@ Appareil Android, TalkBack, iPhone, CI (pas de dépôt distant). Captures faites
 | `(onglets)/builds` | 3 | rempli ; vide ; erreur |
 | `(onglets)/plus/index` | 1 | rempli |
 | `(onglets)/plus/a-propos` | 1 | rempli |
+| `(onglets)/plus/licences/index` | 1 | rempli |
+| `(onglets)/plus/licences/[cle]` | 3 | nom le plus long ; sans mention de copyright ; plusieurs textes |
 | `(onglets)/plus/glossaire` | 1 | rempli |
 | `(onglets)/plus/catalogue` | 4 | rempli ; recherche ; recherche sans résultat ; pièces du pilote illisibles |
 | `(onglets)/plus/rappel` | 3 | rempli ; rappels coupés ; erreur |
@@ -244,23 +246,29 @@ Tests ciblés : 28 suites, 993 tests verts, dont 248 pour l'accessibilité (7 re
 ### Limites du contrôle automatique
 Jest ne calcule pas la mise en page : largeurs, écarts, chevauchements et mots coupés viennent des captures dans un navigateur, à refaire à la main. L'ordre de lecture et le retour du focus après une fenêtre ne sont vérifiés qu'au téléphone.
 
+### Seconde passe, après BUG-033 à BUG-036 (2026-12-26)
+**Verdict : vert.** Détail dans chaque fiche. « À propos » modifié et les deux écrans de licences ajoutés : aucun défaut, rien de coupé ; seules des adresses web et des noms de paquets se coupent à 320 en police × 2. Captures refaites et regardées pour les écrans changés, aux deux largeurs et dans les deux thèmes. Trouvé en plus : BUG-037, qui existait avant.
+
 ### Essai sur le Galaxy S25 Ultra (15 minutes au plus)
 À préparer : une batterie chargée, une gonflée, un build complet.
 
 **1. Police et affichage au maximum, 5 min**
 - [ ] Barre du bas : « Batteries » et « Atelier » en entier (BUG-031).
-- [ ] Batterie chargée, « +1 cycle » : le compteur et le bouton restent-ils visibles sous le message noir ou blanc ? (BUG-033)
-- [ ] Plus, Sauvegarde, puis une batterie, Caractéristiques : titres coupés au milieu d'un mot ? (BUG-035)
+- [ ] Batterie chargée, « +1 cycle » : le compteur et le bouton restent visibles, le message est en bas. Puis « Annuler » : le cycle part (BUG-033).
+- [ ] « B-07 », en haut de la fiche et dans la liste : ni carré, ni espace autour du trait (BUG-035).
+- [ ] Une batterie, Caractéristiques, puis Plus, Sauvegarde : titres entiers. Catalogue : « Nom ou marque » entier (BUG-035).
 - [ ] Un build au nom long : crayon entier. Ses résultats : le grand rapport tient sur une ligne.
 
 **2. TalkBack, police normale, 6 min**
-- [ ] Onglet Batteries, balayer vers la droite : l'ordre suit l'écran, la gonflée est dite « Gonflée : ne plus utiliser ».
-- [ ] « +1 cycle » : le message est lu, et « Annuler » s'atteint sans se presser.
+- [ ] Onglet Batteries, balayer vers la droite : l'ordre suit l'écran, la gonflée est dite « Gonflée : ne plus utiliser », « B-07 » est lu normalement.
+- [ ] « +1 cycle » et « -1 » : compris à l'oreille. Le message est lu une seule fois, « Annuler » s'atteint sans se presser, un double appui sur le texte ferme le message (BUG-033, BUG-036).
+- [ ] « Tri : état » ouvert, puis Plus, Apparence : on sait ce qu'on choisit, et le nom n'est pas lu deux fois (BUG-036).
 - [ ] Menu « … », Supprimer, puis Annuler : la lecture reste dans la fenêtre, puis revient sur « … » ou tout près.
-- [ ] Ajouter une batterie, tout vider, Enregistrer : l'erreur est lue.
-- [ ] « Tri : état » ouvert : comprend-on qu'on choisit un tri ? (BUG-036)
 
-**3. Plein soleil, mode terrain, au doigt, 4 min**
+**3. Plein soleil, mode terrain, police normale, au doigt, 4 min**
 - [ ] Batteries, une fiche, les résultats d'un build : textes gris et couleurs d'état lisibles.
 - [ ] Scanner une étiquette, puis « +1 cycle », d'une seule main.
+- [ ] Batterie chargée, deux appuis très rapides tout en bas de « +1 cycle », à gauche : le cycle reste-t-il noté ? Défaut attendu, à confirmer (BUG-037).
 - [ ] Toucher « Ajouter », puis la première batterie de la liste : aucun appui ne part à côté (BUG-034).
+
+Seulement s'il reste du temps : TalkBack, Ajouter une batterie, tout vider, Enregistrer : l'erreur est lue. Voice Access : « appuie sur Voir ce build ».
