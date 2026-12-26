@@ -616,4 +616,5 @@ La conformité de `licences.json` au vrai export se vérifie avec `npm run licen
 | `tests/ui/parcours-atelier.test.tsx` | ticket 023, `__DEV__` faux : build validé, fiche complétée, remplacement et « Annuler », pesée, photo, notes, relances, suppression |
 | `tests/ui/parcours-batteries.test.tsx` | ticket 030, `__DEV__` faux : série, planche relue par un décodeur, scan, cycles, charge, lot, rappel touché, gonflée, retirée, quad associé, relances |
 | `tests/ui/parcours-changement-appli.test.tsx` | ticket 060 : export dans Expo Go, puis import dans une appli neuve, `__DEV__` faux, autre dossier et autre forme de manifeste ; toutes les tables, photo, rappels, nouvel export |
+| `tests/ui/parcours-changement-appli-revue.test.tsx` | revue, `__DEV__` faux : fichier abîmé, trop récent, import interrompu à la dernière table ; tables, photo et rappels intacts, aussi après une relance ; rappel de sauvegarde, appli vide et notifications refusées |
 | `src/fonctions.test.ts` | fonctions visibles dans une version diffusée : toutes |

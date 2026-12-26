@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : SAV-1, SAV-2, SAV-3
 - Dépend de : 019, 023, 030, 031, 032.
 - Branche : `feature/060-sauvegarde-visible`
-- Statut : **en revue** (2026-12-26) — **Non vérifié sur appareil** : essai avec le premier APK
+- Statut : **revue + QA verte** (2026-12-26) — **Non vérifié sur appareil** : essai avec le premier APK
 
 ## But
 Dans une version diffusée, le pilote sauvegarde ses données et les importe sur un autre téléphone. Le porteur s'en sert dès le premier APK pour y faire passer ses données d'Expo Go (accord du porteur, 2026-12-26).
@@ -46,9 +46,9 @@ Aucune correction n'a été nécessaire.
 Ne passent pas, comme prévu (ADR 0013) : l'apparence choisie et les saisies en cours.
 
 ### À prévoir pour l'APK, hors de ce ticket
-- `app.json` n'a pas d'`android.package`. Il est obligatoire, et définitif : le changer ferait une autre appli, sans les données.
+- `android.package` : fait avec le premier build. Il est définitif : le changer ferait une autre appli, sans les données.
 - **Même signature d'une version à l'autre.** Sinon Android refuse la mise à jour ; il faut désinstaller, et les données partent (`allowBackup` est faux). Dans ce cas, exporter avant.
-- `expo-notifications` n'est pas dans les `plugins` : sans icône dédiée, Android peut afficher un carré uni à côté des rappels.
+- Icône des notifications : faite avec le premier build. À regarder sur le téléphone.
 
 ### Comment tester
 `npx jest tests/ui/parcours-changement-appli tests/ui/version-diffusee tests/ui/parcours-atelier tests/ui/glossaire src/fonctions`.
@@ -56,3 +56,29 @@ Ne passent pas, comme prévu (ADR 0013) : l'apparence choisie et les saisies en 
 Contre-épreuve : douze défauts introduits un par un, onze détectés. Le dernier, le chemin de photo du fichier gardé à la lecture, est sans effet : l'import le remplace ensuite.
 
 Le partage et le choix du fichier sont simulés, sur le système de fichiers en mémoire d'Expo. Suite complète et construction non lancées (QA).
+
+## Revue + QA (2026-12-26)
+Sur la tête de la branche, `develop` réuni (premier build Android).
+
+**Verdict : vert.** Aucun défaut bloquant ni important.
+
+**Vérifié**
+- **Version diffusée** : dans le code d'un export Android de production, `__DEV__` vaut `false`, les quatre fonctions sont à `true`, l'adresse de la démonstration est fermée et sa ligne de Plus n'est plus dans le code. Toutes les adresses de `app` s'ouvrent.
+- **Textes retirés** : les sept clés ne sont plus ni dans le code, ni dans `fr.json`, ni dans l'export. `fr.json` ne perd que ces lignes ; aucun autre texte ne change. `besoins.md` n'est pas touché, et son tableau §6.6 est toujours égal à `fr.json`.
+- **Export puis import** : le test compare toutes les tables, chacune remplie, le contenu de la photo, son nouveau dossier, les rappels et un second export. Il prouve ce qu'il annonce.
+- **Rien de perdu** : fichier abîmé, trop récent, import interrompu à la dernière table. Tables, photo et rappels restent les mêmes, aussi après une relance.
+- **Rappel de sauvegarde** : appli vide, aucun rappel ; notifications refusées, aucune demande ni message, et l'écran Sauvegarde dit qu'elles sont bloquées. L'autorisation n'est jamais demandée au lancement.
+- Suite complète : 254 suites, 9 592 tests verts. Types, lint, expo-doctor, construction Android et iOS, licences verts.
+
+**Ajouté** : `tests/ui/parcours-changement-appli-revue.test.tsx`, 4 tests.
+
+**Contre-épreuves** (code remis ensuite) : douze défauts, douze détectés. Sauvegarde cachée ; `__DEV__` dans un quatrième fichier ; adresse, puis ligne de la démonstration ouvertes ; photos, résistances, historique du quad, puis réglages oubliés à l'import ; rappel non refait ; import sans transaction ; photos effacées avant l'import ; autorisation demandée au lancement.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur, corrigé | La liste `SANS_VARIANTE` acceptait aussi un mot seul, comme un titre « Batteries » affiché alors que les batteries sont cachées. Sans effet sur la version actuelle, qui montre tout. |
+| 2 | Mineur, corrigé | Deux tests disaient « version diffusée » pour une sauvegarde cachée : renommés. |
+| 3 | Mineur, corrigé | « À prévoir pour l'APK » et `premier-build-android.md` décrivaient l'état d'avant la réunion. Deux lignes vides en trop. |
+| 4 | Mineur, au chef de projet | Le porteur repart de zéro : sans essai voulu, l'import ne serait jamais fait sur un vrai téléphone. Le faire avec quelques données inventées et une photo, avant la diffusion à d'autres pilotes. |
+
+**Non vérifié sur appareil** : partage, choix du fichier, vrais fichiers et vraies notifications sont simulés ici. Une coupure du téléphone en plein import est simulée par un échec de la base, pas par un arrêt réel. iPhone non essayé.
