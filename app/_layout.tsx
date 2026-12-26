@@ -95,6 +95,10 @@ function Navigation() {
           <Stack.Screen name="quad/[id]/corriger/[piece]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="quad/[id]/divers" options={{ gestureEnabled: false }} />
         </Stack.Protected>
+        <Stack.Protected guard={estVisible('atelier') && estVisible('batteries')} redirectTo={PAGE_PLUS}>
+          <Stack.Screen name="quad/[id]/batteries/index" />
+          <Stack.Screen name="quad/[id]/batteries/choisir" />
+        </Stack.Protected>
         <Stack.Protected guard={estVisible('batteries')} redirectTo={PAGE_PLUS}>
           <Stack.Screen name="batteries/ajouter" options={{ gestureEnabled: false }} />
           <Stack.Screen name="batteries/scanner" />

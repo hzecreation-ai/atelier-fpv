@@ -57,7 +57,7 @@ const PIECES: Partial<Record<Role, string>> = {
 const PROMESSES: Record<Fonction, RegExp> = {
   calculateur: /catalogue|\bbuilds?\b|comparer/i,
   atelier: /fiches? quad|en quad|(les|tes|des) quads|ton atelier|^Atelier$/im,
-  batteries: /\brappels?\b|\bcycles?\b|\bQR\b|scann|en stockage|tes batteries|(ajouter|supprimer) (une|la) batterie/i,
+  batteries: /\brappels?\b|\bcycles?\b|\bQR\b|scann|en stockage|(tes|mes|aux|choisir les|toutes les) batteries|onglet batteries|(ajouter|supprimer) (une|la) batterie/i,
   sauvegarde: /sauvegard|importe|exporte/i,
 };
 
@@ -90,9 +90,10 @@ const dit = () =>
 const promessesDe = (cachees: Fonction[]) =>
   cachees.flatMap((fonction) => dit().filter((texte) => PROMESSES[fonction].test(texte)).map((texte) => `${fonction} : ${texte}`));
 
-/** Fonction dont dépend une adresse ; aucune pour Plus et « À propos ». */
+/** Fonction dont dépend une adresse ; aucune pour Plus et « À propos ». Les batteries d'un quad arrivent après l'atelier. */
 function fonctionDe(adresse: string): Fonction | 'demonstration' | undefined {
   if (/^\/demonstration/.test(adresse)) return 'demonstration';
+  if (/^\/quad\/[^/]+\/batteries/.test(adresse)) return 'batteries';
   if (/^\/(atelier|quad)|^\/build\/[^/]+\/valider/.test(adresse)) return 'atelier';
   if (/^\/batteries|^\/plus\/rappel/.test(adresse)) return 'batteries';
   if (/sauvegarde/.test(adresse)) return 'sauvegarde';
@@ -112,6 +113,7 @@ function adresses(): string[] {
       return chemin
         .replace('[id]', id)
         .replace('[role]', role)
+        .replace('[sens]', 'stocker')
         .replace('[categorie]', 'moteur')
         .replace('[autre]', ids.autre)
         .replace('[voir]', PIECES.camera!)
@@ -146,6 +148,7 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
     const mienne = await ajouterPiece(depots, { categorie: 'moteur', nom: 'Delta', marque: null, poids_g: 30, prix_centimes: null, caracteristiques: {} });
     await depots.builds.poserPiece(b, { role: 'moteur', ref_type: 'perso', ref_id: mienne, quantite: 4 });
     const batterie = await depots.batteries.creer({ numero: 'B-07', code: 'K7M2Q9XR', s: 6, capacite_mah: 1300 });
+    await depots.batteriesQuads.associer(batterie.id, fiche);
     ids = { build: a, autre: b, quad: fiche, montee, batterie: batterie.id, perso: mienne };
     diffuser(visibles);
   });
@@ -219,6 +222,15 @@ describe.each(COMBINAISONS.map((visibles) => ({ visibles, nom: visibles.join(' +
     await waitFor(() => expect(dit().join(' ')).toContain('Tes builds'));
     expect(dit().join(' ').includes('tes batteries restent')).toBe(visibles.includes('batteries'));
     expect(promessesDe(cachees)).toEqual([]);
+  });
+
+  it('fiche quad : ses batteries seulement si elles sont visibles, même déjà associées', async () => {
+    if (!visibles.includes('atelier')) return;
+    await renderRouter('./app', { initialUrl: `/quad/${ids.quad}` });
+    await titre(quad.notes.titre);
+    const avecBatteries = visibles.includes('batteries');
+    expect(screen.queryByRole('header', { name: quad.batteries.titre }) !== null).toBe(avecBatteries);
+    expect(dit().some((texte) => texte.includes('B-07'))).toBe(avecBatteries);
   });
 
   it('« À propos » : les rappels de l’appli seulement s’ils existent ; la batterie gonflée, toujours', async () => {

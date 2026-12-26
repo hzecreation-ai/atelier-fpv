@@ -13,7 +13,9 @@ Dans Expo Go, rien ne change : toutes les fonctions y restent visibles (ADR 0010
 ## Avant toute diffusion réelle
 **`sauvegarde` doit être rendue visible avant, ou en même temps.** Sinon le pilote enregistre des builds et des pièces qu'il ne peut pas sauver (fiche 031). Ce ticket ne la change pas.
 
-Attention : les textes de la sauvegarde parlent des batteries et des quads (`sauvegarde.contenu`, `sauvegarde.export.rien`, `sauvegarde.export.aide`), et un import peut préparer des rappels. La combinaison « calculateur + sauvegarde » n'est donc pas prête telle quelle. Recommandation : ne rien diffuser avant que les quatre fonctions soient visibles ; sinon, adapter ces textes dans un ticket à part.
+Attention : les textes de la sauvegarde parlent des batteries et des quads (`sauvegarde.contenu`, `sauvegarde.export.rien`, `sauvegarde.export.aide`), et un import peut préparer des rappels. La combinaison « calculateur + sauvegarde » n'est donc pas prête telle quelle.
+
+**Décision du chef de projet (2026-12-26)** : les quatre fonctions seront diffusées **ensemble**. Rien n'est diffusé tant que `sauvegarde` est cachée ; elle sera rendue visible après le 032 et l'essai sur le téléphone.
 
 ## Critères d'acceptation
 
@@ -48,12 +50,15 @@ Dans Expo Go, toutes les fonctions sont visibles : les quatre premiers essais y 
 | « À propos » | « Les rappels de l'appli… » | phrase absente sans les batteries ; celle sur la batterie gonflée reste |
 | Lancement de l'appli | rappels préparés auprès du téléphone | seulement si les batteries sont visibles |
 | Suppression d'un quad (atelier sans batteries) | « tes batteries restent », cycles | `quad.supprimer.question_sans_batterie` |
+| Fiche quad (029), sans batteries | « Mes batteries pour ce quad », « Choisir les batteries » | section absente, même si des batteries sont déjà associées |
+| `quad/[id]/batteries` et `/choisir` (029) | s'ouvraient par leur adresse, même avec le calculateur seul : absents de `app/_layout.tsx` | déclarés, visibles seulement avec l'atelier et les batteries |
 | Photo d'un quad (sans sauvegarde) | « quand tu fais une sauvegarde » | `quad.photo.aide_sans_sauvegarde` |
 
 - **Rien à corriger** : « Valider en quad » (menu, résultats, adresse), onglets, lignes de Plus, scanner, adresses directes.
+- **Rien à corriger dans le 027c** : le lot et l'écran ouvert par un rappel étaient déjà gardés.
 - **M1 du 033a** : clos. Le texte « ouvre sa fiche pour la voir » n'était faux que sans le calculateur, cas qui n'existe plus.
 
-### Textes à confirmer par le PO
+### Textes, acceptés tels quels par le chef de projet le 2026-12-26
 Ce sont les textes validés, moins la phrase sur la fonction cachée. Ajoutés aux tableaux des maquettes 013 à 015 et 020 à 022.
 
 | Clé | Texte |
