@@ -9,6 +9,12 @@ const ecoutes = new Set<() => void>();
 /** Fait relire les batteries affichées : elles ont changé sans que l'écran s'ouvre (« Annuler » d'un lot). */
 export const prevenirBatteries = () => ecoutes.forEach((ecoute) => ecoute());
 
+/** Rend la fonction qui arrête d'écouter. */
+export function ecouterBatteries(ecoute: () => void): () => void {
+  ecoutes.add(ecoute);
+  return () => void ecoutes.delete(ecoute);
+}
+
 /** `chargement` : première lecture, trop brève pour un indicateur. */
 export type EtatBatteries = 'chargement' | 'erreur' | (LectureBatteries & { lueLe: Date });
 
@@ -33,11 +39,7 @@ export function useBatteries(): { etat: EtatBatteries; recharger: () => Promise<
       void recharger();
     }, [recharger]),
   );
-  useEffect(() => {
-    const relire = () => void recharger();
-    ecoutes.add(relire);
-    return () => void ecoutes.delete(relire);
-  }, [recharger]);
+  useEffect(() => ecouterBatteries(() => void recharger()), [recharger]);
   useEffect(() => {
     const ecoute = AppState.addEventListener('change', (nouvel) => {
       if (nouvel === 'active') void recharger();

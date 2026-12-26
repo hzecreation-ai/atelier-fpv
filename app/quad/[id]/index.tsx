@@ -8,7 +8,7 @@ import { estVisible } from '@/fonctions';
 import { demonter } from '@/quads/changements';
 import { useEcriture } from '@/ui/builds/useBuild';
 import { useEncoreOuvert } from '@/ui/builds/useFermer';
-import { ErreurLecture } from '@/ui/catalogue/ErreurLecture';
+import { ErreurLecture, PasAJour } from '@/ui/catalogue/ErreurLecture';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Champ } from '@/ui/composants/Champ';
 import { Ecran } from '@/ui/composants/Ecran';
@@ -38,7 +38,7 @@ export default function FicheQuad() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const retourner = useRetour(LISTE_QUADS);
-  const { etat, relire } = useLecture(useCallback(() => lireFiche(id), [id]));
+  const { etat, perime, relire } = useLecture(useCallback(() => lireFiche(id), [id]));
   const retour = <BoutonNavigation icone="chevron-left" texte={t('atelier.liste.titre')} onPress={retourner} />;
   if (typeof etat !== 'object') {
     return (
@@ -49,15 +49,17 @@ export default function FicheQuad() {
   }
   // Supprimé, ou lien périmé.
   if (!etat.lu) return <Redirect href={LISTE_QUADS} />;
-  return <Contenu {...etat.lu} retour={retour} relire={relire} />;
+  return <Contenu {...etat.lu} perime={perime} retour={retour} relire={relire} />;
 }
 
 interface Props extends FicheLue {
+  /** La dernière relecture a échoué. */
+  perime: boolean;
   retour: ReactNode;
   relire: () => Promise<void>;
 }
 
-function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, retour, relire }: Props) {
+function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, perime, retour, relire }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const encoreOuvert = useEncoreOuvert();
@@ -123,8 +125,11 @@ function Contenu({ quad, lecture, peseeAVerifier, historique, batteries, retour,
         />
       }
       pied={
-        echec ? (
-          <MessageChamp texte={geste === 'supprimer' ? t('quad.supprimer.echec', { nom }) : t('commun.erreur_enregistrement')} />
+        echec || perime ? (
+          <View style={styles.pied}>
+            {echec && <MessageChamp texte={geste === 'supprimer' ? t('quad.supprimer.echec', { nom }) : t('commun.erreur_enregistrement')} />}
+            {perime && <PasAJour onReessayer={() => void relire()} />}
+          </View>
         ) : undefined
       }
     >
@@ -215,5 +220,6 @@ function useGarderNom(id: string, nom: string, saisie: string | undefined, effac
 
 const styles = StyleSheet.create({
   entete: { gap: ESPACES.esp1 },
+  pied: { gap: ESPACES.esp2 },
   avis: { gap: ESPACES.esp2, marginVertical: ESPACES.esp2 },
 });
