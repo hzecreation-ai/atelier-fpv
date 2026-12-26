@@ -17,6 +17,7 @@ Règles de la passe « revue + QA » :
 | Couverture | `npm run test:couverture` (seuil 95 % des lignes sur `src/domaine`) |
 | Versions conformes au SDK | `npx expo install --check` |
 | Construction | `npx expo export --platform android --platform ios --output-dir dist-verif`, puis supprimer `dist-verif` |
+| Licences | même export avec `--source-maps external --dump-assetmap`, puis `npm run licences:verifier` |
 
 Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais dans `app/` (chaque fichier y devient un écran).
 
@@ -577,9 +578,20 @@ Build d'essai : `tests/jeux/compatibilite.ts`, dont les 8 contrôles sont ok, à
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/ui/a-propos.test.tsx` | vraie appli : ouvert depuis Plus, textes mot pour mot et dans l'ordre, sans appui ; nom et version de l'appli ; somme écrite par source égale au total ; pièces mesurées ; catalogue illisible ; iPhone sans promesse sur les données (BUG-001) ; ni prix ni site ; zones tactiles |
+| `tests/ui/a-propos.test.tsx` | complété au 059a : phrase sur ML Kit, Android seulement, même avec les batteries cachées ; « Rien n'en part » n'existe plus |
 | `tests/ui/glossaire.test.tsx` | ticket 058 : 18 entrées mot pour mot, coupe au premier « : », lecteur d'écran, batterie gonflée ; ligne de Plus dans les 16 combinaisons d'interrupteurs ; retour au build intact, par l'écran et par le téléphone ; place du lien ; deux appuis rapides, build disparu |
 | `tests/ui/double-appui.test.tsx` | BUG-032 : deux appuis rapides sur chaque bouton ou ligne qui ouvre une page : une seule page, un seul retour ; deux lignes différentes vers la même saisie ; même page déjà ouverte plus bas. Nouvelle page : `router.navigate`, pas `push`, et une ligne dans la table `CAS` |
+| `tests/ui/double-appui-revue.test.tsx` | revue de BUG-032 : deux boutons différents touchés très vite, la page affichée est celle de son adresse ouverte à neuf ; état illisible choisi depuis un quad ; deux batteries scannées à la suite, le cycle va à la seconde |
 | `src/catalogue/sources.test.ts` | comptes par source, catalogue réel et d'essai, pièces retirées écartées |
+
+### Licences (ticket 054a)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/outillage/licences.test.ts` | `scripts/licences.mjs` lancé sur un petit projet d'essai (`tests/jeux/licences.ts`) : résultat, même fichier sous Windows et Linux, un essai par cas d'échec, dont les auteurs et licences cités en commentaire, contrôle avant publication |
+| `src/licences/licences.test.ts` | fichier livré : chaque entrée complète, mentions attendues, rien du développement ; paragraphes : mots d'origine exacts pour tous les textes |
+| `tests/ui/licences.test.tsx` | vraie appli : depuis « À propos » et retour, double appui, un rang par entrée, chaque texte affiché mot pour mot, zones tactiles, textes de la fiche |
+
+La conformité de `licences.json` au vrai export se vérifie avec `npm run licences:verifier`, en CI après la construction.
 
 ### Poids pesé et photo d'un quad (ticket 021)
 | Fichier | Ce qui est vérifié |

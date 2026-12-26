@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 en revue du 052 (remarque M1).
 - Gravité : mineure, **priorité basse** : à corriger plus tard, accepté par le chef de projet. Il faut trois incidents de suite, et l'échec est rendu.
-- Statut : en revue (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Reproduire
 1. Un import fait disparaître l'identifiant d'une batterie comptée par un rappel de stockage. L'appli est fermée avant la correction.
@@ -39,3 +39,10 @@ Test prêt : « BUG-029 » dans ce même fichier, remis en `it` avec la correcti
 - Contre-épreuves, toutes détectées : lecture non gardée, date de la lecture ignorée, première lecture gardée au lieu de la dernière.
 
 **Pour la revue** : relire surtout `lireBase` et `lireTelephone`.
+
+## Revue + QA (2026-12-26) : vert
+- **Aucune batterie chargée oubliée à cause de ce code.** 20 000 vies au hasard (160 000 étapes, avec imports, arrêts et pannes) : la nouvelle règle n'a jamais écarté une batterie encore à rappeler. La lecture gardée a servi à écarter 267 fois un identifiant disparu, chaque fois à raison.
+- **Ancien et nouveau code comparés sur 5 000 vies** : les 7 batteries écartées à tort sont les mêmes des deux côtés. C'est la limite déjà connue du 052 (import pendant une mise à jour en cours), réparée à la première réussite. Rien de nouveau.
+- **Contre-épreuve** : 5 défauts introduits, 4 détectés. Le dernier, garder la première lecture au lieu de la plus récente sans changer sa date, n'est pas détecté ; je n'ai pas trouvé de cas où il ferait perdre un rappel.
+- Suite complète, types, lint, expo-doctor et export : voir BUG-032.
+- **Non vérifié sur appareil.**

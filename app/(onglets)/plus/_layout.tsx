@@ -11,6 +11,8 @@ export default function NavigationPlus() {
       <Stack.Screen name="index" />
       <Stack.Screen name="glossaire" />
       <Stack.Screen name="a-propos" />
+      <Stack.Screen name="licences/index" />
+      <Stack.Screen name="licences/[cle]" />
       <Stack.Protected guard={estVisible('calculateur')} redirectTo="index">
         <Stack.Screen name="catalogue" />
       </Stack.Protected>

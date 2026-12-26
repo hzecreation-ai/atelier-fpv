@@ -10,6 +10,7 @@ import { estVisible } from '@/fonctions';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
 import { Ecran } from '@/ui/composants/Ecran';
 import { Lien } from '@/ui/composants/Lien';
+import { Ligne } from '@/ui/composants/Ligne';
 import { Texte } from '@/ui/composants/Texte';
 import { usePieces } from '@/ui/pieces/usePieces';
 import { ESPACES, LOGO } from '@/ui/theme';
@@ -43,15 +44,18 @@ export default function APropos() {
         <Texte>{t('apropos.catalogue.texte')}</Texte>
         {typeof etat === 'object' && <Nombres catalogue={etat.catalogue} />}
         {estVisible('calculateur') && (
-          <Lien bouton texte={t('apropos.catalogue.voir')} onPress={() => router.push('/plus/catalogue')} />
+          <Lien bouton texte={t('apropos.catalogue.voir')} onPress={() => router.navigate('/plus/catalogue')} />
         )}
       </Section>
       {/* iPhone : la base peut partir dans iCloud, la phrase y serait fausse. À étendre une fois BUG-001 corrigé, pas avant. */}
       {Platform.OS === 'android' && (
         <Section titre={t('apropos.donnees.titre')}>
           <Texte>{t('apropos.donnees.texte')}</Texte>
+          {/* Même quand les batteries sont cachées : ML Kit est embarqué. Android seulement, l'iPhone lit les codes sans lui (059a). */}
+          <Texte>{t('apropos.donnees.mlkit')}</Texte>
         </Section>
       )}
+      <Ligne libelle={t('licences.titre')} filet onPress={() => router.navigate('/plus/licences')} />
     </Ecran>
   );
 }

@@ -1,6 +1,6 @@
 # Intégration continue (architecture §15, ADR 0010).
 # Sur chaque PR vers develop (et à chaque fusion dans develop) : types, lint,
-# tests avec couverture, cohérence Expo, construction Android + iOS.
+# tests avec couverture, cohérence Expo, construction Android + iOS, licences.
 name: CI
 
 on:
@@ -47,4 +47,7 @@ jobs:
         run: npx expo-doctor
 
       - name: Construction Android + iOS
-        run: npx expo export --platform android --platform ios --output-dir dist-verif
+        run: npx expo export --platform android --platform ios --output-dir dist-verif --source-maps external --dump-assetmap
+
+      - name: Licences
+        run: npm run licences:verifier
