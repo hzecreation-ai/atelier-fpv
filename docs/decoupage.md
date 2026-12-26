@@ -265,6 +265,10 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : écran « À propos » (sources du catalogue, mention « estimations », avertissement batteries), relecture de tous les textes, contraste plein soleil et taille des boutons, essai complet sur le téléphone du porteur (Android et/ou iPhone).
 - Dépend de : 019, 023, 030, 031, 032, BUG-001 (contrôle sur le premier build).
 
+**058 — Glossaire** (S) — Écran : oui — **obligatoire avant la première version**
+- But : une page qui explique les sigles, ouverte depuis Plus et depuis la liste des pièces d'un build.
+- Dépend de : 015, 016, 033a. Fiche : `docs/tickets/058-glossaire.md`.
+
 **055 — Remarque : hélice petite pour ce moteur** (S) — Écran : oui (une remarque) — **Priorité basse, après la première version**
 - US : CAL-5. Dépend de : BUG-022, BUG-023. Fiche : `docs/tickets/055-helice-petite.md`.
 **054 — Afficher les licences des bibliothèques** (S) — Écran : oui — **avant toute publication**
