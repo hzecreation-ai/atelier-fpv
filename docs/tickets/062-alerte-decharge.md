@@ -180,3 +180,41 @@ Moteur XING2 2207 1855KV, hélice MCK 51466, batterie R-Line V3 6S 1050 mAh 120C
 ### Points d'attention pour la revue
 - **Moteur du pilote, sans taille annoncée** : sous le palier, la remarque reste celle de l'orange (`cal.esc.source_fiche`). La mise en garde sur une hélice trop grande ne sort qu'avec un OK. Choix fait d'après « les remarques restent » ; à confirmer par le PO.
 - À 320 police × 2, le nouveau texte prend plus d'un écran de haut. Il reste entier, comme demandé.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert**, avec deux textes à faire trancher par le PO avant la fusion (« Important »). **Non vérifié sur appareil**, ni avec TalkBack.
+
+| Vérifié | Résultat |
+|---|---|
+| Catalogue entier, règle de `develop` et nouvelle règle côte à côte, script réécrit | 6 193 992 montages : 107 615 passent d'orange à non vérifié, tous entre 80 et 100 % avec une hélice de 2 pouces ou plus ; aucun OK de plus, rien d'autre ne change |
+| Tableau des options | retrouvé à l'identique, toutes les colonnes, et la ligne sur le pas de 3,5 aussi. Les 64 moteurs sont ceux de 5 pouces au courant connu, sans ceux annoncés pour moins de 6S |
+| Bornes 80 et 100 % | exactes, bruit des décimales compris |
+| Chiffres affichés | capacité et C entiers : jamais deux fois le même courant sans « OK » |
+| Li-ion, moins de 2 pouces, minimum, hélice gourmande ou inconnue, donnée aberrante | l'orange reste, ou « donnée manquante » ; jamais « proche » |
+| Texte `cal.decharge.proche` | identique dans `fr.json`, `besoins.md` et cette fiche ; toujours entier |
+| Comptes | « 1 non vérifié » dans les résultats, le build, la comparaison et la validation, avec « 7 contrôles OK » à part ; jamais présenté comme tout bon |
+| Cinewhoop AIO du 007 | 68 A pour 79,6 A, soit 85 %, hélice de 3,5 pouces : changement voulu par la règle |
+| `reference-v1.json` | intact |
+| Captures dans un navigateur, nuit et terrain, 412 et 320 police × 2 | fiche avec, sans pièce et avec batteries associées, résultats, build, validation, comparaison : rien de coupé dans les nouveaux textes |
+
+**Bloquant** : aucun.
+
+**Important, au PO**
+1. **La phrase de la fiche quad n'est pas vraie dans tous les cas.**
+   - Avec une batterie associée d'un mauvais S, la même fiche affiche « Bloquant probable » plus bas, puis « Ici, l'appli ne contrôle que le nombre d'éléments (S) » : cela contredit « n'est pas contrôlée sur cette fiche ».
+   - Après le remplacement de la pièce en cause, l'alerte du build ne « compte » plus « toujours ». L'erreur va dans le sens prudent.
+   - Quad sans build : « ton build » ne désigne rien.
+   - Proposition : « La compatibilité de ces pièces n'est pas contrôlée ici. Une alerte vue dans un build compte toujours, sauf si tu as changé la pièce en cause. »
+2. **Moteur du pilote sans taille annoncée** (question du développeur). À 100 %, l'OK prévient qu'une hélice trop grande demande plus de courant ; à 99 %, cet avertissement disparaît. Le palier demande tout ce qu'un OK demande : il devrait garder la même remarque. Proposition : `cal.esc.source_fiche_sans_taille` aussi avec « proche ». Une ligne dans `sourceCourant`, et le test « remarque sur le courant » à changer.
+
+**Mineur**
+- Hélice plus gourmande que les essais, mais dans les 80 % : le texte dit « un peu moins » sans citer l'hélice. Conforme au point 4.
+- À 81 %, « un peu moins » et « trop petit pour trancher » couvrent un écart de 19 % : à relire avec le seuil par le pilote expérimenté.
+- Une Li-ion saisie sans son type profite du palier. Conforme au critère « sans type de batterie : pareil ».
+
+**Tests**
+- `tests/ui` en 10 parts : 2 120 tests, 2 112 verts. Les 8 échecs sont les 8 connus de `charge-rappels` (7) et `charge-rappels-revue` (1), lancés après 21 h ; verts avec l'horloge à 15 h.
+- Domaine, textes, outillage et sauvegarde ciblés : 2 594 verts. Types, lint, `expo-doctor` (20 sur 20), export Android et iOS : verts. Suite complète non relancée.
+- Ajouté : `tests/domaine/decharge-palier-revue.test.ts`, 50 tests. Les deux fichiers du palier manquaient dans `docs/tests.md` : ajoutés.
+- Contre-épreuve, 8 défauts, tous détectés : refus ignoré, hélice ignorée, Li-ion admise, « proche » rendu OK, seuil à 79 %, borne stricte, phrase retirée, texte replié. Code remis, `git diff` vide.
