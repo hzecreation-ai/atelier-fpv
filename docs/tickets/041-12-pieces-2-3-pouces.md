@@ -3,13 +3,13 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`
-- Statut : **premier lot : revue + QA rouge** (2026-12-26), deux tailles à corriger : batteries, VTX et tailles des pièces déjà présentes. **Second lot en attente de lecture des sites** : hélices et châssis — **Non vérifié sur appareil**
+- Statut : **premier lot : corrigé après la QA, en revue** (2026-12-26) : batteries, VTX et tailles des pièces déjà présentes. **Second lot en attente de lecture des sites** : hélices et châssis — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
 
 ## Premier lot : réalisation (2026-12-26)
-**25 pièces ajoutées** : 24 batteries (236 au total) et 1 VTX (95 au total). **28 pièces existantes changent de tailles.** `versionCatalogue` inchangée.
+**25 pièces ajoutées** : 24 batteries (236 au total) et 1 VTX (95 au total). **29 pièces existantes changent de tailles.** `versionCatalogue` inchangée.
 
 Aucun site contacté. Tout vient des copies de pages faites le 2026-12-25 pour les lots précédents ; `verifie_le` garde cette date.
 
@@ -72,11 +72,11 @@ DarwinFPV Ape 600mW : 3,5 g, 5 V, « suitable for smaller 2-3" drones » ([Rotor
 | GEPRC 4S LiHV 720 | 3,5 | + 2, 2,5, 3 | « specially designed for 2-4 inch quadcopter » |
 | CNHL Black 4S 1100 100C et V2 130C | 3,5 | + 2,5 | « also 2.5 inch cinwhoop drone » |
 | DJI O4 Air Unit Pro | 5, 3,5 | + 3 | « drone frames of 3 inches and above » (Axisflying) |
-| Flywoo O4 Wide Air Unit Pro | 5, 3,5 | + 2 | « made for 2-inch and smaller micro FPV drones » |
-| BETAFPV A03 400mW | 3,5 | + 3 | « 3-5 inch Drones » |
+| DJI O4 Wide Air Unit | 75 mm | + 2 | « At 13g including the camera, it is made for 2-inch and smaller micro FPV drones » ([page Flywoo](https://flywoo.net/products/o4-wide-air-unit), version de 13 g) |
+| Tattu R-Line 2S 550 et 2S HV 550 | 75 mm, 3 | + 2, 2,5 | « multirotor FPV from size 100 to 180, such as […] 3 inch Toothpick size Quad, Tiny Whoop » |
 | SpeedyBee F405 Mini et BLS 35A Mini V2 | 5, 3,5 | + 2, 2,5, 3 | « any 2-4 inch and lightweight 5-inch drones », pour la pile |
 | SpeedyBee F7 Mini et BLHeli_S 35A Mini | 5, 3,5 | + 2, 2,5, 3 | « Tune FC + ESC without a PC for your 2-4” quads » |
-| BETAFPV SuperX Mono | 5, 3,5 | + 2, 2,5, 3 | première colonne : « 2''- 5'' drones » ; le Nano est donné pour 5 pouces et plus |
+| BETAFPV SuperX Mono | 5, 3,5 | + 2, 2,5, 3 | colonne « SuperX Mono RX », ligne « Recommended » : « 2''- 5'' drones » ; colonne « SuperX Nano RX » : « 5'' + drones » |
 | SpeedyBee Master3X | 3,5 | + 3 | « Modular Frame 3-3.6 Inch » |
 | RVS SmolYeet35 V2 | 3,5 | + 3 | « Prop size: 3-3.5" » |
 
@@ -84,6 +84,8 @@ La GEPRC 4S 720 et la Tattu 4S 650 HV étaient bien déjà au catalogue : pas de
 
 ### Tailles relevées mais non retenues
 - **Tattu R-Line V5 4S 1300** : sa page dit « 3 to 5-inch », mais dans une phrase qui décrit une « 850mAh 3S ». Texte recopié d'une autre batterie.
+- **BETAFPV A03 400mW** : reste en 3,5 pouces. « 3-5 inch Drones » est la colonne du M02.
+- **Flywoo O4 Wide Air Unit Pro** (19 g) : reste en 5 et 3,5 pouces. « 2-inch and smaller » décrit la version de 13 g.
 - **FlyFish Volador VX3.5** : « 3~3.5 inch » vaut pour le VX3 et le VX3.5 ensemble.
 - Avis de clients, noms de quads, menus et catégories des boutiques : ignorés.
 
@@ -130,7 +132,7 @@ La lecture a été refusée par le contrôle automatique de l'outil de travail a
 - [x] Autres pièces annoncées pour 2 à 3 pouces cherchées dans les copies, menus exclus ; 152 pièces sans copie rattachée.
 - [x] Aucun doublon de marque et de nom ; comptes et tests à jour.
 
-## Question au PO
+## Question au PO (répondue, voir 041-17 et « Corrections après la QA »)
 **Plages à trous.** Certaines pages annoncent une plage dont une taille courante manque chez nous : Tattu V5 6S 1050 et GEPRC 1100 (« 3 to 5 », sans la classe 5 pouces), BETAFPV A03 (« 3-5 inch », sans 5 pouces). Hors du sujet de ce lot, donc non touché. Proposition : les compléter à l'occasion d'un petit ticket.
 
 ## Points d'attention pour la revue
@@ -189,3 +191,31 @@ Tests à changer en même temps : ces deux lignes sont figées dans `catalogue-2
 - Aucun essai sur appareil.
 - Pages en ligne : seules les copies du 2026-12-25 ont été lues.
 - Les 152 pièces sans copie rattachée, et les tailles écrites seulement dans des images.
+
+## Corrections après la QA (2026-12-26)
+Réponses du PO [P], qui annulent son accord précédent sur l'A03.
+
+| Pièce | Classes | Raison |
+|---|---|---|
+| BETAFPV A03 400mW | 3,5 (comme avant le lot) | la page nomme le Pavo35, dont la taille est écrite ailleurs ; ni 2,5 ni 3 (Pavo25, Pavo30 : taille jamais lue), ni 5, ni 65 ou 75 mm |
+| Flywoo O4 Wide Air Unit Pro, 19 g | 5, 3,5 (comme avant le lot) | la phrase décrit la version de 13 g |
+| DJI O4 Wide Air Unit, 13,3 g | 75 mm, 2 | même phrase ; pas de 65 mm, qu'elle ne nomme pas |
+| Tattu R-Line 2S 550 et 2S HV 550 | 75 mm, 2, 2,5, 3 | « Tiny Whoop » et « 3 inch Toothpick » : donc aussi les tailles entre les deux |
+| Tattu 2S HV 650 et 750 | inchangées | |
+
+À relire à l'occasion, hors de ce lot : l'A02 porte la même phrase que l'A03 et garde ses classes. Règle « Tableau de comparaison » ajoutée à la fiche 041.
+
+### Recontrôle des tailles
+**40 pièces relues** dans leur copie, avec le titre de la page et les lignes autour de la citation : les 9 ajouts à taille écrite, les 28 reclassements d'origine et les 3 pièces ci-dessus qui gagnent une taille. Hors des deux erreurs de la QA, aucune autre.
+
+12 viennent d'un tableau de comparaison ou d'une page qui décrit plusieurs versions ou plusieurs pièces :
+- **A03** : ordre des colonnes A03, M02, M03, A02. Corrigé.
+- **O4 Wide Pro et O4 Wide** : poids 13 g avec le câble de 50 mm, 19 g avec celui de 150 mm. Corrigé. Une autre page Flywoo annonce « 3/5/7-inch+ », mais pour une version différente (155°, 21,5 g) : non utilisée.
+- **SuperX Mono** : colonnes « SuperX Mono RX » puis « SuperX Nano RX ». Juste.
+- **O4 Air Unit Pro** : la phrase d'Axisflying nomme la version Pro. Juste.
+- **GEPRC 1100, 4S et 6S** : une seule phrase, « This battery », pour les deux. Juste.
+- **Piles SpeedyBee F405 Mini et F7 Mini** (4 pièces) : phrase écrite pour la pile ou son ESC. Juste. L'avertissement « 3.5" to 5" » de ces pages parle d'une carte tout-en-un et se répète sur d'autres produits.
+- **SmolYeet35 V2** : « Prop size: 3-3.5" » est dans la fiche de ce châssis. Juste.
+
+### Résultats après correction
+Le 2026-12-26 : 135 suites, 6 050 tests verts ; types et lint sans erreur. Comparé à develop : 25 ajouts, et seules les classes changent sur 29 pièces. Export non relancé (données et tests seulement). Aucun essai sur appareil.

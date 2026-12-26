@@ -69,8 +69,13 @@ it.each([
   ['fc-geprc-taker-f405-20a-elrs', ['75mm', '2po']],
   ['vtx-darwinfpv-ape-600mw', ['2po', '2.5po', '3po']],
   ['vtx-dji-o4-air-unit-pro', ['5po', '3.5po', '3po']],
-  ['vtx-betafpv-a03-400mw', ['3.5po', '3po']],
-  ['vtx-flywoo-o4-wide-air-unit-pro', ['5po', '3.5po', '2po']],
+  // Tableau de sa page : « 3-5 inch » est la colonne du M02, « 65-85mm » celle du M03.
+  ['vtx-betafpv-a03-400mw', ['3.5po']],
+  // « 2-inch and smaller » décrit la version de 13 g, pas la Pro de 19 g.
+  ['vtx-flywoo-o4-wide-air-unit-pro', ['5po', '3.5po']],
+  ['vtx-dji-o4-wide-air-unit', ['75mm', '2po']],
+  ['batterie-tattu-r-line-2s-550-95c', ['75mm', '2po', '2.5po', '3po']],
+  ['batterie-tattu-r-line-2s-hv-550-95c', ['75mm', '2po', '2.5po', '3po']],
   ['batterie-betafpv-4s-850-75c', ['5po', '3.5po', '3po']],
   ['batterie-boslipo-p7-6s-650-95c', ['5po', '3.5po', '3po']],
   ['batterie-geprc-6s-lihv-1550-60c', ['5po', '3.5po', '3po']],
@@ -130,4 +135,16 @@ it.each(BATTERIES_AJOUTEES)('$id : alerte avec l’Ape 600mW, qui accepte 5 V se
   const moteur = 'moteur-sub250-1404-4500kv';
   expect(niveaux(id, moteur, 'vtx-darwinfpv-ape-600mw').elements).not.toBe('ok');
   expect(niveaux(id, 'vtx-darwinfpv-ape-600mw').elements).toBe('orange');
+});
+
+it('filtre 2 pouces : O4 Wide et Tattu 2S présents, O4 Wide Pro et A03 absents', () => {
+  const ids = (['batterie', 'vtx'] as const).flatMap((categorie) =>
+    chargerCatalogue().rechercher('', { categorie, classe: '2po' }).map((p) => p.id),
+  );
+  expect(ids).toEqual(expect.arrayContaining([
+    'vtx-dji-o4-wide-air-unit', 'batterie-tattu-r-line-2s-550-95c', 'batterie-tattu-r-line-2s-hv-550-95c',
+    'batterie-tattu-2s-hv-650-95c', 'batterie-tattu-2s-hv-750-95c',
+  ]));
+  expect(ids).not.toContain('vtx-flywoo-o4-wide-air-unit-pro');
+  expect(ids).not.toContain('vtx-betafpv-a03-400mw');
 });
