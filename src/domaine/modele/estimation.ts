@@ -28,4 +28,6 @@ export interface Estimation {
   qualite: Qualite;
   manquants: readonly DonneeManquante[];
   explication: Explication;
+  /** Textes à afficher après l'explication, dans l'ordre. Absent s'il n'y en a pas. */
+  notes?: readonly Explication[];
 }

@@ -35,7 +35,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `helice` | `diametre_po`, `pas_po`, `pales`, `profil_3d` | 1, 4, 6, 8 |
 | `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm` | 3, 4, 5 |
 | `fc` | `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
-| `batterie` | `s`, `capacite_mah`, `c` | 5, 6, 8 |
+| `batterie` | `s`, `capacite_mah`, `c`, `chimie` | 5, 6, 8 |
 | `camera` | `format`, `s_min`, `s_max`, `tension_min_v`, `tension_max_v` | 7 |
 | `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `format` (seulement avec `camera` intégrée) | 3 (remarque), 5 ; 7 avec `camera` intégrée |
 | `recepteur` | aucun | – |
@@ -57,6 +57,12 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Pas d'hélice** : prendre le pas publié, pas celui déduit du nom. Gemfan nomme « 51433 » une hélice dont la fiche annonce 3,5 pouces.
 - **Moteurs à plusieurs KV** : une pièce par KV. Vérifier que courant, tension et poussée sont ceux de ce KV.
 - **S du moteur** : ne mettre que les bornes annoncées pour ce KV. Un tableau d'essai à 24 V ne donne pas un minimum. Si `s_max` est **déduit** d'une tension (« Input Volts 24V ») ou du nom (« 4S 6S »), l'écrire dans `source.remarque` et dans le ticket, avec le code `s_max_deduit`.
+- **Type de batterie** (`chimie`, ticket 041-14b) : `lipo`, `lihv` ou `li_ion`, seulement si la page du fabricant l'écrit. Sinon, pas de champ : ne jamais le déduire de la capacité, du C ou du nom.
+- **C calculé** [P] (ticket 041-14b) : si la page donne un **courant continu** mais pas de C, `c` = courant continu ÷ capacité en Ah, arrondi au dixième inférieur. Remarque : « C calculé : 45 A continus ÷ 4,5 Ah = 10. »
+  - « continuous », « continue » ou « constant » doit être écrit. Un nombre d'ampères seul (« 140A ») ne suffit pas.
+  - Le courant est celui du **pack entier**. Ne jamais multiplier celui d'une cellule : câbles, soudures et prise peuvent limiter avant.
+  - C continu publié : le prendre tel quel. S'il s'écarte de plus de 10 % du courant continu publié : champ absent, et le noter.
+  - Seulement un maximum bref : champ absent et réserve `decharge_max`.
 - **Hélice de vol 3D** (`profil_3d`, ticket 048) [P] : `true` si la page du fabricant dit que l'hélice est faite pour le vol 3D (elle pousse dans les deux sens). Sinon, pas de champ : `false` est refusé.
   - Ne pas confondre avec une hélice « 3 pales » ou une « D90S » : un « D » ou un « 3 » dans le nom ne suffit pas. Seule exception, décidée par le PO : la Gemfan 513D-3, comme les 353D et 493D, avec une remarque.
   - Le même champ existe dans `poussee[].helice` : le remplir si l'essai a été fait avec une hélice 3D. Oublié, l'essai servirait à tort aux hélices classiques.

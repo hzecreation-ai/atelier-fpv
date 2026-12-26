@@ -1,9 +1,11 @@
 /** Contrôles 4, 5, 6 et 8 de CAL-5 : courants, nombre d'éléments et KV. */
+import { chimieDuBuild, tensionsElement } from '../calcul/chimie';
 import { courantMaxMoteur, type CourantMaxMoteur } from '../calcul/courant-max';
 import { courantPrudent } from '../calcul/courant-prudent';
 import { estPositif, sansBruit } from '../calcul/nombres';
 import { nombreUnites } from '../calcul/poids';
 import { type BuildResolu, lireLignes, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
+import type { ChimieBatterie } from '../modele/batterie';
 import type { Explication } from '../modele/estimation';
 import type { PlageS, PlageTension } from '../modele/piece';
 import {
@@ -14,8 +16,7 @@ import {
   PETIT_MOTEUR_KV,
   type RepereKv,
   REPERES_KV,
-  TENSION_NOMINALE_ELEMENT_V,
-  TENSIONS_ELEMENT_V,
+  TENSION_PLEINE_LIHV_V,
 } from '../parametres';
 
 import {
@@ -183,16 +184,18 @@ interface ComparaisonPlage {
  * suffit : la plage la contient forcément. Sinon, une borne inconnue empêche de dire « ok »,
  * sauf le minimum d'un moteur (`minFacultatif`) : il n'a pas de minimum de fonctionnement.
  * `tropBasIncertain` : plusieurs batteries, peut-être en série ; « trop bas » n'est plus une alerte.
+ * `chimie` : type de la batterie ; la remarque LiHV reste s'il est inconnu (ticket 041-14b).
  */
 function comparerPlage(
   s: number,
   piece: PlageS & PlageTension,
-  { minFacultatif, tropBasIncertain }: { minFacultatif: boolean; tropBasIncertain: boolean },
+  { minFacultatif, tropBasIncertain, chimie }: { minFacultatif: boolean; tropBasIncertain: boolean; chimie?: ChimieBatterie },
 ): ComparaisonPlage {
   const plageS = lirePlage(piece.s_min, piece.s_max, estNombreElements);
   const plageV = lirePlage(piece.tension_min_v, piece.tension_max_v, estPositif);
   const volts = (parElement: number) => sansBruit(s * parElement);
-  const { fin_de_vol, pleine, pleine_lihv } = TENSIONS_ELEMENT_V;
+  const { nominale, pleine, fin_de_vol_plage } = tensionsElement(chimie);
+  const peutEtreLihv = chimie === undefined || chimie === 'lihv';
 
   const evaluer = (cote: 'min' | 'max'): AvisPlage => {
     const autre = cote === 'min' ? 'max' : 'min';
@@ -210,17 +213,18 @@ function comparerPlage(
       return plageS[autre] === s || (cote === 'min' && minFacultatif) ? 'ok' : 'inconnu';
     }
     const plage = textePlage('v', plageV);
-    if (depasse(volts(TENSION_NOMINALE_ELEMENT_V), borneV)) {
+    if (depasse(volts(nominale), borneV)) {
       return { cas, plage };
     }
-    return depasse(volts(cote === 'min' ? fin_de_vol : pleine), borneV) ? { cas: 'limite', plage } : 'ok';
+    return depasse(volts(cote === 'min' ? fin_de_vol_plage : pleine), borneV) ? { cas: 'limite', plage } : 'ok';
   };
 
   const avisMin = evaluer('min');
   const avis = [evaluer('max'), tropBasIncertain && typeof avisMin === 'object' ? 'ok' : avisMin];
   const alertes = avis.filter((a) => typeof a === 'object');
   const lihv =
-    plageS.max === 'absente' && typeof plageV.max === 'number' && volts(pleine) <= plageV.max && volts(pleine_lihv) > plageV.max;
+    peutEtreLihv &&
+    plageS.max === 'absente' && typeof plageV.max === 'number' && volts(pleine) <= plageV.max && volts(TENSION_PLEINE_LIHV_V) > plageV.max;
   return {
     avis: alertes.find((a) => a.cas !== 'limite') ?? alertes[0] ?? (avis.includes('inconnu') ? 'inconnu' : 'ok'),
     depasseeParLihv: lihv ? textePlage('v', plageV) : undefined,
@@ -256,6 +260,7 @@ export function controlerElements(build: BuildResolu): Verdict {
   const manquants: DonneeControle[] = estNombreElements(s) ? [] : [manquant('batterie', batterie, 's')];
   const remarques: MessageControle[] = [];
   const tropBasIncertain = aPlusieursBatteries(build);
+  const chimie = chimieDuBuild(build);
 
   for (const role of ['esc', 'fc', 'vtx', 'moteur'] as const) {
     const piece = pieceDuRole(build, role);
@@ -272,6 +277,7 @@ export function controlerElements(build: BuildResolu): Verdict {
     const { avis, depasseeParLihv } = comparerPlage(s, piece.caracteristiques ?? {}, {
       minFacultatif: role === 'moteur',
       tropBasIncertain,
+      chimie,
     });
     if (avis === 'inconnu') {
       manquants.push(manquant(role, piece, 'plage_s'));
@@ -413,9 +419,10 @@ function comparerDecharge(build: BuildResolu): Verdict {
         helice: message('cal.decharge.non_verifie_helice', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
       })
     : undefined;
+  const insuffisante = chimieDuBuild(build) === 'li_ion' ? 'cal.decharge.insuffisante_li_ion' : 'cal.decharge.insuffisante';
   return refus ?? {
     niveau: suffisante ? 'ok' : NIVEAUX_COMPATIBILITE.decharge,
-    message: message(suffisante ? 'cal.decharge.ok' : 'cal.decharge.insuffisante', {
+    message: message(suffisante ? 'cal.decharge.ok' : insuffisante, {
       batterie_a, moteurs_a, capacite_mah, c, nombre: NOMBRE_MOTEURS,
     }),
     complements: sourceCourant(courant),

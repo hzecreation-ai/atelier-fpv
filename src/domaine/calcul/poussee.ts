@@ -3,6 +3,7 @@ import type { DonneeManquante, Estimation } from '../modele/estimation';
 import type { CaracteristiquesHelice, DimensionsHelice, PieceHelice, PieceMoteur, PointPoussee, TableauPoussee } from '../modele/piece';
 import { ECART_MAX_HELICE, NOMBRE_MOTEURS } from '../parametres';
 
+import { chimieDuBuild } from './chimie';
 import { estPositif, sansBruit } from './nombres';
 import { estVol3d, memeProfil } from './profil-helice';
 
@@ -101,14 +102,22 @@ export function tableauRetenu(moteur: PieceMoteur, helice: PieceHelice, s: numbe
   return candidats(moteur, helice.caracteristiques, s).sort(comparer)[0];
 }
 
-/** Poussée maximale d'un build : applique `pousseeMax` à ses pièces et à la valeur saisie. */
+/**
+ * Poussée maximale d'un build : applique `pousseeMax` à ses pièces et à la valeur saisie.
+ * Batterie Li-ion et poussée lue dans un tableau : même chiffre, au mieux « approchee », avec une note (ticket
+ * 041-14b). Les essais sont faits à une tension que la Li-ion ne tient pas à fort courant.
+ */
 export function pousseeMaxDuBuild(build: BuildResolu): Estimation {
-  return pousseeMax(
+  const poussee = pousseeMax(
     pieceDuRole(build, 'moteur'),
     pieceDuRole(build, 'helice'),
     pieceDuRole(build, 'batterie')?.caracteristiques.s,
     build.poussee_saisie_g,
   );
+  const duTableau = poussee.qualite === 'exacte' || poussee.qualite === 'approchee';
+  return duTableau && chimieDuBuild(build) === 'li_ion'
+    ? { ...poussee, qualite: 'approchee', notes: [{ cle: 'cal.poussee.note_li_ion', parametres: {} }] }
+    : poussee;
 }
 
 /**

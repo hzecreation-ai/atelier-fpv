@@ -1,7 +1,7 @@
 # 041-14 — Règles 7 pouces longue distance, dont Li-ion
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
-- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; b et c à faire
+- Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **en revue** (2026-12-26) ; c à faire
 - Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
@@ -146,18 +146,31 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 | `cal.decharge.insuffisante_li_ion` | Ta batterie Li-ion annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). À plein gaz, elle risque de trop chauffer, de s'user plus vite et de perdre beaucoup de tension. Évite les pleins gaz, ou choisis une batterie qui accepte plus de courant, et suis les consignes du fabricant. |
 
 ### Critères d'acceptation (tests)
-- [ ] Type absent ou inconnu : tous les résultats identiques à avant, sur tout le catalogue. `lipo` : seule la remarque LiHV disparaît. `lihv` : rien ne change.
-- [ ] Contrôle 5, 6S, pièce sans S annoncé, de 20 à 27 V : « ok » en lipo (fin de vol 21 V), orange « limite » en Li-ion (18 V). De 18 à 27 V : « ok » pour les deux.
-- [ ] Contrôle 5, 6S, pièce de 18 à 26 V : remarque LiHV pour `lihv` et type absent, aucune pour `lipo` et `li_ion`.
-- [ ] Repli : 6S 8 000 mAh, 1 200 g, hélice de 7 pouces, vol calme : 23,04 min en Li-ion (11,52 à 34,56), 23,68 min sans type.
-- [ ] Li-ion, hélice du tableau : même poussée qu'en lipo, « approchée », `cal.poussee.exacte` et la note. Hélice proche : `cal.poussee.approchee` et la note.
-- [ ] Li-ion, poussée saisie : « saisie », sans note. Repli : « très approximative », sans note.
-- [ ] Li-ion, temps lu dans le tableau : au mieux « approchée », avec la note ; même chose pour `tableau_incertain`, qui reste « très approximative ».
-- [ ] Contrôle 8 : 4 500 mAh à 10C et 4 moteurs de 35 A : orange, `cal.decharge.insuffisante_li_ion`, 45 A contre 140 A. Même batterie sans type : texte actuel.
-- [ ] Aucun texte n'affiche 3,0 V.
-- [ ] `docs/besoins.md` et `docs/catalogue.md` à jour ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
+- [x] Type absent ou inconnu : tous les résultats identiques à avant, sur tout le catalogue. `lipo` : seule la remarque LiHV disparaît. `lihv` : rien ne change.
+- [x] Contrôle 5, 6S, pièce sans S annoncé, de 20 à 27 V : « ok » en lipo (fin de vol 21 V), orange « limite » en Li-ion (18 V). De 18 à 27 V : « ok » pour les deux.
+- [x] Contrôle 5, 6S, pièce de 18 à 26 V : remarque LiHV pour `lihv` et type absent, aucune pour `lipo` et `li_ion`.
+- [x] Repli : 6S 8 000 mAh, 1 200 g, hélice de 7 pouces, vol calme : 23,04 min en Li-ion (11,52 à 34,56), 23,68 min sans type.
+- [x] Li-ion, hélice du tableau : même poussée qu'en lipo, « approchée », `cal.poussee.exacte` et la note. Hélice proche : `cal.poussee.approchee` et la note.
+- [x] Li-ion, poussée saisie : « saisie », sans note. Repli : « très approximative », sans note.
+- [x] Li-ion, temps lu dans le tableau : au mieux « approchée », avec la note ; même chose pour `tableau_incertain`, qui reste « très approximative ».
+- [x] Contrôle 8 : 4 500 mAh à 10C et 4 moteurs de 35 A : orange, `cal.decharge.insuffisante_li_ion`, 45 A contre 140 A. Même batterie sans type : texte actuel.
+- [x] Aucun texte n'affiche 3,0 V.
+- [x] `docs/besoins.md` et `docs/catalogue.md` à jour ; aucun texte en dur ; `npm run verifier` et l'export Android + iOS passent.
 
 **Fichiers** : `src/catalogue/schema.ts`, `src/domaine/parametres.ts`, `calcul/poussee.ts`, `calcul/temps-vol.ts`, `modele/estimation.ts`, `compatibilite/electrique.ts`, `src/i18n/fr.json`, tests.
+
+### Réalisation de la partie b (2026-12-26)
+- Branche `feature/041-14b-type-batterie`. Statut : **en revue**.
+- **Lecture du type** : `src/domaine/calcul/chimie.ts` (nouveau). `chimieDuBuild` rend le type, ou rien s'il est absent ou inconnu ; `tensionsElement` est la seule à lire le tableau `TENSIONS_ELEMENT_V` de `parametres.ts`.
+- **Notes** : champ facultatif `notes` sur l'estimation, celui que le temps de vol avait déjà. **Le 016 doit afficher les notes de la poussée et celles du temps** ; aucun écran n'est touché ici. Poussée/poids passe à « approchée » sans note, pour ne pas la montrer deux fois.
+- **Part utilisable** : 80 % pour tous les types, donc une seule constante (`CAPACITE_UTILISABLE`), pas une valeur par type.
+- **Champ `lihv`** : il n'existe pas, il n'y a que la remarque `cal.elements.lihv`. Rien ne peut donc contredire `chimie` dans les calculs. Seul le nom d'une pièce le pourrait (« LiHV » avec `chimie: lipo`) ; aucune batterie du catalogue n'a encore de type. Proposition pour le 041-16, quand les types seront remplis : un test qui refuse un nom « LiHV » ou « HV » avec un autre type.
+- **Preuve avant/après** : chaque moteur × chaque hélice × un choix de batteries, puis chaque batterie × chaque ESC, FC, VTX et caméra (poussée, poussée/poids, temps, 8 contrôles) : 5 209 776 résultats, identiques à `develop` sans type, avec un type inconnu et avec `lihv` (script non gardé). Avec `lipo`, seul le nombre de remarques LiHV change : 430, puis aucune. Un test gardé refait la comparaison sur chaque pièce du catalogue.
+- **Conséquence des 3,6 V** : le haut « tableau incertain » d'une Li-ion baisse de 2,7 %. Tout près de la limite du 040, une Li-ion peut donc être « approchée » là où une lipo est « très approximative ».
+- **Tests modifiés** : `saisie.test.ts` met `chimie` à part des champs du formulaire, à retirer au 041-14c ; le formulaire garde déjà un type qu'il ne montre pas.
+- Registre et source Molicel : déjà dans `docs/sources.md`.
+- Résultats : types, lint, expo-doctor (20/20), export Android et iOS verts ; 138 suites, 6 110 tests réussis. Neuf contre-épreuves, toutes détectées puis annulées.
+- **Non vérifié sur appareil** : rien de visible tant qu'aucune batterie n'a de type.
 
 ---
 

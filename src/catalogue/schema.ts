@@ -11,6 +11,8 @@
  */
 import { z } from 'zod';
 
+import { CHIMIES_BATTERIE } from '@/domaine/modele/batterie';
+
 const nombrePositif = z.number().positive();
 const texteNonVide = z.string().trim().min(1);
 
@@ -147,6 +149,8 @@ export const schemasCaracteristiques = {
     capacite_mah: nombrePositif.optional(),
     /** Taux de décharge continu annoncé (contrôle 8). */
     c: nombrePositif.optional(),
+    /** Type écrit par le fabricant ; absent s'il ne l'écrit pas, jamais déduit (ticket 041-14b). */
+    chimie: z.enum(CHIMIES_BATTERIE).optional(),
   }),
   camera: z
     .strictObject({ format: formatCamera.optional(), ...plageS, ...plageTension })

@@ -105,6 +105,9 @@ describe('pièce refusée', () => {
     ['camera', { tension_min_v: 25, tension_max_v: 5 }],
     ['vtx', { tension_min_v: 25, tension_max_v: 5 }],
     ['batterie', { capacite_ah: 1.3 }],
+    ['batterie', { chimie: 'nimh' }],
+    ['batterie', { chimie: 'Li-ion' }],
+    ['helice', { chimie: 'lipo' }],
     ['helice', { pales: 1 }],
     ['helice', { profil_3d: false }],
     ['helice', { profil_3d: 'oui' }],
@@ -114,6 +117,10 @@ describe('pièce refusée', () => {
   ])('refuse des caractéristiques de « %s » mal formées : %j', (categorie, caracteristiques) => {
     expect(accepte(pieceMinimale(categorie, { caracteristiques }))).toBe(false);
   });
+});
+
+it.each(['lipo', 'lihv', 'li_ion'])('type de batterie %s : accepté (ticket 041-14b)', (chimie) => {
+  expect(accepte(pieceMinimale('batterie', { caracteristiques: { s: 6, chimie } }))).toBe(true);
 });
 
 it('hélice de vol 3D : acceptée sur la pièce et sur l’hélice d’un essai (ticket 048)', () => {
