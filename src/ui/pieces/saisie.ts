@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { normaliser } from '@/catalogue/chargeur';
 import { CATEGORIES, type CategoriePiece, type PieceCatalogue, schemasCaracteristiques } from '@/catalogue/schema';
 import { estPeuPlausible } from '@/catalogue/verification';
+import { CHIMIES_BATTERIE } from '@/domaine/modele/batterie';
 import type { PieceAjoutee, PiecePrete, Pieces, ValeursPilote } from '@/pieces';
 
 import { CARACTERISTIQUES, champsDeSaisie, type Caracteristique } from '../catalogue/caracteristiques';
@@ -111,6 +112,8 @@ function lireTextes(categorie: CategoriePiece, { saisie }: Caracteristique, text
     }
     case 'case':
       return { valeur: { [saisie.champ]: textes[0] === COCHEE ? true : undefined } };
+    case 'chimie':
+      return { valeur: { chimie: CHIMIES_BATTERIE.find((chimie) => chimie === textes[0]) } };
     case 'plage': {
       const min = nombre(saisie.min, textes[0]);
       const max = nombre(saisie.max, textes[1]);

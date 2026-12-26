@@ -219,7 +219,8 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/type-batterie.test.ts` | exemples du PO (contrôles 5 et 8, repli 7 pouces) ; contrôle 5 près du minimum et du maximum sur l'ESC, le FC, le VTX et le moteur ; trop de tension : même niveau en Li-ion qu'en lipo (remarque I1) ; notes et qualité d'une Li-ion ; type absent, inconnu ou LiHV : résultats identiques sur chaque pièce du catalogue ; lipo : seule la remarque LiHV disparaît ; jamais un « ok » de plus en Li-ion ; textes mot pour mot |
-| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/i18n/textes-compatibilite.test.ts` | complétés : types acceptés et refusés ; type gardé par le formulaire, qui ne le montre pas avant le 041-14c ; message de la Li-ion |
+| `src/catalogue/schema.test.ts`, `src/ui/pieces/saisie.test.ts`, `tests/i18n/textes-compatibilite.test.ts` | complétés : types acceptés et refusés ; type lu, retiré ou gardé par le formulaire (041-14c) ; message de la Li-ion |
+| `tests/ui/type-batterie.test.tsx` | vraie appli (041-14c) : type jamais deviné, choisi, retrouvé après fermeture puis après export et import, retiré ; seulement pour une batterie ; batterie du catalogue corrigée puis rétablie ; résultats, origine, comparaison et alertes selon le type, quad déjà créé inchangé ; alerte de décharge Li-ion entière, à l'écran et à la lecture ; **chaque note du moteur (`cal.*.note_*`) a sa place à l'écran** |
 
 ### Robustesse du moteur (ticket 038, BUG-003)
 | Fichier | Ce qui est vérifié |

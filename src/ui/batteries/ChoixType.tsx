@@ -13,17 +13,22 @@ interface Props {
   /** `null` : « Je ne sais pas ». */
   chimie: ChimieBatterie | null;
   onChange: (chimie: ChimieBatterie | null) => void;
+  /** Présentation de la ligne repliée : voir `RangFerme`. */
+  filet?: boolean;
+  discret?: boolean;
 }
 
 const CHOIX = [...CHIMIES_BATTERIE, null];
 
 /** Type de batterie, donné par le pilote et jamais deviné : un appui ouvre les choix, un second choisit et referme. */
-export function ChoixType({ chimie, onChange }: Props) {
+export function ChoixType({ chimie, onChange, filet, discret }: Props) {
   const { t } = useTranslation();
   const [ouvert, setOuvert] = useState(false);
   const nom = (choix: ChimieBatterie | null) => t(`bat.chimie.${choix ?? 'inconnu'}`);
   const libelle = t('bat.chimie.libelle');
-  if (!ouvert) return <RangFerme libelle={libelle} valeur={nom(chimie)} onPress={() => setOuvert(true)} />;
+  if (!ouvert) {
+    return <RangFerme filet={filet} discret={discret} libelle={libelle} valeur={nom(chimie)} onPress={() => setOuvert(true)} />;
+  }
   return (
     <View style={styles.bloc}>
       <Texte variante="petit" couleur="texte2">

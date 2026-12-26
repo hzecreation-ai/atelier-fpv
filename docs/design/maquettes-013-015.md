@@ -161,6 +161,7 @@ Préfixes : `cat.` catalogue, `perso.` mes pièces, `build.` composition d'un bu
 | `entraxe_mm` | Entraxe de fixation |
 | `plage_s` / `tension` | Batteries acceptées / Alimentation |
 | `s` / `capacite_mah` / `c` | Nombre d'éléments (S) / Capacité / Taux de décharge (C) |
+| `chimie` | Type de batterie |
 
 Pour un moteur, `entraxe_mm` s'affiche avec `cat.champ.entraxe_moteur_mm`.
 

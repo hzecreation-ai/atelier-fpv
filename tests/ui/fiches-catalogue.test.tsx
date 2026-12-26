@@ -85,7 +85,7 @@ describe('données absentes', () => {
     ['helice', ['Diamètre', 'Pas', 'Nombre de pales']],
     ['esc', ['Courant continu par moteur', 'Batteries acceptées', 'Entraxe de fixation']],
     ['fc', ['Batteries acceptées', 'Entraxe de fixation']],
-    ['batterie', ["Nombre d'éléments (S)", 'Capacité', 'Taux de décharge (C)']],
+    ['batterie', ["Nombre d'éléments (S)", 'Capacité', 'Taux de décharge (C)', 'Type de batterie']],
     ['camera', ['Taille de la caméra']],
     ['vtx', ['Alimentation', 'Entraxe de fixation']],
     ['recepteur', []],
@@ -148,6 +148,7 @@ describe('valeurs', () => {
       '6S',
       '1\u202F300\u00A0mAh',
       '160C',
+      MANQUE,
     ]);
     expect(lignes('camera', { tension_min_v: 5 })[1]).toEqual(['Alimentation', insecable('à partir de 5 V')]);
     expect(lignes('fc', { s_min: 1, s_max: 1, roles_integres: ['esc'] })).toEqual([
