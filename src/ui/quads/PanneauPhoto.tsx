@@ -75,7 +75,7 @@ export function PanneauPhoto({ quadId, avecPhoto, onFermer }: Props) {
       } catch (erreur) {
         if (!retrait.encorePossible()) throw erreur;
         // Pas écrit : la photo est toujours là, « Annuler » aussi.
-        return proposerAnnuler(retrait, t('commun.erreur_enregistrement'));
+        return proposerAnnuler(retrait, t('quad.photo.annuler_echec'));
       }
       prevenirQuads();
     };

@@ -1035,6 +1035,7 @@
       "retirer": "Retirer la photo",
       "aide": "L'appli garde sa propre copie, sur ton téléphone. Elle est ajoutée au fichier quand tu fais une sauvegarde.",
       "retiree": "Photo retirée",
+      "annuler_echec": "La photo n'a pas pu être remise. Réessaie.",
       "introuvable": "Photo introuvable",
       "refusee": "L'appli n'a pas accès à l'appareil photo. Tu peux l'autoriser dans les réglages du téléphone, ou choisir une photo déjà prise.",
       "galerie_refusee": "L'appli n'a pas accès à tes photos. Tu peux l'autoriser dans les réglages du téléphone, ou prendre une photo.",

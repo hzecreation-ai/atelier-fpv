@@ -236,7 +236,7 @@ describe('retirer', () => {
       passerDelaiAnnuler();
       jest.spyOn(donnees.depots.quads, 'modifier').mockRejectedValueOnce(new Error('disque plein'));
       await appuyer(commun.annuler);
-      expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+      expect(await screen.findByText(photo.annuler_echec)).toBeTruthy();
       await act(async () => {});
       expect(fichiers()).toHaveLength(1);
       expect(await chemin()).toBeNull();
@@ -247,7 +247,7 @@ describe('retirer', () => {
       await appuyer(commun.annuler);
       await bouton(LECTURE);
       await act(async () => {});
-      expect(visible(commun.erreur_enregistrement)).toBe(false);
+      expect(visible(photo.annuler_echec)).toBe(false);
       expect(await chemin()).toBe(`photos/${fichiers()[0]}`);
     });
 
@@ -264,7 +264,7 @@ describe('retirer', () => {
     it('délai passé sans nouvel appui : plus de fichier', async () => {
       await act(async () => void jest.advanceTimersByTime(6100));
       await waitFor(() => expect(fichiers()).toEqual([]));
-      expect(visible(commun.erreur_enregistrement)).toBe(false);
+      expect(visible(photo.annuler_echec)).toBe(false);
     });
   });
 
