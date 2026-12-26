@@ -1,6 +1,6 @@
 /**
  * Hélice peut-être plus gourmande que celles des essais du moteur (PO, 2026-12-25, BUG-007) : exemples du
- * PO avec les moteurs et hélices du catalogue, puis cas limites de la règle.
+ * PO avec les moteurs et hélices du catalogue, puis cas limites de la règle. Pas inconnu sous 2 pouces : BUG-022.
  */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import { courantPrudent } from '@/domaine/calcul/courant-prudent';
@@ -76,13 +76,28 @@ describe('exemples du PO', () => {
     expect(decharge(60)).toMatchObject({ niveau: 'orange', message: { cle: 'cal.decharge.insuffisante' }, complements: [{ cle: 'cal.esc.source_fiche' }] });
   });
 
-  it('Gemfan 1609-4, pas inconnu, moteur avec essai : le pas est demandé aux contrôles 4 et 8', () => {
-    const b = build('betafpv-0802-champion-2026-28000kv', 'gemfan-1609-4', 1, { esc_a: 40 });
-    for (const nom of ['esc', 'decharge'] as const) {
-      expect(controler(nom, b)).toMatchObject({
-        niveau: 'non_verifie', message: { cle: 'cal.helice.non_comparable', parametres: {} }, manquants: [{ role: 'helice', donnee: 'pas_po', nom: '1609-4' }],
+  // BUG-022 : 9 A à l'essai (3 pales) × 1,2 pour la 4e pale × 1,25 pour le pas inconnu = 13,5 A.
+  it('Gemfan 1609-4, pas inconnu, moteur avec essai : ESC « ok » au courant prudent du plafond, décharge jamais « ok »', () => {
+    const avec = (options: { esc_a?: number; c?: number }) => build('betafpv-0802-champion-2026-28000kv', 'gemfan-1609-4', 1, options);
+    expect(courantPrudent(avec({}), 9)).toEqual({ courant_a: expect.closeTo(13.5, 6), dimensionsManquantes: [], pasSuppose: true });
+
+    expect(controler('esc', avec({ esc_a: 16.2 }))).toMatchObject({ niveau: 'ok', message: { cle: 'cal.esc.ok' }, complements: [{ cle: 'cal.esc.source_fiche' }] });
+    expect(controler('esc', avec({ esc_a: 16.1 }))).toEqual({
+      controle: 'esc', niveau: 'non_verifie', message: { cle: 'cal.esc.non_verifie_helice', parametres: { esc: 16.1, moteur: 9 } }, complements: [], manquants: [],
+    });
+    // La décharge n'a aucune marge : le pas est demandé, quelle que soit la batterie.
+    for (const c of [36, 53.9, 54, 200]) {
+      expect(controler('decharge', avec({ c }))).toEqual({
+        controle: 'decharge', niveau: 'non_verifie', message: { cle: 'cal.helice.non_comparable', parametres: {} }, complements: [],
+        manquants: [{ role: 'helice', donnee: 'pas_po', nom: '1609-4' }],
       });
     }
+    // Pas connu et fort (3,5) : inchangé.
+    expect(controler('decharge', build('betafpv-0802-champion-2026-28000kv', 'gemfan-1636-4', 1, { c: 54 })).niveau).toBe('ok');
+    // Les alertes ne dépendent pas du courant prudent.
+    expect(controler('esc', avec({ esc_a: 8 })).niveau).toBe('rouge');
+    expect(controler('esc', avec({ esc_a: 10 })).niveau).toBe('orange');
+    expect(controler('decharge', avec({ c: 35 })).niveau).toBe('orange');
   });
 });
 
@@ -124,6 +139,51 @@ describe('courant prudent', () => {
     expect(deuxFoisLePas(1.99)).toBeCloseTo(50, 6);
     expect(deuxFoisLePas(2)).toBeCloseTo(80, 6);
     expect(courant([essai(6, { diametre_po: 1.5, pas_po: 2, pales: 3 }, 40)], { diametre_po: 1.5, pas_po: 2.2, pales: 3 })).toBeCloseTo(44, 6);
+  });
+
+  describe('sous 2 pouces, seul le pas inconnu (BUG-022)', () => {
+    const PETITE = { diametre_po: 1.57, pas_po: undefined, pales: 3 };
+    const mesuree = (dimensions: object = {}, a = 40) => essai(6, { diametre_po: 1.57, pas_po: 1.4, pales: 3, ...dimensions }, a);
+
+    it.each<[string, unknown[], number]>([
+      ['mêmes diamètre et pales : le plafond du pas', [mesuree()], 50],
+      ['essai plus grand partout : ne couvre jamais', [mesuree({ diametre_po: 1.9, pas_po: 9, pales: 5 })], 50],
+      ['une pale de plus que l’essai', [mesuree({ pales: 2 })], 60],
+      ['diamètre plus grand que l’essai', [mesuree({ diametre_po: 0.785 })], 400],
+      ['jamais sous la fiche', [mesuree({}, 5)], 10],
+      ['essai le plus fort sans pas : incomparable', [mesuree({ pas_po: undefined }), mesuree({}, 30)], Infinity],
+    ])('%s', (_cas, poussee, attendu) => {
+      expect(courant(poussee, PETITE)).toBeCloseTo(attendu, 6);
+      expect(prudent(poussee, PETITE).dimensionsManquantes).toEqual([]);
+    });
+
+    it.each([undefined, null, 0, -1, Number.NaN])('pas illisible (%s) : même règle', (pas_po) => {
+      expect(prudent([mesuree()], { ...PETITE, pas_po })).toEqual({ courant_a: 50, dimensionsManquantes: [], pasSuppose: true });
+    });
+
+    it('un pas connu n’est jamais plus sévère', () => {
+      const essais = [mesuree(), mesuree({ diametre_po: 1.4, pas_po: 0.6 }, 38)];
+      const inconnu_a = courant(essais, PETITE);
+      for (let pas_po = 0.1; pas_po < 10; pas_po += 0.1) {
+        expect(courant(essais, { ...PETITE, pas_po })).toBeLessThanOrEqual(inconnu_a);
+      }
+    });
+
+    it('pas connu, ou aucun essai : rien n’est supposé', () => {
+      expect(prudent([mesuree()], { ...PETITE, pas_po: 3.5 })).not.toHaveProperty('pasSuppose');
+      expect(prudent(undefined, PETITE)).not.toHaveProperty('pasSuppose');
+      const sansEssai = buildCompatible({ moteur: { poussee: undefined, courant_max_a: 5 }, helice: PETITE });
+      expect(controler('decharge', sansEssai).niveau).toBe('ok');
+    });
+
+    it('2 pouces et plus, diamètre ou pales inconnus, vol 3D : le pas reste demandé', () => {
+      const manquantes = (helice: object, poussee: unknown[] = [mesuree()]) => prudent(poussee, { ...PETITE, ...helice });
+      expect(manquantes({ diametre_po: 1.99 }).dimensionsManquantes).toEqual([]);
+      expect(manquantes({ diametre_po: 2 })).toEqual({ courant_a: Infinity, dimensionsManquantes: ['pas_po'] });
+      expect(manquantes({ diametre_po: undefined }).dimensionsManquantes).toEqual(['diametre_po', 'pas_po']);
+      expect(manquantes({ pales: undefined }).dimensionsManquantes).toEqual(['pas_po', 'pales']);
+      expect(manquantes({ profil_3d: true }, [mesuree({ profil_3d: true })])).toEqual({ courant_a: Infinity, dimensionsManquantes: ['pas_po'] });
+    });
   });
 
   it('dimensions de l’hélice inconnues : les trois avec un essai, les pales seulement sans essai, moteur sans taille', () => {

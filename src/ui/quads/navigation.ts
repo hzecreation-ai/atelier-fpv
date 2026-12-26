@@ -10,6 +10,9 @@ export const lienMontee = (id: string, piece: string) => ({ pathname: '/quad/[id
 /** « Corriger le poids ou le prix ici ». */
 export const lienCorriger = (id: string, piece: string) => ({ pathname: '/quad/[id]/corriger/[piece]', params: { id, piece } }) as const;
 export const lienHistorique = (id: string) => ({ pathname: '/quad/[id]/historique', params: { id } }) as const;
+/** Toutes les batteries associées, puis le choix. */
+export const lienBatteriesQuad = (id: string) => ({ pathname: '/quad/[id]/batteries', params: { id } }) as const;
+export const lienChoisirBatteries = (id: string) => ({ pathname: '/quad/[id]/batteries/choisir', params: { id } }) as const;
 export const lienNotes = (id: string) => ({ pathname: '/quad/[id]/notes', params: { id } }) as const;
 
 const siConnu = <N extends string>(nom: N, valeur?: string) => (valeur === undefined ? {} : { [nom]: valeur }) as { [K in N]?: string };

@@ -99,6 +99,8 @@ export function LigneChoix({ libelle, filet, choisie, mention, onPress }: PropsL
 interface PropsLigneCase extends PropsCommunes {
   /** Seconde ligne, plus discrète. La case passe à gauche : elle se repère mieux dans une longue liste. */
   detail?: string;
+  /** Sous le détail : l'état d'une batterie. */
+  mention?: ReactNode;
   /** Ce que lit le lecteur d'écran, si le libellé seul ne suffit pas. */
   lecture?: string;
   cochee: boolean;
@@ -106,9 +108,9 @@ interface PropsLigneCase extends PropsCommunes {
 }
 
 /** Case à cocher en pleine largeur : plusieurs choix possibles. */
-export function LigneCase({ libelle, detail, lecture = libelle, filet, cochee, onChange }: PropsLigneCase) {
+export function LigneCase({ libelle, detail, mention, lecture = libelle, filet, cochee, onChange }: PropsLigneCase) {
   const styles = useStyles(STYLES);
-  const laCase = <View style={[styles.case, cochee && styles.caseCochee]}>{cochee && <Icone nom="check" couleur="fond" />}</View>;
+  const laCase = <View style={[styles.case, cochee && styles.caseCochee]}>{cochee && <Icone nom="check" couleur="surAccent" />}</View>;
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -130,6 +132,7 @@ export function LigneCase({ libelle, detail, lecture = libelle, filet, cochee, o
             <Texte variante="petit" couleur="texte2">
               {detail}
             </Texte>
+            {mention}
           </View>
         </>
       )}
@@ -175,6 +178,6 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       borderColor: couleurs.bordure,
       borderRadius: CASE.rayon,
     },
-    caseCochee: { backgroundColor: couleurs.texte, borderColor: couleurs.texte },
+    caseCochee: { backgroundColor: couleurs.accent, borderColor: couleurs.accent },
   }),
 );

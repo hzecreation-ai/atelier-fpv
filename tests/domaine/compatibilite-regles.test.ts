@@ -1,7 +1,7 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
  * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7)
- * et des BUG-008, BUG-007 et BUG-023, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
+ * et des BUG-008, BUG-007, BUG-023 et BUG-022, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
  * en centièmes d'ampère, de volt et de pouce, en entiers sauf le courant prudent. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
 import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from '@/domaine/compatibilite/electrique';
@@ -156,7 +156,7 @@ function tailleAttendue(t: Tirage): 'sans_taille' | 'grande' | 'incomparable' | 
 }
 
 /** Courant à accepter en plus de la fiche (BUG-007), ou la raison de ne pas s'y fier. */
-function prudentAttendu(t: Tirage, fiche: number): number | 'incomparable' | 'grande' | 'sans_taille' {
+function prudentAttendu(t: Tirage, fiche: number, marge: boolean): number | 'incomparable' | 'grande' | 'sans_taille' {
   const retenus = t.essais.flatMap((e) => {
     const a = Math.max(0, ...e.points.map((p) => p.a ?? 0));
     return e.s && t.s && e.s >= t.s && a ? [{ ...dimensions(t, e.helice), a: (a * t.s) / e.s }] : [];
@@ -165,12 +165,13 @@ function prudentAttendu(t: Tirage, fiche: number): number | 'incomparable' | 'gr
     const taille = tailleAttendue(t);
     return taille === 'convient' ? fiche : taille; // 3 pales : la fiche suffit
   }
-  if (!t.pasConnu) return 'incomparable';
-  if (retenus.some((e) => e.diametre >= t.helice && (e.pas ?? 0) >= 360 && e.pales >= 3)) return fiche;
+  // BUG-022 : sous 2 pouces, à l'ESC seulement, le pas inconnu compte pour le pire cas, et aucun essai ne couvre l'hélice.
+  if (!t.pasConnu && (!marge || t.helice >= 200)) return 'incomparable';
+  if (t.pasConnu && retenus.some((e) => e.diametre >= t.helice && (e.pas ?? 0) >= 360 && e.pales >= 3)) return fiche;
   const plusFort = Math.max(...retenus.map((e) => e.a));
   return Math.max(fiche, ...retenus.filter((e) => plusFort - e.a < 1e-3).map((e) => {
     if (!e.pas) return Infinity;
-    const pas = t.helice < 200 ? Math.min(1.25, 360 / e.pas) : 360 / e.pas;
+    const pas = !t.pasConnu ? 1.25 : t.helice < 200 ? Math.min(1.25, 360 / e.pas) : 360 / e.pas;
     return e.a * (e.pales === 2 ? 1.2 : 1) * Math.max(1, (t.helice / e.diametre) ** 3) * Math.max(1, pas);
   }));
 }
@@ -203,23 +204,23 @@ function attendu(t: Tirage): Record<string, string> {
     if (!seule) return alerte ? [niveau, source, 'alerte'].filter(Boolean).join(' ') : 'non_verifie';
     return [niveau, ...(source && niveau !== 'non_verifie' ? [source] : [])].join(' ');
   };
-  const selonCourant = (juger: (a: number) => Niveau) => {
+  const selonCourant = (juger: (a: number) => Niveau, marge: boolean) => {
     if (!courant) return 'non_verifie';
     const niveau = juger(courant.a);
     if (niveau !== 'ok') return rendre(niveau, courant.source === 'tableau' ? undefined : courant.source);
     if (!courant.sur || !seule) return 'non_verifie';
     if (courant.source === 'tableau') return 'ok';
-    const prudent = prudentAttendu(t, courant.a);
+    const prudent = prudentAttendu(t, courant.a, marge);
     if (prudent === 'sans_taille') return 'ok sans_taille';
     if (typeof prudent === 'string') return `non_verifie ${prudent}`;
     return juger(prudent - 1e-3) === 'ok' ? 'ok fiche' : 'non_verifie helice';
   };
   const repere = t.diametreConnu && REPERES[`${t.helice}-${t.s}`];
   return {
-    esc: selonCourant((a) => (t.esc_a < a ? 'rouge' : 10 * t.esc_a < 12 * a ? 'orange' : 'ok')),
+    esc: selonCourant((a) => (t.esc_a < a ? 'rouge' : 10 * t.esc_a < 12 * a ? 'orange' : 'ok'), true),
     elements: rendre(elementsAttendus(t, seule)),
     kv: rendre(!repere ? 'non_verifie' : t.kv > repere[1] ? 'rouge' : t.kv > repere[0] ? 'orange' : 'ok'),
-    decharge: seule ? selonCourant((a) => ((t.mah * t.c) / 10 >= 4 * a ? 'ok' : 'orange')) : 'non_verifie',
+    decharge: seule ? selonCourant((a) => ((t.mah * t.c) / 10 >= 4 * a ? 'ok' : 'orange'), false) : 'non_verifie',
   };
 }
 
