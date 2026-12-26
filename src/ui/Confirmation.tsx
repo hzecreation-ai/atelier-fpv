@@ -22,9 +22,9 @@ interface Message {
   ouvertLe: number;
 }
 
-const Contexte = createContext<(texte: string, annuler: Annulation) => void>(() => {});
+const Contexte = createContext<(texte: string, annuler?: Annulation) => void>(() => {});
 
-/** `confirmer(texte, annuler)` : dit ce qui vient d'être fait, avec « Annuler » pendant 6 s (identite.md §3.5). */
+/** `confirmer(texte, annuler)` : dit ce qui vient d'être fait pendant 6 s, avec « Annuler » si c'est possible (identite.md §3.5). */
 export const useConfirmation = () => use(Contexte);
 
 const ContextePied = createContext<(hauteur: number) => void>(() => {});
@@ -37,7 +37,7 @@ export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [message, setMessage] = useState<Message | null>(null);
   const [hauteurPied, setHauteurPied] = useState(0);
-  const confirmer = useCallback((texte: string, annuler: Annulation) => {
+  const confirmer = useCallback((texte: string, annuler?: Annulation) => {
     setMessage({ texte, annuler, ouvertLe: Date.now() });
   }, []);
 
@@ -148,6 +148,8 @@ const STYLES = stylesParApparence(({ couleurs }) =>
       flexDirection: 'row',
       flexWrap: 'wrap',
       alignItems: 'center',
+      // Sans « Annuler », le texte seul est moins haut que la bande.
+      alignContent: 'center',
       justifyContent: 'space-between',
       columnGap: ESPACES.esp2,
       padding: ESPACES.esp1,
