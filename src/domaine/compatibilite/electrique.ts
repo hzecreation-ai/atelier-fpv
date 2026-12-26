@@ -38,14 +38,14 @@ import {
 import { enMm, enPouces, tailleHelice_mm } from './taille-helice';
 
 /**
- * Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). Un « ok » dit aussi
- * que la taille d'hélice prévue pour le moteur est inconnue (PO, BUG-023).
+ * Prévient quand le courant du moteur ne vient pas d'une mesure avec l'hélice du build (H3). Un « ok », ou
+ * le palier de la décharge (062), dit aussi que la taille d'hélice prévue pour le moteur est inconnue (PO, BUG-023).
  */
 function sourceCourant(build: BuildResolu, { source, courant_a }: CourantMaxMoteur, niveau: Niveau): MessageControle[] {
   if (source === 'tableau') {
     return [];
   }
-  if (source === 'fiche' && niveau === 'ok' && courantPrudent(build, courant_a).moteurSansTaille) {
+  if (source === 'fiche' && (niveau === 'ok' || niveau === 'non_verifie') && courantPrudent(build, courant_a).moteurSansTaille) {
     return [message('cal.esc.source_fiche_sans_taille')];
   }
   return [message(source === 'fiche' ? 'cal.esc.source_fiche' : 'cal.esc.source_partielle')];

@@ -99,9 +99,10 @@ describe('courant trop peu sûr pour un « ok » : l’orange reste à 159 A', (
   });
 });
 
-it('remarque sur le courant : la même que pour l’orange', () => {
+it('remarque sur le courant : taille inconnue du moteur dite comme pour un « ok », pas en orange', () => {
   const cles = (build: BuildResolu) => controlerDecharge(build).complements?.map((c) => c.cle);
-  expect(cles(avec(159, { moteur: FICHE }))).toEqual(['cal.esc.source_fiche']);
+  for (const a of [160, 159]) expect(cles(avec(a, { moteur: FICHE }))).toEqual(['cal.esc.source_fiche_sans_taille']);
+  expect(cles(avec(127, { moteur: FICHE }))).toEqual(['cal.esc.source_fiche']);
   expect(cles(avecTailles(avec(159, { moteur: FICHE }), { moteur: ['5po'] }))).toEqual(['cal.esc.source_fiche']);
 });
 

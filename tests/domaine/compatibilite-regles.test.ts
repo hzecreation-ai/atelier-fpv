@@ -220,7 +220,7 @@ function attendu(t: Tirage): Record<string, string> {
     const avec = (pourcent: number) => selonCourant((a) => (10 * t.mah * t.c >= 4 * pourcent * a ? 'ok' : 'orange'), false);
     const [plein, proche] = [avec(100), avec(80)];
     const palier = plein.startsWith('orange') && proche.startsWith('ok') && t.diametreConnu && t.helice >= 200;
-    return palier ? proche.replace('sans_taille', 'fiche').replace('ok', 'non_verifie proche') : plein;
+    return palier ? proche.replace('ok', 'non_verifie proche') : plein;
   };
   const repere = t.diametreConnu && REPERES[`${t.helice}-${t.s}`];
   return {
@@ -255,7 +255,7 @@ it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règl
   }
   // Le tirage doit atteindre tous les cas, sinon l'accord ne prouve rien.
   const manquantes = ['rouge', 'orange'].flatMap((n) => ['', ' fiche', ' partielle', ' alerte', ' fiche alerte', ' partielle alerte'].map((c) => `esc ${n}${c}`))
-    .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'esc ok sans_taille', 'decharge ok sans_taille', 'esc non_verifie grande', 'decharge non_verifie grande', 'esc non_verifie helice', 'esc non_verifie incomparable', 'decharge non_verifie helice', 'decharge non_verifie incomparable', 'decharge orange partielle', 'decharge orange fiche', 'decharge non_verifie proche', 'decharge non_verifie proche fiche', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv rouge alerte', 'kv orange alerte')
+    .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'esc ok sans_taille', 'decharge ok sans_taille', 'esc non_verifie grande', 'decharge non_verifie grande', 'esc non_verifie helice', 'esc non_verifie incomparable', 'decharge non_verifie helice', 'decharge non_verifie incomparable', 'decharge orange partielle', 'decharge orange fiche', 'decharge non_verifie proche', 'decharge non_verifie proche fiche', 'decharge non_verifie proche sans_taille', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv rouge alerte', 'kv orange alerte')
     .filter((cas) => (vus.get(cas) ?? 0) < 50);
   expect(manquantes).toEqual([]);
 });

@@ -78,7 +78,7 @@ Seuil dans `parametres.ts`. Pas de nouveau niveau ni de nouvelle couleur.
 |---|---|
 | `cal.decharge.proche` (nouveau) | Contrôle non vérifié : ta batterie annonce environ {{batterie_a, number}} A ({{capacite_mah, number}} mAh × {{c, number}}C), un peu moins que le courant maximal estimé des {{nombre}} moteurs ({{moteurs_a, number}} A). L'écart est trop petit pour trancher : ces chiffres sont approchés, et le C annoncé est souvent optimiste. Évite les longs pleins gaz. Si ta batterie chauffe plus que d'habitude, choisis-en une avec plus de capacité ou un C plus élevé. Si elle gonfle, ne la recharge plus. |
 
-- Toujours affiché en entier, comme `cal.decharge.insuffisante` : c'est la sécurité de la batterie. Les remarques sur la source du courant restent.
+- Toujours affiché en entier, comme `cal.decharge.insuffisante` : c'est la sécurité de la batterie. Les remarques sur la source du courant restent ; moteur sans taille annoncée : `cal.esc.source_fiche_sans_taille`, comme avec un OK (chef de projet, 2026-12-26).
 - **Aucun texte existant ne change**, ni au §6.6 des besoins ni ailleurs. Le nouveau texte parle de gonflement : l'ajouter au tableau du §6.6 et au test qui le compare.
 
 ### Critères
@@ -99,7 +99,7 @@ La fiche ne contrôle rien (020), et rien ne le dit. Le porteur a cru le problè
 
 | Clé | Texte |
 |---|---|
-| `quad.pieces.sans_controle` (nouveau) | La compatibilité n'est pas contrôlée sur cette fiche. Une alerte vue dans ton build compte toujours. |
+| `quad.pieces.sans_controle` (nouveau) | La compatibilité de ces pièces n'est pas contrôlée ici. Une alerte vue dans un build compte toujours, sauf si tu as changé la pièce en cause. |
 
 - **Pas de lien vers le build** : il a pu changer ou être supprimé, et ses alertes ne seraient plus celles du quad.
 - Le contrôle du nombre d'éléments des batteries du quad (029) garde son propre texte.
@@ -178,7 +178,7 @@ Moteur XING2 2207 1855KV, hélice MCK 51466, batterie R-Line V3 6S 1050 mAh 120C
 - Non lancés : `expo-doctor` et export Android + iOS (aucune dépendance changée).
 
 ### Points d'attention pour la revue
-- **Moteur du pilote, sans taille annoncée** : sous le palier, la remarque reste celle de l'orange (`cal.esc.source_fiche`). La mise en garde sur une hélice trop grande ne sort qu'avec un OK. Choix fait d'après « les remarques restent » ; à confirmer par le PO.
+- **Moteur du pilote, sans taille annoncée** : sous le palier, la remarque reste celle de l'orange (`cal.esc.source_fiche`). La mise en garde sur une hélice trop grande ne sort qu'avec un OK. **Changé ensuite** : voir « Corrections après la revue ».
 - À 320 police × 2, le nouveau texte prend plus d'un écran de haut. Il reste entier, comme demandé.
 
 ## Revue + QA (2026-12-26)
@@ -218,3 +218,11 @@ Moteur XING2 2207 1855KV, hélice MCK 51466, batterie R-Line V3 6S 1050 mAh 120C
 - Domaine, textes, outillage et sauvegarde ciblés : 2 594 verts. Types, lint, `expo-doctor` (20 sur 20), export Android et iOS : verts. Suite complète non relancée.
 - Ajouté : `tests/domaine/decharge-palier-revue.test.ts`, 50 tests. Les deux fichiers du palier manquaient dans `docs/tests.md` : ajoutés.
 - Contre-épreuve, 8 défauts, tous détectés : refus ignoré, hélice ignorée, Li-ion admise, « proche » rendu OK, seuil à 79 %, borne stricte, phrase retirée, texte replié. Code remis, `git diff` vide.
+
+## Corrections après la revue (2026-12-26)
+Les deux points « Important » sont **tranchés par le chef de projet le 2026-12-26**. **Non vérifié sur appareil.**
+
+1. `quad.pieces.sans_controle` prend le texte proposé par la revue, dans `fr.json`, le tableau de cette fiche et la maquette 020.
+2. Moteur saisi par le pilote sans taille annoncée : le palier garde `cal.esc.source_fiche_sans_taille`, comme un OK. L'orange garde `cal.esc.source_fiche`.
+
+Vérifications : tests ciblés 2 434 verts, types et lint verts ; suite complète non relancée. Contre-épreuve : remarque retirée du palier, remarque mise aussi à l'orange, texte écourté ; un test échoue à chaque fois. Captures de la fiche dans un navigateur, avec et sans pièce illisible, nuit et terrain, 412 et 320 police × 2 : phrase entière, rien de coupé.
