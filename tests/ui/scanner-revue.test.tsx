@@ -265,6 +265,32 @@ describe('un geste, un cycle', () => {
   });
 });
 
+it('lecteur d’écran : « Annuler » sans effet la première seconde, toujours là, puis il retire le cycle', async () => {
+  jest.spyOn(AccessibilityInfo, 'isScreenReaderEnabled').mockResolvedValue(true);
+  const id = await creer();
+  await ouvrirEcran(`/batteries/${id}`);
+  await appuyer(PLUS);
+  await screen.findByText(/^Cycle 1 noté/);
+  passer(900);
+  await appuyer(commun.annuler);
+  await laisserFaire();
+  expect(await cycles(id)).toBe(1);
+  passer(100);
+  await appuyer(commun.annuler);
+  await screen.findByText(fiche.cycle_retire);
+  expect(await cycles(id)).toBe(0);
+});
+
+it('liste : le menu et « Scanner » ensemble, le menu fermé rend « Scanner »', async () => {
+  await creer();
+  await lancerAppli();
+  await appuyer(bat.liste['menu.a11y']);
+  await bouton(bat.planche.titre);
+  await appuyer(commun.annuler);
+  await appuyer(bat.liste.scanner);
+  await waitFor(() => expect(mockCameras.size).toBe(1));
+});
+
 describe('sorties de la fiche', () => {
   const saisir = async (minutes: string) => {
     const id = await creer();
@@ -284,6 +310,14 @@ describe('sorties de la fiche', () => {
     await fireEvent.changeText(screen.getByLabelText(MINUTES), '');
     await appuyer(bat.liste.titre);
     expect(await screen.findByText(bat.avertissement.general)).toBeTruthy();
+  });
+
+  it('valeur refusée, puis « +1 cycle » : seule la confirmation en parle, pas une seconde annonce', async () => {
+    const id = await saisir('0');
+    await appuyer(PLUS);
+    await screen.findByText(/^Cycle 2 noté/);
+    expect(await cycles(id)).toBe(2);
+    expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalledWith(fiche['duree.erreur']);
   });
 
   it('base en panne : vider le champ suffit pour partir', async () => {

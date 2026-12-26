@@ -165,3 +165,24 @@ Trouvé en corrigeant le point 7 : « 4 » minutes s'enregistrait en passant aux
 ### À savoir pour la revue
 - Le délai sur « Annuler » ne vaut que pour « Cycle noté ». Les autres écrans gardent un « Annuler » immédiat.
 - « Passer en Retirée » avec une valeur refusée : elle est perdue sans message, faute de texte. À trancher par le PO.
+
+## Revue + QA (2026-12-26), seconde passe sur 79f44cc
+
+**Aucun défaut bloquant ni important.** Verdict final à donner sur la version suivante, avec la suite complète et l'export, pas encore lancés. **Non vérifié sur appareil.**
+
+### Vérifié
+- Les défauts de la première passe sont corrigés et les réponses 6, 7 et 9 du PO suivies ; textes mot pour mot.
+- Réunion avec le 025 et le 041-19 relue : une seule coupure du numéro, menu et « Scanner » ensemble, code de l'étiquette gardé. Une étiquette ne crée jamais une série : nombre fixé à 1.
+- Batterie créée depuis une étiquette inconnue : la planche réimprime le même code, qui ouvre sa fiche.
+- « Annuler » avec un lecteur d'écran : sans effet à 0,9 s, bon à 1 s. Immédiat sur les autres écrans.
+- Liste avec menu et « Scanner », captures web à 412 et à 320 × 640 police × 2, nuit et terrain, menu ouvert et liste vide : rien de coupé, zones d'au moins 48. Seuls « Batteries » et « Atelier » de la barre d'onglets le sont en police × 2, déjà connu et propre au navigateur (fiche 015). Dix planches v2 du développeur regardées aussi.
+- Suites liées au ticket : 20 suites, 791 tests verts, puis 4 tests de revue ajoutés ; types, lint et expo-doctor (20/20) sans erreur.
+
+### Contre-épreuves
+Onze règles cassées, onze détectées : un seul scanner, caméra au premier plan, délai d'« Annuler », pas de délai ailleurs, durée refusée effacée, « +1 » non bloqué, annonce unique, curseur du lecteur d'écran, coupure du numéro, code de l'étiquette, menu de la liste. L'annonce unique n'était couverte par aucun test ; il est ajouté.
+
+### Remarque mineure
+- État changé ailleurs pendant que la fiche est ouverte, avec une valeur refusée encore tapée : « +1 cycle » recharge la fiche sans dire que la valeur est perdue. Vu à la lecture, non testé, très improbable ; ne retient pas le ticket.
+
+### Non vérifié
+Appareil réel : caméra, lampe, vibration, ordre des paroles de TalkBack, gants, soleil. iPhone : rien.
