@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26 pendant le BUG-021. Règle à préciser : BUG-007.
 - Gravité : mineure. **Priorité basse.** Un « non vérifié » de trop, jamais un faux « ok ».
 - Dépend de : BUG-023, à faire avant : les deux touchent le courant prudent.
-- Statut : en revue (branche `fix/BUG-022-pas-inconnu`)
+- Statut : revue + QA verte, à fusionner (branche `fix/BUG-022-pas-inconnu`)
 
 ## Constat
 Hélice dont le pas manque, courant du moteur pris sur la fiche :
@@ -127,3 +127,27 @@ Faite avant la décision du PO : ce qu'elle dit des « ok » de décharge ne vau
 **Suite** : nouveaux « ok » montrés au PO, qui a gardé l'ESC et refusé la décharge. Le changement est à revoir.
 
 **Non vérifié** : essai sur appareil ; aucun courant mesuré avec une 1609-4.
+
+## Revue + QA, contrôle final (2026-12-26)
+Porte sur le changement fait après la décision du PO. `develop` réuni jusqu'à la PR 052.
+
+**Verdict : vert.** Aucun défaut bloquant ni important.
+
+**Vérifié**
+- **Décharge** : Gemfan 1609-4 sur 229 moteurs × 236 batteries, 54 044 réponses identiques à `develop`, textes et `manquants` compris. Les « ok » qui restent viennent des moteurs sans essai, inchangés.
+- **ESC** : 17 876 nouveaux « ok » de 1S à 6S, dont 12 665 en 1S, 2S, 4S et 6S, et 3 440 textes changés. Pire cas recalculé à part : tous gardent au moins 20 %.
+- **Les 196 autres hélices** : courant prudent identique à `develop` pour les 229 moteurs, de 1S à 6S. Réponses des contrôles 4 et 8 identiques sur un échantillon de cartes et de batteries, pas sur toutes.
+- **Cas limites** : pas et pales inconnus, les deux sont cités ; pas et diamètre, aussi ; 2 pouces pile, pas demandé aux deux contrôles ; vol 3D, plusieurs batteries et courant du moteur incertain, une autre raison passe avant ; moteur sans essai, orange et rouge inchangés.
+- **Test adapté** : plus sévère qu'avant sur la 1609-4. Il refuse tout « ok » et exige le texte et le pas cité.
+- **Documentation** : besoins, sources, ticket 055 et découpage conformes à la décision du PO et au code.
+- Suite complète : 217 suites, 8 611 tests verts. Types, lint, expo-doctor (20/20) et construction verts.
+
+**Ajouté** : 7 tests de cas limites aux deux contrôles, dans `tests/domaine/pas-inconnu-revue.test.ts`.
+
+**Contre-épreuves** (code remis ensuite) : sept erreurs, sept échecs. Pas supposé accepté à la décharge, refusé à l'ESC, jamais signalé, toujours signalé ; 2 pouces inclus ; pales inconnues acceptées ; mauvaise dimension citée. Une huitième, retirer « au moins un essai » de `pirePas`, ne fait rien échouer : elle ne change aucun résultat, le code sort avant de s'en servir.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur, accepté | Essai le plus fort sans pas : `non_verifie_helice` au lieu de `non_comparable` à l'ESC. Le niveau reste « non vérifié », et aucun moteur du catalogue n'est concerné. |
+
+**Non vérifié** : essai sur appareil ; aucun courant mesuré avec une 1609-4 ; effet réel du pas, question au pilote expérimenté avant la publication.
