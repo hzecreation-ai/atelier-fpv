@@ -387,7 +387,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-helices-fil-court-050.test.ts` | T5143S et ses 17 essais ; rapport et courant calculés à la main ; essai le plus faible retenu entre hélices de mêmes dimensions ; six moteurs pesés avec des fils courts : valeurs, réserve, données volontairement absentes ; Wasp Major V2 sans essai ni courant ; aucun moteur avec deux tensions calculées l'une d'après l'autre ; Datura en 5 pouces 4S : KV rouge ; texte exact de la réserve, poids total |
-| `tests/domaine/essais-calcules.test.ts` | aucun essai calculé à partir d'un autre : un seul rapport en poussée et en courant, arrondi compris, entre tableaux, entre deux moteurs (tableaux courts réunis) ou entre deux tensions ; éprouvé sur les cas refusés (F2203.5 3550KV, Wasp Major, Supernova et Vanover) |
+| `tests/domaine/essais-calcules.test.ts` | aucun essai calculé à partir d'un autre : un seul rapport en poussée et en courant, arrondi compris, entre tableaux, entre deux moteurs (tableaux courts réunis) ou entre deux tensions ; éprouvé sur les cas refusés (F2203.5 3550KV, Wasp Major, Supernova et Vanover) ; sept GTS V3 sans essai, trois sans courant maximal, ESC rouge avec une carte de 12 A (BUG-021) |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
