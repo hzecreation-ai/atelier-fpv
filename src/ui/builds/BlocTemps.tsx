@@ -26,6 +26,7 @@ export function BlocTemps({ affichage, style, onChangeStyle }: Props) {
   const choixStyle = (
     <ControleSegmente
       choix={STYLES_VOL.map((valeur) => ({ valeur, texte: t(`cal.style_vol.${valeur}`) }))}
+      libelle={t('cal.style_vol.a11y')}
       valeur={style}
       onChangeValeur={onChangeStyle}
     />

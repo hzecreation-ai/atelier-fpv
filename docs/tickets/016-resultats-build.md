@@ -52,7 +52,7 @@ Ceux du §6 de la maquette, mot pour mot. `cal.temps_vol.tableau_incertain` chan
 - [x] `ne_vole_pas`, `au_dela_tableau`, `non_calculable`, `plusieurs_batteries`, `style_manquant`, `correction_invalide` : le texte seul à la place du temps, sans « Donnée manquante » ni « Il manque : ». `courant_inconnu` : le texte, puis la donnée citée.
 - [x] Build vide : `cal.vide`, ni groupe ni graduation. Une pièce manquante est citée une seule fois.
 - [x] Récepteur absent : cité sous le poids, sans dépliage.
-- [x] Aucun prix : `cal.prix.manquant` et `cal.prix.aide`. Un prix manquant : `cal.prix.sans_prix`.
+- [x] Aucun prix, build complet : `cal.prix.manquant` et `cal.prix.aide`. Un prix manquant : `cal.prix.sans_prix`.
 - [x] Poussée inconnue : « Saisir la poussée ». 1650 saisi : « Soit 6 600 g pour les 4 moteurs. » avant validation, puis « estimation d'après ta saisie ».
 - [x] Tableau à 1 685 g : 3 370 sans avertissement, 3 371 avec. Sans tableau, build de 700 g : 2 625 sans, 2 626 avec. Dans tous les cas, « Utiliser cette poussée » enregistre.
 - [x] Vide, 0 ou « abc » : champ en erreur, rien d'enregistré.
@@ -64,6 +64,9 @@ Ceux du §6 de la maquette, mot pour mot. `cal.temps_vol.tableau_incertain` chan
 - [x] Build vide, ou avec un châssis seul : aucune saisie de poussée proposée.
 - [x] Moteur sans tableau, sans hélice ni batterie : « Saisir la poussée » est proposé, et la valeur est retrouvée à la réouverture.
 - [x] Poussée saisie puis moteur retiré, avec un châssis dans le build : la valeur reste, et peut être retirée.
+- [x] Pièce introuvable : « caméra : pièce introuvable », sans deuxième phrase, une seule fois, avec « Choisir les pièces ». Dans la liste des pièces : « Pièce introuvable. Choisis-en une autre. » Rôle vide : « pièce non choisie ».
+- [x] Le groupe des trois styles se nomme « Style de vol », même sans style choisi.
+- [x] Moteur avec tableau, puis hélice que le tableau ne couvre pas : « Saisir la poussée » apparaît.
 - [x] Aucun texte en dur ; zones tactiles ≥ 48 × 48 ; `npm run verifier` et l'export Android + iOS passent.
 
 ### Vérifiés sur le Galaxy S25 Ultra, avant la PR
@@ -71,6 +74,8 @@ Ceux du §6 de la maquette, mot pour mot. `cal.temps_vol.tableau_incertain` chan
 - [ ] La phrase de sécurité se lit sans dépliage, police normale et au maximum, nuit et terrain.
 - [ ] Saisir une poussée : clavier numérique, total et bouton visibles clavier ouvert.
 - [ ] Rapport lisible en plein soleil, en mode terrain.
+- [ ] TalkBack : « Style de vol » est annoncé avec les trois choix.
+- [ ] Police au maximum : le champ de la poussée reste lisible, unité « g » comprise.
 - [ ] Captures nuit et terrain jointes pour le porteur : résultats complets, donnée manquante, poussée à vérifier, explications.
 
 ## Technique
@@ -93,26 +98,26 @@ Enregistrement du contexte d'une poussée (046), alertes (017), comparaison (018
 ### Fichiers
 - Écrans : `app/build/[id]/` (`resultats`, `origine`, `poussee`, `index`, `_layout`).
 - Interface : `src/ui/builds/` (`resultats.ts` prépare l'affichage ; `BlocRapport`, `BlocTemps`, `BlocTotal`, `Graduation`, `Manques`, `ResumeBuild`).
-- Partagés touchés : `ControleSegmente` (aucun choix possible), `nombres.ts`, `pieces/saisie.ts` (export), `jetons.ts`, `parametres.ts`, `fr.json`.
+- Partagés touchés : `ControleSegmente` (aucun choix possible, nom du groupe), `nombres.ts`, `pieces/saisie.ts` (export), `jetons.ts`, `parametres.ts`, `fr.json`.
 - Tests : `src/ui/builds/resultats.test.ts`, `src/domaine/calcul/poussee-douteuse.test.ts`, `tests/ui/resultats.test.tsx`, `tests/ui/bloc-temps.test.tsx`, `tests/i18n/textes-resultats.test.ts`.
 
 ### Comment tester
 `npm run verifier`, puis dans l'appli : composer un build, changer la batterie, « Voir les résultats », changer le style. Avec un moteur sans tableau (XING2 2306 1755KV), saisir 1650, puis changer l'hélice.
 
-Résultat : 120 suites, 5 154 tests réussis ; types, lint, expo-doctor (20/20) et export Android + iOS verts. Pas de contre-épreuve faite.
+Résultat, réponses du PO comprises : 120 suites, 5 157 tests réussis ; types et lint verts. Expo-doctor (20/20) et export Android + iOS verts avant ces réponses, pas relancés depuis. Pas de contre-épreuve faite.
 
-### Choix faits et questions au PO
+### Réponses du PO (2026-12-26)
 
-| Sujet | Choix fait, à confirmer |
+| Sujet | Décision |
 |---|---|
-| Pièce introuvable | texte existant : « caméra : pièce introuvable. Choisis-en une autre. » Proposition plus courte : « caméra : pièce introuvable » |
-| Moteur sans tableau et hélice ou batterie absente | « Saisir la poussée » en second bouton, sous « Choisir les pièces » |
-| Moteur avec tableau et hélice ou batterie absente | la saisie n'est pas proposée |
-| Prix d'un build incomplet, sans aucun prix | « Donnée manquante » seul, comme la maquette |
-| Temps de moins d'une seconde | texte `non_calculable`, jamais « 0 s » |
-| Choix du style | montré seulement avec un temps, ou s'il manque |
-| Lecteur d'écran | le groupe des trois styles n'a pas de nom. Proposition : « Style de vol » |
-| Menu « … » de la maquette sur cet écran | pas fait : la fiche n'en parle pas |
+| Pièce introuvable | texte court : `cal.manquant.piece_introuvable`. Le texte long reste dans la liste des pièces |
+| Lecteur d'écran | le groupe des trois styles s'appelle « Style de vol » (`cal.style_vol.a11y`) |
+| Moteur sans tableau et hélice ou batterie absente | accepté : « Saisir la poussée » en second bouton, sous « Choisir les pièces » |
+| Moteur avec tableau et hélice ou batterie absente | accepté : la saisie n'est pas proposée ; elle l'est si le tableau ne couvre pas l'hélice choisie |
+| Prix d'un build incomplet, sans aucun prix | accepté : « Donnée manquante » seul |
+| Temps de moins d'une seconde | accepté : texte `non_calculable`, jamais « 0 s » |
+| Choix du style | accepté : montré seulement avec un temps, ou s'il manque |
+| Menu « … » | supprimé de cet écran, il est sur la liste des pièces. **À signaler au porteur avec les captures** : la maquette validée le montrait, et la planche `maquettes-016-018.html` le montre encore |
 
 ### Points d'attention pour la revue
 - `alerte` est lue avant `qualite` : `afficherTemps` dans `resultats.ts`.

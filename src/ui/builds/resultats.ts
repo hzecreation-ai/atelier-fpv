@@ -103,11 +103,9 @@ export const texteExplication = (t: TFunction, explication: Explication) => inse
 
 /** « moteurs « XING2 2306 » : poids », « batterie : pièce non choisie ». */
 export function texteManque(t: TFunction, { role, donnee, nom, introuvable }: Manque): string {
-  // Texte de la liste des pièces, sans sa majuscule : il suit un deux-points.
-  const perdue = t('build.piece.introuvable');
   const textes = {
     role: t(`cal.role.${role}`),
-    donnee: introuvable ? perdue.charAt(0).toLocaleLowerCase() + perdue.slice(1) : t(`cal.manquant.${donnee}`),
+    donnee: t(`cal.manquant.${introuvable ? 'piece_introuvable' : donnee}`),
   };
   return nom ? t('cal.manquant.ligne_nom', { ...textes, nom }) : t('cal.manquant.ligne', textes);
 }
