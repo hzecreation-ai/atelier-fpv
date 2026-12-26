@@ -158,11 +158,11 @@ it('deux batteries scannées à la suite, la première déjà ouverte dessous : 
   await scanner(CODES[0], a);
   await scanner(CODES[1], b);
   jest.setSystemTime(Date.now() + 2000);
-  await fireEvent.press(await screen.findByRole('button', { name: /^Ajouter un cycle\. Batterie B-02/ }));
+  await fireEvent.press(await screen.findByRole('button', { name: /^\+1 cycle\. Batterie B-02/ }));
   await laisserFaire();
   const { lignes } = await donnees.depots.batteries.lister();
   expect(lignes.map(({ numero, nombre_cycles }) => `${numero} ${nombre_cycles}`).sort()).toEqual(['B-01 0', 'B-02 1', 'B-03 0']);
   await act(async () => router.back());
   expect(rendu.getPathname()).toBe(`/batteries/${a}`);
-  await screen.findByRole('button', { name: /^Ajouter un cycle\. Batterie B-01/ });
+  await screen.findByRole('button', { name: /^\+1 cycle\. Batterie B-01/ });
 });

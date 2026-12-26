@@ -71,10 +71,10 @@ const FORMATS = [
   ['terrain', 320, 2],
 ] as const satisfies readonly (readonly [Apparence, number, number])[];
 
-/** Début d'un nom lu ; toute espace y vaut une espace insécable. */
-/** Adresses que sert un fichier de `app/`. */
+/** Adresses que sert un fichier de `app/`. Une licence porte le nom de son paquet, qui peut contenir « / ». */
 const adressesDe = (ecran: string) =>
-  new RegExp(`^/${ecran.replace(/\(.*?\)\//g, '').replace(/\/index$/, '').replace(/\[.*?\]/g, '[^/]+')}$`);
+  new RegExp(`^/${ecran.replace(/\(.*?\)\//g, '').replace(/\/index$/, '').replace('[cle]', '.+').replace(/\[.*?\]/g, '[^/]+')}$`);
+/** Début d'un nom lu ; toute espace y vaut une espace insécable. */
 const debute = (debut: string) => new RegExp(`^${debut.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s/g, '\\s')}`);
 
 async function montrer({ adresse, gestes = [], vide, panne, camera, notifications, fichier }: EtatEcran, apparence: Apparence) {

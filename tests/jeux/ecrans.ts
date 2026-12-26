@@ -3,6 +3,7 @@
  * Un écran ajouté sans sa ligne ici fait échouer `tests/ui/accessibilite.test.tsx`.
  */
 import fr from '@/i18n/fr.json';
+import { cleLicence, GROUPES_LICENCES, type EntreeLicence } from '@/licences';
 
 import { CATALOGUE, type Ids } from './atelier-complet';
 
@@ -32,6 +33,9 @@ export interface EtatEcran {
 const { bat, build, cal, cat, commun, perso, quad, sauvegarde } = fr;
 const appui = (nom: string, role?: 'radio' | 'checkbox'): Geste => ({ appui: nom, role });
 const ALERTE = 'alerte rouge';
+const ENTREES = GROUPES_LICENCES.flatMap(({ data }) => data);
+const lienLicence = (choisie: (entree: EntreeLicence) => boolean) => `/plus/licences/${encodeURIComponent(cleLicence(ENTREES.find(choisie)!))}`;
+const NOM_LE_PLUS_LONG = Math.max(...ENTREES.map(({ nom }) => nom.length));
 
 export const ECRANS: Readonly<Record<string, readonly EtatEcran[]>> = {
   '(onglets)/atelier': [
@@ -54,6 +58,12 @@ export const ECRANS: Readonly<Record<string, readonly EtatEcran[]>> = {
   '(onglets)/plus/index': [{ nom: 'rempli', adresse: () => '/plus' }],
   '(onglets)/plus/a-propos': [{ nom: 'rempli', adresse: () => '/plus/a-propos' }],
   '(onglets)/plus/glossaire': [{ nom: 'rempli', adresse: () => '/plus/glossaire' }],
+  '(onglets)/plus/licences/index': [{ nom: 'rempli', adresse: () => '/plus/licences' }],
+  '(onglets)/plus/licences/[cle]': [
+    { nom: 'nom le plus long', adresse: () => lienLicence(({ nom }) => nom.length === NOM_LE_PLUS_LONG) },
+    { nom: 'sans mention de copyright', adresse: () => lienLicence(({ sans_copyright }) => sans_copyright === true) },
+    { nom: 'plusieurs textes', adresse: () => lienLicence(({ textes }) => textes.length > 1) },
+  ],
   '(onglets)/plus/catalogue': [
     { nom: 'rempli', adresse: () => '/plus/catalogue' },
     { nom: 'recherche', adresse: () => '/plus/catalogue', gestes: [{ champ: cat.recherche, texte: '2207 1855' }] },

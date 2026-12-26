@@ -92,6 +92,7 @@ export function auditer(racine: Element, apparence: Apparence): string[] {
       signaler('signe invisible dans un texte lu');
     }
     if (e.type === 'TextInput' && invisible(String(e.props.value ?? ''))) signaler('signe invisible dans une saisie');
+    if (e.type === 'Text' && e.props.selectable && invisible(textes(e))) signaler('signe invisible dans un texte à copier');
 
     if (e.type !== 'Text' && e.type !== 'TextInput') continue;
     const couleur = String(s.color ?? couleurs.texte);
