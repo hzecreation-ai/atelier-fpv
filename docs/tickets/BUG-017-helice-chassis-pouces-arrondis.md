@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 par le PO, en répondant au BUG-016. Même cause, autre contrôle.
 - Gravité : moyenne. Fausse alerte orange, ou « non vérifié » au lieu de « ok ». N'empêche jamais d'enregistrer.
-- Statut : en revue.
+- Statut : revue et QA vertes.
 
 ## Constat
 Le contrôle 1 (hélice et châssis) compare les pouces tels que publiés. Les fabricants de whoops les arrondissent : une 40 mm s'écrit « 1,6 pouce » sur l'hélice, et 1,57 sur un châssis annoncé en mm. L'appli y voit un dépassement de 1,9 %, alors que c'est la même taille.
@@ -81,5 +81,19 @@ Les 3 454 rouges restent rouges. Les 11 388 couples avec un châssis de plus de 
 
 ### Points d'attention
 - Une hélice publiée 1 mm plus grande que le châssis n'est jamais « ok » : vérifié pour chaque mm de 20 à 60, avec un maximum comme avec une taille conseillée.
-- Un écart de moins d'1 mm autour d'une taille vendue n'est plus vu : c'est la règle, à 0,8 mm au plus.
-- Non vérifié sur appareil. Les phrases des whoops changent à l'écran.
+- Un écart autour d'une taille vendue n'est plus vu : c'est la règle, à 0,8 mm au plus de chaque côté, soit jusqu'à 1,5 mm entre une hélice et un châssis (corrigé en revue).
+- Rien à voir sur appareil : aucun écran n'affiche encore ces phrases (corrigé en revue).
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Aucun point bloquant ni important.
+
+- **Suite complète** : 116 suites, 5 243 tests verts ; types, lint, export Android et iPhone sans erreur.
+- **Avant et après, refait avec l'ancien contrôle** : 18 542 couples, 39 changent, tous vers « ok ». Les deux tailles sont identiques en mm dans les 39 cas, avec 0,51 ou 0,76 mm d'écart réel. Les 3 454 rouges restent rouges. Châssis de plus de 45 mm : mêmes phrases, mot pour mot. Aucun texte ne mélange les unités.
+- **1 mm de trop** : jamais « ok » entre deux tailles écrites en mm entiers.
+- **Textes** : les six sont ceux du PO, mot pour mot, dans `fr.json` et `besoins.md`.
+- **Tests existants modifiés** : seulement ce que la règle impose, aucun affaibli.
+- **Test ajouté** : `tests/domaine/whoops-regles-revue.test.ts`, la règle réécrite d'après le PO, comparée pour chaque couple de 0,8 à 2,2 pouces. Contre-épreuves : 3 sur 3 détectées.
+
+Remarque mineure, pour le PO : au centième de pouce, une hélice peut dépasser de 1 à 1,5 mm et être « ok », si les deux tailles tombent autour d'une même taille vendue (châssis 1,19, hélice 1,25 : rouge avant, « ok » maintenant). C'est la règle du PO, mais sa limite écrite ne cite que le châssis de 1,55 pouce. Aucune pièce du catalogue n'est concernée, seulement des pièces saisies.
+
+Aucun écran n'appelle encore ce contrôle : pas d'essai sur appareil possible.

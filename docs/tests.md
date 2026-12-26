@@ -322,6 +322,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/catalogue-whoops-041-10.test.ts` | toutes les pièces 65 et 75 mm : poids d’une seule batterie (95 à 185 Wh/kg) et d’une seule hélice (0,1 à 0,7 g) ; taux continu, pas la pointe, quand la page donne les deux ; châssis du lot : seulement les montages publiés ; repère KV des hélices de 35 et 45 mm vendues en pouces arrondis (BUG-016), « ok » retirés à 35, 40 et 45 mm (BUG-018) ; chaque châssis « ok » avec l’hélice de sa taille, écrite des deux façons (BUG-017) ; en 2S, un moteur annoncé 1S reste signalé par le contrôle des éléments |
 | `tests/domaine/kv-whoops-revue.test.ts` | revue du BUG-016 : au centième de pouce, seuls 1,4 et 1,8 changent de ligne KV ; hélice du pilote, du formulaire au contrôle ; moteur 1S en 2S toujours rouge |
+| `tests/domaine/whoops-regles-revue.test.ts` | revue des BUG-017 et BUG-018 : règles du PO réécrites sans le code testé, comparées à chaque centième de pouce ; KV de 0,8 à 1,81 pouce en 1S à 6S, hélice et châssis de 0,8 à 2,2 pouces, unités comprises |
 | `src/catalogue/verification.test.ts` (041-10) | marge publiée supérieure à la moitié du poids : `poids_approche`, jamais le code de marge |
 
 ### Moteurs 5 pouces (ticket 041-8)

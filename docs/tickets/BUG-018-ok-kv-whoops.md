@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26 pendant le BUG-016. Antérieur, mais étendu par lui aux hélices écrites « 1,8 pouce ».
 - Gravité : moyenne. « ok » non fondé. N'empêche jamais d'enregistrer.
-- Statut : en revue.
+- Statut : revue et QA vertes.
 
 ## Constat
 Les plages KV publiées pour les whoops ne couvrent que les hélices de 31 et 40 mm. Le contrôle appliquait celle des 31 mm jusqu'à 35 mm, et celle des 40 mm jusqu'à 45 mm. Il disait donc « ok » pour une hélice plus grande que celle du repère. Exemple : une 45 mm en 1S avec un 0702 de 25000KV.
@@ -94,4 +94,17 @@ Le contrôle hélice et châssis ne change pas (tous les couples comparés).
 ### Points d'attention
 - Coût accepté par le PO : un build courant en 45 mm (1102 21000KV en 1S) perd son « ok » KV.
 - Questions au pilote expérimenté, dont la plage KV en 2S : `docs/sources.md`.
-- Non vérifié sur appareil.
+- Rien à voir sur appareil : aucun écran n'affiche encore ces phrases (précisé en revue).
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Aucun point bloquant ni important. Une question au PO.
+
+- **Suite complète** (avec le BUG-017) : 116 suites, 5 243 tests verts ; types, lint, export Android et iPhone sans erreur.
+- **Avant et après, refait avec l'ancien contrôle** : 177 828 cas, mêmes six chiffres que le tableau ci-dessus. Aucune alerte perdue, aucun nouvel « ok ». Nombre de moteurs par taille et par tension confirmé, décision D comprise (40 en 2S, 45 en 3S, 24 hélices).
+- **Textes** : les six sont ceux du PO, mot pour mot. Seuls des repères de 31 et 40 mm sont annoncés.
+- **Tests existants modifiés** : seulement ce que la règle impose, aucun affaibli. Les 11 lignes de référence correspondent aux décisions A et D ; celles de 1,8 pouce comprennent aussi le BUG-016.
+- **Test ajouté** : `tests/domaine/whoops-regles-revue.test.ts`, la règle réécrite d'après le PO, comparée au centième de pouce de 0,8 à 1,81, en 1S à 6S, autour de chaque seuil. Contre-épreuves : 6 sur 6 détectées.
+
+Question au PO (mineur) : un 0702 saisi dans « Mes pièces » sans sa taille garde son « ok » avec une 40 mm. C'est conforme à sa réponse, et la phrase affichée reste vraie, car elle ne parle que du KV. Mais une donnée manquante cache ici une réserve, ce que les règles produit évitent. Proposition : taille absente ou illisible avec une hélice de 36 à 40 mm, afficher « non vérifié » et demander la taille du moteur. Aucun moteur whoop du catalogue n'est concerné.
+
+Aucun écran n'appelle encore ce contrôle : pas d'essai sur appareil possible.
