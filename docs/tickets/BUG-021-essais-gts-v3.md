@@ -3,7 +3,7 @@
 - Trouvé le 2026-12-26 pendant la revue + QA du 050 (point I1).
 - Gravité : moyenne : un « ok » de l'ESC reposait sur un chiffre douteux. N'empêche jamais d'enregistrer.
 - Branche : `fix/BUG-021-essais-gts-v3`
-- Statut : **revue + QA verte** (2026-12-26), seconde décision du PO appliquée. **Non vérifié sur appareil.**
+- Statut : **terminé** (2026-12-26), revue + QA verte. — **Non vérifié sur appareil**
 
 ## Constat
 Huit moteurs RCinPower GTS V3 ont des essais proportionnels d'un KV à l'autre, à l'arrondi près. Ce n'est pas une preuve, mais ce fabricant a déjà publié des valeurs calculées (Wasp, Supernova, Vanover). Leur courant maximal est lui-même une ligne de ces essais.
