@@ -176,6 +176,20 @@ describe('police agrandie et petit écran', () => {
     expect(styleDe(screen.getByText('Poids').parent!).flexDirection).toBe(sens);
   });
 
+  // Jest ne mesure pas les textes : les largeurs réelles sont vérifiées par capture (BUG-027).
+  it.each([
+    [1, 12],
+    [1.3, 0],
+    [2, 0],
+  ])('ligne tactile, police × %d : %i entre le texte et le chevron', async (fontScale, ecart) => {
+    ecran(320, fontScale);
+    await afficher(<Ligne libelle="Caractéristiques" onPress={rien} />);
+    const ligne = styleDe(screen.getByRole('button', { name: 'Caractéristiques' }));
+    expect(ligne.gap).toBe(ecart);
+    expect(ligne.minHeight).toBeGreaterThanOrEqual(48);
+    expect(icones()).toHaveLength(1);
+  });
+
   it.each([
     [1, true],
     [1.3, false],

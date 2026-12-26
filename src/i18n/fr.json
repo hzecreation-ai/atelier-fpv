@@ -1012,21 +1012,78 @@
     },
     "prix": {
       "titre": "Prix des pièces",
-      "manquant": "Aucun prix connu pour ce quad."
+      "manquant": "Aucun prix connu pour ce quad. Tu peux l'ajouter en touchant une pièce."
     },
     "pieces": {
       "titre": "Pièces",
       "illisibles_one": "{{count, number}} pièce illisible",
       "illisibles_other": "{{count, number}} pièces illisibles",
-      "illisibles.aide_one": "Ses données sont abîmées. Le poids et le prix ne peuvent pas être calculés.",
-      "illisibles.aide_other": "Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés."
+      "illisibles.aide_one": "Ses données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-la pour les retrouver.",
+      "illisibles.aide_other": "Leurs données sont abîmées. Le poids et le prix ne peuvent pas être calculés. Remplace-les pour les retrouver."
     },
     "role": {
       "batterie": "Batterie prévue",
       "vide": "Aucune pièce sur cette fiche"
     },
     "piece": {
-      "illisible": "Pièce illisible"
+      "illisible": "Pièce illisible",
+      "poids_batterie": "Sert au poids calculé avec batterie.",
+      "valeurs": "Ta fiche a sa propre copie de cette pièce. La corriger dans le catalogue ne change rien ici.",
+      "hors_catalogue": "Cette pièce n'est plus proposée. Ta fiche garde ses valeurs.",
+      "corriger": "Corriger le poids ou le prix ici",
+      "corriger.aide": "Seule cette fiche change.",
+      "retirer": "Retirer de ce quad"
+    },
+    "divers": {
+      "ajouter": "Ajouter au quad"
+    },
+    "choisir": {
+      "batterie": "Choisir la batterie prévue"
+    },
+    "remplacer": {
+      "chassis": "Remplacer le châssis",
+      "moteur": "Remplacer les moteurs",
+      "helice": "Remplacer les hélices",
+      "fc": "Remplacer le FC",
+      "esc": "Remplacer l'ESC",
+      "batterie": "Remplacer la batterie prévue",
+      "camera": "Remplacer la caméra",
+      "vtx": "Remplacer le VTX",
+      "recepteur": "Remplacer le récepteur",
+      "divers": "Remplacer ce divers",
+      "court": "Remplacer",
+      "sans_controle": "La compatibilité n'est pas contrôlée ici. Pour la vérifier avant de monter, essaie d'abord la pièce dans un build.",
+      "actuelle": "Sur ce quad"
+    },
+    "pose": {
+      "chassis": "Châssis posé",
+      "moteur": "Moteurs posés",
+      "helice": "Hélices posées",
+      "fc": "FC posé",
+      "esc": "ESC posé",
+      "batterie": "Batterie prévue choisie",
+      "camera": "Caméra posée",
+      "vtx": "VTX posé",
+      "recepteur": "Récepteur posé",
+      "divers": "Divers posé"
+    },
+    "remplace": {
+      "batterie": "Batterie prévue remplacée"
+    },
+    "retire": {
+      "batterie": "Batterie prévue retirée"
+    },
+    "historique": {
+      "titre": "Historique",
+      "tout": "Tout l'historique ({{n}})",
+      "nombre_one": "{{count, number}} changement",
+      "nombre_other": "{{count, number}} changements",
+      "avant": "Avant : {{piece}}",
+      "apres": "Après : {{piece}}",
+      "piece_illisible": "pièce illisible",
+      "divers_remplace": "Divers remplacé",
+      "illisible_one": "{{count, number}} changement illisible",
+      "illisible_other": "{{count, number}} changements illisibles"
     },
     "notes": {
       "titre": "Notes",
