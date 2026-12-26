@@ -8,6 +8,7 @@ import { Groupe } from '@/ui/composants/Groupe';
 import { Ligne, LigneChoix } from '@/ui/composants/Ligne';
 import { Texte } from '@/ui/composants/Texte';
 import { formaterDateCourte } from '@/ui/nombres';
+import { useDelaiRappel } from '@/ui/rappels/useDelaiRappel';
 import { useDerniereSauvegarde } from '@/ui/sauvegarde/useDerniereSauvegarde';
 import { APPARENCES, ESPACES, useThemeAtelier } from '@/ui/theme';
 
@@ -45,6 +46,11 @@ export default function Plus() {
             ))}
           </View>
         </Groupe>
+        {estVisible('batteries') && (
+          <Groupe>
+            <LigneRappel />
+          </Groupe>
+        )}
       </View>
       {__DEV__ && (
         <Groupe>
@@ -67,6 +73,20 @@ function LigneSauvegarde({ filet }: { filet: boolean }) {
       filet={filet}
       valeur={derniere === null ? undefined : formaterDateCourte(derniere)}
       onPress={() => router.push('/plus/sauvegarde')}
+    />
+  );
+}
+
+/** À droite, le délai compté par les rappels. */
+function LigneRappel() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { delai } = useDelaiRappel();
+  return (
+    <Ligne
+      libelle={t('bat.rappel.reglage')}
+      valeur={typeof delai === 'object' ? t('bat.rappel.reglage.jours', { count: delai.jours, n: delai.jours }) : undefined}
+      onPress={() => router.push('/plus/rappel')}
     />
   );
 }

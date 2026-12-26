@@ -6,7 +6,7 @@ import {
   JOURS_RAPPELS_PLANIFIES,
 } from '../parametres';
 import { fuseauDuTelephone, MS_PAR_JOUR, type Fuseau } from './fuseau';
-import { joursAvantRappelValides, planifierRappels, type BatterieARappeler } from './rappels';
+import { joursAvantRappelValides, lireDelaiRappel, planifierRappels, type BatterieARappeler } from './rappels';
 
 /** Fuseau nommé, pour tester les changements d'heure quel que soit le réglage de la machine. */
 function fuseauNomme(timeZone: string): Fuseau {
@@ -513,6 +513,18 @@ describe('planifierRappels : limites de date et de fuseau (revue + QA)', () => {
         }
       }
     }
+  });
+});
+
+describe('lireDelaiRappel', () => {
+  it('jamais réglé : 2 jours, rien à signaler', () => {
+    expect(lireDelaiRappel(null)).toEqual({ jours: JOURS_AVANT_RAPPEL_STOCKAGE, illisible: false });
+  });
+  it.each([1, 2, 7])('%i : gardé', (jours) => {
+    expect(lireDelaiRappel(String(jours))).toEqual({ jours, illisible: false });
+  });
+  it.each(['abc', '', '0', '8', '30', '-1', '2,5', '2.5'])('« %s » : 2 jours, à signaler', (texte) => {
+    expect(lireDelaiRappel(texte)).toEqual({ jours: JOURS_AVANT_RAPPEL_STOCKAGE, illisible: true });
   });
 });
 

@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type HostInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -18,10 +18,12 @@ interface Props {
   maintenant: Date;
   onAjouter: () => void;
   onRetirer: () => void;
+  /** Bouton de charge, à côté de « -1 ». */
+  children?: ReactNode;
 }
 
 /** Compteur, « +1 cycle » et « -1 ». Gonflée ou retirée : compteur réduit et « Noter un vol déjà fait ». */
-export function BlocCycles({ refAjouter, batterie, maintenant, onAjouter, onRetirer }: Props) {
+export function BlocCycles({ refAjouter, batterie, maintenant, onAjouter, onRetirer, children }: Props) {
   const { t } = useTranslation();
   const agrandie = useWindowDimensions().fontScale >= POLICE_AGRANDIE;
   const { numero, etat, nombre_cycles, dernier_cycle_le } = batterie;
@@ -63,13 +65,18 @@ export function BlocCycles({ refAjouter, batterie, maintenant, onAjouter, onReti
           onPress={onAjouter}
         />
       )}
-      <Bouton
-        variante="secondaire"
-        texte={t('bat.fiche.moins_un')}
-        lecture={t('bat.fiche.moins_un.a11y')}
-        raisonDesactive={nombre_cycles === 0 ? t('bat.fiche.moins_un.aucun') : undefined}
-        onPress={onRetirer}
-      />
+      <View style={[styles.duo, agrandie && styles.empile]}>
+        <View style={!agrandie && styles.moitie}>
+          <Bouton
+            variante="secondaire"
+            texte={t('bat.fiche.moins_un')}
+            lecture={t('bat.fiche.moins_un.a11y')}
+            raisonDesactive={nombre_cycles === 0 ? t('bat.fiche.moins_un.aucun') : undefined}
+            onPress={onRetirer}
+          />
+        </View>
+        {children && <View style={!agrandie && styles.moitie}>{children}</View>}
+      </View>
       {agrandie && dateDernier}
     </View>
   );
@@ -80,4 +87,7 @@ const styles = StyleSheet.create({
   compteur: { alignItems: 'center' },
   centre: { textAlign: 'center' },
   aide: { gap: ESPACES.esp2 },
+  duo: { flexDirection: 'row', gap: ESPACES.esp3 },
+  empile: { flexDirection: 'column' },
+  moitie: { flex: 1 },
 });

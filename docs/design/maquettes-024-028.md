@@ -387,11 +387,12 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.lot.vide_charger` | rien à cocher | Aucune batterie à marquer chargée. |
 | `bat.lot.vide_stockage` | rien à cocher | Aucune batterie n'est marquée chargée. |
 | `bat.rappel.demande.titre` | panneau | Un rappel si elle reste chargée ? |
-| `bat.rappel.demande.texte` | panneau (PO) | L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jour, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. / … {jours} jours, … |
+| `bat.rappel.demande.texte` | panneau (PO) | L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jour, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. / L'appli peut t'envoyer une notification quand une batterie reste chargée {jours} jours, même sans réseau. Le téléphone peut la retarder ou la bloquer : garde aussi un œil sur tes batteries. |
 | `bat.rappel.demande.oui` / `.non` | boutons | Autoriser les rappels / Plus tard |
 | `bat.rappel.refuse` | liste, réglage (PO : vrai aussi après « Plus tard ») | Rappels coupés : les notifications de l'appli ne sont pas autorisées. |
 | `bat.rappel.erreur` | après un marquage ou un réglage (PO) | C'est enregistré, mais les rappels n'ont pas pu être mis à jour. L'appli réessaiera à sa prochaine ouverture. |
 | `bat.rappel.reglage.illisible` | réglage, liste (PO) | Ton délai de rappel n'a pas pu être relu. En attendant, l'appli compte {jours} jours : choisis-le à nouveau. |
+| `bat.rappel.reglage.erreur` | réglage, à la place du compteur, avec « Réessayer » (proposé au PO, 027b) | Impossible de lire ton délai de rappel. Réessaie. |
 | `bat.rappel.canal` | nom du canal, réglages Android (PO) | Rappels batteries |
 | `bat.rappel.reglage` | ligne, titre | Rappel de stockage |
 | `bat.rappel.reglage.delai` | compteur | Me le rappeler après |

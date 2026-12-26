@@ -7,11 +7,11 @@ import { ESPACES } from '@/ui/theme';
 import { Bouton } from '../composants/Bouton';
 import { Icone } from '../composants/Icone';
 import { Texte } from '../composants/Texte';
+import { useAutorisation } from '../rappels/useAutorisation';
 import { lignesApres, type LigneBatterie } from './etatsBatteries';
 import { ManquesApres } from './ManquesDuFichier';
 import { Page, stylesPage } from './Page';
 import { TexteNomme } from './TexteNomme';
-import { useAutorisation } from './useAutorisation';
 import type { Bilan } from './useImport';
 
 /** « Import terminé » : les nombres, puis seulement ce qui demande une action (maquettes 031 à 033, §4.4). */

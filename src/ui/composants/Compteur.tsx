@@ -8,6 +8,8 @@ import { Texte } from './Texte';
 interface Props {
   libelle: string;
   valeur: number;
+  /** Valeur avec son unité ; sinon, le nombre seul. */
+  affichage?: string;
   min: number;
   max: number;
   onChange: (valeur: number) => void;
@@ -17,7 +19,7 @@ interface Props {
 }
 
 /** Petit nombre choisi avec « moins » et « plus », sans clavier ; il s'arrête à ses bornes. */
-export function Compteur({ libelle, valeur, min, max, onChange, lectureMoins, lecturePlus }: Props) {
+export function Compteur({ libelle, valeur, affichage = String(valeur), min, max, onChange, lectureMoins, lecturePlus }: Props) {
   const styles = useStyles(STYLES);
   const bouton = (icone: 'minus' | 'plus', lecture: string, suivante: number) => {
     const arret = suivante < min || suivante > max;
@@ -43,11 +45,11 @@ export function Compteur({ libelle, valeur, min, max, onChange, lectureMoins, le
         {bouton('minus', lectureMoins, valeur - 1)}
         <Texte
           variante="titre"
-          accessibilityLabel={`${libelle}, ${valeur}`}
+          accessibilityLabel={`${libelle}, ${affichage}`}
           accessibilityLiveRegion="polite"
           style={styles.valeur}
         >
-          {valeur}
+          {affichage}
         </Texte>
         {bouton('plus', lecturePlus, valeur + 1)}
       </View>

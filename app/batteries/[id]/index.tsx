@@ -10,6 +10,7 @@ import { dureeDeCharge } from '@/domaine/batteries/liste';
 import { couperAuMilieu, estCoupe } from '@/qr/numero';
 import { BlocCycles } from '@/ui/batteries/BlocCycles';
 import { BlocEtat } from '@/ui/batteries/BlocEtat';
+import { BoutonCharge } from '@/ui/batteries/BoutonCharge';
 import { ecrireCaracteristiques, lireCaracteristiques } from '@/ui/batteries/caracteristiques';
 import { enregistrerEtat, suivreRappels } from '@/ui/batteries/enregistrerEtat';
 import { LignesFacultatives, type PoigneeFacultatives } from '@/ui/batteries/LignesFacultatives';
@@ -35,7 +36,7 @@ import { useConfirmation } from '@/ui/Confirmation';
 import { ESPACES, MARGE_ECRAN, POLICE_AGRANDIE, TYPOGRAPHIE } from '@/ui/theme';
 import { useRetour } from '@/ui/useRetour';
 
-/** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. Le bouton de charge arrive avec 027, la résistance avec 028. */
+/** Fiche d'une batterie (BAT-3, BAT-4), ouverte par la liste ou par le scanner. La résistance arrive avec 028. */
 export default function FicheBatterie() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -185,6 +186,7 @@ export default function FicheBatterie() {
           onRetirerCycle={() => retirerCycle(id)}
           onOuvrirEtat={() => quitter(() => router.push(lienEtat(id)), true)}
           onModifier={() => quitter(() => router.push(lienModifierBatterie(id)))}
+          boutonCharge={<BoutonCharge batterie={batterie} ecrire={ecrire} recharger={recharger} />}
         >
           {enSaisie && (
             <LignesFacultatives
@@ -208,11 +210,13 @@ interface PropsContenu {
   onRetirerCycle: () => void;
   onOuvrirEtat: () => void;
   onModifier: () => void;
+  /** Bonne ou à surveiller seulement. */
+  boutonCharge: ReactNode;
   /** Lignes facultatives du cycle qui vient d'être noté. */
   children: ReactNode;
 }
 
-function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrirEtat, onModifier, children }: PropsContenu) {
+function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvrirEtat, onModifier, boutonCharge, children }: PropsContenu) {
   const { t } = useTranslation();
   const cible = useAnnonceScan(batterie, maintenant);
   const { width, fontScale } = useWindowDimensions();
@@ -231,6 +235,8 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
   );
   // Police agrandie : « +1 cycle » doit être visible sans défiler, le nom et les caractéristiques passent dessous.
   const dessous = agrandie && !aEcarter;
+  // Elle parle de stockage : jamais pour une gonflée ni une retirée.
+  const aideDate = charge?.jours === null && !aEcarter && <Texte>{t('bat.fiche.charge_sans_date.aide')}</Texte>;
   // Un numéro sur plusieurs lignes le repousserait aussi. Gonflée ou retirée : entier, aucun doute sur laquelle.
   const place = (width - 2 * MARGE_ECRAN) / (TYPOGRAPHIE.titre.fontSize * fontScale);
   const coupe = dessous && estCoupe(numero, place);
@@ -264,8 +270,12 @@ function Contenu({ batterie, maintenant, onAjouterCycle, onRetirerCycle, onOuvri
         </View>
         {charge && <MentionChargee jours={charge.jours} />}
         {charge && etat === 'gonflee' && <Texte>{t('bat.fiche.charge_gonflee.aide')}</Texte>}
+        {!dessous && aideDate}
       </View>
-      <BlocCycles refAjouter={cible} batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle} />
+      <BlocCycles refAjouter={cible} batterie={batterie} maintenant={maintenant} onAjouter={onAjouterCycle} onRetirer={onRetirerCycle}>
+        {!aEcarter && boutonCharge}
+      </BlocCycles>
+      {dessous && aideDate}
       {dessous && (
         <View>
           {coupe && (

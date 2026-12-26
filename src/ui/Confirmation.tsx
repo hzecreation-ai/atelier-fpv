@@ -23,6 +23,11 @@ interface Message {
   /** « Annuler » ne répond pas avant ce délai. */
   delaiAnnuler: number;
 }
+/** `attente` : message moins pressé, dit après celui-ci pour ne pas lui prendre son « Annuler ». */
+interface Affiche {
+  message: Message | null;
+  attente?: string;
+}
 type Confirmer = (texte: string, annuler?: Annulation, delaiAnnuler?: number) => void;
 
 const Contexte = createContext<Confirmer>(() => {});
@@ -33,40 +38,58 @@ const Contexte = createContext<Confirmer>(() => {});
  */
 export const useConfirmation = () => use(Contexte);
 
+const ContexteSignal = createContext<(texte: string) => void>(() => {});
+
+/** `signaler(texte)` : ce qui n'a pas marché après coup. Attend la fin de la confirmation affichée. */
+export const useSignaler = () => use(ContexteSignal);
+
 const ContextePied = createContext<(hauteur: number) => void>(() => {});
 
 /** Hauteur du bouton fixe d'un écran : il peut tenir sur deux lignes, la confirmation se pose au-dessus. */
 export const useDeclarerPied = () => use(ContextePied);
 
+const simple = (texte: string): Message => ({ texte, ouvertLe: Date.now(), delaiAnnuler: 0 });
+const suivant = ({ attente }: Affiche): Affiche => ({ message: attente === undefined ? null : simple(attente) });
+
 /** À placer autour de la navigation : la confirmation survit au changement d'écran. */
 export function FournisseurConfirmation({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const [message, setMessage] = useState<Message | null>(null);
+  const [{ message }, setAffiche] = useState<Affiche>({ message: null });
   const [hauteurPied, setHauteurPied] = useState(0);
   const confirmer = useCallback<Confirmer>((texte, annuler, delaiAnnuler = 0) => {
-    setMessage({ texte, annuler, ouvertLe: Date.now(), delaiAnnuler });
+    setAffiche(({ attente }) => ({ message: { texte, annuler, ouvertLe: Date.now(), delaiAnnuler }, attente }));
+  }, []);
+  const signaler = useCallback((texte: string) => {
+    setAffiche((affiche) => {
+      if (affiche.message === null) return { message: simple(texte) };
+      return affiche.message.texte === texte ? affiche : { ...affiche, attente: texte };
+    });
   }, []);
 
   const annuler = async (operation: Annulation) => {
-    setMessage(null); // un seul appui
+    setAffiche(({ attente }) => ({ message: null, attente })); // un seul appui
     try {
       await operation();
     } catch {
-      setMessage({ texte: t('commun.erreur_enregistrement'), ouvertLe: Date.now(), delaiAnnuler: 0 });
+      confirmer(t('commun.erreur_enregistrement'));
     }
+    // L'opération n'a rien confirmé : place à ce qui attendait.
+    setAffiche((affiche) => (affiche.message === null ? suivant(affiche) : affiche));
   };
 
   return (
     <Contexte value={confirmer}>
       <View style={styles.tout}>
-        <ContextePied value={setHauteurPied}>{children}</ContextePied>
+        <ContexteSignal value={signaler}>
+          <ContextePied value={setHauteurPied}>{children}</ContextePied>
+        </ContexteSignal>
         {message && (
           <Bandeau
             key={message.ouvertLe}
             message={message}
             hauteurPied={hauteurPied}
             onAnnuler={annuler}
-            onFermer={() => setMessage(null)}
+            onFermer={() => setAffiche(suivant)}
           />
         )}
       </View>
