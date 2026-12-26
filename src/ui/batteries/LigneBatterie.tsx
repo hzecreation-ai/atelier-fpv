@@ -13,8 +13,8 @@ import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
 import { formaterNombre, formaterUnite } from '../nombres';
 
-/** Nombre à lire et forme du pluriel. Deux suffit : à 1 000 000, i18next chercherait une forme « many » absente. */
-const compter = (nombre: number) => ({ count: Math.min(nombre, 2), n: formaterNombre(nombre) });
+/** Nombre à lire et forme du pluriel. */
+const compter = (nombre: number) => ({ count: nombre, n: formaterNombre(nombre) });
 
 /**
  * « Batterie B-05, Bonne, Chargée aujourd'hui, Verte, 6 éléments, … » : tout ce que la ligne affiche, l'état et la
