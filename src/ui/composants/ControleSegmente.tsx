@@ -6,7 +6,8 @@ import { Texte } from './Texte';
 
 interface Props<V extends string> {
   choix: readonly { valeur: V; texte: string }[];
-  valeur: V;
+  /** Absente : aucun choix encore fait. */
+  valeur?: V;
   onChangeValeur: (valeur: V) => void;
 }
 

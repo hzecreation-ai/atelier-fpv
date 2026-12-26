@@ -57,7 +57,8 @@ interface Lecture<V> {
 
 const vide = (texte = '') => texte.trim() === '';
 
-function lireMesure(texte: string, invalide: CleErreur): Lecture<number> {
+/** Mesure plus grande que 0 et dans les limites d'enregistrement ; un champ vide n'est pas une erreur. */
+export function lireMesure(texte: string, invalide: CleErreur): Lecture<number> {
   if (vide(texte)) return {};
   const valeur = lireNombre(texte);
   if (valeur === null || !(valeur > 0)) return { erreur: invalide };

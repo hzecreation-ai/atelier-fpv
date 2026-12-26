@@ -202,6 +202,6 @@ it('textes affichés', () => {
     `Estimation très approximative : avec une hélice de moins de 2 pouces, l'appli n'utilise pas le tableau de poussée du moteur, car il peut donner un temps très éloigné des vols réels. Elle compte 80 % des 300 mAh de la batterie et une puissance moyenne de 600 W par kilo, selon le style de vol. À poids et batterie égaux, changer de moteur ne change donc pas ce temps. Le vrai temps de vol peut être très différent.`,
   );
   expect(texte(tempsVol(quad(718.1, 6, 1600, J40.helice, [J40]), 'freestyle'))).toBe(
-    `Estimation très approximative : deux calculs donnent des temps éloignés. Le premier part du tableau de poussée du moteur : 80 % des 1 600 mAh de la batterie ÷ courant moyen de 35,5 A (courant en vol stationnaire × 2 pour ce style de vol). Le second part du poids du quad et donne 4,7 min : c'est le haut de la fourchette. Rien ne dit lequel est le plus juste : prévois plutôt le bas. Le vent, la température, l'âge de la batterie, la vidéo et ton pilotage changent aussi le résultat.`,
+    `Estimation très approximative : deux calculs donnent des temps différents. Le premier part du tableau de poussée du moteur : 80 % des 1 600 mAh de la batterie ÷ courant moyen de 35,5 A (courant en vol stationnaire × 2 pour ce style de vol). Le second part du poids du quad et donne le haut de la fourchette. Rien ne dit lequel est le plus juste : prévois plutôt le bas. Le vent, la température, l'âge de la batterie, la vidéo et ton pilotage changent aussi le résultat.`,
   );
 });

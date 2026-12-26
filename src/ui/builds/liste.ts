@@ -23,11 +23,14 @@ export async function lireBuilds(): Promise<BuildAvecLignes[]> {
   });
 }
 
+/** Style de vol écrit à la création [P] : le temps de vol s'affiche dès que les pièces sont là. */
+const STYLE_DE_DEPART = 'freestyle';
+
 /** Crée un build vide, à la date du jour (D19), et rend son identifiant. */
 export async function creerBuild(t: TFunction): Promise<string> {
   const depots = await ouvrirDonnees();
   return depots.enTransaction(async ({ builds }) => {
     const pris = (await builds.lister()).map(({ nom }) => nom);
-    return (await builds.creer({ nom: nomProvisoire(pris, new Date(), t) })).id;
+    return (await builds.creer({ nom: nomProvisoire(pris, new Date(), t), style_vol: STYLE_DE_DEPART })).id;
   });
 }

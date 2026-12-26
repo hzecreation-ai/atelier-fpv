@@ -83,6 +83,12 @@ export const SEUILS_POUSSEE_POIDS = {
 } as const;
 
 /**
+ * Poussée saisie peu plausible (PO, 2026-12-25, maquettes 016-018 §8) [P] : simple avertissement, limites exclues.
+ * Sans tableau pour ce build, le rapport poussée/poids ou la poussée d'un seul moteur suffit à le donner.
+ */
+export const POUSSEE_DOUTEUSE = { fois_tableau: 2, rapport_max: 15, sans_tableau_g: 4000 } as const;
+
+/**
  * Écart maximal entre l'hélice du build et celle d'un tableau de poussée pour une valeur
  * « approchée », en part de la dimension de l'hélice du build, limite comprise (besoins §7,
  * « Limites de la poussée approchée », PO 2026-12-25 ; choix du projet [P]).

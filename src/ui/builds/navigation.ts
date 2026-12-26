@@ -17,6 +17,13 @@ export const lienFicheBuild = (id: string, piece: string) =>
 export const lienAjouterAuBuild = (id: string, role: CategoriePiece, nom: string) =>
   ({ pathname: '/build/[id]/ajouter/[role]', params: { id, role, nom } }) as const;
 
+export const lienResultats = (id: string) => ({ pathname: '/build/[id]/resultats', params: { id } }) as const;
+
+/** « D'où viennent ces chiffres ? » */
+export const lienOrigine = (id: string) => ({ pathname: '/build/[id]/origine', params: { id } }) as const;
+
+export const lienPoussee = (id: string) => ({ pathname: '/build/[id]/poussee', params: { id } }) as const;
+
 /** `ligne` absente : un nouveau divers. */
 export const lienDivers = (id: string, ligne?: string) =>
   ({ pathname: '/build/[id]/divers', params: { id, ...(ligne !== undefined && { ligne }) } }) as const;
