@@ -30,3 +30,26 @@ Test prêt : « écriture lente (BUG-028) » dans `tests/ui/charge-rappels-revue
 - Tests ciblés : 7 suites, 294 tests verts ; types et lint verts. Suite complète laissée à la QA.
 
 **Pour la revue** : deux vols comptent s'il y a une seconde entre la confirmation du premier et l'appui suivant. Avec une écriture lente, une seconde entre les deux appuis ne suffit donc plus : c'est le but du correctif.
+
+## Revue + QA (2026-12-26)
+**Verdict : vert.** Les trois critères sont tenus.
+
+**Vérifié**
+- Suite complète : 201 suites, 8 197 tests verts, dont 30 ajoutés dans `tests/ui/ecriture-lente-revue.test.tsx`. Types, lint, expo-doctor (20/20) et construction verts.
+- « Noter un vol déjà fait » (gonflée ou retirée) existe et passe par la même fonction que « +1 cycle » : la correction s'y applique. Les cas ci-dessous sont testés sur les trois boutons, sauf ceux de la saisie facultative, absente d'une batterie écartée.
+- Appuis pendant l'écriture : perdus, sans file d'attente. Un appui compte de nouveau une seconde après la confirmation.
+- Échec : aucun cycle, nouvel essai aussitôt, un seul cycle même en double appui.
+- « Annuler », en double appui et avec une annulation lente : seul le cycle noté est défait.
+- « +1 » puis « -1 » aussitôt après la confirmation, et l'inverse : chaque geste compte une fois. Pendant l'écriture, l'autre bouton est sans effet.
+- Durée refusée : le cycle passe, un second appui ne compte pas. Durée impossible à écrire : aucun cycle, nouvel essai aussitôt, durée gardée.
+- Batterie supprimée pendant l'écriture, avant l'ajout : aucun cycle, retour à la liste. Devenue gonflée : le second appui ne note pas de « vol déjà fait » par erreur.
+- Heure du téléphone changée d'une heure, en avant ou en arrière, pendant ou après l'écriture : ni cycle en trop, ni bouton bloqué.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | Mineur | Commentaire de `unAppui` inexact : `false` veut dire « saisie du cycle d'avant non écrite », pas « rien n'est noté ». Corrigé pendant la revue, en commit séparé. |
+| 2 | Mineur | Lu dans le code, antérieur : « Annuler » ne passe pas par le verrou d'écriture. Pendant une annulation lente, « +1 » et « -1 » répondent. Ce sont des gestes voulus sur d'autres boutons : rien à corriger ici. |
+
+**Contre-épreuves** (code remis ensuite), un test au moins échoue à chaque fois : seconde comptée depuis l'appui, après un échec, après une saisie non écrite, ou supprimée ; valeur absolue retirée ; seconde commune à « +1 » et « -1 » ; verrou d'écriture retiré ; pas de seconde quand rien n'est noté ; « Annuler » qui retire deux cycles ; « Noter un vol déjà fait » branché sur « -1 ».
+
+**Non vérifié** : essai sur appareil. La lenteur est simulée, sur une vraie base mais pas sur un téléphone.
