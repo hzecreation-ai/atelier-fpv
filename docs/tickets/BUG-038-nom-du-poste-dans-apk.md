@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue du 054b. **Existait avant** : l'APK étudié est antérieur à ce ticket.
 - Gravité : **importante, à corriger avant de donner l'APK à quelqu'un**. Aucun effet dans l'appli.
-- Statut : **revue + QA rouge** (2026-12-26), à corriger. Branche `fix/BUG-038-chemins-apk`.
+- Statut : **en revue**, second passage (2026-12-26), défauts de la QA corrigés. Branche `fix/BUG-038-chemins-apk`.
 
 ## Reproduire
 Chercher `C:/Users/` dans les fichiers `lib/arm64-v8a/*.so` de l'APK. Cinq le contiennent, suivi du nom de session puis de `/.gradle/caches/…/react-android-0.88.2-release/prefab/…` :
@@ -69,8 +69,6 @@ Reproduire 1 à 3 : `it.failing` de `tests/outillage/chemins-apk.test.ts`, à pa
 **Non vérifié** : un vrai `prebuild` avec le plugin, un build sous Linux ou macOS, l'AAB, les autres architectures, l'APK corrigé sur le téléphone.
 
 ## Suites de la revue (2026-12-26)
-Statut : **en revue**, second passage.
-
 | N° | Correction |
 |---|---|
 | 1 | L'option n'est plus dans `cFlags` : `plugins/chemins-neutres.cmake`, lu par chaque module, la pose, et CMake met lui-même les guillemets. **Des guillemets dans `cFlags` ne suffisent pas** : essayé avec Gradle sous Windows, ils se perdent quand il lance CMake, et le build échoue. |
