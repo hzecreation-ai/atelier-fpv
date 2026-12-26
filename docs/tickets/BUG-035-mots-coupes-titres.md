@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033. Même famille que BUG-027 et BUG-031.
 - Gravité : **mineure**. Tout reste lisible, et le lecteur d'écran lit le mot entier.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Reproduire
 Navigateur, 320 de large, police × 2.

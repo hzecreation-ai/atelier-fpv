@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033.
 - Gravité : **moyenne**. Rien n'est perdu, mais le geste principal est caché juste après son usage.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Reproduire
 Navigateur, 320 × 640, police × 2, nuit ou terrain. Fiche d'une batterie chargée, « +1 cycle ».

@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033.
 - Gravité : **moyenne** pour les deux premières lignes (actions opposées), mineure pour les autres.
-- Statut : revue + QA verte (2026-12-26). Non vérifié sur appareil. Change une mise en page validée : accord du porteur sur captures.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Constat
 `identite.md` §3.2 demande 8 au moins entre deux zones. Mesuré dans un navigateur, chaque zone faisant bien 48 de haut :

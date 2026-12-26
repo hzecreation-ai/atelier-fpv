@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue accessibilité du 033, à la lecture du rendu.
 - Gravité : **mineure**, à confirmer avec TalkBack. Chaque élément a déjà son nom, son rôle et son état.
-- Statut : revue + QA verte (2026-12-26), point 2 ouvert. Non vérifié sur appareil.
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## Constats
 1. **Groupes de choix sans nom** : tri des batteries, taille du quad, état d'une batterie, catégorie d'une pièce, type de batterie, quad utilisé, rappel de sauvegarde, apparence. On entend « Jamais, non coché » sans savoir de quoi il s'agit si on arrive dessus au doigt. Le texte existe déjà au-dessus : il suffit de le donner au groupe (`accessibilityLabel`). Apparence est dans `app/(onglets)/plus/index.tsx`, en travaux au BUG-032.
