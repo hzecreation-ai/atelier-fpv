@@ -685,7 +685,8 @@
       "repartager": "Partager à nouveau",
       "repartage_impossible": "Ton téléphone n'arrive pas à rouvrir le partage. Vérifie si ton fichier est déjà arrivé, ou réessaie.",
       "plus_tard": "Je vérifierai plus tard",
-      "notee": "Sauvegarde notée"
+      "notee": "Sauvegarde notée",
+      "date_non_notee": "La date de cette sauvegarde n'a pas pu être notée. Ton fichier n'a pas changé. Réessaie."
     },
     "manque": {
       "batterie": "Batterie {{nom}}, avec son historique. Avant de la recréer, vérifie son état : si elle est gonflée, ne la recharge pas.",

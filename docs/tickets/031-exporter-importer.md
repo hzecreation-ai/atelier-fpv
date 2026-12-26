@@ -52,7 +52,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - **`sauvegarde.perte.rien`** seulement si rien de ce téléphone n'est absent ou différent dans le fichier. Ce que le fichier a en plus n'est pas une perte.
 - **« Sauvegarder d'abord ce téléphone »** garde le fichier choisi : après la sauvegarde, retour à la confirmation avec « Importer » en bouton principal.
 - **Après réussite seulement** : brouillons de pièce effacés, rappels replanifiés, anciennes photos effacées. Les préférences du téléphone restent (ADR 0013).
-- **Liste des manques** : la même avant et après.
+- **Liste des manques** : la même avant et après, et la même qu'à l'export. Le 031d reprend `ListeManques` et `resumerManques` (031c) : une ligne par sorte de perte et par élément (maquette §5).
 
 ## Textes
 - Nouveaux et corrigés : §7.3 de la maquette, clés `sauvegarde.*` hors `sauvegarde.rappel.*` et `sauvegarde.ligne.*` (032), mot pour mot.

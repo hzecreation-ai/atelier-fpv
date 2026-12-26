@@ -1,12 +1,12 @@
 /**
- * Liste des manques à montrer au pilote (maquettes 031 à 033, §5 ; fiche 011) : une ligne par batterie,
- * quad ou build, pas une par cycle. Fichier pur : rend des clés de texte.
+ * Liste des manques à montrer au pilote (maquettes 031 à 033, §5) : une ligne par sorte de perte et par
+ * élément, jamais une par cycle ou par pièce. Fichier pur : rend des clés de texte.
  */
 import type { NomTable } from '@/donnees/depots/sauvegarde';
 
 import type { Manque } from './format';
 
-/** Ordre d'affichage. Dans une même sorte, la première clé qui s'applique donne la ligne. */
+/** Ordre d'affichage des éléments, puis des lignes d'un même élément. */
 const SORTES = {
   batterie: ['batterie', 'historique_batterie', 'charge', 'batterie_double', 'mesure_batterie', 'lien_quad', 'champ'],
   quad: ['quad', 'pieces_quad', 'photo', 'champ'],
@@ -17,6 +17,9 @@ const SORTES = {
 } as const;
 type Sorte = keyof typeof SORTES;
 type Cle = (typeof SORTES)[Sorte][number];
+
+/** Élément écarté en entier : sa ligne couvre tout le reste. */
+const ENTIERS: readonly Cle[] = ['batterie', 'quad', 'build', 'piece'];
 
 export interface LigneManque {
   cle: `sauvegarde.manque.${Cle}`;
@@ -49,6 +52,17 @@ const CLE_ENFANT: Partial<Record<NomTable, Cle>> = {
   quadHistorique: 'pieces_quad',
   buildPieces: 'pieces_build',
 };
+
+/** Les pertes d'un élément, dans l'ordre d'affichage, sans celles qu'une autre couvre. */
+function lignesElement(sorte: Sorte, cles: readonly Cle[]): readonly Cle[] {
+  const entier = ENTIERS.find((cle) => cles.includes(cle));
+  if (entier) return [entier];
+  const ordre: readonly Cle[] = SORTES[sorte];
+  return ordre.filter(
+    // Le texte de l'historique demande déjà de vérifier la charge et de marquer la batterie.
+    (cle) => cles.includes(cle) && !(cle === 'charge' && cles.includes('historique_batterie')),
+  );
+}
 
 function choisirCle({ table, id, champ, effet }: Manque, gardees: ReadonlySet<string>): Cle {
   if (table === null) return 'inconnu';
@@ -99,13 +113,11 @@ export function resumerManques(
   });
 
   const lignes = [...groupes.values()].flatMap(({ sorte, nom, propres, enfants }) => {
-    const ordre: readonly Cle[] = SORTES[sorte];
-    const premiere = (cles: readonly Cle[]) => ordre.find((cle) => cles.includes(cle))!;
     const parElement = [...propres.values()];
     // Plusieurs éléments du même nom : impossible de savoir auquel sont les cycles ou les pièces.
     const ensembles =
       parElement.length === 1 ? [[...parElement[0], ...enfants]] : [...parElement, ...(enfants.length > 0 ? [enfants] : [])];
-    return ensembles.map((cles) => ({ sorte, cle: premiere(cles), nom }));
+    return ensembles.flatMap((cles) => lignesElement(sorte, cles).map((cle) => ({ sorte, cle, nom })));
   });
 
   // Les simples « une information » viennent après les pièces, avant les réglages.

@@ -9,7 +9,7 @@ import type { Preparation, ResultatPreparation } from '@/sauvegarde/fichiers';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 
 /** Texte à afficher ; l'erreur du téléphone n'est jamais montrée. */
-type Erreur = ParseKeys & (`sauvegarde.${string}` | 'commun.erreur_enregistrement');
+type Erreur = ParseKeys & `sauvegarde.${string}`;
 
 export type Etape =
   | { nom: 'accueil'; erreur?: Erreur }
@@ -128,7 +128,7 @@ export function useExport() {
       await (await ouvrirDonnees()).reglages.ecrire('derniere_sauvegarde', preparation.exporteLe);
     } catch {
       if (courante.current === preparation) {
-        setEtape({ nom: 'arrivee', preparation, erreur: 'commun.erreur_enregistrement' });
+        setEtape({ nom: 'arrivee', preparation, erreur: 'sauvegarde.export.date_non_notee' });
       }
       return false;
     }

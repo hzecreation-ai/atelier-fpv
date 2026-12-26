@@ -34,17 +34,45 @@ it.each<[string, Manque]>([
   expect(lignes([manque])).toEqual([attendu]);
 });
 
-it('une ligne par batterie, la première qui s’applique, quel que soit l’ordre', () => {
+it('batterie : une ligne par sorte de perte, quel que soit l’ordre ; écartée, une seule ligne', () => {
   const manques = [
     vide('batteries', 'B-07', 'marque', 'b'),
     ecartee('resistancesInternes', 'B-07', 'r'),
     vide('batteries', 'B-07', 'chargee_depuis', 'b'),
     ecartee('cycles', 'B-07', 'c1'),
     ecartee('cycles', 'B-07', 'c2'),
+    ecartee('cycles', 'B-07', 'c3'),
   ];
-  expect(lignes(manques)).toEqual(['historique_batterie B-07']);
-  expect(lignes(manques.reverse())).toEqual(['historique_batterie B-07']);
+  const attendu = ['historique_batterie B-07', 'mesure_batterie B-07', 'champ B-07'];
+  expect(lignes(manques)).toEqual(attendu);
+  expect(lignes(manques.reverse())).toEqual(attendu);
   expect(lignes([...manques, ecartee('batteries', 'B-07', 'b', 'etat')])).toEqual(['batterie B-07']);
+});
+
+it('charge perdue sans perte d’historique : sa ligne reste, avec les autres', () => {
+  expect(lignes([ecartee('batteriesQuads', 'B-07', 'b/q'), vide('batteries', 'B-07', 'chargee_depuis', 'b')])).toEqual([
+    'charge B-07',
+    'lien_quad B-07',
+  ]);
+});
+
+it('quad qui perd deux pièces et sa photo : pièces, puis photo ; écarté, une seule ligne', () => {
+  const manques = [vide('quads', 'Hibou', 'photo', 'q'), ecartee('quadPieces', 'Hibou', 'p1'), ecartee('quadPieces', 'Hibou', 'p2')];
+  expect(lignes(manques)).toEqual(['pieces_quad Hibou', 'photo Hibou']);
+  expect(lignes([...manques, ecartee('quads', 'Hibou', 'q')])).toEqual(['quad Hibou']);
+});
+
+it('les lignes d’un même élément se suivent ; ses autres champs viennent après les pièces', () => {
+  expect(
+    lignes([
+      vide('quads', 'A', 'photo', 'a'),
+      vide('quads', 'B', 'photo', 'b'),
+      vide('quads', 'A', 'poids_pese_g', 'a'),
+      ecartee('quadPieces', 'B', 'pb'),
+      ecartee('quadPieces', 'A', 'pa'),
+      ecartee('piecesPerso', 'P'),
+    ]),
+  ).toEqual(['pieces_quad A', 'photo A', 'pieces_quad B', 'photo B', 'piece P', 'champ A']);
 });
 
 it('batterie écartée dont une autre ligne est gardée : en double, pas perdue', () => {

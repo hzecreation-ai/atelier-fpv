@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Textes de l'export (ticket 031c) : mot pour mot ceux de la maquette 031 à 033 (§7.3) et de la fiche 011.
+ * Textes de l'export (ticket 031c) : mot pour mot ceux de la maquette 031 à 033 (§7.3) et des fiches 011 et 031c.
  */
 import fr from '@/i18n/fr.json';
 
@@ -13,15 +13,17 @@ const tableau = (chemin: string) =>
     ([, cle, texte]) => [cle, texte] as const,
   );
 /** La maquette, plus récente, l'emporte ; `pieces_build` est corrigé dans la fiche 031. */
-const VALIDES = new Map([...tableau('docs/tickets/011-format-sauvegarde.md'), ...tableau('docs/design/maquettes-031-033.md')]);
+const VALIDES = new Map([
+  ...tableau('docs/tickets/011-format-sauvegarde.md'),
+  ...tableau('docs/design/maquettes-031-033.md'),
+  ...tableau('docs/tickets/031c-ecran-sauvegarde.md'),
+]);
 VALIDES.set(
   'sauvegarde.manque.pieces_build',
   /`sauvegarde\.manque\.pieces_build` remplace celui de la fiche 011 : « (.+) »/.exec(
     readFileSync(`${process.cwd()}/docs/tickets/031-exporter-importer.md`, 'utf8'),
   )![1],
 );
-/** Proposés par le développeur : le PO doit les relire (fiche 031c). */
-const A_RELIRE = ['sauvegarde.deja_en_cours', 'sauvegarde.export.repartage_impossible'];
 
 function aplatir(noeud: object, prefixe: string): [string, string][] {
   return Object.entries(noeud).flatMap(([cle, valeur]) =>
@@ -30,7 +32,7 @@ function aplatir(noeud: object, prefixe: string): [string, string][] {
 }
 const { autres_one, autres_other } = fr.sauvegarde.manque;
 const textes = aplatir(fr.sauvegarde, 'sauvegarde').filter(
-  ([cle]) => !/\.(refus\.\w+|export\.trop_gros|manque\.autres_\w+)$/.test(cle) && !A_RELIRE.includes(cle),
+  ([cle]) => !/\.(refus\.\w+|export\.trop_gros|manque\.autres_\w+)$/.test(cle),
 );
 
 it.each(textes)('%s', (cle, texte) => expect(texte.replace(/\{\{(\w+)\}\}/g, '{$1}')).toBe(VALIDES.get(cle)));
