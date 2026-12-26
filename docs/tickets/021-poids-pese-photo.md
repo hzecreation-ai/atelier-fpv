@@ -133,3 +133,42 @@ Plusieurs photos, recadrage à la main, peser avec la batterie, historique des p
 **À savoir pour l'essai**
 - Android 13 et plus : la galerie du système s'ouvre sans demander d'autorisation. « Galerie refusée » n'y est donc pas reproductible ; elle l'est sous Android 12 et sur iPhone.
 - Limite acceptée : si Android ferme l'appli pendant que l'appareil photo est ouvert, la photo est à reprendre.
+
+## Revue + QA (2026-12-26)
+
+**Verdict : vert**, sur 02c20e9 (réponses du PO, réunie avec le 022). Aucun défaut bloquant ni important, trois remarques mineures. Code de l'appli non modifié par la revue.
+
+**Résultats** : suite complète en cinq parts, 204 suites, 8 142 tests réussis. Types, lint sans cache, expo-doctor (20/20) et export Android + iOS verts.
+
+### Sauvegarde
+- Panne à chaque écriture en base pendant l'import : données et photos d'avant intactes, aucun fichier en trop.
+- Appli tuée pendant l'import, avant et après le remplacement : tout l'ancien, ou tout le nouveau.
+- Téléphone plein à la première, deuxième ou troisième photo : les données et les autres photos arrivent, aucun morceau de fichier.
+- Anciennes sauvegardes (formats 1 et 2) sans photo : importées.
+- Photo coupée, PNG, vide ou absente : dite, le reste arrive. Faux JPEG au bon début : importé sans erreur ; un fichier que le téléphone n'affiche pas donne « Photo introuvable ».
+- Chemins `../`, absolus ou `file://`, identifiant de quad hostile : rien d'écrit hors du dossier des photos.
+- 20 photos de 200 Ko, et une de 20 Mo : aller-retour à l'octet près. La mémoire d'un vrai téléphone n'est pas mesurée.
+
+### Photo et poids
+- Position, miniature EXIF, XMP, IPTC, commentaires, vidéo jointe : retirés, sur des fichiers fabriqués.
+- Orientation : d'après le code des bibliothèques, appliquée à l'image avant le retrait des métadonnées. À confirmer sur le téléphone.
+- Écart et avertissement recalculés à part, 5 000 cas chacun. « À vérifier » comparé à un modèle sur 60 quads.
+- Pièces, pesée, photo et « Annuler » mêlés au hasard (6 quads, 40 gestes chacun), puis sauvegarde et import en panne à chaque écriture : conforme au modèle.
+
+### Réunion avec le 022
+- Quatre conflits relus en rejouant la fusion : rien de perdu d'un côté ni de l'autre. `lireFiche` rend bien l'avis de pesée.
+- Tests du 022 : seule la lecture du poids a changé, aucune vérification affaiblie.
+- Réponses du PO : textes identiques au mot près, `app.json` compris ; à 715 g, l'avertissement seul.
+
+### Remarques mineures
+1. « Annuler » après « Photo retirée », si l'écriture échoue : l'erreur est dite, mais le fichier est effacé aussitôt et la photo est perdue. Gênant si elle n'est pas dans la galerie. Proposé : garder le fichier et reproposer « Annuler ».
+2. `jpeg.ts` garde une miniature rangée dans le segment JFIF lui-même, et son commentaire dit le contraire. Les encodeurs des téléphones n'en écrivent normalement pas. Test `it.failing` dans `tests/photos/photos-revue.test.ts`.
+3. Téléphone plein à l'import : les anciennes photos partent, et celles du fichier manquent. C'est dit, et le fichier permet de recommencer. À trancher par le PO si besoin.
+
+### Contre-épreuves
+11 sur 11 font échouer un test : métadonnées, photo non écrite, « Annuler » en attente, chemin de l'autre téléphone, fichier partiel, une opération à la fois, borne de l'avertissement, arrondi, batterie prévue, avis de pesée dans la fiche, écart caché. Code remis en l'état.
+
+### Captures
+Avant les réponses du PO : 360, 412, et police × 2 à 412 et 320, un seul thème le plus souvent. Après : 412 en nuit. Rien de coupé, hors les onglets et les noms longs, déjà ainsi. Le panneau défile à 320 en police × 2.
+
+**Non vérifié sur appareil** : tous les critères du Galaxy S25 Ultra ci-dessus, TalkBack, iPhone.

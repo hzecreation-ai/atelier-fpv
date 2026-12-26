@@ -3,6 +3,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 
 import { type BaseSql, creerBaseSql } from '@/donnees/base';
 import { creerDepots } from '@/donnees/depots';
+import type { AnnulationChangement } from '@/donnees/depots/quads';
 import { appliquerMigrations } from '@/donnees/migrations';
 import { adressePhoto, enregistrerPhoto, importerPhotos, lirePhotos, nettoyerPhotos, retirerPhoto } from '@/photos';
 import { sansMetadonnees } from '@/photos/jpeg';
@@ -11,6 +12,7 @@ import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 
 import { creerMoteurSqlJs } from '../baseSqlJs';
 import { remplirAtelier } from '../jeux/atelier';
+import { pieceQuad, piecesFreestyle } from '../jeux/quad-freestyle';
 import referenceV1 from '../sauvegarde/reference-v1.json';
 import referenceV2 from '../sauvegarde/reference-v2.json';
 
@@ -346,6 +348,94 @@ it('gestes au hasard, sans attendre, avec pannes : chaque quad a sa photo ou auc
   await Promise.all(attente);
   const notees = (await mockDepots.quads.listerPhotos()).map(({ photo_chemin }) => photo_chemin.slice('photos/'.length));
   expect(Object.keys(await contenus()).sort()).toEqual(notees.sort());
+});
+
+it('pièces, pesée, photo et « Annuler » mêlés au hasard sur 6 quads, puis sauvegarde et import en panne à chaque écriture', async () => {
+  let graine = 22;
+  const tirer = (n: number) => (graine = (graine * 48271) % 2147483647) % n;
+  const attendu = new Map<string, { avis: boolean; changements: number; photo: string | null }>();
+  const compte: Record<string, number> = {};
+  for (let n = 0; n < 6; n++) {
+    const { quads } = mockDepots;
+    const { id } = await quads.creer({ nom: `Mêlé ${n}` }, piecesFreestyle());
+    let pese = false;
+    let photo: string | null = null;
+    /** Tous les changements ; vrai : compte pour la pesée. */
+    let changements: boolean[] = [];
+    let annulation: AnnulationChangement | null = null;
+    let retrait: { r: Awaited<ReturnType<typeof retirerPhoto>>; ancienne: string | null } | null = null;
+    for (let i = 0; i < 40; i++) {
+      const geste = ['remplacer', 'ajouter', 'retirer', 'peser', 'photo', 'retirerPhoto', 'annuler', 'annulerPhoto'][tirer(8)];
+      const { lignes } = await quads.listerPieces(id);
+      const cible = lignes[tirer(lignes.length)];
+      if (geste === 'peser') {
+        await quads.peser(id, 500 + tirer(90));
+        [pese, annulation] = [true, null];
+        changements = changements.map(() => false);
+      } else if (geste === 'photo') {
+        const image = jpeg(n * 40 + i);
+        await enregistrerPhoto(id, await galerie(image));
+        photo = image.toString('base64');
+      } else if (geste === 'retirerPhoto') {
+        await retrait?.r?.terminer(); // le nouveau message remplace l'ancien
+        const r = await retirerPhoto(id);
+        retrait = r && { r, ancienne: photo };
+        photo = null;
+      } else if (geste === 'annulerPhoto') {
+        if (!retrait) continue;
+        // Refusé si une autre photo a été choisie depuis.
+        const fait = await retrait.r!.annuler().then(() => true, () => false);
+        expect(fait).toBe(photo === null);
+        if (fait) photo = retrait.ancienne;
+        retrait = null;
+      } else if (geste === 'annuler') {
+        if (!annulation) continue;
+        await quads.annulerChangement(annulation);
+        changements.pop();
+        annulation = null;
+      } else if (geste === 'ajouter' || cible === undefined) {
+        ({ annulation } = await quads.ajouterPiece(id, pieceQuad('divers', `D ${i}`, 5)));
+        changements.push(true);
+      } else {
+        ({ annulation } = geste === 'retirer' ? await quads.retirerPiece(cible.id) : await quads.remplacerPiece(cible.id, pieceQuad(cible.role, `N ${i}`, 9)));
+        changements.push(cible.role !== 'batterie');
+      }
+      compte[geste] = (compte[geste] ?? 0) + 1;
+      const { photo_chemin } = (await quads.lire(id))!;
+      const adresse = adressePhoto(photo_chemin);
+      expect([i, geste, (await quads.listerPeseesAVerifier()).has(id), await quads.compterHistorique(id), adresse && (await new File(adresse).base64())]).toEqual(
+        [i, geste, pese && changements.includes(true), changements.length, photo],
+      );
+    }
+    await retrait?.r?.terminer();
+    attendu.set(id, { avis: pese && changements.includes(true), changements: changements.length, photo });
+  }
+  expect(Math.min(...Object.values(compte))).toBeGreaterThan(5);
+  expect(Object.keys(compte)).toHaveLength(8);
+  const avecPhoto = [...attendu.values()].filter(({ photo }) => photo !== null).length;
+  expect(avecPhoto).toBeGreaterThan(1);
+  expect(Object.keys(await contenus())).toHaveLength(avecPhoto);
+
+  const { contenu, manques } = await exporter();
+  expect(manques).toEqual([]);
+  await nouveauTelephone();
+  await remplirAtelier(mockDepots);
+  await quadsAvecPhoto(2, 'Ici');
+  const avant = await telephone();
+  for (let panne = 1; ; panne++) {
+    restantes = panne;
+    const echec = await importer(contenu).then(() => false, () => true);
+    restantes = Infinity;
+    if (!echec) break;
+    expect(await telephone()).toEqual(avant);
+  }
+  const { quads } = mockDepots;
+  const avis = await quads.listerPeseesAVerifier();
+  for (const [id, { avis: aVerifier, changements, photo }] of attendu) {
+    const adresse = adressePhoto((await quads.lire(id))!.photo_chemin);
+    expect([avis.has(id), await quads.compterHistorique(id), adresse && (await new File(adresse).base64())]).toEqual([aVerifier, changements, photo]);
+  }
+  expect(Object.keys(await contenus())).toHaveLength(avecPhoto);
 });
 
 describe('métadonnées', () => {
