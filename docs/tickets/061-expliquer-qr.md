@@ -123,4 +123,8 @@ Contre-épreuve : quinze défauts introduits un par un, treize détectés. Les d
 
 Captures dans un navigateur, regardées à 412 et à 320 × 640 police × 2, nuit et terrain : rien de coupé, « QR code » jamais séparé. À 320, « Scanner un QR code » tient sur deux lignes, et le numéro, les caractéristiques et l'état de la première batterie restent visibles. « Ajouter » de la liste vide garde sa hauteur de 56.
 
-Suite complète et construction non lancées (QA).
+Types et lint verts. `tests/ui` : 2 137 tests verts sur 2 145. `src`, textes, outillage, QR et rappels : 3 106 verts.
+
+**Les huit échecs ne viennent pas du ticket** : `charge-rappels` et `charge-rappels-revue`, lancés après 21 h (`HEURE_LIMITE_RAPPEL_STOCKAGE`), attendent « 2 jours » quand le rappel, reporté au lendemain, en annonce 3. Mêmes échecs sur `develop` à la même heure ; 108 sur 108 avec l'horloge à 15 h. Ces tests devraient fixer leur heure : à corriger à part.
+
+Suite complète d'un seul tenant et construction non lancées (QA).
