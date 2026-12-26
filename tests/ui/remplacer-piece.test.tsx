@@ -268,13 +268,23 @@ describe('poser et retirer', () => {
     await ouvrirFiche();
     await appuyer(/^Batterie prévue, /);
     expect(await voir(textes.piece.poids_batterie)).toBeTruthy();
+    await appuyer('Remplacer la batterie prévue');
+    expect(await screen.findByRole('header', { name: 'Remplacer la batterie prévue' })).toBeTruthy();
+    await ecrire(cat.recherche, 'R-Line V6 6S 1300');
+    await appuyer(/^Voir la fiche de R-Line V6 6S 1300/);
+    expect(await bouton('Remplacer la batterie prévue')).toBeTruthy();
+    await appuyer(cal.nav.retour);
+    await appuyer(commun.annuler);
     await appuyer(textes.piece.retirer);
     await surFiche();
     expect(screen.getAllByText(textes.retire.batterie)).toHaveLength(2);
     absent(build.retire.batterie);
     await appuyer(new RegExp(`^Batterie prévue, ${textes.role.vide}`));
+    expect(await screen.findByRole('header', { name: 'Choisir la batterie prévue' })).toBeTruthy();
     await ecrire(cat.recherche, 'R-Line V6 6S 1300');
-    await appuyer(/^R-Line V6 6S 1300/);
+    await appuyer(/^Voir la fiche de R-Line V6 6S 1300/);
+    absent(build.choix.titre.batterie);
+    await appuyer('Choisir la batterie prévue');
     await surFiche();
     expect(screen.getAllByText(textes.pose.batterie)).toHaveLength(2);
   });
@@ -407,6 +417,11 @@ describe('corriger ici', () => {
     mettreEnPanne(false);
     await appuyer(commun.annuler);
     await appuyer(perso['abandon.oui']);
+    expect((await pieceDe('moteur')).instantane.poids_g).toBe(31.6);
+    await appuyer(textes.piece.corriger);
+    await ecrire(cat.poids.moteur, '40');
+    await act(async () => void ecoute.mock.calls.at(-1)![1]({} as never));
+    await appuyer(perso['abandon.oui']);
     expect(await bouton(textes.piece.corriger)).toBeTruthy();
     expect((await pieceDe('moteur')).instantane.poids_g).toBe(31.6);
   });
@@ -433,6 +448,9 @@ describe('divers', () => {
     await appuyer(textes.remplacer.divers);
     expect((await champ(perso.champ.nom)).props.value).toBe('');
     await ecrire(perso.champ.nom, 'Buzzer');
+    await appuyer(textes.remplacer.divers);
+    expect(screen.getByText(perso.poids.invalide)).toBeTruthy();
+    expect(await historique()).toHaveLength(1);
     await ecrire(build.divers.poids, '2');
     await appuyer(textes.remplacer.divers);
     await surFiche();
@@ -452,6 +470,14 @@ describe('divers', () => {
     expect(await historique()).toEqual([['divers', 'Buzzer', null], ['divers', 'Sangle', 'Buzzer'], ['divers', null, 'Sangle']]);
     await annuler(RETRAIT);
     expect(lectures()).toContain('Divers, Buzzer, 3 grammes');
+
+    await appuyer(/^Divers, Buzzer/);
+    await appuyer(build.divers.modifier);
+    await ecrire(build.divers.poids, '');
+    await appuyer(build.divers.enregistrer);
+    await surFiche();
+    expect((await pieceDe('divers')).instantane).toEqual({ nom: 'Buzzer', prix_centimes: 150 });
+    expect(lectures()).toContain('Poids sans batterie, Donnée manquante, Calculé');
   });
 
   it('deux exemplaires d’un build : le poids et le prix de l’ensemble ne changent pas en corrigeant le nom', async () => {

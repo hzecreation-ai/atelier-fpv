@@ -20,6 +20,12 @@ export function useMonter(id: string, role: CategoriePiece, montee?: string) {
   return { echec, monter };
 }
 
+/** Geste proposé, en titre de la liste et sur le bouton d'une pièce. Le quad dit « batterie prévue », le build « la batterie ». */
+export function cleChoix(role: CategoriePiece, remplace: boolean) {
+  if (remplace) return `quad.remplacer.${role}` as const;
+  return role === 'batterie' ? 'quad.choisir.batterie' : (`build.choix.titre.${role}` as const);
+}
+
 /** Attend les pièces, corrections du pilote comprises : sans elles, la copie serait fausse. */
 export function AvecPieces({ retour, children }: { retour: ReactNode; children: (pieces: Pieces) => ReactNode }) {
   const { etat, recharger } = usePieces();

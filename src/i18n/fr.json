@@ -976,6 +976,9 @@
     "divers": {
       "ajouter": "Ajouter au quad"
     },
+    "choisir": {
+      "batterie": "Choisir la batterie prévue"
+    },
     "remplacer": {
       "chassis": "Remplacer le châssis",
       "moteur": "Remplacer les moteurs",

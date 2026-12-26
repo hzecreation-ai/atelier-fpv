@@ -7,7 +7,7 @@ import type { PiecePrete, Pieces } from '@/pieces';
 import { ListeChoix } from '@/ui/builds/ListeChoix';
 import { estCategorie } from '@/ui/catalogue/listes';
 import { BoutonNavigation } from '@/ui/composants/BoutonNavigation';
-import { AvecPieces, useMonter } from '@/ui/quads/AvecPieces';
+import { AvecPieces, cleChoix, useMonter } from '@/ui/quads/AvecPieces';
 import { EcranQuad, RetourFiche } from '@/ui/quads/EcranQuad';
 import { trouverMontee, type PieceMontee } from '@/ui/quads/fiche';
 import { lienAjouterAuQuad, lienQuad, lienVoir } from '@/ui/quads/navigation';
@@ -52,7 +52,7 @@ function Contenu({ id, role, actuelle, pieces, retour }: Props) {
   return (
     <ListeChoix
       retour={retour}
-      titre={t(actuelle ? `quad.remplacer.${role}` : `build.choix.titre.${role}`)}
+      titre={t(cleChoix(role, actuelle !== undefined))}
       avis={t('quad.remplacer.sans_controle')}
       pieces={pieces}
       role={role}

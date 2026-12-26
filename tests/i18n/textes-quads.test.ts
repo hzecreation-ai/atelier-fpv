@@ -36,8 +36,6 @@ for (const [cle, verbe] of [['remplacer', 'Remplacer '], ['pose', '']]) {
   const [premier, ...suite] = attendus[`quad.${cle}.*`];
   ROLES.forEach((role, i) => (attendus[`quad.${cle}.${role}`] = [i === 0 ? premier : verbe + suite[i - 1]]));
 }
-/** Écrit sur la planche (« Pièces particulières »), absent du tableau. */
-attendus['quad.remplacer.court'] = ['Remplacer'];
 
 it.each(aplatir(fr.quad, 'quad'))('%s', (cle, texte) => {
   const [, base, forme] = /^(.*?)(_one|_other)?$/.exec(cle)!;
