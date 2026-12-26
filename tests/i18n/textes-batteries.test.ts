@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  *
- * Textes d'écran des batteries (024, 025), mot pour mot : `docs/design/maquettes-024-028.md` §8.3 et
+ * Textes d'écran des batteries (024, 025, 028), mot pour mot : `docs/design/maquettes-024-028.md` §8.3 et
  * `docs/design/identite.md` §8. Les textes de sécurité sont comparés aux besoins par `outillage/textes-batteries.test.ts`.
  */
 import fr from '@/i18n/fr.json';
@@ -57,6 +57,7 @@ const livres = [
   ...aplatir(fr.bat.charge, 'bat.charge'),
   ...aplatir({ note: fr.bat.stockage.note, erreur: fr.bat.stockage.erreur }, 'bat.stockage'),
   ...aplatir(fr.bat.planche, 'bat.planche'),
+  ...aplatir(fr.bat.ri, 'bat.ri'),
   ...aplatir(fr.bat.illisible, 'bat.illisible'),
   ...aplatir({ ...lecture, 'menu.a11y': fr.bat.liste['menu.a11y'] }, 'bat.liste'),
   ...aplatir({ titre, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date }, 'bat.liste'),

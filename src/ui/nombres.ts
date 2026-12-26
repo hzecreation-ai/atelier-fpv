@@ -14,7 +14,7 @@ const formater = (valeur: number, options?: Intl.NumberFormatOptions) =>
 export const formaterNombre = (valeur: number) => formater(valeur);
 
 /** « 36,21 A », « 1 300 mAh », « 0,16 g » : valeur d'une fiche avec son unité. */
-export const formaterUnite = (valeur: number, unite: 'g' | 'A' | 'mAh') => `${formater(valeur)}${INSECABLE}${unite}`;
+export const formaterUnite = (valeur: number, unite: 'g' | 'A' | 'mAh' | 'mΩ') => `${formater(valeur)}${INSECABLE}${unite}`;
 
 /** « 494,2 » : résultat d'un calcul, arrondi au dixième. */
 export const formaterDixieme = (valeur: number) => formater(valeur, { maximumFractionDigits: 1 });
@@ -63,6 +63,10 @@ export function formaterDateCourte(instant: string): string {
   const year = date.getFullYear() === new Date().getFullYear() ? undefined : 'numeric';
   return insecable(new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short', year }).format(date));
 }
+
+/** « 3 déc. 2026 », toujours avec l'année : un historique peut en couvrir plusieurs. */
+export const formaterDateAnnee = (instant: string) =>
+  insecable(new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' }).format(new Date(instant)).replace(/^1(?=\s)/, '1er'));
 
 /** « 25 décembre 2026 », d'après une date AAAA-MM-JJ : le jour écrit, quel que soit le fuseau. */
 export const formaterDate = (jour: string) =>

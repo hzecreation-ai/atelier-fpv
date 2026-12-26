@@ -1,4 +1,4 @@
-import { useEffect, type ComponentRef, type ReactNode, type Ref } from 'react';
+import { type ComponentRef, type ReactNode, type Ref } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
@@ -65,7 +65,6 @@ export function Ecran({ titre, retour, action, sansOnglets = false, liste = fals
 function Pied({ children }: { children: ReactNode }) {
   const styles = useStyles(STYLES);
   const declarer = useDeclarerPied();
-  useEffect(() => () => declarer(0), [declarer]);
   return (
     <View style={styles.pied} onLayout={({ nativeEvent }) => declarer(nativeEvent.layout.height)}>
       {children}

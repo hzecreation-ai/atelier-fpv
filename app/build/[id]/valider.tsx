@@ -75,7 +75,6 @@ function Contenu({ pret, nomPropose, retour }: Props) {
   const encoreOuvert = useEncoreOuvert();
   const confirmer = useConfirmation();
   const declarerPied = useDeclarerPied();
-  useEffect(() => () => declarerPied(0), [declarerPied]);
   const [nom, setNom] = useState(nomPropose);
   const [date, setDate] = useState(() => ecrireJour(new Date()));
   const [tentative, setTentative] = useState(false);

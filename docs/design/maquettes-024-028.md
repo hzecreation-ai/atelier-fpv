@@ -230,18 +230,24 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 
 **Problème** : voir la valeur monter au fil des mois, sans que l'appli joue à l'expert.
 
-- Dernière mesure en grand, courbe fine dès **3 mesures**, puis l'historique, la plus récente d'abord.
+- Dernière mesure en grand, courbe fine dès **3 mesures faites sur au moins 2 jours différents** (PO, 2026-12-26), puis l'historique, la plus récente d'abord.
 - **Aucun jugement** : ni seuil, ni couleur, ni « bonne » ou « mauvaise ». L'appli n'a pas de règle pour ça.
 - La courbe part de **zéro**, pour ne pas grossir un petit écart. Le lecteur d'écran l'ignore : tout est dans la liste.
-- **Saisie** : « Total » ou « Par élément ». Par élément : un champ par élément, tous obligatoires, et le total se calcule pendant la frappe. Date du jour, modifiable.
-- Toucher une mesure par élément montre le détail. Supprimer : confirmation avec « Annuler » pendant 6 s.
+- **Saisie** : « Total » ou « Par élément ». Par élément : un champ par élément, tous obligatoires, et le total apparaît dès que tous sont valables, suit chaque frappe et disparaît si l'un d'eux est vidé ou refusé : une somme partielle passerait pour la résistance de la batterie (PO, 2026-12-26). Date du jour, modifiable.
+- Toucher une mesure montre son détail et le lien pour la supprimer. Un chevron en `texte2`, le même sur toutes les lignes, vers le bas fermée, vers le haut ouverte (PO, 2026-12-26). Supprimer : confirmation avec « Annuler » pendant 6 s.
 - **Gonflée ou retirée** : l'historique reste lisible, « Ajouter une mesure » disparaît. Mesurer demande un chargeur : sur une gonflée, `bat.ri.arret_gonflee` le dit. État illisible : pas de mesure avant le choix de l'état.
 - `bat.ri.limite` toujours visible sous la valeur : une valeur stable ne doit pas rassurer à tort (PO, 2026-12-25).
 
 | État | Affichage |
 |---|---|
 | Aucune mesure | `bat.ri.vide` et « Ajouter une mesure » |
-| 1 ou 2 mesures | Pas de courbe |
+| Gonflée ou retirée, aucune mesure | `bat.ri.aucune`, sans bouton ; si une mesure est abîmée, seulement `bat.ri.illisible` |
+| 1 ou 2 mesures, ou toutes du même jour | Pas de courbe, sans message |
+| Lecture en panne | `bat.ri.erreur` et « Réessayer », sans bouton d'ajout |
+| Suppression en panne | `bat.ri.erreur_suppression` sous le lien, la mesure reste |
+| « Annuler » en panne | `bat.ri.erreur_remise` |
+| Ligne de la fiche, au moins une mesure abîmée, même ancienne | `bat.ri.derniere_lisible`, ou `bat.ri.ligne_illisible` s'il n'en reste aucune lisible |
+| Ligne de la fiche, lecture en panne | `bat.ri.ligne_erreur` |
 | Valeur vide, 0 ou illisible | `perso.valeur.invalide` sous le champ |
 | Mesure abîmée | `bat.ri.illisible`, les autres s'affichent |
 | Date dans le futur | `bat.ri.date_future` |
@@ -432,7 +438,17 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.ri.enregistrer` | bouton | Enregistrer la mesure |
 | `bat.ri.supprimer` / `.supprimee` | lien, confirmation | Supprimer cette mesure / Mesure supprimée |
 | `bat.ri.illisible` | données abîmées | {n} mesure est abîmée et ne peut pas être affichée. / {n} mesures sont abîmées et ne peuvent pas être affichées. |
+| `bat.ri.aucune` | gonflée ou retirée, aucune mesure (PO, 2026-12-26) | Aucune mesure notée. |
+| `bat.ri.erreur` | lecture en panne, avec « Réessayer » (PO, 2026-12-26) | Impossible d'afficher les mesures. Réessaie. |
+| `bat.ri.erreur_suppression` | sous « Supprimer cette mesure » (PO, 2026-12-26) | La mesure n'a pas été supprimée. Réessaie. |
+| `bat.ri.erreur_remise` | bandeau, « Annuler » en échec (PO, 2026-12-26) | La mesure n'a pas pu être remise. |
+| `bat.ri.derniere_lisible` | ligne de la fiche, au moins une mesure abîmée et une lisible (PO, 2026-12-26) | Dernière lisible : {valeur} |
+| `bat.ri.ligne_illisible` | ligne de la fiche, seulement des mesures abîmées (PO, 2026-12-26) | Mesure illisible |
+| `bat.ri.ligne_erreur` | ligne de la fiche, lecture en panne (PO, 2026-12-26) | Lecture impossible |
 | `bat.ri.valeur.a11y` | lecteur d'écran | {valeur} milliohms, le {date} |
+| `bat.ri.milliohms.a11y` | lecteur d'écran, valeur sans date (fiche, détail) | {valeur} milliohms |
+| `bat.ri.unite.a11y` | lecteur d'écran, unité d'un champ | milliohms |
+| `bat.ri.somme.a11y` | lecteur d'écran, total | Total : {valeur} milliohms |
 
 ### 8.4 Accessibilité
 - Zones ≥ 48, boutons 56, « Scanner » 64, « +1 cycle » 112. « -1 » et le bouton de charge sont à 12 de « +1 cycle ».
