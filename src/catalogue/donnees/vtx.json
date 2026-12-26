@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.19",
+  "versionCatalogue": "2026.12.21",
   "pieces": [
     {
       "id": "vtx-speedybee-tx-ultra",
@@ -385,7 +385,7 @@
       "categorie": "vtx",
       "nom": "O4 Air Unit Pro (avec caméra)",
       "marque": "DJI",
-      "classes": ["5po", "3.5po"],
+      "classes": ["5po", "3.5po", "3po"],
       "poids_g": 32,
       "caracteristiques": {
         "tension_min_v": 7.4,
@@ -749,7 +749,7 @@
       "categorie": "vtx",
       "nom": "O4 Wide Air Unit",
       "marque": "DJI",
-      "classes": ["75mm"],
+      "classes": ["75mm", "2po"],
       "poids_g": 13.3,
       "caracteristiques": {
         "tension_min_v": 3.7,
@@ -1885,6 +1885,24 @@
         "url": "https://geprc.com/product/gep-vtx200-whoop/",
         "remarque": "Poids sans antenne. Entraxe non publié.",
         "reserves": ["poids_sans_antenne"],
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "vtx-darwinfpv-ape-600mw",
+      "categorie": "vtx",
+      "nom": "Ape 600mW",
+      "marque": "DarwinFPV",
+      "classes": ["2po", "2.5po", "3po"],
+      "poids_g": 3.5,
+      "caracteristiques": {
+        "tension_min_v": 5,
+        "tension_max_v": 5
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/darwinfpv-25-600mw-vtx",
+        "remarque": "Entraxe non publié.",
         "verifie_le": "2026-12-25"
       }
     }

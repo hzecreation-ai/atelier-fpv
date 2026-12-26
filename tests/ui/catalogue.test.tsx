@@ -197,6 +197,23 @@ describe('catégorie', () => {
     expect(screen.getByText(fr.cat.vide.titre)).toBeTruthy();
   });
 
+  it.each([
+    ['batterie', '3 pouces', '3po', 'TheFPV', 'Pizza 4S 600'],
+    ['batterie', '2,5 pouces', '2.5po', 'Pizza 4S 600', 'TheFPV'],
+    ['batterie', '2 pouces', '2po', 'Graphene 4S 380', 'Lightning 4S LiHV 750'],
+    ['vtx', '2,5 pouces', '2.5po', 'Ape 600mW', 'O4 Air Unit Pro'],
+  ])('vrai catalogue, %s, %s : seulement les pièces de cette taille (041-12)', async (categorie, libelle, classe, present, absent) => {
+    await ouvrirEcran(`/catalogue/${categorie}`);
+    await appuyer('Quad : toutes tailles');
+    await fireEvent.press(screen.getByRole('radio', { name: libelle }));
+    const attendus = reel.pieces.filter((p) => p.categorie === categorie && !p.retiree && p.classes.some((c) => c === classe));
+    expect(screen.getByText(attendus.length > 1 ? `${attendus.length} pièces` : '1 pièce')).toBeTruthy();
+    await chercher(present);
+    expect(rangs()).toEqual([expect.stringContaining(present)]);
+    await chercher(absent);
+    expect(screen.getByText(fr.cat.vide.titre)).toBeTruthy();
+  });
+
   it('taille gardée qui n’a plus de pièce : encore dans la liste, cochée', async () => {
     mockStockage.set(CLE_TAILLE, '2po');
     utiliser(FICHIER);

@@ -377,6 +377,12 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/whoops-regles-revue.test.ts` | revue des BUG-017 et BUG-018, complétée au BUG-019 : règles du PO réécrites sans le code testé, comparées à chaque centième de pouce ; KV de 0,8 à 1,81 pouce en 1S à 6S, hélice et châssis de 0,8 à 2,2 pouces, unités comprises |
 | `src/catalogue/verification.test.ts` (041-10) | marge publiée supérieure à la moitié du poids : `poids_approche`, jamais le code de marge |
 
+### Batteries et VTX 2 à 3 pouces (ticket 041-12)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` | valeurs publiées et tailles annoncées des pièces ajoutées ou reclassées ; batterie sans taille annoncée : voisine nommée ; énergie de 95 à 185 Wh/kg ; « ok » en éléments seulement avec un moteur annoncé pour ce nombre de S ; KV et décharge jamais « ok » sans hélice ; alerte avec un VTX en 5 V seulement |
+| `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries et les VTX |
+
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |
 |---|---|
@@ -392,6 +398,12 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 |---|---|
 | `tests/domaine/catalogue-moteurs-2-3-pouces.test.ts` | tailles, poids, courant, entraxe et S de chaque moteur ; données volontairement absentes et contrôles « non vérifiés » ; essais calculés du F2203.5 3550KV refusés ; classe 2 pouces ajoutée à cinq moteurs ; « /3″ » de GEPRC lu comme 3 secondes ; aucun essai du catalogue copié d'un autre à un facteur près |
 | `tests/ui/catalogue.test.tsx` | filtre 3, 2,5 et 2 pouces sur le vrai catalogue : libellés, compte, moteur présent et moteur absent |
+
+### Tailles de moteurs déjà présents (ticket 041-17)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
+| `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries annoncées pour 3 à 5 pouces : filtre, résultats identiques à ceux d'avant |
 
 ### Hélices 5 et 3,5 pouces (ticket 041-6)
 | Fichier | Ce qui est vérifié |
