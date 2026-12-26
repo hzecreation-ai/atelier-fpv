@@ -310,7 +310,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.rappel.refuse` | sous les choix | Les notifications sont bloquées : tu ne recevras pas ce rappel. Quand il sera temps, l'onglet Plus te le dira. |
 | `sauvegarde.rappel.notif.titre` | notification | Pense à ta sauvegarde |
 | `sauvegarde.rappel.notif.depuis` | corps, avec date | Ta dernière sauvegarde date du {date}. Fais-en une nouvelle pour garder ce que tu as noté depuis. |
-| `sauvegarde.rappel.notif.aucune` | corps, sans date (PO) | Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs, au cas où tu le perdrais ou le casserais. |
+| `sauvegarde.rappel.notif.aucune` | corps, sans date (PO) | Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs : tu pourrais perdre ou casser ton téléphone. |
 | `apropos.titre` | Plus, titre | À propos |
 | `apropos.version` | sous le nom | Version {version} |
 | `apropos.estimations.titre` | section | Des estimations |

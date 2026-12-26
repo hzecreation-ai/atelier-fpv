@@ -1,7 +1,7 @@
 /** Rappel de sauvegarde (ticket 032) : écran Sauvegarde, onglet Plus et rappel touché. Vraie appli, vraie base, téléphone simulé. */
 import { router } from 'expo-router';
 import { act, fireEvent, screen } from 'expo-router/testing-library';
-import { AppState, Dimensions, Linking, type AppStateStatus } from 'react-native';
+import { AppState, Dimensions, Linking, Platform, type AppStateStatus } from 'react-native';
 
 import fr from '@/i18n/fr.json';
 
@@ -31,6 +31,8 @@ interface Posee {
 const mockTelephone = {
   permission: { granted: true, canAskAgain: true },
   demandes: 0,
+  canaux: new Set<string>(),
+  refuseAnnuler: false,
   poses: new Map<string, Posee>(),
   derniere: null as Reponse | null,
   demandeEnPanne: false,
@@ -46,9 +48,15 @@ jest.mock('expo-notifications', () => ({
     if (mockTelephone.demandeEnPanne) throw new Error('panne');
     mockTelephone.permission = { granted: true, canAskAgain: true };
   },
-  setNotificationChannelAsync: async () => ({ importance: 6 }),
+  setNotificationChannelAsync: async (id: string) => {
+    mockTelephone.canaux.add(id);
+    return { importance: 6 };
+  },
   getAllScheduledNotificationsAsync: async () => [...mockTelephone.poses.values()],
-  cancelScheduledNotificationAsync: async (id: string) => void mockTelephone.poses.delete(id),
+  cancelScheduledNotificationAsync: async (id: string) => {
+    if (mockTelephone.refuseAnnuler) throw new Error('refus');
+    mockTelephone.poses.delete(id);
+  },
   // Comme certains téléphones : rien n'est planifié sans autorisation.
   scheduleNotificationAsync: async (posee: Posee) => {
     if (!mockTelephone.permission.granted) throw new Error('non autorisé');
@@ -120,6 +128,8 @@ beforeEach(async () => {
   mockStockage.clear();
   mockTelephone.ecoutes.clear();
   mockTelephone.poses.clear();
+  mockTelephone.canaux.clear();
+  mockTelephone.refuseAnnuler = false;
   Object.assign(mockTelephone, { permission: { granted: true, canAskAgain: true }, demandes: 0, derniere: null });
   donnees = await nouvelleBase({ vraieHeure: true });
   ecouteurs = [];
@@ -395,7 +405,7 @@ it('autorisation : ni le lancement, ni le réglage, ni un retour, ni un rappel t
 
 describe('version diffusée', () => {
   // Revue du 032 : les rappels déjà posés sonnent encore jusqu'à un an. Remettre `it` avec la correction.
-  it.failing('fonction cachée de nouveau : ses rappels déjà posés sont retirés', async () => {
+  it('fonction cachée de nouveau : ses rappels déjà posés sont retirés', async () => {
     await creerQuad(100);
     await ouvrirEcran('/plus');
     await laisserFaire();
@@ -405,6 +415,34 @@ describe('version diffusée', () => {
     await ouvrirEcran('/plus');
     await laisserFaire();
     expect([avant, siens().length]).toEqual([12, 0]);
+  });
+
+  it.each([[[]], [['batteries']]] as const)('cachée de nouveau, visibles %j : ni canal, ni demande, batteries intactes ; refus réessayé à l’ouverture suivante, sans message', async (visibles) => {
+    // Seul Android a des canaux.
+    jest.replaceProperty(Platform, 'OS', 'android');
+    const { id } = await donnees.depots.batteries.creer({ numero: 'B-01', code: 'ABCDEFGH', s: 6, capacite_mah: 1300 });
+    await donnees.depots.batteries.marquerChargee(id, ilYA(0));
+    await ouvrirEcran('/plus');
+    await laisserFaire();
+    const desBatteries = () => [...mockTelephone.poses.keys()].filter((cle) => cle.startsWith('rappel-batterie:')).sort();
+    const avant = desBatteries();
+    expect([avant.length, siens().length]).toEqual([7, 12]);
+    expect(mockTelephone.canaux.has('rappel-sauvegarde')).toBe(true);
+    await screen.unmount();
+    simulerVersionDiffusee('calculateur', ...visibles);
+    mockTelephone.canaux.clear();
+    mockTelephone.permission = { granted: false, canAskAgain: true };
+    mockTelephone.refuseAnnuler = true;
+    await ouvrirEcran('/plus');
+    await laisserFaire();
+    expect(siens()).toHaveLength(12);
+    expect(visible(bat.rappel.erreur)).toBe(false);
+    mockTelephone.refuseAnnuler = false;
+    await revenir();
+    expect(siens()).toEqual([]);
+    expect(desBatteries()).toEqual(avant);
+    expect(mockTelephone.canaux.has('rappel-sauvegarde')).toBe(false);
+    expect(mockTelephone.demandes).toBe(0);
   });
 
   it.each([[[]], [['batteries']]] as const)('fonction cachée, visibles %j : rien planifié, rien montré, rappel laissé au téléphone', async (visibles) => {

@@ -1228,7 +1228,7 @@
       "notif": {
         "titre": "Pense à ta sauvegarde",
         "depuis": "Ta dernière sauvegarde date du {{date}}. Fais-en une nouvelle pour garder ce que tu as noté depuis.",
-        "aucune": "Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs, au cas où tu le perdrais ou le casserais."
+        "aucune": "Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs : tu pourrais perdre ou casser ton téléphone."
       }
     },
     "derniere": "Dernière sauvegarde : {{date}}",

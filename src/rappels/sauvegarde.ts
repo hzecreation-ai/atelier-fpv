@@ -54,23 +54,23 @@ function lireId(id: string): RappelEnPlace | null {
   return Number.isNaN(jour) ? null : { reference, jour };
 }
 
+/** Les siens seulement, en attente sur le téléphone. */
+const listerSiens = async (planificateur: DependancesSauvegarde['planificateur']) =>
+  (await attendre(planificateur.lister(), 'telephone')).map(({ id }) => id).filter((id) => id.startsWith(PREFIXE_RAPPEL_SAUVEGARDE));
+
 /** Rappels en place et voulus. Rien n'est écrit. */
 async function calculer({ ouvrirDonnees: ouvrir, planificateur, maintenant, fuseau }: DependancesSauvegarde) {
   // La base d'abord : illisible, les rappels en place sont gardés.
   const depots = await attendre(ouvrir(), 'base');
   const rappel = await attendre(lireRappelEnBase(depots, maintenant(), fuseau), 'base');
-  const ids = (await attendre(planificateur.lister(), 'telephone')).map(({ id }) => id).filter((id) => id.startsWith(PREFIXE_RAPPEL_SAUVEGARDE));
+  const ids = await listerSiens(planificateur);
   const enPlace = ids.map((id) => ({ id, lu: lireId(id) }));
   const jours = joursDesRappels(rappel, enPlace.flatMap(({ lu }) => lu ?? []), maintenant(), fuseau);
   return { rappel, enPlace, jours };
 }
 
-async function replanifier(dependances: DependancesSauvegarde, siEcritureEnRetard: () => void): Promise<void> {
-  const { planificateur, maintenant, fuseau } = dependances;
-  const { rappel, enPlace, jours } = await calculer(dependances);
-  // Crée aussi le canal, nécessaire avant de planifier. Illisible, elle n'empêche pas de tenir les rappels à jour.
-  const autorise = await attendre(planificateur.estAutorise(), 'telephone').catch(() => null);
-
+/** Écritures une par une ; `finir` échoue si l'une d'elles a été refusée. */
+function essais(siEcritureEnRetard: () => void) {
   const refus: unknown[] = [];
   /** Un refus n'empêche pas les suivantes ; un téléphone muet arrête tout. */
   const tenter = async (operation: Promise<void>, attendu = false) => {
@@ -81,6 +81,29 @@ async function replanifier(dependances: DependancesSauvegarde, siEcritureEnRetar
       if (!attendu) refus.push(erreur);
     }
   };
+  const finir = () => {
+    if (refus.length > 0) throw refus[0];
+  };
+  return { tenter, finir };
+}
+
+/**
+ * Fonction cachée de nouveau : ses rappels sonneraient encore un an, sans réglage pour les arrêter. Ne lit pas la base,
+ * et ne demande pas `estAutorise`, qui créerait le canal.
+ */
+async function retirer({ planificateur }: DependancesSauvegarde, siEcritureEnRetard: () => void): Promise<void> {
+  const { tenter, finir } = essais(siEcritureEnRetard);
+  for (const id of await listerSiens(planificateur)) await tenter(planificateur.annuler(id));
+  finir();
+}
+
+async function replanifier(dependances: DependancesSauvegarde, siEcritureEnRetard: () => void): Promise<void> {
+  const { planificateur, maintenant, fuseau } = dependances;
+  const { rappel, enPlace, jours } = await calculer(dependances);
+  // Crée aussi le canal, nécessaire avant de planifier. Illisible, elle n'empêche pas de tenir les rappels à jour.
+  const autorise = await attendre(planificateur.estAutorise(), 'telephone').catch(() => null);
+
+  const { tenter, finir } = essais(siEcritureEnRetard);
   const voulus = jours.map((jour) => ({ jour, id: idDe({ reference: rappel.reference, jour }) }));
   // Son heure vient de passer et le téléphone ne l'a pas encore affiché : il n'y en aura pas d'autre avant 30 jours.
   const enRetard = (lu: RappelEnPlace | null) =>
@@ -97,11 +120,11 @@ async function replanifier(dependances: DependancesSauvegarde, siEcritureEnRetar
     // Sans autorisation, un téléphone peut refuser de planifier : l'écran dit que les notifications sont bloquées.
     await tenter(planificateur.planifier({ id, titre, corps, moment: momentDuRappel(jour, fuseau) }), autorise === false);
   }
-  if (refus.length > 0) throw refus[0];
+  finir();
 }
 
 export const creerRappelSauvegarde = (dependances: DependancesSauvegarde): (() => Promise<void>) =>
-  unParUn((siEcritureEnRetard) => replanifier(dependances, siEcritureEnRetard));
+  unParUn((siEcritureEnRetard) => (estVisible('sauvegarde') ? replanifier : retirer)(dependances, siEcritureEnRetard));
 
 const DEPENDANCES: DependancesSauvegarde = {
   ouvrirDonnees,
@@ -109,16 +132,13 @@ const DEPENDANCES: DependancesSauvegarde = {
   maintenant: () => new Date(),
   fuseau: fuseauDuTelephone,
 };
-const replanifierVisible = creerRappelSauvegarde(DEPENDANCES);
 
 /**
  * À appeler après une sauvegarde notée, un import, un changement de réglage, une autorisation accordée. Ne demande jamais
  * l'autorisation ; échoue si la base ou le téléphone refuse, ou ne répond pas : aucun bouton ne doit attendre la fin.
- * Fonction cachée : rien n'est planifié.
+ * Fonction cachée : retire les siens au lieu de planifier.
  */
-export const replanifierRappelSauvegarde = async (): Promise<void> => {
-  if (estVisible('sauvegarde')) await replanifierVisible();
-};
+export const replanifierRappelSauvegarde = creerRappelSauvegarde(DEPENDANCES);
 
 /** Moment du prochain rappel ; `null` s'il n'y en a pas. */
 export async function lireProchainRappel(): Promise<Date | null> {

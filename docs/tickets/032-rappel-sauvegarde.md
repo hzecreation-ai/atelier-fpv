@@ -4,7 +4,7 @@
 
 - Taille : S — Écran : oui — US : SAV-3
 - Dépend de : 031, 027
-- Statut : à corriger (I1 de la revue + QA)
+- Statut : en revue (I1 corrigé)
 
 ## But
 Penser à sauvegarder une fois par mois, sans être harcelé.
@@ -68,7 +68,7 @@ Sauvegarde automatique, autre fréquence, choix de l'heure, relance quotidienne,
 - **Nombre** : 12 rappels d'avance, environ un an sans ouvrir l'appli. Avec 14 rappels de batteries au plus, 26 sur les 64 de l'iPhone.
 - **Canal Android** à part, comme écrit au 027 : couper l'un laisse l'autre. Il s'appelle « Rappel de sauvegarde » (`sauvegarde.rappel.titre`). L'autorisation du téléphone reste unique.
 - **Rappel touché** : même chemin que le 027c. Pendant une saisie, elle reste dessous ; le retour du téléphone repasse par l'onglet, puis par elle.
-- **Fonction cachée** : rien n'est planifié ni montré, le canal n'est pas créé, un rappel touché est laissé au téléphone.
+- **Fonction cachée** : rien n'est planifié ni montré, le canal n'est pas créé, un rappel touché est laissé au téléphone. Les rappels déjà posés sont retirés (I1).
 
 ### Choix à relire
 - Aucune date sûre du tout (données datées du futur ou illisibles) : premier rappel dans 30 jours, sans mention dans Plus.
@@ -116,3 +116,10 @@ Un seul point à corriger ; le reste est vert.
 
 ### Non vérifié
 **Non vérifié sur appareil** : les quatre essais Galaxy, l'affichage réel des notifications, les deux canaux Android, l'iPhone et le lecteur d'écran.
+
+## Correction après la revue (2026-12-26)
+- **I1 corrigé** : cachée, `replanifierRappelSauvegarde` retire ses seuls rappels. Elle ne lit pas la base, ne crée pas le canal et ne demande rien. Refus ou silence du téléphone : nouvel essai à l'ouverture suivante, sans message. Test de la revue remis en `it`, quatre tests ajoutés, dont un refus, un silence et une fonction cachée pendant une planification.
+- **Texte du PO** : `sauvegarde.rappel.notif.aucune` finit par « garde-la ailleurs : tu pourrais perdre ou casser ton téléphone. »
+- **`develop` réuni** (019, 023, 030, 056, BUG-030) : dans `app/_layout.tsx`, les rappels de batterie ne sont suivis que si « batteries » est visible ; ceux de sauvegarde le sont toujours, pour être retirés si besoin. `version-diffusee` et sa revue passent sans changement. `useLecture` ne sert pas à l'écran Sauvegarde, qui a sa propre lecture.
+- **Contre-épreuve** : 8 défauts introduits, tous détectés.
+- Toujours **non vérifié sur appareil**.

@@ -1,5 +1,6 @@
 /** Rappel de sauvegarde, de la base (sql.js) au téléphone simulé, à côté des rappels de batteries (ticket 032). */
 import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificateur';
+import * as fonctions from '@/fonctions';
 import { DELAI_REPONSE_MS } from '@/rappels/attente';
 import { creerReplanification, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
 import { creerRappelSauvegarde, PREFIXE_RAPPEL_SAUVEGARDE } from '@/rappels/sauvegarde';
@@ -85,7 +86,7 @@ it('sans date sûre : compté depuis la donnée la plus ancienne, archivée ou n
     await sauvegarde();
     expect(dates()[0]).toBe(`2026-12-${jour}T17`);
   }
-  expect(siens()[0].corps).toBe('Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs, au cas où tu le perdrais ou le casserais.');
+  expect(enEspacesSimples(siens()[0].corps)).toBe('Aucune sauvegarde notée sur ce téléphone. Fais-en une et garde-la ailleurs : tu pourrais perdre ou casser ton téléphone.');
 });
 
 it('nouvelle sauvegarde : tous les rappels repartent de sa date ; la même, rouverte : rien ne bouge', async () => {
@@ -237,6 +238,68 @@ describe('téléphone ou base qui refuse', () => {
       for (let n = 0; n < 60; n += 1) await new Promise((suite) => setImmediate(suite));
       expect(etat.ecritures).toBeGreaterThan(ecritures + 1);
       expect(dates()).toHaveLength(12);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+});
+
+describe('fonction cachée de nouveau (I1)', () => {
+  const cacher = () => jest.spyOn(fonctions, 'estVisible').mockReturnValue(false);
+  afterEach(() => jest.restoreAllMocks());
+
+  it('retire les siens sans lire la base ni l’autorisation ; un refus n’arrête pas les autres', async () => {
+    const { sauvegarde, dependances, planificateur, poses, siens } = await preparer();
+    await sauvegarde();
+    const autre = { id: `${PREFIXE_RAPPEL_BATTERIE}stockage:1`, titre: '', corps: '', moment: new Date(0) };
+    poses.set(autre.id, autre);
+    cacher();
+    const [premier] = siens();
+    const interdit = jest.fn(async () => Promise.reject(new Error('interdit')));
+    const retirer = creerRappelSauvegarde({
+      ...dependances,
+      ouvrirDonnees: interdit,
+      planificateur: {
+        ...planificateur,
+        estAutorise: interdit,
+        planifier: interdit,
+        annuler: (id) => (id === premier.id ? Promise.reject(new Error('refus')) : planificateur.annuler(id)),
+      },
+    });
+    await expect(retirer()).rejects.toThrow('refus');
+    expect(siens()).toEqual([premier]);
+    expect(poses.get(autre.id)).toBe(autre);
+    expect(interdit).not.toHaveBeenCalled();
+    await sauvegarde();
+    expect([...poses.keys()]).toEqual([autre.id]);
+  });
+
+  it('cachée pendant qu’une planification finit : la suivante retire tout', async () => {
+    const { sauvegarde, siens } = await preparer();
+    const premiere = sauvegarde();
+    await new Promise((suite) => setImmediate(suite));
+    cacher();
+    await Promise.all([premiere, sauvegarde()]);
+    expect(siens()).toEqual([]);
+  });
+
+  it('téléphone muet : un seul délai, puis tout est retiré à l’ouverture suivante', async () => {
+    const { sauvegarde, dependances, planificateur, siens } = await preparer();
+    await sauvegarde();
+    cacher();
+    jest.useFakeTimers({ doNotFake: ['setImmediate'] });
+    try {
+      let muet = true;
+      const annuler = jest.fn((id: string) => (muet ? new Promise<void>(() => {}) : planificateur.annuler(id)));
+      const retirer = creerRappelSauvegarde({ ...dependances, planificateur: { ...planificateur, annuler } });
+      const premiere = expect(retirer()).rejects.toThrow('aucune réponse du téléphone');
+      for (let k = 0; k < 20; k += 1) await new Promise((suite) => setImmediate(suite));
+      jest.advanceTimersByTime(DELAI_REPONSE_MS);
+      await premiere;
+      expect(annuler).toHaveBeenCalledTimes(1);
+      muet = false;
+      await retirer();
+      expect(siens()).toEqual([]);
     } finally {
       jest.useRealTimers();
     }
