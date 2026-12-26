@@ -350,6 +350,7 @@
     },
     "liste": {
       "titre": "Batteries",
+      "menu.a11y": "Autres actions sur tes batteries",
       "vide": "Ajoute ta première batterie pour suivre ses cycles et son état.",
       "erreur": "Impossible d'afficher tes batteries. Réessaie.",
       "tri": {
@@ -399,7 +400,34 @@
       "enregistrer_one": "Enregistrer la batterie",
       "enregistrer_other": "Enregistrer les {{n}} batteries",
       "faite": "Batterie {{numero}} ajoutée",
-      "serie_faite": "{{n}} batteries ajoutées"
+      "serie_faite": "{{n}} batteries ajoutées",
+      "serie_suite": "Colle un QR code sur chacune pour la retrouver en la scannant.",
+      "creer_planche": "Créer la planche",
+      "plus_tard": "Plus tard"
+    },
+    "lot": {
+      "tout": "Tout choisir",
+      "rien": "Ne rien choisir",
+      "illisibles_one": "{{n}} batterie à l'état illisible n'est pas proposée. Choisis d'abord son état.",
+      "illisibles_other": "{{n}} batteries à l'état illisible ne sont pas proposées. Choisis d'abord leur état."
+    },
+    "planche": {
+      "titre": "QR codes à imprimer",
+      "continuer": "Voir la planche",
+      "resume_one": "{{n}} QR code",
+      "resume_other": "{{n}} QR codes",
+      "pages_one": "{{n}} page",
+      "pages_other": "{{n}} pages",
+      "consigne": "Imprime à 100 %, sans « Ajuster à la page ». Le trait en haut de la page doit mesurer 50 mm.",
+      "decoupe": "Découpe les étiquettes avant de les coller, jamais sur la batterie.",
+      "partager": "Partager le PDF",
+      "imprimer": "Imprimer",
+      "aucune": "Choisis au moins une batterie.",
+      "vide": "Aucune batterie à étiqueter pour l'instant.",
+      "erreur": "La planche n'a pas pu être créée. Réessaie.",
+      "pdf_titre_one": "Atelier FPV · {{n}} QR code",
+      "pdf_titre_other": "Atelier FPV · {{n}} QR codes",
+      "pdf_trait": "Ce trait doit mesurer 50 mm. Sinon, réimprime à 100 %."
     },
     "chimie": {
       "libelle": "Type de batterie",
