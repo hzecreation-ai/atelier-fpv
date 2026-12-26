@@ -1,5 +1,5 @@
-import { Redirect } from 'expo-router';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, BackHandler, type ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -36,15 +36,26 @@ export default function AjouterMesure() {
   const { id, lues, batterie, illisible, enErreur, recharger } = useBatterie();
   const retourner = useRetour(lienResistance(id));
 
-  if (lues && !batterie && !illisible) return <Redirect href={LISTE_BATTERIES} />;
+  if (lues && !batterie && !illisible) return <Revenir vers={LISTE_BATTERIES} />;
   // Gonflée, retirée ou illisible : aucune nouvelle mesure, l'écran précédent dit pourquoi.
-  if (lues && !(batterie && estProposable(batterie.etat))) return <Redirect href={lienResistance(id)} />;
+  if (lues && !(batterie && estProposable(batterie.etat))) return <Revenir vers={lienResistance(id)} />;
   if (batterie) return <Formulaire batterie={batterie} onFin={retourner} onRefus={recharger} />;
   return (
     <Ecran sansOnglets retour={<BoutonNavigation icone="close" texte={t('commun.annuler')} onPress={retourner} />}>
       {enErreur && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
     </Ecran>
   );
+}
+
+/**
+ * Referme le formulaire jusqu'à l'écran déjà ouvert dessous : `Redirect` en ouvrirait un second, et il faudrait deux
+ * retours. Formulaire ouvert par son adresse, sans rien dessous : l'écran le remplace.
+ */
+function Revenir({ vers }: { vers: Href }) {
+  const router = useRouter();
+  const cible = useRef(vers);
+  useFocusEffect(useCallback(() => router.dismissTo(cible.current), [router]));
+  return null;
 }
 
 interface Props {

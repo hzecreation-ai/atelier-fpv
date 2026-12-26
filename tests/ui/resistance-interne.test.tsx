@@ -201,6 +201,9 @@ describe('historique', () => {
     await ouvrirAjout(await creer(etat));
     expect(await screen.findByText(bat.etat[`${etat}.badge`])).toBeTruthy();
     expect(screen.queryByText(ri.enregistrer)).toBeNull();
+    // Rien n'était ouvert dessous : le retour mène quand même à la fiche.
+    await appuyer('B-07');
+    expect(await screen.findByText(bat.fiche.caracteristiques)).toBeTruthy();
   });
 
   it.each(['', '/ajouter'])('état illisible : choix de l’état d’abord (%s)', async (suite) => {

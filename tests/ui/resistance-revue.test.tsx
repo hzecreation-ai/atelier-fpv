@@ -69,8 +69,7 @@ describe('état changé pendant la saisie', () => {
     expect(await enBase(await refuser(etat))).toEqual([]);
   });
 
-  // L'historique est empilé deux fois : retirer `.failing` une fois corrigé.
-  it.failing.each(['gonflee', 'retiree'] as const)('%s : un seul retour mène à la fiche', async (etat) => {
+  it.each(['gonflee', 'retiree'] as const)('%s : un seul retour mène à la fiche', async (etat) => {
     await refuser(etat);
     await appuyer('B-07');
     expect(await screen.findByText(bat.fiche.caracteristiques)).toBeTruthy();
