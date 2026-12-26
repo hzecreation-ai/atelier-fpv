@@ -45,6 +45,14 @@ it('retire aussi la position des autres endroits : XMP, IPTC, commentaire, JFXX,
   expect(sansMetadonnees(charge)).toEqual(sansMetadonnees(original));
 });
 
+it('miniature à la suite de l’en-tête JFIF : retirée, le reste du segment est gardé et sa longueur est juste', () => {
+  const entete = [...texte('JFIF\0'), 1, 1, 1, 0, 72, 0, 72];
+  const image = (miniature: number[]) => Uint8Array.from([0xff, 0xd8, ...segment(0xe0, [...entete, ...miniature]), ...segment(0xda, [1]), 5, 6, 0xff, 0xd9]);
+  const sans = image([0, 0]);
+  expect(sansMetadonnees(image([1, 2, 10, 20, 30, 40, 50, 60]))).toEqual(sans);
+  expect(sansMetadonnees(sans)).toEqual(sans);
+});
+
 it('garde le profil de couleurs et le segment Adobe, utiles à l’image', () => {
   const utiles = [...segment(0xe2, texte('ICC_PROFILE\0\x01\x01profil')), ...segment(0xee, texte('Adobe\0d'))];
   const copie = sansMetadonnees(avec(utiles));

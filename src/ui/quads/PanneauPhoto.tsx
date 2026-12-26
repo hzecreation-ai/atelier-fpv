@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Linking, StyleSheet, View } from 'react-native';
 
-import { retirerPhoto } from '@/photos';
+import { retirerPhoto, type RetraitPhoto } from '@/photos';
 import { choisirPhoto, type SourcePhoto } from '@/photos/choisir';
 import { useConfirmation } from '@/ui/Confirmation';
 import { ESPACES } from '@/ui/theme';
@@ -65,19 +65,34 @@ export function PanneauPhoto({ quadId, avecPhoto, onFermer }: Props) {
       if (resultat === 'enregistree') prevenirQuads();
       onFermer();
     });
+  /** Reste 6 s même si la fiche est quittée. Le fichier est effacé quand la confirmation disparaît sans « Annuler ». */
+  const proposerAnnuler = (retrait: RetraitPhoto, texte: string) => {
+    let appuye = false;
+    const annuler = async () => {
+      appuye = true;
+      try {
+        await retrait.annuler();
+      } catch (erreur) {
+        if (!retrait.encorePossible()) throw erreur;
+        // Pas écrit : la photo est toujours là, « Annuler » aussi.
+        return proposerAnnuler(retrait, t('commun.erreur_enregistrement'));
+      }
+      prevenirQuads();
+    };
+    confirmer(texte, annuler, {
+      resteEnQuittant: true,
+      onDisparue: () => {
+        if (!appuye) void retrait.terminer();
+      },
+    });
+  };
   const retirer = () =>
     seul(async () => {
       try {
         const retrait = await retirerPhoto(quadId);
         prevenirQuads();
         onFermer();
-        if (!retrait) return;
-        const annuler = async () => {
-          await retrait.annuler();
-          prevenirQuads();
-        };
-        // Reste 6 s même si la fiche est quittée : le fichier est effacé quand la confirmation disparaît.
-        confirmer(t('quad.photo.retiree'), annuler, { resteEnQuittant: true, onDisparue: () => void retrait.terminer() });
+        if (retrait) proposerAnnuler(retrait, t('quad.photo.retiree'));
       } catch {
         setEchec(t('commun.erreur_enregistrement'));
       }

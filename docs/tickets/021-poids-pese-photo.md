@@ -134,6 +134,13 @@ Plusieurs photos, recadrage à la main, peser avec la batterie, historique des p
 - Android 13 et plus : la galerie du système s'ouvre sans demander d'autorisation. « Galerie refusée » n'y est donc pas reproductible ; elle l'est sous Android 12 et sur iPhone.
 - Limite acceptée : si Android ferme l'appli pendant que l'appareil photo est ouvert, la photo est à reprendre.
 
+### Suites de la revue (2026-12-26)
+1. **« Annuler » après « Photo retirée », écriture en échec** : corrigé. Le fichier est gardé, l'erreur est dite et « Annuler » est proposé de nouveau, autant de fois qu'il faut. Le fichier est effacé quand la confirmation disparaît sans appui. Appli fermée entre-temps : effacé à l'ouverture suivante, par le nettoyage existant.
+2. **Miniature dans le segment JFIF** : retirée, l'en-tête est gardé. Le test de la revue passe, sans changement de ce qu'il vérifie.
+3. **Téléphone plein à l'import** : accepté tel quel. C'est dit à l'écran, et le fichier permet de recommencer.
+
+Suite complète à relancer par la QA.
+
 ## Revue + QA (2026-12-26)
 
 **Verdict : vert**, sur 02c20e9 (réponses du PO, réunie avec le 022). Aucun défaut bloquant ni important, trois remarques mineures. Code de l'appli non modifié par la revue.

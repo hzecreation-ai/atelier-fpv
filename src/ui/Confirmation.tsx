@@ -22,7 +22,7 @@ interface Options {
   lecture?: string;
   /** Reste ses 6 s même si l'écran change : le pilote peut l'avoir quitté en croyant annuler. */
   resteEnQuittant?: boolean;
-  /** Une fois la confirmation disparue, avec ou sans « Annuler » : il n'est plus possible de revenir en arrière. */
+  /** Une fois la confirmation disparue, avec ou sans appui sur « Annuler ». */
   onDisparue?: () => void;
 }
 interface Message extends Options {

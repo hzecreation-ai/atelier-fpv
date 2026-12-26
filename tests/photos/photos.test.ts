@@ -129,14 +129,40 @@ describe('retrait', () => {
     expect(adressePhoto(chemin)).not.toBeNull();
   });
 
+  it('« Annuler » en panne : fichier gardé, même après un nettoyage ; la fois suivante remet la photo', async () => {
+    const retrait = (await retirerPhoto(quadId))!;
+    jest.spyOn(donnees.depots.quads, 'modifier').mockRejectedValueOnce(new Error('disque plein'));
+    await expect(retrait.annuler()).rejects.toThrow('disque plein');
+    expect(retrait.encorePossible()).toBe(true);
+    await nettoyerPhotos();
+    expect(fichiers()).toHaveLength(1);
+    await retrait.annuler();
+    expect(await photo()).toBe(chemin);
+    expect(retrait.encorePossible()).toBe(false);
+    expect(fichiers()).toHaveLength(1);
+  });
+
+  it('« Annuler » en panne, puis abandonné : fichier effacé', async () => {
+    const retrait = (await retirerPhoto(quadId))!;
+    jest.spyOn(donnees.depots.quads, 'modifier').mockRejectedValueOnce(new Error('disque plein'));
+    await expect(retrait.annuler()).rejects.toThrow('disque plein');
+    await retrait.terminer();
+    expect(retrait.encorePossible()).toBe(false);
+    expect(fichiers()).toEqual([]);
+  });
+
   it('délai passé : fichier effacé', async () => {
     const retrait = await retirerPhoto(quadId);
     await retrait!.terminer();
     expect(fichiers()).toEqual([]);
   });
 
-  it('appli fermée pendant le délai : effacé à l’ouverture suivante', async () => {
-    await retirerPhoto(quadId);
+  it.each([['pendant le délai', false], ['après un « Annuler » en panne', true]])('appli fermée %s : effacé à l’ouverture suivante', async (_, panne) => {
+    const retrait = (await retirerPhoto(quadId))!;
+    if (panne) {
+      jest.spyOn(donnees.depots.quads, 'modifier').mockRejectedValueOnce(new Error('disque plein'));
+      await expect(retrait.annuler()).rejects.toThrow('disque plein');
+    }
     expect(fichiers()).toHaveLength(1);
     await new Promise<void>((fin) =>
       jest.isolateModules(() => {

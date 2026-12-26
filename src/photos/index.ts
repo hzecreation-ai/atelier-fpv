@@ -113,8 +113,12 @@ export const enregistrerPhoto = (quadId: string, source: string): Promise<void> 
   });
 
 export interface RetraitPhoto {
-  /** Remet la photo. Lève une erreur si une autre a été choisie entre-temps. */
+  /**
+   * Remet la photo. Lève une erreur si une autre a été choisie entre-temps, ou si l'écriture échoue : dans ce second
+   * cas, `encorePossible` reste vrai, le fichier est gardé et `annuler` peut être rappelé.
+   */
   annuler: () => Promise<void>;
+  encorePossible: () => boolean;
   /** « Annuler » n'est plus proposé : le fichier est effacé. Sans effet après `annuler`. */
   terminer: () => Promise<void>;
 }
@@ -129,27 +133,26 @@ export const retirerPhoto = (quadId: string): Promise<RetraitPhoto | null> =>
     enAttente.add(chemin);
 
     let fini = false;
-    /** Une seule des deux suites a lieu ; dans les deux cas, plus rien n'attend ce fichier. */
-    const finir = (suite?: () => Promise<void>) => {
-      if (fini) return Promise.resolve();
+    /** Plus rien n'attend ce fichier : effacé s'il n'est pas noté dans la base. */
+    const finir = async () => {
       fini = true;
-      return enFile(async () => {
-        try {
-          await suite?.();
-        } finally {
-          enAttente.delete(chemin);
-          await nettoyage();
-        }
-      });
+      enAttente.delete(chemin);
+      await nettoyage();
     };
     return {
+      encorePossible: () => !fini,
       annuler: () =>
-        finir(async () => {
+        enFile(async () => {
+          if (fini) return;
           const quad = await quads.lire(quadId);
-          if (quad?.photo_chemin !== null) throw new Error('Annulation refusée : une autre photo, ou plus de quad.');
+          if (quad?.photo_chemin !== null) {
+            await finir();
+            throw new Error('Annulation refusée : une autre photo, ou plus de quad.');
+          }
           await quads.modifier(quadId, { photo_chemin: chemin });
+          await finir();
         }),
-      terminer: () => finir(),
+      terminer: () => enFile(async () => (fini ? undefined : finir())),
     };
   });
 

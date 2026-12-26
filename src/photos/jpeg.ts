@@ -9,7 +9,20 @@ const UTILES: Readonly<Record<number, string>> = { 0xe0: 'JFIF\0', 0xe2: 'ICC_PR
 /** « Adobe » : dit comment lire les couleurs. */
 const ADOBE = 0xee;
 
-/** Position, date, appareil, légende et vignette sont dans les segments APP1 à APP15 et les commentaires. */
+/** Segment JFIF sans miniature : marqueur, longueur, « JFIF », version, densité, et taille de la miniature à zéro. */
+const JFIF = { marqueur: 0xe0, taille: 18, miniature: 16 } as const;
+
+/** Une miniature peut suivre l'en-tête JFIF : seul l'en-tête, utile à l'image, est gardé. */
+function sansMiniature(segment: Uint8Array): Uint8Array {
+  const entete = segment.slice(0, JFIF.taille);
+  if (entete.length < JFIF.taille) return entete;
+  entete[2] = 0;
+  entete[3] = JFIF.taille - 2; // le marqueur n'est pas compté
+  entete.fill(0, JFIF.miniature);
+  return entete;
+}
+
+/** Position, date, appareil, légende et miniatures sont dans les segments APP0 à APP15 et les commentaires. */
 function estUtile(marqueur: number, segment: Uint8Array): boolean {
   if (marqueur === COMMENTAIRE) return false;
   if (marqueur < 0xe0 || marqueur > 0xef || marqueur === ADOBE) return true;
@@ -46,7 +59,7 @@ export function sansMetadonnees(octets: Uint8Array): Uint8Array {
     const suivant = i + 2 + longueur;
     if (!(longueur >= 2 && suivant <= octets.length)) refuser();
     const segment = octets.subarray(i, suivant);
-    if (estUtile(marqueur, segment)) gardes.push(segment);
+    if (estUtile(marqueur, segment)) gardes.push(marqueur === JFIF.marqueur ? sansMiniature(segment) : segment);
     i = suivant;
     if (marqueur === DONNEES) {
       while (i < octets.length - 1 && !(octets[i] === 0xff && suitLesDonnees(octets[i + 1]))) i += 1;

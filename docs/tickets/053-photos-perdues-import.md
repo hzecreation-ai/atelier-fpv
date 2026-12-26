@@ -22,5 +22,8 @@ Clé et texte exacts, pluriel compris, et place de la ligne dans la liste.
 - [ ] Plusieurs quads : noms regroupés comme pour les autres pertes.
 - [ ] Même photo des deux côtés : rien.
 
+## Hors périmètre
+Import sur un téléphone plein : les anciennes photos partent et celles du fichier peuvent manquer. Accepté tel quel le 2026-12-26 (revue du 021, remarque 3) : c'est dit à l'écran, et le fichier permet de recommencer.
+
 ## Où regarder
 `src/sauvegarde/comparaison.ts`, écran d'import (031d).

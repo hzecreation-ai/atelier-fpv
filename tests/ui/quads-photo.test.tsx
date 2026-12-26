@@ -231,6 +231,43 @@ describe('retirer', () => {
     expect(await chemin()).toBe(`photos/${fichiers()[0]}`);
   });
 
+  describe('« Annuler » en panne', () => {
+    beforeEach(async () => {
+      passerDelaiAnnuler();
+      jest.spyOn(donnees.depots.quads, 'modifier').mockRejectedValueOnce(new Error('disque plein'));
+      await appuyer(commun.annuler);
+      expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+      await act(async () => {});
+      expect(fichiers()).toHaveLength(1);
+      expect(await chemin()).toBeNull();
+    });
+
+    it('c’est dit, « Annuler » est de nouveau proposé et remet la photo', async () => {
+      passerDelaiAnnuler();
+      await appuyer(commun.annuler);
+      await bouton(LECTURE);
+      await act(async () => {});
+      expect(visible(commun.erreur_enregistrement)).toBe(false);
+      expect(await chemin()).toBe(`photos/${fichiers()[0]}`);
+    });
+
+    it('en panne une seconde fois : toujours proposé', async () => {
+      passerDelaiAnnuler();
+      const ecriture = jest.spyOn(donnees.depots.quads, 'modifier').mockRejectedValueOnce(new Error('disque plein'));
+      await appuyer(commun.annuler);
+      await act(async () => {});
+      expect(ecriture).toHaveBeenCalledTimes(2);
+      expect(await bouton(commun.annuler)).toBeTruthy();
+      expect(fichiers()).toHaveLength(1);
+    });
+
+    it('délai passé sans nouvel appui : plus de fichier', async () => {
+      await act(async () => void jest.advanceTimersByTime(6100));
+      await waitFor(() => expect(fichiers()).toEqual([]));
+      expect(visible(commun.erreur_enregistrement)).toBe(false);
+    });
+  });
+
   it('délai passé : plus de fichier', async () => {
     expect(fichiers()).toHaveLength(1);
     await act(async () => void jest.advanceTimersByTime(5900));

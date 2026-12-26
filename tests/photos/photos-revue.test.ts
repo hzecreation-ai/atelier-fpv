@@ -481,7 +481,7 @@ describe('métadonnées', () => {
   });
 
   // Les encodeurs des téléphones n'écrivent pas cette miniature : simple précaution.
-  it.failing('miniature rangée dans le segment JFIF lui-même : retirée', () => {
+  it('miniature rangée dans le segment JFIF lui-même : retirée', () => {
     const image = jpeg(1);
     const sale = Buffer.concat([image.subarray(0, 2), segment(0xe0, `JFIF\0\x01\x01\0\0\x01\0\x01\x01\x02${SECRET}`), image.subarray(20)]);
     expect(Buffer.from(sansMetadonnees(sale)).includes(SECRET)).toBe(false);
