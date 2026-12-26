@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react';
 
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { lirePhotos } from '@/photos';
 import type { Preparation, ResultatPreparation } from '@/sauvegarde/fichiers';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
 
@@ -33,8 +34,7 @@ async function preparerFichier(): Promise<ResultatPreparation> {
     return await fichiersSauvegarde.preparer(await ouvrirDonnees(), {
       versionAppli: Constants.expoConfig?.version ?? 'inconnue',
       versionCatalogue: versionCatalogue(),
-      // Photos : ticket 021. D'ici là, une photo notée dans la base sort dans les manques.
-      photos: new Map(),
+      photos: await lirePhotos(),
     });
   } catch (erreur) {
     return { etat: 'echec', erreur };
