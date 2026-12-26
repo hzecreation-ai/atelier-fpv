@@ -7,6 +7,8 @@
  * Tous les fichiers de l'archive sont décompressés, archives imbriquées comprises, ainsi que leurs
  * noms et ce qui se trouve hors des fichiers (signature, commentaires). UTF-8 et UTF-16.
  * Le nom de session est lu dans l'environnement et n'est jamais affiché : la sortie est masquée.
+ * Propre à une personne, il est cherché partout. Courant (`runner`, `root`…) ou trop court, il se
+ * trouve dans n'importe quel code : il n'est cherché que dans un chemin de profil.
  */
 import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
@@ -20,15 +22,40 @@ const CENTRAL = 0x02014b50;
 const LOCAL = 0x04034b50;
 /** Un nom plus court se trouverait par hasard dans n'importe quel fichier binaire. */
 const LONGUEUR_NOM = 4;
+/** Comptes de machines de construction et noms par défaut : ils ne désignent personne. */
+const NOMS_COURANTS = new Set(
+  (
+    'admin administrateur administrator android app appveyor azureuser build builder buildkite circleci codespace container ' +
+    'containeradmin debian default docker ec2-user expo gitlab-runner gradle guest jenkins node owner root runner ' +
+    'runneradmin service system test tester travis ubuntu user username utilisateur vagrant vscode vsts windows workspace'
+  ).split(' '),
+);
 
 const echapper = (texte) => texte.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const estCourant = (nom) => nom.length < LONGUEUR_NOM || NOMS_COURANTS.has(nom);
 
 function nomsDeSession() {
   const noms = [env.USERNAME, env.USER, env.LOGNAME, userInfo().username, basename(homedir())];
-  const utiles = [...new Set(noms.filter(Boolean).map((nom) => nom.toLowerCase()))];
+  const utiles = [...new Set(noms.filter(Boolean).map((nom) => nom.normalize('NFC').toLowerCase()))];
   if (utiles.length === 0) throw new Error('nom de session introuvable dans l’environnement');
-  if (utiles.some((nom) => nom.length < LONGUEUR_NOM)) throw new Error('nom de session trop court pour être cherché');
   return utiles;
+}
+
+/** Un texte dans un encodage, majuscules et minuscules, accents compris, pour des octets lus en latin1. */
+function sansCasse(texte, encodage) {
+  const octets = (signe) => echapper(Buffer.from(signe, encodage).toString('latin1'));
+  // macOS sépare la lettre de son accent (NFD).
+  const formes = [...new Set([texte.normalize('NFC'), texte.normalize('NFD')])];
+  return `(?:${formes.map((forme) => [...forme].map((signe) => `(?:${octets(signe.toLowerCase())}|${octets(signe.toUpperCase())})`).join('')).join('|')})`;
+}
+
+/** Ce qui est cherché pour un nom : le nom seul, ou le dossier de profil qui le porte. */
+function motifNom(nom, encodage) {
+  const cherche = sansCasse(nom, encodage);
+  if (!estCourant(nom)) return cherche;
+  const barre = encodage === 'utf8' ? '[\\\\/]+' : '(?:[\\\\/]\\x00)+';
+  const profils = ['users', 'home', 'documents and settings'].map((dossier) => sansCasse(dossier, encodage)).join('|');
+  return `${barre}(?:${profils})${barre}${cherche}(?![\\w-])`;
 }
 
 /** Chaque motif, en UTF-8 puis en UTF-16, à appliquer sur des octets lus en latin1. */
@@ -40,12 +67,11 @@ function motifs(noms) {
     ['/home/', '/home/'],
   ];
   const large = (source) => source.replace(/\[[^\]]+\]|\\.|[^+]/g, '(?:$&\\x00)');
-  const octets = (nom, encodage) => echapper(Buffer.from(nom, encodage).toString('latin1'));
   return [
     ...simples.map(([nom, source]) => ({ nom, regle: new RegExp(source, 'g') })),
     ...simples.map(([nom, source]) => ({ nom: `${nom} (UTF-16)`, regle: new RegExp(large(source), 'g') })),
-    ...noms.map((nom) => ({ nom: 'nom de session', regle: new RegExp(octets(nom, 'utf8'), 'gi') })),
-    ...noms.map((nom) => ({ nom: 'nom de session (UTF-16)', regle: new RegExp(octets(nom, 'utf16le'), 'gi') })),
+    ...noms.map((nom) => ({ nom: 'nom de session', regle: new RegExp(motifNom(nom, 'utf8'), 'g') })),
+    ...noms.map((nom) => ({ nom: 'nom de session (UTF-16)', regle: new RegExp(motifNom(nom, 'utf16le'), 'g') })),
   ];
 }
 
@@ -112,15 +138,16 @@ function controler(octets, regles, prefixe = '') {
   return { traces, nombre };
 }
 
-/** Le chemin autour de la trace, sans les octets nuls de l'UTF-16. */
+/** Le chemin autour de la trace, décodé pour que le nom y soit reconnu et masqué. */
 function extrait(texte, index) {
-  const suite = texte.slice(index, index + 400).replace(/([\x20-\x7e])\x00/g, '$1');
-  return suite.match(/^[\x20-\x7e]*/)[0].slice(0, 140);
+  const octets = Buffer.from(texte.slice(index, index + 800), 'latin1');
+  return octets.toString(octets[1] === 0 ? 'utf16le' : 'utf8').match(/^[^\p{C}\ufffd]*/u)[0];
 }
 
+/** À faire avant de raccourcir : un nom coupé ne serait plus reconnu. */
 function masquer(texte, noms) {
-  const sansDossier = texte.replace(/((?:users|home)[\\/]+)[^\\/\s]+/gi, '$1***');
-  return noms.reduce((resultat, nom) => resultat.replace(new RegExp(echapper(nom), 'gi'), '***'), sansDossier);
+  const sansNom = noms.reduce((resultat, nom) => resultat.replace(new RegExp(echapper(nom), 'giu'), '***'), texte.normalize('NFC'));
+  return sansNom.replace(/((?:users|home)[\\/]+)[^\\/]+/gi, '$1***');
 }
 
 /** Code de sortie : voir l'en-tête. */
@@ -131,9 +158,10 @@ function lancer(chemin) {
   }
   try {
     const noms = nomsDeSession();
+    if (noms.some(estCourant)) console.error('Nom de session courant ou trop court : cherché seulement dans un chemin de profil.');
     const { traces, nombre } = controler(readFileSync(chemin), motifs(noms));
     for (const { ou, nom, fois, extrait: autour } of traces) {
-      console.error(`${masquer(ou, noms)} : ${nom}, ${fois} fois. ${nom.startsWith('nom') ? '' : masquer(autour, noms)}`.trim());
+      console.error(`${masquer(ou, noms)} : ${nom}, ${fois} fois. ${nom.startsWith('nom') ? '' : masquer(autour, noms).slice(0, 140)}`.trim());
     }
     console.log(traces.length > 0 ? `ÉCHEC : ${traces.length} trace(s) dans ${nombre} fichiers.` : `Aucune trace dans ${nombre} fichiers.`);
     return traces.length > 0 ? 1 : 0;

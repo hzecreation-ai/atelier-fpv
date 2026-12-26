@@ -25,7 +25,7 @@ Les en-têtes de React Native, lus dans le cache Gradle du profil utilisateur, �
 ## Correction (2026-12-26)
 **Cause confirmée** : les en-têtes de React Native, lus dans le cache Gradle, écrivent leur chemin dans le code compilé.
 
-- **`plugins/chemins-neutres.js`**, déclaré dans `app.json`, ajoute un bloc à `android/build.gradle` à chaque `prebuild`. Il passe `-ffile-prefix-map` au compilateur C et C++ de tous les modules : profil, cache Gradle, SDK et projet deviennent `/profil`, `/gradle`, `/sdk`, `/projet`. Les dossiers sont lus au moment du build, aucun n'est écrit dans un fichier. Si le modèle d'Expo change, le `prebuild` s'arrête au lieu d'oublier le réglage.
+- **`plugins/chemins-neutres.js`**, déclaré dans `app.json`, ajoute un bloc à `android/build.gradle` à chaque `prebuild`. Il fait passer `-ffile-prefix-map` au compilateur C et C++ de tous les modules, par `plugins/chemins-neutres.cmake` : profil, cache Gradle, SDK et projet deviennent `/profil`, `/gradle`, `/sdk`, `/projet`. Les dossiers sont lus au moment du build, aucun n'est écrit dans un fichier. Si le modèle d'Expo change, le `prebuild` s'arrête au lieu d'oublier le réglage.
 - **`scripts/chemins-apk.mjs`** (`npm run apk:chemins -- <apk ou aab>`) décompresse tous les fichiers et échoue s'il trouve un chemin de poste ou le nom de session, qu'il n'affiche jamais.
 - Aucune bibliothèque ajoutée. `GRADLE_USER_HOME` neutre : inutile.
 
@@ -46,7 +46,6 @@ Même code (b56296a), même commande de build, avec et sans le bloc.
 ### Non vérifié
 - Un vrai `prebuild` avec le plugin, l'AAB, les autres architectures.
 - L'APK corrigé n'a pas été lancé sur le téléphone.
-- Un dossier de profil avec une espace dans son nom : l'option serait coupée en deux.
 
 ## Revue + QA (2026-12-26)
 **Verdict : rouge.** L'APK corrigé est propre et rien d'autre n'y a changé. Mais le réglage casse le build sur certains postes, et le contrôle ne marche pas partout.
@@ -68,3 +67,25 @@ Reproduire 1 à 3 : `it.failing` de `tests/outillage/chemins-apk.test.ts`, à pa
 - 373 tests ciblés, types, lint, expo-doctor (20/20). **Contre-épreuves** : 7 défauts, 7 détectés, fichiers restaurés.
 
 **Non vérifié** : un vrai `prebuild` avec le plugin, un build sous Linux ou macOS, l'AAB, les autres architectures, l'APK corrigé sur le téléphone.
+
+## Suites de la revue (2026-12-26)
+Statut : **en revue**, second passage.
+
+| N° | Correction |
+|---|---|
+| 1 | L'option n'est plus dans `cFlags` : `plugins/chemins-neutres.cmake`, lu par chaque module, la pose, et CMake met lui-même les guillemets. **Des guillemets dans `cFlags` ne suffisent pas** : essayé avec Gradle sous Windows, ils se perdent quand il lance CMake, et le build échoue. |
+| 2 | Le nom est masqué en premier et en entier, avant de raccourcir la ligne affichée. Le dossier de profil d'une autre personne est masqué jusqu'à la barre suivante. |
+| 3 | Règle ci-dessous. |
+| 4 | Majuscules accentuées reconnues, accent séparé de macOS compris. |
+
+### Règle pour le nom de session
+- **Propre à une personne** : cherché partout, dans un chemin ou non.
+- **Courant** (liste `NOMS_COURANTS` du script : `runner`, `root`, `user`, `admin`…) **ou de moins de 4 lettres** : cherché seulement après `Users`, `home` ou `Documents and Settings`. Le script le signale.
+- Les chemins `C:/Users/`, `/Users/` et `/home/` restent refusés partout, quel que soit le nom.
+- Un prénom qui est aussi un mot du code et n'est pas dans la liste donnera un échec à tort : à regarder, pas à ajouter d'office.
+- Limite : `/root/` seul n'est pas signalé, il ne désigne personne.
+
+### Preuves
+- **Dossier avec une espace** : module `react-native-screens` construit par Gradle avec un dossier fictif « C:/Dossier essai » ajouté à la liste ; build réussi, option entre guillemets dans la commande du compilateur. Non essayé avec un vrai profil de ce genre.
+- **Nouvel APK**, même code b56296a : aucune trace dans 1 306 fichiers, y compris avec `runner` comme nom de session. Mêmes fichiers, autorisations et signature qu'avant la correction. L'APK d'avant échoue toujours (15 traces).
+- 24 tests ciblés, types, lint. Contre-épreuves : 7 défauts, 7 détectés, dont un après l'ajout d'un test.

@@ -113,18 +113,59 @@ it('un fichier illisible n’est jamais déclaré sain', () => {
   for (const contenu of [Octets.from('pas une archive'), abime]) expect(controler(contenu).code).toBe(2);
 });
 
-/** Remarques 1 à 3 de la revue. Passer à `it` une fois corrigées. */
-it.failing('nom de session avec une espace : masqué en entier', () => {
+it('nom de session avec une espace : masqué en entier', () => {
   const { code, sortie } = controler(archive([{ contenu: 'C:/Users/Jean Dupont/x.h' }]), 'Jean Dupont');
   expect({ code, visible: /jean|dupont/i.test(sortie) }).toEqual({ code: 1, visible: false });
 });
 
-it.failing('nom de session courant (GitHub Actions) : un mot du code n’est pas une trace', () => {
+it('dossier d’une autre personne, avec une espace : masqué en entier', () => {
+  const { code, sortie } = controler(archive([{ contenu: 'C:/Users/Marie Curie/x.h' }]));
+  expect({ code, visible: /marie|curie/i.test(sortie) }).toEqual({ code: 1, visible: false });
+});
+
+it('nom de session courant (GitHub Actions) : un mot du code n’est pas une trace', () => {
   expect(controler(archive([{ contenu: 'androidx.test.runner.TestRunner' }]), 'runner').code).toBe(0);
 });
 
-it.failing('dossier avec une espace : l’option du compilateur est entre guillemets', () => {
-  expect(ajouterCheminsNeutres('apply plugin: "expo-root-project"')).toMatch(/(\\"|'")-ffile-prefix-map=/);
+it.each([
+  ['/home/runner', 0, 'androidx.test.runner.TestRunner'],
+  ['/home/runner', 1, 'x\\home\\Runner\\work'],
+  ['ancien Windows', 1, 'c:/documents and settings/runner/x'],
+])('nom de session courant, chemin de profil (%s) : code %i pour « %s »', (_, code, contenu) => {
+  const archives = [Octets.from(contenu), Octets.from(contenu, 'utf16le')].map((octets) => archive([{ contenu: octets }]));
+  expect(archives.map((octets) => controler(octets, 'runner').code)).toEqual([code, code]);
+});
+
+it('nom de session courant : un autre nom qui commence pareil n’est pas une trace', () => {
+  expect(controler(archive([{ contenu: 'x\\home\\runners\\work' }]), 'runner').code).toBe(0);
+});
+
+it('nom propre à une personne : trouvé hors d’un chemin aussi', () => {
+  expect(controler(archive([{ contenu: 'signé par jean dupont' }]), 'Jean Dupont').code).toBe(1);
+});
+
+it.each(['UTF-8 et UTF-16, accent composé', 'accent séparé (macOS)'])('majuscules accentuées reconnues, et masquées : %s', (forme) => {
+  const nom = 'ÉMILE HÉRAULT'.normalize(forme.startsWith('accent') ? 'NFD' : 'NFC');
+  for (const encodage of ['utf8', 'utf16le']) {
+    const { code, sortie } = controler(archive([{ contenu: Octets.from(`C:/Users/x/${nom}/projet`, encodage) }]), 'Émile Hérault');
+    expect(sortie).toMatch(/nom de session/);
+    expect({ code, visible: /mile|rault/i.test(sortie) }).toEqual({ code: 1, visible: false });
+  }
+});
+
+it('nom coupé par la longueur de l’extrait : masqué avant la coupe', () => {
+  for (let recul = 0; recul < 14; recul++) {
+    const debut = 'C:/Users/x/'.padEnd(130 + recul, 'a');
+    expect(controler(archive([{ contenu: `${debut}/${NOM}/z` }])).sortie).not.toMatch(/pil/i);
+  }
+});
+
+it('dossier avec une espace : l’option du compilateur est posée par CMake, entre guillemets', () => {
+  // Dans `cFlags`, même avec des guillemets, le build échoue sous Windows : Gradle les perd en lançant CMake.
+  const bloc = ajouterCheminsNeutres('apply plugin: "expo-root-project"');
+  expect(bloc).not.toMatch(/cFlags|cppFlags|-ffile-prefix-map/);
+  expect(bloc).toContain('/plugins/chemins-neutres.cmake');
+  expect(readFileSync('plugins/chemins-neutres.cmake', 'utf8')).toContain('add_compile_options("-ffile-prefix-map=${chemin}")');
 });
 
 describe('réglage ajouté à android/build.gradle', () => {
@@ -134,10 +175,10 @@ describe('réglage ajouté à android/build.gradle', () => {
     expect(JSON.parse(readFileSync('app.json', 'utf8')).expo.plugins).toContain('./plugins/chemins-neutres');
   });
 
-  it('couvre le code C et C++, une seule fois, sans chemin écrit en dur', () => {
+  it('couvre l’appli et ses bibliothèques, une seule fois, sans chemin écrit en dur', () => {
     const resultat = ajouterCheminsNeutres(MODELE);
-    expect(resultat).toContain('cFlags.addAll(cheminsNeutres)');
-    expect(resultat).toContain('cppFlags.addAll(cheminsNeutres)');
+    expect(resultat).toContain(`['com.android.application', 'com.android.library'].each`);
+    expect(resultat).toContain('-DCHEMINS_NEUTRES=${cheminsNeutres}');
     expect(resultat).toContain(`dossier.replace('\\\\', '/')`);
     expect(resultat).not.toMatch(/[A-Z]:[\\/]|\/Users\/|\/home\//);
     expect(ajouterCheminsNeutres(resultat)).toBe(resultat);

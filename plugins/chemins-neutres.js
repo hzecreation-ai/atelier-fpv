@@ -4,7 +4,7 @@
  * Les en-têtes de React Native écrivent leur propre chemin (`__FILE__`) dans les `.so`. Ce plugin
  * ajoute à `android/build.gradle`, à chaque prebuild, une option du compilateur qui remplace le
  * début de ces chemins par un nom neutre. Les dossiers sont lus au moment du build : aucun n'est
- * écrit ici ni dans le fichier généré.
+ * écrit ici ni dans le fichier généré. L'option est posée par `chemins-neutres.cmake`.
  */
 const { withProjectBuildGradle } = require('expo/config-plugins');
 
@@ -18,16 +18,16 @@ def cheminsNeutres = [
   (System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')): '/sdk',
   (rootDir.parentFile.absolutePath): '/projet',
 ].findAll { dossier, neutre -> dossier }.collect { dossier, neutre ->
-  "-ffile-prefix-map=\${dossier.replace('\\\\', '/')}=\${neutre}".toString()
-}
+  "\${dossier.replace('\\\\', '/')}=\${neutre}"
+}.join(';')
 
 subprojects { projet ->
   ['com.android.application', 'com.android.library'].each { type ->
     projet.plugins.withId(type) {
-      projet.android.defaultConfig.externalNativeBuild.cmake {
-        cFlags.addAll(cheminsNeutres)
-        cppFlags.addAll(cheminsNeutres)
-      }
+      projet.android.defaultConfig.externalNativeBuild.cmake.arguments.addAll([
+        "-DCHEMINS_NEUTRES=\${cheminsNeutres}".toString(),
+        "-DCMAKE_PROJECT_INCLUDE=\${rootDir.parentFile.absolutePath.replace('\\\\', '/')}/plugins/chemins-neutres.cmake".toString(),
+      ])
     }
   }
 }
