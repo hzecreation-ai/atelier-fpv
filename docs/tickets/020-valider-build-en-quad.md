@@ -111,3 +111,26 @@ Composer un build, « Valider en quad », créer la fiche ; revenir à la liste.
 7. Résultats : « Valider en quad » passe en second plan quand « Choisir les pièces » ou la saisie de la poussée est déjà le bouton principal. Proposition : garder.
 8. Contrôles non vérifiés seuls : pas de lien vers eux. Proposition : « Voir les contrôles ».
 9. Après « Retirer du build », deux boutons « Annuler » à l'écran : la croix et la confirmation. Proposition : lecture « Annuler le retrait » pour la confirmation.
+
+## Revue + QA, première passe (2026-12-26, sur eb3c109)
+**Verdict : rouge**, quatre petits défauts. Les points déjà tranchés par le PO ne sont pas repris. Suite complète et export : gardés pour la version corrigée.
+
+### Important
+1. **Supprimer pendant un renommage affiche « échec »** alors que la fiche est bien effacée. Renommer, taper, puis « … » et « Supprimer » : le « … » est hors de la zone qui défile, l'appuyer ne ferme pas forcément le champ. En quittant, `useGarderNom` (`app/quad/[id]/index.tsx`) enregistre le nom d'un quad qui n'existe plus. À faire : ne rien garder après une suppression réussie.
+2. **« Créer la fiche quad » sans effet ni message** si une pièce du pilote devient illisible sous l'écran. Rien n'est créé, ce qui est juste, mais `relire()` ne relit que le build : la pièce n'est pas nommée. À faire : `toutRelire()` dans `valider.tsx`.
+
+### Mineur
+3. **Date illisible en base (« hier »)** : « Modifier la date » fait planter l'écran (`formaterDate`), alors que la fiche et la liste disent « Date non renseignée ». L'import refuse ces dates ; seule une base abîmée en contient.
+4. **Date avec heure (« 2026-10-03T12:00:00.000Z »)**, acceptée par l'import : le calendrier reçoit une date invalide. L'appli n'en écrit pas. À faire pour 3 et 4 : ne passer à `MenuQuad` qu'un jour lisible, au format AAAA-MM-JJ.
+
+### Vérifié sans défaut
+- Création entière ou nulle : panne à chacune des écritures, rien ne reste. Un build supprimé pendant la validation ne mélange pas deux états.
+- Six builds au hasard : poids, prix et quantités égaux à un calcul séparé (moteurs et hélices × 4, divers × 3).
+- Fiche figée quand le catalogue entier, une pièce du pilote, le build ou la poussée saisie change. Export puis import : même fiche.
+- Retour rapide, double appui, build modifié ou supprimé entre-temps ; noms vides, de 300 signes, emoji ; dates de changement d'heure, 29 février, demain refusé ; 60 quads.
+- Planches de terrain à 412, et à 320 police × 2 : aucun débordement vu. Elles datent d'avant le dernier format de date (« 3 oct. / 2026 » coupé) : à refaire sur la version corrigée.
+
+### Contre-épreuves, toutes annulées
+Transaction retirée de `quads.creer`, de `validerBuild`, puis des deux ; fiche ouverte malgré le retour ; double appui non bloqué ; moteurs comptés une fois : un test échoue à chaque fois.
+
+Tests : `tests/ui/quads-revue.test.tsx` (25, dont 4 échouent sur les défauts ci-dessus) et `tests/quads/valider-revue.test.ts` (2).
