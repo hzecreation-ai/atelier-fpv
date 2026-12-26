@@ -2,6 +2,10 @@
 import type { Batterie } from '../modele/batterie';
 import { PLANCHE_QR } from '../parametres';
 
+/** « B-9 » avant « B-10 ». */
+export const parNumero = (a: Pick<Batterie, 'numero'>, b: Pick<Batterie, 'numero'>) =>
+  a.numero.localeCompare(b.numero, 'fr', { numeric: true });
+
 /**
  * Batteries à cocher, rangées par numéro (« B-9 » avant « B-10 »). `masquees` : gonflées et retirées,
  * écartées ; l'écran doit le dire.
@@ -11,7 +15,7 @@ export function batteriesAProposer<T extends Pick<Batterie, 'etat' | 'numero'>>(
 ): { proposees: T[]; masquees: number } {
   const proposees = batteries
     .filter(({ etat }) => etat === 'bonne' || etat === 'a_surveiller')
-    .sort((a, b) => a.numero.localeCompare(b.numero, 'fr', { numeric: true }));
+    .sort(parNumero);
   return { proposees, masquees: batteries.length - proposees.length };
 }
 
