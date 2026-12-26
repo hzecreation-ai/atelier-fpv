@@ -70,6 +70,16 @@ it.each<[string, (p: ProjetAndroid) => void, RegExp]>([
   expect(() => projet.lire(RESULTAT)).toThrow();
 });
 
+/** Défauts 1 et 2 de la revue du 054b : aujourd'hui, le relevé réussit sans rien dire. Passer à `it` une fois corrigé. */
+it.failing.each<[string, (p: ProjetAndroid) => void, RegExp]>([
+  ['module sans licence dans un groupe qui en a déjà une', (p) => { p.module('org.prune:queue:2.0', undefined, { 'a.class': '' }); p.arbre('\\--- org.prune:queue:2.0'); }, /org\.prune:queue:2\.0/],
+  ['arbre plus ancien que l’APK : un module embarqué y manque', (p) => p.apk({ 'META-INF/org.noix_noix.version': '1.0' }), /org\.noix[:_]noix/],
+])('échec attendu, pas encore détecté : %s', (_, casser, attendue) => {
+  casser(projet);
+  const { code, erreurs } = projet.relever();
+  expect({ code, erreurs }).toEqual({ code: 1, erreurs: expect.arrayContaining([expect.stringMatching(attendue)]) });
+});
+
 describe('publication', () => {
   it('refusée sans relevé, acceptée après', () => {
     expect(projet.lancer('publication')).toEqual({ code: 1, erreurs: [expect.stringMatching(/^parties natives Android non relevées/)] });

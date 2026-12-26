@@ -59,6 +59,28 @@ it.each([
   expect(appelants).toEqual([]);
 });
 
+it('autorisations retirées : cette liste et aucune autre', () => {
+  // En ajouter une demande la même preuve qu'au 054b (`docs/premier-build-android.md`, §7) : un rappel perdu coûte plus qu'une ligne de moins.
+  const pastilles = /^(com\.(sec|htc|sonyericsson|sonymobile|anddoes|majeur|huawei|oppo)\.|me\.everything\.|android\.permission\.READ_APP_BADGE$)/;
+  const retirees = calcul._internal.modResults.android.manifest.manifest['uses-permission'].filter(({ $ }) => $['tools:node'] === 'remove').map(({ $ }) => $['android:name']);
+  expect(retirees.filter((nom) => !pastilles.test(nom)).sort()).toEqual([
+    'android.permission.RECORD_AUDIO',
+    'android.permission.SYSTEM_ALERT_WINDOW',
+    'android.permission.WAKE_LOCK',
+    'com.google.android.c2dm.permission.RECEIVE',
+    'com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE',
+  ]);
+});
+
+it('expo-notifications : les rappels locaux ne prennent aucun verrou d’éveil (WAKE_LOCK est retirée)', () => {
+  // Une version future qui en prendrait un planterait à l'heure du rappel : remettre alors l'autorisation.
+  const dossier = 'node_modules/expo-notifications/android/src/main';
+  const fichiers = readdirSync(dossier, { recursive: true, encoding: 'utf8' }).filter((f) => /\.(kt|java|xml)$/.test(f));
+  const contenu = (f: string) => new TextDecoder().decode(readFileSync(`${dossier}/${f}`));
+  expect(fichiers.filter((f) => /ExpoSchedulingDelegate|NotificationsService/.test(f)).length).toBeGreaterThanOrEqual(2);
+  expect(fichiers.filter((f) => /WakeLock|WAKE_LOCK|WakefulBroadcastReceiver|JobIntentService|HeadlessJsTask|androidx\.work/.test(contenu(f)))).toEqual([]);
+});
+
 it('iPhone : aucun droit aux notifications d’un serveur', () => {
   const { entitlements, infoPlist } = calcul._internal.modResults.ios;
   expect(entitlements['aps-environment']).toBeUndefined();

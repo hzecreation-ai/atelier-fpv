@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b en revue** (2026-12-26), branche `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b : revue + QA rouge** (2026-12-26), à corriger, branche `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -127,6 +127,50 @@ Ce relevé n'est pas un avis juridique.
 4. `react-native-svg`, `TSpanView.visualToLogical` : signé « Nesterovsky bros », licence introuvable. **Non affiché.**
 5. `jsr305` : Apache 2.0 selon son POM, BSD selon les textes de Google.
 6. Extraits courts écartés : exemples de Stack Overflow, `Uri.fromFile` d'`expo-print`, liste de polices d'`expo-constants`.
+
+## Revue + QA du 054b (2026-12-26)
+**Verdict : rouge.** Ce qui est livré est exact et les autorisations retirées le sont sans risque trouvé. Mais le relevé accepte sans rien dire deux cas qu'il doit refuser.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | **Important** | **Arbre plus ancien que l'APK accepté.** Une ligne d'`androidx.exifinterface` retirée de l'arbre réel : « 135 lignes », aucune erreur, alors que l'APK contient ce module. Son relevé serait ensuite accepté par `licences:publication`. L'APK donne pourtant la version de 76 modules, dans `META-INF/*.version` : les comparer à l'arbre suffit pour ceux-là. |
+| 2 | **Important** | **Module sans licence accepté si son groupe en a déjà une**, dans la même version : le contrôle porte sur la ligne, pas sur le module. Aucun module actuel n'est dans ce cas. |
+| 3 | Mineur | Page de ML Kit : les noms des 47 textes repris (« Abseil », « Eigen 3 »…) ne sont pas des titres pour le lecteur d'écran. La page a plus de 1 800 arrêts, sans repère pour passer d'un texte au suivant. |
+| 4 | Mineur | Deux paragraphes très longs dans cette page, lus d'un seul tenant : 28 061 caractères (liste de fichiers d'Eigen 3) et 10 457 (ICU4C). |
+
+Reproduire 1 et 2 : `it.failing` de `tests/outillage/licences-android.test.ts`, à passer en `it` une fois corrigés.
+
+**Point ouvert avant publication**
+- [ ] `react-native-svg`, `TSpanView.visualToLogical`, signé « Nesterovsky bros » : ce code **est dans l'APK**, sa licence est introuvable, et **ni l'écran ni `licences:publication` ne le signalent**. À trancher avant de donner l'appli à quelqu'un : demander à l'auteur, retirer ce code, ou accepter le risque après un avis juridique.
+
+**Hors périmètre, à traiter aussi avant publication** : BUG-038, le nom de session Windows du poste est écrit dans l'APK.
+
+### Autorisations, vérifiées dans le code de l'APK, son manifeste et les sources
+| Autorisation | Conclusion |
+|---|---|
+| `WAKE_LOCK` | **Retrait accepté.** Trois classes seulement prennent un verrou : `SyncTask` et `TopicsSyncTask` de Firebase Messaging, et `WakeLock` de Play services, appelée seulement par la réception de messages Firebase. Toutes demandent un jeton ou un message d'un serveur ; sans `google_app_id`, Firebase ne démarre pas. Les rappels passent par `AlarmManager` puis un récepteur (`goAsync`) : pendant ce temps, c'est Android qui tient le téléphone éveillé. Même chemin après un redémarrage. Pas de WorkManager. L'envoi de mesures passe par `JobScheduler`, sans verrou. |
+| `c2dm.permission.RECEIVE` | **Retrait accepté.** Sert seulement à recevoir les messages d'un serveur. |
+| `BIND_GET_INSTALL_REFERRER_SERVICE` | **Retrait accepté.** Un seul appelant, `getInstallReferrerAsync`, que ni l'appli ni `expo-notifications` n'appellent. |
+| 16 autorisations de pastille | **Retrait accepté.** Un seul appelant, `setBadgeCountAsync`, jamais appelé. |
+| `SYSTEM_ALERT_WINDOW` | **Retrait accepté**, outil de développement. |
+| `ACCESS_NETWORK_STATE` | **À garder**, comme écrit : l'envoi de mesures la demande. |
+
+Lecture du code, pas un essai : les contrôles du §7 de `docs/premier-build-android.md` restent obligatoires au prochain build.
+
+### Vérifié
+- **Relevé refait** de zéro, textes téléchargés de nouveau : fichiers identiques à ceux livrés.
+- **Exhaustivité**, par un autre script : chaque module de l'arbre a sa ligne, ou n'embarque rien (renvoi, « bom »), ou est un paquet npm affiché. Chaque groupe de classes de l'APK et chacune des 30 bibliothèques natives a son origine. Les versions écrites dans l'APK sont celles du relevé.
+- **Textes** : 12 licences comparées à leur source, identiques. Les 51 fichiers LICENSE et NOTICE des modules sont affichés. Les textes tiers des 17 composants de Google sont tous repris.
+- **`licences:publication`** refuse : relevé absent, tronqué, fichier affiché absent, une lettre changée, paquet plus récent ou manquant. **`licences:android`** refuse : module inconnu, version absente du cache, bibliothèque native inconnue.
+- **Écran**, rendu web à 412 et à 320 police × 2, nuit et terrain : liste, ML Kit, Hermes, SQLite lisibles, rien de tronqué ; ML Kit défile sans saccade jusqu'au bout. Groupe forcé, le web n'étant pas Android. iPhone : groupe absent de l'écran et données absentes du paquet.
+- **Données personnelles** : aucune dans les fichiers versionnés.
+
+### Tests
+- **Suite complète** : 259 suites, 9 786 tests, tous verts. Types, lint, expo-doctor (20/20), export Android et iOS, `licences:verifier` et `licences:publication` réussis.
+- **Ajoutés** : liste exacte des autorisations retirées ; aucun verrou d'éveil dans la partie Android d'`expo-notifications` ; deux `it.failing` pour les remarques 1 et 2.
+- **Contre-épreuves**, 7 défauts, 7 détectés, fichiers restaurés : `RECEIVE_BOOT_COMPLETED` retirée ; autorisation retirée sans preuve ; verrou ajouté à `expo-notifications` ; groupe Android sur iPhone ; ML Kit dessiné d'un coup ; empreinte non comparée ; bibliothèque native inconnue acceptée.
+
+**Non vérifié** : appareil, TalkBack, fluidité sur téléphone ; rappel écran éteint et après un redémarrage sans `WAKE_LOCK` ; APK construit avec ces retraits ; valeur juridique du relevé ; AAB et autres architectures.
 
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.
