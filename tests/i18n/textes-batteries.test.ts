@@ -39,12 +39,12 @@ const aplatir = (noeud: object, prefixe: string): [string, string][] =>
 
 const { titre, vide, erreur, tri, cycles_one, cycles_other, chargee_aujourdhui, chargee_sans_date } = fr.bat.liste;
 const lecture = Object.fromEntries(Object.entries(fr.bat.liste).filter(([cle]) => cle.startsWith('ligne.')));
-const { titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer } = fr.bat.etat;
+const { titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer, echec, echec_gonflee, echec_illisible } = fr.bat.etat;
 const { section, caracteristiques, cycles } = fr.bat.fiche;
 const menus = Object.fromEntries(Object.entries(fr.bat).filter(([cle]) => /^(modifier|supprimer)/.test(cle)));
 const livres = [
-  ...aplatir({ titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer }, 'bat.etat'),
-  ...aplatir({ section, caracteristiques, cycles, 'menu.a11y': fr.bat.fiche['menu.a11y'] }, 'bat.fiche'),
+  ...aplatir({ titre: titreEtat, titre_batterie, quitter_gonflee, a_ete_gonflee, garder_gonflee, changer, echec, echec_gonflee, echec_illisible }, 'bat.etat'),
+  ...aplatir({ section, caracteristiques, cycles, 'menu.a11y': fr.bat.fiche['menu.a11y'], 'charge_gonflee.aide': fr.bat.fiche['charge_gonflee.aide'] }, 'bat.fiche'),
   ...aplatir(menus, 'bat'),
   ...aplatir(fr.bat.scan, 'bat.scan'),
   ...aplatir(fr.bat.ajout, 'bat.ajout'),

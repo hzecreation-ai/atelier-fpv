@@ -363,7 +363,7 @@ Les textes liés aux batteries restent à relire par un pilote expérimenté ava
 | `bat.fiche.tension_repos.erreur` | sous le champ, au-dessus de 4,5 V | Valeur trop haute pour un seul élément. Entre par exemple 3,7 et non la tension de toute la batterie. |
 | `bat.scan.gonflee.resume` | bannière fiche gonflée | Une batterie gonflée est abîmée et peut prendre feu. Ne la recharge plus et ne vole plus avec. Ne la perce pas, ne l'écrase pas et éloigne-la de tout ce qui peut s'enflammer. |
 | `bat.scan.gonflee.lien` | lien bannière | Que faire de cette batterie ? |
-| `bat.scan.retiree.resume` | bannière fiche retirée | Tu as retiré cette batterie : ne vole plus avec. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
+| `bat.scan.retiree.resume` | bannière fiche retirée | Tu as retiré cette batterie : ne la recharge plus et ne vole plus avec. Si elle a gonflé, garde-la loin de tout ce qui peut s'enflammer. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle. |
 | `bat.fiche.vol_deja_fait` | bouton (gonflée / retirée) | Noter un vol déjà fait |
 | `bat.fiche.vol_deja_fait.aide_gonflee` | sous le bouton | Seulement pour un vol fait avant de voir qu'elle était gonflée. |
 | `bat.fiche.vol_deja_fait.aide_retiree` | sous le bouton | Seulement pour un vol fait avant de la retirer. |

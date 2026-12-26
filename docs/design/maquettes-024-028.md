@@ -74,7 +74,7 @@ L'appli s'ouvre sur l'onglet Batteries : « Scanner » est là dès l'ouverture.
 La même que la fiche scannée (§5), puis « Cette batterie » : État, Résistance interne (028), Caractéristiques. Menu « … » : Modifier, Supprimer.
 - Renuméroter : `bat.modifier.numero_aide`. Le QR code reste valable.
 - Caractéristiques : le type de batterie y figure toujours, « Je ne sais pas » compris. S'il est connu, il suit aussi « 6S · 1 300 mAh · 160C » en tête de fiche.
-- Supprimer : question (`bat.supprimer.question_gonflee` si elle est gonflée), puis effacement. Si la batterie a des cycles ou des mesures, rien n'est effacé et l'appli propose « Retirée », sauf si elle l'est déjà.
+- Supprimer : question (`bat.supprimer.question_gonflee` si elle est gonflée), puis effacement. Si la batterie a des cycles ou des mesures, rien n'est effacé et l'appli propose « Retirée », sauf si elle l'est déjà. Gonflée : `bat.supprimer.refusee_aide_gonflee`, pour ne pas la pousser trop tôt vers « Retirée » (PO, 2026-12-26).
 
 | État | Affichage |
 |---|---|
@@ -82,6 +82,9 @@ La même que la fiche scannée (§5), puis « Cette batterie » : État, Résist
 | État illisible | Ligne **en tête de liste, quel que soit le tri** : icône « ? », « État illisible », mention de charge si elle est encore notée chargée (PO, 2026-12-26), phrase sur le rappel. Ni caractéristiques ni cycles, affichés ou lus. Un appui ouvre le choix de l'état |
 | Erreur de lecture | `bat.liste.erreur` et « Réessayer » |
 | S ou capacité vide, 0 ou illisible | Contour rouge, icône, message ; l'écran remonte au premier champ en erreur |
+| S ou capacité inhabituels | `bat.ajout.valeur_inhabituelle` sous le champ, sans bloquer (PO, 2026-12-26) |
+| Panne en changeant l'état | La coche ne bouge pas ; sous l'état choisi, `bat.etat.echec_gonflee`, `.echec` ou `.echec_illisible` (PO, 2026-12-26) |
+| Panne en supprimant | `bat.supprimer.echec` (PO, 2026-12-26) |
 | Date d'achat dans le futur | `bat.ajout.achat_futur`, bloquant sur ce champ |
 | Nom long | 2 lignes puis « … » dans la liste, en entier dans la fiche |
 | Compteur à 4 chiffres | Une ligne, aligné à droite |
@@ -197,7 +200,7 @@ Ouverture de l'appli jusqu'à « Scanner » : 1,5 s. Caméra prête et code lu :
 | État | Affichage |
 |---|---|
 | Date non fiable | « Chargée, date à vérifier » et, dans la fiche, `bat.fiche.charge_sans_date.aide`. **Gonflée ou retirée : la mention seule**, car l'aide parle de stockage |
-| Gonflée et chargée | Pas de bouton de charge. Son rappel est à part (`bat.gonflee.notif.*`) |
+| Gonflée et chargée | Pas de bouton de charge. `bat.fiche.charge_gonflee.aide` sous la mention, quelle que soit la date (PO, 2026-12-26). Son rappel est à part (`bat.gonflee.notif.*`) |
 | Aucune batterie à cocher | `bat.lot.vide_charger` ou `bat.lot.vide_stockage` |
 | Délai à 1 ou à 7 | Le bouton « moins » ou « plus » est désactivé |
 | Délai jamais réglé | 2 jours, sans message |
@@ -282,6 +285,7 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.ajout.apercu` | sous le champ | Numéros créés : {premier} à {dernier} |
 | `bat.ajout.numero_manquant` | erreur | Donne un numéro à cette batterie. |
 | `bat.ajout.entier_invalide` | S ou capacité | Entre un nombre entier plus grand que 0. |
+| `bat.ajout.valeur_inhabituelle` | sous S ou la capacité, sans bloquer (PO, 2026-12-26) | Cette valeur paraît inhabituelle. Vérifie le nombre d'éléments et la capacité. |
 | `bat.ajout.achat` | champ | Date d'achat |
 | `bat.ajout.achat_effacer` | bouton, si une date est choisie (PO, 2026-12-26) | Effacer la date |
 | `bat.ajout.achat_futur` | erreur (PO) | Choisis la date d'aujourd'hui ou une date passée. |
@@ -301,15 +305,21 @@ Pluriels par i18next, séparés ici par « / ». Une clé qui a aussi un `.aide`
 | `bat.etat.quitter_gonflee` | confirmation (PO) | {numero} est notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur. |
 | `bat.etat.a_ete_gonflee` | confirmation, retirée ou illisible (PO) | {numero} a déjà été notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur. |
 | `bat.etat.garder_gonflee` / `.changer` | boutons (PO) ; `commun.annuler` remplace le premier pour `a_ete_gonflee` | Garder « Gonflée » / Corriger l'état |
+| `bat.etat.echec_gonflee` | panne, « Gonflée » choisi (PO, 2026-12-26) | « Gonflée » n'est pas enregistré. Ne recharge plus {numero} et ne vole plus avec, même si l'appli ne la montre pas comme gonflée. Réessaie. |
+| `bat.etat.echec` | panne, autre choix (PO, 2026-12-26) | Ton choix n'est pas enregistré. {numero} reste notée « {etat} ». Réessaie. |
+| `bat.etat.echec_illisible` | panne, autre choix, état de départ illisible (PO, 2026-12-26) | Ton choix n'est pas enregistré. L'état de {numero} reste illisible. Réessaie. |
 | `bat.fiche.section` | section | Cette batterie |
 | `bat.fiche.caracteristiques` | ligne | Caractéristiques |
-| `bat.fiche.menu.a11y` | bouton « … » de la fiche (proposé au 024b, à relire par le PO) | Autres actions sur cette batterie |
+| `bat.fiche.menu.a11y` | bouton « … » de la fiche (PO, 2026-12-26) | Autres actions sur cette batterie |
+| `bat.fiche.charge_gonflee.aide` | sous la mention de charge, gonflée encore chargée (PO, 2026-12-26) | Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant. |
 | `bat.modifier` / `bat.supprimer` | menu | Modifier / Supprimer |
 | `bat.modifier.numero_aide` | sous le numéro changé | Le QR code reste valable, mais le numéro imprimé dessus ne change pas. |
 | `bat.supprimer.question` | confirmation | Supprimer la batterie {numero} ? C'est définitif. |
 | `bat.supprimer.question_gonflee` | confirmation, gonflée (PO) | Supprimer la batterie {numero} ? Elle est notée gonflée : l'appli ne t'avertira plus. Fais-le seulement si tu ne l'as plus, ou pour corriger une erreur. C'est définitif. |
 | `bat.supprimer.refusee` | cycles ou mesures (PO) | Cette batterie a des cycles ou des mesures : elle ne peut pas être supprimée. |
 | `bat.supprimer.refusee_aide` | dessous, sauf si elle est déjà retirée (PO) | Si tu ne t'en sers plus, passe-la en « Retirée ». |
+| `bat.supprimer.refusee_aide_gonflee` | à la place, si elle est gonflée (PO, 2026-12-26) | Elle est notée gonflée. Passe-la en « Retirée » seulement quand tu ne l'as plus : l'appli ne t'avertira plus. |
+| `bat.supprimer.echec` | panne (PO, 2026-12-26) | Suppression impossible. La batterie {numero} est toujours là. Réessaie. |
 | `bat.supprimer.retirer` | bouton | Passer en « Retirée » |
 
 **Planche (025)**

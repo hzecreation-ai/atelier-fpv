@@ -1,4 +1,5 @@
 import { Redirect, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -35,6 +36,7 @@ export default function FicheBatterie() {
   const retourner = useRetour(LISTE_BATTERIES);
   const encoreOuvert = useEncoreOuvert();
   const { echec, ecrire } = useEcriture();
+  const [tentee, setTentee] = useState<'suppression' | 'retrait'>();
 
   // État illisible : rien d'autre à faire que le choisir. Batterie supprimée (lien périmé) : retour à la liste.
   if (illisible) return <Redirect href={lienEtat(id)} />;
@@ -44,6 +46,7 @@ export default function FicheBatterie() {
     let refusee = false;
     await ecrire(
       async () => {
+        setTentee('suppression');
         refusee = (await (await ouvrirDonnees()).batteries.supprimer(id)) === 'refusee';
       },
       () => {
@@ -56,9 +59,15 @@ export default function FicheBatterie() {
   };
   const retirer = () =>
     void ecrire(async () => {
+      setTentee('retrait');
       await enregistrerEtat(id, 'retiree');
       await recharger();
     });
+
+  const texteEchec = ({ numero, etat }: BatterieAvecCycles) =>
+    tentee === 'retrait'
+      ? t('bat.etat.echec', { numero, etat: t(`bat.etat.${etat}`) })
+      : t('bat.supprimer.echec', { numero });
 
   return (
     <Ecran
@@ -77,7 +86,7 @@ export default function FicheBatterie() {
           </View>
         )
       }
-      pied={echec ? <MessageChamp texte={t('commun.erreur_enregistrement')} /> : undefined}
+      pied={echec && batterie ? <MessageChamp texte={texteEchec(batterie)} /> : undefined}
     >
       {enErreur && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
       {batterie && lues && <Contenu batterie={batterie} maintenant={lues.lueLe} />}
@@ -127,6 +136,7 @@ function Contenu({ batterie, maintenant }: { batterie: BatterieAvecCycles; maint
           )}
         </View>
         {charge && <MentionChargee jours={charge.jours} />}
+        {charge && etat === 'gonflee' && <Texte>{t('bat.fiche.charge_gonflee.aide')}</Texte>}
       </View>
       <View accessible accessibilityLabel={t('bat.liste.ligne.cycles.a11y', compter(nombre_cycles))} style={styles.compteur}>
         <Texte variante={aEcarter ? 'titre' : grandCompteur} numberOfLines={1} adjustsFontSizeToFit>

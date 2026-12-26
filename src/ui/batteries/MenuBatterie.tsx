@@ -59,7 +59,7 @@ export function MenuBatterie({ batterie: { numero, etat }, onModifier, onSupprim
             ) : (
               <Question
                 question={t('bat.supprimer.refusee')}
-                detail={t('bat.supprimer.refusee_aide')}
+                detail={t(etat === 'gonflee' ? 'bat.supprimer.refusee_aide_gonflee' : 'bat.supprimer.refusee_aide')}
                 renoncer={{ texte: t('commun.annuler'), onPress: fermer }}
                 confirmer={{ texte: t('bat.supprimer.retirer'), onPress: puis(onRetirer) }}
               />

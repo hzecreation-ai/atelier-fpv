@@ -5,6 +5,7 @@
 import { z } from 'zod';
 
 import type { ModeleBatterie } from '@/batteries/ajout';
+import { estPeuPlausible } from '@/catalogue/verification';
 import type { BatterieAvecCycles, LectureBatteries } from '@/donnees/depots/batteries';
 import { debutPropose, numeroterSerie } from '@/domaine/batteries/numeros';
 import { CHIMIES_BATTERIE } from '@/domaine/modele/batterie';
@@ -81,6 +82,8 @@ type CleErreur =
 export interface Controle {
   /** Dans l'ordre de l'écran. */
   erreurs: readonly { champ: Champ; texte: CleErreur }[];
+  /** Valeurs acceptées mais peu plausibles : à signaler, sans bloquer. */
+  inhabituels: readonly Champ[];
   /** Numéros qui seront créés, exactement. */
   numeros: readonly string[];
   /** À n'enregistrer que sans erreur. */
@@ -112,7 +115,11 @@ export function controler(saisie: Saisie, batteries: LectureBatteries, maintenan
     ['prix', prix.erreur],
     ['poids', poids.erreur],
   ];
+  const inhabituels: Champ[] = [];
+  if (s.valeur !== undefined && estPeuPlausible('batterie', 's', s.valeur)) inhabituels.push('s');
+  if (capacite.valeur !== undefined && estPeuPlausible('batterie', 'capacite_mah', capacite.valeur)) inhabituels.push('capacite');
   return {
+    inhabituels,
     erreurs: textes.flatMap(([champ, texte]) => (texte ? [{ champ, texte }] : [])),
     numeros: seule ? [saisie.numero.trim()] : numeroterSerie(saisie.debut, saisie.nombre, numerosDe(batteries)),
     modele: {

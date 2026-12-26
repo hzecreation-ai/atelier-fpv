@@ -243,14 +243,14 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 | `src/domaine/batteries/numeros.test.ts` | complété : début de numéro proposé, numéro d'une batterie à l'état illisible |
 | `tests/donnees/charge.test.ts` | complété : une batterie illisible garde son numéro, son code, sa charge et ses cycles |
 | `tests/i18n/textes-batteries.test.ts` | textes d'écran mot pour mot : maquette 024 à 028 §8.3 et `identite.md` §8 |
-| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge (illisible comprise), lecture d'écran mot pour mot, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat choisie puis effacée, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée |
+| `tests/ui/mes-batteries.test.tsx` | dans la vraie appli : liste vide, erreur, tris gardés, illisible en tête, mentions de charge (illisible comprise), lecture d'écran mot pour mot, police × 2 ; ajout d'une batterie, doublon, refus, date d'achat choisie puis effacée, type ; série de 10, bornes, panne au milieu ; brouillon, abandon ; version diffusée; valeur inhabituelle signalée sans bloquer |
 
 ### Fiche d'une batterie (ticket 024b)
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `src/domaine/batteries/etats.test.ts` | complété : quand demander confirmation avant un changement d'état |
 | `src/ui/batteries/question.test.ts` | question coupée après sa première phrase, même si le numéro contient un point |
-| `tests/ui/fiche-batterie.test.tsx` | dans la vraie appli : fiche bonne, gonflée, retirée ; choix de l'état, confirmations, échec, rappels ; état illisible réparé ; modification, numéro, type, date effacée, brouillon ; suppression, refus ; version diffusée ; appuis rapides, panne au milieu de l'écriture, fenêtre qui défile |
+| `tests/ui/fiche-batterie.test.tsx` | dans la vraie appli : fiche bonne, gonflée, retirée ; choix de l'état, confirmations, échec, rappels ; état illisible réparé ; modification, numéro, type, date effacée, brouillon ; suppression, refus ; version diffusée ; appuis rapides, panne au milieu de l'écriture, fenêtre qui défile; panne selon le choix tenté, message ramené à l'écran, gonflée encore chargée, refus propre à une gonflée |
 
 Dans un test d'écran, ne pas lire la base dans un `waitFor` : attendre d'abord un texte (la confirmation), puis lire.
 

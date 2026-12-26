@@ -4,7 +4,7 @@
 
 - Taille : **plus de M**, à faire en deux sous-tickets — Écran : oui — US : BAT-1, BAT-4, BAT-7 (parent P3)
 - Dépend de : 009, 010, 012, 035, 037, **047** (colonne `batterie.chimie`). À passer avant 025 à 028.
-- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b, revue et QA **rouges** (BUG-020, i1), à reprendre
+- Statut : 024a, revue et QA vertes, rendu à valider par le porteur ; 024b, réponses du PO appliquées, **en revue** ; BUG-020 et i1 corrigés à part, m1 chez l'architecte
 
 | Sous-ticket | Contenu | Taille |
 |---|---|---|
@@ -26,7 +26,7 @@ Références : maquette §2, §3 et §8 ; planche, partie « Mes batteries » ; 
 - **Type de batterie** : facultatif, « Je ne sais pas » au départ (`NULL`), jamais deviné d'après le nom, la capacité ou le C. Une série a un seul type. Batteries déjà enregistrées : « Je ne sais pas », sans question ni alerte. Aucun rappel ni délai n'en dépend.
 - **État** : l'appui enregistre aussitôt. « Gonflée » affiche `bat.etat.gonflee.alerte` en entier, « Retirée » affiche `bat.scan.retiree.resume`.
 - **Redevenir « Bonne » ou « À surveiller »** demande confirmation depuis « Gonflée » [P], et aussi depuis « Retirée » ou un état illisible si l'historique contient « Gonflée » [P]. Le bouton principal garde l'état actuel.
-- **Rien de perdu en silence** : saisie retrouvée après une fermeture ; nom déjà tapé signalé quand on passe à une série, et rendu si on revient à 1 ; en cas d'échec, l'ancien état reste affiché avec `commun.erreur_enregistrement`.
+- **Rien de perdu en silence** : saisie retrouvée après une fermeture ; nom déjà tapé signalé quand on passe à une série, et rendu si on revient à 1 ; en cas d'échec, l'ancien état reste affiché avec `bat.etat.echec_gonflee`, `.echec` ou `.echec_illisible`.
 - **Supprimer** : refusé s'il y a des cycles, même annulés, ou des mesures.
 - Après un changement d'état ou une suppression, appeler `replanifierRappels` (027a) s'il est fusionné ; sinon, le 027b le fait.
 
@@ -184,14 +184,14 @@ Aucun.
 - `Menu.tsx` : sorti de `MenuBuild`, sans changement pour les builds.
 - `LigneChoix` : icône et couleur d'état ; `Lien` : version posée sur un aplat.
 
-### Choix faits, à confirmer
+### Choix faits, acceptés par le PO le 2026-12-26
 1. **« Caractéristiques » et « Modifier » ouvrent le même écran**, titré « Caractéristiques » : la maquette n'a pas d'écran de lecture seule, et les textes n'ont pas de titre « Modifier la batterie ».
 2. **Le compteur de cycles est affiché dès maintenant**, sans « +1 cycle » (la fiche 026 le cite aussi). Dès 1 000 cycles il est plus petit : coupé, il donnerait un nombre faux.
-3. **Texte proposé** : `bat.fiche.menu.a11y`, « Autres actions sur cette batterie », pour le lecteur d'écran. Il manquait au §8.3.
+3. **Texte ajouté** : `bat.fiche.menu.a11y`, « Autres actions sur cette batterie », pour le lecteur d'écran. Il manquait au §8.3.
 4. Supprimer : aucune confirmation après coup, faute de texte ; la batterie disparaît de la liste.
 
 ### Question au PO : nombre d'éléments ou capacité inhabituels
-Pas codé. Proposition : **avertir sans bloquer**, sous le champ, une fois la saisie finie, dans l'ajout et dans « Modifier ». Texte et bornes existent déjà pour les pièces : `perso.valeur.douteuse` (« Cette valeur paraît inhabituelle. Vérifie l'unité et la virgule. ») hors de 1 à 8 éléments et de 150 à 16 000 mAh (`src/catalogue/verification.ts`). 1300 éléments serait signalé ; une batterie 12S aussi, sans être refusée.
+Répondue le 2026-12-26 : avertir sans bloquer, voir le complément ci-dessous.
 
 ### Pas affiché, faute d'écran d'arrivée
 « +1 cycle », « -1 », « Noter un vol déjà fait », dernier cycle (026) ; bouton de charge (027) ; résistance interne (028).
@@ -235,3 +235,43 @@ Rien n'a été essayé sur le S25 Ultra ni sur iPhone. À regarder : consigne lu
 - Appareil : rien sur le S25 Ultra ni sur iPhone. Liste au paragraphe « Non vérifié sur appareil » du 024b.
 - Rendu du 016 et du 031d après la réunion : tests seulement, pas de nouvelles captures.
 - Question ouverte chez le PO, non comptée : le texte d'échec parle de « saisies » sur le choix de l'état.
+
+## Complément du 024b : réponses du PO (2026-12-26)
+
+Choix [P]. Textes exacts : maquette §8.3, `besoins.md` §6.6 et `identite.md` §8.
+
+1. **Éléments ou capacité inhabituels : avertir sans bloquer.** `bat.ajout.valeur_inhabituelle`, sous le champ, par `estPeuPlausible` (1 à 8 éléments, 150 à 16 000 mAh ; bornes non recopiées). Une batterie 12S est signalée, jamais refusée.
+2. **« Caractéristiques » et « Modifier » ouvrent le même écran** : gardé.
+3. **`bat.fiche.menu.a11y`** : accepté.
+4. **Compteur sans « +1 cycle »** : gardé, car l'onglet est caché en version diffusée. **Il doit le rester au moins jusqu'à la fusion du 026.**
+5. **Panne d'écriture** : le message dit l'état qui reste noté. Pour « Gonflée », la consigne de sécurité est donnée même si rien n'est enregistré. « Modifier » garde `commun.erreur_enregistrement`.
+6. **Sécurité** : gonflée encore chargée, pas de chargeur, même pour le stockage ; suppression refusée d'une gonflée, « Retirée » seulement quand elle n'est plus là ; retirée, ne plus la recharger non plus.
+
+### Critères, vérifiés par des tests
+- [x] 1 et 8 éléments, 150 et 16 000 mAh : rien. 9, 12, 1300, 149 et 16 001 : avertissement, une fois la saisie finie, annoncé par le lecteur d'écran.
+- [x] L'enregistrement marche sans question de plus : une batterie, une série, « Modifier ».
+- [x] 0, « abc », 5,5 ou plus de 1 000 000 : seulement l'erreur.
+- [x] 1300 éléments déjà enregistrés : avertissement dès l'ouverture de « Modifier ».
+- [x] Ouvrir « Caractéristiques » puis quitter : ni question, ni brouillon, ni écriture.
+- [x] Onglet et adresses cachés en version diffusée.
+- [x] « Gonflée » en panne, depuis « Bonne » et depuis un état illisible, à la lecture de l'historique comme à l'écriture : la coche ne bouge pas, `bat.etat.echec_gonflee` est affiché et lu, `bat.etat.gonflee.alerte` ne l'est pas. Nouvel essai réussi : le message disparaît, la consigne s'affiche.
+- [x] « Passer en « Retirée » » en panne depuis la fiche : `bat.etat.echec`. Suppression en panne : `bat.supprimer.echec`.
+- [x] `bat.fiche.charge_gonflee.aide` : gonflée et chargée, quelle que soit la date ; absente dans les autres cas.
+- [x] Suppression refusée : texte propre à une gonflée, texte actuel pour une bonne ou une à surveiller, « Annuler » en principal.
+- [x] À 320 et police × 2, vus dans un navigateur : textes entiers, quatre choix accessibles.
+
+### Comment c'est fait
+- Dans le choix de l'état, le message d'échec est **sous la ligne touchée**, plus en bas de l'écran : fixe, il aurait pris plus de la moitié d'un écran de 320 en police × 2. S'il dépasse le bord, l'écran défile jusqu'à lui ; sinon rien ne bouge sous le doigt.
+- Un appui ignoré pendant une écriture ne change pas le message : il parle toujours du choix qui a échoué.
+
+### À relire par le pilote expérimenté avant la publication
+`bat.etat.echec_gonflee`, `bat.fiche.charge_gonflee.aide`, `bat.supprimer.refusee_aide_gonflee`, `bat.scan.retiree.resume`. Question à lui poser : comment décharger une batterie gonflée encore chargée ? L'appli ne le dit pas, faute de source.
+
+### Résultats
+149 suites, 6 422 tests réussis (`--maxWorkers=2`), avec les `it.failing` de b1 et i1 toujours en place ; types, lint sans cache et export Android + iOS verts. Expo-doctor pas relancé : aucune dépendance changée.
+
+### Rendu
+Nuit et terrain, à 412, et à 320 en police × 2 : fiche gonflée et chargée, fiche retirée, panne sur « Gonflée », refus de supprimer une gonflée, suppression en panne, valeur inhabituelle. Planches remises à part, **à valider par le porteur**.
+
+### Non vérifié sur appareil
+Rien sur le S25 Ultra ni sur iPhone. À regarder en plus : TalkBack ne doit pas lire deux fois le message d'échec (il est annoncé et affiché dans une zone lue d'office) ; défilement jusqu'au message en police maximale.

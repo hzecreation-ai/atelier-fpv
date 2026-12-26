@@ -1,6 +1,6 @@
 /** Fiche d'une batterie, choix de l'état, modification et suppression (ticket 024b), dans la vraie appli et sur une vraie base. */
 import { act, fireEvent, screen, waitFor } from 'expo-router/testing-library';
-import { AccessibilityInfo, AppState, Dimensions, type AppStateStatus } from 'react-native';
+import { AccessibilityInfo, AppState, Dimensions, ScrollView, View, type AppStateStatus } from 'react-native';
 
 import type { NouvelleBatterie } from '@/donnees/depots/batteries';
 import type { EtatBatterie } from '@/domaine/modele/batterie';
@@ -44,6 +44,12 @@ const QUITTER = 'B-03 est notée gonflée.';
 const A_ETE = 'B-03 a déjà été notée gonflée.';
 const GONFLE_RESTE =
   "Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur.";
+
+/** Texte de `fr.json`, ses valeurs posées. */
+const avec = (texte: string, valeurs: Record<string, string> = {}) =>
+  texte.replace(/\{\{(\w+)\}\}/g, (_, nom: string) => ({ numero: 'B-03', ...valeurs })[nom]!);
+const ECHEC_GONFLEE = avec(bat.etat.echec_gonflee);
+const annonces = () => jest.mocked(AccessibilityInfo.announceForAccessibility).mock.calls.map(([texte]) => enEspacesSimples(texte));
 
 let donnees: Awaited<ReturnType<typeof nouvelleBase>>;
 let replanifier: jest.SpyInstance;
@@ -124,6 +130,27 @@ describe('fiche', () => {
     await fireEvent.press(screen.getByRole('link', { name: bat.scan.gonflee.lien }));
     expect(await screen.findByText(ALERTE)).toBeTruthy();
   });
+
+  it.each([['du jour', () => new Date().toISOString()], ['illisible', () => 'hier'], ['ancienne', () => '2020-01-01T00:00:00.000Z']])(
+    'gonflée et chargée, date %s : pas de chargeur, même pour le stockage',
+    async (_, date) => {
+      const id = await creer(['gonflee']);
+      await forcer(id, 'chargee_depuis', date());
+      await ouvrirFiche(id);
+      expect(screen.getByText(bat.fiche['charge_gonflee.aide']).props.numberOfLines).toBeUndefined();
+    },
+  );
+
+  it.each([['gonflee', false], ['bonne', true], ['a_surveiller', true], ['retiree', true]] as const)(
+    '« %s », chargée : %s : aucune consigne de charge',
+    async (etat, chargee) => {
+      const id = await creer(etat === 'bonne' ? [] : [etat]);
+      if (chargee) await forcer(id, 'chargee_depuis', new Date().toISOString());
+      await ouvrirFiche(id);
+      expect(screen.queryByText(bat.liste.chargee_aujourdhui) !== null).toBe(chargee);
+      expect(screen.queryByText(bat.fiche['charge_gonflee.aide'])).toBeNull();
+    },
+  );
 
   it('retirée : même structure, avec la mise au rebut', async () => {
     await ouvrirFiche(await creer(['retiree']));
@@ -253,15 +280,86 @@ describe('choix de l’état', () => {
     const id = await creer(['a_surveiller']);
     await ouvrirEtat(id);
     mettreEnPanne();
-    await choisir('gonflee');
-    expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+    await choisir('retiree');
+    expect(await screen.findByText(avec(bat.etat.echec, { etat: bat.etat.a_surveiller }))).toBeTruthy();
     expect(await radio('a_surveiller')).toBeChecked();
-    expect(screen.queryByText(ALERTE)).toBeNull();
-    expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalled();
-    mettreEnPanne(false);
+    expect(screen.queryByText(bat.scan.retiree.resume)).toBeNull();
+    expect(annonces()).toEqual([avec(bat.etat.echec, { etat: bat.etat.a_surveiller })]);
+  });
+
+  // La panne touche la lecture de l'historique, ou seulement l'écriture.
+  it.each([['bonne', 'lecture'], ['bonne', 'écriture'], ['illisible', 'lecture'], ['illisible', 'écriture']])(
+    '« Gonflée » non enregistré depuis « %s », panne de %s : la consigne reste, puis un nouvel essai réussit',
+    async (depart, panne) => {
+      const id = await creer();
+      if (depart === 'illisible') await forcer(id, 'etat', 'neuve');
+      await ouvrirEtat(id);
+      if (panne === 'lecture') mettreEnPanne();
+      else await donnees.base.executerScript("CREATE TRIGGER panne BEFORE INSERT ON evenement_batterie BEGIN SELECT RAISE(ABORT, 'panne'); END");
+      await choisir('gonflee');
+      expect((await screen.findByText(ECHEC_GONFLEE)).props.numberOfLines).toBeUndefined();
+      expect(await radio('gonflee')).not.toBeChecked();
+      if (depart === 'bonne') expect(await radio('bonne')).toBeChecked();
+      expect(screen.queryByText(ALERTE)).toBeNull();
+      expect(annonces()).toEqual([ECHEC_GONFLEE]);
+
+      mettreEnPanne(false);
+      await donnees.base.executerScript('DROP TRIGGER IF EXISTS panne');
+      await choisir('gonflee');
+      expect(await screen.findByText(ALERTE)).toBeTruthy();
+      expect(screen.queryByText(ECHEC_GONFLEE)).toBeNull();
+      expect(annonces()).toEqual([ECHEC_GONFLEE, ALERTE]);
+    },
+  );
+
+  it('« Gonflée » en panne, puis « Bonne » pendant l’écriture : le message parle de « Gonflée »', async () => {
+    await ouvrirEtat(await creer(['a_surveiller']));
+    mettreEnPanne();
+    const [gonflee, bonne] = [await radio('gonflee'), await radio('bonne')];
+    await act(async () => {
+      gonflee.props.onClick();
+      bonne.props.onClick();
+    });
+    expect(await screen.findByText(ECHEC_GONFLEE)).toBeTruthy();
+  });
+
+  it.each([[1900, true], [1500, false]])('message d’échec placé à %i sur un écran de 2000 : l’écran défile, %s', async (y, defile) => {
+    const defiler = jest.spyOn(ScrollView.prototype as never, 'scrollTo' as never).mockClear().mockImplementation((() => {}) as never);
+    jest
+      .spyOn(View.prototype as never, 'measureInWindow' as never)
+      .mockImplementation(((rendre: (...mesures: number[]) => void) => rendre(0, y, 300, 200)) as never);
+    await ouvrirEtat(await creer());
+    const placer = (cible: Parameters<typeof fireEvent>[0], haut: number) =>
+      fireEvent(cible, 'layout', { nativeEvent: { layout: { x: 0, y: haut, width: 300, height: 100 } } });
+    const ligne = (await radio('gonflee')).parent!;
+    await placer(ligne.parent!, 400);
+    await placer(ligne, 112);
+    expect(defiler).not.toHaveBeenCalled();
+    mettreEnPanne();
     await choisir('gonflee');
-    expect(await screen.findByText(ALERTE)).toBeTruthy();
-    expect(screen.queryByText(commun.erreur_enregistrement)).toBeNull();
+    await screen.findByText(ECHEC_GONFLEE);
+    await placer((await radio('gonflee')).parent!, 112);
+    expect(jest.mocked(defiler).mock.calls).toEqual(defile ? [[{ y: 512 }]] : []);
+  });
+
+  it('état illisible, autre choix en panne : il reste illisible', async () => {
+    const id = await creer();
+    await forcer(id, 'etat', 'neuve');
+    await ouvrirEtat(id);
+    mettreEnPanne();
+    await choisir('bonne');
+    expect(await screen.findByText(avec(bat.etat.echec_illisible))).toBeTruthy();
+    for (const r of screen.getAllByRole('radio')) expect(r).not.toBeChecked();
+  });
+
+  it('panne après la confirmation : elle reste notée gonflée', async () => {
+    await ouvrirEtat(await creer(['gonflee']));
+    await choisir('bonne');
+    await screen.findByRole('header', { name: QUITTER });
+    mettreEnPanne();
+    await appuyer(bat.etat.changer);
+    expect(await screen.findByText(avec(bat.etat.echec, { etat: bat.etat.gonflee }))).toBeTruthy();
+    expect(screen.getByText(ALERTE)).toBeTruthy();
   });
 
   it('rappels non replanifiés : l’état est quand même enregistré', async () => {
@@ -270,7 +368,7 @@ describe('choix de l’état', () => {
     await ouvrirEtat(id);
     await choisir('gonflee');
     expect(await screen.findByText(ALERTE)).toBeTruthy();
-    expect(screen.queryByText(commun.erreur_enregistrement)).toBeNull();
+    expect(screen.queryByText(ECHEC_GONFLEE)).toBeNull();
   });
 });
 
@@ -400,6 +498,31 @@ describe('modifier', () => {
     expect(await lire(id)).toMatchObject({ numero: 'B-03', s: 6 });
   });
 
+  it('1300 éléments déjà enregistrés : avertissement dès l’ouverture, et l’enregistrement marche', async () => {
+    const id = await creer([], { s: 1300 });
+    await ouvrirModifier(id);
+    expect(screen.getAllByText(bat.ajout.valeur_inhabituelle)).toHaveLength(1);
+    await taper(`${cat.champ.capacite_mah}, mAh`, '149');
+    expect(screen.getAllByText(bat.ajout.valeur_inhabituelle)).toHaveLength(2);
+    await appuyer(bat.ajout.enregistrer_one);
+    expect(await screen.findByRole('button', { name: bat.fiche['menu.a11y'] })).toBeTruthy();
+    expect(await lire(id)).toMatchObject({ s: 1300, capacite_mah: 149 });
+  });
+
+  it('ouvrir puis quitter sans rien toucher : ni question, ni brouillon, ni écriture', async () => {
+    const id = await creer([], { ...COMPLETE, s: 1300 });
+    const avant = await lire(id);
+    await ouvrirFiche(id);
+    await appuyer(bat.fiche.caracteristiques);
+    await screen.findByLabelText(bat.ajout.numero);
+    await changerEtatAppli('background');
+    await appuyer(commun.annuler);
+    expect(await screen.findByRole('button', { name: bat.fiche['menu.a11y'] })).toBeTruthy();
+    expect(screen.queryByText(perso.abandon)).toBeNull();
+    expect([...mockStockage.keys()].filter((cle) => cle.startsWith('brouillon'))).toEqual([]);
+    expect(await lire(id)).toEqual(avant);
+  });
+
   it('appli fermée : saisie retrouvée pour cette batterie, le reste suit ce qui a changé depuis', async () => {
     const id = await creer([], { nom: 'Verte', date_achat: ecrireJour(new Date()) });
     const premiere = await ouvrirModifier(id);
@@ -450,18 +573,37 @@ describe('supprimer', () => {
     expect(await screen.findByText(bat.liste.vide)).toBeTruthy();
   });
 
-  it.each([0, 1])('un cycle (annulé : %i) : refus, puis « Passer en « Retirée » »', async (annule) => {
-    const id = await creer(['gonflee']);
+  it.each([
+    ['gonflee', 0, bat['supprimer.refusee_aide_gonflee']],
+    ['gonflee', 1, bat['supprimer.refusee_aide_gonflee']],
+    ['bonne', 0, bat['supprimer.refusee_aide']],
+    ['a_surveiller', 0, bat['supprimer.refusee_aide']],
+  ] as const)('« %s », un cycle (annulé : %i) : refus, puis « Passer en « Retirée » »', async (etat, annule, aide) => {
+    const id = await creer(etat === 'bonne' ? [] : [etat]);
     await ajouterCycle(id, annule);
     await demander(id);
     await appuyer(bat.supprimer);
     expect(await screen.findByRole('header', { name: bat['supprimer.refusee'] })).toBeTruthy();
-    expect(screen.getByText(bat['supprimer.refusee_aide'])).toBeTruthy();
+    expect(screen.getAllByText(/passe-la en « Retirée »/i).map((n) => enEspacesSimples(n.props.children))).toEqual([aide]);
+    const choix: string[] = [commun.annuler, bat['supprimer.retirer']];
+    expect(boutons().filter((nom) => choix.includes(nom))).toEqual(choix);
     expect(replanifier).not.toHaveBeenCalled();
     await appuyer(bat['supprimer.retirer']);
     expect(await screen.findByText(bat.scan.retiree.resume)).toBeTruthy();
     expect((await lire(id))?.etat).toBe('retiree');
     expect(replanifier).toHaveBeenCalledTimes(1);
+  });
+
+  it('« Passer en « Retirée » » en panne : l’état noté est dit', async () => {
+    const id = await creer(['gonflee']);
+    await ajouterCycle(id);
+    await demander(id);
+    await appuyer(bat.supprimer);
+    const retirer = await screen.findByRole('button', { name: bat['supprimer.retirer'] });
+    mettreEnPanne();
+    await fireEvent.press(retirer);
+    expect(await screen.findByText(avec(bat.etat.echec, { etat: bat.etat.gonflee }))).toBeTruthy();
+    expect((await lire(id))?.etat).toBe('gonflee');
   });
 
   it('déjà retirée, avec une mesure : refus seul', async () => {
@@ -481,7 +623,7 @@ describe('supprimer', () => {
     await demander(id);
     mettreEnPanne();
     await appuyer(bat.supprimer);
-    expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+    expect(await screen.findByText(avec(bat['supprimer.echec']))).toBeTruthy();
     expect(screen.getByRole('header', { name: 'B-03' })).toBeTruthy();
     mettreEnPanne(false);
     expect(await lire(id)).not.toBeNull();
@@ -530,7 +672,7 @@ describe('revue : appuis rapides, pannes et brouillon', () => {
     );
     await ouvrirEtat(id);
     await choisir('retiree');
-    expect(await screen.findByText(commun.erreur_enregistrement)).toBeTruthy();
+    expect(await screen.findByText(avec(bat.etat.echec, { etat: bat.etat.gonflee }))).toBeTruthy();
     expect(await radio('gonflee')).toBeChecked();
     expect(screen.getByText(ALERTE)).toBeTruthy();
     expect((await lire(id))?.etat).toBe('gonflee');

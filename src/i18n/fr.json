@@ -304,7 +304,10 @@
       "quitter_gonflee": "{{numero}} est notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur.",
       "a_ete_gonflee": "{{numero}} a déjà été notée gonflée. Une batterie qui a gonflé reste abîmée, même si elle paraît normale aujourd'hui. Change son état seulement pour corriger une erreur.",
       "garder_gonflee": "Garder « Gonflée »",
-      "changer": "Corriger l'état"
+      "changer": "Corriger l'état",
+      "echec": "Ton choix n'est pas enregistré. {{numero}} reste notée « {{etat}} ». Réessaie.",
+      "echec_gonflee": "« Gonflée » n'est pas enregistré. Ne recharge plus {{numero}} et ne vole plus avec, même si l'appli ne la montre pas comme gonflée. Réessaie.",
+      "echec_illisible": "Ton choix n'est pas enregistré. L'état de {{numero}} reste illisible. Réessaie."
     },
     "liste": {
       "titre": "Batteries",
@@ -347,6 +350,7 @@
       "apercu": "Numéros créés : {{premier}} à {{dernier}}",
       "numero_manquant": "Donne un numéro à cette batterie.",
       "entier_invalide": "Entre un nombre entier plus grand que 0.",
+      "valeur_inhabituelle": "Cette valeur paraît inhabituelle. Vérifie le nombre d'éléments et la capacité.",
       "achat": "Date d'achat",
       "achat_effacer": "Effacer la date",
       "achat_futur": "Choisis la date d'aujourd'hui ou une date passée.",
@@ -399,6 +403,8 @@
     "supprimer.question_gonflee": "Supprimer la batterie {{numero}} ? Elle est notée gonflée : l'appli ne t'avertira plus. Fais-le seulement si tu ne l'as plus, ou pour corriger une erreur. C'est définitif.",
     "supprimer.refusee": "Cette batterie a des cycles ou des mesures : elle ne peut pas être supprimée.",
     "supprimer.refusee_aide": "Si tu ne t'en sers plus, passe-la en « Retirée ».",
+    "supprimer.refusee_aide_gonflee": "Elle est notée gonflée. Passe-la en « Retirée » seulement quand tu ne l'as plus : l'appli ne t'avertira plus.",
+    "supprimer.echec": "Suppression impossible. La batterie {{numero}} est toujours là. Réessaie.",
     "supprimer.retirer": "Passer en « Retirée »",
     "scan": {
       "gonflee": {
@@ -406,7 +412,7 @@
         "lien": "Que faire de cette batterie ?"
       },
       "retiree": {
-        "resume": "Tu as retiré cette batterie : ne vole plus avec. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle."
+        "resume": "Tu as retiré cette batterie : ne la recharge plus et ne vole plus avec. Si elle a gonflé, garde-la loin de tout ce qui peut s'enflammer. Elle n'est plus proposée dans tes choix. Pour t'en débarrasser, suis les consignes du fabricant et dépose-la dans un point de collecte de piles et batteries, jamais à la poubelle."
       }
     },
     "fiche": {
@@ -414,6 +420,7 @@
       "caracteristiques": "Caractéristiques",
       "cycles": "Cycles",
       "menu.a11y": "Autres actions sur cette batterie",
+      "charge_gonflee.aide": "Ne la remets pas sur le chargeur, même pour la mettre en stockage. Suis les consignes du fabricant.",
       "bouton_cycle": "+1 cycle",
       "tension_repos": "Tension au repos",
       "tension_repos.unite": "V par élément",

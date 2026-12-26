@@ -404,6 +404,49 @@ describe('ajouter une batterie', () => {
     expect(await lister()).toEqual([]);
   });
 
+  it.each([
+    [CHAMP_S, ['1', '8'], ['9', '12', '1300']],
+    [CAPACITE, ['150', '16000'], ['149', '16001']],
+  ])('%s : avertissement hors des valeurs habituelles, une fois la saisie finie', async (libelle, habituelles, inhabituelles) => {
+    await ouvrirEcran(AJOUT);
+    const averti = () => screen.queryByText(bat.ajout.valeur_inhabituelle);
+    for (const texte of habituelles) {
+      await taper(libelle, texte);
+      expect(averti()).toBeNull();
+    }
+    for (const texte of inhabituelles) {
+      await fireEvent(champ(libelle), 'focus');
+      await taper(libelle, texte);
+      expect(averti()).toBeNull();
+      await fireEvent(champ(libelle), 'blur');
+      expect(averti()!.props.accessibilityLiveRegion).toBe('polite');
+    }
+    // Valeur refusée : seulement son erreur.
+    for (const [texte, erreur] of [
+      ['0', bat.ajout.entier_invalide], ['abc', bat.ajout.entier_invalide],
+      ['5,5', bat.ajout.entier_invalide], ['1000001', perso.valeur.hors_limites],
+    ]) {
+      await taper(libelle, texte);
+      expect(averti()).toBeNull();
+      await taper(libelle === CHAMP_S ? CAPACITE : CHAMP_S, '6'.repeat(libelle === CHAMP_S ? 3 : 1));
+      await appuyer(bat.ajout.enregistrer_one);
+      expect(screen.getByText(erreur)).toBeTruthy();
+      expect(averti()).toBeNull();
+    }
+    expect(await lister()).toEqual([]);
+  });
+
+  it.each([1, 3])('valeurs inhabituelles, %i batterie(s) : enregistrées sans question', async (nombre) => {
+    await ouvrirEcran(AJOUT);
+    await passerA(nombre);
+    await taper(CHAMP_S, '1300');
+    await taper(CAPACITE, '6');
+    expect(screen.getAllByText(bat.ajout.valeur_inhabituelle)).toHaveLength(2);
+    await appuyer(nombre === 1 ? bat.ajout.enregistrer_one : enregistrerN(nombre));
+    expect(await confirmee()).toBeTruthy();
+    expect((await lister()).map(({ s, capacite_mah }) => [s, capacite_mah])).toEqual(Array(nombre).fill([1300, 6]));
+  });
+
   it('numéro vide ou fait d’espaces : refusé', async () => {
     await ouvrirEcran(AJOUT);
     await remplir();

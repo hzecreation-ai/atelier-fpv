@@ -125,6 +125,7 @@ export function Formulaire({ depart, brouillon, cleBrouillon, batteries, modifie
       valeur={saisie[nom]}
       onChangeValeur={(valeur) => changer({ [nom]: valeur })}
       erreur={erreurs.get(nom)}
+      avertissement={controle.inhabituels.includes(nom) ? t('bat.ajout.valeur_inhabituelle') : undefined}
       actifAuDepart={touche === nom}
     />
   );

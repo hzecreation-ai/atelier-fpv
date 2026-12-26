@@ -124,6 +124,7 @@ Pour chaque vol, relever : **moteur** (modèle et KV exacts), **hélice** (modè
 | Date de charge non fiable (horloge déréglée) | illisible ou à plus de 24 h dans le futur : rappel au prochain créneau de 18 h, puis chaque jour | [P] | choix du projet | 037, 027 (BAT-5) | non |
 | Durée de charge la plus longue affichée | 60 jours du calendrier ; dès 61 jours, texte sans durée, rappel inchangé | [P] | choix du projet | BUG-005, 024, 027 (BAT-5) | non |
 | Batterie gonflée encore marquée « chargée » | pas de rappel de stockage ; rappel dédié jusqu'à « Retirée » | [P] | choix du projet, d'après la règle « ne plus recharger » (iFlight, HobbyKing) | 010, 027 (BAT-5) | non |
+| Gonflée encore chargée | pas de chargeur, même pour le stockage | [P] | choix du projet, d'après « ne plus recharger » (iFlight, HobbyKing) ; comment la décharger : question au pilote expérimenté | 024b (BAT-4) | non |
 | « +1 cycle » et marque « chargée » | « +1 » la retire, « -1 » la remet avec sa date d'origine | [P] | choix du projet (cycle compté au retour du vol, D13) | 010, 026 (BAT-3) | non |
 | Numéro de batterie en double | averti, jamais refusé ; seul le code du QR est unique | [P] | choix du projet | 009, 024 (BAT-1) | non |
 | Batterie gonflée | ne plus recharger ni voler ; recyclage en point de collecte | [F] | iFlight, HobbyKing | 010, 024 (BAT-4) | non |

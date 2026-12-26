@@ -20,6 +20,8 @@ function aplatir(noeud: object, prefixe: string): [string, string][] {
 /** Textes sans consigne de sécurité ; ceux du 024a sont comparés à la maquette par `tests/i18n/textes-batteries.test.ts`. */
 const TEXTES_D_ECRAN = [
   'bat.etat.changer',
+  'bat.etat.echec',
+  'bat.etat.echec_illisible',
   'bat.etat.garder_gonflee',
   'bat.etat.titre',
   'bat.etat.titre_batterie',
@@ -57,6 +59,7 @@ const TEXTES_D_ECRAN = [
   'bat.rappel.canal',
   'bat.scan.gonflee.lien',
   'bat.supprimer',
+  'bat.supprimer.echec',
   'bat.supprimer.question',
   'bat.supprimer.refusee',
   'bat.supprimer.refusee_aide',
@@ -74,7 +77,7 @@ it('bloc « bat » de fr.json = tableau §6.6 des besoins', () => {
   const tableau = [...section.matchAll(/^\| `(bat\.[^`]+)` \| [^|]* \| ([^|]*) \|\r?$/gm)].map(
     ([, cle, texte]) => [cle, texte.replace(/\{(\w+)\}/g, '{{$1}}')],
   );
-  expect(tableau).toHaveLength(30);
+  expect(tableau).toHaveLength(33);
   const textes = aplatir(fr.bat, 'bat').filter(([cle]) => !TEXTES_D_ECRAN.includes(cle) && !BLOCS_D_ECRAN.test(cle));
   expect(Object.fromEntries(textes)).toEqual(Object.fromEntries(tableau));
 });

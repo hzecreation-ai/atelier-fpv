@@ -1,7 +1,7 @@
 import { Redirect } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, type ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { BatterieAvecCycles, BatterieIllisible } from '@/donnees/depots/batteries';
 import { ouvrirDonnees } from '@/donnees/ouverture';
@@ -45,11 +45,15 @@ export default function EtatDeBatterie() {
   const depuisFiche = origine === 'fiche';
   const retourner = useRetour(depuisFiche ? lienBatterie(id) : LISTE_BATTERIES);
   const { echec, ecrire } = useEcriture();
+  /** Dernier état demandé : le message d'échec en dépend. */
+  const [tente, setTente] = useState<EtatBatterie>();
+  const defilement = useRef<ComponentRef<typeof ScrollView>>(null);
 
   if (lues && !trouvee) return <Redirect href={LISTE_BATTERIES} />;
   return (
     <Ecran
       sansOnglets
+      refDefilement={defilement}
       retour={
         <BoutonNavigation
           icone="chevron-left"
@@ -57,7 +61,6 @@ export default function EtatDeBatterie() {
           onPress={retourner}
         />
       }
-      pied={echec ? <MessageChamp texte={t('commun.erreur_enregistrement')} /> : undefined}
     >
       {enErreur && <ErreurLecture cle="bat.liste.erreur" onReessayer={recharger} />}
       {trouvee && lues && (
@@ -65,6 +68,9 @@ export default function EtatDeBatterie() {
           batterie={trouvee}
           etat={batterie?.etat ?? null}
           maintenant={lues.lueLe}
+          echoue={echec ? tente : undefined}
+          onTenter={setTente}
+          defilement={defilement}
           ecrire={ecrire}
           recharger={recharger}
         />
@@ -78,15 +84,45 @@ interface Props {
   /** `null` : illisible. */
   etat: EtatBatterie | null;
   maintenant: Date;
+  /** État demandé et non enregistré. */
+  echoue?: EtatBatterie;
+  onTenter: (etat: EtatBatterie) => void;
+  defilement: RefObject<ComponentRef<typeof ScrollView> | null>;
   ecrire: ReturnType<typeof useEcriture>['ecrire'];
   recharger: () => Promise<void>;
 }
 
-function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, ecrire, recharger }: Props) {
+function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, echoue, onTenter, defilement, ecrire, recharger }: Props) {
   const { t } = useTranslation();
   const [question, setQuestion] = useState<{ cle: CleConfirmationEtat; choisi: EtatBatterie }>();
   const charge = dureeDeCharge(chargee_depuis, maintenant, fuseauDuTelephone);
 
+  const { height } = useWindowDimensions();
+  const message = useRef<ComponentRef<typeof View>>(null);
+  /** Places du groupe dans l'écran, et de la ligne en échec dans le groupe. */
+  const places = useRef({ groupe: 0, ligne: 0 });
+  /** Un message d'échec sous le bord de l'écran passerait inaperçu ; s'il est déjà visible, rien ne bouge sous le doigt. */
+  const montrerEchec = () =>
+    message.current?.measureInWindow((_x, y, _largeur, hauteur) => {
+      if (y + hauteur > height) defilement.current?.scrollTo({ y: places.current.groupe + places.current.ligne });
+    });
+
+  const texteEchec = (choisi: EtatBatterie) => {
+    if (choisi === 'gonflee') return t('bat.etat.echec_gonflee', { numero });
+    if (etat === null) return t('bat.etat.echec_illisible', { numero });
+    return t('bat.etat.echec', { numero, etat: t(`bat.etat.${etat}`) });
+  };
+  /** Un appui ignoré, pendant une écriture, ne change pas le message de celle-ci. */
+  const tenter = (choisi: EtatBatterie, operation: () => Promise<void>) =>
+    void ecrire(async () => {
+      onTenter(choisi);
+      try {
+        await operation();
+      } catch (erreur) {
+        AccessibilityInfo.announceForAccessibility(texteEchec(choisi));
+        throw erreur;
+      }
+    });
   const enregistrer = async (choisi: EtatBatterie) => {
     await enregistrerEtat(id, choisi);
     await recharger();
@@ -95,7 +131,7 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
   };
   const choisir = (choisi: EtatBatterie) => {
     if (choisi === etat) return;
-    void ecrire(async () => {
+    tenter(choisi, async () => {
       const historique = await (await ouvrirDonnees()).batteries.listerEvenements(id);
       const cle = confirmationEtat(etat, choisi, historique);
       if (cle) setQuestion({ cle, choisi });
@@ -115,9 +151,17 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
           <Texte>{t('bat.illisible.texte')}</Texte>
         </View>
       )}
-      <View accessibilityRole="radiogroup">
+      <View accessibilityRole="radiogroup" onLayout={({ nativeEvent }) => void (places.current.groupe = nativeEvent.layout.y)}>
         {ETATS_BATTERIE.map((choix, index) => (
-          <View key={choix}>
+          <View
+            key={choix}
+            // La ligne en échec grandit avec son message : sa place est relevée juste avant de le montrer.
+            onLayout={({ nativeEvent }) => {
+              if (choix !== echoue) return;
+              places.current.ligne = nativeEvent.layout.y;
+              montrerEchec();
+            }}
+          >
             <LigneChoix
               libelle={t(`bat.etat.${choix}`)}
               mention={ETATS[`batterie_${choix}`]}
@@ -127,6 +171,12 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
               onPress={() => choisir(choix)}
             />
             {choix === etat && <Consigne etat={choix} />}
+            {/* Ici et non en bas de l'écran : en police agrandie, un message fixe cacherait les choix. */}
+            {choix === echoue && (
+              <View ref={message} style={styles.consigne}>
+                <MessageChamp texte={texteEchec(choix)} />
+              </View>
+            )}
           </View>
         ))}
       </View>
@@ -146,7 +196,7 @@ function Contenu({ batterie: { id, numero, chargee_depuis }, etat, maintenant, e
             texte: t('bat.etat.changer'),
             onPress: () => {
               setQuestion(undefined);
-              void ecrire(() => enregistrer(question.choisi));
+              tenter(question.choisi, () => enregistrer(question.choisi));
             },
           }}
         />
