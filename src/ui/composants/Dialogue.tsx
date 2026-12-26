@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 
 import { ESPACES, MARGE_ECRAN, RAYONS, stylesParApparence, useStyles, VOILE } from '@/ui/theme';
@@ -5,30 +6,49 @@ import { ESPACES, MARGE_ECRAN, RAYONS, stylesParApparence, useStyles, VOILE } fr
 import { Bouton } from './Bouton';
 import { Texte } from './Texte';
 
-interface Props {
+interface PropsQuestion {
   question: string;
   /** Garde tout en l'état ; aussi le bouton retour du téléphone. */
   renoncer: { texte: string; onPress: () => void };
   confirmer: { texte: string; onPress: () => void };
 }
 
-/** Question posée par-dessus l'écran, avant une perte. Le bouton principal est celui qui ne perd rien. */
-export function Dialogue({ question, renoncer, confirmer }: Props) {
+/** Boîte posée par-dessus l'écran assombri. `onFermer` : bouton retour du téléphone. */
+export function Fenetre({ onFermer, children }: { onFermer: () => void; children: ReactNode }) {
   const styles = useStyles(STYLES);
   return (
-    <Modal transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={renoncer.onPress}>
+    <Modal transparent statusBarTranslucent navigationBarTranslucent animationType="none" onRequestClose={onFermer}>
       <View style={styles.voile}>
         <View accessibilityViewIsModal style={styles.boite}>
-          <Texte variante="titreSection" accessibilityRole="header">
-            {question}
-          </Texte>
-          <View style={styles.boutons}>
-            <Bouton {...renoncer} />
-            <Bouton variante="secondaire" {...confirmer} />
-          </View>
+          {children}
         </View>
       </View>
     </Modal>
+  );
+}
+
+/** Contenu d'une question. Le bouton principal est celui qui ne perd rien. */
+export function Question({ question, renoncer, confirmer }: PropsQuestion) {
+  const styles = useStyles(STYLES);
+  return (
+    <>
+      <Texte variante="titreSection" accessibilityRole="header">
+        {question}
+      </Texte>
+      <View style={styles.boutons}>
+        <Bouton {...renoncer} />
+        <Bouton variante="secondaire" {...confirmer} />
+      </View>
+    </>
+  );
+}
+
+/** Question posée par-dessus l'écran, avant une perte. */
+export function Dialogue(props: PropsQuestion) {
+  return (
+    <Fenetre onFermer={props.renoncer.onPress}>
+      <Question {...props} />
+    </Fenetre>
   );
 }
 

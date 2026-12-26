@@ -26,6 +26,8 @@ export interface PropsChamp {
   /** Texte tel que saisi ; un nombre a sa virgule ou son point, à lire avec `lireNombre`. */
   valeur: string;
   onChangeValeur: (valeur: string) => void;
+  /** Le pilote a validé au clavier ou quitté le champ. */
+  onFinSaisie?: () => void;
   erreur?: string;
   /** Contour rouge sans message : il est écrit une seule fois pour un groupe de champs. */
   enErreur?: boolean;
@@ -46,6 +48,7 @@ export function Champ({
   numerique = false,
   valeur,
   onChangeValeur,
+  onFinSaisie,
   erreur,
   enErreur = erreur !== undefined,
   avertissement,
@@ -87,7 +90,10 @@ export function Champ({
           value={valeur}
           onChangeText={onChangeValeur}
           onFocus={() => setActif(true)}
-          onBlur={() => setActif(false)}
+          onBlur={() => {
+            setActif(false);
+            onFinSaisie?.();
+          }}
           style={[styles.saisie, numerique && styles.nombre]}
         />
         {!uniteDessous && mentionUnite}

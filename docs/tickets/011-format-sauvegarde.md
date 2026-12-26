@@ -110,7 +110,7 @@ Oui. Champ `manques` obligatoire à la racine, liste vide si tout y est. Il remp
 
 ### 4. Réglages
 - Remplacés aussi : confirmé pour `jours_rappel_stockage` et `rappel_sauvegarde`.
-- **Corrigé pour `derniere_sauvegarde`** : la valeur du fichier est celle de la sauvegarde d'avant, donc fausse. Après l'import, elle vaut la date `exporteLe` du fichier, ou l'heure de l'import si `exporteLe` est dans le futur. S'il y a le moindre manque, déjà noté ou trouvé, elle est **effacée** : le pilote doit refaire une sauvegarde.
+- **Corrigé pour `derniere_sauvegarde`** : la valeur du fichier est celle de la sauvegarde d'avant, donc fausse. Après l'import, elle vaut la date `exporteLe` du fichier, ou l'heure de l'import si `exporteLe` est dans le futur. S'il y a le moindre manque, déjà noté ou trouvé, elle est **effacée** : le pilote doit refaire une sauvegarde. Effacée aussi si l'import a gardé l'état d'une batterie de ce téléphone (PO, 2026-12-25, ticket 031b) : le fichier ne le contient pas.
 
 ### 5. Taille
 - 50 millions de caractères : confirmé, à vérifier sur appareil au 031.
@@ -132,7 +132,7 @@ Date et heure **du téléphone** : `atelier-fpv-2026-12-25-2115.atelierfpv.json`
 | Sauvegarde vide mais valable | acceptée, aucun manque |
 | Export incomplet puis import | les mêmes manques, « déjà notés » |
 | `exporteLe` dans le futur | `derniere_sauvegarde` = heure de l'import |
-| Import avec un manque | `derniere_sauvegarde` effacée |
+| Import avec un manque, ou avec un état gardé (031b) | `derniere_sauvegarde` effacée |
 | Photos au-delà de la limite | fichier produit avec toutes les données, photos restantes dans `manques` |
 | Export le 26 à 0 h 30, heure de Paris | nom daté du 26 |
 
