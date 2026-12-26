@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue du 054b. **Existait avant** : l'APK étudié est antérieur à ce ticket.
 - Gravité : **importante, à corriger avant de donner l'APK à quelqu'un**. Aucun effet dans l'appli.
-- Statut : **en revue** (2026-12-26). Branche `fix/BUG-038-chemins-apk`.
+- Statut : **revue + QA rouge** (2026-12-26), à corriger. Branche `fix/BUG-038-chemins-apk`.
 
 ## Reproduire
 Chercher `C:/Users/` dans les fichiers `lib/arm64-v8a/*.so` de l'APK. Cinq le contiennent, suivi du nom de session puis de `/.gradle/caches/…/react-android-0.88.2-release/prefab/…` :
@@ -47,3 +47,24 @@ Même code (b56296a), même commande de build, avec et sans le bloc.
 - Un vrai `prebuild` avec le plugin, l'AAB, les autres architectures.
 - L'APK corrigé n'a pas été lancé sur le téléphone.
 - Un dossier de profil avec une espace dans son nom : l'option serait coupée en deux.
+
+## Revue + QA (2026-12-26)
+**Verdict : rouge.** L'APK corrigé est propre et rien d'autre n'y a changé. Mais le réglage casse le build sur certains postes, et le contrôle ne marche pas partout.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 1 | **Important** | **Dossier avec une espace : le build échoue.** Essayé avec le CMake du SDK et le compilateur du NDK 27.1 : `no such file or directory: 'Dupont=/profil'`. Sont concernés le profil, le cache Gradle, le SDK et le projet. Avec des guillemets autour de l'option entière, le même essai réussit et le chemin est bien remplacé. |
+| 2 | **Important** | **Nom affiché en partie s'il contient une espace** : `C:/Users/Jean Dupont/` devient `C:/Users/*** Dupont/`. Le masque du dossier passe avant celui du nom, et s'arrête à l'espace. |
+| 3 | **Important** | **Nom de session courant : échec à tort.** Sur l'APK propre, `runner` (GitHub Actions) donne 2 traces, `root` 17, `user` 14, `admin` 3. Un APK construit sur GitHub serait toujours refusé. Piste : chercher ces noms seulement dans un chemin. |
+| 4 | Mineur | Majuscule accentuée : session `Émile`, texte `ÉMILE`, non trouvé. Le chemin `C:/Users/` reste vu de toute façon. |
+
+Reproduire 1 à 3 : `it.failing` de `tests/outillage/chemins-apk.test.ts`, à passer en `it` une fois corrigés.
+
+**Vérifié**
+- **Plugin** : bloc identique à celui du build ; modèle d'Expo installé identique à celui qui a servi ; rejoué, aucun doublon ; ligne attendue absente ou modifiée, ou fichier Kotlin, erreur nette. Il n'agit que sur Android, et au `prebuild` seulement : sans effet sur iPhone ni dans Expo Go. Aucun chemin écrit en dur. Rien n'y est propre à Windows : Linux et macOS vérifiés à la lecture seulement.
+- **Contrôle** : échec sur l'APK d'avant (15 traces, 5 `.so`), réussite sur le nouveau (1 306 fichiers), nom de session jamais affiché dans ces deux cas. Dix lancements par un tube, code de sortie toujours juste. Fichier absent ou tronqué : code 2.
+- **Recherche indépendante** dans le nouvel APK, tous fichiers décompressés, UTF-8 et UTF-16 : ni nom de session, ni `Users/`, ni disque, ni dossier du projet.
+- **Écarts entre les deux APK** : mêmes 1 306 fichiers, 11 `.so` différents. Cinq perdent 16 octets, ceux de la fiche. Les six autres ne changent que par leur numéro de construction, 20 octets. Autorisations identiques.
+- 373 tests ciblés, types, lint, expo-doctor (20/20). **Contre-épreuves** : 7 défauts, 7 détectés, fichiers restaurés.
+
+**Non vérifié** : un vrai `prebuild` avec le plugin, un build sous Linux ou macOS, l'AAB, les autres architectures, l'APK corrigé sur le téléphone.

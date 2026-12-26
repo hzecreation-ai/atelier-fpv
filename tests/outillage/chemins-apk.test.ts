@@ -65,12 +65,12 @@ function archive(fichiers: { nom?: string; contenu: Uint8Array | string; compres
   return Octets.concat([...locaux, repertoire, fin]);
 }
 
-function controler(contenu: Uint8Array) {
+function controler(contenu: Uint8Array, session = NOM) {
   const chemin = `${dossier}/essai.apk`;
   writeFileSync(chemin, contenu);
   const { status, stdout, stderr } = spawnSync(process.execPath, ['scripts/chemins-apk.mjs', chemin], {
     encoding: 'utf8',
-    env: { ...process.env, USERNAME: NOM },
+    env: { ...process.env, USERNAME: session },
   });
   return { code: status, sortie: stdout + stderr };
 }
@@ -111,6 +111,20 @@ it('un fichier illisible n’est jamais déclaré sain', () => {
   const abime = archive([{ contenu: 'sain', compresse: false }]);
   abime[30 + 'lib/arm64-v8a/libessai.so'.length] ^= 1;
   for (const contenu of [Octets.from('pas une archive'), abime]) expect(controler(contenu).code).toBe(2);
+});
+
+/** Remarques 1 à 3 de la revue. Passer à `it` une fois corrigées. */
+it.failing('nom de session avec une espace : masqué en entier', () => {
+  const { code, sortie } = controler(archive([{ contenu: 'C:/Users/Jean Dupont/x.h' }]), 'Jean Dupont');
+  expect({ code, visible: /jean|dupont/i.test(sortie) }).toEqual({ code: 1, visible: false });
+});
+
+it.failing('nom de session courant (GitHub Actions) : un mot du code n’est pas une trace', () => {
+  expect(controler(archive([{ contenu: 'androidx.test.runner.TestRunner' }]), 'runner').code).toBe(0);
+});
+
+it.failing('dossier avec une espace : l’option du compilateur est entre guillemets', () => {
+  expect(ajouterCheminsNeutres('apply plugin: "expo-root-project"')).toMatch(/(\\"|'")-ffile-prefix-map=/);
 });
 
 describe('réglage ajouté à android/build.gradle', () => {
