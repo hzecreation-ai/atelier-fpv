@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : QUAD-1, QUAD-2, QUAD-3
 - Dépend de : 019, 020, 021, 022.
 - Branche : `feature/019-calculateur-visible`, commune aux 019, 023 et 030 (une seule QA)
-- Statut : **revue + QA verte**, à fusionner (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Dans une version diffusée, le pilote valide un build en quad, puis tient sa fiche à jour : pièces, poids pesé, photo, notes, historique.

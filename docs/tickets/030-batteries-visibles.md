@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : BAT-1 à BAT-7, QUAD-4
 - Dépend de : 023, 025, 026, 027, 028, 029.
 - Branche : `feature/019-calculateur-visible`, commune aux 019, 023 et 030 (une seule QA)
-- Statut : **revue + QA verte**, à fusionner (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Dans une version diffusée, le pilote enregistre ses batteries, les retrouve en les scannant, compte leurs cycles, et reçoit un rappel quand l'une reste chargée.

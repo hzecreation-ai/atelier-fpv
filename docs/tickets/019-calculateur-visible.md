@@ -3,7 +3,7 @@
 - Taille : S — Écran : oui — US : CAL-1 à CAL-6, CAT-1, CAT-2
 - Dépend de : 015, 016, 017, 018, 045.
 - Branche : `feature/019-calculateur-visible`
-- Statut : **revue + QA verte**, à fusionner (2026-12-26). **Non vérifié sur appareil.**
+- Statut : **terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** : critères du Galaxy encore ouverts
 
 ## But
 Dans une version diffusée, le pilote compose un build, lit ses résultats et ses alertes, et compare deux builds. Rien ne mène aux fonctions encore cachées (atelier, batteries, sauvegarde), et rien ne les promet.
