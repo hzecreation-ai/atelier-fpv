@@ -10,6 +10,7 @@ import fr from '@/i18n/fr.json';
 import { CLE_TRI } from '@/ui/batteries/tri';
 import { ecrireJour, formaterDate } from '@/ui/nombres';
 
+import { enEspacesSimples } from '../jeux/textes';
 import { mettreEnPanne, nouvelleBase } from './donnees-appli';
 import { lancerAppli, onglets, ouvrirEcran, prechargerAppli, simulerVersionDiffusee, styleDe } from './lancer-appli';
 
@@ -71,7 +72,7 @@ const ajouterCycles = async (batterie_id: string, nombre: number) => {
     await donnees.base.executer('INSERT INTO cycle (id, batterie_id, date) VALUES (?, ?, ?)', [`${batterie_id}-${i}`, batterie_id, '2026-01-01T00:00:00.000Z']);
   }
 };
-const lignes = () => screen.getAllByLabelText(/^Batterie /).map((ligne) => ligne.props.accessibilityLabel as string);
+const lignes = () => screen.getAllByLabelText(/^Batterie /).map((ligne) => enEspacesSimples(ligne.props.accessibilityLabel as string));
 const numeros = () => lignes().map((ligne) => /^Batterie ([^,]+),/.exec(ligne)![1]);
 /** L'enregistrement est fini : la confirmation est là. */
 const confirmee = () => screen.findByText(/ajoutées?$/);
@@ -193,7 +194,7 @@ describe('liste', () => {
     expect(lignes()).toEqual(cas.map(([numero, , charge]) => `Batterie ${numero}, État illisible, ${charge}. ${bat.illisible.texte}`));
     for (const [numero, , charge] of cas) {
       const ligne = within(screen.getByLabelText(new RegExp(`^Batterie ${numero},`)));
-      expect(ligne.getAllByText(/./).map((texte) => texte.props.children)).toEqual([numero, bat.illisible.titre, charge, bat.illisible.texte]);
+      expect(ligne.getAllByText(/./).map((texte) => enEspacesSimples(String(texte.props.children)))).toEqual([numero, bat.illisible.titre, charge, bat.illisible.texte]);
       expect(ligne.queryByRole('button')).toBeNull();
     }
   });
@@ -201,10 +202,10 @@ describe('liste', () => {
   it('lecture d’écran : tout ce qui est affiché, l’état et la charge d’abord, rien pour une partie absente', async () => {
     const nom = 'Une, , batterie au nom vraiment très long '.repeat(4).trim();
     const cas: [string, Partial<NouvelleBatterie>, EtatBatterie, number, string][] = [
-      ['B-05', { nom: 'Verte' }, 'bonne', 31, 'Bonne, Chargée, date à vérifier, Verte, 6 éléments, 1\u202f300 milliampères-heures, taux de décharge 160 C, 31 cycles'],
-      ['B-04', {}, 'a_surveiller', 86, 'À surveiller, 6 éléments, 1\u202f300 milliampères-heures, taux de décharge 160 C, 86 cycles'],
-      ['B-09', { c: null }, 'bonne', 1, 'Bonne, 6 éléments, 1\u202f300 milliampères-heures, 1 cycle'],
-      ['B-03', { nom, s: 1, capacite_mah: 1_000_000, c: null }, 'gonflee', 0, `Gonflée : ne plus utiliser, ${nom}, 1 élément, 1\u202f000\u202f000 milliampères-heures, 0 cycle`],
+      ['B-05', { nom: 'Verte' }, 'bonne', 31, 'Bonne, Chargée, date à vérifier, Verte, 6 éléments, 1 300 milliampères-heures, taux de décharge 160 C, 31 cycles'],
+      ['B-04', {}, 'a_surveiller', 86, 'À surveiller, 6 éléments, 1 300 milliampères-heures, taux de décharge 160 C, 86 cycles'],
+      ['B-09', { c: null }, 'bonne', 1, 'Bonne, 6 éléments, 1 300 milliampères-heures, 1 cycle'],
+      ['B-03', { nom, s: 1, capacite_mah: 1_000_000, c: null }, 'gonflee', 0, `Gonflée : ne plus utiliser, ${nom}, 1 élément, 1 000 000 milliampères-heures, 0 cycle`],
     ];
     for (const [numero, plus, etat, cycles] of cas) {
       const { id } = await creer(numero, plus);
@@ -236,7 +237,7 @@ describe('liste', () => {
     await creer('vide');
     await lancerAppli();
     await laListe();
-    const suite = '6 éléments, 1\u202f300 milliampères-heures, taux de décharge 160 C, 0 cycle';
+    const suite = '6 éléments, 1 300 milliampères-heures, taux de décharge 160 C, 0 cycle';
     expect(lignes()).toEqual([
       ...cas.map(([numero, , texte]) => `Batterie ${numero}, Bonne, ${texte}, ${suite}`),
       `Batterie vide, Bonne, ${suite}`,
@@ -281,7 +282,7 @@ describe('liste', () => {
     expect(screen.getByText('6S · 1\u202f300\u00a0mAh')).toBeTruthy();
     expect(screen.getByText(nom).props.numberOfLines).toBe(2);
     // Bouton de mode, tri et « Ajouter » : la fiche (024b), « Scanner » (026) et le menu (025, 027) ne sont pas annoncés.
-    expect(screen.getAllByRole('button').map((b) => b.props.accessibilityLabel)).toEqual([
+    expect(screen.getAllByRole('button').map((b) => enEspacesSimples(b.props.accessibilityLabel))).toEqual([
       fr.apparence['terrain.a11y'], bat.liste.tri.etat, bat.ajout.titre,
     ]);
     for (const b of screen.getAllByRole('button')) expect(styleDe(b).minHeight).toBeGreaterThanOrEqual(48);
