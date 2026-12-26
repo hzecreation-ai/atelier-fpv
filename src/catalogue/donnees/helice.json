@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.15",
+  "versionCatalogue": "2026.12.18",
   "pieces": [
     {
       "id": "helice-gemfan-hurricane-51433-3",
@@ -2329,6 +2329,372 @@
         "type": "fabricant",
         "url": "https://www.gfprops.com/products/gemfan-hurricane-5236-for-racing.html",
         "remarque": "Nombre de pales non saisi : les photos de la page montrent la 5226. Diamètre publié : 134,1 mm. Rangée par Gemfan en 5.2''.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-2x1x2",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.2x1x2",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.1,
+      "caracteristiques": {
+        "diametre_po": 1.2,
+        "pas_po": 1,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-12x131mm-grey-2cw2ccw-pc-1mm-shaft-p0515.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-2x1x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.2x1x3",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.15,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-12x1x331mm-2cw2ccw-pc-1mm-shaft-p0498.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-2x1-1x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.2x1.1x3",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.16,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 1.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-12x11x331mm-2cw2ccw-pc-1mm-shaft-p0401.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-2x0-9x4",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.2x0.9x4",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.22,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 0.9,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-12x09x431mm-grey-2cw2ccw-pc-1mm-shaft-p0461.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-micro-whoop-31mm-x4",
+      "categorie": "helice",
+      "nom": "Micro Whoop 31mm x4",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.27,
+      "caracteristiques": {
+        "diametre_po": 1.22,
+        "pas_po": 1,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-micro-whoop-prop-31mmx4-2cw2ccw-poly-carbonate-1mm-shaft-p0254.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-4x1x2",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.4x1x2",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.13,
+      "caracteristiques": {
+        "diametre_po": 1.4,
+        "pas_po": 1,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-14x135mm-grey-2cw2ccw-pc-p0509.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-4x0-9x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.4x0.9x3",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.2,
+      "caracteristiques": {
+        "diametre_po": 1.4,
+        "pas_po": 0.9,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-14x09x335mm-grey-2cw2ccw-pc-1mm-shaft-p0503.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-4x1-1x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.4x1.1x3",
+      "marque": "HQProp",
+      "classes": ["65mm"],
+      "poids_g": 0.2,
+      "caracteristiques": {
+        "diametre_po": 1.4,
+        "pas_po": 1.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-14x11x335mm-2cw2ccw-pc-p0242.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-6x1x2",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.6x1x2",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.2,
+      "caracteristiques": {
+        "diametre_po": 1.6,
+        "pas_po": 1,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-16x140mm-grey-2cw2ccw-poly-carbonate-1mm-shaft-p0504.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-micro-whoop-40mm-x2",
+      "categorie": "helice",
+      "nom": "Micro Whoop 40mm x2",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.24,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 1,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-micro-whoop-prop-40mmx2-2cw2ccw-poly-carbonate-1mm-shaft-p0288.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-6x1-1x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.6x1.1x3",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.28,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 1.1,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-16x11x340mm-2cw2ccw-poly-carbonate-p0577.html",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-micro-whoop-1-6x1-6x4",
+      "categorie": "helice",
+      "nom": "Micro Whoop 1.6x1.6x4",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.31,
+      "caracteristiques": {
+        "diametre_po": 1.6,
+        "pas_po": 1.6,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-micro-whoop-prop-16x16x4-40mm-shaft-2cw2ccw-abs-1mm-15mm-p0034.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-micro-whoop-1-8x1-4x2",
+      "categorie": "helice",
+      "nom": "Micro Whoop 1.8x1.4x2",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.25,
+      "caracteristiques": {
+        "diametre_po": 1.8,
+        "pas_po": 1.4,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-micro-whoop-prop-18x1445mm-grey-2cw2ccw-poly-carbonate-15mm-shaft-p0409.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-8x1-2x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.8x1.2x3",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.33,
+      "caracteristiques": {
+        "diametre_po": 1.8,
+        "pas_po": 1.2,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-18x12x345mm-2cw2ccw-poly-carbonate-p0579.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-8x1-3x3",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.8x1.3x3",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.35,
+      "caracteristiques": {
+        "diametre_po": 1.8,
+        "pas_po": 1.3,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-18x13x345mm-grey-2cw2ccw-poly-carbonate-15mm-shaft-p0474.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-hqprop-ultralight-whoop-1-8x1-1x4",
+      "categorie": "helice",
+      "nom": "Ultralight Whoop 1.8x1.1x4",
+      "marque": "HQProp",
+      "classes": ["75mm"],
+      "poids_g": 0.4,
+      "caracteristiques": {
+        "diametre_po": 1.8,
+        "pas_po": 1.1,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://hqprop.com/hq-ultralight-whoop-prop-18x11x445mm-grey-2cw2ccw-poly-carbonate-15mm-shaft-p0517.html",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-35mms-2",
+      "categorie": "helice",
+      "nom": "35mmS-2",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.17,
+      "caracteristiques": {
+        "diametre_po": 1.38,
+        "pas_po": 0.96,
+        "pales": 2
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/gemfan-35mms-propeller-pc-2-blade-1mm-shaft",
+        "remarque": "Diamètre converti de 35 mm (1,38 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-gemfan-35mms-3",
+      "categorie": "helice",
+      "nom": "35mmS-3",
+      "marque": "Gemfan",
+      "classes": ["65mm"],
+      "poids_g": 0.22,
+      "caracteristiques": {
+        "diametre_po": 1.38,
+        "pas_po": 0.96,
+        "pales": 3
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/gemfan-35mms-propeller-pc-3-blade-1mm-shaft",
+        "remarque": "Diamètre converti de 35 mm (1,38 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-emax-avan-tinyhawk-40mm-x3",
+      "categorie": "helice",
+      "nom": "Avan Tinyhawk 40mm x3",
+      "marque": "Emax",
+      "classes": ["75mm"],
+      "poids_g": 0.5,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 0.91,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emaxmodel.com/products/2-pairs-emax-tinyhawk-indoor-fpv-racing-drone-spare-part-avan-3-blade-propeller-diameter-40mm",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Pas converti de 23 mm (0,91 pouce).",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "helice-emax-avan-th-turtlemode-40mm-x4",
+      "categorie": "helice",
+      "nom": "Avan TH Turtlemode 40mm x4",
+      "marque": "Emax",
+      "classes": ["75mm"],
+      "poids_g": 0.63,
+      "caracteristiques": {
+        "diametre_po": 1.57,
+        "pas_po": 1.22,
+        "pales": 4
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.emaxmodel.com/products/2-pairs-emax-tinyhawk-indoor-fpv-racing-drone-spare-part-avan-th-turtlemode-propeller-4-blade-40mm",
+        "remarque": "Diamètre converti de 40 mm (1,57 pouce). Pas converti de 31 mm (1,22 pouce).",
         "verifie_le": "2026-12-25"
       }
     }

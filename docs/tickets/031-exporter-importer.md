@@ -4,7 +4,7 @@
 
 - Taille : L, donc fiche parent et quatre sous-tickets — Écran : oui — US : SAV-1, SAV-2
 - Dépend de : 011, 012, BUG-004. Le format passe en version 2 avec le 047 : fusionner le 047 avant 031d, ou rejouer ses tests ensuite.
-- Statut : 031a en cours ; le reste à faire
+- Statut : 031a et 031b terminés ; 031c en revue (`031c-ecran-sauvegarde.md`) ; 031d à faire
 
 ## But
 Mettre ses données à l'abri dans un fichier, et les retrouver, sans perdre une donnée ni oublier une batterie dangereuse par surprise.
@@ -22,14 +22,13 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 
 031a et 031b avancent en parallèle. Détail de 031b : `031b-comparaison-import.md`, qui fait foi pour ce sous-ticket.
 
-**À revoir dans 031a** : `exporter` prépare et partage d'un seul coup, et ne rend les manques qu'après le partage. La règle ci-dessous demande deux étapes, préparer puis partager.
-
 ## Règles
 
 ### Export
 - **Manques avant le partage** : une sauvegarde incomplète montre sa liste, puis « Partager le fichier ».
 - **Date notée** seulement après « Oui, il est enregistré » (S1), même si la sauvegarde est incomplète. C'est la date de création du fichier (`exporteLe`), pas celle de l'appui.
 - « Partager à nouveau » reprend le même fichier.
+- **Pièce de quad à la copie abîmée** (décision de l'architecte pour le BUG-013) : elle sera notée `champ_vide` et doit s'afficher avec `sauvegarde.manque.pieces_quad`, pas avec le texte général « une information ».
 
 ### Import
 - **Rien n'est écrit** avant « Importer » ou « Importer le reste ».
@@ -53,7 +52,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - **`sauvegarde.perte.rien`** seulement si rien de ce téléphone n'est absent ou différent dans le fichier. Ce que le fichier a en plus n'est pas une perte.
 - **« Sauvegarder d'abord ce téléphone »** garde le fichier choisi : après la sauvegarde, retour à la confirmation avec « Importer » en bouton principal.
 - **Après réussite seulement** : brouillons de pièce effacés, rappels replanifiés, anciennes photos effacées. Les préférences du téléphone restent (ADR 0013).
-- **Liste des manques** : la même avant et après.
+- **Liste des manques** : la même avant et après, et la même qu'à l'export. Le 031d reprend `ListeManques` et `resumerManques` (031c) : une ligne par sorte de perte et par élément (maquette §5).
 
 ## Textes
 - Nouveaux et corrigés : §7.3 de la maquette, clés `sauvegarde.*` hors `sauvegarde.rappel.*` et `sauvegarde.ligne.*` (032), mot pour mot.
@@ -76,12 +75,13 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 - [ ] Un état gardé : `derniere_sauvegarde` absente après l'import. Aucun état gardé et fichier complet : date du fichier.
 
 ### 031c, vérifiés par des tests
-- [ ] Aucun partage sans appui sur « Sauvegarder mes données ». Double appui : un seul fichier, un seul partage.
-- [ ] Sauvegarde incomplète : la liste est affichée avant l'ouverture du partage.
-- [ ] « Je vérifierai plus tard », retour du téléphone ou appli fermée : la date ne change pas. « Oui, il est enregistré » : elle vaut `exporteLe`.
-- [ ] Rien à sauvegarder : bouton désactivé, raison écrite, import possible.
-- [ ] Données trop grosses, partage indisponible, échec : chacun son texte, et le bouton redevient actif. Jamais de message technique.
-- [ ] Sans date : « Aucune sauvegarde notée sur ce téléphone. » Date future : « date à vérifier ».
+- [x] Aucun partage sans appui sur « Sauvegarder mes données ». Double appui : un seul fichier, un seul partage.
+- [x] Sauvegarde incomplète : la liste est affichée avant l'ouverture du partage.
+- [x] « Je vérifierai plus tard », retour du téléphone ou appli fermée : la date ne change pas. « Oui, il est enregistré » : elle vaut `exporteLe`.
+- [x] Rien à sauvegarder : bouton désactivé, raison écrite.
+- [ ] Rien à sauvegarder : import possible. Reporté au 031d, avec la section Import.
+- [x] Données trop grosses, partage indisponible, échec : chacun son texte, et le bouton redevient actif. Jamais de message technique.
+- [x] Sans date : « Aucune sauvegarde notée sur ce téléphone. » Date future : « date à vérifier ».
 
 ### 031d, vérifiés par des tests
 - [ ] Les quatre refus et le fichier impossible à ouvrir : texte exact, base inchangée. Choix annulé : retour sans message.

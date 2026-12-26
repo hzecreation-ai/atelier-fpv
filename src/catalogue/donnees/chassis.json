@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.15",
+  "versionCatalogue": "2026.12.18",
   "pieces": [
     {
       "id": "chassis-tbs-source-one-v6-5po",
@@ -2351,6 +2351,135 @@
         "type": "fabricant",
         "url": "https://sub250.com/products/whoopfly16-frame",
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Fixation de caméra publiée : 14 x 14 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-air65-champion",
+      "categorie": "chassis",
+      "nom": "Air65 Champion",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 2.2,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.22,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/air65-champion-65mm-whoop-frame",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Hélice convertie de 31 mm. Version BETAFPV ; l’édition weBLEEDfpv (2,08 g) est une autre pièce, vendue sur la même boutique.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-betafpv-meteor65-pro-ii",
+      "categorie": "chassis",
+      "nom": "Meteor65 Pro II",
+      "marque": "BETAFPV",
+      "classes": ["65mm"],
+      "poids_g": 4.6,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[26, 26]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/betafpv-meteor65-pro-ii-brushless-whoop-frame-choose-color",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Empattement réel 70 mm. Taille d’hélice non publiée.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-newbeedrone-cockroach-v2-65-super-durable",
+      "categorie": "chassis",
+      "nom": "Cockroach V2 65 Super-Durable",
+      "marque": "NewBeeDrone",
+      "classes": ["65mm"],
+      "poids_g": 3.71,
+      "caracteristiques": {},
+      "source": {
+        "type": "boutique",
+        "url": "https://webleedfpv.com/products/newbeedrone-v2-cockroach-brushless-super-durable-frame-65mm",
+        "remarque": "Seul le poids est publié. Même poids sur la page de la première version.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flywoo-firefly16-1s-nano-baby-v3",
+      "categorie": "chassis",
+      "nom": "Firefly16 1S Nano Baby V3",
+      "marque": "Flywoo",
+      "classes": ["75mm"],
+      "poids_g": 7.9,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.57,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://newbeedrone.com/products/flywoo-firefly16-18-1s-nano-baby-v3-frame-kit",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Hélice convertie de 40 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-flywoo-firefly18-1s-nano-baby-v3",
+      "categorie": "chassis",
+      "nom": "Firefly18 1S Nano Baby V3",
+      "marque": "Flywoo",
+      "classes": ["75mm"],
+      "poids_g": 8,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.77,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/flywoo-firefly18-1s-nano-baby-v3-o4-frame-kit",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Hélice convertie de 45 mm. Version O4 ; même poids chez NewBeeDrone pour le kit 18.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-sub250-nf16",
+      "categorie": "chassis",
+      "nom": "NF16",
+      "marque": "Sub250",
+      "classes": ["75mm"],
+      "poids_g": 8.3,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.57,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/sub250-nf16-1-6-micro-freestyle-fpv-drone-frame",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Hélice convertie de 40 mm. Poids avec la coque imprimée en 3D. Empattement réel 77 mm.",
+        "verifie_le": "2026-12-25"
+      }
+    },
+    {
+      "id": "chassis-iflight-alpha-a75",
+      "categorie": "chassis",
+      "nom": "Alpha A75",
+      "marque": "iFlight",
+      "classes": ["75mm"],
+      "poids_g": 11.3,
+      "caracteristiques": {
+        "helice_conseillee_po": 1.6,
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://pyrodrone.com/products/iflight-alpha-a75-hd-digital-analog-whoop-frame",
+        "remarque": "La page écrit « without battery » pour le poids d’un châssis et livre deux coques : contenu du poids incertain. Fixation de caméra publiée : 14 mm.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     }
