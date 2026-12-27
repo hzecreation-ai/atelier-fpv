@@ -4,7 +4,7 @@
 - Taille : S — Écran : non (textes existants)
 - Gravité : moyenne : faux « ok » de l'ESC et de la décharge. N'empêche jamais d'enregistrer.
 - **Bloque la fusion du 041-18.**
-- Statut : **en revue** (2026-12-27) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), à fusionner avec le 041-18 — **Non vérifié sur appareil**
 
 ## Constat
 La limite de diamètre du BUG-023 ne joue que sans essai. Dès qu'un essai existe, le BUG-007 calcule le courant de n'importe quelle hélice, même deux fois plus grande. Le 041-18 crée ainsi **5 246 « ok »** (4 294 ESC, 952 décharge) que le BUG-023 refusait. Le défaut existait déjà pour les moteurs qui avaient des essais.
@@ -106,7 +106,6 @@ Tout le catalogue, ancien et nouveau code côte à côte, réponses comparées e
 | 3 pouces, premiers essais | 4 | 40 530 | 69 317 | 1 880 | 13 085 | 230 |
 | 3,5 pouces, premiers essais | 0 | 0 | 326 | 0 | 212 | 0 |
 | **Total** | 34 | **240 581** | 2 320 838 | **10 036** | 533 214 | **2 164** |
-
 | **Avec les données finales du 041-18** (réponses 1 et 6) | | | | | | |
 | 65, 75 mm, 3,5 et 5 pouces | 30 | comme ci-dessus | comme ci-dessus | comme ci-dessus | comme ci-dessus | comme ci-dessus |
 | 3 pouces, premiers essais | 4 | 38 268 | 69 141 | 1 494 | 12 996 | 200 |
@@ -129,3 +128,31 @@ Sept erreurs mises exprès, sept échecs, annulées : limite exclue ; essai igno
 Domaine et catalogue : 80 suites, 4 781 tests verts. Textes et écrans concernés : 27 suites, 971 tests verts. Types et lint sans erreur. **Suite complète, `expo-doctor` et export non lancés**, sur consigne : à faire à la revue. **Non vérifié sur appareil.**
 
 Comment tester : F1303 5000KV, HQProp T3.5x2x3, 3S, ESC de 20 A : « Non vérifié », hélice plus grande que celles prévues. Avec la T3x1.8x3, essayée : « OK ».
+
+## Revue + QA (2026-12-27)
+**Verdict : VERT.** Rien de bloquant ni d'important. Relu avec le 041-18, sur la même branche.
+
+### Vérifié
+- **Règle réécrite à part** d'après les fiches, ancien et nouveau code côte à côte : tout le catalogue, 27 067 800 cas ESC (1S à 6S) et 10 646 668 cas décharge, avec les données de `develop` puis celles du 041-18. **Aucun écart** de niveau ni de texte.
+  - Au-dessus de la limite : zéro « ok » sur la fiche. Jusqu'à la limite : réponses identiques, texte et `manquants` compris.
+  - Seuls changements de niveau : « ok » → « non vérifié », et palier 062 → orange. Aucun nouvel « ok », aucun rouge ni orange perdu.
+  - « Ok » perdus et retours à l'orange : comptes de la fiche exacts, avec les deux jeux de données (206 023, 10 721 et 2 136 ; 238 319, 9 650 et 2 134). Gemfan 1609-4 : 574.
+  - Aucun cas à soumettre au PO : ni taille commune, ni moteur de 5 pouces, ni hélice à moins de 5 % au-dessus. La plus proche est à + 10 %.
+- **400 000 builds inventés** (graine fixe) : moteurs et hélices sans taille, dimensions manquantes, vol 3D, essais à plus ou moins de S, bords de chaque taille. Aucun écart. Une poussée saisie par le pilote ne change aucune réponse.
+- **Exemples du PO** : tous conformes. **M1002 : le développeur a raison, 9,10 A.** Le BUG-007 part de l'essai le plus fort (4,4 A en 1,57 × 3,5 à 3 pales) : 4,4 × (2 ÷ 1,57)³ = 9,10 A. Les 5,16 A de la fiche ne servent que de minimum. 10,67 A multiplie la fiche, ce que la règle ne fait que sans essai, et pour les pales seulement. Même résultat : « ok » → « non vérifié ».
+
+### Tests ajoutés
+Hélice de vol 3D ; dans la vraie appli, hélice corrigée par le pilote au-dessus de la limite, puis poussée saisie.
+
+### Contre-épreuves
+Six erreurs mises exprès, six échecs, annulées : limite exclue ; essai ignoré dans la limite ; taille ignorée dès qu'un essai existe ; marge de 6 % sur l'essai ; règle réservée aux moteurs sans essai ; pas supposé non signalé.
+
+### Mineur
+- « Ok gardés » : les comptes de la fiche incluent les moteurs avec essai mais sans courant annoncé (18), que la règle ne touche pas. Comptes justes, à lire ainsi.
+- Tableau « Avant et après » coupé par une ligne vide : corrigé.
+
+### Résultats
+Domaine et catalogue : 80 suites, 4 782 tests verts avant ajout. Avec les tests ajoutés, `helice-trop-grande` : 2 suites, 60 tests verts. Textes et écrans concernés : 35 suites, 1 189 tests verts. Types et lint sans erreur.
+
+### Non vérifié
+**Non vérifié sur appareil.** Suite complète, `expo-doctor`, export et CI non lancés, sur consigne. Valeurs [P] à relire par un pilote expérimenté.
