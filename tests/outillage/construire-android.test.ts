@@ -134,6 +134,15 @@ it('build raté dans un dossier qui contient d’autres fichiers : eux seuls res
   expect(produits()).toEqual(autres);
 });
 
+it.each(['arbre.txt', 'appli.apk'])('%s déjà là sans empreinte : refusé, le fichier n’est pas effacé', (nom) => {
+  mkdirSync(sortie, { recursive: true });
+  writeFileSync(`${sortie}/${nom}`, 'à moi');
+  expect(construire()).toEqual({ code: 2, texte: expect.stringContaining(`${nom} est déjà dans le dossier de sortie`) });
+  expect(produits()).toEqual([nom]);
+  expect(readFileSync(`${sortie}/${nom}`, 'utf8')).toBe('à moi');
+  expect(existsSync(`${projet.racine}/android/options.json`)).toBe(false);
+});
+
 it('plusieurs APK, un par architecture : aucun n’est choisi au hasard', () => {
   expect(construire(undefined, 'decoupe')).toEqual({ code: 1, texte: expect.stringContaining("Gradle n'a pas écrit") });
   expect(produits()).toEqual([]);

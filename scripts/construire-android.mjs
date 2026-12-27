@@ -8,7 +8,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, realpathSync, rmSync } from 'node:fs';
-import { isAbsolute, relative, resolve, sep } from 'node:path';
+import { basename, isAbsolute, relative, resolve, sep } from 'node:path';
 import process from 'node:process';
 
 import { fichierEmpreinte, lier } from './lien-apk.mjs';
@@ -55,6 +55,12 @@ function construire(arguments_) {
   // Un lien symbolique ou une jonction peut ramener dans le dépôt : contrôlé avant de retirer quoi que ce soit.
   if (dansLeProjet(realpathSync(dossier))) {
     console.error('Le dossier de sortie doit être hors du dépôt : ce chemin y ramène par un lien.');
+    return 2;
+  }
+  // Sans empreinte, rien ne dit que ces fichiers viennent d'un build précédent : jamais effacés.
+  const etranger = [arbre, application].find((fichier) => existsSync(fichier));
+  if (etranger && !existsSync(fichierEmpreinte(arbre))) {
+    console.error(`${basename(etranger)} est déjà dans le dossier de sortie, sans empreinte de build : le déplacer, ou prendre un autre dossier.`);
     return 2;
   }
   retirer();

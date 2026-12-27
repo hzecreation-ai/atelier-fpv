@@ -85,7 +85,7 @@ npm.cmd run android:construire -- --sortie C:\apk\A
 ```
 
 - **Une seule commande Gradle** donne l'APK, l'arbre de ses dépendances et l'empreinte qui les lie (ticket 063). Le script `scripts/construire-android.mjs` lance `gradlew.bat` avec les options du build local : `arm64-v8a`, `cmakeObjectPathMax=0`, sans démon, quatre processus au plus. **Pas encore essayé sur un vrai build.**
-- Un dossier de sortie par build, hors du dépôt : `C:\apk\A`, `C:\apk\B`, `C:\apk\C`. Relancer dans le même dossier retire d'abord les fichiers du build précédent ; un build raté n'y laisse ni APK, ni arbre, ni empreinte.
+- Un dossier de sortie par build, hors du dépôt : `C:\apk\A`, `C:\apk\B`, `C:\apk\C`. Relancer dans le même dossier retire d'abord les fichiers du build précédent ; un build raté n'y laisse ni APK, ni arbre, ni empreinte. Un `appli.apk` ou un `arbre.txt` sans empreinte n'est jamais effacé : la commande refuse le dossier (cas d'un build interrompu).
 - `prebuild` crée `android/`, ignoré par Git, depuis le modèle déjà installé. Il change aussi deux scripts de `package.json` [9] : dans ce dossier jetable, ne pas committer.
 - `arm64-v8a` seul : c'est l'architecture du téléphone de test. Moins de temps et de disque.
 - **`release`, pas `debug`** : une version `debug` a besoin du serveur Metro et montre les fonctions cachées.

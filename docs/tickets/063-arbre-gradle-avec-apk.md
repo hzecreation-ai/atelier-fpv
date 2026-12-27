@@ -97,3 +97,6 @@ Ce projet n'a ni extension Android, ni React Native : il ne remplace pas les cri
 - Avant correctif : types, lint, tests `tests/outillage`, `src/licences` et `tests/ui/licences` : 504 réussis. Après : types, lint, et les deux fichiers de tests du ticket, 64 réussis, dont 3 nouveaux. Suite complète non lancée.
 - Six contre-épreuves, six détectées : lien non contrôlé, dossier vidé en entier, `cmakeObjectPathMax=0` oublié, ancien APK gardé, code de sortie ignoré, APK non comparé. Code rétabli, `git diff` vide.
 - Options du build local conservées, aucun `--stop`. L'empreinte ne contient que deux SHA-256 ; aucun chemin du poste ni nom de session dans le diff.
+
+### Décision après la revue (chef de projet, 2026-12-27)
+Point « à trancher » : le dossier de sortie est **refusé** si `appli.apk` (ou `appli.aab`) ou `arbre.txt` s'y trouve sans empreinte. La commande n'efface donc que les fichiers d'un build qu'elle a terminé. Après une interruption, prendre un autre dossier ou retirer le reste à la main. Deux tests ajoutés.
