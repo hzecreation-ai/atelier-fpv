@@ -85,7 +85,8 @@ export function controlerEsc(build: BuildResolu): Verdict {
  * 2. aucune hélice choisie : le courant des moteurs dépend d'elle ;
  * 3. courant du moteur pas assez sûr ;
  * 4. courant pris sur la fiche, et hélice de vol 3D sans essai 3D (ticket 048) ;
- * 5. courant pris sur la fiche, sans essai utilisable, et hélice plus grande que celles prévues pour le moteur (BUG-023) ;
+ * 5. courant pris sur la fiche, et hélice plus grande que celles prévues pour le moteur et que celles de ses essais
+ *    (BUG-023, BUG-039) ;
  * 6. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais.
  * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication ; 2, 4, 5 et 6 n'y ajoutent rien.
  * `convient` : la pièce supporte-t-elle ce courant, pour un moteur ? `accepterPasSuppose` : le contrôle garde
