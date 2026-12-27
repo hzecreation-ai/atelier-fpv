@@ -299,7 +299,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **064 — Taux de décharge sans « continu », batteries déjà au catalogue** (S) — Écran : non — **fusionné** (2026-12-27)
 - But : même règle pour les anciennes batteries que pour celles du 041-16. Fiche : `docs/tickets/064-taux-continu-batteries.md`.
 
-**065 — Garder le taux maximal publié d'une batterie** (M) — Écran : oui (une remarque, une réserve) — **avant la publication**
+**065 — Garder le taux maximal publié d'une batterie** (M) — Écran : oui (une remarque, une réserve) — **fusionné** (2026-12-27)
 - But : alerte orange en décharge quand même le taux le plus haut annoncé ne suffit pas ; jamais « ok » grâce à lui.
 - US : CAL-5, CAT-1. Dépend de : 064, 062, 043, textes validés par le PO. Fiche : `docs/tickets/065-taux-maximum-batteries.md`.
 
