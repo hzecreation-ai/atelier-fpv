@@ -155,8 +155,8 @@ describe('données', () => {
       'esc-hglrc-65a-6s-8bit-4-en-1': [80], 'esc-rush-blade-60a-extreme-4-en-1': [80],
       // Total des quatre sorties, tenu 30 secondes : 4 × 35 A.
       'esc-speedybee-bls-35a-mini-v2-4-en-1': [140], 'esc-speedybee-blheli-s-35a-mini-4-en-1': [140],
-      // Une seule page pour deux versions : pointes, et courant de la version CNC pour la standard.
-      'fc-speedybee-f405-aio-v2-35a': [40, 140, 160], 'fc-speedybee-f405-aio-v2-40a': [140, 160],
+      // Une page pour deux versions : pointes, ligne « Peak Current » comprise, et courant de la CNC pour la standard.
+      'fc-speedybee-f405-aio-v2-35a': [40, 45, 140, 160, 180], 'fc-speedybee-f405-aio-v2-40a': [45, 140, 160, 180],
     };
     const amperes = (texte: string) => [...texte.replace(/(\d+) et (?=\d+ A\b)/g, '$1 A et ').matchAll(/(\d+) ?A(?![a-z])/gi)].map(([, a]) => Number(a));
     for (const { id, nom, caracteristiques, source } of ANNONCES) {

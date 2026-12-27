@@ -33,7 +33,7 @@ Compléter avec les erreurs relevées dans les fiches 041-1 à 041-4.
 | `chassis-axisflying-manta-5` | 133 → **175 g**, réserves `poids_avec_tpu` et `poids_approche` (PO) | voir ci-dessous |
 | `chassis-speedybee-master-5-v2` | **140 g** gardés ; réserve `poids_sans_tpu` enlevée, `poids_approche` seule ; entraxe moteur 16 mm ajouté (PO) | voir ci-dessous |
 | `recepteur-happymodel-es900-dual-rx` | marque « Happymodel » | – |
-| Argus Eco 60A | **non traité ici** : `esc.json` est au [BUG-011](BUG-011-courant-esc-existants.md). Contradiction 15,7 / 13,5 g à noter dans sa remarque | – |
+| Argus Eco 60A | **non traité ici** : `esc.json` est au [BUG-011](BUG-011-courant-esc-existants.md). Contradiction 15,7 / 13,5 g notée dans sa remarque le 2026-12-27 (revue du 066), poids inchangé | – |
 
 - **Manta 5** : les deux chiffres décrivent bien la même version. La [page source](https://www.axisflying.com/products/manta5-5inch-fpv-freestyle-1) écrit 133 g dans son texte et 175 ± 5 g sur son image « True X », avec le même empattement de 238 mm. La Squashed X donne aussi 175 ± 5 g, et 173,5 g sur la balance, impressions montées. Aucune page ne dit ce que comptent les 133 g.
 - **Master 5 V2** : environ 140 g partout, mais « including non-3D printed parts » chez [Lumenier](https://www.lumenier.com/products/speedybee-master-5-v2-frame-kit), « including hardware & TPU » chez [MyFPVStore](https://www.myfpvstore.com/quadcopter-frames/speedybee-master-5-v2-frame/) et sans précision chez [HobbyRC](https://www.hobbyrc.co.uk/speedybee-master-5-frame). Le châssis n'est pas dans le plan du site de SpeedyBee.
