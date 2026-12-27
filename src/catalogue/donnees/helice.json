@@ -3665,6 +3665,329 @@
         "remarque": "Nombre de pales d'après le nom. Fixation publiée : T-mount 1,5 mm.",
         "verifie_le": "2026-12-26"
       }
+    },
+    {
+      "id": "helice-hqprop-durable-7x3-5x3-v1s",
+      "categorie": "helice",
+      "nom": "Durable 7x3.5x3 V1S",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 7.76,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-7x35x3v1s-2cw2ccw-poly-carbonate-p0132.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-7x3-5x3",
+      "categorie": "helice",
+      "nom": "7x3.5x3",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 8.8,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/https-hqprop-7x35x3-light-grey-2cw2ccw-poly-carbonate-p0320.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-7x3-7x3",
+      "categorie": "helice",
+      "nom": "7x3.7x3",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 8.2,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.7,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-7x37x3-grey-2cw2ccw-poly-carbonate-p0394.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-7x4x3",
+      "categorie": "helice",
+      "nom": "Durable 7x4x3",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 9.7,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-7x4x3-light-grey-2cw2ccw-poly-carbonate-popo-p0133.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-juicy-j75",
+      "categorie": "helice",
+      "nom": "Juicy J75 7x5x3",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 8.8,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/https-hqprop-j75-light-grey-2cw2ccw-poly-carbonate-p0352.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-7x5-5x3",
+      "categorie": "helice",
+      "nom": "7x5.5x3",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 10,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 5.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-7x55x3-grey-2cw2ccw-poly-carbonate-p0423.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-7x5-5",
+      "categorie": "helice",
+      "nom": "Durable 7x5.5",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 6.4,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 5.5,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-7x55-light-grey-2cw2ccw-poly-carbonate-p0356.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-durable-7x4-5",
+      "categorie": "helice",
+      "nom": "Durable 7x4.5",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 6.6,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 4.5,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-durable-prop-7x45-light-grey-2cw2ccw-poly-carbonate-popo-p0205.html",
+        "remarque": "Matière : polycarbonate.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-cine7-7x4x3",
+      "categorie": "helice",
+      "nom": "Cine7 7x4x3",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 10.3,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 4,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hqprop-cine77x4x3-2cw2ccw-black-glass-fiber-reinforced-nylon-p0426.html",
+        "remarque": "Matière : nylon et fibre de verre.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-hqprop-macroquad-7x4-5x3",
+      "categorie": "helice",
+      "nom": "MacroQuad 7x4.5x3",
+      "marque": "HQProp",
+      "classes": ["7po"],
+      "poids_g": 9,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 4.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.hqprop.com/hq-macroquad-prop-7x45x32ccw2cw-black-glass-fiber-nylon-p0324.html",
+        "remarque": "Matière : nylon et fibre de verre.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-7035-3",
+      "categorie": "helice",
+      "nom": "Hurricane 7035-3",
+      "marque": "Gemfan",
+      "classes": ["7po"],
+      "poids_g": 6.5,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-hurricane-7035-3-for-freestyle.html",
+        "remarque": "Diamètre publié en millimètres (178,6 mm), converti en 7 pouces. Nombre de pales d'après le nom. Fixation publiée : trou de 5 mm.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-gemfan-lr-7035-2",
+      "categorie": "helice",
+      "nom": "LR 7035-2",
+      "marque": "Gemfan",
+      "classes": ["7po"],
+      "poids_g": 4.2,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.5,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-lr-7035-2-for-long-range.html",
+        "remarque": "Diamètre publié en millimètres (178,6 mm), converti en 7 pouces. Nombre de pales d'après le nom. Fixation publiée : M5.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-7042-2",
+      "categorie": "helice",
+      "nom": "Flash 7042-2",
+      "marque": "Gemfan",
+      "classes": ["7po"],
+      "poids_g": 5.52,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.6,
+        "pales": 2
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-7042-2.html",
+        "remarque": "Diamètre publié en millimètres (178,39 mm), converti en 7 pouces. Nombre de pales d'après le nom. Fixation publiée : trou de 5 mm, POPO.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-gemfan-flash-7040-3",
+      "categorie": "helice",
+      "nom": "Flash 7040-3",
+      "marque": "Gemfan",
+      "classes": ["7po"],
+      "poids_g": 7.9,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.6,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-flash-7040-3.html",
+        "remarque": "Diamètre publié en millimètres (178,43 mm), converti en 7 pouces. Nombre de pales d'après le nom. Fixation publiée : trou de 5 mm, POPO.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-gemfan-7035-3-carbon-nylon",
+      "categorie": "helice",
+      "nom": "7035-3 Carbon Nylon",
+      "marque": "Gemfan",
+      "classes": ["7po"],
+      "poids_g": 6.9,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-70353-carbon-nylon-for-cinelifter-macro-quad.html",
+        "remarque": "Diamètre publié en millimètres (178,7 mm), converti en 7 pouces. Nombre de pales d'après le nom. Fixation publiée : M5.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-gemfan-7037-3-carbon-nylon",
+      "categorie": "helice",
+      "nom": "7037-3 Carbon Nylon",
+      "marque": "Gemfan",
+      "classes": ["7po"],
+      "poids_g": 8.7,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 3.7,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/gemfan-70373-carbon-nylon-for-cinelifter-macro-quad.html",
+        "remarque": "Diamètre publié en millimètres (178,8 mm), converti en 7 pouces. Nombre de pales d'après le nom. Fixation publiée : M5.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "helice-gemfan-hurricane-7050-3",
+      "categorie": "helice",
+      "nom": "Hurricane 7050-3",
+      "marque": "Gemfan",
+      "classes": ["7po"],
+      "poids_g": 8.9,
+      "caracteristiques": {
+        "diametre_po": 7,
+        "pas_po": 5,
+        "pales": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.gfprops.com/products/hurricane7050-3.html",
+        "remarque": "Diamètre publié : 7 pouces (178,4 mm). Nombre de pales d'après le nom. Fixation publiée : trou de 5 mm.",
+        "verifie_le": "2026-12-27"
+      }
     }
   ]
 }

@@ -144,7 +144,7 @@ function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | '
 }
 
 /** Diamètre maximal de chaque taille, en centièmes (BUG-023) ; recopié de la fiche. */
-const MAXIMUMS: Record<string, number> = { '65mm': 140, '75mm': 180, '2po': 210, '3po': 310, '3.5po': 370, '5po': 530 };
+const MAXIMUMS: Record<string, number> = { '65mm': 140, '75mm': 180, '2po': 210, '3po': 310, '3.5po': 370, '5po': 530, '7po': 740 };
 
 /** Sans essai utilisable : l'hélice du build face à la plus grande taille du moteur (BUG-023). */
 function tailleAttendue(t: Tirage): 'sans_taille' | 'grande' | 'incomparable' | 'convient' {

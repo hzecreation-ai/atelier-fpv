@@ -7798,6 +7798,808 @@
         "reserves": ["poids_fil_court"],
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "moteur-t-motor-f90-2806-5-1300kv",
+      "categorie": "moteur",
+      "nom": "F90 2806.5 1300KV",
+      "marque": "T-Motor",
+      "classes": ["7po"],
+      "poids_g": 46.6,
+      "caracteristiques": {
+        "taille": "2806.5",
+        "kv": 1300,
+        "entraxe_mm": [19, 19],
+        "s_min": 5,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 7, "pas_po": 4, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.48,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 353.46, "courant_a": 2.14 },
+              { "gaz_pct": 35, "poussee_g": 478.74, "courant_a": 3.31 },
+              { "gaz_pct": 40, "poussee_g": 596.38, "courant_a": 4.55 },
+              { "gaz_pct": 45, "poussee_g": 758.3, "courant_a": 6.71 },
+              { "gaz_pct": 50, "poussee_g": 947.57, "courant_a": 8.83 },
+              { "gaz_pct": 55, "poussee_g": 1131.8, "courant_a": 11.29 },
+              { "gaz_pct": 60, "poussee_g": 1290.19, "courant_a": 14.27 },
+              { "gaz_pct": 70, "poussee_g": 1585.74, "courant_a": 20.64 },
+              { "gaz_pct": 80, "poussee_g": 1865.32, "courant_a": 27.73 },
+              { "gaz_pct": 90, "poussee_g": 2210.2, "courant_a": 36.73 },
+              { "gaz_pct": 100, "poussee_g": 2360.61, "courant_a": 45.11 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 7, "pas_po": 3.6, "pales": 2 },
+            "s": 6,
+            "tension_v": 23.54,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 319.66, "courant_a": 1.78 },
+              { "gaz_pct": 35, "poussee_g": 433.5, "courant_a": 2.62 },
+              { "gaz_pct": 40, "poussee_g": 552.09, "courant_a": 3.86 },
+              { "gaz_pct": 45, "poussee_g": 697.52, "courant_a": 5.22 },
+              { "gaz_pct": 50, "poussee_g": 836.04, "courant_a": 7.22 },
+              { "gaz_pct": 55, "poussee_g": 988.93, "courant_a": 9.24 },
+              { "gaz_pct": 60, "poussee_g": 1196.6, "courant_a": 12.15 },
+              { "gaz_pct": 70, "poussee_g": 1474.19, "courant_a": 18.25 },
+              { "gaz_pct": 80, "poussee_g": 1783.25, "courant_a": 24.52 },
+              { "gaz_pct": 90, "poussee_g": 1969.91, "courant_a": 32.06 },
+              { "gaz_pct": 100, "poussee_g": 2116.55, "courant_a": 41.26 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f90-fpv-motor.html",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/t-motor-f90-brushless-long-range-motors"],
+        "remarque": "Poids avec câble. Entraxe d'après HobbyRC. Courant maximal non saisi : 45,1 A annoncés, 45,11 A à l'essai. « HQ 70403 » rapprochée de la HQProp Durable 7x4x3, « GF 7042 » de la Gemfan Flash 7042-2. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-t-motor-f90-2806-5-1500kv",
+      "categorie": "moteur",
+      "nom": "F90 2806.5 1500KV",
+      "marque": "T-Motor",
+      "classes": ["7po"],
+      "poids_g": 46.7,
+      "caracteristiques": {
+        "taille": "2806.5",
+        "kv": 1500,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 47.4,
+        "s_min": 5,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 7, "pas_po": 4, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.01,
+            "points": [
+              { "gaz_pct": 30, "poussee_g": 447.12, "courant_a": 2.95 },
+              { "gaz_pct": 35, "poussee_g": 581.32, "courant_a": 4.53 },
+              { "gaz_pct": 40, "poussee_g": 733.34, "courant_a": 6.6 },
+              { "gaz_pct": 45, "poussee_g": 877.5, "courant_a": 9.04 },
+              { "gaz_pct": 50, "poussee_g": 1033.22, "courant_a": 11.85 },
+              { "gaz_pct": 55, "poussee_g": 1187.19, "courant_a": 15 },
+              { "gaz_pct": 60, "poussee_g": 1361.51, "courant_a": 18.65 },
+              { "gaz_pct": 70, "poussee_g": 1640.76, "courant_a": 25.42 },
+              { "gaz_pct": 80, "poussee_g": 1793.87, "courant_a": 34.52 },
+              { "gaz_pct": 90, "poussee_g": 1983.76, "courant_a": 39.54 },
+              { "gaz_pct": 100, "poussee_g": 2102.78, "courant_a": 47.37 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/f90-fpv-motor.html",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/t-motor-f90-brushless-long-range-motors"],
+        "remarque": "Poids avec câble. Entraxe d'après HobbyRC. Courant maximal annoncé pour 60 s. « HQ 70403 » rapprochée de la HQProp Durable 7x4x3. Essai GF 7042 non saisi : mêmes tours par minute que le 1300KV à chaque point, pour une poussée différente. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref", "helice_rapprochee"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v2808-1300kv",
+      "categorie": "moteur",
+      "nom": "Velox V2808 1300KV",
+      "marque": "T-Motor",
+      "classes": ["7po"],
+      "poids_g": 61.1,
+      "caracteristiques": {
+        "taille": "2808",
+        "kv": 1300,
+        "courant_max_a": 62.4,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5, "pas_po": 4, "pales": 6 },
+            "s": 6,
+            "tension_v": 24.5,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 135.6, "courant_a": 2 },
+              { "gaz_pct": 40, "poussee_g": 451.6, "courant_a": 6.6 },
+              { "gaz_pct": 60, "poussee_g": 818.3, "courant_a": 13.4 },
+              { "gaz_pct": 80, "poussee_g": 1307.4, "courant_a": 27 },
+              { "gaz_pct": 100, "poussee_g": 1909.1, "courant_a": 45.6 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 7, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.5,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 180.5, "courant_a": 2 },
+              { "gaz_pct": 40, "poussee_g": 600.9, "courant_a": 6.5 },
+              { "gaz_pct": 60, "poussee_g": 1075.3, "courant_a": 13.4 },
+              { "gaz_pct": 80, "poussee_g": 1807.7, "courant_a": 27.9 },
+              { "gaz_pct": 100, "poussee_g": 2466.8, "courant_a": 47.4 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2808-fpv-motor.html",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/t-motor-velox-v2808-1300kv-motor"],
+        "remarque": "Poids avec câble. Annoncé pour 7 pouces par HobbyRC pour ce KV ; T-Motor cite aussi les cinewhoops de 5 pouces, pour toute la gamme. 6S d’après HobbyRC ; le titre de T-Motor dit « 4-6S » pour la gamme. Courant maximal annoncé pour 10 s. Entraxe non publié en texte. « HQ 5040-6 » rapprochée de la HQProp 5x4x6. Essais avec des hélices hors catalogue non saisis. tension_v : tension relevée au point 100 %.",
+        "reserves": ["courant_bref", "helice_rapprochee"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v2808-1500kv",
+      "categorie": "moteur",
+      "nom": "Velox V2808 1500KV",
+      "marque": "T-Motor",
+      "classes": ["7po", "5po"],
+      "poids_g": 60.5,
+      "caracteristiques": {
+        "taille": "2808",
+        "kv": 1500,
+        "courant_max_a": 74.3,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5, "pas_po": 4, "pales": 6 },
+            "s": 6,
+            "tension_v": 24.3,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 195.7, "courant_a": 3 },
+              { "gaz_pct": 40, "poussee_g": 560.6, "courant_a": 8.9 },
+              { "gaz_pct": 60, "poussee_g": 1034.7, "courant_a": 20.3 },
+              { "gaz_pct": 80, "poussee_g": 1599.1, "courant_a": 38.6 },
+              { "gaz_pct": 100, "poussee_g": 2180.3, "courant_a": 63.5 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 7, "pas_po": 3.6, "pales": 3 },
+            "s": 6,
+            "tension_v": 24.2,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 263.7, "courant_a": 2.9 },
+              { "gaz_pct": 40, "poussee_g": 754, "courant_a": 8.8 },
+              { "gaz_pct": 60, "poussee_g": 1363.8, "courant_a": 20.2 },
+              { "gaz_pct": 80, "poussee_g": 2180.2, "courant_a": 40 },
+              { "gaz_pct": 100, "poussee_g": 2635.9, "courant_a": 66.1 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2808-fpv-motor.html",
+        "remarque": "Poids avec câble. Annoncé pour des 7 pouces et des cinewhoops de 5 pouces. s_max 6 déduit de « Voltage 25.2V » ; le titre dit « 4-6S » pour la gamme. Courant maximal annoncé pour 10 s. Entraxe non publié en texte. « HQ 5040-6 » rapprochée de la HQProp 5x4x6. Essais avec des hélices hors catalogue non saisis. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref", "helice_rapprochee"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-t-motor-velox-v2808-1950kv",
+      "categorie": "moteur",
+      "nom": "Velox V2808 1950KV",
+      "marque": "T-Motor",
+      "classes": ["7po", "5po"],
+      "poids_g": 61.1,
+      "caracteristiques": {
+        "taille": "2808",
+        "kv": 1950,
+        "courant_max_a": 82.3,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 5, "pas_po": 4, "pales": 6 },
+            "s": 5,
+            "tension_v": 19.8,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 213.8, "courant_a": 3.9 },
+              { "gaz_pct": 40, "poussee_g": 589.5, "courant_a": 11.9 },
+              { "gaz_pct": 60, "poussee_g": 1059.1, "courant_a": 27.1 },
+              { "gaz_pct": 80, "poussee_g": 1609.2, "courant_a": 51.2 },
+              { "gaz_pct": 100, "poussee_g": 2155.1, "courant_a": 77.3 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 7, "pas_po": 3.6, "pales": 3 },
+            "s": 5,
+            "tension_v": 19.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 279.9, "courant_a": 3.8 },
+              { "gaz_pct": 40, "poussee_g": 779.9, "courant_a": 11.7 },
+              { "gaz_pct": 60, "poussee_g": 1365, "courant_a": 27 },
+              { "gaz_pct": 80, "poussee_g": 2169.9, "courant_a": 52.7 },
+              { "gaz_pct": 100, "poussee_g": 2643.3, "courant_a": 82.3 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.ligpower.com/product/v2808-fpv-motor.html",
+        "remarque": "Poids avec câble. Annoncé pour des 7 pouces et des cinewhoops de 5 pouces. s_max 6 déduit de « Voltage 16.8V/21V/25.2V ». Essais faits à 21 V, soit 5S. Courant maximal annoncé pour 10 s. Entraxe non publié en texte. « HQ 5040-6 » rapprochée de la HQProp 5x4x6. Essais avec des hélices hors catalogue non saisis. tension_v : tension relevée au point 100 %.",
+        "reserves": ["s_max_deduit", "courant_bref", "helice_rapprochee"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-aos-supernova-2807-1400kv",
+      "categorie": "moteur",
+      "nom": "AOS Supernova 2807 1400KV",
+      "marque": "RCinPower",
+      "classes": ["7po"],
+      "poids_g": 47,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1400,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 40,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/rcinpower-aos-supernova-2807-brushless-motors",
+        "remarque": "Poids avec 3 cm de fil. Courant maximal annoncé « 40A (5S) » : « 5S » lu comme 5 secondes : la puissance annoncée divisée par le courant donne 24 V, une tension de 6S.",
+        "reserves": ["poids_fil_court", "courant_bref"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-rcinpower-aos-supernova-2807-plus-1333kv",
+      "categorie": "moteur",
+      "nom": "AOS Supernova 2807+ 1333KV",
+      "marque": "RCinPower",
+      "classes": ["7po"],
+      "poids_g": 48.5,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1333,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 40.2,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/rcinpower-aos-supernova-2807-brushless-motors",
+        "remarque": "Poids avec 3 cm de fil. Courant maximal annoncé « 40.2A (5S) » : « 5S » lu comme 5 secondes : la puissance annoncée divisée par le courant donne 24 V, une tension de 6S.",
+        "reserves": ["poids_fil_court", "courant_bref"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2806-5-1350kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2806.5 1350KV",
+      "marque": "GEPRC",
+      "classes": ["7po"],
+      "poids_g": 48,
+      "caracteristiques": {
+        "taille": "2806.5",
+        "kv": 1350,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 40,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2806-5-1350kv-1760kv-motor/",
+        "remarque": "Annoncé pour 6 à 7 pouces. La page ne dit pas si les fils sont compris dans le poids. Courant maximal annoncé « Max Current (5S) » : « 5S » lu comme 5 secondes : la puissance annoncée divisée par le courant donne 24 V, une tension de 6S.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2806-5-1760kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2806.5 1760KV",
+      "marque": "GEPRC",
+      "classes": ["7po"],
+      "poids_g": 48,
+      "caracteristiques": {
+        "taille": "2806.5",
+        "kv": 1760,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 50,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2806-5-1350kv-1760kv-motor/",
+        "remarque": "Annoncé pour 6 à 7 pouces. La page ne dit pas si les fils sont compris dans le poids. Courant maximal annoncé « Max Current (5S) » : « 5S » lu comme 5 secondes : la puissance annoncée divisée par le courant donne 24 V, une tension de 6S.",
+        "reserves": ["courant_bref"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-geprc-em2807-1350kv",
+      "categorie": "moteur",
+      "nom": "EM2807 1350KV",
+      "marque": "GEPRC",
+      "classes": ["7po"],
+      "poids_g": 57,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1350,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 47,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-em2807-1350kv-motor/",
+        "remarque": "Poids avec fils. Annoncé pour 7 à 8 pouces.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-geprc-em2810-1280kv",
+      "categorie": "moteur",
+      "nom": "EM2810 1280KV",
+      "marque": "GEPRC",
+      "classes": ["7po"],
+      "poids_g": 69.5,
+      "caracteristiques": {
+        "taille": "2810",
+        "kv": 1280,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 54,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-em2810-motor/",
+        "remarque": "Poids avec fils. Annoncé pour 7 à 8 pouces.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-geprc-em2810-1350kv",
+      "categorie": "moteur",
+      "nom": "EM2810 1350KV",
+      "marque": "GEPRC",
+      "classes": ["7po"],
+      "poids_g": 69.5,
+      "caracteristiques": {
+        "taille": "2810",
+        "kv": 1350,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 61,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-em2810-motor/",
+        "remarque": "Poids avec fils. Annoncé pour 7 à 8 pouces.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2809-1280kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2809 1280KV",
+      "marque": "GEPRC",
+      "classes": ["7po"],
+      "poids_g": 71.4,
+      "caracteristiques": {
+        "taille": "2809",
+        "kv": 1280,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 49.35,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2809-1280kv-motor/",
+        "remarque": "La page ne dit pas si les fils sont compris dans le poids. Annoncé pour 7 à 8 pouces.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-geprc-speedx2-2809-v1-1-1450kv",
+      "categorie": "moteur",
+      "nom": "SPEEDX2 2809 V1.1 1450KV",
+      "marque": "GEPRC",
+      "classes": ["7po"],
+      "poids_g": 60.1,
+      "caracteristiques": {
+        "taille": "2809",
+        "kv": 1450,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 60.88,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-speedx2-2809-v1-1-motor/",
+        "remarque": "Poids avec fils. Annoncé pour 7 à 7,5 pouces.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing2-2809-1250kv",
+      "categorie": "moteur",
+      "nom": "XING2 2809 1250KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 60.7,
+      "caracteristiques": {
+        "taille": "2809",
+        "kv": 1250,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 50,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING2-2809-FPV-Motor-Unibell-Pro1673",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/iflight-xing-e-2809-1250kv-motor"],
+        "remarque": "Poids avec fils. Taille d'après HobbyRC, qui nomme ce moteur sur la page du XING-E 2809. s_max 6 déduit de « Input Volts 24V ».",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing2-2809-1600kv",
+      "categorie": "moteur",
+      "nom": "XING2 2809 1600KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 59.9,
+      "caracteristiques": {
+        "taille": "2809",
+        "kv": 1600,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 62.24,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING2-2809-FPV-Motor-Unibell-Pro1673",
+        "remarque": "Poids avec fils. Taille de quad non annoncée : classé comme le XING2 2809 1250KV. s_max 6 déduit de « Input Volts 24V ».",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-e-2809-1250kv",
+      "categorie": "moteur",
+      "nom": "XING-E 2809 1250KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 60.4,
+      "caracteristiques": {
+        "taille": "2809",
+        "kv": 1250,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 49.23,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/XING-E-2809-Cinelifter-Motor-Pro2064",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/iflight-xing-e-2809-1250kv-motor"],
+        "remarque": "Poids avec fils. Taille d'après HobbyRC. Courant du fabricant ; HobbyRC écrit 42,23 A, ce qui ne va pas avec les 1 147,1 W annoncés. s_max 6 déduit de « Input Volts 24V ».",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-2806-5-1300kv",
+      "categorie": "moteur",
+      "nom": "XING 2806.5 1300KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 54.3,
+      "caracteristiques": {
+        "taille": "2806.5",
+        "kv": 1300,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 48.33,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing-x2806-5-fpv-nextgen-motor-pro1001",
+        "remarque": "Annoncé pour 7 à 8 pouces. La page ne dit pas si les fils sont compris dans le poids. s_max 6 déduit de « Input Volts 24V ».",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing-2806-5-1800kv",
+      "categorie": "moteur",
+      "nom": "XING 2806.5 1800KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 53.3,
+      "caracteristiques": {
+        "taille": "2806.5",
+        "kv": 1800,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 72.3,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/xing-x2806-5-fpv-nextgen-motor-pro1001",
+        "remarque": "Annoncé pour 7 à 8 pouces. La page ne dit pas si les fils sont compris dans le poids. s_max 6 déduit de « Input Volts 24V ».",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-xing2-2806-5-1400kv",
+      "categorie": "moteur",
+      "nom": "XING2 2806.5 1400KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 54,
+      "caracteristiques": {
+        "taille": "2806.5",
+        "kv": 1400,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 55.54,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/X2-2806.5-FPV-Cinelifiter-Motor-Pro2372",
+        "remarque": "Poids avec fils. La page le destine au Specter, châssis vendu sous le nom « Specter 7 », sans écrire de taille. s_max 6 déduit de « Input Volts 25.2V ».",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-nidici-2807-1300kv",
+      "categorie": "moteur",
+      "nom": "NIDICI 2807 1300KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 60.5,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1300,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 40.28,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/NIDICI-2807-FPV-Motor-Pro2314",
+        "remarque": "Poids avec fils. Taille de quad non annoncée : classé comme le SPEEDX2 2806.5 et l'AOS Supernova 2807, annoncés pour 7 pouces. s_max 6 déduit de « Input Volts 24V ».",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-iflight-vyro-2807-1250kv",
+      "categorie": "moteur",
+      "nom": "VYRO 2807 1250KV",
+      "marque": "iFlight",
+      "classes": ["7po"],
+      "poids_g": 56.4,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1250,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 78.44,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://shop.iflight.com/VYRO-2807-1250KV-Pro4089",
+        "remarque": "Poids avec fils. Taille de quad non annoncée : classé comme le SPEEDX2 2806.5 et l'AOS Supernova 2807, annoncés pour 7 pouces.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c287-2807-5-1350kv",
+      "categorie": "moteur",
+      "nom": "C287 2807.5 1350KV",
+      "marque": "Axisflying",
+      "classes": ["7po"],
+      "poids_g": 47,
+      "caracteristiques": {
+        "taille": "2807.5",
+        "kv": 1350,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 48.6,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c287-28075-for-7inch-longrange",
+        "remarque": "Poids sans câble. Annoncé pour 6 à 7 pouces et pour des cinewhoops de 5 pouces ; 5 pouces non retenu pour ce KV, comme pour le Velox V2808 1300KV.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-axisflying-c287-2807-5-1750kv",
+      "categorie": "moteur",
+      "nom": "C287 2807.5 1750KV",
+      "marque": "Axisflying",
+      "classes": ["7po", "5po"],
+      "poids_g": 47.5,
+      "caracteristiques": {
+        "taille": "2807.5",
+        "kv": 1750,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 63.3,
+        "s_min": 4,
+        "s_max": 6
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/fpv-brushless-motor-c287-28075-for-7inch-longrange",
+        "remarque": "Poids sans câble. Annoncé pour 6 à 7 pouces et pour des cinewhoops de 5 pouces.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-brotherhobby-se-2807-1300kv",
+      "categorie": "moteur",
+      "nom": "SE 2807 1300KV",
+      "marque": "BrotherHobby",
+      "classes": ["7po"],
+      "poids_g": 48,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1300,
+        "entraxe_mm": [19, 19],
+        "courant_max_a": 42.2,
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 7, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 892, "courant_a": 9 },
+              { "gaz_pct": 100, "poussee_g": 2540, "courant_a": 42.2 }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/brotherhobby-se-2807-1300kv",
+        "remarque": "Poids avec câbles. s_max déduit de la batterie conseillée (6S). Essai du fabricant cité par la boutique : deux points, dont la poussée maximale arrondie à 10 g (2,54 kg).",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-brotherhobby-se-2808-1350kv",
+      "categorie": "moteur",
+      "nom": "SE 2808 1350KV",
+      "marque": "BrotherHobby",
+      "classes": ["7po"],
+      "poids_g": 58,
+      "caracteristiques": {
+        "taille": "2808",
+        "kv": 1350,
+        "entraxe_mm": [19, 19]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/brotherhobby-se-2808-1350kv",
+        "remarque": "Poids avec câbles. Annoncé pour des hélices de 7 à 8 pouces. Nombre de S et courant maximal non publiés.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-deepspace-redline-2807-1350kv",
+      "categorie": "moteur",
+      "nom": "Redline 2807 1350KV",
+      "marque": "DeepSpace",
+      "classes": ["7po"],
+      "poids_g": 52,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1350,
+        "entraxe_mm": [19, 19],
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/deepspace-redline-2807",
+        "remarque": "Poids avec câble. s_max déduit de la batterie conseillée (6S). Courant maximal non publié.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-diatone-mamba-toka-2808-1100kv",
+      "categorie": "moteur",
+      "nom": "Mamba TOKA 2808 1100KV",
+      "marque": "Diatone",
+      "classes": ["7po"],
+      "poids_g": 63.5,
+      "caracteristiques": {
+        "taille": "2808",
+        "kv": 1100,
+        "entraxe_mm": [16, 16],
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/diatone-mamba-toka-2808-1100kv",
+        "remarque": "Annoncé pour des hélices de 7 à 8 pouces. s_max déduit de la batterie conseillée (6S). La page ne dit pas si les fils sont compris dans le poids. Courant maximal non publié.",
+        "reserves": ["s_max_deduit"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-ii-2807-1300kv",
+      "categorie": "moteur",
+      "nom": "ECO II 2807 1300KV",
+      "marque": "Emax",
+      "classes": ["7po"],
+      "poids_g": 47.6,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1300,
+        "entraxe_mm": [19, 19],
+        "s_max": 6
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/emax-eco-ii-2807-1300kv",
+        "remarque": "La page ne dit pas si les fils sont compris dans le poids ; ceux des autres ECO II ne le sont pas. s_max déduit de la batterie conseillée (6S). Courant maximal non publié.",
+        "reserves": ["s_max_deduit", "poids_approche"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "moteur-emax-eco-iii-2807-1300kv",
+      "categorie": "moteur",
+      "nom": "ECO III 2807 1300KV",
+      "marque": "Emax",
+      "classes": ["7po"],
+      "poids_g": 49.6,
+      "caracteristiques": {
+        "taille": "2807",
+        "kv": 1300,
+        "entraxe_mm": [19, 19]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.rotorama.com/product/emax-eco-iii-2807-1300kv",
+        "remarque": "Poids sans câble. Nombre de S et courant maximal non publiés.",
+        "reserves": ["poids_sans_cable"],
+        "verifie_le": "2026-12-27"
+      }
     }
   ]
 }

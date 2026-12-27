@@ -54,3 +54,11 @@ it('build commencé (châssis, moteurs, hélices) : le mécanique est vérifié,
   expect(ok).toEqual(['helice', 'entraxe_moteur']);
   expect(Object.values(resultats).filter((r) => r.niveau === 'non_verifie')).toHaveLength(6);
 });
+
+// Sa page écrit « 4-8S LiPo /12S » : maximum ambigu, donc absent, même depuis que 12S est accepté (045).
+it('FC H743 Pro : maximum de S ambigu, tension jamais « ok »', () => {
+  const ids = PIECES.map((id) => (id.startsWith('fc-') ? 'fc-axisflying-h743-pro' : id));
+  expect(parControle(buildReel(...ids)).elements).toMatchObject({
+    niveau: 'non_verifie', manquants: [{ role: 'fc', donnee: 'plage_s' }],
+  });
+});

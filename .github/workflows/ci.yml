@@ -1,6 +1,9 @@
 # Intégration continue (architecture §15, ADR 0010).
-# Sur chaque PR vers develop (et à chaque fusion dans develop) : types, lint,
-# tests avec couverture, cohérence Expo, construction Android + iOS, licences.
+# Sur chaque PR vers develop (et à chaque fusion dans develop), en parallèle :
+#  - « Contrôles » : types, lint, cohérence Expo, construction Android + iOS, licences ;
+#  - « Tests » : toutes les suites, réparties en parties par Jest (--shard).
+# « Vérifier » vient en dernier : rouge si une seule partie a échoué, puis seuils de couverture
+# contrôlés sur l'ensemble des tests. C'est la vérification à attendre avant une fusion.
 name: CI
 
 on:
@@ -16,11 +19,15 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # À changer en même temps que la liste `partie` du travail « Tests » : un écart fait échouer la CI.
+  PARTIES_DE_TESTS: 4
+
 jobs:
-  verifier:
-    name: Vérifier (types, lint, tests, Expo, construction)
+  controles:
+    name: Contrôles (types, lint, Expo, construction, licences)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
@@ -40,9 +47,6 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Tests avec couverture
-        run: npm test -- --coverage
-
       - name: Cohérence Expo
         run: npx expo-doctor
 
@@ -51,3 +55,78 @@ jobs:
 
       - name: Licences
         run: npm run licences:verifier
+
+  tests:
+    name: Tests (partie ${{ matrix.partie }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      # Une partie en échec n'arrête pas les autres : tous les échecs sont visibles en un passage.
+      fail-fast: false
+      matrix:
+        partie: [1, 2, 3, 4]
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      # Seuils vidés ici seulement : une partie seule ne peut pas les atteindre.
+      # Ils sont contrôlés sur l'ensemble par le travail « Vérifier ».
+      - name: Tests avec couverture
+        run: npm test -- --coverage --shard=${{ matrix.partie }}/${{ env.PARTIES_DE_TESTS }} --coverageReporters=json '--coverageThreshold={}'
+
+      # Sert au travail « Vérifier », puis disparaît.
+      - name: Transmettre la couverture
+        uses: actions/upload-artifact@v7
+        with:
+          name: couverture-${{ matrix.partie }}
+          path: coverage/coverage-final.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  verifier:
+    name: Vérifier (types, lint, tests, Expo, construction)
+    needs: [controles, tests]
+    # Toujours lancé : un travail sauté passerait pour réussi.
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Toutes les parties ont réussi
+        env:
+          CONTROLES: ${{ needs.controles.result }}
+          TESTS: ${{ needs.tests.result }}
+        run: |
+          echo "Contrôles : $CONTROLES ; tests : $TESTS"
+          test "$CONTROLES" = success
+          test "$TESTS" = success
+
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Récupérer la couverture des parties
+        uses: actions/download-artifact@v8
+        with:
+          pattern: couverture-*
+          path: couverture-parties
+
+      - name: Seuils de couverture sur l'ensemble des tests
+        run: node scripts/couverture-ci.mjs couverture-parties "$PARTIES_DE_TESTS"

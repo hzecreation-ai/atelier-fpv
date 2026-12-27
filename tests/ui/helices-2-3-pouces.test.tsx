@@ -50,7 +50,7 @@ it('build de 3 pouces complet : poids calculé à la main, contrôles, et l’é
 
 it('« ok » en ESC et décharge avec ces hélices : règle recalculée ici, 20 % par pale au-delà de trois (BUG-007)', () => {
   // Plus grande hélice permise par taille annoncée du moteur (BUG-023).
-  const PERMIS: Record<string, number> = { '65mm': 1.4, '75mm': 1.8, '2po': 2.1, '2.5po': 2.6, '3po': 3.1, '3.5po': 3.7, '5po': 5.3 };
+  const PERMIS: Record<string, number> = { '65mm': 1.4, '75mm': 1.8, '2po': 2.1, '2.5po': 2.6, '3po': 3.1, '3.5po': 3.7, '5po': 5.3, '7po': 7.4 };
   const TAILLES = ['2po', '2.5po', '3po'];
   const petites = <C extends 'helice' | 'moteur'>(categorie: C) =>
     PIECES.filter((p): p is PieceCatalogueDe<C> => p.categorie === categorie && p.classes.some((c) => TAILLES.includes(c)));
