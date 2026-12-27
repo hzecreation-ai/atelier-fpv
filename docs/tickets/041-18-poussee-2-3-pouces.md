@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — Parent : 041
 - Dépend de : 041-12 (hélices, terminé). **Attend l'accord du porteur sur les sites à lire.**
-- Statut : à faire
+- Statut : **en revue** (2026-12-27) — **Non vérifié sur appareil**
 
 ## But
 Donner une poussée publiée aux builds de 2 à 3 pouces : les hélices sont au catalogue, mais presque aucun de leurs moteurs n'a d'essai.
@@ -14,3 +14,124 @@ Celles des lots précédents (fiche 041, `docs/catalogue.md`) : essais publiés 
 - [ ] La liste des sites et des pages est présentée au porteur avant toute lecture.
 - [ ] Chaque essai cite sa page et sa date ; relu une seconde fois.
 - [ ] Nombre de moteurs de 2 à 3 pouces avec une poussée exacte, avant et après.
+
+## Réalisation (2026-12-27)
+**23 essais ajoutés, 239 points, pour 12 moteurs T-Motor.** Tous viennent de www.ligpower.com. `versionCatalogue` inchangée ; aucune règle de calcul touchée.
+
+| Moteurs classés de 2 à 3 pouces (69) | Avant | Après |
+|---|---|---|
+| Avec une poussée « exacte » pour au moins une hélice de 2 à 3 pouces | 0 | **12** |
+| Avec un essai, toutes hélices | 5 (en 3,5 pouces) | 12 |
+
+### Essais ajoutés
+| Moteur | Hélice écrite sur la page → catalogue | S |
+|---|---|---|
+| [F1203](https://www.ligpower.com/product/f1203-fpv-motor.html) 7000KV | GF 2023-3 | 2S, 3S |
+| | GF 2020-4 → Gemfan D51 2020-4 | 2S |
+| | GFD 63-3 → Gemfan D63-3 | 2S |
+| | G 3018-2 → Gemfan 3018-2 (R) | 2S |
+| [F1204](https://www.ligpower.com/product/f1204-fpv-motor.html) 6500KV | GF 3016 → 3016-3 (R), HQ 3020 → T3x2x3 (R) | 2S |
+| F1204 5000KV | GF 2540 → Flash 2540-3 (R), HQ 3020 → T3x2x3 (R) | 3S |
+| [F1303](https://www.ligpower.com/product/f1303-fpv-motor.html) 5000KV | HQ 3018 → T3x1.8x3 (R), GF 2540 → Flash 2540-3 (R) | 3S |
+| [DYH1408](https://www.ligpower.com/product/dyh1408-fpv-motor.html) 3988KV | GF2828 → DYH 2828-3, conseillée en toutes lettres par la page | 4S |
+| [F1404](https://www.ligpower.com/product/f1404-fpv-motor.html) 2900KV | GF 3028-3 | 4S, 5S, 6S |
+| F1404 3800 et 4600KV | GF3016 → 3016-3 (R) | 4S |
+| [F1408-II](https://www.ligpower.com/product/f1408-2-fpv-motor.html) 2800KV | GF 3028-3 | 4S, 5S, 6S |
+| F1408-II 3950KV | GF 3028-3 | 4S |
+| [P1804](https://www.ligpower.com/product/p1804-fpv-motor.html) 2400 et 3400KV | GF76-5 → D76-5 (R) | 6S ; 4S |
+
+(R) : nom incomplet sur la page (pales, marque ou « D » manquants). Réserve `helice_rapprochee` posée, remarque écrite.
+
+### Essais lus, non saisis
+| Essai | Raison |
+|---|---|
+| F1203, GF 2020-4 en 3S | **attend le PO** (question 1) : le test de garde du BUG-022 demande de lui soumettre ce cas |
+| F1404 3800 et 4600KV, HQ 3\*3\*3 | 0,99 et 0,98 g par watt à plein gaz : refusé par le contrôle existant (1 au moins). Sans ce point, l'essai ne donne pas de poussée |
+| DYH1408, point à 90 % | rendement imprimé 1,89, calculé 1,83 : peut-être 531 g imprimés 513. Les 9 autres points sont saisis |
+| F2004 3000KV et F2203.5 2850KV, « GF D76 » | nombre de pales non écrit ; seule la D76-5 est au catalogue, et rien ne dit que c'est elle |
+| F2004 3000KV, « T76 » ; P1804, « 76s-3 » ; F2203.5, « HQ Duct 75MM\*6 » | hélices absentes du catalogue |
+| F2203.5 3550KV | essais calculés (041-13), toujours refusés |
+| Hélices de 4 et 5 pouces | hors ticket |
+| VCI Spark 1103 7500KV (GF 2512-3 : 201 g à 8 A ; GF 2020-4 : 166 g à 8,5 A) | un seul point, à plein gaz : refusé aux 041-8 et 041-9 |
+| ECO II 2004 3000KV | un seul point, en 5 pouces |
+
+### Contrôles
+- **Seconde relecture** : un script écrit à part relit les cellules du HTML, colonnes nommées par l'en-tête, avec KV, hélice, S et tension. **239 points sur 239 retrouvés, aucun écart.** Tension × courant et poussée ÷ puissance comparés aux chiffres imprimés : seul le point à 90 % du DYH1408 s'en écarte au-delà de l'arrondi.
+- **Proportionnalité** : 69 essais des neuf pages, saisis ou non, comparés deux à deux (1 806 paires). Seuls ceux du F2203.5 3550KV sont proportionnels (écart de 0,2 % au plus). La paire suivante s'écarte de 2,9 %.
+- **« ok » et alertes** : 12 moteurs, 147 hélices, 184 batteries, 20 courants d'ESC, avant et après. Chaque « ok » a été comparé à la règle du BUG-007 réécrite à part : aucun ne la contredit. KV et autres contrôles : aucun changement.
+
+### « ok » et alertes changés
+Un cas = moteur + hélice + S + carte pour l'ESC, moteur + hélice + batterie pour la décharge. « NV » : non vérifié.
+
+Hélices jusqu'au diamètre maximal du moteur (BUG-023) :
+
+| Moteur | ESC | Décharge |
+|---|---|---|
+| F1203 | NV → ok 1 ; orange → ok 3 ; ok → NV 14 | NV → ok 96 ; orange → ok 12 ; NV → orange 52 ; ok → NV 101 ; orange → NV 39 |
+| F1204 5000KV | NV → ok 2 | NV → ok 168 ; ok → NV 38 ; orange → NV 46 |
+| F1204 6500KV | NV → ok 34 ; NV → rouge 6 | NV → ok 28 ; NV → orange 3 |
+| F1303 | NV → ok 9 | NV → ok 201 ; NV → orange 12 ; ok → NV 38 ; orange → NV 50 |
+| DYH1408 | NV → ok 34 ; ok → NV 28 | NV → orange 118 ; ok → NV 136 ; orange → NV 21 |
+| F1404 2900KV | NV → ok 33 ; NV → orange 1 ; NV → rouge 2 | NV → ok 111 |
+| F1404 3800KV | NV → ok 16 ; NV → rouge 4 | NV → ok 39 ; NV → orange 16 |
+| F1404 4600KV | NV → ok 15 ; NV → orange 2 ; NV → rouge 4 | NV → ok 37 ; NV → orange 21 |
+| F1408-II 2800KV | NV → ok 33 ; NV → rouge 3 | NV → ok 102 ; NV → orange 2 |
+| F1408-II 3950KV | NV → ok 16 ; NV → rouge 4 | NV → ok 40 ; NV → orange 16 |
+| P1804 2400KV | NV → ok 17 ; ok → NV 16 | NV → ok 61 ; NV → orange 28 ; ok → NV 62 ; orange → NV 22 |
+| P1804 3400KV | NV → ok 15 ; NV → rouge 6 | NV → ok 27 ; NV → orange 30 |
+| **Total** | **NV → ok 225** ; orange → ok 3 ; NV → orange 3 ; NV → rouge 29 ; ok → NV 58 | **NV → ok 910** ; orange → ok 12 ; NV → orange 298 ; ok → NV 375 ; orange → NV 178 |
+
+- F1204 6500KV, F1404, F1408-II, P1804 3400KV : seulement avec l'hélice essayée ; ils n'avaient aucun courant.
+- F1203, « orange → ok » : 2023-3, D51 2020-4 et 3018-2 en 2S. L'essai exact (6,8 à 8,3 A) remplace les 10,85 A de la fiche, mesurés en 3S.
+- F1203, F1204 5000KV, F1303, DYH1408, P1804 2400KV : nouveaux « ok » surtout avec 4 pales et plus, car un essai remplace la majoration par pale ; hélices plus gourmandes que les essais pour les « ok » perdus.
+- « orange → NV » : palier de la décharge (062).
+
+**Hélices plus grandes que prévu pour le moteur : 5 246 nouveaux « ok »** (question 2).
+
+| Moteur | ESC | Décharge |
+|---|---|---|
+| F1203 | NV → ok 520 | NV → ok 38 |
+| F1204 5000KV | NV → ok 1 646 | NV → ok 548 ; orange → NV 51 |
+| F1303 | NV → ok 1 325 | NV → ok 300 ; orange → NV 41 |
+| DYH1408 | NV → ok 803 | NV → ok 66 ; orange → NV 28 |
+| P1804 2400KV | ok → NV 644 | NV → orange 135 ; ok → NV 1 095 |
+
+### Questions au PO
+1. **F1203, GF 2020-4 en 3S** : premier moteur du catalogue avec des essais de moins de 2 pouces à plusieurs S. Avec le pas inconnu, un « ok » pourrait être plus facile qu'avec le pas connu. Proposition : le saisir (11 points déjà relus) et exclure ce cas du test de garde, car le 3S est aussi le maximum du moteur et l'essai exact le couvre.
+2. **« ok » avec une hélice trop grande** : la limite du BUG-023 ne vaut que sans essai. Dès qu'un essai existe, la règle du BUG-007 extrapole : F1204 5000KV en 2S avec une 5 pouces peut être « ok ». La règle est respectée, et le courant extrapolé reste au-dessus des mesures en 4 et 5 pouces de ces pages (F1404 2900KV, de 3 à 4 pouces : 16,6 A calculés, 9,9 A mesurés). Mais le moteur peut trop chauffer, et le BUG-023 avait refusé ces mêmes « ok ». Proposition : un ticket de bug, pour appliquer aussi la limite de diamètre quand aucun essai ne couvre l'hélice. **À trancher avant la fusion.**
+3. **HQ 3\*3\*3 des F1404** : abaisser le contrôle à 0,95 g par watt pour ces deux essais ? Les chiffres imprimés se recoupent. Proposition : oui, avec les deux moteurs nommés dans le test.
+4. **« GF D76 »** : garder le refus tant que les pales ne sont pas écrites. Proposition : oui. Quatre essais en attente (F2004 en 4S, F2203.5 1500KV en 6S, 2850KV en 4S et 6S).
+5. **Essais à un seul point** (VCI) : garder le refus. Proposition : oui.
+
+### Accès aux sites
+- Lecture autorisée par le porteur le 2026-12-27. Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` des neuf sites lu d'abord, 12 s au moins entre deux pages d'un même site. **60 pages demandées, le maximum fixé ; aucun refus.** Aucune image, aucun PDF.
+- **Erreur du développeur** : au premier passage, un défaut de son script a écrasé 31 copies. 22 pages ont été demandées une seconde fois ; 9 pages de Rotorama n'ont pas pu l'être, faute de quota.
+
+| Site | Demandes | Résultat |
+|---|---|---|
+| www.ligpower.com | 17 (9 pages) | tous les essais saisis |
+| www.rotorama.com | 34 (22 pages, 13 exploitées) | aucun tableau ; deux points isolés pour le Spark 1103 7500KV |
+| shop.iflight.com | 5 (3 pages) | XING2 1404, VYRO 1202, XING 1303 : onglet « TEST REPORT » sans texte |
+| www.rcinpower.com | 2 | accueil et GTS V3 1404 : aucun chiffre en texte |
+| shop.emax-usa.com | 1 | ECO II 2004 : un point par KV |
+| www.gfprops.com | 1 | D76-5 : rien sur une D76 à 3 pales |
+| hqprop.com, www.hqprop.com, emaxmodel.com | 0 | `robots.txt` seulement |
+
+**Restent sans lecture exploitable** :
+- Rotorama, copies perdues (9) : Aether 1404, 1505 et 2006, Datura 2105.5, SPEEDX2 1202.5 (2), Sub250 M2 1002 (2), Spark 1103 11000KV.
+- Rotorama, non demandées (13) : les autres VCI Spark.
+- Sites non autorisés : geprc.com (11 moteurs), newbeedrone.com (Supernova 1404, GTS V3 1404.6).
+
+**À lire par le porteur** : les essais en image de shop.iflight.com (XING2 1404, VYRO 1202, XING 1303).
+
+### Fichiers
+- `src/catalogue/donnees/moteur.json` : essais, remarques, réserves, sources et date des 12 moteurs.
+- `tests/domaine/catalogue-poussee-2-3-pouces-041-18.test.ts` : nouveau.
+- `tests/domaine/catalogue-moteurs-35-whoops.test.ts` : valeurs figées de cinq moteurs complétées ; le point à 60 % refusé du P1804 3400KV est cherché dans l'essai de la D90-3 seulement, car celui de la D76-5 est bon.
+- `docs/tests.md`.
+
+### Comment tester
+`npx jest --maxWorkers=1 src/catalogue tests/domaine`. Dans l'appli : un F1404 3800KV, une Gemfan 3016-3 et une batterie 4S donnent une poussée exacte de 1 298,08 g.
+
+### Résultats
+Catalogue et domaine : 77 suites, 4 519 tests verts. Écrans concernés (comparaison, résultats, catalogue, hélices, moteurs sans essai) : 7 suites, 146 tests verts. Types et lint sans erreur. **Suite complète et export non lancés**, sur consigne : à faire à la revue. Non vérifié sur appareil.

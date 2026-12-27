@@ -445,6 +445,12 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/tailles-moteurs-041-17.test.ts` | 13 moteurs : classes figées, proposés par le filtre pour ces tailles seulement ; contrôles, rapport et temps de vol identiques à ceux d'avant |
 | `tests/domaine/plages-completees-041-17.test.ts` | 3 batteries annoncées pour 3 à 5 pouces : filtre, résultats identiques à ceux d'avant |
 
+### Poussée des moteurs de 2 à 3 pouces (ticket 041-18)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-poussee-2-3-pouces-041-18.test.ts` | essais de 7 moteurs : S, hélice, tension et sommes ; poussée « exacte » égale au plein gaz avec chaque hélice d’essai, pour les 12 moteurs ; réserve si l’hélice est nommée en partie ; essais refusés absents ; chaque « ok » de l’ESC et de la décharge comparé à la règle du BUG-007 réécrite à part, avec toutes les hélices |
+| `tests/domaine/catalogue-moteurs-35-whoops.test.ts` | essais en 3 pouces des 5 moteurs qui en avaient déjà en 3,5 pouces |
+
 ### Type des batteries du catalogue (ticket 041-19)
 | Fichier | Ce qui est vérifié |
 |---|---|
