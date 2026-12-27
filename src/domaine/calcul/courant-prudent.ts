@@ -13,7 +13,7 @@ export interface CourantPrudent {
   dimensionsManquantes: readonly (keyof DimensionsHelice)[];
   /** Hélice de vol 3D, aucun essai 3D retenu : rien n'est calculé, et une dimension de plus n'y changerait rien. */
   sansEssai3d?: true;
-  /** Aucun essai retenu, et hélice plus grande que celles prévues pour le moteur : le courant de sa fiche ne prouve rien. */
+  /** Hélice plus grande que celles prévues pour le moteur et que celles des essais retenus : rien n'est calculé. */
   heliceTropGrande?: true;
   /** Aucun essai retenu, et taille du moteur inconnue : le « ok » reste possible, avec une remarque. */
   moteurSansTaille?: true;
@@ -26,10 +26,14 @@ export const diametresPrevus = (classes: readonly ClasseQuad[] | undefined): rea
   Array.isArray(classes) ? classes.map((classe) => DIAMETRE_MAX_PAR_TAILLE_PO[classe]).filter(estPositif) : [];
 
 /**
- * Hélice du build et tailles annoncées pour le moteur, dont seule la plus grande compte (PO, BUG-023). Sans diamètre
- * connu, les tailles de l'hélice le remplacent : il suffit qu'une seule convienne.
+ * Hélice du build et tailles annoncées pour le moteur, dont seule la plus grande compte (PO, BUG-023). Un essai retenu
+ * plus grand relève la limite jusqu'à son diamètre, sans marge (BUG-039) ; `essaye_po` vaut 0 sans essai. Sans
+ * diamètre connu, les tailles de l'hélice le remplacent : il suffit qu'une seule convienne.
  */
-function comparerAuMoteur(build: BuildResolu): 'convient' | 'trop_grande' | 'diametre_inconnu' | 'moteur_sans_taille' {
+function comparerAuMoteur(
+  build: BuildResolu,
+  essaye_po: number,
+): 'convient' | 'trop_grande' | 'diametre_inconnu' | 'moteur_sans_taille' {
   const helice = pieceDuRole(build, 'helice');
   const max_po = plusFort(diametresPrevus(pieceDuRole(build, 'moteur')?.classes));
   if (max_po === 0) {
@@ -40,7 +44,8 @@ function comparerAuMoteur(build: BuildResolu): 'convient' | 'trop_grande' | 'dia
   if (possibles.length === 0) {
     return 'diametre_inconnu';
   }
-  return possibles.some((po) => sansBruit(po) <= max_po) ? 'convient' : 'trop_grande';
+  const limite_po = Math.max(max_po, sansBruit(essaye_po));
+  return possibles.some((po) => sansBruit(po) <= limite_po) ? 'convient' : 'trop_grande';
 }
 
 /** L'essai égale ou dépasse l'hélice du build sur les trois dimensions. */
@@ -81,12 +86,13 @@ function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice
  * peut-être plus que celles des essais. Il ne sert qu'à refuser un « ok », jamais à alerter ni à afficher.
  * 1. Essais retenus : au S du build ou plus, avec un courant lisible et une hélice de même profil. Hélice de
  *    vol 3D sans essai retenu : jamais de « ok » (ticket 048).
- * 2. Un même essai égale ou dépasse l'hélice en diamètre, en pas et en pales : la fiche suffit.
- * 3. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent. Sous 2 pouces,
+ * 2. Hélice plus grande que celles prévues pour le moteur et que celles des essais retenus : jamais de « ok »
+ *    (BUG-023, BUG-039). Moteur sans taille annoncée : pas de limite.
+ * 3. Un même essai égale ou dépasse l'hélice en diamètre, en pas et en pales : la fiche suffit.
+ * 4. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent. Sous 2 pouces,
  *    un pas inconnu compte pour le plafond de son effet, et le résultat le signale (BUG-022).
- * 4. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà
- *    les autres cas) : rien si l'hélice est plus grande que celles prévues pour le moteur (BUG-023) ; sinon la fiche
- *    suffit jusqu'à 3 pales, puis augmente à chaque pale.
+ * 5. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà
+ *    les autres cas) : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale.
  */
 export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrudent {
   const helice: Partial<DimensionsHelice> & ProfilHelice = pieceDuRole(build, 'helice')?.caracteristiques ?? {};
@@ -109,11 +115,12 @@ export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrud
   }
   // Un pas infini donne le plafond de son effet, et aucun essai ne peut couvrir l'hélice.
   const connue = (pirePas ? { ...helice, pas_po: Number.POSITIVE_INFINITY } : helice) as DimensionsHelice;
+  const taille = comparerAuMoteur(build, plusFort(essais.map((essai) => essai.helice.diametre_po).filter(estPositif)));
+  if (taille === 'trop_grande') {
+    // Le pas supposé reste signalé : la décharge le demande avant de parler de la taille.
+    return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes, heliceTropGrande: true, ...(pirePas && { pasSuppose: true }) };
+  }
   if (essais.length === 0) {
-    const taille = comparerAuMoteur(build);
-    if (taille === 'trop_grande') {
-      return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes, heliceTropGrande: true };
-    }
     if (taille === 'diametre_inconnu') {
       return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes: ['diametre_po'] };
     }

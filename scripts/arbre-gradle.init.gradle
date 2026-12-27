@@ -1,0 +1,12 @@
+// Ticket 063 : ajoute à l'appli la tâche `arbreLicences`, qui écrit l'arbre de `releaseRuntimeClasspath` dans le
+// fichier nommé par ARBRE_LICENCES. Même rapport que `app:dependencies`. Lancé par scripts/construire-android.mjs.
+gradle.beforeProject { projet ->
+  // Ce script est relu pour chaque build inclus (extensions Gradle de React Native et d'Expo) : l'appli seule compte.
+  if (gradle.parent != null || projet.path != ':app') return
+  projet.tasks.register('arbreLicences', DependencyReportTask) {
+    configuration = 'releaseRuntimeClasspath'
+    outputFile = new File(System.getenv('ARBRE_LICENCES'))
+    // Après l'APK ou l'AAB : un build raté s'arrête avant d'écrire l'arbre.
+    mustRunAfter(projet.tasks.matching { it.name in ['assembleRelease', 'bundleRelease'] })
+  }
+}

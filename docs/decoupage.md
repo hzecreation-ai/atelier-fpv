@@ -113,7 +113,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **041 — Élargir le catalogue** (parent, lots M au plus) — Écran : non — **ne bloque aucun écran**
 - But : passer d'environ 450 à 950 pièces dans les tailles actuelles, puis ajouter les 2 à 3 pouces et le 7 pouces. Détail et règles : `docs/tickets/041-elargir-catalogue.md`.
 - US : CAT-1. Dépend de : 007, 008, 043.
-- 041-18 (M) : tableaux de poussée des moteurs de 2 à 3 pouces. **Prêt** (2026-12-27). Fiche : `docs/tickets/041-18-poussee-2-3-pouces.md`.
+- 041-18 (M) : tableaux de poussée des moteurs de 2 à 3 pouces. Fiche : `docs/tickets/041-18-poussee-2-3-pouces.md`. **Revue + QA verte** (2026-12-27), fusionné avec le BUG-039.
+- BUG-039 (S) : plus de « ok » avec une hélice trop grande pour un moteur qui a un essai. Dépend de : BUG-007, BUG-023. **Revue + QA verte** (2026-12-27), fusionné avec le 041-18. Fiche : `docs/tickets/BUG-039-helice-trop-grande-avec-essai.md`.
 - Sites à lire et ordre conseillé (041-18, 041-12, 041-15, 041-16) : `docs/sites-a-lire.md`. Le porteur autorise la lecture de tout site depuis le 2026-12-27.
 
 | Lot | Contenu | Attend |
@@ -131,8 +132,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-11 | Règles 2 à 3 pouces | 040, 013 (filtre) |
 | 041-12, 041-13 | Données 2 à 3 pouces | 041-11, 041-9, 041-10 |
 | 041-14 | Règles 7 pouces, dont Li-ion | 040, 013 (filtre), avis de l'architecte |
-| 041-15 | Données 7 pouces : 17 châssis, 17 hélices, 30 moteurs ; **en revue** (2026-12-27) | 041-14, 041-12, 041-13, 041-16 |
-| 041-16 | Batteries longue distance : 28 ajoutées, dont 12 Li-ion, et taille « 7 pouces » du filtre ; **en revue** (2026-12-27) | 041-14 |
+| 041-15 | Données 7 pouces : 21 châssis, 17 hélices, 30 moteurs ; **en revue** (2026-12-27) | 041-14, 041-12, 041-13, 041-16 |
+| 041-16 | Batteries longue distance : 28 ajoutées, dont 12 Li-ion, et taille « 7 pouces » du filtre ; **revue + QA verte** (2026-12-27), deux taux à trancher | 041-14 |
 | 050 | Hélices des essais et moteurs à fil court | 041-6, 041-8, 041-9, 041-13 |
 
 ### Étape 3 — Catalogue
@@ -294,6 +295,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - **054a** : script, vérification en CI, écran « Licences ». Dépend de : 033a, maquette.
 - **054b** : parties natives Android. Dépend de : 054a, premier build Android.
 - Fiche : `docs/tickets/054-licences.md`.
+
+**064 — Taux de décharge sans « continu », batteries déjà au catalogue** (S) — Écran : non — **avant la publication**
+- But : même règle pour les anciennes batteries que pour celles du 041-16. Dépend de : décision du PO. Fiche : `docs/tickets/064-taux-continu-batteries.md`.
 
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
 - But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.

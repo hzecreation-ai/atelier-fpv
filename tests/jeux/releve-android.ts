@@ -2,9 +2,13 @@
 import { MIT, creerProjet } from './licences';
 
 /* eslint-disable @typescript-eslint/no-require-imports */
-const { mkdirSync, writeFileSync } = require('fs') as { mkdirSync(chemin: string, options: { recursive: true }): void; writeFileSync(chemin: string, contenu: unknown): void };
+const { mkdirSync, readFileSync, writeFileSync } = require('fs') as {
+  mkdirSync(chemin: string, options: { recursive: true }): void;
+  readFileSync(chemin: string): Octets;
+  writeFileSync(chemin: string, contenu: unknown): void;
+};
 const { Buffer } = require('buffer') as { Buffer: { from(texte: string): Octets; alloc(taille: number): Octets; concat(morceaux: Octets[]): Octets } };
-const { createHash } = require('crypto') as { createHash(nom: 'sha256'): { update(texte: string): { digest(format: 'hex'): string } } };
+const { createHash } = require('crypto') as { createHash(nom: 'sha256'): { update(contenu: string | Octets): { digest(format: 'hex'): string } } };
 const { deflateRawSync } = require('zlib') as { deflateRawSync(contenu: Octets): Octets };
 /* eslint-enable @typescript-eslint/no-require-imports */
 interface Octets extends Uint8Array {
@@ -64,7 +68,7 @@ export function so(numero: string): Octets {
   return Buffer.concat([tete, Buffer.from(`GNU\0${numero}`)]);
 }
 
-const empreinte = (texte: string) => createHash('sha256').update(texte).digest('hex');
+const empreinte = (contenu: string | Octets) => createHash('sha256').update(contenu).digest('hex');
 const pom = (licence?: [string, string]) =>
   `<project>${licence ? `<licenses><license><name>${licence[0]}</name><url>${licence[1]}</url></license></licenses>` : ''}<packaging>aar</packaging></project>`;
 const NOTICE = 'Prune\nCopyright 2018 Les Auteurs de Prune';
@@ -137,6 +141,10 @@ export function creerProjetAndroid() {
   });
   arbre(...ARBRE);
   apk(APK);
+  /** Comme si l'arbre et l'APK venaient d'un même build (063). */
+  const lier = () =>
+    ecrire('arbre.txt.empreinte.json', JSON.stringify({ application: empreinte(readFileSync(`${racine}/appli.apk`)), arbre: empreinte(readFileSync(`${racine}/arbre.txt`)) }));
+  lier();
   const texte = (nom: string, mention: string, titre?: string) => ({ source: `textes/${nom}`, licence: 'MIT', empreintes: [empreinte(MIT(mention))], ...(titre && { titre }) });
   const COMPLEMENTS = 'scripts/licences-android-complements.json';
   ecrire(
@@ -154,14 +162,19 @@ export function creerProjetAndroid() {
   return {
     ...projet,
     module,
-    arbre: (...plus: string[]) => arbre(...ARBRE, ...plus),
-    apk: (plus: Record<string, string | Octets>, retires: (keyof typeof APK)[] = []) =>
-      apk(Object.fromEntries(Object.entries({ ...APK, ...plus }).filter(([chemin]) => !(retires as string[]).includes(chemin)))),
+    arbre: (...plus: string[]) => {
+      arbre(...ARBRE, ...plus);
+      lier();
+    },
+    apk: (plus: Record<string, string | Octets>, retires: (keyof typeof APK)[] = []) => {
+      apk(Object.fromEntries(Object.entries({ ...APK, ...plus }).filter(([chemin]) => !(retires as string[]).includes(chemin))));
+      lier();
+    },
     complementsAndroid: (changer: (complements: Complements) => void) => {
       const complements = JSON.parse(lire(COMPLEMENTS)) as Complements;
       changer(complements);
       ecrire(COMPLEMENTS, JSON.stringify(complements));
     },
-    relever: () => projet.executer('scripts/licences-android.mjs', '--arbre', 'arbre.txt', '--apk', 'appli.apk', '--travail', 'travail', '--cache', 'cache'),
+    relever: ({ arbre: a = 'arbre.txt', apk: b = 'appli.apk' } = {}) => projet.executer('scripts/licences-android.mjs', '--arbre', a, '--apk', b, '--travail', 'travail', '--cache', 'cache'),
   };
 }

@@ -41,14 +41,14 @@ const niveaux = (build: BuildResolu) => Object.fromEntries(controlerCompatibilit
 it.each<[string, number, [number, number, number, number][]]>([
   ['t-motor-m0802-27000kv', 1.78, [[1, 8, 146.6, 24]]],
   ['t-motor-m0803-22000kv', 2.47, [[1, 11, 282.55, 37.14], [1, 11, 235.33, 38.35], [1, 11, 336.02, 41.99], [1, 11, 341.73, 43.1]]],
-  ['t-motor-f1404-2900kv', 9.34, [[4, 11, 2712.06, 54.37], [5, 11, 3474.39, 70.82]]],
-  ['t-motor-f1408-ii-2800kv', 14.9, [[4, 11, 3796.61, 77.78]]],
-  ['t-motor-f1408-ii-3950kv', 14.95, [[3, 11, 4398.4, 145.29], [3, 11, 3518.97, 96.22], [4, 11, 5454.63, 144.26]]],
+  ['t-motor-f1404-2900kv', 9.34, [[4, 11, 2712.06, 54.37], [5, 11, 3474.39, 70.82], [4, 11, 2127.92, 40.14], [5, 11, 3099.34, 54.29], [6, 11, 3692.46, 67.3]]],
+  ['t-motor-f1408-ii-2800kv', 14.9, [[4, 11, 3796.61, 77.78], [4, 11, 2741.53, 54.55], [5, 11, 3925.25, 75.93], [6, 11, 5121.11, 96.03]]],
+  ['t-motor-f1408-ii-3950kv', 14.95, [[3, 11, 4398.4, 145.29], [3, 11, 3518.97, 96.22], [4, 11, 5454.63, 144.26], [4, 11, 4120.54, 102.95]]],
   ['t-motor-pacer-p1604-2850kv', 11.6, [[6, 5, 1770, 39]]],
   ['t-motor-pacer-p1604-3800kv', 11.6, [[4, 5, 1480.4, 41.6]]],
   ['t-motor-its-1604-5-3650kv', 13.8, [[4, 10, 2897, 73]]],
-  ['t-motor-pacer-p1804-2400kv', 13.78, [[6, 5, 1652.8, 38.2]]],
-  ['t-motor-pacer-p1804-3400kv', 14.3, [[4, 4, 1271.6, 43]]],
+  ['t-motor-pacer-p1804-2400kv', 13.78, [[6, 5, 1652.8, 38.2], [6, 5, 1364.1, 39.1]]],
+  ['t-motor-pacer-p1804-3400kv', 14.3, [[4, 4, 1271.6, 43], [4, 5, 1297.4, 49]]],
 ])('%s a les mesures publiées', (nom, poids_g, attendus) => {
   const essais = moteur(nom).caracteristiques.poussee ?? [];
   expect(moteur(nom).poids_g).toBe(poids_g);
@@ -64,14 +64,14 @@ it.each<[string, number, [number, number, number, number][]]>([
 it.each<[string, string[], number | null, number | null, number]>([
   ['t-motor-m0802-27000kv', ['1S 1.2x1.9x3'], 5.65, null, 1],
   ['t-motor-m0803-22000kv', ['1S 1.22x2x3', '1S 1.22x2x4', '1S 1.4x0.6x3', '1S 1.4x0.6x4'], 5.46, null, 1],
-  ['t-motor-f1404-2900kv', ['4S 3.5x2x3', '5S 3.5x2x3'], null, null, 6],
-  ['t-motor-f1408-ii-2800kv', ['4S 3.5x2x3'], null, 12, 6],
-  ['t-motor-f1408-ii-3950kv', ['3S 3.5x3x3', '3S 3.5x2x3', '4S 3.5x2x3'], null, 12, 4],
+  ['t-motor-f1404-2900kv', ['4S 3.5x2x3', '5S 3.5x2x3', '4S 3x2.1x3', '5S 3x2.1x3', '6S 3x2.1x3'], null, null, 6],
+  ['t-motor-f1408-ii-2800kv', ['4S 3.5x2x3', '4S 3x2.1x3', '5S 3x2.1x3', '6S 3x2.1x3'], null, 12, 6],
+  ['t-motor-f1408-ii-3950kv', ['3S 3.5x3x3', '3S 3.5x2x3', '4S 3.5x2x3', '4S 3x2.1x3'], null, 12, 4],
   ['t-motor-pacer-p1604-2850kv', ['6S 3.5x2x3'], 15.8, 9, 6],
   ['t-motor-pacer-p1604-3800kv', ['4S 3.5x2x3'], 16.8, 9, 4],
   ['t-motor-its-1604-5-3650kv', ['4S 3.5x2.5x3'], 19, 12, 4],
-  ['t-motor-pacer-p1804-2400kv', ['6S 3.5x3x3'], 16, null, 6],
-  ['t-motor-pacer-p1804-3400kv', ['4S 3.5x3x3'], null, null, 4],
+  ['t-motor-pacer-p1804-2400kv', ['6S 3.5x3x3', '6S 3x3x5'], 16, null, 6],
+  ['t-motor-pacer-p1804-3400kv', ['4S 3.5x3x3', '4S 3x3x5'], null, null, 4],
 ])('%s : hélices des essais, courant, entraxe et S publiés', (nom, essais, courant, entraxe, sMax) => {
   const c = moteur(nom).caracteristiques;
   expect((c.poussee ?? []).map(({ s, helice: h }) => `${s}S ${h.diametre_po}x${h.pas_po}x${h.pales}`)).toEqual(essais);
@@ -142,11 +142,12 @@ it.each(['t-motor-f1404-2900kv', 't-motor-f1408-ii-2800kv', 't-motor-f1408-ii-39
 );
 
 it.each([
-  ['t-motor-m0802-27000kv', 10], // points à 10 et 20 % : rendement imprimé impossible
-  ['t-motor-m0802-27000kv', 20],
-  ['t-motor-pacer-p1804-3400kv', 60], // rendement imprimé différent de poussée ÷ puissance
-])('%s : le point à %i %% reste absent', (nom, gaz) => {
-  const points = (moteur(nom).caracteristiques.poussee ?? []).flatMap((e) => e.points);
+  ['t-motor-m0802-27000kv', 10, 1.2], // points à 10 et 20 % : rendement imprimé impossible
+  ['t-motor-m0802-27000kv', 20, 1.2],
+  ['t-motor-pacer-p1804-3400kv', 60, 3.5], // rendement imprimé différent de poussée ÷ puissance
+])('%s : le point à %i %% reste absent, hélice de %s pouces', (nom, gaz, diametre) => {
+  const points = (moteur(nom).caracteristiques.poussee ?? []).filter((e) => e.helice.diametre_po === diametre).flatMap((e) => e.points);
+  expect(points.map((p) => p.gaz_pct)).toContain(100);
   expect(points.map((p) => p.gaz_pct)).not.toContain(gaz);
 });
 

@@ -224,9 +224,11 @@ export const COURANT_PRUDENT = {
 } as const;
 
 /**
- * Moteur sans essai utilisable : plus grand diamètre d'hélice, compris, pour lequel le courant de sa fiche suffit à
- * dire « ok », selon sa plus grande taille annoncée (PO, 2026-12-26, BUG-023) [P]. Le courant monte avec le cube du
- * diamètre : 6 % de plus en demande 19 %, ce que couvre la marge de l'ESC. Whoops : plus grandes tailles vendues.
+ * Plus grand diamètre d'hélice, compris, pour lequel un courant pris sur la fiche du moteur peut donner un « ok », selon
+ * sa plus grande taille annoncée (PO, 2026-12-26, BUG-023) [P]. Un essai retenu avec une hélice plus grande relève la
+ * limite jusqu'à son diamètre, sans marge ; un essai plus petit ne la baisse pas (PO, 2026-12-27, BUG-039).
+ * Le courant monte avec le cube du diamètre : 6 % de plus en demande 19 %, ce que couvre la marge de l'ESC. Whoops :
+ * plus grandes tailles vendues.
  * Une taille ajoutée au catalogue doit avoir sa valeur ici : un test le vérifie.
  */
 export const DIAMETRE_MAX_PAR_TAILLE_PO: Readonly<Partial<Record<string, number>>> = {

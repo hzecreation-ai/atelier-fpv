@@ -22,9 +22,9 @@ const LI_ION = LOT.filter((p) => p.caracteristiques.chimie === 'li_ion');
 
 // Relues sur les pages : poids, éléments, capacité, taux continu (absent : non publié comme tel), type.
 const VALEURS = [
-  ['tattu-r-line-v5-6s-2200-150c', 346, 6, 2200, 150, 'lipo'],
+  ['tattu-r-line-v5-6s-2200', 346, 6, 2200, undefined, 'lipo'],
   ['tattu-r-line-6s-2200-95c', 321, 6, 2200, 95, 'lipo'],
-  ['tattu-r-line-v5-5s-2200-150c', 295, 5, 2200, 150, 'lipo'],
+  ['tattu-r-line-v5-5s-2200', 295, 5, 2200, undefined, 'lipo'],
   ['tattu-r-line-5s-2200-95c', 282, 5, 2200, 95, 'lipo'],
   ['geprc-storm2-0-6s-2200', 350, 6, 2200, undefined, 'lipo'],
   ['geprc-storm-6s-3300', 445, 6, 3300, undefined, 'lipo'],
@@ -33,7 +33,7 @@ const VALEURS = [
   ['cnhl-black-6s-2000-100c', 346, 6, 2000, 100, 'lipo'],
   ['cnhl-black-6s-2200-40c', 372, 6, 2200, 40, 'lipo'],
   ['cnhl-g-plus-6s-2200-70c', 349, 6, 2200, 70, 'lipo'],
-  ['cnhl-pizza-6s-2200-120c', 315, 6, 2200, 120, 'lipo'],
+  ['cnhl-pizza-6s-2200', 315, 6, 2200, undefined, 'lipo'],
   ['cnhl-g-plus-6s-3000-70c', 461, 6, 3000, 70, 'lipo'],
   ['cnhl-lightning-6s-lihv-3200-120c', 390, 6, 3200, 120, 'lihv'],
   ['cnhl-long-range-6s-li-ion-5000', 432, 6, 5000, undefined, 'li_ion'],
@@ -41,7 +41,7 @@ const VALEURS = [
   ['dogcom-6s-li-ion-4000-10c', 490, 6, 4000, 10, 'li_ion'],
   ['dogcom-6s-li-ion-8000', 870, 6, 8000, undefined, 'li_ion'],
   ['dogcom-6s-li-ion-10000', 910, 6, 10000, undefined, 'li_ion'],
-  ['iflight-fullsend-6s-3300-95c', 442, 6, 3300, 95, 'lipo'],
+  ['iflight-fullsend-6s-3300', 442, 6, 3300, undefined, 'lipo'],
   ['iflight-fullsend-6s-li-ion-4000', 430, 6, 4000, undefined, 'li_ion'],
   ['iflight-fullsend-6s-li-ion-5000', 436, 6, 5000, undefined, 'li_ion'],
   ['iflight-fullsend-6s-li-ion-8000', 840, 6, 8000, undefined, 'li_ion'],
@@ -54,7 +54,7 @@ const VALEURS = [
 
 /** Taille écrite sur la page. Les autres nomment leur voisine. */
 const TAILLE_ECRITE = `
-  tattu-r-line-v5-6s-2200-150c tattu-r-line-6s-2200-95c tattu-r-line-v5-5s-2200-150c tattu-r-line-5s-2200-95c
+  tattu-r-line-v5-6s-2200 tattu-r-line-6s-2200-95c tattu-r-line-v5-5s-2200 tattu-r-line-5s-2200-95c
   geprc-storm-6s-3300 geprc-storm-6s-li-ion-4000 geprc-storm-6s-li-ion-8000 cnhl-black-6s-2000-100c
   cnhl-black-6s-2200-40c cnhl-g-plus-6s-2200-70c dogcom-6s-li-ion-8000 dogcom-6s-li-ion-10000 auline-vtc6-6s-li-ion-3000
 `.trim().split(/\s+/).map((id) => `batterie-${id}`);
@@ -113,6 +113,25 @@ it('énergie plausible pour le type : 95 à 190 Wh/kg en lipo et LiHV, 170 à 30
     return !(wh_par_kg >= PLAGE[chimie!][0]! && wh_par_kg <= PLAGE[chimie!][1]!);
   });
   expect(horsPlage.map((p) => p.id)).toEqual([]);
+});
+
+// Décision du 2026-12-27 : ces 11 Li-ion restent au catalogue sans taux, donc jamais « ok » en décharge.
+it('11 Li-ion sur 12 sans taux : décharge « non vérifié », taux demandé, avec chaque moteur du catalogue ; la Dogcom 4000 s’arrête à 40 A', () => {
+  const sansTaux = LI_ION.filter((p) => p.caracteristiques.c === undefined);
+  expect(LI_ION.filter((p) => !sansTaux.includes(p)).map((p) => p.id)).toEqual(['batterie-dogcom-6s-li-ion-4000-10c']);
+  expect(sansTaux).toHaveLength(11);
+  const decharge = (batterie: Batterie, moteur: object) => controlerCompatibilite(poser(poser(buildCompatible(), 'moteur', moteur), 'batterie', batterie)).find((c) => c.controle === 'decharge')!;
+  // Le premier demande si peu de courant que n'importe quel taux saisi donnerait « ok ».
+  const moteurs = [{ ...pieces.find((p) => p.categorie === 'moteur')!, caracteristiques: { courant_max_a: 1 } }, ...pieces.filter((p) => p.categorie === 'moteur')];
+  for (const batterie of sansTaux) {
+    for (const moteur of moteurs) {
+      const { niveau, manquants } = decharge(batterie, moteur);
+      expect([batterie.id, moteur.id, niveau, manquants.some((m) => m.role === 'batterie' && m.donnee === 'c')]).toEqual([batterie.id, moteur.id, 'non_verifie', true]);
+    }
+  }
+  const dogcom = LI_ION.find((p) => p.caracteristiques.c === 10)!;
+  const niveauA = (courant_max_a: number) => decharge(dogcom, { id: 'm', categorie: 'moteur', nom: 'm', classes: ['7po'], caracteristiques: { courant_max_a } }).niveau;
+  expect([niveauA(10), niveauA(10.1)]).toEqual(['ok', 'orange']);
 });
 
 /** Quad de 7 pouces inventé : le catalogue n'a pas encore ces pièces. 1 300 KV, 40 A au plus par moteur, ESC 4-12S. */

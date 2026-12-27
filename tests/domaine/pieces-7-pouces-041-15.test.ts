@@ -244,7 +244,7 @@ it('repère KV en 6S : 13 moteurs « ok », 13 orange, 4 rouges', () => {
 describe('quads complets de 7 pouces', () => {
   const OK = { helice: 'ok', entraxe_moteur: 'ok', entraxe_pile: 'ok', esc: 'ok', elements: 'ok', kv: 'ok', camera: 'ok', decharge: 'ok' };
   const F90 = ['chassis-geprc-mark4-7', 'moteur-t-motor-f90-2806-5-1300kv', 'helice-hqprop-durable-7x4x3', 'esc-geprc-taker-h60-bls-60a-4-en-1',
-    'fc-geprc-gep-f722-hd-v2', 'batterie-tattu-r-line-v5-6s-2200-150c', 'camera-foxeer-micro-toothless-3', 'vtx-geprc-maten-5-8g-2-5w', 'recepteur-geprc-elrs-nano'];
+    'fc-geprc-gep-f722-hd-v2', 'batterie-tattu-r-line-v5-6s-2200', 'camera-foxeer-micro-toothless-3', 'vtx-geprc-maten-5-8g-2-5w', 'recepteur-geprc-elrs-nano'];
   const V2808 = ['chassis-iflight-aos-7-v5', 'moteur-t-motor-velox-v2808-1300kv', 'helice-gemfan-flash-7040-3', 'esc-iflight-blitz-e55s-4-en-1',
     'fc-iflight-borg-f7', 'batterie-dogcom-6s-li-ion-4000-10c', 'vtx-dji-o4-air-unit-pro', 'recepteur-iflight-elrs-nano'];
   const EM2807 = ['chassis-deepspace-roc-7', 'moteur-geprc-em2807-1350kv', 'helice-gemfan-hurricane-7050-3', 'esc-speedybee-bls-60a-30x30-4-en-1',

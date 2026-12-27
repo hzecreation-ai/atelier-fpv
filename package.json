@@ -18,6 +18,7 @@
     "licences:verifier": "node scripts/licences.mjs verifier",
     "licences:android": "node scripts/licences-android.mjs",
     "licences:publication": "node scripts/licences.mjs publication",
+    "android:construire": "node scripts/construire-android.mjs",
     "apk:chemins": "node scripts/chemins-apk.mjs",
     "doctor": "npx --yes expo-doctor",
     "verifier": "npm run typecheck && npm run lint && npm test && npm run doctor"

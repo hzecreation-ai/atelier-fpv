@@ -17,7 +17,7 @@ const deCategorie = <C extends 'moteur' | 'helice'>(categorie: C) => pieces.filt
 const remarquee = (build: BuildResolu) => (controlerKv(build).complements ?? []).some(({ cle }) => cle === REMARQUE.cle);
 const avec = (diametre_po: unknown, moteur?: string[]) => avecTailles(buildCompatible({ helice: { diametre_po } }), { moteur });
 
-/** Seuil de chaque taille, en pouces : 0,6 × 1,4, 1,8, 2,1, 2,6, 3,1, 3,7 et 5,3. */
+/** Seuil de chaque taille, en pouces : 0,6 × 1,4, 1,8, 2,1, 2,6, 3,1, 3,7, 5,3 et 7,4. */
 const SEUILS: [string, number][] = [['65mm', 0.84], ['75mm', 1.08], ['2po', 1.26], ['2.5po', 1.56], ['3po', 1.86], ['3.5po', 2.22], ['5po', 3.18], ['7po', 4.44]];
 
 it.each(SEUILS)('moteur %s : rien à %f pouces pile, remarque un centième en dessous', (taille, seuil) => {
