@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non (données ; le filtre « 7 pouces » vient du 041-16) — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-14a, 041-12, 041-13, 041-16 (taille `7po`). Branche : `feature/041-15-7-pouces`
-- Statut : **en revue** (2026-12-27) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), un point à trancher (SE 2807) — **Non vérifié sur appareil**
 
 ## But
 Rendre possible un build complet de 7 pouces. Règles : fiches 041, 041-6, 041-8, 041-12 et 041-14, `docs/catalogue.md`.
@@ -36,13 +36,13 @@ Poids en grammes, hélice en pouces, entraxes en millimètres.
 | [Pilotix Rocky 7 SE](https://www.rotorama.com/product/pilotix-frame-pilotix-rocky-7-se) | 240 | 7 max | 19 | 30,5 | micro | – | « Maximum propeller size: 7" » ; « Weight: 240 g » ; « Stack mounting holes: 30,5 × 30,5 mm M3 » ; « Motor mounting holes: 19 mm M3 » ; « Supported camera width: 19 mm Micro, space for DJI O4 Pro as well » |
 | [Rotorama Buddy 7](https://www.rotorama.com/product/rotorama-buddy-7) | 158 | 7 max | absent | 20 et 30,5 | absent | `poids_avec_tpu` | « Maximum propeller size: 7" » ; « Weight: 158g » ; « The frame weight including 3D prints is 158 grams. » ; « Mounting holes for stack: 20x20mm M3, 30,5x30,5mm M3 » ; « Camera size: Mini (depending on 3D-printed accessories) » |
 | [TBS Source One V6 7 DC](https://www.rotorama.com/product/tbs-source-one-v6-7-dc) | 173 | 7 | 16 et 19 | 30,5 et 20 | absent | – | « TBS Source One V6 is a 7" FPV frame » ; « Weight: 173g » ; « Mounting holes for stack: M3 30,5x30,5mm / 20x20mm » ; « Mounting holes for motors: 16/19mm M3 » |
-| [GEPRC MOZ7 V2](https://geprc.com/product/gep-moz7-v2-frame/) | 270 | 7,5 max | 16 et 19 | 30,5, 25,5 et 20 | 20mm | – | « The GEP-MOZ7 V2 is a 7.5-inch long-range frame » ; « It also supports 8-inch propellers » ; « Weight: 270g ± 5g » ; « FC Mounting Holes: 30.5×30.5mm（M3) , 25.5×25.5mm (M2) , 20x20mm (M3) » ; « Motor Mounting Holes: 16x16mm / 19x19mm (M3) » ; « Lens Mounting Holes: 20mm (M2) » |
+| [GEPRC MOZ7 V2](https://geprc.com/product/gep-moz7-v2-frame/) | 270 | 8 max | 16 et 19 | 30,5, 25,5 et 20 | 20mm | – | « The GEP-MOZ7 V2 is a 7.5-inch long-range frame » ; « It also supports 8-inch propellers » ; « Weight: 270g ± 5g » ; « FC Mounting Holes: 30.5×30.5mm（M3) , 25.5×25.5mm (M2) , 20x20mm (M3) » ; « Motor Mounting Holes: 16x16mm / 19x19mm (M3) » ; « Lens Mounting Holes: 20mm (M2) » |
 | [iFlight Chimera7 ECO](https://shop.iflight.com/Chimera7-ECO-Frame-kit-Pro2079) | 357 | 7,5 max | 16 et 19 | 30,5 | absent | – | « A super-efficient iFlight 7.5inch Long-Range bird » ; « Flight Stack Mounting: 30.5x30.5mm /φ3mm » ; « VTX Mounting: 30.5*30.5 φ3mm / 25*25 φ1.6mm / 20*20 φ2mm » ; « Motor Mounting: 16x16mm / 19*19mm φ3mm » ; « Weight: 357g » |
 | [iFlight Chimera7 Pro V2 O4](https://shop.iflight.com/Chimera7-O4-Frame-Kit-Pro2286) | 355 | 7,5 max | 16 et 19 | 30,5 | absent | – | « Product Name：Chimera7 Pro V2 O4 Frame Kit » ; « optimal 7.5" prop performance » ; « Flight Stack Mounting: 30*30/Φ3mm » ; « VTX Mounting: 30.5*30.5 φ3mm / 25*25 φ1.6mm / 20*20 φ2mm » ; « Motor Mounting: 16x16mm / 19*19mm Φ3mm » ; « Weight: 355g±5g » |
 | [iFlight TITAN X7](https://shop.iflight.com/TITAN-X7-Frame-Pro4103) | 378 | 7,5 max | 19 | 20 et 30,5 | absent | – | « The TITAN X7 is a 7.5-inch Deadcat long-range frame » ; « Motor Mounting: 19*19/Φ3mm (4-hole pattern) » ; « Flight Stack Mounting: 20*20/Φ3mm; 30.5*30.5/Φ3mm » ; « VTX Mounting: 25.5*25.5/Φ2mm » ; « Weight: 378g±5g » |
 
-- **7 à 7,5 pouces** (ROC 7, LC75 V3, MOZ7) et **7,5 pouces** (MOZ7 V2, Chimera7 ECO, Chimera7 Pro V2 O4, TITAN X7) : classés `7po`, avec 7,5 comme maximum (réponse 2).
-- **MOZ7 V2** : sa page accepte aussi le 8 pouces. Avec 7,5 comme maximum, une hélice de 8 pouces serait signalée à tort. Côté prudent, et la remarque le dit.
+- **7 à 7,5 pouces** (ROC 7, LC75 V3, MOZ7) et **7,5 pouces** (Chimera7 ECO, Chimera7 Pro V2 O4, TITAN X7) : classés `7po`, avec 7,5 comme maximum (réponse 2).
+- **MOZ7 V2** : châssis de 7,5 pouces, classé `7po`. Sa page accepte aussi le 8 pouces : 8 comme maximum (corrigé à la revue).
 - **Taille écrite seulement dans le nom** (SH CineLR 7, Specter 7) : règle « sans taille écrite » du 041, voisin nommé dans la remarque. Hélice absente, donc « non vérifié ».
 - **Entraxe réservé à l'arrière ou au VTX** : pas saisi comme pile (Aura 7, MEGA DC 7, LC75 V3, KD7, LC7).
 - **LC7HD** : « 16x19mm » peut être deux entraxes ou un seul, rectangulaire. Pas saisi.
@@ -147,7 +147,7 @@ Avec une hélice de 7 pouces en 6S : **13 moteurs « ok », 13 orange, 4 rouges*
 - Chaque châssis avec toutes les hélices, tous les moteurs, FC et ESC du catalogue : « ok » seulement si la valeur est sur la page.
 - Chaque moteur sans essai avec les 17 hélices, les 28 batteries de 7 pouces et deux ESC : ESC et décharge jamais « ok » sans courant ni S publiés, ni au-dessus des limites. **Aucun faux « ok ».**
 - Moteurs avec essai, mêmes hélices et batteries, trois ESC : jamais « ok » sous le courant de l'essai le plus doux.
-- Hélice de 7,5 pouces, acceptée par sept châssis du lot : ESC et décharge jamais « ok » avec les 30 moteurs (BUG-023, BUG-039).
+- Hélices de 7,5 pouces, acceptées par sept châssis du lot, et de 8 pouces, par le MOZ7 V2 : ESC et décharge jamais « ok » avec les 30 moteurs (BUG-023, BUG-039).
 
 ### Pièces laissées de côté
 | Pièce | Raison |
@@ -174,7 +174,7 @@ Non lues, plafond de pages atteint : HQProp MacroQuad 7x4.5 et hélices de 7,5 p
 
 ### Réponses du chef de projet (2026-12-27)
 1. **Repère KV en 7 pouces, 6S** : D36 reste tel quel, orange au-dessus de 1 300, rouge au-dessus de 1 600. **En attente du porteur, non bloquant** : lui seul peut l'assouplir. Proposition gardée : « ok » jusqu'à 1 500, orange jusqu'à 1 800, rouge au-delà. Douze des treize oranges passeraient « ok », et trois des quatre rouges passeraient orange.
-2. **Châssis de 7,5 pouces** : classés `7po`, avec 7,5 en hélice maximale. Les quatre sont ajoutés d'après les pages déjà lues.
+2. **Châssis de 7,5 pouces** : classés `7po`, avec 7,5 en hélice maximale (8 pour le MOZ7 V2 depuis la revue). Les quatre sont ajoutés d'après les pages déjà lues.
 3. **LC7HD, « 16x19mm »** : entraxe moteur absent, raison dans la remarque.
 4. **« Max Current (5S) »** : lu en secondes, avec `courant_bref`. Explication dans la partie « Moteurs ».
 5. **Poids d'une hélice de 7 pouces** : 4 à 11 g [P], comme contrôle de saisie. Écrit dans `docs/catalogue.md` et `docs/sources.md`, vérifié par le test du lot.
@@ -198,3 +198,41 @@ Citations du tableau cherchées dans les pages par le script de saisie : toutes 
 - Types et lint sans erreur. Tests du catalogue, du domaine, des textes et des écrans du catalogue, `--maxWorkers=1` : **93 suites, 5 264 tests verts**, après réunion de `develop`. Suite complète, export et `expo-doctor` non lancés.
 - **Contre-épreuves**, annulées ensuite, un test échoue à chaque fois : poids d'hélice faux, entraxe inventé sur le LC7HD, courant inventé sur le Redline.
 - **Non vérifié sur appareil.** Aucune capture. Photos et images des fiches non ouvertes.
+
+## Revue + QA (2026-12-27)
+**Verdict : VERT.** Rien de bloquant. Un point important à trancher (SE 2807), de préférence avant la fusion.
+
+### Important, à trancher
+- **BrotherHobby SE 2807 : « ok » trop facile avec une hélice à grand pas.** Ses 42,2 A sont mesurés avec une HQ 7x3.5x3, la page l'écrit. Sans essai saisi, la règle (BUG-007) garde 42,2 A pour toute hélice de 7 pouces à 3 pales au plus : un ESC de 55 A est « ok » même avec une 7x5.5x3.
+  - Avec l'essai de la page (892 g à 9 A à mi-gaz, 2,54 kg à 42,2 A, 23,7 V), la 7x5x3 et la 7x5.5x3 demanderaient 80 A. Sur les 17 hélices du lot, en 6S : 833 « ok » ESC deviendraient 541, et 102 « ok » décharge deviendraient 76.
+  - **Proposition** : saisir ces deux points. L'arrondi (10 g sur 2 540) pèse moins que l'erreur évitée. Non fait ici : le lot a choisi de ne pas saisir d'essai arrondi.
+  - Les autres moteurs sans essai suivent la même règle, acceptée par le PO, mais leur page ne dit pas avec quelle hélice le courant est mesuré.
+
+### Corrigé pendant la passe
+- **MOZ7 V2 : hélice maximale de 8 pouces**, et non 7,5. GEPRC et HobbyRC écrivent « It also supports 8-inch propellers », sans condition. Le mot « maximum » n'y est pas, mais c'est la plus grande taille annoncée : borne haute, comme pour « 7-7.5 ». Avec une hélice de 8 pouces, ESC, décharge et KV restent « non vérifié ».
+- **Essais** : seuls les points à 100 % étaient figés. Deux chiffres inversés à 60 % des gaz passaient tous les tests, alors que ces points servent au temps de vol. Test ajouté sur les totaux de chaque essai, calculés depuis les pages.
+- Test de l'hélice de 7,5 pouces étendu à 8 pouces.
+- `docs/sources.md` : les seuils du repère KV ne sont pas « à revoir par le PO » ; D36 est une décision du porteur.
+
+### Vérifié
+- **Valeurs** : script écrit pour la revue, sans reprendre celui du développeur, sur le texte tiré du HTML : 452 contrôles, aucun écart de donnée. Pages des châssis et des moteurs lues aussi à l'œil. Identifiants et noms sans doublon ; chaque lien correspond à une page copiée.
+- **Autres châssis « 7,5 max »** : ROC 7 « Maximum propeller size: 7.5inch » ; LC75 V3 et MOZ7 « 7-7.5 » ; Chimera7 ECO, Chimera7 Pro V2 O4 et TITAN X7, 7,5 seulement. Aucun ne cite 8 pouces : 7,5 gardé.
+- **Essais T-Motor** : 79 points, tension × courant à moins de 4 % de la puissance imprimée, rendement imprimé retrouvé. Le refus de l'essai GF 7042 du F90 1500KV est justifié : tours par minute identiques à ceux du 1300KV.
+- **« (5S) »** : SPEEDX2 960 ÷ 40 et 1 200 ÷ 50 = 24,0 V ; Supernova 960 ÷ 40 = 24,0 V et 960 ÷ 40,2 = 23,9 V. Cinq éléments pleins ne dépassent pas 21 V : ce sont bien des secondes.
+- **Limite de 8 g/W : acceptée.** Maximum calculé : 7,63 à 30 %, 7,03 à 35 %, 6,08 à 40 %, 5,68 à 45 % : ni la valeur ni les 40 % ne peuvent baisser nettement. Une erreur d'un facteur 3 ou 10 est toujours vue. Un facteur 2 échappe à 6 points sur 15 sous 40 % (V2808) ; le nouveau test sur les totaux les couvre.
+- **Faux « ok »** : 30 moteurs, 17 hélices, 4S à 6S, ESC de 30 à 80 A, batteries dont le C est publié. Hélices de 7,5 et 8 pouces : zéro « ok » en ESC, décharge et KV. Li-ion : zéro « ok » en décharge. V2808 1950KV, mesuré en 5S : jamais « ok » en 6S. Seul cas retenu : le SE 2807.
+- `src/domaine` et `batterie.json` identiques à `develop` ; données seulement ajoutées. Repère KV inchangé.
+- **Trois quads** : poids, poussée/poids et temps de vol calme retrouvés.
+
+### Mineur, à accepter
+- **EM2810 1350KV** : 1 240 W ÷ 61 A = 20,3 V, bas pour de la 6S. Le courant est peut-être trop haut, donc du côté prudent.
+- **VYRO 2807** : 78,44 A, bien plus que les autres 2807 (40 à 47 A), mais cohérent avec sa puissance. Côté prudent aussi.
+
+### Contre-épreuves
+Huit données faussées : sept détectées, la huitième (chiffres inversés à 60 %) seulement depuis le test ajouté. Toutes annulées.
+
+### Résultats
+Types et lint sans erreur. Catalogue : 4 suites, 299 tests. Domaine : 78 suites, 4 729 tests. Écrans du catalogue : 11 suites, 233 tests. Tous verts, `--maxWorkers=1`.
+
+### Non vérifié
+**Non vérifié sur appareil.** Suite complète, `expo-doctor` et export non lancés, sur consigne : la CI les fera. Pages en ligne non rouvertes : copies du 2026-12-27 seulement. Valeurs [P] à relire par un pilote expérimenté.
