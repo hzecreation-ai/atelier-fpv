@@ -2,7 +2,8 @@
  * Licences des parties natives Android (ticket 054b). Node seul, à lancer à la racine du projet après un build :
  *   npm run licences:android -- --arbre <fichier> --apk <fichier> --travail <dossier> [--cache <dossier>]
  *
- * - `--arbre` : sortie de `gradlew app:dependencies --configuration releaseRuntimeClasspath` ;
+ * - `--arbre` et `--apk` : écrits ensemble par `npm run android:construire`. L'empreinte gardée à côté de l'arbre est
+ *   contrôlée d'abord ; aucune option ne permet de s'en passer (ticket 063) ;
  * - `--travail` : dossier hors du dépôt où sont gardés les POM et les textes téléchargés (seul moment où le réseau sert) ;
  * - `--cache` : cache Gradle, par défaut celui du profil utilisateur. Lu seulement.
  *
@@ -16,6 +17,7 @@ import { basename, resolve, toNamespacedPath } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 
+import { erreurDuLien } from './lien-apk.mjs';
 import { aUneMention, comparer, nettoyer, normaliser, parNom, reconnaitre } from './licences-textes.mjs';
 
 const RESULTAT = 'src/licences/licences-android.json';
@@ -498,6 +500,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (!options.arbre || !options.apk || !options.travail) {
     console.error('Attendu : --arbre <fichier> --apk <fichier> --travail <dossier> [--cache <dossier>]');
     process.exit(2);
+  }
+  const erreurDeLien = erreurDuLien(options.arbre, options.apk);
+  if (erreurDeLien) {
+    console.error(`Licences Android : relevé refusé.\n- ${erreurDeLien}`);
+    process.exit(1);
   }
   const { erreurs, resultat, releve, nombre } = await relever(options);
   if (erreurs.length > 0) {

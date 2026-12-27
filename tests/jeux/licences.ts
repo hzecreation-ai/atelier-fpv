@@ -125,7 +125,7 @@ export function creerProjet({ windows = false } = {}) {
     ],
   });
   mkdirSync(`${racine}/src/licences`, { recursive: true });
-  for (const nom of ['licences', 'licences-android', 'licences-textes']) cpSync(`${process.cwd()}/scripts/${nom}.mjs`, `${racine}/scripts/${nom}.mjs`);
+  for (const nom of ['licences', 'licences-android', 'licences-textes', 'lien-apk', 'construire-android']) cpSync(`${process.cwd()}/scripts/${nom}.mjs`, `${racine}/scripts/${nom}.mjs`);
   exporter();
 
   const executer = (...options: string[]) => {

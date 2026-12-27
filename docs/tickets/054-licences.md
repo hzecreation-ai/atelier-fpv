@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b terminé**, revue + QA verte, fusionné dans `develop`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26. Reste un nom de licence à changer (PO, 2026-12-27), et l'avis juridique avant toute diffusion.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b terminé**, revue + QA verte, fusionné dans `develop`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26. Nom « Apache 2.0 avec exception LLVM » (PO, 2026-12-27) : changé, revue + QA verte, affichage à vérifier à 320 en police × 2. Reste l'avis juridique avant toute diffusion.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -126,9 +126,13 @@ Sur l'appareil : Plus, « À propos », « Licences », puis le groupe « Partie
 | Boost 1.0, zlib, IJG, dtoa, Unlicense, SQLite Blessing | gardés : noms d'usage, non traduits, et le texte complet est sur la page |
 
 Reste à faire, par un développeur (quelques lignes, sans relevé à refaire) :
-- [ ] `src/licences/index.ts` : le nom de `Apache-2.0 WITH LLVM-exception`. `licences-android.json` ne change pas.
-- [ ] `src/licences/licences.test.ts` : les deux attentes qui citent « Apache 2.0 LLVM ».
-- [ ] Ligne Hermes, la plus longue : le nom passe à la ligne sans être coupé, à 320 avec la police × 2.
+- [x] `src/licences/index.ts` : le nom de `Apache-2.0 WITH LLVM-exception`. `licences-android.json` ne change pas.
+- [x] `src/licences/licences.test.ts` : les deux attentes qui citent « Apache 2.0 LLVM ».
+- [ ] Ligne Hermes, la plus longue : le nom passe à la ligne sans être coupé, à 320 avec la police × 2. **À vérifier** : non regardé à l'écran (2026-12-27). Lu dans le code : ni la ligne de la liste ni la page du texte ne limitent le nombre de lignes.
+
+Fait le 2026-12-27, branche `fix/054-nom-llvm`. **Non vérifié sur appareil.**
+
+**Revue + QA (2026-12-27) : vert**, sur a5cab5a. Le nom est celui du PO, l'ancien n'est plus dans le code, `licences-android.json` n'a pas changé. Types, lint et tests des licences réussis. **Non vérifié** : la ligne Hermes à 320 en police × 2 ; la case reste ouverte. Aucune limite de lignes dans le code de la liste, mais aucun test ne regarde cette ligne.
 
 **Constat, sans changement demandé** : dans la ligne Hermes, cinq codes repris n'ont pas de nom de licence dans `scripts/licences-android-complements.json` (LLVM System Interface Library, ConvertUTF, MD5, Python, Dragonbox). La ligne de résumé ne les nomme donc pas ; leur texte est bien sur la page. Accepté : le résumé aide à s'y retrouver, c'est le texte qui compte.
 
