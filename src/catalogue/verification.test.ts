@@ -85,12 +85,12 @@ describe('catalogue livré avec l’appli', () => {
   });
 
   // Sans le code, le pilote ne saurait pas pourquoi le courant manque et recopierait le chiffre de la page.
-  it('explique chaque courant continu absent d’un ESC', () => {
-    const muets = schemaFichierCatalogue
-      .parse(FICHIERS_CATALOGUE.esc)
-      .pieces.filter(
+  it('explique chaque courant continu absent d’un ESC, seul ou intégré', () => {
+    const muets = [FICHIERS_CATALOGUE.esc, FICHIERS_CATALOGUE.fc]
+      .flatMap((fichier) => schemaFichierCatalogue.parse(fichier).pieces)
+      .filter(
         (p) =>
-          p.categorie === 'esc' &&
+          (p.categorie === 'esc' || (p.categorie === 'fc' && p.caracteristiques.roles_integres?.includes('esc'))) &&
           p.caracteristiques.courant_continu_a === undefined &&
           !p.source.reserves?.includes('courant_esc_ambigu'),
       );
@@ -112,6 +112,24 @@ describe('catalogue livré avec l’appli', () => {
           !PAR_MOTEUR_ECRIT.includes(id) && (courant_a < 30 || courant_a > 80 || a_par_g > 8),
       ),
     ).toEqual([]);
+  });
+
+  // BUG-011 : sur une carte, « 20A continuous » peut être un total. « Par moteur » doit être écrit sur la page.
+  it('n’a de courant sur une carte avec ESC intégré que si la page écrit « par moteur », ou reste à relire', () => {
+    // Page lue, « par moteur » écrit : ajouter ici l'identifiant.
+    const PAR_MOTEUR_ECRIT: string[] = [];
+    // Saisies avant la règle, page pas encore relue : cette liste ne peut que raccourcir.
+    const A_RELIRE = [
+      'fc-speedybee-f405-aio-40a', 'fc-speedybee-f405-aio-v2-35a', 'fc-speedybee-f405-aio-v2-40a', 'fc-speedybee-f745-aio-35a',
+      'fc-foxeer-reaper-aio-v4-f745-35a', 'fc-foxeer-reaper-aio-v3-f745-45a',
+      'fc-flycolor-raptor-aio-f7-45a-hd', 'fc-flycolor-raptor-mini-stack-f7-60a', 'fc-happymodel-crazyg473-v1-0',
+      'fc-hdzero-aio5', 'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', 'fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs',
+      'fc-betafpv-matrix-1s-4in1',
+    ];
+    const avecCourant = schemaFichierCatalogue
+      .parse(FICHIERS_CATALOGUE.fc)
+      .pieces.filter((p) => p.categorie === 'fc' && p.caracteristiques.courant_continu_a !== undefined);
+    expect(avecCourant.map((p) => p.id).sort()).toEqual([...PAR_MOTEUR_ECRIT, ...A_RELIRE].sort());
   });
 
   // Une pièce livrée ne se supprime plus : la même saisie sous deux identifiants doit être vue avant.

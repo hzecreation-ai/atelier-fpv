@@ -78,8 +78,8 @@ describe('quads 3,5 pouces complets du catalogue', () => {
     expect(niveaux({ ...FREESTYLE_6S, lignes })).toEqual(TOUT_OK);
   });
 
-  it('cinewhoop AIO : seule la batterie est un peu juste (68 A pour 79,6 A, soit 85 %)', () => {
-    expect(niveaux(CINEWHOOP_AIO)).toEqual({ ...TOUT_OK, decharge: 'non_verifie' }); // orange avant le palier du ticket 062
+  it('cinewhoop AIO : ESC non vérifié, « 45A » sans « par moteur » (BUG-011) ; batterie un peu juste (68 A pour 79,6 A, soit 85 %)', () => {
+    expect(niveaux(CINEWHOOP_AIO)).toEqual({ ...TOUT_OK, esc: 'non_verifie', decharge: 'non_verifie' }); // orange avant le palier du ticket 062
     const decharge = controlerCompatibilite(CINEWHOOP_AIO).find((r) => r.controle === 'decharge');
     expect(decharge?.message).toMatchObject({ cle: 'cal.decharge.proche', parametres: { batterie_a: 68, moteurs_a: 79.6 } });
   });
@@ -130,10 +130,10 @@ describe('BUG-008 : exemples du PO', () => {
     });
   });
 
-  it('build complet, AIO de 35 A et batterie du catalogue', () => {
+  it('build complet, ESC de 35 A et batterie du catalogue', () => {
     const build = buildDuCatalogue('E3 1404 6000KV 4S', [
       'chassis-iflight-aos-3-5-v5-1', 'moteur-emax-e3-1404-6000kv', T3_5X2_5X3,
-      'fc-geprc-taker-f722-aio-35a-32bit', 'batterie-tattu-r-line-4s-650-95c',
+      'esc-hakrc-bls-35a-4-en-1', 'fc-axisflying-argus-mini-f7', 'batterie-tattu-r-line-4s-650-95c',
     ]);
     expect(niveaux(build).esc).toBe('non_verifie');
   });

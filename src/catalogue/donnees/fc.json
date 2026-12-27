@@ -503,12 +503,13 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 35
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-taker-f722-35a-32bit-aio/",
+        "remarque": "Courant de l’ESC : « Continuous Current: 35A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -523,12 +524,13 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 45
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-taker-f722-45a-32bit-aio/",
+        "remarque": "Courant de l’ESC : « Continuous Current: 45A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -543,12 +545,13 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 45
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-gep-f722-45a-aio/",
+        "remarque": "Courant de l’ESC : « Continuous current: 45A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -563,12 +566,13 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 45
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/gep-taker-g4-45a-aio/",
+        "remarque": "Courant de l’ESC : « Continuous Current：45A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -583,13 +587,13 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 55
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/BLITZ-Whoop-F7-AIO-Pro1927",
-        "remarque": "Courant annoncé « 55A, peak value 65A (10 seconds) ».",
+        "remarque": "Courant de l’ESC : « Output current: 55A, peak value 65A (10 seconds) » ; ni « continu » ni « par moteur » ne sont écrits : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -645,12 +649,13 @@
         "s_min": 4,
         "s_max": 6,
         "entraxe_mm": [20, 20],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 40
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/argus-40a-f745-aio-stack-4-6s",
+        "remarque": "Courant de l’ESC : « ESC Current: 40A continuous » ; « Continuous Current: 40A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1011,13 +1016,13 @@
         "s_min": 1,
         "s_max": 1,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "recepteur"],
-        "courant_continu_a": 12
+        "roles_integres": ["esc", "recepteur"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-G4-1S-AIO-Pro2392",
-        "remarque": "Poids annoncé à ± 0,5 g.",
+        "remarque": "Poids annoncé à ± 0,5 g. Courant de l’ESC : « Continuous Current: 12A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1032,14 +1037,13 @@
         "s_min": 1,
         "s_max": 1,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "vtx", "recepteur"],
-        "courant_continu_a": 5
+        "roles_integres": ["esc", "vtx", "recepteur"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/BLITZ-F411-1S-5A-Whoop-AIO-Board-with-Built-in-Receiver-Pro1726",
-        "remarque": "Poids avec câble, VTX et antenne VTX.",
-        "reserves": ["poids_avec_antenne"],
+        "remarque": "Poids avec câble, VTX et antenne VTX. Courant de l’ESC : « Current: 5A continuous and peak 6A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu", "poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1054,13 +1058,13 @@
         "s_min": 2,
         "s_max": 4,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "recepteur"],
-        "courant_continu_a": 20
+        "roles_integres": ["esc", "recepteur"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/",
-        "remarque": "Annoncée pour des quads de 1,6 à 2,2 pouces.",
+        "remarque": "Annoncée pour des quads de 1,6 à 2,2 pouces. Courant de l’ESC : « Continuous Current: 20A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
