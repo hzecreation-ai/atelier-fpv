@@ -51,6 +51,7 @@ const BUILDS = {
   }),
   helicePlusGourmande: buildCompatible({ helice: { pales: 4 }, moteur: { courant_max_a: 40 }, esc: { courant_continu_a: 50 }, batterie: { c: 130 } }),
   heliceTropGrande: avecTailles(buildCompatible({ moteur: { courant_max_a: 40, poussee: undefined } }), { moteur: ['3po', '3.5po'] }),
+  helicePetite: avecTailles(buildCompatible({ helice: { diametre_po: 1.57 } }), { moteur: ['5po'] }),
   moteurSansTaille: buildCompatible({ moteur: { courant_max_a: 40, poussee: undefined } }),
   sansHelice: buildCompatible({ helice: null }),
   helicePasInconnu: buildCompatible({ helice: { diametre_po: 5, pas_po: undefined } }),
@@ -198,6 +199,7 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
     ['cal.kv.non_verifie_plus_petite', /forcent plus sur le moteur\.$/, /^Regarde sur la fiche/],
     ['cal.kv.non_verifie_petit_moteur', /très petit pour cette taille\.$/, /^Regarde sur sa fiche/],
     ['cal.kv.non_verifie_taille_moteur', /peut surchauffer avec ces hélices\.$/, /^Regarde sur sa fiche/],
+    ['cal.kv.helice_petite', /^Ton hélice paraît petite .*sa fixation peut être différente\.$/, /^$/],
     ['cal.kv.ok_plus_grande', /forcent moins sur le moteur\.$/, /^$/],
     ['cal.helice.non_comparable_3d', /servi à mesurer ton moteur\.$/, /^$/],
     ['cal.helice.non_comparable', /servi à mesurer ton moteur\.$/, /^Cherche cette dimension/],
@@ -225,7 +227,7 @@ it('contrôle en attente : seul `cal.camera.non_verifie` est tu, quelles que soi
   }
   // Un futur complément sans valeur serait caché sans bruit : il doit échouer ici.
   expect([...tus]).toEqual(['cal.camera.non_verifie']);
-  expect([...montres]).toEqual(expect.arrayContaining(['cal.entraxe_pile.vtx_different', 'cal.elements.lihv']));
+  expect([...montres]).toEqual(expect.arrayContaining(['cal.entraxe_pile.vtx_different', 'cal.elements.lihv', 'cal.kv.helice_petite']));
 });
 
 describe('textes du product-owner (docs/besoins.md)', () => {
@@ -234,8 +236,8 @@ describe('textes du product-owner (docs/besoins.md)', () => {
   const h3 = [...besoins.matchAll(/`(cal\.esc\.\w+)` « (.*?) »/g)];
   const textes = [...tableaux, ...h3].map(([, cle, texte]) => [cle, texte] as const);
 
-  it('les 24 textes fixés sont tous trouvés', () => {
-    expect(textes).toHaveLength(24);
+  it('les 25 textes fixés sont tous trouvés', () => {
+    expect(textes).toHaveLength(25);
   });
 
   it.each(textes)('%s : repris mot pour mot', (cle, texte) => {
