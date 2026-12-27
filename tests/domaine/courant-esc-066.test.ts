@@ -141,8 +141,8 @@ it('catalogue : jamais « ok », rouge et orange identiques au même courant, co
 });
 
 describe('données', () => {
-  it('22 pièces avec un courant annoncé : 7 ESC et 15 cartes, toutes sans courant continu et avec la réserve', () => {
-    expect([ANNONCES.filter((p) => p.categorie === 'esc').length, ANNONCES.filter((p) => p.categorie === 'fc').length]).toEqual([7, 15]);
+  it('27 pièces avec un courant annoncé : 7 ESC et 20 cartes, toutes sans courant continu et avec la réserve', () => {
+    expect([ANNONCES.filter((p) => p.categorie === 'esc').length, ANNONCES.filter((p) => p.categorie === 'fc').length]).toEqual([7, 20]);
     for (const { id, caracteristiques, source } of ANNONCES) {
       expect([id, caracteristiques.courant_continu_a, source.reserves?.includes('courant_esc_ambigu')]).toEqual([id, undefined, true]);
     }
@@ -169,11 +169,22 @@ describe('données', () => {
     }
   });
 
-  it('cinq cartes sans aucun chiffre relevé : à compléter à leur relecture (BUG-011)', () => {
+  it('deux cartes sans aucun chiffre relevé : page introuvable sur un site lisible (BUG-011)', () => {
     const sans = AVEC_ESC.filter(({ caracteristiques: c }) => c.courant_continu_a === undefined && c.courant_annonce_a === undefined);
     expect(sans.map((p) => p.id).sort()).toEqual([
-      'fc-betafpv-f4-aio-1s-frsky-futaba', 'fc-fractal-engineering-sp8-1s-rev-03', 'fc-happymodel-x12-elrs',
-      'fc-newbeedrone-beebrain-blv5', 'fc-newbeedrone-hummingbird-racespec-v2',
+      'fc-betafpv-f4-aio-1s-frsky-futaba', 'fc-fractal-engineering-sp8-1s-rev-03',
     ]);
+  });
+
+  // [courant continu par moteur prouvé, courant seulement annoncé], d'après les pages relues le 2026-12-27.
+  it.each([
+    ['fc-happymodel-x12-elrs', 12, undefined], ['fc-hdzero-aio5', 5, undefined],
+    ['fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', undefined, 12], ['fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs', undefined, 12],
+    ['fc-betafpv-matrix-1s-4in1', undefined, 12], ['fc-newbeedrone-beebrain-blv5', undefined, 18],
+    ['fc-newbeedrone-hummingbird-racespec-v2', undefined, 18], ['fc-newbeedrone-beebrain-hd-g4', undefined, 20],
+  ])('BUG-011, %s : %s A prouvés, %s A annoncés, source lue citée', (id, continu, annonce) => {
+    const { caracteristiques: c, source } = AVEC_ESC.find((p) => p.id === id)!;
+    expect([c.courant_continu_a, c.courant_annonce_a]).toEqual([continu, annonce]);
+    expect(source.urls_complementaires).toHaveLength(1);
   });
 });

@@ -141,7 +141,7 @@ const gtsV3 = (nom: string) => {
   return p;
 };
 
-/** Build 1S avec une hélice de 1,57 x 3,5 x 3 et une carte de 12 A. */
+/** Build 1S avec une hélice de 1,57 x 3,5 x 3 et une carte annoncée à 12 A. */
 function whoop(nom: string): BuildResolu {
   const pieces = [gtsV3(nom), ...['helice-gemfan-1635-3', 'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', 'batterie-dogcom-1s-300-75c'].map((id) => chargerCatalogue().pieceParId(id)!)];
   return { id: 'gts', nom: 'gts', lignes: pieces.map((piece) => ({ role: piece.categorie, quantite: 1, piece }) as LigneBuild) };

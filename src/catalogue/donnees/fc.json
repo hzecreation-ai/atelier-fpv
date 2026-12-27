@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.28",
+  "versionCatalogue": "2026.12.29",
   "pieces": [
     {
       "id": "fc-speedybee-f405-v4-30x30",
@@ -815,13 +815,15 @@
         "s_min": 1,
         "s_max": 2,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "vtx", "recepteur"]
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_continu_a": 12
       },
       "source": {
         "type": "boutique",
         "url": "https://webleedfpv.com/products/happymodel-x12-elrs-aio-flight-controller",
-        "remarque": "Poids approximatif. Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
-        "reserves": ["courant_esc_ambigu", "poids_approche"],
+        "urls_complementaires": ["https://www.happymodel.cn/index.php/2022/04/05/x12-aio-5-in-1-flight-controller-built-in-12a-esc-and-openvtx/"],
+        "remarque": "Poids approximatif. Courant de l’ESC lu chez le fabricant : « Built-in 12A(each) Blheli_S 4in1 ESC » ; « Current: 12A continuous peak 15A (3 seconds) ». Rotorama écrit 12 A dans son texte et 5 A dans son tableau : le fabricant l’emporte.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -836,12 +838,14 @@
         "s_min": 1,
         "s_max": 1,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "vtx", "recepteur"]
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_annonce_a": 18
       },
       "source": {
         "type": "fabricant",
         "url": "https://newbeedrone.com/products/hummingbird-whoop-racespec-v2-aio-flight-controller-expresslrselrs-2-4g-with-25-400mw-vtx",
-        "remarque": "Poids avec antennes et connecteur de batterie. Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "urls_complementaires": ["https://www.rotorama.com/product/hummingbird-racespec-v2-elrs"],
+        "remarque": "Poids avec antennes et connecteur de batterie. Courant de l’ESC lu chez Rotorama, sur la fiche du drone monté avec cette carte (« Board: HummingBird Whoop RaceSpec V2 ») : « ESC: 18A Bluejay Z-H-40 » ; ni « continu » ni « par moteur » ne sont écrits : non rempli. Page d’origine non relue.",
         "reserves": ["courant_esc_ambigu", "poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
@@ -857,12 +861,14 @@
         "s_min": 1,
         "s_max": 2,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "vtx", "recepteur"]
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_annonce_a": 18
       },
       "source": {
         "type": "fabricant",
         "url": "https://newbeedrone.com/products/newbeedrone-beebrain-blv5-aio-flight-controller-expresslrselrs-2-4g-1",
-        "remarque": "Courant de l’ESC publié sans préciser s’il est continu : non rempli.",
+        "urls_complementaires": ["https://www.rotorama.com/product/newbeedrone-beebrain-blv5-aio"],
+        "remarque": "Courant de l’ESC lu chez Rotorama : « 18A ESCs with Bluejay firmware » ; « Regulator current: 18A » ; ni « continu » ni « par moteur » ne sont écrits : non rempli. Page d’origine non relue.",
         "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
@@ -884,7 +890,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://newbeedrone.com/products/newbeedrone-beebrain-hd-g4-flight-controller-expresslrselrs2-4g",
-        "remarque": "Poids avec antenne et XT30. Courant contradictoire sur la page (15 et 20 A) : non rempli.",
+        "urls_complementaires": ["https://www.rotorama.com/product/newbeedrone-beebrain-hd-g4-aio-s-elrs"],
+        "remarque": "Poids avec antenne et XT30. Courant contradictoire sur la page (15 et 20 A) : non rempli. Rotorama écrit « Continuous current: 20A » ; « par moteur » n’est pas écrit. Page d’origine non relue.",
         "reserves": ["courant_esc_ambigu", "poids_avec_antenne"],
         "verifie_le": "2026-12-25"
       }
@@ -906,7 +913,8 @@
       "source": {
         "type": "boutique",
         "url": "https://webleedfpv.com/products/hdzero-aio5",
-        "remarque": "Poids sans connecteurs moteur (6,3 g avec).",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/hdzero-aio5-255mm"],
+        "remarque": "Poids sans connecteurs moteur (6,3 g avec). Courant de l’ESC lu chez HobbyRC : « Built-in 5A(each) BLHeli_S 4-in-1 ESC » ; « HV Current: 5A continuous peak 6A (3 seconds) ». Page d’origine non relue.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -922,11 +930,14 @@
         "s_max": 1,
         "entraxe_mm": [26, 26],
         "roles_integres": ["esc", "vtx", "recepteur"],
-        "courant_continu_a": 12
+        "courant_annonce_a": 12
       },
       "source": {
         "type": "boutique",
         "url": "https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-no-plugs",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/betafpv-matrix-1s-5in1-brushless-aio-v2"],
+        "remarque": "Courant de l’ESC lu chez HobbyRC : « Continuous current: 12A » ; « par moteur » n’est pas écrit : non rempli. Page d’origine non relue.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -942,12 +953,14 @@
         "s_max": 1,
         "entraxe_mm": [26, 26],
         "roles_integres": ["esc", "vtx", "recepteur"],
-        "courant_continu_a": 12
+        "courant_annonce_a": 12
       },
       "source": {
         "type": "boutique",
         "url": "https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-plugs",
-        "remarque": "Poids annoncé à ± 0,1 g.",
+        "urls_complementaires": ["https://www.hobbyrc.co.uk/betafpv-matrix-1s-5in1-brushless-aio-v2"],
+        "remarque": "Poids annoncé à ± 0,1 g. Courant de l’ESC lu chez HobbyRC : « Continuous current: 12A » ; « par moteur » n’est pas écrit : non rempli. Page d’origine non relue.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -963,12 +976,14 @@
         "s_max": 1,
         "entraxe_mm": [25.5, 25.5],
         "roles_integres": ["esc", "recepteur"],
-        "courant_continu_a": 12
+        "courant_annonce_a": 12
       },
       "source": {
         "type": "boutique",
         "url": "https://webleedfpv.com/products/matrix-1s-brushless-flight-controller-4in1",
-        "remarque": "Poids sans connecteur de batterie (4,6 g avec), à ± 0,1 g.",
+        "urls_complementaires": ["https://www.rotorama.com/product/betafpv-matrix-1s-g4-4v1-v1"],
+        "remarque": "Poids sans connecteur de batterie (4,6 g avec), à ± 0,1 g. Courant de l’ESC lu chez Rotorama : « The integrated 4in1 ESCs can handle current up to 12 A » ; ni « continu » ni « par moteur » ne sont écrits : non rempli. Page d’origine non relue.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
