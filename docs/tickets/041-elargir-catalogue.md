@@ -56,7 +56,7 @@ Départ : 447 pièces avec le 007 et le 008. L'ordre part des lacunes, puis des 
 
 Total : environ 510 pièces, soit un catalogue d'environ 950. Les moteurs passent tard : c'est la catégorie la mieux fournie, et chaque tableau de poussée se relit point par point.
 
-**En parallèle** : jamais deux lots sur la même catégorie, donc le même fichier. Au départ, 041-1, 041-2, 041-3 et 041-4 peuvent tourner ensemble. 041-5 attend 041-1 et le BUG-011 (courant des ESC existants) ; 041-9 attend 041-8 ; 041-10 attend 041-3, 041-6 et 041-7. Le 039 (moteurs) ne tourne pas en même temps que 041-8 ou 041-9.
+**En parallèle** : jamais deux lots sur la même catégorie, donc le même fichier. Au départ, 041-1, 041-2, 041-3 et 041-4 peuvent tourner ensemble. 041-5 attendait 041-1 et le BUG-011 (courant des ESC existants), terminés le 2026-12-27 ; 041-9 attend 041-8 ; 041-10 attend 041-3, 041-6 et 041-7. Le 039 (moteurs) ne tourne pas en même temps que 041-8 ou 041-9.
 
 ## Nouvelles tailles de quad, ensuite
 Pour chaque taille, un lot « règles » passe **avant** les données : sinon l'appli proposerait des pièces qu'elle calcule mal.

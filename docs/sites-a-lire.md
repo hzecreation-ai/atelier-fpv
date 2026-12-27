@@ -53,7 +53,7 @@ Dans chaque tableau, l'ordre des lignes est l'ordre conseillé.
 | GEPRC | geprc.com | oui | Storm2.0 6S 2200 ; Li-ion, attendu |
 | iFlight | shop.iflight.com | oui | Li-ion, attendu |
 | Zeee | zeeebattery.com | oui | 6S 2200 et au-dessus |
-| Unmanned Tech, FPV24 | www.unmannedtechshop.co.uk, www.fpv24.com | oui | GNB 6S 2200, Auline, autres marques ; Li-ion, attendu |
+| FPV24 | www.fpv24.com | oui | GNB 6S 2200, Auline, autres marques ; Li-ion, attendu |
 
 Pour une Li-ion : le type doit être écrit. Le courant continu **du pack** n'est saisi que s'il est écrit ; sinon, il reste absent (décision du 2026-12-27, `docs/catalogue.md`). Ne jamais les prendre de la fiche de la cellule.
 
@@ -62,7 +62,8 @@ Pour les quatre 6S 2200 et la Black 6S 2000, chercher d'abord les copies de page
 ## Précautions par site
 - **Délais demandés** : 10 s sur genstattu.com, speedybee.com et rotorvillage.ca. Ailleurs, 3 s au moins.
 - **iFlight** : la page de recherche est interdite par ses règles.
-- **CNHL et Unmanned Tech** ont refusé un jour, puis répondu normalement au 041-7. **GEPRC** a été en panne (erreur 520). Un nouveau refus arrête la lecture pour le lot.
+- **CNHL** a refusé un jour, puis répondu normalement au 041-7. **GEPRC** a été en panne (erreur 520). Un nouveau refus arrête la lecture pour le lot.
+- **CNHL et Zeee** : au 041-7, leur `robots.txt` posait déjà aux agents la condition d'identification des sites « Ne pas lire » ci-dessous. Le relire avant toute page ; si elle y est encore, ne pas lire et le dire au chef de projet.
 - **Images** : vérifier aussi le `robots.txt` de leur hébergeur. Celui de SpeedyBee l'interdit.
 
 ## Sites exclus
@@ -75,6 +76,13 @@ Pour les quatre 6S 2200 et la Black 6S 2000, chercher d'abord les copies de page
 | Flyfish RC, ovonicshop.com, drone-fpv-racer.com, hyperlite.fr, FrSky | `robots.txt` contraire |
 | GetFPV, RaceDayQuads, Rotor Riot, Lumenier, Diatone, HGLRC, Rush, aos-rc.com, akktek.com, flyingtech.co.uk, n-factory.de, DefianceRC, FPV Faster, fpvracing.ch | ont refusé ou renvoyé une vérification anti-robot |
 
-**Pas dans les tableaux, par prudence** : Pyrodrone, NewBeeDrone, weBLEEDfpv et Sub250 ont refusé au 006 ou au 008, puis répondu au 041-10 ; Rotor Village a été jugé interdit au 041-2, puis lu au 041-3. À n'utiliser qu'en dernier recours, après une nouvelle lecture de leur `robots.txt`.
+### Ne pas lire (2026-12-27)
+| Site | Raison |
+|---|---|
+| weBLEEDfpv (webleedfpv.com), NewBeeDrone (newbeedrone.com), Pyrodrone (pyrodrone.com), Unmanned Tech (www.unmannedtechshop.co.uk) | leur `robots.txt` laisse les pages ouvertes, mais demande aux agents de s'identifier par un moyen que nous n'avons pas (« using the integration's required identity and authentication mechanisms ») |
+
+Chercher leurs pièces chez le fabricant, HobbyRC ou Rotorama. Si une page reste introuvable : règle « carte introuvable » du [BUG-011](tickets/BUG-011-courant-esc-existants.md).
+
+**Pas dans les tableaux, par prudence** : Sub250 a refusé au 006 ou au 008, puis répondu au 041-10 ; Rotor Village a été jugé interdit au 041-2, puis lu au 041-3. À n'utiliser qu'en dernier recours, après une nouvelle lecture de leur `robots.txt`.
 
 Leurs pièces déjà au catalogue y restent. Une pièce d'une marque exclue peut venir d'une boutique qui accepte la lecture.

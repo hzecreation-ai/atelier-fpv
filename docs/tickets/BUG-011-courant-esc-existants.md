@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
 - Gravité : à confirmer en fin de relecture ; 16 courants ne suivaient pas la règle (2 ESC, 14 cartes). Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : **en revue** (2026-12-27) pour les 10 dernières cartes : 8 trouvées ailleurs, 2 introuvables, qui restent sans courant. Les deux premières parties sont fusionnées dans `develop` avec le 066 — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-27), revue + QA verte des trois parties. Les deux premières sont fusionnées dans `develop` avec le 066 ; la troisième (10 dernières cartes) est à fusionner. Deux cartes introuvables restent sans courant ni chiffre — **Non vérifié sur appareil**
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -316,4 +316,47 @@ Même méthode que les deux premières parties, sur les 10 cartes.
 ### Pour la revue
 - À relire en priorité : la X12, seule carte qui gagne des « ok ».
 - Sur l'appareil : fiche d'une Matrix 1S (réserve maintenant affichée) et build 1S avec cette carte (« non vérifié » pour l'ESC).
-- **À trancher, hors de ce ticket** : `docs/sites-a-lire.md` conseille encore Unmanned Tech pour le 041-16, sans parler de la condition de son `robots.txt`. Proposition : le ranger avec weBLEEDfpv et Pyrodrone.
+- **À trancher, hors de ce ticket** : `docs/sites-a-lire.md` conseille encore Unmanned Tech pour le 041-16, sans parler de la condition de son `robots.txt`. Proposition : le ranger avec weBLEEDfpv et Pyrodrone. **Fait à la revue.**
+
+## Revue + QA, troisième partie (2026-12-27)
+
+**Verdict : vert.** Aucun défaut bloquant ou important, aucune donnée corrigée. **Non vérifié sur appareil.**
+
+### Cartes, relues dans les copies des pages
+- **X12 ELRS, 12 A gardés.** La page du fabricant couvre toutes les versions de la X12, ELRS comprise, avec un seul ESC : « 12A(each) » et « 12A continuous peak 15A (3 seconds) ». HobbyRC, sur la page de la seule version ELRS, écrit les deux mêmes phrases. Poids (5,1 g) et entraxe identiques au catalogue.
+- **Le 5 A de Rotorama est une erreur de son tableau, pas une autre carte** : même processeur, même cible, même firmware d'ESC (`Z_H_30_REV16_7`), même capteur (470). Son titre dit « 12A », son texte « up to 12A », pour des moteurs 1202 à 1106. Pas de doute sérieux.
+- **HDZero AIO5, 5 A gardés** : « 5A(each) » et « 5A continuous peak 6A » chez HobbyRC ; 5,7 et 6,3 g comme au catalogue. Rotorama écrit aussi 5 A.
+- **Matrix 1S, les trois** : bonne version (5IN1 II à 3,76 et 4,1 g ; 4IN1 à 3,6 g). « Par moteur » absent, pointe de 18 A à part : 12 A annoncés, juste.
+- **BLV5 et HD G4** : 18 et 20 A, les plus hauts hors pointe ; poids identiques.
+- **HummingBird RaceSpec V2, 18 A gardés pour l'alerte** : la fiche du drone nomme la carte exacte, et son ESC, son VTX et sa tension vont avec. La remarque dit d'où vient le chiffre. S'il était trop haut, une alerte manquerait, comme avant ; un « ok » est impossible.
+- Les 12 citations sont dans le HTML, mot pour mot ; les 8 adresses ajoutées sont celles des pages lues. Réserves justes.
+- **Limite** : images non lues, pages d'origine non relues.
+
+### Effet, règle réécrite pour la revue
+Les 10 cartes × tous les moteurs × toutes les hélices × chaque S de la carte (une batterie par S), sans filtre de taille : **720 538 montages, 0 écart, 0 alerte perdue, 0 « ok » sans preuve.** Le courant demandé par le moteur vient du calcul de l'appli ; la preuve de chaque carte vient des copies, pas des données.
+- Seuls « ok » : X12 (2 499, nouveaux) et AIO5 (77, inchangés). Les Matrix en perdent 1 558 chacune, devenus « non vérifié ».
+- Hors des 10 cartes, `fc.json` est identique à `develop` ; sur les 10, seuls le courant et la source changent. Version 2026.12.29 dans les neuf fichiers.
+
+### Contre-épreuve
+| Donnée faussée | Résultat |
+|---|---|
+| Matrix à souder : 12 A mis en continu | 4 échecs |
+| HummingBird : 16 A annoncés au lieu de 18 | 2 échecs |
+| X12 : 15 A (la pointe) en continu | 1 échec |
+
+Tout est annulé, `fc.json` identique au commit du développeur.
+
+### Tests
+- Types et lint sans erreur.
+- Domaine 81 suites, 4 870 tests ; catalogue, ses écrans et sauvegarde du courant des ESC 26 suites, 655 tests : tous verts.
+- Suite complète, `expo-doctor` et export non lancés : laissés à la CI.
+
+### Corrigé dans la passe
+- `docs/sites-a-lire.md` : weBLEEDfpv, NewBeeDrone, Pyrodrone et Unmanned Tech passent dans « Ne pas lire », avec la raison.
+- `docs/reprise.md`, `docs/decoupage.md`, fiches 041 et 066 : BUG-011 terminé, le 041-5 ne l'attend plus.
+
+### Fermeture
+Il ne reste que la F4 AIO 1S FrSky/Futaba et la SP8 1S Rev-03, sans courant ni chiffre : le contrôle reste « non vérifié », rien de faux ne peut en sortir. Ticket fermé (décision du chef de projet, 2026-12-27).
+
+### À trancher (chef de projet), non bloquant
+**CNHL et Zeee** : d'après la fiche [041-7](041-7-batteries.md), leur `robots.txt` posait la même condition d'identification. Ils restent conseillés dans `docs/sites-a-lire.md`, avec un avertissement. Proposition : les ranger aussi dans « Ne pas lire » si une nouvelle lecture du `robots.txt` le confirme.
