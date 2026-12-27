@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1, CAL-5
 - Dépend de : 041-16 (fusionné)
-- Statut : **prêt** (règle et liste fixées par le PO, 2026-12-27). **Avant la publication publique.**
+- Statut : **en revue** (2026-12-27), **Non vérifié sur appareil**. Règle et liste fixées par le PO le 2026-12-27. **Avant la publication publique.**
 
 ## But
 Au 041-16, le taux des Tattu R-Line V5 2200 a été retiré : la page dit 150C sans « continu », et la GEPRC Storm2.0 presque identique donne 150C comme un maximum. Le même doute existe pour des batteries saisies avant cette règle. Un « ok » en décharge peut y être faux.
@@ -102,14 +102,76 @@ Remplace la ligne « **Lipo et LiHV** » sous « Taux C annoncé sans « continu
 > | Taux C annoncé sans « continu », lipo et LiHV | absent si une jumelle (même S, capacité et taux, poids à 5 % près) le donne comme maximum, ou même gamme | [P] | choix du projet, comparaison des fiches du catalogue | 064 | non |
 
 ## Critères
-- [ ] Les 13 pages relues, ou notées illisibles ; phrases du taux recopiées ici.
-- [ ] Règle dans `docs/catalogue.md` et `docs/sources.md`, appliquée de la même façon aux anciennes et aux nouvelles batteries.
-- [ ] Les 24 taux ci-dessus retirés, sauf page relue qui lève le doute. Chacun a sa raison dans la remarque ; seuls `c`, `nom` et `remarque` changent, plus `verifie_le` pour une page relue.
-- [ ] Test de la règle 2 sur tout le catalogue : aucune batterie avec `c` n'a de jumelle « maximum », sauf une liste nominative de pages qui écrivent « continu » (5 ci-dessus, plus les CNHL gardées).
-- [ ] Test : les batteries retirées donnent « non vérifié » en décharge et demandent `c`.
-- [ ] Nombre d'« ok », de « non vérifié » et d'**alertes orange** en décharge, avant et après.
-- [ ] Batterie déjà utilisée par un pilote : son build affiche « non vérifié », rien n'est perdu.
-- [ ] Identifiants inchangés.
+- [x] Les 13 pages relues, ou notées illisibles ; phrases du taux recopiées ici.
+- [x] Règle dans `docs/catalogue.md` et `docs/sources.md`, appliquée de la même façon aux anciennes et aux nouvelles batteries.
+- [x] Les 24 taux ci-dessus (25 dans la liste, voir « Réalisation ») retirés, sauf page relue qui lève le doute. Chacun a sa raison dans la remarque ; seuls `c`, `nom` et `remarque` changent, plus `verifie_le` pour une page relue.
+- [x] Test de la règle 2 sur tout le catalogue : aucune batterie avec `c` n'a de jumelle « maximum », sauf une liste nominative de pages qui écrivent « continu » (5 ci-dessus, plus les CNHL gardées).
+- [x] Test : les batteries retirées donnent « non vérifié » en décharge et demandent `c`.
+- [x] Nombre d'« ok », de « non vérifié » et d'**alertes orange** en décharge, avant et après.
+- [x] Batterie déjà utilisée par un pilote : son build affiche « non vérifié », rien n'est perdu.
+- [x] Identifiants inchangés.
+
+## Réalisation (2026-12-27)
+**25 taux retirés, 5 CNHL gardées.** Taux saisis : 220 → **195**, sur 264 batteries. Seuls `c`, `nom` et `remarque` changent, plus `verifie_le` pour les 13 pages relues ; identifiants et `versionCatalogue` inchangés.
+
+**Écart avec la décision** : le titre annonce 24 taux et 196 restants, mais la liste en nomme 25 (Tattu V5 10, V3 3, BosLipo 5, iFlight 4, Auline 2, CNHL Pizza 1). La liste a été suivie ; seul le compte est à corriger.
+
+### Les 13 pages
+Toutes lues, aucune illisible. Poids, S et capacité inchangés.
+
+| Page | Phrase du taux | Résultat |
+|---|---|---|
+| CNHL Ultra Black 6S 1050, 1400 et 1550 | « Discharge Rate: 150C Continual / 300C Burst » | gardé |
+| CNHL MiniStar 6S 1300 et 1500 | « Discharge Rate: 120C Continual / 240C Burst » | gardé |
+| iFlight Fullsend 6S 1050 | « Discharge rate: 150C » ; « 150C discharge capability » | retiré |
+| iFlight Fullsend 6S 1550 | « Discharge rate: 150C » ; « high burst power », sans chiffre | retiré |
+| iFlight Fullsend 4S 850 | « C-Rating: 95c » ; « High 95C discharge rating » | retiré |
+| iFlight Fullsend 4S 870 | « C-Rating: 150c » ; « 150C discharge rate » | retiré |
+| Tattu R-Line V5 4S 1300 et 6S 1050 | « Discharge Rate (C): 150C » | retiré |
+| Tattu R-Line V5 6S 1400 | « Discharge Rate (C): 150C » ; « Max Burst discharge Rate (C): / » | retiré |
+| Tattu R-Line V5 6S 1800 | « Discharge Rate (C): 150C » | retiré |
+
+**À relire par le PO, gamme V5** : rien ne lève le doute à la lettre, donc taux retirés, mais deux textes s'en approchent.
+- **6S 1400** : la fiche a un champ « Max Burst discharge Rate (C) » à part, **vide** (« / »). Le vendeur distingue donc les deux notions, sans donner de pointe.
+- **Les quatre pages** : « Highly consistent and continuous power output ». « Continuous » qualifie la puissance, pas les 150C.
+
+Textes recopiés d'une autre batterie : la 4S 1300 décrit une « 850mAh 3S », la 6S 1400 une « 1500mAh ». Les fiches techniques sont justes.
+
+### Décharge avant et après
+Toutes les batteries avec chaque moteur qui accepte leur S et chaque hélice, si les trois ont une taille en commun : 834 373 combinaisons.
+
+| Niveau | Avant | Après |
+|---|---|---|
+| ok | 257 746 | 190 450 |
+| non vérifié | 436 294 | 529 422 |
+| alerte orange | 140 333 | 114 501 |
+
+Les 25 batteries (154 475 combinaisons) sont toutes en « non vérifié » : 67 296 « ok » et **25 832 oranges** disparaissent, 61 347 ne changent pas. Les oranges perdues touchent surtout les R-Line V5 4S 850 (4 324) et 6S 850 (3 664), la V3 6S 1050 et l'Auline 6S 1050 (3 737 chacune) : voir le point ouvert 1.
+
+### Effet pour un pilote
+- **Build enregistré** : il garde sa batterie et affiche « Non vérifié » pour son courant. Un taux entré par le pilote reste, et sert au contrôle.
+- **Quad déjà construit** : il garde la copie de la pièce, avec l'ancien nom et l'ancien taux (règle des instantanés, `docs/architecture.md`). Sa fiche n'affiche pas de contrôle de décharge.
+
+### Accès aux sites
+`curl`, `catalogue-reader/1.0 (automated AI assistant)`. `robots.txt` des trois sites lus d'abord : pages de produits permises, bloc des robots d'IA de genstattu.com compris. 13 pages, toutes en 200 ; 11 s d'attente entre deux pages, 21 s sur iFlight. Aucun refus, ni image ni PDF. L'invitation du `robots.txt` de CNHL à faire installer un fichier de shop.com est ignorée, comme au 041-7.
+
+### Fichiers
+`src/catalogue/donnees/batterie.json` ; `tests/domaine/catalogue-taux-continu-064.test.ts` et `tests/ui/taux-continu-064.test.tsx` (nouveaux) ; `docs/catalogue.md`, `docs/sources.md`, `docs/tests.md`, cette fiche.
+
+Tests adaptés, car leur batterie a perdu son taux :
+- `catalogue-batteries-041-7` : cinq marques de plus sans taux ;
+- `catalogue-builds-3-5-pouces` : décharge « non vérifié » avec la R-Line V5 6S 1050, tout « ok » avec la CNHL Ultra Black 6S 1050 ;
+- `helice-trop-grande` (écran) : CNHL Black V2 4S 1500 130C à la place de la R-Line V5 4S 1300, même courant annoncé (195 A).
+
+### Comment tester
+1. `npx jest tests/domaine/catalogue-taux-continu-064.test.ts tests/ui/taux-continu-064.test.tsx`
+2. Catalogue, « r-line v5 » : noms sans « 150C », taux « Donnée manquante ».
+3. Un build avec la R-Line V5 6S 1400 : « Courant de la batterie » en « Non vérifié ».
+
+### Résultats
+- Types et lint sans erreur. `--maxWorkers=1` : catalogue et domaine **82 suites, 4 894 tests verts** ; écrans du catalogue et écrans qui utilisent ces batteries **17 suites, 390 tests verts**. Suite complète, export et `expo-doctor` non lancés.
+- **Contre-épreuves**, annulées ensuite, au moins un test échoue à chaque fois : 150C remis sur la R-Line V5 6S 1400 (jumelle), 150C remis sur la BosLipo P7 4S 1300 (gamme), GEPRC Storm 4S 1300 rapprochée du poids de la Zeee 4S 1300 (ancien taux devenu douteux).
+- **Non vérifié sur appareil** : noms sans taux, « Donnée manquante » et « Non vérifié ». Pas de capture. Photos et notices des pages non ouvertes.
 
 ## Points ouverts (hors de ce ticket)
 1. **Des alertes orange disparaissent aussi.** Exemple : R-Line V5 4S 850, 127,5 A annoncés pour 160 A demandés. L'orange devient « non vérifié », alors que même le maximum ne suffit pas. Proposition : un ticket pour garder le maximum publié à part et afficher l'orange quand il est déjà insuffisant, jamais « ok ». Il servirait aussi aux GEPRC Storm. **À faire avant la publication publique.**

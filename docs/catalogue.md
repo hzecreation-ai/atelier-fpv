@@ -80,7 +80,12 @@ Pas de prix : il est saisi par le pilote (D15).
   - C continu publié : le prendre tel quel. S'il s'écarte de plus de 10 % du courant continu publié : champ absent, et le noter.
   - Seulement un maximum bref : champ absent et réserve `decharge_max`.
 - **Taux C annoncé sans « continu »** (« Discharge rate: 95C ») [P] :
-  - **Lipo et LiHV** : saisi, si rien ne le présente comme un maximum (041-7). **Champ absent en cas de doute précis**, par exemple une batterie presque identique qui donne le même chiffre comme maximum (chef de projet, 2026-12-27, 041-16). Dire pourquoi dans la remarque.
+  - **Lipo et LiHV** (PO, 2026-12-27, ticket 064) : saisi, sauf doute précis. **Champ absent** si la page n'écrit pas « continu » et ne donne pas à part une pointe plus haute, **et** si l'un de ces cas est vrai :
+    - **jumelle** : une batterie du catalogue donne le même taux seulement comme maximum, avec même S, même capacité, poids à 5 % près (écart ÷ poids de la plus lourde) et type non contradictoire ;
+    - **même gamme** (marque, gamme, version) et même taux qu'une batterie dont le taux est absent pour un doute précis ; sans nom de gamme, même marque et même taux ;
+    - la page met elle-même le chiffre à distance (« stated », « manufacturer-stated »).
+
+    Dire pourquoi dans la remarque, sans `decharge_max`, et ne pas mettre le taux dans le nom. Vérifier dans les deux sens : une nouvelle batterie « maximum » peut rendre douteux un taux déjà saisi.
   - **Li-ion** : champ absent. La pièce reste au catalogue si son type est écrit, avec « non vérifié » en décharge (même décision). Une plage de croisière conseillée n'est pas un taux.
 - **Hélice de vol 3D** (`profil_3d`, ticket 048) [P] : `true` si la page du fabricant dit que l'hélice est faite pour le vol 3D (elle pousse dans les deux sens). Sinon, pas de champ : `false` est refusé.
   - Ne pas confondre avec une hélice « 3 pales » ou une « D90S » : un « D » ou un « 3 » dans le nom ne suffit pas. Seule exception, décidée par le PO : la Gemfan 513D-3, comme les 353D et 493D, avec une remarque.
