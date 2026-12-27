@@ -170,7 +170,7 @@ Jeu de données : `tests/jeux/atelier.ts` remplit toutes les tables ; toute nouv
 | `tests/i18n/textes-sauvegarde.test.ts` | tickets 031c, 031d et 053 : textes de l'export et de l'import, mot pour mot |
 | `tests/ui/sauvegarde.test.tsx` | ticket 031c, faux téléphone : date notée seulement après « Oui », manques avant le partage, double appui, départ pendant la préparation, échecs, nettoyage au démarrage, version diffusée |
 | `tests/ui/sauvegarde-revue.test.tsx` | revue du 031c : départ pendant un partage encore ouvert, réponse tardive, écran rouvert pendant la préparation, liste des manques quittée, doubles appuis, défilement remis en haut |
-| `tests/ui/import-sauvegarde.test.tsx` | ticket 031d, vraie base et faux téléphone : refus, confirmation, pertes nommées, états de batterie avant et après, mêmes manques, échec sans effet, page fermée pendant l'import, noms piégés, base illisible, notifications ; 053 : photos perdues nommées, place dans la liste, « Tout voir », police × 2, lecture des photos impossible |
+| `tests/ui/import-sauvegarde.test.tsx` | ticket 031d, vraie base et faux téléphone : refus, confirmation, pertes nommées, états de batterie avant et après, mêmes manques, échec sans effet, page fermée pendant l'import, noms piégés, base illisible, notifications ; 053 : photos perdues nommées, place dans la liste, « Tout voir », police × 2, lecture des photos impossible, double appui et écran quitté pendant cette lecture |
 | `tests/sauvegarde/comptes.test.ts` | ticket 031d : nombres du tableau et du bilan, fichier vide |
 | `tests/rappels/autorisation.test.ts` | ticket 031d : notifications accordées, à demander ou bloquées |
 

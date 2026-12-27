@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : oui (une ligne de plus dans une liste existante) — US : SAV-2.
 - Dépend de : 021, 031d.
-- Statut : **en revue** (2026-12-27). **Non vérifié sur appareil.** Fiche prête le 2026-12-27 (textes et règles fixés par le PO). **Priorité basse.** Demandé par le PO le 2026-12-26 (021, « Suite »).
+- Statut : **revue + QA verte** (2026-12-27), à fusionner. **Non vérifié sur appareil.** Fiche prête le 2026-12-27 (textes et règles fixés par le PO). **Priorité basse.** Demandé par le PO le 2026-12-26 (021, « Suite »).
 
 ## But
 Avant un import, dire de quels quads la photo sera perdue. Aujourd'hui, une photo ajoutée ou remplacée depuis la sauvegarde est annoncée par « D'autres changements faits sur ce téléphone » : vrai, mais vague. « Sauvegarder d'abord ce téléphone » protège déjà.
@@ -66,3 +66,28 @@ Import sur un téléphone plein : les anciennes photos partent et celles du fich
 - Même image choisie de nouveau : contenu identique, donc photo pas nommée, mais « D'autres changements… » s'affiche à cause de `modifie_le`. La règle 3 ne vise que les photos nommées.
 
 **À essayer sur l'appareil** : changer une photo après une sauvegarde, puis choisir ce fichier ; police agrandie et TalkBack ; durée de lecture avec plusieurs photos.
+
+## Revue + QA (2026-12-27)
+**Verdict : vert**, sur d02b065. Rien de bloquant ni d'important. **Non vérifié sur appareil.**
+
+### Données perdues sans être annoncées
+- Quad renommé, archivé, pesé, notes, style ou date changés en plus de la photo : « D'autres changements… » reste. Pièce posée, remplacée ou corrigée, historique : comparés dans leurs propres tables, donc annoncés aussi.
+- Photo illisible ou absente ici, photo retirée ici, photo laissée hors du fichier faute de place : conformes aux règles 1, 4 et 5.
+- Un seul cas trouvé où `modifie_le` était l'unique trace : m1.
+
+### Lecture des photos au choix du fichier : acceptable avec 30 photos
+- Photos gardées en base64 le temps de la comparaison seulement, pas dans l'écran. Hypothèse large de 300 ko par photo (1 200 px, qualité 0,6) : environ 12 millions de caractères pour le téléphone, autant pour le fichier. L'export lit déjà les mêmes photos de la même façon.
+- Sur PC, fichier de 30 photos : analyse 46 ms, comparaison 6 ms. La lecture native est asynchrone et se fait photo par photo ; le bouton indique la lecture. Durée et mémoire sur téléphone non mesurées.
+- Double appui et écran quitté pendant la lecture : un seul choix, rien ne s'ouvre, on peut recommencer (test ajouté).
+
+### Point ouvert tranché : même image choisie de nouveau
+« D'autres changements… » s'affiche : gardé. La règle 3 ne vise que les photos nommées, et ignorer `modifie_le` ici pourrait cacher un autre changement. Au pire, une sauvegarde de trop est proposée.
+
+### Mineur
+- **m1** : pièce ajoutée, sauvegarde faite, ajout annulé sur le téléphone, puis photo remplacée. Seule la photo est nommée ; l'import remet la pièce. Avant, « D'autres changements… » le signalait. Accepté : conforme à la règle 3, rien du téléphone n'est perdu (le fichier en a plus), le bloc reste en avertissement et la sauvegarde est proposée.
+
+### Vérifications
+- Critères relus un par un avec leur test ; textes, place, pluriel et clés conformes, aucun texte en dur. Lecteur d'écran et police × 2 : par les tests seulement.
+- Sauvegarde, photos, import et textes : 33 suites, 1 362 tests verts avant l'ajout, puis les quatre fichiers du ticket, 282 verts avec lui. Types et lint verts. Suite complète non lancée dans cette passe.
+- Neuf contre-épreuves, toutes vues puis annulées : autre changement du quad caché, `modifie_le` compté, contenu non comparé, place de la ligne, photos non transmises, échec de lecture non rattrapé, écran quitté, double appui, texte changé.
+- Pas de capture : le rendu web demande une copie à part avec d'autres bibliothèques.
