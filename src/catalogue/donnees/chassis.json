@@ -2482,6 +2482,496 @@
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
+    },
+    {
+      "id": "chassis-geprc-cl30-v3",
+      "categorie": "chassis",
+      "nom": "CL30 V3",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 78,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl30-v3-frame/",
+        "remarque": "Poids annoncé à ± 2 g. Le kit livre deux protections et trois coques : le contenu du poids est incertain.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl30-v2-o3",
+      "categorie": "chassis",
+      "nom": "CL30 V2 O3",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 67.6,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl30-v2-o3-frame/",
+        "remarque": "La page vend le châssis avec ou sans bandeau LED et ne donne qu'un poids, sans dire lequel.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl30",
+      "categorie": "chassis",
+      "nom": "CL30",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 62.6,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [9, 9],
+        "formats_camera": ["nano", "micro"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl30-frame-kits/",
+        "remarque": "Poids annoncé avec protections d’hélices, support de caméra d’action et pièces imprimées. Entraxe de pile non saisi : la page donne 25,5 et 26,5 mm. Caméra annoncée de 14 à 19 mm.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-ct30",
+      "categorie": "chassis",
+      "nom": "CT30",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 103.2,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["micro"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/geprc-gep-ct30-frame/",
+        "remarque": "Poids annoncé avec protections d’hélices, support de caméra d’action et pièces imprimées.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-ct30-o3",
+      "categorie": "chassis",
+      "nom": "CT30 O3",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 101.8,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-ct30-o3-frame/",
+        "remarque": "Poids sans le bandeau LED ; 107,3 g avec lui.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-cr-cinerun-3",
+      "categorie": "chassis",
+      "nom": "CR Cinerun 3\"",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 84,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [9, 9]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cr-cinerun-frame/",
+        "remarque": "Entraxe de pile et caméra non publiés.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-skip-3",
+      "categorie": "chassis",
+      "nom": "SP Skip 3\"",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 16.7,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [9, 9]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-sp-skip-3inch-frame/",
+        "remarque": "Entraxe de pile et caméra non publiés.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl25",
+      "categorie": "chassis",
+      "nom": "CL25",
+      "marque": "GEPRC",
+      "classes": ["2.5po"],
+      "poids_g": 47.8,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl25-frame/",
+        "remarque": "Trous de moteur publiés « 9mm », saisis 9 x 9. Le kit livre aussi un support de caméra « 14*14mm », mais la fiche annonce 19 à 20 mm : nano non saisi.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl25-v2",
+      "categorie": "chassis",
+      "nom": "CL25 V2",
+      "marque": "GEPRC",
+      "classes": ["2.5po"],
+      "poids_g": 70.9,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/cl25-v2-frame/",
+        "remarque": "Poids annoncé à ± 2 g.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-ct25",
+      "categorie": "chassis",
+      "nom": "CT25",
+      "marque": "GEPRC",
+      "classes": ["2.5po"],
+      "poids_g": 87,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-ct-25-frame/",
+        "remarque": "Poids annoncé à ± 5 g.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-ct25-v2",
+      "categorie": "chassis",
+      "nom": "CT25 V2 (Cinebot25 V2)",
+      "marque": "GEPRC",
+      "classes": ["2.5po"],
+      "poids_g": 110,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-ct25-v2-frame-parts/",
+        "remarque": "Poids annoncé à ± 5 g. La page vend le châssis avec ou sans bandeau LED et ne donne qu'un poids, sans dire lequel.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-ds25",
+      "categorie": "chassis",
+      "nom": "DS25 (DarkStar25)",
+      "marque": "GEPRC",
+      "classes": ["2.5po"],
+      "poids_g": 77.2,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-ds25-frame-partsdarkstar25/",
+        "remarque": "Le kit livre deux coques et deux protections de caméra : le contenu du poids est incertain.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-skip-2-5",
+      "categorie": "chassis",
+      "nom": "SP Skip 2.5\"",
+      "marque": "GEPRC",
+      "classes": ["2.5po"],
+      "poids_g": 15.5,
+      "caracteristiques": {
+        "entraxe_moteur_mm": [9, 9]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-sp-skip-2-5inch-frame/",
+        "remarque": "Hélice non saisie : la fiche écrit 1,6 pouce, le nom 2,5 pouces. Entraxe de pile et caméra non publiés.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-ds22",
+      "categorie": "chassis",
+      "nom": "DS22 (DarkStar22)",
+      "marque": "GEPRC",
+      "classes": ["2po"],
+      "poids_g": 50.4,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.2,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-ds22-frame/",
+        "remarque": "Poids annoncé à ± 5 g. Le kit livre deux coques et deux protections de caméra : le contenu du poids est incertain.",
+        "reserves": ["poids_approche"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-cl20",
+      "categorie": "chassis",
+      "nom": "CL20",
+      "marque": "GEPRC",
+      "classes": ["2po"],
+      "poids_g": 53.4,
+      "caracteristiques": {
+        "helice_conseillee_po": 2,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-cl20-frame/",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-ds20",
+      "categorie": "chassis",
+      "nom": "DS20",
+      "marque": "GEPRC",
+      "classes": ["2po"],
+      "poids_g": 26,
+      "caracteristiques": {
+        "helice_conseillee_po": 2,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["micro", "20mm"]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-ds20-frame/",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6].",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-rp-2",
+      "categorie": "chassis",
+      "nom": "RP 2\"",
+      "marque": "GEPRC",
+      "classes": ["2po"],
+      "poids_g": 49.7,
+      "caracteristiques": {
+        "helice_conseillee_po": 2,
+        "entraxe_moteur_mm": [9, 9]
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-rp-2inch-frame/",
+        "remarque": "Trous de moteur publiés « 4 holes 9mm », saisis 9 x 9. Caméra annoncée « DJI FPV », sans largeur : non saisie. Entraxe de pile non publié.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-armattan-tadpole-3",
+      "categorie": "chassis",
+      "nom": "Tadpole 3\"",
+      "marque": "Armattan",
+      "classes": ["3po"],
+      "poids_g": 19.5,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/armattan-tadpole-3-frame",
+        "remarque": "Poids du châssis assemblé. Pile non saisie : la page annonce 16 x 16 mm, mais parle aussi d’une carte de whoop sans donner son entraxe ; 16 mm seul la ferait signaler à tort. Entraxe moteur non publié.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-newbeedrone-cinemah",
+      "categorie": "chassis",
+      "nom": "CinemAh",
+      "marque": "NewBeeDrone",
+      "classes": ["3po"],
+      "poids_g": 68,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [12, 12],
+        "entraxes_pile_mm": [[20, 20]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/newbeedrone-cinemah-frame",
+        "remarque": "Poids sans le support de caméra d’action ; 78 g avec lui et les vis de moteur. 4 trous de moteur sur un diamètre de 12 mm, saisis 12 x 12. Ne reçoit pas l’Air Unit, selon la page. Largeur de caméra non publiée.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-kd-drones-kd30",
+      "categorie": "chassis",
+      "nom": "KD30",
+      "marque": "KD Drones",
+      "classes": ["3po"],
+      "poids_g": 81,
+      "caracteristiques": {
+        "helice_conseillee_po": 3,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/kd-drones-kd30-3-cinewhoop-frame",
+        "remarque": "Caméra annoncée « DJI O3 and Vista », sans largeur : non saisie.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-kd-drones-kd25",
+      "categorie": "chassis",
+      "nom": "KD25",
+      "marque": "KD Drones",
+      "classes": ["2.5po"],
+      "poids_g": 64,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "entraxe_moteur_mm": [9, 9],
+        "autres_entraxes_moteur_mm": [[12, 12]],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/kd-drones-kd25-25-cinewhoop-frame",
+        "remarque": "Caméra annoncée « DJI O3 and Vista », sans largeur : non saisie.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-kd-drones-kd20",
+      "categorie": "chassis",
+      "nom": "KD20",
+      "marque": "KD Drones",
+      "classes": ["2po"],
+      "poids_g": 34,
+      "caracteristiques": {
+        "helice_conseillee_po": 2,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[25.5, 25.5]]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/kd-drones-kd20-2-cinewhoop-frame",
+        "remarque": "Caméra annoncée « DJI O3 », sans largeur : non saisie.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-foxeer-foxwhoop-25",
+      "categorie": "chassis",
+      "nom": "Foxwhoop 25",
+      "marque": "Foxeer",
+      "classes": ["2.5po"],
+      "poids_g": 54,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
+        "formats_camera": ["nano", "micro"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/foxeer-foxwhoop-25-cinewhoop-frame",
+        "remarque": "Trous de moteur publiés « 9mm », saisis 9 x 9. Poids brut annoncé avec toutes les pièces du kit, sans en donner la liste.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-betafpv-pavo20-pro-ii-o4-pro",
+      "categorie": "chassis",
+      "nom": "Pavo20 Pro II, support O4 Pro",
+      "marque": "BETAFPV",
+      "classes": ["2po"],
+      "poids_g": 35.7,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.2,
+        "entraxe_moteur_mm": [9, 9],
+        "entraxes_pile_mm": [[26, 26]],
+        "formats_camera": ["20mm"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/betafpv-pavo20-pro-ii-frame-for-o4-pro",
+        "remarque": "Poids avec le support de l’O4 Air Unit Pro. Trous de moteur publiés « 4× M2 holes, 9mm spacing », saisis 9 x 9.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-sub250-nanofly20",
+      "categorie": "chassis",
+      "nom": "Nanofly20",
+      "marque": "Sub250",
+      "classes": ["2po"],
+      "poids_g": 8.4,
+      "caracteristiques": {
+        "helice_conseillee_po": 2,
+        "entraxe_moteur_mm": [6.6, 6.6],
+        "entraxes_pile_mm": [[25.5, 25.5]],
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/sub250-nanofly20-1s-frame-kit-aquamarine",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Fixation de caméra publiée : 14 x 14 mm.",
+        "verifie_le": "2026-12-27"
+      }
     }
   ]
 }
