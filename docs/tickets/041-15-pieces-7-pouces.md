@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non (données ; le filtre « 7 pouces » vient du 041-16) — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-14a, 041-12, 041-13, 041-16 (taille `7po`). Branche : `feature/041-15-7-pouces`
-- Statut : **revue + QA verte** (2026-12-27), un point à trancher (SE 2807) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), SE 2807 tranché, **fusionné dans `develop`** — **Non vérifié sur appareil**
 
 ## But
 Rendre possible un build complet de 7 pouces. Règles : fiches 041, 041-6, 041-8, 041-12 et 041-14, `docs/catalogue.md`.
@@ -111,7 +111,7 @@ Pales des Gemfan d'après le nom, comme au 041-6. La 7040-3 et la 7042-2 ont un 
 - **XING-E 2809** : iFlight écrit 49,23 A, HobbyRC 42,23 A. Avec 1 147,1 W, seul 49,23 A donne une tension possible en 6S (23,3 V).
 
 ### Essais de poussée
-Neuf tableaux, tous de T-Motor, recopiés sans arrondi :
+Neuf tableaux de T-Motor, recopiés sans arrondi, plus les deux points du SE 2807 saisis après la revue :
 
 | Moteur | Hélice d'essai | Hélice du catalogue | S |
 |---|---|---|---|
@@ -122,7 +122,7 @@ Neuf tableaux, tous de T-Motor, recopiés sans arrondi :
 
 - **Non saisi** : F90 1500KV avec la GF 7042. Ses tours par minute sont ceux du 1300KV à chacun des onze points, alors que la poussée diffère : une des deux colonnes est recopiée.
 - **Non saisis** : essais avec T6143, T7546 et GF 8040, hélices absentes du catalogue.
-- **BrotherHobby SE 2807** : la boutique cite l'essai du fabricant en arrondi (« 2.54kg »). Non saisi.
+- **BrotherHobby SE 2807** : la boutique cite l'essai du fabricant en arrondi (« 2.54kg »). **Saisi** après la revue (voir en bas).
 - iFlight, GEPRC et Axisflying : aucun tableau en texte. Images non ouvertes.
 
 ### Repère KV, renvoyé par le 041-14a
@@ -236,3 +236,8 @@ Types et lint sans erreur. Catalogue : 4 suites, 299 tests. Domaine : 78 suites,
 
 ### Non vérifié
 **Non vérifié sur appareil.** Suite complète, `expo-doctor` et export non lancés, sur consigne : la CI les fera. Pages en ligne non rouvertes : copies du 2026-12-27 seulement. Valeurs [P] à relire par un pilote expérimenté.
+
+### Décision après la revue (chef de projet, sur délégation du porteur, 2026-12-27)
+- **SE 2807** : les deux points d'essai de la page sont saisis (7x3.5x3, 23,7 V : 892 g à 9 A à mi-gaz, 2 540 g à 42,2 A). L'arrondi à 10 g ne change rien aux contrôles ; sans l'essai, l'ESC et la décharge disaient « ok » trop facilement avec une hélice à grand pas.
+- **MOZ7 V2** à 8 pouces et limite de 8 g/W : acceptés.
+- **Repère KV (D36)** : inchangé, question posée au porteur.

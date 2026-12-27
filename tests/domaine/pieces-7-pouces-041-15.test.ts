@@ -146,7 +146,7 @@ describe('valeurs publiées, rien de plus', () => {
     expect(c).toEqual({ kv, entraxe_mm: entraxe ? [entraxe, entraxe] : undefined, courant_max_a: courant ?? undefined, s_min: sMin ?? undefined, s_max: sMax ?? undefined });
     expect([moteur.nom.includes(String(taille)), moteur.nom.includes(`${kv}KV`)]).toEqual([true, true]);
     expect((moteur.source.reserves ?? []).join(' ')).toBe(reserves);
-    expect(poussee !== undefined).toBe(id.startsWith('t-motor-'));
+    expect(poussee !== undefined).toBe(id.startsWith('t-motor-') || id === 'brotherhobby-se-2807-1300kv');
   });
 
   it('le lot est complet, sans pièce de plus', () => {
@@ -191,6 +191,21 @@ it.each([
   const { poussee = [] } = (piece(`moteur-t-motor-${id}`) as PieceCatalogueDe<'moteur'>).caracteristiques;
   const somme = (valeurs: number[]) => Number(valeurs.reduce((total, v) => total + v, 0).toFixed(2));
   expect(poussee.map(({ points }) => [somme(points.map((p) => p.poussee_g)), somme(points.map((p) => p.courant_a))])).toEqual(attendus);
+});
+
+// Deux points seulement, cités par la boutique. Sans eux, ses 42,2 A en 7x3.5x3 valaient pour toute hélice de 7 pouces.
+it('SE 2807 : essai saisi, un ESC de 55 A n’est plus « ok » avec une hélice à grand pas', () => {
+  const moteur = piece('moteur-brotherhobby-se-2807-1300kv') as PieceCatalogueDe<'moteur'>;
+  expect(moteur.caracteristiques.poussee).toEqual([
+    { helice: { diametre_po: 7, pas_po: 3.5, pales: 3 }, s: 6, tension_v: 23.7, points: [{ gaz_pct: 50, poussee_g: 892, courant_a: 9 }, { gaz_pct: 100, poussee_g: 2540, courant_a: 42.2 }] },
+  ]);
+  const batterie = lot('batterie').find((b) => b.caracteristiques.s === 6)!;
+  const esc = piece('esc-geprc-taker-h60-bls-60a-4-en-1');
+  const avec = (pas_po: number, courant_continu_a: number) => {
+    const helice = lot('helice').find((h) => h.caracteristiques.pas_po === pas_po && h.caracteristiques.pales === 3)!;
+    return niveaux(quad(moteur, helice, batterie, { ...esc, caracteristiques: { ...esc.caracteristiques, courant_continu_a } } as typeof esc)).esc;
+  };
+  expect([avec(3.5, 55), avec(5, 55), avec(5.5, 55), avec(5.5, 80)]).toEqual(['ok', 'non_verifie', 'non_verifie', 'ok']);
 });
 
 describe('aucun faux « ok »', () => {

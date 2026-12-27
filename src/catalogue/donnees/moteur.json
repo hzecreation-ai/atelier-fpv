@@ -8478,12 +8478,23 @@
         "kv": 1300,
         "entraxe_mm": [19, 19],
         "courant_max_a": 42.2,
-        "s_max": 6
+        "s_max": 6,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 7, "pas_po": 3.5, "pales": 3 },
+            "s": 6,
+            "tension_v": 23.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 892, "courant_a": 9 },
+              { "gaz_pct": 100, "poussee_g": 2540, "courant_a": 42.2 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "boutique",
         "url": "https://www.rotorama.com/product/brotherhobby-se-2807-1300kv",
-        "remarque": "Poids avec câbles. s_max déduit de la batterie conseillée (6S). Essai du fabricant cité par la boutique en chiffres arrondis (2,54 kg) : non saisi.",
+        "remarque": "Poids avec câbles. s_max déduit de la batterie conseillée (6S). Essai du fabricant cité par la boutique : deux points, dont la poussée maximale arrondie à 10 g (2,54 kg).",
         "reserves": ["s_max_deduit"],
         "verifie_le": "2026-12-27"
       }
