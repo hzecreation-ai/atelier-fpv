@@ -415,13 +415,14 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/whoops-regles-revue.test.ts` | revue des BUG-017 et BUG-018, complétée au BUG-019 : règles du PO réécrites sans le code testé, comparées à chaque centième de pouce ; KV de 0,8 à 1,81 pouce en 1S à 6S, hélice et châssis de 0,8 à 2,2 pouces, unités comprises |
 | `src/catalogue/verification.test.ts` (041-10) | marge publiée supérieure à la moitié du poids : `poids_approche`, jamais le code de marge |
 
-### Batteries et VTX 2 à 3 pouces (ticket 041-12)
+### Pièces de 2 à 3 pouces (ticket 041-12)
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-2-3-pouces-041-12.test.ts` | valeurs publiées et tailles annoncées des pièces ajoutées ou reclassées ; batterie sans taille annoncée : voisine nommée ; énergie de 95 à 185 Wh/kg ; « ok » en éléments seulement avec un moteur annoncé pour ce nombre de S ; KV et décharge jamais « ok » sans hélice ; alerte avec un VTX en 5 V seulement |
 | `tests/domaine/catalogue-helices-2-3-pouces.test.ts` | 46 hélices : valeurs publiées, poids d'une seule hélice, filtre par taille ; nombre de pales pris dans le nom égal au suffixe et signalé ; s'il manquait, jamais de poussée « exacte » ni de « ok » en ESC et décharge |
 | `tests/ui/helices-2-3-pouces.test.tsx` | revue du second lot : build de 3 pouces complet, poids calculé à la main, contrôles et affichage ; « ok » en ESC et décharge comparés à la règle réécrite à part, pour tous les moteurs de 2 à 3 pouces sans essai |
-| `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries et les VTX |
+| `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries, les VTX, les hélices et les châssis |
+| `tests/domaine/chassis-2-3-pouces-041-12.test.ts` | 25 châssis : valeurs publiées et rien de plus, réserves de poids, filtre par taille ; contrôles hélice, moteur, pile et caméra aux niveaux tirés des pages ; donnée absente ou contradictoire : « non vérifié » |
 
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |
