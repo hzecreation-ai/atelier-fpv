@@ -517,8 +517,9 @@ Non vérifié : essai sur appareil, pages en ligne, fixation réelle des hélice
 
 ### Journal des lectures
 58 demandes hors `robots.txt`, comme annoncé. Aucune adresse interdite, 11 s au moins entre deux demandes d'un même site. Écarts :
-- HGLRC (4 demandes) et Lumenier (1) sont des sites exclus ; rien n'en a servi.
-- Pyrodrone et weBLEEDfpv, « en dernier recours », ont été lus dès le début, en même temps que les autres ; rien n'en a servi.
+- HGLRC (4 demandes) et Lumenier (1), sites exclus, lus de 00:04 à 00:05 UTC ; `docs/sites-a-lire.md`, qui les exclut, date de 00:07. Rien n'en a servi.
+- Pyrodrone et weBLEEDfpv, « en dernier recours », ont été lus dès le début, avant cette même consigne. Rien n'en a servi.
+- GEPRC : une connexion coupée, sans réponse du site ; page relue une seule fois, 47 s plus tard. Pas compté comme un refus.
 
 ### Corrigé pendant la revue
 Remarques de sept châssis (origine de l'hélice, pile du Foxwhoop 25 et du CinemAh). Aucune valeur changée.
