@@ -92,7 +92,7 @@ Hélices jusqu'au diamètre maximal du moteur (BUG-023) :
 
 **Hélices plus grandes que prévu pour le moteur : plus aucun changement de niveau**, avec le BUG-039 (zéro « ok » ajouté, zéro perdu). Sans lui, les données finales auraient ajouté 4 723 « ok » (3 993 ESC, 730 décharge), et la première version 5 246. Les « ok » que le P1804 2400KV y perdait (644 et 1 095) étaient déjà refusés par le BUG-039 avec son ancien essai.
 
-**3S, hors tableaux** : aucune batterie 3S au catalogue, donc le nouvel essai du F1203 n'y change aucun compte. À l'ESC, avec une batterie 3S du pilote, il change deux choses par rapport à la première version : 17 « non vérifié » → ok avec la 2020-4 (essai exact) et 60 ok → « non vérifié » avec des hélices plus gourmandes, car il est devenu l'essai le plus fort.
+**3S, hors tableaux** : aucune batterie 3S au catalogue, donc le nouvel essai du F1203 n'y change aucun compte. À l'ESC, avec une batterie 3S du pilote, il change deux choses par rapport à la première version : 17 « non vérifié » → ok, 16 avec la 2020-4 (essai exact) et 1 avec la T51MMx6 (6 pales, comparée à un essai à 4 pales) ; 60 ok → « non vérifié » avec des hélices plus gourmandes, car il est devenu l'essai le plus fort.
 
 ### Questions au PO
 1. **F1203, GF 2020-4 en 3S** : premier moteur du catalogue avec des essais de moins de 2 pouces à plusieurs S. Avec le pas inconnu, un « ok » pourrait être plus facile qu'avec le pas connu. Proposition : le saisir (11 points déjà relus) et exclure ce cas du test de garde, car le 3S est aussi le maximum du moteur et l'essai exact le couvre.
