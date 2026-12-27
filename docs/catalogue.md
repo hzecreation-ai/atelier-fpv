@@ -42,7 +42,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `helice` | `diametre_po`, `pas_po`, `pales`, `profil_3d` | 1, 4, 6, 8 |
 | `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm` | 3, 4, 5 |
 | `fc` | `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
-| `batterie` | `s`, `capacite_mah`, `c`, `chimie` | 5, 6, 8 |
+| `batterie` | `s`, `capacite_mah`, `c`, `c_max` (seulement sans `c`), `chimie` | 5, 6, 8 |
 | `camera` | `format`, `s_min`, `s_max`, `tension_min_v`, `tension_max_v` | 7 |
 | `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `format` (seulement avec `camera` intégrée) | 3 (remarque), 5 ; 7 avec `camera` intégrée |
 | `recepteur` | aucun | – |
@@ -78,15 +78,21 @@ Pas de prix : il est saisi par le pilote (D15).
   - « continuous », « continue » ou « constant » doit être écrit. Un nombre d'ampères seul (« 140A ») ne suffit pas.
   - Le courant est celui du **pack entier**. Ne jamais multiplier celui d'une cellule : câbles, soudures et prise peuvent limiter avant.
   - C continu publié : le prendre tel quel. S'il s'écarte de plus de 10 % du courant continu publié : champ absent, et le noter.
-  - Seulement un maximum bref : champ absent et réserve `decharge_max`.
+  - Seulement un maximum bref : champ absent, `c_max` et réserve `decharge_max`.
+- **Taux maximal** (`c_max`, ticket 065) [P] : le taux **le plus haut** publié pour le pack, quand `c` est absent. Il ne sert qu'à alerter, jamais à dire « ok », et la recherche le connaît (« 150C »).
+  - La page donne un taux continu sûr : pas de `c_max`, même si elle donne aussi une pointe.
+  - Elle ne donne qu'un maximum : `c_max` et `decharge_max`. Elle annonce un chiffre sans qu'on le sache continu : `c_max` et `decharge_non_confirmee`.
+  - Elle ne chiffre rien, ou seulement les cellules ou une croisière conseillée : ni l'un ni l'autre.
+  - Deux chiffres : le plus haut. Courant en ampères pour le pack : ÷ capacité en Ah, arrondi au dixième inférieur, avec le calcul en remarque.
+  - Écrire le chiffre dans la remarque : un test le compare.
 - **Taux C annoncé sans « continu »** (« Discharge rate: 95C ») [P] :
   - **Lipo et LiHV** (PO, 2026-12-27, ticket 064) : saisi, sauf doute précis. **Champ absent** si la page n'écrit pas « continu » et ne donne pas à part une pointe plus haute, **et** si l'un de ces cas est vrai :
     - **jumelle** : une batterie du catalogue donne le même taux seulement comme maximum, avec même S, même capacité, poids à 5 % près (écart ÷ poids de la plus lourde) et type non contradictoire ;
     - **même gamme** (marque, gamme, version) et même taux qu'une batterie dont le taux est absent pour un doute précis ; sans nom de gamme, même marque et même taux ;
     - la page met elle-même le chiffre à distance (« stated », « manufacturer-stated »).
 
-    Dire pourquoi dans la remarque, sans `decharge_max`, et ne pas mettre le taux dans le nom. Vérifier dans les deux sens : une nouvelle batterie « maximum » peut rendre douteux un taux déjà saisi.
-  - **Li-ion** : champ absent. La pièce reste au catalogue si son type est écrit, avec « non vérifié » en décharge (même décision). Une plage de croisière conseillée n'est pas un taux.
+    Dire pourquoi dans la remarque, mettre le taux dans `c_max` avec `decharge_non_confirmee`, sans `decharge_max`, et ne pas mettre le taux dans le nom. Vérifier dans les deux sens : une nouvelle batterie « maximum » peut rendre douteux un taux déjà saisi.
+  - **Li-ion** : champ absent, taux annoncé dans `c_max` avec `decharge_non_confirmee`. La pièce reste au catalogue si son type est écrit, jamais « ok » en décharge (même décision). Une plage de croisière conseillée n'est pas un taux.
 - **Hélice de vol 3D** (`profil_3d`, ticket 048) [P] : `true` si la page du fabricant dit que l'hélice est faite pour le vol 3D (elle pousse dans les deux sens). Sinon, pas de champ : `false` est refusé.
   - Ne pas confondre avec une hélice « 3 pales » ou une « D90S » : un « D » ou un « 3 » dans le nom ne suffit pas. Seule exception, décidée par le PO : la Gemfan 513D-3, comme les 353D et 493D, avec une remarque.
   - Le même champ existe dans `poussee[].helice` : le remplir si l'essai a été fait avec une hélice 3D. Oublié, l'essai servirait à tort aux hélices classiques.
@@ -147,7 +153,7 @@ Pas de prix : il est saisi par le pilote (D15).
 | `autre_entraxe` | moteur, ESC, FC, VTX | `entraxe_mm` présent, `autres_entraxes_mm` absent |
 | `entraxe_avec_support` | ESC, FC, VTX | `autres_entraxes_mm` présent |
 | `courant_esc_ambigu` | ESC, FC avec `esc` intégré | `courant_continu_a` absent |
-| `decharge_max` | batterie | `c` absent |
+| `decharge_max` ou `decharge_non_confirmee` | batterie | `c_max` présent, `c` absent ; jamais les deux |
 | `vtx_walksnail` | caméra | – |
 | `montage_croix` | châssis | – |
 | `piece_arretee` | toutes | – |
@@ -169,7 +175,7 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Moteur ou hélice** (marge × 4 au-dessus du seuil) : demander un texte au PO.
 
 ## Ce que le test refuse
-Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
+Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, `c_max` avec `c` ou sans sa réserve, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
 
 Bornes larges pour le 7 pouces longue distance (041-14a) [P] : 12S au plus pour un ESC ou un FC, 8S ailleurs ; batterie jusqu'à 2 000 g et 16 000 mAh, dès 1C ; moteur dès 500 KV.
 

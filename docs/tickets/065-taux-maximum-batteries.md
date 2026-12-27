@@ -2,7 +2,7 @@
 
 - Taille : M (peu de code, une soixantaine de batteries à compléter) — Écran : oui (une remarque, une réserve) — US : CAL-5, CAT-1
 - Dépend de : **064 fusionné** (liste finale des taux retirés), 062, 043
-- Statut : **prêt** (2026-12-27), à commencer une fois le 064 fusionné. **Avant la publication publique.**
+- Statut : **en revue** (2026-12-27) — **Avant la publication publique.** — **Non vérifié sur appareil**
 
 ## But
 Sans taux continu publié, la décharge est « non vérifié », même quand le chiffre le plus haut de la page ne suffit déjà pas. Exemple : R-Line V5 4S 850, 150C annoncés, soit 127,5 A, pour 160 A demandés. L'alerte orange doit revenir. Ce chiffre ne sert **qu'à alerter** : jamais de « ok » ni de niveau moins sévère grâce à lui.
@@ -115,18 +115,18 @@ Changer `versionCatalogue` dans les neuf fichiers.
   - `textes-compatibilite.test.ts` : un exemple qui donne la remarque.
 
 ## Critères
-- [ ] Moteur à 40 A (160 A en tout), lipo 1000 mAh, 5 pouces, sans `c` : `c_max` 127 orange avec la remarque ; 128, 159, 160 et 250 « non vérifié », texte d'aujourd'hui, `c` demandé.
-- [ ] Même build en Li-ion : 159 orange, texte Li-ion et remarque ; 160 « non vérifié ». Hélice de moins de 2 pouces : 159 orange.
-- [ ] R-Line V5 4S 850 avec 160 A demandés : orange, 127,5 A et 150C affichés.
-- [ ] Sur tout le catalogue, chaque batterie avec `c_max` et chaque moteur, avec plusieurs hélices : orange **si et seulement si** le même chiffre mis dans `c` donne orange ; sinon « non vérifié ». Jamais « ok ».
-- [ ] Avant et après, sur les mêmes montages : seuls changements, « non vérifié » vers orange, et seulement pour ces batteries. Nombres écrits ici.
-- [ ] `c` présent avec `c_max` : résultat identique à `c` seul. Plusieurs batteries : résultat inchangé.
-- [ ] Catalogue : `c` et `c_max` ensemble, `c_max` sans réserve, réserve sans `c_max`, deux réserves, 0,9 et 251 : refusés.
-- [ ] `c_max` se retrouve dans la remarque de chaque batterie (en ampères pour l'Auline) ; les 7 batteries sans chiffre sont listées par un test.
-- [ ] Le pilote corrige `c` sur une batterie avec `c_max` : correction acceptée, puis vidée, l'alerte revient. `c_max` jamais écrit dans la correction.
-- [ ] Sauvegardes de référence v1 et v2 importées sans nouveau manque ; aller-retour identique avec une correction de `c` et un quad dont la batterie a `c_max`.
-- [ ] Recherche par taux : voir la réponse 4.
-- [ ] Captures nuit et terrain, 412 et 320 police × 2 : alerte avec remarque, fiche avec la nouvelle réserve. Essai sur l'appareil, sinon « Non vérifié sur appareil ».
+- [x] Moteur à 40 A (160 A en tout), lipo 1000 mAh, 5 pouces, sans `c` : `c_max` 127 orange avec la remarque ; 128, 159, 160 et 250 « non vérifié », texte d'aujourd'hui, `c` demandé.
+- [x] Même build en Li-ion : 159 orange, texte Li-ion et remarque ; 160 « non vérifié ». Hélice de moins de 2 pouces : 159 orange.
+- [x] R-Line V5 4S 850 avec 160 A demandés : orange, 127,5 A et 150C affichés.
+- [x] Sur tout le catalogue, chaque batterie avec `c_max` et chaque moteur, avec plusieurs hélices : orange **si et seulement si** le même chiffre mis dans `c` donne orange ; sinon « non vérifié ». Jamais « ok ».
+- [x] Avant et après, sur les mêmes montages : seuls changements, « non vérifié » vers orange, et seulement pour ces batteries. Nombres écrits ici.
+- [x] `c` présent avec `c_max` : résultat identique à `c` seul. Plusieurs batteries : résultat inchangé.
+- [x] Catalogue : `c` et `c_max` ensemble, `c_max` sans réserve, réserve sans `c_max`, deux réserves, 0,9 et 251 : refusés.
+- [x] `c_max` se retrouve dans la remarque de chaque batterie (en ampères pour l'Auline) ; les 7 batteries sans chiffre sont listées par un test.
+- [x] Le pilote corrige `c` sur une batterie avec `c_max` : correction acceptée, puis vidée, l'alerte revient. `c_max` jamais écrit dans la correction.
+- [x] Sauvegardes de référence v1 et v2 importées sans nouveau manque ; aller-retour identique avec une correction de `c` et un quad dont la batterie a `c_max`.
+- [x] Recherche par taux : voir la réponse 4.
+- [x] Captures nuit et terrain, 412 et 320 police × 2 : alerte avec remarque, fiche avec la nouvelle réserve : faites en rendu web. **Non vérifié sur appareil.**
 
 ## Risques
 - **Règle d'exclusion mise dans le schéma** : les corrections de `c` seraient ignorées. Un critère le couvre.
@@ -150,3 +150,55 @@ La règle du catalogue lie le champ, la réserve et les données : les séparer 
 5. **`versionCatalogue`** : même date dans les neuf fichiers, celle du jour. Elle couvre aussi les lots du 2026-12-27 (041-12, 041-15, 041-16, 041-18, 064).
 
 À faire relire par le pilote expérimenté avant la publication, avec les autres valeurs [P].
+
+## Réalisation (2026-12-27)
+**Non vérifié sur appareil.**
+
+### Fait
+- Champ, contrôles, règle, correction, textes et docs comme décidé plus haut. Données : 62 `c_max` (23 `decharge_max`, 39 `decharge_non_confirmee` : 14 et les 25 du 064). Sept batteries sans aucun chiffre, listées par un test.
+- Remarques complétées : Auline VTC6, TheFPV V3 4S 1500, 6S 850 et 6S 1100.
+- Recherche : une seule fonction, `texteCherchable` (`src/catalogue/chargeur.ts`), pour la liste et le choix d'une pièce (`src/pieces/index.ts`, en plus des fichiers prévus).
+- `versionCatalogue` : 2026.12.25 → 2026.12.27 dans les neuf fichiers. Elle est affichée dans « À propos » et écrite dans l'export ; aucun code ne la compare à l'import.
+
+### Écart avec le ticket, à confirmer
+**TheFPV V3 6S 1100 : `c_max` 100, et non 120.** La phrase relevée au 041-7 est « if they weren't labelled as 100C » ; seule l'adresse de la page dit 120c. La citation fait foi. Effet : alerte un peu plus fréquente qu'avec 120, et « 120c » ne trouve pas cette batterie. Pour la 6S 850, aucune citation ne donne de chiffre : 120 vient du ticket et de l'adresse.
+
+### Avant et après
+Script lancé avec le code et les données des deux versions, sur 876 292 montages (batterie, moteur qui accepte son S, hélice, une taille commune aux trois) :
+
+| Décharge | Avant | Après |
+|---|---|---|
+| ok | 192 715 | 192 715 |
+| non vérifié | 553 860 | 489 168 |
+| orange | 129 717 | 194 409 |
+
+Seul changement : 64 692 montages, de « non vérifié » à orange, sur 59 des 62 batteries (30 659 pour les 25 du 064). Aucune batterie sans `c_max` ne change.
+
+Sans filtre de taille ni de S, 62 batteries × tous les moteurs × toutes les hélices : 3 436 412 montages, 574 851 oranges, **0 ok**, aucun écart avec le même chiffre mis dans `c`.
+
+| Recherche | Avant le 064 | Avant le 065 | Après |
+|---|---|---|---|
+| 150c | 42 | 24 | 54 |
+| r-line v5 150c | 10 | 0 | 12 |
+| fullsend 150c | 3 | 0 | 3 |
+| auline 120c | 2 | 0 | 2 |
+
+Aucune batterie trouvée avant le 064 ne manque.
+
+### Captures
+Rendu web (`docs/tests.md`, « Voir le rendu sans téléphone »), nuit et terrain, 412 et 320 avec les textes × 2 : alerte lipo, alerte Li-ion, fiche de la R-Line V5 6S 850, recherche « r-line v5 150c ». Remarque et réserve entières, rien ne dépasse en largeur. Images non versionnées, à montrer au porteur.
+- Le web n'a pas de réglage de police : les textes ont été doublés dans la copie jetable, pas les champs de saisie. Ce n'est pas le rendu d'Android.
+- `react-native-web` : prendre la version attendue par Expo (0.21) ; avec la 0.22, l'export échoue.
+
+### Tester
+`npx jest taux-maximum-065`. Sur l'appareil : build avec moteur Axisflying C227 2207 1960KV, hélice Gemfan MCK 51466 et R-Line V5 6S 850 → « À vérifier », 127,5 A pour 170,96 A, puis la remarque.
+
+### Résultats
+`--maxWorkers=1` : catalogue, domaine et outillage 97 suites, 5 581 tests ; textes, sauvegarde, pièces et logique d'écran 47 suites, 1 611 tests ; écrans touchés 10 suites, 270 tests. Tout est vert, types et lint sans erreur. Suite complète, export mobile et `expo-doctor` non lancés (CI).
+
+Contre-épreuves : huit défauts introduits un par un (« ok » rendu, `c_max` avant `c`, taux non demandé, ordre des remarques, `c_max` corrigeable, recherche sans taux, chiffre faux, réserve oubliée), au moins un test échoue à chaque fois. Tout est annulé.
+
+### Pour la revue
+- L'orange affiche aussi le taux continu comme donnée manquante : c'est voulu (`c` reste dans `manquants`).
+- Le test du domaine change d'hélice à chaque couple au lieu de les passer toutes, pour rester court ; le script ci-dessus les a toutes passées.
+- Li-ion : alertes fréquentes, à faire relire par le pilote expérimenté.

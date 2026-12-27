@@ -333,6 +333,7 @@ Pourquoi ne pas réécrire les 103 remarques : elles servent à recontrôler une
 | `entraxe_avec_support` | Au moins un des entraxes demande un support ou une plaque. Vérifie sur la page source lequel, et si la pièce est fournie. |
 | `courant_esc_ambigu` (ESC, ou carte avec ESC intégré) | Courant continu de l'ESC non indiqué : la page source n'est pas claire ou se contredit. N'entre une valeur que si elle est donnée comme continue, pour un seul moteur et sans contradiction. Dans le doute, laisse le champ vide. |
 | `decharge_max` (batterie) | Taux de décharge (C) non indiqué : le fabricant ne publie qu'un maximum. Ne l'entre pas comme une valeur continue. |
+| `decharge_non_confirmee` (batterie) | Taux de décharge (C) non indiqué : rien ne confirme que le chiffre annoncé est un taux continu. Ne l'entre pas comme une valeur continue. |
 | `vtx_walksnail` (caméra) | Caméra numérique à brancher sur un VTX Walksnail Avatar, qui l'alimente. |
 | `montage_croix` (châssis) | Ce châssis ne prend que les cartes à fixation en croix. Les hélices HQProp de 35 mm ne passent pas. |
 | `piece_arretee` | Marquée comme arrêtée sur le site du fabricant, sans autre précision. Si tu ne l'as pas déjà, vérifie d'abord qu'elle se trouve encore. |
