@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue du 054b. **Existait avant** : l'APK étudié est antérieur à ce ticket.
 - Gravité : **importante, à corriger avant de donner l'APK à quelqu'un**. Aucun effet dans l'appli.
-- Statut : **en revue**, second passage (2026-12-26), défauts de la QA corrigés. Branche `fix/BUG-038-chemins-apk`.
+- Statut : **revue + QA verte** (second passage, 2026-12-27), à fusionner. Reste ouvert : contrôle de l'AAB. Branche `fix/BUG-038-chemins-apk`.
 
 ## Reproduire
 Chercher `C:/Users/` dans les fichiers `lib/arm64-v8a/*.so` de l'APK. Cinq le contiennent, suivi du nom de session puis de `/.gradle/caches/…/react-android-0.88.2-release/prefab/…` :
@@ -87,3 +87,22 @@ Reproduire 1 à 3 : `it.failing` de `tests/outillage/chemins-apk.test.ts`, à pa
 - **Dossier avec une espace** : module `react-native-screens` construit par Gradle avec un dossier fictif « C:/Dossier essai » ajouté à la liste ; build réussi, option entre guillemets dans la commande du compilateur. Non essayé avec un vrai profil de ce genre.
 - **Nouvel APK**, même code b56296a : aucune trace dans 1 306 fichiers, y compris avec `runner` comme nom de session. Mêmes fichiers, autorisations et signature qu'avant la correction. L'APK d'avant échoue toujours (15 traces).
 - 24 tests ciblés, types, lint. Contre-épreuves : 7 défauts, 7 détectés, dont un après l'ajout d'un test.
+
+## Revue + QA, second passage (2026-12-27)
+**Verdict : vert.** Les 4 remarques sont corrigées. Un défaut mineur trouvé, corrigé dans la passe.
+
+| N° | Classe | Remarque |
+|---|---|---|
+| 5 | Mineur, **corrigé** | Session `user` ou `home` : le dossier d'une **autre** personne restait affiché (`C:/***s/Marie Curie/`), car masquer la session abîmait le mot « Users ». Le dossier de profil est maintenant masqué en premier. 2 tests ajoutés, en échec sans la correction. |
+| 6 | Mineur, laissé | Contrôle : `C:/Users\x` (barres mélangées) et `C:/USERS/` ne sont pas vus quand le dossier est celui d'une autre personne. Celui de la session en cours l'est toujours, même avec un nom courant. |
+| 7 | Mineur, laissé | Un dossier dont le nom contient `=` est mal remplacé : le compilateur coupe au premier `=`. Très rare, et le contrôle de l'APK reste là pour le nom de session. |
+
+**Vérifié (Linux)**
+- **Remarque 1** : vrai `prebuild` dans une copie au chemin avec espace, bloc présent une fois ; relancé, `build.gradle` identique. Bloc évalué par Gradle avec un faux module Android, projet, cache et SDK dans des dossiers avec espace, puis sans variable SDK : options entières. CMake et clang compilent ensuite, chemin remplacé par `/projet`.
+- **`chemins-neutres.cmake` seul**, en C et C++ : espace, apostrophe, parenthèses, `$`, `&`, `#`, `%`, virgule, crochet, accents : tous remplacés.
+- **Remarques 2 à 4** : une vingtaine d'archives d'essai, dont noms courts, caractères spéciaux, UTF-16, `Jean%20Dupont`, nom court Windows (`JEANDU~1`). Nom de session jamais affiché.
+- **Codes de sortie** : 0 sain, 1 trace, 2 sans argument, fichier absent ou dossier.
+- Aucun module installé ne remplace la liste d'arguments CMake ni `CMAKE_PROJECT_INCLUDE`.
+- 50 tests ciblés, types, lint.
+
+**Non vérifié** : build Android complet (pas de SDK ici), donc ni APK ni AAB contrôlé dans ce passage ; Windows et macOS ; autres architectures ; APK corrigé sur le téléphone. Suite complète : lancée à part par le chef de projet.
