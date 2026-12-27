@@ -531,6 +531,28 @@ describe('photos perdues (053)', () => {
     await appuyer(imp.bouton);
     expect(await titre(apres.titre)).toBeTruthy();
   });
+
+  it('pendant la lecture des photos : double appui, un seul choix ; écran quitté : rien ne s’ouvre, et on peut recommencer', async () => {
+    await telephoneRempli();
+    await poserPhoto('id-9');
+    let finir!: (contenu: string) => void;
+    const lecture = jest.spyOn(File.prototype, 'base64').mockReturnValueOnce(new Promise((resolve) => (finir = resolve)));
+    telephone.choisir.mockClear();
+    choisira();
+    await ouvrirEcran(ADRESSE);
+    await appuyerDeuxFois(await bouton(imp.choisir));
+    await waitFor(() => expect(lecture).toHaveBeenCalledTimes(1));
+    expect(await bouton(imp.lecture)).toBeDisabled();
+    expect(telephone.choisir).toHaveBeenCalledTimes(1);
+    await fireEvent.press(screen.getByRole('tab', { name: 'Builds' }));
+    await act(async () => finir(AUTRE_PHOTO));
+    await act(async () => {});
+    expect(screen.queryByText(imp.titre)).toBeNull();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Plus' }));
+    await appuyer(imp.choisir);
+    expect(await titre(imp.titre)).toBeTruthy();
+    expect(lignePhoto()).toBeTruthy();
+  });
 });
 
 describe('sauvegarder d’abord', () => {
