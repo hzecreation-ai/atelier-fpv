@@ -303,6 +303,7 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 - **Réserve `poids_approche`** (5) : la page donne un seul poids sans dire ce qui est pesé. CL30 V2 O3 et CT25 V2 : vendus avec ou sans bandeau LED. CL30 V3, DS22 et DS25 : plusieurs coques livrées. Même choix que pour l'Alpha A75 (041-10).
 - **CT30 O3** : 101,8 g sans LED, 107,3 g avec ; 101,8 retenu. **CinemAh** : 68 g sans support de GoPro, 78 g avec ; 68 retenu, comme le KD5.
 - **Marges de ± 2 et ± 5 g** : en remarque, sous le seuil de 10 g.
+- **« Weight 150 g », « 180 g », « 200 g »** en bas de cinq fiches GEPRC (CL25, CR Cinerun, SP Skip, RP) : poids du colis, avec ses dimensions. Non utilisé.
 - **Pièces imprimées comprises** (CL30, CT30) : en remarque seulement, comme les CL35. La page ne dit pas « TPU ».
 
 ### Châssis lus mais laissés de côté
@@ -311,8 +312,10 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 | iFlight AOS Cine25 V5 (HobbyRC) | poids non publié |
 | Armattan Tadpole 2.5" (HobbyRC) | 17,5 g, mais aucun entraxe publié |
 | Axisflying CineON C25 | 58,2 g avec le TPU, 113 mm, mais aucun entraxe publié |
-| Axisflying CineON C20 V2, CineON C30, Manta 3.0 | aucune donnée en texte ; images non lues |
-| GEPRC MX3, PX3, PX2.5 | poids non publié |
+| Axisflying CineON C20 V2, Manta 3.0 | aucune donnée en texte ; images non lues |
+| Axisflying CineON C30 | la fiche affichée décrit un autre drone (1 795 g) |
+| GEPRC PX3 et PX2.5 | 24 g et 22 g, 3 et 2,5 pouces, mais aucun entraxe publié |
+| GEPRC MX3 | deux poids sur la page : 39 g, puis 36 g « include Aluminum parts » |
 
 ### Accès aux sites
 Le porteur a autorisé la lecture des sites le 2026-12-27 : l'attente d'un accord, écrite plus haut dans cette fiche, est périmée.
@@ -342,7 +345,7 @@ Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu d'abord,
 - Pavo20 Pro II et DS22 : 2,2 pouces, rangés en 2 pouces d'après `docs/catalogue.md`.
 
 ### Questions au PO
-1. **Tadpole 2.5" et CineON C25** : les ajouter avec leur poids et leur taille d'hélice, sans entraxe ? La règle du 041 le permet, la consigne de ce lot demandait des entraxes. Proposition : oui.
+1. **Tadpole 2.5", CineON C25, GEPRC PX3 et PX2.5** : les ajouter avec leur poids et leur taille d'hélice, sans entraxe ? La règle du 041 le permet, la consigne de ce lot demandait des entraxes. Proposition : oui.
 2. **Pile du Tadpole 3"** : la laisser en « donnée manquante », ou saisir 16 x 16 ? Proposition : la laisser.
 3. **`poids_approche` quand plusieurs coques sont livrées** : garder ? Proposition : oui.
 
