@@ -425,9 +425,29 @@ export function controlerDecharge(build: BuildResolu): Verdict {
   return aPlusieursBatteries(build) ? selonBatteries(build, { ...verdict, niveau: 'non_verifie' }) : verdict;
 }
 
+/**
+ * Sans taux continu, le plus haut annoncé (`c_max`) ne sert qu'à alerter (ticket 065) : s'il ne suffit pas, le vrai
+ * taux ne suffit pas non plus. Tout autre résultat reste « non vérifié », et `c` est toujours demandé.
+ */
 function comparerDecharge(build: BuildResolu): Verdict {
   const batterie = pieceDuRole(build, 'batterie');
-  const { capacite_mah, c } = caracteristiquesDe(batterie);
+  const { c, c_max } = caracteristiquesDe(batterie);
+  if (!estPositif(c) && estPositif(c_max)) {
+    const auMieux = comparerTaux(build, c_max);
+    if (auMieux.niveau === 'orange') {
+      return {
+        ...auMieux,
+        complements: [message('cal.decharge.taux_max'), ...(auMieux.complements ?? [])],
+        manquants: [manquant('batterie', batterie, 'c')],
+      };
+    }
+  }
+  return comparerTaux(build, c);
+}
+
+function comparerTaux(build: BuildResolu, c: number | undefined): Verdict {
+  const batterie = pieceDuRole(build, 'batterie');
+  const { capacite_mah } = caracteristiquesDe(batterie);
   const courant = courantMaxMoteur(build);
 
   if (!estPositif(capacite_mah) || !estPositif(c) || !courant) {

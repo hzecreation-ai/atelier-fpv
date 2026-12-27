@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.25",
+  "versionCatalogue": "2026.12.27",
   "pieces": [
     {
       "id": "batterie-tattu-r-line-v6-6s-1300-160c-st",
@@ -152,13 +152,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1400,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1400mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1400 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -172,13 +173,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1800,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1800mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1800 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -192,13 +194,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1300,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1300mah-4s-14-8v-150c-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 4S 1300 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -452,12 +455,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-6S-1050mAh-150C-Battery-Pro2138",
         "remarque": "Poids annoncé à ± 5 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1050 mAh, presque identique, le donne comme maximum.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -471,12 +476,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/iFlight-Fullsend-6S-1550mAh-150C-Battery-Pro2411",
         "remarque": "Poids annoncé à ± 5 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1550 mAh, presque identique, le donne comme maximum.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -700,13 +707,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1050mah-6s-22-2v-150c-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1050 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -720,12 +728,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 850,
+        "c_max": 95,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/fullsend-4s-850mah-95c-lipo-battery-xt30-pro806",
         "remarque": "Taux de décharge non saisi : la page annonce 95C sans dire « continu », comme la Fullsend 6S 3300 mAh, dont la jumelle GEPRC le donne comme maximum.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -739,12 +749,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 870,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-4S-870mAh-150C-Battery-Pro3793",
         "remarque": "Poids annoncé à ± 5 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la Fullsend 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -777,6 +789,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 850,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -797,6 +810,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 850,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -1281,13 +1295,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1200,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1200 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1301,13 +1316,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1480,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1480mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la R-Line V5 6S 1400 mAh, dont la jumelle GEPRC le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1321,13 +1337,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1550mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1550 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1341,13 +1358,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 850,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-850mah-6s-22-2v-150c-lipo-battery-pack-with-xt30u-f-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 850 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1361,13 +1379,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 850,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-850mah-4s-150c-14-8v-lipo-battery-pack-with-xt30u-f-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 4S 850 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1381,13 +1400,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1550,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1550mah-4s-150c-14-8v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. La fiche cite une prise d’équilibrage 6S ; titre et tension (14,8 V) confirment 4S. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la R-Line V5 4S 1300 mAh, dont la jumelle GEPRC le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1443,13 +1463,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/ta-rl3-120c-1050-6s1p.html",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 120C sans dire « continu », et la GEPRC Storm 6S 1050 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1463,13 +1484,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1300,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/ta-rl3-120c-1300-6s1p.html",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 120C sans dire « continu », et la GEPRC Storm 6S 1300 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1483,13 +1505,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1400,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/ta-rl3-120c-1400-6s1p.html",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 120C sans dire « continu », et la GEPRC Storm 6S 1400 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1649,6 +1672,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1050,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1669,6 +1693,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1300,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1689,6 +1714,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1400,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1709,6 +1735,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1550,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1729,6 +1756,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1800,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1749,6 +1777,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 2000,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1769,6 +1798,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1789,6 +1819,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1300,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1809,6 +1840,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1400,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1829,6 +1861,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1849,6 +1882,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1800,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1869,6 +1903,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 2000,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
@@ -1889,6 +1924,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1300,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -1909,6 +1945,7 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 2000,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -1929,6 +1966,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -1949,6 +1987,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1200,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -1969,6 +2008,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1400,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -1989,6 +2029,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -2009,6 +2050,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1800,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -2398,13 +2440,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 2200,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-4s-120c-lipo-battery",
         "remarque": "Poids approximatif annoncé par le fabricant. Taux de décharge non saisi : la page annonce 120C comme un taux déclaré, sans dire « continu ».",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2979,12 +3022,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/auline-1050mah-6s-22-2v-120c-xt60-lipo-battery",
         "remarque": "Taux de décharge non saisi : le titre annonce 120C sans dire « continu », et la GEPRC Storm 6S 1050 mAh, presque identique, le donne comme maximum.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -2998,12 +3043,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1350,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/auline-1350mah-6s-22-2v-120c-xt60-lipo-battery",
         "remarque": "Taux de décharge non saisi : le titre annonce 120C sans dire « continu », comme la 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3054,13 +3101,14 @@
       "poids_g": 182,
       "caracteristiques": {
         "s": 4,
-        "capacite_mah": 1500
+        "capacite_mah": 1500,
+        "c_max": 120
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-4s-1500mah-120c",
-        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable.",
-        "reserves": ["poids_approche"],
+        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page affiche 120C et dit elle-même que ce chiffre n’est pas fiable.",
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3074,12 +3122,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 850,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-850mah-120c-xt30",
-        "remarque": "Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable.",
+        "remarque": "Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable. Maximum retenu : 120C, d’après l’adresse de la page seulement.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3092,13 +3142,14 @@
       "poids_g": 202,
       "caracteristiques": {
         "s": 6,
-        "capacite_mah": 1100
+        "capacite_mah": 1100,
+        "c_max": 120
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-1100mah-120c",
-        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable.",
-        "reserves": ["poids_approche"],
+        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page affiche 100C et dit elle-même que ce chiffre n’est pas fiable. Maximum retenu : 120C, d’après l’adresse de la page seulement.",
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3112,12 +3163,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 2000,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-2000mah-100c-xt60",
         "remarque": "Taux de décharge non saisi : 100C dans le titre, 120C dans la référence.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3332,13 +3385,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1300,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-148v-4s-150c-lipo-akku-xt60-plug",
         "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la P7 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3352,13 +3406,14 @@
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1550,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-148v-4s-150c-lipo-akku-xt60-plug",
         "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la P7 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3393,13 +3448,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1050mah-222v-6s-150c-lipo-akku-xt60-plug",
         "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1050 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3413,13 +3469,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1300,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-222v-6s-150c-lipo-akku-xt60-plug",
         "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la P7 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -3433,13 +3490,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-222v-6s-150c-lipo-akku-xt60-plug",
         "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1550 mAh, presque identique, le donne comme maximum.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -4746,13 +4804,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 2200,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-2200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 2200 mAh, presque identique à la 6S, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -4787,13 +4846,14 @@
       "caracteristiques": {
         "s": 5,
         "capacite_mah": 2200,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-2200mah-5s-150c-18-5v-lipo-battery-pack-with-xt60-plug/",
         "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 2200 mAh, presque identique à la 6S, le donne comme maximum.",
-        "reserves": ["poids_a_20g"],
+        "reserves": ["poids_a_20g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -4828,6 +4888,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 2200,
+        "c_max": 150,
         "chimie": "lipo"
       },
       "source": {
@@ -4848,6 +4909,7 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 3300,
+        "c_max": 95,
         "chimie": "lipo"
       },
       "source": {
@@ -4868,12 +4930,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 4000,
+        "c_max": 15,
         "chimie": "li_ion"
       },
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-storm-irt21700-40t-6s1p-4000mah-li-ion-battery/",
         "remarque": "Taux de décharge non saisi : la fiche annonce 15C sans dire « continu ».",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -4887,12 +4951,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 8000,
+        "c_max": 15,
         "chimie": "li_ion"
       },
       "source": {
         "type": "fabricant",
         "url": "https://geprc.com/product/geprc-storm-irt21700-40t-6s2p-8000mah-li-ion-battery/",
         "remarque": "Taux de décharge non saisi : la fiche annonce 15C sans dire « continu ».",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -4969,13 +5035,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 2200,
+        "c_max": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-6s-120c-lipo-battery",
         "remarque": "Poids approximatif annoncé par le fabricant. Aucune taille annoncée ; classée comme la Tattu R-Line 6S 2200 mAh. Taux de décharge non saisi : la page annonce 120C sans dire « continu » et prévient que ce taux ne vaut pas pour la prise et les câbles en continu.",
-        "reserves": ["poids_approche"],
+        "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -5132,12 +5199,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 3300,
+        "c_max": 95,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-6S-3300mAh-95C-Battery-Pro1912",
         "remarque": "Aucune taille annoncée ; classée comme la GEPRC Storm 6S 3300 mAh. Taux de décharge non saisi : la fiche annonce 95C sans dire « continu », et la GEPRC, presque identique, le donne comme maximum.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -5151,12 +5220,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 4000,
+        "c_max": 17.5,
         "chimie": "li_ion"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-6S-4000mAh-Li-Ion-Battery-EVE-Pro2242",
         "remarque": "Aucune taille annoncée ; classée comme la GEPRC Storm 6S Li-ion 4000 mAh. Taux de décharge non saisi : 17,5C ou 10C selon la version, envoyées au hasard, sans dire « continu ».",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -5170,12 +5241,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 5000,
+        "c_max": 25,
         "chimie": "li_ion"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-6S-5000mAh-Li-Ion-Battery-Pro2362",
         "remarque": "Poids annoncé à ± 5 g. Aucune taille annoncée ; classée comme la GEPRC Storm 6S Li-ion 4000 mAh. Taux de décharge non saisi : la fiche annonce 25C sans dire « continu ». Le fabricant ne peut pas l’expédier pour l’instant.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -5189,13 +5262,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 8000,
+        "c_max": 17.5,
         "chimie": "li_ion"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-6S-8000mAh-Li-Ion-Battery-Pro1914",
         "remarque": "Poids annoncé à ± 10 g. Aucune taille annoncée ; classée comme la GEPRC Storm 6S Li-ion 8000 mAh. Taux de décharge non saisi : la fiche annonce 17,5C sans dire « continu ». Le fabricant ne peut pas l’expédier pour l’instant.",
-        "reserves": ["poids_a_10g"],
+        "reserves": ["poids_a_10g", "decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },
@@ -5209,12 +5283,14 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 3000,
+        "c_max": 10,
         "chimie": "li_ion"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/auline-vtc6-3000mah-6s-22-2v-30a-xt60-18650-li-ion-battery",
-        "remarque": "Taux de décharge non saisi : la page annonce 30 A sans dire « continu ».",
+        "remarque": "Taux de décharge non saisi : la page annonce 30 A sans dire « continu ». C maximal calculé : 30 A ÷ 3 Ah = 10.",
+        "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-27"
       }
     },

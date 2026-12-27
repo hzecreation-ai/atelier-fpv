@@ -49,6 +49,7 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   capacite_mah: [150, 16000],
   // Bas prévu pour les Li-ion longue distance.
   c: [1, 250],
+  c_max: [1, 250],
   // Un moteur de whoop pousse moins d'un gramme à 10 % des gaz.
   poussee_g: [0.1, 4000],
   courant_a: [0.05, 90],
@@ -114,6 +115,12 @@ type RegleReserve = {
 const avec = (champ: string) => [`demande ${champ}`, (c: Caracteristiques) => c[champ] !== undefined] as const;
 const sans = (champ: string) => [`demande l'absence de ${champ}`, (c: Caracteristiques) => c[champ] === undefined] as const;
 
+/** Réserves qui disent pourquoi le taux continu manque alors qu'un taux est publié (ticket 065). */
+const MAXIMUM_SEUL = [
+  'demande c_max, sans c',
+  (c: Caracteristiques) => c.c_max !== undefined && c.c === undefined,
+] as const;
+
 const AVEC_PLAGE_S = ['moteur', 'esc', 'fc', 'camera', 'vtx'] as const;
 const AVEC_ANTENNE = ['fc', 'vtx', 'recepteur'] as const;
 const TOUTES = Object.keys(POIDS_G) as CategoriePiece[];
@@ -159,7 +166,8 @@ const RESERVES: Readonly<Record<CodeReserve, RegleReserve>> = {
         (categorie === 'esc' || (Array.isArray(c.roles_integres) && c.roles_integres.includes('esc'))),
     ],
   },
-  decharge_max: { categories: ['batterie'], condition: sans('c') },
+  decharge_max: { categories: ['batterie'], condition: MAXIMUM_SEUL },
+  decharge_non_confirmee: { categories: ['batterie'], condition: MAXIMUM_SEUL },
   vtx_walksnail: { categories: ['camera'] },
   montage_croix: { categories: ['chassis'] },
   piece_arretee: { categories: TOUTES },
@@ -184,6 +192,7 @@ const RESERVES_CONTRAIRES: readonly (readonly [CodeReserve, CodeReserve])[] = [
   ['poids_a_10g', 'poids_a_15g'],
   ['poids_a_10g', 'poids_a_20g'],
   ['poids_a_15g', 'poids_a_20g'],
+  ['decharge_max', 'decharge_non_confirmee'],
 ];
 
 function problemesReserves({ categorie, caracteristiques, source: { reserves = [] } }: PieceCatalogue): string[] {
@@ -216,6 +225,18 @@ function problemesType(piece: PieceCatalogue): string[] {
   return nomLihv && chimie !== undefined && chimie !== 'lihv' ? [`chimie = ${chimie}, mais le nom dit LiHV`] : [];
 }
 
+/** `c_max` remplace un taux continu inconnu, et une réserve l'explique au pilote (ticket 065). */
+function problemesTauxMax(piece: PieceCatalogue): string[] {
+  if (piece.categorie !== 'batterie' || piece.caracteristiques.c_max === undefined) return [];
+  const { reserves = [] } = piece.source;
+  return [
+    ...(piece.caracteristiques.c === undefined ? [] : ["c_max demande l'absence de c"]),
+    ...(reserves.includes('decharge_max') || reserves.includes('decharge_non_confirmee')
+      ? []
+      : ['c_max demande la réserve decharge_max ou decharge_non_confirmee']),
+  ];
+}
+
 function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   const problemes = valeursImplausibles(piece.categorie, piece.caracteristiques, '');
   const roles = piece.categorie === 'fc' ? piece.caracteristiques.roles_integres : undefined;
@@ -223,7 +244,7 @@ function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   if (horsBornes(piece.poids_g, poids)) {
     problemes.push(`poids_g = ${piece.poids_g} hors de [${poids.join(' ; ')}]`);
   }
-  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece), ...problemesType(piece));
+  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece), ...problemesType(piece), ...problemesTauxMax(piece));
   if (piece.source.verifie_le > aujourdhui) {
     problemes.push(`verifie_le = ${piece.source.verifie_le} est dans le futur`);
   }

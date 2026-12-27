@@ -58,6 +58,7 @@ const BUILDS = {
   helice3d: buildCompatible({ helice: { profil_3d: true } }),
   dechargeProche: buildCompatible({ batterie: { c: 110 } }),
   dechargeLiIon: buildCompatible({ batterie: { c: 45, chimie: 'li_ion' } }),
+  dechargeTauxMax: buildCompatible({ batterie: { c: undefined, c_max: 45 } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
@@ -207,6 +208,7 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
     ['cal.helice.non_verifie_conseillee', /vérifie qu'elles ne touchent rien\.$/, /^Contrôle non vérifié\.$/],
     ['cal.decharge.proche', /Si elle gonfle, ne la recharge plus\.$/, /^$/],
     ['cal.decharge.insuffisante', /suis les consignes du fabricant\.$/, /^$/],
+    ['cal.decharge.taux_max', /^Ce C est le plus haut annoncé pour cette batterie, .*L'écart réel est peut-être plus grand\.$/, /^$/],
   ])('%s', (cle, fin, debut) => {
     expect(visible(cle)).toMatch(fin);
     expect(replie(cle)).toMatch(debut);

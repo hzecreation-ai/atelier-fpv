@@ -20,20 +20,20 @@ const { pieces } = chargerCatalogue();
 const LOT = pieces.filter((p): p is Batterie => p.categorie === 'batterie' && p.classes.includes('7po'));
 const LI_ION = LOT.filter((p) => p.caracteristiques.chimie === 'li_ion');
 
-// Relues sur les pages : poids, éléments, capacité, taux continu (absent : non publié comme tel), type.
+// Relues sur les pages : poids, éléments, capacité, taux continu (absent : non publié comme tel), type, taux maximal (065).
 const VALEURS = [
-  ['tattu-r-line-v5-6s-2200', 346, 6, 2200, undefined, 'lipo'],
+  ['tattu-r-line-v5-6s-2200', 346, 6, 2200, undefined, 'lipo', 150],
   ['tattu-r-line-6s-2200-95c', 321, 6, 2200, 95, 'lipo'],
-  ['tattu-r-line-v5-5s-2200', 295, 5, 2200, undefined, 'lipo'],
+  ['tattu-r-line-v5-5s-2200', 295, 5, 2200, undefined, 'lipo', 150],
   ['tattu-r-line-5s-2200-95c', 282, 5, 2200, 95, 'lipo'],
-  ['geprc-storm2-0-6s-2200', 350, 6, 2200, undefined, 'lipo'],
-  ['geprc-storm-6s-3300', 445, 6, 3300, undefined, 'lipo'],
-  ['geprc-storm-6s-li-ion-4000', 446.3, 6, 4000, undefined, 'li_ion'],
-  ['geprc-storm-6s-li-ion-8000', 886.5, 6, 8000, undefined, 'li_ion'],
+  ['geprc-storm2-0-6s-2200', 350, 6, 2200, undefined, 'lipo', 150],
+  ['geprc-storm-6s-3300', 445, 6, 3300, undefined, 'lipo', 95],
+  ['geprc-storm-6s-li-ion-4000', 446.3, 6, 4000, undefined, 'li_ion', 15],
+  ['geprc-storm-6s-li-ion-8000', 886.5, 6, 8000, undefined, 'li_ion', 15],
   ['cnhl-black-6s-2000-100c', 346, 6, 2000, 100, 'lipo'],
   ['cnhl-black-6s-2200-40c', 372, 6, 2200, 40, 'lipo'],
   ['cnhl-g-plus-6s-2200-70c', 349, 6, 2200, 70, 'lipo'],
-  ['cnhl-pizza-6s-2200', 315, 6, 2200, undefined, 'lipo'],
+  ['cnhl-pizza-6s-2200', 315, 6, 2200, undefined, 'lipo', 120],
   ['cnhl-g-plus-6s-3000-70c', 461, 6, 3000, 70, 'lipo'],
   ['cnhl-lightning-6s-lihv-3200-120c', 390, 6, 3200, 120, 'lihv'],
   ['cnhl-long-range-6s-li-ion-5000', 432, 6, 5000, undefined, 'li_ion'],
@@ -41,11 +41,11 @@ const VALEURS = [
   ['dogcom-6s-li-ion-4000-10c', 490, 6, 4000, 10, 'li_ion'],
   ['dogcom-6s-li-ion-8000', 870, 6, 8000, undefined, 'li_ion'],
   ['dogcom-6s-li-ion-10000', 910, 6, 10000, undefined, 'li_ion'],
-  ['iflight-fullsend-6s-3300', 442, 6, 3300, undefined, 'lipo'],
-  ['iflight-fullsend-6s-li-ion-4000', 430, 6, 4000, undefined, 'li_ion'],
-  ['iflight-fullsend-6s-li-ion-5000', 436, 6, 5000, undefined, 'li_ion'],
-  ['iflight-fullsend-6s-li-ion-8000', 840, 6, 8000, undefined, 'li_ion'],
-  ['auline-vtc6-6s-li-ion-3000', 297, 6, 3000, undefined, 'li_ion'],
+  ['iflight-fullsend-6s-3300', 442, 6, 3300, undefined, 'lipo', 95],
+  ['iflight-fullsend-6s-li-ion-4000', 430, 6, 4000, undefined, 'li_ion', 17.5],
+  ['iflight-fullsend-6s-li-ion-5000', 436, 6, 5000, undefined, 'li_ion', 25],
+  ['iflight-fullsend-6s-li-ion-8000', 840, 6, 8000, undefined, 'li_ion', 17.5],
+  ['auline-vtc6-6s-li-ion-3000', 297, 6, 3000, undefined, 'li_ion', 10],
   ['flywoo-explorer-6s-li-ion-3000', 295.7, 6, 3000, undefined, 'li_ion'],
   ['thefpv-the-battery-v3-6s-3000', 530, 6, 3000, undefined, 'lipo'],
   ['smc-hcl-hv2-6s-lihv-2400-90c', 316, 6, 2400, 90, 'lihv'],
@@ -63,12 +63,15 @@ const poser = (build: BuildResolu, role: string, piece: object): BuildResolu => 
   ...build, lignes: build.lignes.map((l) => (l.role === role ? ({ ...l, piece } as LigneBuild) : l)),
 });
 const avecChimie = (b: Batterie, chimie?: 'lipo') => ({ ...b, caracteristiques: { ...b.caracteristiques, chimie } });
+/** Sans taux continu : « non vérifié », ou orange si un taux maximal est connu. */
+const sansOk = (b: Batterie, niveau?: string) => niveau === 'non_verifie' || (niveau === 'orange' && b.caracteristiques.c_max !== undefined);
 const niveaux = (build: BuildResolu) => Object.fromEntries(controlerCompatibilite(build).map((c) => [c.controle, c.niveau]));
 
-it.each(VALEURS)('%s : valeurs publiées', (id, poids_g, s, capacite_mah, c, chimie) => {
+it.each(VALEURS)('%s : valeurs publiées', (...ligne) => {
+  const [id, poids_g, s, capacite_mah, c, chimie, c_max] = ligne as readonly [string, number, number, number, number | undefined, string, number?];
   const piece = LOT.find((p) => p.id === `batterie-${id}`);
   expect(piece?.poids_g).toBe(poids_g);
-  expect(piece?.caracteristiques).toEqual({ s, capacite_mah, ...(c && { c }), chimie });
+  expect(piece?.caracteristiques).toEqual({ s, capacite_mah, ...(c && { c }), chimie, ...(c_max && { c_max }) });
 });
 
 it('28 batteries, dont 12 Li-ion ; 5 pouces en plus seulement quand la page l’écrit', () => {
@@ -115,8 +118,8 @@ it('énergie plausible pour le type : 95 à 190 Wh/kg en lipo et LiHV, 170 à 30
   expect(horsPlage.map((p) => p.id)).toEqual([]);
 });
 
-// Décision du 2026-12-27 : ces 11 Li-ion restent au catalogue sans taux, donc jamais « ok » en décharge.
-it('11 Li-ion sur 12 sans taux : décharge « non vérifié », taux demandé, avec chaque moteur du catalogue ; la Dogcom 4000 s’arrête à 40 A', () => {
+// Décision du 2026-12-27 : ces 11 Li-ion restent au catalogue sans taux, donc jamais « ok » en décharge ; orange si même le taux maximal ne suffit pas (065).
+it('11 Li-ion sur 12 sans taux : décharge jamais « ok », taux demandé, avec chaque moteur du catalogue ; la Dogcom 4000 s’arrête à 40 A', () => {
   const sansTaux = LI_ION.filter((p) => p.caracteristiques.c === undefined);
   expect(LI_ION.filter((p) => !sansTaux.includes(p)).map((p) => p.id)).toEqual(['batterie-dogcom-6s-li-ion-4000-10c']);
   expect(sansTaux).toHaveLength(11);
@@ -126,7 +129,7 @@ it('11 Li-ion sur 12 sans taux : décharge « non vérifié », taux demandé, a
   for (const batterie of sansTaux) {
     for (const moteur of moteurs) {
       const { niveau, manquants } = decharge(batterie, moteur);
-      expect([batterie.id, moteur.id, niveau, manquants.some((m) => m.role === 'batterie' && m.donnee === 'c')]).toEqual([batterie.id, moteur.id, 'non_verifie', true]);
+      expect([batterie.id, moteur.id, sansOk(batterie, niveau), manquants.some((m) => m.role === 'batterie' && m.donnee === 'c')]).toEqual([batterie.id, moteur.id, true, true]);
     }
   }
   const dogcom = LI_ION.find((p) => p.caracteristiques.c === 10)!;
@@ -148,7 +151,9 @@ describe('quad 7 pouces d’exemple avec chaque Li-ion', () => {
       const build = poser(sept(essai), 'batterie', batterie);
       const lipo = niveaux(poser(sept(essai), 'batterie', avecChimie(batterie, 'lipo')));
       const li_ion = niveaux(build);
-      expect(li_ion.decharge).toBe(batterie.caracteristiques.c === undefined ? 'non_verifie' : 'orange');
+      // 160 A demandés : aucune Li-ion n'en annonce autant.
+      const { c, c_max } = batterie.caracteristiques;
+      expect(li_ion.decharge).toBe(c === undefined && c_max === undefined ? 'non_verifie' : 'orange');
       expect(Object.keys(li_ion).filter((k) => li_ion[k] === 'ok' && lipo[k] !== 'ok')).toEqual([]);
       if (essai) expect([pousseeMaxDuBuild(build).qualite, rapportPousseePoids(build).qualite]).not.toContain('exacte');
       const [bas, haut] = [tempsVol(build, 'calme').valeur, tempsVol(poser(sept(essai), 'batterie', avecChimie(batterie, 'lipo')), 'calme').valeur];
@@ -168,7 +173,7 @@ it('avec chaque pièce alimentée du catalogue : aucun « ok » de plus en Li-io
       const apres = niveaux(poser(build, 'batterie', batterie));
       const avant = niveaux(poser(build, 'batterie', avecChimie(batterie)));
       if (Object.keys(apres).some((k) => apres[k] === 'ok' && avant[k] !== 'ok')) faux.push(`${batterie.id} + ${piece.id} : ok de plus`);
-      if (batterie.caracteristiques.c === undefined && apres.decharge !== 'non_verifie') faux.push(`${batterie.id} + ${piece.id} : ${apres.decharge}`);
+      if (batterie.caracteristiques.c === undefined && !sansOk(batterie, apres.decharge)) faux.push(`${batterie.id} + ${piece.id} : ${apres.decharge}`);
     }
   }
   expect(faux).toEqual([]);

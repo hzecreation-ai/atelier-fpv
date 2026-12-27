@@ -6,7 +6,7 @@
  * mémoire. Relire après chaque écriture, et à l'ouverture d'un écran. Dans `enTransaction`, donner les
  * dépôts reçus en paramètre.
  */
-import { type Catalogue, chargerCatalogue, normaliser } from '@/catalogue/chargeur';
+import { type Catalogue, chargerCatalogue, normaliser, texteCherchable } from '@/catalogue/chargeur';
 import { CATEGORIES, type CategoriePiece, type ClasseQuad, type PieceCatalogue } from '@/catalogue/schema';
 import type { BuildResolu, LigneBuild as LigneResolue } from '@/domaine/modele/build';
 import type { Piece } from '@/domaine/modele/piece';
@@ -72,7 +72,7 @@ export interface BuildPret {
 export interface Pieces {
   /** Pièces ajoutées abîmées en base, hors pièces retirées : à signaler, elles ne sont dans aucune liste. */
   illisibles: number;
-  /** Pièces proposées au choix, par nom ; chaque mot est cherché dans le nom ou la marque, sans accents ni casse. */
+  /** Pièces proposées au choix, par nom ; chaque mot est cherché dans le nom, la marque ou le taux maximal, sans accents ni casse. */
   rechercher<C extends CategoriePiece = CategoriePiece>(texte: string, filtre?: FiltrePieces<C>): PiecePrete<C>[];
   /** Pièces ajoutées et pièces corrigées, par nom. */
   mesPieces(): PiecePrete[];
@@ -124,7 +124,7 @@ function preparerAjoutee(ligne: LignePiecePersoBrute): PiecePrete | undefined {
 interface Entree {
   prete: PiecePrete;
   nom: string;
-  /** Nom et marque normalisés, pour la recherche. */
+  /** Nom, marque et taux maximal normalisés, pour la recherche. */
   texte: string;
 }
 
@@ -134,7 +134,7 @@ function indexer(pretes: readonly PiecePrete[]): Entree[] {
     .map((prete) => ({
       prete,
       nom: normaliser(prete.piece.nom),
-      texte: normaliser(`${prete.piece.marque ?? ''} ${prete.piece.nom}`),
+      texte: texteCherchable(prete.piece),
     }))
     .sort((a, b) => (a.nom === b.nom ? 0 : a.nom < b.nom ? -1 : 1));
 }

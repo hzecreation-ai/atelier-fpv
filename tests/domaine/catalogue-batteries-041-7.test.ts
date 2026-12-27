@@ -20,13 +20,16 @@ function decharge(batterie: PieceCatalogueDe<'batterie'>) {
   return controlerDecharge({ id: 'batterie', nom: '5 pouces', lignes } as BuildResolu);
 }
 
-it('taux continu non publié : le contrôle de décharge est « non vérifié » et nomme la donnée', () => {
+it('taux continu non publié : décharge jamais « ok », orange si même le maximum ne suffit pas (065), donnée nommée', () => {
   const sansTaux = BATTERIES.filter((p) => p.caracteristiques.c === undefined);
   // GEPRC Storm et Storm2.0 (maximum), SMC et TheFPV V3 (rien de fiable sur la page) ; les autres : taux douteux (064).
   expect(new Set(sansTaux.map((p) => p.marque))).toEqual(new Set(['GEPRC', 'SMC', 'TheFPV', 'Tattu', 'BosLipo', 'iFlight', 'Auline', 'CNHL']));
   for (const batterie of sansTaux) {
     const { niveau, manquants } = decharge(batterie);
-    expect([batterie.id, niveau]).toEqual([batterie.id, 'non_verifie']);
+    // XING2 2207 : 35,08 A à l'essai, 140,32 A en tout ; orange sous 80 %.
+    const { capacite_mah, c_max } = batterie.caracteristiques;
+    const insuffisant = c_max !== undefined && (Number(capacite_mah) / 1000) * c_max < 0.8 * 140.32;
+    expect([batterie.id, niveau]).toEqual([batterie.id, insuffisant ? 'orange' : 'non_verifie']);
     expect(JSON.stringify(manquants)).toContain('"c"');
   }
 });

@@ -60,7 +60,7 @@ Sous Jest, l'écran simulé a une police × 2 : pour tester la taille normale, r
 
 Panne pendant un rendu : la simuler à **chaque** appel (`mockImplementation`), jamais une seule fois. React refait un rendu qui échoue, et le test réussirait sans protection.
 
-Voir le rendu sans téléphone : dans une copie jetable hors du dépôt, ajouter `react-native-web` et `@expo/metro-runtime`, mettre `asyncRoutes: false`, remplacer `expo-sqlite/kv-store`, puis `npx expo export --platform web --dev`. Sans `--dev`, on voit la version diffusée ; garder `asyncRoutes: false`, sinon une adresse cachée se comporte autrement que sur le téléphone. La taille de police du téléphone et la réduction du mot des onglets n'y existent pas. Prendre un profil Edge neuf à chaque lancement, sinon les couleurs peuvent être assombries.
+Voir le rendu sans téléphone : dans une copie jetable hors du dépôt, ajouter `react-native-web` (version de `expo/bundledNativeModules.json`) et `@expo/metro-runtime`, mettre `asyncRoutes: false`, remplacer `expo-sqlite/kv-store`, puis `npx expo export --platform web --dev`. Sans `--dev`, on voit la version diffusée ; garder `asyncRoutes: false`, sinon une adresse cachée se comporte autrement que sur le téléphone. La taille de police du téléphone et la réduction du mot des onglets n'y existent pas. Prendre un profil Edge neuf à chaque lancement, sinon les couleurs peuvent être assombries.
 
 Verdict de la revue et de la contre-vérification du 2026-12-25 : **vert**, non vérifié sur appareil (fiche 012). La remarque 6 de la revue est corrigée au 013, son test est normal.
 
@@ -406,7 +406,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Batteries 4S et 6S (ticket 041-7)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue, sauf la longue distance (041-16) : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
+| `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue, sauf la longue distance (041-16) : taux continu non publié, donc décharge jamais « ok », orange si même le taux maximal ne suffit pas (065) ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
 
 ### Whoops de 65 et 75 mm (ticket 041-10)
 | Fichier | Ce qui est vérifié |
@@ -429,7 +429,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Batteries longue distance (ticket 041-16)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-batteries-longue-distance-041-16.test.ts` | 28 batteries de 7 pouces, dont 12 Li-ion : valeurs publiées ; taille écrite ou voisine nommée ; nom et type d'accord ; taux continu absent expliqué ; énergie plausible pour le type (95 à 190 Wh/kg, 170 à 300 en Li-ion) ; quad 7 pouces d'exemple : décharge jamais « ok » en Li-ion, aucun « ok » de plus qu'une lipo ; même chose avec chaque pièce alimentée du catalogue ; 11 Li-ion sans taux : « non vérifié » avec chaque moteur |
+| `tests/domaine/catalogue-batteries-longue-distance-041-16.test.ts` | 28 batteries de 7 pouces, dont 12 Li-ion : valeurs publiées ; taille écrite ou voisine nommée ; nom et type d'accord ; taux continu absent expliqué ; énergie plausible pour le type (95 à 190 Wh/kg, 170 à 300 en Li-ion) ; quad 7 pouces d'exemple : décharge jamais « ok » en Li-ion, aucun « ok » de plus qu'une lipo ; même chose avec chaque pièce alimentée du catalogue ; 11 Li-ion sans taux continu : jamais « ok » avec chaque moteur |
 | `tests/domaine/helice-trop-grande.test.ts` | complété : diamètre maximal du 7 pouces, 7,4 |
 | `tests/domaine/helice-petite.test.ts` | complété : seuil du 7 pouces, 4,44 pouces |
 | `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les batteries du vrai catalogue, place dans la liste, état vide des autres catégories |
@@ -437,9 +437,20 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Taux de décharge sans « continu » (ticket 064)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-taux-continu-064.test.ts` | règle réécrite à part, sur tout le catalogue : aucune batterie avec un taux n'a de jumelle qui le donne comme maximum (même S, capacité et type, poids à 5 % près), sauf huit pages nommées qui écrivent « continu » ; aucun taux d'une gamme douteuse, sauf la CNHL Pizza 4S 600 ; 25 taux retirés : raison juste dans la remarque, nom sans taux, identifiant inchangé, décharge « non vérifié » et taux demandé avec chaque moteur ; cinq CNHL relues gardées |
+| `tests/domaine/catalogue-taux-continu-064.test.ts` | règle réécrite à part, sur tout le catalogue : aucune batterie avec un taux n'a de jumelle qui le donne comme maximum (même S, capacité et type, poids à 5 % près), sauf huit pages nommées qui écrivent « continu » ; aucun taux d'une gamme douteuse, sauf la CNHL Pizza 4S 600 ; 25 taux retirés : raison juste dans la remarque, nom sans taux, identifiant inchangé, décharge jamais « ok » et taux demandé avec chaque moteur ; cinq CNHL relues gardées |
 | `tests/ui/taux-continu-064.test.tsx` | build déjà enregistré : batterie gardée, courant « Non vérifié » ; taux entré par le pilote utilisé |
 | `tests/sauvegarde/taux-continu-064-revue.test.ts` | revue : builds avec les 25 batteries sauvegardés puis importés, aucune pièce perdue ; taux entré par le pilote avant le retrait gardé, sauvegarde comprise ; quad construit avant : ancien nom et ancien taux gardés |
+
+### Taux maximal d'une batterie (ticket 065)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/taux-maximum-065.test.ts` | bornes à 160 A demandés, en lipo, Li-ion et petite hélice ; taux continu prioritaire ; plusieurs batteries et données illisibles inchangées ; **règle réécrite à part, sur les 62 batteries concernées et chaque moteur** : jamais « ok », orange si et seulement si le même taux continu donnerait orange ; 23 et 39 réserves, chiffre de la remarque et de l'adresse de la page, sept batteries sans aucun taux |
+| `tests/sauvegarde/taux-maximum-065.test.ts` | taux continu corrigé puis vidé, maximum jamais enregistré ni corrigeable ; sauvegarde et import identiques ; recherche « 150c », « r-line v5 150c », « fullsend 150c », « auline 120c » : au moins les batteries d'avant le 064 |
+| `tests/ui/taux-maximum-065.test.tsx` | alerte orange et sa remarque visibles sans appui ; fiche sans chiffre, avec la réserve ; recherche dans le catalogue et dans le choix d'une pièce |
+| `tests/sauvegarde/taux-maximum-065-revue.test.ts` | revue : recherche d'un nombre seul (« 150 », « 15 »…), en plus seulement des batteries à ce taux, autres catégories inchangées ; quad d'avant le ticket et taux corrigé importés tels quels |
+| `tests/ui/taux-maximum-065-revue.test.tsx` | revue : alerte et remarque lues d'un seul tenant ; « 1 à vérifier » dans les résultats et la comparaison |
+
+Le montage du test du domaine change d'hélice à chaque couple batterie et moteur. Toutes les hélices ont été passées une fois par script : résultat dans la fiche du 065.
 
 ### Châssis, hélices et moteurs 7 pouces (ticket 041-15)
 | Fichier | Ce qui est vérifié |

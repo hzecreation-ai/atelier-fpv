@@ -41,10 +41,10 @@ const telle = (catalogue: PieceCatalogue) => ({
   caracteristiquesRefusees: false,
 });
 
-it.each(CATEGORIES)('%s : chaque champ du schéma se saisit, sauf les rôles et le tableau de poussée', (categorie) => {
+it.each(CATEGORIES)('%s : chaque champ du schéma se saisit, sauf les rôles, le tableau de poussée et le taux maximal', (categorie) => {
   const saisis = CARACTERISTIQUES[categorie].flatMap(({ saisie }) => champsDeSaisie(saisie));
   const attendus = Object.keys(schemasCaracteristiques[categorie].shape).filter(
-    (champ) => !['roles_integres', 'poussee'].includes(champ),
+    (champ) => !['roles_integres', 'poussee', 'c_max'].includes(champ),
   );
   expect([...new Set(saisis)].sort()).toEqual(attendus.sort());
 });

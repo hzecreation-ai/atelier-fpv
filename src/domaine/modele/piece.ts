@@ -108,7 +108,10 @@ export interface CaracteristiquesFc extends PlageS, Fixation {
 export interface CaracteristiquesBatterie {
   s?: number;
   capacite_mah?: number;
+  /** Taux de décharge continu. */
   c?: number;
+  /** Taux le plus haut annoncé, sans preuve qu'il soit continu (ticket 065) : jamais de « ok » grâce à lui. */
+  c_max?: number;
   /** Absent = « je ne sais pas » (ticket 041-14b) : jamais déduit du nom, de la capacité ou du C. */
   chimie?: ChimieBatterie;
 }

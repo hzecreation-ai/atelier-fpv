@@ -163,6 +163,7 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 | moins de 80 % | orange `cal.decharge.insuffisante`, jamais rouge |
 
 - Le palier demande tout ce qu'un OK demande, avec 80 % à la place de 100 %. **L'orange reste sous 100 %** pour une Li-ion, une hélice de moins de 2 pouces ou sans diamètre, un courant de moteur trop peu sûr, ou une hélice peut-être trop gourmande pour les 80 %.
+- **Taux continu inconnu, taux maximal publié** (`c_max`, PO, 2026-12-27, ticket 065) : même calcul avec ce maximum. S'il donne orange, l'alerte est affichée, avec la remarque `cal.decharge.taux_max` ; tout autre résultat reste non vérifié, **jamais OK**. Un taux continu, publié ou entré par le pilote, passe toujours avant.
 - Plusieurs batteries : toujours non vérifié.
 - Les 80 % sont à valider par le pilote expérimenté avant la publication.
 

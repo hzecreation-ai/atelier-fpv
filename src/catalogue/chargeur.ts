@@ -2,6 +2,8 @@
  * Chargement du catalogue embarqué et recherche en mémoire (architecture §6, CAT-1).
  * Lecture seule, sans réseau.
  */
+import type { Piece } from '@/domaine/modele/piece';
+
 import batterie from './donnees/batterie.json';
 import camera from './donnees/camera.json';
 import chassis from './donnees/chassis.json';
@@ -44,8 +46,8 @@ export interface Catalogue {
   /** Retrouve aussi une pièce retirée : un ancien build peut y renvoyer. */
   pieceParId(id: string): PieceCatalogue | undefined;
   /**
-   * Pièces dont le nom ou la marque contient chaque mot du texte, sans tenir compte des accents
-   * ni de la casse. Texte vide : toutes les pièces du filtre. Les pièces retirées sont exclues.
+   * Pièces dont le nom, la marque ou le taux maximal (« 150C ») contient chaque mot du texte, sans tenir
+   * compte des accents ni de la casse. Texte vide : toutes les pièces du filtre. Les pièces retirées sont exclues.
    */
   rechercher<C extends CategoriePiece = CategoriePiece>(
     texte: string,
@@ -71,6 +73,15 @@ export function normaliser(texte: string): string {
     .trim();
 }
 
+/**
+ * Texte où chercher une pièce : marque, nom et taux maximal d'une batterie, écrit comme sur l'étiquette (« 150C »,
+ * ticket 065). Ce taux n'est plus dans le nom ; la réserve de la fiche dit pourquoi.
+ */
+export function texteCherchable({ marque, nom, caracteristiques }: Pick<Piece, 'marque' | 'nom' | 'caracteristiques'>): string {
+  const taux = 'c_max' in caracteristiques && caracteristiques.c_max !== undefined ? `${caracteristiques.c_max}C` : '';
+  return normaliser(`${marque ?? ''} ${nom} ${taux}`);
+}
+
 /** Construit un catalogue à partir de fichiers bruts ; lève une erreur si l'un d'eux est mal formé. */
 export function creerCatalogue(fichiers: readonly unknown[]): Catalogue {
   const lus = fichiers.map((fichier) => schemaFichierCatalogue.parse(fichier));
@@ -78,7 +89,7 @@ export function creerCatalogue(fichiers: readonly unknown[]): Catalogue {
   const parId = new Map(pieces.map((piece) => [piece.id, piece]));
   const index = pieces
     .filter((piece) => !piece.retiree)
-    .map((piece) => ({ piece, texte: normaliser(`${piece.marque ?? ''} ${piece.nom}`) }));
+    .map((piece) => ({ piece, texte: texteCherchable(piece) }));
 
   return {
     versionCatalogue: lus[0]?.versionCatalogue ?? '',
