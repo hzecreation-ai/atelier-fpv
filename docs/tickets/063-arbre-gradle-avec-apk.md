@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — Priorité : **avant le premier APK donné à quelqu'un d'autre** ; idéalement avec le troisième APK
 - Dépend de : 054b (fusionné). Demande un vrai build : à finir sur le poste de build.
-- Statut : **en revue** pour ce qui se fait sans build (2026-12-27), branche `feature/063-arbre-gradle`. **Non vérifié sur un vrai build** : le ticket reste ouvert.
+- Statut : **revue + QA verte** pour ce qui se fait sans build (2026-12-27), branche `qa/063`. **Non vérifié sur un vrai build** : le ticket reste ouvert.
 
 ## But
 Le relevé des licences Android compare l'APK à l'arbre des dépendances. Aujourd'hui l'arbre se fait par une seconde commande. Si quelque chose change entre les deux, une licence peut manquer sans que personne le voie : sur 225 modules, 83 passent inaperçus s'ils manquent à l'arbre (fiche 054, contre-vérification).
@@ -67,4 +67,33 @@ Ce projet n'a ni extension Android, ni React Native : il ne remplace pas les cri
 - **Windows non essayé** : la commande passe par `cmd`, sans chemin du poste ni guillemets dans la ligne.
 - Les APK déjà construits n'ont pas d'empreinte : leur relevé ne peut plus être refait. Le relevé versionné reste valable.
 - L'empreinte protège d'une erreur, pas d'une falsification : elle peut être réécrite à la main.
-- `docs/reprise.md` parle encore de l'arbre « fait juste après l'APK » : à mettre à jour par le chef de projet.
+- `docs/reprise.md` parlait encore de l'arbre « fait juste après l'APK » : mis à jour pendant la revue.
+
+## Revue + QA (2026-12-27)
+**Verdict : vert** pour la partie sans build, sur a5cab5a plus un correctif de la revue. **Non vérifié sur un vrai build, ni sous Windows : le ticket reste ouvert.**
+
+### Remarques
+- **Important, corrigé pendant la revue** : une `--sortie` qui ramène dans le dépôt par un lien symbolique était acceptée ; un `arbre.txt` posé à la racine du dépôt était effacé, puis les trois fichiers y étaient écrits. Le chemin réel est maintenant contrôlé avant tout retrait, avec un test. Au pire, un sous-dossier vide est créé avant le refus.
+- **Important, à trancher par le chef de projet, non bloquant** : dans le dossier de sortie, `appli.apk` (ou `appli.aab`), `arbre.txt` et `arbre.txt.empreinte.json` sont effacés d'après leur nom seul, même si la commande ne les a pas écrits, et même si le build rate ensuite. Reproduit avec un `arbre.txt` personnel, sans empreinte. L'ancienne méthode nommait l'APK `A-normale.apk` : pas de collision avec elle. Proposition : refuser le dossier si l'un de ces fichiers s'y trouve sans empreinte. En attendant : un dossier neuf par build, comme l'écrit le §4.
+- **Mineur** : construire un AAB dans le dossier d'un APK y laisse l'ancien `appli.apk`. Le relevé le refuse avec le nouvel arbre.
+- **Mineur** : un dossier nommé `arbre.txt`, ou une `--sortie` qui est un fichier, arrête la commande avec une erreur brute de Node. Rien n'est effacé. Sous Windows, un APK resté ouvert dans un autre programme devrait donner le même genre d'erreur.
+- **Mineur** : le test du script d'initialisation ne lit que son texte. Seul un vrai Gradle le prouve.
+
+### Suppressions, essayées avec un faux `gradlew`
+- Refusés sans lancer Gradle : chemin vide, une espace, option sans valeur, dépôt, sous-dossier, chemin avec `..`, lien vers le dépôt.
+- Dossier avec d'autres fichiers : ils restent, build réussi ou raté. `arbre.txt` lien symbolique : le lien part, sa cible reste. `outputs/apk/release` lien symbolique : même chose.
+- Racine du disque : lue dans le code, non essayée. Seuls les trois noms y seraient visés, jamais un dossier entier.
+- Interruption (INT, TERM, KILL) après un build réussi : il peut rester un `arbre.txt`, jamais d'empreinte ; le relevé refuse.
+- Plusieurs APK, un par architecture : refusé, rien n'est gardé (test ajouté).
+
+### Windows, par lecture seulement
+- Ligne produite par Node pour Windows, simulée ici : `cmd.exe /d /s /c ".\gradlew.bat --init-script …"`. Une chaîne unique avec `shell: true` : ni refus de lancer un `.bat`, ni avertissement d'arguments non protégés.
+- `gradlew.bat` du modèle Expo installé : transmet les options telles quelles (`%*`) et rend un code non nul en cas d'échec. Si ce code se perdait, l'absence de l'APK ou de l'arbre arrêterait quand même la commande.
+- Espaces : le dossier de sortie passe par l'environnement. Avec une espace, le mettre entre guillemets, sans `\` final.
+- Contrôle « hors du dépôt » avec les règles de chemin de Windows : casse, autre disque et dossier voisin au nom proche sont justes. Un chemin en `\\?\` n'est pas reconnu.
+- Ctrl+C : `cmd` peut demander s'il faut terminer le programme de commandes. L'empreinte étant écrite en dernier, elle ne devrait pas exister. **À essayer sur le poste de build.**
+
+### Contrôles
+- Avant correctif : types, lint, tests `tests/outillage`, `src/licences` et `tests/ui/licences` : 504 réussis. Après : types, lint, et les deux fichiers de tests du ticket, 64 réussis, dont 3 nouveaux. Suite complète non lancée.
+- Six contre-épreuves, six détectées : lien non contrôlé, dossier vidé en entier, `cmakeObjectPathMax=0` oublié, ancien APK gardé, code de sortie ignoré, APK non comparé. Code rétabli, `git diff` vide.
+- Options du build local conservées, aucun `--stop`. L'empreinte ne contient que deux SHA-256 ; aucun chemin du poste ni nom de session dans le diff.
