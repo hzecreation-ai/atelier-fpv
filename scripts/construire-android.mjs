@@ -7,7 +7,7 @@
  * Ceux d'un build précédent y sont retirés avant de commencer : un build raté n'en laisse aucun.
  */
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, realpathSync, rmSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import process from 'node:process';
 
@@ -22,7 +22,7 @@ const FORMATS = {
 const COMMUNES = ['-Pexpo.android.cmakeObjectPathMax=0', '--no-daemon', '--max-workers=4'];
 
 function dansLeProjet(dossier) {
-  const chemin = relative(process.cwd(), dossier);
+  const chemin = relative(realpathSync(process.cwd()), dossier);
   return !isAbsolute(chemin) && chemin.split(sep)[0] !== '..';
 }
 
@@ -52,6 +52,11 @@ function construire(arguments_) {
   // L'empreinte d'abord : sans elle, le reste est refusé.
   const retirer = () => [fichierEmpreinte(arbre), arbre, application].forEach((fichier) => rmSync(fichier, { force: true }));
   mkdirSync(dossier, { recursive: true });
+  // Un lien symbolique ou une jonction peut ramener dans le dépôt : contrôlé avant de retirer quoi que ce soit.
+  if (dansLeProjet(realpathSync(dossier))) {
+    console.error('Le dossier de sortie doit être hors du dépôt : ce chemin y ramène par un lien.');
+    return 2;
+  }
   retirer();
   // Ce qui s'y trouvera après Gradle aura été écrit par ce build.
   rmSync(produit, { recursive: true, force: true });

@@ -10,12 +10,15 @@ import { creerProjetAndroid, type ProjetAndroid } from '../jeux/releve-android';
 const { spawnSync } = require('child_process') as {
   spawnSync(programme: string, options: string[], ou: object): { status: number; stdout: string; stderr: string };
 };
-const { chmodSync, existsSync, readdirSync, readFileSync, rmSync } = require('fs') as {
+const { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } = require('fs') as {
   chmodSync(chemin: string, droits: number): void;
   existsSync(chemin: string): boolean;
+  mkdirSync(chemin: string, options: object): void;
   readdirSync(chemin: string): string[];
   readFileSync(chemin: string, format: 'utf8'): string;
   rmSync(chemin: string, options: object): void;
+  symlinkSync(cible: string, chemin: string, genre: 'junction'): void;
+  writeFileSync(chemin: string, contenu: string): void;
 };
 const { execPath } = require('process') as { execPath: string };
 /* eslint-enable @typescript-eslint/no-require-imports */
@@ -28,7 +31,8 @@ const { FAUX = '', ARBRE_LICENCES } = process.env;
 writeFileSync('options.json', JSON.stringify(process.argv.slice(2)));
 const produit = 'app/build/outputs/' + (process.argv.includes('app:bundleRelease') ? '${PRODUITS.aab}' : '${PRODUITS.apk}');
 mkdirSync(dirname(produit), { recursive: true });
-if (FAUX !== 'sans-application') copyFileSync('../appli.apk', produit);
+if (FAUX === 'decoupe') for (const nom of ['arm64-v8a', 'x86_64']) copyFileSync('../appli.apk', dirname(produit) + '/app-' + nom + '-release.apk');
+else if (FAUX !== 'sans-application') copyFileSync('../appli.apk', produit);
 if (FAUX !== 'sans-arbre') copyFileSync('../arbre.txt', ARBRE_LICENCES);
 process.exit(FAUX === 'casse' ? 3 : 0);
 `;
@@ -110,6 +114,29 @@ it.each<[string, () => string[], RegExp]>([
 ])('refusé avant de construire : %s', (_, options, message) => {
   expect(construire(options())).toEqual({ code: 2, texte: expect.stringMatching(message) });
   expect(existsSync(`${projet.racine}/android/options.json`)).toBe(false);
+});
+
+it('sortie qui ramène dans le dépôt par un lien : refusée, rien n’est effacé', () => {
+  mkdirSync(`${projet.racine} sortie`, { recursive: true });
+  symlinkSync(projet.racine, sortie, 'junction');
+  const avant = [projet.lire('arbre.txt'), projet.lire('arbre.txt.empreinte.json')];
+  expect(construire()).toEqual({ code: 2, texte: expect.stringMatching(/hors du dépôt : ce chemin y ramène par un lien/) });
+  expect([projet.lire('arbre.txt'), projet.lire('arbre.txt.empreinte.json')]).toEqual(avant);
+  expect(existsSync(`${projet.racine}/android/options.json`)).toBe(false);
+});
+
+it('build raté dans un dossier qui contient d’autres fichiers : eux seuls restent', () => {
+  mkdirSync(sortie, { recursive: true });
+  const autres = ['appli.apk.bak', 'arbre.txt.bak', 'photo.jpg'];
+  for (const nom of autres) writeFileSync(`${sortie}/${nom}`, nom);
+  expect(construire()).toMatchObject({ code: 0 });
+  expect(construire(undefined, 'casse')).toMatchObject({ code: 3 });
+  expect(produits()).toEqual(autres);
+});
+
+it('plusieurs APK, un par architecture : aucun n’est choisi au hasard', () => {
+  expect(construire(undefined, 'decoupe')).toEqual({ code: 1, texte: expect.stringContaining("Gradle n'a pas écrit") });
+  expect(produits()).toEqual([]);
 });
 
 it('sans `prebuild` : refusé, et le build précédent reste intact', () => {
