@@ -3128,7 +3128,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-850mah-120c-xt30",
-        "remarque": "Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable ; son adresse donne 120C.",
+        "remarque": "Taux de décharge non saisi : la page dit elle-même que le chiffre affiché n’est pas fiable. Maximum retenu : 120C, d’après l’adresse de la page seulement.",
         "reserves": ["decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }
@@ -3143,12 +3143,12 @@
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1100,
-        "c_max": 100
+        "c_max": 120
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/thefpv-the-battery-v3-6s-1100mah-120c",
-        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page affiche 100C et dit elle-même que ce chiffre n’est pas fiable ; son adresse donne 120C.",
+        "remarque": "Poids moyen annoncé par la boutique. Taux de décharge non saisi : la page affiche 100C et dit elle-même que ce chiffre n’est pas fiable. Maximum retenu : 120C, d’après l’adresse de la page seulement.",
         "reserves": ["poids_approche", "decharge_non_confirmee"],
         "verifie_le": "2026-12-25"
       }

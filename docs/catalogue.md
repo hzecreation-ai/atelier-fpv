@@ -83,7 +83,7 @@ Pas de prix : il est saisi par le pilote (D15).
   - La page donne un taux continu sûr : pas de `c_max`, même si elle donne aussi une pointe.
   - Elle ne donne qu'un maximum : `c_max` et `decharge_max`. Elle annonce un chiffre sans qu'on le sache continu : `c_max` et `decharge_non_confirmee`.
   - Elle ne chiffre rien, ou seulement les cellules ou une croisière conseillée : ni l'un ni l'autre.
-  - Deux chiffres : le plus haut. Courant en ampères pour le pack : ÷ capacité en Ah, arrondi au dixième inférieur, avec le calcul en remarque.
+  - Deux chiffres publiés, sur la page, dans son titre ou dans son adresse : le plus haut (chef de projet, 2026-12-27). La remarque dit d'où il vient. Courant en ampères pour le pack : ÷ capacité en Ah, arrondi au dixième inférieur, avec le calcul en remarque.
   - Écrire le chiffre dans la remarque : un test le compare.
 - **Taux C annoncé sans « continu »** (« Discharge rate: 95C ») [P] :
   - **Lipo et LiHV** (PO, 2026-12-27, ticket 064) : saisi, sauf doute précis. **Champ absent** si la page n'écrit pas « continu » et ne donne pas à part une pointe plus haute, **et** si l'un de ces cas est vrai :

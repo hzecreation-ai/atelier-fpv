@@ -142,7 +142,7 @@ describe('données', () => {
   it('le maximum est celui de la remarque ; deux chiffres : le plus haut', () => {
     const DEUX_CHIFFRES: Record<string, string[]> = {
       'batterie-iflight-fullsend-6s-li-ion-4000': ['17,5', '10'], 'batterie-thefpv-the-battery-v3-6s-2000': ['100', '120'],
-      // Citation de la page (041-7) : « labelled as 100C ». Les 120C de l'adresse ne sont pas repris.
+      // 100C sur la page, 120C dans son adresse : le plus haut (chef de projet, 2026-12-27).
       'batterie-thefpv-the-battery-v3-6s-1100': ['100', '120'],
     };
     for (const { id, caracteristiques, source } of AVEC_MAX) {
@@ -152,7 +152,10 @@ describe('données', () => {
         : [...taux.matchAll(/(\d+(?:,\d+)?)C\b/g)].map(([, c]) => c);
       expect([id, lus]).toEqual([id, DEUX_CHIFFRES[id] ?? [lus[0]]]);
       const plusHaut = Math.max(...lus.map((c) => Number(c?.replace(',', '.'))));
-      expect([id, caracteristiques.c_max]).toEqual([id, id.endsWith('thefpv-the-battery-v3-6s-1100') ? 100 : plusHaut]);
+      expect([id, caracteristiques.c_max]).toEqual([id, plusHaut]);
+      // Un taux plus haut dans l'adresse de la page serait oublié.
+      const adresse = [...(source.url ?? '').matchAll(/(\d+)c(?![a-z0-9])/gi)].map(([, c]) => Number(c));
+      expect([id, Math.max(plusHaut, ...adresse)]).toEqual([id, plusHaut]);
     }
   });
 
