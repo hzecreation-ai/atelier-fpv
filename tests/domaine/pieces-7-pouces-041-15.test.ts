@@ -36,7 +36,7 @@ const CHASSIS: LigneChassis[] = [
   ['pilotix-rocky-7-se', 240, 'max', 7, [M19], [P30], ['micro'], ''],
   ['rotorama-buddy-7', 158, 'max', 7, undefined, [P20, P30], undefined, 'poids_avec_tpu'],
   ['tbs-source-one-v6-7-dc', 173, 'conseillee', 7, [M16, M19], [P30, P20], undefined, ''],
-  ['geprc-moz7-v2', 270, 'max', 7.5, [M16, M19], [P30, P25, P20], ['20mm'], ''],
+  ['geprc-moz7-v2', 270, 'max', 8, [M16, M19], [P30, P25, P20], ['20mm'], ''],
   ['iflight-chimera7-eco', 357, 'max', 7.5, [M16, M19], [P30], undefined, ''],
   ['iflight-chimera7-pro-v2-o4', 355, 'max', 7.5, [M16, M19], [P30], undefined, ''],
   ['iflight-titan-x7', 378, 'max', 7.5, [M19], [P20, P30], undefined, ''],
@@ -180,6 +180,19 @@ it.each([
   expect(resume).toEqual(attendus);
 });
 
+// Les points sous 100 % servent au temps de vol : sommes de la poussée et du courant, calculées sur les pages T-Motor.
+it.each([
+  ['f90-2806-5-1300kv', [[13578.31, 181.31], [12368.24, 158.18]]],
+  ['f90-2806-5-1500kv', [[13742.37, 215.47]]],
+  ['velox-v2808-1300kv', [[4622, 94.6], [6131.2, 97.2]]],
+  ['velox-v2808-1500kv', [[5570.4, 134.3], [7197.6, 138]]],
+  ['velox-v2808-1950kv', [[5626.7, 171.4], [7238, 177.5]]],
+])('tous les points des essais du %s', (id, attendus) => {
+  const { poussee = [] } = (piece(`moteur-t-motor-${id}`) as PieceCatalogueDe<'moteur'>).caracteristiques;
+  const somme = (valeurs: number[]) => Number(valeurs.reduce((total, v) => total + v, 0).toFixed(2));
+  expect(poussee.map(({ points }) => [somme(points.map((p) => p.poussee_g)), somme(points.map((p) => p.courant_a))])).toEqual(attendus);
+});
+
 describe('aucun faux « ok »', () => {
   it('châssis : hélice, entraxes et pile « ok » seulement si la page le dit', () => {
     const fautes: string[] = [];
@@ -235,10 +248,10 @@ describe('aucun faux « ok »', () => {
     expect(oks).toBeGreaterThan(1000);
   });
 
-  // Les châssis de 7,5 pouces acceptent cette hélice, mais aucun moteur du lot n'est prévu ni essayé avec (BUG-023, BUG-039).
-  it('hélice de 7,5 pouces : ESC et décharge jamais « ok », avec aucun moteur', () => {
+  // Sept châssis acceptent 7,5 pouces et le MOZ7 V2 accepte 8, mais aucun moteur du lot n'est prévu ni essayé avec (BUG-023, BUG-039).
+  it.each([7.5, 8])('hélice de %s pouces : ESC et décharge jamais « ok », avec aucun moteur', (diametre_po) => {
     const helice = piece('helice-hqprop-7x3-5x3') as PieceCatalogueDe<'helice'>;
-    const grande = { ...helice, classes: [], caracteristiques: { ...helice.caracteristiques, diametre_po: 7.5 } };
+    const grande = { ...helice, classes: [], caracteristiques: { ...helice.caracteristiques, diametre_po } };
     const reste = [piece('esc-geprc-taker-h80-8s-bls-80a-4-en-1'), piece('batterie-cnhl-g-plus-6s-3000-70c')];
     const vus = lot('moteur').flatMap((m) => {
       const { esc, decharge } = niveaux(quad(m, grande, ...reste));
