@@ -1,7 +1,7 @@
 /** Contrôles 4, 5, 6 et 8 de CAL-5 : courants, nombre d'éléments et KV. */
 import { chimieDuBuild, tensionsElement } from '../calcul/chimie';
 import { courantMaxMoteur, type CourantMaxMoteur } from '../calcul/courant-max';
-import { courantPrudent } from '../calcul/courant-prudent';
+import { courantPrudent, diametresPrevus } from '../calcul/courant-prudent';
 import { estPositif, sansBruit } from '../calcul/nombres';
 import { nombreUnites } from '../calcul/poids';
 import { type BuildResolu, lireLignes, pieceDuRole, pieceQuiAssure, rolesCouverts } from '../modele/build';
@@ -14,6 +14,7 @@ import {
   NIVEAUX_COMPATIBILITE,
   NOMBRE_MOTEURS,
   PALIER_DECHARGE,
+  PART_HELICE_PETITE,
   PETIT_MOTEUR_KV,
   type RepereKv,
   REPERES_KV,
@@ -320,7 +321,18 @@ export function controlerElements(build: BuildResolu): Verdict {
 
 /** Contrôle 6 : KV trop élevé pour la tension et la taille d'hélice (besoins §7 bis). */
 export function controlerKv(build: BuildResolu): Verdict {
-  return selonBatteries(build, comparerKv(build));
+  const verdict = selonBatteries(build, comparerKv(build));
+  // Après `selonBatteries` : la remarque ne dépend pas de la batterie, elle reste vraie avec plusieurs.
+  return heliceTropPetite(build)
+    ? { ...verdict, complements: [...(verdict.complements ?? []), message('cal.kv.helice_petite')] }
+    : verdict;
+}
+
+/** Hélice nettement plus petite que celles prévues pour le moteur (PO, ticket 055) ; jamais sans diamètre ni taille. */
+function heliceTropPetite(build: BuildResolu): boolean {
+  const { diametre_po } = caracteristiquesDe(pieceDuRole(build, 'helice'));
+  const prevus = diametresPrevus(pieceDuRole(build, 'moteur')?.classes);
+  return estPositif(diametre_po) && prevus.length > 0 && sansBruit(diametre_po) < sansBruit(PART_HELICE_PETITE * Math.min(...prevus));
 }
 
 /**
