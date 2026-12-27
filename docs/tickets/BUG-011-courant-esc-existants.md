@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
 - Gravité : à confirmer en fin de relecture ; 16 courants ne suivaient pas la règle (2 ESC, 14 cartes). Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : **deux parties fusionnées dans `develop`** avec le 066 (2026-12-27), revue + QA verte ; **ouvert pour 10 cartes** (weBLEEDfpv 7, NewBeeDrone 3), à chercher ailleurs avant la publication — **Non vérifié sur appareil**
+- Statut : **en revue** (2026-12-27) pour les 10 dernières cartes : 8 trouvées ailleurs, 2 introuvables, qui restent sans courant. Les deux premières parties sont fusionnées dans `develop` avec le 066 — **Non vérifié sur appareil**
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -65,16 +65,16 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 | `fc-flycolor-raptor-aio-f7-45a-hd` | 45 A | [page](https://www.team-blacksheep.com/product/flycolor-raptor-aio-45a-f7-hd) | « Continuous Current » « 45 A » | continu, « par moteur » non écrit : **retiré** |
 | `fc-flycolor-raptor-mini-stack-f7-60a` | 60 A | [page](https://www.team-blacksheep.com/product/flycolor-raptor-mini-stack-60a-f7-tr20) | « Const Curr.: 60A » ; « Continuous Current » « 60 A » | pile vendue ensemble, continu, « par moteur » non écrit : gardé, règle des ESC |
 | `fc-happymodel-crazyg473-v1-0` | 5 A | [page](https://www.happymodel.cn/index.php/2025/08/12/crazyg473-v1-0-aio-5-in-1-flight-controller-built-in-uart-elrs-and-5-8g-openvtx/) | « ESC: 5A continuous » ; « Current: 5A continuous, 6A peak » | continu, « par moteur » non écrit : **retiré** |
-| `fc-happymodel-x12-elrs` | absent (`courant_esc_ambigu`) | [page](https://webleedfpv.com/products/happymodel-x12-elrs-aio-flight-controller) | à relire | à décider |
-| `fc-newbeedrone-hummingbird-racespec-v2` | absent (`courant_esc_ambigu`) | [page](https://newbeedrone.com/products/hummingbird-whoop-racespec-v2-aio-flight-controller-expresslrselrs-2-4g-with-25-400mw-vtx) | page non demandée (`robots.txt`) | non relue : code gardé |
-| `fc-newbeedrone-beebrain-blv5` | absent (`courant_esc_ambigu`) | [page](https://newbeedrone.com/products/newbeedrone-beebrain-blv5-aio-flight-controller-expresslrselrs-2-4g-1) | page non demandée (`robots.txt`) | non relue : code gardé |
-| `fc-newbeedrone-beebrain-hd-g4` | absent (`courant_esc_ambigu`) | [page](https://newbeedrone.com/products/newbeedrone-beebrain-hd-g4-flight-controller-expresslrselrs2-4g) | page non demandée (`robots.txt`) | non relue : code gardé |
-| `fc-hdzero-aio5` | 5 A | [page](https://webleedfpv.com/products/hdzero-aio5) | à relire | à décider |
-| `fc-betafpv-matrix-1s-g4-5in1-ii-a-souder` | 12 A | [page](https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-no-plugs) | à relire | à décider |
-| `fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs` | 12 A | [page](https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-plugs) | à relire | à décider |
-| `fc-betafpv-matrix-1s-4in1` | 12 A | [page](https://webleedfpv.com/products/matrix-1s-brushless-flight-controller-4in1) | à relire | à décider |
-| `fc-betafpv-f4-aio-1s-frsky-futaba` | absent (`courant_esc_ambigu`) | [page](https://webleedfpv.com/products/betafpv-f4-aio-1s-brushless-flight-controller-frsky-futaba) | à relire | à décider |
-| `fc-fractal-engineering-sp8-1s-rev-03` | absent (`courant_esc_ambigu`) | [page](https://webleedfpv.com/products/fractal-sp8-1s-aio-flight-controller-rev-03) | à relire | à décider |
+| `fc-happymodel-x12-elrs` | absent (`courant_esc_ambigu`) | [page](https://www.happymodel.cn/index.php/2022/04/05/x12-aio-5-in-1-flight-controller-built-in-12a-esc-and-openvtx/) ; [origine](https://webleedfpv.com/products/happymodel-x12-elrs-aio-flight-controller) non relue | « Built-in 12A(each) Blheli_S 4in1 ESC » ; « Current: 12A continuous peak 15A (3 seconds) » | continu et par moteur : **12 A saisis**, réserve retirée |
+| `fc-newbeedrone-hummingbird-racespec-v2` | absent (`courant_esc_ambigu`) | [page](https://www.rotorama.com/product/hummingbird-racespec-v2-elrs) ; [origine](https://newbeedrone.com/products/hummingbird-whoop-racespec-v2-aio-flight-controller-expresslrselrs-2-4g-with-25-400mw-vtx) non relue | « Board: HummingBird Whoop RaceSpec V2 » ; « ESC: 18A Bluejay Z-H-40 » (fiche du drone) | ni « continu », ni « par moteur » : reste absent, 18 A annoncés |
+| `fc-newbeedrone-beebrain-blv5` | absent (`courant_esc_ambigu`) | [page](https://www.rotorama.com/product/newbeedrone-beebrain-blv5-aio) ; [origine](https://newbeedrone.com/products/newbeedrone-beebrain-blv5-aio-flight-controller-expresslrselrs-2-4g-1) non relue | « 18A ESCs with Bluejay firmware » ; « Regulator current: 18A » | ni « continu », ni « par moteur » : reste absent, 18 A annoncés |
+| `fc-newbeedrone-beebrain-hd-g4` | absent (`courant_esc_ambigu`) | [page](https://www.rotorama.com/product/newbeedrone-beebrain-hd-g4-aio-s-elrs) ; [origine](https://newbeedrone.com/products/newbeedrone-beebrain-hd-g4-flight-controller-expresslrselrs2-4g) non relue | « Continuous current: 20A » | continu, « par moteur » non écrit : reste absent, 20 A annoncés inchangés |
+| `fc-hdzero-aio5` | 5 A | [page](https://www.hobbyrc.co.uk/hdzero-aio5-255mm) ; [origine](https://webleedfpv.com/products/hdzero-aio5) non relue | « Built-in 5A(each) BLHeli_S 4-in-1 ESC » ; « HV Current: 5A continuous peak 6A (3 seconds) » | continu et par moteur : gardé |
+| `fc-betafpv-matrix-1s-g4-5in1-ii-a-souder` | 12 A | [page](https://www.hobbyrc.co.uk/betafpv-matrix-1s-5in1-brushless-aio-v2) ; [origine](https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-no-plugs) non relue | « Continuous current: 12A » | continu, « par moteur » non écrit : **retiré**, 12 A annoncés |
+| `fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs` | 12 A | [page](https://www.hobbyrc.co.uk/betafpv-matrix-1s-5in1-brushless-aio-v2) ; [origine](https://webleedfpv.com/products/matrix-1s-g4-5in1-ii-plugs) non relue | « Continuous current: 12A » | continu, « par moteur » non écrit : **retiré**, 12 A annoncés |
+| `fc-betafpv-matrix-1s-4in1` | 12 A | [page](https://www.rotorama.com/product/betafpv-matrix-1s-g4-4v1-v1) ; [origine](https://webleedfpv.com/products/matrix-1s-brushless-flight-controller-4in1) non relue | « The integrated 4in1 ESCs can handle current up to 12 A » | ni « continu », ni « par moteur » : **retiré**, 12 A annoncés |
+| `fc-betafpv-f4-aio-1s-frsky-futaba` | absent (`courant_esc_ambigu`) | [origine](https://webleedfpv.com/products/betafpv-f4-aio-1s-brushless-flight-controller-frsky-futaba) non relue | introuvable sur les sites lisibles | rien à changer : reste absent, sans chiffre |
+| `fc-fractal-engineering-sp8-1s-rev-03` | absent (`courant_esc_ambigu`) | [origine](https://webleedfpv.com/products/fractal-sp8-1s-aio-flight-controller-rev-03) non relue | introuvable sur les sites lisibles | rien à changer : reste absent, sans chiffre |
 | `fc-iflight-borg-g4-1s` | 12 A | [page](https://shop.iflight.com/Borg-G4-1S-AIO-Pro2392) | « Continuous Current: 12A » | continu, « par moteur » non écrit : **retiré** |
 | `fc-iflight-blitz-f411-1s-whoop` | 5 A | [page](https://shop.iflight.com/BLITZ-F411-1S-5A-Whoop-AIO-Board-with-Built-in-Receiver-Pro1726) | « Current: 5A continuous and peak 6A » | continu, « par moteur » non écrit : **retiré** |
 | `fc-geprc-taker-f405-20a-elrs` | 20 A | [page](https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/) | « Continuous Current: 20A » | continu, « par moteur » non écrit : **retiré** |
@@ -254,3 +254,66 @@ Reste à relire après cela : **10 cartes** (weBLEEDfpv 7, NewBeeDrone 3).
 
 ## Décisions après la revue (chef de projet, 2026-12-27)
 - F405 AIO V2 et Argus Eco 60A : voir la fiche 066.
+
+## Décision du chef de projet (2026-12-27) : carte introuvable
+Un courant dont la preuve ne peut pas être relue n'est pas prouvé. Il est retiré, avec la réserve `courant_esc_ambigu`, et son chiffre passe dans `courant_annonce_a`, avec une remarque honnête (« page d'origine non relue, « par moteur » non confirmé »). Une carte déjà sans courant ne change pas si rien n'est trouvé.
+
+## Troisième partie : les 10 dernières cartes (2026-12-27)
+
+**Non vérifié sur appareil.**
+
+### Pages
+- `robots.txt` lu d'abord sur cinq sites. **14 pages lues** : happymodel.cn (1), hobbyrc.co.uk (4), rotorama.com (9), 4 s entre deux pages d'un même site. Aucun refus, aucun PDF, images non lues.
+- La page HobbyRC de la Matrix 1S 4IN1 n'existe plus (renvoi vers « page introuvable »).
+- **unmannedtechshop.co.uk et pyrodrone.com : aucune page demandée.** Leur `robots.txt` pose aux agents la même condition d'identification que weBLEEDfpv.
+- Pages d'origine (weBLEEDfpv, NewBeeDrone) : non relues, dit dans chaque remarque, sauf la X12, lue chez son fabricant.
+
+### Résultat
+| Décision | Cartes |
+|---|---|
+| Courant saisi, « continu » et « par moteur » écrits | X12 ELRS (12 A) |
+| Courant gardé, « continu » et « par moteur » écrits | HDZero AIO5 (5 A) |
+| Courant retiré, 12 A dans `courant_annonce_a` | les trois Matrix 1S |
+| Toujours sans courant, chiffre annoncé ajouté | BeeBrain BLV5 (18 A), HummingBird RaceSpec V2 (18 A) |
+| Toujours sans courant, 20 A annoncés inchangés | BeeBrain HD G4 |
+| Introuvables, rien de changé | F4 AIO 1S FrSky/Futaba, SP8 1S Rev-03 |
+
+- **Même carte vérifiée** par le nom, la version et le poids publié. Exception : la HummingBird RaceSpec V2 n'a été trouvée que montée sur son drone ; la fiche du drone nomme la carte (« Board: HummingBird Whoop RaceSpec V2 »), sans en donner le poids.
+- **SP8** : la recherche ne montre que d'autres révisions (Rev-02, Rev-04) ou des sites non lus.
+- Les 12 citations des remarques ont été relues dans le HTML par un second script : aucune absente. Le même script a cherché « each », « per motor », « per channel », « x4 » : seules la X12 et l'AIO5 répondent.
+- Poids, plages S, entraxes, identifiants et `verifie_le` inchangés. Source ajoutée dans `source.urls_complementaires`. `versionCatalogue` : 2026.12.29 dans les neuf fichiers.
+
+### Contradictions relevées
+- **X12** : Rotorama écrit « up to 12A » dans son texte et « ESC: 5A » dans son tableau. Le fabricant écrit 12 A par moteur : il l'emporte.
+- **BeeBrain HD G4** : 15 et 20 A sur la page d'origine (saisie du 008), 20 A seulement chez Rotorama. Le plus haut reste.
+- **Matrix 1S 5IN1 II avec connecteurs** : 4,1 g chez HobbyRC, 4,13 g chez Rotorama. Dans la marge de ± 0,1 g déjà notée.
+
+### Effet sur le contrôle de l'ESC
+Même méthode que les deux premières parties, sur les 10 cartes.
+
+| Cartes | | ok | non vérifié | orange | rouge |
+|---|---|---|---|---|---|
+| X12 | avant | 0 | 33 440 | 0 | 0 |
+| | après | 6 122 | 23 840 | 2 598 | 880 |
+| Les trois Matrix 1S | avant | 88 308 | 184 932 | 18 216 | 6 072 |
+| | après | 0 | 273 240 | 18 216 | 6 072 |
+| BLV5 et RaceSpec V2 | avant | 0 | 229 908 | 0 | 0 |
+| | après | 0 | 225 216 | 4 692 | 0 |
+| AIO5, HD G4, F4 AIO, SP8 | avant et après | 1 311 | 240 348 | 69 | 3 864 |
+| Les 10 ensemble | avant | 89 619 | 688 628 | 18 285 | 9 936 |
+| | après | 7 433 | 762 644 | 25 575 | 10 816 |
+
+- **Aucune alerte perdue. Aucun « ok » sans preuve** : les seuls « ok » nouveaux sont ceux de la X12, dont le courant est prouvé.
+- Sans filtre de taille (tous les moteurs, hélices et batteries dans la plage S) : même constat, 0 alerte perdue, 0 « ok » sans preuve.
+- Toutes les autres pièces du catalogue ont les mêmes données, comparées par script.
+
+### Tests
+- `src/catalogue/verification.test.ts` : la liste « à relire » disparaît. Une carte tout-en-un n'a plus de courant que si « par moteur » est écrit.
+- `tests/domaine/courant-esc-066.test.ts` : 27 pièces au courant annoncé (7 ESC, 20 cartes), deux cartes sans chiffre, et les valeurs des 8 cartes trouvées.
+- `tests/domaine/catalogue-builds.test.ts` : les deux whoops 1S montés avec une Matrix passent de « ok » à « non vérifié » pour l'ESC.
+- Types et lint sans erreur. `--maxWorkers=1`, tout est vert : domaine 58 suites, 3 915 tests ; catalogue, calculs, sauvegarde et pièces 53 suites, 1 972 tests ; tous les écrans 87 suites, 2 207 tests. `npm run verifier`, `expo-doctor` et l'export mobile non lancés : laissés à la CI.
+
+### Pour la revue
+- À relire en priorité : la X12, seule carte qui gagne des « ok ».
+- Sur l'appareil : fiche d'une Matrix 1S (réserve maintenant affichée) et build 1S avec cette carte (« non vérifié » pour l'ESC).
+- **À trancher, hors de ce ticket** : `docs/sites-a-lire.md` conseille encore Unmanned Tech pour le 041-16, sans parler de la condition de son `robots.txt`. Proposition : le ranger avec weBLEEDfpv et Pyrodrone.
