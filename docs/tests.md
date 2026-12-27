@@ -33,6 +33,7 @@ Emplacement des tests : à côté du code dans `src/`, ou dans `tests/` ; jamais
 | `src/i18n/insecables-revue.test.ts` | revue du BUG-012 : clés et emplacements de chaque texte intacts, valeur piégée rendue telle quelle, noms de builds enregistrés sans insécable |
 | `tests/outillage/regle-domaine-pur.test.ts` | règle de lint : `src/domaine` refuse React, React Native, Expo ; ne s'applique pas ailleurs |
 | `tests/outillage/sauvegarde-systeme.test.ts` | BUG-001 : sauvegarde automatique d'Android coupée dans la configuration et le manifeste calculés par Expo ; autorisations inutiles retirées, icône des rappels |
+| `tests/outillage/chemins-apk.test.ts` | BUG-038 : le contrôle d'un APK trouve chemins du poste et nom de session, sans les afficher ; réglage du compilateur ajouté au prebuild |
 | `tests/outillage/premier-build-revue.test.ts` | revue du premier build Android : autorisations utiles jamais retirées, aucun droit aux notifications d'un serveur, icône des rappels blanche sur fond transparent, clés, APK et AAB ignorés par Git |
 | (typage) `src/i18n/i18next.d.ts` | une clé absente de `fr.json` est refusée par `npm run typecheck` |
 
