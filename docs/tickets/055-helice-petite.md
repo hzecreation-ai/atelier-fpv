@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : oui (une remarque de plus dans un contrôle existant) — US : CAL-5.
 - Dépend de : BUG-022, BUG-023 (faits).
-- Statut : **revue + QA verte** (2026-12-27), à fusionner — **Non vérifié sur appareil**. **Priorité basse, après la première version.** Demandé par le PO le 2026-12-26 (BUG-022, revue, remarque 2).
+- Statut : **revue + QA verte** (2026-12-27), **fusionné dans `develop`** — **Non vérifié sur appareil**. **Priorité basse, après la première version.** Demandé par le PO le 2026-12-26 (BUG-022, revue, remarque 2).
 
 ## But
 Une hélice trop petite charge moins le moteur : pas de danger électrique, mais souvent une erreur de choix. L'avis « ok » du KV peut la cacher.
