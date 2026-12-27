@@ -393,13 +393,13 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### Courant des ESC intégrés (BUG-011)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `src/catalogue/verification.test.ts` | complété : carte avec ESC intégré sans courant, code `courant_esc_ambigu` obligatoire ; avec courant, pièce déclarée « par moteur » écrit, ou dans la liste des pièces encore à relire (quatre), ou pile à la règle des ESC (une) |
+| `src/catalogue/verification.test.ts` | complété : carte avec ESC intégré sans courant, code `courant_esc_ambigu` obligatoire ; avec courant, pièce déclarée « par moteur » écrit, ou pile à la règle des ESC (une) ; plus aucune pièce à relire |
 | `tests/sauvegarde/courant-esc-bug-011-revue.test.ts` | revue : les 9 cartes sans courant dans un build d’avant le retrait, sauvegarde comprise : « ok » devient « non vérifié », le rouge reste (066) ; courant entré par le pilote gardé et utilisé ; copie d’un quad inchangée |
 
 ### Courant annoncé d'un ESC (ticket 066)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/courant-esc-066.test.ts` | bornes pour un moteur à 40 A, avec un ESC seul puis une carte à ESC intégré ; courant continu prioritaire ; deux batteries, données absentes ou illisibles ; ESC posé à part, chiffre de la carte jamais lu ; TAKER F722 35A et « Vapor-D5 » des maquettes en rouge ; **règle réécrite à part, sur les 22 pièces, chaque moteur et chaque S** : jamais « ok », rouge et orange identiques au même courant mis en continu ; chiffre comparé à la remarque, au nom et à l'adresse, pointes et totaux nommés ; cinq cartes sans chiffre |
+| `tests/domaine/courant-esc-066.test.ts` | bornes pour un moteur à 40 A, avec un ESC seul puis une carte à ESC intégré ; courant continu prioritaire ; deux batteries, données absentes ou illisibles ; ESC posé à part, chiffre de la carte jamais lu ; TAKER F722 35A et « Vapor-D5 » des maquettes en rouge ; **règle réécrite à part, sur les 27 pièces, chaque moteur et chaque S** : jamais « ok », rouge et orange identiques au même courant mis en continu ; chiffre comparé à la remarque, au nom et à l'adresse, pointes et totaux nommés ; deux cartes sans chiffre ; courant prouvé ou annoncé des huit dernières cartes du BUG-011 |
 | `tests/sauvegarde/courant-esc-066.test.ts` | courant continu corrigé puis vidé, courant annoncé jamais enregistré ni corrigeable ; aller-retour avec un quad qui le contient ; sauvegardes v1 et v2 |
 | `tests/ui/courant-esc-066.test.tsx` | « Vapor-D5 » : alerte rouge, risque visible même repliée ; alerte orange entière ; fiche sans le chiffre, avec la réserve |
 | `tests/ui/courant-esc-066-revue.test.tsx` | revue : « Il manque : » devant la donnée absente sous une alerte (ESC, décharge du 065, batterie d'un quad, lue d'un trait), jamais sous un « non vérifié » ; alerte comptée dans la comparaison |

@@ -117,7 +117,7 @@ D'après les remarques du dépôt, **aucune page à relire**. Identifiants, noms
 
 **En tout : 22 pièces**, 7 ESC et 15 cartes.
 
-**Sans chiffre dans le dépôt (5)** : `fc-happymodel-x12-elrs`, `fc-newbeedrone-hummingbird-racespec-v2`, `fc-newbeedrone-beebrain-blv5`, `fc-betafpv-f4-aio-1s-frsky-futaba`, `fc-fractal-engineering-sp8-1s-rev-03`. Rien à saisir : le chiffre sera relevé à leur relecture (BUG-011).
+**Sans chiffre dans le dépôt (5)** : `fc-happymodel-x12-elrs`, `fc-newbeedrone-hummingbird-racespec-v2`, `fc-newbeedrone-beebrain-blv5`, `fc-betafpv-f4-aio-1s-frsky-futaba`, `fc-fractal-engineering-sp8-1s-rev-03`. Rien à saisir : le chiffre sera relevé à leur relecture (BUG-011). Fait le 2026-12-27 : il ne reste que les deux dernières, introuvables.
 
 **Suite du BUG-011 et 041-5** : tout courant retiré ou non prouvé va dans `courant_annonce_a`, dans le même commit.
 

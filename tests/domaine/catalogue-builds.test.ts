@@ -113,9 +113,10 @@ describe('whoops complets du catalogue', () => {
   });
 
   // « non_verifie » : taille d'hélice du châssis ou format de caméra non publiés, jamais « ok ».
+  // ESC des Matrix 1S : « Continuous current: 12A », sans « par moteur » (BUG-011).
   it.each<[string, BuildResolu, Record<string, string>]>([
-    [WHOOP_65.nom, WHOOP_65, { helice: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
-    [WHOOP_75.nom, WHOOP_75, { helice: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
+    [WHOOP_65.nom, WHOOP_65, { helice: 'non_verifie', esc: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
+    [WHOOP_75.nom, WHOOP_75, { helice: 'non_verifie', esc: 'non_verifie', camera: 'non_verifie', decharge: 'ok' }],
     // 0,35 Ah × 70 C = 24,5 A pour 4 × 7 = 28 A.
     // KV : aucun repère publié pour une 45 mm (BUG-018). ESC : « 20A » sans « par moteur » sur la page (BUG-011).
     [WHOOP_45MM_2S.nom, WHOOP_45MM_2S, { helice: 'ok', esc: 'non_verifie', kv: 'non_verifie', camera: 'non_verifie', decharge: 'orange' }],
