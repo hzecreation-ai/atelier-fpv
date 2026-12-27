@@ -144,10 +144,13 @@ function extrait(texte, index) {
   return octets.toString(octets[1] === 0 ? 'utf16le' : 'utf8').match(/^[^\p{C}\ufffd]*/u)[0];
 }
 
-/** À faire avant de raccourcir : un nom coupé ne serait plus reconnu. */
+/**
+ * À faire avant de raccourcir : un nom coupé ne serait plus reconnu. Le dossier de profil d'abord :
+ * masquer une session `user` change « Users » et empêcherait de le reconnaître.
+ */
 function masquer(texte, noms) {
-  const sansNom = noms.reduce((resultat, nom) => resultat.replace(new RegExp(echapper(nom), 'giu'), '***'), texte.normalize('NFC'));
-  return sansNom.replace(/((?:users|home)[\\/]+)[^\\/]+/gi, '$1***');
+  const sansProfil = texte.normalize('NFC').replace(/((?:users|home)[\\/]+)[^\\/]+/gi, '$1***');
+  return noms.reduce((resultat, nom) => resultat.replace(new RegExp(echapper(nom), 'giu'), '***'), sansProfil);
 }
 
 /** Code de sortie : voir l'en-tête. */

@@ -123,6 +123,14 @@ it('dossier d’une autre personne, avec une espace : masqué en entier', () => 
   expect({ code, visible: /marie|curie/i.test(sortie) }).toEqual({ code: 1, visible: false });
 });
 
+it.each([
+  ['user', 'C:/Users/Marie Curie/x.h'],
+  ['home', '/home/Marie Curie/x.h'],
+])('session « %s », contenue dans le nom du dossier des profils : l’autre personne reste masquée', (session, contenu) => {
+  const { code, sortie } = controler(archive([{ contenu }]), session);
+  expect({ code, visible: /marie|curie/i.test(sortie) }).toEqual({ code: 1, visible: false });
+});
+
 it('nom de session courant (GitHub Actions) : un mot du code n’est pas une trace', () => {
   expect(controler(archive([{ contenu: 'androidx.test.runner.TestRunner' }]), 'runner').code).toBe(0);
 });
