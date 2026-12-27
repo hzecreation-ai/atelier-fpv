@@ -13,6 +13,7 @@ import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 const M16 = [16, 16];
 const M19 = [19, 19];
 const P20 = [20, 20];
+const P25 = [25.5, 25.5];
 const P30 = [30.5, 30.5];
 
 type Trous = number[][] | undefined;
@@ -35,6 +36,10 @@ const CHASSIS: LigneChassis[] = [
   ['pilotix-rocky-7-se', 240, 'max', 7, [M19], [P30], ['micro'], ''],
   ['rotorama-buddy-7', 158, 'max', 7, undefined, [P20, P30], undefined, 'poids_avec_tpu'],
   ['tbs-source-one-v6-7-dc', 173, 'conseillee', 7, [M16, M19], [P30, P20], undefined, ''],
+  ['geprc-moz7-v2', 270, 'max', 7.5, [M16, M19], [P30, P25, P20], ['20mm'], ''],
+  ['iflight-chimera7-eco', 357, 'max', 7.5, [M16, M19], [P30], undefined, ''],
+  ['iflight-chimera7-pro-v2-o4', 355, 'max', 7.5, [M16, M19], [P30], undefined, ''],
+  ['iflight-titan-x7', 378, 'max', 7.5, [M19], [P20, P30], undefined, ''],
 ];
 
 /** Poids, pas, pales ; diamètre de 7 pouces partout. */
@@ -229,9 +234,46 @@ describe('aucun faux « ok »', () => {
     expect(fautes).toEqual([]);
     expect(oks).toBeGreaterThan(1000);
   });
+
+  // Les châssis de 7,5 pouces acceptent cette hélice, mais aucun moteur du lot n'est prévu ni essayé avec (BUG-023, BUG-039).
+  it('hélice de 7,5 pouces : ESC et décharge jamais « ok », avec aucun moteur', () => {
+    const helice = piece('helice-hqprop-7x3-5x3') as PieceCatalogueDe<'helice'>;
+    const grande = { ...helice, classes: [], caracteristiques: { ...helice.caracteristiques, diametre_po: 7.5 } };
+    const reste = [piece('esc-geprc-taker-h80-8s-bls-80a-4-en-1'), piece('batterie-cnhl-g-plus-6s-3000-70c')];
+    const vus = lot('moteur').flatMap((m) => {
+      const { esc, decharge } = niveaux(quad(m, grande, ...reste));
+      return [esc, decharge];
+    });
+    expect(vus).toHaveLength(60);
+    expect(vus).not.toContain('ok');
+  });
+
+  it('moteurs avec essai, hélices de 7 pouces : « ok » en ESC et décharge jamais sous le courant de l’essai le plus doux', () => {
+    const escs = ['esc-iflight-blitz-e55s-4-en-1', 'esc-geprc-taker-h60-bls-60a-4-en-1', 'esc-geprc-taker-h80-8s-bls-80a-4-en-1'].map((id) => piece(id) as PieceCatalogueDe<'esc'>);
+    const fautes: string[] = [];
+    let oks = 0;
+    for (const moteur of lot('moteur')) {
+      const essais = (moteur.caracteristiques.poussee ?? []).filter((e) => e.helice.diametre_po === 7);
+      if (!essais.length) continue;
+      const plancher_a = Math.min(...essais.map(({ points }) => points[points.length - 1].courant_a));
+      for (const helice of lot('helice')) {
+        for (const batterie of lot('batterie')) {
+          const dispo_a = ((batterie.caracteristiques.capacite_mah ?? 0) / 1000) * (batterie.caracteristiques.c ?? 0);
+          for (const esc of escs) {
+            const vu = niveaux(quad(moteur, helice, esc, batterie));
+            oks += [vu.esc, vu.decharge].filter((n) => n === 'ok').length;
+            const faux = (vu.esc === 'ok' && (esc.caracteristiques.courant_continu_a ?? 0) < plancher_a) || (vu.decharge === 'ok' && dispo_a < 4 * plancher_a);
+            if (faux) fautes.push(`${moteur.id} ${helice.id} ${batterie.id} ${esc.id}`);
+          }
+        }
+      }
+    }
+    expect(fautes).toEqual([]);
+    expect(oks).toBeGreaterThan(100);
+  });
 });
 
-/** Repère KV du 041-14a, gardé tel quel : ces moteurs sont vendus pour 7 pouces. Liste à revoir par le PO (question 1 de la fiche). */
+/** Repère KV du 041-14a, gardé tel quel : le porteur seul peut l’assouplir (réponse 1 de la fiche). */
 it('repère KV en 6S : 13 moteurs « ok », 13 orange, 4 rouges', () => {
   const [helice, batterie] = [piece('helice-hqprop-7x3-5x3'), piece('batterie-geprc-storm-6s-3300')];
   const kv = (niveau: string) => lot('moteur').filter((m) => niveaux(quad(m, helice, batterie)).kv === niveau).map((m) => m.caracteristiques.kv).sort();
@@ -251,8 +293,8 @@ describe('quads complets de 7 pouces', () => {
     'fc-speedybee-f405-v4-30x30', 'batterie-cnhl-g-plus-6s-3000-70c', 'vtx-dji-o4-air-unit-pro', 'recepteur-radiomaster-rp1-v2'];
 
   it.each([
-    // 121 + 4 × 46,6 + 4 × 9,7 + 14,9 + 8,1 + 346 + 8,5 + 18 + 0,6
-    ['F90, lipo', F90, 742.3, 4 * 2360.61, 'exacte', 'approchee', {}],
+    // 121 + 4 × 46,6 + 4 × 9,7 + 14,9 + 8,1 + 346 + 8,5 + 18 + 0,6 ; taux continu de la batterie non publié (041-16).
+    ['F90, lipo', F90, 742.3, 4 * 2360.61, 'exacte', 'approchee', { decharge: 'non_verifie' }],
     // 325 + 4 × 61,1 + 4 × 7,9 + 14,7 + 14 + 490 + 32 + 0,5 ; entraxe du moteur non publié, 4 Ah × 10C = 40 A.
     ['V2808, Li-ion', V2808, 1152.2, 4 * 2466.8, 'approchee', 'approchee', { esc: 'orange', decharge: 'orange', entraxe_moteur: 'non_verifie' }],
     // 300 + 4 × 57 + 4 × 8,9 + 23,5 + 10,5 + 461 + 32 + 2,2 ; aucun essai publié.

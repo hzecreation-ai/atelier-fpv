@@ -28,7 +28,7 @@ Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire
 |---|---|
 | `id` | `categorie-marque-modele`, minuscules, chiffres et tirets. **Ne change jamais** : les builds y renvoient. |
 | `nom`, `marque` | Nom sans la marque (la recherche porte sur les deux). |
-| `classes` | `7po`, `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, `7po` de 6,8 à 7,2, comme les repères KV. Un châssis annoncé « 7 à 7,5 pouces » est en `7po`, avec 7,5 en `helice_max_po` (041-15). |
+| `classes` | `7po`, `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, `7po` de 6,8 à 7,2, comme les repères KV. Un châssis annoncé « 7 à 7,5 pouces » ou « 7,5 pouces » est en `7po`, avec 7,5 en `helice_max_po` (chef de projet, 2026-12-27, 041-15). Une hélice de 7 pouces pèse de 4 à 11 g [P] : en dehors, relire la page, c'est peut-être le poids d'un sachet ou d'une paire. |
 | `poids_g` | Obligatoire, pour **une** unité (un moteur, une hélice). Poids non publié : la pièce n'entre pas au catalogue. |
 | `retiree` | `true` pour ne plus proposer une pièce. On ne supprime jamais une pièce livrée. |
 

@@ -8,11 +8,11 @@
 Rendre possible un build complet de 7 pouces. Règles : fiches 041, 041-6, 041-8, 041-12 et 041-14, `docs/catalogue.md`.
 
 ## Réalisation (2026-12-27)
-**64 pièces ajoutées** : 17 châssis, 17 hélices, 30 moteurs. Aucune pièce existante modifiée ; `versionCatalogue` inchangée.
+**68 pièces ajoutées** : 21 châssis, 17 hélices, 30 moteurs. Aucune pièce existante modifiée ; `versionCatalogue` inchangée.
 
-- **Branche 041-16 réunie** dans celle-ci : taille `7po`, filtre et diamètre maximal de 7,4 pouces repris tels quels.
+- **`develop` réuni** (041-16 définitif, BUG-039, 041-18, règle du 064). La taille `7po`, le filtre et le diamètre maximal de 7,4 pouces viennent du 041-16.
 - **Préalable 12S (045)** : les bornes étaient déjà livrées par le 041-14a. Ajout d'un test sur la FC H743 Pro, dans un commit séparé.
-- **Sources** : 48 pièces d'une page de fabricant, 16 d'une page de boutique (HobbyRC, Rotorama).
+- **Sources** : 52 pièces d'une page de fabricant, 16 d'une page de boutique (HobbyRC, Rotorama).
 
 ### Châssis
 Poids en grammes, hélice en pouces, entraxes en millimètres.
@@ -36,8 +36,13 @@ Poids en grammes, hélice en pouces, entraxes en millimètres.
 | [Pilotix Rocky 7 SE](https://www.rotorama.com/product/pilotix-frame-pilotix-rocky-7-se) | 240 | 7 max | 19 | 30,5 | micro | – | « Maximum propeller size: 7" » ; « Weight: 240 g » ; « Stack mounting holes: 30,5 × 30,5 mm M3 » ; « Motor mounting holes: 19 mm M3 » ; « Supported camera width: 19 mm Micro, space for DJI O4 Pro as well » |
 | [Rotorama Buddy 7](https://www.rotorama.com/product/rotorama-buddy-7) | 158 | 7 max | absent | 20 et 30,5 | absent | `poids_avec_tpu` | « Maximum propeller size: 7" » ; « Weight: 158g » ; « The frame weight including 3D prints is 158 grams. » ; « Mounting holes for stack: 20x20mm M3, 30,5x30,5mm M3 » ; « Camera size: Mini (depending on 3D-printed accessories) » |
 | [TBS Source One V6 7 DC](https://www.rotorama.com/product/tbs-source-one-v6-7-dc) | 173 | 7 | 16 et 19 | 30,5 et 20 | absent | – | « TBS Source One V6 is a 7" FPV frame » ; « Weight: 173g » ; « Mounting holes for stack: M3 30,5x30,5mm / 20x20mm » ; « Mounting holes for motors: 16/19mm M3 » |
+| [GEPRC MOZ7 V2](https://geprc.com/product/gep-moz7-v2-frame/) | 270 | 7,5 max | 16 et 19 | 30,5, 25,5 et 20 | 20mm | – | « The GEP-MOZ7 V2 is a 7.5-inch long-range frame » ; « It also supports 8-inch propellers » ; « Weight: 270g ± 5g » ; « FC Mounting Holes: 30.5×30.5mm（M3) , 25.5×25.5mm (M2) , 20x20mm (M3) » ; « Motor Mounting Holes: 16x16mm / 19x19mm (M3) » ; « Lens Mounting Holes: 20mm (M2) » |
+| [iFlight Chimera7 ECO](https://shop.iflight.com/Chimera7-ECO-Frame-kit-Pro2079) | 357 | 7,5 max | 16 et 19 | 30,5 | absent | – | « A super-efficient iFlight 7.5inch Long-Range bird » ; « Flight Stack Mounting: 30.5x30.5mm /φ3mm » ; « VTX Mounting: 30.5*30.5 φ3mm / 25*25 φ1.6mm / 20*20 φ2mm » ; « Motor Mounting: 16x16mm / 19*19mm φ3mm » ; « Weight: 357g » |
+| [iFlight Chimera7 Pro V2 O4](https://shop.iflight.com/Chimera7-O4-Frame-Kit-Pro2286) | 355 | 7,5 max | 16 et 19 | 30,5 | absent | – | « Product Name：Chimera7 Pro V2 O4 Frame Kit » ; « optimal 7.5" prop performance » ; « Flight Stack Mounting: 30*30/Φ3mm » ; « VTX Mounting: 30.5*30.5 φ3mm / 25*25 φ1.6mm / 20*20 φ2mm » ; « Motor Mounting: 16x16mm / 19*19mm Φ3mm » ; « Weight: 355g±5g » |
+| [iFlight TITAN X7](https://shop.iflight.com/TITAN-X7-Frame-Pro4103) | 378 | 7,5 max | 19 | 20 et 30,5 | absent | – | « The TITAN X7 is a 7.5-inch Deadcat long-range frame » ; « Motor Mounting: 19*19/Φ3mm (4-hole pattern) » ; « Flight Stack Mounting: 20*20/Φ3mm; 30.5*30.5/Φ3mm » ; « VTX Mounting: 25.5*25.5/Φ2mm » ; « Weight: 378g±5g » |
 
-- **7 à 7,5 pouces** (ROC 7, LC75 V3, MOZ7) : ces châssis acceptent le 7 pouces, donc classés `7po`, avec 7,5 comme maximum.
+- **7 à 7,5 pouces** (ROC 7, LC75 V3, MOZ7) et **7,5 pouces** (MOZ7 V2, Chimera7 ECO, Chimera7 Pro V2 O4, TITAN X7) : classés `7po`, avec 7,5 comme maximum (réponse 2).
+- **MOZ7 V2** : sa page accepte aussi le 8 pouces. Avec 7,5 comme maximum, une hélice de 8 pouces serait signalée à tort. Côté prudent, et la remarque le dit.
 - **Taille écrite seulement dans le nom** (SH CineLR 7, Specter 7) : règle « sans taille écrite » du 041, voisin nommé dans la remarque. Hélice absente, donc « non vérifié ».
 - **Entraxe réservé à l'arrière ou au VTX** : pas saisi comme pile (Aura 7, MEGA DC 7, LC75 V3, KD7, LC7).
 - **LC7HD** : « 16x19mm » peut être deux entraxes ou un seul, rectangulaire. Pas saisi.
@@ -121,7 +126,7 @@ Neuf tableaux, tous de T-Motor, recopiés sans arrondi :
 - iFlight, GEPRC et Axisflying : aucun tableau en texte. Images non ouvertes.
 
 ### Repère KV, renvoyé par le 041-14a
-Avec une hélice de 7 pouces en 6S : **13 moteurs « ok », 13 orange, 4 rouges**. La règle n'a pas été changée ; un test fige la liste.
+Avec une hélice de 7 pouces en 6S : **13 moteurs « ok », 13 orange, 4 rouges**. La règle n'a pas été changée (réponse 1) ; un test fige la liste.
 
 | Niveau | Moteurs |
 |---|---|
@@ -134,18 +139,19 @@ Avec une hélice de 7 pouces en 6S : **13 moteurs « ok », 13 orange, 4 rouges*
 ### Trois quads d'exemple
 | Quad | Poids | Poussée / poids | Vol calme | Contrôles |
 |---|---|---|---|---|
-| **Lipo** : Mark4 7, F90 1300KV, HQ Durable 7x4x3, GEPRC Taker H60, F722-HD V2, Tattu R-Line V5 6S 2200, Micro Toothless 3, Maten 2,5 W, ELRS Nano | 742,3 g | 12,7 (exacte) | 19,6 min (14,7 à 25,5) | les 8 « ok » |
+| **Lipo** : Mark4 7, F90 1300KV, HQ Durable 7x4x3, GEPRC Taker H60, F722-HD V2, Tattu R-Line V5 6S 2200, Micro Toothless 3, Maten 2,5 W, ELRS Nano | 742,3 g | 12,7 (exacte) | 19,6 min (14,7 à 25,5) | 7 « ok » ; décharge non vérifiée : taux continu de la batterie retiré au 041-16 |
 | **Li-ion** : AOS 7 V5, V2808 1300KV, Flash 7040-3, BLITZ E55S, BORG F7, Dogcom 6S 4000 10C, DJI O4 Pro, ELRS Nano | 1 152,2 g | 8,6 (approchée) | 12,7 min (9,5 à 14,6) | 5 « ok » ; ESC orange (47,4 A pour 55 A) ; décharge orange (40 A pour 189,6 A) ; entraxe moteur non vérifié |
 | **Sans essai** : ROC 7, EM2807 1350KV, Hurricane 7050-3, SpeedyBee BLS 60A, F405 V4, CNHL G+Plus 6S 3000, DJI O4 Pro, RP1 V2 | 1 092,8 g | donnée manquante | 9,8 min (4,9 à 14,6), très approximatif | 7 « ok » ; KV orange |
 
 ### Recherche de faux « ok »
 - Chaque châssis avec toutes les hélices, tous les moteurs, FC et ESC du catalogue : « ok » seulement si la valeur est sur la page.
 - Chaque moteur sans essai avec les 17 hélices, les 28 batteries de 7 pouces et deux ESC : ESC et décharge jamais « ok » sans courant ni S publiés, ni au-dessus des limites. **Aucun faux « ok ».**
+- Moteurs avec essai, mêmes hélices et batteries, trois ESC : jamais « ok » sous le courant de l'essai le plus doux.
+- Hélice de 7,5 pouces, acceptée par sept châssis du lot : ESC et décharge jamais « ok » avec les 30 moteurs (BUG-023, BUG-039).
 
 ### Pièces laissées de côté
 | Pièce | Raison |
 |---|---|
-| [GEPRC MOZ7 V2](https://geprc.com/product/gep-moz7-v2-frame/), iFlight [Chimera7 ECO](https://shop.iflight.com/Chimera7-ECO-Frame-kit-Pro2079), [Chimera7 Pro V2 O4](https://shop.iflight.com/Chimera7-O4-Frame-Kit-Pro2286), [TITAN X7](https://shop.iflight.com/TITAN-X7-Frame-Pro4103) | annoncés pour 7,5 pouces, taille sans classe (question 2) |
 | [GEPRC Mark2-7](https://geprc.com/product/geprc-gep-mark2-7-frame/) | poids en plage, « 136~138g » ; aucun entraxe |
 | [TBS Source One V5 7" DC](https://www.hobbyrc.co.uk/tbs-source-one-v5-7-dc-frame) | seul le poids du 5 pouces est publié |
 | [Pumpkin 7](https://www.rotorama.com/product/pumpkin-7) | poids non publié |
@@ -163,32 +169,32 @@ Non lues, plafond de pages atteint : HQProp MacroQuad 7x4.5 et hélices de 7,5 p
 - **Poids de moteur sans précision sur les fils** : SPEEDX2 2806.5 et 2809 1280KV, XING 2806.5, Mamba TOKA, ECO II 2807. La remarque le dit ; `poids_approche` pour l'ECO II, dont les voisins sont pesés sans fils.
 - **Mamba TOKA 2808** : entraxe de 16 mm, inhabituel pour cette taille, mais écrit deux fois sur la page.
 - **EM2810 1350KV** : même poids que le 1280KV et mêmes dimensions que l'EM2807 sur la page ; poids à confirmer un jour.
-- **BUG-039**, en cours sur `feature/041-18`, change « hélice trop grande ». `courant-prudent.ts` n'a pas été touché ; rejouer les tests du lot après la réunion.
+- **BUG-039** est réuni. Les hélices du lot font 7 pouces, sous la limite de 7,4 des moteurs `7po` : la règle ne les vise pas entre eux.
 - **Tests d'autres lots modifiés** : 7 pouces ajouté aux listes de tailles ; la table de la revue des châssis de 2 à 3 pouces exclut les châssis de 7 pouces.
 
-### Questions pour le PO
-1. **Repère KV en 7 pouces, 6S** (D36). Proposition : « ok » jusqu'à 1 500, orange jusqu'à 1 800, rouge au-delà. Douze des treize oranges passeraient « ok », et trois des quatre rouges passeraient orange. Le porteur ayant validé D36, c'est à lui de trancher.
-2. **Châssis de 7,5 pouces** (quatre, poids et entraxes déjà lus). Proposition : les classer `7po`, avec 7,5 pouces en hélice, car une 7 pouces s'y monte.
-3. **LC7HD, « 16x19mm »**. Proposition : garder absent, sauf photo ou plan du fabricant.
-4. **« 5S » lu comme 5 secondes**. Proposition : garder, avec `courant_bref`.
-5. **Poids d'une hélice de 7 pouces**. Proposition : 4 à 11 g comme plage attendue [P] (4,2 à 10,3 g dans ce lot), déjà vérifiée par le test du lot.
+### Réponses du chef de projet (2026-12-27)
+1. **Repère KV en 7 pouces, 6S** : D36 reste tel quel, orange au-dessus de 1 300, rouge au-dessus de 1 600. **En attente du porteur, non bloquant** : lui seul peut l'assouplir. Proposition gardée : « ok » jusqu'à 1 500, orange jusqu'à 1 800, rouge au-delà. Douze des treize oranges passeraient « ok », et trois des quatre rouges passeraient orange.
+2. **Châssis de 7,5 pouces** : classés `7po`, avec 7,5 en hélice maximale. Les quatre sont ajoutés d'après les pages déjà lues.
+3. **LC7HD, « 16x19mm »** : entraxe moteur absent, raison dans la remarque.
+4. **« Max Current (5S) »** : lu en secondes, avec `courant_bref`. Explication dans la partie « Moteurs ».
+5. **Poids d'une hélice de 7 pouces** : 4 à 11 g [P], comme contrôle de saisie. Écrit dans `docs/catalogue.md` et `docs/sources.md`, vérifié par le test du lot.
 
 ### Accès aux sites, le 2026-12-27
 - **Client** : `curl`, User-Agent `catalogue-reader/1.0 (automated AI assistant)`. `robots.txt` des huit sites lus d'abord ; aucun ne vise ClaudeBot ni anthropic-ai.
 - **90 pages**, plafond atteint, listes et plans de site compris : HobbyRC 18, Rotorama 14, iFlight 13, HQProp 12, GEPRC 11, Gemfan 9, Axisflying 7, T-Motor 6. 11 s ou 21 s au moins entre deux pages d'un site. **Aucun refus.** Ni image ni PDF.
 
 ### Relecture
-Citations du tableau cherchées dans les pages par le script de saisie : toutes présentes. Puis un second script part du JSON et relit le HTML brut : **476 valeurs, aucun écart**, essais compris (poussée, courant, tension, puissance et rendement imprimés). Éprouvé avec deux valeurs faussées, trouvées toutes les deux.
+Citations du tableau cherchées dans les pages par le script de saisie : toutes présentes. Puis un second script part du JSON et relit le HTML brut : **499 valeurs, aucun écart**, les quatre châssis ajoutés compris, essais compris (poussée, courant, tension, puissance et rendement imprimés). Éprouvé avec deux valeurs faussées, trouvées toutes les deux.
 
 ### Fichiers
 `src/catalogue/donnees/chassis.json`, `helice.json` et `moteur.json` (ajouts seuls), `src/catalogue/verification.test.ts`, `tests/domaine/pieces-7-pouces-041-15.test.ts` (nouveau), tests des lots précédents, `docs/` (catalogue, sources, tests, découpage) et cette fiche.
 
 ### Comment tester
 1. `npx jest src/catalogue tests/domaine/pieces-7-pouces-041-15.test.ts tests/ui/catalogue.test.tsx`
-2. Catalogue, « Quad : 7 pouces » : 17 châssis, 17 hélices, 30 moteurs, 28 batteries.
-3. Monter le premier quad d'exemple : 742,3 g, les huit contrôles « ok ».
+2. Catalogue, « Quad : 7 pouces » : 21 châssis, 17 hélices, 30 moteurs, 28 batteries.
+3. Monter le premier quad d'exemple : 742,3 g, sept contrôles « ok », décharge non vérifiée.
 
 ### Résultats
-- Types et lint sans erreur. Tests du catalogue, du domaine, des textes et des écrans du catalogue, `--maxWorkers=1` : **92 suites, 5 155 tests verts**. Suite complète, export et `expo-doctor` non lancés.
+- Types et lint sans erreur. Tests du catalogue, du domaine, des textes et des écrans du catalogue, `--maxWorkers=1` : **93 suites, 5 264 tests verts**, après réunion de `develop`. Suite complète, export et `expo-doctor` non lancés.
 - **Contre-épreuves**, annulées ensuite, un test échoue à chaque fois : poids d'hélice faux, entraxe inventé sur le LC7HD, courant inventé sur le Redline.
 - **Non vérifié sur appareil.** Aucune capture. Photos et images des fiches non ouvertes.

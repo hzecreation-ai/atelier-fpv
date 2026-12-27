@@ -437,7 +437,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Châssis, hélices et moteurs 7 pouces (ticket 041-15)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/pieces-7-pouces-041-15.test.ts` | 64 pièces : valeurs publiées et rien de plus, réserves, neuf essais T-Motor ; « ok » en hélice, entraxes, ESC et décharge comparés à des règles réécrites à part ; moteurs signalés par le repère KV ; trois quads complets, poids calculés à la main |
+| `tests/domaine/pieces-7-pouces-041-15.test.ts` | 68 pièces : valeurs publiées et rien de plus, réserves, neuf essais T-Motor ; hélice de 7,5 pouces jamais « ok » en ESC et décharge ; « ok » en hélice, entraxes, ESC et décharge comparés à des règles réécrites à part ; moteurs signalés par le repère KV ; trois quads complets, poids calculés à la main |
 | `src/catalogue/verification.test.ts` | complété : rendement jusqu'à 8 g/W pour une hélice de 7 pouces, à 40 % des gaz au plus |
 | `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les châssis, les hélices et les moteurs du vrai catalogue |
 | `tests/domaine/compatibilite-catalogue.test.ts` | 045 : FC H743 Pro, maximum de S ambigu, tension jamais « ok » |
