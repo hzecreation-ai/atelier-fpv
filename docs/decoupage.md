@@ -113,7 +113,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **041 — Élargir le catalogue** (parent, lots M au plus) — Écran : non — **ne bloque aucun écran**
 - But : passer d'environ 450 à 950 pièces dans les tailles actuelles, puis ajouter les 2 à 3 pouces et le 7 pouces. Détail et règles : `docs/tickets/041-elargir-catalogue.md`.
 - US : CAT-1. Dépend de : 007, 008, 043.
-- 041-18 (M) : tableaux de poussée des moteurs de 2 à 3 pouces, après l’accord du porteur sur les sites. Fiche : `docs/tickets/041-18-poussee-2-3-pouces.md`.
+- 041-18 (M) : tableaux de poussée des moteurs de 2 à 3 pouces. **Prêt** (2026-12-27). Fiche : `docs/tickets/041-18-poussee-2-3-pouces.md`.
+- Sites à lire et ordre conseillé (041-18, 041-12, 041-15, 041-16) : `docs/sites-a-lire.md`. Le porteur autorise la lecture de tout site depuis le 2026-12-27.
 
 | Lot | Contenu | Attend |
 |---|---|---|
@@ -202,7 +203,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **052 — Un ancien rappel ne parle plus d'une batterie écartée** (M) — Écran : non
 - US : BAT-5. Dépend de : 027b. **À terminer avant de donner l'appli à qui que ce soit d'autre que le porteur, même par Expo Go** (PO, 2026-12-26). Fiche : `docs/tickets/052-rappels-perimes.md`.
 
-**053 — Nommer les photos perdues avant un import** (S) — Écran : oui (une ligne) — **Priorité basse**
+**053 — Nommer les photos perdues avant un import** (S) — Écran : oui (une ligne) — **Priorité basse** — prêt (2026-12-27)
 - US : sauvegarde. Dépend de : 021, 031d. Fiche : `docs/tickets/053-photos-perdues-import.md`.
 
 **023 — Rendre visible l'atelier** (S) — Dépend de : 021, 022. Fiche : `docs/tickets/023-atelier-visible.md`.
@@ -293,12 +294,19 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - **054b** : parties natives Android. Dépend de : 054a, premier build Android.
 - Fiche : `docs/tickets/054-licences.md`.
 
+**063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
+- But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.
+- Dépend de : 054b. Fiche : `docs/tickets/063-arbre-gradle-avec-apk.md`.
+
 **059 — Dire ce que ML Kit envoie** — Écran : oui (« À propos ») — **avant toute distribution, même à quelques pilotes**
 - **059a** (S) : textes de « Tes données », Android seulement. Dépend de : 033a, maquette. Touche « À propos » comme le 054a : à faire l'un après l'autre.
 - **059b** (M) : essai sans autorisation Internet, contrôle de Firebase, formulaire du Play Store, politique de confidentialité. Dépend de : 059a, premier build Android.
 - Fiche : `docs/tickets/059-ml-kit.md`.
 
-Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** (044) ; **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
+**044 — Compatibilité des systèmes vidéo** (parent : 044a champ, 044b données, 044c contrôle ; S chacun) — Écran : oui — **après la première version**
+- US : CAL-5. Dépend de : avis de l'architecte (schéma, sauvegarde, saisie). Fiche : `docs/tickets/044-systeme-video.md`.
+
+Hors MVP mais à prévoir : **montée de version du SDK Expo** à chaque nouvelle version (ADR 0002) ; **version installable** (APK Android, TestFlight iPhone) quand le porteur aura choisi ses comptes.
 
 ---
 
@@ -319,4 +327,5 @@ Hors MVP mais à prévoir : **compatibilité des systèmes vidéo numériques** 
 | H | 017, 018, 021, 022, 029, 032 | selon dépendances ; 016 (pour 017 et 018), 045 (pour 017) ; 018 de préférence après 017 |
 | I | 019, 023, 030, 060 puis 033 | fin de chaque parent |
 | J | 054a puis 059a | maquettes |
-| K | 054b, 059b | premier build Android ; à finir avant toute distribution |
+| K | 054b, 059b, puis 063 | premier build Android ; à finir avant toute distribution |
+| L | 044a, puis 044b, puis 044c | première version livrée, avis de l'architecte |

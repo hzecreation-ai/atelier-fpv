@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b terminé**, revue + QA verte, fusionné dans `develop`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b terminé**, revue + QA verte, fusionné dans `develop`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26. Reste un nom de licence à changer (PO, 2026-12-27), et l'avis juridique avant toute diffusion.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -27,7 +27,7 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 | `licences.sans_copyright` | sous `licences.origine`, seulement si l'auteur n'en donne pas | Mention de copyright non fournie par l'auteur. |
 | `licences.conditions_google` | valeur de {{licence}} pour ML Kit (054b) | Conditions de Google |
 
-- Noms affichés, hors `fr.json` : MIT, ISC, Apache 2.0, OFL 1.1, BSD 2 clauses, BSD 3 clauses, 0BSD. Plusieurs licences : séparées par une virgule.
+- Noms affichés, hors `fr.json` : MIT, ISC, Apache 2.0, OFL 1.1, BSD 2 clauses, BSD 3 clauses, 0BSD. Parties Android : **Apache 2.0 avec exception LLVM**, Boost 1.0, zlib, IJG, dtoa, Unlicense, SQLite Blessing (PO, 2026-12-27, voir « Réponse du PO sur les noms »). Plusieurs licences : séparées par une virgule.
 - Le retour de la liste reprend `apropos.titre`.
 - Ni nombre de paquets, ni lien, ni bouton « Copier » : rien ne l'exige.
 
@@ -113,13 +113,28 @@ Respecter les licences de ce que l'appli embarque : mention de copyright et text
 Sur l'appareil : Plus, « À propos », « Licences », puis le groupe « Parties Android » en bas de liste ; ouvrir `com.google.mlkit:barcode-scanning` et défiler. Contrôles des autorisations : §7 du document de build.
 
 ### Points d'attention pour la revue
-- Noms de licence affichés sans texte du PO : « Apache 2.0 LLVM », « Boost 1.0 », « zlib », « IJG », « dtoa », « Unlicense », « SQLite Blessing ». **À valider par le PO.**
+- Noms de licence affichés sans texte du PO : « Apache 2.0 LLVM », « Boost 1.0 », « zlib », « IJG », « dtoa », « Unlicense », « SQLite Blessing ». **Répondu le 2026-12-27** : un nom à changer, voir ci-dessous.
 - Le relevé porte sur l'APK arm64. L'AAB aura d'autres architectures : à refaire à ce moment-là.
 - `licences:publication` ne lit pas l'APK donné : une bibliothèque Android qui change sans qu'un paquet npm change lui échappe.
 - Certains textes viennent de la branche principale du projet d'origine, et non de la version exacte. Leur empreinte signale tout changement.
 - Une partie de ce code C++ est aussi dans la version iPhone. Son relevé reste à faire au premier build iOS.
 
+### Réponse du PO sur les noms (2026-12-27) [P]
+| Nom affiché aujourd'hui | Décision |
+|---|---|
+| Apache 2.0 LLVM | **À changer : « Apache 2.0 avec exception LLVM ».** Le nom actuel ressemble à une autre licence ; c'est Apache 2.0, avec une exception |
+| Boost 1.0, zlib, IJG, dtoa, Unlicense, SQLite Blessing | gardés : noms d'usage, non traduits, et le texte complet est sur la page |
+
+Reste à faire, par un développeur (quelques lignes, sans relevé à refaire) :
+- [ ] `src/licences/index.ts` : le nom de `Apache-2.0 WITH LLVM-exception`. `licences-android.json` ne change pas.
+- [ ] `src/licences/licences.test.ts` : les deux attentes qui citent « Apache 2.0 LLVM ».
+- [ ] Ligne Hermes, la plus longue : le nom passe à la ligne sans être coupé, à 320 avec la police × 2.
+
+**Constat, sans changement demandé** : dans la ligne Hermes, cinq codes repris n'ont pas de nom de licence dans `scripts/licences-android-complements.json` (LLVM System Interface Library, ConvertUTF, MD5, Python, Dragonbox). La ligne de résumé ne les nomme donc pas ; leur texte est bien sur la page. Accepté : le résumé aide à s'y retrouver, c'est le texte qui compte.
+
 ### Demande un avis juridique
+Rien de tout cela n'est tranché par l'équipe (PO, 2026-12-27). Les six points ci-dessous restent pour l'avocat, avant toute diffusion. Le n° 4 passe en premier : c'est le seul code présent dans l'APK dont l'appli ne dit rien.
+
 Ce relevé n'est pas un avis juridique.
 1. Conditions de ML Kit et du SDK Android : citées par leur adresse, texte ni reproduit ni analysé.
 2. Les textes tiers fournis par Google citent des licences à obligations particulières : MPL (Eigen), NPL, GPL avec exception GCC. Repris tels quels.

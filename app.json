@@ -84,7 +84,8 @@
           "icon": "./assets/images/notification-icon.png",
           "enableRemoteNotifications": false
         }
-      ]
+      ],
+      "./plugins/chemins-neutres"
     ],
     "experiments": {
       "typedRoutes": true,
