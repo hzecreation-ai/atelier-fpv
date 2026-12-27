@@ -422,7 +422,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/catalogue-helices-2-3-pouces.test.ts` | 46 hélices : valeurs publiées, poids d'une seule hélice, filtre par taille ; nombre de pales pris dans le nom égal au suffixe et signalé ; s'il manquait, jamais de poussée « exacte » ni de « ok » en ESC et décharge |
 | `tests/ui/helices-2-3-pouces.test.tsx` | revue du second lot : build de 3 pouces complet, poids calculé à la main, contrôles et affichage ; « ok » en ESC et décharge comparés à la règle réécrite à part, pour tous les moteurs de 2 à 3 pouces sans essai |
 | `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries, les VTX, les hélices et les châssis |
-| `tests/domaine/chassis-2-3-pouces-041-12.test.ts` | 25 châssis : valeurs publiées et rien de plus, réserves de poids, filtre par taille ; contrôles hélice, moteur, pile et caméra aux niveaux tirés des pages ; donnée absente ou contradictoire : « non vérifié » |
+| `tests/domaine/chassis-2-3-pouces-041-12.test.ts` | 29 châssis, dont quatre sans entraxe, jamais « ok » en fixation : valeurs publiées et rien de plus, réserves de poids, filtre par taille ; contrôles hélice, moteur, pile et caméra aux niveaux tirés des pages ; donnée absente ou contradictoire : « non vérifié » |
 
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |

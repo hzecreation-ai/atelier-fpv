@@ -259,9 +259,9 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 - ESC 20 A ; ESC 35 A : T-Motor F1203 7000KV, T-Motor Pacer P1804 2400KV.
 
 ## Troisième lot : châssis, réalisation (2026-12-27)
-**25 châssis ajoutés** (152 au total) : 10 en 3 pouces, 8 en 2,5 pouces, 7 en 2 pouces. Avec les deux déjà classés, le filtre « 3 pouces » en montre 12. Branche : `feature/041-12-chassis`. Aucune autre pièce ni aucune règle modifiée ; `versionCatalogue` inchangée (2026.12.25), elle change à la fusion.
+**29 châssis ajoutés** (156 au total) : 11 en 3 pouces, 11 en 2,5 pouces, 7 en 2 pouces. Avec les deux déjà classés, le filtre « 3 pouces » en montre 13. Branche : `feature/041-12-chassis`. Aucune autre pièce ni aucune règle modifiée ; `versionCatalogue` inchangée (2026.12.25), elle change à la fusion.
 
-17 viennent de GEPRC, le fabricant ; 8 de la boutique HobbyRC. Pages lues le 2026-12-27. « — » : non publié ou contradictoire, donc absent de la pièce. L'empattement n'a pas de champ au catalogue : il n'est que dans ce tableau. Entraxes en mm, carrés ; 6,6 = trois trous sur un cercle de Ø 6,6 mm.
+19 viennent de GEPRC et 1 d'Axisflying, les fabricants ; 9 de la boutique HobbyRC. Pages lues le 2026-12-27. « — » : non publié ou contradictoire, donc absent de la pièce. L'empattement n'a pas de champ au catalogue : il n'est que dans ce tableau. Entraxes en mm, carrés ; 6,6 = trois trous sur un cercle de Ø 6,6 mm.
 
 | Châssis | Taille | Poids | Empattement | Hélice (pouces) | Moteur | Pile | Caméra |
 |---|---|---|---|---|---|---|---|
@@ -290,16 +290,22 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 | [Foxeer Foxwhoop 25](https://www.hobbyrc.co.uk/foxeer-foxwhoop-25-cinewhoop-frame) | 2,5 | 54 g | 104 mm | 2,5 | 9 | 20 et 25,5 | nano, micro |
 | [BETAFPV Pavo20 Pro II, support O4 Pro](https://www.hobbyrc.co.uk/betafpv-pavo20-pro-ii-frame-for-o4-pro) | 2 | 35,7 g | 93,9 mm | 2,2 | 9 | 26 | 20mm |
 | [Sub250 Nanofly20](https://www.hobbyrc.co.uk/sub250-nanofly20-1s-frame-kit-aquamarine) | 2 | 8,4 g | 88 mm | 2 | 6,6 | 25,5 | nano |
+| [Armattan Tadpole 2.5"](https://www.hobbyrc.co.uk/armattan-tadpole-25-frame) | 2,5 | 17,5 g | — | 2,5 | — | — | nano |
+| [Axisflying CineON C25](https://www.axisflying.com/products/axisflying-cineon-c25-frame-kit-with-cinewhoop-fpv-cinematic-freestyle-done-with-o3-gps-printout) | 2,5 | 58,2 g (avec TPU) | 113 mm | 2,5 max | — | — | — |
+| [GEPRC PX3](https://geprc.com/product/gep-px3-frame/) | 3 | 24 g | 140 mm | 3 | — | — | — |
+| [GEPRC PX2.5](https://geprc.com/product/gep-px25-frame/) | 2,5 | 22 g | 125 mm | 2,5 | — | — | — |
 
-**15 pièces sur 25 sont complètes** (hélice, moteur, pile, caméra). Toutes les hélices sont en taille conseillée : aucune page n'écrit de maximum.
+**15 pièces sur 29 sont complètes** (hélice, moteur, pile, caméra). Les hélices sont en taille conseillée, sauf le CineON C25 : « Props: Max 2.5inch ».
 
 ### Valeurs absentes, contradictoires ou douteuses
 - **CL30** : pile de 25,5 mm dans la fiche, 26,5 mm dans le texte. Non saisie, comme sur le CL35.
 - **SP Skip 2.5"** : la fiche écrit une hélice de 1,6 pouce, le nom et la catégorie 2,5. Hélice non saisie.
 - **Tadpole 3"** : la page annonce une pile de 16 x 16 mm, mais aussi « Whoop AIO board NOT included », sans l'entraxe de cette carte. 16 mm seul mettrait en rouge une carte de whoop de 25,5 mm : pile non saisie, comme la caméra du SmoothStyle (041-3).
+- **Ni moteur ni pile publiés** : Tadpole 2.5", CineON C25, PX3, PX2.5.
+- **PX2.5** : 2,5 pouces dans la fiche (« Props Size »), « Propeller: 2inch » dans les pièces conseillées. 2,5 retenu.
 - **Pile non publiée** : CR Cinerun, les deux SP Skip, RP 2".
 - **Moteur non publié** : Tadpole 3".
-- **Caméra sans largeur** : KD20, KD25, KD30 (« DJI O3 », « Vista »), RP 2" (« DJI FPV »), CinemAh. Rien sur le CR Cinerun et les SP Skip.
+- **Caméra sans largeur** : KD20, KD25, KD30 (« DJI O3 », « Vista »), RP 2" (« DJI FPV »), CinemAh. Rien sur le CR Cinerun, les SP Skip, le CineON C25 et les PX.
 - **Réserve `poids_approche`** (5) : la page donne un seul poids sans dire ce qui est pesé. CL30 V2 O3 et CT25 V2 : vendus avec ou sans bandeau LED. CL30 V3, DS22 et DS25 : plusieurs coques livrées. Même choix que pour l'Alpha A75 (041-10).
 - **CT30 O3** : 101,8 g sans LED, 107,3 g avec ; 101,8 retenu. **CinemAh** : 68 g sans support de GoPro, 78 g avec ; 68 retenu, comme le KD5.
 - **Marges de ± 2 et ± 5 g** : en remarque, sous le seuil de 10 g.
@@ -310,11 +316,8 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 | Châssis | Raison |
 |---|---|
 | iFlight AOS Cine25 V5 (HobbyRC) | poids non publié |
-| Armattan Tadpole 2.5" (HobbyRC) | 17,5 g, mais aucun entraxe publié |
-| Axisflying CineON C25 | 58,2 g avec le TPU, 113 mm, mais aucun entraxe publié |
 | Axisflying CineON C20 V2, Manta 3.0 | aucune donnée en texte ; images non lues |
 | Axisflying CineON C30 | la fiche affichée décrit un autre drone (1 795 g) |
-| GEPRC PX3 et PX2.5 | 24 g et 22 g, 3 et 2,5 pouces, mais aucun entraxe publié |
 | GEPRC MX3 | deux poids sur la page : 39 g, puis 36 g « include Aluminum parts » |
 
 ### Accès aux sites
@@ -324,9 +327,9 @@ Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu d'abord,
 
 | Site | Demandes | Usage |
 |---|---|---|
-| geprc.com | 23 | 17 châssis. Une coupure de connexion sur une page, relue une fois |
-| www.hobbyrc.co.uk | 11 | 8 châssis |
-| www.axisflying.com | 5 | aucun châssis retenu |
+| geprc.com | 23 | 19 châssis. Une coupure de connexion sur une page, relue une fois |
+| www.hobbyrc.co.uk | 11 | 9 châssis |
+| www.axisflying.com | 5 | 1 châssis |
 | www.unmannedtechshop.co.uk | 2 | plans de site seulement |
 | pyrodrone.com | 4 | dernier recours : 2 catégories enregistrées, non utilisées |
 | webleedfpv.com | 8 | dernier recours : 5 pages enregistrées, non utilisées |
@@ -344,10 +347,10 @@ Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu d'abord,
 - Foxwhoop 25 : « Mouting hole: 20x20/25.5x25.5 » ne dit pas si le 20 mm est pour la pile ou le VTX. Saisi en pile, comme le Foxwhoop 35.
 - Pavo20 Pro II et DS22 : 2,2 pouces, rangés en 2 pouces d'après `docs/catalogue.md`.
 
-### Questions au PO
-1. **Tadpole 2.5", CineON C25, GEPRC PX3 et PX2.5** : les ajouter avec leur poids et leur taille d'hélice, sans entraxe ? La règle du 041 le permet, la consigne de ce lot demandait des entraxes. Proposition : oui.
-2. **Pile du Tadpole 3"** : la laisser en « donnée manquante », ou saisir 16 x 16 ? Proposition : la laisser.
-3. **`poids_approche` quand plusieurs coques sont livrées** : garder ? Proposition : oui.
+### Réponses du chef de projet (2026-12-27, sur délégation du porteur)
+1. **Tadpole 2.5", CineON C25, GEPRC PX3 et PX2.5** : ajoutés, sans entraxe. Règle de la fiche 041 : « Tout le reste | Facultatif. Non publié ou contradictoire : champ absent, « Donnée manquante » à l'écran », et « Une pièce avec son seul poids est donc acceptée. » Un test vérifie qu'aucun « ok » de fixation n'apparaît. Valeurs prises dans les copies déjà faites, sans nouvelle lecture.
+2. **Pile du Tadpole 3"** : reste en « donnée manquante ».
+3. **`poids_approche`** sur les CL30 V3, DS22 et DS25 : gardé.
 
 ## Reste à faire
 Lecture des sites autorisée par le porteur le 2026-12-27.

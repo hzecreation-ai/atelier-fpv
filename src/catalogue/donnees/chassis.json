@@ -2972,6 +2972,76 @@
         "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Fixation de caméra publiée : 14 x 14 mm.",
         "verifie_le": "2026-12-27"
       }
+    },
+    {
+      "id": "chassis-armattan-tadpole-2-5",
+      "categorie": "chassis",
+      "nom": "Tadpole 2.5\"",
+      "marque": "Armattan",
+      "classes": ["2.5po"],
+      "poids_g": 17.5,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5,
+        "formats_camera": ["nano"]
+      },
+      "source": {
+        "type": "boutique",
+        "url": "https://www.hobbyrc.co.uk/armattan-tadpole-25-frame",
+        "remarque": "Poids du châssis assemblé. Entraxes moteur et pile non publiés.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-axisflying-cineon-c25",
+      "categorie": "chassis",
+      "nom": "CineON C25",
+      "marque": "Axisflying",
+      "classes": ["2.5po"],
+      "poids_g": 58.2,
+      "caracteristiques": {
+        "helice_max_po": 2.5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://www.axisflying.com/products/axisflying-cineon-c25-frame-kit-with-cinewhoop-fpv-cinematic-freestyle-done-with-o3-gps-printout",
+        "remarque": "Hélice annoncée « Max 2.5inch ». Poids avec toutes les pièces en TPU. Entraxes moteur et pile, et caméra non publiés.",
+        "reserves": ["poids_avec_tpu"],
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-px3",
+      "categorie": "chassis",
+      "nom": "PX3",
+      "marque": "GEPRC",
+      "classes": ["3po"],
+      "poids_g": 24,
+      "caracteristiques": {
+        "helice_conseillee_po": 3
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-px3-frame/",
+        "remarque": "Entraxes moteur et pile, et caméra non publiés.",
+        "verifie_le": "2026-12-27"
+      }
+    },
+    {
+      "id": "chassis-geprc-px2-5",
+      "categorie": "chassis",
+      "nom": "PX2.5",
+      "marque": "GEPRC",
+      "classes": ["2.5po"],
+      "poids_g": 22,
+      "caracteristiques": {
+        "helice_conseillee_po": 2.5
+      },
+      "source": {
+        "type": "fabricant",
+        "url": "https://geprc.com/product/gep-px25-frame/",
+        "remarque": "Hélice de 2,5 pouces dans la fiche ; la liste conseillée cite aussi une 2 pouces. Entraxes moteur et pile, et caméra non publiés.",
+        "verifie_le": "2026-12-27"
+      }
     }
   ]
 }

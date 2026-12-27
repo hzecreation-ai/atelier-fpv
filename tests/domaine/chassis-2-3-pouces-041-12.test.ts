@@ -16,6 +16,9 @@ const P25 = [25.5, 25.5];
 const NM = ['nano', 'micro'];
 const M20 = ['micro', '20mm'];
 
+/** Seul châssis du lot dont la page écrit un maximum (« Props: Max 2.5inch »). */
+const HELICE_MAX = 'axisflying-cineon-c25';
+
 type Trous = number[];
 type Ajout = [id: string, classe: string, poids_g: number, helice?: number, moteur?: Trous[], pile?: Trous[], camera?: string[]];
 
@@ -46,6 +49,10 @@ const AJOUTS: Ajout[] = [
   ['foxeer-foxwhoop-25', '2.5po', 54, 2.5, [M9], [P20, P25], NM],
   ['betafpv-pavo20-pro-ii-o4-pro', '2po', 35.7, 2.2, [M9], [[26, 26]], ['20mm']],
   ['sub250-nanofly20', '2po', 8.4, 2, [M66], [P25], ['nano']],
+  ['armattan-tadpole-2-5', '2.5po', 17.5, 2.5, undefined, undefined, ['nano']],
+  ['axisflying-cineon-c25', '2.5po', 58.2, 2.5],
+  ['geprc-px3', '3po', 24, 3],
+  ['geprc-px2-5', '2.5po', 22, 2.5],
 ];
 
 const catalogue = chargerCatalogue();
@@ -60,10 +67,10 @@ it.each(AJOUTS.map((ajout) => [ajout[0], ajout] as const))('%s : valeurs publié
   const [id, classe, poids_g, helice, moteur, pile, camera] = ajout;
   const piece = chassis(id);
   expect(piece).toMatchObject({ poids_g, classes: [classe], source: { verifie_le: '2026-12-27' } });
-  expect(piece.source.type).toBe(id.startsWith('geprc-') ? 'fabricant' : 'boutique');
+  expect(piece.source.type).toBe(/^(geprc|axisflying)-/.test(id) ? 'fabricant' : 'boutique');
   // `toEqual` ignore un champ `undefined`, mais refuse un champ saisi en trop.
   expect(piece.caracteristiques).toEqual({
-    helice_conseillee_po: helice,
+    [id === HELICE_MAX ? 'helice_max_po' : 'helice_conseillee_po']: helice,
     entraxe_moteur_mm: moteur?.[0],
     autres_entraxes_moteur_mm: moteur && moteur.length > 1 ? moteur.slice(1) : undefined,
     entraxes_pile_mm: pile,
@@ -71,10 +78,10 @@ it.each(AJOUTS.map((ajout) => [ajout[0], ajout] as const))('%s : valeurs publié
   });
 });
 
-it('« poids approximatif » : seulement les kits dont la page ne dit pas ce qui est pesé', () => {
+it('réserves : « poids approximatif » pour les kits au contenu douteux, « avec TPU » pour le C25', () => {
   const reserves = AJOUTS.flatMap(([id]) => (chassis(id).source.reserves ?? []).map((code) => `${id} ${code}`));
   expect(reserves).toEqual(
-    ['geprc-cl30-v3', 'geprc-cl30-v2-o3', 'geprc-ct25-v2', 'geprc-ds25', 'geprc-ds22'].map((id) => `${id} poids_approche`),
+    ['geprc-cl30-v3', 'geprc-cl30-v2-o3', 'geprc-ct25-v2', 'geprc-ds25', 'geprc-ds22'].map((id) => `${id} poids_approche`).concat('axisflying-cineon-c25 poids_avec_tpu'),
   );
 });
 
@@ -135,3 +142,17 @@ it.each<[string, string, Pieces, string[]]>([
 ])('%s : %s', (_cas, id, pieces, attendu) => {
   expect(niveaux(id, pieces)).toEqual(attendu);
 });
+
+// Réponse 1 du chef de projet (2026-12-27) : ces châssis entrent sans entraxe, donc sans aucun « ok » de fixation.
+it.each(['armattan-tadpole-2-5', 'axisflying-cineon-c25', 'geprc-px3', 'geprc-px2-5'])(
+  '%s : aucun entraxe publié, fixation jamais « ok »',
+  (id) => {
+    const taille = chassis(id).classes[0] === '3po' ? 3 : 2.5;
+    for (const moteur of [6.6, 9, 12, 16]) {
+      for (const pile of [16, 20, 25.5, 26, 30.5]) {
+        const [helice, entraxe_moteur, entraxe_pile] = niveaux(id, [taille, moteur, pile, 'nano']);
+        expect([moteur, pile, helice, entraxe_moteur, entraxe_pile]).toEqual([moteur, pile, 'ok', 'non_verifie', 'non_verifie']);
+      }
+    }
+  },
+);
