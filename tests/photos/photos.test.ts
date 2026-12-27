@@ -12,7 +12,7 @@ import {
 } from '@/photos';
 import { comparerSauvegarde } from '@/sauvegarde/comparaison';
 import { exporterSauvegarde } from '@/sauvegarde/export';
-import { analyserSauvegarde } from '@/sauvegarde/import';
+import { analyserSauvegarde, importerSauvegarde } from '@/sauvegarde/import';
 
 import { lirePosition } from '../jeux/exif';
 import { appels, oublierAppels } from '../jeux/faux-traitement-image';
@@ -255,6 +255,32 @@ describe('sauvegarde', () => {
     expect(await comparer()).toBe('aucune_perte');
     await enregistrerPhoto(quadId, source.uri);
     expect(await comparer()).not.toBe('aucune_perte');
+  });
+
+  it('photo nommée avant l’import (053) : jamais après un export puis un import, oui une fois remplacée ou ajoutée', async () => {
+    const autre = (await donnees.depots.quads.creer({ nom: 'Vapor' })).id;
+    await enregistrerPhoto(quadId, source.uri);
+    const { contenu } = await exporterSauvegarde(donnees.depots, {
+      versionAppli: '0.1.0', versionCatalogue: 'x', exporteLe: '2026-12-26T10:00:00.000Z', photos: await lirePhotos(),
+      momentLocal: { jour: 20_813, heure_ms: 0 },
+    });
+    const analyse = analyserSauvegarde(contenu);
+    if (!analyse.valide) throw new Error(analyse.refus);
+    const comparer = async () => comparerSauvegarde(await donnees.depots.sauvegarde.lireTout(), analyse, await lirePhotos());
+    expect(await comparer()).toMatchObject({ situation: 'aucune_perte' });
+    await importerPhotos(analyse.sauvegarde.photos, (cheminsPhotos) =>
+      importerSauvegarde(donnees.depots, analyse, { cheminsPhotos, maintenant: '2026-12-26T11:00:00.000Z' }),
+    );
+    expect(await comparer()).toMatchObject({ situation: 'aucune_perte' });
+
+    const nouvelle = new File(new Directory(Paths.bundle, 'galerie'), 'nouvelle.jpg');
+    const octets = Uint8Array.from(await source.bytes());
+    octets[octets.length - 3] ^= 1; // dans l'image, juste avant sa marque de fin
+    await nouvelle.write(octets);
+    await enregistrerPhoto(quadId, nouvelle.uri);
+    expect(await comparer()).toMatchObject({ situation: 'pertes', pertes: { photos: [{ nom: 'Hibou' }], autres: false } });
+    await enregistrerPhoto(autre, source.uri);
+    expect(await comparer()).toMatchObject({ pertes: { photos: [{ nom: 'Hibou' }, { nom: 'Vapor' }], autres: false } });
   });
 
   it('import réussi : photos du fichier rangées, anciennes effacées ensuite seulement', async () => {

@@ -22,7 +22,7 @@ export interface CourantPrudent {
 }
 
 /** Diamètres maximaux des tailles connues d'une pièce ; vide pour une pièce saisie par le pilote. */
-const diametresPrevus = (classes: readonly ClasseQuad[] | undefined): readonly number[] =>
+export const diametresPrevus = (classes: readonly ClasseQuad[] | undefined): readonly number[] =>
   Array.isArray(classes) ? classes.map((classe) => DIAMETRE_MAX_PAR_TAILLE_PO[classe]).filter(estPositif) : [];
 
 /**

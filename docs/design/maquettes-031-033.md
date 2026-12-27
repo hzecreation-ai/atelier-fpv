@@ -106,7 +106,9 @@ Comparaison par identifiant entre la base et ce qui sera importé, donc **après
 | 3 | Batterie gonflée absente du fichier | `sauvegarde.perte.batterie_gonflee`, une ligne par batterie |
 | 3 bis | Batterie à l'état illisible ici, absente du fichier | `sauvegarde.perte.batterie_illisible`, une ligne par batterie ; pas répétée à la ligne 4 |
 | 4 | Autres batteries absentes | `sauvegarde.perte.batteries`, noms sur une ligne |
-| 5 | Quads, builds, pièces absents | une ligne par sorte, avec les noms |
+| 5 | Quads absents | `sauvegarde.perte.quads`, noms sur une ligne ; leur photo est dite dans cette ligne |
+| 5 bis | Photo lisible ici, absente du fichier ou différente, sur un quad gardé (053) | `sauvegarde.perte.photos`, noms sur une ligne ; `modifie_le` seul différent sur ce quad ne compte pas à la ligne 8 |
+| 5 ter | Builds, puis pièces absents | une ligne par sorte, avec les noms |
 | 6 | Cycles non annulés absents, sur une batterie gardée | `sauvegarde.perte.cycles` |
 | 7 | Saisies en cours (brouillons, effacés par l'import) : batterie, puis pièce | `sauvegarde.perte.brouillon_batterie`, `sauvegarde.perte.brouillon` |
 | 8 | Toute autre différence (champ modifié, marque, réglage) | `sauvegarde.perte.autres` |
@@ -267,6 +269,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 | `sauvegarde.perte.batterie_illisible` | pertes, après les gonflées (PO, ajout) | Batterie {nom}, avec son historique. L'appli n'arrive pas à lire son état : vérifie-la avant de la recharger. |
 | `sauvegarde.perte.batteries` | pertes | Batterie {noms}, avec son historique / Batteries {noms}, avec leur historique |
 | `sauvegarde.perte.quads` | pertes | Quad {noms}, avec ses pièces, son historique et sa photo / Quads {noms}, avec leurs pièces, leur historique et leurs photos |
+| `sauvegarde.perte.photos` | pertes, après les quads (PO, 053) | La photo actuelle du quad {noms} / Les photos actuelles des quads {noms} |
 | `sauvegarde.perte.builds` | pertes | Build {noms} / Builds {noms} |
 | `sauvegarde.perte.pieces` | pertes | Pièce {noms} / Pièces {noms} |
 | `sauvegarde.perte.cycles` | pertes (PO) | {n} cycle noté sur les batteries que tu gardes / {n} cycles notés sur les batteries que tu gardes |
