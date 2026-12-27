@@ -52,7 +52,7 @@ Le `robots.txt` de chaque site a été lu avant ses pages. L'hébergeur des imag
 |---|---|
 | Hélice (17) | les 4 Mach R5, les 2 Evoque F5 V2, Source V, Foxeer Aura Lite, Mega 5, Mega 3.5 et Foxwhoop, Echo, Beaver, Grinderino, Footy, Caesar, Freedom HD |
 | Entraxe moteur (17) | Source One V5.1, Source Two, Source V, les 2 SniperX, Mark4, FS225, Echo, Remix V2, Vannystyle, Crux35, Footy, Caesar, Bandolero, Sky Yacht, Shorty, GEPRC Racer (contradictoire) |
-| Entraxe de pile (4) | Mark4, Echo, CineON C35, Pavo35 (seuls les entraxes VTX sont publiés) |
+| Entraxe de pile (5) | Mark4, Echo, CineON C35, Pavo35 (seuls les entraxes VTX sont publiés), Foxwhoop 35 (retiré le 2026-12-27, fiche 041-12) |
 | Caméra (25) | AOS 5R, les 4 Mach R5, les 2 Evoque F5 V2, Source One V5.1, Source V, PodRacer, les 2 SniperX, Mark4, KD5, Echo, Remix V2, Vannystyle, CineON C35, Grinderino, Footy, Hades, Freedom HD, Bandolero, SmoothStyle, Shorty |
 
 ### Points d'attention pour la revue

@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`, puis `feature/041-12-chassis` pour les châssis
-- Statut : hélices et premier lot de pièces **terminés** (2026-12-26), revue + QA verte, fusionnés dans `develop` en local ; châssis (2026-12-27) **terminés**, revue + QA verte, à fusionner — **Non vérifié sur appareil**
+- Statut : hélices et premier lot de pièces **terminés** (2026-12-26), revue + QA verte, fusionnés dans `develop` en local ; châssis (2026-12-27) **terminés**, revue + QA verte, fusionnés dans `develop` — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
@@ -287,7 +287,7 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 | [KD Drones KD30](https://www.hobbyrc.co.uk/kd-drones-kd30-3-cinewhoop-frame) | 3 | 81 g | — | 3 | 9 et 12 | 20 et 25,5 | — |
 | [KD Drones KD25](https://www.hobbyrc.co.uk/kd-drones-kd25-25-cinewhoop-frame) | 2,5 | 64 g | — | 2,5 | 9 et 12 | 25,5 | — |
 | [KD Drones KD20](https://www.hobbyrc.co.uk/kd-drones-kd20-2-cinewhoop-frame) | 2 | 34 g | — | 2 | 9 | 25,5 | — |
-| [Foxeer Foxwhoop 25](https://www.hobbyrc.co.uk/foxeer-foxwhoop-25-cinewhoop-frame) | 2,5 | 54 g | 104 mm | 2,5 | 9 | 20 et 25,5 | nano, micro |
+| [Foxeer Foxwhoop 25](https://www.hobbyrc.co.uk/foxeer-foxwhoop-25-cinewhoop-frame) | 2,5 | 54 g | 104 mm | 2,5 | 9 | — | nano, micro |
 | [BETAFPV Pavo20 Pro II, support O4 Pro](https://www.hobbyrc.co.uk/betafpv-pavo20-pro-ii-frame-for-o4-pro) | 2 | 35,7 g | 93,9 mm | 2,2 | 9 | 26 | 20mm |
 | [Sub250 Nanofly20](https://www.hobbyrc.co.uk/sub250-nanofly20-1s-frame-kit-aquamarine) | 2 | 8,4 g | 88 mm | 2 | 6,6 | 25,5 | nano |
 | [Armattan Tadpole 2.5"](https://www.hobbyrc.co.uk/armattan-tadpole-25-frame) | 2,5 | 17,5 g | — | 2,5 | — | — | nano |
@@ -295,7 +295,7 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 | [GEPRC PX3](https://geprc.com/product/gep-px3-frame/) | 3 | 24 g | 140 mm | 3 | — | — | — |
 | [GEPRC PX2.5](https://geprc.com/product/gep-px25-frame/) | 2,5 | 22 g | 125 mm | 2,5 | — | — | — |
 
-**15 pièces sur 29 sont complètes** (hélice, moteur, pile, caméra). Les hélices sont en taille conseillée, sauf le CineON C25 : « Props: Max 2.5inch ».
+**14 pièces sur 29 sont complètes** (hélice, moteur, pile, caméra). Les hélices sont en taille conseillée, sauf le CineON C25 : « Props: Max 2.5inch ».
 
 ### Valeurs absentes, contradictoires ou douteuses
 - **CL30** : pile de 25,5 mm dans la fiche, 26,5 mm dans le texte. Non saisie, comme sur le CL35.
@@ -344,7 +344,7 @@ Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu d'abord,
 
 ### Pour la revue
 - Regarder d'abord les cinq `poids_approche` et la pile du Tadpole.
-- Foxwhoop 25 : « Mouting hole: 20x20/25.5x25.5 » ne dit pas si le 20 mm est pour la pile ou le VTX. Saisi en pile, comme le Foxwhoop 35.
+- Foxwhoop 25 : « Mouting hole: 20x20/25.5x25.5 » ne dit pas si le 20 mm est pour la pile ou le VTX. D'abord saisi en pile ; retiré après la revue, voir « Décisions après la revue ».
 - Pavo20 Pro II et DS22 : 2,2 pouces, rangés en 2 pouces d'après `docs/catalogue.md`.
 
 ### Réponses du chef de projet (2026-12-27, sur délégation du porteur)
@@ -525,3 +525,7 @@ Non vérifié : essai sur appareil, pages en ligne, fixation réelle des hélice
 Remarques de sept châssis (origine de l'hélice, pile du Foxwhoop 25 et du CinemAh). Aucune valeur changée.
 
 **Non vérifié** : essai sur appareil, pages en ligne, images des pages, suite complète, export et `expo-doctor`.
+
+### Décisions après la revue (chef de projet, sur délégation du porteur, 2026-12-27)
+1. **Foxwhoop 25 et Foxwhoop 35** : entraxe de pile retiré, « donnée manquante ». La page cite 20 et 25,5 mm sans dire lesquels sont pour la pile : un « ok » pourrait être faux. Un test vérifie que la pile n'y est jamais « ok ».
+2. **Hélice d'après la taille annoncée du châssis** : gardée, `docs/catalogue.md` l'accepte, l'origine est dans la remarque. Le Foxwhoop 35 reste sans hélice : à compléter s'il est relu.

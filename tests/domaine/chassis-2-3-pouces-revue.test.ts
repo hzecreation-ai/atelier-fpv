@@ -39,7 +39,7 @@ const PAGES: Record<string, Publie> = {
   'kd-drones-kd30': [3, [9, 12], [20, 25.5], []],
   'kd-drones-kd25': [2.5, [9, 12], [25.5], []],
   'kd-drones-kd20': [2, [9], [25.5], []],
-  'foxeer-foxwhoop-25': [2.5, [9], [20, 25.5], ['nano', 'micro']],
+  'foxeer-foxwhoop-25': [2.5, [9], [], ['nano', 'micro']],
   'betafpv-pavo20-pro-ii-o4-pro': [2.2, [9], [26], ['20mm']],
   'sub250-nanofly20': [2, [6.6], [25.5], ['nano']],
 };

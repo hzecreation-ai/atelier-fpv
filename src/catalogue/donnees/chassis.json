@@ -1881,13 +1881,12 @@
       "poids_g": 127,
       "caracteristiques": {
         "entraxe_moteur_mm": [12, 12],
-        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
         "formats_camera": ["nano", "micro", "20mm"]
       },
       "source": {
         "type": "boutique",
         "url": "https://www.myfpvstore.com/quadcopter-frames/foxeer-foxwhoop-35-whoop-frame-for-o3-vista-hdzero-analog/",
-        "remarque": "Poids brut annoncé avec toutes les pièces du kit, protections d'hélices et supports en TPU compris. Taille d'hélice non publiée.",
+        "remarque": "Poids brut annoncé avec toutes les pièces du kit, protections d'hélices et supports en TPU compris. Taille d'hélice non publiée. Entraxe de pile non saisi : la page cite des trous de 20 et 25,5 mm sans dire lesquels sont pour la pile.",
         "reserves": ["poids_avec_tpu"],
         "verifie_le": "2026-12-25"
       }
@@ -2923,13 +2922,12 @@
       "caracteristiques": {
         "helice_conseillee_po": 2.5,
         "entraxe_moteur_mm": [9, 9],
-        "entraxes_pile_mm": [[20, 20], [25.5, 25.5]],
         "formats_camera": ["nano", "micro"]
       },
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/foxeer-foxwhoop-25-cinewhoop-frame",
-        "remarque": "Trous de moteur publiés « 9mm », saisis 9 x 9. Poids brut annoncé avec toutes les pièces du kit, sans en donner la liste. Hélice d’après la taille annoncée du châssis (2,5 pouces). La page ne dit pas si les trous de 20 mm sont pour la pile ou le VTX.",
+        "remarque": "Trous de moteur publiés « 9mm », saisis 9 x 9. Poids brut annoncé avec toutes les pièces du kit, sans en donner la liste. Hélice d’après la taille annoncée du châssis (2,5 pouces). Entraxe de pile non saisi : la page cite des trous de 20 et 25,5 mm sans dire lesquels sont pour la pile et lesquels pour le VTX.",
         "verifie_le": "2026-12-27"
       }
     },

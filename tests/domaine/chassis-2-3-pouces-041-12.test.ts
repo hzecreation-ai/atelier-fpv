@@ -46,7 +46,7 @@ const AJOUTS: Ajout[] = [
   ['kd-drones-kd30', '3po', 81, 3, [M9, M12], [P20, P25]],
   ['kd-drones-kd25', '2.5po', 64, 2.5, [M9, M12], [P25]],
   ['kd-drones-kd20', '2po', 34, 2, [M9], [P25]],
-  ['foxeer-foxwhoop-25', '2.5po', 54, 2.5, [M9], [P20, P25], NM],
+  ['foxeer-foxwhoop-25', '2.5po', 54, 2.5, [M9], undefined, NM],
   ['betafpv-pavo20-pro-ii-o4-pro', '2po', 35.7, 2.2, [M9], [[26, 26]], ['20mm']],
   ['sub250-nanofly20', '2po', 8.4, 2, [M66], [P25], ['nano']],
   ['armattan-tadpole-2-5', '2.5po', 17.5, 2.5, undefined, undefined, ['nano']],
@@ -135,12 +135,17 @@ it.each<[string, string, Pieces, string[]]>([
   ['carte de whoop, entraxe non publié', 'armattan-tadpole-3', [3, 9, 25.5, 'nano'], ['ok', 'non_verifie', 'non_verifie', 'ok']],
   ['second entraxe moteur, pile de 20 mm', 'kd-drones-kd30', [3, 12, 20, '20mm'], ['ok', 'ok', 'ok', 'non_verifie']],
   ['2,5 pouces, caméra nano', 'geprc-cl25', [2.5, 9, 25.5, 'nano'], ['ok', 'ok', 'ok', 'orange']],
-  ['2,5 pouces, hélice de 3 pouces', 'foxeer-foxwhoop-25', [3, 9, 20, 'nano'], ['rouge', 'ok', 'ok', 'ok']],
+  ['2,5 pouces, hélice de 3 pouces', 'foxeer-foxwhoop-25', [3, 9, 20, 'nano'], ['rouge', 'ok', 'non_verifie', 'ok']],
   ['2,2 pouces, 26 mm pour une carte de 25,5', 'betafpv-pavo20-pro-ii-o4-pro', [2.2, 9, 25.5, '20mm'], ['ok', 'ok', 'ok', 'ok']],
   ['2 pouces, trois trous sur 6,6 mm', 'geprc-ds20', [2, 6.6, 25.5, '20mm'], ['ok', 'ok', 'ok', 'ok']],
   ['2 pouces, moteur de 9 mm sur 6,6 mm', 'sub250-nanofly20', [2, 9, 25.5, 'nano'], ['ok', 'rouge', 'ok', 'ok']],
 ])('%s : %s', (_cas, id, pieces, attendu) => {
   expect(niveaux(id, pieces)).toEqual(attendu);
+});
+
+// Décision du 2026-12-27 : la page cite 20 et 25,5 mm sans dire lesquels sont pour la pile.
+it.each(['foxeer-foxwhoop-25', 'foxeer-foxwhoop-35'])('%s : pile jamais « ok »', (id) => {
+  for (const pile of [20, 25.5]) expect(niveaux(id, [2.5, 9, pile, 'nano'])[2]).toBe('non_verifie');
 });
 
 // Réponse 1 du chef de projet (2026-12-27) : ces châssis entrent sans entraxe, donc sans aucun « ok » de fixation.
