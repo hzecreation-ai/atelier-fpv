@@ -145,64 +145,61 @@
     {
       "id": "batterie-tattu-r-line-v5-6s-1400-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 1400 mAh 150C",
+      "nom": "R-Line V5 6S 1400 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 222,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1400,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1400mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1400 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
       "id": "batterie-tattu-r-line-v5-6s-1800-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 1800 mAh 150C",
+      "nom": "R-Line V5 6S 1800 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 287,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1800,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1800mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1800 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
       "id": "batterie-tattu-r-line-v5-4s-1300-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 4S 1300 mAh 150C",
+      "nom": "R-Line V5 4S 1300 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 156,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1300,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1300mah-4s-14-8v-150c-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 4S 1300 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -222,7 +219,7 @@
         "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1300mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
         "reserves": ["poids_approche"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -242,7 +239,7 @@
         "url": "https://chinahobbyline.com/products/cnhl-ministar-series-1500mah-22-2v-6s-120c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
         "reserves": ["poids_approche"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -302,7 +299,7 @@
         "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1050mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
         "reserves": ["poids_approche"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -322,7 +319,7 @@
         "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1400mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
         "reserves": ["poids_approche"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -342,7 +339,7 @@
         "url": "https://chinahobbyline.com/products/cnhl-ultra-black-1550mah-22-2v-6s-150c-lipo-battery-with-xt60-plug",
         "remarque": "Poids approximatif annoncé par le fabricant.",
         "reserves": ["poids_approche"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -448,41 +445,39 @@
     {
       "id": "batterie-iflight-fullsend-6s-1050-150c",
       "categorie": "batterie",
-      "nom": "Fullsend 6S 1050 mAh 150C",
+      "nom": "Fullsend 6S 1050 mAh",
       "marque": "iFlight",
       "classes": ["5po", "3.5po"],
       "poids_g": 187,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-6S-1050mAh-150C-Battery-Pro2138",
-        "remarque": "Poids annoncé à ± 5 g.",
-        "verifie_le": "2026-12-25"
+        "remarque": "Poids annoncé à ± 5 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1050 mAh, presque identique, le donne comme maximum.",
+        "verifie_le": "2026-12-27"
       }
     },
     {
       "id": "batterie-iflight-fullsend-6s-1550-150c",
       "categorie": "batterie",
-      "nom": "Fullsend 6S 1550 mAh 150C",
+      "nom": "Fullsend 6S 1550 mAh",
       "marque": "iFlight",
       "classes": ["5po"],
       "poids_g": 253,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/iFlight-Fullsend-6S-1550mAh-150C-Battery-Pro2411",
-        "remarque": "Poids annoncé à ± 5 g.",
-        "verifie_le": "2026-12-25"
+        "remarque": "Poids annoncé à ± 5 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1550 mAh, presque identique, le donne comme maximum.",
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -698,61 +693,59 @@
     {
       "id": "batterie-tattu-r-line-v5-6s-1050-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 1050 mAh 150C",
+      "nom": "R-Line V5 6S 1050 mAh",
       "marque": "Tattu",
       "classes": ["5po", "3.5po", "3po"],
       "poids_g": 186,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1050mah-6s-22-2v-150c-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1050 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
       "id": "batterie-iflight-fullsend-4s-850-95c",
       "categorie": "batterie",
-      "nom": "Fullsend 4S 850 mAh 95C",
+      "nom": "Fullsend 4S 850 mAh",
       "marque": "iFlight",
       "classes": ["3.5po"],
       "poids_g": 97.5,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 850,
-        "c": 95,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/fullsend-4s-850mah-95c-lipo-battery-xt30-pro806",
-        "verifie_le": "2026-12-25"
+        "remarque": "Taux de décharge non saisi : la page annonce 95C sans dire « continu », comme la Fullsend 6S 3300 mAh, dont la jumelle GEPRC le donne comme maximum.",
+        "verifie_le": "2026-12-27"
       }
     },
     {
       "id": "batterie-iflight-fullsend-4s-870-150c",
       "categorie": "batterie",
-      "nom": "Fullsend 4S 870 mAh 150C",
+      "nom": "Fullsend 4S 870 mAh",
       "marque": "iFlight",
       "classes": ["3.5po"],
       "poids_g": 88,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 870,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-4S-870mAh-150C-Battery-Pro3793",
-        "remarque": "Poids annoncé à ± 5 g.",
-        "verifie_le": "2026-12-25"
+        "remarque": "Poids annoncé à ± 5 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la Fullsend 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -1281,20 +1274,19 @@
     {
       "id": "batterie-tattu-r-line-v5-6s-1200-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 1200 mAh 150C",
+      "nom": "R-Line V5 6S 1200 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 197,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1200,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1200 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1302,20 +1294,19 @@
     {
       "id": "batterie-tattu-r-line-v5-6s-1480-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 1480 mAh 150C",
+      "nom": "R-Line V5 6S 1480 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 237,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1480,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1480mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la R-Line V5 6S 1400 mAh, dont la jumelle GEPRC le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1323,20 +1314,19 @@
     {
       "id": "batterie-tattu-r-line-v5-6s-1550-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 1550 mAh 150C",
+      "nom": "R-Line V5 6S 1550 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 254,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1550mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1550 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1344,20 +1334,19 @@
     {
       "id": "batterie-tattu-r-line-v5-6s-850-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 850 mAh 150C",
+      "nom": "R-Line V5 6S 850 mAh",
       "marque": "Tattu",
       "classes": ["5po", "3.5po", "3po"],
       "poids_g": 145,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 850,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-850mah-6s-22-2v-150c-lipo-battery-pack-with-xt30u-f-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 850 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1365,20 +1354,19 @@
     {
       "id": "batterie-tattu-r-line-v5-4s-850-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 4S 850 mAh 150C",
+      "nom": "R-Line V5 4S 850 mAh",
       "marque": "Tattu",
       "classes": ["5po", "3.5po", "3po"],
       "poids_g": 100,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 850,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-850mah-4s-150c-14-8v-lipo-battery-pack-with-xt30u-f-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 4S 850 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1386,20 +1374,19 @@
     {
       "id": "batterie-tattu-r-line-v5-4s-1550-150c",
       "categorie": "batterie",
-      "nom": "R-Line V5 4S 1550 mAh 150C",
+      "nom": "R-Line V5 4S 1550 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 174,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1550,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-1550mah-4s-150c-14-8v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g. La fiche cite une prise d’équilibrage 6S ; titre et tension (14,8 V) confirment 4S.",
+        "remarque": "Poids net annoncé à ± 20 g. La fiche cite une prise d’équilibrage 6S ; titre et tension (14,8 V) confirment 4S. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la R-Line V5 4S 1300 mAh, dont la jumelle GEPRC le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1449,20 +1436,19 @@
     {
       "id": "batterie-tattu-r-line-v3-6s-1050-120c",
       "categorie": "batterie",
-      "nom": "R-Line V3 6S 1050 mAh 120C",
+      "nom": "R-Line V3 6S 1050 mAh",
       "marque": "Tattu",
       "classes": ["5po", "3.5po"],
       "poids_g": 200,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
-        "c": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/ta-rl3-120c-1050-6s1p.html",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 120C sans dire « continu », et la GEPRC Storm 6S 1050 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1470,20 +1456,19 @@
     {
       "id": "batterie-tattu-r-line-v3-6s-1300-120c",
       "categorie": "batterie",
-      "nom": "R-Line V3 6S 1300 mAh 120C",
+      "nom": "R-Line V3 6S 1300 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 208,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1300,
-        "c": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/ta-rl3-120c-1300-6s1p.html",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 120C sans dire « continu », et la GEPRC Storm 6S 1300 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -1491,20 +1476,19 @@
     {
       "id": "batterie-tattu-r-line-v3-6s-1400-120c",
       "categorie": "batterie",
-      "nom": "R-Line V3 6S 1400 mAh 120C",
+      "nom": "R-Line V3 6S 1400 mAh",
       "marque": "Tattu",
       "classes": ["5po"],
       "poids_g": 233,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1400,
-        "c": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/ta-rl3-120c-1400-6s1p.html",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 120C sans dire « continu », et la GEPRC Storm 6S 1400 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-25"
       }
@@ -2407,20 +2391,19 @@
     {
       "id": "batterie-cnhl-pizza-4s-2200-120c",
       "categorie": "batterie",
-      "nom": "Pizza 4S 2200 mAh 120C",
+      "nom": "Pizza 4S 2200 mAh",
       "marque": "CNHL",
       "classes": ["5po"],
       "poids_g": 221,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 2200,
-        "c": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-4s-120c-lipo-battery",
-        "remarque": "Poids approximatif annoncé par le fabricant. Taux de 120C annoncé sans préciser « continu ».",
+        "remarque": "Poids approximatif annoncé par le fabricant. Taux de décharge non saisi : la page annonce 120C comme un taux déclaré, sans dire « continu ».",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -2989,40 +2972,38 @@
     {
       "id": "batterie-auline-6s-1050-120c",
       "categorie": "batterie",
-      "nom": "6S 1050 mAh 120C",
+      "nom": "6S 1050 mAh",
       "marque": "Auline",
       "classes": ["5po", "3.5po"],
       "poids_g": 198.9,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
-        "c": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/auline-1050mah-6s-22-2v-120c-xt60-lipo-battery",
-        "remarque": "Taux de 120C lu dans le titre, sans précision.",
+        "remarque": "Taux de décharge non saisi : le titre annonce 120C sans dire « continu », et la GEPRC Storm 6S 1050 mAh, presque identique, le donne comme maximum.",
         "verifie_le": "2026-12-25"
       }
     },
     {
       "id": "batterie-auline-6s-1350-120c",
       "categorie": "batterie",
-      "nom": "6S 1350 mAh 120C",
+      "nom": "6S 1350 mAh",
       "marque": "Auline",
       "classes": ["5po"],
       "poids_g": 225,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1350,
-        "c": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.unmannedtechshop.co.uk/products/auline-1350mah-6s-22-2v-120c-xt60-lipo-battery",
-        "remarque": "Taux de 120C lu dans le titre, sans précision.",
+        "remarque": "Taux de décharge non saisi : le titre annonce 120C sans dire « continu », comme la 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
         "verifie_le": "2026-12-25"
       }
     },
@@ -3344,20 +3325,19 @@
     {
       "id": "batterie-boslipo-p7-4s-1300-150c",
       "categorie": "batterie",
-      "nom": "P7 4S 1300 mAh 150C",
+      "nom": "P7 4S 1300 mAh",
       "marque": "BosLipo",
       "classes": ["5po"],
       "poids_g": 140,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1300,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-148v-4s-150c-lipo-akku-xt60-plug",
-        "remarque": "Poids approximatif annoncé par la boutique.",
+        "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la P7 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -3365,20 +3345,19 @@
     {
       "id": "batterie-boslipo-p7-4s-1550-150c",
       "categorie": "batterie",
-      "nom": "P7 4S 1550 mAh 150C",
+      "nom": "P7 4S 1550 mAh",
       "marque": "BosLipo",
       "classes": ["5po"],
       "poids_g": 171,
       "caracteristiques": {
         "s": 4,
         "capacite_mah": 1550,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-148v-4s-150c-lipo-akku-xt60-plug",
-        "remarque": "Poids approximatif annoncé par la boutique.",
+        "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la P7 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -3407,20 +3386,19 @@
     {
       "id": "batterie-boslipo-p7-6s-1050-150c",
       "categorie": "batterie",
-      "nom": "P7 6S 1050 mAh 150C",
+      "nom": "P7 6S 1050 mAh",
       "marque": "BosLipo",
       "classes": ["5po", "3.5po"],
       "poids_g": 182,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1050,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1050mah-222v-6s-150c-lipo-akku-xt60-plug",
-        "remarque": "Poids approximatif annoncé par la boutique.",
+        "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1050 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -3428,20 +3406,19 @@
     {
       "id": "batterie-boslipo-p7-6s-1300-150c",
       "categorie": "batterie",
-      "nom": "P7 6S 1300 mAh 150C",
+      "nom": "P7 6S 1300 mAh",
       "marque": "BosLipo",
       "classes": ["5po"],
       "poids_g": 210,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1300,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1300mah-222v-6s-150c-lipo-akku-xt60-plug",
-        "remarque": "Poids approximatif annoncé par la boutique.",
+        "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », comme la P7 6S 1050 mAh, dont la jumelle GEPRC le donne comme maximum.",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
@@ -3449,20 +3426,19 @@
     {
       "id": "batterie-boslipo-p7-6s-1550-150c",
       "categorie": "batterie",
-      "nom": "P7 6S 1550 mAh 150C",
+      "nom": "P7 6S 1550 mAh",
       "marque": "BosLipo",
       "classes": ["5po"],
       "poids_g": 256,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 1550,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "boutique",
         "url": "https://www.fpv24.com/de/boslipo/boslipo-p7-batterie-1550mah-222v-6s-150c-lipo-akku-xt60-plug",
-        "remarque": "Poids approximatif annoncé par la boutique.",
+        "remarque": "Poids approximatif annoncé par la boutique. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 1550 mAh, presque identique, le donne comme maximum.",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }

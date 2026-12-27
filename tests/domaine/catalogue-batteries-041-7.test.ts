@@ -22,8 +22,8 @@ function decharge(batterie: PieceCatalogueDe<'batterie'>) {
 
 it('taux continu non publié : le contrôle de décharge est « non vérifié » et nomme la donnée', () => {
   const sansTaux = BATTERIES.filter((p) => p.caracteristiques.c === undefined);
-  // GEPRC Storm et Storm2.0 (maximum), SMC et TheFPV V3 (rien de fiable sur la page).
-  expect(new Set(sansTaux.map((p) => p.marque))).toEqual(new Set(['GEPRC', 'SMC', 'TheFPV']));
+  // GEPRC Storm et Storm2.0 (maximum), SMC et TheFPV V3 (rien de fiable sur la page) ; les autres : taux douteux (064).
+  expect(new Set(sansTaux.map((p) => p.marque))).toEqual(new Set(['GEPRC', 'SMC', 'TheFPV', 'Tattu', 'BosLipo', 'iFlight', 'Auline', 'CNHL']));
   for (const batterie of sansTaux) {
     const { niveau, manquants } = decharge(batterie);
     expect([batterie.id, niveau]).toEqual([batterie.id, 'non_verifie']);
