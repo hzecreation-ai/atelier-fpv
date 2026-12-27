@@ -2850,7 +2850,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/newbeedrone-cinemah-frame",
-        "remarque": "Poids sans le support de caméra d’action ; 78 g avec lui et les vis de moteur. 4 trous de moteur sur un diamètre de 12 mm, saisis 12 x 12. Ne reçoit pas l’Air Unit, selon la page. Largeur de caméra non publiée.",
+        "remarque": "Poids sans le support de caméra d’action ; 78 g avec lui et les vis de moteur. 4 trous de moteur sur un diamètre de 12 mm, saisis 12 x 12. Ne reçoit pas l’Air Unit, selon la page. Largeur de caméra non publiée. Pile de 20 x 20 mm, écrite pour chaque fixation ; la page parle aussi de « 1x1 inch ».",
         "verifie_le": "2026-12-27"
       }
     },
@@ -2870,7 +2870,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/kd-drones-kd30-3-cinewhoop-frame",
-        "remarque": "Caméra annoncée « DJI O3 and Vista », sans largeur : non saisie.",
+        "remarque": "Caméra annoncée « DJI O3 and Vista », sans largeur : non saisie. Hélice d’après la taille annoncée du châssis (3 pouces) et l’hélice conseillée, Gemfan D76.",
         "verifie_le": "2026-12-27"
       }
     },
@@ -2890,7 +2890,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/kd-drones-kd25-25-cinewhoop-frame",
-        "remarque": "Caméra annoncée « DJI O3 and Vista », sans largeur : non saisie.",
+        "remarque": "Caméra annoncée « DJI O3 and Vista », sans largeur : non saisie. Hélice d’après la taille annoncée du châssis (2,5 pouces) et l’hélice conseillée, Gemfan D63.",
         "verifie_le": "2026-12-27"
       }
     },
@@ -2909,7 +2909,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/kd-drones-kd20-2-cinewhoop-frame",
-        "remarque": "Caméra annoncée « DJI O3 », sans largeur : non saisie.",
+        "remarque": "Caméra annoncée « DJI O3 », sans largeur : non saisie. Hélice d’après la taille annoncée du châssis (2 pouces) et l’hélice conseillée, Gemfan 2035.",
         "verifie_le": "2026-12-27"
       }
     },
@@ -2929,7 +2929,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/foxeer-foxwhoop-25-cinewhoop-frame",
-        "remarque": "Trous de moteur publiés « 9mm », saisis 9 x 9. Poids brut annoncé avec toutes les pièces du kit, sans en donner la liste.",
+        "remarque": "Trous de moteur publiés « 9mm », saisis 9 x 9. Poids brut annoncé avec toutes les pièces du kit, sans en donner la liste. Hélice d’après la taille annoncée du châssis (2,5 pouces). La page ne dit pas si les trous de 20 mm sont pour la pile ou le VTX.",
         "verifie_le": "2026-12-27"
       }
     },
@@ -2949,7 +2949,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/betafpv-pavo20-pro-ii-frame-for-o4-pro",
-        "remarque": "Poids avec le support de l’O4 Air Unit Pro. Trous de moteur publiés « 4× M2 holes, 9mm spacing », saisis 9 x 9.",
+        "remarque": "Poids avec le support de l’O4 Air Unit Pro. Trous de moteur publiés « 4× M2 holes, 9mm spacing », saisis 9 x 9. Hélice d’après la taille annoncée du châssis (2,2 pouces).",
         "verifie_le": "2026-12-27"
       }
     },
@@ -2969,7 +2969,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/sub250-nanofly20-1s-frame-kit-aquamarine",
-        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Fixation de caméra publiée : 14 x 14 mm.",
+        "remarque": "3 trous sur un cercle de Ø 6,6 mm, saisi [6.6, 6.6]. Fixation de caméra publiée : 14 x 14 mm. Hélice d’après la taille annoncée du quad (2 pouces).",
         "verifie_le": "2026-12-27"
       }
     },
