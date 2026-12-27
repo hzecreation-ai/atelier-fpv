@@ -55,6 +55,10 @@ ESC Lucid 6S (30,5 et 20 mm) avec FC Lucid (20 mm) :
 ## 12S pour ESC et FC (hors de ce ticket)
 Très petit coût, à faire juste avant le 041-15. Seul blocage : les bornes `s_min` et `s_max` [1 ; 8] de `verification.ts`. Prévoir [1 ; 12] pour ESC et FC, [1 ; 8] ailleurs, quelques tests et la relecture de la FC H743 Pro (« 4-8S LiPo /12S », fiche 006). Rien à changer dans le schéma, la base, la sauvegarde ni le contrôle 5.
 
+**Constat (2026-12-27, avant le 041-15)** : les bornes [1 ; 12] pour ESC et FC, et leurs tests (12 accepté, 13 refusé, moteur, VTX et caméra toujours à 8), sont déjà livrés par le 041-14a. Rien à reprendre dans `verification.ts`.
+- **H743 Pro** : `s_max` reste absent. « 4-8S LiPo /12S » ne dit pas si le 12S vaut pour cette version ; `s_max_ambigu` gardé, contrôle 5 « non vérifié ». Texte de la fiche 006, page non relue ce jour.
+- Test ajouté dans `tests/domaine/compatibilite-catalogue.test.ts` : avec cette FC, la tension n'est jamais « ok ».
+
 ## Réalisation (2026-12-25)
 
 ### Fait

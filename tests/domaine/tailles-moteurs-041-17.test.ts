@@ -6,7 +6,7 @@ import { tempsVol } from '@/domaine/calcul/temps-vol';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import type { LigneBuild } from '@/domaine/modele/build';
 
-const TAILLES = ['2po', '2.5po', '3po', '3.5po', '5po', '65mm', '75mm'] as const;
+const TAILLES = ['2po', '2.5po', '3po', '3.5po', '5po', '7po', '65mm', '75mm'] as const;
 const MOTEURS: [string, (typeof TAILLES)[number][]][] = [
   ['moteur-t-motor-f1404-2900kv', ['3po', '3.5po']],
   ['moteur-t-motor-f1404-3800kv', ['3po', '3.5po']],

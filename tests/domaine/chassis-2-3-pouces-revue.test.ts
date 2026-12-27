@@ -58,8 +58,9 @@ function niveau(id: string, controle: string, modifs: Parameters<typeof buildCom
   return controlerCompatibilite(build).find((r) => r.controle === controle)?.niveau;
 }
 
-it('la table couvre tous les châssis lus le 2026-12-27', () => {
-  const lus = pieces('chassis').filter((p) => p.source.verifie_le === '2026-12-27').map((p) => p.id.replace('chassis-', ''));
+// Ceux de 7 pouces, lus le même jour, ont leurs tests : `pieces-7-pouces-041-15.test.ts`.
+it('la table couvre tous les châssis de 2 à 3 pouces lus le 2026-12-27', () => {
+  const lus = pieces('chassis').filter((p) => p.source.verifie_le === '2026-12-27' && !p.classes.includes('7po')).map((p) => p.id.replace('chassis-', ''));
   expect([...lus].sort()).toEqual(Object.keys(PAGES).sort());
 });
 
