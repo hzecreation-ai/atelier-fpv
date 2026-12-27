@@ -149,7 +149,7 @@ describe('licences-android.json (054b)', () => {
   it.each([
     ['androidx.camera', 'BSD 3 clauses, Apache 2.0', 'The LibYuv Project Authors'],
     ['com.facebook.react:react-android', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
-    ['com.facebook.hermes:hermes-android', /^MIT, .*Apache 2\.0 LLVM, Boost 1\.0, zlib, dtoa, Unlicense$/, 'Copyright (c) 1991, 2000, 2001 by Lucent Technologies.'],
+    ['com.facebook.hermes:hermes-android', /^MIT, .*Apache 2\.0 avec exception LLVM, Boost 1\.0, zlib, dtoa, Unlicense$/, 'Copyright (c) 1991, 2000, 2001 by Lucent Technologies.'],
     ['com.facebook.fresco', /IJG/, 'this software is based in part on the work of the Independent JPEG Group'],
     ['com.squareup.okhttp3', 'Apache 2.0', 'publicsuffix'],
     ['commons-codec:commons-codec', 'Apache 2.0', 'The Apache Software Foundation'],
@@ -157,7 +157,7 @@ describe('licences-android.json (054b)', () => {
     ['org.jetbrains.kotlin:kotlin-stdlib', /Apache 2\.0/, 'Copyright 2010-2024 JetBrains s.r.o and respective authors and developers'],
     ['SQLite', 'SQLite Blessing', 'May you do good and not evil.'],
     ['Folly', 'Apache 2.0', 'folly/external/farmhash'],
-    ['libc++ (Android NDK)', 'Apache 2.0 LLVM', 'LLVM Exceptions'],
+    ['libc++ (Android NDK)', 'Apache 2.0 avec exception LLVM', 'LLVM Exceptions'],
     ['react-native-worklets', 'MIT, BSD 2 clauses', 'Copyright (c) 2013 Juan Palacios'],
     ['react-native (Android)', /MIT/, 'Copyright (c) 2014-2019 Georg Tavonius'],
   ])('%s : %s, « %s »', (nom, licence, extrait) => {
