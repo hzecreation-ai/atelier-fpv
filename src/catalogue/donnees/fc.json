@@ -415,14 +415,13 @@
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 40
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-aio-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
-        "remarque": "Poids annoncé avec le dissipateur. Annoncée « Discontinued » sur la page.",
-        "reserves": ["piece_arretee", "poids_avec_dissipateur"],
+        "remarque": "Poids annoncé avec le dissipateur. Annoncée « Discontinued » sur la page. Courant de l’ESC : « Continuous Current » « 40A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu", "piece_arretee", "poids_avec_dissipateur"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -671,13 +670,13 @@
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
         "autres_entraxes_mm": [[26.5, 26.5]],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 45
+        "roles_integres": ["esc"]
       },
       "source": {
         "type": "boutique",
         "url": "https://www.team-blacksheep.com/product/flycolor-raptor-aio-45a-f7-hd",
-        "remarque": "Second entraxe annoncé : 26,5 mm.",
+        "remarque": "Second entraxe annoncé : 26,5 mm. Courant de l’ESC : « Continuous Current » « 45 A » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -786,14 +785,13 @@
       "caracteristiques": {
         "s_min": 1,
         "s_max": 1,
-        "roles_integres": ["esc", "vtx", "recepteur"],
-        "courant_continu_a": 5
+        "roles_integres": ["esc", "vtx", "recepteur"]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.happymodel.cn/index.php/2025/08/12/crazyg473-v1-0-aio-5-in-1-flight-controller-built-in-uart-elrs-and-5-8g-openvtx/",
-        "remarque": "Poids sans câble ni antenne VTX. Entraxe publié « 5mm x 25.5mm », faute probable : non rempli.",
-        "reserves": ["poids_sans_antenne", "poids_sans_cable"],
+        "remarque": "Poids sans câble ni antenne VTX. Entraxe publié « 5mm x 25.5mm », faute probable : non rempli. Courant de l’ESC : « ESC: 5A continuous » ; « Current: 5A continuous, 6A peak » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu", "poids_sans_antenne", "poids_sans_cable"],
         "verifie_le": "2026-12-25"
       }
     },
