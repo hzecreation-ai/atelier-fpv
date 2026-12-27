@@ -10,7 +10,7 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
-| `fix/BUG-011-courant-esc` | Courant des ESC et cartes tout-en-un existants | Première partie relue (27 pages, 9 courants retirés), voir le verdict dans la fiche. Ticket ouvert : 27 pièces à relire, avant le 041-5 |
+| `feature/066-courant-esc-annonce` | 066 et BUG-011, ensemble : courant annoncé des ESC, 16 courants non prouvés retirés | En revue. Le BUG-011 reste ouvert : 10 cartes à relire (weBLEEDfpv 7, NewBeeDrone 3), avant le 041-5 |
 
 ## Essais sur le Galaxy S25 Ultra
 APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).

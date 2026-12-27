@@ -1,9 +1,9 @@
 # 066 — Garder le courant annoncé d'un ESC, et alerter s'il ne suffit pas
 
-- Taille : S (peu de code, 15 pièces à compléter) — Écran : oui (deux textes d'alerte) — US : CAL-5, CAT-1
-- Dépend de : première partie du [BUG-011](BUG-011-courant-esc-existants.md), **à fusionner avec elle** : seule, elle ferait perdre des alertes justifiées. Même forme que le [065](065-taux-maximum-batteries.md).
+- Taille : S (peu de code, 22 pièces à compléter) — Écran : oui (deux textes d'alerte) — US : CAL-5, CAT-1
+- Dépend de : les deux premières parties du [BUG-011](BUG-011-courant-esc-existants.md), **à fusionner avec elles** : seules, elles feraient perdre des alertes justifiées. Même forme que le [065](065-taux-maximum-batteries.md).
 - Branche : `feature/066-courant-esc-annonce`
-- Statut : **prêt** (2026-12-27), textes validés. À développer après la deuxième partie du BUG-011, à fusionner avec lui. **Avant la publication publique.**
+- Statut : **en revue** (2026-12-27), avec le BUG-011 — **Avant la publication publique.** — **Non vérifié sur appareil**
 
 ## But
 Sans courant prouvé continu et par moteur, le contrôle de l'ESC est « non vérifié », même quand le chiffre annoncé ne suffit déjà pas. Exemple : TAKER F722 AIO 35A avec un moteur à 35,08 A. L'alerte rouge doit revenir. Ce chiffre ne sert **qu'à alerter** : jamais de « ok » ni de niveau moins sévère grâce à lui.
@@ -20,7 +20,7 @@ Sans courant prouvé continu et par moteur, le contrôle de l'ESC est « non vé
 | n'a aucun chiffre relevé dans le dépôt, ou seulement un total écrit comme tel | non | non | `courant_esc_ambigu` |
 
 - **Deux chiffres** (page, titre ou adresse) : le plus haut, comme au 065.
-- **Pointe écrite à part** : ignorée. La BLITZ Whoop F7 garde 55 A, pas 65. Si la page ne donne qu'une pointe, la prendre : le courant continu ne la dépasse pas.
+- **Pointe écrite à part** : ignorée. La BLITZ Whoop F7 garde 55 A, pas 65. Si la page ne donne qu'une pointe, la prendre : le courant continu ne la dépasse pas. Un courant « continu » tenu 30 secondes n'est pas une pointe écrite à part : le prendre.
 - Ne jamais diviser un total par quatre.
 
 ### Pourquoi l'alerte reste juste
@@ -93,6 +93,17 @@ D'après les remarques du dépôt, **aucune page à relire**. Identifiants, noms
 | `fc-iflight-blitz-f411-1s-whoop` (pointe 6 A ignorée) | 5 |
 | `fc-geprc-taker-f405-20a-elrs` | 20 |
 
+**Suite du BUG-011 (7)** : le courant retiré, lu dans la citation de la remarque.
+
+| Pièce | `courant_annonce_a` |
+|---|---|
+| `esc-speedybee-bls-35a-mini-v2-4-en-1`, `esc-speedybee-blheli-s-35a-mini-4-en-1` (« 35A * 4 », tenus 30 secondes ; 140 A est le total) | 35 |
+| `fc-speedybee-f405-aio-40a` | 40 |
+| `fc-speedybee-f405-aio-v2-35a` (version standard, pointe 140 A ignorée) | 35 |
+| `fc-speedybee-f405-aio-v2-40a` (version CNC, pointe 160 A ignorée) | 40 |
+| `fc-flycolor-raptor-aio-f7-45a-hd` | 45 |
+| `fc-happymodel-crazyg473-v1-0` (pointe 6 A ignorée) | 5 |
+
 **Déjà sans courant, chiffre cité (6)**
 
 | Pièce | `courant_annonce_a` |
@@ -103,6 +114,8 @@ D'après les remarques du dépôt, **aucune page à relire**. Identifiants, noms
 | `esc-rush-blade-60a-extreme-4-en-1` (pointe 80 A ignorée) | 60 |
 | `esc-rush-blade-50a-sport-f4-4-en-1` | 50 |
 | `esc-hakrc-bls-55a-4-en-1` (55 A, 50 A dans un titre : le plus haut) | 55 |
+
+**En tout : 22 pièces**, 7 ESC et 15 cartes.
 
 **Sans chiffre dans le dépôt (5)** : `fc-happymodel-x12-elrs`, `fc-newbeedrone-hummingbird-racespec-v2`, `fc-newbeedrone-beebrain-blv5`, `fc-betafpv-f4-aio-1s-frsky-futaba`, `fc-fractal-engineering-sp8-1s-rev-03`. Rien à saisir : le chiffre sera relevé à leur relecture (BUG-011).
 
@@ -116,20 +129,20 @@ D'après les remarques du dépôt, **aucune page à relire**. Identifiants, noms
 - **Tests à compléter** : `verification.test.ts`, `saisie.test.ts` (champs non saisis), `textes-compatibilite.test.ts` (un exemple par texte). Nouveau : `tests/domaine/courant-esc-066.test.ts`, sur le modèle de `taux-maximum-065.test.ts`.
 
 ## Critères
-- [ ] Moteur à 40 A, sans `courant_continu_a` : annoncé 39,9 rouge ; 40 et 47,9 orange ; 48 et 120 « non vérifié », réponse identique à celle sans chiffre. `courant_continu_a` toujours demandé.
-- [ ] Mêmes résultats avec un ESC seul et avec une carte à ESC intégré. ESC posé à part sans aucun chiffre, sur une carte qui en a un : « non vérifié ».
-- [ ] TAKER F722 AIO 35A et iFlight XING2 2207 1855KV, en 6S avec la Gemfan Hurricane 51433-3 : rouge, 35 A et 35,08 A affichés, nouveau texte.
-- [ ] `courant_continu_a` présent avec `courant_annonce_a`, plus haut ou plus bas : résultat identique à `courant_continu_a` seul.
-- [ ] Deux batteries : alerte gardée avec `cal.batteries.alerte` ; sinon « non vérifié ». Courant du moteur absent, ou chiffre illisible : comme sans chiffre.
-- [ ] **Preuve sur tout le catalogue** : les 15 pièces × tous les moteurs × des hélices qui tournent × chaque S de la pièce. Règle du tableau réécrite dans le test, sans appeler `controlerEsc`. Second témoin : le même chiffre mis dans `courant_continu_a`. Rouge et orange identiques, tout le reste « non vérifié », **0 ok, 0 écart**. Chaque niveau est vraiment rencontré.
-- [ ] Ce test dure **moins de 20 s** avec `--maxWorkers=1`. Une seule batterie par S suffit : le contrôle ne lit que son S et leur nombre.
-- [ ] **Avant et après**, par script, avec le comptage du BUG-011 : les 9 cartes retrouvent leurs 36 038 oranges et 46 498 rouges, 617 332 « non vérifié », 0 ok. Si le catalogue a changé depuis, refaire aussi le compte d'avant le BUG-011. Seuls changements : « non vérifié » vers orange ou rouge, sur les 15 pièces. Nombres écrits ici, avec ceux des 6 autres.
-- [ ] Catalogue : `courant_annonce_a` sans réserve, avec `courant_continu_a`, sur une FC sans ESC, 2,9 et 121 : refusés.
-- [ ] Le chiffre est le plus haut de la remarque, hors pointes nommées dans le test ; l'adresse de la page n'en donne pas de plus haut. Les 5 pièces sans chiffre sont listées.
-- [ ] Le pilote corrige `courant_continu_a` : correction acceptée ; vidée, l'alerte revient. `courant_annonce_a` jamais écrit dans la correction.
-- [ ] Sauvegardes v1 et v2 importées sans nouveau manque ; aller-retour identique avec une correction et un quad dont la carte a `courant_annonce_a`.
-- [ ] Fiche de la pièce inchangée, sans le chiffre annoncé.
-- [ ] Captures nuit et terrain, 412 et 320 police × 2 : alerte rouge et alerte orange. Essai sur l'appareil, sinon « Non vérifié sur appareil ».
+- [x] Moteur à 40 A, sans `courant_continu_a` : annoncé 39,9 rouge ; 40 et 47,9 orange ; 48 et 120 « non vérifié », réponse identique à celle sans chiffre. `courant_continu_a` toujours demandé.
+- [x] Mêmes résultats avec un ESC seul et avec une carte à ESC intégré. ESC posé à part sans aucun chiffre, sur une carte qui en a un : « non vérifié ».
+- [x] TAKER F722 AIO 35A et iFlight XING2 2207 1855KV, en 6S avec la Gemfan Hurricane 51433-3 : rouge, 35 A et 35,08 A affichés, nouveau texte.
+- [x] `courant_continu_a` présent avec `courant_annonce_a`, plus haut ou plus bas : résultat identique à `courant_continu_a` seul.
+- [x] Deux batteries : alerte gardée avec `cal.batteries.alerte` ; sinon « non vérifié ». Courant du moteur absent, ou chiffre illisible : comme sans chiffre.
+- [x] **Preuve sur tout le catalogue** : les 22 pièces × tous les moteurs × des hélices qui tournent × chaque S de la pièce. Règle du tableau réécrite dans le test, sans appeler `controlerEsc`. Second témoin : le même chiffre mis dans `courant_continu_a`. Rouge et orange identiques, tout le reste « non vérifié », **0 ok, 0 écart**. Chaque niveau est vraiment rencontré.
+- [x] Ce test dure **moins de 20 s** avec `--maxWorkers=1`. Une seule batterie par S suffit : le contrôle ne lit que son S et leur nombre.
+- [x] **Avant et après**, par script, avec le comptage du BUG-011 : les 9 cartes retrouvent leurs 36 038 oranges et 46 498 rouges, 617 332 « non vérifié », 0 ok. Si le catalogue a changé depuis, refaire aussi le compte d'avant le BUG-011. Seuls changements : « non vérifié » vers orange ou rouge, sur les 22 pièces. Nombres écrits ici, avec ceux des 6 autres.
+- [x] Catalogue : `courant_annonce_a` sans réserve, avec `courant_continu_a`, sur une FC sans ESC, 2,9 et 121 : refusés.
+- [x] Le chiffre est le plus haut de la remarque, hors pointes nommées dans le test ; l'adresse de la page n'en donne pas de plus haut. Les 5 pièces sans chiffre sont listées.
+- [x] Le pilote corrige `courant_continu_a` : correction acceptée ; vidée, l'alerte revient. `courant_annonce_a` jamais écrit dans la correction.
+- [x] Sauvegardes v1 et v2 importées sans nouveau manque ; aller-retour identique avec une correction et un quad dont la carte a `courant_annonce_a`.
+- [x] Fiche de la pièce inchangée, sans le chiffre annoncé.
+- [x] Captures nuit et terrain, 412 et 320 police × 2 : alerte rouge et alerte orange : faites en rendu web. **Non vérifié sur appareil.**
 
 ## Risques
 - **Alerte trop douce** si le chiffre est un total : une carte de « 20 A » n'en donnerait que 5 par moteur, et l'appli dirait « non vérifié » ou orange. Le texte prévient ; diviser soi-même serait inventer une donnée.
@@ -150,3 +163,58 @@ Même mécanisme que le 065 : un champ facultatif de plus, une ligne dans l'ADR 
 3. **À 120 % et plus** : « non vérifié », sans citer le chiffre.
 
 À faire relire par le pilote expérimenté avant la publication, avec les autres valeurs [P].
+
+## Réalisation (2026-12-27)
+**Non vérifié sur appareil.**
+
+### Fait
+- Champ, contrôles des données, règle, correction, textes et docs comme décidé plus haut. Aucun écran ni aucune version de sauvegarde ne change.
+- Données : 22 `courant_annonce_a`. Aucune donnée du ticket ne contredit une citation.
+- **30 secondes** : pour les deux ESC SpeedyBee de 35 A, « par moteur » est écrit, « continu » est limité. L'alerte reste vraie : il n'y a pas de preuve des deux à la fois, et un courant tenu 30 secondes est au moins égal au vrai courant continu.
+- `versionCatalogue` : 2026.12.27 → 2026.12.28 dans les neuf fichiers.
+
+### Avant et après
+Script lancé avec le code et les données de chaque version. Méthode du BUG-011 : moteur, hélice et batterie qui partagent une taille avec la pièce, batterie dans sa plage S. « Avant » est `develop` d'avant le BUG-011 (46242f2), « entre » est la branche avant ce développement (F405 AIO V2 encore avec leur courant).
+
+| Pièces | | ok | non vérifié | orange | rouge |
+|---|---|---|---|---|---|
+| Les 9 cartes de la première partie | avant | 211 372 | 405 960 | 36 038 | 46 498 |
+| | entre | 0 | 699 868 | 0 | 0 |
+| | après | 0 | 617 332 | 36 038 | 46 498 |
+| Les 7 pièces de la suite | avant | 624 363 | 5 150 492 | 825 029 | 3 689 756 |
+| | entre | 45 070 | 10 218 830 | 21 570 | 4 170 |
+| | après | 0 | 5 774 855 | 825 029 | 3 689 756 |
+| Les 6 déjà sans courant | avant | 0 | 5 634 602 | 0 | 0 |
+| | après | 0 | 4 548 752 | 764 936 | 320 914 |
+| Les 78 autres | avant et après | 31 301 409 | 39 670 398 | 11 523 887 | 9 026 917 |
+| Les 100 ensemble | avant | 32 137 144 | 50 861 452 | 12 384 954 | 12 763 171 |
+| | après | 31 301 409 | 50 611 337 | 13 149 890 | 13 084 085 |
+
+- **Les 16 courants retirés** : 4 597 321 alertes avant, les mêmes après, au même niveau. Seul changement : 835 735 « ok » deviennent « non vérifié ».
+- **Les 6 autres** : 1 085 850 alertes en plus, justifiées par le chiffre annoncé.
+- Jamais « ok » grâce au chiffre, jamais moins sévère, aucun écart à expliquer. Les 78 pièces sans courant annoncé donnent la même réponse, mot pour mot.
+
+Sans filtre de taille, 22 pièces × tous les moteurs × toutes les hélices × chaque batterie dans la plage S : 214 055 212 montages, 20 021 278 oranges, 45 411 600 rouges, **0 ok, 0 écart** avec la règle réécrite et avec le même chiffre mis en continu.
+
+Le script ne calcule qu'une batterie par S, puis multiplie par leur nombre ; une fois sur 37, il compare avec une autre batterie du même S : aucune différence.
+
+### Captures
+Rendu web (`docs/tests.md`, « Voir le rendu sans téléphone »), nuit et terrain, 412 et 320 avec les textes × 2 : « Vapor-D5 » des maquettes en rouge, cinewhoop avec la F405 AIO 40A en orange, fiche de l'ESC 35A. Textes entiers, rien ne dépasse en largeur. Images non versionnées. Même limite qu'au 065 : ce n'est pas la police agrandie d'Android.
+
+### Tester
+`npx jest courant-esc-066`. Sur l'appareil : build « Vapor-D5 » (châssis Vapor-D5, moteurs XING2 2207 1855KV, hélices MCK 51466, ESC BLS 35A Mini V2, batterie R-Line V6 6S 1300) → « Bloquant probable », 35 A pour 35,08 A. Avec la carte F405 AIO 40A à la place de l'ESC et du FC → « À vérifier ».
+
+### Résultats
+Types et lint sans erreur. `--maxWorkers=1`, tout est vert :
+- `src`, textes, données, pièces, quads, sauvegarde et outillage : 119 suites, 4 049 tests ;
+- domaine : 58 suites, 3 907 tests ;
+- tous les écrans : 86 suites, 2 201 tests.
+
+Les trois nouvelles suites durent moins de 3 s chacune une fois le code compilé. Non lancés, laissés à la CI : suites `photos`, `qr` et `rappels`, export mobile, `expo-doctor`.
+
+Contre-épreuves : dix défauts introduits un par un (« ok » rendu, rouge perdu, chiffre annoncé avant le continu, continu non demandé, ancien texte, chiffre corrigeable, pointe à la place du chiffre, chiffre oublié, réserve non exigée, risque replié), au moins un test échoue à chaque fois. Tout est annulé.
+
+### Pour la revue
+- L'alerte affiche aussi « courant continu de l'ESC » comme donnée manquante au dépliage : c'est voulu.
+- La page des F405 AIO V2 est commune aux deux versions, et son adresse dit « 35-40a » : le test nomme 40 A comme chiffre de l'autre version pour la 35A.
+- Les tests passés du SpeedyBee 35A au HAKRC BLS 35A par le BUG-011 restent ainsi : ils testent le texte d'un courant prouvé. L'ESC d'origine du « Vapor-D5 » a ses propres tests.

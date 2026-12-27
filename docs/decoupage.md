@@ -303,9 +303,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : alerte orange en décharge quand même le taux le plus haut annoncé ne suffit pas ; jamais « ok » grâce à lui.
 - US : CAL-5, CAT-1. Dépend de : 064, 062, 043, textes validés par le PO. Fiche : `docs/tickets/065-taux-maximum-batteries.md`.
 
-**066 — Garder le courant annoncé d'un ESC** (S) — Écran : oui (deux textes d'alerte) — prêt, textes à valider par le PO
+**066 — Garder le courant annoncé d'un ESC** (S) — Écran : oui (deux textes d'alerte) — **en revue** (2026-12-27)
 - But : alerte rouge ou orange quand même le courant annoncé, pris au plus favorable, ne suffit pas ; jamais « ok » grâce à lui.
-- US : CAL-5, CAT-1. Dépend de : BUG-011 (première partie), **à fusionner avec elle**. Fiche : `docs/tickets/066-courant-esc-annonce.md`.
+- US : CAL-5, CAT-1. Dépend de : BUG-011 (deux premières parties), **à fusionner avec elles**. Fiche : `docs/tickets/066-courant-esc-annonce.md`.
 
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
 - But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.
