@@ -161,7 +161,7 @@ it('illisible ici et absente du fichier : dans sa liste, avant et après, une se
   expect(situation).toBe('pertes');
   expect(etats).toMatchObject({ illisiblesDisparues: [{ id: B.id, nom: B.numero }], illisibles: [], gonfleesDisparues: [] });
   // Son historique est annoncé avec elle.
-  expect(pertes).toEqual({ batteries: [], quads: [], builds: [], pieces: [], cycles: 0, autres: false });
+  expect(pertes).toEqual({ batteries: [], quads: [], photos: [], builds: [], pieces: [], cycles: 0, autres: false });
 });
 
 it('une batterie d’ici pour deux du fichier : les deux gardent son état', async () => {

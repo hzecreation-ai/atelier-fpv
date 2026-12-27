@@ -1374,6 +1374,8 @@
       "batteries_other": "Batteries {{noms}}, avec leur historique",
       "quads_one": "Quad {{noms}}, avec ses pièces, son historique et sa photo",
       "quads_other": "Quads {{noms}}, avec leurs pièces, leur historique et leurs photos",
+      "photos_one": "La photo actuelle du quad {{noms}}",
+      "photos_other": "Les photos actuelles des quads {{noms}}",
       "builds_one": "Build {{noms}}",
       "builds_other": "Builds {{noms}}",
       "pieces_one": "Pièce {{noms}}",

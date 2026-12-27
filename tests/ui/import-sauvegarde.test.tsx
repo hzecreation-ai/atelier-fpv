@@ -1,5 +1,5 @@
 /** Import d'une sauvegarde (ticket 031d), dans la vraie appli, sur une vraie base ; choix du fichier simulé. */
-import { File } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import { act, fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
 import { BackHandler, Dimensions, Linking } from 'react-native';
 
@@ -417,6 +417,119 @@ describe('confirmation', () => {
     const ligne = enEspacesSimples(textePlein(screen.getByText(/: la photo\.$/)));
     expect(ligne).toMatch(/^Quad \$t\(commun\.fermer\) \{\{nom\}\} Import x+ : la photo\.$/);
     expect(ligne.length).toBeLessThan(130);
+  });
+});
+
+describe('photos perdues (053)', () => {
+  const AUTRE_PHOTO = '/9j/4AAQSkZJRgABAQAAAQABAAA=';
+  const [PHOTO] = Object.values(referenceV1.photos);
+  /** Comme `enregistrerPhoto` : le fichier, son chemin en base et la date du quad. */
+  async function poserPhoto(id: string, contenu = AUTRE_PHOTO) {
+    const dossier = new Directory(Paths.document, 'photos');
+    dossier.create({ intermediates: true, idempotent: true });
+    await new File(dossier, `${id}.jpg`).write(contenu, { encoding: 'base64' });
+    await donnees.base.executerScript(
+      `UPDATE quad SET photo_chemin = 'photos/${id}.jpg', modifie_le = '2026-12-26T09:00:00.000Z' WHERE id = '${id}'`,
+    );
+  }
+  const avecPhoto = (d: Donnees, f: Record<string, unknown>) => {
+    d.quads[0].photo_chemin = 'photos/a.jpg';
+    f.photos = referenceV1.photos;
+  };
+  const lignePhoto = () => screen.queryByText(/^(La photo actuelle|Les photos actuelles) /);
+
+  it.each([['ajoutée', undefined], ['remplacée', avecPhoto]])('%s : son quad est nommé, en avertissement, et la sauvegarde est proposée', async (_, fichier) => {
+    await telephoneRempli();
+    await poserPhoto('id-9');
+    choisira(fichier);
+    await choisirFichier();
+    expect(screen.getByText('La photo actuelle du quad Hibou')).toBeTruthy();
+    // Le texte d'aide n'existe que dans le bloc en avertissement.
+    expect(screen.getByText(perte.aide)).toBeTruthy();
+    for (const texte of [perte.autres, perte.rien, perte.telephone_vide]) expect(screen.queryByText(texte)).toBeNull();
+    expect(await bouton(imp.sauver_avant)).toBeEnabled();
+  });
+
+  it('même photo des deux côtés : « Rien »', async () => {
+    await telephoneRempli();
+    await poserPhoto('id-9', PHOTO);
+    await donnees.base.executerScript(`UPDATE quad SET modifie_le = '${referenceV1.donnees.quads[0].modifie_le}' WHERE id = 'id-9'`);
+    choisira(avecPhoto);
+    await choisirFichier();
+    expect(screen.getByText(perte.rien)).toBeTruthy();
+    expect(lignePhoto()).toBeNull();
+  });
+
+  it('avec toutes les autres pertes : après les quads, avant les builds ; « D’autres changements » en dernier', async () => {
+    await telephoneRempli(
+      "UPDATE quad SET notes = 'Neuve' WHERE id = 'id-9'",
+      `INSERT INTO cycle (id, batterie_id, date, annule) VALUES ('n1', 'id-17', '2026-12-25T10:00:00.000Z', 0)`,
+      "INSERT INTO quad (id, nom, cree_le, modifie_le, archive) VALUES ('q-neuf', 'Vapor', '2026-12-26', '2026-12-26', 0)",
+    );
+    await donnees.depots.builds.creer({ nom: 'Neuf' });
+    await poserPhoto('id-9');
+    await poserPhoto('q-neuf');
+    mockStockage.set(BROUILLON, 'x');
+    choisira((d) => retirerBatterie(d, B.id));
+    await choisirFichier();
+    const affiches = screen.getAllByText(/./).map((e) => enEspacesSimples(textePlein(e)));
+    const attendus = [
+      remplir(perte.batteries_one, { noms: B.numero }),
+      remplir(perte.quads_one, { noms: 'Vapor' }),
+      'La photo actuelle du quad Hibou',
+      remplir(perte.builds_one, { noms: 'Neuf' }),
+      '1 cycle noté sur les batteries que tu gardes',
+      perte.brouillon_one,
+      perte.autres,
+    ];
+    expect(affiches.filter((texte) => attendus.includes(texte))).toEqual(attendus);
+  });
+
+  it('plusieurs quads : une ligne au pluriel, noms triés ; plus de dix : « Tout voir » ; police × 2 : rien de coupé', async () => {
+    Dimensions.set({ window: { width: 320, height: 640, scale: 2, fontScale: 2 } });
+    await telephoneRempli();
+    const numeros = Array.from({ length: 12 }, (_, i) => 12 - i);
+    const ajoutes = numeros.map((n) => ({ ...referenceV1.donnees.quads[1], id: `q-${n}`, nom: `Q-${n}` }));
+    for (const { id, nom, cree_le, modifie_le } of ajoutes) {
+      await donnees.base.executerScript(
+        `INSERT INTO quad (id, nom, cree_le, modifie_le, archive) VALUES ('${id}', '${nom}', '${cree_le}', '${modifie_le}', 1)`,
+      );
+      await poserPhoto(id);
+    }
+    choisira((d) => void d.quads.push(...ajoutes));
+    await choisirFichier();
+    const noms = (n: number) => Array.from({ length: n }, (_, i) => `Q-${i + 1}`).join(', ');
+    expect(screen.getByText(`Les photos actuelles des quads ${noms(10)} et 2 autres`)).toBeTruthy();
+    await appuyer(manque.tout_voir);
+    const ligne = screen.getByText(`Les photos actuelles des quads ${noms(12)}`);
+    expect(ligne.props.numberOfLines).toBeUndefined();
+    // Le lecteur d'écran lit le texte affiché, ou le même avec des traits d'union ordinaires.
+    expect(ligne.props.accessibilityLabel ?? textePlein(ligne)).toBe(`Les photos actuelles des quads ${noms(12)}`);
+    expect(screen.queryByText(perte.autres)).toBeNull();
+  });
+
+  it('règle 4 : retirée ici, présente dans le fichier : pas nommée', async () => {
+    await telephoneRempli("UPDATE quad SET modifie_le = '2026-12-26T09:00:00.000Z' WHERE id = 'id-9'");
+    choisira(avecPhoto);
+    await choisirFichier();
+    expect(lignePhoto()).toBeNull();
+    expect(screen.getByText(perte.autres)).toBeTruthy();
+  });
+
+  it.each<[string, () => unknown]>([
+    ['règle 5 : fichier de la photo absent', () => new File(new Directory(Paths.document, 'photos'), 'id-9.jpg').delete()],
+    ['règle 5 : fichier de la photo illisible', () => jest.spyOn(File.prototype, 'base64').mockRejectedValue(new Error('EIO'))],
+    ['règle 6 : lecture des photos impossible', () => jest.spyOn(donnees.depots.quads, 'listerPhotos').mockRejectedValue(new Error('panne'))],
+  ])('%s : pas nommée, « D’autres changements », import possible', async (_, casser) => {
+    await telephoneRempli();
+    await poserPhoto('id-9');
+    casser();
+    choisira();
+    await choisirFichier();
+    expect(lignePhoto()).toBeNull();
+    expect(screen.getByText(perte.autres)).toBeTruthy();
+    await appuyer(imp.bouton);
+    expect(await titre(apres.titre)).toBeTruthy();
   });
 });
 
