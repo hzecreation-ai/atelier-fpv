@@ -22,7 +22,8 @@ const SEUILS: [string, number][] = [['65mm', 0.84], ['75mm', 1.08], ['2po', 1.26
 
 it.each(SEUILS)('moteur %s : rien à %f pouces pile, remarque un centième en dessous', (taille, seuil) => {
   const mm = Number((seuil * 25.4).toFixed(3));
-  expect([seuil - 0.01, seuil, seuil + 0.01, mm / 25.4].map((po) => remarquee(avec(po, [taille])))).toEqual([true, false, false, false]);
+  // Le dernier : bruit des décimales, pas une hélice plus petite.
+  expect([seuil - 0.01, seuil, seuil + 0.01, mm / 25.4, seuil - 1e-9].map((po) => remarquee(avec(po, [taille])))).toEqual([true, false, false, false, false]);
 });
 
 it('plusieurs tailles : la plus petite du moteur compte, quel que soit l’ordre', () => {
@@ -78,6 +79,28 @@ describe('catalogue', () => {
     const petites = helices.filter((h) => h.caracteristiques.diametre_po === 1.2);
     expect([whoops.length > 0, petites.length > 0]).toEqual([true, true]);
     expect(whoops.flatMap((m) => petites.filter((h) => remarquee(build(m, h, 1))).map((h) => `${m.id} ${h.id}`))).toEqual([]);
+  });
+
+  it('jamais de remarque quand le moteur et l’hélice annoncent une taille commune', () => {
+    const communs = moteurs.flatMap((m) => helices.filter((h) => h.classes.some((c) => m.classes.includes(c))).map((h) => ({ m, h })));
+    expect(communs.length).toBeGreaterThan(1000);
+    expect(communs.filter(({ m, h }) => remarquee(build(m, h, 1))).map(({ m, h }) => `${m.id} ${h.id}`)).toEqual([]);
+  });
+
+  it.each([
+    ['moteur-iflight-xing2-2207-1855kv', 3.5, false], // 5 pouces monté en 3,5
+    ['moteur-iflight-xing2-2207-1855kv', 3, true],
+    ['moteur-emax-e3-1404-3700kv', 2.5, false], // 3,5 pouces, seuil 2,22
+    ['moteur-emax-e3-1404-3700kv', 2.2, true],
+    ['moteur-vci-spark-1106-4500kv', 1.57, false], // 2,5 pouces, seuil 1,56
+    ['moteur-vci-spark-1103-11000kv', 1.22, true], // 2 et 2,5 pouces, hélice de 31 mm
+    ['moteur-happymodel-ex1103-11000kv', 1.22, false], // 75 mm et 2 pouces
+    ['moteur-t-motor-m0802-v2-22000kv', 1.2, false], // whoop
+  ])('montage réaliste : %s en %f pouces', (id, po, attendue) => {
+    const moteur = moteurs.find((m) => m.id === id)!;
+    const tailles = helices.filter((h) => h.caracteristiques.diametre_po === po);
+    expect(tailles.length).toBeGreaterThan(0);
+    expect([...new Set(tailles.map((h) => remarquee(build(moteur, h, 1))))]).toEqual([attendue]);
   });
 
   it('aucune remarque sur un moteur et l’hélice de ses essais', () => {

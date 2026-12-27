@@ -230,6 +230,10 @@ it('contrôle en attente : seul `cal.camera.non_verifie` est tu, quelles que soi
   expect([...montres]).toEqual(expect.arrayContaining(['cal.entraxe_pile.vtx_different', 'cal.elements.lihv', 'cal.kv.helice_petite']));
 });
 
+it('sans valeur, seule la remarque sur l’hélice petite est montrée sous un contrôle en attente (055)', () => {
+  expect(Object.keys(PHRASES_VISIBLES).filter((cle) => parlePieceChoisie({ cle, parametres: {} }))).toEqual(['cal.kv.helice_petite']);
+});
+
 describe('textes du product-owner (docs/besoins.md)', () => {
   const besoins = readFileSync(`${process.cwd()}/docs/besoins.md`, 'utf8');
   const tableaux = [...besoins.matchAll(/^\| `(cal\.(?:helice|camera|kv)\.\w+)` \| ([^|]*) \|\r?$/gm)];
