@@ -13,6 +13,8 @@ export interface Pertes {
   batteries: LigneNommee[];
   /** Archivés compris. */
   quads: LigneNommee[];
+  /** Quads gardés dont la photo d'ici n'est pas dans le fichier, ou y est différente (053). */
+  photos: LigneNommee[];
   builds: LigneNommee[];
   /** Ajoutées ou corrigées, non archivées. */
   pieces: LigneNommee[];
@@ -56,14 +58,17 @@ function sontEgales(a: unknown, b: unknown): boolean {
 /**
  * Compare tout le contenu de la base (`lireTout`) à ce que le fichier permet d'importer, donc après son tri.
  * `ici` à `null` : la lecture de la base a échoué, on ne peut rien dire de ce qui sera perdu.
+ * `photosIci` : photos lisibles de ce téléphone, en base64, par quad (`lirePhotos`). Une photo qui n'y est pas n'est
+ * jamais nommée ; notée ici et absente du fichier, elle compte dans `autres`.
  */
 export function comparerSauvegarde(
   ici: Record<NomTable, LigneBrute[]> | null,
   { sauvegarde: { donnees, photos } }: Pick<AnalyseValide, 'sauvegarde'>,
+  photosIci: ReadonlyMap<string, string> = new Map(),
 ): Comparaison {
   if (ici === null) return { situation: 'base_illisible' };
   const etats = comparerEtats(ici.batteries, donnees.batteries);
-  const pertes: Pertes = { batteries: [], quads: [], builds: [], pieces: [], cycles: 0, autres: false };
+  const pertes: Pertes = { batteries: [], quads: [], photos: [], builds: [], pieces: [], cycles: 0, autres: false };
   const batterieGardee = chercherBatteries(donnees.batteries);
   const aPart = new Set([...etats.gonfleesDisparues, ...etats.illisiblesDisparues].map(({ id }) => id));
   const gardees = new Set(ici.batteries.filter(batterieGardee).map((ligne) => ligne.id));
@@ -99,11 +104,21 @@ export function comparerSauvegarde(
     return true;
   }
 
+  /** Nomme aussi la photo perdue d'un quad gardé : elle ne compte pas comme une différence. */
   function estIdentique(table: NomTable, ligne: LigneBrute, autre: LigneBrute): boolean {
     if (table !== 'quads') return sontEgales(ligne, autre);
-    // Le chemin d'une photo dépend du téléphone : seule compte sa présence dans le fichier.
-    const photoPerdue = ligne.photo_chemin !== null && !Object.hasOwn(photos, String(ligne.id));
-    return !photoPerdue && sontEgales({ ...ligne, photo_chemin: null }, { ...autre, photo_chemin: null });
+    const id = String(ligne.id);
+    const photoIci = photosIci.get(id);
+    const photoDuFichier = Object.hasOwn(photos, id) ? photos[id] : undefined;
+    // Le chemin d'une photo dépend du téléphone : il n'est jamais comparé.
+    if (photoIci === undefined || photoIci === photoDuFichier) {
+      const photoPerdue = ligne.photo_chemin !== null && photoDuFichier === undefined;
+      return !photoPerdue && sontEgales({ ...ligne, photo_chemin: null }, { ...autre, photo_chemin: null });
+    }
+    pertes.photos.push(nommer(table, ligne));
+    // Changer une photo change aussi `modifie_le` : cet écart est déjà annoncé avec elle.
+    const annonce = { photo_chemin: null, modifie_le: null };
+    return sontEgales({ ...ligne, ...annonce }, { ...autre, ...annonce });
   }
 
   // Parents avant enfants : ceux-ci ont besoin de savoir si leur parent est annoncé.
