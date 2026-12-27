@@ -181,6 +181,7 @@ describe('catégorie', () => {
   });
 
   it.each([
+    ['7 pouces', '7po', 'EM2807 1350KV', 'F1303 5000KV'],
     ['3 pouces', '3po', 'F1303 5000KV', 'F2004 1700KV'],
     ['2,5 pouces', '2.5po', 'Spark 1106 4500KV', 'F1303 5000KV'],
     ['2 pouces', '2po', 'SPEEDX2 1104 7500KV', 'Spark 1106 4500KV'],
@@ -203,13 +204,15 @@ describe('catégorie', () => {
     ['batterie', '2,5 pouces', '2.5po', 'Pizza 4S 600', 'TheFPV'],
     ['batterie', '2 pouces', '2po', 'Graphene 4S 380', 'Lightning 4S LiHV 750'],
     ['vtx', '2,5 pouces', '2.5po', 'Ape 600mW', 'O4 Air Unit Pro'],
+    ['helice', '7 pouces', '7po', 'Hurricane 7050-3', 'Hurricane 3020-3'],
+    ['chassis', '7 pouces', '7po', 'Rocky 7 SE', 'Foxwhoop 25'],
     ['helice', '3 pouces', '3po', 'Hurricane 3020-3', 'Hurricane 2520-3'],
     ['helice', '2,5 pouces', '2.5po', 'Hurricane 2520-3', 'Hurricane 2009-3'],
     ['helice', '2 pouces', '2po', 'Hurricane 2009-3', 'Hurricane 3020-3'],
     ['chassis', '3 pouces', '3po', 'CinemAh', 'Foxwhoop 25'],
     ['chassis', '2,5 pouces', '2.5po', 'Foxwhoop 25', 'Nanofly20'],
     ['chassis', '2 pouces', '2po', 'Nanofly20', 'CinemAh'],
-  ])('vrai catalogue, %s, %s : seulement les pièces de cette taille (041-12, 041-16)', async (categorie, libelle, classe, present, absent) => {
+  ])('vrai catalogue, %s, %s : seulement les pièces de cette taille (041-12, 041-15, 041-16)', async (categorie, libelle, classe, present, absent) => {
     await ouvrirEcran(`/catalogue/${categorie}`);
     await appuyer('Quad : toutes tailles');
     await fireEvent.press(screen.getByRole('radio', { name: libelle }));

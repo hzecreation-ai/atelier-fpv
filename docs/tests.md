@@ -433,6 +433,14 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/helice-trop-grande.test.ts` | complété : diamètre maximal du 7 pouces, 7,4 |
 | `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les batteries du vrai catalogue |
 
+### Châssis, hélices et moteurs 7 pouces (ticket 041-15)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/pieces-7-pouces-041-15.test.ts` | 64 pièces : valeurs publiées et rien de plus, réserves, neuf essais T-Motor ; « ok » en hélice, entraxes, ESC et décharge comparés à des règles réécrites à part ; moteurs signalés par le repère KV ; trois quads complets, poids calculés à la main |
+| `src/catalogue/verification.test.ts` | complété : rendement jusqu'à 8 g/W pour une hélice de 7 pouces, à 40 % des gaz au plus |
+| `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les châssis, les hélices et les moteurs du vrai catalogue |
+| `tests/domaine/compatibilite-catalogue.test.ts` | 045 : FC H743 Pro, maximum de S ambigu, tension jamais « ok » |
+
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |
 |---|---|

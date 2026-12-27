@@ -6,7 +6,7 @@ import { tempsVol } from '@/domaine/calcul/temps-vol';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 
-const TAILLES = ['2po', '2.5po', '3po', '3.5po', '5po', '65mm', '75mm'] as const;
+const TAILLES = ['2po', '2.5po', '3po', '3.5po', '5po', '7po', '65mm', '75mm'] as const;
 const VTX = 'vtx-iflight-borg-race-200mw';
 const PIECES: [string, (typeof TAILLES)[number][]][] = [
   ['batterie-tattu-r-line-v5-6s-1050-150c', ['5po', '3.5po', '3po']],
