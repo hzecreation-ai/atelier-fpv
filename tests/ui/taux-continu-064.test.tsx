@@ -48,7 +48,7 @@ it('le build garde sa batterie et affiche « Non vérifié » pour son courant',
   expect(lus.filter((l) => l.includes(fr.cal.sujet.decharge))).toEqual([expect.stringMatching(new RegExp(`^${fr.cal.niveau.non_verifie}, `))]);
 });
 
-it('taux entré par le pilote avant le retrait : gardé, le contrôle s’en sert', async () => {
+it('taux entré par le pilote : le contrôle s’en sert', async () => {
   const { depots, decharge } = await preparer();
   expect((await decharge()).niveau).toBe('non_verifie');
   await corrigerPiece(depots, BATTERIE, { caracteristiques: { c: 150 } });

@@ -438,7 +438,8 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `tests/domaine/catalogue-taux-continu-064.test.ts` | règle réécrite à part, sur tout le catalogue : aucune batterie avec un taux n'a de jumelle qui le donne comme maximum (même S, capacité et type, poids à 5 % près), sauf huit pages nommées qui écrivent « continu » ; aucun taux d'une gamme douteuse, sauf la CNHL Pizza 4S 600 ; 25 taux retirés : raison juste dans la remarque, nom sans taux, identifiant inchangé, décharge « non vérifié » et taux demandé avec chaque moteur ; cinq CNHL relues gardées |
-| `tests/ui/taux-continu-064.test.tsx` | build déjà enregistré : batterie gardée, courant « Non vérifié » ; taux entré par le pilote avant le retrait gardé et utilisé |
+| `tests/ui/taux-continu-064.test.tsx` | build déjà enregistré : batterie gardée, courant « Non vérifié » ; taux entré par le pilote utilisé |
+| `tests/sauvegarde/taux-continu-064-revue.test.ts` | revue : builds avec les 25 batteries sauvegardés puis importés, aucune pièce perdue ; taux entré par le pilote avant le retrait gardé, sauvegarde comprise ; quad construit avant : ancien nom et ancien taux gardés |
 
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |
