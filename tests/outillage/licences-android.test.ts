@@ -5,7 +5,7 @@
  * ce que `licences:publication` en fait. Aucun téléchargement : les textes du projet d'essai sont dans ses paquets.
  */
 import { MIT } from '../jeux/licences';
-import { creerProjetAndroid, type ProjetAndroid } from '../jeux/releve-android';
+import { creerProjetAndroid, dex, so, type ProjetAndroid } from '../jeux/releve-android';
 
 const RESULTAT = 'src/licences/licences-android.json';
 let projet: ProjetAndroid;
@@ -70,14 +70,28 @@ it.each<[string, (p: ProjetAndroid) => void, RegExp]>([
   expect(() => projet.lire(RESULTAT)).toThrow();
 });
 
-/** Défauts 1 et 2 de la revue du 054b : aujourd'hui, le relevé réussit sans rien dire. Passer à `it` une fois corrigé. */
-it.failing.each<[string, (p: ProjetAndroid) => void, RegExp]>([
-  ['module sans licence dans un groupe qui en a déjà une', (p) => { p.module('org.prune:queue:2.0', undefined, { 'a.class': '' }); p.arbre('\\--- org.prune:queue:2.0'); }, /org\.prune:queue:2\.0/],
-  ['arbre plus ancien que l’APK : un module embarqué y manque', (p) => p.apk({ 'META-INF/org.noix_noix.version': '1.0' }), /org\.noix[:_]noix/],
-])('échec attendu, pas encore détecté : %s', (_, casser, attendue) => {
+/** Remarques 1 et 2 de la revue : l'arbre et l'APK d'un même build, et une licence pour chaque module. */
+it.each<[string, (p: ProjetAndroid) => void, RegExp]>([
+  ['module sans licence dans un groupe qui en a déjà une', (p) => { p.module('org.prune:queue:2.0', undefined, { 'a.class': '' }); p.arbre('\\--- org.prune:queue:2.0'); }, /^module sans licence : org\.prune:queue:2\.0$/],
+  ['exception écrite pour tout le groupe, et non pour le module', (p) => { p.module('org.prune:queue:2.0', undefined, { 'a.class': '' }); p.arbre('\\--- org.prune:queue:2.0'); p.complementsAndroid((c) => { c.modules[0].licence_absente = 'raison'; }); }, /^module sans licence : org\.prune:queue:2\.0$/],
+  ['exception devenue inutile', (p) => p.complementsAndroid((c) => { c.modules.push({ module: 'org.prune:noyau', licence_absente: 'raison', lu_le: '2026-12-26' }); }), /^complément inutile : org\.prune:noyau:2\.0 a maintenant sa licence$/],
+  ['arbre plus ancien que l’APK : un module embarqué y manque', (p) => p.apk({ 'META-INF/org.noix_noix.version': '1.0' }), /concordent pas : aucun module de l'arbre ne contient META-INF\/org\.noix_noix\.version$/],
+  ['APK avec une autre version du module', (p) => p.apk({ 'META-INF/org.prune_prune.version': '1.9' }), /concordent pas : META-INF\/org\.prune_prune\.version n'est pas celui de org\.prune:prune:2\.0$/],
+  ['module de l’arbre absent de l’APK', (p) => p.apk({}, ['META-INF/org.prune_prune.version']), /concordent pas : org\.prune:prune:2\.0 est dans l'arbre, META-INF\/org\.prune_prune\.version n'est pas dans l'APK$/],
+  ['bibliothèque native d’une autre construction', (p) => p.apk({ 'lib/arm64-v8a/libprune.so': so('n0') }), /concordent pas : lib\/arm64-v8a\/libprune\.so n'est pas celle de org\.prune:prune:2\.0$/],
+  ['bibliothèque native de l’arbre absente de l’APK', (p) => p.apk({}, ['lib/arm64-v8a/libprune.so']), /concordent pas : org\.prune:prune:2\.0 est dans l'arbre, lib\/arm64-v8a\/libprune\.so n'est pas dans l'APK$/],
+  ['classes que personne ne fournit', (p) => p.apk({ 'classes2.dex': dex('org/noix/Noix') }), /concordent pas : aucun module de l'arbre ne contient les classes de org\/noix$/],
+])('échec : %s', (_, casser, attendue) => {
   casser(projet);
   const { code, erreurs } = projet.relever();
   expect({ code, erreurs }).toEqual({ code: 1, erreurs: expect.arrayContaining([expect.stringMatching(attendue)]) });
+});
+
+it('exception écrite pour ce module : acceptée', () => {
+  projet.module('org.prune:queue:2.0', undefined, { 'a.class': '' });
+  projet.arbre('\\--- org.prune:queue:2.0');
+  projet.complementsAndroid((c) => void c.modules.push({ module: 'org.prune:queue', licence_absente: 'raison', lu_le: '2026-12-26' }));
+  expect(projet.relever()).toEqual({ code: 0, erreurs: [] });
 });
 
 describe('publication', () => {

@@ -66,6 +66,33 @@ function lireZip(octets) {
   return fichiers;
 }
 
+/** Fichiers de l'APK écrits ou réécrits par la construction elle-même : ils ne disent rien d'un module. */
+const DE_LA_CONSTRUCTION =
+  /^(res|lib|assets)\/|^(AndroidManifest\.xml|kotlin-tooling-metadata\.json)$|\.(dex|arsc|kotlin_module)$|^META-INF\/(services|com\/android\/build)\/|^META-INF\/version-control-info/;
+/** Fichiers où un module écrit son nom et sa version : `META-INF/*.version` (AndroidX), `*.properties` (Google). */
+const MARQUEUR = /^META-INF\/[^/]+\.version$|^[^/]+\.properties$/;
+
+/** Numéro de construction d'une bibliothèque native, gardé quand ses symboles sont retirés. `undefined` si elle n'en a pas. */
+function numeroDuSo(octets) {
+  for (let i = octets.indexOf('GNU\0'); i >= 12; i = octets.indexOf('GNU\0', i + 1)) {
+    if (octets.readUInt32LE(i - 4) === 3 && octets.readUInt32LE(i - 12) === 4) return octets.toString('hex', i + 4, i + 4 + octets.readUInt32LE(i - 8));
+  }
+  return undefined;
+}
+
+/** Dossiers Java des classes d'un fichier DEX. Une classe renommée par R8 perd le sien ; `R` est écrite par la construction. */
+function dossiersDuDex(dex) {
+  const [chaines, types, nombre, classes] = [60, 68, 96, 100].map((ou) => dex.readUInt32LE(ou));
+  const dossiers = new Set();
+  for (let i = 0; i < nombre; i += 1) {
+    let p = dex.readUInt32LE(chaines + 4 * dex.readUInt32LE(types + 4 * dex.readUInt32LE(classes + 32 * i)));
+    while (dex[p] & 0x80) p += 1; // longueur, sur un à cinq octets
+    const nom = dex.toString('utf8', p + 2, dex.indexOf(0, p) - 1);
+    if (nom.includes('/') && !/\/R(\$|$)/.test(nom)) dossiers.add(nom.slice(0, nom.lastIndexOf('/')));
+  }
+  return dossiers;
+}
+
 /** Paquets npm qui ont une partie Android : dossier (y compris sous un autre paquet), nom et version installée. */
 export function paquetsNatifs(dossier = 'node_modules') {
   if (!existsSync(dossier)) return [];
@@ -232,6 +259,10 @@ async function relever({ arbre, apk, travail, cache }) {
     return regle.endsWith('*') ? `${groupe}:${nom}`.startsWith(regle.slice(0, -1)) : regle === groupe || regle === `${groupe}:${nom}`;
   };
   const soDesModules = new Map();
+  /** Ce que les modules de l'arbre mettent dans l'APK : fichier, puis [module, empreinte] ; bibliothèque native, puis son numéro. */
+  const fichiersDesModules = new Map();
+  const sosDesModules = new Map();
+  const dossiersDesModules = new Set();
   const sansBinaire = [];
   for (const module of [...modules].sort(comparer)) {
     const coordonnees = module.split(':');
@@ -247,6 +278,15 @@ async function relever({ arbre, apk, travail, cache }) {
     }
     const archive = lireZip(octets);
     for (const chemin of archive.keys()) if (/\.so$/.test(chemin) && !/^prefab\//.test(chemin)) soDesModules.set(basename(chemin), module);
+    const archives = [archive, ...[...archive].filter(([chemin]) => chemin.endsWith('.jar')).map(([, lire]) => lireZip(lire()))];
+    for (const [chemin, lire] of archives.flatMap((a) => [...a])) {
+      if (chemin.endsWith('.class')) dossiersDesModules.add(chemin.slice(0, Math.max(0, chemin.lastIndexOf('/'))));
+      else if (/^jni\/.*\.so$/.test(chemin)) sosDesModules.set(chemin.replace(/^jni/, 'lib'), { module, numero: numeroDuSo(lire()) });
+      else if (!/\/$|\.(jar|so)$/.test(chemin) && !DE_LA_CONSTRUCTION.test(chemin)) {
+        if (!fichiersDesModules.has(chemin)) fichiersDesModules.set(chemin, []);
+        fichiersDesModules.get(chemin).push([module, empreinteDe(lire())]);
+      }
+    }
     // Paquet npm : sa ligne est celle du paquet.
     if (locaux.has(`${nom}-${version}.pom`)) continue;
 
@@ -272,11 +312,13 @@ async function relever({ arbre, apk, travail, cache }) {
     });
 
     // Fichiers LICENSE et NOTICE du module, y compris dans le JAR d'un AAR.
-    const archives = [archive, ...[...archive].filter(([chemin]) => chemin.endsWith('.jar')).map(([, lire]) => lireZip(lire()))];
+    /** Licence de ce module même : celle d'un autre module du groupe ne vaut pas pour lui. */
+    let aSaLicence = attendues.some((ids) => ids.length > 0);
     for (const [chemin, lire] of archives.flatMap((a) => [...a])) {
       if (!TEXTE_LICENCE.test(chemin) || chemin.endsWith('.class')) continue;
       const texte = lire().toString('utf8');
       const licences = reconnaitre(texte);
+      aSaLicence ||= licences.length > 0;
       if (licences.length === 0 && !/notice/i.test(basename(chemin))) signaler(`licence inconnue : ${module}, ${chemin}`);
       ajouter({ licences, ...garder(texte) });
     }
@@ -301,7 +343,11 @@ async function relever({ arbre, apk, travail, cache }) {
       }
     }
 
-    if (ligne.licences.size === 0) signaler(`module sans licence : ${module}`);
+    // Seule exception : ce module nommé dans les compléments, avec la raison.
+    const exception = complements.modules.find((r) => r.licence_absente && [r.module].flat().includes(`${groupe}:${nom}`));
+    if (!aSaLicence && !exception) signaler(`module sans licence : ${module}`);
+    if (aSaLicence && exception) signaler(`complément inutile : ${module} a maintenant sa licence`);
+    if (ligne.licences.size === 0) signaler(`module sans texte de licence : ${module}`);
     for (const ids of attendues) if (ids.length > 0 && !ids.some((id) => ligne.licences.has(id))) signaler(`module sans texte de licence : ${module} déclare ${ids.join(' ou ')}`);
   }
 
@@ -361,6 +407,39 @@ async function relever({ arbre, apk, travail, cache }) {
     if (!so.has(nom)) signaler(`complément inutile : ${nom} n'est plus dans l'APK`);
     if (paquet !== 'ndk' && !natifs.some((natif) => natif.nom === paquet)) signaler(`complément inutile : ${nom}, ${paquet} n'est plus installé`);
   }
+
+  // --- L'arbre et l'APK viennent-ils du même build ? Tout ce que l'APK laisse voir est comparé, dans les deux sens -----
+  const ecart = (message) => signaler(`l'arbre et l'APK ne concordent pas : ${message}`);
+  for (const [chemin, lire] of archive) {
+    if (DE_LA_CONSTRUCTION.test(chemin)) continue;
+    const origines = fichiersDesModules.get(chemin);
+    if (!origines) ecart(`aucun module de l'arbre ne contient ${chemin}`);
+    else if (!origines.some(([, empreinte]) => empreinte === empreinteDe(lire()))) ecart(`${chemin} n'est pas celui de ${origines[0][0]}`);
+  }
+  for (const [chemin, origines] of fichiersDesModules) {
+    if (MARQUEUR.test(chemin) && !archive.has(chemin)) ecart(`${origines[0][0]} est dans l'arbre, ${chemin} n'est pas dans l'APK`);
+  }
+  const architectures = new Set([...archive.keys()].map((chemin) => /^lib\/([^/]+)\//.exec(chemin)?.[1]));
+  for (const [chemin, { module, numero }] of sosDesModules) {
+    if (!architectures.has(chemin.split('/')[1])) continue;
+    if (!archive.has(chemin)) ecart(`${module} est dans l'arbre, ${chemin} n'est pas dans l'APK`);
+    else if (numeroDuSo(archive.get(chemin)()) !== numero) ecart(`${chemin} n'est pas celle de ${module}`);
+  }
+  // Classes gardées sous leur nom : leur dossier est celui d'un module, d'un paquet npm, de l'appli ou d'Android.
+  const sources = (dossier) =>
+    readdirSync(dossier, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? (f.name === 'node_modules' ? [] : sources(`${dossier}/${f.name}`)) : [`${dossier}/${f.name}`]));
+  for (const fichier of natifs.flatMap(({ racine }) => (existsSync(`${racine}/android`) ? sources(`${racine}/android`) : []))) {
+    const declare = /\.(kt|java)$/.test(fichier) && /^\s*package\s+([\w.]+)/m.exec(readFileSync(fichier, 'utf8'))?.[1];
+    if (declare) dossiersDesModules.add(declare.replaceAll('.', '/'));
+  }
+  dossiersDesModules.add(lireJson('app.json').expo.android.package.replaceAll('.', '/'));
+  for (const [chemin, lire] of archive) {
+    if (!/^classes\d*\.dex$/.test(chemin)) continue;
+    for (const dossier of dossiersDuDex(lire())) {
+      if (!dossier.startsWith('android/') && !dossiersDesModules.has(dossier)) ecart(`aucun module de l'arbre ne contient les classes de ${dossier}`);
+    }
+  }
+
   const versionsNatives = readFileSync('node_modules/react-native/gradle/libs.versions.toml', 'utf8');
   const lus = new Map();
   const lireSo = (nom) => lus.get(nom) ?? lus.set(nom, so.get(nom)?.().toString('latin1') ?? '').get(nom);

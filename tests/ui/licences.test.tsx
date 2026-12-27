@@ -108,7 +108,7 @@ it('chaque rang ouvre son texte complet, mot pour mot', async () => {
     const lus = textes();
     const debut = lus.lastIndexOf(e.sans_copyright ? licences.sans_copyright : licences.origine) + 1;
     const fin = lus.indexOf(fr.onglets.batteries, debut); // les onglets suivent, icône puis mot
-    expect({ nom: e.nom, mots: mots(lus.slice(debut, fin - 1).join('\n')) }).toEqual({ nom: e.nom, mots: mots(textesDe(e).join('\n')) });
+    expect({ nom: e.nom, mots: mots(lus.slice(debut, fin - 1).join('\n')) }).toEqual({ nom: e.nom, mots: mots(textesDe(e).map(({ titre = '', contenu }) => `${titre}\n${contenu}`).join('\n')) });
     await act(async () => router.dismissTo('/plus/licences'));
   }
   expect(ouvrir).not.toHaveBeenCalled();
@@ -137,6 +137,12 @@ it('très long texte (ML Kit) : le début tout de suite, la suite au défilement
   const liste = screen.getByTestId('texte-licence');
   expect(liste.props.data.length).toBeGreaterThan(1000);
   expect(textes().length).toBeLessThan(400);
+  // Chaque code repris a son titre, pour passer de l'un à l'autre au lecteur d'écran.
+  const lignes = liste.props.data as { texte: string; titre?: boolean }[];
+  const noms = textesDe(mlkit).flatMap(({ titre }) => titre ?? []);
+  expect(noms.length).toBeGreaterThan(40);
+  expect(lignes.filter(({ titre }) => titre).map(({ texte }) => texte)).toEqual(noms);
+  expect(titres()).toEqual(expect.arrayContaining([mlkit.nom, noms[0]]));
 });
 
 it('auteur sans mention de copyright : c’est dit, et seulement là', async () => {

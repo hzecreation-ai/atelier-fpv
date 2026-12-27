@@ -1,11 +1,12 @@
 /** Fichiers livrés (054) : complet, et affiché mot pour mot. La règle des paragraphes, sur des textes courts. */
 import { Platform } from 'react-native';
 
-import { cleLicence, groupesLicences, nommerLicences as nommer, textesDe, trouverLicence, type EntreeLicence } from './index';
+import { cleLicence, groupesLicences, nommerLicences as nommer, textesDe as lireTextes, trouverLicence, type EntreeLicence } from './index';
 import android from './licences-android.json';
 import donnees from './licences.json';
-import { recomposer } from './paragraphes';
+import { couper, LONGUEUR_MAX, recomposer } from './paragraphes';
 
+const textesDe = (e: EntreeLicence) => lireTextes(e).map(({ contenu }) => contenu);
 const nommerLicences = (e: EntreeLicence) => nommer(e, 'Conditions de Google');
 /** Commun aux deux plateformes ; les parties Android sont vérifiées plus bas. */
 const entrees = groupesLicences().flatMap(({ data }) => data);
@@ -142,7 +143,7 @@ describe('licences-android.json (054b)', () => {
     }
     for (const { nom } of parties.filter(({ nom: n }) => /^com\.google\.(mlkit|android\.gms)/.test(n))) expect(noms).toContain(nom);
     // Licences libres du code repris par Google : un titre, puis le texte.
-    expect(textesDe(partie('com.google.mlkit:barcode-scanning')).some((t) => /^Eigen 3\n\n/.test(t))).toBe(true);
+    expect(lireTextes(partie('com.google.mlkit:barcode-scanning')).map(({ titre }) => titre)).toEqual(expect.arrayContaining([undefined, 'Eigen 3', 'ICU4C']));
   });
 
   it.each([
@@ -162,6 +163,16 @@ describe('licences-android.json (054b)', () => {
   ])('%s : %s, « %s »', (nom, licence, extrait) => {
     expect(nommerLicences(partie(nom))).toEqual(typeof licence === 'string' ? licence : expect.stringMatching(licence));
     expect(texteDe(nom).replace(/\s+/g, ' ')).toContain(extrait);
+  });
+
+  it('affichage : aucun paragraphe de plus de 2 000 caractères, et rien n’est changé en les coupant', () => {
+    const paragraphes = parties.flatMap(textesDe).flatMap(recomposer);
+    expect(paragraphes.filter((p) => p.length > 10_000).length).toBeGreaterThan(0);
+    for (const p of paragraphes) {
+      const morceaux = couper(p);
+      expect(morceaux.join('\n')).toBe(p);
+      if (Math.max(...morceaux.map((m) => m.length)) > LONGUEUR_MAX) throw new Error(`trop long : ${p.slice(0, 80)}`);
+    }
   });
 
   it('ordre alphabétique sans majuscules ; aucun chemin du poste', () => {

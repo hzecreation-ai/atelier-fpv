@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : oui — Priorité : **avant toute distribution**, même à quelques pilotes
 - Dépend de : 033a, maquette validée (`docs/design/maquettes-054.md`). Le relevé Android (054b) dépend du premier build.
-- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b : revue + QA rouge** (2026-12-26), à corriger, branche `feature/054b-licences-android`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
+- Statut : **054a terminé** (2026-12-26), revue + QA verte, fusionné dans `develop` en local — **Non vérifié sur appareil** ; **054b terminé**, revue + QA verte, fusionné dans `develop`, **Non vérifié sur appareil**. Suivi de l'avis de l'architecte du 2026-12-26.
 
 | Partie | Contenu | Dépend de |
 |---|---|---|
@@ -171,6 +171,37 @@ Lecture du code, pas un essai : les contrôles du §7 de `docs/premier-build-and
 - **Contre-épreuves**, 7 défauts, 7 détectés, fichiers restaurés : `RECEIVE_BOOT_COMPLETED` retirée ; autorisation retirée sans preuve ; verrou ajouté à `expo-notifications` ; groupe Android sur iPhone ; ML Kit dessiné d'un coup ; empreinte non comparée ; bibliothèque native inconnue acceptée.
 
 **Non vérifié** : appareil, TalkBack, fluidité sur téléphone ; rappel écran éteint et après un redémarrage sans `WAKE_LOCK` ; APK construit avec ces retraits ; valeur juridique du relevé ; AAB et autres architectures.
+
+### Corrections du développeur après la QA du 054b (2026-12-26)
+| N° | Suite donnée |
+|---|---|
+| 1 | **Corrigé.** Le relevé échoue si l'arbre et l'APK ne concordent pas. APK vers arbre : chaque fichier de ressources Java doit venir, à l'identique, d'un module de l'arbre, dont les `META-INF/*.version` et les `*.properties` de Google ; chaque dossier de classes gardé sous son nom doit appartenir à un module, à un paquet npm ou à l'appli. Arbre vers APK : fichiers de version et bibliothèques natives présents, ces dernières avec le même numéro de construction. |
+| 2 | **Corrigé.** Chaque module doit avoir sa propre licence, dans son POM ou ses fichiers. Exception : `licence_absente` dans les compléments, avec la raison, pour un module nommé en entier ; refusée si elle vise un groupe ou ne sert plus. Aucune exception aujourd'hui. |
+| 3 | **Corrigé.** Le nom de chaque code repris est un titre pour le lecteur d'écran. Aspect inchangé. |
+| 4 | **Corrigé.** À l'affichage seulement, un paragraphe de plus de 2 000 caractères est coupé à ses propres retours à la ligne, sans espace ajouté. |
+
+**Ce que la comparaison ne peut pas voir.** R8 renomme les classes, et tous les modules ne laissent pas de trace. Sur les 225 modules avec un binaire :
+- **142** sont signalés s'ils manquent dans l'arbre.
+- **83** passent inaperçus (mesuré à la contre-vérification). Exemples : Install Referrer, `commons-io`, Guava, une grande partie de Fresco.
+- **104** donnent leur version. Pour les autres, une version différente n'est vue que si un de leurs fichiers a changé : OkHttp ou Glide, par exemple.
+
+La comparaison est donc un filet, pas une preuve : **l'arbre et l'APK se font l'un après l'autre, sur le même code et sans rien installer entre les deux.**
+
+**Relevé réel refait** sur les mêmes entrées : 136 lignes, fichiers identiques. `androidx.exifinterface` retiré de l'arbre : refusé.
+**Tests** : les deux `it.failing` sont passés en `it`, 7 cas de refus et un cas accepté ajoutés. Contre-épreuves des points 1 et 2 : 4 défauts, 4 détectés. Suite complète non relancée ; TalkBack non vérifié.
+
+### Contre-vérification du 054b (2026-12-26)
+**Verdict : vert.** Les quatre remarques sont corrigées. Le point ouvert « Nesterovsky bros » reste à trancher avant publication.
+
+- **Remarque 1**, vraies données : `androidx.exifinterface` retiré de l'arbre, refusé. Variante, `lifecycle-process` retiré : refusé.
+- **Remarque 2**, vrais modules dans une copie du cache, licence retirée du POM : `fresco:urimod` et, en variante, `firebase-encoders` sont refusés, alors que leur groupe a une licence.
+- **Relevé réel** rejoué : 136 lignes, fichiers identiques.
+- **Textes** : les 534 textes de l'écran gardent tous leurs caractères, hors espaces et retours à la ligne déjà réunis par la règle du 054a. La coupe elle-même ne change aucun caractère : 13 paragraphes coupés, 2 000 caractères au plus. 281 noms de code repris annoncés comme titres.
+- **Limite, mesurée** en retirant les 225 modules un par un : **83 passent inaperçus**, et non 76 ; 126 sont refusés par la comparaison avec l'APK et 16 par un autre contrôle. Sur les 83, 22 sont des modules d'Expo, affichés de toute façon par leur paquet npm. Pour les autres, une ligne entière peut manquer : Guava retiré, 135 lignes et aucune erreur.
+- **La consigne suffit** : même code, mêmes `node_modules`, rien d'installé entre l'APK et l'arbre, et Gradle retient les mêmes modules. Mais rien ne vérifie qu'elle a été suivie. Plus sûr, sans urgence : produire l'arbre dans la même commande Gradle que l'APK.
+- **Contrôles** : 721 tests ciblés, types, lint, export, `licences:verifier` et `licences:publication` réussis. Suite complète non relancée.
+
+**Non vérifié** : appareil, TalkBack, et les essais de rappels du §7 de `docs/premier-build-android.md`.
 
 ## Réalisation du 054a (2026-12-26)
 Branche `feature/054-licences`. Aucune nouvelle bibliothèque.

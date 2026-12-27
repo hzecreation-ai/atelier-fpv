@@ -142,7 +142,7 @@ Trois builds en tout : A (normal), B (sans Internet), C (final, avec les correct
 - [ ] **059b, Firebase** : aucun `google-services.json` dans le projet, aucune valeur `google_app_id` dans l'APK.
 - [ ] **Signature** : `apksigner verify --print-certs <apk>` montre la clé de debug.
 - [ ] **BUG-038, chemins du poste** : `npm run apk:chemins -- <apk>`, à la racine du projet, répond « Aucune trace ». **Obligatoire avant de donner un APK ou un AAB à quelqu'un**, et à refaire sur l'AAB. À lancer sur le PC et dans la session qui ont construit le fichier : le nom cherché est celui de la session en cours.
-- [ ] **054b, relevé** : `.\gradlew.bat app:dependencies --configuration releaseRuntimeClasspath`, sortie gardée hors du dépôt, puis à la racine du projet `npm run licences:android -- --arbre <sortie> --apk <apk> --travail <dossier hors du dépôt>`. À refaire **après tout build où une dépendance change** : `licences:publication` voit un paquet npm natif changé, pas une bibliothèque Android changée seule.
+- [ ] **054b, relevé** : `.\gradlew.bat app:dependencies --configuration releaseRuntimeClasspath`, sortie gardée hors du dépôt, puis à la racine du projet `npm run licences:android -- --arbre <sortie> --apk <apk> --travail <dossier hors du dépôt>`. L'arbre se fait **juste après l'APK, sans rien installer entre les deux** : le script refuse un écart visible, mais ne les voit pas tous (fiche 054). À refaire **après tout build où une dépendance change** : `licences:publication` voit un paquet npm natif changé, pas une bibliothèque Android changée seule.
 
 ### Partie 2 — Build A, réseau d'abord (059b)
 À faire **avant** d'ouvrir le scanner : après, la première mesure n'est plus possible sans réinstaller.
