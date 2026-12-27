@@ -69,9 +69,13 @@ describe('quads 3,5 pouces complets du catalogue', () => {
     expect(tempsVol(build, 'freestyle').valeur).toBeCloseTo(attendu.minutes, 3);
   });
 
-  it('4S et 6S : les 8 contrôles sont ok', () => {
+  it('4S et 6S : les 8 contrôles sont ok, sauf la décharge si le taux de la batterie est douteux (064)', () => {
     expect(niveaux(LEGER_4S)).toEqual(TOUT_OK);
-    expect(niveaux(FREESTYLE_6S)).toEqual(TOUT_OK);
+    expect(niveaux(FREESTYLE_6S)).toEqual({ ...TOUT_OK, decharge: 'non_verifie' });
+    // Même quad, avec une batterie dont la page écrit « continu ».
+    const batterie = chargerCatalogue().pieceParId('batterie-cnhl-ultra-black-6s-1050-150c')!;
+    const lignes = FREESTYLE_6S.lignes.map((l) => (l.role === 'batterie' ? ({ ...l, piece: batterie } as LigneBuild) : l));
+    expect(niveaux({ ...FREESTYLE_6S, lignes })).toEqual(TOUT_OK);
   });
 
   it('cinewhoop AIO : seule la batterie est un peu juste (68 A pour 79,6 A, soit 85 %)', () => {
