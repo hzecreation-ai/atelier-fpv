@@ -8,7 +8,7 @@
 Au 041-16, le taux des Tattu R-Line V5 2200 a été retiré : la page dit 150C sans « continu », et la GEPRC Storm2.0 presque identique donne 150C comme un maximum. Le même doute existe pour des batteries saisies avant cette règle. Un « ok » en décharge peut y être faux.
 
 ## Décision du PO (2026-12-27, sur délégation du porteur) [P]
-**24 taux retirés, 5 pages CNHL à relire, le reste gardé.** Taux saisis : 220 → 196, sur 264 batteries.
+**25 taux retirés, 5 pages CNHL à relire, le reste gardé.** Taux saisis : 220 → 195, sur 264 batteries.
 
 ### Règle
 Le taux d'une lipo ou LiHV est **douteux** si sa page ne lève pas le doute (1) et si 2, 3 ou 4 est vrai. Taux douteux : champ `c` absent.
@@ -33,7 +33,7 @@ Sans jumelle ni gamme touchée : **taux gardé**, comme au 041-7. Le seul silenc
 - **Limite** : un même poids est un indice, pas une preuve que les cellules sont les mêmes.
 - **Indice contraire** : une boutique donne pour une autre Tattu (2S HV 300) « Discharge Rate: 75C » et « Max Burst: 150 » (041-10). Si une page V5, V3 ou de leur fabricant fait de même, remettre le taux.
 
-### Taux retirés (24)
+### Taux retirés (25)
 Le poids de la jumelle est entre parenthèses.
 
 | Batterie | Taux | Raison |
@@ -104,7 +104,7 @@ Remplace la ligne « **Lipo et LiHV** » sous « Taux C annoncé sans « continu
 ## Critères
 - [x] Les 13 pages relues, ou notées illisibles ; phrases du taux recopiées ici.
 - [x] Règle dans `docs/catalogue.md` et `docs/sources.md`, appliquée de la même façon aux anciennes et aux nouvelles batteries.
-- [x] Les 24 taux ci-dessus (25 dans la liste, voir « Réalisation ») retirés, sauf page relue qui lève le doute. Chacun a sa raison dans la remarque ; seuls `c`, `nom` et `remarque` changent, plus `verifie_le` pour une page relue.
+- [x] Les 25 taux ci-dessus (25 dans la liste, voir « Réalisation ») retirés, sauf page relue qui lève le doute. Chacun a sa raison dans la remarque ; seuls `c`, `nom` et `remarque` changent, plus `verifie_le` pour une page relue.
 - [x] Test de la règle 2 sur tout le catalogue : aucune batterie avec `c` n'a de jumelle « maximum », sauf une liste nominative de pages qui écrivent « continu » (5 ci-dessus, plus les CNHL gardées).
 - [x] Test : les batteries retirées donnent « non vérifié » en décharge et demandent `c`.
 - [x] Nombre d'« ok », de « non vérifié » et d'**alertes orange** en décharge, avant et après.
@@ -177,3 +177,7 @@ Tests adaptés, car leur batterie a perdu son taux :
 1. **Des alertes orange disparaissent aussi.** Exemple : R-Line V5 4S 850, 127,5 A annoncés pour 160 A demandés. L'orange devient « non vérifié », alors que même le maximum ne suffit pas. Proposition : un ticket pour garder le maximum publié à part et afficher l'orange quand il est déjà insuffisant, jamais « ok ». Il servirait aussi aux GEPRC Storm. **À faire avant la publication publique.**
 2. **Le pilote ne voit pas la raison** : la remarque n'est pas affichée. Il peut lire 150C sur l'étiquette et l'entrer lui-même. Proposition, dans le même ticket : une réserve « Taux de décharge (C) non indiqué : la page ne dit pas si le chiffre annoncé est continu. Ne l'entre pas comme une valeur continue. »
 3. Règle et seuil de 5 % à faire relire par un pilote expérimenté, avec les autres valeurs [P].
+
+## Décisions du chef de projet (2026-12-27, sur délégation du porteur)
+- **Compte corrigé** : la liste du PO nomme 25 batteries, pas 24 ; il reste 195 taux saisis.
+- **Gamme Tattu V5** : taux retirés, confirmé. Un champ « Max Burst » vide ne publie aucune pointe, et « continuous power output » parle de la puissance, pas des 150C. À revoir seulement si une page V5 chiffre une pointe ou écrit « continu » pour le taux.
