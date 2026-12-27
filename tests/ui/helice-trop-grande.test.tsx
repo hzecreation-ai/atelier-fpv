@@ -1,4 +1,4 @@
-/** Hélice trop grande pour un moteur sans essai, et moteur du pilote sans taille (BUG-023), dans la vraie appli. */
+/** Hélice trop grande pour un moteur, sans essai (BUG-023) ou avec (BUG-039), et moteur du pilote sans taille, dans la vraie appli. */
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
 
@@ -6,7 +6,7 @@ import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { Role } from '@/donnees/types';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
 import fr from '@/i18n/fr.json';
-import { chargerPieces, corrigerPiece, lireBuildPret } from '@/pieces';
+import { chargerPieces, corrigerPiece, lireBuildPret, saisirPoussee } from '@/pieces';
 
 import { enEspacesSimples } from '../jeux/textes';
 import { nouvelleBase } from './donnees-appli';
@@ -91,6 +91,25 @@ it('pièce du catalogue corrigée par le pilote : elle garde sa taille, la règl
   expect(controlerCompatibilite(build).filter((r) => r.controle === 'esc' || r.controle === 'decharge').map((r) => r.message.cle)).toEqual([
     'cal.esc.non_verifie_helice_grande', 'cal.decharge.non_verifie_helice_grande',
   ]);
+});
+
+it('moteur avec essai (BUG-039) : une hélice corrigée par le pilote passe la limite, sa poussée saisie n’y change rien', async () => {
+  const HQ3X3 = 'helice-hqprop-3x3x3';
+  const id = await creer('moteur-t-motor-dyh1408-3988kv'); // 3 pouces au plus, essayé en 2,8 pouces au 4S
+  await donnees.depots.builds.poserPiece(id, { role: 'helice', ref_type: 'catalogue', ref_id: HQ3X3, quantite: 4 });
+  const cles = async () => {
+    const { build } = (await lireBuildPret(donnees.depots, id))!;
+    return controlerCompatibilite(build).filter((r) => r.controle === 'esc' || r.controle === 'decharge').map((r) => r.message.cle);
+  };
+  expect(await cles()).toEqual(['cal.esc.ok', 'cal.decharge.ok']);
+  await corrigerPiece(donnees.depots, HQ3X3, { caracteristiques: { diametre_po: 3.2 } });
+  const grande = ['cal.esc.non_verifie_helice_grande', 'cal.decharge.non_verifie_helice_grande'];
+  expect(await cles()).toEqual(grande);
+  await saisirPoussee(donnees.depots, id, 700);
+  expect(await cles()).toEqual(grande);
+  await ouvrirEcran(`/build/${id}/resultats`);
+  await screen.findByText(cal.alertes.titre);
+  expect([compter(RISQUES.esc), compter(RISQUES.decharge)]).toEqual([1, 1]);
 });
 
 it('comparaison : les deux contrôles comptent dans les non vérifiés', async () => {

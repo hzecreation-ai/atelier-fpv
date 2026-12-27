@@ -1,7 +1,7 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
  * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7)
- * et des BUG-008, BUG-007, BUG-023, BUG-022 et du ticket 055, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
+ * et des BUG-008, BUG-007, BUG-023, BUG-039, BUG-022 et du ticket 055, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
  * en centièmes d'ampère, de volt et de pouce, en entiers sauf le courant prudent. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
 import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from '@/domaine/compatibilite/electrique';
@@ -156,7 +156,7 @@ function tailleAttendue(t: Tirage): 'sans_taille' | 'grande' | 'incomparable' | 
 }
 
 /** Courant à accepter en plus de la fiche (BUG-007), ou la raison de ne pas s'y fier. */
-function prudentAttendu(t: Tirage, fiche: number, marge: boolean): number | 'incomparable' | 'grande' | 'sans_taille' {
+function prudentAttendu(t: Tirage, fiche: number, marge: boolean): number | 'incomparable' | 'grande' | 'grande avec essai' | 'sans_taille' {
   const retenus = t.essais.flatMap((e) => {
     const a = Math.max(0, ...e.points.map((p) => p.a ?? 0));
     return e.s && t.s && e.s >= t.s && a ? [{ ...dimensions(t, e.helice), a: (a * t.s) / e.s }] : [];
@@ -167,6 +167,8 @@ function prudentAttendu(t: Tirage, fiche: number, marge: boolean): number | 'inc
   }
   // BUG-022 : sous 2 pouces, à l'ESC seulement, le pas inconnu compte pour le pire cas, et aucun essai ne couvre l'hélice.
   if (!t.pasConnu && (!marge || t.helice >= 200)) return 'incomparable';
+  // BUG-039 : au-dessus de la plus grande taille du moteur et du plus grand essai retenu, jamais de « ok ».
+  if (t.tailles && t.helice > Math.max(...t.tailles.map((c) => MAXIMUMS[c]!), ...retenus.map((e) => e.diametre))) return 'grande avec essai';
   if (t.pasConnu && retenus.some((e) => e.diametre >= t.helice && (e.pas ?? 0) >= 360 && e.pales >= 3)) return fiche;
   const plusFort = Math.max(...retenus.map((e) => e.a));
   return Math.max(fiche, ...retenus.filter((e) => plusFort - e.a < 1e-3).map((e) => {
@@ -195,6 +197,11 @@ function elementsAttendus({ s, plages }: Tirage, seule: boolean): Niveau {
 
 const REPERES: Record<string, [orange: number, rouge: number]> = { '510-4': [2700, 3400], '510-6': [2100, 2600], '350-4': [4000, 5000], '350-6': [3000, 3800], '150-3': [11000, 13800] };
 
+/** « ok » dus à un essai plus grand que la taille annoncée du moteur (BUG-039). */
+let essaiPlusGrand = 0;
+/** « Non vérifié » d'une hélice trop grande malgré un essai retenu : même texte que sans essai, compté à part. */
+let grandeAvecEssai = 0;
+
 /** Niveau, puis source du courant et rappel « plusieurs batteries » quand ils sont dus. */
 function attendu(t: Tirage): Record<string, string> {
   const seule = t.quantite === 1 && !t.secondeLigne;
@@ -212,7 +219,12 @@ function attendu(t: Tirage): Record<string, string> {
     if (courant.source === 'tableau') return 'ok';
     const prudent = prudentAttendu(t, courant.a, marge);
     if (prudent === 'sans_taille') return 'ok sans_taille';
+    if (prudent === 'grande avec essai') {
+      grandeAvecEssai += 1;
+      return 'non_verifie grande';
+    }
     if (typeof prudent === 'string') return `non_verifie ${prudent}`;
+    if (t.tailles && t.helice > Math.max(...t.tailles.map((c) => MAXIMUMS[c]!))) essaiPlusGrand += juger(prudent - 1e-3) === 'ok' ? 1 : 0;
     return juger(prudent - 1e-3) === 'ok' ? 'ok fiche' : 'non_verifie helice';
   };
   // Ticket 062 : de 80 à 100 %, « non vérifié » si 80 % suffisent à tout ce qu'un « ok » demande, hélice de 2 pouces ou plus.
@@ -260,4 +272,5 @@ it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règl
     .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'esc ok sans_taille', 'decharge ok sans_taille', 'esc non_verifie grande', 'decharge non_verifie grande', 'esc non_verifie helice', 'esc non_verifie incomparable', 'decharge non_verifie helice', 'decharge non_verifie incomparable', 'decharge orange partielle', 'decharge orange fiche', 'decharge non_verifie proche', 'decharge non_verifie proche fiche', 'decharge non_verifie proche sans_taille', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv ok petite', 'kv non_verifie petite', 'kv rouge alerte', 'kv orange alerte')
     .filter((cas) => (vus.get(cas) ?? 0) < 50);
   expect(manquantes).toEqual([]);
+  expect(Math.min(essaiPlusGrand, grandeAvecEssai)).toBeGreaterThan(50);
 });

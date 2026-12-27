@@ -28,6 +28,7 @@ const monter = (moteur: object, helice: object, esc: object, batterie: object) =
   }) as unknown as BuildResolu;
 const batterieDe = (s: number, c = 100) => inventee('batterie', { s, capacite_mah: 1000, c });
 const ESC = inventee('esc', { courant_continu_a: 200 });
+const F1203 = 'moteur-t-motor-f1203-7000kv';
 const estOk = ({ niveau }: { niveau: string }) => niveau === 'ok';
 const fort = (essai: Essai) => Math.max(0, ...essai.points.map((p) => p.courant_a ?? 0));
 
@@ -87,15 +88,50 @@ describe('Gemfan 1609-4 au catalogue', () => {
 
 /**
  * Seule exception trouvée : un essai de mêmes diamètre et pales, à moins de S que le build. Avec son pas exact, le
- * BUG-008 refuse le « ok » ; avec un pas inconnu, un autre essai peut couvrir le S. Aucun moteur du catalogue n'est
- * concerné, et le pilote ne saisit pas d'essai. Si ce test échoue, soumettre le moteur ajouté au PO.
+ * BUG-008 refuse le « ok » ; avec un pas inconnu, un autre essai peut couvrir le S. Le cas demande qu'à diamètre et
+ * pales égaux, l'essai au plus grand S reste sous le `s_max` du moteur (PO, 2026-12-27, 041-18). Aucun moteur du catalogue
+ * n'est concerné, et le pilote ne saisit pas d'essai. Si ce test échoue, soumettre le moteur ajouté au PO.
  */
-it('aucun moteur du catalogue n’a des essais de moins de 2 pouces à plusieurs S', () => {
-  const concernes = deCategorie('moteur').filter((moteur) => {
-    const { poussee = [] } = moteur.caracteristiques as { poussee?: Essai[] };
-    return new Set(poussee.filter((e) => e.helice.diametre_po < 2).map((e) => e.s)).size > 1;
-  });
-  expect(concernes.map(({ id }) => id)).toEqual([]);
+it('sous 2 pouces, chaque diamètre et nombre de pales essayé l’est jusqu’au S maximal du moteur', () => {
+  const aSoumettre = (moteurs: readonly { id: string; caracteristiques: object }[]) =>
+    moteurs.flatMap(({ id, caracteristiques }) => {
+      const { poussee = [], s_max } = caracteristiques as { poussee?: Essai[]; s_max?: number };
+      const plusGrandS = new Map<string, number>();
+      for (const { s, helice: h } of poussee.filter((e) => e.helice.diametre_po < 2)) {
+        const cle = `${h.diametre_po} pouce, ${h.pales} pales`;
+        plusGrandS.set(cle, Math.max(s, plusGrandS.get(cle) ?? 0));
+      }
+      return [...plusGrandS].filter(([, s]) => s_max === undefined || s < s_max).map(([cle]) => `${id} : ${cle}`);
+    });
+  expect(aSoumettre(deCategorie('moteur'))).toEqual([]);
+
+  // Le contrôle voit bien le cas : F1203 sans son essai en 3S, ou sans S maximal.
+  const f1203 = pieces.find((p) => p.id === F1203)!;
+  const { poussee } = f1203.caracteristiques as unknown as { poussee: Essai[] };
+  const avec = (modifs: object) => aSoumettre([{ id: 'f1203', caracteristiques: { ...f1203.caracteristiques, ...modifs } }]);
+  expect(avec({ poussee: poussee.filter((e) => e.s === 2) })).toEqual(['f1203 : 1.98 pouce, 4 pales']);
+  expect(avec({ s_max: undefined })).toEqual(['f1203 : 1.98 pouce, 4 pales']);
+});
+
+/** Seul moteur essayé sous 2 pouces à plusieurs S : 1,98 pouce, 4 pales, 7,16 A en 2S et 10,85 A en 3S. */
+it('F1203, 1,98 pouce à 4 pales, en 2S et 3S : « ok » au pas inconnu, donc « ok » à tout pas connu', () => {
+  const moteur = pieces.find((p) => p.id === F1203)!;
+  const ok = { esc2S: 0, esc3S: 0, decharge: 0 };
+  for (const s of [2, 3]) {
+    for (let esc_a = 5; esc_a <= 60; esc_a += 0.5) {
+      const avec = (pas_po?: number) => monter(moteur, inventee('helice', { diametre_po: 1.98, pales: 4, pas_po }), inventee('esc', { courant_continu_a: esc_a }), batterieDe(s, esc_a * 4));
+      for (const controler of [controlerEsc, controlerDecharge]) {
+        if (!estOk(controler(avec()))) continue;
+        ok[controler === controlerDecharge ? 'decharge' : s === 2 ? 'esc2S' : 'esc3S'] += 1;
+        for (const pas_po of [0.3, 0.8, 1.4, 2, 2.3, 3, 3.5, 6]) {
+          if (!estOk(controler(avec(pas_po)))) throw new Error(`${controler.name}, ${s}S, ${esc_a} A, pas ${pas_po}`);
+        }
+      }
+    }
+  }
+  // En 3S, l'essai atteint la fiche (10,85 A) : avec un pas inconnu, le courant du moteur n'est plus assez sûr (038).
+  expect(ok.esc2S).toBeGreaterThan(50);
+  expect([ok.esc3S, ok.decharge]).toEqual([0, 0]);
 });
 
 it('moteurs tirés au hasard, hors exception : « ok » au pas inconnu, donc « ok » à tout pas connu', () => {
