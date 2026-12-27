@@ -27,7 +27,7 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 2. Troisième APK : `npm ci`, prebuild, build, contrôles de `premier-build-android.md`, arbre Gradle fait juste après l'APK, puis `npm run licences:android`.
 3. Décision 059b : retirer `INTERNET` pour de bon par `android.blockedPermissions` si les essais passent. Le porteur a demandé des explications et n'a pas encore donné son avis.
 4. Avant toute diffusion : avis juridique (ML Kit, code de `react-native-svg` sans licence retrouvée), relecture des valeurs [P] et des textes de sécurité par un pilote expérimenté, politique de confidentialité.
-5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 053, 055, 044, 041-15, 041-16. 041-12 (châssis) et 041-18 (poussées 2 à 3 pouces) attendent l'accord du porteur sur la liste des sites à lire. 041-5 attend le BUG-011.
+5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 053 (prêt), 063 avec le troisième APK, 041-18 et 041-12 (châssis), prêts tous les deux, puis 041-15 et 041-16. Le porteur autorise la lecture de tout site depuis le 2026-12-27 : `docs/sites-a-lire.md`. Après la première version : 055, 044. 041-5 attend le BUG-011.
 
 ## Ce qui ne marche que sur le poste du porteur
 - Essais sur le téléphone : `adb` et Expo Go demandent le téléphone branché ou sur le même Wi-Fi.
