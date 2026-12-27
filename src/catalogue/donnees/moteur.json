@@ -5561,16 +5561,73 @@
               { "gaz_pct": 95, "poussee_g": 408.37, "courant_a": 9.72 },
               { "gaz_pct": 100, "poussee_g": 421.77, "courant_a": 10.57 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 2.1, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.73,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 101.14, "courant_a": 1.49 },
+              { "gaz_pct": 55, "poussee_g": 116.37, "courant_a": 1.81 },
+              { "gaz_pct": 60, "poussee_g": 133.92, "courant_a": 2.16 },
+              { "gaz_pct": 65, "poussee_g": 152.76, "courant_a": 2.55 },
+              { "gaz_pct": 70, "poussee_g": 170.61, "courant_a": 3 },
+              { "gaz_pct": 75, "poussee_g": 188.96, "courant_a": 3.45 },
+              { "gaz_pct": 80, "poussee_g": 209.26, "courant_a": 3.93 },
+              { "gaz_pct": 85, "poussee_g": 230.6, "courant_a": 4.49 },
+              { "gaz_pct": 90, "poussee_g": 253.06, "courant_a": 5.1 },
+              { "gaz_pct": 95, "poussee_g": 276.26, "courant_a": 5.78 },
+              { "gaz_pct": 100, "poussee_g": 294.98, "courant_a": 6.38 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 2.1, "pales": 3 },
+            "s": 5,
+            "tension_v": 20.97,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 153.69, "courant_a": 2.01 },
+              { "gaz_pct": 55, "poussee_g": 180.08, "courant_a": 2.45 },
+              { "gaz_pct": 60, "poussee_g": 207.63, "courant_a": 3.01 },
+              { "gaz_pct": 65, "poussee_g": 226.24, "courant_a": 3.47 },
+              { "gaz_pct": 70, "poussee_g": 250.98, "courant_a": 4.06 },
+              { "gaz_pct": 75, "poussee_g": 276.05, "courant_a": 4.67 },
+              { "gaz_pct": 80, "poussee_g": 305.71, "courant_a": 5.34 },
+              { "gaz_pct": 85, "poussee_g": 334.99, "courant_a": 6.08 },
+              { "gaz_pct": 90, "poussee_g": 363.73, "courant_a": 6.89 },
+              { "gaz_pct": 95, "poussee_g": 386.68, "courant_a": 7.72 },
+              { "gaz_pct": 100, "poussee_g": 413.56, "courant_a": 8.59 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 2.1, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.1,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 183.71, "courant_a": 2.51 },
+              { "gaz_pct": 55, "poussee_g": 210.96, "courant_a": 3.09 },
+              { "gaz_pct": 60, "poussee_g": 239.65, "courant_a": 3.7 },
+              { "gaz_pct": 65, "poussee_g": 268.22, "courant_a": 4.37 },
+              { "gaz_pct": 70, "poussee_g": 301.44, "courant_a": 5.05 },
+              { "gaz_pct": 75, "poussee_g": 333.89, "courant_a": 5.81 },
+              { "gaz_pct": 80, "poussee_g": 368.79, "courant_a": 6.57 },
+              { "gaz_pct": 85, "poussee_g": 406.59, "courant_a": 7.6 },
+              { "gaz_pct": 90, "poussee_g": 436.56, "courant_a": 8.59 },
+              { "gaz_pct": 95, "poussee_g": 462.43, "courant_a": 9.57 },
+              { "gaz_pct": 100, "poussee_g": 480.22, "courant_a": 10.44 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1404-fpv-motor.html",
-        "urls_complementaires": ["https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html"],
-        "remarque": "Poids avec câble. Courant maximal non saisi : 10,45 A annoncés, 10,57 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. Essais avec des hélices de 3 et 4 pouces non saisis. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": [
+          "https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html",
+          "https://www.gfprops.com/products/gemfan-windancer-3028-3.html"
+        ],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 10,45 A annoncés, 10,57 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. « GF 3028-3 » : Gemfan Windancer 3028-3. Essais avec des hélices de 4 pouces non saisis. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
         "reserves": ["helice_rapprochee"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -5584,13 +5641,35 @@
         "taille": "1404",
         "kv": 3800,
         "s_min": 3,
-        "s_max": 4
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3, "pas_po": 1.5, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.76,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 158.01, "courant_a": 4.28 },
+              { "gaz_pct": 55, "poussee_g": 184.56, "courant_a": 5.37 },
+              { "gaz_pct": 60, "poussee_g": 206.52, "courant_a": 6.54 },
+              { "gaz_pct": 65, "poussee_g": 229.16, "courant_a": 7.73 },
+              { "gaz_pct": 70, "poussee_g": 245.54, "courant_a": 8.91 },
+              { "gaz_pct": 75, "poussee_g": 263.84, "courant_a": 10.14 },
+              { "gaz_pct": 80, "poussee_g": 275.66, "courant_a": 11.2 },
+              { "gaz_pct": 85, "poussee_g": 290.17, "courant_a": 12.31 },
+              { "gaz_pct": 90, "poussee_g": 304.36, "courant_a": 13.49 },
+              { "gaz_pct": 95, "poussee_g": 315.45, "courant_a": 14.74 },
+              { "gaz_pct": 100, "poussee_g": 324.52, "courant_a": 16.19 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1404-fpv-motor.html",
-        "remarque": "Poids avec câble. Courant maximal non saisi : 19 A annoncés, 19,4 A à l'essai. Essais seulement avec des hélices de 3 pouces, absentes du catalogue. Entraxe absent : plan publié seulement en image.",
-        "verifie_le": "2026-12-25"
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html"],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 19 A annoncés, 19,4 A à l'essai. « GF3016 » rapprochée de la Gemfan 3016-3 : nombre de pales non écrit. « HQ3*3*3 » : essai non saisi, moins de 1 g par watt à plein gaz. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -5604,13 +5683,35 @@
         "taille": "1404",
         "kv": 4600,
         "s_min": 3,
-        "s_max": 4
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3, "pas_po": 1.5, "pales": 3 },
+            "s": 4,
+            "tension_v": 15.64,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 184.21, "courant_a": 5.23 },
+              { "gaz_pct": 55, "poussee_g": 210.22, "courant_a": 6.37 },
+              { "gaz_pct": 60, "poussee_g": 233.36, "courant_a": 7.64 },
+              { "gaz_pct": 65, "poussee_g": 254.72, "courant_a": 8.85 },
+              { "gaz_pct": 70, "poussee_g": 268.5, "courant_a": 10.01 },
+              { "gaz_pct": 75, "poussee_g": 287.6, "courant_a": 11.32 },
+              { "gaz_pct": 80, "poussee_g": 300.59, "courant_a": 12.5 },
+              { "gaz_pct": 85, "poussee_g": 316.02, "courant_a": 13.7 },
+              { "gaz_pct": 90, "poussee_g": 330.89, "courant_a": 14.98 },
+              { "gaz_pct": 95, "poussee_g": 340.24, "courant_a": 16.24 },
+              { "gaz_pct": 100, "poussee_g": 344.73, "courant_a": 17.54 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1404-fpv-motor.html",
-        "remarque": "Poids avec câble. Courant maximal non saisi : 20 A annoncés, 20,23 A à l'essai. Essais seulement avec des hélices de 3 pouces, absentes du catalogue. Entraxe absent : plan publié seulement en image.",
-        "verifie_le": "2026-12-25"
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html"],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 20 A annoncés, 20,23 A à l'essai. « GF3016 » rapprochée de la Gemfan 3016-3 : nombre de pales non écrit. « HQ3*3*3 » : essai non saisi, moins de 1 g par watt à plein gaz. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -5644,16 +5745,73 @@
               { "gaz_pct": 95, "poussee_g": 488.01, "courant_a": 11.04 },
               { "gaz_pct": 100, "poussee_g": 530.92, "courant_a": 12.45 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 2.1, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.75,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 122.98, "courant_a": 2.13 },
+              { "gaz_pct": 55, "poussee_g": 146.82, "courant_a": 2.59 },
+              { "gaz_pct": 60, "poussee_g": 171.9, "courant_a": 3.09 },
+              { "gaz_pct": 65, "poussee_g": 195.85, "courant_a": 3.62 },
+              { "gaz_pct": 70, "poussee_g": 219.75, "courant_a": 4.13 },
+              { "gaz_pct": 75, "poussee_g": 244.27, "courant_a": 4.68 },
+              { "gaz_pct": 80, "poussee_g": 271.05, "courant_a": 5.31 },
+              { "gaz_pct": 85, "poussee_g": 298.03, "courant_a": 5.99 },
+              { "gaz_pct": 90, "poussee_g": 324.42, "courant_a": 6.74 },
+              { "gaz_pct": 95, "poussee_g": 355.99, "courant_a": 7.64 },
+              { "gaz_pct": 100, "poussee_g": 390.47, "courant_a": 8.63 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 2.1, "pales": 3 },
+            "s": 5,
+            "tension_v": 20.9,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 181.3, "courant_a": 3.03 },
+              { "gaz_pct": 55, "poussee_g": 215.39, "courant_a": 3.72 },
+              { "gaz_pct": 60, "poussee_g": 243.15, "courant_a": 4.34 },
+              { "gaz_pct": 65, "poussee_g": 271.3, "courant_a": 4.93 },
+              { "gaz_pct": 70, "poussee_g": 311.37, "courant_a": 5.72 },
+              { "gaz_pct": 75, "poussee_g": 355.27, "courant_a": 6.81 },
+              { "gaz_pct": 80, "poussee_g": 390.62, "courant_a": 7.39 },
+              { "gaz_pct": 85, "poussee_g": 423.2, "courant_a": 8.24 },
+              { "gaz_pct": 90, "poussee_g": 468.34, "courant_a": 9.34 },
+              { "gaz_pct": 95, "poussee_g": 508.17, "courant_a": 10.51 },
+              { "gaz_pct": 100, "poussee_g": 557.14, "courant_a": 11.9 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 2.1, "pales": 3 },
+            "s": 6,
+            "tension_v": 25.09,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 228.49, "courant_a": 3.68 },
+              { "gaz_pct": 55, "poussee_g": 265.84, "courant_a": 4.45 },
+              { "gaz_pct": 60, "poussee_g": 308.83, "courant_a": 5.24 },
+              { "gaz_pct": 65, "poussee_g": 356.29, "courant_a": 6.17 },
+              { "gaz_pct": 70, "poussee_g": 408.28, "courant_a": 7.22 },
+              { "gaz_pct": 75, "poussee_g": 459.62, "courant_a": 8.2 },
+              { "gaz_pct": 80, "poussee_g": 505.54, "courant_a": 9.24 },
+              { "gaz_pct": 85, "poussee_g": 562.16, "courant_a": 10.6 },
+              { "gaz_pct": 90, "poussee_g": 620.87, "courant_a": 12.12 },
+              { "gaz_pct": 95, "poussee_g": 678.78, "courant_a": 13.74 },
+              { "gaz_pct": 100, "poussee_g": 726.41, "courant_a": 15.37 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1408-2-fpv-motor.html",
-        "urls_complementaires": ["https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html"],
-        "remarque": "Poids avec câble. Courant maximal non saisi : 15,3 A annoncés, 16,26 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. Essais avec des hélices de 3 et 4 pouces non saisis. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": [
+          "https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html",
+          "https://www.gfprops.com/products/gemfan-windancer-3028-3.html"
+        ],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 15,3 A annoncés, 16,26 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. « GF 3028-3 » : Gemfan Windancer 3028-3. Essais avec des hélices de 4 pouces non saisis. tension_v : tension relevée au point 100 %.",
         "reserves": ["helice_rapprochee"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -5723,16 +5881,38 @@
               { "gaz_pct": 95, "poussee_g": 680.29, "courant_a": 19.93 },
               { "gaz_pct": 100, "poussee_g": 734.72, "courant_a": 22.42 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 2.1, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.65,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 195.41, "courant_a": 4.35 },
+              { "gaz_pct": 55, "poussee_g": 225.45, "courant_a": 5.11 },
+              { "gaz_pct": 60, "poussee_g": 261.67, "courant_a": 5.98 },
+              { "gaz_pct": 65, "poussee_g": 297.6, "courant_a": 6.94 },
+              { "gaz_pct": 70, "poussee_g": 334.91, "courant_a": 7.95 },
+              { "gaz_pct": 75, "poussee_g": 374.08, "courant_a": 9.05 },
+              { "gaz_pct": 80, "poussee_g": 407.01, "courant_a": 10.03 },
+              { "gaz_pct": 85, "poussee_g": 442.03, "courant_a": 11.11 },
+              { "gaz_pct": 90, "poussee_g": 482.38, "courant_a": 12.49 },
+              { "gaz_pct": 95, "poussee_g": 528.33, "courant_a": 14.1 },
+              { "gaz_pct": 100, "poussee_g": 571.67, "courant_a": 15.84 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1408-2-fpv-motor.html",
-        "urls_complementaires": ["https://www.gfprops.com/products/d90.html", "https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html"],
-        "remarque": "Poids avec câble. Courant maximal non saisi : 22,4 A annoncés, 22,42 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. « GFD90-3 » : Gemfan D90-3 ; son point à 50 % est imprimé juste au-dessus du nom du moteur, dans le même tableau. Essais avec des hélices de 3 et 4 pouces non saisis. tension_v : tension relevée au point 100 %.",
+        "urls_complementaires": [
+          "https://www.gfprops.com/products/d90.html",
+          "https://hqprop.com/hqprop-t35x2x3grey-2cw2ccw-poly-carbonate-p0316.html",
+          "https://www.gfprops.com/products/gemfan-windancer-3028-3.html"
+        ],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 22,4 A annoncés, 22,42 A à l'essai. « HQ 3520-3 » rapprochée de la HQProp Durable T3.5x2x3. « GFD90-3 » : Gemfan D90-3 ; son point à 50 % est imprimé juste au-dessus du nom du moteur, dans le même tableau. « GF 3028-3 » : Gemfan Windancer 3028-3. Essais avec des hélices de 4 pouces non saisis. tension_v : tension relevée au point 100 %.",
         "reserves": ["helice_rapprochee"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -5874,16 +6054,31 @@
               { "gaz_pct": 80, "poussee_g": 460.4, "courant_a": 10.1 },
               { "gaz_pct": 100, "poussee_g": 609.6, "courant_a": 15.3 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 3, "pales": 5 },
+            "s": 6,
+            "tension_v": 23.7,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 74.3, "courant_a": 1 },
+              { "gaz_pct": 40, "poussee_g": 166.2, "courant_a": 3.6 },
+              { "gaz_pct": 60, "poussee_g": 259.4, "courant_a": 7.6 },
+              { "gaz_pct": 80, "poussee_g": 368.6, "courant_a": 10.9 },
+              { "gaz_pct": 100, "poussee_g": 495.6, "courant_a": 16 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p1804-fpv-motor.html",
-        "urls_complementaires": ["https://www.gfprops.com/products/d90.html"],
-        "remarque": "Poids avec câble. Version à axe de 1,5 mm ; celle à axe de 5 mm pèse 14,3 g. Courant maximal annoncé pour 10 s. « 6S » dans la fiche, « 3-4s » dans le texte pour toute la gamme. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
-        "reserves": ["s_contradictoire", "courant_bref"],
-        "verifie_le": "2026-12-25"
+        "urls_complementaires": [
+          "https://www.gfprops.com/products/d90.html",
+          "https://www.gfprops.com/products/gemfan-d76-5-3-cinewhoop-props.html"
+        ],
+        "remarque": "Poids avec câble. Version à axe de 1,5 mm ; celle à axe de 5 mm pèse 14,3 g. Courant maximal annoncé pour 10 s. « 6S » dans la fiche, « 3-4s » dans le texte pour toute la gamme. Entraxe absent : plan publié seulement en image. « GF76-5 » rapprochée de la Gemfan D76-5. « T-HOBBY 76s-3 » absente du catalogue : essai non saisi. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee", "s_contradictoire", "courant_bref"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -5908,15 +6103,31 @@
               { "gaz_pct": 80, "poussee_g": 428.4, "courant_a": 14.9 },
               { "gaz_pct": 100, "poussee_g": 584.5, "courant_a": 22.3 }
             ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 3, "pales": 5 },
+            "s": 4,
+            "tension_v": 15.8,
+            "points": [
+              { "gaz_pct": 20, "poussee_g": 59.6, "courant_a": 1.4 },
+              { "gaz_pct": 40, "poussee_g": 147.3, "courant_a": 4 },
+              { "gaz_pct": 60, "poussee_g": 243.5, "courant_a": 8.1 },
+              { "gaz_pct": 80, "poussee_g": 355.2, "courant_a": 14 },
+              { "gaz_pct": 100, "poussee_g": 491.8, "courant_a": 21.5 }
+            ]
           }
         ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/p1804-fpv-motor.html",
-        "urls_complementaires": ["https://www.gfprops.com/products/d90.html"],
-        "remarque": "Poids avec câble. Version à axe de 1,5 mm ; celle à axe de 5 mm pèse 14,9 g. Courant maximal non saisi : 20,2 A annoncés, 22,3 A à l'essai. Point à 60 % de la GF D90-3 non saisi : son rendement imprimé ne correspond pas à sa poussée. Entraxe absent : plan publié seulement en image. tension_v : tension relevée au point 100 %.",
-        "verifie_le": "2026-12-25"
+        "urls_complementaires": [
+          "https://www.gfprops.com/products/d90.html",
+          "https://www.gfprops.com/products/gemfan-d76-5-3-cinewhoop-props.html"
+        ],
+        "remarque": "Poids avec câble. Version à axe de 1,5 mm ; celle à axe de 5 mm pèse 14,9 g. Courant maximal non saisi : 20,2 A annoncés, 22,3 A à l'essai. Point à 60 % de la GF D90-3 non saisi : son rendement imprimé ne correspond pas à sa poussée. Entraxe absent : plan publié seulement en image. « GF76-5 » rapprochée de la Gemfan D76-5. « T-HOBBY 76s-3 » absente du catalogue : essai non saisi. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -6297,14 +6508,130 @@
         "entraxe_mm": [9, 9],
         "courant_max_a": 10.85,
         "s_min": 2,
-        "s_max": 3
+        "s_max": 3,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 2.05, "pas_po": 2.3, "pales": 3 },
+            "s": 2,
+            "tension_v": 8.39,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 36.36, "courant_a": 2.23 },
+              { "gaz_pct": 55, "poussee_g": 43.87, "courant_a": 2.61 },
+              { "gaz_pct": 60, "poussee_g": 49.55, "courant_a": 3 },
+              { "gaz_pct": 65, "poussee_g": 57.27, "courant_a": 3.38 },
+              { "gaz_pct": 70, "poussee_g": 65.68, "courant_a": 3.81 },
+              { "gaz_pct": 75, "poussee_g": 75.09, "courant_a": 4.21 },
+              { "gaz_pct": 80, "poussee_g": 83.24, "courant_a": 4.63 },
+              { "gaz_pct": 85, "poussee_g": 88.78, "courant_a": 5.05 },
+              { "gaz_pct": 90, "poussee_g": 92.8, "courant_a": 5.51 },
+              { "gaz_pct": 95, "poussee_g": 99.08, "courant_a": 6.1 },
+              { "gaz_pct": 100, "poussee_g": 105.4, "courant_a": 6.79 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 2.05, "pas_po": 2.3, "pales": 3 },
+            "s": 3,
+            "tension_v": 12.55,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 58.35, "courant_a": 3.31 },
+              { "gaz_pct": 55, "poussee_g": 72.42, "courant_a": 3.87 },
+              { "gaz_pct": 60, "poussee_g": 82.03, "courant_a": 4.48 },
+              { "gaz_pct": 65, "poussee_g": 90.44, "courant_a": 5.08 },
+              { "gaz_pct": 70, "poussee_g": 100.6, "courant_a": 5.75 },
+              { "gaz_pct": 75, "poussee_g": 107.68, "courant_a": 6.35 },
+              { "gaz_pct": 80, "poussee_g": 120.27, "courant_a": 7.02 },
+              { "gaz_pct": 85, "poussee_g": 131.2, "courant_a": 7.79 },
+              { "gaz_pct": 90, "poussee_g": 141.37, "courant_a": 8.66 },
+              { "gaz_pct": 95, "poussee_g": 149.38, "courant_a": 9.57 },
+              { "gaz_pct": 100, "poussee_g": 157.81, "courant_a": 10.56 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.98, "pas_po": 2, "pales": 4 },
+            "s": 2,
+            "tension_v": 8.35,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 43.02, "courant_a": 2.39 },
+              { "gaz_pct": 55, "poussee_g": 49.93, "courant_a": 2.78 },
+              { "gaz_pct": 60, "poussee_g": 57.79, "courant_a": 3.19 },
+              { "gaz_pct": 65, "poussee_g": 66.66, "courant_a": 3.63 },
+              { "gaz_pct": 70, "poussee_g": 72.86, "courant_a": 4.03 },
+              { "gaz_pct": 75, "poussee_g": 79.89, "courant_a": 4.43 },
+              { "gaz_pct": 80, "poussee_g": 86.96, "courant_a": 4.84 },
+              { "gaz_pct": 85, "poussee_g": 93.32, "courant_a": 5.3 },
+              { "gaz_pct": 90, "poussee_g": 100.8, "courant_a": 5.83 },
+              { "gaz_pct": 95, "poussee_g": 109.74, "courant_a": 6.44 },
+              { "gaz_pct": 100, "poussee_g": 118.08, "courant_a": 7.16 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 1.98, "pas_po": 2, "pales": 4 },
+            "s": 3,
+            "tension_v": 12.51,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 67.86, "courant_a": 3.36 },
+              { "gaz_pct": 55, "poussee_g": 78.57, "courant_a": 3.94 },
+              { "gaz_pct": 60, "poussee_g": 87.95, "courant_a": 4.54 },
+              { "gaz_pct": 65, "poussee_g": 101.04, "courant_a": 5.18 },
+              { "gaz_pct": 70, "poussee_g": 113.09, "courant_a": 5.81 },
+              { "gaz_pct": 75, "poussee_g": 126.72, "courant_a": 6.48 },
+              { "gaz_pct": 80, "poussee_g": 140.76, "courant_a": 7.21 },
+              { "gaz_pct": 85, "poussee_g": 155.92, "courant_a": 8.05 },
+              { "gaz_pct": 90, "poussee_g": 168.19, "courant_a": 8.92 },
+              { "gaz_pct": 95, "poussee_g": 181.88, "courant_a": 9.84 },
+              { "gaz_pct": 100, "poussee_g": 192.57, "courant_a": 10.85 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 2.5, "pas_po": 3, "pales": 3 },
+            "s": 2,
+            "tension_v": 8.38,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 62.55, "courant_a": 3.37 },
+              { "gaz_pct": 55, "poussee_g": 70.32, "courant_a": 3.92 },
+              { "gaz_pct": 60, "poussee_g": 77.67, "courant_a": 4.51 },
+              { "gaz_pct": 65, "poussee_g": 86.25, "courant_a": 5.12 },
+              { "gaz_pct": 70, "poussee_g": 94.42, "courant_a": 5.82 },
+              { "gaz_pct": 75, "poussee_g": 103.12, "courant_a": 6.46 },
+              { "gaz_pct": 80, "poussee_g": 109.25, "courant_a": 7.09 },
+              { "gaz_pct": 85, "poussee_g": 116.1, "courant_a": 7.79 },
+              { "gaz_pct": 90, "poussee_g": 122.48, "courant_a": 8.56 },
+              { "gaz_pct": 95, "poussee_g": 130.79, "courant_a": 9.28 },
+              { "gaz_pct": 100, "poussee_g": 138.97, "courant_a": 10.13 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 3, "pas_po": 1.6, "pales": 2 },
+            "s": 2,
+            "tension_v": 8.34,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 65.51, "courant_a": 2.65 },
+              { "gaz_pct": 55, "poussee_g": 75.25, "courant_a": 3.13 },
+              { "gaz_pct": 60, "poussee_g": 86.78, "courant_a": 3.64 },
+              { "gaz_pct": 65, "poussee_g": 97.67, "courant_a": 4.11 },
+              { "gaz_pct": 70, "poussee_g": 106.02, "courant_a": 4.53 },
+              { "gaz_pct": 75, "poussee_g": 115.1, "courant_a": 4.99 },
+              { "gaz_pct": 80, "poussee_g": 126.63, "courant_a": 5.53 },
+              { "gaz_pct": 85, "poussee_g": 135.6, "courant_a": 6.07 },
+              { "gaz_pct": 90, "poussee_g": 145.85, "courant_a": 6.72 },
+              { "gaz_pct": 95, "poussee_g": 154.59, "courant_a": 7.41 },
+              { "gaz_pct": 100, "poussee_g": 165.51, "courant_a": 8.27 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1203-fpv-motor.html",
-        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. Essais publiés avec des hélices de 2 à 3 pouces, absentes du catalogue : non saisis.",
-        "reserves": ["courant_bref"],
-        "verifie_le": "2026-12-26"
+        "urls_complementaires": [
+          "https://www.gfprops.com/products/gemfan-2023-3-toothpick-props.html",
+          "https://www.gfprops.com/products/gemfan-d51-2020-4-cinewhoop-props.html",
+          "https://www.gfprops.com/products/gemfan-d63-3-2-5-cinewhoop-props.html",
+          "https://www.gfprops.com/products/gemfan-3018-2-toothpick-props.html"
+        ],
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. « GF 2020-4 » : Gemfan D51 2020-4. « GFD 63-3 » : Gemfan D63-3. « G 3018-2 » rapprochée de la Gemfan 3018-2. tension_v : tension relevée au point 100 %.",
+        "reserves": ["helice_rapprochee", "courant_bref"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -6319,14 +6646,37 @@
         "kv": 5000,
         "courant_max_a": 6,
         "s_min": 2,
-        "s_max": 3
+        "s_max": 3,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 2.5, "pas_po": 2.4, "pales": 3 },
+            "s": 3,
+            "tension_v": 12.09,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 58.85, "courant_a": 1.41 },
+              { "gaz_pct": 55, "poussee_g": 68.8, "courant_a": 1.74 },
+              { "gaz_pct": 60, "poussee_g": 78.63, "courant_a": 2.07 },
+              { "gaz_pct": 65, "poussee_g": 87.49, "courant_a": 2.42 },
+              { "gaz_pct": 70, "poussee_g": 97.92, "courant_a": 2.82 },
+              { "gaz_pct": 75, "poussee_g": 108.01, "courant_a": 3.23 },
+              { "gaz_pct": 80, "poussee_g": 120.67, "courant_a": 3.69 },
+              { "gaz_pct": 85, "poussee_g": 129.85, "courant_a": 4.14 },
+              { "gaz_pct": 90, "poussee_g": 140, "courant_a": 4.64 },
+              { "gaz_pct": 95, "poussee_g": 148.95, "courant_a": 5.13 },
+              { "gaz_pct": 100, "poussee_g": 156.57, "courant_a": 5.63 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1204-fpv-motor.html",
-        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. Essais publiés avec des hélices de 2,5 et 3 pouces, absentes du catalogue : non saisis. Entraxe absent : plan publié seulement en image.",
-        "reserves": ["courant_bref"],
-        "verifie_le": "2026-12-26"
+        "urls_complementaires": [
+          "https://www.gfprops.com/products/gemfan-flash-2540-3.html"
+        ],
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. « GF 2540 » rapprochée de la Gemfan Flash 2540-3 : nombre de pales non écrit. « HQ 3020 » : essai non saisi, HQProp a deux hélices de 3 x 2, à 2 et à 3 pales. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["helice_rapprochee", "courant_bref"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -6340,13 +6690,37 @@
         "taille": "1204",
         "kv": 6500,
         "s_min": 2,
-        "s_max": 3
+        "s_max": 3,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3, "pas_po": 1.5, "pales": 3 },
+            "s": 2,
+            "tension_v": 8.27,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 55.05, "courant_a": 1.72 },
+              { "gaz_pct": 55, "poussee_g": 64.95, "courant_a": 2.1 },
+              { "gaz_pct": 60, "poussee_g": 76.88, "courant_a": 2.55 },
+              { "gaz_pct": 65, "poussee_g": 86.39, "courant_a": 2.97 },
+              { "gaz_pct": 70, "poussee_g": 97.52, "courant_a": 3.43 },
+              { "gaz_pct": 75, "poussee_g": 107.94, "courant_a": 3.91 },
+              { "gaz_pct": 80, "poussee_g": 116.34, "courant_a": 4.42 },
+              { "gaz_pct": 85, "poussee_g": 127.51, "courant_a": 4.98 },
+              { "gaz_pct": 90, "poussee_g": 136.56, "courant_a": 5.51 },
+              { "gaz_pct": 95, "poussee_g": 145.26, "courant_a": 6.19 },
+              { "gaz_pct": 100, "poussee_g": 153.53, "courant_a": 6.9 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1204-fpv-motor.html",
-        "remarque": "Poids avec câble. Courant maximal non saisi : 7 A annoncés, 7,04 A à l'essai. Essais publiés avec des hélices de 3 pouces, absentes du catalogue : non saisis. Entraxe absent : plan publié seulement en image.",
-        "verifie_le": "2026-12-26"
+        "urls_complementaires": [
+          "https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html"
+        ],
+        "remarque": "Poids avec câble. Courant maximal non saisi : 7 A annoncés, 7,04 A à l'essai « HQ 3020 ». « GF 3016 » rapprochée de la Gemfan 3016-3 : nombre de pales non écrit. « HQ 3020 » : essai non saisi, HQProp a deux hélices de 3 x 2, à 2 et à 3 pales. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["helice_rapprochee"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -6361,14 +6735,56 @@
         "kv": 5000,
         "courant_max_a": 7.45,
         "s_min": 2,
-        "s_max": 3
+        "s_max": 3,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 3, "pas_po": 1.8, "pales": 3 },
+            "s": 3,
+            "tension_v": 11.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 66.24, "courant_a": 1.83 },
+              { "gaz_pct": 55, "poussee_g": 77.02, "courant_a": 2.23 },
+              { "gaz_pct": 60, "poussee_g": 87.17, "courant_a": 2.67 },
+              { "gaz_pct": 65, "poussee_g": 99.82, "courant_a": 3.16 },
+              { "gaz_pct": 70, "poussee_g": 109.31, "courant_a": 3.74 },
+              { "gaz_pct": 75, "poussee_g": 125.84, "courant_a": 4.35 },
+              { "gaz_pct": 80, "poussee_g": 133.38, "courant_a": 4.87 },
+              { "gaz_pct": 85, "poussee_g": 143.74, "courant_a": 5.4 },
+              { "gaz_pct": 90, "poussee_g": 159.87, "courant_a": 6.07 },
+              { "gaz_pct": 95, "poussee_g": 166.34, "courant_a": 6.69 },
+              { "gaz_pct": 100, "poussee_g": 177.27, "courant_a": 7.45 }
+            ]
+          },
+          {
+            "helice": { "diametre_po": 2.5, "pas_po": 2.4, "pales": 3 },
+            "s": 3,
+            "tension_v": 11.7,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 63.73, "courant_a": 1.82 },
+              { "gaz_pct": 55, "poussee_g": 73.74, "courant_a": 2.24 },
+              { "gaz_pct": 60, "poussee_g": 80.84, "courant_a": 2.65 },
+              { "gaz_pct": 65, "poussee_g": 92.33, "courant_a": 3.13 },
+              { "gaz_pct": 70, "poussee_g": 101.52, "courant_a": 3.71 },
+              { "gaz_pct": 75, "poussee_g": 112.37, "courant_a": 4.23 },
+              { "gaz_pct": 80, "poussee_g": 118.44, "courant_a": 4.7 },
+              { "gaz_pct": 85, "poussee_g": 128.49, "courant_a": 5.27 },
+              { "gaz_pct": 90, "poussee_g": 136.69, "courant_a": 5.86 },
+              { "gaz_pct": 95, "poussee_g": 144.42, "courant_a": 6.51 },
+              { "gaz_pct": 100, "poussee_g": 151.18, "courant_a": 7.18 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1303-fpv-motor.html",
-        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. Essais publiés avec des hélices de 2,5 et 3 pouces, absentes du catalogue : non saisis. Entraxe absent : plan publié seulement en image.",
-        "reserves": ["courant_bref"],
-        "verifie_le": "2026-12-26"
+        "urls_complementaires": [
+          "https://www.gfprops.com/products/gemfan-flash-2540-3.html",
+          "https://www.hqprop.com/hqprop-t3x18x32cw2ccw-poly-carbonate-15mm-p0256.html"
+        ],
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. « GF 2540 » rapprochée de la Gemfan Flash 2540-3, « HQ 3018 » de la HQProp T3x1.8x3 : nombre de pales non écrit. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
+        "reserves": ["helice_rapprochee", "courant_bref"],
+        "verifie_le": "2026-12-27"
       }
     },
     {
@@ -6383,14 +6799,33 @@
         "kv": 3988,
         "entraxe_mm": [12, 12],
         "courant_max_a": 20.8,
-        "s_max": 4
+        "s_max": 4,
+        "poussee": [
+          {
+            "helice": { "diametre_po": 2.8, "pas_po": 2.8, "pales": 3 },
+            "s": 4,
+            "tension_v": 16.4,
+            "points": [
+              { "gaz_pct": 10, "poussee_g": 10, "courant_a": 0.2 },
+              { "gaz_pct": 20, "poussee_g": 42, "courant_a": 0.8 },
+              { "gaz_pct": 30, "poussee_g": 89, "courant_a": 1.7 },
+              { "gaz_pct": 40, "poussee_g": 153, "courant_a": 3 },
+              { "gaz_pct": 50, "poussee_g": 219, "courant_a": 4.6 },
+              { "gaz_pct": 60, "poussee_g": 294, "courant_a": 6.9 },
+              { "gaz_pct": 70, "poussee_g": 369, "courant_a": 9.7 },
+              { "gaz_pct": 80, "poussee_g": 455, "courant_a": 13.2 },
+              { "gaz_pct": 100, "poussee_g": 600, "courant_a": 20.8 }
+            ]
+          }
+        ]
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/dyh1408-fpv-motor.html",
-        "remarque": "Drone soccer de 200 mm, hélice conseillée « Gemfan DYH 2828-3 ». Poids avec câble. Courant maximal annoncé pour 1 s. Essais publiés avec des hélices de 2,8 pouces, absentes du catalogue : non saisis.",
+        "urls_complementaires": ["https://www.gfprops.com/products/gemfan-2828-3-prop-for-200mm-drone-soccer.html"],
+        "remarque": "Drone soccer de 200 mm, hélice conseillée « Gemfan DYH 2828-3 ». Poids avec câble. Courant maximal annoncé pour 1 s. « GF2828 » : hélice conseillée ci-dessus. Point à 90 % non saisi : son rendement imprimé ne correspond pas à sa poussée. tension_v : tension relevée au point 100 %.",
         "reserves": ["courant_bref"],
-        "verifie_le": "2026-12-25"
+        "verifie_le": "2026-12-27"
       }
     },
     {
