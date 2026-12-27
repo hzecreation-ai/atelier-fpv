@@ -10,7 +10,7 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
-| `fix/BUG-011-courant-esc` | Courant des ESC existants | Bloqué, voir la fiche |
+| `fix/BUG-011-courant-esc` | Courant des ESC et cartes tout-en-un existants | Première partie relue (27 pages, 9 courants retirés), voir le verdict dans la fiche. Ticket ouvert : 27 pièces à relire, avant le 041-5 |
 
 ## Essais sur le Galaxy S25 Ultra
 APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).
