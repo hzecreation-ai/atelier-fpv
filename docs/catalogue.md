@@ -79,6 +79,9 @@ Pas de prix : il est saisi par le pilote (D15).
   - Le courant est celui du **pack entier**. Ne jamais multiplier celui d'une cellule : câbles, soudures et prise peuvent limiter avant.
   - C continu publié : le prendre tel quel. S'il s'écarte de plus de 10 % du courant continu publié : champ absent, et le noter.
   - Seulement un maximum bref : champ absent et réserve `decharge_max`.
+- **Taux C annoncé sans « continu »** (« Discharge rate: 95C ») [P] :
+  - **Lipo et LiHV** : saisi, si rien ne le présente comme un maximum (041-7). **Champ absent en cas de doute précis**, par exemple une batterie presque identique qui donne le même chiffre comme maximum (chef de projet, 2026-12-27, 041-16). Dire pourquoi dans la remarque.
+  - **Li-ion** : champ absent. La pièce reste au catalogue si son type est écrit, avec « non vérifié » en décharge (même décision). Une plage de croisière conseillée n'est pas un taux.
 - **Hélice de vol 3D** (`profil_3d`, ticket 048) [P] : `true` si la page du fabricant dit que l'hélice est faite pour le vol 3D (elle pousse dans les deux sens). Sinon, pas de champ : `false` est refusé.
   - Ne pas confondre avec une hélice « 3 pales » ou une « D90S » : un « D » ou un « 3 » dans le nom ne suffit pas. Seule exception, décidée par le PO : la Gemfan 513D-3, comme les 353D et 493D, avec une remarque.
   - Le même champ existe dans `poussee[].helice` : le remplir si l'essai a été fait avec une hélice 3D. Oublié, l'essai servirait à tort aux hélices classiques.

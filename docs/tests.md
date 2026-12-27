@@ -429,9 +429,10 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Batteries longue distance (ticket 041-16)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-batteries-longue-distance-041-16.test.ts` | 28 batteries de 7 pouces, dont 12 Li-ion : valeurs publiées ; taille écrite ou voisine nommée ; nom et type d'accord ; taux continu absent expliqué ; énergie plausible pour le type (95 à 190 Wh/kg, 170 à 300 en Li-ion) ; quad 7 pouces d'exemple : décharge jamais « ok » en Li-ion, aucun « ok » de plus qu'une lipo ; même chose avec chaque pièce alimentée du catalogue |
+| `tests/domaine/catalogue-batteries-longue-distance-041-16.test.ts` | 28 batteries de 7 pouces, dont 12 Li-ion : valeurs publiées ; taille écrite ou voisine nommée ; nom et type d'accord ; taux continu absent expliqué ; énergie plausible pour le type (95 à 190 Wh/kg, 170 à 300 en Li-ion) ; quad 7 pouces d'exemple : décharge jamais « ok » en Li-ion, aucun « ok » de plus qu'une lipo ; même chose avec chaque pièce alimentée du catalogue ; 11 Li-ion sans taux : « non vérifié » avec chaque moteur |
 | `tests/domaine/helice-trop-grande.test.ts` | complété : diamètre maximal du 7 pouces, 7,4 |
-| `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les batteries du vrai catalogue |
+| `tests/domaine/helice-petite.test.ts` | complété : seuil du 7 pouces, 4,44 pouces |
+| `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les batteries du vrai catalogue, place dans la liste, état vide des autres catégories |
 
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |
