@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : oui (une ligne de plus dans une liste existante) — US : SAV-2.
 - Dépend de : 021, 031d.
-- Statut : **revue + QA verte** (2026-12-27), à fusionner. **Non vérifié sur appareil.** Fiche prête le 2026-12-27 (textes et règles fixés par le PO). **Priorité basse.** Demandé par le PO le 2026-12-26 (021, « Suite »).
+- Statut : **revue + QA verte** (2026-12-27), **fusionné dans `develop`**. **Non vérifié sur appareil.** Fiche prête le 2026-12-27 (textes et règles fixés par le PO). **Priorité basse.** Demandé par le PO le 2026-12-26 (021, « Suite »).
 
 ## But
 Avant un import, dire de quels quads la photo sera perdue. Aujourd'hui, une photo ajoutée ou remplacée depuis la sauvegarde est annoncée par « D'autres changements faits sur ce téléphone » : vrai, mais vague. « Sauvegarder d'abord ce téléphone » protège déjà.
