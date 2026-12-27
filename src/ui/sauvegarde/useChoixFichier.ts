@@ -2,6 +2,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 
 import { ouvrirDonnees } from '@/donnees/ouverture';
+import { lirePhotos } from '@/photos';
 import { comparerSauvegarde } from '@/sauvegarde/comparaison';
 import { compter, estVide } from '@/sauvegarde/comptes';
 import { fichiersSauvegarde } from '@/sauvegarde/fichiersExpo';
@@ -19,13 +20,23 @@ async function lireTelephone() {
   }
 }
 
+/** Lecture impossible : aucune photo n'est nommée, l'import reste possible. */
+async function lirePhotosDuTelephone(): Promise<ReadonlyMap<string, string>> {
+  try {
+    return await lirePhotos();
+  } catch {
+    return new Map();
+  }
+}
+
 async function comparer(analyse: AnalyseValide): Promise<FichierLu> {
+  const photos = await lirePhotosDuTelephone();
   const contenu = await lireTelephone();
   const { donnees, exporteLe } = analyse.sauvegarde;
   return {
     etat: 'lu',
     analyse,
-    comparaison: comparerSauvegarde(contenu, analyse),
+    comparaison: comparerSauvegarde(contenu, analyse, photos),
     ici: contenu && compter(contenu),
     fichier: compter(donnees),
     vide: estVide(donnees),

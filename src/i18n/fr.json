@@ -227,7 +227,8 @@
       "non_verifie_petit_moteur": "Ton KV ne dépasse pas le repère courant pour des hélices de {{taille}} en {{s}}S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié.",
       "non_verifie_taille_moteur": "Ton KV ne dépasse pas le repère courant pour des hélices de {{taille}} en {{s}}S, mais la taille de ton moteur manque. Un moteur trop petit peut surchauffer avec ces hélices. Regarde sur sa fiche s'il est prévu pour cette taille. Contrôle non vérifié.",
       "orange_sans_repere": "KV très élevé pour du {{s}}S. Il n'y a pas de repère publié pour des hélices de {{taille}} en {{s}}S, mais ton KV dépasse de plus de 25 % celui des hélices de {{voisine}} ({{min, number}}–{{max, number}} KV). Des hélices plus petites ne suffisent sans doute pas à compenser. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour du {{s}}S.",
-      "donnee_manquante": "Donnée manquante : KV du moteur, diamètre de l'hélice ou nombre d'éléments de la batterie. Contrôle non vérifié."
+      "donnee_manquante": "Donnée manquante : KV du moteur, diamètre de l'hélice ou nombre d'éléments de la batterie. Contrôle non vérifié.",
+      "helice_petite": "Ton hélice paraît petite pour ce moteur. Vérifie ton choix : elle poussera sans doute moins, et sa fixation peut être différente."
     },
     "camera": {
       "ok": "Le châssis est annoncé pour une caméra {{camera}}.",
@@ -1375,6 +1376,8 @@
       "batteries_other": "Batteries {{noms}}, avec leur historique",
       "quads_one": "Quad {{noms}}, avec ses pièces, son historique et sa photo",
       "quads_other": "Quads {{noms}}, avec leurs pièces, leur historique et leurs photos",
+      "photos_one": "La photo actuelle du quad {{noms}}",
+      "photos_other": "Les photos actuelles des quads {{noms}}",
       "builds_one": "Build {{noms}}",
       "builds_other": "Builds {{noms}}",
       "pieces_one": "Pièce {{noms}}",

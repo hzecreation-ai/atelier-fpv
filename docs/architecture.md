@@ -367,6 +367,7 @@ Tout changement visible est essayé sur téléphone **avant la PR** ; sinon « N
 | Mettre à jour les licences, **après tout changement de dépendance** | `npm run licences` (exporte avec les cartes, puis écrit `src/licences/licences.json`) |
 | Vérifier les licences après un export fait avec `--source-maps external --dump-assetmap` | `npm run licences:verifier` |
 | Avant de donner un APK ou un AAB à quelqu'un | `npm run licences:publication` (échoue tant que le relevé Android est absent, retouché ou plus ancien que les paquets natifs) |
+| Construire l'APK (ou l'AAB), l'arbre de ses dépendances et leur empreinte, sur le poste de build, après `prebuild` | `npm run android:construire -- --sortie <dossier hors du dépôt> [--format aab]` (voir `docs/premier-build-android.md`, §4) |
 | Relever les licences natives Android, **après tout build où une dépendance change** | `npm run licences:android -- --arbre <fichier> --apk <fichier> --travail <dossier>` (écrit `src/licences/licences-android.json` ; voir `docs/premier-build-android.md`, §6) |
 | Tout vérifier d'un coup (avant PR) | `npm run verifier` (= typecheck + lint + test + expo-doctor) |
 

@@ -488,6 +488,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 - **Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm** : « non vérifié » au lieu de « ok », alertes inchangées [P] (BUG-018). La taille du moteur fait foi, pas la classe. Taille absente ou illisible, avec ces mêmes hélices : « non vérifié » aussi, et la taille du moteur est citée comme donnée manquante (`cal.donnee.taille` : « taille du moteur (ex. 0802) »). On ne la devine pas d'après le nom [P] (BUG-019).
 - **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
 - KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
+- **Hélice petite pour le moteur** (PO, 2026-12-26, ticket 055) [P] : diamètre strictement inférieur à 0,6 × le diamètre maximal de la **plus petite** taille annoncée du moteur (diamètres du BUG-023, CAL-5 n° 4 et 8), soit sous 3,18 pouces pour un moteur 5 pouces et sous 1,08 pouce pour un 75 mm : remarque `cal.kv.helice_petite`, quel que soit le niveau, même sans batterie choisie ou avec plusieurs. Le niveau ne change jamais. Diamètre inconnu ou moteur sans taille annoncée : aucune remarque.
 - La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).
 
 **Textes exacts**
@@ -503,6 +504,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | `cal.kv.non_verifie_petit_moteur` | Ton KV ne dépasse pas le repère courant pour des hélices de {taille} en {s}S, mais ton moteur est très petit pour cette taille. Regarde sur sa fiche s'il est prévu pour ces hélices. Contrôle non vérifié. |
 | `cal.kv.non_verifie_taille_moteur` | Ton KV ne dépasse pas le repère courant pour des hélices de {taille} en {s}S, mais la taille de ton moteur manque. Un moteur trop petit peut surchauffer avec ces hélices. Regarde sur sa fiche s'il est prévu pour cette taille. Contrôle non vérifié. |
 | `cal.kv.orange_sans_repere` | KV très élevé pour du {s}S. Il n'y a pas de repère publié pour des hélices de {taille} en {s}S, mais ton KV dépasse de plus de 25 % celui des hélices de {voisine} ({min}–{max} KV). Des hélices plus petites ne suffisent sans doute pas à compenser. Risque de surchauffe du moteur ou de l'ESC. Vérifie sur la fiche du fabricant que ce moteur est prévu pour du {s}S. |
+| `cal.kv.helice_petite` | Ton hélice paraît petite pour ce moteur. Vérifie ton choix : elle poussera sans doute moins, et sa fixation peut être différente. |
 
 ## 8. Exigences non fonctionnelles
 

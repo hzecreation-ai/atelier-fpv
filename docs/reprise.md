@@ -23,10 +23,10 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 
 ## Suite, dans l'ordre
 1. BUG-038 fusionné le 2026-12-27. Au prochain APK : `npm run apk:chemins`, puis essai sur le téléphone.
-2. Troisième APK : `npm ci`, prebuild, build, contrôles de `premier-build-android.md`, arbre Gradle fait juste après l'APK, puis `npm run licences:android`.
+2. Troisième APK : `npm ci`, prebuild, puis `npm run android:construire -- --sortie <dossier hors du dépôt>`, qui donne l'APK, l'arbre Gradle et leur empreinte (063, jamais essayé sur un vrai build ni sous Windows), contrôles de `premier-build-android.md`, puis `npm run licences:android`.
 3. Décision 059b : retirer `INTERNET` pour de bon par `android.blockedPermissions` si les essais passent. Le porteur a demandé des explications et n'a pas encore donné son avis.
 4. Avant toute diffusion : avis juridique (ML Kit, code de `react-native-svg` sans licence retrouvée), relecture des valeurs [P] et des textes de sécurité par un pilote expérimenté, politique de confidentialité.
-5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 053 (prêt), 063 avec le troisième APK, 041-18 et 041-12 (châssis), prêts tous les deux, puis 041-15 et 041-16. Le porteur autorise la lecture de tout site depuis le 2026-12-27 : `docs/sites-a-lire.md`. Après la première version : 055, 044. 041-5 attend le BUG-011.
+5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 063 à finir avec le troisième APK. En cours le 2026-12-27 : 041-15 (7 pouces), 041-16 (batteries longue distance), 041-18 (poussées 2 à 3 pouces, fusion bloquée par des « ok » avec une hélice trop grande, voir sa fiche). Châssis du 041-12 et nom de licence du 054 : fusionnés. Le porteur autorise la lecture de tout site depuis le 2026-12-27 : `docs/sites-a-lire.md`. Après la première version : 044. Faits le 2026-12-27 : 053 et 055, à essayer sur le téléphone (photo changée après une sauvegarde puis import ; petite hélice dans un build). 041-5 attend le BUG-011.
 
 ## Ce qui ne marche que sur le poste du porteur
 - Essais sur le téléphone : `adb` et Expo Go demandent le téléphone branché ou sur le même Wi-Fi.

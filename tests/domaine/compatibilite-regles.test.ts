@@ -1,7 +1,7 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
  * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7)
- * et des BUG-008, BUG-007, BUG-023 et BUG-022, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
+ * et des BUG-008, BUG-007, BUG-023, BUG-022 et du ticket 055, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
  * en centièmes d'ampère, de volt et de pouce, en entiers sauf le courant prudent. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
 import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from '@/domaine/compatibilite/electrique';
@@ -222,11 +222,13 @@ function attendu(t: Tirage): Record<string, string> {
     const palier = plein.startsWith('orange') && proche.startsWith('ok') && t.diametreConnu && t.helice >= 200;
     return palier ? proche.replace('ok', 'non_verifie proche') : plein;
   };
+  // Ticket 055 : sous 0,6 × le diamètre maximal de la plus petite taille du moteur, une remarque, quel que soit le niveau.
+  const petite = t.diametreConnu && t.tailles && 10 * t.helice < 6 * Math.min(...t.tailles.map((c) => MAXIMUMS[c]!));
   const repere = t.diametreConnu && REPERES[`${t.helice}-${t.s}`];
   return {
     esc: selonCourant((a) => (t.esc_a < a ? 'rouge' : 10 * t.esc_a < 12 * a ? 'orange' : 'ok'), true),
     elements: rendre(elementsAttendus(t, seule)),
-    kv: rendre(!repere ? 'non_verifie' : t.kv > repere[1] ? 'rouge' : t.kv > repere[0] ? 'orange' : 'ok'),
+    kv: rendre(!repere ? 'non_verifie' : t.kv > repere[1] ? 'rouge' : t.kv > repere[0] ? 'orange' : 'ok') + (petite ? ' petite' : ''),
     decharge: seule ? decharge() : 'non_verifie',
   };
 }
@@ -234,7 +236,7 @@ function attendu(t: Tirage): Record<string, string> {
 const RAPPELS: Record<string, string> = {
   'cal.esc.non_verifie_helice': 'helice', 'cal.decharge.non_verifie_helice': 'helice', 'cal.helice.non_comparable': 'incomparable',
   'cal.esc.non_verifie_helice_grande': 'grande', 'cal.decharge.non_verifie_helice_grande': 'grande', 'cal.esc.source_fiche_sans_taille': 'sans_taille',
-  'cal.decharge.proche': 'proche', 'cal.esc.source_fiche': 'fiche', 'cal.esc.source_partielle': 'partielle', 'cal.batteries.alerte': 'alerte' };
+  'cal.decharge.proche': 'proche', 'cal.esc.source_fiche': 'fiche', 'cal.esc.source_partielle': 'partielle', 'cal.batteries.alerte': 'alerte', 'cal.kv.helice_petite': 'petite' };
 
 it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règles de la fiche`, () => {
   const vus = new Map<string, number>();
@@ -255,7 +257,7 @@ it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règl
   }
   // Le tirage doit atteindre tous les cas, sinon l'accord ne prouve rien.
   const manquantes = ['rouge', 'orange'].flatMap((n) => ['', ' fiche', ' partielle', ' alerte', ' fiche alerte', ' partielle alerte'].map((c) => `esc ${n}${c}`))
-    .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'esc ok sans_taille', 'decharge ok sans_taille', 'esc non_verifie grande', 'decharge non_verifie grande', 'esc non_verifie helice', 'esc non_verifie incomparable', 'decharge non_verifie helice', 'decharge non_verifie incomparable', 'decharge orange partielle', 'decharge orange fiche', 'decharge non_verifie proche', 'decharge non_verifie proche fiche', 'decharge non_verifie proche sans_taille', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv rouge alerte', 'kv orange alerte')
+    .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'esc ok sans_taille', 'decharge ok sans_taille', 'esc non_verifie grande', 'decharge non_verifie grande', 'esc non_verifie helice', 'esc non_verifie incomparable', 'decharge non_verifie helice', 'decharge non_verifie incomparable', 'decharge orange partielle', 'decharge orange fiche', 'decharge non_verifie proche', 'decharge non_verifie proche fiche', 'decharge non_verifie proche sans_taille', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv ok petite', 'kv non_verifie petite', 'kv rouge alerte', 'kv orange alerte')
     .filter((cas) => (vus.get(cas) ?? 0) < 50);
   expect(manquantes).toEqual([]);
 });
