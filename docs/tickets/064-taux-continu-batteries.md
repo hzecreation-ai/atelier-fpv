@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1, CAL-5
 - Dépend de : 041-16 (fusionné)
-- Statut : **revue + QA verte** (2026-12-27), un point à trancher (recherche), **Non vérifié sur appareil**. Règle et liste fixées par le PO le 2026-12-27. **Avant la publication publique.**
+- Statut : **terminé** (2026-12-27), revue + QA verte, **fusionné dans `develop`** — **Non vérifié sur appareil**
 
 ## But
 Au 041-16, le taux des Tattu R-Line V5 2200 a été retiré : la page dit 150C sans « continu », et la GEPRC Storm2.0 presque identique donne 150C comme un maximum. Le même doute existe pour des batteries saisies avant cette règle. Un « ok » en décharge peut y être faux.
@@ -222,3 +222,4 @@ Types et lint sans erreur. `--maxWorkers=1` : catalogue et domaine 82 suites, 4 
 
 ### Non vérifié
 Appareil, police agrandie, thèmes et captures. Pages en ligne, photos et notices : seules les 13 copies de texte ont été relues ; pour les autres batteries, les citations des fiches 041-7 et 041-16.
+- **Recherche par taux** (point de la revue) : au 065, la recherche porte aussi sur `c_max`, sans l'afficher.
