@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-26, revue du 054b. **Existait avant** : l'APK étudié est antérieur à ce ticket.
 - Gravité : **importante, à corriger avant de donner l'APK à quelqu'un**. Aucun effet dans l'appli.
-- Statut : **revue + QA verte** (second passage, 2026-12-27), à fusionner. Reste ouvert : contrôle de l'AAB. Branche `fix/BUG-038-chemins-apk`.
+- Statut : **revue + QA verte** (second passage, 2026-12-27), **fusionné dans `develop`** (2026-12-27). Restent ouverts : contrôle de l'AAB, essai de l'APK corrigé sur le téléphone.
 
 ## Reproduire
 Chercher `C:/Users/` dans les fichiers `lib/arm64-v8a/*.so` de l'APK. Cinq le contiennent, suivi du nom de session puis de `/.gradle/caches/…/react-android-0.88.2-release/prefab/…` :
