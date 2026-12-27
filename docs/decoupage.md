@@ -295,6 +295,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - **054b** : parties natives Android. Dépend de : 054a, premier build Android.
 - Fiche : `docs/tickets/054-licences.md`.
 
+**064 — Taux de décharge sans « continu », batteries déjà au catalogue** (S) — Écran : non — **avant la publication**
+- But : même règle pour les anciennes batteries que pour celles du 041-16. Dépend de : décision du PO. Fiche : `docs/tickets/064-taux-continu-batteries.md`.
+
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
 - But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.
 - Dépend de : 054b. Fiche : `docs/tickets/063-arbre-gradle-avec-apk.md`.

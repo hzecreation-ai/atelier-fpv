@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : une taille de plus dans le filtre — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-14 (parties a et b), 041-19. Branche : `feature/041-16-batteries`
-- Statut : **revue + QA verte** (2026-12-27), deux taux à trancher avant la fusion — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), deux points de la revue tranchés, **fusionné dans `develop`** — **Non vérifié sur appareil**
 
 ## But
 Ajouter les batteries des quads de 7 pouces : lipo et LiHV de 2 000 mAh et plus, et packs Li-ion. Règles : fiches 041, 041-7, 041-14 et 041-19, `docs/catalogue.md`.
@@ -33,16 +33,16 @@ Seule la Dogcom 4000 publie « Continuous discharge rating: 10C » pour le pack.
 ### Lipo et LiHV
 | Batterie | Poids | C | Type | Prise | Wh/kg | Texte de la page |
 |---|---|---|---|---|---|---|
-| [Tattu R-Line V5 6S 2200 mAh 150C](https://genstattu.com/tattu-r-line-version-5-0-2200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/) | 346 g | 150C | lipo | XT60 | 141 | « Net Weight(±20g): 346 » ; « Discharge Rate (C): 150C » ; « Capacity(mAh): 2200 » ; « Tattu R-Line Version 5.0 2200mah 6S 150C 22.2V Lipo Battery Pack with XT60 Plug » ; « Suitable for every 7” long range cinematic FPV drone. » |
+| [Tattu R-Line V5 6S 2200 mAh](https://genstattu.com/tattu-r-line-version-5-0-2200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/) | 346 g | absent | lipo | XT60 | 141 | « Net Weight(±20g): 346 » ; « Discharge Rate (C): 150C » ; « Capacity(mAh): 2200 » ; « Tattu R-Line Version 5.0 2200mah 6S 150C 22.2V Lipo Battery Pack with XT60 Plug » ; « Suitable for every 7” long range cinematic FPV drone. » |
 | [Tattu R-Line 6S 2200 mAh 95C](https://genstattu.com/tattu-2200mah-6s-95c-22-2v-r-line-lipo-battery-with-xt60-plug-for-7-quad/) | 321 g | 95C | lipo | XT60 | 152 | « Net Weight(±20g): 321 » ; « Discharge Rate (C): 95C » ; « Capacity(mAh): 2200 » ; « Tattu 2200mah 6S 95C 22.2V R-Line Lipo Battery with XT60 Plug For 7" Quad » |
-| [Tattu R-Line V5 5S 2200 mAh 150C](https://genstattu.com/tattu-r-line-version-5-0-2200mah-5s-150c-18-5v-lipo-battery-pack-with-xt60-plug/) | 295 g | 150C | lipo | XT60 | 138 | « Net Weight(±20g): 295 » ; « Discharge Rate (C): 150C » ; « Capacity(mAh): 2200 » ; « Tattu R-Line Version 5.0 2200mah 5S 150C 18.5V Lipo Battery Pack with XT60 Plug » ; « Suitable for every 7” long range cinematic FPV drone. » |
+| [Tattu R-Line V5 5S 2200 mAh](https://genstattu.com/tattu-r-line-version-5-0-2200mah-5s-150c-18-5v-lipo-battery-pack-with-xt60-plug/) | 295 g | absent | lipo | XT60 | 138 | « Net Weight(±20g): 295 » ; « Discharge Rate (C): 150C » ; « Capacity(mAh): 2200 » ; « Tattu R-Line Version 5.0 2200mah 5S 150C 18.5V Lipo Battery Pack with XT60 Plug » ; « Suitable for every 7” long range cinematic FPV drone. » |
 | [Tattu R-Line 5S 2200 mAh 95C](https://genstattu.com/tattu-2200mah-5s-95c-18-5v-r-line-lipo-battery-with-xt60-plug-for-7-quad/) | 282 g | 95C | lipo | XT60 | 144 | « Net Weight(±20g): 282 » ; « Discharge Rate (C): 95C » ; « Capacity(mAh): 2200 » ; « Tattu 2200mah 5S 95C 18.5V R-Line Lipo Battery with XT60 Plug For 7" Quad » |
 | [GEPRC Storm2.0 6S 2200 mAh](https://geprc.com/product/geprc-storm-2-0-lipo-6s-2200mah-battery/) | 350 g | absent | lipo | XT60 | 140 | « Weight: 350g » ; « Max Discharge Rate: 150C » ; « Capacity: 2200mAh » ; « Battery Type: LiPo » ; « Nominal Voltage: 22.2V » |
 | [GEPRC Storm 6S 3300 mAh](https://geprc.com/product/geprc-storm-6s-3300mah-95c-lipo-battery/) | 445 g | absent | lipo | XT60 | 165 | « Weight: 445g » ; « Max discharge (C-rate/current): 95C » ; « Capacity: 3300mAh » ; « Type: LiPo » ; « Rated Voltage: 22.2V » ; « Suitable for: 7-9 inch FPV drone » |
 | [CNHL Black 6S 2000 mAh 100C](https://chinahobbyline.com/products/cnhl-black-series-2000mah-22-2v-6s-100c-lipo-battery-with-xt60-plug) | 346 g | 100C | lipo | XT60 | 128 | « Approx Weight(±5g) : 346g » ; « Discharge Rate: 100C Continual / 200C Burst » ; « Capacity: 2000mAh » ; « CNHL 2000mAh 22.2V 6S 100C Lipo Battery / 7 inch Drone Battery » ; « also 5-6 inch quads » |
 | [CNHL Black 6S 2200 mAh 40C](https://chinahobbyline.com/products/cnhl-black-series-2200mah-6s-22-2v-40c-lipo-battery-with-xt60-plug) | 372 g | 40C | lipo | XT60 | 131 | « Approx Weight(±5g) : 372g/each » ; « Discharge Rate: 40C Continual / 80C Burst » ; « Capacity: 2200mAh » ; « CNHL 6s lipo battery 2200mAh 22.2v with XT60 plug » ; « Mainly compatible with 7 inch quad » |
 | [CNHL G+Plus 6S 2200 mAh 70C](https://chinahobbyline.com/products/cnhl-gplus-series-2200mah-22-2v-6s-70c-lipo-battery-with-xt60-plug) | 349 g | 70C | lipo | XT60 | 140 | « Approx. Weight : 349g » ; « Discharge Rate : 70C Continuous / 140C Burst » ; « Capacity : 2200mAh » ; « CNHL G+Plus 2200mAh 22.2V 6S 70C LiPo battery with XT60 » ; « 5–7 inch FPV builds » |
-| [CNHL Pizza 6S 2200 mAh 120C](https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-6s-120c-lipo-battery) | 315 g | 120C | lipo | XT60 | 155 | « Approx. Weight : 315g » ; « Discharge Rating : 120C Manufacturer-Stated Rating » ; « Capacity : 2200mAh » ; « It is a standard 22.2V 6S LiPo battery. Maximum balanced charge voltage is 25.2V, or 4.20V per cell. » |
+| [CNHL Pizza 6S 2200 mAh](https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-6s-120c-lipo-battery) | 315 g | absent | lipo | XT60 | 155 | « Approx. Weight : 315g » ; « Discharge Rating : 120C Manufacturer-Stated Rating » ; « Capacity : 2200mAh » ; « It is a standard 22.2V 6S LiPo battery. Maximum balanced charge voltage is 25.2V, or 4.20V per cell. » |
 | [CNHL G+Plus 6S 3000 mAh 70C](https://chinahobbyline.com/products/cnhl-gplus-series-3000mah-22-2v-6s-70c-lipo-battery-with-xt90-plug) | 461 g | 70C | lipo | XT90 | 144 | « Approx. Weight : 461g per Battery » ; « Discharge Rate : 70C Continuous / 140C Burst » ; « Capacity : 3000mAh per Battery » ; « Two CNHL G+Plus 3000mAh 22.2V 6S 70C LiPo batteries with XT90 » |
 | [CNHL Lightning 6S LiHV 3200 mAh 120C](https://chinahobbyline.com/products/cnhl-lightning-lihv-3200mah-22-8v-6s-120c-hv-shorty-lipo-battery-with-xt60-plug) | 390 g | 120C | LiHV | XT60 | 187 | « Weight : Approx. 390 g » ; « Discharge Rate : 120C Continuous / 240C Burst » ; « Capacity : 3200mAh » ; « Voltage : 22.8V / 6S LiHV » ; « long-range FPV drones » |
 | [iFlight Fullsend 6S 3300 mAh](https://shop.iflight.com/Fullsend-6S-3300mAh-95C-Battery-Pro1912) | 442 g | absent | lipo | XT60 | 166 | « Weight: 442g » ; « Discharge rate: 95C » ; « Capacity: 3300mAh » ; « Battery type: LI-PO » ; « 1x Fullsend 6S 3300mAh 22.2V Lipo Battery - XT60H » |
@@ -207,3 +207,8 @@ Types et lint sans erreur. Tests du catalogue, du domaine, des textes et des éc
 
 ### Non vérifié
 Sur appareil : filtre, fiche d'une Li-ion, alerte de décharge ; police agrandie et thème terrain non regardés, pas de capture. Photos et notices des pages non ouvertes.
+
+### Décisions après la revue (chef de projet, sur délégation du porteur, 2026-12-27)
+- **I1 et M1** : taux retirés pour les Tattu R-Line V5 2200 (6S et 5S) et la CNHL Pizza 6S 2200, et du nom. La décharge devient « non vérifié » au lieu d'un « ok » peut-être faux.
+- **M2** : Tattu 95C et SMC 90C gardés, aucun doute précis.
+- **Batteries plus anciennes du même genre** (Tattu R-Line V5 et CNHL Pizza d'autres capacités) : même question, à relire dans le ticket 064.

@@ -4761,22 +4761,21 @@
       }
     },
     {
-      "id": "batterie-tattu-r-line-v5-6s-2200-150c",
+      "id": "batterie-tattu-r-line-v5-6s-2200",
       "categorie": "batterie",
-      "nom": "R-Line V5 6S 2200 mAh 150C",
+      "nom": "R-Line V5 6S 2200 mAh",
       "marque": "Tattu",
       "classes": ["7po"],
       "poids_g": 346,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 2200,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-2200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 2200 mAh, presque identique à la 6S, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-27"
       }
@@ -4803,22 +4802,21 @@
       }
     },
     {
-      "id": "batterie-tattu-r-line-v5-5s-2200-150c",
+      "id": "batterie-tattu-r-line-v5-5s-2200",
       "categorie": "batterie",
-      "nom": "R-Line V5 5S 2200 mAh 150C",
+      "nom": "R-Line V5 5S 2200 mAh",
       "marque": "Tattu",
       "classes": ["7po"],
       "poids_g": 295,
       "caracteristiques": {
         "s": 5,
         "capacite_mah": 2200,
-        "c": 150,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://genstattu.com/tattu-r-line-version-5-0-2200mah-5s-150c-18-5v-lipo-battery-pack-with-xt60-plug/",
-        "remarque": "Poids net annoncé à ± 20 g.",
+        "remarque": "Poids net annoncé à ± 20 g. Taux de décharge non saisi : la page annonce 150C sans dire « continu », et la GEPRC Storm2.0 6S 2200 mAh, presque identique à la 6S, le donne comme maximum.",
         "reserves": ["poids_a_20g"],
         "verifie_le": "2026-12-27"
       }
@@ -4986,22 +4984,21 @@
       }
     },
     {
-      "id": "batterie-cnhl-pizza-6s-2200-120c",
+      "id": "batterie-cnhl-pizza-6s-2200",
       "categorie": "batterie",
-      "nom": "Pizza 6S 2200 mAh 120C",
+      "nom": "Pizza 6S 2200 mAh",
       "marque": "CNHL",
       "classes": ["7po"],
       "poids_g": 315,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 2200,
-        "c": 120,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://chinahobbyline.com/products/cnhl-speedy-pizza-2200mah-6s-120c-lipo-battery",
-        "remarque": "Poids approximatif annoncé par le fabricant. Aucune taille annoncée ; classée comme la Tattu R-Line 6S 2200 mAh. Taux de 120C annoncé sans préciser « continu ».",
+        "remarque": "Poids approximatif annoncé par le fabricant. Aucune taille annoncée ; classée comme la Tattu R-Line 6S 2200 mAh. Taux de décharge non saisi : la page annonce 120C sans dire « continu » et prévient que ce taux ne vaut pas pour la prise et les câbles en continu.",
         "reserves": ["poids_approche"],
         "verifie_le": "2026-12-27"
       }

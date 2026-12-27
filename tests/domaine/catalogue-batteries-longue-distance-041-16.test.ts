@@ -22,9 +22,9 @@ const LI_ION = LOT.filter((p) => p.caracteristiques.chimie === 'li_ion');
 
 // Relues sur les pages : poids, éléments, capacité, taux continu (absent : non publié comme tel), type.
 const VALEURS = [
-  ['tattu-r-line-v5-6s-2200-150c', 346, 6, 2200, 150, 'lipo'],
+  ['tattu-r-line-v5-6s-2200', 346, 6, 2200, undefined, 'lipo'],
   ['tattu-r-line-6s-2200-95c', 321, 6, 2200, 95, 'lipo'],
-  ['tattu-r-line-v5-5s-2200-150c', 295, 5, 2200, 150, 'lipo'],
+  ['tattu-r-line-v5-5s-2200', 295, 5, 2200, undefined, 'lipo'],
   ['tattu-r-line-5s-2200-95c', 282, 5, 2200, 95, 'lipo'],
   ['geprc-storm2-0-6s-2200', 350, 6, 2200, undefined, 'lipo'],
   ['geprc-storm-6s-3300', 445, 6, 3300, undefined, 'lipo'],
@@ -33,7 +33,7 @@ const VALEURS = [
   ['cnhl-black-6s-2000-100c', 346, 6, 2000, 100, 'lipo'],
   ['cnhl-black-6s-2200-40c', 372, 6, 2200, 40, 'lipo'],
   ['cnhl-g-plus-6s-2200-70c', 349, 6, 2200, 70, 'lipo'],
-  ['cnhl-pizza-6s-2200-120c', 315, 6, 2200, 120, 'lipo'],
+  ['cnhl-pizza-6s-2200', 315, 6, 2200, undefined, 'lipo'],
   ['cnhl-g-plus-6s-3000-70c', 461, 6, 3000, 70, 'lipo'],
   ['cnhl-lightning-6s-lihv-3200-120c', 390, 6, 3200, 120, 'lihv'],
   ['cnhl-long-range-6s-li-ion-5000', 432, 6, 5000, undefined, 'li_ion'],
@@ -54,7 +54,7 @@ const VALEURS = [
 
 /** Taille écrite sur la page. Les autres nomment leur voisine. */
 const TAILLE_ECRITE = `
-  tattu-r-line-v5-6s-2200-150c tattu-r-line-6s-2200-95c tattu-r-line-v5-5s-2200-150c tattu-r-line-5s-2200-95c
+  tattu-r-line-v5-6s-2200 tattu-r-line-6s-2200-95c tattu-r-line-v5-5s-2200 tattu-r-line-5s-2200-95c
   geprc-storm-6s-3300 geprc-storm-6s-li-ion-4000 geprc-storm-6s-li-ion-8000 cnhl-black-6s-2000-100c
   cnhl-black-6s-2200-40c cnhl-g-plus-6s-2200-70c dogcom-6s-li-ion-8000 dogcom-6s-li-ion-10000 auline-vtc6-6s-li-ion-3000
 `.trim().split(/\s+/).map((id) => `batterie-${id}`);
