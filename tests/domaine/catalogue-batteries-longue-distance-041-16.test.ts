@@ -41,7 +41,7 @@ const VALEURS = [
   ['dogcom-6s-li-ion-4000-10c', 490, 6, 4000, 10, 'li_ion'],
   ['dogcom-6s-li-ion-8000', 870, 6, 8000, undefined, 'li_ion'],
   ['dogcom-6s-li-ion-10000', 910, 6, 10000, undefined, 'li_ion'],
-  ['iflight-fullsend-6s-3300-95c', 442, 6, 3300, 95, 'lipo'],
+  ['iflight-fullsend-6s-3300', 442, 6, 3300, undefined, 'lipo'],
   ['iflight-fullsend-6s-li-ion-4000', 430, 6, 4000, undefined, 'li_ion'],
   ['iflight-fullsend-6s-li-ion-5000', 436, 6, 5000, undefined, 'li_ion'],
   ['iflight-fullsend-6s-li-ion-8000', 840, 6, 8000, undefined, 'li_ion'],
@@ -113,6 +113,25 @@ it('énergie plausible pour le type : 95 à 190 Wh/kg en lipo et LiHV, 170 à 30
     return !(wh_par_kg >= PLAGE[chimie!][0]! && wh_par_kg <= PLAGE[chimie!][1]!);
   });
   expect(horsPlage.map((p) => p.id)).toEqual([]);
+});
+
+// Décision du 2026-12-27 : ces 11 Li-ion restent au catalogue sans taux, donc jamais « ok » en décharge.
+it('11 Li-ion sur 12 sans taux : décharge « non vérifié », taux demandé, avec chaque moteur du catalogue ; la Dogcom 4000 s’arrête à 40 A', () => {
+  const sansTaux = LI_ION.filter((p) => p.caracteristiques.c === undefined);
+  expect(LI_ION.filter((p) => !sansTaux.includes(p)).map((p) => p.id)).toEqual(['batterie-dogcom-6s-li-ion-4000-10c']);
+  expect(sansTaux).toHaveLength(11);
+  const decharge = (batterie: Batterie, moteur: object) => controlerCompatibilite(poser(poser(buildCompatible(), 'moteur', moteur), 'batterie', batterie)).find((c) => c.controle === 'decharge')!;
+  // Le premier demande si peu de courant que n'importe quel taux saisi donnerait « ok ».
+  const moteurs = [{ ...pieces.find((p) => p.categorie === 'moteur')!, caracteristiques: { courant_max_a: 1 } }, ...pieces.filter((p) => p.categorie === 'moteur')];
+  for (const batterie of sansTaux) {
+    for (const moteur of moteurs) {
+      const { niveau, manquants } = decharge(batterie, moteur);
+      expect([batterie.id, moteur.id, niveau, manquants.some((m) => m.role === 'batterie' && m.donnee === 'c')]).toEqual([batterie.id, moteur.id, 'non_verifie', true]);
+    }
+  }
+  const dogcom = LI_ION.find((p) => p.caracteristiques.c === 10)!;
+  const niveauA = (courant_max_a: number) => decharge(dogcom, { id: 'm', categorie: 'moteur', nom: 'm', classes: ['7po'], caracteristiques: { courant_max_a } }).niveau;
+  expect([niveauA(10), niveauA(10.1)]).toEqual(['ok', 'orange']);
 });
 
 /** Quad de 7 pouces inventé : le catalogue n'a pas encore ces pièces. 1 300 KV, 40 A au plus par moteur, ESC 4-12S. */

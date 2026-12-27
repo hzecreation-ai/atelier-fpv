@@ -5150,22 +5150,21 @@
       }
     },
     {
-      "id": "batterie-iflight-fullsend-6s-3300-95c",
+      "id": "batterie-iflight-fullsend-6s-3300",
       "categorie": "batterie",
-      "nom": "Fullsend 6S 3300 mAh 95C",
+      "nom": "Fullsend 6S 3300 mAh",
       "marque": "iFlight",
       "classes": ["7po"],
       "poids_g": 442,
       "caracteristiques": {
         "s": 6,
         "capacite_mah": 3300,
-        "c": 95,
         "chimie": "lipo"
       },
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Fullsend-6S-3300mAh-95C-Battery-Pro1912",
-        "remarque": "Aucune taille annoncée ; classée comme la GEPRC Storm 6S 3300 mAh. Taux de 95C annoncé sans préciser « continu ».",
+        "remarque": "Aucune taille annoncée ; classée comme la GEPRC Storm 6S 3300 mAh. Taux de décharge non saisi : la fiche annonce 95C sans dire « continu », et la GEPRC, presque identique, le donne comme maximum.",
         "verifie_le": "2026-12-27"
       }
     },

@@ -221,6 +221,28 @@ describe('catégorie', () => {
     expect(screen.getByText(fr.cat.vide.titre)).toBeTruthy();
   });
 
+  it('vrai catalogue : « 7 pouces » vient en premier ; ailleurs que dans les batteries, vide expliqué et sortie possible', async () => {
+    const premier = await ouvrirEcran('/catalogue/batterie');
+    await appuyer('Quad : toutes tailles');
+    const choix = screen.getAllByRole('radio').map((c) => c.props.accessibilityLabel.replace(/\u00A0/g, ' '));
+    expect(choix.slice(0, 3)).toEqual(['Toutes tailles', '7 pouces', '5 pouces']);
+    await fireEvent.press(screen.getByRole('radio', { name: '7 pouces' }));
+    expect(mockStockage.get(CLE_TAILLE)).toBe('7po');
+    await premier.unmount();
+    const vides = (['chassis', 'moteur', 'helice', 'esc', 'fc', 'camera', 'vtx', 'recepteur'] as const)
+      .filter((categorie) => !reel.pieces.some((p) => p.categorie === categorie && !p.retiree && p.classes.some((c) => c === '7po')));
+    for (const categorie of vides) {
+      mockStockage.set(CLE_TAILLE, '7po');
+      const ecran = await ouvrirEcran(`/catalogue/${categorie}`);
+      expect(screen.getByRole('button', { name: 'Quad : 7 pouces' })).toBeTruthy();
+      expect(rangs()).toHaveLength(0);
+      expect(screen.getByText(fr.cat.vide.texte_taille)).toBeTruthy();
+      await appuyer(fr.cat.vide.toutes_tailles);
+      expect(rangs().length).toBeGreaterThan(0);
+      await ecran.unmount();
+    }
+  });
+
   it('taille gardée qui n’a plus de pièce : encore dans la liste, cochée', async () => {
     mockStockage.set(CLE_TAILLE, '2po');
     utiliser(FICHIER);
