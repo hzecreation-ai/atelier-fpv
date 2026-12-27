@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
 - Gravité : à confirmer en fin de relecture ; 16 courants ne suivaient pas la règle (2 ESC, 14 cartes). Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : **terminé** (2026-12-27), revue + QA verte des trois parties. Les deux premières sont fusionnées dans `develop` avec le 066 ; la troisième (10 dernières cartes) est à fusionner. Deux cartes introuvables restent sans courant ni chiffre — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-27), revue + QA verte des trois parties. **Tout est fusionné dans `develop`**, les deux premières parties avec le 066. Deux cartes introuvables restent sans courant ni chiffre — **Non vérifié sur appareil**
 - Dépend de : fusion du 041-1
 
 ## Constat
