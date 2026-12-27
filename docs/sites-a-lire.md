@@ -49,7 +49,6 @@ Dans chaque tableau, l'ordre des lignes est l'ordre conseillé.
 | Site | Adresse | Déjà cité | Pièces |
 |---|---|---|---|
 | Tattu | genstattu.com | oui | R-Line V5 6S 2200 et capacités au-dessus |
-| CNHL | chinahobbyline.com | oui | Black 6S 2000, annoncée pour 7 pouces, et au-dessus |
 | GEPRC | geprc.com | oui | Storm2.0 6S 2200 ; Li-ion, attendu |
 | iFlight | shop.iflight.com | oui | Li-ion, attendu |
 | Zeee | zeeebattery.com | oui | 6S 2200 et au-dessus |
@@ -63,7 +62,7 @@ Pour les quatre 6S 2200 et la Black 6S 2000, chercher d'abord les copies de page
 - **Délais demandés** : 10 s sur genstattu.com, speedybee.com et rotorvillage.ca. Ailleurs, 3 s au moins.
 - **iFlight** : la page de recherche est interdite par ses règles.
 - **CNHL** a refusé un jour, puis répondu normalement au 041-7. **GEPRC** a été en panne (erreur 520). Un nouveau refus arrête la lecture pour le lot.
-- **CNHL et Zeee** : au 041-7, leur `robots.txt` posait déjà aux agents la condition d'identification des sites « Ne pas lire » ci-dessous. Le relire avant toute page ; si elle y est encore, ne pas lire et le dire au chef de projet.
+- **Zeee** : au 041-7, son `robots.txt` posait déjà la condition d'identification des sites « Ne pas lire » ci-dessous. Le relire avant toute page ; si elle y est encore, ne pas lire. **Même règle pour tout autre site** dont le `robots.txt` porte ce texte (chef de projet, 2026-12-27). Les données déjà saisies restent : ces pages étaient ouvertes à la lecture.
 - **Images** : vérifier aussi le `robots.txt` de leur hébergeur. Celui de SpeedyBee l'interdit.
 
 ## Sites exclus
@@ -79,7 +78,7 @@ Pour les quatre 6S 2200 et la Black 6S 2000, chercher d'abord les copies de page
 ### Ne pas lire (2026-12-27)
 | Site | Raison |
 |---|---|
-| weBLEEDfpv (webleedfpv.com), NewBeeDrone (newbeedrone.com), Pyrodrone (pyrodrone.com), Unmanned Tech (www.unmannedtechshop.co.uk) | leur `robots.txt` laisse les pages ouvertes, mais demande aux agents de s'identifier par un moyen que nous n'avons pas (« using the integration's required identity and authentication mechanisms ») |
+| weBLEEDfpv (webleedfpv.com), NewBeeDrone (newbeedrone.com), Pyrodrone (pyrodrone.com), Unmanned Tech (www.unmannedtechshop.co.uk), CNHL (chinahobbyline.com, relu le 2026-12-27) | leur `robots.txt` laisse les pages ouvertes, mais demande aux agents de s'identifier par un moyen que nous n'avons pas (« using the integration's required identity and authentication mechanisms ») |
 
 Chercher leurs pièces chez le fabricant, HobbyRC ou Rotorama. Si une page reste introuvable : règle « carte introuvable » du [BUG-011](tickets/BUG-011-courant-esc-existants.md).
 
