@@ -59,7 +59,9 @@ describe('catalogue livré avec l’appli', () => {
    * Rendement plausible, en g/W : attrape une virgule décalée ou deux colonnes inversées.
    * Exception réservée aux stators de 7 mm, jusqu'à 20 % des gaz : l'hélice de 31 mm pousse alors
    * moins de 4 g, et le courant à vide pèse lourd. BETAFPV imprime 0,69 g/W pour son 0702 36000KV à 20 %.
+   * À l'inverse, une hélice de 7 pouces à bas régime dépasse 6 g/W : T-Motor imprime 7,39 pour son F90 1300KV à 30 % (041-15).
    */
+  const maximumGParW = (diametre_po: number, gaz_pct: number) => (diametre_po >= 6.8 && gaz_pct <= 40 ? 8 : 6);
   const minimumGParW = (taille: string | undefined, gaz_pct: number) =>
     taille?.startsWith('07') && gaz_pct <= 20 ? 0.6 : 1;
 
@@ -67,18 +69,19 @@ describe('catalogue livré avec l’appli', () => {
     const { pieces } = schemaFichierCatalogue.parse(FICHIERS_CATALOGUE.moteur);
     const mesures = pieces.flatMap((p) =>
       p.categorie === 'moteur'
-        ? (p.caracteristiques.poussee ?? []).flatMap(({ s, tension_v = 4 * s, points }) =>
+        ? (p.caracteristiques.poussee ?? []).flatMap(({ helice, s, tension_v = 4 * s, points }) =>
             points.map((m) => ({
               id: p.id,
               gaz_pct: m.gaz_pct,
               g_par_w: m.poussee_g / (m.courant_a * tension_v),
               minimum: minimumGParW(p.caracteristiques.taille, m.gaz_pct),
+              maximum: maximumGParW(helice.diametre_po, m.gaz_pct),
             })),
           )
         : [],
     );
     expect(mesures.length).toBeGreaterThan(0);
-    expect(mesures.filter(({ g_par_w, minimum }) => g_par_w < minimum || g_par_w > 6)).toEqual([]);
+    expect(mesures.filter(({ g_par_w, minimum, maximum }) => g_par_w < minimum || g_par_w > maximum)).toEqual([]);
   });
 
   // Sans le code, le pilote ne saurait pas pourquoi le courant manque et recopierait le chiffre de la page.

@@ -14,7 +14,7 @@ Règles de la passe « revue + QA » :
 | Installer | `npm ci` |
 | Tout vérifier | `npm run verifier` (types + lint + tests + expo-doctor ; demande le réseau pour expo-doctor) |
 | Tests seuls | `npm test` ; un fichier : `npx jest chemin/du/test` |
-| Couverture | `npm run test:couverture` (seuil 95 % des lignes sur `src/domaine`) |
+| Couverture | `npm run test:couverture` (seuil 95 % des lignes sur `src/domaine`). En CI, les tests passent en 4 parties et le même seuil est contrôlé sur leur couverture réunie : `docs/architecture.md` §15 |
 | Versions conformes au SDK | `npx expo install --check` |
 | Construction | `npx expo export --platform android --platform ios --output-dir dist-verif`, puis supprimer `dist-verif` |
 | Licences | même export avec `--source-maps external --dump-assetmap`, puis `npm run licences:verifier` |
@@ -433,6 +433,21 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/domaine/helice-trop-grande.test.ts` | complété : diamètre maximal du 7 pouces, 7,4 |
 | `tests/domaine/helice-petite.test.ts` | complété : seuil du 7 pouces, 4,44 pouces |
 | `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les batteries du vrai catalogue, place dans la liste, état vide des autres catégories |
+
+### Taux de décharge sans « continu » (ticket 064)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-taux-continu-064.test.ts` | règle réécrite à part, sur tout le catalogue : aucune batterie avec un taux n'a de jumelle qui le donne comme maximum (même S, capacité et type, poids à 5 % près), sauf huit pages nommées qui écrivent « continu » ; aucun taux d'une gamme douteuse, sauf la CNHL Pizza 4S 600 ; 25 taux retirés : raison juste dans la remarque, nom sans taux, identifiant inchangé, décharge « non vérifié » et taux demandé avec chaque moteur ; cinq CNHL relues gardées |
+| `tests/ui/taux-continu-064.test.tsx` | build déjà enregistré : batterie gardée, courant « Non vérifié » ; taux entré par le pilote utilisé |
+| `tests/sauvegarde/taux-continu-064-revue.test.ts` | revue : builds avec les 25 batteries sauvegardés puis importés, aucune pièce perdue ; taux entré par le pilote avant le retrait gardé, sauvegarde comprise ; quad construit avant : ancien nom et ancien taux gardés |
+
+### Châssis, hélices et moteurs 7 pouces (ticket 041-15)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/pieces-7-pouces-041-15.test.ts` | 68 pièces : valeurs publiées et rien de plus, réserves, neuf essais T-Motor (tous les points) ; hélices de 7,5 et 8 pouces jamais « ok » en ESC et décharge ; « ok » en hélice, entraxes, ESC et décharge comparés à des règles réécrites à part ; moteurs signalés par le repère KV ; trois quads complets, poids calculés à la main |
+| `src/catalogue/verification.test.ts` | complété : rendement jusqu'à 8 g/W pour une hélice de 7 pouces, à 40 % des gaz au plus |
+| `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les châssis, les hélices et les moteurs du vrai catalogue |
+| `tests/domaine/compatibilite-catalogue.test.ts` | 045 : FC H743 Pro, maximum de S ambigu, tension jamais « ok » |
 
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |

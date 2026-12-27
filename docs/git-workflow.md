@@ -20,7 +20,7 @@
 
 ## PR et fusion dans `develop`
 Tant qu'il n'y a pas de dépôt distant, les PR sont locales : le tech-lead fusionne avec `git merge --no-ff feature/... -m "Fusion PR <ticket> : résumé"` après revue + QA verte écrite dans le ticket et validation du changement visible par le porteur.
-Avec un dépôt distant (GitHub), les 4 conditions s'appliquent : revue + QA verte, CI réellement verte (`gh pr checks N --watch`), changement visible validé par le porteur, accord du porteur. Fusion : `gh pr merge N --merge --subject "Fusion PR #N : résumé"`, puis `git pull --ff-only` sur `develop`.
+Avec un dépôt distant (GitHub), les 4 conditions s'appliquent : revue + QA verte, CI réellement verte (`gh pr checks N --watch` ; 6 vérifications : « Contrôles », « Tests » parties 1 à 4, « Vérifier »), changement visible validé par le porteur, accord du porteur. Fusion : `gh pr merge N --merge --subject "Fusion PR #N : résumé"`, puis `git pull --ff-only` sur `develop`.
 
 ## Actions réservées au porteur (ou avec son accord explicite)
 `git push`, création du dépôt distant, ouverture/fusion de PR distantes, fusion dans `main`, tags, publication.

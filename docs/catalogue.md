@@ -28,7 +28,7 @@ Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire
 |---|---|
 | `id` | `categorie-marque-modele`, minuscules, chiffres et tirets. **Ne change jamais** : les builds y renvoient. |
 | `nom`, `marque` | Nom sans la marque (la recherche porte sur les deux). |
-| `classes` | `7po`, `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, comme les repères KV. |
+| `classes` | `7po`, `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, `7po` de 6,8 à 7,2, comme les repères KV. Un châssis annoncé « 7 à 7,5 pouces » ou « 7,5 pouces » est en `7po`, avec 7,5 en `helice_max_po` (chef de projet, 2026-12-27, 041-15) ; si la page écrit qu'il accepte aussi le 8 pouces, 8. Une hélice de 7 pouces pèse de 4 à 11 g [P] : en dehors, relire la page, c'est peut-être le poids d'un sachet ou d'une paire. |
 | `poids_g` | Obligatoire, pour **une** unité (un moteur, une hélice). Poids non publié : la pièce n'entre pas au catalogue. |
 | `retiree` | `true` pour ne plus proposer une pièce. On ne supprime jamais une pièce livrée. |
 
@@ -80,7 +80,12 @@ Pas de prix : il est saisi par le pilote (D15).
   - C continu publié : le prendre tel quel. S'il s'écarte de plus de 10 % du courant continu publié : champ absent, et le noter.
   - Seulement un maximum bref : champ absent et réserve `decharge_max`.
 - **Taux C annoncé sans « continu »** (« Discharge rate: 95C ») [P] :
-  - **Lipo et LiHV** : saisi, si rien ne le présente comme un maximum (041-7). **Champ absent en cas de doute précis**, par exemple une batterie presque identique qui donne le même chiffre comme maximum (chef de projet, 2026-12-27, 041-16). Dire pourquoi dans la remarque.
+  - **Lipo et LiHV** (PO, 2026-12-27, ticket 064) : saisi, sauf doute précis. **Champ absent** si la page n'écrit pas « continu » et ne donne pas à part une pointe plus haute, **et** si l'un de ces cas est vrai :
+    - **jumelle** : une batterie du catalogue donne le même taux seulement comme maximum, avec même S, même capacité, poids à 5 % près (écart ÷ poids de la plus lourde) et type non contradictoire ;
+    - **même gamme** (marque, gamme, version) et même taux qu'une batterie dont le taux est absent pour un doute précis ; sans nom de gamme, même marque et même taux ;
+    - la page met elle-même le chiffre à distance (« stated », « manufacturer-stated »).
+
+    Dire pourquoi dans la remarque, sans `decharge_max`, et ne pas mettre le taux dans le nom. Vérifier dans les deux sens : une nouvelle batterie « maximum » peut rendre douteux un taux déjà saisi.
   - **Li-ion** : champ absent. La pièce reste au catalogue si son type est écrit, avec « non vérifié » en décharge (même décision). Une plage de croisière conseillée n'est pas un taux.
 - **Hélice de vol 3D** (`profil_3d`, ticket 048) [P] : `true` si la page du fabricant dit que l'hélice est faite pour le vol 3D (elle pousse dans les deux sens). Sinon, pas de champ : `false` est refusé.
   - Ne pas confondre avec une hélice « 3 pales » ou une « D90S » : un « D » ou un « 3 » dans le nom ne suffit pas. Seule exception, décidée par le PO : la Gemfan 513D-3, comme les 353D et 493D, avec une remarque.

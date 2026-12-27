@@ -132,7 +132,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-11 | Règles 2 à 3 pouces | 040, 013 (filtre) |
 | 041-12, 041-13 | Données 2 à 3 pouces | 041-11, 041-9, 041-10 |
 | 041-14 | Règles 7 pouces, dont Li-ion | 040, 013 (filtre), avis de l'architecte |
-| 041-15 | Données 7 pouces | 041-14, 041-12, 041-13 |
+| 041-15 | Données 7 pouces : 21 châssis, 17 hélices, 30 moteurs ; **revue + QA verte** (2026-12-27) | 041-14, 041-12, 041-13, 041-16 |
 | 041-16 | Batteries longue distance : 28 ajoutées, dont 12 Li-ion, et taille « 7 pouces » du filtre ; **revue + QA verte** (2026-12-27), deux taux à trancher | 041-14 |
 | 050 | Hélices des essais et moteurs à fil court | 041-6, 041-8, 041-9, 041-13 |
 

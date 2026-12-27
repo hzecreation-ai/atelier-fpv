@@ -22,7 +22,7 @@ const { cal, build: textes } = fr;
 const VYRO = 'moteur-iflight-vyro-2006-2500kv'; // 3,5 pouces, 44,44 A annoncés, aucun essai
 const COMMUN: Partial<Record<Role, string>> = {
   helice: 'helice-gemfan-hurricane-mck-51466-3', fc: 'fc-speedybee-f405-v4-30x30', esc: 'esc-speedybee-bls-55a-30x30',
-  batterie: 'batterie-tattu-r-line-v5-4s-1300-150c',
+  batterie: 'batterie-cnhl-black-v2-4s-1500-130c',
 };
 const RISQUES = {
   esc: 'et demande peut-être plus de courant que le chiffre annoncé. Le moteur peut aussi trop chauffer.',
