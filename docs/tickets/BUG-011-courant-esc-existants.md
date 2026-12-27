@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
 - Gravité : à confirmer en fin de relecture ; 16 courants ne suivaient pas la règle (2 ESC, 14 cartes). Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : **ouvert** ; **revue + QA verte** (2026-12-27) pour les deux parties, livrées avec le [066](066-courant-esc-annonce.md). **Le ticket reste ouvert : 10 cartes à relire** (weBLEEDfpv 7, NewBeeDrone 3), avant le prochain lot d'ESC ou de cartes tout-en-un (041-5) et au plus tard avant la publication publique. **Non vérifié sur appareil**
+- Statut : **deux parties fusionnées dans `develop`** avec le 066 (2026-12-27), revue + QA verte ; **ouvert pour 10 cartes** (weBLEEDfpv 7, NewBeeDrone 3), à chercher ailleurs avant la publication — **Non vérifié sur appareil**
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -251,3 +251,6 @@ Reste à relire après cela : **10 cartes** (weBLEEDfpv 7, NewBeeDrone 3).
 - **Argus Eco 60A** : les deux poids sont notés dans sa remarque, d'après la fiche [041-1](041-1-esc.md) ; poids inchangé.
 - Alertes, contre-épreuves et tests : fiche 066. Aucune alerte perdue pour les 16 pièces.
 - **Limite** : notices PDF et autres images non lues. Un retrait peut être trop prudent, jamais dangereux.
+
+## Décisions après la revue (chef de projet, 2026-12-27)
+- F405 AIO V2 et Argus Eco 60A : voir la fiche 066.

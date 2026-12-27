@@ -3,7 +3,7 @@
 - Taille : S (peu de code, 22 pièces à compléter) — Écran : oui (deux textes d'alerte) — US : CAL-5, CAT-1
 - Dépend de : les deux premières parties du [BUG-011](BUG-011-courant-esc-existants.md), **à fusionner avec elles** : seules, elles feraient perdre des alertes justifiées. Même forme que le [065](065-taux-maximum-batteries.md).
 - Branche : `feature/066-courant-esc-annonce`
-- Statut : **revue + QA verte** (2026-12-27), à fusionner avec le BUG-011 — **Avant la publication publique.** — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-27), revue + QA verte, **fusionné dans `develop`** avec les deux parties du BUG-011 — **Non vérifié sur appareil**
 
 ## But
 Sans courant prouvé continu et par moteur, le contrôle de l'ESC est « non vérifié », même quand le chiffre annoncé ne suffit déjà pas. Exemple : TAKER F722 AIO 35A avec un moteur à 35,08 A. L'alerte rouge doit revenir. Ce chiffre ne sert **qu'à alerter** : jamais de « ok » ni de niveau moins sévère grâce à lui.
@@ -255,3 +255,7 @@ Ces nombres comptent un montage par S, ceux de la réalisation un par batterie :
 ### À trancher, non bloquant
 1. **F405 AIO V2, 35 et 40 A ou 40 et 45 A ?** La ligne « Peak Current » écrit aussi « continuous ». Proposition : garder 35 et 40, car la ligne est titrée comme une pointe ; au pire l'alerte est trop sévère, jamais trop douce.
 2. **Argus Eco 60A** : deux poids chez le fabricant, 15,7 et 13,5 g, notés dans la remarque. La règle de `docs/catalogue.md` demande en plus une réserve, ou `retiree` si rien ne tranche. Proposition : garder 15,7 g, le plus prudent, avec `poids_approche`.
+
+## Décisions après la revue (chef de projet, 2026-12-27)
+- 35 et 40 A gardés pour les F405 AIO V2 : la ligne à 40 et 45 A est titrée « Peak Current ».
+- Argus Eco 60A : 15,7 g, poids de sa propre page et le plus lourd, avec `poids_approche`.
