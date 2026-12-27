@@ -107,11 +107,16 @@ Tout le catalogue, ancien et nouveau code côte à côte, réponses comparées e
 | 3,5 pouces, premiers essais | 0 | 0 | 326 | 0 | 212 | 0 |
 | **Total** | 34 | **240 581** | 2 320 838 | **10 036** | 533 214 | **2 164** |
 
+| **Avec les données finales du 041-18** (réponses 1 et 6) | | | | | | |
+| 65, 75 mm, 3,5 et 5 pouces | 30 | comme ci-dessus | comme ci-dessus | comme ci-dessus | comme ci-dessus | comme ci-dessus |
+| 3 pouces, premiers essais | 4 | 38 268 | 69 141 | 1 494 | 12 996 | 200 |
+| **Total** | 34 | **238 319** | 2 320 662 | **9 650** | 533 125 | **2 134** |
+
 - **Au-dessus de la limite : zéro « ok » sur la fiche**, aux deux contrôles. **Jusqu'à la limite : aucune réponse ne change**, texte compris.
 - Seuls changements de niveau : « ok » → « non vérifié », et « non vérifié » → orange à la décharge. Aucun rouge ajouté ni perdu, aucun orange perdu, aucun nouvel « ok ».
 - Moteurs sans essai et moteurs annoncés 5 pouces : aucun changement.
 - Gemfan 1609-4 : **574** « ok » ESC perdus sur sept moteurs de 65 mm, le compte prévu.
-- Unités et second tableau du 041-18 : les 5 246 « ok » (4 294 ESC, 952 décharge) disparaissent tous ; les 225 et 910 du premier tableau restent.
+- Unités et second tableau du 041-18 : les 5 246 « ok » (4 294 ESC, 952 décharge) disparaissent tous ; les 225 et 910 du premier tableau restent. Après les réponses 1 et 6 : 4 723 « ok » auraient été créés, tous refusés ; 208 et 896 restent dans le premier tableau.
 
 ### Cas où revenir vers le PO
 **Aucun** : pas d'« ok » perdu avec une taille annoncée commune, avec une hélice au plus aussi grande qu'un essai retenu, ni avec un moteur annoncé 5 pouces.

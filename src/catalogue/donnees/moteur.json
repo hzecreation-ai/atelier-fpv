@@ -6565,6 +6565,24 @@
             ]
           },
           {
+            "helice": { "diametre_po": 1.98, "pas_po": 2, "pales": 4 },
+            "s": 3,
+            "tension_v": 12.51,
+            "points": [
+              { "gaz_pct": 50, "poussee_g": 67.86, "courant_a": 3.36 },
+              { "gaz_pct": 55, "poussee_g": 78.57, "courant_a": 3.94 },
+              { "gaz_pct": 60, "poussee_g": 87.95, "courant_a": 4.54 },
+              { "gaz_pct": 65, "poussee_g": 101.04, "courant_a": 5.18 },
+              { "gaz_pct": 70, "poussee_g": 113.09, "courant_a": 5.81 },
+              { "gaz_pct": 75, "poussee_g": 126.72, "courant_a": 6.48 },
+              { "gaz_pct": 80, "poussee_g": 140.76, "courant_a": 7.21 },
+              { "gaz_pct": 85, "poussee_g": 155.92, "courant_a": 8.05 },
+              { "gaz_pct": 90, "poussee_g": 168.19, "courant_a": 8.92 },
+              { "gaz_pct": 95, "poussee_g": 181.88, "courant_a": 9.84 },
+              { "gaz_pct": 100, "poussee_g": 192.57, "courant_a": 10.85 }
+            ]
+          },
+          {
             "helice": { "diametre_po": 2.5, "pas_po": 3, "pales": 3 },
             "s": 2,
             "tension_v": 8.38,
@@ -6611,7 +6629,7 @@
           "https://www.gfprops.com/products/gemfan-d63-3-2-5-cinewhoop-props.html",
           "https://www.gfprops.com/products/gemfan-3018-2-toothpick-props.html"
         ],
-        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. « GF 2020-4 » : Gemfan D51 2020-4 ; son essai en 3S attend le PO. « GFD 63-3 » : Gemfan D63-3. « G 3018-2 » rapprochée de la Gemfan 3018-2. tension_v : tension relevée au point 100 %.",
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. « GF 2020-4 » : Gemfan D51 2020-4. « GFD 63-3 » : Gemfan D63-3. « G 3018-2 » rapprochée de la Gemfan 3018-2. tension_v : tension relevée au point 100 %.",
         "reserves": ["helice_rapprochee", "courant_bref"],
         "verifie_le": "2026-12-27"
       }
@@ -6647,24 +6665,6 @@
               { "gaz_pct": 95, "poussee_g": 148.95, "courant_a": 5.13 },
               { "gaz_pct": 100, "poussee_g": 156.57, "courant_a": 5.63 }
             ]
-          },
-          {
-            "helice": { "diametre_po": 3, "pas_po": 2, "pales": 3 },
-            "s": 3,
-            "tension_v": 12.09,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 67.14, "courant_a": 1.5 },
-              { "gaz_pct": 55, "poussee_g": 77.63, "courant_a": 1.87 },
-              { "gaz_pct": 60, "poussee_g": 87.87, "courant_a": 2.26 },
-              { "gaz_pct": 65, "poussee_g": 96.45, "courant_a": 2.62 },
-              { "gaz_pct": 70, "poussee_g": 108.87, "courant_a": 3.04 },
-              { "gaz_pct": 75, "poussee_g": 120.29, "courant_a": 3.47 },
-              { "gaz_pct": 80, "poussee_g": 132.24, "courant_a": 3.92 },
-              { "gaz_pct": 85, "poussee_g": 143.5, "courant_a": 4.41 },
-              { "gaz_pct": 90, "poussee_g": 155.09, "courant_a": 4.97 },
-              { "gaz_pct": 95, "poussee_g": 164.96, "courant_a": 5.48 },
-              { "gaz_pct": 100, "poussee_g": 171.75, "courant_a": 5.96 }
-            ]
           }
         ]
       },
@@ -6672,10 +6672,9 @@
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1204-fpv-motor.html",
         "urls_complementaires": [
-          "https://www.gfprops.com/products/gemfan-flash-2540-3.html",
-          "https://www.hqprop.com/hq-durable-prop-t3x2x3-2cw2ccw-poly-carbonate--p0365.html"
+          "https://www.gfprops.com/products/gemfan-flash-2540-3.html"
         ],
-        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. « GF 2540 » rapprochée de la Gemfan Flash 2540-3, « HQ 3020 » de la HQProp Durable T3x2x3 : nombre de pales non écrit. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
+        "remarque": "Poids avec câble. Courant maximal annoncé pour 60 s. « GF 2540 » rapprochée de la Gemfan Flash 2540-3 : nombre de pales non écrit. « HQ 3020 » : essai non saisi, HQProp a deux hélices de 3 x 2, à 2 et à 3 pales. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
         "reserves": ["helice_rapprochee", "courant_bref"],
         "verifie_le": "2026-12-27"
       }
@@ -6710,24 +6709,6 @@
               { "gaz_pct": 95, "poussee_g": 145.26, "courant_a": 6.19 },
               { "gaz_pct": 100, "poussee_g": 153.53, "courant_a": 6.9 }
             ]
-          },
-          {
-            "helice": { "diametre_po": 3, "pas_po": 2, "pales": 3 },
-            "s": 2,
-            "tension_v": 8.26,
-            "points": [
-              { "gaz_pct": 50, "poussee_g": 55.05, "courant_a": 1.81 },
-              { "gaz_pct": 55, "poussee_g": 66.52, "courant_a": 2.24 },
-              { "gaz_pct": 60, "poussee_g": 78.97, "courant_a": 2.72 },
-              { "gaz_pct": 65, "poussee_g": 87.38, "courant_a": 3.13 },
-              { "gaz_pct": 70, "poussee_g": 98.06, "courant_a": 3.61 },
-              { "gaz_pct": 75, "poussee_g": 108.1, "courant_a": 4.08 },
-              { "gaz_pct": 80, "poussee_g": 117.36, "courant_a": 4.58 },
-              { "gaz_pct": 85, "poussee_g": 125.46, "courant_a": 5.1 },
-              { "gaz_pct": 90, "poussee_g": 137.03, "courant_a": 5.71 },
-              { "gaz_pct": 95, "poussee_g": 147.59, "courant_a": 6.34 },
-              { "gaz_pct": 100, "poussee_g": 156.34, "courant_a": 7.04 }
-            ]
           }
         ]
       },
@@ -6735,10 +6716,9 @@
         "type": "fabricant",
         "url": "https://www.ligpower.com/product/f1204-fpv-motor.html",
         "urls_complementaires": [
-          "https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html",
-          "https://www.hqprop.com/hq-durable-prop-t3x2x3-2cw2ccw-poly-carbonate--p0365.html"
+          "https://www.gfprops.com/products/gemfan-3016-3-toothpick-props.html"
         ],
-        "remarque": "Poids avec câble. Courant maximal non saisi : 7 A annoncés, 7,04 A à l'essai. « GF 3016 » rapprochée de la Gemfan 3016-3, « HQ 3020 » de la HQProp Durable T3x2x3 : nombre de pales non écrit. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
+        "remarque": "Poids avec câble. Courant maximal non saisi : 7 A annoncés, 7,04 A à l'essai « HQ 3020 ». « GF 3016 » rapprochée de la Gemfan 3016-3 : nombre de pales non écrit. « HQ 3020 » : essai non saisi, HQProp a deux hélices de 3 x 2, à 2 et à 3 pales. tension_v : tension relevée au point 100 %. Entraxe absent : plan publié seulement en image.",
         "reserves": ["helice_rapprochee"],
         "verifie_le": "2026-12-27"
       }

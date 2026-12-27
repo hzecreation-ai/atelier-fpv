@@ -29,10 +29,11 @@ type Ligne = [number, string, number, number, number, number];
 const SAISIS: [string, Ligne[]][] = [
   ['f1203-7000kv', [
     [2, '2.05x2.3x3', 11, 8.39, 797.12, 47.32], [3, '2.05x2.3x3', 11, 12.55, 1211.55, 72.44], [2, '1.98x2x4', 11, 8.35, 879.05, 50.02],
+    [3, '1.98x2x4', 11, 12.51, 1414.55, 74.18],
     [2, '2.5x3x3', 11, 8.38, 1111.92, 72.05], [2, '3x1.6x2', 11, 8.34, 1274.51, 57.05],
   ]],
-  ['f1204-6500kv', [[2, '3x1.5x3', 11, 8.27, 1167.93, 44.68], [2, '3x2x3', 11, 8.26, 1177.86, 46.36]]],
-  ['f1204-5000kv', [[3, '2.5x2.4x3', 11, 12.09, 1195.74, 36.92], [3, '3x2x3', 11, 12.09, 1325.79, 39.5]]],
+  ['f1204-6500kv', [[2, '3x1.5x3', 11, 8.27, 1167.93, 44.68]]],
+  ['f1204-5000kv', [[3, '2.5x2.4x3', 11, 12.09, 1195.74, 36.92]]],
   ['f1303-5000kv', [[3, '3x1.8x3', 11, 11.7, 1346, 48.46], [3, '2.5x2.4x3', 11, 11.7, 1203.75, 47.3]]],
   ['dyh1408-3988kv', [[4, '2.8x2.8x3', 9, 16.4, 2231, 60.9]]],
   ['f1404-3800kv', [[4, '3x1.5x3', 11, 15.76, 2797.79, 110.9]]],
@@ -83,15 +84,16 @@ describe('essais lus mais refusés, à ne pas remettre sans décision', () => {
   it('DYH1408 : point à 90 %, dont le rendement imprimé ne correspond pas à la poussée', () => {
     expect(essais('dyh1408-3988kv')[0]!.points.map((p) => p.gaz_pct)).toEqual([10, 20, 30, 40, 50, 60, 70, 80, 100]);
   });
-  it('F1203 : la 2020-4 en 3S attend le PO (garde du BUG-022)', () => {
-    expect(essais('f1203-7000kv').filter((e) => e.helice.diametre_po < 2).map((e) => e.s)).toEqual([2]);
+  it.each(['f1204-5000kv', 'f1204-6500kv'])('%s : « HQ 3020 », T3x2 ou T3x2x3, nombre de pales non écrit', (nom) => {
+    expect(essais(nom).map((e) => nomHelice(e.helice)).filter((h) => h.startsWith('3x2x'))).toEqual([]);
   });
 });
 
 /**
- * Règle du BUG-007 réécrite à part : courant qu'un « ok » doit couvrir. Essai exact, sinon la fiche si un essai égale ou
+ * Règles du BUG-007 et du BUG-039 réécrites à part : courant qu'un « ok » doit couvrir. Essai exact, sinon la fiche si un essai égale ou
  * dépasse l'hélice, sinon aussi l'essai le plus fort au S du build ou plus, corrigé des dimensions qui le dépassent.
- * Sous 2 pouces, un pas inconnu compte pour le plafond de son effet (BUG-022).
+ * Sous 2 pouces, un pas inconnu compte pour le plafond de son effet (BUG-022). Au-dessus de 3,1 pouces (3,7 pour un
+ * moteur annoncé 3,5 pouces) et du plus grand essai retenu, aucun courant ne suffit (BUG-039).
  */
 function besoin_a(m: PieceCatalogueDe<'moteur'>, h: { diametre_po?: number; pas_po?: number; pales?: number }, s: number): number {
   const { poussee = [], courant_max_a: fiche } = m.caracteristiques;
@@ -102,6 +104,7 @@ function besoin_a(m: PieceCatalogueDe<'moteur'>, h: { diametre_po?: number; pas_
   const pas = h.pas_po ?? (d && d < COURANT_PRUDENT.petite_helice_sous_po ? Infinity : undefined);
   if (fiche === undefined || !d || !pas || !pales) return Infinity;
   const auDessus = lus.filter((e) => e.s >= s);
+  if (d > Math.max(m.classes.includes('3.5po') ? 3.7 : 3.1, ...auDessus.map((e) => e.h.diametre_po))) return Infinity;
   if (auDessus.some((e) => e.h.diametre_po >= d && e.h.pas_po >= pas && e.h.pales >= pales)) return Math.max(fiche, ...lus.filter((e) => e.s <= s).map((e) => e.a));
   const fort = auDessus.sort((x, y) => y.a / y.s - x.a / x.s)[0];
   if (!fort) return Infinity;

@@ -187,12 +187,7 @@ const monter = (moteur: object, helice: object, s: number, { esc_a = 1e6, capaci
 }) as unknown as BuildResolu;
 
 describe('moteur avec essai (BUG-039) : exemples du PO', () => {
-  const moteurDe = (id: string) => {
-    const moteur = deCategorie('moteur').find((m) => m.id === `moteur-${id}`)!;
-    // L'essai « HQ 3020 » des F1204 est à retirer du catalogue (PO, 041-18, réponse 6).
-    const poussee = id.includes('f1204') ? moteur.caracteristiques.poussee!.filter((e) => e.helice.diametre_po < 3) : moteur.caracteristiques.poussee;
-    return { ...moteur, caracteristiques: { ...moteur.caracteristiques, poussee } };
-  };
+  const moteurDe = (id: string) => deCategorie('moteur').find((m) => m.id === `moteur-${id}`)!;
   const heliceDe = (id: string) => deCategorie('helice').find((h) => h.id === `helice-${id}`)!;
   const [F1204, F1303, DYH1408, C224] = ['t-motor-f1204-5000kv', 't-motor-f1303-5000kv', 't-motor-dyh1408-3988kv', 'axisflying-c224-1900kv'];
   const [T5X2, T35X2, HQ3X3] = ['hqprop-durable-t5x2x3', 'hqprop-durable-t3-5x2x3', 'hqprop-3x3x3'];
