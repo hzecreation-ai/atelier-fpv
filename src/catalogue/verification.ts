@@ -40,6 +40,7 @@ const CHAMPS: Readonly<Record<string, Bornes>> = {
   kv: [500, 45000],
   courant_max_a: [1, 90],
   courant_continu_a: [3, 120],
+  courant_annonce_a: [3, 120],
   s: [1, 8],
   s_min: [1, 8],
   s_max: [1, 8],
@@ -237,6 +238,16 @@ function problemesTauxMax(piece: PieceCatalogue): string[] {
   ];
 }
 
+/**
+ * `courant_annonce_a` remplace un courant continu par moteur non prouvé (ticket 066). La réserve exigée demande déjà un ESC,
+ * seul ou intégré, sans `courant_continu_a`.
+ */
+function problemesCourantAnnonce({ caracteristiques, source: { reserves = [] } }: PieceCatalogue): string[] {
+  return 'courant_annonce_a' in caracteristiques && !reserves.includes('courant_esc_ambigu')
+    ? ['courant_annonce_a demande la réserve courant_esc_ambigu']
+    : [];
+}
+
 function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   const problemes = valeursImplausibles(piece.categorie, piece.caracteristiques, '');
   const roles = piece.categorie === 'fc' ? piece.caracteristiques.roles_integres : undefined;
@@ -244,7 +255,8 @@ function verifierPiece(piece: PieceCatalogue, aujourdhui: string): string[] {
   if (horsBornes(piece.poids_g, poids)) {
     problemes.push(`poids_g = ${piece.poids_g} hors de [${poids.join(' ; ')}]`);
   }
-  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece), ...problemesType(piece), ...problemesTauxMax(piece));
+  problemes.push(...problemesEntraxes(piece), ...problemesReserves(piece), ...problemesType(piece));
+  problemes.push(...problemesTauxMax(piece), ...problemesCourantAnnonce(piece));
   if (piece.source.verifie_le > aujourdhui) {
     problemes.push(`verifie_le = ${piece.source.verifie_le} est dans le futur`);
   }

@@ -126,6 +126,11 @@ export const schemasCaracteristiques = {
     .strictObject({
       /** Courant continu PAR MOTEUR, jamais le courant de pointe (besoins §12, H3). */
       courant_continu_a: nombrePositif.optional(),
+      /**
+       * Courant annoncé le plus haut, hors pointe, quand le courant continu par moteur n'est pas prouvé (ticket 066) : sert
+       * seulement à alerter. Aucune règle avec `courant_continu_a` ici : un pilote qui le corrige a les deux.
+       */
+      courant_annonce_a: nombrePositif.optional(),
       ...plageS,
       ...fixation,
     })
@@ -138,6 +143,8 @@ export const schemasCaracteristiques = {
       roles_integres: rolesIntegres(['esc', 'vtx', 'recepteur']).optional(),
       /** Courant continu PAR MOTEUR de l'ESC intégré (contrôle 4). */
       courant_continu_a: nombrePositif.optional(),
+      /** Même champ que pour un ESC seul (ticket 066) ; règles du catalogue : `verification.ts`. */
+      courant_annonce_a: nombrePositif.optional(),
     })
     .refine(plagesOrdonnees, { message: PLAGE_INVERSEE })
     .refine((c) => c.courant_continu_a === undefined || c.roles_integres?.includes('esc'), {

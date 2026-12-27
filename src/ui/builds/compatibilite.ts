@@ -87,6 +87,8 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.esc.ok': ENTIER,
   'cal.esc.orange': ENTIER,
   'cal.esc.rouge': 2,
+  'cal.esc.orange_annonce': ENTIER,
+  'cal.esc.rouge_annonce': 3, // constat, comparaison, risque (066)
   'cal.esc.source_fiche': ENTIER,
   'cal.esc.source_fiche_sans_taille': ENTIER,
   'cal.esc.source_partielle': ENTIER,

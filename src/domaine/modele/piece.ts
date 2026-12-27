@@ -90,6 +90,8 @@ export type CaracteristiquesHelice = Partial<DimensionsHelice> & ProfilHelice;
 export interface CaracteristiquesEsc extends PlageS, Fixation {
   /** Courant continu par moteur, jamais le courant de pointe (besoins §12, H3). */
   courant_continu_a?: number;
+  /** Courant annoncé, sans preuve qu'il soit continu et par moteur (ticket 066) : jamais de « ok » grâce à lui. */
+  courant_annonce_a?: number;
 }
 
 /** Rôles qu'une carte contenant un FC peut assurer en plus du sien (carte tout-en-un, ADR 0011). */
@@ -103,6 +105,8 @@ export interface CaracteristiquesFc extends PlageS, Fixation {
   roles_integres?: readonly RoleIntegrableFc[];
   /** Courant continu par moteur de l'ESC intégré ; seulement si `roles_integres` contient `esc`. */
   courant_continu_a?: number;
+  /** Même sens que pour un ESC seul (ticket 066). */
+  courant_annonce_a?: number;
 }
 
 export interface CaracteristiquesBatterie {

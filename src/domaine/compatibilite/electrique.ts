@@ -130,9 +130,28 @@ function refuserOk(
   return convient(courant_a) ? undefined : refus(textes.helice);
 }
 
+/**
+ * Sans courant continu par moteur prouvé, le courant annoncé ne sert qu'à alerter (ticket 066) : pris au plus favorable,
+ * s'il ne suffit pas, le vrai non plus. Tout autre résultat reste « non vérifié », et le courant continu est toujours demandé.
+ */
 function comparerEsc(build: BuildResolu): Verdict {
   const esc = pieceQuiAssure(build, 'esc');
-  const esc_a = esc?.caracteristiques?.courant_continu_a;
+  const { courant_continu_a, courant_annonce_a } = esc?.caracteristiques ?? {};
+  if (!estPositif(courant_continu_a) && estPositif(courant_annonce_a)) {
+    const auMieux = comparerCourantEsc(build, courant_annonce_a);
+    if (auMieux.niveau === 'rouge' || auMieux.niveau === 'orange') {
+      return {
+        ...auMieux,
+        message: message(`cal.esc.${auMieux.niveau}_annonce`, auMieux.message.parametres),
+        manquants: [manquant('esc', esc, 'courant_continu_a')],
+      };
+    }
+  }
+  return comparerCourantEsc(build, courant_continu_a);
+}
+
+function comparerCourantEsc(build: BuildResolu, esc_a: number | undefined): Verdict {
+  const esc = pieceQuiAssure(build, 'esc');
   const courant = courantMaxMoteur(build);
 
   if (!estPositif(esc_a) || !courant) {
