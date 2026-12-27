@@ -129,6 +129,7 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.decharge.proche': ENTIER, // sécurité de la batterie : jamais repliée (062)
   'cal.decharge.insuffisante': ENTIER, // sécurité de la batterie : jamais repliée
   'cal.decharge.insuffisante_li_ion': ENTIER, // idem (041-14b)
+  'cal.decharge.taux_max': ENTIER, // idem : dit que l'écart est peut-être plus grand (065)
   'cal.decharge.non_verifie': 1,
   'cal.decharge.non_verifie_helice': 1,
   'cal.decharge.non_verifie_helice_grande': 2, // sécurité de la batterie : le risque reste visible

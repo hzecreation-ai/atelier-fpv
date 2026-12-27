@@ -406,7 +406,10 @@ describe('réserves (ADR 0005)', () => {
     ['esc', ['poids_avec_dissipateur', 'piece_arretee'], {}],
     ['fc', ['courant_esc_ambigu'], { roles_integres: ['esc'] }],
     ['esc', ['courant_esc_ambigu', 'poids_avec_dissipateur'], {}],
-    ['batterie', ['decharge_max'], { s: 4 }],
+    ['batterie', ['decharge_max'], { s: 4, c_max: 150 }],
+    ['batterie', ['decharge_non_confirmee', 'poids_a_20g'], { c_max: 17.5 }],
+    ['batterie', ['decharge_max'], { c_max: 1 }],
+    ['batterie', ['decharge_max'], { c_max: 250 }],
     ['camera', ['vtx_walksnail'], {}],
     ['chassis', ['montage_croix', 'poids_sans_nacelle', 'poids_a_10g'], {}],
   ])('accepte sur « %s » : %j', (categorie, reserves, caracteristiques) => {
@@ -445,7 +448,14 @@ describe('réserves (ADR 0005)', () => {
       { roles_integres: ['esc'], courant_continu_a: 12 },
       'demande un ESC, seul ou intégré, sans courant_continu_a',
     ],
-    ['batterie', ['decharge_max'], { c: 150 }, "demande l'absence de c"],
+    ['batterie', ['decharge_max'], { c: 150 }, 'demande c_max, sans c'],
+    ['batterie', ['decharge_max'], {}, 'demande c_max, sans c'],
+    ['batterie', ['decharge_non_confirmee'], {}, 'demande c_max, sans c'],
+    ['batterie', ['poids_a_20g'], { c_max: 150 }, 'c_max demande la réserve'],
+    ['batterie', ['decharge_max', 'decharge_non_confirmee'], { c_max: 150 }, 'réserves contraires'],
+    ['batterie', ['decharge_max'], { c_max: 0.9 }, 'c_max = 0.9 hors de'],
+    ['batterie', ['decharge_max'], { c_max: 251 }, 'c_max = 251 hors de'],
+    ['moteur', ['decharge_non_confirmee'], {}, 'impossible pour la catégorie moteur'],
     ['moteur', ['decharge_max'], {}, 'impossible pour la catégorie moteur'],
     ['vtx', ['vtx_walksnail'], {}, 'impossible pour la catégorie vtx'],
     ['fc', ['montage_croix'], {}, 'impossible pour la catégorie fc'],
@@ -460,6 +470,11 @@ describe('réserves (ADR 0005)', () => {
   ])('refuse sur « %s » : %j avec %j', (categorie, reserves, caracteristiques, attendu) => {
     expect(verifier(categorie, reserves, caracteristiques)).toEqual([expect.stringContaining(attendu)]);
   });
+});
+
+it.each([[['decharge_max']], [['decharge_non_confirmee']], [undefined]])('batterie avec c et c_max, réserves %j : refusée (065)', (reserves) => {
+  const piece = pieceMinimale('batterie', { caracteristiques: { c: 100, c_max: 150 }, source: { type: 'mesure_porteur', verifie_le: '2026-12-01', reserves } });
+  expect(verifierCatalogue({ ...VIDE, batterie: fichierFictif([piece]) }, AUJOURDHUI)).toContain("batterie-minimal : c_max demande l'absence de c");
 });
 
 describe('avertissementsCatalogue', () => {

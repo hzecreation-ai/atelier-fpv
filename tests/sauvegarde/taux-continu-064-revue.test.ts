@@ -24,6 +24,7 @@ const AVANT = creerCatalogue(
       if (taux === undefined) continue;
       piece.nom += ` ${taux}C`;
       piece.caracteristiques.c = Number(taux);
+      delete piece.caracteristiques.c_max; // ajouté ensuite (065)
     }
     return fichier;
   }),
@@ -60,13 +61,18 @@ async function creerBuild(depots: Depots, batterie: string) {
   return id;
 }
 
-it('les 25 batteries : build sauvegardé puis importé, aucune pièce perdue, décharge « non vérifié »', async () => {
+it('les 25 batteries : build sauvegardé puis importé, aucune pièce perdue, décharge jamais « ok »', async () => {
   expect(RETIREES).toHaveLength(25);
   const { depots } = await creerDepotsDeTest();
   const builds: [string, string][] = [];
   for (const { id } of RETIREES) builds.push([await creerBuild(depots, id), id]);
   const cible = await transferer(depots);
-  for (const [build, id] of builds) expect(await decharge(cible, build)).toEqual({ id, introuvables: [], niveau: 'non_verifie' });
+  // 140,32 A demandés : orange si même le taux maximal n'en donne pas 80 % (065).
+  for (const [build, id] of builds) {
+    const { capacite_mah, c_max } = chargerCatalogue().pieceParId(id)!.caracteristiques as { capacite_mah: number; c_max: number };
+    const niveau = (capacite_mah * c_max) / 1000 < 0.8 * 140.32 ? 'orange' : 'non_verifie';
+    expect(await decharge(cible, build)).toEqual({ id, introuvables: [], niveau });
+  }
 });
 
 it('taux entré par le pilote avant le retrait, différent de celui du catalogue : gardé, sauvegardé et utilisé', async () => {

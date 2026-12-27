@@ -149,6 +149,11 @@ export const schemasCaracteristiques = {
     capacite_mah: nombrePositif.optional(),
     /** Taux de décharge continu annoncé (contrôle 8). */
     c: nombrePositif.optional(),
+    /**
+     * Taux le plus haut publié, quand aucun taux continu sûr n'est connu (ticket 065) : sert seulement à alerter.
+     * Aucune règle avec `c` ici : un pilote qui corrige `c` a les deux. Règle du catalogue : `verification.ts`.
+     */
+    c_max: nombrePositif.optional(),
     /** Type écrit par le fabricant ; absent s'il ne l'écrit pas, jamais déduit (ticket 041-14b). */
     chimie: z.enum(CHIMIES_BATTERIE).optional(),
   }),
@@ -204,6 +209,7 @@ export const CODES_RESERVE = [
   'entraxe_avec_support',
   'courant_esc_ambigu',
   'decharge_max',
+  'decharge_non_confirmee',
   'vtx_walksnail',
   'montage_croix',
   'piece_arretee',

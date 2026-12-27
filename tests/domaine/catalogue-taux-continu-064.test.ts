@@ -97,7 +97,7 @@ it('taux retiré : ni dans le nom, ni réserve « maximum » ; l’identifiant, 
   }
 });
 
-it('taux retiré : décharge « non vérifié » et taux demandé, avec chaque moteur du catalogue, même très peu gourmand', () => {
+it('taux retiré : décharge jamais « ok » et taux demandé, avec chaque moteur du catalogue, même très peu gourmand', () => {
   const moteurs = pieces.filter((p) => p.categorie === 'moteur');
   const helice = chargerCatalogue().pieceParId('helice-gemfan-hurricane-51433-3')!;
   const sobre = { ...moteurs[0]!, id: 'sobre', caracteristiques: { courant_max_a: 1 } };
@@ -106,7 +106,9 @@ it('taux retiré : décharge « non vérifié » et taux demandé, avec chaque m
     for (const moteur of [sobre, ...moteurs]) {
       const lignes = [moteur, helice, batterie].map((piece) => ({ role: piece.categorie, quantite: 1, piece }) as LigneBuild);
       const { niveau, manquants } = controlerDecharge({ id: 'b', nom: 'b', lignes });
-      expect([nom, moteur.id, niveau, manquants?.some((m) => m.role === 'batterie' && m.donnee === 'c')]).toEqual([nom, moteur.id, 'non_verifie', true]);
+      // Orange si même le taux retiré, gardé comme maximum, ne suffit pas (065).
+      const attendus = moteur === sobre ? ['non_verifie'] : ['non_verifie', 'orange'];
+      expect([nom, moteur.id, attendus.includes(niveau), manquants?.some((m) => m.role === 'batterie' && m.donnee === 'c')]).toEqual([nom, moteur.id, true, true]);
     }
   }
 });
