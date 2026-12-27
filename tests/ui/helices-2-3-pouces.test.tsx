@@ -20,7 +20,7 @@ jest.mock('expo-sqlite/kv-store', () => ({
 
 const PIECES = chargerCatalogue().pieces;
 const TROIS_POUCES = [
-  'chassis-rvs-smolyeet35-v2', 'moteur-iflight-xing2-1404-3000kv', 'helice-gemfan-hurricane-3020-3', 'esc-speedybee-bls-35a-mini-v2-4-en-1',
+  'chassis-rvs-smolyeet35-v2', 'moteur-iflight-xing2-1404-3000kv', 'helice-gemfan-hurricane-3020-3', 'esc-hakrc-bls-35a-4-en-1',
   'fc-speedybee-f405-mini', 'batterie-geprc-4s-lihv-660-90c', 'vtx-dji-o4-air-unit-pro', 'recepteur-betafpv-superx-mono',
 ].map((id) => PIECES.find((p) => p.id === id)!);
 const build = (pieces: typeof TROIS_POUCES) =>
@@ -30,9 +30,9 @@ prechargerAppli('/builds');
 beforeEach(() => Dimensions.set({ window: { width: 412, height: 915, scale: 2, fontScale: 1 } }));
 
 it('build de 3 pouces complet : poids calculé à la main, contrôles, et l’écran l’affiche', async () => {
-  // 51 + 4 × 9,1 + 4 × 1,3 + 7,2 + 9,6 + 64,1 + 32 + 0,82
+  // 51 + 4 × 9,1 + 4 × 1,3 + 6,1 + 9,6 + 64,1 + 32 + 0,82
   expect(poidsTotal(build(TROIS_POUCES)).avecBatterie).toMatchObject({ manquants: [] });
-  expect(poidsTotal(build(TROIS_POUCES)).avecBatterie.valeur).toBeCloseTo(206.32, 6);
+  expect(poidsTotal(build(TROIS_POUCES)).avecBatterie.valeur).toBeCloseTo(205.22, 6);
   const niveaux = Object.fromEntries(controlerCompatibilite(build(TROIS_POUCES)).map((c) => [c.controle, c.niveau]));
   // 13,8 A × 1,2 sous 35 A ; 4 × 13,8 A sous 0,66 Ah × 90 C.
   expect(niveaux).toMatchObject({ helice: 'ok', entraxe_moteur: 'ok', entraxe_pile: 'ok', elements: 'ok', kv: 'ok', esc: 'ok', decharge: 'ok' });
@@ -45,7 +45,7 @@ it('build de 3 pouces complet : poids calculé à la main, contrôles, et l’é
   await ouvrirEcran(`/build/${id}`);
   await screen.findByRole('button', { name: fr.build.menu.a11y });
   expect(screen.getByText('Hurricane 3020-3')).toBeTruthy();
-  expect(screen.getAllByText(/206/).length).toBeGreaterThan(0);
+  expect(screen.getAllByText(/205/).length).toBeGreaterThan(0);
 });
 
 it('« ok » en ESC et décharge avec ces hélices : règle recalculée ici, 20 % par pale au-delà de trois (BUG-007)', () => {

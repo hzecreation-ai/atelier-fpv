@@ -28,7 +28,7 @@ const SIX_S: Pieces = {
   camera: 'camera-foxeer-micro-toothless-3', vtx: 'vtx-speedybee-tx-ultra', recepteur: 'recepteur-geprc-elrs-nano',
 };
 const VAPOR: Pieces = {
-  ...SIX_S, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-speedybee-bls-35a-mini-v2-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
+  ...SIX_S, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-hakrc-bls-35a-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
 };
 const MOTEURS_2306: Pieces = { ...SIX_S, moteur: 'moteur-iflight-xing2-2306-1755kv' };
 const AUTRE_HELICE = 'helice-hqprop-ethix-p3b-peanut-butter-jelly-5-1x3x2';

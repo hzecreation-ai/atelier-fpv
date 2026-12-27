@@ -34,7 +34,7 @@ const FREESTYLE: Pieces = {
   camera: 'camera-foxeer-micro-toothless-3', vtx: 'vtx-speedybee-tx-ultra', recepteur: 'recepteur-geprc-elrs-nano',
 };
 const VAPOR: Pieces = {
-  ...FREESTYLE, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-speedybee-bls-35a-mini-v2-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
+  ...FREESTYLE, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-hakrc-bls-35a-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
 };
 const sauf = (pieces: Pieces, ...roles: Role[]): Pieces => Object.fromEntries(Object.entries(pieces).filter(([role]) => !roles.includes(role as Role)));
 

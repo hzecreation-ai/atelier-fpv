@@ -117,19 +117,20 @@ describe('catalogue livré avec l’appli', () => {
   // BUG-011 : sur une carte, « 20A continuous » peut être un total. « Par moteur » doit être écrit sur la page.
   it('n’a de courant sur une carte avec ESC intégré que si la page écrit « par moteur », ou reste à relire', () => {
     // Page lue, « par moteur » écrit : ajouter ici l'identifiant.
-    const PAR_MOTEUR_ECRIT: string[] = [];
-    // Saisies avant la règle, page pas encore relue : cette liste ne peut que raccourcir.
+    const PAR_MOTEUR_ECRIT = [
+      'fc-speedybee-f745-aio-35a', 'fc-foxeer-reaper-aio-v4-f745-35a', 'fc-foxeer-reaper-aio-v3-f745-45a',
+    ];
+    // Carte et ESC séparés, vendus en pile avec un seul poids : règle à trancher par le PO.
+    const PILE_A_TRANCHER = ['fc-flycolor-raptor-mini-stack-f7-60a'];
+    // Saisies avant la règle, page ou fiche en image pas encore relue : cette liste ne peut que raccourcir.
     const A_RELIRE = [
-      'fc-speedybee-f405-aio-40a', 'fc-speedybee-f405-aio-v2-35a', 'fc-speedybee-f405-aio-v2-40a', 'fc-speedybee-f745-aio-35a',
-      'fc-foxeer-reaper-aio-v4-f745-35a', 'fc-foxeer-reaper-aio-v3-f745-45a',
-      'fc-flycolor-raptor-aio-f7-45a-hd', 'fc-flycolor-raptor-mini-stack-f7-60a', 'fc-happymodel-crazyg473-v1-0',
-      'fc-hdzero-aio5', 'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', 'fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs',
-      'fc-betafpv-matrix-1s-4in1',
+      'fc-speedybee-f405-aio-v2-35a', 'fc-speedybee-f405-aio-v2-40a', 'fc-hdzero-aio5',
+      'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', 'fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs', 'fc-betafpv-matrix-1s-4in1',
     ];
     const avecCourant = schemaFichierCatalogue
       .parse(FICHIERS_CATALOGUE.fc)
       .pieces.filter((p) => p.categorie === 'fc' && p.caracteristiques.courant_continu_a !== undefined);
-    expect(avecCourant.map((p) => p.id).sort()).toEqual([...PAR_MOTEUR_ECRIT, ...A_RELIRE].sort());
+    expect(avecCourant.map((p) => p.id).sort()).toEqual([...PAR_MOTEUR_ECRIT, ...PILE_A_TRANCHER, ...A_RELIRE].sort());
   });
 
   // Une pièce livrée ne se supprime plus : la même saisie sous deux identifiants doit être vue avant.

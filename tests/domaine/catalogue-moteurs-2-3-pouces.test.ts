@@ -10,7 +10,7 @@ import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 import type { PieceMoteur } from '@/domaine/modele/piece';
 
 const AUTRES_PIECES = [
-  'chassis-iflight-aos-3-5-v5-1', 'esc-speedybee-blheli-s-35a-mini-4-en-1', 'fc-axisflying-argus-mini-f7',
+  'chassis-iflight-aos-3-5-v5-1', 'esc-hakrc-bls-35a-4-en-1', 'fc-axisflying-argus-mini-f7',
   'batterie-tattu-r-line-4s-650-95c', 'camera-foxeer-micro-razer', 'vtx-iflight-borg-race-200mw', 'recepteur-geprc-elrs-nano',
 ];
 const GF_D90 = 'helice-gemfan-d90-3';

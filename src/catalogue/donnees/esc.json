@@ -114,7 +114,6 @@
       "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7.2,
       "caracteristiques": {
-        "courant_continu_a": 35,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -122,8 +121,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/",
-        "remarque": "Annoncé « Discontinued » sur la page.",
-        "reserves": ["piece_arretee"],
+        "remarque": "Annoncé « Discontinued » sur la page. Courant de l’ESC : « The four-channel continuous 140A output can reach 30 seconds » ; « Continuous Current » « 35A * 4 » ; limité à 30 secondes : non rempli.",
+        "reserves": ["courant_esc_ambigu", "piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -481,7 +480,6 @@
       "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7,
       "caracteristiques": {
-        "courant_continu_a": 35,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -489,8 +487,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/",
-        "remarque": "Annoncé « Discontinued » sur la page.",
-        "reserves": ["piece_arretee"],
+        "remarque": "Annoncé « Discontinued » sur la page. Courant de l’ESC : « The four-channel continuous 140A output can reach 30 seconds » ; « Continuous Current » « 35A * 4 » ; limité à 30 secondes : non rempli.",
+        "reserves": ["courant_esc_ambigu", "piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
