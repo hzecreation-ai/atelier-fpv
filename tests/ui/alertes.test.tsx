@@ -27,7 +27,7 @@ const FREESTYLE_6S: Pieces = {
 };
 /** « Freestyle, Vapor-D5 » de la maquette (§8). */
 const VAPOR: Pieces = {
-  ...FREESTYLE_6S, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-speedybee-bls-35a-mini-v2-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
+  ...FREESTYLE_6S, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-hakrc-bls-35a-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
 };
 const RISQUE = 'Risque de surchauffe ou de casse de l\'ESC.';
 const CONSEIL = 'Choisis un ESC plus costaud ou vérifie les chiffres des fabricants.';

@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.27",
+  "versionCatalogue": "2026.12.28",
   "pieces": [
     {
       "id": "esc-speedybee-bls-55a-30x30",
@@ -114,7 +114,7 @@
       "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7.2,
       "caracteristiques": {
-        "courant_continu_a": 35,
+        "courant_annonce_a": 35,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -122,8 +122,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/",
-        "remarque": "Annoncé « Discontinued » sur la page.",
-        "reserves": ["piece_arretee"],
+        "remarque": "Annoncé « Discontinued » sur la page. Courant de l’ESC : « The four-channel continuous 140A output can reach 30 seconds » ; « Continuous Current » « 35A * 4 » ; limité à 30 secondes : non rempli.",
+        "reserves": ["courant_esc_ambigu", "piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -470,6 +470,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.axisflying.com/products/argus-eco-60a-esc-4-6s",
+        "remarque": "Poids contradictoire chez le fabricant : « Weight: 15.7g » sur cette page, « Weight: 13.5g » pour la version 60A sur la page de la pile avec F405. 15,7 g gardé.",
+        "reserves": ["poids_approche"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -481,7 +483,7 @@
       "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7,
       "caracteristiques": {
-        "courant_continu_a": 35,
+        "courant_annonce_a": 35,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -489,8 +491,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/",
-        "remarque": "Annoncé « Discontinued » sur la page.",
-        "reserves": ["piece_arretee"],
+        "remarque": "Annoncé « Discontinued » sur la page. Courant de l’ESC : « The four-channel continuous 140A output can reach 30 seconds » ; « Continuous Current » « 35A * 4 » ; limité à 30 secondes : non rempli.",
+        "reserves": ["courant_esc_ambigu", "piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -601,6 +603,7 @@
       "classes": ["5po"],
       "poids_g": 12.8,
       "caracteristiques": {
+        "courant_annonce_a": 65,
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [30.5, 30.5]
@@ -641,6 +644,7 @@
       "classes": ["5po", "3.5po"],
       "poids_g": 13.9,
       "caracteristiques": {
+        "courant_annonce_a": 60,
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -701,6 +705,7 @@
       "classes": ["5po"],
       "poids_g": 16.5,
       "caracteristiques": {
+        "courant_annonce_a": 60,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [30.5, 30.5]
@@ -721,6 +726,7 @@
       "classes": ["5po"],
       "poids_g": 16.2,
       "caracteristiques": {
+        "courant_annonce_a": 50,
         "s_min": 3,
         "s_max": 6
       },
@@ -1410,6 +1416,7 @@
       "classes": ["5po"],
       "poids_g": 14,
       "caracteristiques": {
+        "courant_annonce_a": 55,
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [30.5, 30.5],

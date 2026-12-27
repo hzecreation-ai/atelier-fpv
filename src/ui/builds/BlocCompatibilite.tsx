@@ -12,6 +12,7 @@ import {
   reunirRemarques,
   texteManqueControle,
   textesControle,
+  textesManques,
   texteSujet,
   type Compatibilite,
   type ControleAffiche,
@@ -101,7 +102,7 @@ function RangControle({ ligne, kv }: { ligne: ControleAffiche; kv?: number }) {
   const { visibles, conseil } = textesControle(t, ligne);
   const caches = [
     ...(conseil === undefined ? [] : [conseil]),
-    ...new Set(manquants.map((manque) => texteManqueControle(t, manque))),
+    ...textesManques(t, niveau, manquants),
   ];
   return (
     <RangDepliable

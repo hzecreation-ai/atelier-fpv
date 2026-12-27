@@ -81,7 +81,7 @@ export async function remplirAtelierComplet(depots: Depots & Parameters<typeof v
   const divers = (await depots.builds.poserPiece(complet, { role: 'divers', libelle_divers: 'GoPro', poids_divers_g: 165, quantite: 1 })).id;
   /** « Vapor-D5 » des maquettes 016 à 018 : une alerte rouge, une orange. */
   const alerte = await creerBuild('Vapor-D5', {
-    ...CATALOGUE, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-speedybee-bls-35a-mini-v2-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
+    ...CATALOGUE, chassis: 'chassis-geprc-vapor-d5', esc: 'esc-hakrc-bls-35a-4-en-1', camera: 'camera-foxeer-mini-toothless-3',
   });
   const { chassis, moteur, helice, batterie: batteriePrevue } = CATALOGUE;
   const incomplet = await creerBuild('Incomplet', { chassis, moteur, helice });
@@ -94,7 +94,7 @@ export async function remplirAtelierComplet(depots: Depots & Parameters<typeof v
 
   const valider = async (build: string, nom: string) => (await validerBuild(depots, build, { nom, date_construction: '2026-11-02' }))!;
   const quad = await valider(complet, NOM_LONG);
-  await monterPiece(depots, quad, 'esc', { ref_type: 'catalogue', ref_id: 'esc-speedybee-bls-35a-mini-v2-4-en-1' });
+  await monterPiece(depots, quad, 'esc', { ref_type: 'catalogue', ref_id: 'esc-hakrc-bls-35a-4-en-1' });
   await monterDivers(depots, quad, { nom: 'Antenne', poids_g: 12, prix_centimes: null });
   await monterDivers(depots, quad, { nom: 'Sangle', poids_g: 6, prix_centimes: 300 });
   await monterPiece(depots, quad, 'esc', { ref_type: 'catalogue', ref_id: CATALOGUE.esc! });

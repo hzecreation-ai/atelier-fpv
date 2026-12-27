@@ -10,7 +10,7 @@ import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 import type { PieceMoteur } from '@/domaine/modele/piece';
 
 const PIECES_35 = [
-  'chassis-iflight-aos-3-5-v5-1', 'esc-speedybee-blheli-s-35a-mini-4-en-1', 'fc-axisflying-argus-mini-f7',
+  'chassis-iflight-aos-3-5-v5-1', 'esc-hakrc-bls-35a-4-en-1', 'fc-axisflying-argus-mini-f7',
   'batterie-tattu-r-line-4s-650-95c', 'camera-foxeer-micro-razer', 'vtx-iflight-borg-race-200mw', 'recepteur-geprc-elrs-nano',
 ];
 const PIECES_WHOOP = ['chassis-betafpv-meteor65-pro', 'fc-iflight-blitz-f411-1s-whoop', 'batterie-betafpv-lava-ii-1s-320-95c'];

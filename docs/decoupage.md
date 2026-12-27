@@ -123,7 +123,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-2 | Récepteurs, caméras | 043 |
 | 041-3 | Châssis 5 et 3,5 pouces | 043 |
 | 041-4 | VTX et unités vidéo | 043 |
-| 041-5 | FC et cartes tout-en-un | 041-1, BUG-011 |
+| 041-5 | FC et cartes tout-en-un | 041-1, BUG-011, 066 |
 | 041-6 | Hélices 5 et 3,5 pouces | 043 |
 | 041-7 | Batteries 4S et 6S | 043 |
 | 041-8 | Moteurs 5 pouces | 043 ; pas en même temps que 039 |
@@ -302,6 +302,10 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **065 — Garder le taux maximal publié d'une batterie** (M) — Écran : oui (une remarque, une réserve) — **fusionné** (2026-12-27)
 - But : alerte orange en décharge quand même le taux le plus haut annoncé ne suffit pas ; jamais « ok » grâce à lui.
 - US : CAL-5, CAT-1. Dépend de : 064, 062, 043, textes validés par le PO. Fiche : `docs/tickets/065-taux-maximum-batteries.md`.
+
+**066 — Garder le courant annoncé d'un ESC** (S) — Écran : oui (deux textes d'alerte) — **fusionné** (2026-12-27)
+- But : alerte rouge ou orange quand même le courant annoncé, pris au plus favorable, ne suffit pas ; jamais « ok » grâce à lui.
+- US : CAL-5, CAT-1. Dépend de : BUG-011 (deux premières parties), fusionnées avec lui. Fiche : `docs/tickets/066-courant-esc-annonce.md`.
 
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
 - But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.

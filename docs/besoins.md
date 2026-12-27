@@ -167,6 +167,16 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 - Plusieurs batteries : toujours non vérifié.
 - Les 80 % sont à valider par le pilote expérimenté avant la publication.
 
+**Contrôle 4, courant continu de l'ESC non prouvé** (`courant_annonce_a`, chef de projet, 2026-12-27, ticket 066) [P]. La page annonce un chiffre, sans prouver qu'il est continu et pour un seul moteur : même calcul avec ce chiffre, pris au plus favorable.
+
+| Courant annoncé, comparé au courant maximal du moteur | Résultat |
+|---|---|
+| sous 100 % | rouge `cal.esc.rouge_annonce` |
+| de 100 % à moins de 120 % | orange `cal.esc.orange_annonce` |
+| 120 % ou plus | non vérifié, **jamais OK** |
+
+Un courant continu, publié ou entré par le pilote, passe toujours avant. Textes exacts : fiche du ticket 066.
+
 **Contrôle 1, hélice et châssis** (PO, 2026-12-25). Deux données différentes : le **maximum annoncé** par le fabricant (`helice_max_po`) et la **taille conseillée** ou nominale (« 5" », `helice_conseillee_po`). Des châssis vendus comme « 5 pouces » annoncent un maximum de 5,1 pouces [F] ; les seuils sont des choix du projet [P]. Écart = (hélice − taille du châssis) ÷ taille du châssis, limites comprises.
 
 | Donnée du châssis | Écart | Résultat |

@@ -274,7 +274,7 @@ it('une pièce change sous l’écran : une alerte devenue rouge s’ouvre, une 
   expect(rang('Bloquant probable')).toBeUndefined();
   expect(lectures().filter((l) => l.startsWith('À vérifier, ESC et moteurs'))).toHaveLength(1);
   await fireEvent.press(rang('Non vérifié, Taille des hélices'));
-  await poser('esc', 'esc-speedybee-bls-35a-mini-v2-4-en-1');
+  await poser('esc', 'esc-hakrc-bls-35a-4-en-1');
   await screen.rerender(await bloc());
   expect(rang('Bloquant probable, ESC et moteurs')).toBeExpanded();
   expect(rang('Non vérifié, Taille des hélices')).toBeExpanded();
@@ -282,7 +282,7 @@ it('une pièce change sous l’écran : une alerte devenue rouge s’ouvre, une 
   await poser('esc', 'esc-jhemcu-em-40a-4-en-1');
   await screen.rerender(await bloc());
   expect(rang('Bloquant probable')).toBeUndefined();
-  await poser('esc', 'esc-speedybee-bls-35a-mini-v2-4-en-1');
+  await poser('esc', 'esc-hakrc-bls-35a-4-en-1');
   await screen.rerender(await bloc());
   expect(rang('Bloquant probable, ESC et moteurs')).toBeExpanded();
 });

@@ -59,6 +59,8 @@ const BUILDS = {
   dechargeProche: buildCompatible({ batterie: { c: 110 } }),
   dechargeLiIon: buildCompatible({ batterie: { c: 45, chimie: 'li_ion' } }),
   dechargeTauxMax: buildCompatible({ batterie: { c: undefined, c_max: 45 } }),
+  escAnnonceRouge: buildCompatible({ esc: { courant_continu_a: undefined, courant_annonce_a: 35 } }),
+  escAnnonceOrange: buildCompatible({ esc: { courant_continu_a: undefined, courant_annonce_a: 45 } }),
   sansS: buildCompatible({ batterie: { s: undefined } }),
   conseilleeRouge: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4 }, camera: { format: 'nano' }, moteur: { kv: 3000 } }),
   conseilleeOrange: buildCompatible({ chassis: { helice_max_po: undefined, helice_conseillee_po: 4.8 } }),
@@ -190,6 +192,8 @@ describe('découpage : visible, puis au dépliage (ticket 017)', () => {
 
   it.each([
     ['cal.esc.rouge', /casse de l'ESC\.$/, /^Choisis un ESC/],
+    ['cal.esc.rouge_annonce', /^L'ESC annonce .*Même si c'était le cas, .*casse de l'ESC\.$/, /^Choisis un ESC/],
+    ['cal.esc.orange_annonce', /^L'ESC annonce .*Un ESC avec plus de marge serait plus prudent\.$/, /^$/],
     ['cal.esc.non_verifie_helice_grande', /Le moteur peut aussi trop chauffer\.$/, /^L'ESC .*avec la tienne\.$/],
     ['cal.decharge.non_verifie_helice_grande', /Ta batterie risque alors de trop chauffer\.$/, /^Elle annonce environ .*avec la tienne\.$/],
     ['cal.esc.source_fiche_sans_taille', /^Courant moteur .*demande plus de courant\.$/, /^$/],
@@ -274,6 +278,12 @@ describe('textes du product-owner (docs/besoins.md)', () => {
     for (const [bloc, nom, texte] of derniers.values()) {
       expect([nom, (fr.cal as unknown as Record<string, Record<string, string>>)[bloc][nom]]).toEqual([nom, texte]);
     }
+  });
+
+  it('les 2 textes du courant annoncé (066) sont repris mot pour mot', () => {
+    const annonce = readFileSync(`${process.cwd()}/docs/tickets/066-courant-esc-annonce.md`, 'utf8');
+    const nouveaux = [...annonce.matchAll(/^\| `cal\.esc\.(\w+_annonce)` \| (.*?) \| /gm)].map(([, nom, texte]) => [nom, texte]);
+    expect(nouveaux).toEqual([['rouge_annonce', fr.cal.esc.rouge_annonce], ['orange_annonce', fr.cal.esc.orange_annonce]]);
   });
 
   it('les 4 textes du BUG-007 sont repris mot pour mot, et chaque dimension de l’hélice a son nom', () => {

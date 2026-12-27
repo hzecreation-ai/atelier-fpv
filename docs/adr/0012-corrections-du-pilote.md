@@ -21,6 +21,7 @@ Une ligne de `piece_perso` avec `id_catalogue_origine`, où **une donnée absent
 - Une valeur saisie égale à celle du catalogue n'est pas une correction. Vider un champ le rétablit. Plus aucune valeur ni prix : la ligne est effacée.
 - `roles_integres` et `poussee` ne se corrigent pas ; présents dans une correction, ils sont ignorés.
 - **2026-12-27 (ticket 065)** : `c_max`, taux maximal d'une batterie, ne se corrige pas non plus. Le pilote corrige `c`, qui passe avant ; le vider rétablit le contrôle avec `c_max`. Aucune règle entre les deux champs dans le schéma, sinon cette correction serait refusée.
+- **2026-12-27 (ticket 066)** : même règle pour `courant_annonce_a`, courant annoncé d'un ESC. Le pilote corrige `courant_continu_a`, qui passe avant ; le vider rétablit le contrôle avec le courant annoncé. Aucune règle entre les deux champs dans le schéma.
 - **Une seule par pièce** : le dépôt cherche la ligne existante et la modifie, dans une transaction. S'il y en a plusieurs (fichier modifié à la main), la plus récente compte et les autres sont effacées au prochain enregistrement.
 
 ### Où elle s'applique

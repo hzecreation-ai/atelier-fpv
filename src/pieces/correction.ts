@@ -37,8 +37,8 @@ export const CHAMPS_LIES: readonly (readonly string[])[] = [
   ['entraxe_mm', 'autres_entraxes_mm'],
 ];
 
-/** `c_max` (ticket 065) : le pilote corrige `c`, qui passe avant. */
-const NON_CORRIGEABLES: readonly string[] = ['roles_integres', 'poussee', 'c_max'];
+/** `c_max` (065), `courant_annonce_a` (066) : le pilote corrige `c` ou `courant_continu_a`, qui passe avant. */
+const NON_CORRIGEABLES: readonly string[] = ['roles_integres', 'poussee', 'c_max', 'courant_annonce_a'];
 
 /** Seule case à cocher corrigeable : vraie ou absente dans une pièce, `false` dans une correction qui la décoche. */
 const CASE = 'profil_3d';

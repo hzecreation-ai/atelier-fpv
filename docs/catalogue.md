@@ -40,8 +40,8 @@ Pas de prix : il est saisi par le pilote (D15).
 | `chassis` | `helice_max_po`, `helice_conseillee_po`, `entraxe_moteur_mm`, `autres_entraxes_moteur_mm`, `entraxes_pile_mm`, `formats_camera` | 1, 2, 3, 7 |
 | `moteur` | `taille`, `kv`, `entraxe_mm`, `autres_entraxes_mm`, `courant_max_a`, `s_min`, `s_max`, `poussee` | 2, 4, 5, 6, 8 |
 | `helice` | `diametre_po`, `pas_po`, `pales`, `profil_3d` | 1, 4, 6, 8 |
-| `esc` | `courant_continu_a`, `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm` | 3, 4, 5 |
-| `fc` | `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `courant_continu_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
+| `esc` | `courant_continu_a`, `courant_annonce_a` (seulement sans `courant_continu_a`), `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm` | 3, 4, 5 |
+| `fc` | `s_min`, `s_max`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `courant_continu_a` ou `courant_annonce_a` (seulement avec `esc` intégré) | 3, 5 ; 4 avec `esc` intégré |
 | `batterie` | `s`, `capacite_mah`, `c`, `c_max` (seulement sans `c`), `chimie` | 5, 6, 8 |
 | `camera` | `format`, `s_min`, `s_max`, `tension_min_v`, `tension_max_v` | 7 |
 | `vtx` | `s_min`, `s_max`, `tension_min_v`, `tension_max_v`, `entraxe_mm`, `autres_entraxes_mm`, `roles_integres`, `format` (seulement avec `camera` intégrée) | 3 (remarque), 5 ; 7 avec `camera` intégrée |
@@ -106,14 +106,19 @@ Pas de prix : il est saisi par le pilote (D15).
   - **« Par moteur » non écrit** : accepté pour un ESC 4-en-1 vendu seul ou en pile, car c'est l'usage [P], sauf dans les cas ci-dessous.
   - **Laisser le courant absent** si :
     - la page donne deux courants continus différents pour la même version, titre compris ;
-    - elle cite un total (« total », « 4 en tout ») ou un autre chiffre par sortie ;
-    - le courant continu est limité dans le temps (« for 10 seconds ») ;
+    - elle cite un total (« total », « 4 en tout ») ou un autre chiffre par sortie, sauf un total égal à quatre fois un chiffre écrit « par moteur » : il le confirme (« 55A * 4 » et « 220A across all channels », chef de projet, 2026-12-27) ;
+    - le courant continu est limité dans le temps (« for 10 seconds », « can reach 30 seconds »), même si seul le descriptif le dit ;
     - « par moteur » n'est pas écrit et le chiffre sort de 30 à 80 A, ou dépasse 8 A par gramme de carte.
   - Ne jamais diviser un total par quatre soi-même.
-  - Courant absent pour l'une de ces raisons : code `courant_esc_ambigu`, et texte de la page cité dans la remarque.
-- **Carte tout-en-un (AIO)** : une seule pièce, dans `fc.json`, avec `roles_integres` : `esc`, `vtx`, `recepteur`, seulement ceux que la carte contient vraiment (ADR 0011). `courant_continu_a` est le courant continu **par moteur** de l'ESC intégré. « Par moteur » doit être écrit sur la page ; sinon, courant absent et code `courant_esc_ambigu`. Ne jamais créer en plus une pièce `esc`, `vtx` ou `recepteur` pour la même carte.
+  - Courant absent pour l'une de ces raisons : code `courant_esc_ambigu`, texte de la page cité dans la remarque, et chiffre dans `courant_annonce_a`.
+- **Courant annoncé** (`courant_annonce_a`, ticket 066) [P] : ESC seul ou intégré, quand `courant_continu_a` est absent. Le chiffre **le plus haut** de la page, hors pointe. Il ne sert qu'à alerter, jamais à dire « ok », et la fiche de la pièce ne l'affiche pas.
+  - Deux chiffres, sur la page, dans son titre ou dans son adresse : le plus haut. Page commune à deux versions : celui de la version.
+  - Pointe écrite à part (« burst », « peak ») : ignorée. Si la page ne donne qu'une pointe, la prendre. Un courant « continu » tenu 30 secondes n'est pas une pointe écrite à part : le prendre.
+  - Seulement un total écrit comme tel, ou aucun chiffre : pas de champ, la réserve reste. Ne jamais diviser un total par quatre.
+  - Tout courant retiré du catalogue y va dans le même commit, sinon une alerte justifiée se perd. Un test compare le chiffre à la remarque.
+- **Carte tout-en-un (AIO)** : une seule pièce, dans `fc.json`, avec `roles_integres` : `esc`, `vtx`, `recepteur`, seulement ceux que la carte contient vraiment (ADR 0011). `courant_continu_a` est le courant continu **par moteur** de l'ESC intégré. « Par moteur » doit être écrit sur la page ; sinon, courant absent, chiffre dans `courant_annonce_a` et code `courant_esc_ambigu`. Ne jamais créer en plus une pièce `esc`, `vtx` ou `recepteur` pour la même carte.
 - **Caméra + VTX vendus ensemble** avec un seul poids : une seule pièce, dans `vtx.json`, avec `roles_integres: ["camera"]` et le `format` de la caméra s'il est publié.
-- **Pile FC + ESC** : poids publié par carte → deux pièces (`fc` et `esc`), chacune avec son poids. Seul le poids du lot est publié → une pièce `fc` avec `roles_integres: ["esc"]`. Ne jamais répartir le poids à l'estime.
+- **Pile FC + ESC** : poids publié par carte → deux pièces (`fc` et `esc`), chacune avec son poids. Seul le poids du lot est publié → une pièce `fc` avec `roles_integres: ["esc"]`. Ne jamais répartir le poids à l'estime. Le courant de cette pièce suit la règle « ESC », pas celle des cartes tout-en-un : l'ESC est une carte séparée (Raptor Mini Stack F7 60A, chef de projet, 2026-12-27).
 - `s_min`, `s_max` et `entraxe_mm` valent pour toute la carte : ne pas les répéter par rôle intégré. Aucun rôle intégré : ne pas mettre `roles_integres` (liste vide refusée).
 - **Format de caméra**, d'après la largeur publiée entre les trous de fixation : `nano` 13 à 15 mm, `micro` 19 mm, `20mm` 20 mm, `mini` 21 et 22 mm, `standard` 26 à 28 mm. Autre largeur : ne pas remplir. Un châssis « 19-20 mm » donne `["micro", "20mm"]` ; n'inscrire que les formats annoncés par le fabricant.
 - **Alimentation en volts** : la recopier dans `tension_min_v` / `tension_max_v`. Ne remplir `s_min` / `s_max` que si la fiche parle en S.
@@ -175,7 +180,7 @@ Pas de prix : il est saisi par le pilote (D15).
 - **Moteur ou hélice** (marge × 4 au-dessus du seuil) : demander un texte au PO.
 
 ## Ce que le test refuse
-Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, `c_max` avec `c` ou sans sa réserve, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
+Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `courant_annonce_a` avec `courant_continu_a`, sans la réserve `courant_esc_ambigu` ou sans ESC, `format` d'un `vtx` sans `camera` intégrée, `c_max` avec `c` ou sans sa réserve, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
 
 Bornes larges pour le 7 pouces longue distance (041-14a) [P] : 12S au plus pour un ESC ou un FC, 8S ailleurs ; batterie jusqu'à 2 000 g et 16 000 mAh, dès 1C ; moteur dès 500 KV.
 

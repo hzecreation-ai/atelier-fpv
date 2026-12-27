@@ -104,7 +104,7 @@ Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026
 - **Remarque sur un contrôle OK** : juste sous cette ligne, toujours visible, « Remarque : » et le sujet. Deux remarques identiques n'en font qu'une, avec les deux sujets. Elle ne change ni le compte ni la couleur.
 - **Complément sur une alerte** : visible sous le constat, sans dépliage ; il peut annoncer une seconde pièce en cause. Il reste entier, conseil compris, sauf si ce conseil est identique à celui de l'alerte : il n'est alors lu qu'une fois, au dépliage (PO, 2026-12-26).
 - **Contrôles non vérifiés faute de pièce** : s'il manque quelque chose à un contrôle et que ce ne sont que des pièces non choisies, il rejoint une ligne grise unique, « 5 contrôles non vérifiés ». Tout autre contrôle non vérifié garde sa propre ligne, même sans manque cité par le moteur (`cal.helice.non_verifie_conseillee`). Aucun n'est compté comme OK.
-- **Données absentes** (`manquants`) : au dépliage, « batterie « Storm2.0 6S 850 mAh » : taux de décharge (C) ». Aussi sous une alerte orange donnée par le taux maximal (065).
+- **Données absentes** (`manquants`) : au dépliage, « batterie « Storm2.0 6S 850 mAh » : taux de décharge (C) ». Aussi sous une alerte orange donnée par le taux maximal (065), et sous une alerte rouge ou orange donnée par le courant annoncé de l'ESC (066). Sous une alerte seulement, « Il manque : » (`cal.manquant.titre`) les annonce, aussi sous une batterie associée à un quad ; le texte d'un « non vérifié » le dit déjà (chef de projet, 2026-12-27).
 - **Plusieurs entraxes** (045) : le texte les cite tous, séparés par une virgule. Un seul entraxe commun accepté suffit pour OK ; l'écran n'ajoute rien.
 - **Fin de liste** : `cal.alertes.pas_bloquant`, seulement s'il y a une alerte rouge ou orange.
 
@@ -115,6 +115,8 @@ Pas de menu « … » sur cet écran : il est sur la liste des pièces (PO, 2026
 | `cal.entraxe_moteur.different`, `cal.entraxe_pile.different`, `cal.entraxe_pile.cartes_differentes`, `cal.elements.trop`, `.pas_assez`, `.limite`, `.vtx_trop`, `.vtx_pas_assez`, `.moteur_pas_assez` | deux premières phrases | dernière phrase |
 | `cal.helice.non_verifie_conseillee` | deux premières phrases : « vérifie qu'elles ne touchent rien » reste visible | dernière phrase |
 | `cal.entraxe_moteur.proche`, `cal.decharge.insuffisante`, `cal.decharge.insuffisante_li_ion`, et leur remarque `cal.decharge.taux_max` (065) (sécurité de la batterie, jamais repliée) | texte entier | aucun |
+| `cal.esc.rouge_annonce` (066) | trois premières phrases : le doute sur le chiffre, la comparaison, le risque | dernière phrase |
+| `cal.esc.orange_annonce` (066) | texte entier, comme `cal.esc.orange` | aucun |
 | `cal.helice.non_comparable` (PO, 2026-12-26) | deux premières phrases : la seconde dit la raison du doute | dernière phrase |
 | `cal.camera.serree` (PO, 2026-12-26) | texte entier : risque et conseil dans la même phrase | aucun |
 | Autres `non_verifie*`, `a_choisir`, `donnee_manquante` | première phrase | le reste |
@@ -208,7 +210,7 @@ Textes ajoutés au moteur depuis la maquette. Découpage accepté par le PO le 2
 | `cal.manquant.ligne_nom` | même liste, pièce choisie | {role} « {nom} » : {donnee} |
 | `cal.manquant.piece_introuvable` (ajout du PO) | même liste, pièce introuvable | pièce introuvable |
 | `cal.style_vol.a11y` (ajout du PO) | lecteur d'écran, groupe des trois styles | Style de vol |
-| `cal.manquant.titre` | sous une valeur approchée | Il manque : |
+| `cal.manquant.titre` | sous une valeur approchée ; sous une alerte, avant les données absentes | Il manque : |
 | `cal.prix.aide` | aucun prix | Le prix payé s'ajoute dans la fiche de chaque pièce. |
 | `cal.origine.section` | page des explications | {resultat} : {valeur} |
 | `cal.poussee.bouton_saisir` | poussée inconnue, titre de la saisie | Saisir la poussée |

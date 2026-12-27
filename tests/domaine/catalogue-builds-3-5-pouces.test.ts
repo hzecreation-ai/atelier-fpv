@@ -26,7 +26,7 @@ function buildDuCatalogue(nom: string, ids: readonly string[]): BuildResolu {
 
 const LEGER_4S = buildDuCatalogue('E3 1404 4S, ESC et FC séparés', [
   'chassis-iflight-aos-3-5-v5-1', 'moteur-emax-e3-1404-3700kv', 'helice-hqprop-durable-t3-5x2-5x3',
-  'esc-speedybee-blheli-s-35a-mini-4-en-1', 'fc-axisflying-argus-mini-f7', 'batterie-tattu-r-line-4s-650-95c',
+  'esc-hakrc-bls-35a-4-en-1', 'fc-axisflying-argus-mini-f7', 'batterie-tattu-r-line-4s-650-95c',
   'camera-foxeer-micro-razer', 'vtx-iflight-borg-race-200mw', 'recepteur-geprc-elrs-nano',
 ]);
 // Récepteur intégré au FC, caméra intégrée à l'unité DJI.
@@ -52,9 +52,9 @@ const TOUT_OK = {
 // Courant : droite entre (0 g, 0 A) et la première mesure du tableau, plus haute que poids ÷ 4.
 describe('quads 3,5 pouces complets du catalogue', () => {
   it.each<[string, BuildResolu, { poids_g: number; poussee_g: number; courant_a: number; minutes: number }]>([
-    // 81 + 4 × 9,9 + 4 × 1,55 + 7 + 5 + 82 + 4,5 + 3,5 + 0,6 ; 4 × 420 g ;
-    // 1,78 × 57,35 ÷ 112 ; 0,52 Ah ÷ (× 4 × 2) × 60
-    [LEGER_4S.nom, LEGER_4S, { poids_g: 229.4, poussee_g: 1680, courant_a: 0.91146, minutes: 4.2789 }],
+    // 81 + 4 × 9,9 + 4 × 1,55 + 6,1 + 5 + 82 + 4,5 + 3,5 + 0,6 ; 4 × 420 g ;
+    // 1,78 × 57,125 ÷ 112 ; 0,52 Ah ÷ (× 4 × 2) × 60
+    [LEGER_4S.nom, LEGER_4S, { poids_g: 228.5, poussee_g: 1680, courant_a: 0.90788, minutes: 4.29573 }],
     // 120 + 4 × 23,5 + 4 × 2,3 + 11 + 6,8 + 186 + 32 ; 4 × 1294,38 g ; 2,85 × 114,75 ÷ 201,65 ; 0,84 Ah
     [FREESTYLE_6S.nom, FREESTYLE_6S, { poids_g: 459, poussee_g: 5177.52, courant_a: 1.62181, minutes: 3.8846 }],
     // 126,8 + 4 × 22 + 4 × 2,3 + 9,2 + 147 + 32 + 0,6 ; 4 × 869 g ; 3,13 × 103,2 ÷ 217 ; 0,68 Ah
@@ -78,8 +78,8 @@ describe('quads 3,5 pouces complets du catalogue', () => {
     expect(niveaux({ ...FREESTYLE_6S, lignes })).toEqual(TOUT_OK);
   });
 
-  it('cinewhoop AIO : seule la batterie est un peu juste (68 A pour 79,6 A, soit 85 %)', () => {
-    expect(niveaux(CINEWHOOP_AIO)).toEqual({ ...TOUT_OK, decharge: 'non_verifie' }); // orange avant le palier du ticket 062
+  it('cinewhoop AIO : ESC non vérifié, « 45A » sans « par moteur » (BUG-011) ; batterie un peu juste (68 A pour 79,6 A, soit 85 %)', () => {
+    expect(niveaux(CINEWHOOP_AIO)).toEqual({ ...TOUT_OK, esc: 'non_verifie', decharge: 'non_verifie' }); // orange avant le palier du ticket 062
     const decharge = controlerCompatibilite(CINEWHOOP_AIO).find((r) => r.controle === 'decharge');
     expect(decharge?.message).toMatchObject({ cle: 'cal.decharge.proche', parametres: { batterie_a: 68, moteurs_a: 79.6 } });
   });
@@ -130,11 +130,14 @@ describe('BUG-008 : exemples du PO', () => {
     });
   });
 
-  it('build complet, AIO de 35 A et batterie du catalogue', () => {
+  it('build complet, ESC de 35 A et batterie du catalogue', () => {
     const build = buildDuCatalogue('E3 1404 6000KV 4S', [
       'chassis-iflight-aos-3-5-v5-1', 'moteur-emax-e3-1404-6000kv', T3_5X2_5X3,
-      'fc-geprc-taker-f722-aio-35a-32bit', 'batterie-tattu-r-line-4s-650-95c',
+      'esc-hakrc-bls-35a-4-en-1', 'fc-axisflying-argus-mini-f7', 'batterie-tattu-r-line-4s-650-95c',
     ]);
-    expect(niveaux(build).esc).toBe('non_verifie');
+    // Le courant de l'ESC est prouvé : seul celui du moteur manque.
+    expect(controlerCompatibilite(build).find((r) => r.controle === 'esc')).toMatchObject({
+      niveau: 'non_verifie', manquants: [{ role: 'moteur', donnee: 'courant_max_a' }],
+    });
   });
 });

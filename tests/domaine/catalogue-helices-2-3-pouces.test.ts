@@ -97,7 +97,7 @@ it('3018-2 : la remarque dit que le poids publié est celui de la paire', () => 
 // Le contrôle du KV ne dépend pas des pales : il n'est pas concerné.
 it('si le nombre de pales manquait : poussée jamais « exacte », ESC et décharge jamais « ok »', () => {
   const batteries = ['batterie-geprc-4s-lihv-660-90c', 'batterie-tattu-2s-hv-650-95c'].map((id) => pieces.find((p) => p.id === id)!);
-  const esc = pieces.find((p) => p.id === 'esc-speedybee-bls-35a-mini-v2-4-en-1')!;
+  const esc = pieces.find((p) => p.id === 'esc-hakrc-bls-35a-4-en-1')!;
   const sansPales = lot.map((h) => ({ ...h, caracteristiques: { ...h.caracteristiques, pales: undefined } }));
   expect([sansPales.length, moteurs.length > 60]).toEqual([46, true]);
   const fautes: string[] = [];

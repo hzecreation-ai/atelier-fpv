@@ -85,12 +85,12 @@ describe('catalogue livré avec l’appli', () => {
   });
 
   // Sans le code, le pilote ne saurait pas pourquoi le courant manque et recopierait le chiffre de la page.
-  it('explique chaque courant continu absent d’un ESC', () => {
-    const muets = schemaFichierCatalogue
-      .parse(FICHIERS_CATALOGUE.esc)
-      .pieces.filter(
+  it('explique chaque courant continu absent d’un ESC, seul ou intégré', () => {
+    const muets = [FICHIERS_CATALOGUE.esc, FICHIERS_CATALOGUE.fc]
+      .flatMap((fichier) => schemaFichierCatalogue.parse(fichier).pieces)
+      .filter(
         (p) =>
-          p.categorie === 'esc' &&
+          (p.categorie === 'esc' || (p.categorie === 'fc' && p.caracteristiques.roles_integres?.includes('esc'))) &&
           p.caracteristiques.courant_continu_a === undefined &&
           !p.source.reserves?.includes('courant_esc_ambigu'),
       );
@@ -112,6 +112,24 @@ describe('catalogue livré avec l’appli', () => {
           !PAR_MOTEUR_ECRIT.includes(id) && (courant_a < 30 || courant_a > 80 || a_par_g > 8),
       ),
     ).toEqual([]);
+  });
+
+  // BUG-011 : sur une carte, « 20A continuous » peut être un total. « Par moteur » doit être écrit sur la page.
+  it('n’a de courant sur une carte avec ESC intégré que si la page écrit « par moteur », ou reste à relire', () => {
+    // Page lue, « par moteur » écrit : ajouter ici l'identifiant.
+    const PAR_MOTEUR_ECRIT = [
+      'fc-speedybee-f745-aio-35a', 'fc-foxeer-reaper-aio-v4-f745-35a', 'fc-foxeer-reaper-aio-v3-f745-45a',
+    ];
+    // Carte et ESC séparés, vendus en pile avec un seul poids : règle des ESC, « continu » écrit (chef de projet, 2026-12-27).
+    const PILE = ['fc-flycolor-raptor-mini-stack-f7-60a'];
+    // Saisies avant la règle, page pas encore relue : cette liste ne peut que raccourcir.
+    const A_RELIRE = [
+      'fc-hdzero-aio5', 'fc-betafpv-matrix-1s-g4-5in1-ii-a-souder', 'fc-betafpv-matrix-1s-g4-5in1-ii-avec-connecteurs', 'fc-betafpv-matrix-1s-4in1',
+    ];
+    const avecCourant = schemaFichierCatalogue
+      .parse(FICHIERS_CATALOGUE.fc)
+      .pieces.filter((p) => p.categorie === 'fc' && p.caracteristiques.courant_continu_a !== undefined);
+    expect(avecCourant.map((p) => p.id).sort()).toEqual([...PAR_MOTEUR_ECRIT, ...PILE, ...A_RELIRE].sort());
   });
 
   // Une pièce livrée ne se supprime plus : la même saisie sous deux identifiants doit être vue avant.
@@ -406,6 +424,9 @@ describe('réserves (ADR 0005)', () => {
     ['esc', ['poids_avec_dissipateur', 'piece_arretee'], {}],
     ['fc', ['courant_esc_ambigu'], { roles_integres: ['esc'] }],
     ['esc', ['courant_esc_ambigu', 'poids_avec_dissipateur'], {}],
+    ['esc', ['courant_esc_ambigu'], { courant_annonce_a: 3 }],
+    ['esc', ['courant_esc_ambigu'], { courant_annonce_a: 120 }],
+    ['fc', ['courant_esc_ambigu'], { roles_integres: ['esc'], courant_annonce_a: 45 }],
     ['batterie', ['decharge_max'], { s: 4, c_max: 150 }],
     ['batterie', ['decharge_non_confirmee', 'poids_a_20g'], { c_max: 17.5 }],
     ['batterie', ['decharge_max'], { c_max: 1 }],
@@ -448,6 +469,12 @@ describe('réserves (ADR 0005)', () => {
       { roles_integres: ['esc'], courant_continu_a: 12 },
       'demande un ESC, seul ou intégré, sans courant_continu_a',
     ],
+    ['esc', ['piece_arretee'], { courant_annonce_a: 50 }, 'courant_annonce_a demande la réserve courant_esc_ambigu'],
+    ['fc', ['piece_arretee'], { roles_integres: ['esc'], courant_annonce_a: 50 }, 'courant_annonce_a demande la réserve courant_esc_ambigu'],
+    ['esc', ['courant_esc_ambigu'], { courant_annonce_a: 50, courant_continu_a: 50 }, 'sans courant_continu_a'],
+    ['fc', ['courant_esc_ambigu'], { courant_annonce_a: 50 }, 'demande un ESC, seul ou intégré'],
+    ['esc', ['courant_esc_ambigu'], { courant_annonce_a: 2.9 }, 'courant_annonce_a = 2.9 hors de'],
+    ['esc', ['courant_esc_ambigu'], { courant_annonce_a: 121 }, 'courant_annonce_a = 121 hors de'],
     ['batterie', ['decharge_max'], { c: 150 }, 'demande c_max, sans c'],
     ['batterie', ['decharge_max'], {}, 'demande c_max, sans c'],
     ['batterie', ['decharge_non_confirmee'], {}, 'demande c_max, sans c'],
