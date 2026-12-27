@@ -46,7 +46,7 @@ const AJOUTS = [
 
 // Décision du PO : sans taille écrite, la batterie voisine qui fonde le classement est nommée.
 it('nomme la batterie voisine des 16 batteries sans taille annoncée', () => {
-  const sansTaille = chargerCatalogue().pieces.filter((p) => p.categorie === 'batterie' && p.source.remarque?.includes('Aucune taille annoncée'));
+  const sansTaille = chargerCatalogue().pieces.filter((p) => p.categorie === 'batterie' && !p.classes.includes('7po') && p.source.remarque?.includes('Aucune taille annoncée'));
   const tattu = ['batterie-tattu-2s-hv-650-95c', 'batterie-tattu-2s-hv-750-95c', 'batterie-tattu-4s-hv-450-95c'];
   const voisines = AJOUTS.slice(11).map(([id]) => id);
   expect(sansTaille.map((p) => p.id).sort()).toEqual([...tattu, ...voisines].sort());

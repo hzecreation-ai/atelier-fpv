@@ -121,7 +121,7 @@ Préfixes : `cat.` catalogue, `perso.` mes pièces, `build.` composition d'un bu
 | `cat.categorie.camera` / `.vtx` / `.recepteur` | Caméras / VTX / Récepteurs |
 | `cat.type.*` (sous le nom, dans la fiche) | Châssis / Moteur / Hélice / ESC / FC / Batterie / Caméra / VTX / Récepteur |
 | `cat.filtre.quad` | Quad : {taille} |
-| `cat.taille.toutes` / `.5po` / `.3_5po` / `.3po` / `.2_5po` / `.2po` / `.65mm` / `.75mm` | toutes tailles / 5 pouces / 3,5 pouces / 3 pouces / 2,5 pouces / 2 pouces / whoop 65 mm / whoop 75 mm |
+| `cat.taille.toutes` / `.7po` / `.5po` / `.3_5po` / `.3po` / `.2_5po` / `.2po` / `.65mm` / `.75mm` | toutes tailles / 7 pouces / 5 pouces / 3,5 pouces / 3 pouces / 2,5 pouces / 2 pouces / whoop 65 mm / whoop 75 mm |
 | `cat.nombre` | {n} pièce / {n} pièces |
 | `cat.vide.titre` | Aucune pièce trouvée |
 | `cat.vide.texte` | Vérifie l'orthographe ou ajoute ta propre pièce. |

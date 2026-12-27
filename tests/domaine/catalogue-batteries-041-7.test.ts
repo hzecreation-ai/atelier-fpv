@@ -1,11 +1,11 @@
-/** Batteries 4S et 6S du catalogue (041-7) : jamais une décharge maximale prise pour un taux continu. */
+/** Batteries 4S et 6S du catalogue (041-7), sauf la longue distance (041-16) : jamais une décharge maximale prise pour un taux continu. */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import type { PieceCatalogueDe } from '@/catalogue/schema';
 import { controlerDecharge } from '@/domaine/compatibilite/electrique';
 import type { BuildResolu, LigneBuild } from '@/domaine/modele/build';
 
 const BATTERIES = chargerCatalogue().pieces.flatMap((p) =>
-  p.categorie === 'batterie' && [4, 6].includes(Number(p.caracteristiques.s)) ? [p as PieceCatalogueDe<'batterie'>] : [],
+  p.categorie === 'batterie' && !p.classes.includes('7po') && [4, 6].includes(Number(p.caracteristiques.s)) ? [p as PieceCatalogueDe<'batterie'>] : [],
 );
 
 function piece(id: string) {
