@@ -64,7 +64,7 @@ describe('pièce refusée', () => {
     ['nom vide', { nom: '  ' }, 'nom'],
     ['poids nul', { poids_g: 0 }, 'poids_g'],
     ['poids en texte', { poids_g: '30' }, 'poids_g'],
-    ['classe inconnue', { classes: ['7po'] }, 'classes.0'],
+    ['classe inconnue', { classes: ['8po'] }, 'classes.0'],
     ['source sans date', { source: { type: 'fabricant', url: URL } }, 'source.verifie_le'],
     ['date au format français', { source: { type: 'fabricant', url: URL, verifie_le: '01/12/2026' } }, 'source.verifie_le'],
     ['fabricant sans url', { source: { type: 'fabricant', verifie_le: '2026-12-01' } }, 'source.url'],

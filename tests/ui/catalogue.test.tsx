@@ -198,6 +198,7 @@ describe('catégorie', () => {
   });
 
   it.each([
+    ['batterie', '7 pouces', '7po', 'VTC6 6S Li-ion 3000', 'Pizza 4S 600'],
     ['batterie', '3 pouces', '3po', 'TheFPV', 'Pizza 4S 600'],
     ['batterie', '2,5 pouces', '2.5po', 'Pizza 4S 600', 'TheFPV'],
     ['batterie', '2 pouces', '2po', 'Graphene 4S 380', 'Lightning 4S LiHV 750'],
@@ -208,7 +209,7 @@ describe('catégorie', () => {
     ['chassis', '3 pouces', '3po', 'CinemAh', 'Foxwhoop 25'],
     ['chassis', '2,5 pouces', '2.5po', 'Foxwhoop 25', 'Nanofly20'],
     ['chassis', '2 pouces', '2po', 'Nanofly20', 'CinemAh'],
-  ])('vrai catalogue, %s, %s : seulement les pièces de cette taille (041-12)', async (categorie, libelle, classe, present, absent) => {
+  ])('vrai catalogue, %s, %s : seulement les pièces de cette taille (041-12, 041-16)', async (categorie, libelle, classe, present, absent) => {
     await ouvrirEcran(`/catalogue/${categorie}`);
     await appuyer('Quad : toutes tailles');
     await fireEvent.press(screen.getByRole('radio', { name: libelle }));

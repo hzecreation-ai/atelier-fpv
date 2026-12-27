@@ -237,6 +237,7 @@ export const DIAMETRE_MAX_PAR_TAILLE_PO: Readonly<Partial<Record<string, number>
   '3po': 3.1,
   '3.5po': 3.7,
   '5po': 5.3,
+  '7po': 7.4,
 };
 
 /**

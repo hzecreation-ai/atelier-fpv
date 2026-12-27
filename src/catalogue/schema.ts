@@ -58,7 +58,7 @@ function rolesIntegres<const R extends readonly string[]>(roles: R) {
 }
 
 /** Tailles de quad (décisions D10 et D21), dans l'ordre du filtre du catalogue. */
-export const classeQuad = z.enum(['5po', '3.5po', '3po', '2.5po', '2po', '65mm', '75mm']);
+export const classeQuad = z.enum(['7po', '5po', '3.5po', '3po', '2.5po', '2po', '65mm', '75mm']);
 
 /** Hélice de vol 3D : `true`, ou champ absent si elle est classique (ticket 048). Jamais déduit par l'appli. */
 const profil_3d = z.literal(true).optional();
