@@ -42,5 +42,5 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 - Dépôt GitHub **public**, par choix du porteur : ne rien commiter de personnel ni de confidentiel, contrôler avant chaque push.
 - `git push` autorisé par le porteur pour ce projet. Restent interdits : push forcé, `main`, tags et publication sans son accord.
 - Commits avec l'adresse masquée de GitHub (`…@users.noreply.github.com`), sans ligne d'attribution.
-- CI : premier passage complet sous Linux vert le 2026-12-27 (aca1893). Un nouveau push annule le passage en cours.
+- CI : premier passage complet sous Linux vert le 2026-12-27 (aca1893). Un nouveau push annule le passage en cours. Tests en 4 parties parallèles depuis `fix/ci-duree` : `docs/architecture.md` §15.
 - Au prochain prebuild : vérifier que le réglage du BUG-038 est bien arrivé dans le projet généré, et refaire le retrait d’`INTERNET` tant qu’il n’est pas dans `app.json`.
