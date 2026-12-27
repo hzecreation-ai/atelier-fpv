@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
 - Gravité : à confirmer en fin de relecture ; 9 courants sur 27 pages lues ne suivaient pas la règle, tous sur des cartes. Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : **partie lue en revue, 27 pièces restent à relire** (8 ESC, 19 cartes) ; à finir **avant le prochain lot d'ESC ou de cartes tout-en-un (041-5)**, et au plus tard avant la publication publique
+- Statut : **ouvert. Première partie : revue + QA verte (2026-12-27) ; 27 pièces restent à relire** (8 ESC, 19 cartes) ; à finir **avant le prochain lot d'ESC ou de cartes tout-en-un (041-5)**, et au plus tard avant la publication publique
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -85,7 +85,7 @@ Pages SpeedyBee : délai de 10 s entre deux lectures (`robots.txt`).
 
 ### Pages
 - **27 lues** : geprc.com (14), shop.iflight.com (10), www.axisflying.com (3). `robots.txt` lu avant, 4 s entre deux pages, aucun refus. Images et PDF non lus.
-- **webleedfpv.com : 7 pages non demandées**, par prudence. Son `robots.txt` déclare les pages produit lisibles, mais demande aussi aux agents de suivre « the integration's required identity and authentication mechanisms ». Doute, donc abstention.
+- **webleedfpv.com : 7 pages non demandées**, par prudence (décision du chef de projet plus bas). Son `robots.txt` déclare les pages produit lisibles, mais demande aussi aux agents de suivre « the integration's required identity and authentication mechanisms ». Doute, donc abstention.
 - **20 pages non demandées** : speedybee.com, foxeer.com, team-blacksheep.com, happymodel.cn, newbeedrone.com, inaccessibles depuis cette session. Aucune valeur changée.
 
 ### Résultat
@@ -114,9 +114,63 @@ Les 72 ESC seuls : aucun changement.
 - `npm run verifier` non lancé. Non vérifié sur appareil : la réserve s'affiche maintenant sur la fiche des 9 cartes.
 
 ### À trancher
-1. **Alertes perdues (PO)** : le retrait efface aussi 82 536 alertes orange ou rouges. Elles restaient justifiées : si le chiffre est un total ou une pointe, le courant par moteur est plus bas encore. Proposition : garder le chiffre publié dans un champ à part, qui sert à alerter et jamais à dire « ok », comme `c_max` pour les batteries (065). Ticket séparé.
-2. **webleedfpv.com (porteur ou chef de projet)** : lire ou non ses 7 pages. Proposition : chercher d'abord ces cartes sur une autre source, et garder les valeurs en attendant.
+1. **Alertes perdues (PO)** : le retrait efface aussi 82 536 alertes orange ou rouges. Elles restaient justifiées : si le chiffre est un total ou une pointe, le courant par moteur est plus bas encore. Proposition : garder le chiffre publié dans un champ à part, qui sert à alerter et jamais à dire « ok », comme `c_max` pour les batteries (065). Ticket séparé : 066, en cadrage.
+2. **webleedfpv.com** : tranché, voir la décision ci-dessous.
 
 ### Reste à faire
 - Relire les 27 pièces « à relire » du tableau ; 13 ont encore un courant non prouvé « par moteur », 6 n'en ont pas, 8 sont des ESC seuls.
 - Argus Eco 60A : contradiction de poids à noter dans sa remarque (demande du BUG-009), non traitée ici.
+
+## Décision du chef de projet (2026-12-27) : webleedfpv.com
+Les 7 pages de webleedfpv.com ne sont pas lues : son `robots.txt` pose des conditions que nous ne remplissons pas. Ces cartes seront cherchées ailleurs plus tard ; leurs valeurs sont gardées en attendant.
+
+Cartes concernées : X12 ELRS, HDZero AIO5, les trois Matrix 1S, F4 AIO 1S Frsky/Futaba, SP8 1S.
+
+## Revue + QA (2026-12-27)
+
+**Verdict : vert pour la première partie.** Aucun défaut bloquant ou important. Le ticket reste ouvert pour les 27 pièces à relire. **Non vérifié sur appareil.**
+
+### Pages, relues dans les 27 copies
+- **9 cartes** : fiches produit relues en entier. Aucune mention « par moteur » manquée, ni dans le titre, ni dans le texte, le tableau ou la FAQ. Retraits confirmés.
+- **18 ESC** : « continuous », « continue » ou « constant » écrit partout, avec une pointe à part et plus haute. Ni total, ni second courant continu, ni durée sur le courant continu. De 50 à 80 A, 5,73 A/g au plus (TAKER E55). Gardés à raison.
+- Recherche par script de « per motor », « each », « per channel », « x4 », « 4*45A », « single ESC », « total » : seuls les menus et d'autres produits répondent.
+- Les 28 citations du tableau sont dans les copies, mot pour mot.
+- **Limite** : images et notices PDF non lues, faute de copie. Au 041-1, « per channel » n'était parfois écrit que sur une image. Un retrait peut donc être trop prudent, jamais dangereux.
+
+### Données et règle
+- Comparaison par script avec `develop` : 9 pièces changées, seulement `courant_continu_a`, `remarque` et `reserves`. Identifiants, ordre et `versionCatalogue` inchangés, anciennes réserves et remarques gardées.
+- Liste des 13 « à relire » exacte : ce sont les 13 cartes avec ESC intégré qui ont encore un courant. Avec les 6 sans courant et les 8 ESC, on retrouve les 27 pièces.
+
+### Effet recalculé
+Une combinaison sur sept, soit 99 984 sur 699 868, avec un script écrit pour la revue.
+
+| 9 cartes | ok | non vérifié | orange | rouge |
+|---|---|---|---|---|
+| avant | 30 220 | 57 978 | 5 144 | 6 642 |
+| après | 0 | 99 984 | 0 | 0 |
+
+- Totaux par carte identiques à ceux du développeur, répartition conforme à l'échantillon près. Aucun autre contrôle ne change.
+- Alertes orange et rouges perdues : connues, ticket 066.
+- Build d'avant le retrait, courant entré par le pilote et copie d'un quad : gardés, sauvegarde et import compris. Test ajouté : `tests/sauvegarde/courant-esc-bug-011-revue.test.ts`.
+
+### Contre-épreuve
+| Donnée faussée | Résultat |
+|---|---|
+| 20 A remis sur la TAKER F405, sans le code | échec du nouveau contrôle et du test de sauvegarde |
+| Carte tout-en-un ajoutée avec 9 A, non déclarée | échec |
+| Code retiré de la Borg G4 1S | échec |
+| Courant retiré de la HDZero AIO5, sans le code | échec des deux contrôles |
+
+Tout est annulé, `fc.json` identique au commit du développeur.
+
+### Tests
+- Types et lint sans erreur.
+- Catalogue, domaine, pièces et tous les écrans : **176 fichiers, 7 489 tests, tous verts**, y compris les cinq fichiers coupés à 20 s chez le développeur.
+- Suite complète, `expo-doctor` et export non lancés : laissés à la CI.
+
+### Corrigé dans la passe
+- `docs/reprise.md` disait encore ce ticket « Bloqué ».
+- Statut, décision sur webleedfpv.com et renvoi au 066 dans cette fiche.
+
+### À trancher (PO), non bloquant
+**Raptor Mini Stack F7 60A** : c'est une pile, carte de vol et ESC séparés, rangée dans `fc.json` parce que seul le poids du lot est publié. La règle accepte « par moteur » non écrit pour un ESC « en pile », mais l'exige pour une carte tout-en-un. Proposition : suivre la règle des ESC si la page écrit « continu ». À décider avant de relire sa page.

@@ -394,6 +394,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 | Fichier | Ce qui est vérifié |
 |---|---|
 | `src/catalogue/verification.test.ts` | complété : carte avec ESC intégré sans courant, code `courant_esc_ambigu` obligatoire ; avec courant, pièce déclarée « par moteur » écrit, ou dans la liste des pièces encore à relire |
+| `tests/sauvegarde/courant-esc-bug-011-revue.test.ts` | revue : les 9 cartes sans courant dans un build d’avant le retrait, sauvegarde comprise, contrôle de l’ESC « non vérifié » ; courant entré par le pilote gardé et utilisé ; copie d’un quad inchangée |
 
 ### Plusieurs entraxes (ticket 045)
 | Fichier | Ce qui est vérifié |
