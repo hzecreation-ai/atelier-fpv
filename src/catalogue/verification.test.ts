@@ -163,7 +163,7 @@ describe('catalogue livré avec l’appli', () => {
   it('pose « poids_a_20g » sur les 35 batteries Tattu annoncées à ± 20 g, et sur aucune autre pièce', () => {
     const pieces = Object.values(FICHIERS_CATALOGUE).flatMap((f) => schemaFichierCatalogue.parse(f).pieces);
     const reservees = pieces.filter((p) => p.source.reserves?.includes('poids_a_20g'));
-    expect(reservees).toHaveLength(35);
+    expect(reservees).toHaveLength(39);
     expect(reservees.every((p) => p.categorie === 'batterie' && p.marque === 'Tattu')).toBe(true);
     // Une remarque « ± 20 g » ajoutée plus tard sans son code doit être vue.
     // Seule exception : la marge démesurée, vérifiée par le test suivant.

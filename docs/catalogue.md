@@ -28,7 +28,7 @@ Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire
 |---|---|
 | `id` | `categorie-marque-modele`, minuscules, chiffres et tirets. **Ne change jamais** : les builds y renvoient. |
 | `nom`, `marque` | Nom sans la marque (la recherche porte sur les deux). |
-| `classes` | `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, comme les repères KV. |
+| `classes` | `7po`, `5po`, `3.5po`, `3po`, `2.5po`, `2po`, `65mm`, `75mm` : notre classement, toujours renseigné, plusieurs valeurs possibles. Hélice : `2po` de 1,9 à 2,2 pouces, `2.5po` de 2,3 à 2,7, `3po` de 2,8 à 3,2, comme les repères KV. |
 | `poids_g` | Obligatoire, pour **une** unité (un moteur, une hélice). Poids non publié : la pièce n'entre pas au catalogue. |
 | `retiree` | `true` pour ne plus proposer une pièce. On ne supprime jamais une pièce livrée. |
 
@@ -79,6 +79,9 @@ Pas de prix : il est saisi par le pilote (D15).
   - Le courant est celui du **pack entier**. Ne jamais multiplier celui d'une cellule : câbles, soudures et prise peuvent limiter avant.
   - C continu publié : le prendre tel quel. S'il s'écarte de plus de 10 % du courant continu publié : champ absent, et le noter.
   - Seulement un maximum bref : champ absent et réserve `decharge_max`.
+- **Taux C annoncé sans « continu »** (« Discharge rate: 95C ») [P] :
+  - **Lipo et LiHV** : saisi, si rien ne le présente comme un maximum (041-7). **Champ absent en cas de doute précis**, par exemple une batterie presque identique qui donne le même chiffre comme maximum (chef de projet, 2026-12-27, 041-16). Dire pourquoi dans la remarque.
+  - **Li-ion** : champ absent. La pièce reste au catalogue si son type est écrit, avec « non vérifié » en décharge (même décision). Une plage de croisière conseillée n'est pas un taux.
 - **Hélice de vol 3D** (`profil_3d`, ticket 048) [P] : `true` si la page du fabricant dit que l'hélice est faite pour le vol 3D (elle pousse dans les deux sens). Sinon, pas de champ : `false` est refusé.
   - Ne pas confondre avec une hélice « 3 pales » ou une « D90S » : un « D » ou un « 3 » dans le nom ne suffit pas. Seule exception, décidée par le PO : la Gemfan 513D-3, comme les 353D et 493D, avec une remarque.
   - Le même champ existe dans `poussee[].helice` : le remplir si l'essai a été fait avec une hélice 3D. Oublié, l'essai servirait à tort aux hélices classiques.
@@ -164,5 +167,7 @@ Pas de prix : il est saisi par le pilote (D15).
 Champ inconnu ou mal orthographié, champ commun absent, source sans URL https ou sans date, date dans le futur, identifiant en double, `autres_entraxes_mm` sans `entraxe_mm` ou avec un entraxe répété, pièce dans le mauvais fichier, versions différentes entre fichiers, plage inversée, `roles_integres` vide, en double ou avec un rôle impossible pour la pièce, `courant_continu_a` d'un `fc` sans `esc` intégré, `format` d'un `vtx` sans `camera` intégrée, tableau de poussée hors de la plage S du moteur, réserve inconnue, en double, contraire à une autre ou qui ne convient pas à la pièce, liste de réserves vide, valeur hors des bornes de plausibilité (`src/catalogue/verification.ts`). Ces bornes attrapent les fautes d'unité ; si une vraie pièce en sort, élargir la borne plutôt que de modifier la donnée.
 
 Bornes larges pour le 7 pouces longue distance (041-14a) [P] : 12S au plus pour un ESC ou un FC, 8S ailleurs ; batterie jusqu'à 2 000 g et 16 000 mAh, dès 1C ; moteur dès 500 KV.
+
+Énergie d'une batterie longue distance, vérifiée par les tests (041-16) [P] : 95 à 190 Wh/kg en lipo et LiHV (3,7 et 3,8 V par élément), 170 à 300 en Li-ion (3,6 V). Hors de sa plage, un type, un poids ou une capacité est sans doute faux : relire la page, ou écarter la pièce.
 
 Avertissement **non bloquant**, affiché par `npx jest src/catalogue/verification.test.ts` (à lancer seul : selon le terminal, la suite complète masque la sortie des tests réussis) : un essai de poussée dépasse `courant_max_a` de plus de 10 %. Relire la source ; si le fabricant publie bien ces chiffres, les garder.

@@ -55,7 +55,7 @@ Dans chaque tableau, l'ordre des lignes est l'ordre conseillé.
 | Zeee | zeeebattery.com | oui | 6S 2200 et au-dessus |
 | Unmanned Tech, FPV24 | www.unmannedtechshop.co.uk, www.fpv24.com | oui | GNB 6S 2200, Auline, autres marques ; Li-ion, attendu |
 
-Pour une Li-ion : le type et le courant continu **du pack** doivent être écrits (`docs/catalogue.md`). Ne jamais les prendre de la fiche de la cellule.
+Pour une Li-ion : le type doit être écrit. Le courant continu **du pack** n'est saisi que s'il est écrit ; sinon, il reste absent (décision du 2026-12-27, `docs/catalogue.md`). Ne jamais les prendre de la fiche de la cellule.
 
 Pour les quatre 6S 2200 et la Black 6S 2000, chercher d'abord les copies de pages du 041-7 : elles ont déjà été lues.
 

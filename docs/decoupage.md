@@ -132,7 +132,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-11 | Règles 2 à 3 pouces | 040, 013 (filtre) |
 | 041-12, 041-13 | Données 2 à 3 pouces | 041-11, 041-9, 041-10 |
 | 041-14 | Règles 7 pouces, dont Li-ion | 040, 013 (filtre), avis de l'architecte |
-| 041-15, 041-16 | Données 7 pouces et batteries longue distance | 041-14, 041-12, 041-13 |
+| 041-15 | Données 7 pouces | 041-14, 041-12, 041-13 |
+| 041-16 | Batteries longue distance : 28 ajoutées, dont 12 Li-ion, et taille « 7 pouces » du filtre ; **revue + QA verte** (2026-12-27), deux taux à trancher | 041-14 |
 | 050 | Hélices des essais et moteurs à fil court | 041-6, 041-8, 041-9, 041-13 |
 
 ### Étape 3 — Catalogue
@@ -294,6 +295,9 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - **054a** : script, vérification en CI, écran « Licences ». Dépend de : 033a, maquette.
 - **054b** : parties natives Android. Dépend de : 054a, premier build Android.
 - Fiche : `docs/tickets/054-licences.md`.
+
+**064 — Taux de décharge sans « continu », batteries déjà au catalogue** (S) — Écran : non — **avant la publication**
+- But : même règle pour les anciennes batteries que pour celles du 041-16. Dépend de : décision du PO. Fiche : `docs/tickets/064-taux-continu-batteries.md`.
 
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
 - But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.

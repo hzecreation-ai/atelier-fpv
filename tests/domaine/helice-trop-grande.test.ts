@@ -12,7 +12,7 @@ import { DIAMETRE_MAX_PAR_TAILLE_PO } from '@/domaine/parametres';
 
 import { avecBatteries, avecTailles, buildCompatible } from '../jeux/compatibilite';
 
-const MAXIMUMS: Record<string, number> = { '65mm': 1.4, '75mm': 1.8, '2po': 2.1, '2.5po': 2.6, '3po': 3.1, '3.5po': 3.7, '5po': 5.3 };
+const MAXIMUMS: Record<string, number> = { '65mm': 1.4, '75mm': 1.8, '2po': 2.1, '2.5po': 2.6, '3po': 3.1, '3.5po': 3.7, '5po': 5.3, '7po': 7.4 };
 const { pieces } = chargerCatalogue();
 const deCategorie = <C extends 'moteur' | 'helice'>(categorie: C) => pieces.filter((p): p is PieceCatalogueDe<C> => p.categorie === categorie);
 

@@ -406,7 +406,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Batteries 4S et 6S (ticket 041-7)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
+| `tests/domaine/catalogue-batteries-041-7.test.ts` | toutes les 4S et 6S du catalogue, sauf la longue distance (041-16) : taux continu non publié, donc contrôle de décharge « non vérifié » ; chaque taux absent expliqué, `decharge_max` si la page ne donne qu’un maximum ; énergie de 95 à 185 Wh/kg ; LiHV dans le nom des seules batteries vendues comme telles |
 
 ### Whoops de 65 et 75 mm (ticket 041-10)
 | Fichier | Ce qui est vérifié |
@@ -425,6 +425,14 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 | `tests/ui/catalogue.test.tsx` | vrai catalogue : filtre 2, 2,5 et 3 pouces sur les batteries, les VTX, les hélices et les châssis |
 | `tests/domaine/chassis-2-3-pouces-041-12.test.ts` | 29 châssis, dont quatre sans entraxe, jamais « ok » en fixation : valeurs publiées et rien de plus, réserves de poids, filtre par taille ; contrôles hélice, moteur, pile et caméra aux niveaux tirés des pages ; donnée absente ou contradictoire : « non vérifié » |
 | `tests/domaine/chassis-2-3-pouces-revue.test.ts` | revue du troisième lot : pour chaque châssis, « ok » en hélice, moteur, pile et caméra comparé aux valeurs relues sur les pages, avec toutes les hélices, moteurs, FC et ESC du catalogue |
+
+### Batteries longue distance (ticket 041-16)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/catalogue-batteries-longue-distance-041-16.test.ts` | 28 batteries de 7 pouces, dont 12 Li-ion : valeurs publiées ; taille écrite ou voisine nommée ; nom et type d'accord ; taux continu absent expliqué ; énergie plausible pour le type (95 à 190 Wh/kg, 170 à 300 en Li-ion) ; quad 7 pouces d'exemple : décharge jamais « ok » en Li-ion, aucun « ok » de plus qu'une lipo ; même chose avec chaque pièce alimentée du catalogue ; 11 Li-ion sans taux : « non vérifié » avec chaque moteur |
+| `tests/domaine/helice-trop-grande.test.ts` | complété : diamètre maximal du 7 pouces, 7,4 |
+| `tests/domaine/helice-petite.test.ts` | complété : seuil du 7 pouces, 4,44 pouces |
+| `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les batteries du vrai catalogue, place dans la liste, état vide des autres catégories |
 
 ### Moteurs 5 pouces (ticket 041-8)
 | Fichier | Ce qui est vérifié |
@@ -457,7 +465,7 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Type des batteries du catalogue (ticket 041-19)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-type-batteries-041-19.test.ts` | types figés : 128 lipo, 59 LiHV, 49 sans type ; avant / après avec chaque pièce alimentée du catalogue : pour une lipo, seule la remarque LiHV disparaît ; poussée, rapport et temps de vol identiques |
+| `tests/domaine/catalogue-type-batteries-041-19.test.ts` | types figés, sauf la longue distance (041-16) : 128 lipo, 59 LiHV, 49 sans type ; avant / après avec chaque pièce alimentée du catalogue : pour une lipo, seule la remarque LiHV disparaît ; poussée, rapport et temps de vol identiques |
 | `src/catalogue/verification.test.ts` | un nom avec « LiHV » ou « HV » et un autre type est refusé ; type absent accepté |
 
 ### Hélices des essais et fils courts (ticket 050)

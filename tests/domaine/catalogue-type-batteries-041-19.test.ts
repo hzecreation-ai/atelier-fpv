@@ -48,7 +48,8 @@ const SANS_TYPE = `
 const ids = (liste: string) => liste.trim().split(/\s+/).map((id) => `batterie-${id}`).sort();
 
 const { pieces } = chargerCatalogue();
-const batteries = pieces.flatMap((p) => (p.categorie === 'batterie' ? [p] : []));
+// Les batteries longue distance du 041-16 ont leurs propres tests.
+const batteries = pieces.flatMap((p) => (p.categorie === 'batterie' && !p.classes.includes('7po') ? [p] : []));
 const parType = (chimie?: string) => batteries.filter((b) => b.caracteristiques.chimie === chimie).map((b) => b.id).sort();
 
 describe('types du catalogue', () => {

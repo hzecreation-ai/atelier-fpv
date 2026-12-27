@@ -12,6 +12,7 @@ export const TAILLES: readonly TailleQuad[] = ['toutes', ...classeQuad.options];
 
 export const LIBELLE_TAILLE = {
   toutes: 'cat.taille.toutes',
+  '7po': 'cat.taille.7po',
   '5po': 'cat.taille.5po',
   '3.5po': 'cat.taille.3_5po', // un point couperait la clé
   '3po': 'cat.taille.3po',
