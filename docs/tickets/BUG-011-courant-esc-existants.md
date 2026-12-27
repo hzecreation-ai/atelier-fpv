@@ -1,8 +1,8 @@
 # BUG-011 — Courant des ESC déjà au catalogue : prouvé continu, par moteur ?
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
-- Gravité : à établir à la relecture. Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : à faire, **avant le prochain lot d'ESC ou de cartes tout-en-un (041-5)**, et au plus tard avant la publication publique
+- Gravité : à confirmer en fin de relecture ; 9 courants sur 27 pages lues ne suivaient pas la règle, tous sur des cartes. Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
+- Statut : **partie lue en revue, 27 pièces restent à relire** (8 ESC, 19 cartes) ; à finir **avant le prochain lot d'ESC ou de cartes tout-en-un (041-5)**, et au plus tard avant la publication publique
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -26,26 +26,26 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 | `esc-speedybee-f7-v3-bl32-50a-4-en-1` | 50 A | [page](https://www.speedybee.com/speedybee-f7-v3-bl32-50a-4-in-1-esc/) | à relire | à décider |
 | `esc-speedybee-ox32-55a-4-en-1` | 55 A | [page](https://www.speedybee.com/speedybee-f405-v5-55a-stack/) | à relire | à décider |
 | `esc-speedybee-bls-35a-mini-v2-4-en-1` | 35 A | [page](https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/) | à relire | à décider |
-| `esc-geprc-taker-h60-bls-60a-4-en-1` | 60 A | [page](https://geprc.com/product/geprc-taker-h60_bls-60a-4in1-esc/) | à relire | à décider |
-| `esc-geprc-taker-h80-bls-80a-4-en-1` | 80 A | [page](https://geprc.com/product/geprc-taker-h80_bls-80a-4in1-esc/) | à relire | à décider |
-| `esc-geprc-taker-h65-8s-32bit-65a-4-en-1` | 65 A | [page](https://geprc.com/product/geprc-taker-h65_8s_32bit-65a-4in1-esc/) | à relire | à décider |
-| `esc-geprc-taker-h65-8s-bls-65a-4-en-1` | 65 A | [page](https://geprc.com/product/geprc-taker-h65_8s_bls-65a-4in1-esc/) | à relire | à décider |
-| `esc-geprc-taker-h60-mini-am32-60a-4-en-1` | 60 A | [page](https://geprc.com/product/geprc-taker-h60-mini-am32-60a-4in1-esc/) | à relire | à décider |
-| `esc-geprc-taker-e55-96k-bl32-55a-4-en-1` | 55 A | [page](https://geprc.com/product/geprc-taker-e55_96k-bl32-4in1-esc-55a/) | à relire | à décider |
-| `esc-geprc-taker-h70-96k-bl32-70a-4-en-1` | 70 A | [page](https://geprc.com/product/geprc-taker-h70_96k-bl32-4in1-esc/) | à relire | à décider |
-| `esc-geprc-gep-bls50a-4-en-1` | 50 A | [page](https://geprc.com/product/gep-bls50a-4in1-esc/) | à relire | à décider |
-| `esc-geprc-gep-bls60a-4-en-1` | 60 A | [page](https://geprc.com/product/gep-bls60a-4in1-esc/) | à relire | à décider |
-| `esc-iflight-blitz-e55-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-E55-4-IN-1-2-6S-ESC-Pro1694) | à relire | à décider |
-| `esc-iflight-blitz-e55r-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-E55R-4-IN-1-ESC-Pro2043) | à relire | à décider |
-| `esc-iflight-blitz-e55s-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-E55S-4-IN-1-ESC-Pro2052) | à relire | à décider |
-| `esc-iflight-blitz-mini-e55s-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-Mini-E55S-4-IN-1-ESC-Pro2062) | à relire | à décider |
-| `esc-iflight-borg-60-4-en-1` | 60 A | [page](https://shop.iflight.com/Borg-60-ESC-Pro3803) | à relire | à décider |
-| `esc-iflight-borg-60rs-4-en-1` | 60 A | [page](https://shop.iflight.com/Borg-60RS-ESC-Pro2290) | à relire | à décider |
-| `esc-iflight-borg-mini-60-v2-4-en-1` | 60 A | [page](https://shop.iflight.com/Borg-Mini-60-ESC-Pro2322) | à relire | à décider |
+| `esc-geprc-taker-h60-bls-60a-4-en-1` | 60 A | [page](https://geprc.com/product/geprc-taker-h60_bls-60a-4in1-esc/) | « Continue Current: 60A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-taker-h80-bls-80a-4-en-1` | 80 A | [page](https://geprc.com/product/geprc-taker-h80_bls-80a-4in1-esc/) | « Continue Current: 80A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-taker-h65-8s-32bit-65a-4-en-1` | 65 A | [page](https://geprc.com/product/geprc-taker-h65_8s_32bit-65a-4in1-esc/) | « Continue Current：65A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-taker-h65-8s-bls-65a-4-en-1` | 65 A | [page](https://geprc.com/product/geprc-taker-h65_8s_bls-65a-4in1-esc/) | « Continue Current: 65A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-taker-h60-mini-am32-60a-4-en-1` | 60 A | [page](https://geprc.com/product/geprc-taker-h60-mini-am32-60a-4in1-esc/) | « Continuous Current: 60A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-taker-e55-96k-bl32-55a-4-en-1` | 55 A | [page](https://geprc.com/product/geprc-taker-e55_96k-bl32-4in1-esc-55a/) | « Continuous Current：55A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-taker-h70-96k-bl32-70a-4-en-1` | 70 A | [page](https://geprc.com/product/geprc-taker-h70_96k-bl32-4in1-esc/) | « Continue Current：70A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-gep-bls50a-4-en-1` | 50 A | [page](https://geprc.com/product/gep-bls50a-4in1-esc/) | « Continuous Current：50A » | continu, « par moteur » non écrit : gardé |
+| `esc-geprc-gep-bls60a-4-en-1` | 60 A | [page](https://geprc.com/product/gep-bls60a-4in1-esc/) | « Continuous Current：60A » | continu, « par moteur » non écrit : gardé |
+| `esc-iflight-blitz-e55-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-E55-4-IN-1-2-6S-ESC-Pro1694) | « Constant: 55 Amps » | continu, « par moteur » non écrit : gardé |
+| `esc-iflight-blitz-e55r-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-E55R-4-IN-1-ESC-Pro2043) | « Max. Continuous Current: 55A » | continu, « par moteur » non écrit : gardé |
+| `esc-iflight-blitz-e55s-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-E55S-4-IN-1-ESC-Pro2052) | « Constant: 55 Amps » | continu, « par moteur » non écrit : gardé |
+| `esc-iflight-blitz-mini-e55s-4-en-1` | 55 A | [page](https://shop.iflight.com/BLITZ-Mini-E55S-4-IN-1-ESC-Pro2062) | « Constant: 55 Amps » | continu, « par moteur » non écrit : gardé |
+| `esc-iflight-borg-60-4-en-1` | 60 A | [page](https://shop.iflight.com/Borg-60-ESC-Pro3803) | « Max. Continuous Current: 60A » | continu, « par moteur » non écrit : gardé |
+| `esc-iflight-borg-60rs-4-en-1` | 60 A | [page](https://shop.iflight.com/Borg-60RS-ESC-Pro2290) | « Max. Continuous Current: 60A » | continu, « par moteur » non écrit : gardé |
+| `esc-iflight-borg-mini-60-v2-4-en-1` | 60 A | [page](https://shop.iflight.com/Borg-Mini-60-ESC-Pro2322) | « Max. Continuous Current: 60A » | continu, « par moteur » non écrit : gardé |
 | `esc-foxeer-reaper-f4-128k-65a-4-en-1` | 65 A | [page](https://www.foxeer.com/foxeer-reaper-f4-128k-65a-bl32-4in1-9-40v-esc-30-5-30-5mm-m3-g-420) | à relire | à décider |
-| `esc-axisflying-argus-eco-60a-4-en-1` | 60 A | [page](https://www.axisflying.com/products/argus-eco-60a-esc-4-6s) | à relire | à décider |
+| `esc-axisflying-argus-eco-60a-4-en-1` | 60 A | [page](https://www.axisflying.com/products/argus-eco-60a-esc-4-6s) | « Continuous Current: 60A » | continu, « par moteur » non écrit : gardé |
 | `esc-speedybee-blheli-s-35a-mini-4-en-1` | 35 A | [page](https://www.speedybee.com/speedybee-f7-mini-35a-3-6s-8-bit-flight-controller-stack/) | à relire | à décider |
-| `esc-axisflying-argus-mini-55a-4-en-1` | 55 A | [page](https://www.axisflying.com/products/argus-pro-mini-40-55a-esc-4-6s) | à relire | à décider |
+| `esc-axisflying-argus-mini-55a-4-en-1` | 55 A | [page](https://www.axisflying.com/products/argus-pro-mini-40-55a-esc-4-6s) | « Continuous Current: 55A » | continu, « par moteur » non écrit : gardé |
 
 ## Cartes avec ESC intégré (28)
 | Pièce | Au catalogue | Source | Texte cité | Décision |
@@ -54,14 +54,14 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 | `fc-speedybee-f405-aio-v2-35a` | 35 A | [page](https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/) | à relire | à décider |
 | `fc-speedybee-f405-aio-v2-40a` | 40 A | [page](https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/) | à relire | à décider |
 | `fc-speedybee-f745-aio-35a` | 35 A | [page](https://www.speedybee.com/speedybee-f745-35a-bls-25-5x25-5-aio-flight-controller/) | à relire | à décider |
-| `fc-geprc-taker-f722-aio-35a-32bit` | 35 A | [page](https://geprc.com/product/geprc-taker-f722-35a-32bit-aio/) | à relire | à décider |
-| `fc-geprc-taker-f722-aio-45a-32bit` | 45 A | [page](https://geprc.com/product/geprc-taker-f722-45a-32bit-aio/) | à relire | à décider |
-| `fc-geprc-gep-f722-aio-45a-v2` | 45 A | [page](https://geprc.com/product/geprc-gep-f722-45a-aio/) | à relire | à décider |
-| `fc-geprc-taker-g4-aio-45a-8bit` | 45 A | [page](https://geprc.com/product/gep-taker-g4-45a-aio/) | à relire | à décider |
-| `fc-iflight-blitz-whoop-f7-aio-55a` | 55 A | [page](https://shop.iflight.com/BLITZ-Whoop-F7-AIO-Pro1927) | à relire | à décider |
+| `fc-geprc-taker-f722-aio-35a-32bit` | 35 A | [page](https://geprc.com/product/geprc-taker-f722-35a-32bit-aio/) | « Continuous Current: 35A » | continu, « par moteur » non écrit : **retiré** |
+| `fc-geprc-taker-f722-aio-45a-32bit` | 45 A | [page](https://geprc.com/product/geprc-taker-f722-45a-32bit-aio/) | « Continuous Current: 45A » | continu, « par moteur » non écrit : **retiré** |
+| `fc-geprc-gep-f722-aio-45a-v2` | 45 A | [page](https://geprc.com/product/geprc-gep-f722-45a-aio/) | « Continuous current: 45A » | continu, « par moteur » non écrit : **retiré** |
+| `fc-geprc-taker-g4-aio-45a-8bit` | 45 A | [page](https://geprc.com/product/gep-taker-g4-45a-aio/) | « Continuous Current：45A » | continu, « par moteur » non écrit : **retiré** |
+| `fc-iflight-blitz-whoop-f7-aio-55a` | 55 A | [page](https://shop.iflight.com/BLITZ-Whoop-F7-AIO-Pro1927) | « Output current: 55A, peak value 65A (10 seconds) » | ni « continu », ni « par moteur » : **retiré** |
 | `fc-foxeer-reaper-aio-v4-f745-35a` | 35 A | [page](https://www.foxeer.com/foxeer-reaper-aio-v4-f745-mpu6000-35a-bluejay-bls-2-4s-g-542) | à relire | à décider |
 | `fc-foxeer-reaper-aio-v3-f745-45a` | 45 A | [page](https://www.foxeer.com/foxeer-reaper-aio-v3-f745-45a-bls-bluejay-2-6s-g-454) | à relire | à décider |
-| `fc-axisflying-argus-aio-f745-40a` | 40 A | [page](https://www.axisflying.com/products/argus-40a-f745-aio-stack-4-6s) | à relire | à décider |
+| `fc-axisflying-argus-aio-f745-40a` | 40 A | [page](https://www.axisflying.com/products/argus-40a-f745-aio-stack-4-6s) | « ESC Current: 40A continuous » ; « Continuous Current: 40A » | continu, « par moteur » non écrit : **retiré** |
 | `fc-flycolor-raptor-aio-f7-45a-hd` | 45 A | [page](https://www.team-blacksheep.com/product/flycolor-raptor-aio-45a-f7-hd) | à relire | à décider |
 | `fc-flycolor-raptor-mini-stack-f7-60a` | 60 A | [page](https://www.team-blacksheep.com/product/flycolor-raptor-mini-stack-60a-f7-tr20) | à relire | à décider |
 | `fc-happymodel-crazyg473-v1-0` | 5 A | [page](https://www.happymodel.cn/index.php/2025/08/12/crazyg473-v1-0-aio-5-in-1-flight-controller-built-in-uart-elrs-and-5-8g-openvtx/) | à relire | à décider |
@@ -75,8 +75,48 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 | `fc-betafpv-matrix-1s-4in1` | 12 A | [page](https://webleedfpv.com/products/matrix-1s-brushless-flight-controller-4in1) | à relire | à décider |
 | `fc-betafpv-f4-aio-1s-frsky-futaba` | absent (`courant_esc_ambigu`) | [page](https://webleedfpv.com/products/betafpv-f4-aio-1s-brushless-flight-controller-frsky-futaba) | à relire | à décider |
 | `fc-fractal-engineering-sp8-1s-rev-03` | absent (`courant_esc_ambigu`) | [page](https://webleedfpv.com/products/fractal-sp8-1s-aio-flight-controller-rev-03) | à relire | à décider |
-| `fc-iflight-borg-g4-1s` | 12 A | [page](https://shop.iflight.com/Borg-G4-1S-AIO-Pro2392) | à relire | à décider |
-| `fc-iflight-blitz-f411-1s-whoop` | 5 A | [page](https://shop.iflight.com/BLITZ-F411-1S-5A-Whoop-AIO-Board-with-Built-in-Receiver-Pro1726) | à relire | à décider |
-| `fc-geprc-taker-f405-20a-elrs` | 20 A | [page](https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/) | à relire | à décider |
+| `fc-iflight-borg-g4-1s` | 12 A | [page](https://shop.iflight.com/Borg-G4-1S-AIO-Pro2392) | « Continuous Current: 12A » | continu, « par moteur » non écrit : **retiré** |
+| `fc-iflight-blitz-f411-1s-whoop` | 5 A | [page](https://shop.iflight.com/BLITZ-F411-1S-5A-Whoop-AIO-Board-with-Built-in-Receiver-Pro1726) | « Current: 5A continuous and peak 6A » | continu, « par moteur » non écrit : **retiré** |
+| `fc-geprc-taker-f405-20a-elrs` | 20 A | [page](https://geprc.com/product/geprc-taker-f405-20a-elrs2-4g-24s-aio/) | « Continuous Current: 20A » | continu, « par moteur » non écrit : **retiré** |
 
 Pages SpeedyBee : délai de 10 s entre deux lectures (`robots.txt`).
+
+## Réalisation, première partie (2026-12-27)
+
+### Pages
+- **27 lues** : geprc.com (14), shop.iflight.com (10), www.axisflying.com (3). `robots.txt` lu avant, 4 s entre deux pages, aucun refus. Images et PDF non lus.
+- **webleedfpv.com : 7 pages non demandées**, par prudence. Son `robots.txt` déclare les pages produit lisibles, mais demande aussi aux agents de suivre « the integration's required identity and authentication mechanisms ». Doute, donc abstention.
+- **20 pages non demandées** : speedybee.com, foxeer.com, team-blacksheep.com, happymodel.cn, newbeedrone.com, inaccessibles depuis cette session. Aucune valeur changée.
+
+### Résultat
+- **18 ESC gardés** : tous écrits continus, aucun ne dit « par moteur », tous entre 50 et 80 A et sous 8 A/g. Aucun second courant continu, total ni durée limitée.
+- **9 cartes : courant retiré**, code `courant_esc_ambigu`, texte cité dans la remarque, autres réserves gardées. Huit écrivent « continu » sans « par moteur » ; la BLITZ Whoop F7 n'écrit ni l'un ni l'autre.
+- `verifie_le` inchangé : seul le courant a été relu. `versionCatalogue` inchangé (il change à la fusion).
+- Les 28 citations ont été recopiées par script, puis retrouvées dans le HTML par un second script : aucune erreur.
+
+### Effet sur le contrôle de l'ESC
+Toutes les combinaisons moteur, hélice et batterie du catalogue qui partagent une taille avec la carte, batterie dans sa plage S. Ce sont des combinaisons, pas des builds réels.
+
+| Cartes | | ok | non vérifié | orange | rouge |
+|---|---|---|---|---|---|
+| Les 9 modifiées | avant | 211 372 | 405 960 | 36 038 | 46 498 |
+| | après | 0 | 699 868 | 0 | 0 |
+| Les 28 avec ESC intégré | avant | 1 286 043 | 2 552 927 | 270 788 | 134 858 |
+| | après | 1 074 671 | 2 846 835 | 234 750 | 88 360 |
+
+Les 72 ESC seuls : aucun changement.
+
+### Tests
+- `src/catalogue/verification.test.ts` : une carte avec ESC intégré sans courant doit porter le code ; une carte avec courant doit être déclarée « par moteur écrit » ou figurer dans la liste des 13 pièces à relire. **À chaque page relue, retirer la pièce de cette liste.**
+- Deux quads du catalogue avec une carte GEPRC passent de « ok » à « non vérifié » pour l'ESC. L'exemple « AIO de 35 A » du BUG-008 utilise maintenant un ESC de 35 A prouvé continu : sinon, il aurait été « non vérifié » pour une autre raison.
+- 124 des 129 fichiers de test ciblés sont verts ; types et lint sans erreur.
+- **Non terminés**, arrêtés à la limite de 20 s de cette session, à lancer en revue : `catalogue-poussee-2-3-pouces-041-18`, `catalogue-type-batteries-041-19`, `essais-calcules`, `helice-trop-grande` (`tests/domaine`), `accessibilite` (`tests/ui`).
+- `npm run verifier` non lancé. Non vérifié sur appareil : la réserve s'affiche maintenant sur la fiche des 9 cartes.
+
+### À trancher
+1. **Alertes perdues (PO)** : le retrait efface aussi 82 536 alertes orange ou rouges. Elles restaient justifiées : si le chiffre est un total ou une pointe, le courant par moteur est plus bas encore. Proposition : garder le chiffre publié dans un champ à part, qui sert à alerter et jamais à dire « ok », comme `c_max` pour les batteries (065). Ticket séparé.
+2. **webleedfpv.com (porteur ou chef de projet)** : lire ou non ses 7 pages. Proposition : chercher d'abord ces cartes sur une autre source, et garder les valeurs en attendant.
+
+### Reste à faire
+- Relire les 27 pièces « à relire » du tableau ; 13 ont encore un courant non prouvé « par moteur », 6 n'en ont pas, 8 sont des ESC seuls.
+- Argus Eco 60A : contradiction de poids à noter dans sa remarque (demande du BUG-009), non traitée ici.

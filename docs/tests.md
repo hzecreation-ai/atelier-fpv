@@ -390,6 +390,11 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 |---|---|
 | `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC sans courant prouvé, donc « non vérifié » ; seconds entraxes et réserve de coque |
 
+### Courant des ESC intégrés (BUG-011)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `src/catalogue/verification.test.ts` | complété : carte avec ESC intégré sans courant, code `courant_esc_ambigu` obligatoire ; avec courant, pièce déclarée « par moteur » écrit, ou dans la liste des pièces encore à relire |
+
 ### Plusieurs entraxes (ticket 045)
 | Fichier | Ce qui est vérifié |
 |---|---|
