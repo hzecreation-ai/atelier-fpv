@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — Parent : 041
 - Dépend de : 041-12 (hélices, terminé)
-- Statut : **en revue** (2026-12-27), réponses du PO appliquées ; à fusionner avec le BUG-039, corrigé sur la même branche — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), à fusionner avec le BUG-039, corrigé sur la même branche — **Non vérifié sur appareil**
 
 ## But
 Donner une poussée publiée aux builds de 2 à 3 pouces : les hélices sont au catalogue, mais presque aucun de leurs moteurs n'a d'essai.
@@ -146,7 +146,7 @@ Hélices jusqu'au diamètre maximal du moteur (BUG-023) :
 - **Test du F1203 en 2S et 3S : vert, mais seul l'ESC en 2S le met à l'épreuve.** En 3S, le pas inconnu ne donne jamais « ok » : l'essai atteint la fiche, et le courant du moteur n'est plus assez sûr (038, règle 4). À la décharge non plus (BUG-022).
 - **« HQ 3020 »** : essais, adresses et rapprochement retirés des deux F1204, refus testé. La remarque du 6500KV précise que les 7,04 A viennent de cet essai.
 
-**Point ouvert, au PO** : F1204 6500KV, courant maximal non saisi parce que l'essai « HQ 3020 » (7,04 A) dépasse les 7 A annoncés. Cet essai n'est plus au catalogue, et celui qui reste donne 6,9 A. Rien n'a été changé : la page se contredit toujours.
+**Point tranché** : F1204 6500KV, courant maximal non saisi parce que l'essai « HQ 3020 » (7,04 A) dépasse les 7 A annoncés. Cet essai n'est plus au catalogue, et celui qui reste donne 6,9 A. La page se contredit toujours. **Décision du chef de projet (2026-12-27) : le courant maximal reste absent.**
 
 ### Fichiers
 - `src/catalogue/donnees/moteur.json` : essais, remarques, réserves, sources et date des 12 moteurs.
@@ -159,3 +159,23 @@ Hélices jusqu'au diamètre maximal du moteur (BUG-023) :
 
 ### Résultats
 Catalogue et domaine : 80 suites, 4 782 tests verts. Textes et écrans concernés (comparaison, résultats, catalogue, hélices, moteurs sans essai) : 28 suites, 997 tests verts. Types et lint sans erreur. **Suite complète et export non lancés**, sur consigne : à faire à la revue. Non vérifié sur appareil.
+
+## Revue + QA (2026-12-27)
+**Verdict : VERT.** Rien de bloquant ni d'important. À fusionner avec le BUG-039.
+
+### Vérifié
+- **228 points sur 228 conformes, 22 essais, 12 moteurs**, relus dans les copies des pages par un script écrit à part (cellules fusionnées développées) : KV, hélice, S, tension à 100 %, gaz, poussée et courant. Aucune valeur corrigée. Aucune nouvelle lecture de site.
+- **Puissance** (non saisie au catalogue) : tension × courant et poussée ÷ puissance recoupent les chiffres imprimés, à l'arrondi près, sauf le point à 90 % du DYH1408 (1,89 imprimé, 1,83 calculé), bien laissé de côté.
+- **Hélices** : diamètre, pas et pales égaux à ceux du catalogue. « GF 2540 », « GF 3016 » et « HQ 3018 » ne correspondent chacun qu'à un modèle de leur marque. Réserves posées là où il faut.
+- **Rien d'autre n'a changé** dans `moteur.json` : anciens essais intacts, courant, S, tailles et poids identiques.
+- **« Ok » et alertes** : comptes du tableau refaits, tous exacts (208 et 896 nouveaux « ok », moteur par moteur). Au-dessus de la taille : aucun changement de niveau. Sans le BUG-039, 4 723 « ok » de trop : **ne pas fusionner ce ticket seul.**
+- **F1204 6500KV** : courant maximal absent, décision notée plus haut.
+
+### Contre-épreuves
+Deux erreurs de saisie mises exprès, deux échecs, annulées : courant de 7,45 A recopié 7,54 A ; DYH 2828 à 4 pales.
+
+### Résultats
+Voir la fiche du BUG-039, même passe.
+
+### Non vérifié
+**Non vérifié sur appareil.** Suite complète, export et CI non lancés, sur consigne. Non refaits : la comparaison des 1 806 paires d'essais et les comptes en 3S avec une batterie du pilote.

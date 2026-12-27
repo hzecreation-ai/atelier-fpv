@@ -113,8 +113,8 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 **041 — Élargir le catalogue** (parent, lots M au plus) — Écran : non — **ne bloque aucun écran**
 - But : passer d'environ 450 à 950 pièces dans les tailles actuelles, puis ajouter les 2 à 3 pouces et le 7 pouces. Détail et règles : `docs/tickets/041-elargir-catalogue.md`.
 - US : CAT-1. Dépend de : 007, 008, 043.
-- 041-18 (M) : tableaux de poussée des moteurs de 2 à 3 pouces. Fiche : `docs/tickets/041-18-poussee-2-3-pouces.md`. **Fusion bloquée par le BUG-039.**
-- BUG-039 (S) : plus de « ok » avec une hélice trop grande pour un moteur qui a un essai. Dépend de : BUG-007, BUG-023. **À fusionner avant le 041-18 ou avec lui.** Fiche : `docs/tickets/BUG-039-helice-trop-grande-avec-essai.md`.
+- 041-18 (M) : tableaux de poussée des moteurs de 2 à 3 pouces. Fiche : `docs/tickets/041-18-poussee-2-3-pouces.md`. **Revue + QA verte** (2026-12-27), à fusionner avec le BUG-039.
+- BUG-039 (S) : plus de « ok » avec une hélice trop grande pour un moteur qui a un essai. Dépend de : BUG-007, BUG-023. **Revue + QA verte** (2026-12-27), même branche que le 041-18. Fiche : `docs/tickets/BUG-039-helice-trop-grande-avec-essai.md`.
 - Sites à lire et ordre conseillé (041-18, 041-12, 041-15, 041-16) : `docs/sites-a-lire.md`. Le porteur autorise la lecture de tout site depuis le 2026-12-27.
 
 | Lot | Contenu | Attend |
