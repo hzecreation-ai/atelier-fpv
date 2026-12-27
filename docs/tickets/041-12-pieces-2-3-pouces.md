@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`
-- Statut : hélices et premier lot de pièces **terminés** (2026-12-26), revue + QA verte, fusionnés dans `develop` en local ; **châssis à faire** — **Non vérifié sur appareil**
+- Statut : hélices et premier lot de pièces **terminés** (2026-12-26), revue + QA verte, fusionnés dans `develop` en local ; **châssis à faire, prêt à lancer** (2026-12-27) — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
@@ -258,8 +258,8 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 - 2S 650 ; 4S 660 ; ESC 20 A ; ESC 35 A : GEPRC SPEEDX2 1404 3000KV, iFlight XING 1303 5000KV, VCI Spark 1204 5600KV.
 - ESC 20 A ; ESC 35 A : T-Motor F1203 7000KV, T-Motor Pacer P1804 2400KV.
 
-## Reste à faire, en attente de lecture d'autres sites
-L'accord du porteur ne couvre que gfprops.com et hqprop.com.
+## Reste à faire
+**Prêt à lancer.** Le porteur autorise depuis le 2026-12-27 la lecture de tout site, sans liste à lui présenter. Le `robots.txt` et l'arrêt au premier refus restent en vigueur (`docs/catalogue.md`). Sites et ordre conseillé : `docs/sites-a-lire.md`.
 
 1. **Châssis** de 2 à 3 pouces. Première piste : Armattan Tadpole 3 pouces, 19,5 g d'après une page de catégorie de HobbyRC ; sa propre page reste à lire.
 2. Tattu 2S 850, 2S 800 et 3S 450 : pages non lues.
