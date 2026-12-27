@@ -444,9 +444,11 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 ### Taux maximal d'une batterie (ticket 065)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/taux-maximum-065.test.ts` | bornes à 160 A demandés, en lipo, Li-ion et petite hélice ; taux continu prioritaire ; plusieurs batteries et données illisibles inchangées ; **règle réécrite à part, sur les 62 batteries concernées et chaque moteur** : jamais « ok », orange si et seulement si le même taux continu donnerait orange ; 23 et 39 réserves, chiffre de la remarque, sept batteries sans aucun taux |
+| `tests/domaine/taux-maximum-065.test.ts` | bornes à 160 A demandés, en lipo, Li-ion et petite hélice ; taux continu prioritaire ; plusieurs batteries et données illisibles inchangées ; **règle réécrite à part, sur les 62 batteries concernées et chaque moteur** : jamais « ok », orange si et seulement si le même taux continu donnerait orange ; 23 et 39 réserves, chiffre de la remarque et de l'adresse de la page, sept batteries sans aucun taux |
 | `tests/sauvegarde/taux-maximum-065.test.ts` | taux continu corrigé puis vidé, maximum jamais enregistré ni corrigeable ; sauvegarde et import identiques ; recherche « 150c », « r-line v5 150c », « fullsend 150c », « auline 120c » : au moins les batteries d'avant le 064 |
 | `tests/ui/taux-maximum-065.test.tsx` | alerte orange et sa remarque visibles sans appui ; fiche sans chiffre, avec la réserve ; recherche dans le catalogue et dans le choix d'une pièce |
+| `tests/sauvegarde/taux-maximum-065-revue.test.ts` | revue : recherche d'un nombre seul (« 150 », « 15 »…), en plus seulement des batteries à ce taux, autres catégories inchangées ; quad d'avant le ticket et taux corrigé importés tels quels |
+| `tests/ui/taux-maximum-065-revue.test.tsx` | revue : alerte et remarque lues d'un seul tenant ; « 1 à vérifier » dans les résultats et la comparaison |
 
 Le montage du test du domaine change d'hélice à chaque couple batterie et moteur. Toutes les hélices ont été passées une fois par script : résultat dans la fiche du 065.
 

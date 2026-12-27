@@ -2,7 +2,7 @@
 
 - Taille : M (peu de code, une soixantaine de batteries à compléter) — Écran : oui (une remarque, une réserve) — US : CAL-5, CAT-1
 - Dépend de : **064 fusionné** (liste finale des taux retirés), 062, 043
-- Statut : **en revue** (2026-12-27) — **Avant la publication publique.** — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), à fusionner — **Avant la publication publique.** — **Non vérifié sur appareil**
 
 ## But
 Sans taux continu publié, la décharge est « non vérifié », même quand le chiffre le plus haut de la page ne suffit déjà pas. Exemple : R-Line V5 4S 850, 150C annoncés, soit 127,5 A, pour 160 A demandés. L'alerte orange doit revenir. Ce chiffre ne sert **qu'à alerter** : jamais de « ok » ni de niveau moins sévère grâce à lui.
@@ -21,7 +21,7 @@ Un seul champ pour deux cas, car le vrai taux continu ne dépasse le chiffre ann
 | annonce un chiffre sans qu'on le sache continu (064, Li-ion du 041-16) | non | oui | `decharge_non_confirmee` (nouvelle) |
 | ne chiffre rien, ou seulement les cellules ou une croisière conseillée | non | non | aucune |
 
-- Deux chiffres sur la page : prendre le plus haut.
+- Deux chiffres publiés (page, titre ou adresse de la page) : prendre le plus haut ; la remarque dit d'où il vient (chef de projet, 2026-12-27).
 - Courant en ampères pour le pack : ÷ capacité en Ah, arrondi au dixième inférieur, comme `c`.
 
 ### Contrôles des données
@@ -95,7 +95,8 @@ Le chiffre de chaque remarque fait foi.
 | iFlight Fullsend 6S Li-ion 5000 | 25 |
 | Auline VTC6 6S Li-ion 3000 (30 A ÷ 3 Ah) | 10 |
 | TheFPV V3 6S 2000 (100C ou 120C) | 120 |
-| TheFPV V3 4S 1500, 6S 850, 6S 1100 (« labelled as 120C », 041-7) | 120 |
+| TheFPV V3 4S 1500 (« labelled as 120C », 041-7) | 120 |
+| TheFPV V3 6S 1100 (« labelled as 100C » sur la page, 120c dans l'adresse) et 6S 850 (120c dans l'adresse seule) | 120 |
 
 Remarques à compléter : Auline, « C maximal calculé : 30 A ÷ 3 Ah = 10. » ; les trois dernières TheFPV, écrire le chiffre de 120C.
 
@@ -160,8 +161,8 @@ La règle du catalogue lie le champ, la réserve et les données : les séparer 
 - Recherche : une seule fonction, `texteCherchable` (`src/catalogue/chargeur.ts`), pour la liste et le choix d'une pièce (`src/pieces/index.ts`, en plus des fichiers prévus).
 - `versionCatalogue` : 2026.12.25 → 2026.12.27 dans les neuf fichiers. Elle est affichée dans « À propos » et écrite dans l'export ; aucun code ne la compare à l'import.
 
-### Écart avec le ticket, à confirmer
-**TheFPV V3 6S 1100 : `c_max` 100, et non 120.** La phrase relevée au 041-7 est « if they weren't labelled as 100C » ; seule l'adresse de la page dit 120c. La citation fait foi. Effet : alerte un peu plus fréquente qu'avec 120, et « 120c » ne trouve pas cette batterie. Pour la 6S 850, aucune citation ne donne de chiffre : 120 vient du ticket et de l'adresse.
+### Deux chiffres publiés : tranché
+**Chef de projet, 2026-12-27** : `c_max` prend le plus haut des chiffres publiés, sur la page, dans son titre ou dans son adresse, comme pour la TheFPV V3 6S 2000. Le premier rendu mettait 100 à la **TheFPV V3 6S 1100**, d'après la phrase « labelled as 100C » ; elle passe à **120**, d'après l'adresse. La **6S 850** garde 120, d'après l'adresse seule. Leur remarque le dit.
 
 ### Avant et après
 Script lancé avec le code et les données des deux versions, sur 876 292 montages (batterie, moteur qui accepte son S, hélice, une taille commune aux trois) :
@@ -169,12 +170,12 @@ Script lancé avec le code et les données des deux versions, sur 876 292 montag
 | Décharge | Avant | Après |
 |---|---|---|
 | ok | 192 715 | 192 715 |
-| non vérifié | 553 860 | 489 168 |
-| orange | 129 717 | 194 409 |
+| non vérifié | 553 860 | 490 676 |
+| orange | 129 717 | 192 901 |
 
-Seul changement : 64 692 montages, de « non vérifié » à orange, sur 59 des 62 batteries (30 659 pour les 25 du 064). Aucune batterie sans `c_max` ne change.
+Chiffres refaits par la revue, TheFPV 6S 1100 à 120C. Seul changement : 63 184 montages, de « non vérifié » à orange, sur 59 des 62 batteries (30 659 pour les 25 du 064). Aucune batterie sans `c_max` ne change.
 
-Sans filtre de taille ni de S, 62 batteries × tous les moteurs × toutes les hélices : 3 436 412 montages, 574 851 oranges, **0 ok**, aucun écart avec le même chiffre mis dans `c`.
+Sans filtre de taille ni de S, 62 batteries × tous les moteurs × toutes les hélices : 3 436 412 montages, 570 378 oranges, **0 ok**, aucun écart avec le même chiffre mis dans `c`.
 
 | Recherche | Avant le 064 | Avant le 065 | Après |
 |---|---|---|---|
@@ -202,3 +203,52 @@ Contre-épreuves : huit défauts introduits un par un (« ok » rendu, `c_max` a
 - L'orange affiche aussi le taux continu comme donnée manquante : c'est voulu (`c` reste dans `manquants`).
 - Le test du domaine change d'hélice à chaque couple au lieu de les passer toutes, pour rester court ; le script ci-dessus les a toutes passées.
 - Li-ion : alertes fréquentes, à faire relire par le pilote expérimenté.
+
+## Revue + QA (2026-12-27)
+
+**Verdict : vert.** Aucun « ok » ni niveau moins sévère grâce à `c_max`. Une donnée corrigée selon la décision ci-dessus. **Non vérifié sur appareil.**
+
+### Vérifié
+| Point | Résultat |
+|---|---|
+| Sécurité, règle réécrite et code de `develop` comme second témoin | 62 batteries × tous les moteurs × toutes les hélices, plus une hélice sans diamètre : 3 452 470 montages, 573 663 oranges, le reste « non vérifié », **0 ok, 0 écart**. `c` toujours demandé ; hors orange, réponse identique à celle de `develop` |
+| Avant et après | 876 292 montages : 63 184 passent de « non vérifié » à orange, rien d'autre |
+| Données, champ par champ | 264 batteries, même ordre. Seuls changent `c_max` (62), les réserves (39 ajouts) et quatre remarques ; `c` et noms inchangés. Dans les huit autres fichiers, seule la version change |
+| Chiffre et réserve | relus contre les remarques et les citations des fiches 041-7, 041-16 et 064 ; sept batteries sans chiffre confirmées. Aucune autre adresse de page ne donne plus que `c_max` |
+| Fuites | fiche, choix, formulaire et quad lisent une liste fixe de champs, sans `c_max` ; poids et temps de vol ne le lisent pas. Il n'est que dans l'alerte, la recherche et la copie d'une pièce montée |
+| Sauvegarde | v1, v2 et aller-retour verts. Quad d'avant le ticket et correction de `c` importés tels quels ; correction vidée : l'alerte revient |
+| Recherche | tableau ci-dessous ; 1 251 mots essayés, aucun changement hors batteries ; 0,03 ms par recherche, comme avant |
+| Version | 2026.12.27 dans les neuf fichiers ; affichée dans « À propos », écrite dans l'export, jamais comparée |
+| Textes et lecteur d'écran | mot pour mot ceux de la fiche ; alerte et remarque lues d'un seul tenant ; « 1 à vérifier » dans les résultats et la comparaison |
+| Captures du développeur | les vingt regardées, nuit et terrain, 412 et 320 : textes entiers, rien de coupé |
+
+| Recherche | Avant le 065 | Après | En plus |
+|---|---|---|---|
+| 150c, 150C | 24 | 54 | 30 batteries |
+| 150 C | 39 | 70 | 31 batteries |
+| 150 | 50 | 80 | 30 batteries à 150C |
+| 120 | 43 | 66 | 23 batteries à 120C |
+| 15 | 80 | 106 | 26 batteries, à 15C ou 150C |
+| r-line v5 150c | 0 | 12 | 12 batteries |
+
+### Remarques
+**Bloquant** et **important** : aucune.
+
+**Mineur**
+- M1. « 150 C », avec une espace, cherche « 150 » et « c » séparément : des 1500 mAh et sept moteurs sortent aussi. Déjà vrai avant ; aucune batterie voulue ne manque.
+- M2. « 10c » trouve l'Auline VTC6, dont l'étiquette dit 30 A : son taux est calculé. Sans conséquence.
+- M3. L'alerte de l'Auline dit « le plus haut annoncé » pour ce taux calculé. Le courant affiché, 30 A, est bien celui de la page.
+
+### Fait pendant la passe
+- TheFPV 6S 1100 à 120C, remarques des 6S 1100 et 6S 850, règle dans `docs/catalogue.md`.
+- Le test des données compare aussi `c_max` au taux écrit dans l'adresse de la page.
+- Ajoutés : `tests/sauvegarde/taux-maximum-065-revue.test.ts` (12 tests) et `tests/ui/taux-maximum-065-revue.test.tsx` (1).
+
+### Contre-épreuves
+Quatre, annulées ensuite, au moins un test échoue à chaque fois : « ok » rendu grâce au maximum, 100C remis sur la 6S 1100, mot de trop dans le texte cherché, remarque retirée de l'alerte.
+
+### Résultats
+Types et lint sans erreur. `--maxWorkers=1` : catalogue et domaine 61 suites, 4 150 tests ; sauvegarde, pièces, quads, textes et logique d'écran 86 suites, 2 815 tests ; écrans touchés 19 suites, 508 tests. **Tout est vert**, aucune suite au-dessus de 20 s. Suite complète, export et `expo-doctor` non lancés (CI).
+
+### Non vérifié
+Appareil, TalkBack et VoiceOver réels, vraie police agrandie d'Android. Captures non refaites. Pages en ligne non relues : seules les citations des fiches l'ont été.
