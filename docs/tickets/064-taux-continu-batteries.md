@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1, CAL-5
 - Dépend de : 041-16 (fusionné)
-- Statut : **en revue** (2026-12-27), **Non vérifié sur appareil**. Règle et liste fixées par le PO le 2026-12-27. **Avant la publication publique.**
+- Statut : **revue + QA verte** (2026-12-27), un point à trancher (recherche), **Non vérifié sur appareil**. Règle et liste fixées par le PO le 2026-12-27. **Avant la publication publique.**
 
 ## But
 Au 041-16, le taux des Tattu R-Line V5 2200 a été retiré : la page dit 150C sans « continu », et la GEPRC Storm2.0 presque identique donne 150C comme un maximum. Le même doute existe pour des batteries saisies avant cette règle. Un « ok » en décharge peut y être faux.
@@ -114,7 +114,7 @@ Remplace la ligne « **Lipo et LiHV** » sous « Taux C annoncé sans « continu
 ## Réalisation (2026-12-27)
 **25 taux retirés, 5 CNHL gardées.** Taux saisis : 220 → **195**, sur 264 batteries. Seuls `c`, `nom` et `remarque` changent, plus `verifie_le` pour les 13 pages relues ; identifiants et `versionCatalogue` inchangés.
 
-**Écart avec la décision** : le titre annonce 24 taux et 196 restants, mais la liste en nomme 25 (Tattu V5 10, V3 3, BosLipo 5, iFlight 4, Auline 2, CNHL Pizza 1). La liste a été suivie ; seul le compte est à corriger.
+**Compte** : Tattu V5 10, V3 3, BosLipo 5, iFlight 4, Auline 2, CNHL Pizza 1, soit 25. La décision annonçait d'abord 24 ; corrigé depuis.
 
 ### Les 13 pages
 Toutes lues, aucune illisible. Poids, S et capacité inchangés.
@@ -149,7 +149,7 @@ Toutes les batteries avec chaque moteur qui accepte leur S et chaque hélice, si
 Les 25 batteries (154 475 combinaisons) sont toutes en « non vérifié » : 67 296 « ok » et **25 832 oranges** disparaissent, 61 347 ne changent pas. Les oranges perdues touchent surtout les R-Line V5 4S 850 (4 324) et 6S 850 (3 664), la V3 6S 1050 et l'Auline 6S 1050 (3 737 chacune) : voir le point ouvert 1.
 
 ### Effet pour un pilote
-- **Build enregistré** : il garde sa batterie et affiche « Non vérifié » pour son courant. Un taux entré par le pilote reste, et sert au contrôle.
+- **Build enregistré** : il garde sa batterie et affiche « Non vérifié » pour son courant. Un taux entré par le pilote reste, et sert au contrôle, s'il était différent de celui du catalogue. Égal, il n'était pas enregistré (ADR 0012) : à entrer de nouveau.
 - **Quad déjà construit** : il garde la copie de la pièce, avec l'ancien nom et l'ancien taux (règle des instantanés, `docs/architecture.md`). Sa fiche n'affiche pas de contrôle de décharge.
 
 ### Accès aux sites
@@ -181,3 +181,44 @@ Tests adaptés, car leur batterie a perdu son taux :
 ## Décisions du chef de projet (2026-12-27, sur délégation du porteur)
 - **Compte corrigé** : la liste du PO nomme 25 batteries, pas 24 ; il reste 195 taux saisis.
 - **Gamme Tattu V5** : taux retirés, confirmé. Un champ « Max Burst » vide ne publie aucune pointe, et « continuous power output » parle de la puissance, pas des 150C. À revoir seulement si une page V5 chiffre une pointe ou écrit « continu » pour le taux.
+
+## Revue + QA (2026-12-27)
+
+**Verdict : vert.** Les 25 taux retirés sont les bons, aucun de trop, aucun oublié. Un point important, non bloquant, à trancher (I1). **Non vérifié sur appareil.**
+
+### Vérifié
+| Point | Résultat |
+|---|---|
+| Règle réécrite, sur les 264 batteries | 24 jumelles : 16 retirées, 8 dont la page écrit « continu ». 8 par la gamme, 1 par « stated » : même liste de 25 |
+| Deux sens et chaînes de gamme | aucune autre batterie touchée ; la Fullsend 95C vient bien de la 6S 3300 du 041-16. Pizza V2, Pizza Pro et P7 95C : autre version ou autre taux |
+| Données, champ par champ | 30 pièces changées : 25 retirées et 5 CNHL (date seule). Seuls `c`, `nom`, `remarque` et `verifie_le` (13 pages) changent. Ordre et identifiants intacts, aucun nom en double, aucun `decharge_max` ajouté |
+| Remarques | jumelle, voisine de gamme et taux justes pour les 25 |
+| 13 copies de pages | phrases, S, capacité, poids et conclusions conformes |
+| Comptes, script réécrit | les 834 373 combinaisons refaites : mêmes chiffres que ci-dessus, au montage près ; les 25 toujours « non vérifié » |
+| Build, sauvegarde et import | 25 builds exportés puis importés : aucune pièce perdue. Taux du pilote et instantané d'un quad gardés |
+| `docs/catalogue.md`, `docs/sources.md` | textes de la fiche, mot pour mot |
+| Trois tests adaptés | vérifient toujours la même chose ; données faussées, ils échouent |
+
+### Remarques
+**Bloquant** : aucune.
+
+**Important**
+- **I1. La recherche avec le taux ne trouve plus ces batteries.** « 150C » : 42 batteries avant, 24 après. « r-line v5 150c » : 10 avant, **0** après ; « fullsend 150c » et « auline 120c » : 0 aussi. Le pilote qui recopie son étiquette croit sa batterie absente. Suite de la règle « pas de taux dans le nom », déjà vraie pour les GEPRC Storm. Proposition : au 065, chercher aussi dans `c_max`, sans l'afficher. Il faut l'ajouter à sa fiche, qui n'en parle pas.
+
+**Mineur**
+- M1. Un pilote qui avait entré 150C, comme le catalogue, n'a rien d'enregistré : son build passe à « non vérifié ». Prudent ; phrase précisée plus haut.
+- M2. « La première écartée à 5,7 % » : la Dogcom UCELL 6S 850 est à 5,3 %, mais sa page écrit « Continuous ». La liste ne change pas.
+
+### Fait pendant la passe
+- Ajouté : `tests/sauvegarde/taux-continu-064-revue.test.ts` (3 tests).
+- Test d'écran renommé : il entrait le taux après le retrait, pas avant. Le vrai cas est dans le nouveau fichier.
+- Fiche : compte et effet pour le pilote précisés. `docs/tests.md` à jour.
+
+### Contre-épreuves
+Huit données faussées une par une, au moins un test échoue à chaque fois : taux remis (jumelle, puis gamme), mauvaise jumelle citée, `decharge_max` ajouté, taux remis dans un nom, identifiant changé, taux d'une CNHL enlevé, GEPRC Storm 6S 1800 rapprochée de la CNHL MiniStar. Puis trois données faussées pour les tests adaptés. Tout est annulé.
+
+### Résultats
+Types et lint sans erreur. `--maxWorkers=1` : catalogue et domaine 82 suites, 4 894 tests ; sauvegarde, pièces, quads et textes 34 suites, 849 tests ; écrans 13 suites, 322 tests. **Tout est vert.** Suite complète, export et `expo-doctor` non lancés.
+
+### Non vérifié
+Appareil, police agrandie, thèmes et captures. Pages en ligne, photos et notices : seules les 13 copies de texte ont été relues ; pour les autres batteries, les citations des fiches 041-7 et 041-16.
