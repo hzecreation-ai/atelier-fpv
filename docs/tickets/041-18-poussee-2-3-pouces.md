@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — Parent : 041
 - Dépend de : 041-12 (hélices, terminé)
-- Statut : **revue + QA verte** (2026-12-27), à fusionner avec le BUG-039, corrigé sur la même branche — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), **fusionné dans `develop`** avec le BUG-039 — **Non vérifié sur appareil**
 
 ## But
 Donner une poussée publiée aux builds de 2 à 3 pouces : les hélices sont au catalogue, mais presque aucun de leurs moteurs n'a d'essai.

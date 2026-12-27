@@ -4,7 +4,7 @@
 - Taille : S — Écran : non (textes existants)
 - Gravité : moyenne : faux « ok » de l'ESC et de la décharge. N'empêche jamais d'enregistrer.
 - **Bloque la fusion du 041-18.**
-- Statut : **revue + QA verte** (2026-12-27), à fusionner avec le 041-18 — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), **fusionné dans `develop`** avec le 041-18 — **Non vérifié sur appareil**
 
 ## Constat
 La limite de diamètre du BUG-023 ne joue que sans essai. Dès qu'un essai existe, le BUG-007 calcule le courant de n'importe quelle hélice, même deux fois plus grande. Le 041-18 crée ainsi **5 246 « ok »** (4 294 ESC, 952 décharge) que le BUG-023 refusait. Le défaut existait déjà pour les moteurs qui avaient des essais.
