@@ -65,7 +65,7 @@ export function BlocPertes({ comparaison, brouillons }: Pick<FichierLu, 'compara
   );
 }
 
-const SORTES = ['batteries', 'quads', 'builds', 'pieces'] as const satisfies readonly (keyof Pertes)[];
+const SORTES = ['batteries', 'quads', 'photos', 'builds', 'pieces'] as const satisfies readonly (keyof Pertes)[];
 
 /** Tous les noms sur une ligne ; au-delà de dix, « Tout voir ». */
 function Noms({ sorte, elements }: { sorte: (typeof SORTES)[number]; elements: LigneNommee[] }) {

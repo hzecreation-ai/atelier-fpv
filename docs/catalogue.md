@@ -14,6 +14,13 @@ Notice pour les tickets 006 à 008 et les lots du 041. Format : `src/catalogue/s
 ## Ce que l'équipe ne lit pas
 Une page **ou une image** dont l'hébergeur interdit la lecture automatique (`robots.txt`), qui la refuse (erreur 403…) ou qui affiche une vérification anti-robot n'est pas lue, et rien n'est contourné. L'image d'une fiche est souvent sur un autre hébergeur que la page : vérifier aussi son `robots.txt`.
 
+**Décision du porteur (2026-12-27)** : l'équipe peut lire tout site, sans lui présenter de liste avant. Son accord ne remplace pas celui des sites. Restent en vigueur :
+- `robots.txt` lu d'abord, à part, et respecté ;
+- arrêt au premier refus, sans contournement ;
+- interdiction de recopier la base d'un concurrent (`docs/besoins.md`, « Droits sur les données »).
+
+Restent donc exclus oscarliang.com (`robots.txt`), eCalc et les bases concurrentes, et les sites qui nous ont refusés. Sites à lire, par ticket, et sites exclus : `docs/sites-a-lire.md`.
+
 Chercher une autre source ; sinon, inscrire la pièce dans la liste « à relire dans un navigateur » de la fiche du lot. Marche à suivre : `docs/tickets/041-elargir-catalogue.md`.
 
 ## Champs communs

@@ -94,6 +94,24 @@ it('exception écrite pour ce module : acceptée', () => {
   expect(projet.relever()).toEqual({ code: 0, erreurs: [] });
 });
 
+/** Ticket 063 : l'empreinte écrite par `android:construire` à côté de l'arbre. */
+describe('lien entre l’arbre et l’APK', () => {
+  const LIEN = 'arbre.txt.empreinte.json';
+  it.each<[string, (p: ProjetAndroid) => void, RegExp]>([
+    ['absente', (p) => p.effacer(LIEN), /^empreinte absente : pas de arbre\.txt\.empreinte\.json à côté de l'arbre ; refaire les deux par « npm run android:construire »$/],
+    ['vide', (p) => p.ecrire(LIEN, ''), /^empreinte illisible/],
+    ['tronquée', (p) => p.ecrire(LIEN, p.lire(LIEN).slice(0, 60)), /^empreinte illisible/],
+    ['nulle', (p) => p.ecrire(LIEN, 'null'), /^empreinte illisible/],
+    ['sans celle de l’arbre', (p) => p.ecrire(LIEN, JSON.stringify({ application: JSON.parse(p.lire(LIEN)).application })), /^empreinte illisible/],
+    ['d’un autre APK', (p) => p.ecrire('appli.apk', 'APK du build précédent'), /^l'APK et l'arbre ne viennent pas du même build : appli\.apk/],
+    ['d’un autre arbre', (p) => p.ecrire('arbre.txt', `${p.lire('arbre.txt')}\n`), /^l'arbre a changé depuis son build : arbre\.txt/],
+  ])('empreinte %s : refus, rien n’est écrit', (_, casser, attendue) => {
+    casser(projet);
+    expect(projet.relever()).toEqual({ code: 1, erreurs: [expect.stringMatching(attendue)] });
+    for (const chemin of [RESULTAT, 'scripts/licences-android-releve.json', 'travail']) expect(() => projet.lire(chemin)).toThrow(/ENOENT/);
+  });
+});
+
 describe('publication', () => {
   it('refusée sans relevé, acceptée après', () => {
     expect(projet.lancer('publication')).toEqual({ code: 1, erreurs: [expect.stringMatching(/^parties natives Android non relevées/)] });

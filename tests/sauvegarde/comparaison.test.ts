@@ -12,7 +12,7 @@ import reference from './reference-v1.json';
 const { donnees: D } = reference;
 const B = D.batteries.find((b) => D.cycles.some((c) => c.batterie_id === b.id && c.annule === 0))!;
 const CYCLE = D.cycles.find((c) => c.batterie_id === B.id && c.annule === 0)!;
-const AUCUNE = { batteries: [], quads: [], builds: [], pieces: [], cycles: 0, autres: false };
+const AUCUNE = { batteries: [], quads: [], photos: [], builds: [], pieces: [], cycles: 0, autres: false };
 const SANS_ETAT = { gardes: [], gonfleesDuFichier: [], illisibles: [], gonfleesDisparues: [], illisiblesDisparues: [] };
 
 /** Téléphone rempli avec le fichier de référence, modifié en SQL, puis comparé à un fichier. */
@@ -165,19 +165,86 @@ describe('autres changements', () => {
     },
   );
 
-  it('photo présente ici et absente du fichier', async () => {
-    const telephone = await creerTelephone();
-    const ici = await telephone.depots.sauvegarde.lireTout();
-    const analyse = lireFichier();
-    expect(Object.keys(analyse.sauvegarde.photos)).toHaveLength(1);
-    analyse.sauvegarde.photos = {};
-    expect(comparerSauvegarde(ici, analyse)).toMatchObject(AUTRES);
-  });
-
   it('l’ordre des clés d’un objet JSON ne compte pas', async () => {
     const inverser = (v: unknown) => Object.fromEntries(Object.entries(v as object).reverse());
     const { pertes } = await comparer({ fichier: (d) => d.piecesPerso.forEach((p) => (p.caracteristiques = inverser(p.caracteristiques))) });
     expect(pertes).toEqual(AUCUNE);
+  });
+});
+
+describe('photos perdues (053)', () => {
+  const [Q, ANCIEN] = D.quads;
+  const AUTRE_PHOTO = '/9j/4AAQSkZJRgABAQAAAQABAAA=';
+  const HIBOU = { id: Q.id, nom: Q.nom };
+  const RIEN = { situation: 'aucune_perte', pertes: AUCUNE };
+  const PHOTO_SEULE = { situation: 'pertes', pertes: { ...AUCUNE, photos: [HIBOU] } };
+  const AUTRES = { situation: 'pertes', pertes: { ...AUCUNE, autres: true } };
+
+  /** `ici` et `fichier` : photos par quad. `sql` : ce qui a changé sur le téléphone depuis la sauvegarde. */
+  async function comparerPhotos({ ici, fichier = {}, sql, donnees }: {
+    ici: Record<string, string>; fichier?: Record<string, string>; sql?: string; donnees?: (d: Donnees) => void;
+  }) {
+    const { base, depots } = await creerTelephone();
+    if (sql) await base.executerScript(sql);
+    const analyse = lireFichier(donnees);
+    analyse.sauvegarde.photos = fichier;
+    const resultat = comparerSauvegarde(await depots.sauvegarde.lireTout(), analyse, new Map(Object.entries(ici)));
+    if (resultat.situation === 'base_illisible') throw new Error('base illisible');
+    return { situation: resultat.situation, pertes: resultat.pertes };
+  }
+  const change = (champs = '') => `UPDATE quad SET modifie_le = '2026-12-26T09:00:00.000Z' ${champs} WHERE id = '${Q.id}'`;
+
+  it.each<[string, Record<string, string>]>([['ajoutée', {}], ['remplacée', { [Q.id]: PHOTO }]])(
+    '%s depuis la sauvegarde : seule la photo est annoncée, malgré `modifie_le`', async (_, fichier) => {
+      expect(await comparerPhotos({ ici: { [Q.id]: AUTRE_PHOTO }, fichier, sql: change() })).toEqual(PHOTO_SEULE);
+      expect(await comparerPhotos({ ici: { [Q.id]: AUTRE_PHOTO }, fichier })).toEqual(PHOTO_SEULE);
+    },
+  );
+
+  it.each(["nom = 'Chouette'", "notes = 'x'", 'poids_pese_g = 1', 'archive = 1', "style_vol = 'course'", "date_construction = '2026-01-01'"])(
+    'remplacée, et %s : la photo et les autres changements', async (champ) => {
+      const { pertes } = await comparerPhotos({ ici: { [Q.id]: AUTRE_PHOTO }, fichier: { [Q.id]: PHOTO }, sql: change(`, ${champ}`) });
+      expect(pertes).toMatchObject({ photos: [{ id: Q.id }], autres: true });
+    },
+  );
+
+  it.each(["UPDATE batterie SET marque = 'x'", `UPDATE quad SET modifie_le = 'x' WHERE id = '${ANCIEN.id}'`])(
+    'remplacée, et un changement ailleurs (%s) : les autres changements restent', async (sql) => {
+      const { pertes } = await comparerPhotos({ ici: { [Q.id]: AUTRE_PHOTO }, fichier: { [Q.id]: PHOTO }, sql: `${change()}; ${sql}` });
+      expect(pertes).toEqual({ ...AUCUNE, photos: [HIBOU], autres: true });
+    },
+  );
+
+  it('même photo des deux côtés : rien ; `modifie_le` seul compte alors comme avant', async () => {
+    const memes = { ici: { [Q.id]: PHOTO }, fichier: { [Q.id]: PHOTO } };
+    expect(await comparerPhotos(memes)).toEqual(RIEN);
+    expect(await comparerPhotos({ ...memes, sql: change() })).toEqual(AUTRES);
+  });
+
+  it('quad absent du fichier : seul le quad est nommé', async () => {
+    const sansQuad = (d: Donnees) => {
+      d.quads = d.quads.filter(({ id }) => id !== Q.id);
+      for (const table of ['quadPieces', 'quadHistorique', 'batteriesQuads'] as const) d[table] = d[table].filter((l) => l.quad_id !== Q.id);
+      d.cycles.forEach((c) => { if (c.quad_id === Q.id) c.quad_id = null; });
+    };
+    const { pertes } = await comparerPhotos({ ici: { [Q.id]: PHOTO }, donnees: sansQuad, sql: `UPDATE cycle SET quad_id = NULL WHERE quad_id = '${Q.id}'` });
+    expect(pertes).toEqual({ ...AUCUNE, quads: [HIBOU] });
+  });
+
+  it('plusieurs quads, archivés compris : seuls ceux dont la photo change', async () => {
+    const ici = { [Q.id]: AUTRE_PHOTO, [ANCIEN.id]: PHOTO };
+    expect((await comparerPhotos({ ici })).pertes).toEqual({ ...AUCUNE, photos: [HIBOU, { id: ANCIEN.id, nom: ANCIEN.nom }] });
+    expect((await comparerPhotos({ ici, fichier: { [ANCIEN.id]: PHOTO } })).pertes).toEqual({ ...AUCUNE, photos: [HIBOU] });
+  });
+
+  it('règle 4 : retirée ici, présente dans le fichier : pas nommée', async () => {
+    const retiree = await comparerPhotos({ ici: {}, fichier: { [Q.id]: PHOTO }, sql: change(', photo_chemin = NULL') });
+    expect(retiree).toEqual(AUTRES);
+  });
+
+  it('règle 5 : notée ici, mais illisible : pas nommée', async () => {
+    expect(await comparerPhotos({ ici: {} })).toEqual(AUTRES);
+    expect(await comparerPhotos({ ici: {}, fichier: { [Q.id]: PHOTO } })).toEqual(RIEN);
   });
 });
 

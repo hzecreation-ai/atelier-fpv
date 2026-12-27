@@ -81,14 +81,15 @@ $env:PATH = "$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\build-tools\37.0
 $env:EXPO_NO_TELEMETRY = "1"
 npx.cmd expo prebuild --platform android --no-install
 git --no-pager diff
-cd android
-.\gradlew.bat app:assembleRelease "-PreactNativeArchitectures=arm64-v8a" "-Pexpo.android.cmakeObjectPathMax=0" --no-daemon --max-workers=4
+npm.cmd run android:construire -- --sortie C:\apk\A
 ```
 
+- **Une seule commande Gradle** donne l'APK, l'arbre de ses dépendances et l'empreinte qui les lie (ticket 063). Le script `scripts/construire-android.mjs` lance `gradlew.bat` avec les options du build local : `arm64-v8a`, `cmakeObjectPathMax=0`, sans démon, quatre processus au plus. **Pas encore essayé sur un vrai build.**
+- Un dossier de sortie par build, hors du dépôt : `C:\apk\A`, `C:\apk\B`, `C:\apk\C`. Relancer dans le même dossier retire d'abord les fichiers du build précédent ; un build raté n'y laisse ni APK, ni arbre, ni empreinte. Un `appli.apk` ou un `arbre.txt` sans empreinte n'est jamais effacé : la commande refuse le dossier (cas d'un build interrompu).
 - `prebuild` crée `android/`, ignoré par Git, depuis le modèle déjà installé. Il change aussi deux scripts de `package.json` [9] : dans ce dossier jetable, ne pas committer.
 - `arm64-v8a` seul : c'est l'architecture du téléphone de test. Moins de temps et de disque.
 - **`release`, pas `debug`** : une version `debug` a besoin du serveur Metro et montre les fonctions cachées.
-- Résultat : `android\app\build\outputs\apk\release\app-release.apk`. Le copier hors du dossier sous le nom `A-normale.apk`.
+- Résultat, dans `C:\apk\A` : `appli.apk`, `arbre.txt` et `arbre.txt.empreinte.json`. **Garder les trois ensemble** ; l'APK peut être renommé, pas l'arbre sans son empreinte.
 - Ces réglages `$env:` valent pour la fenêtre PowerShell ouverte : les refaire dans une nouvelle. Le `PATH` donne `adb`, `aapt2` et `apksigner`, utilisés au §6.
 - **`cmakeObjectPathMax=0` est obligatoire** sur un Windows sans chemins longs. Expo met cette limite à 1024 : un fichier intermédiaire atteint alors 315 caractères, même dans `C:\afpv`, et le build échoue (« ninja: error: mkdir »). À 0, CMake raccourcit lui-même les chemins.
 - Mesuré le 2026-12-26 : environ 4 minutes pour les dépendances, 3 min 31 pour le build qui a réussi (une partie était déjà compilée), APK de 45 Mo.
@@ -103,7 +104,7 @@ Faire la partie 1 du §6. Un défaut trouvé ici évite une installation pour ri
 ```powershell
 $adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
 & $adb devices
-& $adb install -r C:\chemin\A-normale.apk
+& $adb install -r C:\apk\A\appli.apk
 ```
 
 L'installation par `adb` n'est pas touchée par la vérification des développeurs d'Android [10].
@@ -115,14 +116,14 @@ Après toutes les mesures de la version A. Dans `android\app\src\main\AndroidMan
 <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
 ```
 
-Relancer la même commande `gradlew`, **sans refaire `prebuild`**, qui effacerait la modification. Installer avec `install -r` : même identifiant, même clé, donc les données restent. Si l'autorisation reste retirée à la fin, l'écrire dans `app.json` (`android.blockedPermissions`).
+Relancer la même commande avec `--sortie C:\apk\B`, **sans refaire `prebuild`**, qui effacerait la modification. Installer avec `install -r` : même identifiant, même clé, donc les données restent. Si l'autorisation reste retirée à la fin, l'écrire dans `app.json` (`android.blockedPermissions`).
 
 ## 5. Deux types de build
 
 | | Essai | Publication (plus tard) |
 |---|---|---|
 | Format | APK | AAB : ne s'installe pas directement sur un téléphone [11] |
-| Commande | `app:assembleRelease` | `app:bundleRelease`, toutes architectures |
+| Commande | `npm run android:construire -- --sortie <dossier>` (`app:assembleRelease`) | la même avec `--format aab` (`app:bundleRelease`, toutes architectures) ; **jamais essayée** |
 | Clé | clé de debug **fournie par le modèle Expo**, publique, la même pour tout le monde | clé d'envoi créée et gardée par le porteur seul ; Google garde la clé de signature [12] |
 | Pour qui | le téléphone de test, jamais diffusé | Play Store, qui refuse les clés de debug [12] |
 
@@ -141,7 +142,8 @@ Trois builds en tout : A (normal), B (sans Internet), C (final, avec les correct
 - [ ] **Autorisations** : `aapt2 dump permissions <apk>`, comparées au §7. Toute ligne en plus est notée et expliquée.
 - [ ] **059b, Firebase** : aucun `google-services.json` dans le projet, aucune valeur `google_app_id` dans l'APK.
 - [ ] **Signature** : `apksigner verify --print-certs <apk>` montre la clé de debug.
-- [ ] **054b, relevé** : `.\gradlew.bat app:dependencies --configuration releaseRuntimeClasspath`, sortie gardée hors du dépôt, puis à la racine du projet `npm run licences:android -- --arbre <sortie> --apk <apk> --travail <dossier hors du dépôt>`. L'arbre se fait **juste après l'APK, sans rien installer entre les deux** : le script refuse un écart visible, mais ne les voit pas tous (fiche 054). À refaire **après tout build où une dépendance change** : `licences:publication` voit un paquet npm natif changé, pas une bibliothèque Android changée seule.
+- [ ] **BUG-038, chemins du poste** : `npm run apk:chemins -- <apk>`, à la racine du projet, répond « Aucune trace ». **Obligatoire avant de donner un APK ou un AAB à quelqu'un**, et à refaire sur l'AAB. À lancer sur le PC et dans la session qui ont construit le fichier : le nom cherché est celui de la session en cours.
+- [ ] **054b, relevé** : à la racine du projet, `npm run licences:android -- --arbre C:\apk\A\arbre.txt --apk C:\apk\A\appli.apk --travail <dossier hors du dépôt>`. L'arbre et l'APK viennent de la même commande (§4, étape 3) : le script lit leur empreinte et **refuse** si elle manque ou si l'un des deux vient d'un autre build. Un APK construit par l'ancienne méthode est donc à refaire. À refaire **après tout build où une dépendance change** : `licences:publication` voit un paquet npm natif changé, pas une bibliothèque Android changée seule.
 
 ### Partie 2 — Build A, réseau d'abord (059b)
 À faire **avant** d'ouvrir le scanner : après, la première mesure n'est plus possible sans réinstaller.

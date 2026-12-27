@@ -36,7 +36,7 @@ const NOMS: Record<string, string> = {
   'BSD-2-Clause': 'BSD 2 clauses',
   'BSD-3-Clause': 'BSD 3 clauses',
   '0BSD': '0BSD',
-  'Apache-2.0 WITH LLVM-exception': 'Apache 2.0 LLVM',
+  'Apache-2.0 WITH LLVM-exception': 'Apache 2.0 avec exception LLVM',
   'BSL-1.0': 'Boost 1.0',
   Zlib: 'zlib',
   IJG: 'IJG',

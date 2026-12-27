@@ -118,6 +118,7 @@ export const PHRASES_VISIBLES: Readonly<Record<string, number>> = {
   'cal.kv.non_verifie_petit_moteur': 1,
   'cal.kv.non_verifie_taille_moteur': 2, // « peut surchauffer avec ces hélices » reste visible
   'cal.kv.donnee_manquante': 1,
+  'cal.kv.helice_petite': ENTIER,
   'cal.camera.ok': ENTIER,
   'cal.camera.adaptateur': 1,
   'cal.camera.serree': ENTIER, // risque et conseil dans la même phrase
@@ -190,10 +191,11 @@ export function texteManqueControle(t: TFunction, { role, donnee, nom, introuvab
 
 /**
  * Sans aucune valeur, le complément d'un contrôle en attente ne dit que ce qui manque, déjà dans la liste des
- * pièces à choisir. Avec une valeur, il parle d'une pièce choisie : il doit se lire (PO, 2026-12-26).
+ * pièces à choisir. Avec une valeur, il parle d'une pièce choisie : il doit se lire (PO, 2026-12-26). La remarque
+ * sur l'hélice petite (055) n'a pas de valeur, mais parle du moteur et de l'hélice choisis.
  */
-export const parlePieceChoisie = ({ parametres, textes }: MessageControle) =>
-  Object.keys(parametres).length > 0 || Object.keys(textes ?? {}).length > 0;
+export const parlePieceChoisie = ({ cle, parametres, textes }: MessageControle) =>
+  cle === 'cal.kv.helice_petite' || Object.keys(parametres).length > 0 || Object.keys(textes ?? {}).length > 0;
 
 /**
  * Remarques des contrôles OK, ou de ceux qui attendent une pièce, chacune avec ses sujets ; deux textes
