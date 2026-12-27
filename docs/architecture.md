@@ -376,8 +376,18 @@ Tout changement visible est essayé sur téléphone **avant la PR** ; sinon « N
 - **Appli installable sans Expo Go** (TestFlight ou App Store) : build dans le cloud par **EAS Build** (compte Expo gratuit, quota mensuel limité) **et** compte **Apple Developer** (99 $ par an). Aucun Mac nécessaire.
 - **Android installable** : APK par EAS Build (compte Expo gratuit) ou build local avec Android Studio ; Google Play : 25 $ une fois.
 
-### CI (GitHub Actions, quand le dépôt distant existera)
-- Sur chaque PR vers `develop` : `npm ci`, `npm run typecheck`, `npm run lint`, `npm test -- --coverage`, `npx expo-doctor`, `npx expo export` (Android + iOS, avec les cartes de source), `npm run licences:verifier`. Machine Ubuntu, Node 24 ; durée visée < 10 min.
+### CI (GitHub Actions, `.github/workflows/ci.yml`)
+Sur chaque PR vers `develop` et à chaque push sur `develop`. Machines Ubuntu, Node 24 ; durée visée < 10 min.
+
+| Travail | Contenu | Limite |
+|---|---|---|
+| Contrôles | `npm run typecheck`, `npm run lint`, `npx expo-doctor`, `npx expo export` (Android + iOS, avec les cartes de source), `npm run licences:verifier` | 10 min |
+| Tests (parties 1 à 4) | `npm test -- --coverage --shard=N/4`, sans seuil ; chaque partie transmet sa couverture (artefact gardé 1 jour) | 10 min |
+| Vérifier | en dernier, toujours lancé : rouge si un travail ci-dessus n'a pas réussi, puis `node scripts/couverture-ci.mjs` réunit la couverture et contrôle les seuils de `jest.config.js` sur l'ensemble | 5 min |
+
+- Avant une fusion : les 6 vérifications sont vertes. « Vérifier » résume les autres.
+- Les parties sont formées par Jest d'après le chemin des fichiers, sans tenir compte de leur durée : elles sont inégales. Si la plus longue dépasse 7 min, ajouter une partie : liste `partie` **et** `PARTIES_DE_TESTS` dans `ci.yml` (un écart entre les deux fait échouer la CI).
+- Pour voir le détail de la couverture : journal du travail « Vérifier », ou `npm run test:couverture` en local.
 - Pas de build signé en CI pour le MVP ; les builds EAS se feront avec l'accord et les comptes du porteur.
 
 ### Conventions (à recopier dans le `CLAUDE.md`)

@@ -14,7 +14,7 @@ Règles de la passe « revue + QA » :
 | Installer | `npm ci` |
 | Tout vérifier | `npm run verifier` (types + lint + tests + expo-doctor ; demande le réseau pour expo-doctor) |
 | Tests seuls | `npm test` ; un fichier : `npx jest chemin/du/test` |
-| Couverture | `npm run test:couverture` (seuil 95 % des lignes sur `src/domaine`) |
+| Couverture | `npm run test:couverture` (seuil 95 % des lignes sur `src/domaine`). En CI, les tests passent en 4 parties et le même seuil est contrôlé sur leur couverture réunie : `docs/architecture.md` §15 |
 | Versions conformes au SDK | `npx expo install --check` |
 | Construction | `npx expo export --platform android --platform ios --output-dir dist-verif`, puis supprimer `dist-verif` |
 | Licences | même export avec `--source-maps external --dump-assetmap`, puis `npm run licences:verifier` |
