@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.27",
+  "versionCatalogue": "2026.12.28",
   "pieces": [
     {
       "id": "esc-speedybee-bls-55a-30x30",
@@ -114,6 +114,7 @@
       "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7.2,
       "caracteristiques": {
+        "courant_annonce_a": 35,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -480,6 +481,7 @@
       "classes": ["5po", "3.5po", "2po", "2.5po", "3po"],
       "poids_g": 7,
       "caracteristiques": {
+        "courant_annonce_a": 35,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -599,6 +601,7 @@
       "classes": ["5po"],
       "poids_g": 12.8,
       "caracteristiques": {
+        "courant_annonce_a": 65,
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [30.5, 30.5]
@@ -639,6 +642,7 @@
       "classes": ["5po", "3.5po"],
       "poids_g": 13.9,
       "caracteristiques": {
+        "courant_annonce_a": 60,
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -699,6 +703,7 @@
       "classes": ["5po"],
       "poids_g": 16.5,
       "caracteristiques": {
+        "courant_annonce_a": 60,
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [30.5, 30.5]
@@ -719,6 +724,7 @@
       "classes": ["5po"],
       "poids_g": 16.2,
       "caracteristiques": {
+        "courant_annonce_a": 50,
         "s_min": 3,
         "s_max": 6
       },
@@ -1408,6 +1414,7 @@
       "classes": ["5po"],
       "poids_g": 14,
       "caracteristiques": {
+        "courant_annonce_a": 55,
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [30.5, 30.5],

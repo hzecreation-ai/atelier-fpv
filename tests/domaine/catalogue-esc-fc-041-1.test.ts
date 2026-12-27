@@ -89,13 +89,14 @@ describe('dans un 5 pouces 6S', () => {
 
 // Revue du 041-1 : la page ne dit pas clairement que ce courant est continu, ou se contredit.
 it.each([
-  'esc-hakrc-bls-55a-4-en-1',
-  'esc-rush-blade-50a-sport-f4-4-en-1',
-  'esc-rush-blade-60a-extreme-4-en-1',
-  'esc-hglrc-65a-6s-8bit-4-en-1',
-  'esc-hglrc-60a-mini-6s-8bit-v1-4-en-1',
-])('%s : pas de courant continu saisi, donc ESC « non vérifié »', (id) => {
+  ['esc-hakrc-bls-55a-4-en-1', 55],
+  ['esc-rush-blade-50a-sport-f4-4-en-1', 50],
+  ['esc-rush-blade-60a-extreme-4-en-1', 60],
+  ['esc-hglrc-65a-6s-8bit-4-en-1', 65],
+  ['esc-hglrc-60a-mini-6s-8bit-v1-4-en-1', 60],
+])('%s : %i A seulement annoncés (066), donc ESC « non vérifié », jamais « ok »', (id, courant_annonce_a) => {
   expect(piece(id).caracteristiques).not.toHaveProperty('courant_continu_a');
+  expect(piece(id).caracteristiques).toMatchObject({ courant_annonce_a });
   expect(niveaux('moteur-iflight-xing2-2207-1855kv', 'helice-gemfan-hurricane-51433-3', 'batterie-tattu-r-line-v6-6s-1300-160c-st', id).esc).toBe('non_verifie');
 });
 

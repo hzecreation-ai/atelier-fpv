@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.27",
+  "versionCatalogue": "2026.12.28",
   "pieces": [
     {
       "id": "fc-speedybee-f405-v4-30x30",
@@ -415,7 +415,8 @@
         "s_min": 3,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 40
       },
       "source": {
         "type": "fabricant",
@@ -502,7 +503,8 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 35
       },
       "source": {
         "type": "fabricant",
@@ -523,7 +525,8 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 45
       },
       "source": {
         "type": "fabricant",
@@ -544,7 +547,8 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 45
       },
       "source": {
         "type": "fabricant",
@@ -565,7 +569,8 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 45
       },
       "source": {
         "type": "fabricant",
@@ -586,7 +591,8 @@
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 55
       },
       "source": {
         "type": "fabricant",
@@ -648,7 +654,8 @@
         "s_min": 4,
         "s_max": 6,
         "entraxe_mm": [20, 20],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 40
       },
       "source": {
         "type": "fabricant",
@@ -670,7 +677,8 @@
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
         "autres_entraxes_mm": [[26.5, 26.5]],
-        "roles_integres": ["esc"]
+        "roles_integres": ["esc"],
+        "courant_annonce_a": 45
       },
       "source": {
         "type": "boutique",
@@ -785,7 +793,8 @@
       "caracteristiques": {
         "s_min": 1,
         "s_max": 1,
-        "roles_integres": ["esc", "vtx", "recepteur"]
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_annonce_a": 5
       },
       "source": {
         "type": "fabricant",
@@ -869,7 +878,8 @@
         "s_min": 1,
         "s_max": 2,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "recepteur"]
+        "roles_integres": ["esc", "recepteur"],
+        "courant_annonce_a": 20
       },
       "source": {
         "type": "fabricant",
@@ -1014,7 +1024,8 @@
         "s_min": 1,
         "s_max": 1,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "recepteur"]
+        "roles_integres": ["esc", "recepteur"],
+        "courant_annonce_a": 12
       },
       "source": {
         "type": "fabricant",
@@ -1035,7 +1046,8 @@
         "s_min": 1,
         "s_max": 1,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "vtx", "recepteur"]
+        "roles_integres": ["esc", "vtx", "recepteur"],
+        "courant_annonce_a": 5
       },
       "source": {
         "type": "fabricant",
@@ -1056,7 +1068,8 @@
         "s_min": 2,
         "s_max": 4,
         "entraxe_mm": [25.5, 25.5],
-        "roles_integres": ["esc", "recepteur"]
+        "roles_integres": ["esc", "recepteur"],
+        "courant_annonce_a": 20
       },
       "source": {
         "type": "fabricant",

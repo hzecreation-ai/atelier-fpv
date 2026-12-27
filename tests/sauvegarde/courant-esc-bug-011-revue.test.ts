@@ -1,6 +1,7 @@
 /**
  * Revue du BUG-011 : téléphone du pilote avant le retrait des 9 courants, puis sauvegarde et import avec le catalogue
- * livré. Rien ne doit se perdre, ni les pièces, ni le courant entré par le pilote, ni l'instantané d'un quad.
+ * livré. Rien ne doit se perdre, ni les pièces, ni le courant entré par le pilote, ni l'instantané d'un quad, ni une
+ * alerte : le courant annoncé la garde (066).
  */
 import { chargerCatalogue, creerCatalogue, FICHIERS_CATALOGUE } from '@/catalogue/chargeur';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
@@ -73,15 +74,16 @@ async function creerBuild(depots: Depots, carte: string) {
   return id;
 }
 
-it('les 9 cartes : build gardé, sauvegarde comprise, contrôle de l’ESC « non vérifié »', async () => {
+it('les 9 cartes : build gardé, sauvegarde comprise ; « ok » devient « non vérifié », le rouge reste', async () => {
   const { depots } = await creerDepotsDeTest();
   const builds: [string, string][] = [];
   for (const id of Object.keys(RETIRES)) builds.push([await creerBuild(depots, id), id]);
   const cible = await transferer(depots);
   for (const [build, id] of builds) {
+    const niveau = RETIRES[id] === 5 ? 'rouge' : 'non_verifie';
     expect((await controleEsc(depots, build, AVANT)).niveau).toBe(RETIRES[id] === 5 ? 'rouge' : 'ok');
-    expect(await controleEsc(depots, build)).toEqual({ id, introuvables: [], niveau: 'non_verifie' });
-    expect(await controleEsc(cible, build)).toEqual({ id, introuvables: [], niveau: 'non_verifie' });
+    expect(await controleEsc(depots, build)).toEqual({ id, introuvables: [], niveau });
+    expect(await controleEsc(cible, build)).toEqual({ id, introuvables: [], niveau });
   }
 });
 
