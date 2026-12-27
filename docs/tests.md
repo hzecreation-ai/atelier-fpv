@@ -402,6 +402,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 | `tests/domaine/courant-esc-066.test.ts` | bornes pour un moteur à 40 A, avec un ESC seul puis une carte à ESC intégré ; courant continu prioritaire ; deux batteries, données absentes ou illisibles ; ESC posé à part, chiffre de la carte jamais lu ; TAKER F722 35A et « Vapor-D5 » des maquettes en rouge ; **règle réécrite à part, sur les 22 pièces, chaque moteur et chaque S** : jamais « ok », rouge et orange identiques au même courant mis en continu ; chiffre comparé à la remarque, au nom et à l'adresse, pointes et totaux nommés ; cinq cartes sans chiffre |
 | `tests/sauvegarde/courant-esc-066.test.ts` | courant continu corrigé puis vidé, courant annoncé jamais enregistré ni corrigeable ; aller-retour avec un quad qui le contient ; sauvegardes v1 et v2 |
 | `tests/ui/courant-esc-066.test.tsx` | « Vapor-D5 » : alerte rouge, risque visible même repliée ; alerte orange entière ; fiche sans le chiffre, avec la réserve |
+| `tests/ui/courant-esc-066-revue.test.tsx` | revue : « Il manque : » devant la donnée absente sous une alerte (ESC, décharge du 065, batterie d'un quad, lue d'un trait), jamais sous un « non vérifié » ; alerte comptée dans la comparaison |
 
 Comme au 065, le test du domaine change d'hélice à chaque montage. Toutes les hélices ont été passées par script : résultat dans la fiche du 066.
 

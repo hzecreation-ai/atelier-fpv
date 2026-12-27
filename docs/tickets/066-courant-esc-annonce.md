@@ -3,7 +3,7 @@
 - Taille : S (peu de code, 22 pièces à compléter) — Écran : oui (deux textes d'alerte) — US : CAL-5, CAT-1
 - Dépend de : les deux premières parties du [BUG-011](BUG-011-courant-esc-existants.md), **à fusionner avec elles** : seules, elles feraient perdre des alertes justifiées. Même forme que le [065](065-taux-maximum-batteries.md).
 - Branche : `feature/066-courant-esc-annonce`
-- Statut : **en revue** (2026-12-27), avec le BUG-011 — **Avant la publication publique.** — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-27), à fusionner avec le BUG-011 — **Avant la publication publique.** — **Non vérifié sur appareil**
 
 ## But
 Sans courant prouvé continu et par moteur, le contrôle de l'ESC est « non vérifié », même quand le chiffre annoncé ne suffit déjà pas. Exemple : TAKER F722 AIO 35A avec un moteur à 35,08 A. L'alerte rouge doit revenir. Ce chiffre ne sert **qu'à alerter** : jamais de « ok » ni de niveau moins sévère grâce à lui.
@@ -218,3 +218,40 @@ Contre-épreuves : dix défauts introduits un par un (« ok » rendu, rouge perd
 - L'alerte affiche aussi « courant continu de l'ESC » comme donnée manquante au dépliage : c'est voulu.
 - La page des F405 AIO V2 est commune aux deux versions, et son adresse dit « 35-40a » : le test nomme 40 A comme chiffre de l'autre version pour la 35A.
 - Les tests passés du SpeedyBee 35A au HAKRC BLS 35A par le BUG-011 restent ainsi : ils testent le texte d'un courant prouvé. L'ESC d'origine du « Vapor-D5 » a ses propres tests.
+
+## Revue + QA (2026-12-27)
+
+**Verdict : vert**, avec la deuxième partie du [BUG-011](BUG-011-courant-esc-existants.md). Aucun défaut bloquant ou important. **Non vérifié sur appareil.**
+
+### Sécurité, règle réécrite pour la revue
+Script séparé, sans le témoin du développeur. Le courant du moteur vient du code de `develop` (46242f2). Une batterie par S.
+
+| Contrôle | Montages | Écarts |
+|---|---|---|
+| 22 pièces × tous les moteurs × toutes les hélices × chaque S de la pièce | 4 600 358 : 980 692 rouges, 425 111 oranges, 3 194 555 « non vérifié », **0 ok** | 0 |
+| Les 16 courants retirés, comparés à `develop` | 3 214 708 : 870 944 rouges et 320 750 oranges retrouvés au même niveau, 285 852 « ok » devenus « non vérifié » | 0 |
+| Bornes, autour de 100 et 120 % du courant de chaque moteur en 6S | 43 290 | 0 |
+| Les 78 pièces sans courant annoncé, réponse complète comparée à `develop` (un montage sur cinq) | 4 323 150 | 0 |
+| ESC posé à part, avec ou sans carte à ESC intégré : même réponse (échantillon) | 2 680 995 | 0 |
+| Deux batteries : même niveau, avec la remarque (échantillon) | 554 070 | 0 |
+
+Ces nombres comptent un montage par S, ceux de la réalisation un par batterie : ils ne se comparent pas directement.
+
+### Données
+- Les 22 chiffres correspondent à leur citation, pointes et totaux exclus ; réserve présente partout ; cinq cartes sans chiffre.
+- **F405 AIO V2** : la fiche en image a une seconde ligne, absente de la citation : « Peak Current : Standard: 40A continuous, 160A burst ; CNC: 45A continuous, 180A burst ». Citation complétée, valeurs 35 et 40 inchangées. Voir « À trancher ».
+
+### Textes et écran
+- Les deux textes sont identiques à cette fiche. Captures regardées en partie (rouge et orange en 412 nuit, rouge, orange et fiche en 320) : textes entiers, rien ne dépasse.
+- **Corrigé** : sous une alerte dépliée, la donnée absente n'était pas annoncée. « Il manque : » (`cal.manquant.titre`, texte existant) la précède maintenant, pour l'ESC, la décharge du 065, le nombre d'éléments, et sous une batterie associée à un quad, où le lecteur d'écran la lit d'un trait. Le « non vérifié » ne change pas. Captures faites avant cette correction, non refaites.
+
+### Tests
+- HAKRC BLS 35A à la place du SpeedyBee : même courant et même entraxe, courant continu saisi, donc les exemples prouvent toujours le texte d'un courant prouvé. L'exemple du BUG-008 ne vérifiait que le niveau : il vérifie maintenant que seul le courant du moteur manque.
+- Ajouté : `tests/ui/courant-esc-066-revue.test.tsx` (six tests).
+- Contre-épreuves, toutes en échec puis annulées : « ok » rendu, 45 A au lieu de 40 A dans `fc.json`, « Il manque : » absent, « Il manque : » sous un « non vérifié », lecture du quad coupée.
+- Types et lint sans erreur. Domaine : 58 suites, 3 907 tests. `src`, textes, données, pièces, quads et sauvegarde : 110 suites, 3 629 tests. Tous les écrans : 87 suites, 2 207 tests. **Tout est vert.**
+- Non lancés, laissés à la CI : `photos`, `qr`, `rappels`, `outillage`, `expo-doctor`, export mobile.
+
+### À trancher, non bloquant
+1. **F405 AIO V2, 35 et 40 A ou 40 et 45 A ?** La ligne « Peak Current » écrit aussi « continuous ». Proposition : garder 35 et 40, car la ligne est titrée comme une pointe ; au pire l'alerte est trop sévère, jamais trop douce.
+2. **Argus Eco 60A** : deux poids chez le fabricant, 15,7 et 13,5 g, notés dans la remarque. La règle de `docs/catalogue.md` demande en plus une réserve, ou `retiree` si rien ne tranche. Proposition : garder 15,7 g, le plus prudent, avec `poids_approche`.

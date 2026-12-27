@@ -2,7 +2,7 @@
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
 - Gravité : à confirmer en fin de relecture ; 16 courants ne suivaient pas la règle (2 ESC, 14 cartes). Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : **en revue** (2026-12-27) pour les deux parties, livrées avec le [066](066-courant-esc-annonce.md). **Le ticket reste ouvert : 10 cartes à relire** (weBLEEDfpv 7, NewBeeDrone 3), avant le prochain lot d'ESC ou de cartes tout-en-un (041-5) et au plus tard avant la publication publique. **Non vérifié sur appareil**
+- Statut : **ouvert** ; **revue + QA verte** (2026-12-27) pour les deux parties, livrées avec le [066](066-courant-esc-annonce.md). **Le ticket reste ouvert : 10 cartes à relire** (weBLEEDfpv 7, NewBeeDrone 3), avant le prochain lot d'ESC ou de cartes tout-en-un (041-5) et au plus tard avant la publication publique. **Non vérifié sur appareil**
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -119,7 +119,7 @@ Les 72 ESC seuls : aucun changement.
 
 ### Reste à faire
 - Relire les 27 pièces « à relire » du tableau ; 13 ont encore un courant non prouvé « par moteur », 6 n'en ont pas, 8 sont des ESC seuls.
-- Argus Eco 60A : contradiction de poids à noter dans sa remarque (demande du BUG-009), non traitée ici.
+- Argus Eco 60A : contradiction de poids à noter dans sa remarque (demande du BUG-009) : fait à la revue de la deuxième partie.
 
 ## Décision du chef de projet (2026-12-27) : webleedfpv.com
 Les 7 pages de webleedfpv.com ne sont pas lues : son `robots.txt` pose des conditions que nous ne remplissons pas. Ces cartes seront cherchées ailleurs plus tard ; leurs valeurs sont gardées en attendant.
@@ -238,3 +238,16 @@ Reste à relire après cela : **10 cartes** (weBLEEDfpv 7, NewBeeDrone 3).
 - **En tout, 16 courants retirés** : 2 ESC et 14 cartes. Le chiffre annoncé de chacun est dans `courant_annonce_a` (066) : aucune alerte n'est perdue, comptes dans la [fiche 066](066-courant-esc-annonce.md).
 
 **Pour la suite** : tout courant retiré ou non prouvé va dans `courant_annonce_a`, dans le même commit.
+
+## Revue + QA, deuxième partie (2026-12-27)
+
+**Verdict : vert.** Le ticket reste ouvert pour 10 cartes (weBLEEDfpv 7, NewBeeDrone 3). **Non vérifié sur appareil.**
+
+- **17 pièces relues** dans les copies des pages et l'image de la F405 AIO V2 : chaque citation du tableau y est.
+- **9 gardées avec « par moteur » écrit** : chaque page donne une pointe à part et plus haute. Les 220 et 240 A cités valent quatre fois le chiffre par moteur. Aucune durée sur le courant continu. Aucun courant gardé n'est une pointe ou un total.
+- **Raptor Mini Stack 60A** : « Const Curr.: 60A », pointe 70 A, carte et ESC séparés dans la liste des pièces. Gardée, comme décidé.
+- **7 retirées** : « par moteur » absent, ou continu tenu 30 secondes. Décisions du chef de projet appliquées telles quelles.
+- **F405 AIO V2** : citation incomplète, corrigée. La ligne « Peak Current » reste à trancher, voir la [fiche 066](066-courant-esc-annonce.md).
+- **Argus Eco 60A** : les deux poids sont notés dans sa remarque, d'après la fiche [041-1](041-1-esc.md) ; poids inchangé.
+- Alertes, contre-épreuves et tests : fiche 066. Aucune alerte perdue pour les 16 pièces.
+- **Limite** : notices PDF et autres images non lues. Un retrait peut être trop prudent, jamais dangereux.
