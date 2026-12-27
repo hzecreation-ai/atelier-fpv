@@ -1,16 +1,15 @@
 # Reprendre le projet sur un autre poste
 
-État au 2026-12-26 au soir. À mettre à jour à chaque fin de session. Les fiches de `docs/tickets/` font foi pour le détail.
+État au 2026-12-27. À mettre à jour à chaque fin de session. Les fiches de `docs/tickets/` font foi pour le détail.
 
 ## Où en est le code
-- `develop` : écrans du calculateur, de l'atelier, des batteries et de la sauvegarde tous visibles. Suite complète verte sur b56296a (9 729 tests).
+- `develop` : écrans du calculateur, de l'atelier, des batteries et de la sauvegarde tous visibles. CI entièrement verte sous Linux sur aca1893 (9 799 tests).
 - `main` : premier commit seulement. Aucune version livrée.
 - Consigne du porteur (2026-12-26) : décider et fusionner dans `develop` dès que la revue + QA est verte, sans attendre sa validation, et résumer après coup. Restent à lui : `main`, tags, publication, comptes, secrets.
 
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
-| `fix/BUG-038-chemins-apk` | Nom de session du poste dans l'APK | Défauts de la revue corrigés (2a99287), APK contrôlé propre sur le poste. Reste la contre-vérification de la QA, sans build, puis réunir `develop` et fusionner |
 | `fix/BUG-011-courant-esc` | Courant des ESC existants | Bloqué, voir la fiche |
 
 ## Essais sur le Galaxy S25 Ultra
@@ -23,11 +22,11 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 - Liste complète : fin de `033-finitions.md`.
 
 ## Suite, dans l'ordre
-1. Fusionner le BUG-038 ; suite complète.
+1. BUG-038 fusionné le 2026-12-27. Au prochain APK : `npm run apk:chemins`, puis essai sur le téléphone.
 2. Troisième APK : `npm ci`, prebuild, build, contrôles de `premier-build-android.md`, arbre Gradle fait juste après l'APK, puis `npm run licences:android`.
 3. Décision 059b : retirer `INTERNET` pour de bon par `android.blockedPermissions` si les essais passent. Le porteur a demandé des explications et n'a pas encore donné son avis.
 4. Avant toute diffusion : avis juridique (ML Kit, code de `react-native-svg` sans licence retrouvée), relecture des valeurs [P] et des textes de sécurité par un pilote expérimenté, politique de confidentialité.
-5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 053, 055, 044, 041-15, 041-16. 041-12 (châssis) et 041-18 (poussées 2 à 3 pouces) attendent l'accord du porteur sur la liste des sites à lire. 041-5 attend le BUG-011.
+5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 053 (prêt), 063 avec le troisième APK, 041-18 et 041-12 (châssis), prêts tous les deux, puis 041-15 et 041-16. Le porteur autorise la lecture de tout site depuis le 2026-12-27 : `docs/sites-a-lire.md`. Après la première version : 055, 044. 041-5 attend le BUG-011.
 
 ## Ce qui ne marche que sur le poste du porteur
 - Essais sur le téléphone : `adb` et Expo Go demandent le téléphone branché ou sur le même Wi-Fi.
@@ -43,5 +42,5 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 - Dépôt GitHub **public**, par choix du porteur : ne rien commiter de personnel ni de confidentiel, contrôler avant chaque push.
 - `git push` autorisé par le porteur pour ce projet. Restent interdits : push forcé, `main`, tags et publication sans son accord.
 - Commits avec l'adresse masquée de GitHub (`…@users.noreply.github.com`), sans ligne d'attribution.
-- CI : premier passage Linux sur `develop` le 2026-12-27. En lire le résultat en premier et corriger ce qui échoue. Un nouveau push annule le passage en cours.
+- CI : premier passage complet sous Linux vert le 2026-12-27 (aca1893). Un nouveau push annule le passage en cours.
 - Au prochain prebuild : vérifier que le réglage du BUG-038 est bien arrivé dans le projet généré, et refaire le retrait d’`INTERNET` tant qu’il n’est pas dans `app.json`.

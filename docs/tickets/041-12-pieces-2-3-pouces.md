@@ -321,7 +321,7 @@ Ces « ok » supposent, comme pour les HQProp, que la fiche du moteur vaut jusqu
 | GEPRC MX3 | deux poids sur la page : 39 g, puis 36 g « include Aluminum parts » |
 
 ### Accès aux sites
-Le porteur a autorisé la lecture des sites le 2026-12-27 : l'attente d'un accord, écrite plus haut dans cette fiche, est périmée.
+Le porteur a autorisé la lecture des sites le 2026-12-27 : l'attente d'un accord, écrite dans cette fiche avant cette date, est périmée.
 
 Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu d'abord, 11 s au moins entre deux demandes d'un même site. **58 demandes** hors `robots.txt`, aucun refus. Aucune image, aucun PDF. Chaque valeur a été recherchée une seconde fois dans la page enregistrée, par un autre script : aucun écart.
 
@@ -337,9 +337,9 @@ Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu d'abord,
 | www.lumenier.com | 1 | **site exclu**, même cas : 1 plan de site, rien d'utilisé |
 
 ### Contrôles
-- `tests/domaine/chassis-2-3-pouces-041-12.test.ts` (50 tests) et trois cas de filtre dans `tests/ui/catalogue.test.tsx`.
+- `tests/domaine/chassis-2-3-pouces-041-12.test.ts` (58 tests) et trois cas de filtre dans `tests/ui/catalogue.test.tsx`.
 - Contre-épreuves : 5 valeurs faussées, 5 détectées, données rétablies.
-- Catalogue, domaine et écrans du catalogue : 79 suites, 4 596 tests verts. Types et lint sans erreur. **Suite complète, export et `expo-doctor` non lancés.**
+- Catalogue, domaine et écrans du catalogue, `develop` compris : 79 suites, 4 608 tests verts. Types et lint sans erreur. **Suite complète, export et `expo-doctor` non lancés.**
 - **Non vérifié sur appareil** : trois tailles gagnent des châssis dans la liste.
 
 ### Pour la revue
@@ -353,7 +353,7 @@ Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` lu d'abord,
 3. **`poids_approche`** sur les CL30 V3, DS22 et DS25 : gardé.
 
 ## Reste à faire
-Lecture des sites autorisée par le porteur le 2026-12-27.
+Le porteur autorise depuis le 2026-12-27 la lecture de tout site, sans liste à lui présenter. Le `robots.txt` et l'arrêt au premier refus restent en vigueur (`docs/catalogue.md`). Sites et ordre conseillé : `docs/sites-a-lire.md`.
 
 1. Châssis : fait, voir « Troisième lot ».
 2. Tattu 2S 850, 2S 800 et 3S 450 : pages non lues.
