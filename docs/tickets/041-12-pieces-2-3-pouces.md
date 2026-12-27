@@ -3,7 +3,7 @@
 - Taille : M — Écran : non — US : CAT-1 (D17, D21). Fiche parent : 041.
 - Dépend de : 041-11, 041-9 et 041-10, fusionnés.
 - Branche : `feature/041-12-2-3-pouces-pieces`, puis `feature/041-12-chassis` pour les châssis
-- Statut : hélices et premier lot de pièces **terminés** (2026-12-26), revue + QA verte, fusionnés dans `develop` en local ; châssis (2026-12-27) **en revue** — **Non vérifié sur appareil**
+- Statut : hélices et premier lot de pièces **terminés** (2026-12-26), revue + QA verte, fusionnés dans `develop` en local ; châssis (2026-12-27) **terminés**, revue + QA verte, à fusionner — **Non vérifié sur appareil**
 
 ## But
 Ajouter des pièces pour quads de 2, 2,5 et 3 pouces. Règles et critères : fiches 041 et 041-11. Moteurs : 041-13. Reclassement des moteurs et tableaux de poussée : 041-17 et 041-18.
@@ -491,3 +491,36 @@ Une exception : la D76-5 sur le P1804 2400KV avec un ESC de 20 A. Ce moteur a un
 Cette hypothèse est un choix du projet [P], sans source, à faire relire par le pilote expérimenté. Elle porte plus de cas depuis ce lot.
 
 Non vérifié : essai sur appareil, pages en ligne, fixation réelle des hélices sur les moteurs.
+
+## Troisième lot, châssis : revue + QA (2026-12-27)
+**Verdict : vert.** Aucun point bloquant. Relu sur les pages enregistrées, aucun site contacté.
+
+- **Valeurs** : les 29 pages relues avec un script écrit à part, puis à l'œil. Poids, hélice, entraxes, caméra, taille et empattement : aucun écart. Chaque poids est celui du châssis, pas du drone ni du colis, et vise la bonne version. Citations des remarques et de cette fiche : exactes.
+- **Reste du catalogue** : aucune des 127 anciennes pièces changée, version 2026.12.25, aucun doublon, aucune source HGLRC, Lumenier, Pyrodrone ou weBLEEDfpv.
+- **Réserves** : les cinq `poids_approche` et le `poids_avec_tpu` sont justifiés. Châssis laissés de côté : raisons confirmées.
+- **Faux « ok »** : chaque châssis comparé à toutes les hélices, tous les moteurs, FC et ESC du catalogue, et à tous les formats de caméra. Aucun « ok » sans valeur saisie depuis la page ; réserve sur la pile du Foxwhoop 25, ci-dessous.
+- **Tests** : 80 suites, 4 725 tests verts (catalogue, domaine, écrans du catalogue) ; types et lint sans erreur. Ajouté : `tests/domaine/chassis-2-3-pouces-revue.test.ts` (117 tests).
+- **Contre-épreuves** : 6 valeurs faussées, 6 détectées, données rétablies. Le test de revue seul en voit 5 : aucune carte du catalogue n'est en 16 mm, il ne peut pas voir la pile du Tadpole. Le test du développeur la voit.
+
+### Avis demandés
+- **PX2.5 : d'accord avec 2,5 pouces.** C'est la ligne « Props Size » du châssis lui-même, comme son nom et sa catégorie. « 2inch » n'est que dans les pièces recommandées, et la série existe aussi en 2 pouces. Le SP Skip 2.5" est différent : là, c'est la fiche du châssis qui écrit 1,6.
+- **Tadpole 3" : d'accord avec « donnée manquante ».** 16 mm est publié, mais la page parle aussi d'une carte de whoop : 16 seul mettrait celle de 25,5 mm en rouge. Aucune carte du catalogue n'est en 16 mm, donc aucun « ok » n'est perdu aujourd'hui.
+
+### Remarques
+**Important, sans bloquer**
+1. **Foxwhoop 25, pile de 20 mm** : la page écrit « Mouting hole: 20x20/25.5x25.5 M2 », « mounting points for an AIO » et un support pour Vista. Les 20 mm sont peut-être ceux du VTX ; une pile de 20 mm serait alors « ok » à tort. Conforme au choix fait pour le Foxwhoop 35. À trancher par le PO pour les deux ; proposition : ne plus saisir la pile de ces deux châssis.
+2. **Hélice tirée de la taille du châssis** : Foxwhoop 25, Pavo20 Pro II et Nanofly20 n'ont aucune phrase sur l'hélice ; KD20, KD25 et KD30 seulement une hélice recommandée. `docs/catalogue.md` accepte une taille seule, mais le Foxwhoop 35 a été laissé sans hélice. Valeurs gardées, origine ajoutée aux remarques. Règle à préciser par le PO.
+
+**Mineur**
+- **CinemAh** : la page parle aussi de « 1x1 inch » (25,4 mm), puis écrit 20x20 pour chaque fixation. 20 mm gardé, noté en remarque.
+- **SP Skip** : trous de 9 mm publiés, mais moteur « 1507 » recommandé ; les cinq 1507 du catalogue sont en 12 mm et seront en rouge. Valeur conforme à la page.
+
+### Journal des lectures
+58 demandes hors `robots.txt`, comme annoncé. Aucune adresse interdite, 11 s au moins entre deux demandes d'un même site. Écarts :
+- HGLRC (4 demandes) et Lumenier (1) sont des sites exclus ; rien n'en a servi.
+- Pyrodrone et weBLEEDfpv, « en dernier recours », ont été lus dès le début, en même temps que les autres ; rien n'en a servi.
+
+### Corrigé pendant la revue
+Remarques de sept châssis (origine de l'hélice, pile du Foxwhoop 25 et du CinemAh). Aucune valeur changée.
+
+**Non vérifié** : essai sur appareil, pages en ligne, images des pages, suite complète, export et `expo-doctor`.
