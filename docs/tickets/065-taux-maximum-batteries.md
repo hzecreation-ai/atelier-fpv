@@ -99,7 +99,7 @@ Le chiffre de chaque remarque fait foi.
 
 Remarques à compléter : Auline, « C maximal calculé : 30 A ÷ 3 Ah = 10. » ; les trois dernières TheFPV, écrire le chiffre de 120C.
 
-**Taux retirés par le 064 (24 au plus)** : `c_max` = le taux retiré, même réserve. Une batterie dont le 064 a gardé `c` n'a pas de `c_max`.
+**Taux retirés par le 064 (25)** : `c_max` = le taux retiré, même réserve. Une batterie dont le 064 a gardé `c` n'a pas de `c_max`.
 
 **Sans `c_max` (7)** : SMC RS 6S 1400 et TheFPV V3 6S 3000 (aucun chiffre) ; CNHL Li-ion 5000 et 6350, Flywoo Li-ion 3000 (chiffre des cellules, ou aucun) ; Dogcom Li-ion 8000 et 10000 (croisière conseillée).
 
@@ -125,6 +125,7 @@ Changer `versionCatalogue` dans les neuf fichiers.
 - [ ] `c_max` se retrouve dans la remarque de chaque batterie (en ampères pour l'Auline) ; les 7 batteries sans chiffre sont listées par un test.
 - [ ] Le pilote corrige `c` sur une batterie avec `c_max` : correction acceptée, puis vidée, l'alerte revient. `c_max` jamais écrit dans la correction.
 - [ ] Sauvegardes de référence v1 et v2 importées sans nouveau manque ; aller-retour identique avec une correction de `c` et un quad dont la batterie a `c_max`.
+- [ ] Recherche par taux : voir la réponse 4.
 - [ ] Captures nuit et terrain, 412 et 320 police × 2 : alerte avec remarque, fiche avec la nouvelle réserve. Essai sur l'appareil, sinon « Non vérifié sur appareil ».
 
 ## Risques
@@ -145,5 +146,7 @@ La règle du catalogue lie le champ, la réserve et les données : les séparer 
 1. **De 80 à 100 % du maximum** : « non vérifié », comme au 062.
 2. **Textes** `cal.decharge.taux_max` et `cat.reserve.decharge_non_confirmee` : validés tels quels. `c_max` n'est pas affiché sur la fiche.
 3. **C entré par le pilote** : sa valeur l'emporte, comme pour toute correction.
+4. **Recherche** (revue du 064) : le taux n'est plus dans le nom, donc « r-line v5 150c » ne trouve plus rien. La recherche du catalogue compare aussi `c_max` écrit comme sur l'étiquette (« 150C »), dans la liste comme dans le choix d'une pièce. Le chiffre n'est pas affiché ; la réserve de la fiche explique. Critères : « 150c », « r-line v5 150c », « fullsend 150c » et « auline 120c » retrouvent au moins les batteries d'avant le 064.
+5. **`versionCatalogue`** : même date dans les neuf fichiers, celle du jour. Elle couvre aussi les lots du 2026-12-27 (041-12, 041-15, 041-16, 041-18, 064).
 
 À faire relire par le pilote expérimenté avant la publication, avec les autres valeurs [P].
