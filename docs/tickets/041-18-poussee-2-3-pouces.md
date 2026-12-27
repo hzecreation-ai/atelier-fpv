@@ -2,7 +2,7 @@
 
 - Taille : M — Écran : non — Parent : 041
 - Dépend de : 041-12 (hélices, terminé). **Attend l'accord du porteur sur les sites à lire.**
-- Statut : **en revue** (2026-12-27) — **Non vérifié sur appareil**
+- Statut : **en revue** (2026-12-27), **fusion bloquée par le BUG-039** — **Non vérifié sur appareil**
 
 ## But
 Donner une poussée publiée aux builds de 2 à 3 pouces : les hélices sont au catalogue, mais presque aucun de leurs moteurs n'a d'essai.
@@ -102,6 +102,24 @@ Hélices jusqu'au diamètre maximal du moteur (BUG-023) :
 3. **HQ 3\*3\*3 des F1404** : abaisser le contrôle à 0,95 g par watt pour ces deux essais ? Les chiffres imprimés se recoupent. Proposition : oui, avec les deux moteurs nommés dans le test.
 4. **« GF D76 »** : garder le refus tant que les pales ne sont pas écrites. Proposition : oui. Quatre essais en attente (F2004 en 4S, F2203.5 1500KV en 6S, 2850KV en 4S et 6S).
 5. **Essais à un seul point** (VCI) : garder le refus. Proposition : oui.
+
+### Réponses du PO (2026-12-27)
+1. **F1203, GF 2020-4 en 3S : à saisir**, les 11 points. Le cas craint demande un essai de même diamètre et de mêmes pales à moins de S que le build, sans essai au S du build. Ici, l'essai en 3S existe et 3S est le maximum du moteur.
+   - Test de garde : **ne pas exclure le F1203 par son nom**. Un moteur n'est signalé que si, pour un même diamètre (moins de 2 pouces) et un même nombre de pales, son essai au plus grand S reste sous son `s_max`, ou si `s_max` manque.
+   - Ajouter un test sur le F1203, hélice de 1,98 pouce à 4 pales, en 2S et 3S : « ok » au pas inconnu, donc « ok » à tout pas connu.
+   - Retirer « son essai en 3S attend le PO » de la remarque, adapter le test des refus, refaire les comptes de « ok » du F1203.
+   - Revenir vers le PO si l'essai dépasse les 10,85 A de la fiche, ou si le nouveau test échoue.
+2. **« ok » avec une hélice trop grande : refusé.** Règle et critères dans `BUG-039-helice-trop-grande-avec-essai.md`, à fusionner avant ce ticket ou avec lui. Refaire ensuite le second tableau des « ok » de cette fiche.
+3. **HQ 3\*3\*3 des F1404 : non saisis, le contrôle reste à 1 g par watt**, sans exception par moteur.
+   - Les chiffres sont plausibles : un pas de 3 rend moins qu'un pas de 1,5 (1,26 g par watt au 4600KV avec la 3016-3). Mais ce contrôle repère les erreurs de saisie et de publication : le baisser pour faire entrer une donnée lui ôte son sens.
+   - Ne pas les saisir ne crée aucun faux « ok » : l'appli dit « donnée manquante ».
+   - À rouvrir avec un essai indépendant du même montage, ou une règle générale fondée sur plusieurs moteurs.
+4. **« GF D76 » : refus gardé.** Ni le pas ni le nombre de pales ne sont écrits, et une pale de plus change le courant (jusqu'à + 15,5 % de 3 à 4 pales).
+5. **Essais à un seul point : refus gardé**, comme aux 041-8 et 041-9.
+6. **« HQ 3020 » des F1204 : à retirer** (point non soulevé par le développeur). HQProp a deux hélices de 3 × 2 au catalogue : T3x2x3 (3 pales) et T3x2 (2 pales). Si l'essai est fait avec 2 pales, le courant est sous-estimé pour 3 pales, et un « ok » peut être faux.
+   - Retirer les deux essais (F1204 5000KV en 3S, 6500KV en 2S), corriger les remarques, les adresses et les tests. Les deux moteurs gardent leur autre essai.
+   - « GF 2540 », « GF 3016 » et « HQ 3018 » : gardés, avec leur réserve. Un seul modèle de la marque correspond à ce code au catalogue. Règle ajoutée à `docs/catalogue.md`.
+   - Après les réponses 1 et 6 : 22 essais, 228 points, toujours 12 moteurs. Refaire les tableaux.
 
 ### Accès aux sites
 - Lecture autorisée par le porteur le 2026-12-27. Client `catalogue-reader/1.0 (automated AI assistant)`, `robots.txt` des neuf sites lu d'abord, 12 s au moins entre deux pages d'un même site. **60 pages demandées, le maximum fixé ; aucun refus.** Aucune image, aucun PDF.
