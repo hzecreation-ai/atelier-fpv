@@ -135,6 +135,9 @@ describe('BUG-008 : exemples du PO', () => {
       'chassis-iflight-aos-3-5-v5-1', 'moteur-emax-e3-1404-6000kv', T3_5X2_5X3,
       'esc-hakrc-bls-35a-4-en-1', 'fc-axisflying-argus-mini-f7', 'batterie-tattu-r-line-4s-650-95c',
     ]);
-    expect(niveaux(build).esc).toBe('non_verifie');
+    // Le courant de l'ESC est prouvé : seul celui du moteur manque.
+    expect(controlerCompatibilite(build).find((r) => r.controle === 'esc')).toMatchObject({
+      niveau: 'non_verifie', manquants: [{ role: 'moteur', donnee: 'courant_max_a' }],
+    });
   });
 });

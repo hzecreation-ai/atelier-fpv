@@ -9,7 +9,7 @@ import { ESPACES } from '@/ui/theme';
 
 import { LigneBatterie } from '../batteries/LigneBatterie';
 import { lienBatterie, lienEtat } from '../batteries/navigation';
-import { texteManqueControle } from '../builds/compatibilite';
+import { textesManques } from '../builds/compatibilite';
 import { ETATS, MentionEtat } from '../composants/MentionEtat';
 import { Rang } from '../composants/Rang';
 import { Texte } from '../composants/Texte';
@@ -67,14 +67,16 @@ function Controle({ batterie, controle, autreS }: Exclude<Associee, { illisible:
     ...new Set([
       ...(signale ? [traduireMessage(t, message)] : []),
       ...complements.map((complement) => traduireMessage(t, complement)),
-      ...manquants.map((manque) => texteManqueControle(t, manque)),
+      ...textesManques(t, niveau, manquants),
       ...(autreS ? [t('quad.batteries.autre_s', autreS)] : []),
     ]),
   ];
   if (textes.length === 0) return null;
   const tete = [batterie.numero, ...(signale ? [t(ETATS[signale].cle)] : [])].join(', ');
+  // « Il manque : » se lit d'un trait avec ce qui suit.
+  const lecture = [tete, ...textes].join('. ').replace(/([.:])\. /g, '$1 ');
   return (
-    <View accessible accessibilityLabel={[tete, ...textes].join('. ').replace(/\.\. /g, '. ')} style={[styles.textes, styles.controle]}>
+    <View accessible accessibilityLabel={lecture} style={[styles.textes, styles.controle]}>
       {signale && <MentionEtat etat={signale} />}
       {textes.map((texte) => (
         <Texte key={texte} variante="petit">

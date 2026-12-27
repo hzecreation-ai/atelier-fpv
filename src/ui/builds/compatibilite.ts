@@ -6,7 +6,7 @@ import type { TFunction } from 'i18next';
 
 import { estPositif } from '@/domaine/calcul/nombres';
 import { controlerCompatibilite } from '@/domaine/compatibilite/controler';
-import type { Controle, DonneeControle, MessageControle, ResultatControle } from '@/domaine/compatibilite/resultat';
+import type { Controle, DonneeControle, MessageControle, Niveau, ResultatControle } from '@/domaine/compatibilite/resultat';
 import { pieceDuRole } from '@/domaine/modele/build';
 import { traduireMessage } from '@/i18n/messages';
 import type { BuildPret } from '@/pieces';
@@ -190,6 +190,16 @@ export function texteManqueControle(t: TFunction, { role, donnee, nom, introuvab
     donnee: introuvable ? t('cal.manquant.piece_introuvable') : t(`cal.donnee.${donnee}`),
   };
   return nom ? t('cal.manquant.ligne_nom', { ...textes, nom }) : t('cal.manquant.ligne', textes);
+}
+
+/**
+ * Données absentes, sans doublon. Sous une alerte, « Il manque : » les annonce ; le texte d'un « non vérifié » dit déjà
+ * qu'une donnée manque.
+ */
+export function textesManques(t: TFunction, niveau: Niveau, manquants: readonly ManqueControle[]): readonly string[] {
+  const manques = [...new Set(manquants.map((manque) => texteManqueControle(t, manque)))];
+  const alerte = niveau === 'rouge' || niveau === 'orange';
+  return alerte && manques.length > 0 ? [t('cal.manquant.titre'), ...manques] : manques;
 }
 
 /**
