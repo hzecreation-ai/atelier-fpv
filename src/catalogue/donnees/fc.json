@@ -437,13 +437,13 @@
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
         "roles_integres": ["esc"],
-        "courant_continu_a": 35
+        "courant_annonce_a": 35
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
-        "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page.",
-        "reserves": ["piece_arretee"],
+        "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page. Courant de l’ESC : « Rated Current : Standard: 35A continuous, 140A burst ; CNC: 40A continuous, 160A burst » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu", "piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -459,13 +459,13 @@
         "s_max": 6,
         "entraxe_mm": [25.5, 25.5],
         "roles_integres": ["esc"],
-        "courant_continu_a": 40
+        "courant_annonce_a": 40
       },
       "source": {
         "type": "fabricant",
         "url": "https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/",
-        "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page.",
-        "reserves": ["piece_arretee"],
+        "remarque": "Fiche lue sur des images de la page. Annoncée « Discontinued » sur la page. Courant de l’ESC : « Rated Current : Standard: 35A continuous, 140A burst ; CNC: 40A continuous, 160A burst » ; « par moteur » n’est pas écrit : non rempli.",
+        "reserves": ["courant_esc_ambigu", "piece_arretee"],
         "verifie_le": "2026-12-25"
       }
     },

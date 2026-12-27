@@ -1,8 +1,8 @@
 # BUG-011 — Courant des ESC déjà au catalogue : prouvé continu, par moteur ?
 
 - Trouvé le 2026-12-25 pendant le lot 041-1.
-- Gravité : à confirmer en fin de relecture ; 9 courants sur 27 pages lues ne suivaient pas la règle, tous sur des cartes. Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
-- Statut : **ouvert. Première partie : revue + QA verte (2026-12-27) ; 27 pièces restent à relire** (8 ESC, 19 cartes) ; à finir **avant le prochain lot d'ESC ou de cartes tout-en-un (041-5)**, et au plus tard avant la publication publique
+- Gravité : à confirmer en fin de relecture ; 16 courants ne suivaient pas la règle (2 ESC, 14 cartes). Un courant de pointe ou un total pris pour un courant continu par moteur donnerait un faux « ok » au contrôle de l'ESC.
+- Statut : **en revue** (2026-12-27) pour les deux parties, livrées avec le [066](066-courant-esc-annonce.md). **Le ticket reste ouvert : 10 cartes à relire** (weBLEEDfpv 7, NewBeeDrone 3), avant le prochain lot d'ESC ou de cartes tout-en-un (041-5) et au plus tard avant la publication publique. **Non vérifié sur appareil**
 - Dépend de : fusion du 041-1
 
 ## Constat
@@ -20,11 +20,11 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 ## ESC (26)
 | Pièce | Au catalogue | Source | Texte cité | Décision |
 |---|---|---|---|---|
-| `esc-speedybee-bls-55a-30x30` | 55 A | [page](https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/) | « Continuous current now reaches 220A across all channels » ; « Continuous Current » « 55A * 4 » | continu et par moteur, total cité égal à quatre fois : gardé, **à trancher** |
-| `esc-speedybee-bls-60a-30x30-4-en-1` | 60 A | [page](https://www.speedybee.com/speedybee-bls-60a-30x30-4-in-1-esc/) | « Continuous current now reaches 240A across all channels » ; « Continuous Current » « 60A * 4 » | continu et par moteur, total cité égal à quatre fois : gardé, **à trancher** |
+| `esc-speedybee-bls-55a-30x30` | 55 A | [page](https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/) | « Continuous current now reaches 220A across all channels » ; « Continuous Current » « 55A * 4 » | continu et par moteur, total cité égal à quatre fois : gardé |
+| `esc-speedybee-bls-60a-30x30-4-en-1` | 60 A | [page](https://www.speedybee.com/speedybee-bls-60a-30x30-4-in-1-esc/) | « Continuous current now reaches 240A across all channels » ; « Continuous Current » « 60A * 4 » | continu et par moteur, total cité égal à quatre fois : gardé |
 | `esc-speedybee-bls-50a-30x30-4-en-1` | 50 A | [page](https://www.speedybee.com/speedybee-f405-bls-50a-30x30-4-in-1-esc/) | « Continuous Current » « 50A * 4 » | continu et par moteur : gardé |
 | `esc-speedybee-f7-v3-bl32-50a-4-en-1` | 50 A | [page](https://www.speedybee.com/speedybee-f7-v3-bl32-50a-4-in-1-esc/) | « Continuous Current » « 50A * 4 » | continu et par moteur : gardé |
-| `esc-speedybee-ox32-55a-4-en-1` | 55 A | [page](https://www.speedybee.com/speedybee-f405-v5-55a-stack/) | « Continuous Current » « 55A (per channel) / 220A (4-in-1) » | continu et par moteur, total cité égal à quatre fois : gardé, **à trancher** |
+| `esc-speedybee-ox32-55a-4-en-1` | 55 A | [page](https://www.speedybee.com/speedybee-f405-v5-55a-stack/) | « Continuous Current » « 55A (per channel) / 220A (4-in-1) » | continu et par moteur, total cité égal à quatre fois : gardé |
 | `esc-speedybee-bls-35a-mini-v2-4-en-1` | 35 A | [page](https://www.speedybee.com/speedybee-f405-mini-bls-35a-20x20-stack/) | « The four-channel continuous 140A output can reach 30 seconds » ; « Continuous Current » « 35A * 4 » | par moteur, mais continu limité à 30 secondes : **retiré** |
 | `esc-geprc-taker-h60-bls-60a-4-en-1` | 60 A | [page](https://geprc.com/product/geprc-taker-h60_bls-60a-4in1-esc/) | « Continue Current: 60A » | continu, « par moteur » non écrit : gardé |
 | `esc-geprc-taker-h80-bls-80a-4-en-1` | 80 A | [page](https://geprc.com/product/geprc-taker-h80_bls-80a-4in1-esc/) | « Continue Current: 80A » | continu, « par moteur » non écrit : gardé |
@@ -51,8 +51,8 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 | Pièce | Au catalogue | Source | Texte cité | Décision |
 |---|---|---|---|---|
 | `fc-speedybee-f405-aio-40a` | 40 A | [page](https://www.speedybee.com/speedybee-f405-aio-40a-bluejay-25-5x25-5-3-6s-flight-controller/) | « Continuous Current » « 40A » | continu, « par moteur » non écrit : **retiré** |
-| `fc-speedybee-f405-aio-v2-35a` | 35 A | [page](https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/) | aucun courant dans le texte ; fiche en image, non lue | non relue : gardé, **à trancher** |
-| `fc-speedybee-f405-aio-v2-40a` | 40 A | [page](https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/) | aucun courant dans le texte ; fiche en image, non lue | non relue : gardé, **à trancher** |
+| `fc-speedybee-f405-aio-v2-35a` | 35 A | [page](https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/) | « Rated Current : Standard: 35A continuous, 140A burst ; CNC: 40A continuous, 160A burst » (fiche en image) | continu, « par moteur » non écrit : **retiré** |
+| `fc-speedybee-f405-aio-v2-40a` | 40 A | [page](https://www.speedybee.com/speedybee-f405-aio-v2-35-40a-bluejay-25-5x25-5-3-6s-flight-controller/) | « Rated Current : Standard: 35A continuous, 140A burst ; CNC: 40A continuous, 160A burst » (fiche en image) | continu, « par moteur » non écrit : **retiré** |
 | `fc-speedybee-f745-aio-35a` | 35 A | [page](https://www.speedybee.com/speedybee-f745-35a-bls-25-5x25-5-aio-flight-controller/) | « Continuous Current » « 35A * 4 » | continu et par moteur : gardé |
 | `fc-geprc-taker-f722-aio-35a-32bit` | 35 A | [page](https://geprc.com/product/geprc-taker-f722-35a-32bit-aio/) | « Continuous Current: 35A » | continu, « par moteur » non écrit : **retiré** |
 | `fc-geprc-taker-f722-aio-45a-32bit` | 45 A | [page](https://geprc.com/product/geprc-taker-f722-45a-32bit-aio/) | « Continuous Current: 45A » | continu, « par moteur » non écrit : **retiré** |
@@ -63,7 +63,7 @@ Le lot 041-1 a fixé une règle plus précise (`docs/catalogue.md`, ligne « ESC
 | `fc-foxeer-reaper-aio-v3-f745-45a` | 45 A | [page](https://www.foxeer.com/foxeer-reaper-aio-v3-f745-45a-bls-bluejay-2-6s-g-454) | « Continuous /Burst Current » « 45A x 4/ 50A x 4 » | continu et par moteur : gardé |
 | `fc-axisflying-argus-aio-f745-40a` | 40 A | [page](https://www.axisflying.com/products/argus-40a-f745-aio-stack-4-6s) | « ESC Current: 40A continuous » ; « Continuous Current: 40A » | continu, « par moteur » non écrit : **retiré** |
 | `fc-flycolor-raptor-aio-f7-45a-hd` | 45 A | [page](https://www.team-blacksheep.com/product/flycolor-raptor-aio-45a-f7-hd) | « Continuous Current » « 45 A » | continu, « par moteur » non écrit : **retiré** |
-| `fc-flycolor-raptor-mini-stack-f7-60a` | 60 A | [page](https://www.team-blacksheep.com/product/flycolor-raptor-mini-stack-60a-f7-tr20) | « Const Curr.: 60A » ; « Continuous Current » « 60 A » | pile vendue ensemble, continu, « par moteur » non écrit : gardé, **à trancher** |
+| `fc-flycolor-raptor-mini-stack-f7-60a` | 60 A | [page](https://www.team-blacksheep.com/product/flycolor-raptor-mini-stack-60a-f7-tr20) | « Const Curr.: 60A » ; « Continuous Current » « 60 A » | pile vendue ensemble, continu, « par moteur » non écrit : gardé, règle des ESC |
 | `fc-happymodel-crazyg473-v1-0` | 5 A | [page](https://www.happymodel.cn/index.php/2025/08/12/crazyg473-v1-0-aio-5-in-1-flight-controller-built-in-uart-elrs-and-5-8g-openvtx/) | « ESC: 5A continuous » ; « Current: 5A continuous, 6A peak » | continu, « par moteur » non écrit : **retiré** |
 | `fc-happymodel-x12-elrs` | absent (`courant_esc_ambigu`) | [page](https://webleedfpv.com/products/happymodel-x12-elrs-aio-flight-controller) | à relire | à décider |
 | `fc-newbeedrone-hummingbird-racespec-v2` | absent (`courant_esc_ambigu`) | [page](https://newbeedrone.com/products/hummingbird-whoop-racespec-v2-aio-flight-controller-expresslrselrs-2-4g-with-25-400mw-vtx) | page non demandée (`robots.txt`) | non relue : code gardé |
@@ -229,3 +229,12 @@ weBLEEDfpv (7), NewBeeDrone (3), F405 AIO V2 (2).
 5. **NewBeeDrone** : pages non lues, comme weBLEEDfpv.
 
 Reste à relire après cela : **10 cartes** (weBLEEDfpv 7, NewBeeDrone 3).
+
+## Réalisation des décisions (2026-12-27)
+- **F405 AIO V2 35A et 40A** : courant retiré, réserve `courant_esc_ambigu`, fiche en image citée dans la remarque. Les deux pièces partagent la même page, donc la même citation : 35 A est la version standard, 40 A la version CNC.
+- **Gardés sans changement** : BLS 55A, BLS 60A, OX32 55A, Raptor Mini Stack 60A.
+- **Règle** : `docs/catalogue.md` dit maintenant qu'un total égal à quatre fois un chiffre « par moteur » le confirme, qu'une durée écrite dans le seul descriptif compte, et qu'une pile saisie dans `fc.json` suit la règle des ESC.
+- **Test** : la liste des cartes à relire qui ont encore un courant passe de 6 à 4 (HDZero AIO5 et les trois Matrix 1S). Les 6 autres cartes à relire n'ont pas de courant.
+- **En tout, 16 courants retirés** : 2 ESC et 14 cartes. Le chiffre annoncé de chacun est dans `courant_annonce_a` (066) : aucune alerte n'est perdue, comptes dans la [fiche 066](066-courant-esc-annonce.md).
+
+**Pour la suite** : tout courant retiré ou non prouvé va dans `courant_annonce_a`, dans le même commit.

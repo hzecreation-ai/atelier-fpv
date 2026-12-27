@@ -106,14 +106,14 @@ Pas de prix : il est saisi par le pilote (D15).
   - **« Par moteur » non écrit** : accepté pour un ESC 4-en-1 vendu seul ou en pile, car c'est l'usage [P], sauf dans les cas ci-dessous.
   - **Laisser le courant absent** si :
     - la page donne deux courants continus différents pour la même version, titre compris ;
-    - elle cite un total (« total », « 4 en tout ») ou un autre chiffre par sortie ;
-    - le courant continu est limité dans le temps (« for 10 seconds ») ;
+    - elle cite un total (« total », « 4 en tout ») ou un autre chiffre par sortie, sauf un total égal à quatre fois un chiffre écrit « par moteur » : il le confirme (« 55A * 4 » et « 220A across all channels », chef de projet, 2026-12-27) ;
+    - le courant continu est limité dans le temps (« for 10 seconds », « can reach 30 seconds »), même si seul le descriptif le dit ;
     - « par moteur » n'est pas écrit et le chiffre sort de 30 à 80 A, ou dépasse 8 A par gramme de carte.
   - Ne jamais diviser un total par quatre soi-même.
   - Courant absent pour l'une de ces raisons : code `courant_esc_ambigu`, et texte de la page cité dans la remarque.
 - **Carte tout-en-un (AIO)** : une seule pièce, dans `fc.json`, avec `roles_integres` : `esc`, `vtx`, `recepteur`, seulement ceux que la carte contient vraiment (ADR 0011). `courant_continu_a` est le courant continu **par moteur** de l'ESC intégré. « Par moteur » doit être écrit sur la page ; sinon, courant absent et code `courant_esc_ambigu`. Ne jamais créer en plus une pièce `esc`, `vtx` ou `recepteur` pour la même carte.
 - **Caméra + VTX vendus ensemble** avec un seul poids : une seule pièce, dans `vtx.json`, avec `roles_integres: ["camera"]` et le `format` de la caméra s'il est publié.
-- **Pile FC + ESC** : poids publié par carte → deux pièces (`fc` et `esc`), chacune avec son poids. Seul le poids du lot est publié → une pièce `fc` avec `roles_integres: ["esc"]`. Ne jamais répartir le poids à l'estime.
+- **Pile FC + ESC** : poids publié par carte → deux pièces (`fc` et `esc`), chacune avec son poids. Seul le poids du lot est publié → une pièce `fc` avec `roles_integres: ["esc"]`. Ne jamais répartir le poids à l'estime. Le courant de cette pièce suit la règle « ESC », pas celle des cartes tout-en-un : l'ESC est une carte séparée (Raptor Mini Stack F7 60A, chef de projet, 2026-12-27).
 - `s_min`, `s_max` et `entraxe_mm` valent pour toute la carte : ne pas les répéter par rôle intégré. Aucun rôle intégré : ne pas mettre `roles_integres` (liste vide refusée).
 - **Format de caméra**, d'après la largeur publiée entre les trous de fixation : `nano` 13 à 15 mm, `micro` 19 mm, `20mm` 20 mm, `mini` 21 et 22 mm, `standard` 26 à 28 mm. Autre largeur : ne pas remplir. Un châssis « 19-20 mm » donne `["micro", "20mm"]` ; n'inscrire que les formats annoncés par le fabricant.
 - **Alimentation en volts** : la recopier dans `tension_min_v` / `tension_max_v`. Ne remplir `s_min` / `s_max` que si la fiche parle en S.
