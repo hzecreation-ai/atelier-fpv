@@ -2,7 +2,7 @@
 
 - Taille : M (peu de code, une soixantaine de batteries à compléter) — Écran : oui (une remarque, une réserve) — US : CAL-5, CAT-1
 - Dépend de : **064 fusionné** (liste finale des taux retirés), 062, 043
-- Statut : **revue + QA verte** (2026-12-27), à fusionner — **Avant la publication publique.** — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-27), revue + QA verte, **fusionné dans `develop`** — **Non vérifié sur appareil**
 
 ## But
 Sans taux continu publié, la décharge est « non vérifié », même quand le chiffre le plus haut de la page ne suffit déjà pas. Exemple : R-Line V5 4S 850, 150C annoncés, soit 127,5 A, pour 160 A demandés. L'alerte orange doit revenir. Ce chiffre ne sert **qu'à alerter** : jamais de « ok » ni de niveau moins sévère grâce à lui.
