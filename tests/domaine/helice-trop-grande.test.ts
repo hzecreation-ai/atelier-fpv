@@ -284,6 +284,13 @@ describe('moteur avec essai (BUG-039) : limite', () => {
     expect(lus(avec([essai(4, 1.2)], { diametre_po: 1.57, pas_po: undefined }, {}, ['65mm']))).toEqual(['esc.non_verifie_helice_grande', 'helice.non_comparable pas_po']);
   });
 
+  it('hélice de vol 3D : seul son essai 3D relève la limite', () => {
+    const a = (poussee: object[], diametre_po: number) => niveaux(avec(poussee, { diametre_po, pas_po: 2.1, profil_3d: true }));
+    const essai3d = (diametre_po: number) => essai(4, diametre_po, { profil_3d: true });
+    expect([a([essai3d(3.5)], 3.5), a([essai3d(3.5)], 3.51)]).toEqual([OK, GRANDE]);
+    expect(a([essai3d(2.5), essai(4, 5)], 3.5)).toEqual(GRANDE);
+  });
+
   it('rouge et orange gardés ; moteur sans taille annoncée : aucune limite', () => {
     const grande = { diametre_po: 5 };
     expect(niveaux(avec([essai(4, 2.5)], grande, { esc_a: 19, capacite_mah: 1000, c: 60 })).map(([n]) => n)).toEqual(['rouge', 'orange']);
