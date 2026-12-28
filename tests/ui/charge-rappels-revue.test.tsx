@@ -50,7 +50,7 @@ const mockTelephone = {
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
-  SchedulableTriggerInputTypes: { DATE: 'date' },
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
   getPermissionsAsync: async () => {
     if (mockTelephone.autorisationIllisible) throw new Error('téléphone');
     return { granted: mockTelephone.granted, canAskAgain: mockTelephone.canAskAgain };
@@ -370,12 +370,14 @@ it('gestes au hasard, export et import compris : jamais une gonflée ni une reti
       const nombre = ({ body }: { body: string }) => Number(/^\d+/.exec(body)![0]);
       const [auStockage, enGonflee] = [prevues('stockage'), prevues('gonflee')];
       expect(auStockage).toHaveLength(bonnes ? 7 : 0);
-      expect(enGonflee).toHaveLength(gonflees ? 7 : 0);
+      expect(enGonflee).toHaveLength(gonflees ? 1 : 0);
+      for (const annonce of enGonflee) expect(nombre(annonce)).toBe(gonflees);
       const delai = delaiAttendu(await delaiEnBase());
       for (const { identifier, content } of mockTelephone.prevues.values()) {
+        // Répété chaque jour, sans date ni délai (BUG-040) : son nombre est vérifié juste au-dessus.
+        if (identifier.includes(':gonflee:')) continue;
         const jour = /\d{4}-\d{2}-\d{2}/.exec(identifier)![0];
-        const etats = identifier.includes(':gonflee:') ? ['gonflee'] : ['bonne', 'a_surveiller'];
-        const echues = chargees.filter((b) => etats.includes(b.etat) && jourDeRappel(b.chargee_depuis!, delai) <= jour);
+        const echues = chargees.filter((b) => ['bonne', 'a_surveiller'].includes(b.etat) && jourDeRappel(b.chargee_depuis!, delai) <= jour);
         expect({ jour, n: nombre(content) }).toEqual({ jour, n: echues.length });
       }
       for (const { body } of enGonflee) expect(body).not.toMatch(/stockage|3,8/);

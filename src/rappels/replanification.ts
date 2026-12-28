@@ -29,6 +29,12 @@ export interface Dependances {
   fuseau: Fuseau;
 }
 
+const PREFIXE_GONFLEE = `${PREFIXE_RAPPEL_BATTERIE}gonflee:`;
+/** Un seul rappel, répété chaque jour : son identifiant n'a pas de date (BUG-040). */
+export const ID_RAPPEL_GONFLEES = `${PREFIXE_GONFLEE}quotidien`;
+/** Rappels datés de la version précédente, à remplacer par le quotidien. */
+const estAncienDeGonflee = ({ id }: NotificationEnPlace) => id.startsWith(PREFIXE_GONFLEE) && id !== ID_RAPPEL_GONFLEES;
+
 const PREFIXE_STOCKAGE = `${PREFIXE_RAPPEL_BATTERIE}stockage:`;
 const estDeStockage = ({ id }: NotificationEnPlace) => id.startsWith(PREFIXE_STOCKAGE);
 /** Lu dans l'identifiant : la date rendue par le téléphone dépend de la plateforme. */
@@ -65,13 +71,15 @@ async function replanifier(
   const annuler = (id: string) => ecrire(planificateur.annuler(id));
   const planifier = (rappel: NotificationAPlanifier) => ecrire(planificateur.planifier(rappel), rappel.batteries);
   // Un refus n'empêche pas les opérations suivantes : mieux vaut un rappel de moins qu'aucun. Un téléphone muet, lui,
-  // arrête tout.
-  const tenter = async (operation: Promise<unknown>, refus: unknown[] = []): Promise<void> => {
+  // arrête tout. Rend `false` après un refus.
+  const tenter = async (operation: Promise<unknown>, refus: unknown[] = []): Promise<boolean> => {
     try {
       await operation;
+      return true;
     } catch (erreur) {
       if (estMuet(erreur)) throw erreur;
       refus.push(erreur);
+      return false;
     }
   };
 
@@ -124,11 +132,12 @@ async function replanifier(
       joursAvantRappel: reglage === null ? null : Number(reglage),
       fuseau,
     });
-    const voulus = rappels.map(({ type, moment, cleTitre, cleCorps, valeurs, batterieIds }) => ({
-      id: `${PREFIXE_RAPPEL_BATTERIE}${type}:${moment}`,
+    const voulus = rappels.map(({ type, moment, heureQuotidienne, cleTitre, cleCorps, valeurs, batterieIds }) => ({
+      id: type === 'gonflee' ? ID_RAPPEL_GONFLEES : `${PREFIXE_STOCKAGE}${moment}`,
       titre: i18n.t(cleTitre),
       corps: i18n.t(cleCorps, valeurs),
       moment: new Date(moment),
+      heureQuotidienne,
       batteries: batterieIds,
     }));
     const idsVoulus = new Set(voulus.map(({ id }) => id));
@@ -137,8 +146,16 @@ async function replanifier(
     const refusPlanifier: unknown[] = [];
     // Un rappel encore juste n'est jamais annulé, seulement remplacé : l'appli peut être fermée à tout
     // instant sans le perdre. Les périmés partent d'abord : pas de rappel de stockage pour une gonflée.
-    for (const { id } of enPlace) if (!idsVoulus.has(id)) await tenter(annuler(id), refusAnnuler);
-    for (const rappel of voulus) await tenter(planifier(rappel), refusPlanifier);
+    // Seule exception, les anciens rappels datés d'une gonflée : gardés jusqu'à ce que le quotidien soit accepté.
+    const aRemplacer = idsVoulus.has(ID_RAPPEL_GONFLEES) ? enPlace.filter(estAncienDeGonflee) : [];
+    for (const rappel of enPlace) {
+      if (!idsVoulus.has(rappel.id) && !aRemplacer.includes(rappel)) await tenter(annuler(rappel.id), refusAnnuler);
+    }
+    for (const rappel of voulus) {
+      const accepte = await tenter(planifier(rappel), refusPlanifier);
+      if (!accepte || rappel.id !== ID_RAPPEL_GONFLEES) continue;
+      for (const { id } of aRemplacer) await tenter(annuler(id), refusAnnuler);
+    }
     // Sans autorisation, un téléphone peut refuser de planifier : attendu, `autorise` suffit à le dire.
     const erreurs = autorise === false ? refusAnnuler : [...refusAnnuler, ...refusPlanifier];
     if (erreurs.length > 0) throw erreurs[0];

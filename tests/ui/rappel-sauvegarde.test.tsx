@@ -41,7 +41,7 @@ const mockTelephone = {
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
-  SchedulableTriggerInputTypes: { DATE: 'date' },
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
   getPermissionsAsync: async () => mockTelephone.permission,
   requestPermissionsAsync: async () => {
     mockTelephone.demandes += 1;

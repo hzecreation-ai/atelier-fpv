@@ -154,7 +154,7 @@ describe('à côté des rappels de batteries', () => {
     }
     await batteries();
     const desBatteriesAvant = desBatteries();
-    expect(desBatteriesAvant).toHaveLength(14);
+    expect(desBatteriesAvant).toHaveLength(8);
     expect(desBatteriesAvant.every(({ batteries: liste }) => liste?.length === 1)).toBe(true);
     await sauvegarde();
     expect(desBatteries()).toEqual(desBatteriesAvant);

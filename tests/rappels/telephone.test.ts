@@ -12,7 +12,7 @@ import { creerDepotsDeTest } from '../baseSqlJs';
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
-  SchedulableTriggerInputTypes: { DATE: 'date' },
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
   getPermissionsAsync: jest.fn(),
   requestPermissionsAsync: jest.fn(),
   getAllScheduledNotificationsAsync: jest.fn(async () => []),
@@ -54,6 +54,16 @@ describe('planificateurExpo', () => {
     expect(await planificateurExpo.lister()).toEqual([{ id: 'a', batteries: ['b1', 'b2'] }]);
     await planificateurExpo.annuler('a');
     expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith('a');
+  });
+
+  it('rappel quotidien : répété à l’heure du téléphone, sans date (BUG-040)', async () => {
+    const moment = new Date('2026-01-03T18:00:00Z');
+    await planificateurExpo.planifier({ id: 'g', titre: 'T', corps: 'C', moment, heureQuotidienne: 18, batteries: ['b1'] });
+    expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledWith({
+      identifier: 'g',
+      content: { title: 'T', body: 'C', data: { batteries: ['b1'] } },
+      trigger: { type: 'daily', hour: 18, minute: 0, channelId: CANAL_RAPPELS },
+    });
   });
 });
 

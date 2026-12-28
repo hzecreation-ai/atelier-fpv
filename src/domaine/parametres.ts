@@ -129,10 +129,10 @@ export const JOURS_AVANT_RAPPEL_STOCKAGE = 2;
 /** Plus long délai réglable [P] (BAT-5) : au-delà, le rappel ne protège plus une lipo laissée pleine. */
 export const JOURS_AVANT_RAPPEL_STOCKAGE_MAX = 7;
 
-/** Nombre maximal de jours de rappel planifiés d'avance (architecture §9). */
+/** Nombre maximal de jours de rappel de stockage planifiés d'avance (architecture §9). */
 export const JOURS_RAPPELS_PLANIFIES = 7;
 
-/** Heure locale du rappel quotidien de stockage [P], de 0 à 23. */
+/** Heure locale des rappels quotidiens de batteries, stockage et gonflées [P], de 0 à 23. */
 export const HEURE_RAPPEL_STOCKAGE = 18;
 
 /** Une échéance après cette heure locale est rappelée le lendemain [P] (BAT-5) : rien la nuit. */
@@ -155,7 +155,7 @@ export const HEURE_RAPPEL_SAUVEGARDE = 18;
 
 /**
  * Rappels de sauvegarde planifiés d'avance : environ un an sans ouvrir l'appli. Avec ceux des batteries, 7 de stockage
- * et 7 de gonflées, on reste loin des 64 notifications en attente de l'iPhone.
+ * et 1 répété pour les gonflées, on reste loin des 64 notifications en attente de l'iPhone.
  */
 export const RAPPELS_SAUVEGARDE_PLANIFIES = 12;
 

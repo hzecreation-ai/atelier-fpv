@@ -132,8 +132,11 @@ describe('délai avant le rappel, au hasard', () => {
 
       const moments = (etat: string) =>
         planifier({ ...batterie, etat: etat as typeof batterie.etat }, horloge, reglage, fuseau).map((r) => [r.type, r.moment]);
-      const stockage = moments('bonne');
-      expect(moments('gonflee')).toEqual(stockage.map(([, moment]) => ['gonflee', moment]));
+      expect(moments('bonne')).toHaveLength(7);
+      // Gonflée : au prochain 18 h, quelle que soit la date de charge (BUG-040).
+      const local = fuseau.versLocal(horloge);
+      const jour = local.heure_ms < 18 * HEURE_MS ? local.jour : local.jour + 1;
+      expect(moments('gonflee')).toEqual([['gonflee', iso(fuseau.versInstant({ jour, heure_ms: 18 * HEURE_MS }))]]);
       for (const etat of ['retiree', 'inconnu', '']) expect(moments(etat)).toEqual([]);
     }
     // Le tirage passe bien par des dates non fiables et par des dates normales.

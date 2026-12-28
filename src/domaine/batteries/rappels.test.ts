@@ -166,11 +166,12 @@ describe('planifierRappels : batteries concernées', () => {
 describe('planifierRappels : batterie gonflée', () => {
   const LUNDI = '2026-12-21T09:00:00Z';
 
-  it('gonflée seule : 7 rappels dédiés, aucun rappel de stockage', () => {
+  it('gonflée seule : un rappel dédié, répété chaque jour dès le soir même (BUG-040), aucun rappel de stockage', () => {
     const rappels = planifier([batterie('g', LUNDI, 'gonflee')], LUNDI);
-    expect(rappels.map((r) => r.type)).toEqual(Array(7).fill('gonflee'));
+    expect(rappels.map((r) => r.type)).toEqual(['gonflee']);
     expect(rappels[0]).toMatchObject({
-      moment: '2026-12-23T17:00:00.000Z',
+      moment: '2026-12-21T17:00:00.000Z',
+      heureQuotidienne: 18,
       cleTitre: 'bat.gonflee.notif.titre',
       cleCorps: 'bat.gonflee.notif.une',
       batterieIds: ['g'],
@@ -182,11 +183,12 @@ describe('planifierRappels : batterie gonflée', () => {
       [batterie('a', LUNDI), batterie('g', LUNDI, 'gonflee'), batterie('h', LUNDI, 'gonflee')],
       LUNDI,
     );
-    expect(rappels).toHaveLength(14);
+    expect(rappels).toHaveLength(8);
     expect(rappels.slice(0, 2)).toMatchObject([
-      { type: 'stockage', cleCorps: 'bat.stockage.notif.une', valeurs: { n: 1 }, batterieIds: ['a'] },
       { type: 'gonflee', cleCorps: 'bat.gonflee.notif.plusieurs', valeurs: { n: 2 }, batterieIds: ['g', 'h'] },
+      { type: 'stockage', cleCorps: 'bat.stockage.notif.une', valeurs: { n: 1 }, batterieIds: ['a'] },
     ]);
+    expect(rappels.slice(1).every((r) => r.type === 'stockage')).toBe(true);
   });
 
   it('rend les deux types mêlés dans l’ordre des moments', () => {
@@ -487,6 +489,21 @@ describe('planifierRappels : limites de date et de fuseau (revue + QA)', () => {
             (type === 'gonflee' ? b.etat === 'gonflee' : ['bonne', 'a_surveiller'].includes(b.etat)),
         );
         const duType = rappels.filter((r) => r.type === type);
+        if (type === 'gonflee') {
+          // Une seule, répétée : au prochain 18 h, toutes les gonflées, sans délai (BUG-040).
+          expect(duType).toHaveLength(concernees.length === 0 ? 0 : 1);
+          for (const rappel of duType) {
+            const attente_ms = Date.parse(rappel.moment) - maintenant;
+            expect(attente_ms).toBeGreaterThan(0);
+            // 25 h : jour du passage à l'heure d'hiver.
+            expect(attente_ms).toBeLessThanOrEqual(25 * 3_600_000);
+            expect(fuseau.versLocal(Date.parse(rappel.moment)).heure_ms).toBe(18 * 3_600_000);
+            expect(rappel.heureQuotidienne).toBe(18);
+            expect(rappel.batterieIds).toEqual(concernees.map((b) => b.id));
+            expect(rappel.valeurs).toEqual({ n: concernees.length, jours: null });
+          }
+          continue;
+        }
         expect(duType).toHaveLength(concernees.length === 0 ? 0 : 7);
 
         const jours = duType.map((r) => fuseau.versLocal(Date.parse(r.moment)).jour);
@@ -536,5 +553,67 @@ describe('planifierRappels : état inconnu (sécurité, ticket 035)', () => {
     const saine = batterie('a', '2026-12-21T09:00:00Z');
     const rappels = planifier([inconnue, saine], '2026-12-21T09:00:00Z');
     expect(rappels).toEqual(planifier([saine], '2026-12-21T09:00:00Z'));
+  });
+});
+
+describe('planifierRappels : gonflée encore chargée (BUG-040)', () => {
+  const CHARGE = '2026-12-21T09:00:00Z';
+  const gonflee = (id = 'g', chargee: string | null = CHARGE) => batterie(id, chargee, 'gonflee');
+
+  // Paris en hiver : 18 h = 17:00 UTC.
+  describe.each([null, 1, 7])('délai réglé à %s jour(s), sans effet', (delai) => {
+    it.each([
+      ['17 h 59', '2026-12-21T16:59:00Z', '2026-12-21T17:00:00.000Z'],
+      ['1 ms avant 18 h', '2026-12-21T16:59:59.999Z', '2026-12-21T17:00:00.000Z'],
+      ['18 h pile', '2026-12-21T17:00:00Z', '2026-12-22T17:00:00.000Z'],
+      ['18 h 01', '2026-12-21T17:01:00Z', '2026-12-22T17:00:00.000Z'],
+      ['23 h 30', '2026-12-21T22:30:00Z', '2026-12-22T17:00:00.000Z'],
+      ['0 h 30 locale, encore la veille en UTC', '2026-12-21T23:30:00Z', '2026-12-22T17:00:00.000Z'],
+    ])('à %s', (_cas, maintenant, moment) => {
+      expect(planifier([gonflee()], maintenant, delai)).toEqual([
+        {
+          type: 'gonflee',
+          moment,
+          heureQuotidienne: 18,
+          cleTitre: 'bat.gonflee.notif.titre',
+          cleCorps: 'bat.gonflee.notif.une',
+          valeurs: { n: 1, jours: null },
+          batterieIds: ['g'],
+        },
+      ]);
+    });
+  });
+
+  it.each(['hier', '', '2030-01-01T09:00:00Z', '2020-01-01T09:00:00Z', '2026-12-21T20:30:00Z'])('date de charge « %s » : même rappel', (chargee) => {
+    const attendu = planifier([gonflee()], CHARGE);
+    expect(attendu[0].moment).toBe('2026-12-21T17:00:00.000Z');
+    expect(planifier([gonflee('g', chargee)], CHARGE)).toEqual(attendu);
+  });
+
+  it('plusieurs gonflées : une seule notification pour toutes, quelle que soit leur date ; les non chargées n’y sont pas', () => {
+    const rappels = planifier([gonflee('g'), gonflee('h', '2026-12-20T19:30:00Z'), gonflee('i', 'hier'), gonflee('j', null)], CHARGE);
+    expect(rappels).toMatchObject([{ cleCorps: 'bat.gonflee.notif.plusieurs', valeurs: { n: 3 }, batterieIds: ['g', 'h', 'i'] }]);
+  });
+
+  it('gonflée non chargée : aucun rappel', () => {
+    expect(planifier([gonflee('g', null)], CHARGE)).toEqual([]);
+  });
+
+  it.each([
+    ['veille de l’heure d’été, 18 h 01', '2027-03-27T17:01:00Z', '2027-03-28T16:00:00.000Z'],
+    ['jour de l’heure d’été', '2027-03-28T10:00:00Z', '2027-03-28T16:00:00.000Z'],
+    ['veille de l’heure d’hiver, 18 h 01', '2027-10-30T16:01:00Z', '2027-10-31T17:00:00.000Z'],
+    ['jour de l’heure d’hiver', '2027-10-31T10:00:00Z', '2027-10-31T17:00:00.000Z'],
+  ])('%s : 18 h affichées', (_cas, maintenant, moment) => {
+    expect(planifier([gonflee()], maintenant)[0].moment).toBe(moment);
+  });
+
+  it('rappels de stockage identiques avec ou sans gonflée, sans répétition', () => {
+    const bonnes = [batterie('a', CHARGE), batterie('b', '2026-12-21T19:30:00Z'), batterie('c', 'hier')];
+    for (const delai of [null, 1, 7]) {
+      const seules = planifier(bonnes, CHARGE, delai);
+      expect(planifier([...bonnes, gonflee()], CHARGE, delai).filter((r) => r.type === 'stockage')).toEqual(seules);
+      expect(seules.every((r) => r.heureQuotidienne === null)).toBe(true);
+    }
   });
 });

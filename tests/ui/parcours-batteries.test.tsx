@@ -59,7 +59,7 @@ const mockTelephone = { autorise: false, prevues: new Set<string>(), ecoutes: ne
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
-  SchedulableTriggerInputTypes: { DATE: 'date' },
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
   getPermissionsAsync: async () => ({ granted: mockTelephone.autorise, canAskAgain: !mockTelephone.autorise }),
   requestPermissionsAsync: async () => void (mockTelephone.autorise = true),
   setNotificationChannelAsync: async () => ({ importance: 6 }),

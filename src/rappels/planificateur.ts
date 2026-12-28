@@ -3,7 +3,10 @@ export interface NotificationAPlanifier {
   id: string;
   titre: string;
   corps: string;
+  /** Répétée : la première fois seulement. Le téléphone la calcule lui-même, à partir de l'heure. */
   moment: Date;
+  /** Heure locale, de 0 à 23 : répétée chaque jour, sans fin, jusqu'à son annulation (BUG-040). Absente ou `null` : une seule fois. */
+  heureQuotidienne?: number | null;
   /** Identifiants des batteries comptées, gardés avec la notification et invisibles pour le pilote (ticket 052). */
   batteries: readonly string[];
 }

@@ -36,15 +36,18 @@ type CleCorpsRappel =
 
 export interface RappelBatteries {
   type: TypeRappel;
-  /** Moment de la notification, ISO 8601 en UTC. */
+  /** Moment de la notification, ISO 8601 en UTC. Répétée : la première fois seulement. */
   moment: string;
+  /** Heure locale, de 0 à 23, d'une notification répétée chaque jour sans fin ; `null` : elle ne sonne qu'une fois. */
+  heureQuotidienne: number | null;
   cleTitre: CleTitreRappel;
   cleCorps: CleCorpsRappel;
   /**
    * Valeurs à insérer dans le texte. `jours` est la durée de la batterie chargée le plus
    * récemment : la phrase reste ainsi vraie pour toutes les batteries du groupe. `null` si l'une
    * d'elles n'a pas de date de charge fiable, ou est chargée depuis plus de 60 jours (BUG-005) :
-   * le texte ne cite alors aucune durée.
+   * le texte ne cite alors aucune durée. Toujours `null` pour les gonflées : leur texte, répété tel
+   * quel chaque jour, doit rester vrai.
    */
   valeurs: { n: number; jours: number | null };
   batterieIds: string[];
@@ -117,15 +120,8 @@ function calculerEcheance(
   };
 }
 
-function choisirTextes(
-  type: TypeRappel,
-  n: number,
-  jours: number | null,
-): Pick<RappelBatteries, 'cleTitre' | 'cleCorps'> {
+function choisirTextesStockage(n: number, jours: number | null): Pick<RappelBatteries, 'cleTitre' | 'cleCorps'> {
   const nombre = n === 1 ? 'une' : 'plusieurs';
-  if (type === 'gonflee') {
-    return { cleTitre: 'bat.gonflee.notif.titre', cleCorps: `bat.gonflee.notif.${nombre}` };
-  }
   const cleTitre = 'bat.stockage.notif.titre';
   if (jours === null) return { cleTitre, cleCorps: `bat.stockage.notif.${nombre}_sans_date` };
   return {
@@ -137,11 +133,10 @@ function choisirTextes(
 
 /** Rappel de stockage en place dont on retire des batteries : sans relire la base, aucune durée n'est sûre (ticket 052). */
 export function textesSansDuree(n: number): Pick<RappelBatteries, 'cleTitre' | 'cleCorps' | 'valeurs'> {
-  return { ...choisirTextes('stockage', n, null), valeurs: { n, jours: null } };
+  return { ...choisirTextesStockage(n, null), valeurs: { n, jours: null } };
 }
 
-function planifierType(
-  type: TypeRappel,
+function planifierStockage(
   echeances: readonly Echeance[],
   maintenant_ms: number,
   fuseau: Fuseau,
@@ -172,9 +167,10 @@ function planifierType(
       .filter((duree) => duree <= JOURS_CHARGE_AFFICHES_MAX);
     const jours = durees.length < n ? null : Math.min(...durees);
     rappels.push({
-      type,
+      type: 'stockage',
       moment: new Date(moment_ms).toISOString(),
-      ...choisirTextes(type, n, jours),
+      heureQuotidienne: null,
+      ...choisirTextesStockage(n, jours),
       valeurs: { n, jours },
       batterieIds: echues.map((e) => e.id),
     });
@@ -183,9 +179,34 @@ function planifierType(
 }
 
 /**
- * Notifications à planifier, dans l'ordre : au plus une par jour et par type à partir de la
- * première échéance, avec toutes les batteries déjà échues, sur 7 jours de rappel au plus.
- * Une batterie retirée, ou dont l'état est inconnu, n'en déclenche aucune.
+ * Gonflées encore chargées (BUG-040) : une seule notification pour toutes, chaque jour à 18 h et sans fin, dès le
+ * prochain créneau. Ni le délai réglé ni la date de charge ne comptent : le danger n'attend pas.
+ */
+function planifierGonflees(gonflees: readonly BatterieARappeler[], maintenant_ms: number, fuseau: Fuseau): RappelBatteries[] {
+  const chargees = gonflees.filter(({ chargee_depuis }) => chargee_depuis !== null);
+  if (chargees.length === 0) return [];
+
+  const { jour } = fuseau.versLocal(maintenant_ms);
+  const creneau = (j: number) => fuseau.versInstant({ jour: j, heure_ms: HEURE_RAPPEL_STOCKAGE * MS_PAR_HEURE });
+  const moment_ms = creneau(jour) > maintenant_ms ? creneau(jour) : creneau(jour + 1);
+  const n = chargees.length;
+  return [
+    {
+      type: 'gonflee',
+      moment: new Date(moment_ms).toISOString(),
+      heureQuotidienne: HEURE_RAPPEL_STOCKAGE,
+      cleTitre: 'bat.gonflee.notif.titre',
+      cleCorps: n === 1 ? 'bat.gonflee.notif.une' : 'bat.gonflee.notif.plusieurs',
+      valeurs: { n, jours: null },
+      batterieIds: chargees.map(({ id }) => id),
+    },
+  ];
+}
+
+/**
+ * Notifications à planifier, par ordre de première date. Une batterie retirée, ou dont l'état est inconnu, n'en
+ * déclenche aucune. Gonflées : voir `planifierGonflees`. Stockage : au plus une par jour à partir de la première
+ * échéance, avec toutes les batteries déjà échues, sur 7 jours de rappel au plus.
  *
  * - Heure : 18 h, ou l'heure de l'échéance si elle tombe entre 18 h et 21 h
  *   (jamais de rappel avant X jours complets).
@@ -204,24 +225,18 @@ export function planifierRappels(options: {
   const { batteries, maintenant, fuseau } = options;
   const joursAvantRappel = joursAvantRappelValides(options.joursAvantRappel);
 
-  const planifier = (type: TypeRappel, concernees: readonly BatterieARappeler[]) =>
-    planifierType(
-      type,
-      concernees
-        .map((batterie) => calculerEcheance(batterie, joursAvantRappel, maintenant.getTime(), fuseau))
-        .filter((echeance) => echeance !== null),
-      maintenant.getTime(),
-      fuseau,
-    );
+  const maintenant_ms = maintenant.getTime();
+  const echeances = batteries
+    .filter(({ etat }) => estProposable(etat))
+    .map((batterie) => calculerEcheance(batterie, joursAvantRappel, maintenant_ms, fuseau))
+    .filter((echeance) => echeance !== null);
 
   return [
-    ...planifier(
-      'stockage',
-      batteries.filter(({ etat }) => estProposable(etat)),
-    ),
-    ...planifier(
-      'gonflee',
+    ...planifierStockage(echeances, maintenant_ms, fuseau),
+    ...planifierGonflees(
       batteries.filter(({ etat }) => etat === 'gonflee'),
+      maintenant_ms,
+      fuseau,
     ),
   ].sort((a, b) => Date.parse(a.moment) - Date.parse(b.moment));
 }
