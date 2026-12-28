@@ -3,7 +3,7 @@
 - Taille : M — Écran : non
 - Ticket parent : [041](041-elargir-catalogue.md). Dépend de : 041-1, [066](066-courant-esc-annonce.md), [BUG-011](BUG-011-courant-esc-existants.md), terminés.
 - Branche : `feature/041-5-fc-tout-en-un`
-- Statut : **revue + QA verte** (2026-12-28). **Non vérifié sur appareil.**
+- Statut : **fusionné** (2026-12-28), revue + QA verte. **Non vérifié sur appareil.**
 
 ## But
 Ajouter environ 45 FC et cartes tout-en-un (FC + ESC), du whoop au 7 pouces, moins si les preuves manquent. La source passe avant la quantité.
@@ -178,3 +178,8 @@ Tout est annulé.
 ### À trancher, non bloquant
 - **Lumenier Elite Pro 60A** (041-1) : gardée en continu avec « Constant Current: 60 Amps » et « up to 60A per channel », la même forme que la Talos F405. Appliquer la nouvelle règle aux ESC seuls ?
 - **Taille de carte** : l'appli ne contrôle que les trous. La Talos F405 mesure 52,6 x 42 mm. Une réserve « carte très grande » permettrait aussi de reprendre la Pilotix. Texte à écrire par le PO.
+
+## Décisions du chef de projet (2026-12-28)
+- **Lumenier Elite Pro 60A** : inchangée pour l'instant. Les courants continus entrés avant la règle « up to » sont tous relus au 072, elle comprise.
+- **Pilotix F405 65A V1** : retrait confirmé. Une carte que l'appli dit compatible à tort est pire qu'une carte absente ; le pilote peut l'ajouter à la main.
+- **Taille des cartes** : à étudier par le PO, après les essais sur téléphone.
