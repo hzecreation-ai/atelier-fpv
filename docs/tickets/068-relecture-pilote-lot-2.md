@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-3, CAL-4, CAL-5, BAT-4 à BAT-6
 - Dépend de : 067. Branche : `feature/068-relecture-pilote-lot-2`
-- Statut : **revue + QA verte** (2026-12-28), écarts à trancher par le porteur — documentation seulement
+- Statut : **fusionné dans `develop`** (2026-12-28), revue + QA verte ; points 17 et 22 en attente du porteur — documentation seulement
 
 ## Contexte
 Suite du 067. Le 2026-12-28, le chef de projet a présenté 14 points de plus au porteur, en tant que pilote, puis demandé le tri des règles restantes.
@@ -336,3 +336,9 @@ Soit **124 sans preuve**. C'est un maximum : sur les 71, 14 sont des CNHL, dont 
 **Tests**, `--maxWorkers=1` : 33 suites qui lisent `docs/` et voisines, 1 903 tests verts. Lint sans erreur. Les 43 textes de cette fiche sont identiques à `fr.json`.
 
 **Pas vérifié** : pages des fabricants, suite complète, types, `expo-doctor` et export (aucun code changé, la CI les fera).
+
+## Suites données aux écarts (chef de projet, 2026-12-28)
+- **Point 13** : l'appli est alignée sur ce que le porteur a accepté, rappel jusqu'à « Retirée », sans attendre le délai de stockage. Ticket BUG-040.
+- **Points 17 et 22** : question reposée au porteur, sans réponse à ce jour. L'appli ne change pas.
+- **Point 20** : gardé, l'appli est plus sévère que le point accepté. À redire au porteur.
+- **Points 8 et 24** : gardé, le texte affiché dit « ne dépasse pas le repère courant » et ne promet rien sur un KV trop bas. À redire au porteur.
