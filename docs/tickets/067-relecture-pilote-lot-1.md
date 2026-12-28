@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non (le niveau et la plage affichés par le contrôle KV changent en 7 pouces) — US : CAL-5
 - Dépend de : 041-14, 041-15. Branche : `feature/067-relecture-pilote`
-- Statut : **en revue** (2026-12-28) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-28), à essayer sur le téléphone puis PR — **Non vérifié sur appareil**
 
 ## Contexte
 Les valeurs [P] et les textes de sécurité doivent être relus par un pilote expérimenté avant la publication. Le 2026-12-28, le chef de projet a présenté 12 points au porteur, en tant que pilote.
@@ -79,5 +79,32 @@ Le quad d'exemple « Sans essai » du 041-15 (EM2807 1350KV) n'a plus d'alerte K
 - Domaine en entier : 81 suites, 4 870 tests. Catalogue, textes, outillage et écrans des résultats, des alertes, de la comparaison et du catalogue : 42 suites, 1 797 tests. Tous verts, `--maxWorkers=1`.
 - Types et lint sans erreur.
 - Suite complète, `expo-doctor` et export non lancés, sur consigne : la CI les fera.
+
+**Non vérifié sur appareil.**
+
+## Revue + QA (2026-12-28)
+**Verdict : vert**, après correction des portées trop larges ci-dessous. Aucun défaut dans le code.
+
+**Seuils** (code de `develop` contre code du ticket, script non gardé)
+- 7 pouces en 6S, identique à 6,8, 7 et 7,2 pouces : 979, 980 et 1 500 KV « ok » ; 1 501 et 1 800 orange ; 1 801 rouge. À 6,79 et 7,21 : non vérifié. Sous 980 KV, « ok » comme avant : un KV bas n'alerte jamais.
+- Catalogue : 259 moteurs × 214 hélices × 5 nombres d'éléments, 277 130 verdicts KV. Seuls ceux des hélices de 7 pouces en 6S changent. Grille de 0,5 à 10 pouces, de 1S à 8S et 12S : aucun autre écart.
+- Moteurs classés 7 pouces : 13 / 13 / 4 avant, 25 / 4 / 1 après.
+
+**Affichage** : « repère courant » est honnête, aucun texte de l'appli n'attribue la plage à une source. « D'où viennent ces chiffres ? » ne parle pas du KV. La seule phrase qui dit « repère publié » (`cal.kv.orange_sans_repere`) ne sert qu'aux whoops.
+
+**Registre** : 15 lignes datées, dont 11 à portée limitée après correction (10 avant) ; 82 lignes restent à « non ». La 16e mention de la date est la phrase d'introduction. Chaque ligne datée renvoie à un des 12 points.
+
+**Corrigé en revue** (important, documents seulement)
+- ESC : la ligne était datée en entier, alors que le point 4 ne tranche pas le cas de 120 % tout juste. Portée ajoutée.
+- Décharge : même chose à 100 % tout juste. Portée ajoutée, ici, au registre et au 062, qui oubliait aussi deux cas à relire.
+- `besoins.md` : H2 et H3 disaient tout accepté, bornes et précisions comprises. La phrase « Source des plages [F] » du §7 bis et le commentaire de `REPERES_KV` excluent maintenant le haut des 7 pouces.
+
+**Autres documents** : D36 lisible et remplacée par D38, table des repères et 8 fiches annotées justes, liens valides, aucune donnée personnelle ni nom.
+
+**Contre-épreuve** : rouge à 1 900, 3 tests échouent ; haut à 1 499, 4 tests échouent. Annulé.
+
+**Tests**, `--maxWorkers=1` : domaine 81 suites, 4 870 tests ; catalogue et textes 17 suites, 1 071 ; résultats, alertes et comparaison 6 suites, 142 ; fiches du catalogue 1 suite, 26. Tous verts. Types et lint sans erreur.
+
+**Pas vérifié** : essai sur le Galaxy S25 Ultra, suite complète, `expo-doctor` et export (CI).
 
 **Non vérifié sur appareil.**
