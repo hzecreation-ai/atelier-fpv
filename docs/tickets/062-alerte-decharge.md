@@ -131,6 +131,8 @@ La réponse ne bloque pas le 062a.
 
 **2026-12-28 (067)** : le porteur, pilote, valide les 80 %, le palier « non vérifié » et l'orange sous 100 % en Li-ion. Restent à relire : les hélices de moins de 2 pouces ou sans diamètre, le courant trop peu sûr, l'« OK » à 100 % tout juste et le taux maximal du 065.
 
+**2026-12-28 (068)** : « OK » à 100 % tout juste accepté. Le reste attend le troisième lot.
+
 ## Pages à lire par le porteur
 Rien n'en a été repris.
 - https://intofpv.com/t-amp-draw-on-2207-motors : courant relevé par des pilotes. Le site refuse les robots.

@@ -269,6 +269,8 @@ Choix [P]. Textes exacts : maquette §8.3, `besoins.md` §6.6 et `identite.md` �
 
 **2026-12-28 (067)** : le porteur, pilote, accepte que l'appli ne le dise pas. Les quatre textes ci-dessus restent à relire.
 
+**2026-12-28 (068)** : il accepte le principe « pas de chargeur, même pour la mettre en stockage ». Les quatre textes, non présentés mot pour mot, attendent le troisième lot.
+
 ### Résultats
 149 suites, 6 422 tests réussis (`--maxWorkers=2`), avec les `it.failing` de b1 et i1 toujours en place ; types, lint sans cache et export Android + iOS verts. Expo-doctor pas relancé : aucune dépendance changée.
 
