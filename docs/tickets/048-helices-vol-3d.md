@@ -3,7 +3,7 @@
 - Taille : S — Écran : petit ajout (fiche et formulaire d'une hélice) — US : CAT-1, CAL-3, CAL-4, CAL-5
 - Dépend de : 041-6, 014 (formulaire). **Pas en même temps que le 041-14b** : mêmes fichiers de calcul.
 - Statut : **terminé** (2026-12-26), revue + QA verte, validé par le porteur — **Non vérifié sur appareil**
-- Porteur : rien à trancher. Règles et textes [P], à faire relire par un pilote expérimenté avant la publication. **2026-12-28 (069)** : une hélice 3D comparée seulement à une hélice 3D, accepté ; suites sans essai 3D pas présentées.
+- Porteur : rien à trancher. Règles et textes [P], à faire relire par un pilote expérimenté avant la publication. **2026-12-28 (069)** : une hélice 3D comparée seulement à une hélice 3D, accepté ; suites sans essai 3D : sans objet pour un pilote, jamais OK.
 
 ## But
 Proposer les hélices de vol 3D sans leur attribuer la poussée mesurée avec une hélice classique.

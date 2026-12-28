@@ -133,7 +133,7 @@ La réponse ne bloque pas le 062a.
 
 **2026-12-28 (068)** : « OK » à 100 % tout juste accepté. Le reste attend le troisième lot.
 
-**2026-12-28 (069)** : hélices de moins de 2 pouces, taux maximal du 065 et texte `cal.decharge.proche` acceptés. Restent à relire : hélice sans diamètre et courant trop peu sûr.
+**2026-12-28 (069)** : hélices de moins de 2 pouces, taux maximal du 065 et texte `cal.decharge.proche` acceptés. Hélice sans diamètre et courant trop peu sûr : sans objet pour un pilote.
 
 ## Pages à lire par le porteur
 Rien n'en a été repris.
