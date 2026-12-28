@@ -93,7 +93,7 @@ export function depotSauvegarde({ base, nouvelId }: Contexte) {
             return null;
           }
         };
-        const batteries = await lire<LigneBrute>('SELECT id, code, numero, etat FROM batterie ORDER BY rowid');
+        const batteries = await lire<LigneBrute>('SELECT id, code, numero, etat, chargee_depuis FROM batterie ORDER BY rowid');
         const gonflements = await lire<BatteriesEnPlace['gonflements'][number]>(
           "SELECT batterie_id, date FROM evenement_batterie WHERE type = 'etat' AND valeur = 'gonflee'",
         );

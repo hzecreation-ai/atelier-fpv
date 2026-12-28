@@ -2,6 +2,7 @@
  * État le plus prudent d'une batterie à l'import (ticket 031b, règle de sécurité du PO) : une vieille
  * sauvegarde ne doit pas remettre « Bonne » une batterie notée gonflée depuis, le pilote la rechargerait.
  */
+import { chargeeDepuis, dateNouvelleAction } from '@/domaine/batteries/charge';
 import { type Batterie, ETATS_BATTERIE, type EtatBatterie } from '@/domaine/modele/batterie';
 import type { BatteriesEnPlace, DonneesPilote, LigneBrute } from '@/donnees/depots/sauvegarde';
 
@@ -143,25 +144,79 @@ function derniereDate(dates: readonly unknown[], maintenant: string): string {
   return instants.length > 0 ? new Date(Math.max(...instants)).toISOString() : maintenant;
 }
 
+/** Marque « chargée » de ce téléphone, à remettre sur une gonflée que le fichier ne dit pas chargée (BUG-042). */
+export interface ChargeGardee {
+  /** Identifiant dans le fichier. */
+  id: string;
+  /** Valeur de `chargee_depuis`, celle que donne l'historique une fois complété. */
+  depuis: string;
+  /** `false` : l'historique du fichier la dit déjà, seule la marque manquait. */
+  aNoter: boolean;
+}
+
 /**
- * Remet dans les données du fichier les états gardés, notés dans l'historique à la date de l'import, et les
- * traces « gonflée ». Les traces passent devant : à date égale, l'historique se lit dans l'ordre d'enregistrement.
+ * Gonflée ici, donc après l'import, et chargée ici : elle le reste, sinon son rappel quotidien s'arrêterait. Si le
+ * fichier la dit chargée, sa date est gardée. Deux batteries d'ici pour une du fichier : une gonflée et une chargée suffisent.
+ */
+export function chercherCharges(
+  { batteries }: BatteriesEnPlace,
+  { batteries: importees, evenementsBatteries, cycles }: Pick<DonneesPilote, 'batteries' | 'evenementsBatteries' | 'cycles'>,
+  maintenant: string,
+): ChargeGardee[] {
+  const parId = new Map(batteries?.map((ligne) => [ligne.id, ligne]));
+  const parCode = new Map(batteries?.map((ligne) => [ligne.code, ligne]));
+  return importees.flatMap(({ id, code, chargee_depuis }): ChargeGardee[] => {
+    if (chargee_depuis !== null) return [];
+    const memes = [parId.get(id), parCode.get(code)].filter((ligne) => ligne !== undefined);
+    const chargees = memes.filter((ligne) => ligne.chargee_depuis !== null);
+    if (chargees.length === 0 || !memes.some((ligne) => lireEtat(ligne) === 'gonflee')) return [];
+    const ici = premiereDate(chargees.map((ligne) => ligne.chargee_depuis), maintenant);
+    const duFichier = chargeeDepuis(evenementsBatteries, cycles, id);
+    if (duFichier !== null && Date.parse(duFichier) >= Date.parse(ici)) return [{ id, depuis: duFichier, aNoter: false }];
+    // Après toute action du fichier : sinon le prochain « +1 », « -1 » ou marquage effacerait la marque.
+    return [{ id, depuis: dateNouvelleAction(evenementsBatteries, cycles, id, ici), aNoter: true }];
+  });
+}
+
+/** La plus ancienne, ou celle de l'import si aucune n'est lisible : l'historique ignore une date illisible. */
+function premiereDate(dates: readonly unknown[], maintenant: string): string {
+  const instants = dates.map((date) => Date.parse(String(date))).filter((instant) => !Number.isNaN(instant));
+  return instants.length > 0 ? new Date(Math.min(...instants)).toISOString() : maintenant;
+}
+
+/** Ce que ce téléphone savait et que le fichier ne dit pas. */
+export interface Gardes {
+  gardes: readonly EtatGarde[];
+  traces: readonly TraceGonflee[];
+  charges: readonly ChargeGardee[];
+}
+
+/**
+ * Remet dans les données du fichier les charges gardées, les états gardés, notés dans l'historique à la date de
+ * l'import, et les traces « gonflée ». Les traces passent devant les états : à date égale, l'historique se lit dans
+ * l'ordre d'enregistrement.
  */
 export function appliquerEtats(
   donnees: DonneesPilote,
-  { gardes, traces }: { gardes: readonly EtatGarde[]; traces: readonly TraceGonflee[] },
+  { gardes, traces, charges }: Gardes,
   maintenant: string,
   nouvelId: () => string,
 ): DonneesPilote {
   const etats = new Map(gardes.map(({ id, ici }) => [id, ici]));
+  const marques = new Map(charges.map(({ id, depuis }) => [id, depuis]));
   return {
     ...donnees,
     batteries: donnees.batteries.map((batterie) => {
-      const etat = etats.get(batterie.id);
-      return etat === undefined ? batterie : { ...batterie, etat, modifie_le: maintenant };
+      const { etat, chargee_depuis } = batterie;
+      const gardee = { etat: etats.get(batterie.id) ?? etat, chargee_depuis: marques.get(batterie.id) ?? chargee_depuis };
+      const change = gardee.etat !== etat || gardee.chargee_depuis !== chargee_depuis;
+      return change ? { ...batterie, ...gardee, modifie_le: maintenant } : batterie;
     }),
     evenementsBatteries: [
       ...donnees.evenementsBatteries,
+      ...charges.filter(({ aNoter }) => aNoter).map(({ id, depuis }) => ({
+        id: nouvelId(), batterie_id: id, date: depuis, type: 'chargee' as const, valeur: null,
+      })),
       ...traces.map(({ id, date }) => ({ id: nouvelId(), batterie_id: id, date, type: 'etat' as const, valeur: 'gonflee' as const })),
       ...gardes.map(({ id, ici }) => ({
         id: nouvelId(), batterie_id: id, date: maintenant, type: 'etat' as const, valeur: ici,

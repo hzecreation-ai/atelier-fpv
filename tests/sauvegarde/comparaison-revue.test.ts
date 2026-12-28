@@ -108,16 +108,39 @@ function pertesReelles(avant: Donnees, apres: Donnees) {
   return { ...nommees, cycles: cycles.length, autres };
 }
 
+/** Met au hasard des batteries en stockage dans le fichier, avant ou après leur charge (BUG-042). */
+function decharger(h: Hasard, d: Donnees) {
+  for (const [i, batterie] of d.batteries.entries()) {
+    if (!h.chance(0.4)) continue;
+    batterie.chargee_depuis = null;
+    const date = h.parmi(['2025-06-01T00:00:00.000Z', '2026-06-01T00:00:00.000Z', '2027-06-01T00:00:00.000Z']);
+    if (h.chance(0.8)) d.evenementsBatteries.push({ id: `stockage-${i}`, batterie_id: batterie.id, date, type: 'stockage', valeur: null });
+  }
+}
+
+/** Règle du 010, réécrite à part : dernier marquage « chargée », et aucun cycle compté après. */
+function chargeSelonHistorique(d: Donnees, id: unknown) {
+  const marquages = d.evenementsBatteries.filter((e) => e.batterie_id === id && e.type !== 'etat');
+  const dernier = marquages.sort((a, b) => Date.parse(String(a.date)) - Date.parse(String(b.date))).at(-1);
+  if (dernier?.type !== 'chargee') return null;
+  return d.cycles.some((c) => c.batterie_id === id && c.annule === 0 && Date.parse(String(c.date)) > Date.parse(String(dernier.date))) ? null : dernier.date;
+}
+
 /** Du moins au plus prudent ; un état illisible n'y est pas. */
 const PRUDENCE = ['bonne', 'a_surveiller', 'retiree', 'gonflee'];
 
 it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moins prudent, et pertes annoncées = pertes réelles', async () => {
   const h = creerHasard(31);
-  const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0, traces: 0 };
+  const hCharge = creerHasard(42);
+  const vus = { chargesGardees: 0, chargesDuFichier: 0, gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0, traces: 0 };
   for (let essai = 0; essai < 400; essai += 1) {
     const telephone = await creerTelephone(lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: false })));
     for (let tour = 0; tour < 3; tour += 1) {
-      const analyse = lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: true }));
+      const changer = h.chance(0.1) ? () => {} : secouer(h, { abimer: true });
+      const analyse = lireFichier((d) => {
+        changer(d);
+        decharger(hCharge, d);
+      });
       if (h.chance(0.25)) {
         // Valeur que la base refuserait : état illisible sur ce téléphone.
         await telephone.base.executerScript(
@@ -127,7 +150,7 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
       const avant = await vider(telephone.base);
       const comparaison = comparerSauvegarde(await telephone.depots.sauvegarde.lireTout(), analyse);
       if (comparaison.situation === 'base_illisible') throw new Error('base illisible');
-      const { etats } = await importer(telephone, analyse);
+      const { etats, chargesGardees } = await importer(telephone, analyse);
       const apres = await vider(telephone.base);
       expect(etats).toEqual(comparaison.etats);
 
@@ -169,7 +192,25 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
         if (ajout && gonfleeIci) traces += 1;
       }
       vus.traces += traces;
-      const fidele = traces + comparaison.etats.gardes.length + analyse.dejaNotes.length + analyse.trouves.length === 0;
+      // BUG-042 : gonflée et chargée ici, donc chargée ensuite, et son historique le dit. Sinon, la charge du fichier.
+      const gardees: unknown[] = [];
+      for (const b of apres.batteries) {
+        const duFichier = analyse.sauvegarde.donnees.batteries.find(({ id }) => id === b.id)!;
+        const memes = avant.batteries.filter((a) => memeBatterie(a, b));
+        const encoreChargee = memes.some((a) => a.etat === 'gonflee') && memes.some((a) => a.chargee_depuis !== null);
+        if (duFichier.chargee_depuis !== null || !encoreChargee) {
+          expect(b.chargee_depuis).toBe(duFichier.chargee_depuis);
+          vus.chargesDuFichier += 1;
+          continue;
+        }
+        gardees.push(b.id);
+        expect(b.etat).toBe('gonflee');
+        expect(b.chargee_depuis).not.toBeNull();
+        expect(chargeSelonHistorique(apres, b.id)).toBe(b.chargee_depuis);
+      }
+      expect(chargesGardees).toEqual(gardees);
+      vus.chargesGardees += gardees.length;
+      const fidele = gardees.length + traces + comparaison.etats.gardes.length + analyse.dejaNotes.length + analyse.trouves.length === 0;
       expect(date).toBe(fidele ? reference.exporteLe : undefined);
       // Un état d'après l'import vient du fichier ou de ce téléphone, jamais d'ailleurs.
       for (const b of apres.batteries) {

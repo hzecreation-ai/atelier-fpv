@@ -264,6 +264,7 @@ describe('lecture des états impossible', () => {
     expect(await importer(telephone, analyse, { piloteAvertiBaseIllisible: true })).toEqual({
       etats: null,
       infosGardees: true,
+      chargesGardees: [],
     });
     telephone.enPanne(null);
     // L'historique d'ici, lui, se lisait : le gonflement reste dit.

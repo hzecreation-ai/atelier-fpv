@@ -19,7 +19,7 @@ import {
   VERSION_FORMAT,
 } from './format';
 import { type Fichier, MIGRATIONS_FORMAT, migrerFichier } from './migrations';
-import { appliquerEtats, chercherTraces, comparerEtats, type EtatsCompares } from './etats';
+import { appliquerEtats, chercherCharges, chercherTraces, comparerEtats, type EtatsCompares } from './etats';
 import { photoManquante, trier } from './tri';
 
 /** Clé de `fr.json` à afficher quand le fichier n'est pas lisible dans son ensemble. */
@@ -145,14 +145,17 @@ export interface OptionsImport {
 /** Ce qui s'est réellement passé, pour le bilan. `etats` à `null` : états d'ici illisibles, rien n'a pu être comparé. */
 export interface ResultatImport {
   etats: EtatsCompares | null;
-  /** Un état ou une trace « gonflée » de ce téléphone a été gardé, et le fichier ne le contient pas : sauvegarde à refaire. */
+  /** Un état, une charge ou une trace « gonflée » d'ici a été gardé, et le fichier ne le contient pas : sauvegarde à refaire. */
   infosGardees: boolean;
+  /** Gonflées restées chargées parce que ce téléphone le savait (BUG-042). Identifiants du fichier. */
+  chargesGardees: string[];
 }
 
 /**
  * Remplace **toutes** les données du pilote, tout ou rien. À n'appeler qu'après sa confirmation,
- * avec le résultat d'`analyserSauvegarde`. L'état de chaque batterie est le plus prudent des deux
- * (`etats.ts`), d'après la base au moment de l'import et non d'après la comparaison montrée avant.
+ * avec le résultat d'`analyserSauvegarde`. L'état de chaque batterie est le plus prudent des deux, et une
+ * gonflée chargée ici le reste (`etats.ts`), d'après la base au moment de l'import et non d'après la
+ * comparaison montrée avant.
  */
 export async function importerSauvegarde(
   depots: Pick<Depots, 'sauvegarde'>,
@@ -168,18 +171,21 @@ export async function importerSauvegarde(
   };
   let etats: EtatsCompares | null = null;
   let infosGardees = false;
+  let chargesGardees: string[] = [];
   await depots.sauvegarde.remplacerTout(
     (enPlace, nouvelId) => {
       etats = enPlace.batteries && comparerEtats(enPlace.batteries, importees.batteries);
       const gardes = etats?.gardes ?? [];
       const traces = chercherTraces(enPlace, importees, gardes, maintenant);
-      infosGardees = gardes.length > 0 || traces.some(({ duTelephone }) => duTelephone);
+      const charges = chercherCharges(enPlace, importees, maintenant);
+      chargesGardees = charges.map(({ id }) => id);
+      infosGardees = gardes.length > 0 || charges.length > 0 || traces.some(({ duTelephone }) => duTelephone);
       return {
-        ...appliquerEtats(importees, { gardes, traces }, maintenant, nouvelId),
+        ...appliquerEtats(importees, { gardes, traces, charges }, maintenant, nouvelId),
         reglages: reglagesImportes(analyse, maintenant, infosGardees),
       };
     },
     { tolererIllisible: piloteAvertiBaseIllisible },
   );
-  return { etats, infosGardees };
+  return { etats, infosGardees, chargesGardees };
 }

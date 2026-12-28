@@ -609,6 +609,23 @@ describe('états de batterie', () => {
     expect(await donnees.depots.reglages.lire('derniere_sauvegarde')).toBeNull();
   });
 
+  it.each(['bonne', 'a_surveiller', 'retiree', 'gonflee'] as const)('BUG-042 : gonflée et chargée ici, « %s » et non chargée dans le fichier : encore chargée, et le bilan propose les notifications', async (fichier) => {
+    permission.lireAutorisation.mockResolvedValue('a_demander');
+    await telephoneRempli(mettreEtat('gonflee'));
+    choisira(avecEtat(fichier, (d) => {
+      d.batteries[0].chargee_depuis = null;
+      d.evenementsBatteries.push({ id: 'st', batterie_id: B.id, date: '2026-01-05T10:00:00.000Z', type: 'stockage', valeur: null });
+    }));
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect((await contenuBase()).batteries[0]).toMatchObject({ id: B.id, etat: 'gonflee', chargee_depuis: expect.any(String) });
+    expect(await screen.findByText(apres.notifications)).toBeTruthy();
+    // La charge gardée n'est pas dans le fichier.
+    expect(screen.getAllByText(apres.refaire)).toHaveLength(1);
+    expect(screen.getByText(apres.charge)).toBeTruthy();
+  });
+
   it('batterie numérotée « B » : « Batterie B » en gras, pas la première lettre', async () => {
     await telephoneRempli(mettreEtat('gonflee'), `UPDATE batterie SET numero = 'B' WHERE id = '${B.id}'`);
     choisira();

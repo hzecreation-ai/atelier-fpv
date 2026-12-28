@@ -1,6 +1,6 @@
 /** BUG-040 : une gonflée encore « chargée » est rappelée chaque jour, sans fin, par une seule notification répétée. */
 import { MS_PAR_JOUR, type Fuseau } from '@/domaine/batteries/fuseau';
-import type { EtatBatterie } from '@/domaine/modele/batterie';
+import { ETATS_BATTERIE, type EtatBatterie } from '@/domaine/modele/batterie';
 import { creerEcartees } from '@/rappels/ecartees';
 import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificateur';
 import { creerReplanification, DELAI_REPONSE_MS, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
@@ -217,15 +217,37 @@ describe('BUG-041 : gonflée et retirée, vrai export puis vrai import', () => {
     },
   );
 
-  it('retirée et non chargée dans le fichier : gonflée, non chargée comme dans le fichier, donc sans rappel', async () => {
+  it.each(ETATS_BATTERIE)('BUG-042 : « %s » et non chargée dans le fichier, gonflée et chargée ici : le rappel quotidien reste, jamais annulé', async (dansLeFichier) => {
+    const p = await preparer();
+    const id = await p.creer(dansLeFichier);
+    await p.depots.batteries.marquerEnStockage(id);
+    const analyse = await exporter(p);
+    if (dansLeFichier !== 'gonflee') await p.depots.batteries.changerEtat(id, 'gonflee');
+    await p.depots.batteries.marquerChargee(id);
+    await p.replanifier();
+    const avant = p.de(GONFLEE);
+    expect(avant).toHaveLength(1);
+    p.journal.length = 0;
+    for (let fois = 0; fois < 2; fois += 1) {
+      expect(await importerPuisReplanifier(p, analyse)).toEqual([{ etat: 'gonflee', chargee: true }]);
+      expect(p.de(PREFIXE_RAPPEL_BATTERIE)).toEqual(avant);
+    }
+    expect(p.journal.filter((geste) => geste.startsWith('annuler'))).toEqual([]);
+    // « +1 » retire la marque et le rappel, « -1 » les remet.
+    await p.depots.cycles.ajouter(id);
+    await p.replanifier();
+    expect([...p.poses.keys()]).toEqual([AUTRE]);
+    await p.depots.cycles.annulerDernier(id);
+    await p.replanifier();
+    expect(p.de(PREFIXE_RAPPEL_BATTERIE)).toEqual(avant);
+  });
+
+  it('gonflée et non chargée ici comme dans le fichier : toujours sans rappel', async () => {
     const p = await preparer();
     const id = await p.creer('retiree');
     await p.depots.batteries.marquerEnStockage(id);
     const analyse = await exporter(p);
     await p.depots.batteries.changerEtat(id, 'gonflee');
-    await p.depots.batteries.marquerChargee(id);
-    await p.replanifier();
-    expect(p.de(GONFLEE)).toHaveLength(1);
     expect(await importerPuisReplanifier(p, analyse)).toEqual([{ etat: 'gonflee', chargee: false }]);
     expect([...p.poses.keys()]).toEqual([AUTRE]);
   });
