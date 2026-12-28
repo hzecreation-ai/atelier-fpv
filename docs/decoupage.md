@@ -123,7 +123,7 @@ Taille : S = petit, M = moyen. US = user stories de `docs/besoins.md`.
 | 041-2 | Récepteurs, caméras | 043 |
 | 041-3 | Châssis 5 et 3,5 pouces | 043 |
 | 041-4 | VTX et unités vidéo | 043 |
-| 041-5 | FC et cartes tout-en-un : 46 cartes ; revue + QA verte (2026-12-28) | 041-1, 066 et BUG-011, terminés |
+| 041-5 | FC et cartes tout-en-un : 46 cartes ; **fusionné** (2026-12-28) | 041-1, 066 et BUG-011, terminés |
 | 041-6 | Hélices 5 et 3,5 pouces | 043 |
 | 041-7 | Batteries 4S et 6S | 043 |
 | 041-8 | Moteurs 5 pouces | 043 ; pas en même temps que 039 |
@@ -334,6 +334,10 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **071 — Whoop sans essai : plus de OK au-dessus de la plus petite taille annoncée** (S) — Écran : non (textes existants) — **fusionné** (2026-12-28), non vérifié sur appareil
 - But : ne plus dire OK quand la fiche du moteur vaut peut-être pour une hélice plus petite ; inscrire la réponse du porteur sur S1 à S3 et 53 textes.
 - US : CAL-5. Dépend de : 070, BUG-023, BUG-039. Fiche : `docs/tickets/071-whoop-helice-plus-grande.md`.
+
+**072 — Relire les courants continus entrés avant la règle « up to »** (S) — Écran : non — **à faire**
+- But : pas de OK sur un ESC dont la page dit seulement « jusqu'à ».
+- US : CAT-1, CAL-5. Dépend de : 041-5. Fiche : `docs/tickets/072-courants-up-to.md`.
 
 **BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée** (S) — Écran : non (textes inchangés) — **fusionné** (2026-12-28), non vérifié sur appareil
 - But : une batterie « Gonflée » après un import et chargée ici garde sa marque « chargée », donc son rappel.
