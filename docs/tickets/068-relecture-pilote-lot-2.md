@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-3, CAL-4, CAL-5, BAT-4 à BAT-6
 - Dépend de : 067. Branche : `feature/068-relecture-pilote-lot-2`
-- Statut : **fusionné dans `develop`** (2026-12-28), revue + QA verte ; points 17 et 22 en attente du porteur — documentation seulement
+- Statut : **fusionné dans `develop`** (2026-12-28), revue + QA verte ; quatre écarts acceptés par le porteur, le cinquième suit au BUG-040 — documentation seulement
 
 ## Contexte
 Suite du 067. Le 2026-12-28, le chef de projet a présenté 14 points de plus au porteur, en tant que pilote, puis demandé le tri des règles restantes.
@@ -339,6 +339,4 @@ Soit **124 sans preuve**. C'est un maximum : sur les 71, 14 sont des CNHL, dont 
 
 ## Suites données aux écarts (chef de projet, 2026-12-28)
 - **Point 13** : l'appli est alignée sur ce que le porteur a accepté, rappel jusqu'à « Retirée », sans attendre le délai de stockage. Ticket BUG-040.
-- **Points 17 et 22** : question reposée au porteur, sans réponse à ce jour. L'appli ne change pas.
-- **Point 20** : gardé, l'appli est plus sévère que le point accepté. À redire au porteur.
-- **Points 8 et 24** : gardé, le texte affiché dit « ne dépasse pas le repère courant » et ne promet rien sur un KV trop bas. À redire au porteur.
+- **Points 8 et 24, 17, 20 et 22** : écarts expliqués au porteur le 2026-12-28, compte des 124 batteries compris. Sa réponse, mot pour mot : « oui garde l'appli telle quelle sur les quatre écarts ». L'appli ne change pas ; portées du registre mises à jour. La ligne 92 passe de « à relire » à « relue en partie », la 65 de « en partie » à « relue » : 13 relues, 18 en partie, 32 sans objet, 32 à relire, 2 sources à ouvrir, total 97.
