@@ -335,7 +335,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : ne plus dire OK quand la fiche du moteur vaut peut-être pour une hélice plus petite ; inscrire la réponse du porteur sur S1 à S3 et 53 textes.
 - US : CAL-5. Dépend de : 070, BUG-023, BUG-039. Fiche : `docs/tickets/071-whoop-helice-plus-grande.md`.
 
-**072 — Relire les courants continus entrés avant la règle « up to »** (S) — Écran : non — **à faire**
+**072 — Relire les courants continus entrés avant la règle « up to »** (S) — Écran : non — **fusionné** (2026-12-28), aucune donnée changée, 26 ESC à relire plus tard
 - But : pas de OK sur un ESC dont la page dit seulement « jusqu'à ».
 - US : CAT-1, CAL-5. Dépend de : 041-5. Fiche : `docs/tickets/072-courants-up-to.md`.
 

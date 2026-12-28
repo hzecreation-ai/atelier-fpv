@@ -408,6 +408,11 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 | `src/catalogue/verification.test.ts` | complété : carte avec ESC intégré sans courant, code `courant_esc_ambigu` obligatoire ; avec courant, pièce déclarée « par moteur » écrit, ou pile à la règle des ESC (une) ; plus aucune pièce à relire |
 | `tests/sauvegarde/courant-esc-bug-011-revue.test.ts` | revue : les 9 cartes sans courant dans un build d’avant le retrait, sauvegarde comprise : « ok » devient « non vérifié », le rouge reste (066) ; courant entré par le pilote gardé et utilisé ; copie d’un quad inchangée |
 
+### Courants « up to » (ticket 072)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/domaine/courants-up-to-072.test.ts` | lecture d'une phrase : « up to » et « jusqu'à » refusés avec « continu », « max continuous » accepté, « max current » seul refusé ; cinq ESC iFlight « Max. Continuous Current » gardés en continu, « ok » pour un moteur à 35,08 A ; dans tout le catalogue, aucun courant continu dont la remarque cite une phrase « continu » avec « up to » ou « jusqu'à » ; si la remarque cite des ampères, l'une des citations prouve le continu avec le chiffre saisi |
+
 ### Courant annoncé d'un ESC (ticket 066)
 | Fichier | Ce qui est vérifié |
 |---|---|
