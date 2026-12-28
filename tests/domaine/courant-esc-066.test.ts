@@ -141,8 +141,8 @@ it('catalogue : jamais « ok », rouge et orange identiques au même courant, co
 });
 
 describe('données', () => {
-  it('27 pièces avec un courant annoncé : 7 ESC et 20 cartes, toutes sans courant continu et avec la réserve', () => {
-    expect([ANNONCES.filter((p) => p.categorie === 'esc').length, ANNONCES.filter((p) => p.categorie === 'fc').length]).toEqual([7, 20]);
+  it('46 pièces avec un courant annoncé : 7 ESC et 39 cartes, toutes sans courant continu et avec la réserve', () => {
+    expect([ANNONCES.filter((p) => p.categorie === 'esc').length, ANNONCES.filter((p) => p.categorie === 'fc').length]).toEqual([7, 39]);
     for (const { id, caracteristiques, source } of ANNONCES) {
       expect([id, caracteristiques.courant_continu_a, source.reserves?.includes('courant_esc_ambigu')]).toEqual([id, undefined, true]);
     }
@@ -155,6 +155,8 @@ describe('données', () => {
       'esc-hglrc-65a-6s-8bit-4-en-1': [80], 'esc-rush-blade-60a-extreme-4-en-1': [80],
       // Total des quatre sorties, tenu 30 secondes : 4 × 35 A.
       'esc-speedybee-bls-35a-mini-v2-4-en-1': [140], 'esc-speedybee-blheli-s-35a-mini-4-en-1': [140],
+      // Total écrit comme tel, qui n'est pas quatre fois le courant continu de 7 A (041-5).
+      'fc-tbs-lucid-aio-1-2s': [24],
       // Une page pour deux versions : pointes, ligne « Peak Current » comprise, et courant de la CNC pour la standard.
       'fc-speedybee-f405-aio-v2-35a': [40, 45, 140, 160, 180], 'fc-speedybee-f405-aio-v2-40a': [45, 140, 160, 180],
     };
