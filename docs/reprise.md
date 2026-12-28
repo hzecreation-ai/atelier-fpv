@@ -10,7 +10,6 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
-| `fix/BUG-040-rappel-gonflee` | gonflée encore chargée : rappel chaque jour, sans fin | revue + QA verte ; PR, puis essais sur le téléphone |
 
 ## Essais sur le Galaxy S25 Ultra
 APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).

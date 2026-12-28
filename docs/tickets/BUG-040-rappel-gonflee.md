@@ -4,7 +4,7 @@
 - Dépend de : 010, 027, 052. Trouvé au 068 (écart du point 13).
 - Gravité : importante, sécurité des batteries.
 - Branche : `fix/BUG-040-rappel-gonflee`
-- Statut : **revue + QA verte** (2026-12-28), PR à ouvrir — **Non vérifié sur appareil**
+- Statut : **fusionné dans `develop`** (2026-12-28), revue + QA verte ; essais sur le téléphone à faire — **Non vérifié sur appareil**
 
 ## Contexte
 Une batterie gonflée et encore notée « chargée » avait le rythme du rappel de stockage : premier rappel après le délai réglé (2 jours, jusqu'à 7), puis 7 rappels au plus, puis plus rien tant que l'appli n'était pas rouverte.
@@ -126,3 +126,6 @@ Types et lint sans erreur. Batteries, rappels, données et sauvegarde : 63 suite
 
 ### Non vérifié
 Aucun essai sur téléphone, ni Android, ni iPhone, ni Expo Go. Suite complète, `expo-doctor`, export et CI non lancés, sur consigne.
+
+## Décision (chef de projet, 2026-12-28)
+Limite du téléphone acceptée : Android ou Samsung peut couper les rappels d'une appli longtemps fermée. Les textes ne changent pas ; à regarder sur le S25.

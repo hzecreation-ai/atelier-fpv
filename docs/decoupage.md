@@ -307,7 +307,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : alerte rouge ou orange quand même le courant annoncé, pris au plus favorable, ne suffit pas ; jamais « ok » grâce à lui.
 - US : CAL-5, CAT-1. Dépend de : BUG-011 (deux premières parties), fusionnées avec lui. Fiche : `docs/tickets/066-courant-esc-annonce.md`.
 
-**BUG-040 — Le rappel d'une gonflée encore « chargée » s'arrête trop tôt** (S) — Écran : non — **revue + QA verte** (2026-12-28), non vérifié sur appareil
+**BUG-040 — Le rappel d'une gonflée encore « chargée » s'arrête trop tôt** (S) — Écran : non — **fusionné**, revue + QA verte (2026-12-28), non vérifié sur appareil
 - But : un rappel par jour à 18 h, dès le premier soir et sans fin, jusqu'à « Retirée ».
 - US : BAT-5. Dépend de : 010, 027, 052. Fiche : `docs/tickets/BUG-040-rappel-gonflee.md`.
 
