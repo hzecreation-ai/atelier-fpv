@@ -2,7 +2,7 @@
 
 - Fiche parent : trois sous-tickets, **dans cet ordre**. US : CAT-1, CAT-2, CAL-4, CAL-5 (D21)
 - Statut : partie a **terminée** (2026-12-26), revue + QA verte, seuils validés par le porteur (D36), **Non vérifié sur appareil** ; partie b **terminée** (2026-12-26), revue + QA verte, **Non vérifié sur appareil** ; partie c **terminée**, fusion acceptée par le porteur, revue + QA **verte** (2026-12-26), acceptée par le PO, **Non vérifié sur appareil**
-- Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication.
+- Porteur : rien à trancher. Valeurs [P] et textes à faire relire par un pilote expérimenté avant la publication. **2026-12-28 (069)** : tensions Li-ion et type inconnu acceptés en partie, détail au registre.
 
 | Ordre | Partie | Taille | Écran | Dépend de |
 |---|---|---|---|---|

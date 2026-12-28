@@ -162,7 +162,7 @@ Même mécanisme que le 065 : un champ facultatif de plus, une ligne dans l'ADR 
 2. **Deux nouveaux textes** : oui, tels qu'écrits plus haut (« Même si c'était le cas »).
 3. **À 120 % et plus** : « non vérifié », sans citer le chiffre.
 
-À faire relire par le pilote expérimenté avant la publication, avec les autres valeurs [P]. **2026-12-28 (068)** : le porteur, pilote, accepte qu'un chiffre non prouvé continu puisse alerter, sans jamais donner OK. Restent à relire : les niveaux rouge et orange, et le chiffre non prouvé « par moteur ».
+À faire relire par le pilote expérimenté avant la publication, avec les autres valeurs [P]. **2026-12-28 (068)** : le porteur, pilote, accepte qu'un chiffre non prouvé continu puisse alerter, sans jamais donner OK. Restent à relire : les niveaux rouge et orange, et le chiffre non prouvé « par moteur ». **2026-12-28 (069)** : niveaux rouge et orange acceptés ; reste le chiffre qui serait un total des quatre sorties.
 
 ## Réalisation (2026-12-27)
 **Non vérifié sur appareil.**

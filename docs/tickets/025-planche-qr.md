@@ -88,7 +88,7 @@ Imprimante d'étiquettes, choix de la taille du code (à ouvrir si l'essai 1S é
 2. **PDF créé, partage ou impression en panne** : un texte par action, `bat.planche.partage_impossible` et `bat.planche.impression_impossible`. « Réessayer » refait la même action, l'autre bouton efface le message.
 3. **Numéro long** : couper la fin est refusé, deux étiquettes identiques peuvent finir sur la mauvaise batterie. Coupure au milieu, tous les chiffres de la fin restent s'ils tiennent. Si deux étiquettes portent encore le même texte, l'aperçu prévient sans bloquer : `bat.planche.identiques`.
 4. **Ordre par numéro** : gardé ; même numéro, la plus ancienne d'abord.
-5. **Consigne de découpe**, écran et PDF : « Découpe les étiquettes, puis colle-les. Ne coupe jamais sur la batterie : tu pourrais la percer. » **À valider par le porteur** : elle remplace un texte qu'il avait validé. Repli s'il préfère plus court : « Découpe les étiquettes avant de les coller. Ne coupe jamais sur la batterie. » À relire aussi par le pilote expérimenté.
+5. **Consigne de découpe**, écran et PDF : « Découpe les étiquettes, puis colle-les. Ne coupe jamais sur la batterie : tu pourrais la percer. » **À valider par le porteur** : elle remplace un texte qu'il avait validé. Repli s'il préfère plus court : « Découpe les étiquettes avant de les coller. Ne coupe jamais sur la batterie. » À relire aussi par le pilote expérimenté. **2026-12-28 (069)** : texte accepté par le porteur, pilote.
 
 ### Réalisation de ces réponses
 - `src/qr/numero.ts` : texte imprimé, taille et doublons. « CNHL MiniStar 08 » donne « CN…tar 08 ». Accents et emojis composés jamais coupés en deux ; espaces en trop et signes invisibles retirés.

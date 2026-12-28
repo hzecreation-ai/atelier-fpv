@@ -79,7 +79,7 @@ Comment tester : moteur XING2 2207 1855KV et hélice Gemfan 1636-4. La remarque 
 **Bloquant** : aucun. **Important** : aucun.
 
 **Mineur**
-1. Deux moteurs 1103 proches reçoivent un avis différent avec une hélice de 31 mm, selon les tailles annoncées au catalogue. Conforme à la règle, simple remarque : rien à changer. Seuil [P], à relire par le pilote expérimenté avec les autres.
+1. Deux moteurs 1103 proches reçoivent un avis différent avec une hélice de 31 mm, selon les tailles annoncées au catalogue. Conforme à la règle, simple remarque : rien à changer. Seuil [P], à relire par le pilote expérimenté avec les autres. **2026-12-28 (069)** : simple remarque sous 3,2 pouces pour un moteur 5 pouces, acceptée.
 
 **Ajouté pendant la passe** (tests et documents seulement, aucun code modifié) : exception unique, tailles communes, montages réalistes, bruit des décimales, deux batteries, hélice et moteur saisis à la main.
 
