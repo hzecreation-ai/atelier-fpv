@@ -24,5 +24,21 @@ Le relecteur est le porteur du projet : ce n'est pas une relecture indépendante
 | 37 | Caméra et VTX DJI achetés séparément : non vérifié ; vendus ensemble : OK, lunettes à vérifier |
 | 38 | Whoop à ± 50 %, même avec un tableau ; de 2 à 3 pouces, bas à − 50 ou − 60 % ; effet d'un conduit pas compté |
 
-## Lot 4, en attente de sa réponse
-Points 39 à 51 : à recopier ici avec sa réponse.
+## Lot 4, présenté et accepté le 2026-12-28
+**Sa réponse, mot pour mot** : « Le dernier lot me va ».
+
+| N° | Présenté |
+|---|---|
+| 39 | « +1 cycle » enlève la marque « chargée » et arrête les rappels, même après un vol très court ou noté après coup, y compris sur une gonflée. L'appli l'affiche, « -1 » remet tout |
+| 40 | État illisible : rien n'est possible avant de choisir un état ; en attendant, la batterie est signalée mais n'a aucun rappel |
+| 41 | Gonflée ou retirée : plus aucune mesure de résistance interne, même déchargée |
+| 42 | Type de batterie inconnu : jamais deviné ; calcul comme pour une lipo |
+| 43 | LiHV : 3,7 V par élément pour le temps de vol ; si seule sa pleine charge à 4,35 V dépasse le maximum d'une pièce, simple remarque |
+| 44 | C contredit par une batterie quasi identique (même S, même capacité, même C, poids à 5 % près) : retiré, comme celui des autres batteries de la même gamme |
+| 45 | Chiffre non prouvé. ESC : rouge sous le maximum du moteur, orange jusqu'à 20 % de marge, « non vérifié » au-delà. Batterie avec seulement un C maximum : orange sous 80 %, sinon « non vérifié ». En whoop et en Li-ion : orange dès qu'elle passe sous 100 % |
+| 46 | Plage donnée en volts : rouge si la tension dépasse déjà le maximum à 3,7 V par élément, ou reste sous le minimum à la tension nominale ; orange si seule la pleine charge ou la fin de vol en sort ; VTX séparé toujours orange |
+| 47 | Hélice au pas plus fort mais un peu plus petite que celle de l'essai : l'appli peut ne pas voir qu'elle consomme plus. Les 20 % de l'ESC couvrent le seul cas connu, la batterie n'a pas cette marge. Présenté comme une limite connue |
+| 48 | Hélice très petite pour le moteur (moins de 3,2 pouces sur un moteur 5 pouces) : simple remarque |
+| 49 | FC et ESC : jusqu'à 0,5 mm d'écart sur les trous, OK ; VTX qui ne tombe pas en face : simple remarque |
+| 50 | De 1,9 à 2,2 pouces, compte comme 2 pouces ; de 2,3 à 2,7, comme 2,5 ; repère des 2,5 pouces venu d'un cinewhoop, appliqué aussi sans conduit ; whoop à 0,8 mm près lu comme la taille standard, un si petit dépassement du châssis n'est pas signalé |
+| 51 | 3,5 pouces : calcul normal, sans vol réel pour le vérifier ; quad très léger, sous la première mesure du tableau : − 25 / + 30 % ; Li-ion : au mieux « estimation approchée ». Présenté comme une limite connue |
