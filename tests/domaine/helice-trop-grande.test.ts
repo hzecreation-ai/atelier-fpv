@@ -1,6 +1,7 @@
 /**
  * Hélice plus grande que celles prévues pour le moteur (PO, 2026-12-26, BUG-023) et que celles de ses essais (PO,
  * 2026-12-27, BUG-039) : le courant de la fiche ne suffit plus à dire « ok ». Les valeurs attendues viennent des fiches.
+ * Moteur de whoop sans essai : la limite du « ok » est plus basse (071), voir `whoop-helice-plus-grande.test.ts`.
  */
 import { chargerCatalogue } from '@/catalogue/chargeur';
 import { classeQuad, type PieceCatalogueDe } from '@/catalogue/schema';
@@ -13,6 +14,8 @@ import { DIAMETRE_MAX_PAR_TAILLE_PO } from '@/domaine/parametres';
 import { avecBatteries, avecTailles, buildCompatible } from '../jeux/compatibilite';
 
 const MAXIMUMS: Record<string, number> = { '65mm': 1.4, '75mm': 1.8, '2po': 2.1, '2.5po': 2.6, '3po': 3.1, '3.5po': 3.7, '5po': 5.3, '7po': 7.4 };
+/** Sans essai, un moteur de whoop n'a plus de « ok » au-dessus de sa plus petite taille annoncée (071). */
+const WHOOP_SANS_ESSAI: Record<string, number> = { '65mm': 1.22, '75mm': 1.6 };
 const { pieces } = chargerCatalogue();
 const deCategorie = <C extends 'moteur' | 'helice'>(categorie: C) => pieces.filter((p): p is PieceCatalogueDe<C> => p.categorie === categorie);
 
@@ -23,6 +26,9 @@ function controler(build: BuildResolu) {
 const niveaux = (build: BuildResolu) => controler(build).map((r) => [r.niveau, r.message.cle.split('.')[2]]);
 const OK = [['ok', 'ok'], ['ok', 'ok']];
 const GRANDE = [['non_verifie', 'non_verifie_helice_grande'], ['non_verifie', 'non_verifie_helice_grande']];
+const PLUS_GRANDE = [['non_verifie', 'non_verifie_helice'], ['non_verifie', 'non_verifie_helice']];
+/** Résultat attendu jusqu'à la plus grande hélice permise : « ok », sauf entre les deux limites d'un whoop. */
+const permise = (taille: string) => (WHOOP_SANS_ESSAI[taille] ? PLUS_GRANDE : OK);
 
 /** Build du pilote, 40 A annoncés sans essai : ESC et batterie largement suffisants. */
 const sansEssai = (helice: object = {}, moteur: object = {}) =>
@@ -35,20 +41,23 @@ it('chaque taille du catalogue a son diamètre maximal', () => {
 
 it.each(Object.entries(MAXIMUMS))('moteur %s : %f pouces passe, 0,1 de plus est refusé', (taille, max) => {
   const avec = (diametre_po: number) => avecTailles(sansEssai({ diametre_po }), { moteur: [taille] });
-  expect(niveaux(avec(max))).toEqual(OK);
-  expect(controler(avec(max)).map((r) => r.complements.map((c) => c.cle))).toEqual([['cal.esc.source_fiche'], ['cal.esc.source_fiche']]);
+  const okJusqua = WHOOP_SANS_ESSAI[taille] ?? max;
+  expect(niveaux(avec(okJusqua))).toEqual(OK);
+  expect(controler(avec(okJusqua)).map((r) => r.complements.map((c) => c.cle))).toEqual([['cal.esc.source_fiche'], ['cal.esc.source_fiche']]);
+  expect(niveaux(avec(max))).toEqual(permise(taille));
   expect(niveaux(avec(max + 0.1))).toEqual(GRANDE);
 });
 
 it.each(Object.entries(MAXIMUMS))('moteur %s, limite de %f pouces : un centième de chaque côté, et valeur convertie des millimètres', (taille, max) => {
   const avec = (diametre_po: number) => niveaux(avecTailles(sansEssai({ diametre_po }), { moteur: [taille] }));
   const mm = Number((max * 25.4).toFixed(2));
-  expect([avec(max - 0.01), avec(max + 0.01), avec(mm / 25.4), avec((mm + 0.1) / 25.4)]).toEqual([OK, GRANDE, OK, GRANDE]);
+  expect([avec(max - 0.01), avec(max + 0.01), avec(mm / 25.4), avec((mm + 0.1) / 25.4)]).toEqual([permise(taille), GRANDE, permise(taille), GRANDE]);
 });
 
-it('whoops : 35 mm passe en 65 mm, 45 mm en 75 mm seulement', () => {
+it('whoops : 31 mm passe en 65 mm, 40 mm en 75 mm seulement ; 35 et 45 mm n’y sont pas trop grandes, mais plus « ok » (071)', () => {
   const avec = (mm: number, taille: string) => niveaux(avecTailles(sansEssai({ diametre_po: mm / 25.4 }), { moteur: [taille] }));
-  expect([avec(35, '65mm'), avec(45, '65mm'), avec(45, '75mm'), avec(51, '75mm')]).toEqual([OK, GRANDE, OK, GRANDE]);
+  expect([avec(31, '65mm'), avec(40, '65mm'), avec(40, '75mm'), avec(51, '75mm')]).toEqual([OK, GRANDE, OK, GRANDE]);
+  expect([avec(35, '65mm'), avec(45, '65mm'), avec(45, '75mm')]).toEqual([PLUS_GRANDE, GRANDE, PLUS_GRANDE]);
 });
 
 it('refus : chiffres du build, aucun complément, rien à compléter', () => {
@@ -145,22 +154,23 @@ describe('catalogue entier, ESC et batterie sans limite', () => {
   /** Diamètre, ou celui des tailles des deux hélices qui ne le publient pas. */
   const diametre = (h: PieceCatalogueDe<'helice'>) => h.caracteristiques.diametre_po ?? Math.min(...h.classes.map((c) => MAXIMUMS[c]!));
 
-  it('aucun « ok » au-dessus du diamètre maximal ; en dessous, jamais refusé pour sa taille', () => {
+  it('aucun « ok » au-dessus du diamètre maximal ; en dessous, refusé seulement au-dessus de la plus petite taille d’un whoop', () => {
     const helices = deCategorie('helice').filter((h) => h.caracteristiques.pales && !h.caracteristiques.profil_3d);
     expect([moteurs.length > 60, helices.length > 140]).toEqual([true, true]);
     const vus = new Map<string, number>();
     for (const moteur of moteurs) {
       const max = Math.max(...moteur.classes.map((c) => MAXIMUMS[c]!));
+      const whoop = Math.min(...moteur.classes.map((c) => WHOOP_SANS_ESSAI[c] ?? Infinity));
       for (const helice of helices) {
         for (const s of [1, 2, 4, 6].filter((n) => n <= (moteur.caracteristiques.s_max ?? 8))) {
           for (const [niveau, cle] of niveaux(build(moteur, helice, s))) {
-            const cas = `${diametre(helice) > max ? 'trop grande' : 'prévue'} : ${niveau} ${cle}`;
+            const cas = `${diametre(helice) > max ? 'trop grande' : diametre(helice) > whoop ? 'whoop, plus grande' : 'prévue'} : ${niveau} ${cle}`;
             vus.set(cas, (vus.get(cas) ?? 0) + 1);
           }
         }
       }
     }
-    expect([...vus.keys()].sort()).toEqual(['prévue : ok ok', 'trop grande : non_verifie non_verifie_helice_grande']);
+    expect([...vus.keys()].sort()).toEqual(['prévue : ok ok', 'trop grande : non_verifie non_verifie_helice_grande', 'whoop, plus grande : non_verifie non_verifie_helice']);
   });
 
   it.each([
