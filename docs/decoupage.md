@@ -328,7 +328,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - US : CAL-2 à CAL-5, BAT-1 à BAT-6. Dépend de : 067, 068. Fiche : `docs/tickets/069-relecture-pilote-lots-3-et-4.md`.
 
 **BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée** (S) — Écran : non (textes inchangés) — **revue + QA verte** (2026-12-28), à fusionner, non vérifié sur appareil
-- But : une batterie qui reste « Gonflée » après un import garde sa marque « chargée », donc son rappel.
+- But : une batterie « Gonflée » après un import et chargée ici garde sa marque « chargée », donc son rappel.
 - US : SAV-2, BAT-5. Dépend de : 031, BUG-040, BUG-041. Fiche : `docs/tickets/BUG-042-import-charge-gonflee.md`.
 
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
