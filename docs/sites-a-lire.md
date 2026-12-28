@@ -58,6 +58,14 @@ Pour une Li-ion : le type doit être écrit. Le courant continu **du pack** n'es
 
 Pour les quatre 6S 2200 et la Black 6S 2000, chercher d'abord les copies de pages du 041-7 : elles ont déjà été lues.
 
+## 041-5 — FC et cartes tout-en-un (lu le 2026-12-28)
+| Site | Résultat |
+|---|---|
+| geprc.com, shop.iflight.com, www.axisflying.com, www.foxeer.com, www.hobbyrc.co.uk, www.rotorama.com, www.team-blacksheep.com | `robots.txt` puis fiches lus sans refus |
+| www.speedybee.com | plan du site lu : toutes ses cartes sont déjà au catalogue, aucune fiche ouverte |
+
+Rotorama a répondu une fois par une panne (502). Un seul nouvel essai, plus tard : réussi. Axisflying met une partie de ses fiches en image, chez un hébergeur non vérifié : images non lues.
+
 ## Précautions par site
 - **Délais demandés** : 10 s sur genstattu.com, speedybee.com et rotorvillage.ca. Ailleurs, 3 s au moins.
 - **iFlight** : la page de recherche est interdite par ses règles.
