@@ -71,13 +71,13 @@ Sept erreurs mises exprès dans `etats.ts`, sept détectées, annulées : Gonfl�
 
 ### Corrigé pendant la revue
 - Tests ajoutés dans `comparaison-revue.test.ts` (8), et liste des tests mise à jour.
-- Cette fiche présentait la perte de la marque « chargée » comme une règle : elle renvoie au BUG-042. Le test qui fixe ce comportement le dit aussi ; son attente est à inverser au BUG-042.
+- Cette fiche présentait la perte de la marque « chargée » comme une règle : elle renvoie au BUG-042. Le test « retirée et non chargée dans le fichier » (`gonflee-quotidien`) fixe ce défaut : son attente est à inverser au BUG-042.
 
 ### Résultats
 Types et lint sans erreur. Suite complète en huit parts : **284 suites, 10 776 tests verts**. Export Android et iOS réussi. `expo-doctor` : 18 contrôles sur 20, les deux autres demandent un accès réseau refusé à ce poste.
 
 ### À la fusion
-Conflit attendu dans `docs/sources.md`, ligne « Import d'une sauvegarde » : garder la règle de ce ticket et la colonne de relecture du 069.
+Conflit attendu dans `docs/sources.md`, ligne « Import d'une sauvegarde » : garder la règle de ce ticket et la colonne de relecture du 069. Petits conflits avec la branche du BUG-042, partie avant cette revue : `docs/reprise.md` et `docs/tests.md`.
 
 ### Non vérifié
 Aucun essai sur téléphone. CI non lancée.
