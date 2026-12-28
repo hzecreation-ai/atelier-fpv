@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — Priorité : **avant le premier APK donné à quelqu'un d'autre** ; idéalement avec le troisième APK
 - Dépend de : 054b (fusionné). Demande un vrai build : à finir sur le poste de build.
-- Statut : **revue + QA verte** pour ce qui se fait sans build (2026-12-27), branche `qa/063`. **Non vérifié sur un vrai build** : le ticket reste ouvert.
+- Statut : **revue + QA verte** pour ce qui se fait sans build (2026-12-27), branche `qa/063`. **Premier vrai build réussi sous Windows** (2026-12-28) ; trois contrôles restent, le ticket reste ouvert.
 
 ## But
 Le relevé des licences Android compare l'APK à l'arbre des dépendances. Aujourd'hui l'arbre se fait par une seconde commande. Si quelque chose change entre les deux, une licence peut manquer sans que personne le voie : sur 225 modules, 83 passent inaperçus s'ils manquent à l'arbre (fiche 054, contre-vérification).
@@ -26,10 +26,10 @@ Vérifiés par des tests, avec de petits fichiers inventés :
 - [x] Empreinte absente, illisible ou d'un autre APK : refus, message clair, rien n'est écrit.
 - [x] Empreinte juste : le relevé continue, et ses contrôles actuels restent tous actifs.
 
-Vérifiés sur un vrai build (**aucun ne l'est encore**) :
-- [ ] Une seule commande donne l'APK, l'arbre et l'empreinte.
+Vérifiés sur un vrai build (en partie, voir la fin de la fiche) :
+- [x] Une seule commande donne l'APK, l'arbre et l'empreinte.
 - [ ] L'arbre est identique à celui de `app:dependencies` lancé juste après, sur le même code.
-- [ ] `licences:android` donne le même relevé qu'avec l'ancienne méthode.
+- [x] `licences:android` donne le même relevé qu'avec l'ancienne méthode.
 - [ ] L'arbre de ce build avec l'APK du build précédent : refusé.
 - [ ] Build cassé exprès : pas d'arbre ni d'empreinte utilisable.
 
@@ -100,3 +100,8 @@ Ce projet n'a ni extension Android, ni React Native : il ne remplace pas les cri
 
 ### Décision après la revue (chef de projet, 2026-12-27)
 Point « à trancher » : le dossier de sortie est **refusé** si `appli.apk` (ou `appli.aab`) ou `arbre.txt` s'y trouve sans empreinte. La commande n'efface donc que les fichiers d'un build qu'elle a terminé. Après une interruption, prendre un autre dossier ou retirer le reste à la main. Deux tests ajoutés.
+
+## Premier vrai build (2026-12-28, poste Windows du porteur)
+`develop` e4a5ac7, sans `INTERNET` (manifeste généré modifié à la main), construit en 5 min 31. Une seule commande a écrit l'APK, l'arbre et l'empreinte. `licences:android` : 136 lignes, relevé versionné inchangé.
+
+Restent : arbre comparé à `app:dependencies`, croisement avec un autre build, build cassé exprès.

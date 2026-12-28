@@ -85,7 +85,7 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - QR code créé par l'appli, partagé en PDF et scanné : le porteur confirme que ça fonctionne ;
 - ML Kit démarre à 22:25:13. À 22:26:29, il tente la même requête : Android la refuse (« missing INTERNET permission »). L'erreur est attrapée par le composant de Google, l'appli continue, aucun plantage ;
 - compteurs réseau de l'appli inchangés : rien n'est parti par elle ;
-- Android garde une tâche d'envoi en attente, relancée quand le téléphone est au repos. **À revoir le lendemain** : pas de plantage, pas d'envoi ;
+- Android garde une tâche d'envoi en attente, relancée quand le téléphone est au repos. revu le 2026-12-28 : plus aucune tâche en attente, aucun plantage enregistré par Android depuis l'installation. Volume réseau non relevé ce jour-là, mais l'APK n'a pas l'autorisation `INTERNET` ;
 - reste à essayer sans Internet : photo, « Voir la source », sauvegarde et import. Reportés par le porteur.
 
 | Résultat | Suite |
