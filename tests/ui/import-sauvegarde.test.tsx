@@ -626,6 +626,22 @@ describe('états de batterie', () => {
     expect(screen.getByText(apres.charge)).toBeTruthy();
   });
 
+  it.each(['bonne', 'retiree', 'abime'])('BUG-042 : « %s » et chargée ici, gonflée et non chargée dans le fichier : encore chargée, phrases vraies', async (ici) => {
+    await telephoneRempli(mettreEtat(ici));
+    choisira(avecEtat('gonflee', (d) => {
+      d.batteries[0].chargee_depuis = null;
+      d.evenementsBatteries.push({ id: 'st', batterie_id: B.id, date: '2026-01-05T10:00:00.000Z', type: 'stockage', valeur: null });
+    }));
+    await choisirFichier();
+    await appuyer(imp.bouton);
+    await titre(apres.titre);
+    expect((await contenuBase()).batteries[0]).toMatchObject({ id: B.id, etat: 'gonflee', chargee_depuis: expect.any(String) });
+    // L'état vient du fichier, la charge d'ici : les deux phrases, une fois chacune.
+    expect(screen.getAllByText(remplir(apres.etat_gonflee_fichier, { nom }))).toHaveLength(1);
+    expect(screen.getAllByText(apres.refaire)).toHaveLength(1);
+    expect(screen.getByText(apres.charge)).toBeTruthy();
+  });
+
   it('batterie numérotée « B » : « Batterie B » en gras, pas la première lettre', async () => {
     await telephoneRempli(mettreEtat('gonflee'), `UPDATE batterie SET numero = 'B' WHERE id = '${B.id}'`);
     choisira();

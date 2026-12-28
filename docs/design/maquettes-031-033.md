@@ -356,7 +356,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
    - Ordre : Bonne, puis À surveiller, puis Retirée, puis Gonflée (BUG-041, 2026-12-28 : Gonflée l'emporte sur Retirée dans les deux sens). Si l'état d'ici est plus grave que celui du fichier, il est gardé. Sinon, celui du fichier vaut.
    - Même batterie : même identifiant ou même code de QR. Si deux batteries d'ici correspondent, la plus grave compte.
    - Ce n'est pas deviner : c'est l'état que le pilote a noté lui-même. S'il s'est trompé, le corriger coûte un appui ; l'erreur inverse peut faire recharger une batterie dangereuse.
-   - L'état gardé est écrit dans la même transaction que l'import et noté dans l'historique de la batterie, à la date de l'import. Tout le reste vient du fichier, sauf la marque « chargée » d'une gonflée d'ici, gardée si le fichier ne la dit pas chargée (BUG-042, 2026-12-28).
+   - L'état gardé est écrit dans la même transaction que l'import et noté dans l'historique de la batterie, à la date de l'import. Tout le reste vient du fichier, sauf la marque « chargée » d'ici d'une batterie gonflée après l'import, gardée si le fichier ne la dit pas chargée (BUG-042, 2026-12-28).
    - Ne contredit pas BUG-004 : là, un même fichier se contredit et rien ne dit quelle ligne est vraie.
    - Gonflée ici et absente du fichier : nommée avant et après. État illisible ici, base illisible ou téléphone neuf : rien à comparer, donc l'appli demande de vérifier les batteries avant de recharger.
 2. **Rappel actif au départ** : oui, « Tous les mois ». Valeur illisible : pareil. La demande de notifications ne part que d'un appui.

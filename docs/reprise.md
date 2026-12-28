@@ -11,7 +11,7 @@
 | Branche | Sujet | Reste |
 |---|---|---|
 | `fix/BUG-041-import-gonflee` | à l'import, Gonflée l'emporte sur Retirée | revue + QA verte ; fusion, essai sur le téléphone |
-| `fix/BUG-042-import-charge-gonflee` | à l'import, une gonflée encore chargée ici le reste, avec son rappel | revue + QA, essai sur le téléphone |
+| `fix/BUG-042-import-charge-gonflee` | à l'import, une batterie gonflée après l'import et chargée ici le reste, avec son rappel | revue + QA verte ; fusion, essai sur le téléphone |
 
 ## Essais sur le Galaxy S25 Ultra
 APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).

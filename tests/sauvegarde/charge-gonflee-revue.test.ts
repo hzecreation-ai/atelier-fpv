@@ -67,6 +67,8 @@ it('300 paires de téléphones au hasard : règle suivie, aucun cycle inventé, 
     const autre = await creerAppareil('autre');
     await importer(autre, await sauver(ici));
     for (let n = hasard(5); n > 0; n -= 1) await agir(autre, id);
+    // Rare au hasard : gonflée dans le fichier seulement.
+    if (essai % 4 === 0) await autre.depots.batteries.changerEtat(id, 'gonflee');
     for (let n = hasard(5); n > 0; n -= 1) await agir(ici, id);
 
     const fichier = await contenuDe(autre);

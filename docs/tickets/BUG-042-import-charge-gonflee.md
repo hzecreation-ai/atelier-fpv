@@ -23,7 +23,9 @@ Confirmé le 2026-12-28 en exécutant le code (test temporaire, supprimé). Le B
 ## Décision (chef de projet, 2026-12-28) [P]
 Par délégation du porteur, qui a accepté « rappel jusqu'à Retirée » (point 13 du 068).
 
-**Une batterie gonflée ici, donc gonflée après l'import, garde sa marque « chargée » d'ici si le fichier ne la dit pas chargée, quel que soit l'état du fichier** (Bonne, À surveiller, Retirée ou Gonflée).
+**C'est l'état après l'import qui compte. Toute batterie gonflée après l'import et chargée ici garde sa marque « chargée » si le fichier ne la dit pas chargée**, qu'elle soit gonflée ici ou seulement dans le fichier. Pas gonflée après l'import : rien ne change.
+
+Précisé le même jour, pendant la revue : la première version ne gardait la charge que d'une gonflée **ici**. Chargée et « Bonne » ici, « Gonflée » dans le fichier, elle devenait gonflée sans rappel.
 
 ### Cas tranchés en développement, au plus prudent
 | Cas | Choix | Raison |
@@ -34,28 +36,31 @@ Par délégation du porteur, qui a accepté « rappel jusqu'à Retirée » (poin
 | Fichier déjà chargé | sa date est gardée | le rappel d'une gonflée ne dépend pas de la date |
 | Marque vide dans le fichier, mais son historique dit « chargée », au moins aussi récemment qu'ici | marque remise d'après cet historique, rien d'ajouté | pas de doublon |
 | Date de charge illisible ici | date de l'import | l'historique ignore une date illisible : la marque se perdrait au premier « -1 » |
-| Deux batteries d'ici pour une du fichier | une gonflée et une chargée suffisent, même si ce n'est pas la même ; date lisible la plus ancienne | un rappel de trop vaut mieux qu'un rappel perdu |
+| Deux batteries d'ici pour une du fichier | une seule chargée suffit, même si c'est une autre qui est gonflée ; date lisible la plus ancienne | un rappel de trop vaut mieux qu'un rappel perdu |
 | Une batterie d'ici pour deux du fichier | les deux restent chargées | comme pour l'état (031b) |
-| Batterie d'ici abîmée | état lisible « Gonflée » : règle appliquée, même si le reste est abîmé. État illisible : charge du fichier | rien ne dit alors qu'elle est gonflée |
-| Gonflée seulement dans le fichier, ou pas gonflée | charge du fichier | inchangé |
+| Batterie d'ici abîmée | état lisible : règle appliquée, même si le reste est abîmé. État illisible : charge d'ici gardée si le fichier la dit « Gonflée », sinon charge du fichier | dans le second cas, elle n'est pas gonflée après l'import |
+| Pas gonflée après l'import | charge du fichier | inchangé |
 | Batteries d'ici illisibles, pilote averti | charge du fichier | rien à comparer |
 
 Une charge gardée n'est pas dans le fichier : `derniere_sauvegarde` est effacée et le bilan demande une nouvelle sauvegarde, comme pour un état gardé.
 
 ## Critères d'acceptation
 - [x] Gonflée et chargée ici, non chargée dans le fichier (« Bonne », « À surveiller », « Retirée » ou « Gonflée ») : gonflée, chargée, rappel de 18 h planifié.
+- [x] Chargée ici et « Bonne », « À surveiller », « Retirée » ou à l'état illisible, « Gonflée » et non chargée dans le fichier : gonflée, chargée, rappel de 18 h planifié.
 - [x] « +1 cycle » puis « -1 » après l'import : la marque et le rappel suivent, comme avant. « Stockage » aussi.
-- [x] Batterie non gonflée : rien ne change, la charge du fichier est prise.
+- [x] Batterie non gonflée après l'import : rien ne change, la charge du fichier est prise.
 - [x] Même fichier réimporté : même résultat, un seul marquage ajouté.
 - [x] Importer, exporter, réimporter : rien ne change, ici comme sur un téléphone vide.
 
 ### À essayer sur le Galaxy S25 Ultra
 - [ ] Sauvegarder avec une batterie en stockage, la marquer chargée puis « Gonflée », importer le fichier : toujours « Gonflée » et chargée, rappel à 18 h.
-- [ ] Ensuite « +1 cycle », puis « -1 » : la marque part, puis revient.
+- [ ] Sauvegarder avec une batterie « Gonflée » et en stockage, la remettre « Bonne », la marquer chargée, importer le fichier : « Gonflée » et chargée, rappel à 18 h, même appli fermée.
+- [ ] Ensuite « Noter un vol déjà fait », puis « -1 » : la marque part, puis revient.
 
 ## Textes
 Aucun texte ajouté ni modifié, §6.6 des besoins compris. Phrases du bilan relues dans ce cas :
 - `sauvegarde.apres.etat_gonflee` et `sauvegarde.apres.charge` : vraies.
+- `sauvegarde.apres.etat_gonflee_fichier` : vraie, l'état vient du fichier. `sauvegarde.apres.refaire` s'affiche alors aussi, pour la charge.
 - `sauvegarde.apres.refaire` : vraie, la charge gardée n'est pas dans le fichier. Si la batterie est gonflée des deux côtés, la phrase s'affiche seule, sans la nommer, comme pour une trace (BUG-020).
 - `sauvegarde.apres.notifications` : parle des « rappels de stockage », comme déjà pour toute gonflée chargée. Elle s'affiche maintenant aussi pour une charge gardée.
 - Avant l'import, `sauvegarde.perte.autres` compte la charge d'ici parmi les différences, comme il le fait pour un état gardé : trop prudent, pas dangereux.
