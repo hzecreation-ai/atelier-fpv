@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAT-1, CAL-5
 - Dépend de : 041-5. Branche : `fix/072-courants-up-to`
-- Statut : **en revue** (2026-12-28). **Non vérifié sur appareil.**
+- Statut : **en revue** (2026-12-28), revue + QA verte. **Non vérifié sur appareil.**
 
 ## Constat
 Au 041-5, « continuous current of up to 20A per channel » a été jugé trop faible pour un OK : courant annoncé, pas continu. Les ESC et cartes tout-en-un entrés avant n'ont pas été relus avec cette règle. Un cas connu : Lumenier Elite Pro 60A (041-1), « Constant Current: 60 Amps » et « up to 60A per channel ».
@@ -13,7 +13,7 @@ Au 041-5, « continuous current of up to 20A per channel » a été jugé trop f
 - « Max(imum) continuous current » : continu, s'il n'y a ni chiffre plus bas ailleurs, ni condition (refroidissement, durée), ni confusion avec la pointe. « Max current » sans « continuous » : jamais continu.
 - **Corrigé le 2026-12-28 (chef de projet)** : la première version de cette règle rangeait aussi « max » en annoncé. C'était une erreur, voir « Erreur corrigée ».
 - Une ligne de fiche technique qui dit « continu » sans réserve, et ailleurs une phrase de présentation avec « up to » et **le même chiffre** : pas une contradiction, continu gardé. La phrase est notée dans cette fiche.
-- Un chiffre plus bas ailleurs sur la page : contradiction, courant annoncé.
+- Un chiffre plus bas ailleurs sur la page, pour la même version : contradiction, courant annoncé.
 - Page qu'on ne peut pas relire : courant inchangé, carte listée ici « pas relue ». Ne rien supposer.
 
 ## Critères
@@ -159,3 +159,29 @@ Laissés à la CI : écrans et autres suites (aucune donnée ni aucun code chang
 ### Reste à faire plus tard
 - Relire les 15 pièces bloquées, si le réseau s'ouvre à holybro.com, sequremall.com, www.jhemcu.com et www.hakrc.com et si leur `robots.txt` le permet.
 - Les 11 autres sont sur des sites exclus : à ouvrir par une personne.
+
+## Revue + QA (2026-12-28)
+**Verdict : vert.** Règle juste, 45 citations exactes, aucune donnée changée. **Non vérifié sur appareil** (rien de visible ne change).
+
+**Bloquant** : aucun. **Important** : aucun.
+
+**Mineur, corrigé en revue**
+- Test : la lecture d'une phrase (« max current » refusé, par exemple) n'était essayée que sur des phrases écrites dans le test. Elle sert maintenant sur le catalogue : si la remarque d'un courant continu cite des ampères, une des citations doit dire « continu », sans « up to », avec le chiffre saisi.
+- Règle de cette fiche : « pour la même version » manquait après « un chiffre plus bas ailleurs » ; `docs/catalogue.md` le disait déjà.
+
+### Vérifié
+- **`src` identique à `develop`**, un seul fichier de test ajouté, aucun autre modifié.
+- **Règle** : pas de contradiction avec le 041-1 (HAKRC « Maximum continuous working current » gardés, BLS 55A retiré pour son titre « 50A »), le 066 ni le BUG-011. SEQURE Blueson « 6S 65A / 8S 70A » et Argus « 55A / 65A » : deux versions, pas un chiffre plus bas.
+- **Comptes**, par script : 45 + 6 + 26 = 77, les mêmes pièces que les courants continus du catalogue, sans doublon ni oubli ; valeurs et adresses égales aux données. Pas relus : 15 bloqués par le réseau, 11 sur des sites exclus.
+- **45 pages enregistrées**, relues dans le HTML par un script à part, aucun site ouvert : toutes les citations y sont, pour la bonne version. Aucun « up to » dans une phrase « continu », aucun chiffre plus bas pour la même version, aucune condition sur le courant continu. Les durées ne portent que sur la pointe.
+- **6 du 041-5 et 26 pas relus** : citations retrouvées dans les remarques du catalogue et au 041-1, pas sur les pages.
+
+### Contre-épreuves
+Trois, toutes détectées, puis annulées (`git diff` vide sur `src`) : Borg 60 en annoncé ; Talos F405 20A (« up to 20A ») en continu ; OddityRC F7 40A (« Maximum current: 40A ») en continu, vu seulement par le contrôle ajouté.
+
+### Limites
+- Le test lit les remarques, pas les pages : la plupart des ESC n'y citent pas leur courant. Une réserve oubliée ne se trouve qu'en relisant la page.
+- Texte des images et notices PDF non lu.
+
+### Résultats
+Suite complète, en neuf parties : 290 suites, 11 092 tests verts. Types et lint sans erreur. `expo-doctor` et export mobile non lancés : à la CI.
