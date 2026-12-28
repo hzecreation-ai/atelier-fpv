@@ -28,7 +28,7 @@ Les systèmes vidéo ne se mélangent pas (analogique, DJI, Avatar, Ascent, HDZe
 2. **Jamais deviné par l'appli.** Champ absent = « Donnée manquante » sur la fiche, « Non vérifié » dans le build. Jamais analogique par défaut.
 3. **Champ aussi sur un FC**, seulement si `roles_integres` contient `vtx`.
 4. **Deux pièces DJI vendues séparément ne donnent pas « ok »** : DJI a plusieurs générations, qui peuvent ne pas aller ensemble.
-5. **Systèmes différents : rouge**, « Bloquant probable ». Texte prudent (« sans doute »). Niveau rouge validé par le porteur, pilote, le 2026-12-28 (067) ; le cas des deux DJI séparés (point 4) reste à relire. Comme toute alerte, elle n'empêche jamais d'enregistrer.
+5. **Systèmes différents : rouge**, « Bloquant probable ». Texte prudent (« sans doute »). Niveau rouge validé par le porteur, pilote, le 2026-12-28 (067) ; le cas des deux DJI séparés (point 4) reste à relire. **2026-12-28 (069)** : deux DJI séparés non vérifié, vendus ensemble OK avec lunettes à vérifier, acceptés ; système absent : sans objet pour un pilote ; le code sera à comparer au 044c. Comme toute alerte, elle n'empêche jamais d'enregistrer.
 
 ## Champ `systeme_video` (044a)
 | Valeur | Fiche et formulaire, `cat.systeme_video.*` | Dans une phrase, `cal.systeme_video.*` |

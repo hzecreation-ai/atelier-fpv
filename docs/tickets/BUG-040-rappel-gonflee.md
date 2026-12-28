@@ -90,7 +90,7 @@ Tests écrits d'abord : 43 en échec avant la correction. Ensuite, suite complè
 - **Voyage sans rouvrir l'appli** : le premier rappel sonne à l'ancienne heure. Vers l'ouest, il peut y en avoir deux ce jour-là. Ouvrir l'appli corrige tout de suite.
 - **« Retirée » alors que la base ne se lit plus ensuite** : le rappel continue jusqu'à la prochaine mise à jour réussie, au lieu de s'arrêter après 7 jours. L'échec est dit comme au 052.
 - **Anciens rappels datés** : ils restent en place jusqu'à la première ouverture après la mise à jour de l'appli.
-- Un vol noté après coup, plus ancien que la charge, retire toujours la marque « chargée », donc le rappel (026, question au pilote).
+- Un vol noté après coup, plus ancien que la charge, retire toujours la marque « chargée », donc le rappel (026, question au pilote). Accepté par le porteur, pilote, le 2026-12-28 (069).
 
 ## Revue + QA (2026-12-28)
 **Verdict : VERT.** Rien de bloquant ni d'important. **Non vérifié sur appareil.**

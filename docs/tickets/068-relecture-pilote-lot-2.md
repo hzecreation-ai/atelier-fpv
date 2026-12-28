@@ -340,3 +340,4 @@ Soit **124 sans preuve**. C'est un maximum : sur les 71, 14 sont des CNHL, dont 
 ## Suites données aux écarts (chef de projet, 2026-12-28)
 - **Point 13** : l'appli est alignée sur ce que le porteur a accepté, rappel jusqu'à « Retirée », sans attendre le délai de stockage. Ticket BUG-040.
 - **Points 8 et 24, 17, 20 et 22** : écarts expliqués au porteur le 2026-12-28, compte des 124 batteries compris. Sa réponse, mot pour mot : « oui garde l'appli telle quelle sur les quatre écarts ». L'appli ne change pas ; portées du registre mises à jour. La ligne 92 passe de « à relire » à « relue en partie », la 65 de « en partie » à « relue » : 13 relues, 18 en partie, 32 sans objet, 32 à relire, 2 sources à ouvrir, total 97.
+- **Troisième et quatrième lots, et 43 textes du §6.6** : acceptés le 2026-12-28. Portées, écarts et reste à relire : `069-relecture-pilote-lots-3-et-4.md`, qui remplace le tri ci-dessus.
