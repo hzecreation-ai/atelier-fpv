@@ -15,7 +15,7 @@ const ID_ICI = 'ancien-id';
 const TABLEAU: Record<EtatBatterie, readonly EtatBatterie[]> = {
   bonne: ['bonne', 'a_surveiller', 'gonflee', 'retiree'],
   a_surveiller: ['a_surveiller', 'a_surveiller', 'gonflee', 'retiree'],
-  gonflee: ['gonflee', 'gonflee', 'gonflee', 'retiree'],
+  gonflee: ['gonflee', 'gonflee', 'gonflee', 'gonflee'],
   retiree: ['retiree', 'retiree', 'gonflee', 'retiree'],
 };
 const CAS = ETATS_BATTERIE.flatMap((ici) => ETATS_BATTERIE.map((fichier, i) => ({ ici, fichier, apres: TABLEAU[ici][i] })));
@@ -111,7 +111,7 @@ describe('deux batteries d’ici pour une seule du fichier', () => {
     ['a_surveiller', 'gonflee', 'gonflee', 'B-900'],
     ['gonflee', 'a_surveiller', 'gonflee', B.numero],
     ['bonne', 'a_surveiller', 'a_surveiller', 'B-900'],
-    // Aussi graves : « Gonflée » dit de ne pas recharger.
+    // « Gonflée » l'emporte : elle demande encore de ne pas recharger.
     ['retiree', 'gonflee', 'gonflee', 'B-900'],
     ['gonflee', 'retiree', 'gonflee', B.numero],
   ])('« %s » par l’identifiant, « %s » par le code : « %s »', async (parId, parCode, attendu, nomIci) => {
@@ -120,6 +120,14 @@ describe('deux batteries d’ici pour une seule du fichier', () => {
     expect(etats.gardes).toEqual([{ id: B.id, nom: B.numero, nomIci, ici: attendu, fichier: 'bonne' }]);
     expect([etats.gonfleesDisparues, pertes.batteries]).toEqual([[], []]);
   });
+
+  it.each([['retiree', 'gonflee', 'B-900'], ['gonflee', 'retiree', B.numero]])(
+    'BUG-041 : « %s » par l’identifiant, « %s » par le code, « Retirée » dans le fichier : « Gonflée »', async (parId, parCode, nomIci) => {
+      const { etats, apres } = await comparerPuisImporter(await deux(parId, parCode), avecEtat('retiree'));
+      expect(apres.batteries[0].etat).toBe('gonflee');
+      expect(etats.gardes).toEqual([{ id: B.id, nom: B.numero, nomIci, ici: 'gonflee', fichier: 'retiree' }]);
+    },
+  );
 
   it.each([[B.id, 'bonne', 'gonflee'], [ID_ICI, 'gonflee', 'bonne']])(
     'une illisible (%s), l’autre « Gonflée » : « Gonflée »', async (illisible, parId, parCode) => {
@@ -195,9 +203,9 @@ it.each<[string, (d: Donnees) => void]>([
   expect(apres).toEqual(await fichierSeul(analyse));
 });
 
-it('importer deux fois le même fichier : l’état reste gardé, avec un seul événement', async () => {
+it.each(['bonne', 'retiree'])('importer deux fois le même fichier (« %s ») : l’état reste gardé, avec un seul événement', async (fichier) => {
   const telephone = await creerTelephone(avecEtat('gonflee'));
-  const analyse = avecEtat('bonne');
+  const analyse = avecEtat(fichier);
   const premier = await importer(telephone, analyse);
   const nombre = (await vider(telephone.base)).evenementsBatteries.length;
   expect(await importer(telephone, analyse)).toEqual(premier);

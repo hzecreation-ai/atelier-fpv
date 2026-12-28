@@ -252,7 +252,7 @@ export const PART_HELICE_PETITE = 0.6;
 /**
  * Contrôle 8 : palier « non vérifié » entre l'OK et l'orange (PO, 2026-12-26, ticket 062) [P]. Le courant de banc est
  * souvent plus fort qu'en vol, et le C annoncé souvent optimiste : un petit écart ne se tranche ni dans un sens ni
- * dans l'autre. Les 80 % sont validés par le porteur, pilote, le 2026-12-28 (ticket 067) ; `helice_min_po` reste à relire.
+ * dans l'autre. Relus par le porteur, pilote, le 2026-12-28 : les 80 % (ticket 067) et `helice_min_po` (069, point 30).
  */
 export const PALIER_DECHARGE = {
   /** Part du courant des moteurs que la batterie doit annoncer, comprise ; en dessous : orange. */

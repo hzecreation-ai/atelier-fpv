@@ -7,8 +7,11 @@ import type { BatteriesEnPlace, DonneesPilote, LigneBrute } from '@/donnees/depo
 
 import { nomPropre } from './tri';
 
-/** Gonflée et Retirée sont aussi graves l'une que l'autre : entre les deux, l'état du fichier vaut. */
-const GRAVITE: Readonly<Record<EtatBatterie, number>> = { bonne: 0, a_surveiller: 1, gonflee: 2, retiree: 2 };
+/**
+ * Gonflée l'emporte sur Retirée, dans les deux sens (BUG-041) : « Retirée » arrête tout avertissement, alors
+ * qu'une gonflée demande encore de ne pas recharger.
+ */
+const GRAVITE: Readonly<Record<EtatBatterie, number>> = { bonne: 0, a_surveiller: 1, retiree: 2, gonflee: 3 };
 
 export interface LigneNommee {
   id: string;
@@ -47,10 +50,6 @@ export interface EtatsCompares {
 
 const lireEtat = (ligne: LigneBrute) => ETATS_BATTERIE.find((etat) => etat === ligne.etat);
 
-/** `a` l'emporte sur `b`. Gonflée passe devant Retirée : des deux, c'est elle qui demande de ne pas recharger. */
-const plusGrave = (a: EtatBatterie, b: EtatBatterie) =>
-  GRAVITE[a] > GRAVITE[b] || (GRAVITE[a] === GRAVITE[b] && a === 'gonflee');
-
 export const nommer = (table: 'batteries' | 'builds' | 'quads' | 'piecesPerso', ligne: LigneBrute): LigneNommee => ({
   id: String(ligne.id),
   nom: nomPropre(table, ligne),
@@ -85,7 +84,7 @@ export function comparerEtats(ici: readonly LigneBrute[], fichier: readonly Batt
     let pire: { etat: EtatBatterie; ligne: LigneBrute } | undefined;
     for (const ligne of memes) {
       const etat = lireEtat(ligne);
-      if (etat !== undefined && (pire === undefined || plusGrave(etat, pire.etat))) pire = { etat, ligne };
+      if (etat !== undefined && (pire === undefined || GRAVITE[etat] > GRAVITE[pire.etat])) pire = { etat, ligne };
     }
     const noms = { ...nommer('batteries', { ...batterie }), nomIci: nomPropre('batteries', pire?.ligne ?? memes[0]) };
     const fichier = batterie.etat;

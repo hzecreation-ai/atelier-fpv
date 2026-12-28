@@ -41,7 +41,7 @@ it('jamais gonflée : aucune question', async () => {
 it.each<[string, EtatBatterie[], EtatBatterie, EtatBatterie[]]>([
   ['gonflée puis retirée ici, vieux fichier où elle est bonne', ['gonflee', 'retiree'], 'bonne', []],
   ['gonflée puis retirée ici, retirée dans le fichier', ['gonflee', 'retiree'], 'retiree', []],
-  ['gonflée ici, retirée dans le fichier', ['gonflee'], 'retiree', []],
+  ['gonflée ici, retirée dans le fichier, donc encore gonflée (BUG-041), puis retirée', ['gonflee'], 'retiree', ['retiree']],
   ['gonflée dans le fichier sans son historique, puis retirée', [], 'gonflee', ['retiree']],
 ])('BUG-020 : %s : question', async (_cas, avant, importe, ensuite) => {
   expect(await questionApres(avant, importe, ensuite)).toBe('bat.etat.a_ete_gonflee');
@@ -88,10 +88,11 @@ describe('trace ajoutée à l’historique', () => {
     expect(await question(telephone)).toBe('bat.etat.a_ete_gonflee');
   });
 
-  it('« Gonflée » ici sans rien dans l’historique, « Retirée » dans le fichier : trace à la date de l’import', async () => {
+  // « Retirée » : état gardé (BUG-041) ; « Gonflée » : trace. Un seul événement dans les deux cas.
+  it.each(['retiree', 'gonflee'] as const)('« Gonflée » ici sans rien dans l’historique, « %s » dans le fichier : notée à la date de l’import', async (importe) => {
     const telephone = await telephoneGonfle('gonflee');
     await telephone.base.executer("DELETE FROM evenement_batterie WHERE id = 'g'", []);
-    expect(await importer(telephone, fichier('retiree'))).toMatchObject({ infosGardees: true });
+    expect(await importer(telephone, fichier(importe))).toMatchObject({ infosGardees: true });
     expect(await historique(telephone)).toEqual([['gonflee', MAINTENANT]]);
   });
 

@@ -6,10 +6,13 @@ import { creerBaseSql, type MoteurSql } from '@/donnees/base';
 import { creerDepots } from '@/donnees/depots';
 import { type LigneBrute, NOMS_TABLES, type NomTable } from '@/donnees/depots/sauvegarde';
 import { appliquerMigrations } from '@/donnees/migrations';
+import { i18n } from '@/i18n';
 import { comparerSauvegarde } from '@/sauvegarde/comparaison';
+import { lignesApres, lignesAvant } from '@/ui/sauvegarde/etatsBatteries';
 
 import { creerMoteurSqlJs } from '../baseSqlJs';
 import { creerTelephone, type Donnees, importer, lireFichier, renommerBatterie, retirerBatterie, vider } from '../jeux/sauvegardes';
+import { enEspacesSimples } from '../jeux/textes';
 import reference from './reference-v1.json';
 
 const ETATS = ['bonne', 'a_surveiller', 'gonflee', 'retiree'];
@@ -108,6 +111,9 @@ function pertesReelles(avant: Donnees, apres: Donnees) {
   return { ...nommees, cycles: cycles.length, autres };
 }
 
+/** Du moins au plus prudent ; un état illisible n'y est pas. */
+const PRUDENCE = ['bonne', 'a_surveiller', 'retiree', 'gonflee'];
+
 it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moins prudent, et pertes annoncées = pertes réelles', async () => {
   const h = creerHasard(31);
   const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0, traces: 0 };
@@ -128,7 +134,7 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
       const apres = await vider(telephone.base);
       expect(etats).toEqual(comparaison.etats);
 
-      // Sécurité : une gonflée d'ici reste gonflée, ou retirée si le fichier le dit, ou est signalée disparue.
+      // Sécurité : une gonflée d'ici reste gonflée, quel que soit le fichier (BUG-041), ou est signalée disparue.
       const disparues: string[] = [];
       const illisiblesDisparues: string[] = [];
       for (const ici of avant.batteries) {
@@ -136,7 +142,7 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
         if (ici.etat === 'gonflee' && memes.length === 0) disparues.push(String(ici.id));
         if (!ETATS.includes(String(ici.etat)) && memes.length === 0) illisiblesDisparues.push(String(ici.id));
         for (const b of memes) {
-          expect(ETATS.indexOf(String(b.etat))).toBeGreaterThanOrEqual(Math.min(ETATS.indexOf(String(ici.etat)), 2));
+          expect(PRUDENCE.indexOf(String(b.etat))).toBeGreaterThanOrEqual(PRUDENCE.indexOf(String(ici.etat)));
           if (ici.id !== b.id) vus.parCode += 1;
         }
       }
@@ -207,11 +213,15 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
 const gonflee = (d: Donnees) => void (d.batteries[0].etat = 'gonflee');
 const bonnes = (d: Donnees) => void d.batteries.forEach((b) => (b.etat = 'bonne'));
 
-it('retirée d’après un premier fichier, puis fichier « Bonne » : elle ne redevient pas « Bonne »', async () => {
-  const telephone = await creerTelephone(lireFichier(gonflee));
-  await importer(telephone, lireFichier((d) => void (d.batteries[0].etat = 'retiree')));
-  await importer(telephone, lireFichier(bonnes));
-  expect((await vider(telephone.base)).batteries[0].etat).toBe('retiree');
+it.each<[string, (d: Donnees) => void, string]>([
+  ['bonne', bonnes, 'retiree'],
+  ['gonflée (BUG-041)', gonflee, 'gonflee'],
+])('%s ici, fichier « Retirée », puis fichier « Bonne » : elle ne redevient pas « Bonne »', async (_cas, depart, attendu) => {
+  const telephone = await creerTelephone(lireFichier(depart));
+  for (const suivant of [(d: Donnees) => void (d.batteries[0].etat = 'retiree'), bonnes]) {
+    await importer(telephone, lireFichier(suivant));
+    expect((await vider(telephone.base)).batteries[0].etat).toBe(attendu);
+  }
 });
 
 it.each<[string, (d: Donnees) => void]>([
@@ -256,4 +266,88 @@ it('panne à chaque étape d’un import qui garde un état : base identique à 
   // Au moins la lecture, 12 effacements et une insertion par ligne.
   expect(pannes).toBeGreaterThan(13 + NOMS_TABLES.reduce((total, t) => total + reference.donnees[t].length, 0) - 1);
   expect((await vider(base)).batteries[0].etat).toBe('gonflee');
+});
+
+describe('BUG-041, revue : tous les états, avec les phrases affichées avant et après', () => {
+  const NOMS: Record<string, string> = { bonne: 'Bonne', a_surveiller: 'À surveiller', retiree: 'Retirée', gonflee: 'Gonflée' };
+  const ICI = [...ETATS, 'illisible'];
+  const lire = (lignes: readonly { texte: string }[]) => lignes.map(({ texte }) => enEspacesSimples(texte));
+
+  /** Phrases attendues, réécrites d'après les fiches 031 et BUG-041. `pire` : `null` si aucun état d'ici ne se lit. */
+  function phrases(pire: string | null, fichier: string, ici: string, apres: string): [string[], string[]] {
+    const f = NOMS[fichier];
+    if (fichier === 'gonflee') {
+      return pire === 'gonflee' ? [[], []] : [
+        [`Batterie ${ici} : gonflée dans le fichier. Elle sera notée « Gonflée » après l'import. Ne la recharge pas.`],
+        [`Batterie ${apres} : notée « Gonflée », comme dans le fichier. Ne la recharge pas.`],
+      ];
+    }
+    if (pire === null) {
+      return [
+        [`Batterie ${ici} : l'appli n'arrive pas à lire son état ici. Après l'import, elle sera notée « ${f} », comme dans le fichier. Vérifie-la avant de la recharger.`],
+        [`Batterie ${apres} : notée « ${f} », comme dans le fichier, car l'appli n'arrivait pas à lire son état d'avant. Vérifie-la avant de la recharger.`],
+      ];
+    }
+    if (PRUDENCE.indexOf(pire) <= PRUDENCE.indexOf(fichier)) return [[], []];
+    if (pire === 'gonflee') {
+      return [
+        [`Batterie ${ici} : gonflée ici, mais « ${f} » dans le fichier. Elle restera « Gonflée » après l'import. Ne la recharge pas.`],
+        [`Batterie ${apres} : laissée « Gonflée », alors que le fichier la dit « ${f} ». Ne la recharge pas.`],
+      ];
+    }
+    const p = NOMS[pire];
+    return [
+      [`Batterie ${ici} : « ${p} » ici, mais « ${f} » dans le fichier. Elle restera « ${p} » après l'import.`],
+      [`Batterie ${apres} : laissée « ${p} », alors que le fichier la dit « ${f} ». Vérifie que c'est toujours juste.`],
+    ];
+  }
+
+  /** `parId` et `parCode` : états d'ici des batteries B-01 (même identifiant) et B-02 (même code), `null` si absente. Fichier : B-03. */
+  async function verifier(parId: string | null, parCode: string | null, fichier: string, inverse: boolean) {
+    const ici = [{ numero: 'B-01', etat: parId }, { numero: 'B-02', etat: parCode }].filter(({ etat }) => etat !== null);
+    const telephone = await creerTelephone(lireFichier((d) => {
+      const [modele] = d.batteries;
+      retirerBatterie(d, B.id);
+      const deux = [
+        { ...modele, id: B.id, code: 'HJKLMNP2', numero: 'B-01', etat: 'bonne' },
+        { ...modele, id: 'autre-id', code: B.code, numero: 'B-02', etat: 'bonne' },
+      ].filter(({ numero }) => ici.some((b) => b.numero === numero));
+      d.batteries.push(...(inverse ? deux.reverse() : deux));
+    }));
+    await telephone.base.executerScript('PRAGMA ignore_check_constraints = ON');
+    for (const { numero, etat } of ici) await telephone.base.executer('UPDATE batterie SET etat = ? WHERE numero = ?', [etat, numero]);
+    await telephone.base.executerScript('PRAGMA ignore_check_constraints = OFF');
+    const analyse = lireFichier((d) => void Object.assign(d.batteries[0], { etat: fichier, numero: 'B-03' }));
+
+    // À gravité égale, celle qui a le même identifiant : son historique est celui du fichier.
+    const lisibles = ici.filter(({ etat }) => etat !== 'illisible');
+    const rang = Math.max(...lisibles.map(({ etat }) => PRUDENCE.indexOf(etat!)));
+    const pire = lisibles.find(({ etat }) => PRUDENCE.indexOf(etat!) === rang);
+    const [avant, apres] = phrases(pire?.etat ?? null, fichier, (pire ?? ici[0]).numero, 'B-03');
+
+    const comparaison = comparerSauvegarde(await telephone.depots.sauvegarde.lireTout(), analyse);
+    if (comparaison.situation === 'base_illisible') throw new Error('base illisible');
+    const { etats } = await importer(telephone, analyse);
+    const enBase = async () => {
+      const { batteries, evenementsBatteries } = await vider(telephone.base);
+      return { etat: batteries.find(({ id }) => id === B.id)?.etat, evenements: evenementsBatteries.length };
+    };
+    const premier = await enBase();
+    expect({ avant: lire(lignesAvant(comparaison.etats, i18n.t)), apres: lire(lignesApres(etats!, i18n.t).presentes), etat: premier.etat }).toEqual({
+      avant, apres, etat: PRUDENCE[Math.max(rang, PRUDENCE.indexOf(fichier))],
+    });
+    await importer(telephone, analyse);
+    expect(await enBase()).toEqual(premier);
+  }
+
+  it.each(ETATS)('fichier « %s », une batterie d’ici, par l’identifiant ou par le code', async (fichier) => {
+    for (const etat of ICI) {
+      await verifier(etat, null, fichier, false);
+      await verifier(null, etat, fichier, false);
+    }
+  });
+
+  it.each(ETATS)('fichier « %s », deux batteries d’ici, dans les deux ordres d’enregistrement', async (fichier) => {
+    for (const parId of ICI) for (const parCode of ICI) for (const inverse of [false, true]) await verifier(parId, parCode, fichier, inverse);
+  }, 60_000);
 });

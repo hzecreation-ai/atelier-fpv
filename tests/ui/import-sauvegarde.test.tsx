@@ -594,15 +594,16 @@ describe('sauvegarder d’abord', () => {
 
 describe('états de batterie', () => {
   const nom = B.numero;
-  it('gonflée ici, « Bonne » dans le fichier : dite avant, gardée en base, dite après, avec une nouvelle sauvegarde', async () => {
+  // « Retirée » : BUG-041.
+  it.each(['bonne', 'retiree'] as const)('gonflée ici, « %s » dans le fichier : dite avant, gardée en base, dite après, avec une nouvelle sauvegarde', async (fichier) => {
     await telephoneRempli(mettreEtat('gonflee'));
-    choisira(avecEtat('bonne'));
+    choisira(avecEtat(fichier));
     await choisirFichier();
     expect(await titre(imp.etats_titre)).toBeTruthy();
-    expect(screen.getByText(remplir(imp.etat_gonflee, { nom, etat: bat.etat.bonne }))).toBeTruthy();
+    expect(screen.getByText(remplir(imp.etat_gonflee, { nom, etat: bat.etat[fichier] }))).toBeTruthy();
     await appuyer(imp.bouton);
     await titre(apres.titre);
-    expect(screen.getByText(remplir(apres.etat_gonflee, { nom, etat: bat.etat.bonne }))).toBeTruthy();
+    expect(screen.getByText(remplir(apres.etat_gonflee, { nom, etat: bat.etat[fichier] }))).toBeTruthy();
     expect(screen.getByText(apres.refaire)).toBeTruthy();
     expect(await etatEnBase()).toBe('gonflee');
     expect(await donnees.depots.reglages.lire('derniere_sauvegarde')).toBeNull();
@@ -646,7 +647,7 @@ describe('états de batterie', () => {
     expect(await screen.findByText(remplir(apres.etat_autre, { ...etats, avant: bat.etat.retiree }))).toBeTruthy();
   });
 
-  it.each(['bonne', 'abime'])('gonflée dans le fichier, « %s » ici : jamais « à vérifier », pas de nouvelle sauvegarde demandée', async (ici) => {
+  it.each(['bonne', 'retiree', 'abime'])('gonflée dans le fichier, « %s » ici : jamais « à vérifier », pas de nouvelle sauvegarde demandée', async (ici) => {
     await telephoneRempli(mettreEtat(ici));
     choisira(avecEtat('gonflee'));
     await choisirFichier();
@@ -696,6 +697,8 @@ describe('anciens rappels (052)', () => {
     ['retirée ici, à surveiller dans le fichier', [mettreEtat('retiree')], avecEtat('a_surveiller'), 'retiree'],
     ['bonne ici, gonflée dans le fichier', [mettreEtat('bonne')], avecEtat('gonflee'), 'gonflee'],
     ['bonne ici, retirée dans le fichier', [mettreEtat('bonne')], avecEtat('retiree'), 'retiree'],
+    ['gonflée ici, retirée dans le fichier (BUG-041)', [mettreEtat('gonflee')], avecEtat('retiree'), 'gonflee'],
+    ['retirée ici, gonflée dans le fichier', [mettreEtat('retiree')], avecEtat('gonflee'), 'gonflee'],
     ['bonne des deux côtés', [mettreEtat('bonne')], avecEtat('bonne'), 'bonne'],
     ['même QR, autre identifiant ici, gonflée', [`UPDATE batterie SET etat = 'gonflee' WHERE id = '${B.id}'`], avecEtat('bonne', (d) => {
       const [{ id }] = d.batteries;

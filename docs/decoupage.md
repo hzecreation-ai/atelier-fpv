@@ -311,6 +311,10 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : un rappel par jour à 18 h, dès le premier soir et sans fin, jusqu'à « Retirée ».
 - US : BAT-5. Dépend de : 010, 027, 052. Fiche : `docs/tickets/BUG-040-rappel-gonflee.md`.
 
+**BUG-041 — À l'import, une gonflée devient « Retirée » sans annonce** (S) — Écran : non (textes inchangés) — **revue + QA verte** (2026-12-28), non vérifié sur appareil
+- But : Gonflée l'emporte sur Retirée, dans les deux sens, et l'import le dit.
+- US : SAV-2. Dépend de : 031b, BUG-040. Fiche : `docs/tickets/BUG-041-import-gonflee-retiree.md`.
+
 **067 — Relecture par le porteur, pilote : premier lot de 12 points** (S) — Écran : non (niveau et plage du contrôle KV en 7 pouces) — **fusionné** (2026-12-28)
 - But : noter ce que le porteur a relu, et rien de plus ; repère KV des 7 pouces en 6S à 1 500 / 1 800 (D38).
 - US : CAL-5. Dépend de : 041-14, 041-15. Fiche : `docs/tickets/067-relecture-pilote-lot-1.md`. Second lot : 068.
