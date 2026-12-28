@@ -10,6 +10,7 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
+| `fix/072-courants-up-to` | 072 : 5 ESC iFlight « Max. Continuous Current » en courant annoncé, règle « up to » écrite | revue + QA ; 26 ESC pas relus et trois HAKRC à trancher, `072-courants-up-to.md` |
 
 ## Essais sur le Galaxy S25 Ultra
 APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).

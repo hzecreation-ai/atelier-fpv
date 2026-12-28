@@ -109,6 +109,11 @@ Pas de prix : il est saisi par le pilote (D15).
     - elle cite un total (« total », « 4 en tout ») ou un autre chiffre par sortie, sauf un total égal à quatre fois un chiffre écrit « par moteur » : il le confirme (« 55A * 4 » et « 220A across all channels », chef de projet, 2026-12-27) ;
     - le courant continu est limité dans le temps (« for 10 seconds », « can reach 30 seconds »), même si seul le descriptif le dit ;
     - « par moteur » n'est pas écrit et le chiffre sort de 30 à 80 A, ou dépasse 8 A par gramme de carte.
+  - **« Up to », « max » ou « jusqu'à »** (chef de projet, 2026-12-28, ticket 072) [P], ESC seul ou intégré :
+    - dans la phrase même qui dit « continu » (« Max. Continuous Current: 60A », « continuous current of up to 20A ») : pas une garantie, courant annoncé ;
+    - dans une autre phrase, avec **le même chiffre**, alors que la fiche technique dit « continu » sans réserve : pas une contradiction, continu gardé. Noter la phrase dans la fiche du ticket ;
+    - un chiffre plus bas ailleurs sur la page, pour la même version : contradiction, courant annoncé ;
+    - page qu'on ne peut pas relire : courant inchangé, pièce listée « pas relue » dans la fiche.
   - Ne jamais diviser un total par quatre soi-même.
   - Courant absent pour l'une de ces raisons : code `courant_esc_ambigu`, texte de la page cité dans la remarque, et chiffre dans `courant_annonce_a`.
 - **Courant annoncé** (`courant_annonce_a`, ticket 066) [P] : ESC seul ou intégré, quand `courant_continu_a` est absent. Le chiffre **le plus haut** de la page, hors pointe. Il ne sert qu'à alerter, jamais à dire « ok », et la fiche de la pièce ne l'affiche pas.
