@@ -141,8 +141,8 @@ it('catalogue : jamais « ok », rouge et orange identiques au même courant, co
 });
 
 describe('données', () => {
-  it('46 pièces avec un courant annoncé : 7 ESC et 39 cartes, toutes sans courant continu et avec la réserve', () => {
-    expect([ANNONCES.filter((p) => p.categorie === 'esc').length, ANNONCES.filter((p) => p.categorie === 'fc').length]).toEqual([7, 39]);
+  it('51 pièces avec un courant annoncé : 12 ESC (5 du 072) et 39 cartes, toutes sans courant continu et avec la réserve', () => {
+    expect([ANNONCES.filter((p) => p.categorie === 'esc').length, ANNONCES.filter((p) => p.categorie === 'fc').length]).toEqual([12, 39]);
     for (const { id, caracteristiques, source } of ANNONCES) {
       expect([id, caracteristiques.courant_continu_a, source.reserves?.includes('courant_esc_ambigu')]).toEqual([id, undefined, true]);
     }

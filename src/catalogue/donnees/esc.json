@@ -1,5 +1,5 @@
 {
-  "versionCatalogue": "2026.12.30",
+  "versionCatalogue": "2026.12.31",
   "pieces": [
     {
       "id": "esc-speedybee-bls-55a-30x30",
@@ -326,7 +326,7 @@
       "classes": ["5po", "3.5po"],
       "poids_g": 15.3,
       "caracteristiques": {
-        "courant_continu_a": 55,
+        "courant_annonce_a": 55,
         "s_min": 2,
         "s_max": 6,
         "entraxe_mm": [20, 20]
@@ -334,6 +334,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/BLITZ-E55R-4-IN-1-ESC-Pro2043",
+        "remarque": "Courant de l’ESC : « Max. Continuous Current: 55A » ; « max » dans la phrase qui dit « continu » : annoncé, non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -383,7 +385,7 @@
       "classes": ["5po"],
       "poids_g": 15.5,
       "caracteristiques": {
-        "courant_continu_a": 60,
+        "courant_annonce_a": 60,
         "s_min": 4,
         "s_max": 6,
         "entraxe_mm": [30.5, 30.5]
@@ -391,7 +393,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-60-ESC-Pro3803",
-        "remarque": "Poids annoncé à ± 1 g.",
+        "remarque": "Poids annoncé à ± 1 g. Courant de l’ESC : « Max. Continuous Current: 60A » ; « max » dans la phrase qui dit « continu » : annoncé, non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -403,7 +406,7 @@
       "classes": ["5po", "3.5po"],
       "poids_g": 14.1,
       "caracteristiques": {
-        "courant_continu_a": 60,
+        "courant_annonce_a": 60,
         "s_min": 4,
         "s_max": 8,
         "entraxe_mm": [20, 20]
@@ -411,7 +414,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-60RS-ESC-Pro2290",
-        "remarque": "Poids annoncé à ± 1 g.",
+        "remarque": "Poids annoncé à ± 1 g. Courant de l’ESC : « Max. Continuous Current: 60A » ; « max » dans la phrase qui dit « continu » : annoncé, non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -423,7 +427,7 @@
       "classes": ["5po", "3.5po"],
       "poids_g": 13.8,
       "caracteristiques": {
-        "courant_continu_a": 60,
+        "courant_annonce_a": 60,
         "s_min": 2,
         "s_max": 8,
         "entraxe_mm": [20, 20]
@@ -431,7 +435,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-Mini-60-ESC-Pro2322",
-        "remarque": "Poids annoncé à ± 1 g.",
+        "remarque": "Poids annoncé à ± 1 g. Courant de l’ESC : « Max. Continuous Current: 60A » ; « max » dans la phrase qui dit « continu » : annoncé, non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
@@ -1004,7 +1009,7 @@
       "classes": ["5po", "3.5po"],
       "poids_g": 14.5,
       "caracteristiques": {
-        "courant_continu_a": 60,
+        "courant_annonce_a": 60,
         "s_min": 4,
         "s_max": 8,
         "entraxe_mm": [20, 20]
@@ -1012,7 +1017,8 @@
       "source": {
         "type": "fabricant",
         "url": "https://shop.iflight.com/Borg-60RS-ESC-Pro2269",
-        "remarque": "Poids annoncé à ± 1 g. L'adresse de la page dit « 60RS », son titre « 60R ».",
+        "remarque": "Poids annoncé à ± 1 g. L'adresse de la page dit « 60RS », son titre « 60R ». Courant de l’ESC : « Max. Continuous Current: 60A » ; « max » dans la phrase qui dit « continu » : annoncé, non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-25"
       }
     },
