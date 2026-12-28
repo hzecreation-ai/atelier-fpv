@@ -220,7 +220,7 @@ Durée de `revue-robustesse` : environ 20 s. Nom du fichier : à rejouer dans pl
 |---|---|
 | `src/catalogue/verification.test.ts` | complété : chaque nouvelle borne des deux côtés, 12S réservé aux ESC et aux FC |
 | `src/ui/pieces/saisie.test.ts` | complété : le formulaire avertit au-delà de ces bornes, sans bloquer |
-| `src/domaine/compatibilite/electrique.test.ts` | complété : repère 7 pouces en 6S, limites de diamètre et de KV ; ESC et FC 4-12S avec une 6S |
+| `src/domaine/compatibilite/electrique.test.ts` | complété : repère 7 pouces en 6S, limites de diamètre et de KV (1 500 / 1 800 depuis le 067, seule exception à la règle des + 25 %) ; ESC et FC 4-12S avec une 6S |
 
 ### Type de batterie dans les calculs (041-14b)
 | Fichier | Ce qui est vérifié |
@@ -468,10 +468,17 @@ Champ vérifié aussi dans les tests du catalogue, de la correction, de la sauve
 
 Le montage du test du domaine change d'hélice à chaque couple batterie et moteur. Toutes les hélices ont été passées une fois par script : résultat dans la fiche du 065.
 
+### Repère KV du 7 pouces relevé (ticket 067)
+| Fichier | Ce qui est vérifié |
+|---|---|
+| `tests/i18n/textes-compatibilite.test.ts` | complété : phrases à 1 500, 1 501, 1 800 et 1 801 KV ; la plage affichée est 980–1 500 KV |
+
+Tests adaptés : `electrique.test.ts` et `pieces-7-pouces-041-15.test.ts`, voir leurs lignes.
+
 ### Châssis, hélices et moteurs 7 pouces (ticket 041-15)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/pieces-7-pouces-041-15.test.ts` | 68 pièces : valeurs publiées et rien de plus, réserves, neuf essais T-Motor (tous les points) ; hélices de 7,5 et 8 pouces jamais « ok » en ESC et décharge ; « ok » en hélice, entraxes, ESC et décharge comparés à des règles réécrites à part ; moteurs signalés par le repère KV ; trois quads complets, poids calculés à la main |
+| `tests/domaine/pieces-7-pouces-041-15.test.ts` | 68 pièces : valeurs publiées et rien de plus, réserves, neuf essais T-Motor (tous les points) ; hélices de 7,5 et 8 pouces jamais « ok » en ESC et décharge ; « ok » en hélice, entraxes, ESC et décharge comparés à des règles réécrites à part ; moteurs signalés par le repère KV (067 : 25 « ok », 4 orange, 1 rouge) ; trois quads complets, poids calculés à la main |
 | `src/catalogue/verification.test.ts` | complété : rendement jusqu'à 8 g/W pour une hélice de 7 pouces, à 40 % des gaz au plus |
 | `tests/ui/catalogue.test.tsx` | complété : filtre 7 pouces sur les châssis, les hélices et les moteurs du vrai catalogue |
 | `tests/domaine/compatibilite-catalogue.test.ts` | 045 : FC H743 Pro, maximum de S ambigu, tension jamais « ok » |

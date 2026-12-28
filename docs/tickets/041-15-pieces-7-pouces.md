@@ -240,4 +240,4 @@ Types et lint sans erreur. Catalogue : 4 suites, 299 tests. Domaine : 78 suites,
 ### Décision après la revue (chef de projet, sur délégation du porteur, 2026-12-27)
 - **SE 2807** : les deux points d'essai de la page sont saisis (7x3.5x3, 23,7 V : 892 g à 9 A à mi-gaz, 2 540 g à 42,2 A). L'arrondi à 10 g ne change rien aux contrôles ; sans l'essai, l'ESC et la décharge disaient « ok » trop facilement avec une hélice à grand pas.
 - **MOZ7 V2** à 8 pouces et limite de 8 g/W : acceptés.
-- **Repère KV (D36)** : inchangé, question posée au porteur.
+- **Repère KV (D36)** : inchangé, question posée au porteur. **Réponse le 2026-12-28 (D38, 067)** : proposition acceptée, 1 500 / 1 800. 25 moteurs « ok », 4 orange, 1 rouge ; le quad « Sans essai » (EM2807 1350KV) n'a plus d'alerte KV.
