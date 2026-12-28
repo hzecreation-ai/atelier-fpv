@@ -43,7 +43,7 @@ Une limite acceptée n'est pas une valeur vérifiée : le porteur sait que l'app
 | S1 | 76 | **règle nouvelle** : moteur de whoop sans essai, plus de OK mais « non vérifié » au-dessus de la plus petite taille annoncée. Codée au 071. **Elle ne couvre pas l'exemple à + 42 % qui la motivait** : à lui dire, voir la fiche 071 |
 | S2 | 46 | temps de vol calculés par le poids en 2 et 2,5 pouces, sur les deux exemples ; **aucun vol mesuré ne les confirme** |
 | S3 | 90 | trois batteries gardées LiHV quand leur page parle aussi de 4,2 V |
-| A1 à A53 | — | les 53 textes des cinq premiers groupes de la liste plus bas : ESC, batterie, tension, KV, hélices et châssis |
+| A1 à A53 | — | les 53 textes de cinq groupes de la liste plus bas : ESC, batterie, tension, KV, hélices et châssis (pas « Temps de vol et poussée », placé entre les deux derniers) |
 | B1 à B107 | — | **pas relus** : repliés et facultatifs, rien ne dit qu'il les a ouverts |
 
 Comparé par script le 2026-12-28 : les 160 textes de la page sont ceux de la liste et de `fr.json`, aux noms de valeurs près ; S1 à S3 y sont mot pour mot, sauf la proposition de S1, qui n'en retient qu'une des deux.

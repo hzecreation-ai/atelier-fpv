@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non (textes existants) — US : CAL-5
 - Dépend de : 070 (S1), BUG-023, BUG-039. Branche : `feature/071-whoop-helice-plus-grande`
-- Statut : **en revue** (2026-12-28) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-28) — **Non vérifié sur appareil**
 
 ## Décision du porteur, pilote (2026-12-28)
 Il a vu la page des points S1 à S3 et répondu « Tout me va ». Proposition de S1 : « ne plus dire OK, mais « non vérifié », au-dessus de la plus petite taille annoncée ». Le relecteur est le porteur du projet : ce n'est pas une relecture indépendante. Portée complète de sa réponse : fiche 070, « Suite ».
@@ -26,7 +26,7 @@ Inchangés : orange et rouge, essai utilisable, moteur annoncé seulement à par
 - **Palier de la décharge (062)** : de 80 à 100 %, une hélice de 2 pouces garde « non vérifié ». Appliquer la règle au palier aurait changé 169 montages du catalogue en orange : une alerte de plus, que le porteur n'a pas acceptée.
 
 ### Textes : aucun nouveau
-`cal.esc.non_verifie_helice` et `cal.decharge.non_verifie_helice`, acceptés le même jour (A11, A19). Vrais ici : l'hélice « demande peut-être plus de courant que celle qui a servi à mesurer ton moteur ». Les textes « grande » seraient faux : une 40 mm est prévue pour un moteur annoncé en 65 et 75 mm. Leur conseil « prévois un ESC avec plus de marge » reste juste, mais **aucun ESC ne ramène le OK** dans ce cas : seul un essai le peut.
+`cal.esc.non_verifie_helice` et `cal.decharge.non_verifie_helice`, acceptés le même jour (A11, A19). Vrais ici : l'hélice « demande peut-être plus de courant que celle qui a servi à mesurer ton moteur ». Les textes « grande » seraient faux : une 40 mm est prévue pour un moteur annoncé en 65 et 75 mm. Leur conseil « prévois un ESC avec plus de marge » reste juste, mais **aucun ESC ni aucune batterie ne ramène le OK** dans ce cas : seul un essai le peut, et le pilote ne peut pas en saisir un dans l'appli.
 
 ## À dire au porteur : le pire exemple de S1 n'est pas couvert
 Vérifié en exécutant le code. S1 citait un moteur de 75 mm : 3,1 A en 1,4 pouce, 4,4 A en 1,57, soit + 42 %. Or 1,57 pouce **est** la taille annoncée de ce moteur.
@@ -39,7 +39,7 @@ Vérifié en exécutant le code. S1 citait un moteur de 75 mm : 3,1 A en 1,4 pou
 | 65 mm (+ 20 % au plus) | 4,56 A | 1,4 | 5,5 A et 19 A | 5,46 A et 21,8 A | OK | non vérifié |
 
 - Sur les 9 paires d'essais du relevé R4 (fiche 070), 7 sont couvertes. Les 2 autres sont celles du M1002, annoncé 75 mm seul : + 42 et + 19 %.
-- Le M1002 lui-même a des essais : l'appli lit le bon courant. Le risque concerne un moteur sans essai dont la fiche viendrait d'une hélice plus petite que 40 mm. Au catalogue, 7 moteurs gardent ainsi un OK avec les 15 hélices de 1,57 et 1,6 pouce, et l'hélice de leur fiche n'est pas connue.
+- Le M1002 lui-même a des essais : l'appli lit le bon courant. Le risque concerne un moteur sans essai dont la fiche viendrait d'une hélice plus petite que 40 mm. Au catalogue, 7 moteurs gardent ainsi un OK avec les 15 hélices de 1,57 et 1,6 pouce, et le catalogue ne note pas l'hélice de leur fiche. **Précisé en revue** : 6 au plus sont exposés, dont 2 sans aucun indice, voir « Revue + QA ».
 - La règle n'est pas étendue : le porteur n'a pas accepté plus. S'il veut couvrir ce cas, il faudrait par exemple ne jamais dire OK sans essai en whoop, ou ajouter une marge.
 
 ## Avant et après, tout le catalogue
@@ -83,3 +83,44 @@ Sur le téléphone, builds en 1S avec un moteur iFlight XING Nano 0803 22000KV, 
 - Jest, `--maxWorkers=1` : domaine, catalogue et alertes à l'écran, 99 suites, 5 455 tests verts ; outillage et textes, 20 suites, 1 100 verts ; écrans des builds, 12 suites, 254 verts (quelques suites comptées deux fois). Types et lint sans erreur.
 - Contre-épreuves : six erreurs mises exprès, six échecs, annulées : plus grande taille au lieu de la plus petite ; limite exclue ; 0,8 mm de tolérance en 65 mm ; diamètre inconnu accepté ; règle appliquée au palier ; règle oubliée.
 - **Non vérifié sur appareil.** Suite complète, `expo-doctor` et export non lancés, sur consigne. Pages des fabricants non rouvertes.
+
+## Revue + QA (2026-12-28)
+**Verdict : vert.** La règle codée est celle acceptée, ni plus ni moins. **Non vérifié sur appareil.**
+
+**Bloquant** : aucun. **Important** : aucun.
+
+**Mineur, corrigé en revue**
+- Fiche 070 : A1 à A53 ne sont pas les « cinq premiers groupes » de la liste ; « Temps de vol et poussée », pas relu, est placé avant « Hélices et châssis ». Comparé à la page : 53 textes A dans les cinq groupes nommés, 107 B dans les huit autres.
+- Cette fiche : le conseil sur la batterie ne ramène pas non plus le OK.
+- Aucun test ne montrait ce cas à l'écran : ajouté dans `tests/ui/helice-trop-grande.test.tsx`.
+
+### Exemple non couvert : combien de moteurs
+7 moteurs sans essai gardent un OK à 1,57 et 1,6 pouce. Le catalogue ne note l'hélice de la fiche pour aucun des 9. Pages rouvertes en revue, texte seulement :
+
+| Moteurs | Ce que dit la page | Exposé à une hélice plus petite que 40 mm |
+|---|---|---|
+| VCI 0802 Pro 25666KV | 7,24 A au plus ; 6,7 A avec la GF 1610-2, 7,2 A avec la GF 1614-3, deux hélices de 40 mm | **non** |
+| 4 GEPRC SpeedX2 | annoncés de 1,6 à 2 pouces, hélice d'essai non écrite | peu probable, pas prouvé |
+| 2 iFlight XING 1002 | hélice non écrite dans le texte, essais en image | **pas exclu, aucun indice** |
+
+- Donc 6 exposés au plus. À lire par une personne : l'image des essais du XING 1002.
+- S'y ajoutent 11 moteurs annoncés 75 mm (8 seuls, 3 avec 2 pouces), sans courant au catalogue : aucun OK aujourd'hui, même limite si le pilote saisit leur courant.
+- Le pas reste ignoré sans essai (R5, accepté) : le 7,24 A du VCI vient d'hélices au pas de 1 et 1,4 ; une 1635-3, au pas de 3,5, demande sans doute plus.
+
+### Vérifié
+- **Bornes**, ancien et nouveau code : 31 mm, 1,221 et 1,2211 ; 1,6 et 1,6001 ; 65 et 75 mm, 75 mm et 2 pouces, trois tailles dans le désordre ; limites hautes 1,4, 1,8 et 2,1 inchangées. Moteur du pilote sans taille, deux batteries, hélice 3D : inchangés. Essai 3D seul avec une hélice classique : compté sans essai, donc « non vérifié ».
+- **Alertes** : rouge et orange identiques. Moteur 75 mm et 2 pouces, hélice de 2 pouces, 20 A demandés : 15,9 A orange ; 16 à 19,9 A « non vérifié », `proche` ; 20 A et plus « non vérifié », `non_verifie_helice`. Cohérent : plus de batterie ne donne jamais un niveau pire, seule la raison change. Sans l'exception du palier, 169 montages passeraient bien à l'orange.
+- **Textes** : aucun changé. A11 et A19 sont vrais ici, conseil compris : « peut-être » couvre l'hélice de mesure inconnue.
+- **Avant et après, refait par un script à part** (46 s) : les 9 moteurs en entier, un cas sur 3 des autres whoops et un sur 23 du reste, soit 5 736 728 comparaisons. Mêmes comptes : ESC 42 321 → 29 357, décharge 10 622 → 7 024, couples 446 → 305, 38 hélices. Aucun changement hors de la règle.
+- **Tests modifiés** : seules les attentes des whoops sans essai changent.
+- **Registre**, compté par script : 38 + 24 + 33 + 2 = 97. Les 160 textes de la fiche 070 sont identiques à `fr.json`.
+
+### Contre-épreuves
+Douze, toutes détectées, puis annulées (`git diff` vide sur `src`) : 65 mm à 1,22 et 1,23 ; 75 mm à 1,59 et 1,61 ; limite ajoutée au 2 pouces ; plus grande taille ; première taille ; limite exclue ; diamètre inconnu accepté ; règle au palier ; règle retirée, aussi avec le nouveau test d'écran.
+
+### Résultats
+- Suite complète, en dix parties : 285 suites, 10 792 tests verts, avant l'ajout du test d'écran ; ce fichier rejoué ensuite, 6 verts.
+- Types et lint sans erreur. Export Android et iOS réussi.
+- `expo-doctor` : 18 contrôles sur 20 ; les 2 autres demandent un accès réseau refusé ici. À confirmer par la CI.
+
+**Pas vérifié** : appareil ; essais publiés en image ; les 2 contrôles d'`expo-doctor`.
