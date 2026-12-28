@@ -3,7 +3,7 @@ import { MS_PAR_JOUR, type Fuseau } from '@/domaine/batteries/fuseau';
 import type { EtatBatterie } from '@/domaine/modele/batterie';
 import { creerEcartees } from '@/rappels/ecartees';
 import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificateur';
-import { creerReplanification, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
+import { creerReplanification, DELAI_REPONSE_MS, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
 import { enEspacesSimples } from '../jeux/textes';
@@ -188,6 +188,20 @@ it('base illisible : le rappel de la gonflée reste', async () => {
   expect([...p.poses]).toEqual(avant);
 });
 
+it('« Retirée », puis base illisible : le rappel reste, et la première mise à jour réussie l’enlève (revue)', async () => {
+  const p = await preparer();
+  const id = await p.creer('gonflee');
+  await p.replanifier();
+  await p.depots.batteries.changerEtat(id, 'retiree');
+  p.ecartees.noterEtat(id, 'retiree');
+  const panne = jest.spyOn(p.depots.batteries, 'lister').mockRejectedValue(new Error('base illisible'));
+  await expect(p.replanifier()).rejects.toThrow('base illisible');
+  expect(p.de(GONFLEE)).toHaveLength(1);
+  panne.mockRestore();
+  await p.replanifier();
+  expect([...p.poses.keys()]).toEqual([AUTRE]);
+});
+
 describe('mise à jour depuis la version précédente (sept rappels datés)', () => {
   it('le nouveau d’abord, puis les anciens partent : pas de double notification', async () => {
     const p = await preparer();
@@ -231,5 +245,52 @@ describe('mise à jour depuis la version précédente (sept rappels datés)', ()
     await p.replanifier();
     expect([...p.poses.keys()]).toEqual([AUTRE]);
     expect(p.journal.every((geste) => geste.startsWith('annuler'))).toBe(true);
+  });
+
+  it('au hasard, refus, silences de plus de 30 s, réponses en retard et mises à jour croisées : jamais sans rappel, puis un seul (revue)', async () => {
+    let graine = 40;
+    const hasard = (max: number) => (graine = (graine * 48271) % 2147483647) % max;
+    const vus = { refus: 0, silence: 0, retard: 0 };
+    for (let essai = 0; essai < 60; essai += 1) {
+      const p = await preparer();
+      const ids = [await p.creer('gonflee'), await p.creer('gonflee')];
+      p.poserAnciens(ids);
+      let creux = 0;
+      jest.useFakeTimers({ doNotFake: ['setImmediate'] });
+      p.telephone.agir = async () => {
+        if (p.de(GONFLEE).length === 0) creux += 1;
+        const sort = hasard(8);
+        if (sort === 0) {
+          vus.refus += 1;
+          throw new Error('refus');
+        }
+        if (sort === 1) {
+          vus.silence += 1;
+          await new Promise(() => {});
+        }
+        if (sort === 2) {
+          vus.retard += 1;
+          await new Promise((finir) => setTimeout(finir, DELAI_REPONSE_MS + 1 + hasard(60_000)));
+        }
+      };
+      const appels = Array.from({ length: 1 + hasard(3) }, () => p.replanifier().catch(() => {}));
+      await jest.advanceTimersByTimeAsync(hasard(DELAI_REPONSE_MS));
+      if (hasard(2)) await p.depots.batteries.changerEtat(ids[0], 'retiree');
+      appels.push(p.replanifier().catch(() => {}));
+      // Les écritures en retard aboutissent, et relancent une mise à jour.
+      await jest.advanceTimersByTimeAsync(20 * DELAI_REPONSE_MS);
+      await Promise.all(appels);
+      p.telephone.agir = async () => {};
+      await jest.advanceTimersByTimeAsync(5 * DELAI_REPONSE_MS);
+      const fin = p.replanifier();
+      await jest.advanceTimersByTimeAsync(20);
+      await fin;
+      jest.useRealTimers();
+      expect({ essai, creux }).toEqual({ essai, creux: 0 });
+      const gonflees = (await p.depots.batteries.lister()).lignes.filter(({ etat }) => etat === 'gonflee').map(({ id }) => id);
+      expect(p.de(GONFLEE).map(({ id, batteries }) => ({ id, batteries: [...batteries].sort() }))).toEqual([{ id: QUOTIDIEN, batteries: gonflees.sort() }]);
+      expect(enEspacesSimples(p.de(GONFLEE)[0].corps)).toMatch(gonflees.length === 1 ? une : deux);
+    }
+    expect(Math.min(...Object.values(vus))).toBeGreaterThan(20);
   });
 });
