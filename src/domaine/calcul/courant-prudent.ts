@@ -1,6 +1,6 @@
 import { type BuildResolu, pieceDuRole } from '../modele/build';
 import type { ClasseQuad, DimensionsHelice, ProfilHelice } from '../modele/piece';
-import { COURANT_PRUDENT, DIAMETRE_MAX_PAR_TAILLE_PO } from '../parametres';
+import { COURANT_PRUDENT, DIAMETRE_MAX_PAR_TAILLE_PO, DIAMETRE_WHOOP_SANS_ESSAI_PO } from '../parametres';
 
 import { DIMENSIONS_HELICE, lireMesures, lireS, lireTableaux, plusFort } from './courant-max';
 import { estPositif, sansBruit } from './nombres';
@@ -15,6 +15,8 @@ export interface CourantPrudent {
   sansEssai3d?: true;
   /** Hélice plus grande que celles prévues pour le moteur et que celles des essais retenus : rien n'est calculé. */
   heliceTropGrande?: true;
+  /** Moteur de whoop sans essai retenu, hélice au-dessus de sa plus petite taille annoncée : jamais de « ok » (071). */
+  whoopPlusGrande?: true;
   /** Aucun essai retenu, et taille du moteur inconnue : le « ok » reste possible, avec une remarque. */
   moteurSansTaille?: true;
   /** Pas de l'hélice inconnu, compté au plafond de son effet : trop peu sûr pour un contrôle sans marge (BUG-022). */
@@ -24,6 +26,12 @@ export interface CourantPrudent {
 /** Diamètres maximaux des tailles connues d'une pièce ; vide pour une pièce saisie par le pilote. */
 export const diametresPrevus = (classes: readonly ClasseQuad[] | undefined): readonly number[] =>
   Array.isArray(classes) ? classes.map((classe) => DIAMETRE_MAX_PAR_TAILLE_PO[classe]).filter(estPositif) : [];
+
+/** Plus grande hélice que la fiche d'un moteur de whoop couvre sans essai (071) ; `undefined` pour un autre moteur. */
+function limiteWhoop_po(classes: readonly ClasseQuad[] | undefined): number | undefined {
+  const limites = Array.isArray(classes) ? classes.map((classe) => DIAMETRE_WHOOP_SANS_ESSAI_PO[classe]).filter(estPositif) : [];
+  return limites.length > 0 ? Math.min(...limites) : undefined;
+}
 
 /**
  * Hélice du build et tailles annoncées pour le moteur, dont seule la plus grande compte (PO, BUG-023). Un essai retenu
@@ -92,7 +100,8 @@ function facteurHelice(helice: DimensionsHelice, essai: Partial<DimensionsHelice
  * 4. Sinon : l'essai le plus fort, ramené au S du build, corrigé des dimensions qui le dépassent. Sous 2 pouces,
  *    un pas inconnu compte pour le plafond de son effet, et le résultat le signale (BUG-022).
  * 5. Hélice classique et aucun essai retenu, donc aucun essai classique utilisable (`courantMaxMoteur` refuse déjà
- *    les autres cas) : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale.
+ *    les autres cas) : la fiche suffit jusqu'à 3 pales, puis augmente à chaque pale. Moteur de whoop : seulement
+ *    jusqu'à sa plus petite taille annoncée, et le diamètre de l'hélice doit être connu (071).
  */
 export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrudent {
   const helice: Partial<DimensionsHelice> & ProfilHelice = pieceDuRole(build, 'helice')?.caracteristiques ?? {};
@@ -121,13 +130,15 @@ export function courantPrudent(build: BuildResolu, fiche_a: number): CourantPrud
     return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes, heliceTropGrande: true, ...(pirePas && { pasSuppose: true }) };
   }
   if (essais.length === 0) {
-    if (taille === 'diametre_inconnu') {
+    const limite_po = limiteWhoop_po(pieceDuRole(build, 'moteur')?.classes);
+    if (taille === 'diametre_inconnu' || (limite_po !== undefined && !estPositif(helice.diametre_po))) {
       return { courant_a: Number.POSITIVE_INFINITY, dimensionsManquantes: ['diametre_po'] };
     }
     return {
       courant_a: fiche_a * facteurPales(connue.pales, COURANT_PRUDENT.pales_sans_essai),
       dimensionsManquantes,
       ...(taille === 'moteur_sans_taille' && { moteurSansTaille: true }),
+      ...(limite_po !== undefined && sansBruit(connue.diametre_po) > limite_po && { whoopPlusGrande: true }),
     };
   }
   if (essais.some((essai) => couvre(essai.helice, connue))) {

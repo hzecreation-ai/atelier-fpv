@@ -243,6 +243,14 @@ export const DIAMETRE_MAX_PAR_TAILLE_PO: Readonly<Partial<Record<string, number>
 };
 
 /**
+ * Moteur de whoop sans essai utilisable : au-dessus de ce diamètre, compris, de sa PLUS PETITE taille annoncée, le courant
+ * de sa fiche ne donne plus de « ok » (porteur, pilote, 2026-12-28, ticket 071) [P]. La fiche vaut peut-être pour la plus
+ * petite hélice. Seulement la tolérance qui garde l'hélice normale de la taille : 31 mm, soit 1,2205 pouce ; 40 mm,
+ * souvent écrite 1,6 pouce, soit 40,64 mm (+ 1,6 % de diamètre, + 5 % de courant). Aucune valeur dès 2 pouces.
+ */
+export const DIAMETRE_WHOOP_SANS_ESSAI_PO: Readonly<Partial<Record<string, number>>> = { '65mm': 1.221, '75mm': 1.6 };
+
+/**
  * Contrôle 6 : une hélice de diamètre strictement inférieur à cette part du plus petit `DIAMETRE_MAX_PAR_TAILLE_PO` des
  * tailles du moteur reçoit une remarque, sans changer le niveau (PO, 2026-12-26, ticket 055) [P]. Moteur 5 pouces :
  * sous 3,18 pouces ; 75 mm : sous 1,08 pouce.

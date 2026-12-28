@@ -1,7 +1,7 @@
 /**
  * Contrôles 4, 5, 6 et 8 comparés à des règles réécrites à part, d'après les fiches des tickets 004 et 038
  * (S de la batterie inconnu : règle 3 ; hélice incomplète : règle 4 ; essai au S illisible : règle 7)
- * et des BUG-008, BUG-007, BUG-023, BUG-039, BUG-022 et du ticket 055, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
+ * et des BUG-008, BUG-007, BUG-023, BUG-039, BUG-022 et des tickets 055 et 071, sans reprendre le code, sur des builds tirés au hasard (graine fixe). Tout est
  * en centièmes d'ampère, de volt et de pouce, en entiers sauf le courant prudent. Un écart signale une erreur ici ou dans le moteur : relire la fiche.
  */
 import { controlerDecharge, controlerElements, controlerEsc, controlerKv } from '@/domaine/compatibilite/electrique';
@@ -48,7 +48,7 @@ function tirer(): Tirage {
     return sMin && sMax && sMin > sMax ? volts : { sMin, sMax, ...volts };
   };
   const essais = Array.from({ length: un([0, 1, 2, 3]) }, essai);
-  const tailles = () => un([undefined, ['5po'], ['3.5po'], ['2po', '3po'], ['3.5po', '3po'], ['75mm', '65mm']]);
+  const tailles = () => un([undefined, ['5po'], ['3.5po'], ['2po', '3po'], ['3.5po', '3po'], ['75mm', '65mm'], ['75mm']]);
   return {
     tailles: tailles(), taillesHelice: tailles(), diametreConnu: essais.length > 0 || hasard() < 0.7,
     s: un([undefined, 3, 4, 4, 6, 6, 6]), quantite: un<unknown>([1, 1, 1, 1, 2, 0, 1.5, Number.NaN, null]), secondeLigne: hasard() < 0.1,
@@ -146,17 +146,27 @@ function courantAttendu(t: Tirage): { a: number; source: 'tableau' | 'fiche' | '
 /** Diamètre maximal de chaque taille, en centièmes (BUG-023) ; recopié de la fiche. */
 const MAXIMUMS: Record<string, number> = { '65mm': 140, '75mm': 180, '2po': 210, '3po': 310, '3.5po': 370, '5po': 530, '7po': 740 };
 
-/** Sans essai utilisable : l'hélice du build face à la plus grande taille du moteur (BUG-023). */
-function tailleAttendue(t: Tirage): 'sans_taille' | 'grande' | 'incomparable' | 'convient' {
+/** Plus grande hélice, en centièmes de pouce, qui garde un « ok » sans essai (071) ; recopié de la fiche. */
+const WHOOP_SANS_ESSAI: Record<string, number> = { '65mm': 122.1, '75mm': 160 };
+
+/**
+ * Sans essai utilisable : l'hélice du build face à la plus grande taille du moteur (BUG-023), puis, pour un whoop, à la
+ * plus petite (071), où un diamètre inconnu ne suffit plus.
+ */
+function tailleAttendue(t: Tirage): 'sans_taille' | 'grande' | 'incomparable' | 'helice' | 'convient' {
   if (!t.tailles) return 'sans_taille';
   const max = Math.max(...t.tailles.map((c) => MAXIMUMS[c]!));
   if (!t.diametreConnu && !t.taillesHelice) return 'incomparable';
   const plusPetite = t.diametreConnu ? t.helice : Math.min(...t.taillesHelice!.map((c) => MAXIMUMS[c]!));
-  return plusPetite > max ? 'grande' : 'convient';
+  if (plusPetite > max) return 'grande';
+  const whoop = Math.min(...t.tailles.map((c) => WHOOP_SANS_ESSAI[c] ?? Infinity));
+  if (whoop === Infinity) return 'convient';
+  if (!t.diametreConnu) return 'incomparable';
+  return t.helice > whoop ? 'helice' : 'convient';
 }
 
 /** Courant à accepter en plus de la fiche (BUG-007), ou la raison de ne pas s'y fier. */
-function prudentAttendu(t: Tirage, fiche: number, marge: boolean): number | 'incomparable' | 'grande' | 'grande avec essai' | 'sans_taille' {
+function prudentAttendu(t: Tirage, fiche: number, marge: boolean): number | 'incomparable' | 'grande' | 'grande avec essai' | 'helice' | 'sans_taille' {
   const retenus = t.essais.flatMap((e) => {
     const a = Math.max(0, ...e.points.map((p) => p.a ?? 0));
     return e.s && t.s && e.s >= t.s && a ? [{ ...dimensions(t, e.helice), a: (a * t.s) / e.s }] : [];
@@ -201,6 +211,8 @@ const REPERES: Record<string, [orange: number, rouge: number]> = { '510-4': [270
 let essaiPlusGrand = 0;
 /** « Non vérifié » d'une hélice trop grande malgré un essai retenu : même texte que sans essai, compté à part. */
 let grandeAvecEssai = 0;
+/** Refus et « ok » d'un moteur de whoop sans essai (071), comptés à part. */
+const whoopSansEssai = { refus: 0, ok: 0 };
 
 /** Niveau, puis source du courant et rappel « plusieurs batteries » quand ils sont dus. */
 function attendu(t: Tirage): Record<string, string> {
@@ -219,6 +231,8 @@ function attendu(t: Tirage): Record<string, string> {
     if (courant.source === 'tableau') return 'ok';
     const prudent = prudentAttendu(t, courant.a, marge);
     if (prudent === 'sans_taille') return 'ok sans_taille';
+    if (prudent === 'helice') whoopSansEssai.refus += 1;
+    if (!t.essais.length && t.tailles?.some((c) => WHOOP_SANS_ESSAI[c]) && typeof prudent === 'number') whoopSansEssai.ok += 1;
     if (prudent === 'grande avec essai') {
       grandeAvecEssai += 1;
       return 'non_verifie grande';
@@ -272,5 +286,5 @@ it(`${TIRAGES} builds au hasard : mêmes niveaux et mêmes sources que les règl
     .concat('esc ok', 'esc ok fiche', 'decharge ok', 'decharge ok fiche', 'esc ok sans_taille', 'decharge ok sans_taille', 'esc non_verifie grande', 'decharge non_verifie grande', 'esc non_verifie helice', 'esc non_verifie incomparable', 'decharge non_verifie helice', 'decharge non_verifie incomparable', 'decharge orange partielle', 'decharge orange fiche', 'decharge non_verifie proche', 'decharge non_verifie proche fiche', 'decharge non_verifie proche sans_taille', 'elements ok', 'elements orange', 'elements rouge alerte', 'elements orange alerte', 'kv ok', 'kv ok petite', 'kv non_verifie petite', 'kv rouge alerte', 'kv orange alerte')
     .filter((cas) => (vus.get(cas) ?? 0) < 50);
   expect(manquantes).toEqual([]);
-  expect(Math.min(essaiPlusGrand, grandeAvecEssai)).toBeGreaterThan(50);
+  expect(Math.min(essaiPlusGrand, grandeAvecEssai, whoopSansEssai.refus, whoopSansEssai.ok)).toBeGreaterThan(50);
 });

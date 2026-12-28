@@ -87,15 +87,23 @@ export function controlerEsc(build: BuildResolu): Verdict {
  * 4. courant pris sur la fiche, et hélice de vol 3D sans essai 3D (ticket 048) ;
  * 5. courant pris sur la fiche, et hélice plus grande que celles prévues pour le moteur et que celles de ses essais
  *    (BUG-023, BUG-039) ;
- * 6. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais.
+ * 6. courant pris sur la fiche, et hélice peut-être plus gourmande que celles des essais ; ou moteur de whoop sans
+ *    essai, et hélice au-dessus de sa plus petite taille annoncée (071). Même texte : cette hélice peut être d'une
+ *    taille annoncée, « plus grande que celles prévues » serait faux.
  * Plusieurs batteries : `selonBatteries` refuse déjà, avec sa propre explication ; 2, 4, 5 et 6 n'y ajoutent rien.
  * `convient` : la pièce supporte-t-elle ce courant, pour un moteur ? `accepterPasSuppose` : le contrôle garde
  * une marge, qui permet un « ok » sur un pas supposé ; sinon, le pas de l'hélice est demandé (PO, BUG-022).
+ * `pourPalier` : l'appel ne sert qu'au palier de la décharge (062). Un whoop y reste « non vérifié » : le 071 retire
+ * des « ok », il n'ajoute aucune alerte.
  */
 function refuserOk(
   build: BuildResolu,
   courant: CourantMaxMoteur,
-  { convient, accepterPasSuppose }: { convient: (moteur_a: number) => boolean; accepterPasSuppose: boolean },
+  { convient, accepterPasSuppose, pourPalier = false }: {
+    convient: (moteur_a: number) => boolean;
+    accepterPasSuppose: boolean;
+    pourPalier?: boolean;
+  },
   textes: { courantIncertain: MessageControle; helice: MessageControle; heliceGrande: MessageControle },
 ): Verdict | undefined {
   const refus = (texte: MessageControle, manquants: readonly DonneeControle[] = []): Verdict =>
@@ -116,7 +124,8 @@ function refuserOk(
   if (!uneBatterie || courant.source !== 'fiche') {
     return undefined;
   }
-  const { courant_a, dimensionsManquantes, sansEssai3d, heliceTropGrande, pasSuppose } = courantPrudent(build, courant.courant_a);
+  const { courant_a, dimensionsManquantes, sansEssai3d, heliceTropGrande, whoopPlusGrande, pasSuppose } =
+    courantPrudent(build, courant.courant_a);
   if (sansEssai3d) {
     return refus(message('cal.helice.non_comparable_3d'));
   }
@@ -127,7 +136,7 @@ function refuserOk(
   if (heliceTropGrande) {
     return refus(textes.heliceGrande);
   }
-  return convient(courant_a) ? undefined : refus(textes.helice);
+  return convient(courant_a) && (pourPalier || !whoopPlusGrande) ? undefined : refus(textes.helice);
 }
 
 /**
@@ -481,8 +490,8 @@ function comparerTaux(build: BuildResolu, c: number | undefined): Verdict {
   const moteurs_a = sansBruit(NOMBRE_MOTEURS * courant.courant_a);
   /** La batterie annonce-t-elle au moins cette part du courant de tous les moteurs ? */
   const annonce = (part: number) => (moteur_a: number) => batterie_a >= sansBruit(part * NOMBRE_MOTEURS * moteur_a);
-  const refuser = (part: number) =>
-    refuserOk(build, courant, { convient: annonce(part), accepterPasSuppose: false }, {
+  const refuser = (part: number, pourPalier = false) =>
+    refuserOk(build, courant, { convient: annonce(part), accepterPasSuppose: false, pourPalier }, {
       courantIncertain: message('cal.decharge.non_verifie'),
       helice: message('cal.decharge.non_verifie_helice', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
       heliceGrande: message('cal.decharge.non_verifie_helice_grande', { batterie_a, moteurs_a, nombre: NOMBRE_MOTEURS }),
@@ -496,12 +505,12 @@ function comparerTaux(build: BuildResolu, c: number | undefined): Verdict {
   if (annonce(1)(courant.courant_a)) {
     return refuser(1) ?? rendre('ok', 'ok');
   }
-  // Petit écart (ticket 062) : tout ce qu'un « ok » demande, avec `part_min` ; sinon l'orange reste.
+  // Petit écart (ticket 062) : tout ce qu'un « ok » demande, sauf la règle du 071, avec `part_min` ; sinon l'orange reste.
   const { part_min, helice_min_po } = PALIER_DECHARGE;
   const liIon = chimieDuBuild(build) === 'li_ion';
   const diametre_po = pieceDuRole(build, 'helice')?.caracteristiques?.diametre_po;
   const heliceAdmise = estPositif(diametre_po) && sansBruit(diametre_po) >= helice_min_po;
-  if (!liIon && heliceAdmise && annonce(part_min)(courant.courant_a) && !refuser(part_min)) {
+  if (!liIon && heliceAdmise && annonce(part_min)(courant.courant_a) && !refuser(part_min, true)) {
     return rendre('non_verifie', 'proche');
   }
   return rendre(NIVEAUX_COMPATIBILITE.decharge, liIon ? 'insuffisante_li_ion' : 'insuffisante');

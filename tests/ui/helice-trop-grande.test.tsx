@@ -1,4 +1,4 @@
-/** Hélice trop grande pour un moteur, sans essai (BUG-023) ou avec (BUG-039), et moteur du pilote sans taille, dans la vraie appli. */
+/** Hélice trop grande pour un moteur, sans essai (BUG-023) ou avec (BUG-039), whoop sans essai (071), et moteur du pilote sans taille, dans la vraie appli. */
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import { Dimensions } from 'react-native';
 
@@ -110,6 +110,34 @@ it('moteur avec essai (BUG-039) : une hélice corrigée par le pilote passe la l
   await ouvrirEcran(`/build/${id}/resultats`);
   await screen.findByText(cal.alertes.titre);
   expect([compter(RISQUES.esc), compter(RISQUES.decharge)]).toEqual([1, 1]);
+});
+
+it('whoop sans essai (071) : de 31 à 40 mm, plus de « ok » ; raison lue sans appui, chiffres et conseil au dépliage', async () => {
+  const id = await creer('moteur-iflight-xing-nano-0803-22000kv'); // 65 et 75 mm, 5,81 A annoncés, aucun essai
+  const poser = (role: Role, ref_id: string) => donnees.depots.builds.poserPiece(id, { role, ref_type: 'catalogue', ref_id, quantite: role === 'helice' ? 4 : 1 });
+  await poser('batterie', 'batterie-betafpv-lava-ii-1s-480-95c');
+  await poser('helice', 'helice-gemfan-1219-3');
+  const [raison, conseil] = ['ton hélice demande peut-être plus de courant que celle qui a servi à mesurer ton moteur.', 'Cherche un essai de ce moteur avec ton hélice, ou prévois'];
+  const lignes = () => screen.queryAllByRole('button').filter((e) => /^Non vérifié, (ESC et moteurs|Courant de la batterie)/.test(enEspacesSimples(String(e.props.accessibilityLabel))));
+
+  const petite = await ouvrirEcran(`/build/${id}/resultats`);
+  await screen.findByText(cal.alertes.titre);
+  expect([compter(raison), lignes().length]).toEqual([0, 0]);
+  await petite.unmount();
+
+  await poser('helice', 'helice-gemfan-1635-3');
+  await ouvrirEcran(`/build/${id}/resultats`);
+  await screen.findByText(cal.alertes.titre);
+  expect([compter(raison), compter(conseil), lignes().length]).toEqual([2, 0, 2]);
+  for (const ligne of lignes()) {
+    await fireEvent.press(ligne);
+  }
+  expect([
+    compter("L'ESC (55 A) convient au courant annoncé (5,81 A)"), compter(`${conseil} un ESC avec plus de marge.`),
+    compter('Ta batterie annonce environ 45,6 A, assez pour le courant annoncé des 4 moteurs (23,24 A)'), compter(`${conseil} une batterie avec plus de capacité ou un C plus élevé.`),
+  ]).toEqual([1, 1, 1, 1]);
+  // Le texte « hélice trop grande » serait faux : une 40 mm est prévue pour ce moteur.
+  expect(compter('plus grande que celles prévues')).toBe(0);
 });
 
 it('comparaison : les deux contrôles comptent dans les non vérifiés', async () => {

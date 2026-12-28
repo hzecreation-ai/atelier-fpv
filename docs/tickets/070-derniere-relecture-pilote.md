@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-3 à CAL-5, BAT-1, BAT-4 à BAT-6, SAV-2
 - Dépend de : 069. Branche : `docs/070-derniere-relecture`
-- Statut : **revue + QA verte** (2026-12-28) — documentation seulement ; restent à présenter au porteur 3 points (S1 à S3) et 160 textes
+- Statut : **revue + QA verte** (2026-12-28) — documentation seulement ; S1 à S3 et 53 des 160 textes acceptés le même jour (voir « Suite »), 107 textes pas relus
 
 Le relecteur est le porteur du projet, pilote FPV expérimenté : **ce n'est pas une relecture indépendante**.
 
@@ -35,6 +35,19 @@ Une limite acceptée n'est pas une valeur vérifiée : le porteur sait que l'app
 
 **Un texte ou une valeur modifié après le 2026-12-28 est à relire**, y compris si le BUG-041 ou le BUG-042 change un des 23 textes.
 
+## Suite, 2026-12-28 : S1 à S3 et textes A1 à A53
+**Sa réponse, mot pour mot** : « Tout me va ». Il avait vu une page avec S1 à S3, chacun avec sa proposition, les textes A1 à A53, et 107 autres textes (B1 à B107) repliés et marqués « Facultatif ». Le chef de projet lui avait écrit que ceux-ci resteraient « pas relus » s'il ne les ouvrait pas. Le relecteur est le porteur du projet : **ce n'est pas une relecture indépendante**.
+
+| N° | Ligne | Portée acceptée |
+|---|---|---|
+| S1 | 76 | **règle nouvelle** : moteur de whoop sans essai, plus de OK mais « non vérifié » au-dessus de la plus petite taille annoncée. Codée au 071. **Elle ne couvre pas l'exemple à + 42 % qui la motivait** : à lui dire, voir la fiche 071 |
+| S2 | 46 | temps de vol calculés par le poids en 2 et 2,5 pouces, sur les deux exemples ; **aucun vol mesuré ne les confirme** |
+| S3 | 90 | trois batteries gardées LiHV quand leur page parle aussi de 4,2 V |
+| A1 à A53 | — | les 53 textes de cinq groupes de la liste plus bas : ESC, batterie, tension, KV, hélices et châssis (pas « Temps de vol et poussée », placé entre les deux derniers) |
+| B1 à B107 | — | **pas relus** : repliés et facultatifs, rien ne dit qu'il les a ouverts |
+
+Comparé par script le 2026-12-28 : les 160 textes de la page sont ceux de la liste et de `fr.json`, aux noms de valeurs près ; S1 à S3 y sont mot pour mot, sauf la proposition de S1, qui n'en retient qu'une des deux.
+
 ## Écarts du 069, tranchés
 « Garder l'appli » pour les points 32 (R4), 33 (R5, R6), 34 (R9), 36 pour l'état illisible (R3), 44 (R10), 47 pour le vrai cas (R8) et 50 (R13). Le 46 n'avait rien à présenter. L'appli ne change pas.
 
@@ -56,6 +69,8 @@ La ligne « Import d'une sauvegarde : même batterie, états différents » n'es
 - **Gonflée contre Retirée, et marque « chargée » d'une gonflée** : règle corrigée (BUG-041, BUG-042), **annoncée au porteur, pas présentée comme point à relire**. Ne pas écrire « relu ».
 
 ## État du registre
+Le 071 ne change aucun total ; ce qui reste est mis à jour dans la liste.
+
 | État | Après le 069 | Après le 070 |
 |---|---|---|
 | Relues | 28 | 38 |
@@ -66,8 +81,8 @@ La ligne « Import d'une sauvegarde : même batterie, états différents » n'es
 | **Total** | **97** | **97** |
 
 - **Passées à « relues »** (10) : 13, 18, 29, 48, 54, 74, 81, 83, 88, 92. La 83 l'est comme limite acceptée, comme la 44 et la 50 avant elle.
-- **En partie, reste à présenter** (3) : 46, 76, 90 (S1 à S3, revue).
-- **En partie, reste sans objet pour un pilote** (17) : 3, 6, 14, 15, 16, 25, 47, 52, 55, 67, 69, 72, 77, 82, 86, 89, 94.
+- **En partie, reste à présenter** (3) : 46, 76, 90 (S1 à S3, revue). **Après le 071** : 76 seule, pour l'exemple que S1 ne couvre pas.
+- **En partie, reste sans objet pour un pilote** (17) : 3, 6, 14, 15, 16, 25, 47, 52, 55, 67, 69, 72, 77, 82, 86, 89, 94. **Après le 071** (19) : plus 46 et 90.
 - **En partie, reste une page à ouvrir** (3) : 12, 19, 93.
 - **En partie, attend les bugs d'import** (1) : 30.
 
@@ -76,11 +91,13 @@ La ligne « Import d'une sauvegarde : même batterie, états différents » n'es
 2. **Pages à ouvrir par une personne** : lignes 1 et 62, plages publiées des lignes 12, 19 et 93, deux guides T-Motor des lignes 16 et 17. Liste : `docs/sources.md`, « Pages à relire par une personne », dont les six pages de temps de vol.
 3. **Avis juridique** : ML Kit, code de `react-native-svg` sans licence retrouvée, politique de confidentialité à compléter puis à faire relire.
 4. **Essais sur le téléphone** : liste dans `docs/reprise.md`, dont l'import, jamais essayé, et le rappel d'une gonflée (BUG-040).
-5. **À présenter au porteur** : S1 à S3, et 160 textes de sécurité, listés plus bas.
+5. **À dire au porteur** : S1 ne couvre pas son pire exemple (071). **Pas relus** : 107 textes, listés plus bas, groupes « Temps de vol et poussée », puis « Alertes en général » et suivants.
 
 Une relecture par un pilote indépendant n'a pas eu lieu. Le `CLAUDE.md` demande « un pilote expérimenté », sans dire « indépendant » : au porteur de dire si la sienne suffit.
 
-## À présenter au porteur : 3 points (revue)
+## Présentés au porteur : 3 points (revue)
+Acceptés le 2026-12-28, voir « Suite ». Pour S1, la proposition montrée était : « ne plus dire OK, mais « non vérifié », au-dessus de la plus petite taille annoncée ».
+
 Phrases à recopier telles quelles ; chiffres obtenus en exécutant le code.
 
 | N° | Ligne | Phrase | Proposition |
@@ -89,8 +106,10 @@ Phrases à recopier telles quelles ; chiffres obtenus en exécutant le code.
 | S2 | 46 | Temps de vol calculés par le poids, sans tableau, en freestyle : 2 pouces de 100 g en 3S 450, 1,6 à 6,0 min ; 2,5 pouces de 180 g en 4S 650, 1,7 à 6,4 min. | garder si ces temps te paraissent réalistes |
 | S3 | 90 | Trois batteries du catalogue sont notées LiHV alors que leur page parle aussi de 4,2 V par élément : elle donne 4,35 V pleine ou 3,8 V nominal, et présente 4,2 V comme une charge incomplète. CNHL Lightning 4S 750, CNHL MiniStar 4S 550, BETAFPV LAVA II 2S 680. | garder LiHV |
 
-## Textes de sécurité pas encore présentés : 160
-Texte exact de `fr.json` le 2026-12-28, recopié par script, sans doublon entre eux ni avec les 67 déjà acceptés (44 du §6.6, 23 de la page). Entre doubles accolades : une valeur que l'appli remplit. Les lots 1 et 2 ne contenaient qu'un texte exact, `bat.etat.gonflee.alerte`. **Aucun n'est relu**, même quand sa règle l'est.
+## Textes de sécurité hors du §6.6 et des 23 : 160, dont 107 pas relus
+**Acceptés le 2026-12-28 (A1 à A53)** : groupes « ESC et courant des moteurs », « Courant de la batterie », « Tension et nombre d'éléments », « KV » et « Hélices et châssis ». **Tous les autres : pas relus.**
+
+Texte exact de `fr.json` le 2026-12-28, recopié par script, sans doublon entre eux ni avec les 67 déjà acceptés (44 du §6.6, 23 de la page). Entre doubles accolades : une valeur que l'appli remplit. Les lots 1 et 2 ne contenaient qu'un texte exact, `bat.etat.gonflee.alerte`. Un texte pas relu le reste, même quand sa règle l'est.
 
 **ESC et courant des moteurs (15)**
 
@@ -318,7 +337,7 @@ Texte exact de `fr.json` le 2026-12-28, recopié par script, sans doublon entre 
 | `cat.reserve.decharge_non_confirmee` | Taux de décharge (C) non indiqué : rien ne confirme que le chiffre annoncé est un taux continu. Ne l'entre pas comme une valeur continue. |
 
 ### Textes écartés : 893
-Les 1120 textes de `fr.json` sont tous classés : 67 acceptés, 160 ci-dessus, 893 écartés. Recherche par mots et par préfixe, puis lecture de tout ce qui restait.
+Les 1120 textes de `fr.json` sont tous classés : 67 acceptés avant cette liste, 160 ci-dessus (53 acceptés, 107 pas relus), 893 écartés. Recherche par mots et par préfixe, puis lecture de tout ce qui restait.
 
 | Clés | Nombre | Raison |
 |---|---|---|

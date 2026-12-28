@@ -327,9 +327,13 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : noter ce que le porteur a relu, et rien de plus : 25 points et 43 textes ; lister ce qui reste à relire.
 - US : CAL-2 à CAL-5, BAT-1 à BAT-6. Dépend de : 067, 068. Fiche : `docs/tickets/069-relecture-pilote-lots-3-et-4.md`. Suite : 070.
 
-**070 — Dernière relecture par le porteur, pilote : 14 règles et 23 textes** (S) — Écran : non — **revue + QA verte** (2026-12-28), 3 points et 160 textes à présenter au porteur
+**070 — Dernière relecture par le porteur, pilote : 14 règles et 23 textes** (S) — Écran : non — **revue + QA verte** (2026-12-28), 3 points et 53 textes acceptés ensuite, 107 textes pas relus
 - But : noter ce que le porteur a accepté, et rien de plus ; dire ce qui reste avant la diffusion.
-- US : CAL-3 à CAL-5, BAT-1, BAT-4 à BAT-6, SAV-2. Dépend de : 069. Fiche : `docs/tickets/070-derniere-relecture-pilote.md`.
+- US : CAL-3 à CAL-5, BAT-1, BAT-4 à BAT-6, SAV-2. Dépend de : 069. Fiche : `docs/tickets/070-derniere-relecture-pilote.md`. Suite : 071.
+
+**071 — Whoop sans essai : plus de OK au-dessus de la plus petite taille annoncée** (S) — Écran : non (textes existants) — **fusionné** (2026-12-28), non vérifié sur appareil
+- But : ne plus dire OK quand la fiche du moteur vaut peut-être pour une hélice plus petite ; inscrire la réponse du porteur sur S1 à S3 et 53 textes.
+- US : CAL-5. Dépend de : 070, BUG-023, BUG-039. Fiche : `docs/tickets/071-whoop-helice-plus-grande.md`.
 
 **BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée** (S) — Écran : non (textes inchangés) — **fusionné** (2026-12-28), non vérifié sur appareil
 - But : une batterie « Gonflée » après un import et chargée ici garde sa marque « chargée », donc son rappel.
