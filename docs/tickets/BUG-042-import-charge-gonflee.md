@@ -1,9 +1,10 @@
 # BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée
 
-- Taille : S — Écran : à voir (texte du bilan d'import) — US : SAV-2, BAT-5
+- Taille : S — Écran : non (textes inchangés) — US : SAV-2, BAT-5
 - Dépend de : 031, BUG-040, BUG-041. Trouvé en revue du 069.
 - Gravité : importante, sécurité des batteries.
-- Statut : **à trancher par le porteur** (R2 de la fiche 069)
+- Branche : `fix/BUG-042-import-charge-gonflee` (contient le BUG-041)
+- Statut : **en revue** (2026-12-28) — **Non vérifié sur appareil**
 
 ## Constat
 Une batterie est gonflée et marquée chargée sur le téléphone. Le fichier importé la dit « Bonne » et non chargée. Après l'import, elle reste « Gonflée », mais la marque « chargée » vient du fichier : son rappel quotidien de 18 h s'arrête.
@@ -19,10 +20,71 @@ Le porteur, pilote, a accepté le 2026-12-28 : **rappel jusqu'à « Retirée »*
 
 Confirmé le 2026-12-28 en exécutant le code (test temporaire, supprimé). Le BUG-041 garde l'état « Gonflée », pas la charge.
 
-## Proposition
-Une batterie qui reste « Gonflée » parce que ce téléphone le savait garde aussi sa marque « chargée ». `chargee_depuis` est recalculé d'après l'historique à chaque cycle ou marquage : l'historique importé doit donc la dire aussi.
+## Décision (chef de projet, 2026-12-28) [P]
+Par délégation du porteur, qui a accepté « rappel jusqu'à Retirée » (point 13 du 068).
+
+**Une batterie gonflée ici, donc gonflée après l'import, garde sa marque « chargée » d'ici si le fichier ne la dit pas chargée, quel que soit l'état du fichier** (Bonne, À surveiller, Retirée ou Gonflée).
+
+### Cas tranchés en développement, au plus prudent
+| Cas | Choix | Raison |
+|---|---|---|
+| Historique | un marquage « chargée » est ajouté, jamais un cycle | la marque est recalculée depuis l'historique à chaque action |
+| Date | celle de la charge d'ici | c'est la vraie |
+| Fichier avec un vol ou un marquage **plus récent** (ou de même date) que la charge d'ici | 1 ms après la dernière action du fichier | à sa vraie date, le marquage serait sans effet ; même règle que pour toute action (037, `dateNouvelleAction`). L'historique du fichier n'est pas touché |
+| Fichier déjà chargé | sa date est gardée | le rappel d'une gonflée ne dépend pas de la date |
+| Marque vide dans le fichier, mais son historique dit « chargée », au moins aussi récemment qu'ici | marque remise d'après cet historique, rien d'ajouté | pas de doublon |
+| Date de charge illisible ici | date de l'import | l'historique ignore une date illisible : la marque se perdrait au premier « -1 » |
+| Deux batteries d'ici pour une du fichier | une gonflée et une chargée suffisent, même si ce n'est pas la même ; date lisible la plus ancienne | un rappel de trop vaut mieux qu'un rappel perdu |
+| Une batterie d'ici pour deux du fichier | les deux restent chargées | comme pour l'état (031b) |
+| Batterie d'ici abîmée | état lisible « Gonflée » : règle appliquée, même si le reste est abîmé. État illisible : charge du fichier | rien ne dit alors qu'elle est gonflée |
+| Gonflée seulement dans le fichier, ou pas gonflée | charge du fichier | inchangé |
+| Batteries d'ici illisibles, pilote averti | charge du fichier | rien à comparer |
+
+Une charge gardée n'est pas dans le fichier : `derniere_sauvegarde` est effacée et le bilan demande une nouvelle sauvegarde, comme pour un état gardé.
 
 ## Critères d'acceptation
-- [ ] Gonflée et chargée ici, non chargée dans le fichier (« Bonne », « À surveiller », « Retirée » ou « Gonflée ») : gonflée, chargée, rappel de 18 h planifié.
-- [ ] « +1 cycle » puis « -1 » après l'import : la marque et le rappel suivent, comme avant.
-- [ ] Batterie non gonflée : rien ne change, la charge du fichier est prise.
+- [x] Gonflée et chargée ici, non chargée dans le fichier (« Bonne », « À surveiller », « Retirée » ou « Gonflée ») : gonflée, chargée, rappel de 18 h planifié.
+- [x] « +1 cycle » puis « -1 » après l'import : la marque et le rappel suivent, comme avant. « Stockage » aussi.
+- [x] Batterie non gonflée : rien ne change, la charge du fichier est prise.
+- [x] Même fichier réimporté : même résultat, un seul marquage ajouté.
+- [x] Importer, exporter, réimporter : rien ne change, ici comme sur un téléphone vide.
+
+### À essayer sur le Galaxy S25 Ultra
+- [ ] Sauvegarder avec une batterie en stockage, la marquer chargée puis « Gonflée », importer le fichier : toujours « Gonflée » et chargée, rappel à 18 h.
+- [ ] Ensuite « +1 cycle », puis « -1 » : la marque part, puis revient.
+
+## Textes
+Aucun texte ajouté ni modifié, §6.6 des besoins compris. Phrases du bilan relues dans ce cas :
+- `sauvegarde.apres.etat_gonflee` et `sauvegarde.apres.charge` : vraies.
+- `sauvegarde.apres.refaire` : vraie, la charge gardée n'est pas dans le fichier. Si la batterie est gonflée des deux côtés, la phrase s'affiche seule, sans la nommer, comme pour une trace (BUG-020).
+- `sauvegarde.apres.notifications` : parle des « rappels de stockage », comme déjà pour toute gonflée chargée. Elle s'affiche maintenant aussi pour une charge gardée.
+- Avant l'import, `sauvegarde.perte.autres` compte la charge d'ici parmi les différences, comme il le fait pour un état gardé : trop prudent, pas dangereux.
+- `sauvegarde.manque.charge` (date de charge illisible dans le fichier) : « l'appli ne sait plus si elle est chargée… marque-la chargée si c'est le cas ». Pour une gonflée chargée ici, **ce n'est plus tout à fait vrai** : l'appli le sait. Rare et sans danger, laissé tel quel ; à voir par le porteur.
+
+## Réalisation (2026-12-28)
+- `src/sauvegarde/etats.ts` : `chercherCharges` applique la règle ; `appliquerEtats` écrit la marque et le marquage.
+- `src/sauvegarde/import.ts` : décidé dans la transaction ; le résultat donne `chargesGardees`, compté dans `infosGardees`.
+- `src/donnees/depots/sauvegarde.ts` : la lecture d'avant remplacement prend aussi `chargee_depuis`.
+- `src/ui/sauvegarde/useImport.ts` : une charge gardée compte pour proposer les notifications au bilan.
+
+Ni le schéma, ni le format de sauvegarde, ni les bibliothèques ne changent.
+
+**Comment tester** : `npm test -- tests/sauvegarde tests/rappels/gonflee-quotidien tests/ui/import-sauvegarde`.
+
+### Tests
+Écrits d'abord : 58 échecs avant la correction. Une partie, dont les cas « rien ne change », n'échouait que par l'absence de `chargesGardees` dans le résultat.
+
+Attentes changées :
+- `gonflee-quotidien` : le test qui fixait l'ancienne règle (« gonflée, non chargée comme dans le fichier, donc sans rappel ») attend maintenant le rappel, dans les quatre états. Le cas « non chargée des deux côtés, aucun rappel » est vérifié à part.
+- `etats-prudents` : le résultat complet d'un import contient un champ de plus, `chargesGardees`.
+- `comparaison-revue` : une charge gardée efface aussi la date de sauvegarde. Le tirage met en plus des batteries du fichier en stockage, et vérifie la charge de chaque batterie contre une règle écrite à part.
+
+Contre-épreuves : 9 erreurs mises exprès, puis annulées. 8 détectées d'emblée ; la neuvième (charge gardée non comptée dans `infosGardees`) a demandé un test de plus dans `charge-gonflee`.
+
+### Vérifications
+Types et lint sans erreur. Sauvegarde, données, rappels et règles des batteries : 60 suites, 1 455 tests verts. Écrans de sauvegarde, d'import et de rappels, et textes : 21 suites, 985 tests verts. Suite complète, `expo-doctor` et export non lancés, sur consigne. **Non vérifié sur appareil.**
+
+### Points d'attention pour la revue
+- **Vol fait sur un autre téléphone après la charge d'ici** : la batterie est peut-être vide, mais reste notée chargée et rappelée. C'est la décision ; « Stockage » ou « Retirée » arrête le rappel.
+- **Date décalée** : dans ce cas, « chargée depuis » montre la date de la dernière action du fichier, pas celle de la charge.
+- **Action du fichier datée du futur** : la charge l'est aussi, à 1 ms près. Le rappel d'une gonflée n'en dépend pas.

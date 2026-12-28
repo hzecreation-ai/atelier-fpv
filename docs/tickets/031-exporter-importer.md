@@ -42,8 +42,9 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 | Retirée | **Retirée** | **Retirée** | Gonflée | Retirée |
 
   En gras : état d'ici gardé, donc annoncé avant et après. Si deux batteries d'ici correspondent à une seule du fichier, la plus grave compte ; entre Gonflée et Retirée, Gonflée.
-- L'état gardé est relu et écrit **dans la transaction** de l'import, avec un événement `etat` à la date de l'import. Le reste de la batterie vient du fichier.
-- **État gardé : `derniere_sauvegarde` est effacée**, et le bilan demande une nouvelle sauvegarde (`sauvegarde.apres.refaire`). Décidé dans la transaction, d'après les états réellement gardés.
+- L'état gardé est relu et écrit **dans la transaction** de l'import, avec un événement `etat` à la date de l'import. Le reste de la batterie vient du fichier, sauf la charge d'une gonflée.
+- **Gonflée et chargée ici, non chargée dans le fichier** (BUG-042, 2026-12-28) [P] : elle garde sa marque « chargée », donc son rappel quotidien, quel que soit l'état du fichier. Un marquage « chargée » est ajouté à l'historique importé. Fichier déjà chargé : sa date vaut. Autres batteries : la charge du fichier, comme avant.
+- **État ou charge gardés : `derniere_sauvegarde` est effacée**, et le bilan demande une nouvelle sauvegarde (`sauvegarde.apres.refaire`). Décidé dans la transaction, d'après ce qui a été réellement gardé.
 - **Gonflée dans le fichier, autre état ou état illisible ici** : annoncée avant et après (`etat_gonflee_fichier`).
 - **État illisible ici** : celui du fichier est pris, et l'appli demande de vérifier la batterie. Si elle est absente du fichier : `batterie_illisible`, avant et après.
 - **Lignes de batterie à risque** (gonflée, état gardé, état illisible) : jamais repliées dans « Tout voir ».
@@ -65,7 +66,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 ### 031b, vérifiés par des tests
 - [ ] Les 16 cas du tableau, par identifiant et par code de QR.
 - [ ] Deux batteries d'ici, « À surveiller » et « Gonflée », pour une seule « Bonne » du fichier : « Gonflée ».
-- [ ] État gardé : un événement `etat` de plus, daté de l'import ; cycles, charge et caractéristiques sont ceux du fichier. État du fichier pris : aucun événement ajouté, sauf la trace « gonflée » manquante (BUG-020).
+- [ ] État gardé : un événement `etat` de plus, daté de l'import ; cycles, charge (sauf gonflée chargée ici, BUG-042) et caractéristiques sont ceux du fichier. État du fichier pris : aucun événement ajouté, sauf la trace « gonflée » manquante (BUG-020).
 - [ ] B-07 passée « Gonflée » entre la confirmation et l'import : elle reste « Gonflée » et figure au bilan.
 - [ ] Erreur au milieu de l'import : base identique à avant, sans événement ajouté.
 - [ ] Batterie, quad, build et pièce présents ici et absents du fichier trié : tous nommés. Une batterie écartée au tri mais présente ici est dans les manques et dans les pertes.
