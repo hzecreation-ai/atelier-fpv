@@ -17,9 +17,9 @@ Les valeurs [P] et les textes de sécurité doivent être relus par un pilote ex
 | 1 | Texte `bat.etat.gonflee.alerte` ; l'appli ne dit pas comment décharger une batterie gonflée | les autres textes de sécurité ; « pas de chargeur, même pour le stockage » |
 | 2 | Stockage à environ 3,8 V par élément ; rappel après 2 jours, réglable de 1 à 7 | renvoi à la valeur du fabricant pour les autres types ; heure du rappel |
 | 3 | Capacité utilisable : 80 %, Li-ion comprise | – |
-| 4 | ESC : rouge sous le courant maximal du moteur, orange jusqu'à 20 % de marge, OK au-delà | courant annoncé sans preuve (066) |
+| 4 | ESC : rouge sous le courant maximal du moteur, orange jusqu'à 20 % de marge, OK au-delà | courant annoncé sans preuve (066) ; « OK » à 120 % tout juste |
 | 5 | ESC de 35 A, moteur à 35,08 A : rouge | – |
-| 6 | Décharge : orange sous 80 %, non vérifié de 80 à 100 %, jamais rouge ; Li-ion : orange sous 100 % | taux maximal (065) ; hélices de moins de 2 pouces ou sans diamètre ; courant trop peu sûr |
+| 6 | Décharge : orange sous 80 %, non vérifié de 80 à 100 %, jamais rouge ; Li-ion : orange sous 100 % | taux maximal (065) ; hélices de moins de 2 pouces ou sans diamètre ; courant trop peu sûr ; « OK » à 100 % tout juste |
 | 7 | Caméra et VTX de systèmes vidéo différents : rouge (044, pas codé) | deux DJI séparés ; système absent ; pièces vendues ensemble |
 | 8 | KV, hélice de 7 pouces en 6S : « ok » de 980 à 1 500, orange au-dessus de 1 500, rouge au-dessus de 1 800 | la plage publiée, sur sa page |
 | 9 | Whoop de 31 ou 35 mm en 2S : orange au-dessus de 17 500 KV | la 3S |

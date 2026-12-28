@@ -129,7 +129,7 @@ La réponse ne bloque pas le 062a.
 ## Question au pilote expérimenté
 « Un 5 pouces en 6S dont la batterie annonce 10 à 20 % de moins que le plein gaz des quatre moteurs : tu le voles sans souci, ou tu prends plus gros ? » Il valide aussi les 80 %.
 
-**2026-12-28 (067)** : le porteur, pilote, valide les 80 %, le palier « non vérifié » et l'orange sous 100 % en Li-ion. Restent à relire : les hélices de moins de 2 pouces et le taux maximal du 065.
+**2026-12-28 (067)** : le porteur, pilote, valide les 80 %, le palier « non vérifié » et l'orange sous 100 % en Li-ion. Restent à relire : les hélices de moins de 2 pouces ou sans diamètre, le courant trop peu sûr, l'« OK » à 100 % tout juste et le taux maximal du 065.
 
 ## Pages à lire par le porteur
 Rien n'en a été repris.

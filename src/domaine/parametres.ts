@@ -295,7 +295,7 @@ export interface RepereKv {
 }
 
 /**
- * Contrôle 6 : repères KV (besoins §7 bis ; plages [F], seuils [P]), par catégorie d'hélice,
+ * Contrôle 6 : repères KV (besoins §7 bis ; plages [F] sauf le haut des 7 pouces, seuils [P]), par catégorie d'hélice,
  * bornes de diamètre comprises. Les whoops se classent en mm entiers, les autres en pouces.
  * `taille_publiee_mm` : seule taille de whoop que le repère publié couvre. L'appliquer à plus grand est un choix
  * du projet, qui ne permet jamais « ok » à lui seul (BUG-018).

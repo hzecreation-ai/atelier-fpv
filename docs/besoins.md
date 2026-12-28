@@ -471,7 +471,7 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 
 Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas des règles : beaucoup de builds sortent de ces plages et volent très bien. Ils servent seulement à signaler un risque de surchauffe du moteur ou de l'ESC.
 
-**Source des plages** [F] : tableau hélice / moteur / KV / S d'Oscar Liang (voir `docs/sources.md`), hélices tripales sauf mention. Les **seuils d'alerte** sont des choix du projet [P].
+**Source des plages** [F] : tableau hélice / moteur / KV / S d'Oscar Liang (voir `docs/sources.md`), hélices tripales sauf mention ; exception : le haut de la plage des 7 pouces est un choix du porteur [P] (D38). Les **seuils d'alerte** sont des choix du projet [P].
 
 | Taille d'hélice (catégorie) | S | Plage courante (KV) | Orange « à vérifier » au-dessus de | Rouge « bloquant probable » au-dessus de |
 |---|---|---|---|---|
@@ -572,8 +572,8 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 ## 12. Hypothèses (non décidées par le porteur)
 
 - H1 : une batterie reste « chargée » 2 jours avant rappel (Q6).
-- H2 : seuils d'étiquettes poussée/poids et facteurs de style de vol (Q5). Acceptés par le porteur, pilote, le 2026-12-28 (067).
-- H3 : marge ESC de 20 % au-dessus du courant maximal moteur — **vérifiée par le PO le 2026-12-18, valeur retenue : 20 %** [P], niveaux acceptés par le porteur, pilote, le 2026-12-28 (067), avec ces précisions :
+- H2 : seuils d'étiquettes poussée/poids et facteurs de style de vol (Q5). Acceptés par le porteur, pilote, le 2026-12-28 (067), sauf le sort d'un rapport égal à une borne, à relire.
+- H3 : marge ESC de 20 % au-dessus du courant maximal moteur — **vérifiée par le PO le 2026-12-18, valeur retenue : 20 %** [P], les trois niveaux seulement acceptés par le porteur, pilote, le 2026-12-28 (067 ; « OK » à 120 % tout juste et précisions sur les courants comparés à relire), avec ces précisions :
   - côté ESC, on compare toujours le **courant continu** (jamais le courant de pointe « burst », tenu seulement quelques secondes) [F] ;
   - côté moteur, « courant maximal » = courant à plein gaz lu dans le tableau de poussée du fabricant **avec l'hélice et la tension du build** ; à défaut, le courant maximal (ou de pointe) annoncé sur la fiche du moteur, et le message le précise. La fiche est relevée si un essai du moteur avec une autre hélice, au même S ou moins, la dépasse. Une mesure plus forte faite avec la même hélice, au même S ou moins, remplace la valeur retenue, mais n'est qu'un minimum : alerte possible, jamais OK (PO, 2026-12-25, règle complète dans le ticket 004). De même, la fiche n'est qu'un minimum si tous les essais faits avec l'hélice du build ou, à défaut, tous les essais du moteur, ont moins de S que le build : son chiffre peut valoir pour une hélice plus petite (BUG-008). Si l'hélice du build est peut-être plus gourmande que celles des essais, un OK demande aussi de convenir à un courant prudent, jamais affiché. Exemple : C224 1900KV en 6S, 4 pales : fiche 16,1 A, prudent 19,32 A, OK à partir de 23,18 A d'ESC (BUG-007) ;
   - niveaux : courant continu ESC **inférieur** au courant maximal moteur → rouge « bloquant probable » ; entre 100 % et 120 % du courant maximal moteur → orange « à vérifier » (le plein gaz ne dure que quelques secondes en vol, beaucoup de builds volent ainsi) ; 120 % ou plus → OK ;
