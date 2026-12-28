@@ -311,7 +311,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : un rappel par jour à 18 h, dès le premier soir et sans fin, jusqu'à « Retirée ».
 - US : BAT-5. Dépend de : 010, 027, 052. Fiche : `docs/tickets/BUG-040-rappel-gonflee.md`.
 
-**BUG-041 — À l'import, une gonflée devient « Retirée » sans annonce** (S) — Écran : non (textes inchangés) — **en revue** (2026-12-28), non vérifié sur appareil
+**BUG-041 — À l'import, une gonflée devient « Retirée » sans annonce** (S) — Écran : non (textes inchangés) — **revue + QA verte** (2026-12-28), non vérifié sur appareil
 - But : Gonflée l'emporte sur Retirée, dans les deux sens, et l'import le dit.
 - US : SAV-2. Dépend de : 031b, BUG-040. Fiche : `docs/tickets/BUG-041-import-gonflee-retiree.md`.
 
