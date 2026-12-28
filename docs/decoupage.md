@@ -309,7 +309,11 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 
 **067 — Relecture par le porteur, pilote : premier lot de 12 points** (S) — Écran : non (niveau et plage du contrôle KV en 7 pouces) — **fusionné** (2026-12-28)
 - But : noter ce que le porteur a relu, et rien de plus ; repère KV des 7 pouces en 6S à 1 500 / 1 800 (D38).
-- US : CAL-5. Dépend de : 041-14, 041-15. Fiche : `docs/tickets/067-relecture-pilote-lot-1.md`. Un second lot est présenté à part.
+- US : CAL-5. Dépend de : 041-14, 041-15. Fiche : `docs/tickets/067-relecture-pilote-lot-1.md`. Second lot : 068.
+
+**068 — Relecture par le porteur, pilote : second lot de 14 points, et tri** (S) — Écran : non — **fusionné** (2026-12-28), écarts à trancher
+- But : noter ce que le porteur a relu, et rien de plus ; trier les autres règles : avis de pilote nécessaire, sans objet pour un pilote, source à ouvrir.
+- US : CAL-3 à CAL-5, BAT-4 à BAT-6. Dépend de : 067. Fiche : `docs/tickets/068-relecture-pilote-lot-2.md`. Un troisième lot reste à présenter.
 
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
 - But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.

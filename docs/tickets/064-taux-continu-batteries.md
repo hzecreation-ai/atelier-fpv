@@ -176,7 +176,7 @@ Tests adaptés, car leur batterie a perdu son taux :
 ## Points ouverts (hors de ce ticket)
 1. **Des alertes orange disparaissent aussi.** Exemple : R-Line V5 4S 850, 127,5 A annoncés pour 160 A demandés. L'orange devient « non vérifié », alors que même le maximum ne suffit pas. Proposition : un ticket pour garder le maximum publié à part et afficher l'orange quand il est déjà insuffisant, jamais « ok ». Il servirait aussi aux GEPRC Storm. **À faire avant la publication publique.**
 2. **Le pilote ne voit pas la raison** : la remarque n'est pas affichée. Il peut lire 150C sur l'étiquette et l'entrer lui-même. Proposition, dans le même ticket : une réserve « Taux de décharge (C) non indiqué : la page ne dit pas si le chiffre annoncé est continu. Ne l'entre pas comme une valeur continue. »
-3. Règle et seuil de 5 % à faire relire par un pilote expérimenté, avec les autres valeurs [P].
+3. Règle et seuil de 5 % à faire relire par un pilote expérimenté, avec les autres valeurs [P]. **2026-12-28 (068)** : le porteur, pilote, a accepté « batterie au chiffre non prouvé continu : jamais OK ». Un taux gardé ici sans « continu » peut encore donner un OK : écart à trancher, rien n'est changé.
 
 ## Décisions du chef de projet (2026-12-27, sur délégation du porteur)
 - **Compte corrigé** : la liste du PO nomme 25 batteries, pas 24 ; il reste 195 taux saisis.

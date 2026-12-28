@@ -93,7 +93,7 @@ Le contrôle hélice et châssis ne change pas (tous les couples comparés).
 
 ### Points d'attention
 - Coût accepté par le PO : un build courant en 45 mm (1102 21000KV en 1S) perd son « ok » KV.
-- Questions au pilote expérimenté, dont la plage KV en 2S : `docs/sources.md`. Le 2026-12-28 (067), le porteur, pilote, a validé le seul seuil de 17 500 KV en 2S avec une 31 ou 35 mm ; la 3S et la plage des 40 mm restent ouvertes.
+- Questions au pilote expérimenté, dont la plage KV en 2S : `docs/sources.md`. Le 2026-12-28 (067), le porteur, pilote, a validé le seul seuil de 17 500 KV en 2S avec une 31 ou 35 mm ; la 3S et la plage des 40 mm restent ouvertes. Au second lot (068), il accepte aussi 13 800 KV en 3S pour ces deux tailles ; la plage des 40 mm reste ouverte.
 - Rien à voir sur appareil : aucun écran n'affiche encore ces phrases (précisé en revue).
 
 ## Revue + QA (2026-12-26)
