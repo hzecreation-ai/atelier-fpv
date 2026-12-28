@@ -106,3 +106,6 @@ Reproduire 1 à 3 : `it.failing` de `tests/outillage/chemins-apk.test.ts`, à pa
 - 50 tests ciblés, types, lint.
 
 **Non vérifié** : build Android complet (pas de SDK ici), donc ni APK ni AAB contrôlé dans ce passage ; Windows et macOS ; autres architectures ; APK corrigé sur le téléphone. Suite complète : lancée à part par le chef de projet.
+
+## Sur l'APK du 2026-12-28
+`npm run apk:chemins` sur l'APK de `develop` e4a5ac7, construit sous Windows avec le plugin : aucune trace dans 1 306 fichiers. APK installé sur le téléphone. Son usage n'est pas encore confirmé ; l'AAB reste à contrôler.

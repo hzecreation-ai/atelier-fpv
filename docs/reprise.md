@@ -12,10 +12,11 @@
 |---|---|---|
 
 ## Essais sur le Galaxy S25 Ultra
-APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).
+APK d'essai installé le 2026-12-28 : `develop` e4a5ac7, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`). 19 autorisations inutiles bien absentes, chemins et licences contrôlés. **Aucun essai fait avec lui pour l'instant.**
 - Faits, bons : ajout d'une batterie, QR code en PDF, scan, « +1 cycle ».
 - À faire par le porteur : son build avec une batterie 120C ou 160C (062) ; photo d'un quad ; « Voir la source » ; export de la sauvegarde.
-- À faire le 2026-12-27 : revoir la tâche d'envoi de ML Kit restée en attente (`059-ml-kit.md`) : ni plantage, ni envoi.
+- Tâche d'envoi de ML Kit : revue le 2026-12-28, plus rien en attente, aucun plantage (`059-ml-kit.md`).
+- Prévu le 2026-12-29 : import avec une batterie gonflée et chargée, puis rappel de 18 h (BUG-041, BUG-042).
 - Avec l'APK suivant : rappel écran éteint, rappel après un redémarrage, scan. Nécessaire après le retrait de `WAKE_LOCK`.
 - BUG-040, à essayer aussi dans Expo Go : gonflée encore chargée, appli fermée au moins trois jours, puis téléphone redémarré sans rouvrir l'appli. Liste dans `BUG-040-rappel-gonflee.md`.
 - Jamais essayé sur téléphone : import d'une sauvegarde. À faire avec des données inventées et une photo.
@@ -25,8 +26,8 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 - Liste complète : fin de `033-finitions.md`.
 
 ## Suite, dans l'ordre
-1. BUG-038 fusionné le 2026-12-27. Au prochain APK : `npm run apk:chemins`, puis essai sur le téléphone.
-2. Troisième APK : `npm ci`, prebuild, puis `npm run android:construire -- --sortie <dossier hors du dépôt>`, qui donne l'APK, l'arbre Gradle et leur empreinte (063, jamais essayé sur un vrai build ni sous Windows), contrôles de `premier-build-android.md`, puis `npm run licences:android`.
+1. BUG-038 : APK du 2026-12-28 contrôlé, aucune trace ; essai sur le téléphone à faire.
+2. Troisième APK : **construit et installé le 2026-12-28**, essais à faire. Pour en refaire un : `npm ci`, prebuild, puis `npm run android:construire -- --sortie <dossier hors du dépôt>`, qui donne l'APK, l'arbre Gradle et leur empreinte (063, réussi sous Windows ; trois contrôles restent dans sa fiche), contrôles de `premier-build-android.md`, puis `npm run licences:android`.
 3. Décision 059b : retirer `INTERNET` pour de bon par `android.blockedPermissions` si les essais passent. Le porteur a demandé des explications et n'a pas encore donné son avis.
 4. Avant toute diffusion : avis juridique (ML Kit, code de `react-native-svg` sans licence retrouvée), relecture des valeurs [P] et des textes de sécurité par un pilote expérimenté (fait le 2026-12-28 par le porteur, pilote, donc pas une relecture indépendante : quatre lots, 51 points, les 43 textes du §6.6, puis une dernière liste de 14 règles et 23 textes ; un texte modifié ensuite est à relire. Restent, listés dans `070-derniere-relecture-pilote.md` : 107 textes pas relus (S1 à S3 et 53 textes acceptés ensuite, le même jour) ; limite connue de la règle des whoops, dite au porteur (`071-whoop-helice-plus-grande.md`) ; les pages à ouvrir par une personne), politique de confidentialité (brouillon relu, à compléter et à faire relire par un juriste : `politique-confidentialite.md`).
 5. Ensuite : BUG-031, BUG-001 pour l'iPhone, 063 à finir avec le troisième APK. BUG-011 terminé : revue + QA verte des 10 dernières cartes (2 introuvables, sans courant ni chiffre). La suite `tests/domaine/helice-trop-grande.test.ts` est longue car elle croise tout le catalogue (BUG-039) : le calcul lui-même reste rapide. Repère KV des 7 pouces en 6S : tranché par le porteur le 2026-12-28, 1 500 / 1 800 (D38, 067). Fusionnés ce jour-là : 066 et BUG-011 (courant annoncé des ESC, alerte seulement ; 19 courants non prouvés retirés en tout), 065 (taux maximum des batteries, alerte seulement, et recherche par taux), 041-15 (68 pièces 7 pouces), 064 (25 taux de décharge sans « continu » retirés), CI en 4 parties, 041-16 (batteries longue distance), 041-18 (poussées 2 à 3 pouces) et BUG-039 (plus de « ok » avec une hélice trop grande malgré un essai). Châssis du 041-12 et nom de licence du 054 : fusionnés. Le porteur autorise la lecture de tout site depuis le 2026-12-27 : `docs/sites-a-lire.md`. Après la première version : 044. Faits le 2026-12-27 : 053 et 055, à essayer sur le téléphone (photo changée après une sauvegarde puis import ; petite hélice dans un build). 041-5 (46 FC et cartes tout-en-un) : revue + QA verte le 2026-12-28, `041-5-fc-tout-en-un.md`.
