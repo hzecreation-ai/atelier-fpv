@@ -37,7 +37,7 @@ const FC: [string, number, number, number, number[], string[]][] = [
   ['fc-skystars-f7-hd-wifi', 6.9, 3, 6, [30.5], []],
   ['fc-matek-h743-slim-v4', 7, 2, 8, [30.5], []],
   ['fc-matek-f405-hdte', 7, 3, 12, [30.5], []],
-  ['fc-rush-blade-f722-digital', 11, 3, 6, [30.5], []],
+  ['fc-rush-blade-f722-v2-digital', 11, 3, 6, [30.5], []],
   ['fc-micoair-h743-v2', 9, 2, 6, [30.5], []],
   ['fc-pilotix-f405-v3', 9.6, 3, 6, [30.5], []],
   ['fc-flywoo-goku-f7-pro-v2', 9.9, 2, 6, [30.5], []],
@@ -69,7 +69,7 @@ const TOUT_EN_UN: [string, number, number, number, number[], string[], 'courant_
   ['fc-axisflying-argus-h743-25a', 6.2, 2, 3, [25.5], ['esc', 'recepteur'], 'courant_annonce_a', 25],
   ['fc-geprc-taker-f411-8bit-12a', 7, 2, 4, [25.5], ['esc'], 'courant_annonce_a', 12],
   ['fc-iflight-blitz-whoop-f411', 7.5, 2, 4, [25.5], ['esc'], 'courant_annonce_a', 20],
-  ['fc-deepspace-talos-f405-20a-elrs', 8.5, 2, 4, [25.5], ['esc', 'recepteur'], 'courant_continu_a', 20],
+  ['fc-deepspace-talos-f405-20a-elrs', 8.5, 2, 4, [25.5], ['esc', 'recepteur'], 'courant_annonce_a', 20],
   ['fc-flywoo-goku-f405-hd-3-4s-20a-elrs', 5.2, 3, 4, [25.5], ['esc', 'recepteur'], 'courant_annonce_a', 20],
   ['fc-geprc-taker-g4-35a', 7.7, 2, 4, [25.5, 26.5], ['esc'], 'courant_annonce_a', 35],
   ['fc-geprc-gep-f411-35a', 8.8, 2, 6, [25.5], ['esc'], 'courant_annonce_a', 35],
@@ -80,7 +80,6 @@ const TOUT_EN_UN: [string, number, number, number, number[], string[], 'courant_
   ['fc-deepspace-talos-h7-40a', 8.5, 3, 6, [25.5], ['esc'], 'courant_continu_a', 40],
   ['fc-flywoo-goku-gn745-45a-v3', 9.4, 2, 6, [25.5], ['esc'], 'courant_annonce_a', 45],
   ['fc-oddityrc-f7-40a', 8.8, 4, 6, [25.5, 26.5], ['esc'], 'courant_annonce_a', 40],
-  ['fc-pilotix-f405-65a-v1', 73, 3, 6, [30.5], ['esc'], 'courant_continu_a', 65],
 ];
 
 const LOT: typeof FC = [...FC, ...TOUT_EN_UN.map(([id, poids_g, min, max, entraxes, roles]): (typeof FC)[number] => [id, poids_g, min, max, entraxes, roles])];
@@ -105,8 +104,8 @@ it.each(TOUT_EN_UN)('%s : courant du bon côté, réserve seulement s’il n’e
   expect((piece(id).source.reserves ?? []).includes('courant_esc_ambigu')).toBe(champ === 'courant_annonce_a');
 });
 
-it('47 cartes, et chaque taille du whoop au 7 pouces en reçoit', () => {
-  expect(new Set(LOT.map(([id]) => id)).size).toBe(47);
+it('46 cartes, et chaque taille du whoop au 7 pouces en reçoit', () => {
+  expect(new Set(LOT.map(([id]) => id)).size).toBe(46);
   const tailles = new Set(LOT.flatMap(([id]) => piece(id).classes));
   expect([...tailles].sort()).toEqual(['2.5po', '2po', '3.5po', '3po', '5po', '65mm', '75mm', '7po']);
 });
@@ -139,9 +138,26 @@ describe('5 pouces 6S, moteur à 35,08 A', () => {
   });
 });
 
-it('7 pouces 6S : la Pilotix 65A tient le F90 2806.5 (45,11 A)', () => {
-  const ids = ['chassis-geprc-mark4-7', 'moteur-t-motor-f90-2806-5-1300kv', 'helice-hqprop-durable-7x4x3', 'batterie-tattu-r-line-6s-2200-95c', 'vtx-speedybee-tx-ultra', 'fc-pilotix-f405-65a-v1'];
+it('7 pouces 6S : la GOKU F7 Pro V2 se monte avec un ESC de 60 A (moteur à 45,11 A)', () => {
+  const ids = ['chassis-geprc-mark4-7', 'moteur-t-motor-f90-2806-5-1300kv', 'helice-hqprop-durable-7x4x3', 'batterie-tattu-r-line-6s-2200-95c', 'vtx-speedybee-tx-ultra', 'fc-flywoo-goku-f7-pro-v2', 'esc-geprc-taker-h60-bls-60a-4-en-1'];
   expect(controler(...ids)).toMatchObject({ esc: { niveau: 'ok' }, elements: { niveau: 'ok' }, entraxe_pile: { niveau: 'ok' } });
+});
+
+// Règle relue dans la citation de la page, sans passer par le relevé ci-dessus.
+it('courant continu : la citation écrit « continuous », « par moteur » et le même chiffre, jamais « up to »', () => {
+  const continus = TOUT_EN_UN.map(([id]) => piece(id)).filter((p) => 'courant_continu_a' in p.caracteristiques);
+  expect(continus).toHaveLength(6);
+  for (const { id, caracteristiques, source } of continus) {
+    const citation = /Courant de l’ESC : « ([^»]+) »/.exec(source.remarque ?? '')?.[1] ?? '';
+    const { courant_continu_a } = caracteristiques as { courant_continu_a?: number };
+    expect([id, /continuous/i.test(citation), /per channel|each motor|A ?x ?4/i.test(citation), /up to/i.test(citation)]).toEqual([id, true, true, false]);
+    expect([id, Number(/(\d+) ?A/.exec(citation)?.[1])]).toEqual([id, courant_continu_a]);
+  }
+});
+
+it.each(LOT)('%s : remplit le rôle FC, et le rôle ESC seulement si elle en contient un', (id, _p, _min, _max, _e, roles) => {
+  const { rolesNonComptes } = poidsTotal(monter('chassis-tbs-source-one-v6-5po', id));
+  expect([rolesNonComptes.includes('fc'), rolesNonComptes.includes('esc')]).toEqual([false, !roles.includes('esc')]);
 });
 
 describe('whoops', () => {

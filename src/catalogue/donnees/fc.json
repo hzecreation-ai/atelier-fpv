@@ -1484,7 +1484,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/matek-h743-slim-flight-controller",
-        "remarque": "Taille non écrite : comme les autres FC de 30,5 mm (Kakute H7 V2).",
+        "remarque": "Page au nom de la V4, mais sa fiche ne cite que les cartes V1.0 et V1.5. Taille non écrite : comme les autres FC de 30,5 mm (Kakute H7 V2).",
         "verifie_le": "2026-12-28"
       }
     },
@@ -1508,9 +1508,9 @@
       }
     },
     {
-      "id": "fc-rush-blade-f722-digital",
+      "id": "fc-rush-blade-f722-v2-digital",
       "categorie": "fc",
-      "nom": "Blade F722 Digital",
+      "nom": "Blade F722 V2 Digital",
       "marque": "Rush",
       "classes": ["5po"],
       "poids_g": 11,
@@ -1522,7 +1522,7 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/rushfpv-blade-f722-fc-digital",
-        "remarque": "Poids sans câble. Taille non écrite : comme les autres FC de 30,5 mm (Kakute H7 V2).",
+        "remarque": "Version V2 : « Current version is V2 ». Poids sans câble. Taille non écrite : comme les autres FC de 30,5 mm (Kakute H7 V2).",
         "reserves": ["poids_sans_cable"],
         "verifie_le": "2026-12-28"
       }
@@ -1753,8 +1753,8 @@
       "source": {
         "type": "boutique",
         "url": "https://www.hobbyrc.co.uk/rushfpv-blade-f722-mini-fc-analogue",
-        "remarque": "Poids sans câble. Taille non écrite : comme les autres FC de 20 mm (Kakute H7 Mini).",
-        "reserves": ["poids_sans_cable"],
+        "remarque": "Poids sans câble. Coque en métal, qui dissipe aussi la chaleur, comme les ESC Rush à coque. Taille non écrite : comme les autres FC de 20 mm (Kakute H7 Mini).",
+        "reserves": ["poids_sans_cable", "poids_avec_dissipateur"],
         "verifie_le": "2026-12-28"
       }
     },
@@ -2095,12 +2095,13 @@
         "s_max": 4,
         "entraxe_mm": [25.5, 25.5],
         "roles_integres": ["esc", "recepteur"],
-        "courant_continu_a": 20
+        "courant_annonce_a": 20
       },
       "source": {
         "type": "boutique",
         "url": "https://www.rotorama.com/product/deepspace-talos-f405-20a-aio-fc-esc-elrs-rx",
-        "remarque": "Taille non écrite : comme la TAKER F405 ELRS de GEPRC. Courant de l’ESC : « continuous current of up to 20A per channel ».",
+        "remarque": "Taille non écrite : comme la TAKER F405 ELRS de GEPRC. Courant de l’ESC : « continuous current of up to 20A per channel » ; « up to » n’est pas une garantie : non rempli.",
+        "reserves": ["courant_esc_ambigu"],
         "verifie_le": "2026-12-28"
       }
     },
@@ -2321,27 +2322,6 @@
         "url": "https://www.rotorama.com/product/oddityrc-f7-40a-aio",
         "remarque": "Annoncée pour des cinewhoops de 2,5 pouces et plus, 3 à 4 pouces, et des 5 pouces ultra-légers. Poids avec les dissipateurs en aluminium. Courant de l’ESC : « Maximum current: 40A » ; ni « continu » ni « par moteur » ne sont écrits : non rempli.",
         "reserves": ["courant_esc_ambigu", "poids_avec_dissipateur"],
-        "verifie_le": "2026-12-28"
-      }
-    },
-    {
-      "id": "fc-pilotix-f405-65a-v1",
-      "categorie": "fc",
-      "nom": "F405 65A V1",
-      "marque": "Pilotix",
-      "classes": ["7po"],
-      "poids_g": 73,
-      "caracteristiques": {
-        "s_min": 3,
-        "s_max": 6,
-        "entraxe_mm": [30.5, 30.5],
-        "roles_integres": ["esc"],
-        "courant_continu_a": 65
-      },
-      "source": {
-        "type": "boutique",
-        "url": "https://www.rotorama.com/product/pilotix-aio-pilotix-f405-65a-v1",
-        "remarque": "Poids avec câble et connecteur soudés. Annoncée pour 7 à 10 pouces. Autre fixation de 85 x 30,5 mm. Courant de l’ESC : « continuous current of 4x 65A ».",
         "verifie_le": "2026-12-28"
       }
     }

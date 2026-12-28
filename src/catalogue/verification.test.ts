@@ -121,8 +121,8 @@ describe('catalogue livré avec l’appli', () => {
       'fc-speedybee-f745-aio-35a', 'fc-foxeer-reaper-aio-v4-f745-35a', 'fc-foxeer-reaper-aio-v3-f745-45a',
       'fc-happymodel-x12-elrs', 'fc-hdzero-aio5',
       // 041-5, pages lues le 2026-12-28.
-      'fc-flywoo-goku-f405-hd-1-2s-12a-v2', 'fc-darwinfpv-f435-15a-elrs', 'fc-hdzero-aio15', 'fc-deepspace-talos-f405-20a-elrs',
-      'fc-foxeer-reaper-aio-f745-45a', 'fc-hdzero-gamma-45a', 'fc-deepspace-talos-h7-40a', 'fc-pilotix-f405-65a-v1',
+      'fc-flywoo-goku-f405-hd-1-2s-12a-v2', 'fc-darwinfpv-f435-15a-elrs', 'fc-hdzero-aio15',
+      'fc-foxeer-reaper-aio-f745-45a', 'fc-hdzero-gamma-45a', 'fc-deepspace-talos-h7-40a',
     ];
     // Carte et ESC séparés, vendus en pile avec un seul poids : règle des ESC, « continu » écrit (chef de projet, 2026-12-27).
     const PILE = ['fc-flycolor-raptor-mini-stack-f7-60a'];
