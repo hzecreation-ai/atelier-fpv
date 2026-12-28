@@ -44,6 +44,7 @@ Elles attrapent les fautes de saisie ; ce ne sont pas des règles métier.
 - Rouge [P] : 1 300 + 25 % = 1 625, arrondi à la centaine.
 - Autre nombre de S : « non vérifié ». KV sous la plage : pas d'alerte, comme ailleurs.
 - Provisoire : des moteurs de 1 500 KV sont vendus pour cette taille et seront orange. À revoir avec les fiches du 041-15.
+- **Remplacé le 2026-12-28 (D38, 067)** : « ok » jusqu'à 1 500, orange au-dessus, rouge au-dessus de 1 800.
 
 ### Ne change pas
 - Puissance du repli (250 W/kg) et facteurs de style : aucun vol publié ne permet de les ajuster.

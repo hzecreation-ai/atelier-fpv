@@ -24,7 +24,7 @@ Pourquoi : × 1,25 est plausible, × 1,4 n'est pas exclu. L'ESC garde 20 % de pl
 
 **Limite acceptée** : à la décharge, un moteur avec essais reste plus sévère qu'un moteur sans essai. Le message dit quoi chercher.
 
-**Pas connu et fort sous 2 pouces** : règle du BUG-007 inchangée. Question au pilote expérimenté dans `docs/sources.md`, avant la publication. **Hélice trop petite pour le moteur** : ticket 055.
+**Pas connu et fort sous 2 pouces** : règle du BUG-007 inchangée. Question au pilote expérimenté dans `docs/sources.md`, avant la publication ; plafond de 25 % validé par le porteur, pilote, le 2026-12-28 (067), marge à la décharge toujours ouverte. **Hélice trop petite pour le moteur** : ticket 055.
 
 ## Critères
 - [x] 0802 Champion 28000KV, Gemfan 1609-4, 1S : ESC 16,1 A « non vérifié » (`non_verifie_helice`), 16,2 A « ok ».

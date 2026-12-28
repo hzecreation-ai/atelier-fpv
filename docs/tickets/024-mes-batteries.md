@@ -267,6 +267,8 @@ Choix [P]. Textes exacts : maquette §8.3, `besoins.md` §6.6 et `identite.md` �
 ### À relire par le pilote expérimenté avant la publication
 `bat.etat.echec_gonflee`, `bat.fiche.charge_gonflee.aide`, `bat.supprimer.refusee_aide_gonflee`, `bat.scan.retiree.resume`. Question à lui poser : comment décharger une batterie gonflée encore chargée ? L'appli ne le dit pas, faute de source.
 
+**2026-12-28 (067)** : le porteur, pilote, accepte que l'appli ne le dise pas. Les quatre textes ci-dessus restent à relire.
+
 ### Résultats
 149 suites, 6 422 tests réussis (`--maxWorkers=2`), avec les `it.failing` de b1 et i1 toujours en place ; types, lint sans cache et export Android + iOS verts. Expo-doctor pas relancé : aucune dépendance changée.
 

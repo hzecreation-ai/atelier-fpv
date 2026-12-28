@@ -252,7 +252,7 @@ export const PART_HELICE_PETITE = 0.6;
 /**
  * Contrôle 8 : palier « non vérifié » entre l'OK et l'orange (PO, 2026-12-26, ticket 062) [P]. Le courant de banc est
  * souvent plus fort qu'en vol, et le C annoncé souvent optimiste : un petit écart ne se tranche ni dans un sens ni
- * dans l'autre. À relire par le pilote expérimenté avant la publication.
+ * dans l'autre. Les 80 % sont validés par le porteur, pilote, le 2026-12-28 (ticket 067) ; `helice_min_po` reste à relire.
  */
 export const PALIER_DECHARGE = {
   /** Part du courant des moteurs que la batterie doit annoncer, comprise ; en dessous : orange. */
@@ -290,12 +290,12 @@ export interface RepereKv {
   kv_min: number;
   /** Haut de la plage courante : orange au-dessus. */
   kv_max: number;
-  /** Haut de la plage + 25 %, arrondi à la centaine : rouge au-dessus. */
+  /** Haut de la plage + 25 %, arrondi à la centaine, sauf en 7 pouces (D38) : rouge au-dessus. */
   kv_rouge: number;
 }
 
 /**
- * Contrôle 6 : repères KV (besoins §7 bis ; plages [F], seuils [P]), par catégorie d'hélice,
+ * Contrôle 6 : repères KV (besoins §7 bis ; plages [F] sauf le haut des 7 pouces, seuils [P]), par catégorie d'hélice,
  * bornes de diamètre comprises. Les whoops se classent en mm entiers, les autres en pouces.
  * `taille_publiee_mm` : seule taille de whoop que le repère publié couvre. L'appliquer à plus grand est un choix
  * du projet, qui ne permet jamais « ok » à lui seul (BUG-018).
@@ -344,7 +344,8 @@ export const REPERES_KV: readonly {
       { s: 6, kv_min: 1700, kv_max: 2100, kv_rouge: 2600 },
     ],
   },
-  { unite: 'po', diametre_min: 6.8, diametre_max: 7.2, reperes: [{ s: 6, kv_min: 980, kv_max: 1300, kv_rouge: 1600 }] },
+  // Plage publiée : 980 à 1 300 [F]. Haut à 1 500 et rouge à 1 800 : choix du porteur, pilote, le 2026-12-28 (D38) [P].
+  { unite: 'po', diametre_min: 6.8, diametre_max: 7.2, reperes: [{ s: 6, kv_min: 980, kv_max: 1500, kv_rouge: 1800 }] },
 ];
 
 /** Plus grande hélice de whoop, dont la taille se lit en mm (besoins §7 bis). */

@@ -53,8 +53,9 @@ En une phrase : *« Je compose mon quad, l'appli me dit s'il tient la route ; un
 | D33 | Avant un import : **« Sauvegarder d’abord ce téléphone » est le bouton principal**. | 2026-12-25 |
 | D34 | Transfert direct d’un téléphone Android à l’autre : **laissé possible** (BUG-001). | 2026-12-25 |
 | D35 | iPhone : **un petit module local exclut la base de la sauvegarde iCloud**, dans un ticket à part, avant toute diffusion sur iPhone (BUG-001). | 2026-12-25 |
-| D36 | Repère KV des **7 pouces en 6S** : 980 à 1 300 KV, orange au-dessus de 1 300, rouge au-dessus de 1 600. À faire relire par un pilote expérimenté avant la publication. | 2026-12-26 |
+| D36 | Repère KV des **7 pouces en 6S** : 980 à 1 300 KV, orange au-dessus de 1 300, rouge au-dessus de 1 600. À faire relire par un pilote expérimenté avant la publication. **Remplacée par D38 le 2026-12-28.** | 2026-12-26 |
 | D37 | Rappel de stockage : ses six textes disent **« si elle n'est pas gonflée »**, avant la tension. Une batterie a pu gonfler sans que le pilote l'ait vu, ou un ancien rappel rester dans le téléphone. | 2026-12-26 |
+| D38 | Repère KV des **7 pouces en 6S** : « ok » de 980 à 1 500 KV, orange au-dessus de 1 500, rouge au-dessus de 1 800. **Remplace D36.** La plage publiée reste 980 à 1 300 [F] ; le haut à 1 500 et les seuils sont [P], validés par le porteur en tant que pilote (ticket 067). | 2026-12-28 |
 
 ## 3. Principes produit
 
@@ -165,7 +166,7 @@ Contrôles minimum (chacun avec un message en français simple et la raison) :
 - Le palier demande tout ce qu'un OK demande, avec 80 % à la place de 100 %. **L'orange reste sous 100 %** pour une Li-ion, une hélice de moins de 2 pouces ou sans diamètre, un courant de moteur trop peu sûr, ou une hélice peut-être trop gourmande pour les 80 %.
 - **Taux continu inconnu, taux maximal publié** (`c_max`, PO, 2026-12-27, ticket 065) : même calcul avec ce maximum. S'il donne orange, l'alerte est affichée, avec la remarque `cal.decharge.taux_max` ; tout autre résultat reste non vérifié, **jamais OK**. Un taux continu, publié ou entré par le pilote, passe toujours avant.
 - Plusieurs batteries : toujours non vérifié.
-- Les 80 % sont à valider par le pilote expérimenté avant la publication.
+- Validés par le porteur, pilote, le 2026-12-28 (067) : les 80 %, le palier, et l'orange sous 100 % pour une Li-ion. Restent à relire : les autres cas orange sous 100 %, dont les hélices de moins de 2 pouces, et le taux maximal du 065.
 
 **Contrôle 4, courant continu de l'ESC non prouvé** (`courant_annonce_a`, chef de projet, 2026-12-27, ticket 066) [P]. La page annonce un chiffre, sans prouver qu'il est continu et pour un seul moteur : même calcul avec ce chiffre, pris au plus favorable.
 
@@ -334,7 +335,7 @@ Châssis sans format connu : `cal.camera.non_verifie`, déjà rédigé dans `doc
 
 ### 6.6 Textes des messages de sécurité batterie
 
-Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre des règles métier »). Règles de rédaction : tutoiement, phrases courtes, **pas de promesse** (« sans risque », « sûr », « garanti » sont interdits), toujours renvoyer aux consignes du fabricant. Ces textes restent à relire par un pilote expérimenté avant la publication publique (risque « Sécurité batteries », section 11).
+Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre des règles métier »). Règles de rédaction : tutoiement, phrases courtes, **pas de promesse** (« sans risque », « sûr », « garanti » sont interdits), toujours renvoyer aux consignes du fabricant. Ces textes restent à relire par un pilote expérimenté avant la publication publique (risque « Sécurité batteries », section 11), sauf `bat.etat.gonflee.alerte`, accepté par le porteur, pilote, le 2026-12-28 (067).
 
 | Clé | Où | Texte exact |
 |---|---|---|
@@ -385,7 +386,7 @@ Relus par le PO le 2026-12-18 (sources : `docs/sources.md`, section « Registre 
 
 Textes de sécurité à venir (PO, 2026-12-25), à relire aussi par le pilote expérimenté. Textes exacts : `docs/design/maquettes-024-028.md` §8.3. Un test compare le tableau ci-dessus à `fr.json` : **chaque ticket ajoute ses textes aux deux endroits en même temps**, et met à jour le nombre de lignes attendu par `tests/outillage/textes-batteries.test.ts`.
 - 024a : `bat.illisible.texte`, ajouté au tableau.
-- 024b : `bat.etat.quitter_gonflee`, `bat.etat.a_ete_gonflee`, `bat.supprimer.question_gonflee`, puis (PO, 2026-12-26) `bat.etat.echec_gonflee`, `bat.fiche.charge_gonflee.aide`, `bat.supprimer.refusee_aide_gonflee`, ajoutés au tableau. `glossaire.batterie_gonflee` et les résumés `bat.scan.gonflee.resume` et `.retiree.resume` (`identite.md` §8) sont affichés. Le pilote expérimenté relit aussi le nouveau `bat.scan.retiree.resume`, et une question lui est posée : comment décharger une batterie gonflée encore chargée ? L'appli ne le dit pas, faute de source.
+- 024b : `bat.etat.quitter_gonflee`, `bat.etat.a_ete_gonflee`, `bat.supprimer.question_gonflee`, puis (PO, 2026-12-26) `bat.etat.echec_gonflee`, `bat.fiche.charge_gonflee.aide`, `bat.supprimer.refusee_aide_gonflee`, ajoutés au tableau. `glossaire.batterie_gonflee` et les résumés `bat.scan.gonflee.resume` et `.retiree.resume` (`identite.md` §8) sont affichés. Le pilote expérimenté relit aussi le nouveau `bat.scan.retiree.resume`, et une question lui est posée : comment décharger une batterie gonflée encore chargée ? L'appli ne le dit pas, faute de source : accepté par le porteur, pilote, le 2026-12-28 (067).
 - 025 : `bat.planche.decoupe`, ajouté au tableau ; reformulé par le PO le 2026-12-26, **à valider par le porteur**, qui avait validé la version d'avant.
 - 027 : `bat.fiche.charge_sans_date.aide`, puis (PO, 2026-12-26) `bat.rappel.erreur_ecartee` et `bat.rappel.erreur_liste`, ajoutés au tableau.
 - 028 : `bat.ri.aide`, `bat.ri.limite`, `bat.ri.arret_gonflee`, ajoutés au tableau.
@@ -470,7 +471,7 @@ Une mesure faite avec une autre hélice n'est utilisée que si **toutes** ces co
 
 Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas des règles : beaucoup de builds sortent de ces plages et volent très bien. Ils servent seulement à signaler un risque de surchauffe du moteur ou de l'ESC.
 
-**Source des plages** [F] : tableau hélice / moteur / KV / S d'Oscar Liang (voir `docs/sources.md`), hélices tripales sauf mention. Les **seuils d'alerte** sont des choix du projet [P].
+**Source des plages** [F] : tableau hélice / moteur / KV / S d'Oscar Liang (voir `docs/sources.md`), hélices tripales sauf mention ; exception : le haut de la plage des 7 pouces est un choix du porteur [P] (D38). Les **seuils d'alerte** sont des choix du projet [P].
 
 | Taille d'hélice (catégorie) | S | Plage courante (KV) | Orange « à vérifier » au-dessus de | Rouge « bloquant probable » au-dessus de |
 |---|---|---|---|---|
@@ -486,7 +487,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 | 3,5 pouces (freestyle et cinewhoop) | 6S | 1 800 – 3 000 | 3 000 | 3 800 |
 | 5 pouces freestyle | 4S | 2 300 – 2 700 (course légère : jusqu'à 3 000) | 2 700 | 3 400 |
 | 5 pouces freestyle | 6S | 1 700 – 2 100 (course légère : jusqu'à 2 300) | 2 100 | 2 600 |
-| 7 pouces | 6S | 980 – 1 300 (à relire par une personne ; des moteurs de 1 500 KV sont vendus pour cette taille) | 1 300 | 1 600 |
+| 7 pouces | 6S | 980 – 1 500 [P] (D38 ; plage publiée : 980 – 1 300 [F], à relire par une personne) | 1 500 | 1 800 |
 | Toute autre combinaison (ex. 2 ou 2,5 pouces hors 4S, 5 pouces en 3S ou 5S, 7 pouces hors 6S, whoop 65 mm en 2S, 4 pouces, 6 pouces, plus de 7,2 pouces) | – | pas de repère | – | – (contrôle « non vérifié ») |
 
 **Règles d'application** [P]
@@ -498,7 +499,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
   - 31 à 35 mm en 2S et 3S : orange au-dessus du seuil rouge des 40 mm pour la même tension (17 500 KV en 2S, 13 800 en 3S), sinon « non vérifié ». Jamais « ok » ni rouge.
   - À partir de 4S, aucune hélice de whoop n'a de repère : « non vérifié ».
 - **Moteur 06xx ou 07xx avec une hélice de 36 à 40 mm** : « non vérifié » au lieu de « ok », alertes inchangées [P] (BUG-018). La taille du moteur fait foi, pas la classe. Taille absente ou illisible, avec ces mêmes hélices : « non vérifié » aussi, et la taille du moteur est citée comme donnée manquante (`cal.donnee.taille` : « taille du moteur (ex. 0802) »). On ne la devine pas d'après le nom [P] (BUG-019).
-- **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
+- **Seuil rouge = haut de la plage courante + 25 %** (arrondi à la centaine la plus proche), sauf en 7 pouces, 6S : 1 800, fixé par le porteur (D38) ; « au-dessus de » = strictement supérieur. Au-delà, le moteur est en général prévu pour une autre tension (cas typique : moteur 4S monté en 6S).
 - KV **plus bas** que la plage : pas d'alerte (pas de risque de surchauffe ; au pire le quad est moins nerveux, ce que montre déjà le rapport poussée/poids).
 - **Hélice petite pour le moteur** (PO, 2026-12-26, ticket 055) [P] : diamètre strictement inférieur à 0,6 × le diamètre maximal de la **plus petite** taille annoncée du moteur (diamètres du BUG-023, CAL-5 n° 4 et 8), soit sous 3,18 pouces pour un moteur 5 pouces et sous 1,08 pouce pour un 75 mm : remarque `cal.kv.helice_petite`, quel que soit le niveau, même sans batterie choisie ou avec plusieurs. Le niveau ne change jamais. Diamètre inconnu ou moteur sans taille annoncée : aucune remarque.
 - La plage de S annoncée par le fabricant du moteur reste prioritaire (contrôle 5).
@@ -564,20 +565,20 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 - **Catalogue qui vieillit** : plus il est grand, plus il y a de fiches à tenir à jour. → Date de consultation affichée ; pièce arrêtée gardée tant qu'elle reste courante.
 - **Droits sur les données** : recopier la base d'un concurrent (eCalc) est interdit. → Reprendre d'abord les données publiées par les fabricants ; à défaut, la page d'une boutique, pièce par pièce, sans aspirer son catalogue. Un site qui refuse la lecture automatique n'est pas contourné.
 - **Estimations jugées fausses** : → fourchettes, mention « estimation », explication de la formule, recalage V2.
-- **Sécurité batteries** : un rappel manqué ou un mauvais conseil peut mener à une batterie abîmée. → Messages prudents, pas de promesse ; renvoyer aux consignes du fabricant ; relecture par un pilote expérimenté.
+- **Sécurité batteries** : un rappel manqué ou un mauvais conseil peut mener à une batterie abîmée. → Messages prudents, pas de promesse ; renvoyer aux consignes du fabricant ; relecture par un pilote expérimenté. Premier lot relu le 2026-12-28 par le porteur, pilote : ce n'est pas une relecture indépendante (067).
 - **Perte de données** (pas de compte) : → export simple + rappel de sauvegarde.
 - **Concurrence iPhone déjà présente** (Mostly Charged, quadfixr) : → miser sur la combinaison calculateur + atelier.
 
 ## 12. Hypothèses (non décidées par le porteur)
 
 - H1 : une batterie reste « chargée » 2 jours avant rappel (Q6).
-- H2 : seuils d'étiquettes poussée/poids et facteurs de style de vol (Q5).
-- H3 : marge ESC de 20 % au-dessus du courant maximal moteur — **vérifiée par le PO le 2026-12-18, valeur retenue : 20 %** [P], avec ces précisions :
+- H2 : seuils d'étiquettes poussée/poids et facteurs de style de vol (Q5). Acceptés par le porteur, pilote, le 2026-12-28 (067), sauf le sort d'un rapport égal à une borne, à relire.
+- H3 : marge ESC de 20 % au-dessus du courant maximal moteur — **vérifiée par le PO le 2026-12-18, valeur retenue : 20 %** [P], les trois niveaux seulement acceptés par le porteur, pilote, le 2026-12-28 (067 ; « OK » à 120 % tout juste et précisions sur les courants comparés à relire), avec ces précisions :
   - côté ESC, on compare toujours le **courant continu** (jamais le courant de pointe « burst », tenu seulement quelques secondes) [F] ;
   - côté moteur, « courant maximal » = courant à plein gaz lu dans le tableau de poussée du fabricant **avec l'hélice et la tension du build** ; à défaut, le courant maximal (ou de pointe) annoncé sur la fiche du moteur, et le message le précise. La fiche est relevée si un essai du moteur avec une autre hélice, au même S ou moins, la dépasse. Une mesure plus forte faite avec la même hélice, au même S ou moins, remplace la valeur retenue, mais n'est qu'un minimum : alerte possible, jamais OK (PO, 2026-12-25, règle complète dans le ticket 004). De même, la fiche n'est qu'un minimum si tous les essais faits avec l'hélice du build ou, à défaut, tous les essais du moteur, ont moins de S que le build : son chiffre peut valoir pour une hélice plus petite (BUG-008). Si l'hélice du build est peut-être plus gourmande que celles des essais, un OK demande aussi de convenir à un courant prudent, jamais affiché. Exemple : C224 1900KV en 6S, 4 pales : fiche 16,1 A, prudent 19,32 A, OK à partir de 23,18 A d'ESC (BUG-007) ;
   - niveaux : courant continu ESC **inférieur** au courant maximal moteur → rouge « bloquant probable » ; entre 100 % et 120 % du courant maximal moteur → orange « à vérifier » (le plein gaz ne dure que quelques secondes en vol, beaucoup de builds volent ainsi) ; 120 % ou plus → OK ;
   - textes exacts : `cal.esc.rouge` « Le courant continu de l'ESC ({esc} A) est inférieur au courant maximal du moteur ({moteur} A). Risque de surchauffe ou de casse de l'ESC. Choisis un ESC plus costaud ou vérifie les chiffres des fabricants. » ; `cal.esc.orange` « Le courant continu de l'ESC ({esc} A) laisse moins de 20 % de marge au-dessus du courant maximal du moteur ({moteur} A). L'ESC risque de trop chauffer si tu restes longtemps à plein gaz. Un ESC avec plus de marge serait plus prudent. » ; `cal.esc.source_fiche` « Courant moteur pris sur la fiche du moteur, pas dans un tableau de poussée avec ton hélice : chiffre approché. ».
-- H4 : capacité utilisable de 80 % — **vérifiée par le PO le 2026-12-18, valeur retenue : 80 %** [P] pour lipo et LiHV, y compris whoops 1S ; cohérente avec l'usage d'atterrir vers 3,5 V par élément en charge, 3,7 V au repos [F]. Li-ion (long range, hors catalogue de départ) : 80 % conservé par prudence, car leur capacité annoncée baisse sous fort courant même si on les décharge plus bas (vers 3,0 – 2,8 V par élément) [F] ; à revoir en V2 avec les temps de vol réels (VOL-3).
+- H4 : capacité utilisable de 80 % — **vérifiée par le PO le 2026-12-18, valeur retenue : 80 %** [P], acceptée par le porteur, pilote, le 2026-12-28, Li-ion comprise (067), pour lipo et LiHV, y compris whoops 1S ; cohérente avec l'usage d'atterrir vers 3,5 V par élément en charge, 3,7 V au repos [F]. Li-ion (long range, hors catalogue de départ) : 80 % conservé par prudence, car leur capacité annoncée baisse sous fort courant même si on les décharge plus bas (vers 3,0 – 2,8 V par élément) [F] ; à revoir en V2 avec les temps de vol réels (VOL-3).
 - H5 : contenu du catalogue de départ centré sur le 5 pouces freestyle (Q4). Remplacée par D10, puis D17.
 
 ## 13. Questions ouvertes pour le porteur

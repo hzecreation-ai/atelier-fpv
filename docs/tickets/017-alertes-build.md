@@ -93,7 +93,7 @@ Contre-épreuve : neuf défauts introduits un par un dans le code, chacun fait �
 | Conseil d'un complément | replié seulement s'il est identique à celui de l'alerte ; sinon le complément reste entier. **À montrer au porteur avec les captures** |
 | Pièce introuvable | accepté : ligne propre, comptée dans le rappel gris |
 | `cal.resume.voir` | retiré d'`identite.md` |
-| ESC 35 A, moteur 35,08 A | rouge gardé, aucun seuil changé ; cas ajouté aux questions au pilote expérimenté (`sources.md`) |
+| ESC 35 A, moteur 35,08 A | rouge gardé, aucun seuil changé ; cas ajouté aux questions au pilote expérimenté (`sources.md`) ; rouge accepté par le porteur, pilote, le 2026-12-28 (067) |
 
 Critères ajoutés par le PO, vérifiés par des tests :
 - [x] FC et ESC hors entraxe : deux constats et deux risques visibles, un seul conseil, au dépliage.

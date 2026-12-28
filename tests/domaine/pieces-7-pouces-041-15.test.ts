@@ -301,13 +301,16 @@ describe('aucun faux « ok »', () => {
   });
 });
 
-/** Repère KV du 041-14a, gardé tel quel : le porteur seul peut l’assouplir (réponse 1 de la fiche). */
-it('repère KV en 6S : 13 moteurs « ok », 13 orange, 4 rouges', () => {
+/** Repère KV assoupli par le porteur, pilote, le 2026-12-28 (D38, ticket 067). Avant : 13 « ok », 13 orange, 4 rouges. */
+it('repère KV en 6S : 25 moteurs « ok », 4 orange, 1 rouge', () => {
   const [helice, batterie] = [piece('helice-hqprop-7x3-5x3'), piece('batterie-geprc-storm-6s-3300')];
   const kv = (niveau: string) => lot('moteur').filter((m) => niveaux(quad(m, helice, batterie)).kv === niveau).map((m) => m.caracteristiques.kv).sort();
-  expect(kv('ok')).toEqual([1100, 1250, 1250, 1250, 1280, 1280, 1300, 1300, 1300, 1300, 1300, 1300, 1300]);
-  expect(kv('orange')).toEqual([1333, 1350, 1350, 1350, 1350, 1350, 1350, 1400, 1400, 1450, 1500, 1500, 1600]);
-  expect(kv('rouge')).toEqual([1750, 1760, 1800, 1950]);
+  expect(kv('ok')).toEqual([
+    1100, 1250, 1250, 1250, 1280, 1280, 1300, 1300, 1300, 1300, 1300, 1300, 1300,
+    1333, 1350, 1350, 1350, 1350, 1350, 1350, 1400, 1400, 1450, 1500, 1500,
+  ]);
+  expect(kv('orange')).toEqual([1600, 1750, 1760, 1800]);
+  expect(kv('rouge')).toEqual([1950]);
 });
 
 /** Trois quads d'exemple de la fiche. Poids additionnés à la main ; poussée : 4 × la valeur à 100 % de l'essai. */
@@ -326,7 +329,7 @@ describe('quads complets de 7 pouces', () => {
     // 325 + 4 × 61,1 + 4 × 7,9 + 14,7 + 14 + 490 + 32 + 0,5 ; entraxe du moteur non publié, 4 Ah × 10C = 40 A.
     ['V2808, Li-ion', V2808, 1152.2, 4 * 2466.8, 'approchee', 'approchee', { esc: 'orange', decharge: 'orange', entraxe_moteur: 'non_verifie' }],
     // 300 + 4 × 57 + 4 × 8,9 + 23,5 + 10,5 + 461 + 32 + 2,2 ; aucun essai publié.
-    ['EM2807, sans essai', EM2807, 1092.8, undefined, 'manquante', 'tres_approximative', { kv: 'orange' }],
+    ['EM2807, sans essai', EM2807, 1092.8, undefined, 'manquante', 'tres_approximative', {}],
   ])('%s', (_nom, ids, poids_g, poussee_g, qualiteRapport, qualiteTemps, ecarts) => {
     const build = quad(...ids.map(piece));
     expect(poidsTotal(build).avecBatterie.valeur).toBeCloseTo(poids_g, 6);
