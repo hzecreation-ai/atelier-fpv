@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-2 à CAL-5, BAT-1 à BAT-6
 - Dépend de : 067, 068. Branche : `feature/069-relecture-pilote-fin`
-- Statut : **revue + QA verte** (2026-12-28) — documentation seulement ; reste une dernière liste à présenter au porteur (R1 à R17)
+- Statut : **fusionné dans `develop`** (2026-12-28), revue + QA verte — documentation seulement ; R3 à R17 acceptés le même jour (070), dont R4 à présenter de nouveau, R1 et R2 en correction (BUG-041, BUG-042)
 
 Le relecteur est le porteur du projet : ce n'est pas une relecture indépendante.
 
@@ -108,6 +108,7 @@ Les 25 points sont comparés au code et à `fr.json`, puis les écarts revérifi
 - **Pas encore présentées** (4) : 48, 81, 83, 90. La 73 passe à « sans objet », la 83 y revient.
 
 ## Ce qui reste à relire
+**2026-12-28, après cette fiche** : R3 à R16 et les 23 textes (R17) sont présentés et acceptés, tous les « garder » sont tranchés. Suite et reste : `070-derniere-relecture-pilote.md`. Les listes ci-dessous sont gardées telles que présentées.
 
 ### Dernière liste à présenter au porteur
 Phrases à recopier telles quelles ; chiffres vérifiés en exécutant le code, sauf R10 et R11 (catalogue et fiches 064 et 041-19).
@@ -164,8 +165,8 @@ La règle reste [P] et couverte par ses tests. « Sans objet » ne veut pas dire
 ### Pages à ouvrir par une personne
 Lignes 1 et 62, et les plages publiées des lignes 12, 19 et 93 ; plus les deux guides T-Motor des lignes 16 et 17. Liste : `docs/sources.md`, « Pages à relire par une personne ».
 
-### Textes hors du §6.6, pas encore relus
-À présenter en une page, comme les 43. Texte exact de `fr.json` le 2026-12-28, comparé par script, sans doublon entre eux ni avec le §6.6 ; entre doubles accolades, une valeur que l'appli remplit. Les 15 premiers viennent du développeur ; les 5 suivants, qu'il avait cités sans les recopier, et les 3 derniers sont ajoutés en revue. `apropos.estimations.securite` redit `cal.temps_vol.securite` presque mot pour mot.
+### Textes hors du §6.6, acceptés au 070
+Présentés en une page, comme les 43. Texte exact de `fr.json` le 2026-12-28, comparé par script, sans doublon entre eux ni avec le §6.6 ; entre doubles accolades, une valeur que l'appli remplit. Les 15 premiers viennent du développeur ; les 5 suivants, qu'il avait cités sans les recopier, et les 3 derniers sont ajoutés en revue. `apropos.estimations.securite` redit `cal.temps_vol.securite` presque mot pour mot.
 
 | Clé | Texte exact |
 |---|---|
@@ -226,7 +227,7 @@ Lignes 1 et 62, et les plages publiées des lignes 12, 19 et 93 ; plus les deux 
 
 **Mineur, corrigé** : écart 50 limité à deux pièces lues à la même taille ; exemple de la ligne 48 remplacé par un cas exécuté ; 5 textes cités sans être recopiés, et 3 oubliés, ajoutés.
 
-**BUG-041** : pas encore fusionné. Gonflée l'emportera sur Retirée ; la ligne 30 n'est pas marquée relue pour ce cas avant la fusion.
+**BUG-041** : fusionné après cette revue, le 2026-12-28. Gonflée l'emportera sur Retirée ; la ligne 30 n'est pas marquée relue pour ce cas avant la fusion.
 
 **Vérifié** : chaque cellule « lot 3 », « lot 4 » ou « textes » comparée au point présenté et au code ; écarts 32, 33, 34, 36, 36 bis, 46, 47 et 50 et exemples chiffrés confirmés en exécutant le code ; écart 44 sur le catalogue. Compte refait par un autre script : 28 + 30 + 33 + 4 + 2 = 97. Les 43 textes sont ceux du §6.6 ; les 23 autres sont identiques à `fr.json`, sans doublon. Ni nom ni donnée personnelle.
 

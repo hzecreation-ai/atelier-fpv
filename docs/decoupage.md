@@ -311,7 +311,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : un rappel par jour à 18 h, dès le premier soir et sans fin, jusqu'à « Retirée ».
 - US : BAT-5. Dépend de : 010, 027, 052. Fiche : `docs/tickets/BUG-040-rappel-gonflee.md`.
 
-**BUG-041 — À l'import, une gonflée devient « Retirée » sans annonce** (S) — Écran : non (textes inchangés) — **revue + QA verte** (2026-12-28), non vérifié sur appareil
+**BUG-041 — À l'import, une gonflée devient « Retirée » sans annonce** (S) — Écran : non (textes inchangés) — **fusionné** (2026-12-28), non vérifié sur appareil
 - But : Gonflée l'emporte sur Retirée, dans les deux sens, et l'import le dit.
 - US : SAV-2. Dépend de : 031b, BUG-040. Fiche : `docs/tickets/BUG-041-import-gonflee-retiree.md`.
 
@@ -323,9 +323,13 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : noter ce que le porteur a relu, et rien de plus ; trier les autres règles : avis de pilote nécessaire, sans objet pour un pilote, source à ouvrir.
 - US : CAL-3 à CAL-5, BAT-4 à BAT-6. Dépend de : 067. Fiche : `docs/tickets/068-relecture-pilote-lot-2.md`. Suite : 069.
 
-**069 — Relecture par le porteur, pilote : lots 3 et 4, et textes du §6.6** (S) — Écran : non — **revue + QA verte** (2026-12-28), dernière liste à présenter au porteur
+**069 — Relecture par le porteur, pilote : lots 3 et 4, et textes du §6.6** (S) — Écran : non — **fusionné** (2026-12-28), dernière liste au 070
 - But : noter ce que le porteur a relu, et rien de plus : 25 points et 43 textes ; lister ce qui reste à relire.
-- US : CAL-2 à CAL-5, BAT-1 à BAT-6. Dépend de : 067, 068. Fiche : `docs/tickets/069-relecture-pilote-lots-3-et-4.md`.
+- US : CAL-2 à CAL-5, BAT-1 à BAT-6. Dépend de : 067, 068. Fiche : `docs/tickets/069-relecture-pilote-lots-3-et-4.md`. Suite : 070.
+
+**070 — Dernière relecture par le porteur, pilote : 14 règles et 23 textes** (S) — Écran : non — **revue + QA verte** (2026-12-28), 3 points et 160 textes à présenter au porteur
+- But : noter ce que le porteur a accepté, et rien de plus ; dire ce qui reste avant la diffusion.
+- US : CAL-3 à CAL-5, BAT-1, BAT-4 à BAT-6, SAV-2. Dépend de : 069. Fiche : `docs/tickets/070-derniere-relecture-pilote.md`.
 
 **BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée** (S) — Écran : à voir — **à trancher par le porteur**
 - But : une batterie qui reste « Gonflée » après un import garde sa marque « chargée », donc son rappel.
