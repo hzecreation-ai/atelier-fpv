@@ -327,7 +327,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : noter ce que le porteur a relu, et rien de plus : 25 points et 43 textes ; lister ce qui reste à relire.
 - US : CAL-2 à CAL-5, BAT-1 à BAT-6. Dépend de : 067, 068. Fiche : `docs/tickets/069-relecture-pilote-lots-3-et-4.md`.
 
-**BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée** (S) — Écran : non (textes inchangés) — **en revue** (2026-12-28), non vérifié sur appareil
+**BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée** (S) — Écran : non (textes inchangés) — **revue + QA verte** (2026-12-28), à fusionner, non vérifié sur appareil
 - But : une batterie qui reste « Gonflée » après un import garde sa marque « chargée », donc son rappel.
 - US : SAV-2, BAT-5. Dépend de : 031, BUG-040, BUG-041. Fiche : `docs/tickets/BUG-042-import-charge-gonflee.md`.
 

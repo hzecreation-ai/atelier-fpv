@@ -4,7 +4,7 @@
 - Dépend de : 031, BUG-040, BUG-041. Trouvé en revue du 069.
 - Gravité : importante, sécurité des batteries.
 - Branche : `fix/BUG-042-import-charge-gonflee` (contient le BUG-041)
-- Statut : **en revue** (2026-12-28) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-28), à fusionner — **Non vérifié sur appareil**
 
 ## Constat
 Une batterie est gonflée et marquée chargée sur le téléphone. Le fichier importé la dit « Bonne » et non chargée. Après l'import, elle reste « Gonflée », mais la marque « chargée » vient du fichier : son rappel quotidien de 18 h s'arrête.
@@ -93,3 +93,35 @@ Types et lint sans erreur. Sauvegarde, données, rappels et règles des batterie
 - **Vol fait sur un autre téléphone après la charge d'ici** : la batterie est peut-être vide, mais reste notée chargée et rappelée. C'est la décision ; « Stockage » ou « Retirée » arrête le rappel.
 - **Date décalée** : dans ce cas, « chargée depuis » montre la date de la dernière action du fichier, pas celle de la charge.
 - **Action du fichier datée du futur** : la charge l'est aussi, à 1 ms près. Le rappel d'une gonflée n'en dépend pas.
+
+## Revue + QA (2026-12-28)
+**Verdict : VERT**, après une correction faite pendant la passe. **Non vérifié sur appareil.**
+
+### Corrigé pendant la revue
+- **Important, règle précisée par le chef de projet** : chargée et pas gonflée ici, « Gonflée » et non chargée dans le fichier, la batterie devenait gonflée sans rappel. `chercherCharges` regarde maintenant l'état après l'import. Tests écrits d'abord, en échec avant la correction. L'état illisible ici et deux batteries d'ici pour une du fichier sont couverts.
+- Fiche, registre, 031, 031b, maquettes et commentaires alignés.
+
+### Vérifié
+- **`noterImport`** reçoit bien `chargee_depuis` du fichier, mais ne lit que l'identifiant et l'état. Le rappel vient ensuite de la base. Aucun rappel, marquage ni écran faux : rien à corriger.
+- **Parcours complet**, de l'écran d'import à la notification planifiée, modules natifs simulés : sept paires d'états, un seul rappel quotidien à 18 h, jamais annulé si elle était déjà gonflée ici. Même résultat après une relance simulée (nouveau suivi des rappels, même base et mêmes notifications).
+- **Historique** : 300 paires de téléphones au hasard, horloge parfois en avance de 40 jours. Cycles et marquages du fichier intacts, un marquage ajouté au plus, export et réimport stables. « -1 » sur tous les anciens cycles du fichier : elle reste chargée. Une date du futur n'est jamais affichée : « Chargée, date à vérifier ».
+- **Cas abîmés et doubles** : choix prudents et exacts.
+- **Pas gonflée après l'import** : même état des deux côtés, la ligne est celle du fichier, date de modification comprise.
+- **Bilan** : phrases vraies, nouveau cas compris.
+- **Attentes modifiées** : justifiées, aucune affaiblie. L'ancien test « donc sans rappel » fixait le défaut. Le tableau « rien ne change » perd les trois cas « Gonflée » dans le fichier, repris avec la nouvelle attente.
+
+### Remarques
+- Bloquant, important : aucune restante.
+- **m1, mineur** : `sauvegarde.manque.charge` dit « l'appli ne sait plus si elle est chargée » alors que la charge d'ici est gardée, et « marque-la chargée », bouton absent pour une gonflée. Cas rare (date abîmée dans le fichier) et conseil prudent (« Vérifie-la ») : pas assez trompeur pour changer maintenant. À revoir si les textes d'import sont repris.
+- **m2, mineur, déjà là avant** : gonflée dans le fichier, date de charge abîmée, et pas chargée ici : ni marque, ni rappel, ni bouton pour la remettre. Seule la phrase de m1 prévient.
+- La colonne « Relu » du registre dit encore « marque « chargée » toujours prise dans le fichier » : gardée telle que dans `develop`, sur consigne, à mettre à jour à la fusion.
+
+### Contre-épreuves
+14 erreurs mises exprès dans `etats.ts`, `import.ts` et `useImport.ts`, 14 détectées, puis annulées ; témoin sans erreur vert.
+
+### Résultats
+`develop` fusionné (BUG-041 compris). Suite complète en 8 parties : 287 suites, 10 858 tests verts. Types et lint sans erreur. Export Android et iOS réussi. `expo-doctor` : 18 contrôles sur 20, les 2 autres (schéma de la configuration, annuaire React Native) demandent un réseau absent ici.
+
+### Non vérifié
+- Aucun essai sur téléphone : faire ceux de « À essayer sur le Galaxy S25 Ultra », dont la notification de 18 h appli fermée.
+- Les 2 contrôles d'`expo-doctor`, et la CI.
