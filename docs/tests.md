@@ -411,7 +411,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### Courants « up to » (ticket 072)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/courants-up-to-072.test.ts` | lecture d'une phrase : « up to » et « jusqu'à » refusés avec « continu », « max continuous » accepté, « max current » seul refusé ; cinq ESC iFlight « Max. Continuous Current » gardés en continu, « ok » pour un moteur à 35,08 A ; dans tout le catalogue, aucun courant continu dont la remarque cite une phrase « continu » avec « up to » ou « jusqu'à » |
+| `tests/domaine/courants-up-to-072.test.ts` | lecture d'une phrase : « up to » et « jusqu'à » refusés avec « continu », « max continuous » accepté, « max current » seul refusé ; cinq ESC iFlight « Max. Continuous Current » gardés en continu, « ok » pour un moteur à 35,08 A ; dans tout le catalogue, aucun courant continu dont la remarque cite une phrase « continu » avec « up to » ou « jusqu'à » ; si la remarque cite des ampères, l'une des citations prouve le continu avec le chiffre saisi |
 
 ### Courant annoncé d'un ESC (ticket 066)
 | Fichier | Ce qui est vérifié |

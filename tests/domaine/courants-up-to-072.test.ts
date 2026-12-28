@@ -46,8 +46,22 @@ it.each([
   expect(controlerEsc({ id: 'b', nom: '072', lignes } as BuildResolu).niveau).toBe('ok');
 });
 
+const citations = (remarque = '') => [...remarque.matchAll(/«([^»]+)»/g)].map(([, phrase]) => phrase);
+
 it('aucun courant continu saisi si la remarque cite une phrase « continu » avec « up to » ou « jusqu’à »', () => {
-  const citations = (remarque = '') => [...remarque.matchAll(/«([^»]+)»/g)].map(([, phrase]) => phrase);
   const fautives = AVEC_CONTINU.filter((p) => citations(p.source.remarque).some((c) => ditContinu(c) && ditJusqua(c)));
   expect(fautives.map((p) => p.id)).toEqual([]);
+});
+
+it('courant continu dont la remarque cite des ampères : une citation dit « continu », sans « up to », avec ce chiffre', () => {
+  const enAmperes = AVEC_CONTINU.map((p) => ({
+    id: p.id,
+    courant: p.caracteristiques.courant_continu_a,
+    phrases: citations(p.source.remarque).filter((c) => /\d\s?A(?![a-z])/i.test(c)),
+  })).filter(({ phrases }) => phrases.length > 0);
+  expect(enAmperes.map(({ id }) => id)).toEqual(expect.arrayContaining(['fc-happymodel-x12-elrs', 'fc-darwinfpv-f435-15a-elrs']));
+  const sansPreuve = enAmperes.filter(
+    ({ courant, phrases }) => !phrases.some((c) => prouveContinu(c) && new RegExp(`\\b${courant}\\s?A`, 'i').test(c)),
+  );
+  expect(sansPreuve).toEqual([]);
 });
