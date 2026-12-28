@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non (le niveau et la plage affichés par le contrôle KV changent en 7 pouces) — US : CAL-5
 - Dépend de : 041-14, 041-15. Branche : `feature/067-relecture-pilote`
-- Statut : **revue + QA verte** (2026-12-28), à essayer sur le téléphone puis PR — **Non vérifié sur appareil**
+- Statut : **terminé** (2026-12-28), revue + QA verte, fusionné dans `develop` ; à essayer sur le téléphone — **Non vérifié sur appareil**
 
 ## Contexte
 Les valeurs [P] et les textes de sécurité doivent être relus par un pilote expérimenté avant la publication. Le 2026-12-28, le chef de projet a présenté 12 points au porteur, en tant que pilote.
@@ -108,3 +108,6 @@ Le quad d'exemple « Sans essai » du 041-15 (EM2807 1350KV) n'a plus d'alerte K
 **Pas vérifié** : essai sur le Galaxy S25 Ultra, suite complète, `expo-doctor` et export (CI).
 
 **Non vérifié sur appareil.**
+
+## Reporté au second lot (chef de projet, 2026-12-28)
+Bornes exactes à relire : ESC à 120 %, décharge à 100 %, poussée/poids à 2, 3, 5 et 8.

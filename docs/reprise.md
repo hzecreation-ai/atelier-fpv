@@ -10,7 +10,6 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
-| `feature/067-relecture-pilote` | premier lot de 12 points relu par le porteur, pilote ; repère KV des 7 pouces en 6S (D38) | revue + QA, essai sur le téléphone |
 
 ## Essais sur le Galaxy S25 Ultra
 APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).

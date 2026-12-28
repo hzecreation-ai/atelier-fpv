@@ -307,7 +307,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : alerte rouge ou orange quand même le courant annoncé, pris au plus favorable, ne suffit pas ; jamais « ok » grâce à lui.
 - US : CAL-5, CAT-1. Dépend de : BUG-011 (deux premières parties), fusionnées avec lui. Fiche : `docs/tickets/066-courant-esc-annonce.md`.
 
-**067 — Relecture par le porteur, pilote : premier lot de 12 points** (S) — Écran : non (niveau et plage du contrôle KV en 7 pouces) — **en revue** (2026-12-28)
+**067 — Relecture par le porteur, pilote : premier lot de 12 points** (S) — Écran : non (niveau et plage du contrôle KV en 7 pouces) — **fusionné** (2026-12-28)
 - But : noter ce que le porteur a relu, et rien de plus ; repère KV des 7 pouces en 6S à 1 500 / 1 800 (D38).
 - US : CAL-5. Dépend de : 041-14, 041-15. Fiche : `docs/tickets/067-relecture-pilote-lot-1.md`. Un second lot est présenté à part.
 
