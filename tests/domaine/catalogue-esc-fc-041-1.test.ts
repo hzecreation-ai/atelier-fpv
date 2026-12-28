@@ -24,6 +24,7 @@ const RELEVE_ESC: [string, number, number, number, number, number][] = [
   ['esc-tbs-lucid-8s-60a-4-en-1', 17.58, 60, 3, 8, 30.5],
   ['esc-flycolor-trinx-g20-60a-4-en-1', 14.4, 60, 3, 6, 20],
   ['esc-hobbywing-xrotor-g2-65a-4-en-1', 15, 65, 3, 6, 30.5],
+  ['esc-iflight-borg-60r-4-en-1', 14.5, 60, 4, 8, 20],
   ['esc-jhemcu-em-40a-4-en-1', 5.2, 40, 2, 6, 20],
   ['esc-jhemcu-ruibet-45a-4-en-1', 14.5, 45, 3, 6, 30.5],
   ['esc-jhemcu-ruibet-55a-4-en-1', 14.5, 55, 3, 6, 30.5],
@@ -42,12 +43,6 @@ const RELEVE_ESC: [string, number, number, number, number, number][] = [
 it.each(RELEVE_ESC)('%s : valeurs de la page source', (id, poids_g, courant_continu_a, s_min, s_max, entraxe) => {
   expect(piece(id)).toMatchObject({
     categorie: 'esc', poids_g, caracteristiques: { courant_continu_a, s_min, s_max, entraxe_mm: [entraxe, entraxe] },
-  });
-});
-
-it('esc-iflight-borg-60r-4-en-1 : valeurs de la page source, courant seulement annoncé (« Max. Continuous Current », 072)', () => {
-  expect(piece('esc-iflight-borg-60r-4-en-1')).toMatchObject({
-    categorie: 'esc', poids_g: 14.5, caracteristiques: { courant_annonce_a: 60, s_min: 4, s_max: 8, entraxe_mm: [20, 20] },
   });
 });
 

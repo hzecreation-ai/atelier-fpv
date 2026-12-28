@@ -109,9 +109,10 @@ Pas de prix : il est saisi par le pilote (D15).
     - elle cite un total (« total », « 4 en tout ») ou un autre chiffre par sortie, sauf un total égal à quatre fois un chiffre écrit « par moteur » : il le confirme (« 55A * 4 » et « 220A across all channels », chef de projet, 2026-12-27) ;
     - le courant continu est limité dans le temps (« for 10 seconds », « can reach 30 seconds »), même si seul le descriptif le dit ;
     - « par moteur » n'est pas écrit et le chiffre sort de 30 à 80 A, ou dépasse 8 A par gramme de carte.
-  - **« Up to », « max » ou « jusqu'à »** (chef de projet, 2026-12-28, ticket 072) [P], ESC seul ou intégré :
-    - dans la phrase même qui dit « continu » (« Max. Continuous Current: 60A », « continuous current of up to 20A ») : pas une garantie, courant annoncé ;
-    - dans une autre phrase, avec **le même chiffre**, alors que la fiche technique dit « continu » sans réserve : pas une contradiction, continu gardé. Noter la phrase dans la fiche du ticket ;
+  - **« Up to », « jusqu'à » et « max »** (chef de projet, 2026-12-28, ticket 072) [P], ESC seul ou intégré :
+    - « up to » ou « jusqu'à » dans la phrase même qui dit « continu » (« continuous current of up to 20A ») : pas une garantie, courant annoncé ;
+    - « Max(imum) continuous current » : c'est le courant continu nominal, donc continu, s'il n'y a ni chiffre plus bas ailleurs, ni condition (refroidissement, durée), ni confusion avec la pointe. « Max current » sans « continuous » : jamais continu ;
+    - « up to » dans une autre phrase, avec **le même chiffre**, alors que la fiche technique dit « continu » sans réserve : pas une contradiction, continu gardé. Noter la phrase dans la fiche du ticket ;
     - un chiffre plus bas ailleurs sur la page, pour la même version : contradiction, courant annoncé ;
     - page qu'on ne peut pas relire : courant inchangé, pièce listée « pas relue » dans la fiche.
   - Ne jamais diviser un total par quatre soi-même.

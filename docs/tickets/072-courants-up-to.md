@@ -9,7 +9,9 @@ Au 041-5, « continuous current of up to 20A per channel » a été jugé trop f
 
 ## Règle
 - Chaque `courant_continu_a` d'`esc.json` et de `fc.json` est comparé au texte de sa page.
-- « Up to » (ou « max », « jusqu'à ») dans la phrase même qui dit « continu » : courant annoncé, avec `courant_esc_ambigu`.
+- « Up to » ou « jusqu'à » dans la phrase même qui dit « continu » : courant annoncé, avec `courant_esc_ambigu`.
+- « Max(imum) continuous current » : continu, s'il n'y a ni chiffre plus bas ailleurs, ni condition (refroidissement, durée), ni confusion avec la pointe. « Max current » sans « continuous » : jamais continu.
+- **Corrigé le 2026-12-28 (chef de projet)** : la première version de cette règle rangeait aussi « max » en annoncé. C'était une erreur, voir « Erreur corrigée ».
 - Une ligne de fiche technique qui dit « continu » sans réserve, et ailleurs une phrase de présentation avec « up to » et **le même chiffre** : pas une contradiction, continu gardé. La phrase est notée dans cette fiche.
 - Un chiffre plus bas ailleurs sur la page : contradiction, courant annoncé.
 - Page qu'on ne peut pas relire : courant inchangé, carte listée ici « pas relue ». Ne rien supposer.
@@ -20,15 +22,20 @@ Au 041-5, « continuous current of up to 20A per channel » a été jugé trop f
 - [x] Tests du catalogue et des builds verts.
 
 ## Réalisation (2026-12-28)
-**77 courants continus : 45 relus sur leur page, 6 déjà relus au 041-5, 26 pas relus.** 5 deviennent des courants annoncés, 72 restent continus.
+**77 courants continus : 45 relus sur leur page, 6 déjà relus au 041-5, 26 pas relus.** **Les 77 restent continus** : `src` est identique à `develop`, `versionCatalogue` comprise (2026.12.30).
 
-### Changés : cinq ESC iFlight
-BLITZ E55R (55 A), Borg 60, Borg 60RS, Borg Mini 60 V2 et Borg 60R (60 A). La ligne de fiche dit « **Max.** Continuous Current » : « max » est dans la phrase même qui dit « continu ». Même chiffre dans `courant_annonce_a`, réserve `courant_esc_ambigu`, citation dans la remarque. `verifie_le` inchangé : seul le courant a été relu. Ces décisions remplacent celles du BUG-011 et du 041-1.
+### Erreur corrigée (2026-12-28) : « Max. Continuous Current »
+- **Erreur** : la fiche rangeait « max » avec « up to ». Appliquée à la lettre (69bd405), elle passait en annoncé cinq ESC iFlight : BLITZ E55R (55 A), Borg 60, Borg 60RS, Borg Mini 60 V2 et Borg 60R (60 A).
+- **Décision du chef de projet** : « Max(imum) Continuous Current » est la façon normale d'écrire le courant continu nominal, le plus haut courant tenu en continu, à côté de la pointe. Ce n'est pas un « jusqu'à » commercial.
+- **Vérifié sur les cinq pages** : aucun doute, courants et réserves remis à l'identique de `develop`.
 
-`versionCatalogue` : 2026.12.31 dans les neuf fichiers.
+| ESC | Continu | Pointe à part, plus haute | Autre texte | Condition |
+|---|---|---|---|---|
+| BLITZ E55R | « Max. Continuous Current: 55A » | « Max. Burst Current: 65A » | « Powerful 55A » : même chiffre, sans « continuous » | aucune |
+| Borg 60, 60RS, Mini 60 V2, 60R | « Max. Continuous Current: 60A » | « Max. Burst Current: 65A (10s) » | « continuous current handling of 60A, with a peak current of 65A » : concorde | aucune ; les 10 s ne valent que pour la pointe |
 
 ### Relus sur leur page (45)
-Copies du BUG-011 (30), pages rouvertes pour ce ticket (15). Chaque citation a été retrouvée par script dans le texte de la page ; titre et valeur d'un tableau sont mis bout à bout. « Réserve » : « up to », « max » ou « jusqu'à » dans la phrase qui dit « continu ».
+Copies du BUG-011 (30), pages rouvertes pour ce ticket (15). Chaque citation a été retrouvée par script dans le texte de la page ; titre et valeur d'un tableau sont mis bout à bout. « Réserve » : « up to » ou « jusqu'à » dans la phrase qui dit « continu ».
 
 | Pièce | Citation | Réserve | Décision |
 |---|---|---|---|
@@ -47,12 +54,12 @@ Copies du BUG-011 (30), pages rouvertes pour ce ticket (15). Chaque citation a �
 | [`esc-geprc-gep-bls50a-4-en-1`](https://geprc.com/product/gep-bls50a-4in1-esc/) | « Continuous Current：50A » | non | continu gardé, 50 A |
 | [`esc-geprc-gep-bls60a-4-en-1`](https://geprc.com/product/gep-bls60a-4in1-esc/) | « Continuous Current：60A » | non | continu gardé, 60 A |
 | [`esc-iflight-blitz-e55-4-en-1`](https://shop.iflight.com/BLITZ-E55-4-IN-1-2-6S-ESC-Pro1694) | « Constant: 55 Amps » | non | continu gardé, 55 A |
-| [`esc-iflight-blitz-e55r-4-en-1`](https://shop.iflight.com/BLITZ-E55R-4-IN-1-ESC-Pro2043) | « Max. Continuous Current: 55A » | **oui** (« max ») | **annoncé, 55 A** |
+| [`esc-iflight-blitz-e55r-4-en-1`](https://shop.iflight.com/BLITZ-E55R-4-IN-1-ESC-Pro2043) | « Max. Continuous Current: 55A » | non (« max », admis) | continu gardé, 55 A |
 | [`esc-iflight-blitz-e55s-4-en-1`](https://shop.iflight.com/BLITZ-E55S-4-IN-1-ESC-Pro2052) | « Constant: 55 Amps » | non | continu gardé, 55 A |
 | [`esc-iflight-blitz-mini-e55s-4-en-1`](https://shop.iflight.com/BLITZ-Mini-E55S-4-IN-1-ESC-Pro2062) | « Constant: 55 Amps » | non | continu gardé, 55 A |
-| [`esc-iflight-borg-60-4-en-1`](https://shop.iflight.com/Borg-60-ESC-Pro3803) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | **oui** (« max ») | **annoncé, 60 A** |
-| [`esc-iflight-borg-60rs-4-en-1`](https://shop.iflight.com/Borg-60RS-ESC-Pro2290) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | **oui** (« max ») | **annoncé, 60 A** |
-| [`esc-iflight-borg-mini-60-v2-4-en-1`](https://shop.iflight.com/Borg-Mini-60-ESC-Pro2322) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | **oui** (« max ») | **annoncé, 60 A** |
+| [`esc-iflight-borg-60-4-en-1`](https://shop.iflight.com/Borg-60-ESC-Pro3803) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | non (« max », admis) | continu gardé, 60 A |
+| [`esc-iflight-borg-60rs-4-en-1`](https://shop.iflight.com/Borg-60RS-ESC-Pro2290) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | non (« max », admis) | continu gardé, 60 A |
+| [`esc-iflight-borg-mini-60-v2-4-en-1`](https://shop.iflight.com/Borg-Mini-60-ESC-Pro2322) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | non (« max », admis) | continu gardé, 60 A |
 | [`esc-foxeer-reaper-f4-128k-65a-4-en-1`](https://www.foxeer.com/foxeer-reaper-f4-128k-65a-bl32-4in1-9-40v-esc-30-5-30-5mm-m3-g-420) | « Continuous /Burst Current 65A*4 / 100A*4 » | non | continu gardé, 65 A |
 | [`esc-axisflying-argus-eco-60a-4-en-1`](https://www.axisflying.com/products/argus-eco-60a-esc-4-6s) | « Continuous Current: 60A » ; « 60A continuous / 70A burst » | non | continu gardé, 60 A |
 | [`esc-axisflying-argus-mini-55a-4-en-1`](https://www.axisflying.com/products/argus-pro-mini-40-55a-esc-4-6s) | « Continuous Current: 55A » ; « 55A continuous, 65A burst » | non | continu gardé, 55 A |
@@ -64,7 +71,7 @@ Copies du BUG-011 (30), pages rouvertes pour ce ticket (15). Chaque citation a �
 | [`esc-tbs-lucid-8s-60a-4-en-1`](https://www.team-blacksheep.com/product/lucid-8s4in1) | « 60A continuous, 85A burst rating » ; « Continuous Current 60 A » | non | continu gardé, 60 A |
 | [`esc-flycolor-trinx-g20-60a-4-en-1`](https://www.team-blacksheep.com/product/flycolor-trinx-g20-60a-esc-3-6s) | « Con. Current: 60A » ; « Continuous Current 60 A » | non | continu gardé, 60 A |
 | [`esc-hobbywing-xrotor-g2-65a-4-en-1`](https://www.team-blacksheep.com/product/hobbywing-xrotor-fpv-g2-esc-4in1-65a) | « Cont./Peak Current: 65Ax4 » ; « Continuous Current 65 A » | non | continu gardé, 65 A (même chiffre pour la pointe) |
-| [`esc-iflight-borg-60r-4-en-1`](https://shop.iflight.com/Borg-60RS-ESC-Pro2269) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | **oui** (« max ») | **annoncé, 60 A** |
+| [`esc-iflight-borg-60r-4-en-1`](https://shop.iflight.com/Borg-60RS-ESC-Pro2269) | « Max. Continuous Current: 60A » ; « continuous current handling of 60A » | non (« max », admis) | continu gardé, 60 A |
 | [`esc-axisflying-argus-pro-65a-4-en-1`](https://www.axisflying.com/products/argus-pro-esc-55a-65a-3-6s-32bit) | « Continuous Current: 55A / 65A » | non | continu gardé, 65 A (65 A : version saisie) |
 | [`esc-axisflying-argus-eco-55a-4-en-1`](https://www.axisflying.com/products/argus-eco-60a-55a-f405-stack) | « Continuous Current: 55A » ; « 55A/60A continuous » | non | continu gardé, 55 A |
 | [`esc-foxeer-reaper-f4-mini-45a-4-en-1`](https://www.foxeer.com/foxeer-reaper-f4-mini-128k-45a-bl32-4in1-esc-20-20mm-m3-g-418) | « Continuous /Burst Current 45A*4 / 65A*4 » | non | continu gardé, 45 A |
@@ -121,22 +128,16 @@ Citations du [041-1](041-1-esc.md), non revérifiées. « Réseau » : hôte non
 | `esc-jhemcu-ruibet-45a-4-en-1` | « Continuing current: 45A * 4 » | non | réseau | 45 A inchangé |
 | `esc-jhemcu-ruibet-55a-4-en-1` | « Continuing current: 55A * 4 » | non | réseau | 55 A inchangé |
 | `esc-hakrc-blheli-32-3220-65a-4-en-1` | « Continuous current: 65A » | non | réseau | 65 A inchangé |
-| `esc-hakrc-blheli-32-65a-4-en-1` | « Maximum continuous working current: 65A » | **oui** (« maximum ») | réseau | 65 A inchangé |
-| `esc-hakrc-blheli-32-mini-40a-4-en-1` | « Maximum continuous working current: 40A » | **oui** (« maximum ») | réseau | 40 A inchangé |
-| `esc-hakrc-bls-35a-4-en-1` | « Maximum continuous working current: 35A » | **oui** (« maximum ») | réseau | 35 A inchangé |
+| `esc-hakrc-blheli-32-65a-4-en-1` | « Maximum continuous working current: 65A » | non (« maximum », admis) | réseau | 65 A inchangé |
+| `esc-hakrc-blheli-32-mini-40a-4-en-1` | « Maximum continuous working current: 40A » | non (« maximum », admis) | réseau | 40 A inchangé |
+| `esc-hakrc-bls-35a-4-en-1` | « Maximum continuous working current: 35A » | non (« maximum », admis) | réseau | 35 A inchangé |
 
 - **Lumenier Elite Pro 60A**, page pas relue : la fiche dit « Constant Current: 60 Amps » sans réserve ; « up to 60A per channel » est une autre phrase, même chiffre. Pas une contradiction : continu gardé.
-- **HAKRC 65A, Mini 40A et BLS 35A** : « Maximum continuous working current », la même forme que les cinq iFlight. La règle dit de ne rien changer sans relire la page : **ces trois courants peuvent encore donner un OK**. Voir « À trancher ».
+- **HAKRC 65A, Mini 40A et BLS 35A** : « Maximum continuous working current » veut dire continu, comme chez iFlight. Page pas relue : l'absence de condition ou de chiffre plus bas reste à vérifier.
+- **Les 15 pièces bloquées par le réseau** (Holybro, SEQURE, JHEMCU, HAKRC) : les citations du 041-1 suffisent pour l'instant, à relire plus tard (chef de projet, 2026-12-28).
 
 ### Effet sur les builds
-Méthode du BUG-011 : moteurs, hélices et batteries qui partagent une taille avec l'ESC, batterie dans sa plage S. Ce sont des combinaisons, pas des builds réels.
-
-| Les 5 ESC | ok | non vérifié | orange | rouge |
-|---|---|---|---|---|
-| avant | 3 526 586 | 5 063 639 | 895 300 | 343 378 |
-| après | 0 | 8 590 225 | 895 300 | 343 378 |
-
-Seul changement : « ok » devient « non vérifié ». Aucune alerte perdue ni ajoutée. Les 182 autres ESC et cartes de vol ont les mêmes données.
+Aucun : les données sont celles de `develop`. L'erreur aurait changé 3 526 586 combinaisons « ok » de ces cinq ESC en « non vérifié », sans perdre d'alerte.
 
 ### Lecture des sites
 - `robots.txt` lu d'abord sur geprc.com, shop.iflight.com, www.axisflying.com, www.foxeer.com et www.team-blacksheep.com : rien contre ces pages. 15 pages, 4 s au moins entre deux d'un même site, aucun refus.
@@ -144,19 +145,17 @@ Seul changement : « ok » devient « non vérifié ». Aucune alerte perdue ni 
 - Images et notices PDF non lues.
 
 ### Tester
-`npx jest courants-up-to-072 courant-esc-066 catalogue-esc-fc-041-1 src/catalogue`. Sur l'appareil : fiche du Borg 60 (réserve affichée), puis un build 5 pouces 6S avec cet ESC : « non vérifié » au lieu de OK.
+`npx jest courants-up-to-072 courant-esc-066 catalogue-esc-fc-041-1 src/catalogue`. Rien à voir sur l'appareil.
 
 ### Résultats
-Types et lint sans erreur. `--maxWorkers=1`, tout est vert :
-- domaine, builds compris : 61 suites, 4 141 tests ;
-- `src` (catalogue compris), outillage, textes, données, pièces, quads et sauvegarde : 121 suites, 4 156 tests ;
-- écrans : 88 suites, 2 227 tests.
+Types et lint sans erreur. Après la correction, `--maxWorkers=1`, tout est vert :
+- domaine, builds compris : 61 suites, 4 147 tests ;
+- `src` (catalogue compris) et outillage : 57 suites, 2 160 tests.
 
-Contre-épreuve : Borg 60 remis en continu, 3 échecs ; pointe de 65 A à la place de 60, 2 échecs ; « up to » cité avec un courant continu, 1 échec. Tout est annulé.
+Contre-épreuve : Borg 60 passé en annoncé, 1 échec ; « continuous current of up to 55A » cité sur un ESC continu, 1 échec ; « Max. Continuous Current: 55A » cité au même endroit, accepté. Tout est annulé.
 
-Non lancés, laissés à la CI : `photos`, `qr`, `rappels`, `expo-doctor`, export mobile.
+Laissés à la CI : écrans et autres suites (aucune donnée ni aucun code changés), `expo-doctor`, export mobile.
 
-### À trancher (chef de projet)
-1. **« Max. Continuous Current »** : appliqué à la lettre. L'expression peut aussi désigner le courant continu nominal, et les quatre Borg écrivent ailleurs « continuous current handling of 60A » sans réserve. Le choix fait est le plus prudent ; le retour en arrière ne touche que ces cinq pièces.
-2. **Les trois HAKRC** : proposition, les passer en annoncé sur la citation du 041-1, pour les traiter comme les iFlight. Sinon, autoriser www.hakrc.com et relire.
-3. **Hôtes à autoriser** pour finir la relecture : holybro.com, sequremall.com, www.jhemcu.com, www.hakrc.com (15 pièces), si leur `robots.txt` le permet. Les 11 autres sont sur des sites exclus : à ouvrir par une personne.
+### Reste à faire plus tard
+- Relire les 15 pièces bloquées, si le réseau s'ouvre à holybro.com, sequremall.com, www.jhemcu.com et www.hakrc.com et si leur `robots.txt` le permet.
+- Les 11 autres sont sur des sites exclus : à ouvrir par une personne.

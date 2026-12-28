@@ -395,7 +395,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### ESC et cartes de vol vendues en pile (lot 041-1)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC (dont le Borg 60R, annoncé depuis le 072) et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC au courant seulement annoncé (066), jamais « ok » ; seconds entraxes et réserve de coque |
+| `tests/domaine/catalogue-esc-fc-041-1.test.ts` | 18 ESC et 5 FC comparés au relevé de la QA (poids, courant continu, S, entraxe) ; FC de pile sans ESC intégré ; contrôles du courant et de l’entraxe sur un 5 pouces 6S ; cinq ESC au courant seulement annoncé (066), jamais « ok » ; seconds entraxes et réserve de coque |
 
 ### FC et cartes tout-en-un (lot 041-5)
 | Fichier | Ce qui est vérifié |
@@ -411,12 +411,12 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### Courants « up to » (ticket 072)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/courants-up-to-072.test.ts` | cinq ESC iFlight « Max. Continuous Current » : annoncés, réserve, citation, « non vérifié » là où 55 A continus donnent « ok » ; dans tout le catalogue, aucun courant continu dont la remarque cite une phrase « continu » avec « up to », « max » ou « jusqu'à » |
+| `tests/domaine/courants-up-to-072.test.ts` | lecture d'une phrase : « up to » et « jusqu'à » refusés avec « continu », « max continuous » accepté, « max current » seul refusé ; cinq ESC iFlight « Max. Continuous Current » gardés en continu, « ok » pour un moteur à 35,08 A ; dans tout le catalogue, aucun courant continu dont la remarque cite une phrase « continu » avec « up to » ou « jusqu'à » |
 
 ### Courant annoncé d'un ESC (ticket 066)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/courant-esc-066.test.ts` | bornes pour un moteur à 40 A, avec un ESC seul puis une carte à ESC intégré ; courant continu prioritaire ; deux batteries, données absentes ou illisibles ; ESC posé à part, chiffre de la carte jamais lu ; TAKER F722 35A et « Vapor-D5 » des maquettes en rouge ; **règle réécrite à part, sur les 51 pièces (27 avant le 041-5, 46 avant le 072), chaque moteur et chaque S** : jamais « ok », rouge et orange identiques au même courant mis en continu ; chiffre comparé à la remarque, au nom et à l'adresse, pointes et totaux nommés ; deux cartes sans chiffre ; courant prouvé ou annoncé des huit dernières cartes du BUG-011 |
+| `tests/domaine/courant-esc-066.test.ts` | bornes pour un moteur à 40 A, avec un ESC seul puis une carte à ESC intégré ; courant continu prioritaire ; deux batteries, données absentes ou illisibles ; ESC posé à part, chiffre de la carte jamais lu ; TAKER F722 35A et « Vapor-D5 » des maquettes en rouge ; **règle réécrite à part, sur les 46 pièces (27 avant le 041-5), chaque moteur et chaque S** : jamais « ok », rouge et orange identiques au même courant mis en continu ; chiffre comparé à la remarque, au nom et à l'adresse, pointes et totaux nommés ; deux cartes sans chiffre ; courant prouvé ou annoncé des huit dernières cartes du BUG-011 |
 | `tests/sauvegarde/courant-esc-066.test.ts` | courant continu corrigé puis vidé, courant annoncé jamais enregistré ni corrigeable ; aller-retour avec un quad qui le contient ; sauvegardes v1 et v2 |
 | `tests/ui/courant-esc-066.test.tsx` | « Vapor-D5 » : alerte rouge, risque visible même repliée ; alerte orange entière ; fiche sans le chiffre, avec la réserve |
 | `tests/ui/courant-esc-066-revue.test.tsx` | revue : « Il manque : » devant la donnée absente sous une alerte (ESC, décharge du 065, batterie d'un quad, lue d'un trait), jamais sous un « non vérifié » ; alerte comptée dans la comparaison |
