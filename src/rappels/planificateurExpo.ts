@@ -61,11 +61,14 @@ const creerPlanificateur = (canal: Canal): Planificateur<SansBatteries & Partial
       batteries: lireBatteries(content?.data),
     })),
   annuler: (id) => cancelScheduledNotificationAsync(id),
-  async planifier({ id, titre, corps, moment, batteries }) {
+  async planifier({ id, titre, corps, moment, heureQuotidienne = null, batteries }) {
     await scheduleNotificationAsync({
       identifier: id,
       content: { title: titre, body: corps, ...(batteries && { data: { batteries: [...batteries] } }) },
-      trigger: { type: SchedulableTriggerInputTypes.DATE, date: moment, channelId: canal },
+      trigger:
+        heureQuotidienne === null
+          ? { type: SchedulableTriggerInputTypes.DATE, date: moment, channelId: canal }
+          : { type: SchedulableTriggerInputTypes.DAILY, hour: heureQuotidienne, minute: 0, channelId: canal },
     });
   },
 });

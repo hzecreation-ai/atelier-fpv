@@ -100,8 +100,10 @@ describe('arrêt ou refus au milieu', () => {
     const etats = await etatsSiTuee(14, ({ depots }, id) => depots.batteries.changerEtat(id, 'gonflee'));
     const melanges = etats.filter((ids) => ids.some((i) => i.startsWith('stockage')) && ids.some((i) => i.startsWith('gonflee')));
     expect(melanges).toEqual([]);
-    expect(etats[14]).toHaveLength(7);
-    expect(etats[14].every((i) => i.startsWith('gonflee'))).toBe(true);
+    // Sept annulations, puis le rappel quotidien (BUG-040).
+    expect(etats[7]).toEqual([]);
+    expect(etats[8]).toEqual(['gonflee:quotidien']);
+    expect(etats[14]).toEqual(['gonflee:quotidien']);
   });
 
   it('délai allongé de 2 à 5 jours : au moins quatre rappels communs restent en place à tout instant', async () => {
@@ -157,7 +159,7 @@ it('suites au hasard d’actions, d’ouvertures croisées et de refus : la dern
       fuseau: zone,
     });
     expect(poses().map(({ id }) => id).sort()).toEqual(
-      attendus.map(({ type, moment }) => `${PREFIXE_RAPPEL_BATTERIE}${type}:${moment}`).sort(),
+      attendus.map(({ type, moment }) => `${PREFIXE_RAPPEL_BATTERIE}${type}:${type === 'gonflee' ? 'quotidien' : moment}`).sort(),
     );
     expect(attente.has(AUTRE)).toBe(true);
   }

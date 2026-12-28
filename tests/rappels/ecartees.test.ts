@@ -243,7 +243,7 @@ describe('correction', () => {
     const panne = baseIllisible();
     await echouer();
     panne.mockRestore();
-    expect((await replanifier()).planifies).toBe(14);
+    expect((await replanifier()).planifies).toBe(8);
     const obtenus = [...attente].sort();
     attente.clear();
     await ouvrir().replanifier();
@@ -258,7 +258,7 @@ describe('correction', () => {
     const { id: tardive } = (await depots.batteries.lister()).lignes.find(({ code }) => code === 'HGFEDCBA')!;
     await replanifier();
     const avant = { gonflees: de(GONFLEE), stockage: stockage() };
-    expect(avant.gonflees).toHaveLength(7);
+    expect(avant.gonflees).toHaveLength(1);
     journal.length = 0;
     await passer(tardive, 'gonflee');
     baseIllisible();
@@ -304,7 +304,7 @@ describe('refus et silence du téléphone', () => {
     const { ids, passer, telephone, journal, stockage, comptees, replanifier } = await preparer(2);
     await passer(ids[0], 'gonflee');
     telephone.repondre = (geste) => (geste === 'planifier' && !journal.includes('base') ? 'refus' : undefined);
-    expect((await replanifier()).planifies).toBe(14);
+    expect((await replanifier()).planifies).toBe(8);
     expect(journal.filter((geste) => geste.startsWith('annuler'))).toEqual([]);
     expect(corps(stockage())[0]).toMatch(/^1 batterie chargée depuis 2 jours/);
     expect(comptees()).toEqual([ids[1]]);

@@ -7,7 +7,7 @@ import { planificateurExpo } from '@/rappels/planificateurExpo';
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
-  SchedulableTriggerInputTypes: { DATE: 'date' },
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
   getPermissionsAsync: jest.fn(),
   requestPermissionsAsync: jest.fn(async () => ({})),
 }));
