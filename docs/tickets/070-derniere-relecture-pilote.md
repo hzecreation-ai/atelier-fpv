@@ -72,7 +72,7 @@ La ligne « Import d'une sauvegarde : même batterie, états différents » n'es
 - **En partie, attend les bugs d'import** (1) : 30.
 
 ## Ce qui reste avant la diffusion
-1. **BUG-041** : fusionné le 2026-12-28, essai à faire. **BUG-042** : revue + QA, fusion, essai, puis la fin de la ligne 30.
+1. **BUG-041 et BUG-042** : fusionnés le 2026-12-28, essais à faire.
 2. **Pages à ouvrir par une personne** : lignes 1 et 62, plages publiées des lignes 12, 19 et 93, deux guides T-Motor des lignes 16 et 17. Liste : `docs/sources.md`, « Pages à relire par une personne », dont les six pages de temps de vol.
 3. **Avis juridique** : ML Kit, code de `react-native-svg` sans licence retrouvée, politique de confidentialité à compléter puis à faire relire.
 4. **Essais sur le téléphone** : liste dans `docs/reprise.md`, dont l'import, jamais essayé, et le rappel d'une gonflée (BUG-040).

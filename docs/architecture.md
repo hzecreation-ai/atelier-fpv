@@ -247,7 +247,7 @@ Estimation = { valeur?, qualite: "exacte" | "approchee" | "saisie" | "tres_appro
   2. `versionFormat` plus ancien → convertie par des fonctions de migration pures ; plus récent → refus (« mets l'appli à jour ») ;
   3. confirmation : ce qui manque dans le fichier, les nombres des deux côtés, les états de batterie différents, puis ce qui sera perdu, avec les noms (ticket 031) ;
   4. remplacement **dans une seule transaction** ; en cas d'erreur, retour à l'état d'avant. `derniere_sauvegarde` prend la date du fichier, ou est effacée s'il est incomplet ou si un état ou une trace « gonflée » du téléphone est gardé (BUG-020). L'état de chaque batterie est le plus prudent du téléphone et du fichier, relu dans cette transaction (ticket 031b).
-- MVP : import = **remplacement complet** (pas de fusion). Les identifiants étant conservés, les QR codes déjà collés restent valables après un changement de téléphone.
+- MVP : import = **remplacement complet** (pas de fusion), sauf pour la sécurité : état le plus prudent (031b), trace « gonflée » (BUG-020) et charge d'une gonflée (BUG-042) gardés du téléphone. Les identifiants étant conservés, les QR codes déjà collés restent valables après un changement de téléphone.
 - Tests : aller-retour export → import → données identiques ; fichiers abîmés ; ancienne version de format.
 
 ---

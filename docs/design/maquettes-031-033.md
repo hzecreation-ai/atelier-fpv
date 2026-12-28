@@ -131,7 +131,7 @@ Comparaison par identifiant entre la base et ce qui sera importé, donc **après
 - **Pendant** : page sans bouton ni retour, `sauvegarde.import.en_cours`. Appli fermée à ce moment : l'ancienne base est intacte, l'écran Sauvegarde s'ouvre normalement.
 - **Échec** : `sauvegarde.import.echec`, « Réessayer » (même fichier, déjà lu) et « Fermer ». Aucun brouillon ni rappel n'est touché avant la réussite.
 - **Bilan**, « Import terminé » : les nombres, puis seulement ce qui demande une action :
-  1. états de batterie gardés ou à vérifier (lignes 1 à 2 ter du §4.3), un appui ouvre la batterie ; si un état a été gardé (lignes 1 et 2), ou une trace « gonflée » de ce téléphone (BUG-020), `sauvegarde.apres.refaire` juste dessous, une seule fois, ou seule s'il n'y a pas de ligne ; puis batteries gonflées ou à l'état illisible absentes du fichier (lignes 3 et 3 bis), sans lien ;
+  1. états de batterie gardés ou à vérifier (lignes 1 à 2 ter du §4.3), un appui ouvre la batterie ; si un état a été gardé (lignes 1 et 2), ou une trace « gonflée » (BUG-020) ou la charge d'une gonflée (BUG-042) de ce téléphone, `sauvegarde.apres.refaire` juste dessous, une seule fois, ou seule s'il n'y a pas de ligne ; puis batteries gonflées ou à l'état illisible absentes du fichier (lignes 3 et 3 bis), sans lien ;
   2. la **même liste des manques** qu'avant l'import, puis `sauvegarde.apres.liste_unique` ;
   3. photos que le téléphone n'a pas pu ranger (`sauvegarde.apres.photos`), à part des manques du fichier ;
   4. s'il y a des batteries : `sauvegarde.apres.charge` ;
@@ -356,7 +356,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
    - Ordre : Bonne, puis À surveiller, puis Retirée, puis Gonflée (BUG-041, 2026-12-28 : Gonflée l'emporte sur Retirée dans les deux sens). Si l'état d'ici est plus grave que celui du fichier, il est gardé. Sinon, celui du fichier vaut.
    - Même batterie : même identifiant ou même code de QR. Si deux batteries d'ici correspondent, la plus grave compte.
    - Ce n'est pas deviner : c'est l'état que le pilote a noté lui-même. S'il s'est trompé, le corriger coûte un appui ; l'erreur inverse peut faire recharger une batterie dangereuse.
-   - L'état gardé est écrit dans la même transaction que l'import et noté dans l'historique de la batterie, à la date de l'import. Tout le reste vient du fichier.
+   - L'état gardé est écrit dans la même transaction que l'import et noté dans l'historique de la batterie, à la date de l'import. Tout le reste vient du fichier, sauf la marque « chargée » d'ici d'une batterie gonflée après l'import, gardée si le fichier ne la dit pas chargée (BUG-042, 2026-12-28).
    - Ne contredit pas BUG-004 : là, un même fichier se contredit et rien ne dit quelle ligne est vraie.
    - Gonflée ici et absente du fichier : nommée avant et après. État illisible ici, base illisible ou téléphone neuf : rien à comparer, donc l'appli demande de vérifier les batteries avant de recharger.
 2. **Rappel actif au départ** : oui, « Tous les mois ». Valeur illisible : pareil. La demande de notifications ne part que d'un appui.

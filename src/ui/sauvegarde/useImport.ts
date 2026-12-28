@@ -46,7 +46,9 @@ async function remplacer(fichier: FichierLu): Promise<Bilan> {
     const gardes = new Map(importees.etats?.gardes.map(({ id, ici }) => [id, ici]));
     // État d'après l'import : celui de ce téléphone quand il est plus grave que celui du fichier.
     const batteries = donnees.batteries.map(({ id, etat, chargee_depuis }) => ({ id, etat: gardes.get(id) ?? etat, chargee_depuis }));
-    chargee = batteries.some(({ etat, chargee_depuis }) => chargee_depuis !== null && etat !== 'retiree');
+    chargee =
+      importees.chargesGardees.length > 0 ||
+      batteries.some(({ etat, chargee_depuis }) => chargee_depuis !== null && etat !== 'retiree');
     // Dès que la base est écrite, sans attendre le rangement des photos (ticket 052).
     noterImport(batteries);
     // Échec sans message : les rappels sont refaits à la prochaine ouverture de l'appli.

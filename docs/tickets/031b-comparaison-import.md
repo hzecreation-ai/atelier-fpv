@@ -21,7 +21,8 @@ Références : fiche 031, « Règles » ; `docs/design/maquettes-031-033.md` §4
 - **Même batterie** : même identifiant **ou** même code de QR. Le numéro ne compte pas : deux batteries peuvent avoir le même.
 - Le tableau des 16 cas est dans la fiche 031. En bref : l'état d'ici est gardé s'il est plus grave (Bonne, puis À surveiller, puis Retirée, puis Gonflée). Gonflée l'emporte sur Retirée dans les deux sens depuis le BUG-041 (2026-12-28) ; avant, celui du fichier valait.
 - Deux batteries d'ici pour une seule du fichier : la plus grave compte. Un état lisible l'emporte sur un état illisible.
-- **État gardé** : `etat` et `modifie_le` changent, et un événement `etat` est ajouté, à la date de l'import. Le reste de la batterie vient du fichier.
+- **État gardé** : `etat` et `modifie_le` changent, et un événement `etat` est ajouté, à la date de l'import. Le reste de la batterie vient du fichier, sauf la charge d'une gonflée.
+- **Charge d'une gonflée** (BUG-042, 2026-12-28) : gonflée après l'import et chargée ici, non chargée dans le fichier, elle garde sa marque « chargée » d'ici, avec un marquage dans l'historique. Détail des cas : fiche BUG-042.
 - **État illisible ici**, sans autre batterie correspondante lisible : l'état du fichier est pris et la batterie est signalée.
 - **Gonflée ici, absente du fichier trié** : signalée à part. Elle n'est jamais ajoutée au contenu du fichier.
 - Les états sont relus dans la transaction, jamais repris de la comparaison d'avant.
@@ -46,7 +47,7 @@ Si la lecture des états échoue dans la transaction, l'import échoue et rien n
 - [x] Deux batteries d'ici, « À surveiller » par l'identifiant et « Gonflée » par le code, pour une « Bonne » du fichier : « Gonflée ».
 - [x] **État illisible** ici : état du fichier, batterie signalée, import réussi. Avec une seconde correspondance « Gonflée » : « Gonflée ».
 - [x] **Gonflée absente du fichier** : signalée par la comparaison et par le résultat de l'import. Même résultat si le tri l'a écartée.
-- [x] **Historique** : état gardé, un seul événement `etat` en plus, daté de l'import ; cycles, mesures, charge et autres événements identiques au fichier. État du fichier pris : aucun événement ajouté, **sauf la trace « gonflée » manquante** (BUG-020).
+- [x] **Historique** : état gardé, un seul événement `etat` en plus, daté de l'import ; cycles, mesures, charge et autres événements identiques au fichier (depuis le BUG-042, sauf la charge d'une batterie gonflée après l'import et chargée ici). État du fichier pris : aucun événement ajouté, **sauf la trace « gonflée » manquante** (BUG-020).
 - [x] Importer deux fois le même fichier : l'état reste gardé.
 - [x] Batterie passée « Gonflée » entre la comparaison et l'import : elle le reste et figure dans le résultat.
 - [x] **Tout ou rien** : erreur provoquée pendant l'effacement, l'insertion et l'écriture de l'état gardé ; à chaque fois la base est identique à avant.

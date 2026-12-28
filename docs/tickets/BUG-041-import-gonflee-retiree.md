@@ -4,7 +4,7 @@
 - Dépend de : 031b, BUG-020, BUG-040. Trouvé en préparant le 069 (point 36).
 - Gravité : importante, sécurité des batteries.
 - Branche : `fix/BUG-041-import-gonflee`
-- Statut : **revue + QA verte** (2026-12-28) — **Non vérifié sur appareil**
+- Statut : **fusionné** (2026-12-28), revue + QA verte — **Non vérifié sur appareil**
 
 ## Constat
 Batterie « Gonflée » sur le téléphone, « Retirée » dans le fichier : après l'import, elle est « Retirée ». Rien ne l'annonce, ni avant ni après, et son rappel quotidien s'arrête. C'était la règle écrite au 031 : entre les deux, l'état du fichier valait.
