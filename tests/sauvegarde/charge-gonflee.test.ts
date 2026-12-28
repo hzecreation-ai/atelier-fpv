@@ -1,4 +1,4 @@
-/** Import d'une gonflée encore chargée ici (BUG-042) : elle garde sa marque « chargée », donc son rappel quotidien. */
+/** Gonflée après l'import et chargée ici (BUG-042) : elle garde sa marque « chargée », donc son rappel quotidien. */
 import { MS_PAR_JOUR, type Fuseau } from '@/domaine/batteries/fuseau';
 import { chargeeDepuis } from '@/domaine/batteries/charge';
 import { planifierRappels } from '@/domaine/batteries/rappels';
@@ -94,6 +94,30 @@ it('gonflée des deux côtés, historique compris : seule la charge est gardée,
   });
   expect(await importer(telephone, analyse)).toMatchObject({ etats: { gardes: [] }, chargesGardees: [B.id], infosGardees: true });
   expect(await telephone.depots.reglages.lire('derniere_sauvegarde')).toBeNull();
+});
+
+/** Rend l'état de B illisible sur ce téléphone. */
+const rendreIllisible = ({ base }: Telephone, id = B.id) =>
+  base.executerScript(`PRAGMA ignore_check_constraints = ON; UPDATE batterie SET etat = 'Gonflée' WHERE id = '${id}'; PRAGMA ignore_check_constraints = OFF`);
+
+describe('gonflée dans le fichier seulement, chargée ici et non chargée dans le fichier', () => {
+  it.each(['bonne', 'a_surveiller', 'retiree', 'illisible'] as const)('« %s » ici : gonflée, chargée à la date d’ici, rappel quotidien', async (ici) => {
+    const telephone = await telephoneCharge(ici === 'illisible' ? 'bonne' : ici);
+    if (ici === 'illisible') await rendreIllisible(telephone);
+    const analyse = nonChargee('gonflee');
+    expect(await importer(telephone, analyse)).toMatchObject({ etats: { gardes: [] }, chargesGardees: [B.id], infosGardees: true });
+    expect(await lire(telephone)).toMatchObject({ etat: 'gonflee', chargee_depuis: CHARGE });
+    expect(await rappelees(telephone)).toContain(B.id);
+    expect(await telephone.depots.reglages.lire('derniere_sauvegarde')).toBeNull();
+    await verifierAccord(telephone);
+    await telephone.depots.cycles.ajouter(B.id);
+    expect(await rappelees(telephone)).not.toContain(B.id);
+    await telephone.depots.cycles.annulerDernier(B.id);
+    expect(await rappelees(telephone)).toContain(B.id);
+    // Second import : le même résultat, un seul marquage ajouté.
+    await importer(telephone, analyse);
+    expect(await charges(telephone)).toEqual([B.chargee_depuis, CHARGE]);
+  });
 });
 
 describe('après l’import, la marque et le rappel suivent comme avant', () => {
@@ -231,11 +255,9 @@ describe('batteries d’ici abîmées ou en double', () => {
     expect(await rappelees(telephone)).toContain(B.id);
   });
 
-  it('état illisible ici : rien ne dit qu’elle est gonflée, la charge du fichier est prise', async () => {
+  it('état illisible ici, « Bonne » dans le fichier : rien ne dit qu’elle est gonflée, la charge du fichier est prise', async () => {
     const telephone = await telephoneCharge();
-    await telephone.base.executerScript(
-      `PRAGMA ignore_check_constraints = ON; UPDATE batterie SET etat = 'Gonflée' WHERE id = '${B.id}'; PRAGMA ignore_check_constraints = OFF`,
-    );
+    await rendreIllisible(telephone);
     expect(await importer(telephone, nonChargee('bonne'))).toMatchObject({ chargesGardees: [] });
     expect(await lire(telephone)).toMatchObject({ etat: 'bonne', chargee_depuis: null });
   });
@@ -262,6 +284,26 @@ describe('batteries d’ici abîmées ou en double', () => {
     await verifierAccord(telephone);
   });
 
+  it.each<[string, [string, string | null], [string, string | null], string | null]>([
+    ['chargée par l’identifiant', ['bonne', CHARGE], ['bonne', null], CHARGE],
+    ['chargée par le code', ['retiree', null], ['a_surveiller', CHARGE], CHARGE],
+    ['deux charges : la plus ancienne', ['bonne', CHARGE], ['bonne', ANCIENNE], ANCIENNE],
+    ['aucune chargée', ['bonne', null], ['retiree', null], null],
+  ])('deux d’ici pour une gonflée du fichier, aucune gonflée ici, %s', async (_cas, parId, parCode, attendu) => {
+    const telephone = await deux(parId, parCode);
+    await importer(telephone, nonChargee('gonflee'));
+    expect(await lire(telephone)).toMatchObject({ etat: 'gonflee', chargee_depuis: attendu });
+    expect((await rappelees(telephone)).includes(B.id)).toBe(attendu !== null);
+    await verifierAccord(telephone);
+  });
+
+  it.each<[EtatBatterie, string | null]>([['gonflee', CHARGE], ['bonne', null]])('deux d’ici, la chargée à l’état illisible, « %s » dans le fichier', async (fichier, attendu) => {
+    const telephone = await deux(['bonne', null], ['bonne', CHARGE]);
+    await rendreIllisible(telephone, ID_ICI);
+    await importer(telephone, nonChargee(fichier));
+    expect((await lire(telephone)).chargee_depuis).toBe(attendu);
+  });
+
   it('deux charges ici, une seule lisible : la lisible', async () => {
     const telephone = await deux(['gonflee', CHARGE], ['gonflee', ANCIENNE]);
     await telephone.base.executer("UPDATE batterie SET chargee_depuis = 'hier' WHERE id = ?", [ID_ICI]);
@@ -284,7 +326,8 @@ describe('batteries d’ici abîmées ou en double', () => {
 });
 
 describe('ce qui ne change pas', () => {
-  it.each(ETATS_BATTERIE.filter((etat) => etat !== 'gonflee').flatMap((ici) => ETATS_BATTERIE.map((fichier) => [ici, fichier] as const)))(
+  const PAS_GONFLEES = ETATS_BATTERIE.filter((etat) => etat !== 'gonflee');
+  it.each(PAS_GONFLEES.flatMap((ici) => PAS_GONFLEES.map((fichier) => [ici, fichier] as const)))(
     '« %s » et chargée ici, « %s » et non chargée dans le fichier : la charge du fichier', async (ici, fichier) => {
       const telephone = await telephoneCharge(ici);
       const analyse = nonChargee(fichier);

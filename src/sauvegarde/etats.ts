@@ -155,8 +155,9 @@ export interface ChargeGardee {
 }
 
 /**
- * Gonflée ici, donc après l'import, et chargée ici : elle le reste, sinon son rappel quotidien s'arrêterait. Si le
- * fichier la dit chargée, sa date est gardée. Deux batteries d'ici pour une du fichier : une gonflée et une chargée suffisent.
+ * Gonflée **après l'import**, que ce soit d'après ce téléphone ou le fichier, et chargée ici : elle garde sa marque,
+ * sinon elle n'aurait pas de rappel quotidien. Si le fichier la dit chargée, sa date est gardée. Deux batteries d'ici
+ * pour une du fichier : une seule chargée suffit, même si son état est illisible.
  */
 export function chercherCharges(
   { batteries }: BatteriesEnPlace,
@@ -165,11 +166,12 @@ export function chercherCharges(
 ): ChargeGardee[] {
   const parId = new Map(batteries?.map((ligne) => [ligne.id, ligne]));
   const parCode = new Map(batteries?.map((ligne) => [ligne.code, ligne]));
-  return importees.flatMap(({ id, code, chargee_depuis }): ChargeGardee[] => {
+  return importees.flatMap(({ id, code, etat, chargee_depuis }): ChargeGardee[] => {
     if (chargee_depuis !== null) return [];
     const memes = [parId.get(id), parCode.get(code)].filter((ligne) => ligne !== undefined);
     const chargees = memes.filter((ligne) => ligne.chargee_depuis !== null);
-    if (chargees.length === 0 || !memes.some((ligne) => lireEtat(ligne) === 'gonflee')) return [];
+    const gonflee = etat === 'gonflee' || memes.some((ligne) => lireEtat(ligne) === 'gonflee');
+    if (chargees.length === 0 || !gonflee) return [];
     const ici = premiereDate(chargees.map((ligne) => ligne.chargee_depuis), maintenant);
     const duFichier = chargeeDepuis(evenementsBatteries, cycles, id);
     if (duFichier !== null && Date.parse(duFichier) >= Date.parse(ici)) return [{ id, depuis: duFichier, aNoter: false }];

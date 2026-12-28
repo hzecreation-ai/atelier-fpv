@@ -147,14 +147,14 @@ export interface ResultatImport {
   etats: EtatsCompares | null;
   /** Un état, une charge ou une trace « gonflée » d'ici a été gardé, et le fichier ne le contient pas : sauvegarde à refaire. */
   infosGardees: boolean;
-  /** Gonflées restées chargées parce que ce téléphone le savait (BUG-042). Identifiants du fichier. */
+  /** Gonflées après l'import et restées chargées parce que ce téléphone le savait (BUG-042). Identifiants du fichier. */
   chargesGardees: string[];
 }
 
 /**
  * Remplace **toutes** les données du pilote, tout ou rien. À n'appeler qu'après sa confirmation,
  * avec le résultat d'`analyserSauvegarde`. L'état de chaque batterie est le plus prudent des deux, et une
- * gonflée chargée ici le reste (`etats.ts`), d'après la base au moment de l'import et non d'après la
+ * batterie gonflée après l'import et chargée ici garde sa marque (`etats.ts`), d'après la base au moment de l'import et non d'après la
  * comparaison montrée avant.
  */
 export async function importerSauvegarde(

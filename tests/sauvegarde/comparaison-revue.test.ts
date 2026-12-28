@@ -135,7 +135,7 @@ const PRUDENCE = ['bonne', 'a_surveiller', 'retiree', 'gonflee'];
 it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moins prudent, et pertes annoncées = pertes réelles', async () => {
   const h = creerHasard(31);
   const hCharge = creerHasard(42);
-  const vus = { chargesGardees: 0, chargesDuFichier: 0, gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0, traces: 0 };
+  const vus = { chargesGardees: 0, chargesGonfleesDuFichier: 0, chargesDuFichier: 0, gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0, traces: 0 };
   for (let essai = 0; essai < 400; essai += 1) {
     const telephone = await creerTelephone(lireFichier(h.chance(0.1) ? () => {} : secouer(h, { abimer: false })));
     for (let tour = 0; tour < 3; tour += 1) {
@@ -195,19 +195,19 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
         if (ajout && gonfleeIci) traces += 1;
       }
       vus.traces += traces;
-      // BUG-042 : gonflée et chargée ici, donc chargée ensuite, et son historique le dit. Sinon, la charge du fichier.
+      // BUG-042 : gonflée après l'import et chargée ici, donc chargée ensuite, et son historique le dit. Sinon, la charge du fichier.
       const gardees: unknown[] = [];
       for (const b of apres.batteries) {
         const duFichier = analyse.sauvegarde.donnees.batteries.find(({ id }) => id === b.id)!;
         const memes = avant.batteries.filter((a) => memeBatterie(a, b));
-        const encoreChargee = memes.some((a) => a.etat === 'gonflee') && memes.some((a) => a.chargee_depuis !== null);
+        const encoreChargee = b.etat === 'gonflee' && memes.some((a) => a.chargee_depuis !== null);
         if (duFichier.chargee_depuis !== null || !encoreChargee) {
           expect(b.chargee_depuis).toBe(duFichier.chargee_depuis);
           vus.chargesDuFichier += 1;
           continue;
         }
         gardees.push(b.id);
-        expect(b.etat).toBe('gonflee');
+        if (!memes.some((a) => a.etat === 'gonflee')) vus.chargesGonfleesDuFichier += 1;
         expect(b.chargee_depuis).not.toBeNull();
         expect(chargeSelonHistorique(apres, b.id)).toBe(b.chargee_depuis);
       }
