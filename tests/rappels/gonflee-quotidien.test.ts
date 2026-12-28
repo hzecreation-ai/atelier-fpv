@@ -217,6 +217,7 @@ describe('BUG-041 : gonflée et retirée, vrai export puis vrai import', () => {
     },
   );
 
+  // Défaut connu, attente à inverser : le rappel doit continuer jusqu'à « Retirée » (BUG-042).
   it('retirée et non chargée dans le fichier : gonflée, non chargée comme dans le fichier, donc sans rappel', async () => {
     const p = await preparer();
     const id = await p.creer('retiree');

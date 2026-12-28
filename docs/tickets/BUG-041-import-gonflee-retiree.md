@@ -4,7 +4,7 @@
 - Dépend de : 031b, BUG-020, BUG-040. Trouvé en préparant le 069 (point 36).
 - Gravité : importante, sécurité des batteries.
 - Branche : `fix/BUG-041-import-gonflee`
-- Statut : **en revue** (2026-12-28) — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-28) — **Non vérifié sur appareil**
 
 ## Constat
 Batterie « Gonflée » sur le téléphone, « Retirée » dans le fichier : après l'import, elle est « Retirée ». Rien ne l'annonce, ni avant ni après, et son rappel quotidien s'arrête. C'était la règle écrite au 031 : entre les deux, l'état du fichier valait.
@@ -20,7 +20,9 @@ Décision du chef de projet (2026-12-28), d'après la réponse du porteur, pilot
 - [x] Les 14 autres cas et l'état illisible : inchangés.
 - [x] Même fichier importé deux fois : même résultat, un seul événement.
 - [x] Deux batteries d'ici, Gonflée et Retirée, pour une « Retirée » du fichier : Gonflée.
-- [x] Marque « chargée » et rappel : une gonflée chargée après l'import a un seul rappel quotidien, jamais annulé en route ; non chargée, aucun.
+- [x] Rappel : une gonflée notée « chargée » après l'import a un seul rappel quotidien, jamais annulé en route.
+
+Hors périmètre : la marque « chargée » de ce téléphone, perdue si le fichier dit la batterie non chargée. C'est un défaut, corrigé par le **BUG-042**.
 
 ### À essayer sur le Galaxy S25 Ultra
 - [ ] Sauvegarder avec une batterie chargée « Retirée », la passer « Gonflée », importer le fichier : annoncée avant et après, toujours « Gonflée », rappel à 18 h.
@@ -47,6 +49,35 @@ Aucun texte ajouté ni modifié, §6.6 des besoins compris. Phrases affichées d
 Types et lint sans erreur. Sauvegarde, rappels, règles des batteries et textes : 58 suites, 1 745 tests verts. Écrans de sauvegarde, d'import et de rappels : 9 suites, 296 tests verts. Suite complète, `expo-doctor` et export non lancés, sur consigne.
 
 ### Points d'attention pour la revue
-- **Marque « chargée »** : elle vient toujours du fichier, comme pour les autres états gardés (031). Si le fichier dit « Retirée » **et non chargée**, la batterie reste « Gonflée » mais n'est plus notée chargée : le rappel quotidien s'arrête. L'annonce « Ne la recharge pas » et `sauvegarde.apres.charge` restent affichés. Garder la marque du téléphone changerait aussi les cas « Bonne » et « À surveiller », et contredirait l'historique importé : à décider à part.
+- **Marque « chargée »** : dans ce ticket, elle vient encore du fichier. Si le fichier dit la batterie non chargée, elle reste « Gonflée » mais son rappel quotidien s'arrête. **Cette règle n'est pas gardée** : le porteur, pilote, a accepté « rappel jusqu'à « Retirée » ». Correction : fiche `BUG-042-import-charge-gonflee.md`, juste après ce ticket.
 - **Batterie vraiment retirée depuis, sur un autre téléphone** : elle revient « Gonflée » ici. La repasser « Retirée » prend un appui, sans question.
 - Deux batteries d'ici **toutes deux gonflées** pour une seule du fichier, avec des numéros différents : l'annonce d'avant import cite maintenant le numéro de celle qui a le même identifiant, et non le même code. L'état ne change pas.
+
+## Revue + QA (2026-12-28)
+**Verdict : VERT.** Rien de bloquant ni d'important. **Non vérifié sur appareil.**
+
+### Vérifié, en exécutant le code
+- **Une batterie d'ici** : 4 états et l'état illisible, par l'identifiant puis par le code, face aux 4 états du fichier (40 imports).
+- **Deux batteries d'ici pour une du fichier** : tous les couples, état illisible compris, dans les deux ordres d'enregistrement (200 imports). À chaque fois : phrases exactes avant et après, état en base, puis second import sans changement d'état ni événement de plus.
+- **Numéro annoncé** : avant, celui d'une batterie d'ici qui a vraiment l'état annoncé ; après, celui du fichier, que la batterie porte désormais.
+- **Deux gonflées d'ici** : le changement signalé est accepté. Les deux numéros sont connus du pilote et les deux batteries sont gonflées ; celle du même identifiant est citée, comme c'était déjà le cas pour les autres états égaux. L'appli ne peut pas créer ce cas : le code d'une batterie ne change jamais. Il faut un fichier modifié à la main.
+- **Historique** : un seul événement `etat` daté de l'import, aucun double avec la trace du BUG-020.
+- **Textes** : `fr.json` et le §6.6 des besoins ne changent pas.
+- **Attentes modifiées** : toutes découlent de la règle, aucune affaiblie. Le tirage au hasard est plus strict qu'avant.
+- **Commentaire de `PALIER_DECHARGE`** : conforme à la fiche 069, point 30.
+
+### Contre-épreuves
+Sept erreurs mises exprès dans `etats.ts`, sept détectées, annulées : Gonflée et Retirée égales ; Retirée au-dessus de Gonflée ; Retirée sous À surveiller ; À surveiller égale à Bonne ; à gravité égale, la seconde batterie citée ; numéro de la première batterie au lieu de la plus grave ; état égal noté comme gardé. La cinquième n'était vue par aucun test avant la revue.
+
+### Corrigé pendant la revue
+- Tests ajoutés dans `comparaison-revue.test.ts` (8), et liste des tests mise à jour.
+- Cette fiche présentait la perte de la marque « chargée » comme une règle : elle renvoie au BUG-042. Le test qui fixe ce comportement le dit aussi ; son attente est à inverser au BUG-042.
+
+### Résultats
+Types et lint sans erreur. Suite complète en huit parts : **284 suites, 10 776 tests verts**. Export Android et iOS réussi. `expo-doctor` : 18 contrôles sur 20, les deux autres demandent un accès réseau refusé à ce poste.
+
+### À la fusion
+Conflit attendu dans `docs/sources.md`, ligne « Import d'une sauvegarde » : garder la règle de ce ticket et la colonne de relecture du 069.
+
+### Non vérifié
+Aucun essai sur téléphone. CI non lancée.
