@@ -52,7 +52,7 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - Rendu web en nuit et en terrain, 412 et 320 avec police × 2 : rien de tronqué. La section y a été forcée, le web n'étant pas Android.
 - **Non vérifié sur appareil.**
 
-**À savoir, pour le PO** : `apropos.donnees.texte` cite « une sauvegarde », alors que la sauvegarde est encore cachée en version diffusée. Deux tests l'ont signalé ; le texte exact est gardé et l'exception y est écrite. `src/fonctions.ts` prévoit de la rendre visible avant toute diffusion réelle : si ce n'était pas le cas, ce texte serait à revoir.
+**À savoir, pour le PO** : `apropos.donnees.texte` cite « une sauvegarde », alors que la sauvegarde est encore cachée en version diffusée. Deux tests l'ont signalé ; le texte exact est gardé et l'exception y est écrite. `src/fonctions.ts` prévoit de la rendre visible avant toute diffusion réelle : si ce n'était pas le cas, ce texte serait à revoir. **Réglé au 060** : la sauvegarde est visible.
 
 ## Revue + QA du 059a (2026-12-26)
 **Verdict : vert.** Aucune remarque.
@@ -63,7 +63,7 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - **Contre-épreuves** : phrase montrée sur iPhone, phrase cachée avec les batteries : deux défauts, deux détectés.
 - Suite complète et contrôles : voir la fiche 054.
 
-**Rappel, déjà noté** : le texte cite « une sauvegarde », encore cachée en version diffusée. À rendre visible avant toute diffusion.
+**Rappel, déjà noté** : le texte cite « une sauvegarde », encore cachée en version diffusée. À rendre visible avant toute diffusion. Fait au 060.
 
 **Non vérifié** : appareil, TalkBack.
 
@@ -118,57 +118,34 @@ Pour Google, « collecter » veut dire transmettre hors du téléphone, y compri
 
 ### 4. Politique de confidentialité
 Obligatoire pour toute appli du Play Store : un lien dans la Play Console, et un lien ou le texte dans l'appli [4].
-- [ ] Brouillon ci-dessous corrigé d'après les points 1 et 2, puis relu par une personne compétente.
+- [ ] Brouillon (`docs/politique-confidentialite.md`) corrigé d'après les points 1 et 2, puis relu par une personne compétente.
 - [ ] À lui demander : faut-il l'**accord** du pilote avant l'envoi de l'identifiant d'installation, et pas seulement l'informer ? Point non vérifié. Si oui, la phrase ne suffit pas et il faut un autre ticket.
 - [ ] Contact et adresse de la page donnés par le porteur, jamais écrits dans cette fiche.
 - [ ] Lien `apropos.donnees.politique` dans « À propos », ouvert dans le navigateur.
 
 ## Brouillon de politique de confidentialité
-À compléter aux endroits entre crochets. Ne pas publier en l'état.
+Déplacé et refait le 2026-12-28 : [`docs/politique-confidentialite.md`](../politique-confidentialite.md), avec la variante sans Internet, les champs à compléter et les questions pour le juriste.
 
-> **Politique de confidentialité d'Atelier FPV (Android)**
->
-> Dernière mise à jour : [date]
-> Éditeur : [nom à compléter]
-> Contact : [contact à compléter]
-> Adresse de cette page : [adresse à compléter]
->
-> **En bref**
-> L'appli n'a ni compte ni publicité. Ce que tu y notes reste sur ton téléphone, sauf si tu décides de le partager. Pour lire les QR codes, elle utilise un outil de Google, ML Kit, qui envoie des informations techniques à Google.
->
-> **Ce que tu notes dans l'appli**
-> Tes batteries, tes quads, tes builds, tes pièces, leur historique et la copie des photos que tu choisis sont enregistrés sur ton téléphone. Nous ne les recevons pas et nous ne pouvons pas les lire.
->
-> Ils sortent de l'appli quand tu partages une sauvegarde, quand tu partages ou imprimes une planche de QR codes, ou quand tu transfères tes données vers un nouveau téléphone. Le fichier de sauvegarde n'a pas de mot de passe : choisis bien où tu l'envoies.
->
-> **Ce que ML Kit envoie à Google**
-> - le modèle, le fabricant et la version du système du téléphone ;
-> - le nom et la version de l'appli ;
-> - la durée des lectures, les réglages utilisés, la taille des données lues et des résultats ;
-> - des événements d'utilisation de l'outil et des codes d'erreur ;
-> - un identifiant propre à cette installation. Selon Google, il ne sert pas à identifier une personne ou un appareil.
->
-> Selon Google, ces informations sont chiffrées pendant l'envoi et ne sont pas transmises à d'autres entreprises. Ni l'image ni le contenu du QR code ne sont envoyés. Google s'en sert pour mesurer le fonctionnement de son outil et l'améliorer. Nous ne recevons pas ces informations. L'appli n'a pas de réglage pour couper cet envoi.
->
-> Détails donnés par Google : https://developers.google.com/ml-kit/android-data-disclosure
->
-> **Autorisations**
-> - Caméra : lire les QR codes et prendre la photo d'un quad.
-> - Photos : choisir la photo d'un quad.
-> - Notifications : les rappels, préparés sur ton téléphone.
->
-> Tu peux les refuser ou les retirer dans les réglages du téléphone. Le reste de l'appli continue de marcher.
->
-> **Liens**
-> « Voir la source » ouvre un site dans ton navigateur. Ce site applique ses propres règles.
->
-> **Effacer tes données**
-> Tu peux supprimer tes données dans l'appli. Désinstaller l'appli efface ce qu'elle garde sur ton téléphone, mais pas les fichiers que tu as partagés. Pour les informations reçues par Google, voir ses règles : https://policies.google.com/privacy
->
-> **Changements**
-> Si cette politique change, la date en haut de la page change aussi.
+## Revue + QA de la politique (2026-12-28)
+**Verdict : vert comme brouillon, après corrections. Pas publiable** : champs entre crochets, essais et avis du juriste manquent. Documentation seulement, aucun code ni texte affiché changé.
 
-À vérifier avant publication : l'usage que Google fait de ces mesures (mot à mot dans [1] et [2]), l'adresse des règles de Google (non ouverte), les autorisations du manifeste final, l'effacement à la désinstallation, Firebase.
+Chaque phrase a été comparée au code, à `app.json`, aux fiches 021, 031, 060, BUG-001 et `premier-build-android.md`, puis aux pages de Google et de la CNIL citées.
+
+| Classe | Corrigé |
+|---|---|
+| Important | « Ni l'image ni le contenu ne sont envoyés » était affirmé sans « Selon Google » : lu, pas mesuré |
+| Important | Se passer du scanner laissait croire que rien ne part : non garanti |
+| Important | Photo « sans la position » : promesse interdite avant l'essai avec une vraie photo (021), mise entre crochets |
+| Important | Autorisation « Photos » : demandée sur Android 12 et avant seulement |
+| Important | Suppression : un cycle annulé bloque aussi une batterie ; une pièce retirée est gardée |
+| Important | Manquaient : adresse IP, mises à jour reçues par ML Kit, messages envoyés au contact |
+| Mineur | Manquaient : historique, charges, saisies en cours, fichiers temporaires, blocages vus dans la Play Console, autorisations sans question |
+| Mineur | « Ensuite » donnait un moment d'envoi non connu ; durée : « pas trouvée » au lieu de « Google n'indique pas » |
+| Mineur | Notes CNIL : seconde exception et responsabilité « conjointement avec l'éditeur » ajoutées, à confirmer par le juriste |
+
+**Conforme** : liste de ML Kit, usages, chiffrement, tiers, serveurs dans le monde, règles du Play Store sur la page, droits et réclamation, liens internes, variante sans Internet (à employer seulement après la mesure du lendemain).
+
+**Non vérifié** : contenu exact de la Play Console, anciens Android, transfert vers un autre téléphone, vraie photo géolocalisée, mesure du lendemain, Firebase, autorisations de l'APK final.
 
 ## Hors périmètre
 Licences (054) ; iPhone, à reprendre avec BUG-001 au premier build iOS ; remplacer ML Kit par un autre lecteur, en dernier recours.
