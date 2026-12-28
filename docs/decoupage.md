@@ -326,7 +326,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 **059 — Dire ce que ML Kit envoie** — Écran : oui (« À propos ») — **avant toute distribution, même à quelques pilotes**
 - **059a** (S) : textes de « Tes données », Android seulement. Dépend de : 033a, maquette. Touche « À propos » comme le 054a : à faire l'un après l'autre.
 - **059b** (M) : essai sans autorisation Internet, contrôle de Firebase, formulaire du Play Store, politique de confidentialité. Dépend de : 059a, premier build Android.
-- Fiche : `docs/tickets/059-ml-kit.md`.
+- Fiche : `docs/tickets/059-ml-kit.md`. Politique, en brouillon : `docs/politique-confidentialite.md`.
 
 **044 — Compatibilité des systèmes vidéo** (parent : 044a champ, 044b données, 044c contrôle ; S chacun) — Écran : oui — **après la première version**
 - US : CAL-5. Dépend de : avis de l'architecte (schéma, sauvegarde, saisie). Fiche : `docs/tickets/044-systeme-video.md`.

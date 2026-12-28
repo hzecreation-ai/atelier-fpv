@@ -52,7 +52,7 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - Rendu web en nuit et en terrain, 412 et 320 avec police × 2 : rien de tronqué. La section y a été forcée, le web n'étant pas Android.
 - **Non vérifié sur appareil.**
 
-**À savoir, pour le PO** : `apropos.donnees.texte` cite « une sauvegarde », alors que la sauvegarde est encore cachée en version diffusée. Deux tests l'ont signalé ; le texte exact est gardé et l'exception y est écrite. `src/fonctions.ts` prévoit de la rendre visible avant toute diffusion réelle : si ce n'était pas le cas, ce texte serait à revoir.
+**À savoir, pour le PO** : `apropos.donnees.texte` cite « une sauvegarde », alors que la sauvegarde est encore cachée en version diffusée. Deux tests l'ont signalé ; le texte exact est gardé et l'exception y est écrite. `src/fonctions.ts` prévoit de la rendre visible avant toute diffusion réelle : si ce n'était pas le cas, ce texte serait à revoir. **Réglé au 060** : la sauvegarde est visible.
 
 ## Revue + QA du 059a (2026-12-26)
 **Verdict : vert.** Aucune remarque.
@@ -63,7 +63,7 @@ Branche `feature/054-licences`, après le 054a. Fichiers : `app/(onglets)/plus/a
 - **Contre-épreuves** : phrase montrée sur iPhone, phrase cachée avec les batteries : deux défauts, deux détectés.
 - Suite complète et contrôles : voir la fiche 054.
 
-**Rappel, déjà noté** : le texte cite « une sauvegarde », encore cachée en version diffusée. À rendre visible avant toute diffusion.
+**Rappel, déjà noté** : le texte cite « une sauvegarde », encore cachée en version diffusée. À rendre visible avant toute diffusion. Fait au 060.
 
 **Non vérifié** : appareil, TalkBack.
 
@@ -125,6 +125,27 @@ Obligatoire pour toute appli du Play Store : un lien dans la Play Console, et un
 
 ## Brouillon de politique de confidentialité
 Déplacé et refait le 2026-12-28 : [`docs/politique-confidentialite.md`](../politique-confidentialite.md), avec la variante sans Internet, les champs à compléter et les questions pour le juriste.
+
+## Revue + QA de la politique (2026-12-28)
+**Verdict : vert comme brouillon, après corrections. Pas publiable** : champs entre crochets, essais et avis du juriste manquent. Documentation seulement, aucun code ni texte affiché changé.
+
+Chaque phrase a été comparée au code, à `app.json`, aux fiches 021, 031, 060, BUG-001 et `premier-build-android.md`, puis aux pages de Google et de la CNIL citées.
+
+| Classe | Corrigé |
+|---|---|
+| Important | « Ni l'image ni le contenu ne sont envoyés » était affirmé sans « Selon Google » : lu, pas mesuré |
+| Important | Se passer du scanner laissait croire que rien ne part : non garanti |
+| Important | Photo « sans la position » : promesse interdite avant l'essai avec une vraie photo (021), mise entre crochets |
+| Important | Autorisation « Photos » : demandée sur Android 12 et avant seulement |
+| Important | Suppression : un cycle annulé bloque aussi une batterie ; une pièce retirée est gardée |
+| Important | Manquaient : adresse IP, mises à jour reçues par ML Kit, messages envoyés au contact |
+| Mineur | Manquaient : historique, charges, saisies en cours, fichiers temporaires, blocages vus dans la Play Console, autorisations sans question |
+| Mineur | « Ensuite » donnait un moment d'envoi non connu ; durée : « pas trouvée » au lieu de « Google n'indique pas » |
+| Mineur | Notes CNIL : seconde exception et responsabilité « conjointement avec l'éditeur » ajoutées, à confirmer par le juriste |
+
+**Conforme** : liste de ML Kit, usages, chiffrement, tiers, serveurs dans le monde, règles du Play Store sur la page, droits et réclamation, liens internes, variante sans Internet (à employer seulement après la mesure du lendemain).
+
+**Non vérifié** : contenu exact de la Play Console, anciens Android, transfert vers un autre téléphone, vraie photo géolocalisée, mesure du lendemain, Firebase, autorisations de l'APK final.
 
 ## Hors périmètre
 Licences (054) ; iPhone, à reprendre avec BUG-001 au premier build iOS ; remplacer ML Kit par un autre lecteur, en dernier recours.

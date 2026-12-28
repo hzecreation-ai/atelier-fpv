@@ -526,7 +526,7 @@ Vérifié par le PO le 2026-12-18. Ce sont des **repères d'usage courant**, pas
 - **Lisibilité dehors** : textes et boutons lisibles en plein soleil, gros boutons utilisables avec des gants fins.
 - **Langue** : français pour la première version (anglais : Q3).
 - **Unités** : grammes, millimètres, pouces pour les hélices (usage du milieu), volts, ampères, mAh.
-- **Données** : ce que le pilote note est stocké uniquement sur le téléphone ; l'équipe ne reçoit rien ; aucun traceur publicitaire. Sur Android, ML Kit (lecture des QR codes) envoie à Google des mesures techniques et un identifiant d'installation : à dire dans l'appli et à déclarer au Play Store (059, corrigé le 2026-12-26).
+- **Données** : ce que le pilote note est stocké uniquement sur le téléphone ; l'équipe n'en reçoit rien ; aucun traceur publicitaire. Avec le Play Store, Google montre à l'éditeur des statistiques et, si l'utilisateur a accepté ce partage dans son téléphone, les plantages de l'appli (précisé le 2026-12-28, `docs/politique-confidentialite.md`). Sur Android, ML Kit (lecture des QR codes) envoie à Google des mesures techniques et un identifiant d'installation : à dire dans l'appli et à déclarer au Play Store (059, corrigé le 2026-12-26).
 - **Fiabilité** : aucune perte de données si l'appli est fermée brutalement en pleine saisie.
 - **Téléphones** : à préciser (Q2).
 

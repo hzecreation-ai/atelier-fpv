@@ -310,6 +310,7 @@ Le scanner est un écran plein, ouvert depuis le bouton de l'onglet Batteries.
 
 - Aucune connexion réseau dans le code de l'appli ; aucun module d'analyse, de publicité ou de rapport de plantage en ligne ajouté par nous.
 - **Bibliothèques natives, sur Android** (corrigé le 2026-12-26) : ML Kit, embarqué par `expo-camera`, envoie à Google des mesures techniques et un identifiant d'installation. Firebase Messaging, embarqué par `expo-notifications`, ne devrait rien envoyer sans configuration : à contrôler au premier build. Ticket 059.
+- **Play Console** : Google y montre les plantages des utilisateurs qui ont accepté ce partage, sans module ajouté par nous. Brouillon de la politique de confidentialité : `docs/politique-confidentialite.md`.
 - Données dans le dossier privé de l'appli (inaccessible aux autres applis). Pas de chiffrement supplémentaire : pas de données sensibles (à revoir si on ajoute des données personnelles).
 - Permissions demandées au moment du besoin : caméra (scan, photo), notifications, galerie (photo de quad, facultatif).
 - Le fichier d'export n'est pas chiffré : l'écran d'export le dit (« ce fichier contient tes données d'atelier »).
