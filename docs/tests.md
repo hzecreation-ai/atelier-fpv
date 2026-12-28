@@ -400,7 +400,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### FC et cartes tout-en-un (lot 041-5)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/catalogue-fc-aio-041-5.test.ts` | 47 cartes comparées au relevé des pages (poids, S, entraxes, rôles intégrés, courant continu ou annoncé, réserve) ; FC sans aucun courant ; chaque taille du 65 mm au 7 pouces couverte ; builds 5 pouces 6S, 7 pouces 6S, 65 mm 1S et 75 mm 2S : ESC, éléments, pile, récepteur encore demandé si la carte ne le prouve pas, poids calculé à la main |
+| `tests/domaine/catalogue-fc-aio-041-5.test.ts` | 46 cartes comparées au relevé des pages (poids, S, entraxes, rôles intégrés, courant continu ou annoncé, réserve) ; FC sans aucun courant ; chaque taille du 65 mm au 7 pouces couverte ; builds 5 pouces 6S, 7 pouces 6S, 65 mm 1S et 75 mm 2S : ESC, éléments, pile, récepteur encore demandé si la carte ne le prouve pas, poids calculé à la main ; courant continu relu dans la citation de la page (« continuous », par moteur, même chiffre, jamais « up to ») ; rôle FC toujours rempli, rôle ESC seulement si la carte en contient un |
 
 ### Courant des ESC intégrés (BUG-011)
 | Fichier | Ce qui est vérifié |
@@ -411,7 +411,7 @@ Aucun test ne voit une réserve oubliée : elle se trouve en relisant la page so
 ### Courant annoncé d'un ESC (ticket 066)
 | Fichier | Ce qui est vérifié |
 |---|---|
-| `tests/domaine/courant-esc-066.test.ts` | bornes pour un moteur à 40 A, avec un ESC seul puis une carte à ESC intégré ; courant continu prioritaire ; deux batteries, données absentes ou illisibles ; ESC posé à part, chiffre de la carte jamais lu ; TAKER F722 35A et « Vapor-D5 » des maquettes en rouge ; **règle réécrite à part, sur les 45 pièces (27 avant le 041-5), chaque moteur et chaque S** : jamais « ok », rouge et orange identiques au même courant mis en continu ; chiffre comparé à la remarque, au nom et à l'adresse, pointes et totaux nommés ; deux cartes sans chiffre ; courant prouvé ou annoncé des huit dernières cartes du BUG-011 |
+| `tests/domaine/courant-esc-066.test.ts` | bornes pour un moteur à 40 A, avec un ESC seul puis une carte à ESC intégré ; courant continu prioritaire ; deux batteries, données absentes ou illisibles ; ESC posé à part, chiffre de la carte jamais lu ; TAKER F722 35A et « Vapor-D5 » des maquettes en rouge ; **règle réécrite à part, sur les 46 pièces (27 avant le 041-5), chaque moteur et chaque S** : jamais « ok », rouge et orange identiques au même courant mis en continu ; chiffre comparé à la remarque, au nom et à l'adresse, pointes et totaux nommés ; deux cartes sans chiffre ; courant prouvé ou annoncé des huit dernières cartes du BUG-011 |
 | `tests/sauvegarde/courant-esc-066.test.ts` | courant continu corrigé puis vidé, courant annoncé jamais enregistré ni corrigeable ; aller-retour avec un quad qui le contient ; sauvegardes v1 et v2 |
 | `tests/ui/courant-esc-066.test.tsx` | « Vapor-D5 » : alerte rouge, risque visible même repliée ; alerte orange entière ; fiche sans le chiffre, avec la réserve |
 | `tests/ui/courant-esc-066-revue.test.tsx` | revue : « Il manque : » devant la donnée absente sous une alerte (ESC, décharge du 065, batterie d'un quad, lue d'un trait), jamais sous un « non vérifié » ; alerte comptée dans la comparaison |
