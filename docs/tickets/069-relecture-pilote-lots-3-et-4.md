@@ -2,7 +2,7 @@
 
 - Taille : S — Écran : non — US : CAL-2 à CAL-5, BAT-1 à BAT-6
 - Dépend de : 067, 068. Branche : `feature/069-relecture-pilote-fin`
-- Statut : **fusionné dans `develop`** (2026-12-28), revue + QA verte — documentation seulement ; R3 à R17 acceptés le même jour (070), R1 et R2 en correction (BUG-041, BUG-042)
+- Statut : **fusionné dans `develop`** (2026-12-28), revue + QA verte — documentation seulement ; R3 à R17 acceptés le même jour (070), dont R4 à présenter de nouveau, R1 et R2 en correction (BUG-041, BUG-042)
 
 Le relecteur est le porteur du projet : ce n'est pas une relecture indépendante.
 

@@ -16,7 +16,7 @@ Aucun essai utilisable et hélice au-dessus du diamètre maximal du moteur : « 
 | Diamètre maximal, compris (pouces) | 1,4 | 1,8 | 2,1 | 2,6 | 3,1 | 3,7 | 5,3 |
 
 - **Complété par le BUG-039** (2026-12-27) : la limite vaut aussi pour un moteur avec essai, sauf si un essai retenu atteint le diamètre de l'hélice.
-- **Origine** : taille × 1,06, car 6 % de diamètre en plus demandent 19 % de courant, ce que couvre la marge de 20 % de l'ESC. Whoops : plus grandes tailles vendues. La décharge n'a pas cette marge : même limite quand même, à faire relire par le pilote expérimenté. **2026-12-28 (069)** : environ 6 % accepté en 3,5, 5 et 7 pouces ; whoops, environ 15 %, à relire.
+- **Origine** : taille × 1,06, car 6 % de diamètre en plus demandent 19 % de courant, ce que couvre la marge de 20 % de l'ESC. Whoops : plus grandes tailles vendues. La décharge n'a pas cette marge : même limite quand même, à faire relire par le pilote expérimenté. **2026-12-28 (069)** : environ 6 % accepté en 3,5, 5 et 7 pouces ; whoops, environ 15 %, à relire. **2026-12-28 (070)** : whoops acceptés sur une page inexacte, à présenter de nouveau.
 - **Hélice sans diamètre connu** : ses tailles le remplacent. Une seule qui convient suffit ; toutes trop grandes, « non vérifié ». Aucune taille connue (hélice du pilote) : `cal.helice.non_comparable`, le diamètre est demandé.
 - **Moteur sans taille** (pièce du pilote) : « ok » gardé, avec une remarque visible sous les OK. Un faux « ok » reste possible, mais plus sans avertissement.
 - **Ordre des refus** : S inconnu, pas d'hélice, courant incertain, vol 3D, pales inconnues, **hélice trop grande**, puis courant prudent.

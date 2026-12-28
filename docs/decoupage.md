@@ -323,7 +323,7 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 - But : noter ce que le porteur a relu, et rien de plus : 25 points et 43 textes ; lister ce qui reste à relire.
 - US : CAL-2 à CAL-5, BAT-1 à BAT-6. Dépend de : 067, 068. Fiche : `docs/tickets/069-relecture-pilote-lots-3-et-4.md`. Suite : 070.
 
-**070 — Dernière relecture par le porteur, pilote : 14 règles et 23 textes** (S) — Écran : non — **en revue** (2026-12-28)
+**070 — Dernière relecture par le porteur, pilote : 14 règles et 23 textes** (S) — Écran : non — **revue + QA verte** (2026-12-28), 3 points et 160 textes à présenter au porteur
 - But : noter ce que le porteur a accepté, et rien de plus ; dire ce qui reste avant la diffusion.
 - US : CAL-3 à CAL-5, BAT-1, BAT-4 à BAT-6, SAV-2. Dépend de : 069. Fiche : `docs/tickets/070-derniere-relecture-pilote.md`.
 
