@@ -317,7 +317,15 @@ Ordre : 024a, 024b, puis 025, 026, 027b et 028 en parallèle, puis 027c. Le 027a
 
 **068 — Relecture par le porteur, pilote : second lot de 14 points, et tri** (S) — Écran : non — **fusionné** (2026-12-28), écarts acceptés sauf celui du BUG-040
 - But : noter ce que le porteur a relu, et rien de plus ; trier les autres règles : avis de pilote nécessaire, sans objet pour un pilote, source à ouvrir.
-- US : CAL-3 à CAL-5, BAT-4 à BAT-6. Dépend de : 067. Fiche : `docs/tickets/068-relecture-pilote-lot-2.md`. Un troisième lot reste à présenter.
+- US : CAL-3 à CAL-5, BAT-4 à BAT-6. Dépend de : 067. Fiche : `docs/tickets/068-relecture-pilote-lot-2.md`. Suite : 069.
+
+**069 — Relecture par le porteur, pilote : lots 3 et 4, et textes du §6.6** (S) — Écran : non — **revue + QA verte** (2026-12-28), dernière liste à présenter au porteur
+- But : noter ce que le porteur a relu, et rien de plus : 25 points et 43 textes ; lister ce qui reste à relire.
+- US : CAL-2 à CAL-5, BAT-1 à BAT-6. Dépend de : 067, 068. Fiche : `docs/tickets/069-relecture-pilote-lots-3-et-4.md`.
+
+**BUG-042 — Un import peut arrêter le rappel d'une gonflée encore chargée** (S) — Écran : à voir — **à trancher par le porteur**
+- But : une batterie qui reste « Gonflée » après un import garde sa marque « chargée », donc son rappel.
+- US : SAV-2, BAT-5. Dépend de : 031, BUG-040, BUG-041. Fiche : `docs/tickets/BUG-042-import-charge-gonflee.md`.
 
 **063 — Produire l'arbre Gradle en même temps que l'APK** (S) — Écran : non — **avant le premier APK donné à quelqu'un d'autre**
 - But : le relevé des licences refuse un arbre qui ne vient pas du même build que l'APK.

@@ -110,4 +110,4 @@ Le quad d'exemple « Sans essai » du 041-15 (EM2807 1350KV) n'a plus d'alerte K
 **Non vérifié sur appareil.**
 
 ## Reporté au second lot (chef de projet, 2026-12-28)
-Bornes exactes à relire : ESC à 120 %, décharge à 100 %, poussée/poids à 2, 3, 5 et 8. **Acceptées par le porteur le même jour, au second lot** : `068-relecture-pilote-lot-2.md`, qui ferme aussi d'autres cas de la troisième colonne.
+Bornes exactes à relire : ESC à 120 %, décharge à 100 %, poussée/poids à 2, 3, 5 et 8. **Acceptées par le porteur le même jour, au second lot** : `068-relecture-pilote-lot-2.md`, qui ferme aussi d'autres cas de la troisième colonne. Suite et reste : `069-relecture-pilote-lots-3-et-4.md`.

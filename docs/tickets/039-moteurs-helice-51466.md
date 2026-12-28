@@ -138,4 +138,4 @@ Appareil (aucun écran dans ce ticket). CI non exécutée. Exactitude des bancs 
 **Règle du BUG-007 gardée, aucun texte nouveau.** Avec une hélice 5,1 × 4 × 3 et un ESC de 55 A, « ok » reste affiché.
 - L'ESC reste au-dessus du courant prudent (49,5 A) ; seule manque la marge de 20 %. Ce courant prudent est lui-même une estimation haute, et `cal.esc.source_fiche` prévient déjà « chiffre approché ».
 - Pas d'exception pour un seul moteur, pas de tableau saisi pour contourner.
-- **Limite acceptée**, à relire par le pilote expérimenté avant la publication publique : sans essai, un pas ou un diamètre plus grand n'est pas détecté. Si les lots du 041 apportent d'autres moteurs dont la fiche nomme l'hélice sans tableau utilisable, le signaler au PO.
+- **Limite acceptée**, à relire par le pilote expérimenté avant la publication publique : sans essai, un pas ou un diamètre plus grand n'est pas détecté. **2026-12-28 (069)** : depuis le BUG-023, un diamètre trop grand est détecté ; OK possible sans essai jusqu'à 3 pales, accepté. Si les lots du 041 apportent d'autres moteurs dont la fiche nomme l'hélice sans tableau utilisable, le signaler au PO.

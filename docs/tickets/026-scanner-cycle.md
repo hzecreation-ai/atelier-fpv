@@ -142,7 +142,7 @@ Appareil réel : caméra, lampe, vibration, extinction de la caméra en arrière
 | 1 à 5, textes | acceptés | inchangés |
 | 6, quad | « Aucun » en tête de liste, coché au départ | enlève le quad du cycle, durée et tension gardées |
 | 7, valeur refusée | le « +1 cycle » passe toujours | valeurs valables dans le cycle d'avant ; `cycle_note_refus` ou `cycle_note_refus_plus_chargee`, avec « Annuler ». Une valeur valable impossible à écrire bloque encore |
-| 8, gonflée ou retirée | conforme ; limite à faire relire | question ajoutée à `docs/sources.md` pour le pilote expérimenté |
+| 8, gonflée ou retirée | conforme ; limite à faire relire | question ajoutée à `docs/sources.md` pour le pilote expérimenté ; acceptée par le porteur, pilote, le 2026-12-28 (069) |
 | 9, confirmation | « Annuler » ignoré pendant la première seconde [P] | `DELAI_DOUBLE_APPUI_MS`, inscrit dans `docs/sources.md` |
 | 9, numéro long | une ligne, coupé au milieu, entier sous les boutons | police agrandie, bonne ou à surveiller seulement |
 | Bandeau à 412 | même marge à droite qu'à gauche, de l'air en haut | pour toutes les confirmations |

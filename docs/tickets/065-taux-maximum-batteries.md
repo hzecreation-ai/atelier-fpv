@@ -150,7 +150,7 @@ La règle du catalogue lie le champ, la réserve et les données : les séparer 
 4. **Recherche** (revue du 064) : le taux n'est plus dans le nom, donc « r-line v5 150c » ne trouve plus rien. La recherche du catalogue compare aussi `c_max` écrit comme sur l'étiquette (« 150C »), dans la liste comme dans le choix d'une pièce. Le chiffre n'est pas affiché ; la réserve de la fiche explique. Critères : « 150c », « r-line v5 150c », « fullsend 150c » et « auline 120c » retrouvent au moins les batteries d'avant le 064.
 5. **`versionCatalogue`** : même date dans les neuf fichiers, celle du jour. Elle couvre aussi les lots du 2026-12-27 (041-12, 041-15, 041-16, 041-18, 064).
 
-À faire relire par le pilote expérimenté avant la publication, avec les autres valeurs [P].
+À faire relire par le pilote expérimenté avant la publication, avec les autres valeurs [P]. **2026-12-28 (069)** : calcul accepté par le porteur, pilote, Li-ion et whoops compris.
 
 ## Réalisation (2026-12-27)
 **Non vérifié sur appareil.**

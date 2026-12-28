@@ -155,4 +155,4 @@ Six erreurs mises exprès, six échecs, annulées : limite exclue ; essai ignor�
 Domaine et catalogue : 80 suites, 4 782 tests verts avant ajout. Avec les tests ajoutés, `helice-trop-grande` : 2 suites, 60 tests verts. Textes et écrans concernés : 35 suites, 1 189 tests verts. Types et lint sans erreur.
 
 ### Non vérifié
-**Non vérifié sur appareil.** Suite complète, `expo-doctor`, export et CI non lancés, sur consigne. Valeurs [P] à relire par un pilote expérimenté.
+**Non vérifié sur appareil.** Suite complète, `expo-doctor`, export et CI non lancés, sur consigne. Valeurs [P] à relire par un pilote expérimenté. **2026-12-28 (069)** : un essai qui va plus loin relève la limite, accepté.
