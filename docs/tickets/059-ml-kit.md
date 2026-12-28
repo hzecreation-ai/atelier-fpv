@@ -118,57 +118,13 @@ Pour Google, « collecter » veut dire transmettre hors du téléphone, y compri
 
 ### 4. Politique de confidentialité
 Obligatoire pour toute appli du Play Store : un lien dans la Play Console, et un lien ou le texte dans l'appli [4].
-- [ ] Brouillon ci-dessous corrigé d'après les points 1 et 2, puis relu par une personne compétente.
+- [ ] Brouillon (`docs/politique-confidentialite.md`) corrigé d'après les points 1 et 2, puis relu par une personne compétente.
 - [ ] À lui demander : faut-il l'**accord** du pilote avant l'envoi de l'identifiant d'installation, et pas seulement l'informer ? Point non vérifié. Si oui, la phrase ne suffit pas et il faut un autre ticket.
 - [ ] Contact et adresse de la page donnés par le porteur, jamais écrits dans cette fiche.
 - [ ] Lien `apropos.donnees.politique` dans « À propos », ouvert dans le navigateur.
 
 ## Brouillon de politique de confidentialité
-À compléter aux endroits entre crochets. Ne pas publier en l'état.
-
-> **Politique de confidentialité d'Atelier FPV (Android)**
->
-> Dernière mise à jour : [date]
-> Éditeur : [nom à compléter]
-> Contact : [contact à compléter]
-> Adresse de cette page : [adresse à compléter]
->
-> **En bref**
-> L'appli n'a ni compte ni publicité. Ce que tu y notes reste sur ton téléphone, sauf si tu décides de le partager. Pour lire les QR codes, elle utilise un outil de Google, ML Kit, qui envoie des informations techniques à Google.
->
-> **Ce que tu notes dans l'appli**
-> Tes batteries, tes quads, tes builds, tes pièces, leur historique et la copie des photos que tu choisis sont enregistrés sur ton téléphone. Nous ne les recevons pas et nous ne pouvons pas les lire.
->
-> Ils sortent de l'appli quand tu partages une sauvegarde, quand tu partages ou imprimes une planche de QR codes, ou quand tu transfères tes données vers un nouveau téléphone. Le fichier de sauvegarde n'a pas de mot de passe : choisis bien où tu l'envoies.
->
-> **Ce que ML Kit envoie à Google**
-> - le modèle, le fabricant et la version du système du téléphone ;
-> - le nom et la version de l'appli ;
-> - la durée des lectures, les réglages utilisés, la taille des données lues et des résultats ;
-> - des événements d'utilisation de l'outil et des codes d'erreur ;
-> - un identifiant propre à cette installation. Selon Google, il ne sert pas à identifier une personne ou un appareil.
->
-> Selon Google, ces informations sont chiffrées pendant l'envoi et ne sont pas transmises à d'autres entreprises. Ni l'image ni le contenu du QR code ne sont envoyés. Google s'en sert pour mesurer le fonctionnement de son outil et l'améliorer. Nous ne recevons pas ces informations. L'appli n'a pas de réglage pour couper cet envoi.
->
-> Détails donnés par Google : https://developers.google.com/ml-kit/android-data-disclosure
->
-> **Autorisations**
-> - Caméra : lire les QR codes et prendre la photo d'un quad.
-> - Photos : choisir la photo d'un quad.
-> - Notifications : les rappels, préparés sur ton téléphone.
->
-> Tu peux les refuser ou les retirer dans les réglages du téléphone. Le reste de l'appli continue de marcher.
->
-> **Liens**
-> « Voir la source » ouvre un site dans ton navigateur. Ce site applique ses propres règles.
->
-> **Effacer tes données**
-> Tu peux supprimer tes données dans l'appli. Désinstaller l'appli efface ce qu'elle garde sur ton téléphone, mais pas les fichiers que tu as partagés. Pour les informations reçues par Google, voir ses règles : https://policies.google.com/privacy
->
-> **Changements**
-> Si cette politique change, la date en haut de la page change aussi.
-
-À vérifier avant publication : l'usage que Google fait de ces mesures (mot à mot dans [1] et [2]), l'adresse des règles de Google (non ouverte), les autorisations du manifeste final, l'effacement à la désinstallation, Firebase.
+Déplacé et refait le 2026-12-28 : [`docs/politique-confidentialite.md`](../politique-confidentialite.md), avec la variante sans Internet, les champs à compléter et les questions pour le juriste.
 
 ## Hors périmètre
 Licences (054) ; iPhone, à reprendre avec BUG-001 au premier build iOS ; remplacer ML Kit par un autre lecteur, en dernier recours.
