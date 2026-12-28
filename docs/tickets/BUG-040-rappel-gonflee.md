@@ -4,7 +4,7 @@
 - Dépend de : 010, 027, 052. Trouvé au 068 (écart du point 13).
 - Gravité : importante, sécurité des batteries.
 - Branche : `fix/BUG-040-rappel-gonflee`
-- Statut : **en revue** — **Non vérifié sur appareil**
+- Statut : **revue + QA verte** (2026-12-28), PR à ouvrir — **Non vérifié sur appareil**
 
 ## Contexte
 Une batterie gonflée et encore notée « chargée » avait le rythme du rappel de stockage : premier rappel après le délai réglé (2 jours, jusqu'à 7), puis 7 rappels au plus, puis plus rien tant que l'appli n'était pas rouverte.
@@ -40,6 +40,7 @@ Dans Expo Go, puis dans la version signée :
 - [ ] Deux gonflées : une notification, « 2 batteries » ; une passée « Retirée » : « 1 batterie » le lendemain.
 - [ ] Dernière gonflée passée « Retirée » : plus rien le lendemain.
 - [ ] Mise à jour par-dessus une version qui avait planifié les anciens rappels, puis ouverture : une seule notification par jour.
+- [ ] Réglages Samsung, batterie : noter si l'appli est mise « en veille » ou « en veille prolongée » après plusieurs jours sans ouverture, et si le rappel sonne encore.
 - [ ] « Forcer l'arrêt » dans les réglages Android : noter si le rappel sonne ; il doit revenir après une ouverture.
 - [ ] iPhone : « Non vérifié », pas d'appareil.
 
@@ -82,9 +83,46 @@ Tests écrits d'abord : 43 en échec avant la correction. Ensuite, suite complè
 - **Nouveau refusé par le téléphone** : les anciens restent, avec leur ancien nombre, jusqu'à la mise à jour suivante.
 
 ### Limites
+- **« Sans fin » dépend du téléphone** (ajouté en revue, d'après le fonctionnement connu d'Android, non essayé) : après plusieurs mois sans ouvrir l'appli, Android peut la mettre en hibernation et couper ses alarmes et ses notifications ; Samsung peut le faire plus tôt avec la « veille prolongée ». Ouvrir l'appli remet le rappel.
+- **Changement fait à la seconde même où le rappel sonne** (Android, ajouté en revue) : `triggerNotification` replanifie la demande qu'il vient de lire, donc un rappel tout juste annulé ou corrigé peut revenir avec l'ancien texte. L'ouverture suivante le corrige.
 - **Appli rouverte après 18 h, avant l'arrivée d'une notification en retard** : celle du jour est perdue, la suivante arrive le lendemain. Déjà vrai avant ; l'appli ouverte montre l'alerte.
 - **Téléphone éteint à 18 h** : pas de rattrapage ce jour-là.
 - **Voyage sans rouvrir l'appli** : le premier rappel sonne à l'ancienne heure. Vers l'ouest, il peut y en avoir deux ce jour-là. Ouvrir l'appli corrige tout de suite.
 - **« Retirée » alors que la base ne se lit plus ensuite** : le rappel continue jusqu'à la prochaine mise à jour réussie, au lieu de s'arrêter après 7 jours. L'échec est dit comme au 052.
 - **Anciens rappels datés** : ils restent en place jusqu'à la première ouverture après la mise à jour de l'appli.
 - Un vol noté après coup, plus ancien que la charge, retire toujours la marque « chargée », donc le rappel (026, question au pilote).
+
+## Revue + QA (2026-12-28)
+**Verdict : VERT.** Rien de bloquant ni d'important. **Non vérifié sur appareil.**
+
+### Vérifié
+- **Règle réécrite à part** d'après cette fiche, 61 062 parcs tirés au hasard en une minute, 11 fuseaux, veilles et jours de changement d'heure, un quart à 1 min ou 1 ms de 18 h : aucun écart de moment, de nombre ni de texte. Aucune gonflée, retirée ou inconnue dans un rappel de stockage. Rappels de stockage **identiques** à ceux du code de `develop`.
+- **Preuves natives relues** (58.1.12) : toutes confirmées, dans le code seulement.
+  - Android : après l'envoi, la demande est replanifiée par le récepteur natif. Le calcul suit le calendrier local. Après un redémarrage ou une mise à jour de l'appli, tout ce qui est sur le disque est remis.
+  - iPhone : `UNCalendarNotificationTrigger` répété, heure et minute sans fuseau fixé.
+  - Le déclencheur est dans la version d'`expo-notifications` prévue pour ce SDK, sans réglage natif ajouté : rien ne s'oppose à Expo Go. À confirmer par l'essai.
+- **Passage de l'ancienne version** : 60 remplacements au hasard avec refus, silences de plus de 30 s, réponses en retard et mises à jour croisées. Jamais un instant sans rappel ; à la fin un seul, au bon nombre.
+- **Ouverture par le rappel** : la date vient de l'envoi (Android : `Notification.getOriginDate`, mise à jour chaque jour par `FLAG_UPDATE_CURRENT`). Elle distingue bien deux jours et reste la même si le téléphone redonne le rappel. L'écran est choisi d'après la base, pas d'après le rappel.
+- **Autorisation ou canal coupé** : le rappel est planifié et tenu à jour comme avant.
+- **Textes** : ceux qui citent un délai ne parlent que du stockage. Le panneau de la première charge ne s'ouvre pas pour une gonflée. Aucun texte affiché n'annonce « 7 jours » de rappels.
+- **Tests adaptés** : aucun affaibli. Le nombre passe de 7 à 1, et le moment, l'heure, le nombre de batteries et l'identifiant restent comparés.
+
+### « Retirée », puis base illisible
+Acceptable. Le rappel dit alors une chose dépassée (« encore notée chargée »), mais son conseil reste prudent, et le toucher ouvre l'appli, donc relance la mise à jour. `bat.rappel.erreur`, `.erreur_ecartee` et `.erreur_liste` restent vrais : ils disent que les rappels ne sont pas à jour et que l'appli réessaiera. Ils ne citent que le rappel de stockage, le seul au conseil dangereux. Proposition : ne rien changer.
+
+### Tests ajoutés
+« Retirée » puis base illisible ; remplacement des anciens au hasard ; rappel touché appli ouverte ; ancien rappel daté resté affiché.
+
+### Contre-épreuves
+Dix erreurs mises exprès, dix échecs, annulées : 18 h pile compté le jour même ; non chargées comptées ; gonflée comptée au stockage ; répétition absente ; anciens annulés avant le nouveau, malgré son refus, ou jamais ; identifiant daté ; ouverture sans la date d'envoi ; déclencheur daté.
+
+### Corrigé pendant la revue
+- ADR 0008 et besoins §6.4 laissaient croire que le porteur avait validé aussi l'heure et le début du rappel : il a validé « jusqu'à « Retirée » ». Le registre était juste.
+- 068 : écart 3 marqué corrigé, et ligne 25 du troisième lot mise à jour, qui décrivait encore l'ancien rappel. 010 : renvoi vers cette fiche.
+- Deux limites et un essai Samsung ajoutés plus haut.
+
+### Résultats
+Types et lint sans erreur. Batteries, rappels, données et sauvegarde : 63 suites, 1 444 tests verts. Écrans : 42 suites, 1 068 tests verts.
+
+### Non vérifié
+Aucun essai sur téléphone, ni Android, ni iPhone, ni Expo Go. Suite complète, `expo-doctor`, export et CI non lancés, sur consigne.

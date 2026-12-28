@@ -324,8 +324,8 @@ Rejouer dans un autre fuseau : sous Git Bash (Windows), `TZ=... npx jest` est sa
 | `tests/rappels/expo-go.test.ts` | charger expo-notifications dans Expo Go sur Android (simulé) ne lève aucune erreur |
 | `tests/rappels/robustesse.test.ts` | actions, ouvertures croisées et refus au hasard ; voyage, heure d'été ; appel pendant une transaction ; arrêt en plein travail sans perte de rappel ; base ou téléphone sans réponse, réponse en retard |
 | `src/domaine/batteries/rappels.test.ts` | BUG-040, gonflée encore chargée : 17 h 59, 18 h, 18 h 01, délai sans effet, date illisible, plusieurs gonflées, changements d'heure, stockage inchangé |
-| `tests/rappels/gonflee-quotidien.test.ts` | BUG-040, de la base au faux téléphone : un seul rappel répété, passage à « Gonflée », une retirée sur deux, fin du rappel, import, base illisible ; anciens rappels datés remplacés, appli tuée après chaque écriture |
-| `tests/rappels/ouvertures.test.ts` | BUG-040 : rappel quotidien touché deux jours de suite, ouvert chaque fois et une seule fois par jour |
+| `tests/rappels/gonflee-quotidien.test.ts` | BUG-040, de la base au faux téléphone : un seul rappel répété, passage à « Gonflée », une retirée sur deux, fin du rappel, import, base illisible ; anciens rappels datés remplacés, appli tuée après chaque écriture. Revue : « Retirée » puis base illisible ; remplacement sous refus, silences, retards et mises à jour croisées au hasard |
+| `tests/rappels/ouvertures.test.ts` | BUG-040 : rappel quotidien touché deux jours de suite, ouvert chaque fois et une seule fois par jour, appli fermée ou ouverte ; ancien rappel daté resté affiché |
 | `tests/rappels/declencheur-quotidien.test.ts` | BUG-040 : lit le code natif d'expo-notifications (replanifié après chaque envoi, heure locale, redémarrage, iPhone) ; à revoir à chaque montée de version |
 | `tests/rappels/heure-hiver-revue.test.ts` | revue du 027b : passage à l'heure d'hiver, téléphone avancé puis corrigé, sans doublon |
 | `tests/rappels/demarrage.test.tsx` | le démarrage lance le suivi des rappels ; l'appli s'affiche même si la base est illisible ou ne répond pas |
