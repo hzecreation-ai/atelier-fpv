@@ -144,6 +144,16 @@ describe('messages des contrôles', () => {
     expect(fr.cal.donnee.taille).toBe('taille du moteur (ex. 0802)');
   });
 
+  it('KV en 7 pouces, 6S (D38) : la plage affichée va jusqu’au dernier KV « ok »', () => {
+    const texte = (kv: number) => {
+      const build = buildCompatible({ helice: { diametre_po: 7 }, batterie: { s: 6 }, moteur: { kv } });
+      return lisible(traduireMessage(i18n.t, controlerCompatibilite(build).find((c) => c.controle === 'kv')!.message));
+    };
+    expect(texte(1500)).toBe('Le KV de tes moteurs ne dépasse pas le repère courant pour des hélices de 7 pouces en 6S (980–1 500 KV).');
+    for (const kv of [1501, 1800]) expect(texte(kv)).toContain('KV élevé pour des hélices de 7 pouces en 6S : le repère courant est 980–1 500 KV.');
+    expect(texte(1801)).toContain('KV très élevé pour des hélices de 7 pouces en 6S (repère courant : 980–1 500 KV).');
+  });
+
   it('aucune promesse ni point d’exclamation dans les textes ajoutés', () => {
     for (const texte of BLOCS.flatMap((bloc) => Object.values(fr.cal[bloc]))) {
       // « n'est pas sûre » (PO, BUG-007) prévient : seule l'affirmation est interdite.

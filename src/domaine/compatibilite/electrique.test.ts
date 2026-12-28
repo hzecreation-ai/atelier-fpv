@@ -220,7 +220,7 @@ describe('contrôle 6 : KV', () => {
     [3.5, 6, 1800, 3000, 3800],
     [5, 4, 2300, 2700, 3400],
     [5, 6, 1700, 2100, 2600],
-    [7, 6, 980, 1300, 1600],
+    [7, 6, 980, 1500, 1800],
   ];
 
   it.each(TABLEAU)('hélice %s pouces en %sS : plage %s–%s, rouge au-dessus de %s', (diametre, s, min, max, rouge) => {
@@ -231,12 +231,12 @@ describe('contrôle 6 : KV', () => {
     expect(controler(diametre, s, max + 1).message).toMatchObject({ cle: 'cal.kv.orange', parametres: { s, min, max } });
   });
 
-  it('les paramètres ne contiennent que ce tableau, et le rouge vaut le haut + 25 % à la centaine', () => {
+  it('les paramètres ne contiennent que ce tableau, et le rouge vaut le haut + 25 % à la centaine, sauf en 7 pouces', () => {
     const reperes = REPERES_KV.flatMap((categorie) => categorie.reperes);
     expect(reperes.map((r) => [r.s, r.kv_min, r.kv_max, r.kv_rouge])).toEqual(TABLEAU.map(([, ...reste]) => reste));
-    for (const { kv_max, kv_rouge } of reperes) {
-      expect(kv_rouge).toBe(Math.round((kv_max * 1.25) / 100) * 100);
-    }
+    // 7 pouces en 6S : rouge à 1 800, plus sévère que les 1 900 de la règle (D38).
+    const horsRegle = reperes.filter(({ kv_max, kv_rouge }) => kv_rouge !== Math.round((kv_max * 1.25) / 100) * 100);
+    expect(horsRegle).toEqual([{ s: 6, kv_min: 980, kv_max: 1500, kv_rouge: 1800 }]);
   });
 
   // Bornes des catégories, des deux côtés. 1,42 pouce = 36 mm ; 1,81 = 46 mm.
