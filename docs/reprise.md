@@ -10,6 +10,7 @@
 ## En cours
 | Branche | Sujet | Reste |
 |---|---|---|
+| `fix/BUG-041-import-gonflee` | à l'import, Gonflée l'emporte sur Retirée | revue + QA, essai sur le téléphone |
 
 ## Essais sur le Galaxy S25 Ultra
 APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET` (retrait fait à la main dans le manifeste généré, pas encore dans `app.json`).
