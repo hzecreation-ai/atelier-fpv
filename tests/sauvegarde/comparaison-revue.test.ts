@@ -108,6 +108,9 @@ function pertesReelles(avant: Donnees, apres: Donnees) {
   return { ...nommees, cycles: cycles.length, autres };
 }
 
+/** Du moins au plus prudent ; un état illisible n'y est pas. */
+const PRUDENCE = ['bonne', 'a_surveiller', 'retiree', 'gonflee'];
+
 it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moins prudent, et pertes annoncées = pertes réelles', async () => {
   const h = creerHasard(31);
   const vus = { gardes: 0, disparues: 0, nommees: 0, cycles: 0, sansPerte: 0, seulementAutres: 0, parCode: 0, nouvelles: 0, aVerifier: 0, illisiblesDisparues: 0, datees: 0, traces: 0 };
@@ -128,7 +131,7 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
       const apres = await vider(telephone.base);
       expect(etats).toEqual(comparaison.etats);
 
-      // Sécurité : une gonflée d'ici reste gonflée, ou retirée si le fichier le dit, ou est signalée disparue.
+      // Sécurité : une gonflée d'ici reste gonflée, quel que soit le fichier (BUG-041), ou est signalée disparue.
       const disparues: string[] = [];
       const illisiblesDisparues: string[] = [];
       for (const ici of avant.batteries) {
@@ -136,7 +139,7 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
         if (ici.etat === 'gonflee' && memes.length === 0) disparues.push(String(ici.id));
         if (!ETATS.includes(String(ici.etat)) && memes.length === 0) illisiblesDisparues.push(String(ici.id));
         for (const b of memes) {
-          expect(ETATS.indexOf(String(b.etat))).toBeGreaterThanOrEqual(Math.min(ETATS.indexOf(String(ici.etat)), 2));
+          expect(PRUDENCE.indexOf(String(b.etat))).toBeGreaterThanOrEqual(PRUDENCE.indexOf(String(ici.etat)));
           if (ici.id !== b.id) vus.parCode += 1;
         }
       }
@@ -207,11 +210,15 @@ it('400 téléphones et fichiers au hasard, trois imports de suite : jamais moin
 const gonflee = (d: Donnees) => void (d.batteries[0].etat = 'gonflee');
 const bonnes = (d: Donnees) => void d.batteries.forEach((b) => (b.etat = 'bonne'));
 
-it('retirée d’après un premier fichier, puis fichier « Bonne » : elle ne redevient pas « Bonne »', async () => {
-  const telephone = await creerTelephone(lireFichier(gonflee));
-  await importer(telephone, lireFichier((d) => void (d.batteries[0].etat = 'retiree')));
-  await importer(telephone, lireFichier(bonnes));
-  expect((await vider(telephone.base)).batteries[0].etat).toBe('retiree');
+it.each<[string, (d: Donnees) => void, string]>([
+  ['bonne', bonnes, 'retiree'],
+  ['gonflée (BUG-041)', gonflee, 'gonflee'],
+])('%s ici, fichier « Retirée », puis fichier « Bonne » : elle ne redevient pas « Bonne »', async (_cas, depart, attendu) => {
+  const telephone = await creerTelephone(lireFichier(depart));
+  for (const suivant of [(d: Donnees) => void (d.batteries[0].etat = 'retiree'), bonnes]) {
+    await importer(telephone, lireFichier(suivant));
+    expect((await vider(telephone.base)).batteries[0].etat).toBe(attendu);
+  }
 });
 
 it.each<[string, (d: Donnees) => void]>([

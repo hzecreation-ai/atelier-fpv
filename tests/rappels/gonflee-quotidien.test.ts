@@ -4,8 +4,11 @@ import type { EtatBatterie } from '@/domaine/modele/batterie';
 import { creerEcartees } from '@/rappels/ecartees';
 import type { NotificationAPlanifier, Planificateur } from '@/rappels/planificateur';
 import { creerReplanification, DELAI_REPONSE_MS, PREFIXE_RAPPEL_BATTERIE } from '@/rappels/replanification';
+import { exporterSauvegarde } from '@/sauvegarde/export';
+import { analyserSauvegarde } from '@/sauvegarde/import';
 
 import { creerDepotsDeTest } from '../baseSqlJs';
+import { importer } from '../jeux/sauvegardes';
 import { enEspacesSimples } from '../jeux/textes';
 
 const UTC: Fuseau = {
@@ -50,7 +53,8 @@ async function preparer() {
   let n = 0;
   const creer = async (etat: EtatBatterie = 'bonne') => {
     n += 1;
-    const { id } = await depots.batteries.creer({ code: `ABCDEFG${n}`, numero: `B-0${n}`, s: 6, capacite_mah: 1300 });
+    // Pas de « 1 » : un code n'en contient jamais, l'import écarterait la batterie.
+    const { id } = await depots.batteries.creer({ code: `ABCDEFG${n + 1}`, numero: `B-0${n}`, s: 6, capacite_mah: 1300 });
     await depots.batteries.marquerChargee(id, '2026-01-01T12:00:00Z');
     if (etat !== 'bonne') await depots.batteries.changerEtat(id, etat);
     return id;
@@ -176,6 +180,55 @@ it('import qui rend une bonne batterie gonflée : son rappel de stockage part, c
   p.ecartees.noterImport((await p.depots.batteries.lister()).lignes);
   await p.replanifier();
   expect(p.de(PREFIXE_RAPPEL_BATTERIE).map(({ id: rappel }) => rappel)).toEqual([QUOTIDIEN]);
+});
+
+describe('BUG-041 : gonflée et retirée, vrai export puis vrai import', () => {
+  type Atelier = Awaited<ReturnType<typeof preparer>>;
+  const exporter = async ({ depots }: Atelier) => {
+    const { contenu } = await exporterSauvegarde(depots, {
+      versionAppli: '0.1.0', versionCatalogue: '2026.12.1', exporteLe: '2026-01-01T12:30:00.000Z', momentLocal: { jour: 20_454, heure_ms: 0 }, photos: new Map(),
+    });
+    const analyse = analyserSauvegarde(contenu);
+    if (!analyse.valide) throw new Error(analyse.refus);
+    return analyse;
+  };
+  const importerPuisReplanifier = async (p: Atelier, analyse: Awaited<ReturnType<typeof exporter>>) => {
+    await importer(p, analyse);
+    const { lignes } = await p.depots.batteries.lister();
+    p.ecartees.noterImport(lignes);
+    await p.replanifier();
+    return lignes.map(({ etat, chargee_depuis }) => ({ etat, chargee: chargee_depuis !== null }));
+  };
+
+  it.each<[EtatBatterie, EtatBatterie]>([['gonflee', 'retiree'], ['retiree', 'gonflee']])(
+    '« %s » ici, « %s » dans le fichier, chargée : gonflée, un seul rappel quotidien, même après un second import', async (ici, dansLeFichier) => {
+      const p = await preparer();
+      const id = await p.creer(dansLeFichier);
+      const analyse = await exporter(p);
+      await p.depots.batteries.changerEtat(id, ici);
+      await p.replanifier();
+      expect(p.de(GONFLEE)).toHaveLength(ici === 'gonflee' ? 1 : 0);
+      p.journal.length = 0;
+      for (let fois = 0; fois < 2; fois += 1) {
+        expect(await importerPuisReplanifier(p, analyse)).toEqual([{ etat: 'gonflee', chargee: true }]);
+        expect(p.de(PREFIXE_RAPPEL_BATTERIE)).toMatchObject([{ id: QUOTIDIEN, batteries: [id] }]);
+      }
+      expect(p.journal.filter((geste) => geste.startsWith('annuler'))).toEqual([]);
+    },
+  );
+
+  it('retirée et non chargée dans le fichier : gonflée, non chargée comme dans le fichier, donc sans rappel', async () => {
+    const p = await preparer();
+    const id = await p.creer('retiree');
+    await p.depots.batteries.marquerEnStockage(id);
+    const analyse = await exporter(p);
+    await p.depots.batteries.changerEtat(id, 'gonflee');
+    await p.depots.batteries.marquerChargee(id);
+    await p.replanifier();
+    expect(p.de(GONFLEE)).toHaveLength(1);
+    expect(await importerPuisReplanifier(p, analyse)).toEqual([{ etat: 'gonflee', chargee: false }]);
+    expect([...p.poses.keys()]).toEqual([AUTRE]);
+  });
 });
 
 it('base illisible : le rappel de la gonflée reste', async () => {

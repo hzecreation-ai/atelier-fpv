@@ -99,7 +99,7 @@ Comparaison par identifiant entre la base et ce qui sera importé, donc **après
 
 | Ordre | Ce qui est comparé | Affichage |
 |---|---|---|
-| 1 | Batterie gonflée ici, « Bonne » ou « À surveiller » dans le fichier | `sauvegarde.import.etat_gonflee`, une ligne par batterie, icône orange, dans le bloc « État de tes batteries » |
+| 1 | Batterie gonflée ici, « Bonne », « À surveiller » ou « Retirée » (BUG-041) dans le fichier | `sauvegarde.import.etat_gonflee`, une ligne par batterie, icône orange, dans le bloc « État de tes batteries » |
 | 2 | Batterie « Retirée » ici, « Bonne » ou « À surveiller » dans le fichier ; ou « À surveiller » ici, « Bonne » dans le fichier | `sauvegarde.import.etat_autre`, même bloc |
 | 2 bis | État illisible ici, autre état que « Gonflée » dans le fichier | `sauvegarde.import.etat_illisible`, même bloc, icône orange |
 | 2 ter | « Gonflée » dans le fichier, autre état ou état illisible ici | `sauvegarde.import.etat_gonflee_fichier`, même bloc, icône orange |
@@ -353,7 +353,7 @@ Ce sont les cinq seules clés `sauvegarde.*` présentes aujourd'hui dans `fr.jso
 
 ### Réponses du PO (2026-12-25) [P]
 1. **Batterie gonflée ici, « Bonne » dans le fichier : signaler ne suffit pas.** Un bilan se ferme vite, et une batterie redevenue « Bonne » est de nouveau proposée partout. **L'import garde l'état le plus prudent.**
-   - Ordre : Bonne, puis À surveiller, puis Gonflée ou Retirée. Si l'état d'ici est plus grave que celui du fichier, il est gardé. Sinon, et entre Gonflée et Retirée, celui du fichier vaut.
+   - Ordre : Bonne, puis À surveiller, puis Retirée, puis Gonflée (BUG-041, 2026-12-28 : Gonflée l'emporte sur Retirée dans les deux sens). Si l'état d'ici est plus grave que celui du fichier, il est gardé. Sinon, celui du fichier vaut.
    - Même batterie : même identifiant ou même code de QR. Si deux batteries d'ici correspondent, la plus grave compte.
    - Ce n'est pas deviner : c'est l'état que le pilote a noté lui-même. S'il s'est trompé, le corriger coûte un appui ; l'erreur inverse peut faire recharger une batterie dangereuse.
    - L'état gardé est écrit dans la même transaction que l'import et noté dans l'historique de la batterie, à la date de l'import. Tout le reste vient du fichier.

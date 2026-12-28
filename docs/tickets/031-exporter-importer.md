@@ -38,7 +38,7 @@ Références : `docs/design/maquettes-031-033.md` §1 à §5, §7 et §9 ; fiche
 |---|---|---|---|---|
 | Bonne | Bonne | À surveiller | Gonflée | Retirée |
 | À surveiller | **À surveiller** | À surveiller | Gonflée | Retirée |
-| Gonflée | **Gonflée** | **Gonflée** | Gonflée | Retirée |
+| Gonflée | **Gonflée** | **Gonflée** | Gonflée | **Gonflée** (BUG-041) |
 | Retirée | **Retirée** | **Retirée** | Gonflée | Retirée |
 
   En gras : état d'ici gardé, donc annoncé avant et après. Si deux batteries d'ici correspondent à une seule du fichier, la plus grave compte ; entre Gonflée et Retirée, Gonflée.

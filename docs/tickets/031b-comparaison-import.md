@@ -19,7 +19,7 @@ Références : fiche 031, « Règles » ; `docs/design/maquettes-031-033.md` §4
 
 ### État de batterie [P]
 - **Même batterie** : même identifiant **ou** même code de QR. Le numéro ne compte pas : deux batteries peuvent avoir le même.
-- Le tableau des 16 cas est dans la fiche 031. En bref : l'état d'ici est gardé s'il est plus grave (Bonne, puis À surveiller, puis Gonflée ou Retirée) ; entre Gonflée et Retirée, celui du fichier vaut.
+- Le tableau des 16 cas est dans la fiche 031. En bref : l'état d'ici est gardé s'il est plus grave (Bonne, puis À surveiller, puis Retirée, puis Gonflée). Gonflée l'emporte sur Retirée dans les deux sens depuis le BUG-041 (2026-12-28) ; avant, celui du fichier valait.
 - Deux batteries d'ici pour une seule du fichier : la plus grave compte. Un état lisible l'emporte sur un état illisible.
 - **État gardé** : `etat` et `modifie_le` changent, et un événement `etat` est ajouté, à la date de l'import. Le reste de la batterie vient du fichier.
 - **État illisible ici**, sans autre batterie correspondante lisible : l'état du fichier est pris et la batterie est signalée.
