@@ -80,7 +80,7 @@ Questions posées au PO, toutes tranchées (réponses ci-dessous) :
 
 Textes exacts dans `docs/besoins.md` §6.6, règles dans BAT-3 et BAT-5, valeurs dans `docs/sources.md`.
 
-1. **Gonflée et chargée** : exclue du rappel de stockage, y compris du nombre `{n}`. Elle déclenche un rappel dédié, `bat.gonflee.notif.titre` / `.une` / `.plusieurs`, sans mention de stockage. Mêmes échéances, même heure, même relance ; il s'arrête quand la batterie passe en « Retirée ». S'il y a les deux cas le même jour : deux notifications séparées.
+1. **Gonflée et chargée** : exclue du rappel de stockage, y compris du nombre `{n}`. Elle déclenche un rappel dédié, `bat.gonflee.notif.titre` / `.une` / `.plusieurs`, sans mention de stockage. Mêmes échéances, même heure, même relance (changé par le BUG-040 : chaque jour dès le prochain 18 h, sans fin) ; il s'arrête quand la batterie passe en « Retirée ». S'il y a les deux cas le même jour : deux notifications séparées.
    À tester : une bonne et une gonflée chargées le même jour → un rappel de stockage avec n = 1 et un rappel gonflée ; gonflée seule → aucun rappel de stockage.
    Pour 026 et 027 : sur une batterie gonflée ou retirée, ni « Marquer chargée » ni « Mise en stockage ».
 2. **« 1 jours »** : le délai de 1 jour est gardé, avec des variantes au singulier : `bat.stockage.notif.une_un_jour` et `bat.stockage.notif.plusieurs_un_jour`, utilisées quand `jours` = 1.

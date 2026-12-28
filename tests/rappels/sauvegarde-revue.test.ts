@@ -143,7 +143,7 @@ it('refus, silences et retards au hasard : chaque sorte écrit ce qu’elle écr
       pannes += seule.journal[sorte].filter((ligne) => ligne.endsWith('en panne')).length;
     }
     // Téléphone de nouveau en état : tout est en ordre, et sous la limite.
-    expect(ensemble.poses.size).toBeLessThanOrEqual(26);
+    expect(ensemble.poses.size).toBeLessThanOrEqual(20);
     expect(ensemble.de('sauvegarde')).toHaveLength(ensemble.visible && ensemble.reglages.get('rappel_sauvegarde') !== 'jamais' ? 12 : 0);
     cachees.add(!ensemble.visible);
   }
@@ -151,13 +151,13 @@ it('refus, silences et retards au hasard : chaque sorte écrit ce qu’elle écr
   expect(cachees.size).toBe(2);
 }, 120_000);
 
-it('200 batteries, bonnes et gonflées : 26 rappels au plus', async () => {
+it('200 batteries, bonnes et gonflées : 20 rappels au plus', async () => {
   const monde = creerMonde(1);
   monde.etat.pannes = false;
   for (let n = 0; n < 200; n += 1)
     monde.batteries.set(`b${n}`, { id: `b${n}`, etat: n % 2 ? 'bonne' : 'gonflee', chargee_depuis: new Date(DEPART_MS - n * 3_600_000).toISOString() });
   await Promise.all([monde.lancer.batteries(), monde.lancer.sauvegarde()]);
-  expect(monde.poses.size).toBe(26);
+  expect(monde.poses.size).toBe(20);
 });
 
 it('ouvertures au hasard pendant un an, affichage parfois en retard : jamais deux rappels à moins de 30 jours', async () => {

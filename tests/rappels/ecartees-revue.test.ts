@@ -122,8 +122,13 @@ function creerMonde() {
     },
     /** Ce que les rappels en place comptent, comparé à une planification neuve. */
     exact: () => {
-      const attendus = voulus().map(({ type, moment, batterieIds }) => `${type}:${moment}=${[...batterieIds].sort()}`).sort();
-      const obtenus = [...de(STOCKAGE), ...de(GONFLEE)].map(({ id, batteries }) => `${id.slice(PREFIXE_RAPPEL_BATTERIE.length)}=${[...batteries].sort()}`).sort();
+      // Gonflées : un seul rappel, répété, sans date dans l'identifiant (BUG-040) ; son premier moment est comparé à part.
+      const attendus = voulus()
+        .map(({ type, moment, batterieIds }) => `${type}:${type === 'gonflee' ? 'quotidien' : moment} ${moment}=${[...batterieIds].sort()}`)
+        .sort();
+      const obtenus = [...de(STOCKAGE), ...de(GONFLEE)]
+        .map(({ id, moment, batteries }) => `${id.slice(PREFIXE_RAPPEL_BATTERIE.length)} ${moment.toISOString()}=${[...batteries].sort()}`)
+        .sort();
       return { attendus, obtenus };
     },
   };
@@ -340,7 +345,7 @@ it('appli ouverte sur une base illisible, sans rien savoir d’avant : les rappe
     await calmer(m);
     expect(m.passage.reussie).toBe(false);
     expect([...m.enPlace]).toEqual(avant);
-    expect(avant).toHaveLength(14);
+    expect(avant).toHaveLength(8);
     // La base revient : listes et rappels sont remis.
     sain(m);
     m.rouvrir();

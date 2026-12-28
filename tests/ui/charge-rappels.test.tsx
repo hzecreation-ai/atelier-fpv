@@ -45,7 +45,7 @@ const mockTelephone = {
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { NONE: 2, HIGH: 6 },
   IosAuthorizationStatus: { PROVISIONAL: 3 },
-  SchedulableTriggerInputTypes: { DATE: 'date' },
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
   getPermissionsAsync: async () => {
     if (mockTelephone.autorisationIllisible) throw new Error('téléphone');
     return { granted: mockTelephone.granted, canAskAgain: mockTelephone.canAskAgain };
@@ -283,7 +283,7 @@ describe('bouton de charge', () => {
     await waitFor(() => expect(prevues('stockage')).toHaveLength(7));
     await appuyer(/^État, /);
     await fireEvent.press(await screen.findByRole('radio', { name: bat.etat.gonflee }));
-    await waitFor(() => expect(prevues('gonflee')).toHaveLength(7));
+    await waitFor(() => expect(prevues('gonflee')).toHaveLength(1));
     expect(prevues('stockage')).toHaveLength(0);
   });
 
@@ -319,7 +319,7 @@ describe('bouton de charge', () => {
     await creer('gonflee', ilYA(0));
     await ouvrirEcran(`/batteries/${await creer()}`);
     await appuyer(stockage.marquer);
-    await waitFor(() => expect(desBatteries().length).toBe(14));
+    await waitFor(() => expect(desBatteries().length).toBe(8));
     expect(prevues('stockage')[0]).toEqual({ title: stockage.notif.titre, body: stockage.notif.une.replace('{{jours}}', '2') });
     expect(prevues('gonflee')[0]).toEqual({ title: bat.gonflee.notif.titre, body: bat.gonflee.notif.une });
   });

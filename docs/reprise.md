@@ -17,6 +17,7 @@ APK d'essai installé : `develop` b56296a, **sans** `android.permission.INTERNET
 - À faire par le porteur : son build avec une batterie 120C ou 160C (062) ; photo d'un quad ; « Voir la source » ; export de la sauvegarde.
 - À faire le 2026-12-27 : revoir la tâche d'envoi de ML Kit restée en attente (`059-ml-kit.md`) : ni plantage, ni envoi.
 - Avec l'APK suivant : rappel écran éteint, rappel après un redémarrage, scan. Nécessaire après le retrait de `WAKE_LOCK`.
+- BUG-040, à essayer aussi dans Expo Go : gonflée encore chargée, appli fermée au moins trois jours, puis téléphone redémarré sans rouvrir l'appli. Liste dans `BUG-040-rappel-gonflee.md`.
 - Jamais essayé sur téléphone : import d'une sauvegarde. À faire avec des données inventées et une photo.
 - Liste complète : fin de `033-finitions.md`.
 

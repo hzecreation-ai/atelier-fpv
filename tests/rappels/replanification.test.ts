@@ -81,8 +81,9 @@ describe('replanification des rappels', () => {
     const { depots, telephone, replanifier, chargee } = await preparer();
     await chargee();
     await depots.batteries.changerEtat(await chargee(), 'gonflee');
-    expect((await replanifier()).planifies).toBe(14);
-    expect(telephone.rappels()).toHaveLength(14);
+    // Sept de stockage, et un seul, répété, pour la gonflée (BUG-040).
+    expect((await replanifier()).planifies).toBe(8);
+    expect(telephone.rappels()).toHaveLength(8);
     expect(new Set(telephone.rappels().map(({ titre }) => titre)).size).toBe(2);
   });
 

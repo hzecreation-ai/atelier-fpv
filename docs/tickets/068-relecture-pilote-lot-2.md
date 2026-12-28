@@ -45,7 +45,7 @@ Portées du lot 1 (067) fermées ici : ESC à 120 % tout juste, décharge à 100
 À trancher ; rien n'est changé ici.
 1. **Point 17, batteries** : « jamais dire OK » n'est pas vrai partout. Au 064, un taux C annoncé sans « continu » est gardé comme taux continu s'il n'a ni jumelle ni gamme douteuse : un OK reste alors possible. Ligne 92, laissée à relire. Compte de la revue : 124 taux sur 195 sans preuve écrite dans nos fiches.
 2. **Point 22, 16 × 19** : présenté « sur 16 × 16 **ou** 19 × 19 ». L'appli donne l'orange seulement si le châssis a **les deux** ; avec un seul, c'est rouge (fiche 004). L'appli est plus sévère que le point accepté. Ligne 65, laissée à relire pour ce cas. Au catalogue, aucun moteur n'est en 16 × 19 : seules les pièces du pilote sont touchées.
-3. **Point 13, rappel jusqu'à « Retirée »** (trouvé en revue) : l'appli prévoit 7 rappels, un par jour, puis se tait jusqu'à sa prochaine ouverture (ADR 0008). Le premier attend le délai réglé, 2 jours par défaut, même si la batterie est déjà gonflée. Un vol noté après coup l'arrête aussi (ligne 38). L'appli est **moins protectrice** que le point accepté. Ligne 25.
+3. **Point 13, rappel jusqu'à « Retirée »** (trouvé en revue) : l'appli prévoit 7 rappels, un par jour, puis se tait jusqu'à sa prochaine ouverture (ADR 0008). Le premier attend le délai réglé, 2 jours par défaut, même si la batterie est déjà gonflée. Un vol noté après coup l'arrête aussi (ligne 38). L'appli est **moins protectrice** que le point accepté. Ligne 25. **Corrigé par le BUG-040 (2026-12-28)**, sauf le vol noté après coup.
 4. **Point 20, « sert seulement à refuser un OK »** (trouvé en revue) : vrai pour l'ESC. À la décharge, une batterie entre 80 et 100 % passe de « non vérifié » à orange si l'hélice est plus gourmande que celle de l'essai. Exemple : 160 A demandés, 144 A annoncés, une pale de plus. L'appli est plus sévère. Ligne 72.
 5. **Points 8 et 24, KV « ok » de … à …** (trouvé en revue) : sous le bas de la plage, l'appli dit aussi « ok », par exemple 500 KV en 2 pouces 4S. Le contrôle ne cherche que le KV trop élevé ; un KV bas peut donner un quad qui manque de poussée. Lignes 19 et 93, et ligne 12 pour les autres tailles.
 
@@ -135,7 +135,7 @@ Valeurs recopiées du registre.
 | 6 | ESC 4-en-1 : lu par moteur jusqu'à 8 A/g |
 | 15 | 31 à 35 mm en 2S et 3S : sous le seuil orange, non vérifié, jamais « ok » ; 32 à 34 mm : mêmes seuils que 31 et 35 mm |
 | 19 | Une hélice de 1,9 à 2,2 pouces lue comme 2 pouces, de 2,3 à 2,7 comme 2,5 pouces ; plage de cinewhoop appliquée au 2,5 pouces sans conduit ; « ok » sous le bas de la plage |
-| 25 | Gonflée encore chargée : aucun rappel de stockage ; premier rappel après le délai réglé, arrêt après 7 rappels sans ouvrir l'appli (écart 3) |
+| 25 | Gonflée encore chargée : aucun rappel de stockage ; son propre rappel à 18 h, dès le prochain 18 h, sans attendre le délai (BUG-040) |
 | 29 | Autres textes sur une gonflée : voir « Textes » |
 | 42 | Aucune nouvelle mesure de résistance interne sur une gonflée non chargée, ni sur une retirée |
 | 44 | Sous la première mesure du tableau : − 25 / + 30 % |
